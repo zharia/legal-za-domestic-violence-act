@@ -26,7 +26,7 @@ structure SectionRef where
   paragraph : Option String := none
   deriving DecidableEq, Repr
 
-def section (n : Nat) : SectionRef := ⟨n, none, none⟩
+def sectionRef (n : Nat) : SectionRef := ⟨n, none, none⟩
 
 inductive Modality | must | may | mustNot
   deriving DecidableEq, Repr
@@ -280,7 +280,7 @@ theorem mandatory_threshold_does_not_logically_imply_discretionary_threshold :
     ¬ (∀ a : ArrestAssessment,
       PeaceOfficerMustArrest a → PeaceOfficerMayArrest a) := by
   intro h
-  have impossible : False := h ⟨False, True.intro⟩ True.intro
+  have impossible : False := h ⟨False, True⟩ True.intro
   exact impossible.elim
 
 structure BreachAssessment where
@@ -439,7 +439,7 @@ theorem service_without_issue_is_not_effective
     (o : ProtectionOrder) (hIssued : ¬ o.issued) :
     ¬ o.effective := by
   intro h
-  exact h.1 hIssued
+  exact hIssued h.1
 
 theorem interim_threshold_requires_all_three (t : InterimThreshold)
     (h : t.Satisfied) :
