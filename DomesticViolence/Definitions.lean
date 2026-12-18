@@ -41,8 +41,22 @@ inductive DomesticRelationshipRoute
   | closeRelationshipAndSharedResidence
   deriving DecidableEq, Repr
 
-/-- These are the statutory alternatives; no duration floor is imposed here. -/
-def RelationshipRouteIsStatutory (_r : DomesticRelationshipRoute) : Prop := True
+/-- The statutory alternatives in section 1(1)(a)-(f). The route register
+is explicit so that an accidental extra constructor cannot silently qualify. -/
+def statutoryRelationshipRoutes : List DomesticRelationshipRoute :=
+  [ .marriedUnderLawCustomOrReligion
+  , .cohabitingInNatureOfMarriage
+  , .parentOrParentalResponsibility
+  , .familyConsanguinityAffinityAdoption
+  , .engagedDatingOrCustomaryOrIntimate
+  , .closeRelationshipAndSharedResidence ]
+
+def RelationshipRouteIsStatutory (r : DomesticRelationshipRoute) : Prop :=
+  r ∈ statutoryRelationshipRoutes
+
+theorem every_registered_relationship_route_is_statutory
+    (r : DomesticRelationshipRoute) (h : r ∈ statutoryRelationshipRoutes) :
+    RelationshipRouteIsStatutory r := h
 
 inductive CommunicationType
   | nonElectronicCommunication
