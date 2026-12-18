@@ -24,6 +24,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/WholeAct.lean` — 35-component Preamble/Act/Schedule inventory, subsection inventory, 92 anchored statutory rules, four Schedule amendment groups, amendment history, 25 external-law dependencies, and additional formal predicates for the operative procedures and powers.
 - `DomesticViolence/Regulations.lean` — all 37 Domestic Violence Regulations, 2022; Forms 1–42 plus the separately numbered Form 6A introduced in 2025; 19 public-facing / 23 court-official / Form 6A office-use-only classification; electronic service/document rules, regulatory age thresholds, the Form 6A privacy invariant and a 53-entry Form 6A field inventory.
 - `DomesticViolence/Sanctions.lean` — Preamble principles, statutory penalty ceilings, exact section 19A calendar deadlines and late-instrument validity, and dangerous-weapon forfeiture/return predicates.
+- `DomesticViolence/Prosecution.lean` — typed section 18(1) restriction on refusal/withdrawal of protected prosecutions, including aggravating alternatives and DPP authorisation.
 - `DomesticViolence/Instruments.lean` — selected formal models of R.3281 ECSP tariffs, R.3282 section 18A directives, R.3283 weapon value determination, R.3364 National Instruction 7 revision, section 18(5) six-month submissions and recurring reports, and section 18B consultation and subject-coverage requirements.
 - `source/regulations-and-commencement-supplement.md` — official Gazette sources for the regulations, 2025 amendment and 2023 commencement proclamation.
 - `source/forms-index-2026-12-19.md` — dated official index of prescribed-form availability and issuer class.
@@ -33,6 +34,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
 - `docs/OUTSTANDING_WORK_CHECKLIST.md` — controlling, itemised execution checklist with acceptance/closure criteria for all known remaining legislative, delegated-instrument, form, semantic, traceability, verification and review work.
 - `source/national-instruction-7-1999-r3364.md` — official R.3364 and V04.00 National Instruction source record and contents index.
+- `source/prosecutorial-directives-and-18b-status-2026-12-19.md` — section 18/18B instrument evidence, formalisation scope and unresolved primary-source gaps.
 - `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
 - `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
