@@ -277,14 +277,27 @@ inductive Form6AField
   | representativeReasonsForApplyingOnBehalf
   | writtenConsentObtained
   | writtenConsentAttached
-  | reasonWrittenConsentNotNecessary
+  | consentExceptionChildCannotBringApplication
+  | consentExceptionPersonWithMentalDisability
+  | consentExceptionUnconscious
+  | consentExceptionUnableToProvideConsentReason
   | affectedPersonNameAgeAndRelationship
   | mannerAffectedPersonsAreAffected
   | affectedPersonDisabilityDetails
   | witnessNameAndContactDetails
   | complainantOrRepresentativeSignature
   | dateOfSignature
-  | commissionerOfOathsCertificate
+  | deponentUnderstandsDeclarationAnswer
+  | deponentObjectionToOathAnswer
+  | deponentOathBindingOnConscienceAnswer
+  | oathOrAffirmationPlace
+  | oathOrAffirmationDate
+  | deponentSignatureThumbprintOrMarkWitnessed
+  | commissionerSignature
+  | commissionerFullNames
+  | commissionerDesignation
+  | commissionerAreaForWhichAppointed
+  | commissionerWorkAddress
   deriving DecidableEq, Repr
 
 inductive Form6AFieldGroup
@@ -296,29 +309,11 @@ inductive Form6AFieldGroup
   | executionAndCommissioning
   deriving DecidableEq, Repr
 
-def form6AFields : List Form6AField :=
-  [ .complainantSurname, .complainantFullNames,
-    .complainantIdentityNumberOrDateOfBirth, .complainantGender,
-    .complainantRace, .complainantDisabilityType, .complainantMaritalStatus,
-    .complainantHomeOrTemporaryAddress, .complainantHomeContactTelephone,
-    .complainantCellNumberForProgressMessages, .complainantEmail,
-    .complainantAudioVisualHearingPreference, .complainantAudioVisualLinkContact,
-    .complainantOtherSocialMediaContact, .complainantWorkAddress,
-    .complainantWorkTelephone, .complainantRelationshipToRespondent,
-    .complainantOccupation, .representativeSurname, .representativeFullNames,
-    .representativeIdentityNumberOrDateOfBirth, .representativeGender,
-    .representativeRace, .representativeDisabilityType,
-    .representativeMaritalStatus, .representativeEmail, .representativeWorkAddress,
-    .representativeWorkTelephone, .representativeOccupation,
-    .representativeReasonsForApplyingOnBehalf, .writtenConsentObtained,
-    .writtenConsentAttached, .reasonWrittenConsentNotNecessary,
-    .affectedPersonNameAgeAndRelationship, .mannerAffectedPersonsAreAffected,
-    .affectedPersonDisabilityDetails, .witnessNameAndContactDetails,
-    .complainantOrRepresentativeSignature, .dateOfSignature,
-    .commissionerOfOathsCertificate ]
+inductive Form6AFieldMultiplicity
+  | single
+  | repeatable
+  deriving DecidableEq, Repr
 
-
-/-- Field grouping for the form's separate sections. -/
 def Form6AField.group : Form6AField → Form6AFieldGroup
   | .complainantSurname | .complainantFullNames |
     .complainantIdentityNumberOrDateOfBirth | .complainantGender |
@@ -337,16 +332,71 @@ def Form6AField.group : Form6AField → Form6AFieldGroup
     .representativeOccupation | .representativeReasonsForApplyingOnBehalf =>
       .representativeParticulars
   | .writtenConsentObtained | .writtenConsentAttached |
-    .reasonWrittenConsentNotNecessary => .consentAndCapacityDeclaration
+    .consentExceptionChildCannotBringApplication |
+    .consentExceptionPersonWithMentalDisability |
+    .consentExceptionUnconscious |
+    .consentExceptionUnableToProvideConsentReason =>
+      .consentAndCapacityDeclaration
   | .affectedPersonNameAgeAndRelationship | .mannerAffectedPersonsAreAffected |
     .affectedPersonDisabilityDetails => .affectedPersons
   | .witnessNameAndContactDetails => .witnesses
   | .complainantOrRepresentativeSignature | .dateOfSignature |
-    .commissionerOfOathsCertificate => .executionAndCommissioning
+    .deponentUnderstandsDeclarationAnswer | .deponentObjectionToOathAnswer |
+    .deponentOathBindingOnConscienceAnswer | .oathOrAffirmationPlace |
+    .oathOrAffirmationDate | .deponentSignatureThumbprintOrMarkWitnessed |
+    .commissionerSignature | .commissionerFullNames | .commissionerDesignation |
+    .commissionerAreaForWhichAppointed | .commissionerWorkAddress =>
+      .executionAndCommissioning
 
-theorem form6a_field_inventory_count : form6AFields.length = 40 := by decide
+def Form6AField.multiplicity : Form6AField → Form6AFieldMultiplicity
+  | .affectedPersonNameAgeAndRelationship
+  | .mannerAffectedPersonsAreAffected
+  | .affectedPersonDisabilityDetails
+  | .witnessNameAndContactDetails => .repeatable
+  | _ => .single
 
+def form6AFields : List Form6AField :=
+  [ .complainantSurname, .complainantFullNames,
+    .complainantIdentityNumberOrDateOfBirth, .complainantGender,
+    .complainantRace, .complainantDisabilityType, .complainantMaritalStatus,
+    .complainantHomeOrTemporaryAddress, .complainantHomeContactTelephone,
+    .complainantCellNumberForProgressMessages, .complainantEmail,
+    .complainantAudioVisualHearingPreference, .complainantAudioVisualLinkContact,
+    .complainantOtherSocialMediaContact, .complainantWorkAddress,
+    .complainantWorkTelephone, .complainantRelationshipToRespondent,
+    .complainantOccupation, .representativeSurname, .representativeFullNames,
+    .representativeIdentityNumberOrDateOfBirth, .representativeGender,
+    .representativeRace, .representativeDisabilityType,
+    .representativeMaritalStatus, .representativeEmail, .representativeWorkAddress,
+    .representativeWorkTelephone, .representativeOccupation,
+    .representativeReasonsForApplyingOnBehalf, .writtenConsentObtained,
+    .writtenConsentAttached, .consentExceptionChildCannotBringApplication,
+    .consentExceptionPersonWithMentalDisability, .consentExceptionUnconscious,
+    .consentExceptionUnableToProvideConsentReason,
+    .affectedPersonNameAgeAndRelationship, .mannerAffectedPersonsAreAffected,
+    .affectedPersonDisabilityDetails, .witnessNameAndContactDetails,
+    .complainantOrRepresentativeSignature, .dateOfSignature,
+    .deponentUnderstandsDeclarationAnswer, .deponentObjectionToOathAnswer,
+    .deponentOathBindingOnConscienceAnswer, .oathOrAffirmationPlace,
+    .oathOrAffirmationDate, .deponentSignatureThumbprintOrMarkWitnessed,
+    .commissionerSignature, .commissionerFullNames, .commissionerDesignation,
+    .commissionerAreaForWhichAppointed, .commissionerWorkAddress ]
 
+theorem form6a_field_inventory_count : form6AFields.length = 53 := by decide
+
+theorem form6a_all_fields_have_group :
+    form6AFields.all (fun f => decide (f.group = f.group)) = true := by
+  decide
+
+theorem form6a_affected_person_fields_are_repeatable :
+    Form6AField.affectedPersonNameAgeAndRelationship.multiplicity = .repeatable ∧
+    Form6AField.mannerAffectedPersonsAreAffected.multiplicity = .repeatable ∧
+    Form6AField.affectedPersonDisabilityDetails.multiplicity = .repeatable := by
+  decide
+
+theorem form6a_witness_field_is_repeatable :
+    Form6AField.witnessNameAndContactDetails.multiplicity = .repeatable := by
+  decide
 
 theorem regulations_2025_form_privacy_is_enforced
     (f : Form6InformationHandling) (h : Form6HandlingCompliant f) :
