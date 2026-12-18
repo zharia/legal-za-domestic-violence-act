@@ -221,9 +221,6 @@ theorem section18_reporting_requires_six_monthly_secretariat_and_saps_reports
     f.secretariatReportsSubmittedEverySixMonths ∧
       f.sapsReportsSubmittedEverySixMonths := ⟨h.1,h.2.1⟩
 
-/-- Section 18B requires a coordinated set of departmental directives.
-This models the statutory issuance conditions, not the content or legal
-effectiveness of any draft directive. -/
 /-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
 inductive Section18BCabinetPortfolio
   | health
@@ -337,14 +334,6 @@ def section18BRequiredSubjects : List Section18BSubject :=
 
 theorem section18b_subjects_count :
     section18BRequiredSubjects.length = 9 := by decide
-
-theorem valid_section18b_issuance_requires_gazette_publication
-    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
-    f.directivesPublishedInGazette := h.2.2.2.2.2.2.2.1
-
-theorem valid_section18b_issuance_requires_prior_parliamentary_submission
-    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
-    f.submittedToParliamentBeforeTakingEffect := h.2.2.2.2.2.2.2.2
 
 theorem compliant_saps_response_preserves_each_required_step
     (r : SAPSIncidentResponse) (h : r.Compliant) :
