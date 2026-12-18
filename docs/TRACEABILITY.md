@@ -53,3 +53,8 @@ The current Justice Department forms index distinguishes public-facing Forms 1â€
 ## Form availability traceability (19 December 2026)
 
 The 2026-12-19 Justice Department index classification is recorded in [source/forms-index-2026-12-19.md](../source/forms-index-2026-12-19.md) and encoded in `DomesticViolence/Regulations.lean`. Nineteen forms are classified public-facing, 23 court-official-issued, and Form 6A as an office-use-only attachment. This is administrative distribution metadata, not a field-level or recipient/service-path crosswalk. Complete bidirectional traceability remains open.
+
+
+## Section 18(1) traceability addition â€” 19 December 2026
+
+The typed refusal/withdrawal gate is implemented in `DomesticViolence/Prosecution.lean` and regression-covered in `DomesticViolence/Verification.lean`. Its statutory source and interpretation boundary are documented in [the section 18/18B source-status review](../source/prosecutorial-directives-and-18b-status-2026-12-19.md). The model separates the section 17(1)(a) limb from the aggravated other-offence limb, and requires DPP authority or a written DPP designation for a senior member before refusal/withdrawal. This is a provision-level traceability increment, not completion of the 92-rule bidirectional crosswalk or independent legal review.
