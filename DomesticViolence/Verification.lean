@@ -302,13 +302,12 @@ example : revisedNationalInstruction7.numberedTopics =
 /-- Section 18(1): a protected prosecution refusal requires valid DPP
 authorisation or a written DPP designation for a senior member. -/
 example (p : Section18ProtectedProsecution)
-    (hQualifies : p.Qualifies)
     (hAction : Section18ActionProhibited p .refuseToInstituteProsecution)
     (a : Option Section18Authorisation)
     (hPermitted : Section18DecisionPermitted p
       .refuseToInstituteProsecution a) :
     ∃ auth, a = some auth ∧ auth.Valid :=
-  protected_refusal_requires_authorisation p hQualifies hAction a hPermitted
+  protected_refusal_requires_authorisation p hAction a hPermitted
 
 /-- Section 18(1): withdrawal of a charge is subject to the same gate. -/
 example (p : Section18ProtectedProsecution)
@@ -317,7 +316,7 @@ example (p : Section18ProtectedProsecution)
     (a : Option Section18Authorisation)
     (hPermitted : Section18DecisionPermitted p .withdrawCharge a) :
     ∃ auth, a = some auth ∧ auth.Valid :=
-  protected_withdrawal_requires_authorisation p hQualifies hAction a hPermitted
+  protected_withdrawal_requires_authorisation p hAction a hPermitted
 
 /-- Continuing a prosecution is not the refusal/withdrawal prohibited action. -/
 example (p : Section18ProtectedProsecution) :
