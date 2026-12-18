@@ -269,4 +269,25 @@ example :
         some .justiceAndConstitutionalDevelopment :=
   post_2024_responsible_minister_is_justice_constitutional_development
 
+
+/-- Current Justice forms index: public-facing and court-issued forms are
+separate classes; Form 6A is office-use-only. -/
+example : publicFacingFormLabels.length = 19 := by decide
+example : courtOfficialFormLabels.length = 23 := by decide
+example : formPublicationClass "Form 6A" =
+    some .officeUseOnlyAttachment := by decide
+example : prescribedForms.all
+    (fun f => (formPublicationClass f.label).isSome) = true := by decide
+
+/-- Proclamation 199 of 2024 transfer is effective from 19 June 2024,
+the date the President assumed office, not its Gazette publication date. -/
+example : ministerialTransferEffectiveDate = ⟨2024,6,19⟩ := rfl
+example : ministerResponsibleOn ⟨2024,6,18⟩ =
+    .justiceAndCorrectionalServices := by decide
+example : ministerResponsibleOn ⟨2024,6,19⟩ =
+    .justiceAndConstitutionalDevelopment := by decide
+example : ministerResponsibleOn ⟨2026,12,19⟩ =
+    .justiceAndConstitutionalDevelopment := by decide
+
+
 end DomesticViolenceAct
