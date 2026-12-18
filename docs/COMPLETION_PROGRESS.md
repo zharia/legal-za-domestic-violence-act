@@ -214,3 +214,13 @@ Corrected the build graph:
 - `DomesticViolence.lean` now aggregates all implementation modules, including `DomesticViolence.Prosecution`, without importing the regression module back into the aggregate.
 - `Main.lean` imports both the aggregate and `DomesticViolence.Verification`, so the CI build compiles the full model and all regression examples before running the inventory.
 - Exact code commit: [06551447c66aadf5d0cfe8752574eee81852f53c](https://github.com/zharia/legal-za-domestic-violence-act/commit/06551447c66aadf5d0cfe8752574eee81852f53c). Its full-graph CI run is pending at the time of this update. No claim of full-suite verification is made until it passes.
+
+
+### Full-graph CI failure and correction — 19 December 2026
+
+Run [50406928123](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406928123) (run 109) exposed compile errors that earlier CI had not reached because the module was outside the executable dependency graph. The full aggregate now compiled far enough to surface:
+- the continuation-action proof needed explicit constructor-equality elimination;
+- the section 18(2) coverage theorem had one excess conjunction projection;
+- regression calls still supplied an obsolete qualification argument after the proof signature was simplified.
+
+These have been corrected in `DomesticViolence/Prosecution.lean` and `DomesticViolence/Verification.lean`, with code commits [7a256f3](https://github.com/zharia/legal-za-domestic-violence-act/commit/7a256f3f59f9a17ba09ac6352f5ea29f423ace7d) and [7757877](https://github.com/zharia/legal-za-domestic-violence-act/commit/7757877715865fd5dfe7b03a3041a89958cb13a4). The next exact-commit CI run must pass before this implementation is accepted. The failed run is retained as evidence that the full dependency graph is now being exercised.
