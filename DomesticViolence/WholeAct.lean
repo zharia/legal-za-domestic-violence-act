@@ -216,7 +216,7 @@ def wholeActRules : List ActRule :=
   ⟨.court,.power,.variationOrSetAside,"material change, good cause and proper service established","may vary or set aside; complainant application must be free and voluntary","s 10(2)"⟩,
   ⟨.clerk,.duty,.variationOrSetAside,"order varied or set aside","notify complainant and respondent","s 10(3)"⟩,
   ⟨.court,.power,.closedProceedingsAndPublicationBan,"proceedings under Act","limit attendance to listed persons and permitted support persons; may exclude where interests of justice","s 11(1)"⟩,
-  ⟨.allActComponents.toString |> fun _ => .court,.prohibition,.closedProceedingsAndPublicationBan,"identity of party may be revealed directly or indirectly","no person may publish identifying information; court may prohibit other publication subject to bona fide law-report exception","s 11(2)"⟩,
+  ⟨.court,.prohibition,.closedProceedingsAndPublicationBan,"identity of party may be revealed directly or indirectly","no person may publish identifying information; court may prohibit other publication subject to bona fide law-report exception","s 11(2)"⟩,
   ⟨.court,.entitlement,.jurisdictionAndNationalEnforcement,"complainant or respondent residence, study, business or employment, or cause of action within area","court has jurisdiction; no minimum residence period; order enforceable throughout Republic","s 12"⟩,
   ⟨.clerk,.duty,.serviceAndFeeAssistance,"document requires service","serve immediately by clerk, sheriff or peace officer at prescribed address; personal hand service in specified shared-residence cases; court may authorise alternative method","s 13(1)"⟩,
   ⟨.minister,.duty,.serviceAndFeeAssistance,"party lacks means to pay service fees","regulations must provide State financial assistance","s 13(2)"⟩,
