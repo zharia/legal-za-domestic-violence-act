@@ -7,7 +7,7 @@
 
 - **Instrument:** Government Notice R.3281, 14 April 2023.
 - **Gazette:** Government Gazette 48419, Regulation Gazette 11571, p. 5.
-- **Official Gazette copy located:** the complete Government Gazette 48419 PDF is linked in the source discovery record; the same text is reproduced in the gazette extract at https://businesstech.co.za/news/wp-content/uploads/2023/04/Domestic-Violence-Amendment-Act-2021.pdf
+- **Official Gazette copy located:** the complete Government Gazette 48419 PDF is linked in the source discovery record; the same text is reproduced in the gazette extract at https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3281-DVAA-Tarrifs-ECSP.pdf
 - **Enabling provision:** section 5B(9).
 - **Prescribed compensation (VAT inclusive):**
   - R150 for providing the information in section 5B(1)(b) to the court;
@@ -21,7 +21,7 @@
 - **Instrument:** Government Notice R.3282, 14 April 2023.
 - **Gazette:** Government Gazette 48419, Regulation Gazette 11571, pp. 6–9 (English text).
 - **Issuer:** Director-General: Justice and Constitutional Development under section 18A.
-- **Official Gazette copy located:** Government Gazette 48419 PDF, pp. 6–9. The official Gazette contents identifies R.3282 at p. 6; the English text reproduced in the Gazette copy is available at https://businesstech.co.za/news/wp-content/uploads/2023/04/Domestic-Violence-Amendment-Act-2021.pdf.
+- **Official Justice PDF:** https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf
 - **Directive 1 — definitions:** imports meanings from the Act and Regulations; defines after-hours to include time outside normal court hours, tea/lunch, weekends and public holidays; defines the e-justice system inclusively.
 - **Directive 2 — compliance and capability:** court managers ensure updated copies and working knowledge; court managers, office managers, supervisors and clerks comply with the Act, Regulations, Code and directives and attend annual training; court managers ensure access to forms/notices, equipment for online, virtual and after-hours work, working equipment, interpreters and intermediaries when needed.
 - **Directive 3 — after-hours availability:** monthly duty rosters; staff compliance; circulation to local station commanders; display at court and publication on the Department website; contact details and online-portal information; equipment; staff availability; and escalation to a designated magistrate for urgent after-hours applications.
@@ -37,6 +37,7 @@
 
 - **Instrument:** Government Notice R.3283, 14 April 2023.
 - **Gazette:** Government Gazette 48419, Regulation Gazette 11571, p. 14.
+- **Official Justice PDF:** https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3283-DVAA-ValueOfWeapon.pdf
 - **Enabling provision:** paragraph (i) of the proviso to section 9(3).
 - **Determination:** R200.
 - **Signed/date shown:** Minister Ronald Ozzy Lamola; 31 March 2023.
