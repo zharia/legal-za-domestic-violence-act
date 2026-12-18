@@ -64,7 +64,7 @@ One intermediate run, 50392710360, failed because an earlier intermediate revisi
 | ACT-001 | Open — critical | Convert all 90 descriptive rule records into substantive semantics or classify each accurately. |
 | ACT-002 | Open — critical | Complete subsection/paragraph-level dispositions for sections 1–22, inserted sections, provisos and exceptions. |
 | ACT-003 | Open — high | Formalise the four Schedule amendment groups and verify the amended external enactments. |
-| EXT-001 | Partially complete | ECT Act dependency added. Review all existing 24 dependencies and newly discovered cross-references; build versioned interfaces. |
+| EXT-001 | Partially complete | ECT Act dependency added. Review all 25 dependencies and newly discovered cross-references; build versioned interfaces. |
 | ONT-001 | Open — high | Complete ontology audit and provision-to-concept crosswalk. |
 | PROC-001 | Open — high | Verify every procedure, remedy, deadline, threshold and consequence against primary sources; add negative and boundary tests. |
 | SAN-001 | Partially complete | R.3283 threshold is now modelled. Re-audit all penalty profiles, offence classes and dangerous-weapon consequences against current law. |
