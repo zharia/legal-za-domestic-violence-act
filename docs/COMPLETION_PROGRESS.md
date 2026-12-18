@@ -252,3 +252,12 @@ Added compile-time regression projections in `DomesticViolence/Verification.lean
 The section 2B trigger has been refined to preserve the statutory alternatives exactly: **knows**, or **believes on reasonable grounds**, or **suspects on reasonable grounds**. The reasonable-grounds qualifier is not imposed on the separate knowledge limb. Positive and negative boundary examples exercise this distinction. The ontology and primary-source note were aligned.
 
 The CI workflow now runs for changes to source records, ontology and documentation as well as Lean files, has read-only contents permissions and a bounded execution time, and checks patch whitespace before the Lean build. Exact-code workflow [50409059704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50409059704) passed for commit `956a9ed97c9076770a1ef0cb9135be7f84f3d54e`; the run included the refined reporting trigger and regression examples.
+
+
+## 19 December 2026 — sections 3 and 3A formalisation
+
+Added `DomesticViolence/ArrestAndEntry.lean`, imported by the aggregate library, and added regression examples in `DomesticViolence/Verification.lean`.
+
+Section 3(1) and section 3(2) are separate predicates. The first encodes the peace officer's attendance at the domestic-violence scene, reasonable suspicion and an offence under any law; it deliberately does **not** add a requirement that the respondent be at the scene. The second encodes the mandatory arrest duty, including the express respondent-at-scene requirement, reasonable grounds to believe and the violence-element offence threshold. Section 3(3) encodes the additional assistance duties for responding non-SAPS peace officers, preserving the medical-necessity and reasonable-possibility qualifications and the no-order/no-pending-application condition. Section 3A encodes the SAPS report, alleged physical-violence offence, domestic-incident and information-holder-in-private-residence thresholds, investigative purpose, audible demand, purpose notification and reasonable-necessity limit on force after refusal.
+
+Source interpretation and limitations are recorded in `source/sections-3-3a-arrest-and-entry.md`; README, checklist and traceability have been updated. This is partial closure of B4, not closure of arrest law as a whole. Criminal Procedure Act interfaces, arrest execution/custody/release, general use-of-force and evidentiary law, National Instruction 7/1999 and detailed section 18B service protocols remain open. Exact-code CI is being run for the new Lean module and regression examples.
