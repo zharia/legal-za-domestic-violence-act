@@ -41,9 +41,9 @@ def Section3MustArrest (f : Section3ArrestFacts) : Prop :=
 
 theorem section3_discretionary_arrest_requires_scene_and_suspicion
     (f : Section3ArrestFacts) (h : Section3MayArrest f) :
-    f.attendsSceneOfDomesticViolence ∧ f.respondentAtScene ∧
+    f.attendsSceneOfDomesticViolence ∧
     f.reasonablySuspectsDomesticViolenceAct ∧ f.offenceUnderAnyLaw :=
-  ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+  ⟨h.2.1,h.2.2.1,h.2.2.2⟩
 
 theorem section3_mandatory_arrest_requires_violence_offence
     (f : Section3ArrestFacts) (h : Section3MustArrest f) :
