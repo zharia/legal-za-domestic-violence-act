@@ -120,7 +120,8 @@ theorem section18_authority_requires_written_dpp_designation
     (hOffice : a.office = .seniorMemberDesignatedInWritingByDPP) :
     a.writtenDesignationByDPP := by
   rcases h.2 with hDpp | hSenior
-  · cases (by simpa [hOffice] using hDpp : False)
+  · have hFalse : False := by simpa [hOffice] using hDpp
+    exact False.elim hFalse
   · exact hSenior.2
 
 end DomesticViolenceAct
