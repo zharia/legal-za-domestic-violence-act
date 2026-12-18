@@ -41,3 +41,10 @@ Each legal rule must ultimately have a stable record with:
 - descriptive metadata is explicitly marked as such and cannot be counted as formal semantics.
 
 Until these checks and the provision-by-provision review are implemented, traceability remains partial.
+
+
+## Additional source evidence (19 December 2026)
+
+The targeted source audit is preserved at [source/SOURCE_CURRENCY_AUDIT_2026-12-19.md](../source/SOURCE_CURRENCY_AUDIT_2026-12-19.md). Proclamation 199 of 2024 was identified and added to the instrument register. It transfers administration and powers/functions for the Act to the Minister of Justice and Constitutional Development. The current model has not yet encoded this as a typed effective-dated transfer; source-to-model traceability remains partial.
+
+The current Justice Department forms index distinguishes public-facing Forms 1–6 from a selected set of forms issued by court officials. The form workstream must enumerate actual prescribed forms and classify issuer, recipient and procedural stage before attempting field-level schemas. A continuous 1–42 applicant-form assumption is not supported by the departmental index.
