@@ -50,6 +50,35 @@ example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
     r.reasonableGroundsBeliefOrSuspicion ∧ r.reportWithoutDelay ∧
     r.prescribedFormAndSubmission := h
 
+/-- Section 2A: functionary reporting requires evaluation, reasonable grounds,
+a prompt prescribed report, reasons, submission and risk assessment. -/
+example (f : Section2AReportFacts) (h : Section2ACompliant f) :
+    f.informationEvaluated ∧ f.reasonableGroundsBeliefOrSuspicion ∧
+    f.reportCompletedWithoutDelay ∧ f.prescribedFormUsed ∧
+    f.reasonsRecorded ∧ f.submittedInPrescribedManner ∧
+    f.riskAssessmentConducted := by
+  exact ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,
+    h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
+
+/-- Section 2B: adult reporting is a residual route, separate from s 2A. -/
+example (f : Section2BReportFacts) (h : Section2BCompliant f) :
+    f.notSection2AFunctionaryCircumstances ∧ f.reporterIsAdult :=
+  section2b_compliance_requires_residual_adult_route f h
+
+/-- Section 2B's prescribed form, reasons and submission are independently
+required by the reporting procedure. -/
+example (f : Section2BReportFacts) (h : Section2BCompliant f) :
+    f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
+  section2b_compliance_requires_form_reasons_and_submission f h
+
+/-- The section 2B offence is confined to failure to report when the statutory
+adult-reporting trigger applies; a criminal finding is not inferred. -/
+example (f : Section2BReportFacts) (h : Section2BFailureOffence f) :
+    f.notSection2AFunctionaryCircumstances ∧ f.reporterIsAdult ∧
+    f.knowsOrBelievesOrSuspectsOnReasonableGrounds ∧
+    ¬ f.reportMadeAsSoonAsPossible :=
+  section2b_failure_offence_requires_trigger_and_omission f h
+
 /-- Jurisdiction uses any one of the three statutory connecting factors. -/
 example (j : JurisdictionAssessment) (h : CourtHasSection12Jurisdiction j) :
     j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection := h
