@@ -53,6 +53,22 @@ The following instruments were identified as likely missing and must be located,
 
 A third-party compilation or update tracker may be used to discover candidate instruments, but it is not adequate evidence for the operative text. Use the Government Gazette, Department of Justice, SAPS, Government Printing Works or other competent issuing authority as appropriate. If an official source cannot be found, record the failed search and leave the item explicitly unresolved.
 
+
+### 2.2A Section 18B departmental directives and section 19A reporting
+
+A further source audit has identified material implementation evidence that must be incorporated:
+
+- The Department of Basic Education Annual Report 2024/25 records, under “Draft directives in terms of the Domestic Violence Act”, that the Director-General had approved departmental directives required by section 18B. This establishes approval of draft directives in that department's reporting, not Gazette publication, parliamentary submission or commencement.
+- The National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, includes questions 1875 and 1876 asking the Ministers of Communications and Digital Technologies and Health whether their departments had tabled section 18B directives and section 19A instruments, and whether the required section 19A non-compliance report had been tabled. The question paper is not an answer and does not establish the status of the directives.
+- Locate the actual departmental directives for each of the five departments named in section 18B (Health, Social Development, Basic Education, Higher Education and Training, and Communications and Digital Technologies). For each, verify Director-General approval, consultations, submission to Parliament, Gazette publication, effective date, amendments and current status.
+- Verify section 18B(4)'s pre-effect parliamentary submission requirement. Do not treat a draft or internal approval as operative published directives.
+- Locate all reports required by section 19A where directives or regulations were not submitted within 12 months, including reports to Parliament and subsequent reports at intervals Parliament determined. Verify each department/instrument separately.
+- Model each actual directive set at paragraph level, with its designated functionaries, service obligations, risk-assessment procedures, referral pathways, accredited-shelter requirements, education/public-communication duties and disciplinary mechanisms. If an instrument cannot be located, preserve the search evidence and classify it as unresolved rather than assuming it does not exist.
+
+Official evidence leads:
+- Department of Basic Education Annual Report 2024/25: https://www.gov.za/sites/default/files/gcis_document/202511/dbeannualreport20242025.pdf
+- National Assembly Internal Question Paper No. 11 of 2026 (questions 1875–1876): https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf
+
 ### 2.3 Whole-Act semantic coverage
 
 - DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 90 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
@@ -539,7 +555,8 @@ The following items must be entered into the living ledger at commencement. The 
 | REG-003 | High | Locate and assess R.3282 / section 18A directives | Official instrument and directive-level traceability |
 | REG-004 | High | Locate and assess R.3283 / weapon-value determination | Official instrument, effective-date model and tests |
 | REG-005 | High | Locate and assess R.3281 / ECSP tariff determination | Official instrument, tariff model and tests |
-| REG-006 | High | Audit section 18B directives and all other delegated instruments | Complete delegated-source register |
+| REG-006 | Critical | Locate, verify and formalise section 18B directives for all five departments; distinguish approved drafts from instruments submitted to Parliament, gazetted and in force | Actual directive text, consultation/submission/Gazette evidence, paragraph-level model |
+| REG-007 | High | Audit section 19A reports to Parliament for late directives/regulations and any subsequent reporting intervals | Official parliamentary reports and instrument-specific compliance status |
 | FORM-001 | Critical | Complete current field-level schemas for Forms 1–42 and Form 6A | Verified forms, schemas, source anchors and tests |
 | FORM-002 | Critical | Verify Form 6/Form 6A 2025 amendment and privacy/non-service behaviour | Official form comparison and end-to-end model tests |
 | SEM-001 | Critical | Replace child-application consent placeholder | Source-grounded predicate and positive/negative proofs |
