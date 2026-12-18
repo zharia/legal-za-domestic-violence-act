@@ -29,6 +29,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence.lean` — aggregate import for the full library.
 - `DomesticViolence/Verification.lean` — compile-time regression examples.
 - `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
+- `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
 - `Makefile` — convenient setup, build, run and verification targets.
 - `.github/workflows/lean.yml` — build and executable smoke check on relevant changes.
 
