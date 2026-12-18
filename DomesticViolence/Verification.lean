@@ -113,6 +113,44 @@ example (f : Section2BReportFacts) (h : Section2BFailureOffence f) :
     ¬ f.reportMadeAsSoonAsPossible :=
   section2b_failure_offence_requires_trigger_and_omission f h
 
+/-- Section 3(1): discretionary arrest requires attendance at the incident
+scene, reasonable suspicion, and an offence under any law. -/
+example (f : Section3ArrestFacts) (h : Section3MayArrest f) :
+    f.attendsSceneOfDomesticViolence ∧ f.reasonablySuspectsDomesticViolenceAct ∧
+    f.offenceUnderAnyLaw :=
+  ⟨h.2.1,h.2.2.2.1,h.2.2.2.2⟩
+
+/-- Section 3(2): mandatory arrest has the distinct reasonable-belief and
+violence-element threshold. -/
+example (f : Section3ArrestFacts) (h : Section3MustArrest f) :
+    f.reasonableGroundsBeliefDomesticViolenceAct ∧
+    f.offenceContainsElementOfViolenceAgainstComplainant :=
+  section3_mandatory_arrest_requires_violence_offence f h
+
+/-- A non-SAPS peace officer's section 3(3) medical-arrangement duty is
+triggered by necessity, not made unconditional. -/
+example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
+    (necessary : f.medicalAttentionNecessary) :
+    f.medicalArrangementsMade :=
+  section3_non_saps_medical_duty_is_conditional f h necessary
+
+/-- Section 3A is limited to the physical-violence offence report and the
+reasonable suspicion of an information-holder in a private residence. -/
+example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
+    f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement ∧
+    f.reasonablySuspectsInformantInPrivateResidence :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.2.1⟩
+
+/-- Section 3A requires an audible demand and notice of purpose. -/
+example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
+    f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := h.1
+
+/-- Force following refusal is constrained by reasonable necessity. -/
+example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
+    (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
+    f.forceReasonablyNecessaryToOvercomeResistance :=
+  section3a_force_is_limited_by_necessity f h refused used
+
 /-- Jurisdiction uses any one of the three statutory connecting factors. -/
 example (j : JurisdictionAssessment) (h : CourtHasSection12Jurisdiction j) :
     j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection := h
