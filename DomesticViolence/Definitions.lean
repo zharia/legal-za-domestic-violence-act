@@ -42,7 +42,7 @@ inductive DomesticRelationshipRoute
   deriving DecidableEq, Repr
 
 /-- These are the statutory alternatives; no duration floor is imposed here. -/
-def RelationshipRouteIsStatutory (r : DomesticRelationshipRoute) : Prop := True
+def RelationshipRouteIsStatutory (_r : DomesticRelationshipRoute) : Prop := True
 
 inductive CommunicationType
   | nonElectronicCommunication
