@@ -100,7 +100,7 @@ Official status sources:
 
 ### 2.3 Whole-Act semantic coverage
 
-- DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 90 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
+- DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 92 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
 - Every subsection and paragraph must be audited against the primary text. A register entry does not count as formalisation of the provision.
 - Convert every operative provision into typed, source-anchored semantics or explicitly classify it as non-operative/contextual, delegated, external, fact-sensitive, interpretive or not yet formalised.
 - Preserve exact paragraph-level anchors, including inserted provisions and Schedule items. Do not infer completeness from matching list lengths.
@@ -321,7 +321,7 @@ All substantive theorem proofs must be kernel-checked. Any axiom must be justifi
 - Every provision has a documented formalisation disposition.
 - No operative provision is counted as formalised solely because it appears in allActComponents, subsectionCoverage, wholeActRules or another inventory.
 - Descriptive String fields in rule catalogues are not treated as a substitute for predicates, transition relations or typed legal effects.
-- The 90 current rule entries are each reviewed, corrected and either linked to formal semantics or expressly classified as descriptive metadata.
+- The 92 current rule entries are each reviewed, corrected and either linked to formal semantics or expressly classified as descriptive metadata.
 - All statutory cross-references resolve to an existing provision or a documented external source.
 
 ### Workstream D — Core procedures and remedies
