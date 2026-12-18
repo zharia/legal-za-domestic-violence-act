@@ -23,6 +23,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/Institutions.lean` — institutional actors, normative-rule records, and a section / inserted-section coverage index.
 - `DomesticViolence/WholeAct.lean` — complete 35-component Preamble/Act/Schedule register, subsection inventory, 90 anchored statutory rules, four Schedule amendment groups, amendment history, 24 external-law dependencies, and additional formal predicates for the operative procedures and powers.
 - `DomesticViolence/Regulations.lean` — all 37 Domestic Violence Regulations, 2022; Forms 1–42 plus the separately numbered Form 6A introduced in 2025; electronic service/document rules, regulatory age thresholds, and the Form 6A privacy invariant.
+- `DomesticViolence/Sanctions.lean` — Preamble principles, statutory penalty ceilings, section 19A parliamentary deadlines, and dangerous-weapon forfeiture/return predicates.
 - `source/regulations-and-commencement-supplement.md` — official Gazette sources for the regulations, 2025 amendment and 2023 commencement proclamation.
 - `Main.lean` — executable inventory entry point.
 - `DomesticViolence.lean` — aggregate import for the full library.
