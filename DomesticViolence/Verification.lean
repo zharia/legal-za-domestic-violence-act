@@ -311,7 +311,6 @@ example (p : Section18ProtectedProsecution)
 
 /-- Section 18(1): withdrawal of a charge is subject to the same gate. -/
 example (p : Section18ProtectedProsecution)
-    (hQualifies : p.Qualifies)
     (hAction : Section18ActionProhibited p .withdrawCharge)
     (a : Option Section18Authorisation)
     (hPermitted : Section18DecisionPermitted p .withdrawCharge a) :
