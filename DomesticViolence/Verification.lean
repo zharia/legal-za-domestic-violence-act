@@ -111,4 +111,13 @@ example (e : DomesticRelationshipEvidence)
     e.courtConsidersCloseRelationship ∧ e.sharedOrFormerlySharedResidence :=
   close_relationship_route_requires_court_assessment_and_shared_residence e h hr
 
+
+/-- Section 18B has nine mandatory subject clusters including disciplinary safeguards. -/
+example : section18BRequiredSubjects.length = 9 := section18b_subjects_count
+
+/-- Section 18B directives cannot take effect without prior parliamentary submission. -/
+example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.submittedToParliamentBeforeTakingEffect :=
+  valid_section18b_issuance_requires_prior_parliamentary_submission f h
+
 end DomesticViolenceAct
