@@ -151,6 +151,39 @@ structure NationalInstructionRevision where
 def revisedNationalInstruction7 : NationalInstructionRevision :=
   ⟨"R.3364","48517","4 May 2023","V04.00","24 April 2023",57,21⟩
 
+/-- All 21 numbered topics in the contents of the official V04.00 instruction.
+This is a navigation index only; paragraph-level obligations remain separate. -/
+def nationalInstruction7Topics : List String :=
+  [ "Background"
+  , "Purpose"
+  , "Scope"
+  , "Regulatory framework"
+  , "Definitions"
+  , "Responsibilities of station commander"
+  , "Receiving complaints of domestic violence: Community Service Centre commander"
+  , "Receiving a report of an incident of domestic violence at a police station"
+  , "Responsibility of a member"
+  , "Securing a scene of domestic violence"
+  , "Duty to render general assistance to the complainant"
+  , "Duty to assist the complainant to find suitable shelter"
+  , "Duty to assist the complainant to obtain medical treatment"
+  , "Provide complainant with Form J471 (Form 1) and explain its content"
+  , "Specific powers and duties of members in terms of the Act"
+  , "Keeping of records relating to incidents of domestic violence"
+  , "Complaints regarding non-compliance by members and notification to the Civilian Secretariat"
+  , "Record and reporting of complaints against members for failure to comply"
+  , "Reporting on incidents of domestic violence"
+  , "Incidents of domestic violence where a member is involved"
+  , "Implementation"
+  ]
+
+theorem national_instruction_7_topics_count :
+    nationalInstruction7Topics.length = 21 := by decide
+
+theorem national_instruction_7_metadata_matches_topic_index :
+    revisedNationalInstruction7.numberedTopics =
+      nationalInstruction7Topics.length := by decide
+
 /-- Selected operational duties in the revised National Instruction. This
 remains an operational instruction interface, not an amendment to the Act. -/
 structure SAPSIncidentResponse where
