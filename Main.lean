@@ -23,5 +23,8 @@ def main : IO Unit := do
   IO.println s!"ECSP tariff events (R.3281): {ecspTariffEvents.length}"
   IO.println s!"Section 18A directive clusters (R.3282): {section18ADirectives.length}"
   IO.println s!"Section 18B statutory subject areas: {section18BRequiredSubjects.length}"
+  IO.println s!"Section 18B Cabinet portfolios to consult: {section18BRequiredCabinetPortfolios.length}"
+  IO.println s!"Section 18(5) first submission deadline: {section18FirstSubmissionDeadline.day}/{section18FirstSubmissionDeadline.month}/{section18FirstSubmissionDeadline.year}"
+  IO.println s!"Section 19A failure-report deadline: {section19AFailureReportDeadline.day}/{section19AFailureReportDeadline.month}/{section19AFailureReportDeadline.year}"
   IO.println s!"Revised National Instruction pages (R.3364): {revisedNationalInstruction7.pageCount}"
   IO.println s!"Weapon value threshold (R.3283): R{weaponForfeitureValueThresholdRand}"
