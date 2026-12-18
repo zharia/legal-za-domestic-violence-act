@@ -173,16 +173,41 @@ def SAPSIncidentResponse.Compliant (r : SAPSIncidentResponse) : Prop :=
 /-- Section 18B requires a coordinated set of departmental directives.
 This models the statutory issuance conditions, not the content or legal
 effectiveness of any draft directive. -/
+/-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
+inductive Section18BCabinetPortfolio
+  | health
+  | socialDevelopment
+  | basicEducation
+  | higherEducation
+  | scienceAndInnovation
+  | police
+  | communicationsAndDigitalTechnologies
+  deriving DecidableEq, Repr
+
+def section18BRequiredCabinetPortfolios : List Section18BCabinetPortfolio :=
+  [ .health, .socialDevelopment, .basicEducation, .higherEducation,
+    .scienceAndInnovation, .police, .communicationsAndDigitalTechnologies ]
+
+theorem section18b_required_cabinet_portfolios_count :
+    section18BRequiredCabinetPortfolios.length = 7 := by decide
+
 structure Section18BIssuanceFacts where
   healthDirectorGeneralParticipated : Prop
   socialDevelopmentDirectorGeneralParticipated : Prop
   basicEducationDirectorGeneralParticipated : Prop
   higherEducationDirectorGeneralParticipated : Prop
   communicationsDirectorGeneralParticipated : Prop
-  cabinetMemberConsultationsCompleted : Prop
-  consultationsWithJusticeDGNDPPAndSAPSCommissionerCompleted : Prop
+  cabinetMembersConsulted : List Section18BCabinetPortfolio
+  directorGeneralJusticeConsulted : Prop
+  nationalDirectorPublicProsecutionsConsulted : Prop
+  nationalCommissionerSAPSConsulted : Prop
   directivesPublishedInGazette : Prop
   submittedToParliamentBeforeTakingEffect : Prop
+
+def Section18BCabinetConsultationComplete
+    (f : Section18BIssuanceFacts) : Prop :=
+  section18BRequiredCabinetPortfolios.all
+    (fun portfolio => decide (portfolio ∈ f.cabinetMembersConsulted)) = true
 
 def Section18BIssuanceValid (f : Section18BIssuanceFacts) : Prop :=
   f.healthDirectorGeneralParticipated ∧
@@ -190,10 +215,48 @@ def Section18BIssuanceValid (f : Section18BIssuanceFacts) : Prop :=
   f.basicEducationDirectorGeneralParticipated ∧
   f.higherEducationDirectorGeneralParticipated ∧
   f.communicationsDirectorGeneralParticipated ∧
-  f.cabinetMemberConsultationsCompleted ∧
-  f.consultationsWithJusticeDGNDPPAndSAPSCommissionerCompleted ∧
+  Section18BCabinetConsultationComplete f ∧
+  f.directorGeneralJusticeConsulted ∧
+  f.nationalDirectorPublicProsecutionsConsulted ∧
+  f.nationalCommissionerSAPSConsulted ∧
   f.directivesPublishedInGazette ∧
   f.submittedToParliamentBeforeTakingEffect
+
+theorem section18b_valid_issuance_includes_all_cabinet_consultations
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    Section18BCabinetConsultationComplete f := by
+  rcases h with ⟨_,_,_,_,_,hCabinet,_,_,_,_,_⟩
+  exact hCabinet
+
+theorem section18b_valid_issuance_includes_justice_dg_consultation
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.directorGeneralJusticeConsulted := by
+  rcases h with ⟨_,_,_,_,_,_,hJustice,_,_,_,_⟩
+  exact hJustice
+
+theorem section18b_valid_issuance_includes_ndpp_consultation
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.nationalDirectorPublicProsecutionsConsulted := by
+  rcases h with ⟨_,_,_,_,_,_,_,hNDPP,_,_,_⟩
+  exact hNDPP
+
+theorem section18b_valid_issuance_includes_saps_commissioner_consultation
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.nationalCommissionerSAPSConsulted := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,hSAPS,_,_⟩
+  exact hSAPS
+
+theorem valid_section18b_issuance_requires_gazette_publication
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.directivesPublishedInGazette := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hGazette,_⟩
+  exact hGazette
+
+theorem valid_section18b_issuance_requires_prior_parliamentary_submission
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.submittedToParliamentBeforeTakingEffect := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hParliament⟩
+  exact hParliament
 
 /-- Mandatory subject areas in section 18B(2), plus the disciplinary
 safeguard in subsection (3). These are subject-matter requirements, not a
