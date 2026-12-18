@@ -194,4 +194,37 @@ theorem section_6A_has_dedicated_domain :
 
 theorem rule_inventory_nonempty : coreRules.length > 0 := by decide
 
+
+/-- The executive office responsible for administration of the Act is
+versioned separately from statutory offices expressly named by the Act. -/
+inductive DomesticViolenceActMinister
+  | justiceAndCorrectionalServices
+  | justiceAndConstitutionalDevelopment
+  deriving DecidableEq, Repr
+
+/-- Proclamation 199 of 2024 transferred administration and statutory
+ministerial powers/functions. These are responsibility intervals, not
+amendments to the Act's substantive provisions. Dates are ISO calendar labels
+whose provenance is the cited Gazette record. -/
+structure MinisterialResponsibilityInterval where
+  minister : DomesticViolenceActMinister
+  effectiveFrom : String
+  effectiveUntil : Option String
+  source : String
+  deriving DecidableEq, Repr
+
+def ministerialResponsibilityHistory : List MinisterialResponsibilityInterval :=
+  [ ⟨.justiceAndCorrectionalServices, "1998-12-15", some "2024-10-10",
+      "Domestic Violence Act 116 of 1998; Proclamation 199 of 2024 transfer baseline"⟩,
+    ⟨.justiceAndConstitutionalDevelopment, "2024-10-11", none,
+      "Proclamation 199 of 2024, GG 51368, 11 October 2024"⟩ ]
+
+theorem ministerial_responsibility_history_has_two_intervals :
+    ministerialResponsibilityHistory.length = 2 := by decide
+
+theorem post_2024_responsible_minister_is_justice_constitutional_development :
+    ministerialResponsibilityHistory[1]?.map
+      MinisterialResponsibilityInterval.minister =
+        some .justiceAndConstitutionalDevelopment := by decide
+
 end DomesticViolenceAct
