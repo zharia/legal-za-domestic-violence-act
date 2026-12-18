@@ -133,9 +133,13 @@ example (s : RegulatorySignature)
 /-- Form 6A's current field inventory is explicit and finite. -/
 example : form6AFields.length = 40 := form6a_field_inventory_count
 
-/-- Form 6A's non-service field inventory remains separate from the legal
-eligibility predicates for representative and child applications. -/
-example (field : Form6AField) :
-    field.group = field.group := rfl
+example : Form6AField.representativeSurname.group =
+    .representativeParticulars := rfl
+
+example : Form6AField.writtenConsentAttached.group =
+    .consentAndCapacityDeclaration := rfl
+
+example : Form6AField.complainantOrRepresentativeSignature.group =
+    .executionAndCommissioning := rfl
 
 end DomesticViolenceAct
