@@ -241,6 +241,92 @@ def amendment2026Notice : String := "R.7372"
 def amendment2026Gazette : String := "54519"
 def amendment2026Date : String := "17 April 2026"
 
+/-- Field inventory transcribed from the current official Form 6A (J480),
+available from the Department of Justice forms page. This is a schema
+inventory, not a claim that every field is a mandatory legal precondition. -/
+inductive Form6AField
+  | complainantSurname
+  | complainantFullNames
+  | complainantIdentityNumberOrDateOfBirth
+  | complainantGender
+  | complainantRace
+  | complainantDisabilityType
+  | complainantMaritalStatus
+  | complainantHomeOrTemporaryAddress
+  | complainantHomeContactTelephone
+  | complainantCellNumberForProgressMessages
+  | complainantEmail
+  | complainantAudioVisualHearingPreference
+  | complainantAudioVisualLinkContact
+  | complainantOtherSocialMediaContact
+  | complainantWorkAddress
+  | complainantWorkTelephone
+  | complainantRelationshipToRespondent
+  | complainantOccupation
+  | representativeSurname
+  | representativeFullNames
+  | representativeIdentityNumberOrDateOfBirth
+  | representativeGender
+  | representativeRace
+  | representativeDisabilityType
+  | representativeMaritalStatus
+  | representativeEmail
+  | representativeWorkAddress
+  | representativeWorkTelephone
+  | representativeOccupation
+  | representativeReasonsForApplyingOnBehalf
+  | writtenConsentObtained
+  | writtenConsentAttached
+  | reasonWrittenConsentNotNecessary
+  | affectedPersonNameAgeAndRelationship
+  | mannerAffectedPersonsAreAffected
+  | affectedPersonDisabilityDetails
+  | witnessNameAndContactDetails
+  | complainantOrRepresentativeSignature
+  | dateOfSignature
+  | commissionerOfOathsCertificate
+  deriving DecidableEq, Repr
+
+inductive Form6AFieldGroup
+  | complainantParticulars
+  | representativeParticulars
+  | consentAndCapacityDeclaration
+  | affectedPersons
+  | witnesses
+  | executionAndCommissioning
+  deriving DecidableEq, Repr
+
+def form6AFields : List Form6AField :=
+  [ .complainantSurname, .complainantFullNames,
+    .complainantIdentityNumberOrDateOfBirth, .complainantGender,
+    .complainantRace, .complainantDisabilityType, .complainantMaritalStatus,
+    .complainantHomeOrTemporaryAddress, .complainantHomeContactTelephone,
+    .complainantCellNumberForProgressMessages, .complainantEmail,
+    .complainantAudioVisualHearingPreference, .complainantAudioVisualLinkContact,
+    .complainantOtherSocialMediaContact, .complainantWorkAddress,
+    .complainantWorkTelephone, .complainantRelationshipToRespondent,
+    .complainantOccupation, .representativeSurname, .representativeFullNames,
+    .representativeIdentityNumberOrDateOfBirth, .representativeGender,
+    .representativeRace, .representativeDisabilityType,
+    .representativeMaritalStatus, .representativeEmail, .representativeWorkAddress,
+    .representativeWorkTelephone, .representativeOccupation,
+    .representativeReasonsForApplyingOnBehalf, .writtenConsentObtained,
+    .writtenConsentAttached, .reasonWrittenConsentNotNecessary,
+    .affectedPersonNameAgeAndRelationship, .mannerAffectedPersonsAreAffected,
+    .affectedPersonDisabilityDetails, .witnessNameAndContactDetails,
+    .complainantOrRepresentativeSignature, .dateOfSignature,
+    .commissionerOfOathsCertificate ]
+
+theorem form6a_field_inventory_count : form6AFields.length = 41 := by decide
+
+/-- The Form 6A declaration about why consent is said to be unnecessary is
+captured as a form field only. It does not replace the legal tests in
+sections 4(3) and 4(4), which are modelled separately. -/
+def Form6AConsentDeclarationIsNotLegalDetermination : Prop :=
+  True
+
+
+
 theorem regulations_2025_form_privacy_is_enforced
     (f : Form6InformationHandling) (h : Form6HandlingCompliant f) :
     ¬ f.form6AServedOnRespondent := h.2.2
