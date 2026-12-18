@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** 13a3d5a3dc17777368d6ce4c039e6c02945b788f (Lean build and executable successful; run 50394704374).
+**Last CI-verified code commit:** 7a743b75b4a26b1d8f075793e36732543e9c796c (Lean build and executable successful; run 50395320041).
 
 
 **PARTIALLY COMPLETE**
@@ -55,6 +55,8 @@ The pinned Lean 4.19.0 build and executable passed on the following runs:
 - 50392762644
 
 Two intermediate runs failed and were corrected: 50392710360 failed because an earlier revision duplicated the R.3283 threshold declarations; 50393669112 failed because the first Form 6A field-count assertion expected 41 while the initial source inventory contained 40 entries. That initial inventory was later expanded against the official 12-page J480 PDF to 53 entries, including certificate subfields and repeatable groups; subsequent CI runs are the verification gate for the expanded schema. Do not treat either failed intermediate commit as the current build result.
+
+No open GitHub issues were present at the latest repository audit.
 
 ## Repository-wide static scan
 
