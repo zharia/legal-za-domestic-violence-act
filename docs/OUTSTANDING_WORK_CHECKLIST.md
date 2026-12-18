@@ -20,7 +20,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 - [ ] **B1 — Section-by-section disposition.** For every subsection and paragraph in sections 1–22 and the Schedule, classify it as duty, power, prohibition, entitlement, immunity, condition, discretion, definition, deeming rule, offence, amendment, repeal, savings or commencement.
 - [ ] **B2 — Replace descriptive-only catalogue rows.** For each of the 92 ActRule records, implement substantive typed predicates, transition relations or a documented non-mechanisable classification. A string trigger/consequence is not a semantic model.
-- [ ] **B3 — Sections 2, 2A and 2B.** Model distinct actor eligibility, knowledge/reasonable suspicion thresholds, evaluation, prescribed reporting, urgency, confidentiality, immunity, exceptions and offence consequences.
+- [ ] **B3 — Sections 2, 2A and 2B.** Model distinct actor eligibility, knowledge/reasonable suspicion thresholds, evaluation, prescribed reporting, urgency, confidentiality, immunity, exceptions and offence consequences. **Partial:** sections 2A and 2B now have separate typed reporting routes and regression projections in `DomesticViolence/Reporting.lean`; report-form field schemas, risk-assessment methodology, information-flow details and complete section 2 operational semantics remain open.
 - [ ] **B4 — Sections 3 and 3A.** Model arrest powers/duties, offence/violence thresholds, scene and private-premises entry, information-holder conditions, audible demand, purpose announcement, necessity/proportionality and evidence handling.
 - [ ] **B5 — Sections 4 and 4A.** Model applicant eligibility, consent and exceptions, child routes, jurisdiction, ex parte/urgent applications, electronic lodgement, clerk assistance, risk evidence and safety-monitoring eligibility, terms, service and monitoring.
 - [ ] **B6 — Sections 5 and 6.** Model interim and final order routes separately, prima facie and final thresholds, notice, service, return dates, extensions, absence/non-appearance, discharge, variation and enforcement consequences.
@@ -73,7 +73,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 ## Current verified partials (do not mistake for closure)
 
-- 92 Act rule catalogue rows exist, but many remain descriptive.
+- 92 Act rule catalogue rows exist, but many remain descriptive.\n- Sections 2A and 2B now have a separate reporting model, primary-source record and regression projections; this is partial B3 progress, not closure. Exact-commit CI for the latest verification change is pending.
 - Section 18(1) prosecutorial refusal/withdrawal safeguards have a typed Lean model and regression theorems, verified by run 50406698768 for the section 18(1) test commit. Section 18(2) consultation, policy-determination and directive-issuance duties now also have a typed model; the exact-commit CI run for that additional increment remains pending. The Part 28 text and issuance records remain outstanding.\n- The section 18B statutory framework is represented; the Basic Education 2024/25 Annual Report records approved drafts, but final five-department Gazette directives and prior parliamentary submission evidence remain unverified.
 - Section 19A dates and responsible offices are represented; actual reports remain unverified.
 - Form 6A has a 53-entry field inventory; remaining form schemas are incomplete.
