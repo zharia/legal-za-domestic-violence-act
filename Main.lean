@@ -19,7 +19,7 @@ def main : IO Unit := do
   IO.println s!"Domestic Violence Regulations: {regulationRegister.length}"
   IO.println s!"Prescribed forms incl. 2025 Form 6A: {prescribedForms.length}"
   IO.println s!"Statutory penalty profiles: {penaltyProfiles.length}"
-  IO.println s!"ECSP tariff events (R.3281): {section18ADirectives.length}"
+  IO.println s!"ECSP tariff events (R.3281): {ecspTariffEvents.length}"
   IO.println s!"Section 18A directive clusters (R.3282): {section18ADirectives.length}"
   IO.println s!"Revised National Instruction pages (R.3364): {revisedNationalInstruction7.pageCount}"
   IO.println s!"Weapon value threshold (R.3283): R{weaponForfeitureValueThresholdRand}"
