@@ -66,3 +66,8 @@ A Lean theorem proves only the proposition encoded in the formal model. It does 
 - Primary text: [Domestic Violence Act 116 of 1998](source/domestic-violence-act-116-of-1998.md)
 - Delegated legislation and commencement: [Regulations and commencement supplement](source/regulations-and-commencement-supplement.md)
 - Conceptual ontology: [Ontology](ontology/domestic-violence-act-ontology.md)
+
+
+## Source-currency note (19 December 2026)
+
+A targeted official-source audit identified Proclamation 199 of 2024 (GG 51368, 11 October 2024), transferring administration and powers/functions for the Act to the Minister of Justice and Constitutional Development. This is an executive responsibility transfer, not an amendment to the Act's substantive text. The source and remaining modelling work are recorded in [source currency audit](source/SOURCE_CURRENCY_AUDIT_2026-12-19.md).
