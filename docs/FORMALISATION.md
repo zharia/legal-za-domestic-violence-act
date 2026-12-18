@@ -61,11 +61,11 @@ A proposition-valued field means “this fact or conclusion must be supplied or 
 
 ## Formalisation boundary
 
-- The Act's own components and operative rule families are represented in the whole-Act register and formal predicates. This is a formal model of the supplied consolidation, not a mechanically verified legal interpretation of every possible fact pattern.
+- The Act's components and operative rule families are represented in the whole-Act register and a mixture of formal predicates, typed inputs and descriptive catalogue entries. The inventory is not proof that every operative provision has substantive Lean semantics. This is a formal model of the supplied consolidation, not a mechanically verified legal interpretation of every possible fact pattern.
 - The Act's referenced external statutes are represented as dependencies and typed concepts, not re-formalised in full. Where the Act imports a definition, procedure or consequence from another enactment, the relevant external-law determination remains an input.
 - The model does not calculate means-tested State assistance, prescribed tariffs, maintenance amounts or monetary loss quantum; the applicable values depend on regulations, evidence and judicial determination. Statutory penalty ceilings and offence classes are represented, but no sentencing outcome is inferred.
 - The model does not replace prescribed forms, regulations, directives, court rules, evidence or case-specific facts.
-- The source conversion has not been independently legally verified against the Government Gazette and subsequent official amendments. The model therefore inherits any transcription, consolidation or interpretation defect in that source. In particular, the supplied consolidation marks section 6A as awaiting proclamation; the model preserves that source status rather than assuming commencement. Currency of the consolidated text and commencement of every amendment require official-source confirmation.
+- The source conversion has not been independently legally verified in full against the Government Gazette and all subsequent official amendments. The 17 April 2026 R.7372 amendment to regulation 1(1) has been added to the regulation model and source supplement; the source corpus and all delegated instruments still require complete official-source reconciliation. The model therefore inherits any transcription, consolidation or interpretation defect in that source. In particular, the supplied consolidation marks section 6A as awaiting proclamation; the model preserves that source status rather than assuming commencement. Currency of the consolidated text and commencement of every amendment require official-source confirmation.
 
 ## Development discipline
 
@@ -77,3 +77,17 @@ When extending the model:
 4. Add a theorem or regression example for each newly formalised invariant.
 5. Never use `sorry`, `admit` or an unproved axiom to make a build pass.
 6. Keep statutory interpretation, formal abstraction and implementation choices visibly separate.
+
+
+## Outstanding completion status (18 December 2026)
+
+The project is **partially complete**. The following material gaps remain and must not be hidden by inventory counts:
+
+- The Act text still carries a 3 April 2024 consolidation date and has not been fully compared against primary Gazette sources.
+- R.7372 (2026) is now represented for the regulation 1 definition of “sign”; full official-source archival and complete ECT Act interface analysis remain required.
+- R.3364, R.3281, R.3282 and R.3283 have been identified by Gazette number/title but their complete text, effective terms and semantic models remain outstanding.
+- Form 6A privacy is represented as a handling invariant, but no prescribed form has a complete field-level schema.
+- The whole-Act rule catalogue remains partly descriptive. Each provision still requires an explicit semantic disposition and traceability to formal declarations and tests.
+- External dependencies and Schedule amendments remain registers/interfaces, not complete formal models.
+- Section 6A commencement requires a fresh primary-source check before its status can be represented as current law.
+- Legal review of interpretive choices has not been recorded as complete.
