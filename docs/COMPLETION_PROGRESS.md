@@ -170,3 +170,8 @@ Fresh source check:
 - The Government-hosted R.3364 notice and full National Instruction confirm V04.00, effective 24 April 2023, 57 pages. This verifies source metadata, not paragraph-level semantic completion.
 
 **Verification:** these additions are documentation/source records only. GitHub Actions run [50405754494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50405754494) completed successfully for exact code commit `b4747e20334c93cff5f949b2c593c65d889fb542` (workflow run 96). This verifies the pinned Lean build and executable smoke test for that code commit. Documentation-only commits after it do not change Lean source. This CI result does not establish legal completeness, semantic adequacy or independent legal review.
+
+
+### National Instruction contents-index milestone
+
+The complete 21-topic contents index for National Instruction 7/1999 V04.00 is now encoded in `DomesticViolence/Instruments.lean`, with a compile-time count and a theorem that the index agrees with the instrument metadata. `DomesticViolence/Verification.lean` includes regression examples and `Main.lean` reports the topic count. The source record now distinguishes this complete contents index from the still-open paragraph-level formalisation. This closes only the topic-indexing subtask of C8, not C8 itself.
