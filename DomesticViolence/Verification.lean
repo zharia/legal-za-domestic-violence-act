@@ -68,4 +68,20 @@ example (f : Form6InformationHandling) (h : Form6HandlingCompliant f) :
 example (s : ElectronicOathSequence) (h : ElectronicOathCompliant s) :
     s.documentSignedFirst := electronic_oath_requires_prior_signature s h
 
+/-- The preamble's interpretive principles are explicitly represented. -/
+example : preamblePrinciples.length = 5 := preamble_principles_count
+
+/-- Every distinct statutory penalty band has a typed ceiling profile. -/
+example : penaltyProfiles.length = 9 := penalty_profiles_count
+
+/-- Section 19A's 12-month deadline is represented in calendar months. -/
+example (d : ParliamentaryInstrumentDeadline)
+    (h : InstrumentSubmittedWithinTwelveMonths d) :
+    d.monthsFromAssent ≤ 12 := parliamentary_submission_twelve_month_limit d h
+
+/-- Dangerous-object forfeiture remains a judicial discretion on statutory grounds. -/
+example (d : DangerousObjectDisposition) (h : CourtMayOrderForfeiture d) :
+    d.belowGazettedValueThreshold ∨ d.noReturnOrderedWithinTwelveMonths ∨
+    d.forfeitureNecessaryForSafety := forfeiture_requires_one_statutory_ground d h
+
 end DomesticViolenceAct
