@@ -42,6 +42,7 @@ structure CaseTransitionEvidence where
   interimThresholdSatisfied : Prop
   interimOrderIssued : Prop
   respondentServedWithInterimOrder : Prop
+  interimOrderEffective : Prop
   noInterimOrderIssued : Prop
   showCauseNoticeServed : Prop
   returnHearingHeld : Prop
@@ -55,6 +56,8 @@ def TransitionAllowed :
     CaseStage → CaseTransition → CaseStage →
       CaseTransitionEvidence → Prop
   | .incident, .reportIncident, .reported, e => e.incidentExists
+  | .incident, .lodgeApplication, .applicationLodged, e =>
+      e.applicantEligible ∧ e.applicationProperlyLodged
   | .reported, .lodgeApplication, .applicationLodged, e =>
       e.applicantEligible ∧ e.applicationProperlyLodged
   | .applicationLodged, .considerApplication, .interimConsideration, e =>
@@ -63,6 +66,8 @@ def TransitionAllowed :
       e.interimThresholdSatisfied
   | .interimIssued, .serveRespondent, .respondentServed, e =>
       e.interimOrderIssued ∧ e.respondentServedWithInterimOrder
+  | .interimIssued, .enforceOrder, .enforcement, e =>
+      e.interimOrderIssued ∧ e.interimOrderEffective
   | .interimConsideration, .serveNoticeWithoutInterim, .respondentServed, e =>
       e.noInterimOrderIssued ∧ e.showCauseNoticeServed
   | .respondentServed, .proceedToReturnHearing, .returnHearing, e =>
@@ -80,6 +85,7 @@ def TransitionAllowed :
 /-- Evidence and service requirements are represented as separate facts. -/
 inductive FinalOrderRoute
   | respondentFailsToAppearAfterInterim
+  | respondentFailsToAppearAfterNotice
   | opposedHearingAfterInterim
   | noInterimOrderButServedAndHeard
   deriving DecidableEq, Repr
@@ -95,6 +101,7 @@ def EligibleForFinalOrder (e : FinalOrderEligibility) : Prop :=
   e.properService ∧
   (match e.route with
    | .respondentFailsToAppearAfterInterim => e.primaFacieEvidence
+   | .respondentFailsToAppearAfterNotice => e.primaFacieEvidence
    | .opposedHearingAfterInterim => e.hearingHeldWhereRequired ∧ e.balanceOfProbabilitiesFinding
    | .noInterimOrderButServedAndHeard => e.hearingHeldWhereRequired ∧ e.balanceOfProbabilitiesFinding)
 
