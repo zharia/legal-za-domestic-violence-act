@@ -183,7 +183,7 @@ def Amendment2025Compliant (a : RegulationAmendment) : Prop :=
 def amendment2025 : RegulationAmendment :=
   ⟨"52228","7 March 2025",True,True,True,True⟩
 
-theorem 2025_regulations_amendment_preserves_privacy :
+theorem regulations_2025_amendment_preserves_privacy :
     amendment2025.personalInformationNotServed := rfl
 
 end DomesticViolenceAct
