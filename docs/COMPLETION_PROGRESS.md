@@ -6,7 +6,7 @@
 
 ## Current result
 
-**Last CI-verified code commit:** 79d24d2a3d62865ffa984260533e790c16e5a3a3 (Lean build and executable successful; run 50394423518).
+**Last CI-verified code commit:** 13a3d5a3dc17777368d6ce4c039e6c02945b788f (Lean build and executable successful; run 50394704374).
 
 
 **PARTIALLY COMPLETE**
