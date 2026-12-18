@@ -4,5 +4,6 @@ import DomesticViolence.Procedure
 import DomesticViolence.Institutions
 import DomesticViolence.WholeAct
 import DomesticViolence.Regulations
+import DomesticViolence.Sanctions
 
 import DomesticViolence.Verification
