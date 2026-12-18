@@ -184,7 +184,6 @@ def amendment2025 : RegulationAmendment :=
   ⟨"52228","7 March 2025",True,True,True,True⟩
 
 theorem 2025_regulations_amendment_preserves_privacy :
-    amendment2025.personalInformationNotServed := by
-  exact amendment2025.right.right.right
+    amendment2025.personalInformationNotServed := rfl
 
 end DomesticViolenceAct
