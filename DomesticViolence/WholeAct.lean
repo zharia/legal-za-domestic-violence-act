@@ -1,0 +1,463 @@
+import DomesticViolence.Institutions
+
+/-!
+# Whole-Act formalisation and provision register
+
+This module closes the gap between the earlier domain model and the complete
+statutory architecture in the repository's supplied consolidation. It gives
+every section, inserted section, subsection and Schedule a stable formal
+reference; models the principal legal operations in each part; and records
+cross-section dependencies. Open-textured statutory standards remain explicit
+inputs. The model does not silently decide facts or import external Acts.
+-/
+
+namespace DomesticViolenceAct
+
+/-- All enacted components in the supplied consolidation, including inserted
+sections and the Schedule. Labels are textual because "2A" is not section 2(a). -/
+inductive ActComponent
+  | s1 | s2 | s2A | s2B | s3 | s3A | s4 | s4A | s5 | s5A | s5B | s5C
+  | s6 | s6A | s7 | s8 | s9 | s10 | s11 | s12 | s13 | s14 | s15 | s16
+  | s17 | s18 | s18A | s18B | s19 | s19A | s20 | s21 | s22 | schedule
+  deriving DecidableEq, Repr
+
+def ActComponent.label : ActComponent → String
+  | .s1 => "1" | .s2 => "2" | .s2A => "2A" | .s2B => "2B"
+  | .s3 => "3" | .s3A => "3A" | .s4 => "4" | .s4A => "4A"
+  | .s5 => "5" | .s5A => "5A" | .s5B => "5B" | .s5C => "5C"
+  | .s6 => "6" | .s6A => "6A" | .s7 => "7" | .s8 => "8"
+  | .s9 => "9" | .s10 => "10" | .s11 => "11" | .s12 => "12"
+  | .s13 => "13" | .s14 => "14" | .s15 => "15" | .s16 => "16"
+  | .s17 => "17" | .s18 => "18" | .s18A => "18A" | .s18B => "18B"
+  | .s19 => "19" | .s19A => "19A" | .s20 => "20" | .s21 => "21"
+  | .s22 => "22" | .schedule => "Schedule"
+
+def allActComponents : List ActComponent :=
+  [.s1,.s2,.s2A,.s2B,.s3,.s3A,.s4,.s4A,.s5,.s5A,.s5B,.s5C,
+   .s6,.s6A,.s7,.s8,.s9,.s10,.s11,.s12,.s13,.s14,.s15,.s16,
+   .s17,.s18,.s18A,.s18B,.s19,.s19A,.s20,.s21,.s22,.schedule]
+
+theorem all_act_components_count : allActComponents.length = 34 := by decide
+
+/-- Subsection labels are retained exactly as identifiers; paragraph labels
+are not coerced into subsection numbers. -/
+structure SubsectionCoverage where
+  component : ActComponent
+  subsections : List String
+  deriving Repr
+
+def subsectionCoverage : List SubsectionCoverage :=
+  [ ⟨.s1, ["(1)","(2)"]⟩,
+    ⟨.s2, [""]⟩,
+    ⟨.s2A, ["(1)","(2)","(3)"]⟩,
+    ⟨.s2B, ["(1)","(2)","(3)","(4)"]⟩,
+    ⟨.s3, ["(1)","(2)","(3)"]⟩,
+    ⟨.s3A, ["(1)","(2)"]⟩,
+    ⟨.s4, ["(1)","(2)","(3)","(4)","(5)","(6)","(7)"]⟩,
+    ⟨.s4A, ["(1)","(2)","(3)","(4)","(5)","(6)","(7)","(8)","(9)","(10)","(11)","(12)"]⟩,
+    ⟨.s5, ["(1)","(1A)","(2)","(3)","(4)","(5)","(6)","(7)","(8)","(9)"]⟩,
+    ⟨.s5A, ["(1)","(2)","(3)"]⟩,
+    ⟨.s5B, ["(1)","(2)","(3)","(4)","(5)","(6)","(7)","(8)","(9)","(10)","(11)","(12)"]⟩,
+    ⟨.s5C, ["(1)","(2)","(3)"]⟩,
+    ⟨.s6, ["(1)","(1A)","(2)","(2A)","(2B)","(3)","(4)","(5)","(6)","(7)"]⟩,
+    ⟨.s6A, ["(1)","(2)","(3)"]⟩,
+    ⟨.s7, ["(1)","(2)","(3)","(4)","(4A)","(5)","(6)","(7)"]⟩,
+    ⟨.s8, ["(1)","(2)","(3)","(4)","(5)","(6)"]⟩,
+    ⟨.s9, ["(1)","(2)","(3)","(4)"]⟩,
+    ⟨.s10, ["(1)","(2)","(3)"]⟩,
+    ⟨.s11, ["(1)","(2)"]⟩,
+    ⟨.s12, ["(1)","(2)","(3)"]⟩,
+    ⟨.s13, ["(1)","(2)"]⟩,
+    ⟨.s14, [""]⟩,
+    ⟨.s15, ["(1)","(2)"]⟩,
+    ⟨.s16, [""]⟩,
+    ⟨.s17, ["(1)","(2)","(3)","(4)"]⟩,
+    ⟨.s18, ["(1)","(2)","(3)","(4)","(5)"]⟩,
+    ⟨.s18A, ["(1)","(2)","(3)","(4)"]⟩,
+    ⟨.s18B, ["(1)","(2)","(3)","(4)"]⟩,
+    ⟨.s19, ["(1)","(2)"]⟩,
+    ⟨.s19A, ["(1)","(2)"]⟩,
+    ⟨.s20, [""]⟩,
+    ⟨.s21, ["(1)","(2)"]⟩,
+    ⟨.s22, [""]⟩,
+    ⟨.schedule, [""]⟩ ]
+
+theorem subsection_coverage_has_every_component :
+    subsectionCoverage.length = allActComponents.length := by decide
+
+/-- Statutory actors, kept distinct where the Act assigns different powers. -/
+inductive ActActor
+  | complainant | respondent | relatedPerson | child | adultReporter
+  | functionary | sapsMember | peaceOfficer | court | clerk | sheriff
+  | familyAdvocate | designatedSocialWorker | ecsp | stationCommander
+  | directorGeneralJustice | directorGeneralCommunications
+  | directorGeneralHealth | directorGeneralSocialDevelopment
+  | directorGeneralBasicEducation | directorGeneralHigherEducation
+  | administrator | informationRegulator | minister | ndpp | dpp
+  | nationalCommissionerSaps | civilianSecretariat | parliament
+  | legalAidSouthAfrica | prosecutor | witness | ownerOfSeizedWeapon
+  deriving DecidableEq, Repr
+
+inductive LegalForce | duty | power | prohibition | entitlement | immunity
+  deriving DecidableEq, Repr
+
+inductive LegalEffect
+  | assistanceAndRightsNotice
+  | referralAndRiskAssessment
+  | reportAndConfidentiality
+  | warrantlessArrest
+  | warrantlessEvidenceEntry
+  | protectionApplication
+  | safetyMonitoring
+  | interimOrder
+  | witnessCompulsion
+  | providerDisclosureDirection
+  | providerRemovalDirection
+  | consolidationOfProceedings
+  | finalOrder
+  | protectionOrderCondition
+  | warrantAndBreachResponse
+  | weaponSeizureAndCustody
+  | variationOrSetAside
+  | closedProceedingsAndPublicationBan
+  | jurisdictionAndNationalEnforcement
+  | serviceAndFeeAssistance
+  | legalRepresentation
+  | costs
+  | appealAndReview
+  | offenceAndPenalty
+  | prosecutionPolicyAndPoliceInstructions
+  | courtClerkDirectives
+  | departmentalDirectives
+  | regulations
+  | parliamentaryReporting
+  | consequentialAmendment
+  | repealAndSavings
+  | commencement
+  deriving DecidableEq, Repr
+
+/-- Executable catalogue row: a statutory proposition is identified by actor,
+force, legal effect and exact textual anchor. The trigger and consequence are
+descriptive text, not a hidden proof of the underlying facts. -/
+structure ActRule where
+  actor : ActActor
+  force : LegalForce
+  effect : LegalEffect
+  trigger : String
+  consequence : String
+  anchor : String
+  deriving Repr
+
+def wholeActRules : List ActRule :=
+  [
+  ⟨.sapsMember,.duty,.assistanceAndRightsNotice,"attends incident or receives report","assist; facilitate shelter and medical care; provide and explain rights notice where reasonably possible","s 2(a)-(c)"⟩,
+  ⟨.minister,.power,.referralAndRiskAssessment,"class or category designated by Gazette notice","designate additional functionaries","s 2A(1)"⟩,
+  ⟨.functionary,.duty,.reportAndConfidentiality,"reasonable grounds after evaluation to believe or suspect vulnerable person may be complainant","complete and submit report without delay; conduct risk assessment; refer or provide further services where appropriate","s 2A(2)"⟩,
+  ⟨.functionary,.immunity,.reportAndConfidentiality,"report made in good faith under s 2A","immunity from civil, criminal or disciplinary action on basis of report; identity confidential unless interests of justice require otherwise","s 2A(3)"⟩,
+  ⟨.adultReporter,.duty,.reportAndConfidentiality,"knows, believes or reasonably suspects domestic violence against child, person with disability or older person","report as soon as possible in prescribed form and manner","s 2B(1)-(2)"⟩,
+  ⟨.adultReporter,.immunity,.reportAndConfidentiality,"good-faith report under s 2B","reporting immunity and identity confidentiality, subject to interests of justice","s 2B(3)"⟩,
+  ⟨.adultReporter,.duty,.offenceAndPenalty,"failure to make report required by s 2B(1)","criminal offence; penalty in s 17(4)","s 2B(4); s 17(4)"⟩,
+  ⟨.peaceOfficer,.power,.warrantlessArrest,"reasonable suspicion respondent committed domestic-violence act constituting offence","may arrest without warrant at incident scene","s 3(1)"⟩,
+  ⟨.peaceOfficer,.duty,.warrantlessArrest,"reasonable grounds to believe respondent committed offence containing element of violence against complainant at scene","must arrest without warrant","s 3(2)"⟩,
+  ⟨.peaceOfficer,.duty,.assistanceAndRightsNotice,"non-SAPS peace officer responds to incident","arrange medical attention where needed; provide shelter/health and rights information and further assistance where applicable","s 3(3)"⟩,
+  ⟨.sapsMember,.power,.warrantlessEvidenceEntry,"report of offence involving physical violence and reasonable suspicion an information-holder is in private residence","may enter without warrant to interrogate and obtain statement","s 3A(1)"⟩,
+  ⟨.sapsMember,.duty,.warrantlessEvidenceEntry,"entry under s 3A(1)","audibly demand admission and state purpose; force only as reasonably necessary if admission refused","s 3A(2)"⟩,
+  ⟨.complainant,.entitlement,.protectionApplication,"domestic-violence allegation and competent court","may apply ex parte in prescribed form; electronic lodging and urgent out-of-hours route are available","s 4(1)"⟩,
+  ⟨.clerk,.duty,.protectionApplication,"unrepresented applicant","inform applicant of relief and separate criminal-complaint right","s 4(2)"⟩,
+  ⟨.functionary,.entitlement,.protectionApplication,"material interest in complainant wellbeing","may apply on complainant's behalf with written consent, subject to child best-interests and inability-to-consent exceptions","s 4(3)"⟩,
+  ⟨.child,.entitlement,.protectionApplication,"child seeks protection","may apply personally or through another person without parental consent or assistance","s 4(4)"⟩,
+  ⟨.court,.power,.protectionApplication,"reasonable belief harm may occur if application not dealt with immediately","may consider application outside ordinary court hours or on non-court day","s 4(5)"⟩,
+  ⟨.clerk,.duty,.protectionApplication,"application, supporting affidavits and prescribed information received","capture and immediately submit application material to court","s 4(7)"⟩,
+  ⟨.complainant,.entitlement,.safetyMonitoring,"complainant and respondent share joint residence and application is procedurally eligible","may apply for safety-monitoring notice at the stages specified by the section","s 4A(1)-(4)"⟩,
+  ⟨.court,.power,.safetyMonitoring,"oath/affirmation evidence supports shared residence and reasonable suspicion of threat","may issue monitoring notice with prescribed actions and conditions","s 4A(5)-(8)"⟩,
+  ⟨.sapsMember,.duty,.safetyMonitoring,"monitoring notice directs periodic contact, visits or private communication","perform specified monitoring; entry and proportionate force only in statutory circumstances","s 4A(7),(10)"⟩,
+  ⟨.clerk,.duty,.safetyMonitoring,"monitoring application or notice processed","notify parties, serve/forward copies and capture prescribed records","s 4A(9)-(11)"⟩,
+  ⟨.nationalCommissionerSaps,.duty,.safetyMonitoring,"implementation of s 4A by SAPS","issue national instructions in consultation with Director-General","s 4A(12)"⟩,
+  ⟨.court,.duty,.interimOrder,"application received","consider as soon as reasonably possible; may receive further evidence and direct child-welfare investigations","s 5(1),(1A)"⟩,
+  ⟨.court,.duty,.interimOrder,"prima facie domestic violence, harm suffered or likely, and immediate necessity","issue interim order notwithstanding absence of prior notice to respondent","s 5(2)"⟩,
+  ⟨.clerk,.duty,.interimOrder,"interim order issued or refused","serve process, notify complainant, record service and repository material, forward warrant and certified copy","s 5(3),(4),(7)-(8)"⟩,
+  ⟨.respondent,.entitlement,.interimOrder,"return date set","receive at least ten days after service, unless respondent anticipates on at least 24 hours' written notice","s 5(5)"⟩,
+  ⟨.court,.duty,.interimOrder,"interim order made","order takes effect on service of its existence and content and remains until set aside","s 5(6),(9)"⟩,
+  ⟨.court,.power,.witnessCompulsion,"evidence or document appears essential to just decision","may subpoena witness or production at any stage","s 5A(1)"⟩,
+  ⟨.witness,.duty,.witnessCompulsion,"subpoena or judicial warning to remain","attend, remain and produce specified material; non-compliance is offence","s 5A(2)-(3); s 17(2)"⟩,
+  ⟨.court,.power,.providerDisclosureDirection,"provider particulars needed to determine who disclosed electronic communication","may adjourn and direct provider to furnish specified identity, routing, hosting and removal-capability information by affidavit","s 5B(1)"⟩,
+  ⟨.ecsp,.duty,.providerDisclosureDirection,"direction served","furnish information within five ordinary court days, subject to permitted extension or cancellation application","s 5B(2)-(4)"⟩,
+  ⟨.ecsp,.duty,.providerRemovalDirection,"protection order issues and provider service hosted/disclosed relevant communication","immediately remove communication or disable access; provider may challenge within 14 days","s 5B(6)"⟩,
+  ⟨.ecsp,.duty,.providerDisclosureDirection,"provider furnished information to court","notify respondent within 48 hours with information, direction reference and court address","s 5B(7)"⟩,
+  ⟨.directorGeneralCommunications,.duty,.providerDisclosureDirection,"provider identification list required","compile, maintain and make provider list available to courts","s 5B(8)"⟩,
+  ⟨.minister,.duty,.providerDisclosureDirection,"provider work under s 5B","prescribe reasonable compensation tariffs by Gazette notice","s 5B(9)"⟩,
+  ⟨.court,.power,.providerDisclosureDirection,"complainant means inquiry and circumstances considered","may allocate provider costs, including State payment within available resources and repayment directions","s 5B(10)"⟩,
+  ⟨.ecsp,.duty,.offenceAndPenalty,"specified provider failure, material false affidavit or failure to obey removal/notification duty","provider or employee commits offence with differentiated penalty","s 5B(11); s 17(3)"⟩,
+  ⟨.court,.duty,.consolidationOfProceedings,"before interim or final order","establish whether other relevant orders exist","s 5C(1)"⟩,
+  ⟨.court,.duty,.consolidationOfProceedings,"parallel application between same parties","deal with applications together, adjourn for s 6 hearing and direct notice/service","s 5C(2)"⟩,
+  ⟨.court,.duty,.consolidationOfProceedings,"existing relevant orders","record and avoid contradiction; urgent temporary relief may be granted with limited duration to permit variation elsewhere","s 5C(3)"⟩,
+  ⟨.court,.duty,.finalOrder,"respondent absent after interim order and proper service plus prima facie evidence","issue final order","s 6(1)"⟩,
+  ⟨.court,.duty,.finalOrder,"respondent absent after no-interim route and proper service","hear evidence and issue final order only on balance of probabilities","s 6(1A)"⟩,
+  ⟨.court,.duty,.finalOrder,"respondent opposes order","hear evidence; manage disputes of fact and extend interim order where required","s 6(2)-(4)"⟩,
+  ⟨.court,.duty,.finalOrder,"non-appearance combinations on return date","apply distinct extension, notification, new-date or discharge routes","s 6(2A)-(2B)"⟩,
+  ⟨.clerk,.duty,.finalOrder,"final order issued","serve original on respondent within 48 hours or as soon as reasonably possible; serve certified copy and warrant on complainant; forward and capture records","s 6(5)-(6)"⟩,
+  ⟨.court,.duty,.finalOrder,"final order issued","order effective on service of existence and content; remains until set aside; appeal does not itself stay execution","s 6(7)"⟩,
+  ⟨.directorGeneralJustice,.duty,.referralAndRiskAssessment,"s 6A commenced and applicable","establish and maintain integrated electronic repository","s 6A(1)"⟩,
+  ⟨.directorGeneralJustice,.duty,.referralAndRiskAssessment,"repository governance required","appoint fit and proper administrator; issue technical, access, security, retention and capture directives with required consultation","s 6A(2)-(3)"⟩,
+  ⟨.court,.power,.protectionOrderCondition,"protection-order proceeding","prohibit specified conduct, entry, third-party enlistment and disclosure; impose reasonably necessary safety conditions","s 7(1)-(2)"⟩,
+  ⟨.court,.power,.protectionOrderCondition,"shared-residence exclusion or monetary conditions considered","consider best interests and financial needs/resources; may order rent, mortgage and emergency monetary relief","s 7(1)(c),(3)-(4)"⟩,
+  ⟨.court,.power,.protectionOrderCondition,"evidence supports substance-abuse statutory threshold","may direct appearance for statutory enquiry and related process","s 7(4A)"⟩,
+  ⟨.court,.duty,.protectionOrderCondition,"order drafted or child affected","protect addresses/contact details; apply child-address restriction; determine child contact by best interests","s 7(5)-(6)"⟩,
+  ⟨.court,.prohibition,.protectionOrderCondition,"other remedies exist","must not refuse relief merely because another legal remedy exists; may time-limit provisions to permit relief under other law","s 7(7)"⟩,
+  ⟨.court,.duty,.warrantAndBreachResponse,"interim or final order issued","authorise warrant and suspend its execution while order terms are obeyed","s 8(1)-(2)"⟩,
+  ⟨.clerk,.duty,.warrantAndBreachResponse,"existing warrant executed/cancelled, lost or destroyed and complainant files affidavit","issue further warrant","s 8(3)"⟩,
+  ⟨.sapsMember,.duty,.warrantAndBreachResponse,"warrant and prescribed affidavit presented; reasonable grounds complainant may suffer harm","immediately arrest respondent; otherwise issue notice to appear and transmit duplicate","s 8(4)"⟩,
+  ⟨.sapsMember,.duty,.warrantAndBreachResponse,"assessing harm risk on alleged breach","consider safety, seriousness, elapsed time and prior harm; explain criminal-charge right","s 8(5)-(6)"⟩,
+  ⟨.court,.duty,.weaponSeizureAndCustody,"specified threat or possession not in best interests on statutory grounds","order SAPS seizure notwithstanding employment possession requirements","s 9(1)"⟩,
+  ⟨.sapsMember,.duty,.weaponSeizureAndCustody,"weapon seized","retain firearm-class weapon and refer evidence; mark and retain other weapon; return only by court order; possible forfeiture","s 9(2)-(3)"⟩,
+  ⟨.stationCommander,.duty,.weaponSeizureAndCustody,"final order against respondent","determine firearm authorisation and fitness under Firearms Control Act; notify National Commissioner","s 9(4)"⟩,
+  ⟨.complainant,.entitlement,.variationOrSetAside,"final order in force","may apply on written notice to vary or set aside","s 10(1)"⟩,
+  ⟨.respondent,.entitlement,.variationOrSetAside,"final order in force","may apply on written notice; opposing party has ten days to respond","s 10(1)"⟩,
+  ⟨.court,.power,.variationOrSetAside,"material change, good cause and proper service established","may vary or set aside; complainant application must be free and voluntary","s 10(2)"⟩,
+  ⟨.clerk,.duty,.variationOrSetAside,"order varied or set aside","notify complainant and respondent","s 10(3)"⟩,
+  ⟨.court,.power,.closedProceedingsAndPublicationBan,"proceedings under Act","limit attendance to listed persons and permitted support persons; may exclude where interests of justice","s 11(1)"⟩,
+  ⟨.allActComponents.toString |> fun _ => .court,.prohibition,.closedProceedingsAndPublicationBan,"identity of party may be revealed directly or indirectly","no person may publish identifying information; court may prohibit other publication subject to bona fide law-report exception","s 11(2)"⟩,
+  ⟨.court,.entitlement,.jurisdictionAndNationalEnforcement,"complainant or respondent residence, study, business or employment, or cause of action within area","court has jurisdiction; no minimum residence period; order enforceable throughout Republic","s 12"⟩,
+  ⟨.clerk,.duty,.serviceAndFeeAssistance,"document requires service","serve immediately by clerk, sheriff or peace officer at prescribed address; personal hand service in specified shared-residence cases; court may authorise alternative method","s 13(1)"⟩,
+  ⟨.minister,.duty,.serviceAndFeeAssistance,"party lacks means to pay service fees","regulations must provide State financial assistance","s 13(2)"⟩,
+  ⟨.complainant,.entitlement,.legalRepresentation,"party to proceedings","may be represented by legal representative","s 14"⟩,
+  ⟨.court,.power,.costs,"frivolous, vexatious or unreasonable conduct","may award costs against party","s 15(1)"⟩,
+  ⟨.court,.duty,.costs,"final protection order issued","must award specified service, provider-information and removal costs against respondent","s 15(2)"⟩,
+  ⟨.court,.entitlement,.appealAndReview,"proceedings under Act","appeal and review rules of Magistrates' Courts Act and Superior Courts Act apply","s 16"⟩,
+  ⟨.respondent,.prohibition,.offenceAndPenalty,"prohibition, condition, obligation or order under s 7","contravention is offence; penalty escalates on repeat conviction","s 17(1)(a)"⟩,
+  ⟨.adultReporter,.prohibition,.offenceAndPenalty,"publication breach, disobedience of publication direction or material wilful falsehood","offence with separate penalty band","s 17(1)(b)-(d)"⟩,
+  ⟨.witness,.prohibition,.offenceAndPenalty,"failure to comply with witness subpoena/warning","offence; maximum six months or fine or both","s 17(2)"⟩,
+  ⟨.ecsp,.prohibition,.offenceAndPenalty,"provider contravention listed in s 5B(11)","provider fine up to R10 000; employee fine or imprisonment up to six months or both","s 17(3)"⟩,
+  ⟨.adultReporter,.prohibition,.offenceAndPenalty,"failure to report under s 2B(1)","offence; maximum three months or fine or both","s 17(4)"⟩,
+  ⟨.prosecutor,.prohibition,.prosecutionPolicyAndPoliceInstructions,"specified serious domestic-relationship offences","may not refuse prosecution or withdraw charge absent prescribed DPP authorisation","s 18(1)"⟩,
+  ⟨.ndpp,.duty,.prosecutionPolicyAndPoliceInstructions,"offences arising from domestic-violence incident","determine prosecution policy and issue directives after statutory consultations","s 18(2)"⟩,
+  ⟨.nationalCommissionerSaps,.duty,.prosecutionPolicyAndPoliceInstructions,"SAPS execution of Act","issue Gazette-published national instructions binding members","s 18(3)"⟩,
+  ⟨.civilianSecretariat,.duty,.parliamentaryReporting,"reported SAPS non-compliance","receive immediate notice; Secretariat and SAPS undertake statutory discipline and six-month reporting","s 18(4)-(5)"⟩,
+  ⟨.directorGeneralJustice,.duty,.courtClerkDirectives,"clerks performing functions under Act","issue Gazette-published directives; provide disciplinary measures; submit to Parliament before effect","s 18A"⟩,
+  ⟨.directorGeneralHealth,.duty,.departmentalDirectives,"functionary and service delivery implementation","publish cross-department directives after prescribed consultation, including services, risk assessment, shelters, education and discipline","s 18B"⟩,
+  ⟨.minister,.power,.regulations,"forms, financial assistance, legal aid and matters necessary to Act's objects","may make regulations subject to parliamentary submission and finance consultation where expenditure results; regulation may create offence within one-year ceiling","s 19"⟩,
+  ⟨.directorGeneralJustice,.duty,.parliamentaryReporting,"directive or regulation submission timetable","submit within 12 months of assent; report failure and reasons; late submission does not invalidate later instruments","s 19A"⟩,
+  ⟨.parliament,.entitlement,.consequentialAmendment,"Schedule identifies consequential amendments","amendments to listed Acts take effect to stated extent","s 20; Schedule"⟩,
+  ⟨.parliament,.duty,.repealAndSavings,"commencement of repeal provision","repeal specified sections of Prevention of Family Violence Act; deem pending applications, proceedings and interdicts under this Act","s 21"⟩,
+  ⟨.minister,.power,.commencement,"date fixed by President by Gazette proclamation","short title is Domestic Violence Act, 1998; Act commences on proclaimed date","s 22"⟩
+  ]
+
+theorem whole_act_rule_catalogue_nonempty : wholeActRules.length > 80 := by decide
+
+/-- Section 5's two return-date routes are distinct and preserve both statutory
+minimums without treating ordinary calendar days as court days. -/
+structure ReturnDateCompliance where
+  serviceToReturnDays : Nat
+  anticipated : Bool
+  writtenNoticeHours : Nat
+
+def ReturnDateCompliance.Valid (r : ReturnDateCompliance) : Prop :=
+  if r.anticipated then 24 ≤ r.writtenNoticeHours
+  else 10 ≤ r.serviceToReturnDays
+
+theorem anticipated_return_requires_written_notice
+    (r : ReturnDateCompliance) (h : r.Valid) (ha : r.anticipated) :
+    24 ≤ r.writtenNoticeHours := by
+  simp [ReturnDateCompliance.Valid, ha] at h
+  exact h
+
+theorem ordinary_return_requires_ten_days
+    (r : ReturnDateCompliance) (h : r.Valid) (ha : r.anticipated = false) :
+    10 ≤ r.serviceToReturnDays := by
+  simp [ReturnDateCompliance.Valid, ha] at h
+  exact h
+
+/-- Section 3A entry is not a general search power: all statutory predicates
+must be present, and force is bounded by reasonable necessity. -/
+structure EvidenceEntryAssessment where
+  reportedPhysicalViolenceOffence : Prop
+  reasonableSuspicionInformationHolderInside : Prop
+  audibleDemandMade : Prop
+  purposeAnnounced : Prop
+  forceReasonablyNecessary : Prop
+
+def EvidenceEntryCompliant (e : EvidenceEntryAssessment) : Prop :=
+  e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionInformationHolderInside ∧
+  e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceReasonablyNecessary
+
+/-- Section 2A and 2B have different reporters and trigger pathways. -/
+structure FunctionaryReportAssessment where
+  obtainedInCourseOfDuties : Prop
+  evaluatedInformation : Prop
+  reasonableGroundsBeliefOrSuspicion : Prop
+  reportWithoutDelay : Prop
+  prescribedFormAndSubmission : Prop
+
+def FunctionaryReportCompliant (r : FunctionaryReportAssessment) : Prop :=
+  r.obtainedInCourseOfDuties ∧ r.evaluatedInformation ∧
+  r.reasonableGroundsBeliefOrSuspicion ∧ r.reportWithoutDelay ∧
+  r.prescribedFormAndSubmission
+
+structure AdultReportAssessment where
+  outsideFunctionaryRoute : Prop
+  adultPerson : Prop
+  knowledgeBeliefOrReasonableSuspicion : Prop
+  reportAsSoonAsPossible : Prop
+  prescribedFormAndSubmission : Prop
+
+def AdultReportCompliant (r : AdultReportAssessment) : Prop :=
+  r.outsideFunctionaryRoute ∧ r.adultPerson ∧
+  r.knowledgeBeliefOrReasonableSuspicion ∧ r.reportAsSoonAsPossible ∧
+  r.prescribedFormAndSubmission
+
+/-- Section 5B deadline is five ordinary court days, not five elapsed days.
+The optional extension is a further five ordinary court days. -/
+structure ProviderInformationDeadline where
+  ordinaryCourtDaysElapsed : Nat
+  extensionGranted : Bool
+  deriving DecidableEq, Repr
+
+def ProviderInformationDeadline.Valid (d : ProviderInformationDeadline) : Prop :=
+  if d.extensionGranted then d.ordinaryCourtDaysElapsed ≤ 10
+  else d.ordinaryCourtDaysElapsed ≤ 5
+
+/-- The 48-hour respondent notification clock begins when the provider gives
+the information to court, not when the direction is served. -/
+structure RespondentProviderNotice where
+  hoursAfterFurnishing : Nat
+
+def RespondentProviderNotice.Valid (n : RespondentProviderNotice) : Prop :=
+  n.hoursAfterFurnishing ≤ 48
+
+/-- Section 9 distinguishes firearms-class weapons from other dangerous objects. -/
+inductive SeizedWeaponCustody
+  | firearmClassRetainedBySaps
+  | otherObjectMarkedAndHeld
+  deriving DecidableEq, Repr
+
+structure OtherWeaponReturn where
+  courtOrder : Prop
+  conditionsSatisfied : Prop
+  withinTwelveMonths : Prop
+  safetyForfeitureGround : Prop
+
+def OtherWeaponMayBeReturned (w : OtherWeaponReturn) : Prop :=
+  w.courtOrder ∧ w.conditionsSatisfied ∧ w.withinTwelveMonths ∧
+  ¬ w.safetyForfeitureGround
+
+/-- Section 10's response period belongs to the opposing party's notice. -/
+structure VariationOpposition where
+  daysFromService : Nat
+
+def VariationOpposition.InTime (o : VariationOpposition) : Prop :=
+  o.daysFromService ≤ 10
+
+/-- Section 11's attendance limit distinguishes parties, officers, witnesses,
+representatives, up to three support persons per party and court-permitted
+attendees. -/
+structure AttendanceAssessment where
+  authorisedCategory : Prop
+  supportPersonForComplainant : Prop
+  complainantSupportCount : Nat
+  supportPersonForRespondent : Prop
+  respondentSupportCount : Nat
+  specificallyPermittedByCourt : Prop
+
+def AttendancePermitted (a : AttendanceAssessment) : Prop :=
+  a.authorisedCategory ∨
+  (a.supportPersonForComplainant ∧ a.complainantSupportCount ≤ 3) ∨
+  (a.supportPersonForRespondent ∧ a.respondentSupportCount ≤ 3) ∨
+  a.specificallyPermittedByCourt
+
+/-- Section 12 has three alternative jurisdictional connecting factors; no
+minimum residence/study/business/employment period is imported. -/
+structure JurisdictionAssessment where
+  complainantConnection : Prop
+  respondentConnection : Prop
+  causeOfActionConnection : Prop
+
+def CourtHasSection12Jurisdiction (j : JurisdictionAssessment) : Prop :=
+  j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection
+
+/-- The Schedule's amendments are part of the Act's operative formalisation,
+not merely documentation. -/
+inductive ScheduleAmendment
+  | criminalProcedureActSection40
+  | firearmsControlActSchedule2Item7
+  | protectionFromHarassmentActSections1And10
+  | superiorCourtsActSection47
+  deriving DecidableEq, Repr
+
+def scheduleAmendments : List ScheduleAmendment :=
+  [.criminalProcedureActSection40,.firearmsControlActSchedule2Item7,
+   .protectionFromHarassmentActSections1And10,.superiorCourtsActSection47]
+
+theorem schedule_amendments_count : scheduleAmendments.length = 4 := by decide
+
+/-- The Act's own amendment metadata is modelled separately from the current
+commencement state of each amendment. -/
+inductive AmendmentCommencement
+  | commencedBefore2021
+  | commenced2022
+  | commenced2023
+  | commenced2024
+  | awaitingProclamation
+  deriving DecidableEq, Repr
+
+structure AmendmentEntry where
+  amendingInstrument : String
+  commencementStatus : AmendmentCommencement
+  affectedProvision : String
+
+def amendmentHistory : List AmendmentEntry :=
+  [ ⟨"Judicial Matters Second Amendment Act 55 of 2003",.commencedBefore2021,"Act 116 of 1998"⟩,
+    ⟨"Jurisdiction of Regional Courts Amendment Act 31 of 2008",.commencedBefore2021,"Act 116 of 1998"⟩,
+    ⟨"Independent Police Investigative Directorate Act 1 of 2011",.commencedBefore2021,"s 18"⟩,
+    ⟨"Domestic Violence Amendment Act 14 of 2021",.commenced2023,"principal and inserted sections except s 6A"⟩,
+    ⟨"Domestic Violence Amendment Act 14 of 2021",.commenced2022,"s 19A"⟩,
+    ⟨"Domestic Violence Amendment Act 14 of 2021",.awaitingProclamation,"s 6A"⟩,
+    ⟨"Judicial Matters Amendment Act 15 of 2023",.commenced2024,"s 17(1)(d)"⟩ ]
+
+theorem amendment_history_has_seven_entries : amendmentHistory.length = 7 := by decide
+
+/-- External statutory dependencies are explicit and versionable. They are
+not represented as if this Act itself supplied their full semantics. -/
+def externalStatuteDependencies : List String :=
+  [ "Constitution of the Republic of South Africa, 1996",
+    "Magistrates' Courts Act 32 of 1944",
+    "Criminal Procedure Act 51 of 1977",
+    "Prevention of Family Violence Act 133 of 1993",
+    "Firearms Control Act 60 of 2000",
+    "Protection from Harassment Act 17 of 2011",
+    "Electronic Communications Act 36 of 2005",
+    "National Health Act 61 of 2003",
+    "Older Persons Act 13 of 2006",
+    "Children's Act 38 of 2005",
+    "Mediation in Certain Divorce Matters Act 24 of 1987",
+    "Maintenance Act 99 of 1998",
+    "Criminal Law (Sexual Offences and Related Matters) Amendment Act 32 of 2007",
+    "Prevention of and Treatment for Substance Abuse Act 70 of 2008",
+    "South African Police Service Act 68 of 1995",
+    "Civilian Secretariat for Police Service Act 2 of 2011",
+    "National Prosecuting Authority Act 32 of 1998",
+    "Protection of Personal Information Act 4 of 2013",
+    "Superior Courts Act 10 of 2013",
+    "South African Schools Act 84 of 1996",
+    "Further Education and Training Colleges Act 16 of 2006",
+    "Higher Education Act 101 of 1997",
+    "Social Service Professions Act 110 of 1978",
+    "Sheriffs Act 90 of 1986" ]
+
+theorem external_dependencies_nonempty :
+    externalStatuteDependencies.length > 0 := by decide
+
+/-- Source limitations are machine-visible status, not silently repaired. -/
+inductive SourceAssurance
+  | suppliedConsolidationNotIndependentlyVerified
+  | amendmentCurrencyRequiresOfficialGazetteCheck
+  | section6ACommencementAwaitingProclamationInSource
+  deriving DecidableEq, Repr
+
+def sourceAssurances : List SourceAssurance :=
+  [.suppliedConsolidationNotIndependentlyVerified,
+   .amendmentCurrencyRequiresOfficialGazetteCheck,
+   .section6ACommencementAwaitingProclamationInSource]
+
+theorem source_assurance_count : sourceAssurances.length = 3 := by decide
+
+end DomesticViolenceAct
