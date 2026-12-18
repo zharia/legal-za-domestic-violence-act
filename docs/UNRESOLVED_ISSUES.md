@@ -1,6 +1,6 @@
 # Unresolved issues register
 
-**Last reviewed:** 18 December 2026  
+**Last reviewed:** 19 December 2026  
 **Overall status:** Open — the repository is not a complete legal formalisation.
 
 This register is intentionally conservative. “Not located” means that the specified primary evidence has not been verified in the repository; it does not prove that an instrument or report does not exist.
