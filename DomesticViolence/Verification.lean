@@ -143,7 +143,7 @@ example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
 
 /-- Section 3A requires an audible demand and notice of purpose. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
-    f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := h.1
+    f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := ⟨h.1,h.2.1⟩
 
 /-- Force following refusal is constrained by reasonable necessity. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
