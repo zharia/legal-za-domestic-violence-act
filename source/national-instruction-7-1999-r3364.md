@@ -18,7 +18,7 @@ The Gazette notice states that the revised instruction issued under section 18(3
 
 ## Contents index located
 
-The published contents identify at least the following major topics:
+The published contents identify all 21 numbered topics. The complete list is encoded in `nationalInstruction7Topics` in `DomesticViolence/Instruments.lean`, with a compile-time count and metadata-consistency theorem. Topic indexing is not a claim that the 57 pages have been fully semantically modelled.
 
 1. Background
 2. Purpose
