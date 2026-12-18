@@ -1,0 +1,43 @@
+# Source-to-Lean traceability status
+
+**Last reviewed:** 18 December 2026  
+**Status:** Partial — no complete bidirectional machine-checkable crosswalk exists yet.
+
+## Current architecture
+
+- `source/domestic-violence-act-116-of-1998.md`: base Act transcription, updated to 3 April 2024, with later amendments reconciled in the source register.
+- `source/regulations-and-commencement-supplement.md`: regulations, forms and commencement instruments.
+- `source/instruments/2023-2026-instruments.md`: provenance and status of identified delegated/operational instruments.
+- `ontology/domestic-violence-act-ontology.md`: conceptual domain vocabulary and cross-section relationships.
+- `DomesticViolence/WholeAct.lean`: 35 Act components and 92 `ActRule` catalogue records. Each record carries an anchor string, actor, force, effect and descriptive trigger/consequence.
+- Other Lean modules provide selected predicates, procedures, institution duties, sanctions, regulations and delegated-instrument models.
+
+## What is not yet traceable
+
+The current string anchor does not uniquely identify a source paragraph version, Gazette page, effective interval or conversion provenance. The 92 records are not all substantive legal predicates. A source-to-Lean traceability claim cannot be made merely because an anchor string exists.
+
+## Required traceability record
+
+Each legal rule must ultimately have a stable record with:
+
+1. immutable source ID and source hash;
+2. instrument name, provision, subsection, paragraph and Gazette/page locator;
+3. source text or a tightly scoped excerpt reference;
+4. commencement/effective-from and effective-to interval;
+5. amendment lineage and supersession links;
+6. ontology concept IDs;
+7. Lean declaration(s) and module path;
+8. assumptions/open-textured standards;
+9. positive, negative and boundary regression tests;
+10. legal-review status and reviewer/date.
+
+## Required automated checks
+
+- every in-force operative provision has at least one disposition;
+- every semantic Lean declaration points back to a source record;
+- no source record is silently duplicated or orphaned;
+- historical versions remain addressable;
+- changed source text invalidates or flags dependent model/test records;
+- descriptive metadata is explicitly marked as such and cannot be counted as formal semantics.
+
+Until these checks and the provision-by-provision review are implemented, traceability remains partial.
