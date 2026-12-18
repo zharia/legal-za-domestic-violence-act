@@ -77,17 +77,22 @@ structure Section2BReportFacts where
   notSection2AFunctionaryCircumstances : Prop
   reporterIsAdult : Prop
   protectedClass : VulnerableComplainantClass
-  knowsOrBelievesOrSuspectsOnReasonableGrounds : Prop
+  knows : Prop
+  believesOnReasonableGrounds : Prop
+  suspectsOnReasonableGrounds : Prop
   reportMadeAsSoonAsPossible : Prop
   prescribedFormUsed : Prop
   reasonsRecorded : Prop
   recipient : ReportRecipient
   submittedInPrescribedManner : Prop
 
+def Section2BReportingEpistemicTrigger (f : Section2BReportFacts) : Prop :=
+  f.knows ∨ f.believesOnReasonableGrounds ∨ f.suspectsOnReasonableGrounds
+
 def Section2BCompliant (f : Section2BReportFacts) : Prop :=
   f.notSection2AFunctionaryCircumstances ∧
   f.reporterIsAdult ∧
-  f.knowsOrBelievesOrSuspectsOnReasonableGrounds ∧
+  Section2BReportingEpistemicTrigger f ∧
   f.reportMadeAsSoonAsPossible ∧
   f.prescribedFormUsed ∧
   f.reasonsRecorded ∧
@@ -130,14 +135,14 @@ offence. This records the statutory consequence, not a criminal finding. -/
 def Section2BFailureOffence (f : Section2BReportFacts) : Prop :=
   f.notSection2AFunctionaryCircumstances ∧
   f.reporterIsAdult ∧
-  f.knowsOrBelievesOrSuspectsOnReasonableGrounds ∧
+  Section2BReportingEpistemicTrigger f ∧
   ¬ f.reportMadeAsSoonAsPossible
 
 theorem section2b_failure_offence_requires_trigger_and_omission
     (f : Section2BReportFacts) (h : Section2BFailureOffence f) :
     f.notSection2AFunctionaryCircumstances ∧
     f.reporterIsAdult ∧
-    f.knowsOrBelievesOrSuspectsOnReasonableGrounds ∧
+    Section2BReportingEpistemicTrigger f ∧
     ¬ f.reportMadeAsSoonAsPossible := h
 
 end DomesticViolenceAct
