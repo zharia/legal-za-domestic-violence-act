@@ -7,6 +7,7 @@ This supplement records the official delegated instruments required to operation
 1. **Domestic Violence Regulations, 2022**, Government Notice R. 3289, Government Gazette 48428, 14 April 2023.
    - Official PDF: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf
    - Contains regulations 1–37 and Forms 1–42.
+   - Current official form bundle: https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf (includes the updated Form 6 and Form 6A).
 2. **Domestic Violence Regulations, 2022: Amendment**, Government Notice R. 5966, Government Gazette 52228, 7 March 2025.
    - Official PDF: https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf
    - Inserts regulation 7(1A), separates complainant/applicant personal particulars into Form 6A, and requires that Form 6A not be served on the respondent. It replaces the former Form 6 Part 1 with Form 6 and Part 2 with Form 6A.
