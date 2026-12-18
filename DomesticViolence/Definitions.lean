@@ -58,6 +58,45 @@ theorem every_registered_relationship_route_is_statutory
     (r : DomesticRelationshipRoute) (h : r ∈ statutoryRelationshipRoutes) :
     RelationshipRouteIsStatutory r := h
 
+/-- Section 1(1): a route label alone does not prove that a particular
+relationship exists. These explicit factual propositions represent the
+route-specific legal facts, with the close-relationship assessment retained
+as a court evaluation rather than a numeric formula. -/
+structure DomesticRelationshipEvidence where
+  route : DomesticRelationshipRoute
+  marriedUnderLawCustomOrReligion : Prop
+  cohabitedInNatureOfMarriage : Prop
+  parentOrHadParentalResponsibility : Prop
+  familyRelatedByConsanguinityAffinityOrAdoption : Prop
+  engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship : Prop
+  courtConsidersCloseRelationship : Prop
+  sharedOrFormerlySharedResidence : Prop
+
+def DomesticRelationshipEstablished
+    (e : DomesticRelationshipEvidence) : Prop :=
+  match e.route with
+  | .marriedUnderLawCustomOrReligion =>
+      e.marriedUnderLawCustomOrReligion
+  | .cohabitingInNatureOfMarriage =>
+      e.cohabitedInNatureOfMarriage
+  | .parentOrParentalResponsibility =>
+      e.parentOrHadParentalResponsibility
+  | .familyConsanguinityAffinityAdoption =>
+      e.familyRelatedByConsanguinityAffinityOrAdoption
+  | .engagedDatingOrCustomaryOrIntimate =>
+      e.engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship
+  | .closeRelationshipAndSharedResidence =>
+      e.courtConsidersCloseRelationship ∧ e.sharedOrFormerlySharedResidence
+
+theorem close_relationship_route_requires_court_assessment_and_shared_residence
+    (e : DomesticRelationshipEvidence)
+    (h : DomesticRelationshipEstablished e)
+    (hr : e.route = .closeRelationshipAndSharedResidence) :
+    e.courtConsidersCloseRelationship ∧ e.sharedOrFormerlySharedResidence := by
+  simp [DomesticRelationshipEstablished, hr] at h
+  exact h
+
+
 inductive CommunicationType
   | nonElectronicCommunication
   | electronicCommunication
