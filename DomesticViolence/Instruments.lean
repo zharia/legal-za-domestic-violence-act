@@ -170,6 +170,68 @@ def SAPSIncidentResponse.Compliant (r : SAPSIncidentResponse) : Prop :=
   r.medicalTreatmentAssistanceOrArrangementsMade ∧
   r.availableEvidenceInvestigated
 
+/-- Section 18B requires a coordinated set of departmental directives.
+This models the statutory issuance conditions, not the content or legal
+effectiveness of any draft directive. -/
+structure Section18BIssuanceFacts where
+  healthDirectorGeneralParticipated : Prop
+  socialDevelopmentDirectorGeneralParticipated : Prop
+  basicEducationDirectorGeneralParticipated : Prop
+  higherEducationDirectorGeneralParticipated : Prop
+  communicationsDirectorGeneralParticipated : Prop
+  cabinetMemberConsultationsCompleted : Prop
+  consultationsWithJusticeDGNDPPAndSAPSCommissionerCompleted : Prop
+  directivesPublishedInGazette : Prop
+  submittedToParliamentBeforeTakingEffect : Prop
+
+def Section18BIssuanceValid (f : Section18BIssuanceFacts) : Prop :=
+  f.healthDirectorGeneralParticipated ∧
+  f.socialDevelopmentDirectorGeneralParticipated ∧
+  f.basicEducationDirectorGeneralParticipated ∧
+  f.higherEducationDirectorGeneralParticipated ∧
+  f.communicationsDirectorGeneralParticipated ∧
+  f.cabinetMemberConsultationsCompleted ∧
+  f.consultationsWithJusticeDGNDPPAndSAPSCommissionerCompleted ∧
+  f.directivesPublishedInGazette ∧
+  f.submittedToParliamentBeforeTakingEffect
+
+/-- Mandatory subject areas in section 18B(2), plus the disciplinary
+safeguard in subsection (3). These are subject-matter requirements, not a
+substitute for the actual Gazette directives. -/
+inductive Section18BSubject
+  | servicesForChildDisabledOrOlderComplainant
+  | handlingVulnerableComplainantToPreventFurtherAbuse
+  | servicesForAdultComplainant
+  | policeAndPeaceOfficerSceneAssistance
+  | publicEducationAndComplaintInstitutions
+  | designationOfAccreditedShelters
+  | minimumStandardsForAccreditedShelters
+  | riskAssessmentAndReferralMethod
+  | adequateDisciplinarySteps
+  deriving DecidableEq, Repr
+
+def section18BRequiredSubjects : List Section18BSubject :=
+  [ .servicesForChildDisabledOrOlderComplainant
+  , .handlingVulnerableComplainantToPreventFurtherAbuse
+  , .servicesForAdultComplainant
+  , .policeAndPeaceOfficerSceneAssistance
+  , .publicEducationAndComplaintInstitutions
+  , .designationOfAccreditedShelters
+  , .minimumStandardsForAccreditedShelters
+  , .riskAssessmentAndReferralMethod
+  , .adequateDisciplinarySteps ]
+
+theorem section18b_subjects_count :
+    section18BRequiredSubjects.length = 9 := by decide
+
+theorem valid_section18b_issuance_requires_gazette_publication
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.directivesPublishedInGazette := h.2.2.2.2.2.2.2.1
+
+theorem valid_section18b_issuance_requires_prior_parliamentary_submission
+    (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.submittedToParliamentBeforeTakingEffect := h.2.2.2.2.2.2.2.2
+
 theorem compliant_saps_response_preserves_each_required_step
     (r : SAPSIncidentResponse) (h : r.Compliant) :
     r.sceneSafetyAssessed ∧ r.complainantLocatedAndSafetyChecked ∧
