@@ -53,12 +53,12 @@ example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
 /-- Section 2A: functionary reporting requires evaluation, reasonable grounds,
 a prompt prescribed report, reasons, submission and risk assessment. -/
 example (f : Section2AReportFacts) (h : Section2ACompliant f) :
-    f.informationEvaluated ∧ f.reasonableGroundsBeliefOrSuspicion ∧
-    f.reportCompletedWithoutDelay ∧ f.prescribedFormUsed ∧
-    f.reasonsRecorded ∧ f.submittedInPrescribedManner ∧
-    f.riskAssessmentConducted := by
-  exact ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,
-    h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
+    f.reporterIsFunctionary ∧ f.informationEvaluated ∧
+    f.reasonableGroundsBeliefOrSuspicion ∧ f.reportCompletedWithoutDelay ∧
+    f.prescribedFormUsed ∧ f.reasonsRecorded ∧
+    f.submittedInPrescribedManner ∧ f.riskAssessmentConducted := by
+  exact ⟨h.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2⟩
 
 /-- Section 2B: adult reporting is a residual route, separate from s 2A. -/
 example (f : Section2BReportFacts) (h : Section2BCompliant f) :
