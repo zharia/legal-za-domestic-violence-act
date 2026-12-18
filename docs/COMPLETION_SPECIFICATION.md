@@ -10,6 +10,8 @@
 
 ## 1. Purpose and required outcome
 
+The live, itemised execution checklist is maintained in [docs/OUTSTANDING_WORK_CHECKLIST.md](OUTSTANDING_WORK_CHECKLIST.md). It is the operational closure register and must be updated alongside this specification and the progress/issues ledgers.
+
 This specification governs the remaining work needed to turn the current repository into a reliable, auditable and maintainable formalisation of the Domestic Violence Act 116 of 1998 (the **Act**).
 
 The work must:
