@@ -235,4 +235,13 @@ example (f : Section18ReportingFacts)
       f.sapsReportsSubmittedEverySixMonths :=
   section18_reporting_requires_six_monthly_secretariat_and_saps_reports f h
 
+
+example (coverage : Section18BDirectiveCoverage)
+    (h : Section18BSubjectCoverageComplete coverage)
+    (subject : Section18BSubject)
+    (hRequired : subject ∈ section18BRequiredSubjects) :
+    subject ∈ coverage.subjectsIncluded :=
+  complete_section18b_coverage_includes_each_required_subject
+    coverage h subject hRequired
+
 end DomesticViolenceAct
