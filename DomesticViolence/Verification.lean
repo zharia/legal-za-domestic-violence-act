@@ -24,4 +24,34 @@ example (a : AppealState) (hAppeal : a.appealNoted)
     ¬ AppealAloneSuspendsExecution a :=
   no_automatic_appeal_stay a hAppeal hNoStayOrder
 
+/-- Whole-Act inventory: every principal and inserted component plus Schedule. -/
+example : allActComponents.length = 34 := all_act_components_count
+
+/-- Every component has a subsection register, including unnumbered provisions. -/
+example : subsectionCoverage.length = 34 := by decide
+
+/-- The statutory rule catalogue is substantive, not an empty section index. -/
+example : wholeActRules.length > 80 := whole_act_rule_catalogue_nonempty
+
+/-- The four Schedule amendments are represented independently. -/
+example : scheduleAmendments.length = 4 := schedule_amendments_count
+
+/-- The source's external-law dependencies are enumerated. -/
+example : externalStatuteDependencies.length > 20 := external_dependencies_nonempty
+
+/-- Section 3A safeguards are conjunctive. -/
+example (e : EvidenceEntryAssessment) (h : EvidenceEntryCompliant e) :
+    e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionInformationHolderInside ∧
+    e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceReasonablyNecessary := h
+
+/-- Section 2A functionary and section 2B adult reports have separate triggers. -/
+example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
+    r.obtainedInCourseOfDuties ∧ r.evaluatedInformation ∧
+    r.reasonableGroundsBeliefOrSuspicion ∧ r.reportWithoutDelay ∧
+    r.prescribedFormAndSubmission := h
+
+/-- Jurisdiction uses any one of the three statutory connecting factors. -/
+example (j : JurisdictionAssessment) (h : CourtHasSection12Jurisdiction j) :
+    j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection := h
+
 end DomesticViolenceAct
