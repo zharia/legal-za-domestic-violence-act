@@ -1,0 +1,509 @@
+import Std
+
+/-!
+# Domestic Violence Act 116 of 1998 — core formal model
+
+This module formalises an explicit vocabulary and normative constraints extracted
+from the repository source and ontology. It is a model of the supplied
+consolidation, not a verified consolidation, legal opinion, or court decision
+system. Identifiers are abstract. Facts, allegations, findings, powers, duties,
+service and legal effectiveness remain distinct.
+-/
+
+namespace DomesticViolenceAct
+
+abbrev Person := Nat
+abbrev Court := Nat
+abbrev ApplicationId := Nat
+abbrev OrderId := Nat
+abbrev IncidentId := Nat
+abbrev DocumentId := Nat
+abbrev ProviderId := Nat
+
+structure SectionRef where
+  sectionNo : Nat
+  subsection : Option Nat := none
+  paragraph : Option String := none
+  deriving DecidableEq, Repr
+
+def section (n : Nat) : SectionRef := ⟨n, none, none⟩
+
+inductive Modality | must | may | mustNot
+  deriving DecidableEq, Repr
+
+inductive RelationshipBasis
+  | marriage
+  | maritalCohabitation
+  | parenthoodOrParentalResponsibility
+  | familyByConsanguinityAffinityOrAdoption
+  | engagementDatingOrCustomaryRelationship
+  | closeRelationshipAndSharedResidence
+  deriving DecidableEq, Repr
+
+structure CloseRelationshipFacts where
+  trust : Nat
+  dependence : Nat
+  commitment : Nat
+  duration : Nat
+  contactFrequency : Nat
+  intimacy : Nat
+  deriving DecidableEq, Repr
+
+/-- Close-relationship criteria are evaluative factors, not cumulative gates. -/
+structure DomesticRelationship where
+  complainant : Person
+  respondent : Person
+  basis : RelationshipBasis
+  closeFacts : Option CloseRelationshipFacts := none
+  deriving DecidableEq, Repr
+
+/-- Proceeding roles are relational; the same person may hold multiple roles. -/
+structure ProceedingRoles where
+  complainant : Person
+  respondent : Person
+  relatedPersons : List Person := []
+  witnesses : List Person := []
+  childrenInCare : List Person := []
+  deriving Repr
+
+def IsRelatedPerson (roles : ProceedingRoles) (p : Person) : Prop :=
+  p ∈ roles.relatedPersons
+
+def IsChildInCare (roles : ProceedingRoles) (p : Person) : Prop :=
+  p ∈ roles.childrenInCare
+
+inductive ViolenceForm
+  | physicalAbuse
+  | sexualAbuse
+  | emotionalVerbalPsychologicalAbuse
+  | economicAbuse
+  | intimidation
+  | harassment
+  | sexualHarassment
+  | relatedPersonAbuse
+  | spiritualAbuse
+  | damageToProperty
+  | elderAbuse
+  | coerciveBehaviour
+  | controllingBehaviour
+  | exposingChildToDomesticViolence
+  | unauthorisedEntry
+  | residualConduct
+  deriving DecidableEq, Repr
+
+inductive HarmBasis
+  | actualHarm
+  | reasonableBeliefOfPossibleHarm
+  deriving DecidableEq, Repr
+
+/-- The statutory umbrella definition couples a form of conduct to a harm basis. -/
+structure DomesticViolenceAct where
+  incident : IncidentId
+  actor : Person
+  target : Person
+  form : ViolenceForm
+  harmBasis : HarmBasis
+  deriving DecidableEq, Repr
+
+structure ThirdPartyAttribution where
+  respondent : Person
+  actor : Person
+  conspiredOrProcuredOrUsed : Prop
+  committedOrAided : Prop
+
+def RespondentAttributed (a : ThirdPartyAttribution) : Prop :=
+  a.conspiredOrProcuredOrUsed ∧ a.committedOrAided
+
+/-- Allegations are not findings; findings carry an explicit evidential standard. -/
+structure Allegation where
+  relationship : DomesticRelationship
+  allegedAct : DomesticViolenceAct
+
+structure Finding where
+  relationship : DomesticRelationship
+  act : DomesticViolenceAct
+  standardMet : Prop
+
+structure InterimThreshold where
+  primaFacieDomesticViolence : Prop
+  harmSufferedOrLikely : Prop
+  immediateNecessity : Prop
+
+def InterimThreshold.Satisfied (t : InterimThreshold) : Prop :=
+  t.primaFacieDomesticViolence ∧ t.harmSufferedOrLikely ∧ t.immediateNecessity
+
+structure FinalThreshold where
+  balanceOfProbabilitiesFinding : Prop
+
+def FinalThreshold.Satisfied (t : FinalThreshold) : Prop :=
+  t.balanceOfProbabilitiesFinding
+
+inductive OrderKind | interim | final
+  deriving DecidableEq, Repr
+
+inductive OrderTerm
+  | noDomesticViolence
+  | noEnlistingThirdParty
+  | exclusionFromSharedResidence
+  | exclusionFromPartOfResidence
+  | noEntryToComplainantResidence
+  | noEntryToWorkplaceOrStudy
+  | noInterferenceWithResidenceAccess
+  | noDisclosureOfSpecifiedElectronicCommunication
+  | weaponSeizure
+  | policeAccompanimentForProperty
+  | rentOrMortgagePayment
+  | emergencyMonetaryRelief
+  | childContactRestriction
+  | substanceAbuseEnquiry
+  | otherSafetyCondition
+  deriving DecidableEq, Repr
+
+structure ProtectionOrder where
+  id : OrderId
+  kind : OrderKind
+  complainant : Person
+  respondent : Person
+  court : Court
+  terms : List OrderTerm
+  issued : Prop
+  respondentServed : Prop
+
+/-- Issuance and service are separate; service is required for effectiveness. -/
+def ProtectionOrder.effective (o : ProtectionOrder) : Prop :=
+  o.issued ∧ o.respondentServed
+
+structure ArrestWarrant where
+  orderId : OrderId
+  authorised : Prop
+  executed : Prop
+
+/-- Eligibility to execute is suspended while the respondent complies. -/
+def WarrantExecutable (w : ArrestWarrant) (respondentComplies : Prop) : Prop :=
+  w.authorised ∧ ¬ respondentComplies ∧ ¬ w.executed
+
+inductive ApplicantCapacity
+  | complainantPersonally
+  | functionaryWithConsent
+  | materiallyInterestedPersonWithConsent
+  | representativeForChild
+  | representativeForPersonUnableToConsent
+  deriving DecidableEq, Repr
+
+structure ProtectionApplication where
+  id : ApplicationId
+  complainant : Person
+  respondent : Person
+  capacity : ApplicantCapacity
+  exParteInitiated : Prop
+  supportingAffidavit : Option DocumentId := none
+
+/-- A child may apply, or have an application made, without parental consent. -/
+def ChildApplicationPermittedWithoutParentalConsent : Prop := True
+
+inductive JurisdictionBasis
+  | complainantResidenceStudyBusinessEmployment
+  | respondentResidenceStudyBusinessEmployment
+  | causeOfAction
+  deriving DecidableEq, Repr
+
+structure Jurisdiction where
+  court : Court
+  basis : JurisdictionBasis
+
+/-- Protection orders are enforceable throughout the Republic. -/
+def EnforceableThroughoutRepublic (_o : ProtectionOrder) : Prop := True
+
+structure ServiceRecord where
+  document : DocumentId
+  recipient : Person
+  served : Prop
+  methodRecorded : Prop
+
+structure SafetyMonitoringGrounds where
+  jointResidence : Prop
+  reasonableSuspicionOfThreat : Prop
+
+def SafetyMonitoringGrounds.Satisfied (g : SafetyMonitoringGrounds) : Prop :=
+  g.jointResidence ∧ g.reasonableSuspicionOfThreat
+
+inductive MonitoringAction
+  | periodicElectronicContact
+  | periodicVisit
+  | privateCommunication
+  | specifiedEntryIfAccessPrevented
+  deriving DecidableEq, Repr
+
+structure SafetyMonitoringNotice where
+  complainant : Person
+  respondent : Person
+  actions : List MonitoringAction
+  grounds : SafetyMonitoringGrounds
+  issued : Prop
+
+inductive ProtectedVulnerableClass | child | personWithDisability | olderPerson
+  deriving DecidableEq, Repr
+
+inductive ReporterKind | functionary | otherAdult
+  deriving DecidableEq, Repr
+
+structure DomesticViolenceReport where
+  subject : Person
+  protectedClass : ProtectedVulnerableClass
+  reporter : Person
+  reporterKind : ReporterKind
+  goodFaith : Prop
+  reasonableBeliefOrSuspicion : Prop
+
+/-- Section 2A functionary reporting trigger, represented as a duty condition. -/
+def FunctionaryReportingTrigger (r : DomesticViolenceReport) : Prop :=
+  r.reporterKind = ReporterKind.functionary ∧ r.reasonableBeliefOrSuspicion
+
+/-- Section 2B adult reporting trigger, represented separately from section 2A. -/
+def AdultReportingTrigger (r : DomesticViolenceReport) : Prop :=
+  r.reporterKind = ReporterKind.otherAdult ∧ r.reasonableBeliefOrSuspicion
+
+structure ArrestAssessment where
+  reasonableSuspicionOfOffence : Prop
+  reasonableGroundsOfViolentOffenceAtScene : Prop
+
+/-- Section 3(1): discretionary arrest threshold. -/
+def PeaceOfficerMayArrest (a : ArrestAssessment) : Prop :=
+  a.reasonableSuspicionOfOffence
+
+/-- Section 3(2): mandatory arrest threshold at the scene. -/
+def PeaceOfficerMustArrest (a : ArrestAssessment) : Prop :=
+  a.reasonableGroundsOfViolentOffenceAtScene
+
+/-- The two statutory thresholds are not silently conflated. -/
+theorem mandatory_threshold_does_not_logically_imply_discretionary_threshold :
+    ¬ (∀ a : ArrestAssessment,
+      PeaceOfficerMustArrest a → PeaceOfficerMayArrest a) := by
+  intro h
+  have impossible : False := h ⟨False, True⟩ True
+  exact impossible.elim
+
+structure BreachAssessment where
+  reasonableGroundsOfHarmRisk : Prop
+  warrantAndAffidavitPresented : Prop
+
+def MandatoryBreachArrest (a : BreachAssessment) : Prop :=
+  a.reasonableGroundsOfHarmRisk ∧ a.warrantAndAffidavitPresented
+
+def NoticeToAppearPath (a : BreachAssessment) : Prop :=
+  ¬ a.reasonableGroundsOfHarmRisk ∧ a.warrantAndAffidavitPresented
+
+inductive WeaponSeizureGround
+  | threatToKillOrInjure
+  | possessionNotInBestInterests
+  deriving DecidableEq, Repr
+
+structure ElectronicCommunication where
+  contentId : Nat
+  originIdentityNumber : Option String
+  destinationIdentityNumber : Option String
+  deriving DecidableEq, Repr
+
+inductive DisclosureMode
+  | sentToRecipient
+  | storedAndAccessible
+  | linkMadeAvailable
+  deriving DecidableEq, Repr
+
+structure ProviderDirection where
+  provider : ProviderId
+  court : Court
+  directed : Prop
+  ordinaryCourtDaysAllowed : Nat := 5
+
+def ProviderResponseWithinDefaultPeriod (d : ProviderDirection) : Prop :=
+  d.ordinaryCourtDaysAllowed = 5
+
+structure ProviderNotification where
+  furnishedAtHour : Nat
+  notifiedAtHour : Nat
+
+def ProviderNotifiesWithin48Hours (n : ProviderNotification) : Prop :=
+  n.notifiedAtHour ≤ n.furnishedAtHour + 48
+
+structure RemovalOrder where
+  contentId : Nat
+  provider : ProviderId
+  immediatelyRemoveOrDisable : Prop
+  issuedWithProtectionOrder : Prop
+
+structure ProviderChallenge where
+  appliedWithinDays : Nat
+
+def ProviderChallengeInTime (c : ProviderChallenge) : Prop :=
+  c.appliedWithinDays ≤ 14
+
+inductive RepositoryRecordKind
+  | application
+  | supportingAffidavit
+  | interimProtectionOrder
+  | finalProtectionOrder
+  | arrestWarrant
+  | returnOfService
+  | anticipatedReturnDateNotice
+  | safetyMonitoringApplication
+  | safetyMonitoringNotice
+  | safetyMonitoringReturnOfService
+  | prescribedInformation
+  deriving DecidableEq, Repr
+
+structure RepositoryRecord where
+  kind : RepositoryRecordKind
+  document : DocumentId
+  captured : Prop
+
+inductive RepositoryCommencement | commenced | awaitingProclamation
+  deriving DecidableEq, Repr
+
+/-- The supplied consolidation explicitly annotates section 6A as unproclaimed. -/
+def SourceSection6AStatus : RepositoryCommencement :=
+  RepositoryCommencement.awaitingProclamation
+
+structure RepositoryGovernance where
+  directorGeneralResponsible : Prop
+  administratorAppointed : Prop
+  directiveDefinesCaptureFormat : Prop
+  directiveDefinesAccessAndSecurity : Prop
+
+def RepositoryOperationallySpecified (g : RepositoryGovernance) : Prop :=
+  g.directorGeneralResponsible ∧ g.administratorAppointed ∧
+  g.directiveDefinesCaptureFormat ∧ g.directiveDefinesAccessAndSecurity
+
+structure FinalOrderStatus where
+  order : ProtectionOrder
+  setAside : Prop
+  appealNoted : Prop
+
+def FinalOrderRemainsInForce (st : FinalOrderStatus) : Prop :=
+  st.order.kind = OrderKind.final ∧ ¬ st.setAside
+
+inductive OffenceKind
+  | breachOfProtectionOrder
+  | prohibitedPublication
+  | failureToComplyWithPublicationDirection
+  | materiallyFalseStatement
+  | witnessNonCompliance
+  | providerNonCompliance
+  | adultFailureToReport
+  | regulatoryOffence
+  deriving DecidableEq, Repr
+
+structure OffenceInstance where
+  kind : OffenceKind
+  provision : SectionRef
+  actor : Person
+
+inductive Institution
+  | court
+  | clerkOfCourt
+  | sheriff
+  | peaceOfficer
+  | saps
+  | functionary
+  | electronicCommunicationsServiceProvider
+  | directorGeneral
+  | minister
+  | nationalDirectorOfPublicProsecutions
+  | nationalCommissionerOfSaps
+  | civilianSecretariat
+  | informationRegulator
+  | parliament
+  | legalAidSouthAfrica
+  deriving DecidableEq, Repr
+
+structure PrivacyConstraints where
+  noIdentityPublication : Prop
+  protectedAddressesOmittedUnlessNecessary : Prop
+  childAddressProtectedPendingChildrensCourtInquiry : Prop
+  repositoryAccessControlledByDirective : Prop
+
+def PrivacyConstraints.Satisfied (p : PrivacyConstraints) : Prop :=
+  p.noIdentityPublication ∧ p.protectedAddressesOmittedUnlessNecessary ∧
+  p.childAddressProtectedPendingChildrensCourtInquiry ∧
+  p.repositoryAccessControlledByDirective
+
+theorem national_enforceability_is_separate_from_local_jurisdiction
+    (o : ProtectionOrder) : EnforceableThroughoutRepublic o := by
+  trivial
+
+theorem order_effect_requires_issue_and_service
+    (o : ProtectionOrder) (h : o.effective) :
+    o.issued ∧ o.respondentServed := h
+
+theorem service_without_issue_is_not_effective
+    (o : ProtectionOrder) (hIssued : ¬ o.issued) :
+    ¬ o.effective := by
+  intro h
+  exact h.1 hIssued
+
+theorem interim_threshold_requires_all_three (t : InterimThreshold)
+    (h : t.Satisfied) :
+    t.primaFacieDomesticViolence ∧ t.harmSufferedOrLikely ∧ t.immediateNecessity := h
+
+theorem final_threshold_is_balance_of_probabilities (t : FinalThreshold)
+    (h : t.Satisfied) : t.balanceOfProbabilitiesFinding := h
+
+theorem third_party_attribution_requires_both_conditions
+    (a : ThirdPartyAttribution) (h : RespondentAttributed a) :
+    a.conspiredOrProcuredOrUsed ∧ a.committedOrAided := h
+
+theorem breach_arrest_requires_warrant_and_risk
+    (a : BreachAssessment) (h : MandatoryBreachArrest a) :
+    a.reasonableGroundsOfHarmRisk ∧ a.warrantAndAffidavitPresented := h
+
+theorem notice_path_excludes_mandatory_arrest
+    (a : BreachAssessment) (h : NoticeToAppearPath a) :
+    ¬ a.reasonableGroundsOfHarmRisk := h.1
+
+theorem safety_monitoring_requires_both_grounds
+    (g : SafetyMonitoringGrounds) (h : g.Satisfied) :
+    g.jointResidence ∧ g.reasonableSuspicionOfThreat := h
+
+theorem provider_notification_deadline
+    (n : ProviderNotification) (h : ProviderNotifiesWithin48Hours n) :
+    n.notifiedAtHour ≤ n.furnishedAtHour + 48 := h
+
+theorem provider_challenge_deadline
+    (c : ProviderChallenge) (h : ProviderChallengeInTime c) :
+    c.appliedWithinDays ≤ 14 := h
+
+theorem repository_status_is_awaiting_proclamation :
+    SourceSection6AStatus = RepositoryCommencement.awaitingProclamation := rfl
+
+theorem appeal_does_not_set_aside_final_order
+    (st : FinalOrderStatus) (hFinal : st.order.kind = OrderKind.final)
+    (hNotSetAside : ¬ st.setAside) :
+    FinalOrderRemainsInForce st := ⟨hFinal, hNotSetAside⟩
+
+theorem privacy_satisfaction_preserves_all_constraints
+    (p : PrivacyConstraints) (h : p.Satisfied) :
+    p.noIdentityPublication ∧ p.protectedAddressesOmittedUnlessNecessary ∧
+    p.childAddressProtectedPendingChildrensCourtInquiry ∧
+    p.repositoryAccessControlledByDirective := h
+
+def violenceForms : List ViolenceForm :=
+  [ .physicalAbuse, .sexualAbuse, .emotionalVerbalPsychologicalAbuse,
+    .economicAbuse, .intimidation, .harassment, .sexualHarassment,
+    .relatedPersonAbuse, .spiritualAbuse, .damageToProperty, .elderAbuse,
+    .coerciveBehaviour, .controllingBehaviour,
+    .exposingChildToDomesticViolence, .unauthorisedEntry, .residualConduct ]
+
+theorem violenceForms_count : violenceForms.length = 16 := by decide
+
+def orderTerms : List OrderTerm :=
+  [ .noDomesticViolence, .noEnlistingThirdParty, .exclusionFromSharedResidence,
+    .exclusionFromPartOfResidence, .noEntryToComplainantResidence,
+    .noEntryToWorkplaceOrStudy, .noInterferenceWithResidenceAccess,
+    .noDisclosureOfSpecifiedElectronicCommunication, .weaponSeizure,
+    .policeAccompanimentForProperty, .rentOrMortgagePayment,
+    .emergencyMonetaryRelief, .childContactRestriction, .substanceAbuseEnquiry,
+    .otherSafetyCondition ]
+
+theorem orderTerms_count : orderTerms.length = 15 := by decide
+
+end DomesticViolenceAct
