@@ -175,3 +175,8 @@ Fresh source check:
 ### National Instruction contents-index milestone
 
 The complete 21-topic contents index for National Instruction 7/1999 V04.00 is now encoded in `DomesticViolence/Instruments.lean`, with a compile-time count and a theorem that the index agrees with the instrument metadata. `DomesticViolence/Verification.lean` includes regression examples and `Main.lean` reports the topic count. The source record now distinguishes this complete contents index from the still-open paragraph-level formalisation. This closes only the topic-indexing subtask of C8, not C8 itself.
+
+
+### CI verification — 19 December 2026
+
+The National Instruction 21-topic index implementation is verified by GitHub Actions run [50406169101](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406169101), workflow run 99, for exact code commit [644691809073ffa08a708f1807c2a16b92a9a2fc](https://github.com/zharia/legal-za-domestic-violence-act/commit/644691809073ffa08a708f1807c2a16b92a9a2fc). The build job completed successfully: pinned Lean toolchain installation, Lake workspace resolution, formalisation build and executable inventory all passed. This supersedes the earlier pending status for that commit. It verifies compilation and the inventory smoke test only; it does not close the legal-semantic, source-coverage or independent-review items in the controlling checklist.
