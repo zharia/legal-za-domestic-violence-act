@@ -156,3 +156,17 @@ The two work items above are **partially resolved**, not closed: later ministeri
 - A local build was not possible in this execution environment because outbound access to GitHub was unavailable and no repository checkout was mounted. The code remains subject to the next successful pinned-toolchain CI run.
 
 This verification limitation is not waived by the earlier green build.
+
+
+## Controlling outstanding work checklist — 19 December 2026
+
+The complete itemised checklist is now committed at [OUTSTANDING_WORK_CHECKLIST.md](OUTSTANDING_WORK_CHECKLIST.md). It decomposes the remaining scope into primary legislation and commencement (A1–A5), operative statutory semantics (B1–B10), delegated instruments (C1–C11), forms and information flows (D1–D6), external enactments (E1–E4), and verification/governance (F1–F9). Each item has an explicit closure standard. No item has been marked closed by virtue of inventory presence or successful compilation.
+
+New source record: [National Instruction 7/1999 — R.3364](../source/national-instruction-7-1999-r3364.md). The official R.3364 notice and full V04.00 instruction URLs, effective date, version, length and contents index are recorded. Paragraph-level modelling remains open.
+
+Fresh source check:
+- The official Justice forms index was fetched again on 19 December 2026. It confirms 19 public-facing forms (Forms 1–9, 11, 18, 19, 21, 24, 26, 34, 35, 38 and 41) and 23 forms issued by court officials; Form 6 is marked updated 7 March 2025. Form 6A remains a separate office-use-only attachment under R.5966.
+- Official Justice and Government Gazette records confirm R.7372 (GG 54519, 17 April 2026) amended the Regulations definition of “sign”. The current source record remains to be checked for exact text and ECTA qualification in the formal model.
+- The Government-hosted R.3364 notice and full National Instruction confirm V04.00, effective 24 April 2023, 57 pages. This verifies source metadata, not paragraph-level semantic completion.
+
+**Verification:** these additions are documentation/source records only. No successful CI run for the latest code commit has been established in this execution. The latest code changes remain unverified until a workflow run for the exact code commit succeeds.
