@@ -81,7 +81,12 @@ example (d : ParliamentaryInstrumentDeadline)
 
 /-- Dangerous-object forfeiture remains a judicial discretion on statutory grounds. -/
 example (d : DangerousObjectDisposition) (h : CourtMayOrderForfeiture d) :
-    d.belowGazettedValueThreshold ∨ d.noReturnOrderedWithinTwelveMonths ∨
+    BelowGazettedWeaponValueThreshold d ∨
+    d.noReturnOrderedWithinTwelveMonths ∨
     d.forfeitureNecessaryForSafety := forfeiture_requires_one_statutory_ground d h
+
+/-- Regression: the 2023 gazetted value is R200. -/
+example : weaponForfeitureValueThresholdRand = 200 :=
+  r3283_weapon_value_threshold_is_200_rand
 
 end DomesticViolenceAct
