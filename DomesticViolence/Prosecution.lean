@@ -161,6 +161,6 @@ theorem section18_2_directives_cover_domestic_violence_offences
     (f : Section18PolicyDirectiveFacts)
     (h : Section18PolicyDirectiveDutySatisfied f) :
     f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident :=
-  h.2.2.2.2.2
+  h.2.2.2.2
 
 end DomesticViolenceAct
