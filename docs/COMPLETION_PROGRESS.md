@@ -1,0 +1,95 @@
+# Completion progress ledger
+
+**Last updated:** 18 December 2026  
+**Current branch:** main  
+**Purpose:** Out-of-band record of verified implementation progress and outstanding work under [COMPLETION_SPECIFICATION.md](COMPLETION_SPECIFICATION.md).
+
+## Current result
+
+**PARTIALLY COMPLETE**
+
+The repository is not legally or semantically complete. Recent changes remove four known vacuous legal predicates and add source-grounded models for several delegated instruments. The full statutory text, all prescribed forms, all directives and every operative rule have not yet been formally verified.
+
+## Verified completed changes
+
+| Work item | Result | Evidence |
+|---|---|---|
+| Child application without parental consent | Implemented for an applicant under 18 or a person applying on behalf of a complainant under 18; age and representation facts are explicit inputs. | DomesticViolence/Model.lean; positive proofs and regression examples |
+| National enforceability | Replaced unconditional True with the requirement that the protection order has been issued; separate from local jurisdiction. | DomesticViolence/Model.lean; section 12(3) proof |
+| Domestic-relationship routes | Replaced the all-routes tautology with an explicit list of the six statutory routes and membership predicate. | DomesticViolence/Definitions.lean |
+| Regulation 1 original-document rule | Replaced unconditional True with an inductive relation enumerating the six concrete source categories corresponding to the four regulatory limbs. | DomesticViolence/Regulations.lean |
+| R.7372 (2026) signature definition | Added signature categories and signature-intention condition for an initial/name mark; advanced electronic signature is separately identified. | DomesticViolence/Regulations.lean; official source record |
+| 2025 Form 6A amendment metadata | Removed fake Prop := True amendment fields and the vacuous proof. Privacy is tested against actual handling facts. | DomesticViolence/Regulations.lean; DomesticViolence/Verification.lean |
+| R.3281 ECSP tariff | Modelled three distinct tariff events at R150 each, inclusive of VAT, effective from 14 April 2023. | DomesticViolence/Instruments.lean; official Justice Gazette PDF |
+| R.3282 section 18A directives | Added 11 duty clusters and typed conjunctive models for training, court resources, after-hours rosters, form assistance, confidentiality and service discipline. | DomesticViolence/Instruments.lean; official Justice Gazette PDF |
+| R.3283 weapon value determination | Modelled the R200 value threshold as a dated determination and linked the low-value forfeiture limb to the court's opinion and numeric comparison. | DomesticViolence/Sanctions.lean; DomesticViolence/Instruments.lean; official Justice Gazette PDF |
+| R.3364 National Instruction 7 revision | Added official source links, V04.00 / Consolidation Notice 06 of 2023 metadata, effective date, 57-page/21-topic index and selected incident-response duties. | DomesticViolence/Instruments.lean; official gov.za and SAPS copies |
+| ECT Act dependency | Added the Electronic Communications and Transactions Act 25 of 2002 to the external dependency register because R.7372 incorporates its advanced electronic signature definition. | DomesticViolence/WholeAct.lean |
+| Documentation | Added instrument source record and clarified that rule/form registers do not establish semantic completeness. | source/instruments/2023-2026-instruments.md; docs/FORMALISATION.md |
+
+## CI evidence
+
+The pinned Lean 4.19.0 build and executable passed on the following runs:
+
+- 50392608375
+- 50392624240
+- 50392629650
+- 50392657545
+- 50392666065
+- 50392709745
+- 50392722126
+- 50392762644
+
+One intermediate run, 50392710360, failed because an earlier intermediate revision duplicated the R.3283 threshold declarations. The duplicate was removed; subsequent runs passed. Do not treat the failed intermediate commit as the current build result.
+
+## Outstanding work
+
+| ID | Status | Remaining work |
+|---|---|---|
+| SRC-001 | Open — critical | Reconcile every provision of the Act and Schedule against official primary texts, including all amendment instructions and the 3 April 2024 consolidation. |
+| SRC-002 | Open — critical | Re-run a complete current proclamation search for section 6A and archive the results. The 2023 proclamation excludes section 6A; official material located through December 2025 still describes it as not commenced, but a complete 2026 proclamation search must be recorded. |
+| REG-001 | Partially complete | R.7372 is modelled at the signature-definition level. Complete the consolidated regulation source and assess ECT Act requirements, including the limits of this abstraction. |
+| REG-002 | Partially complete | R.3364 and the revised National Instruction are located; formalise all operative paragraphs of the 57-page instruction, not just its metadata and selected incident-response duties. |
+| REG-003 | Partially complete | R.3282 is located and key duty clusters are modelled. Complete paragraph-level semantics, staffing/roster details, disciplinary consequences and all qualifications. |
+| REG-004 | Partially complete | R.3283 and R200 are modelled. Verify whether any later value determination exists and record full source-search evidence. |
+| REG-005 | Partially complete | R.3281 and its three R150 tariffs are modelled. Verify whether any later tariff instrument or amendment exists. |
+| REG-006 | Open — high | Find and model all section 18B departmental directives and other delegated instruments. |
+| FORM-001 | Open — critical | Produce current field-level schemas for every prescribed form. The present 43-entry inventory is not a field-level model. |
+| FORM-002 | Partially complete | Form 6A non-service invariant is modelled. Complete form field mapping, information-flow paths, and any sourced disclosure exceptions. |
+| SEM-001 | Implemented; review pending | Child application route is modelled from section 4(4). Complete cross-check of all capacity and consent pathways in section 4(3)–(4). |
+| SEM-002 | Implemented; review pending | National enforceability is tied to issuance; review interaction with service, recognition, execution and order effect. |
+| SEM-003 | Implemented; review pending | Six statutory relationship routes are enumerated; formalise factual predicates for each route, including close-relationship evaluation and shared residence. |
+| SEM-004 | Implemented; review pending | Original-document categories and signature definition are modelled; review source wording and separate evidential authenticity, integrity and authority. |
+| SEM-005 | Open — critical | Complete repository-wide audit of all remaining True, trivial, axioms, vacuous implications, unused fields and assumptions. The four known placeholders were corrected, but the full audit is not closed. |
+| ACT-001 | Open — critical | Convert all 90 descriptive rule records into substantive semantics or classify each accurately. |
+| ACT-002 | Open — critical | Complete subsection/paragraph-level dispositions for sections 1–22, inserted sections, provisos and exceptions. |
+| ACT-003 | Open — high | Formalise the four Schedule amendment groups and verify the amended external enactments. |
+| EXT-001 | Partially complete | ECT Act dependency added. Review all existing 24 dependencies and newly discovered cross-references; build versioned interfaces. |
+| ONT-001 | Open — high | Complete ontology audit and provision-to-concept crosswalk. |
+| PROC-001 | Open — high | Verify every procedure, remedy, deadline, threshold and consequence against primary sources; add negative and boundary tests. |
+| SAN-001 | Partially complete | R.3283 threshold is now modelled. Re-audit all penalty profiles, offence classes and dangerous-weapon consequences against current law. |
+| TRACE-001 | Open — critical | Implement machine-checkable bidirectional source-to-Lean traceability. |
+| VERIFY-001 | Partially complete | New regression proofs pass. Add substantive negative, boundary and adversarial tests for every material route; audit theorem non-vacuity. |
+| DOC-001 | Partially complete | README and formalisation guide now state the partial status. Reconcile all remaining public claims after each workstream. |
+| DOC-002 | In progress | Maintain this ledger, instrument source register, decisions log and unresolved-issues register. |
+| CI-001 | Partially complete | Pinned Lean build and executable pass. Add deterministic source/traceability checks and improve CI output for statutory coverage. |
+
+## Source status and interpretive boundaries
+
+- The Act Markdown file still says it is updated to 3 April 2024 and has not been fully verified page-by-page against official primary sources.
+- The official Justice legislation page for the Act continues to identify provisions not yet proclaimed; the Department's 3 December 2025 parliamentary reply specifically identifies section 6A as not yet commenced. A 2026 official proclamation search is still required before treating this as the current legal state.
+- R.3281, R.3282 and R.3283 are available as official Justice Department Gazette PDFs:
+- https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3281-DVAA-Tarrifs-ECSP.pdf
+- https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf
+- https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3283-DVAA-ValueOfWeapon.pdf
+- R.3364 and the revised National Instruction are available from official government/SAPS sources:
+- https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
+- https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
+- https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf
+- R.7372 is available from the official Government of South Africa notice page and PDF:
+- https://www.gov.za/documents/notices/domestic-violence-act-domestic-violence-regulations-2022-amendment-17-apr-2026
+- https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
+
+## Completion rule
+
+Do not report the project as complete until every critical item is closed with source, code, proof/test and documentation evidence. The green CI runs above establish that the current Lean code compiles and the inventory executable runs; they do not establish full legal-source currency, complete statutory semantics or legal-review approval.
