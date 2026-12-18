@@ -1,0 +1,72 @@
+# Delegated and operational instruments: verified source extracts
+
+**Verification date:** 18 December 2026  
+**Scope:** Instruments identified as relevant to the Domestic Violence Act 116 of 1998. This file records primary-source provenance and selected operative terms. It is not a complete consolidation of all directives or a substitute for the Gazette.
+
+## 1. R.3281 — ECSP tariffs
+
+- **Instrument:** Government Notice R.3281, 14 April 2023.
+- **Gazette:** Government Gazette 48419, Regulation Gazette 11571, p. 5.
+- **Official Gazette copy located:** the complete Government Gazette 48419 PDF is linked in the source discovery record; the same text is reproduced in the gazette extract at https://businesstech.co.za/news/wp-content/uploads/2023/04/Domestic-Violence-Amendment-Act-2021.pdf
+- **Enabling provision:** section 5B(9).
+- **Prescribed compensation (VAT inclusive):**
+  - R150 for providing the information in section 5B(1)(b) to the court;
+  - R150 for providing the information contemplated in section 5B(7) to the respondent; and
+  - R150 for removing or disabling access to the electronic communication used to commit domestic violence under section 5B(6)(a).
+- **Signed/date shown:** Minister Ronald Ozzy Lamola; 31 March 2023.
+- **Model treatment:** three distinct tariff events, each R150 including VAT, effective from publication on 14 April 2023 unless amended or replaced. A currency search is required before treating these as current in a later legal state.
+
+## 2. R.3282 — section 18A directives for clerks of court
+
+- **Instrument:** Government Notice R.3282, 14 April 2023.
+- **Gazette:** Government Gazette 48419, Regulation Gazette 11571, pp. 6–9 (English text).
+- **Issuer:** Director-General: Justice and Constitutional Development under section 18A.
+- **Official Gazette copy located:** Government Gazette 48419 PDF, pp. 6–9. The official Gazette contents identifies R.3282 at p. 6; the English text reproduced in the Gazette copy is available at https://businesstech.co.za/news/wp-content/uploads/2023/04/Domestic-Violence-Amendment-Act-2021.pdf.
+- **Directive 1 — definitions:** imports meanings from the Act and Regulations; defines after-hours to include time outside normal court hours, tea/lunch, weekends and public holidays; defines the e-justice system inclusively.
+- **Directive 2 — compliance and capability:** court managers ensure updated copies and working knowledge; court managers, office managers, supervisors and clerks comply with the Act, Regulations, Code and directives and attend annual training; court managers ensure access to forms/notices, equipment for online, virtual and after-hours work, working equipment, interpreters and intermediaries when needed.
+- **Directive 3 — after-hours availability:** monthly duty rosters; staff compliance; circulation to local station commanders; display at court and publication on the Department website; contact details and online-portal information; equipment; staff availability; and escalation to a designated magistrate for urgent after-hours applications.
+- **Directive 4 — information notice:** Form 1 is to be furnished to an unrepresented complainant or representative, in the official language of choice if available or a language understood.
+- **Directive 5 — completion assistance:** where the complainant or representative cannot read, write or otherwise complete Form 6, the clerk must complete it; the clerk must assist with online applications. Where the clerk completes the form, it must be read out, its correctness acknowledged, and the application commissioned. The clerk must explain supporting affidavits, relevant evidence and the safety-monitoring notice route where parties share a residence.
+- **Directive 6 — receipt and processing:** electronic applications on the platform receive a file number and are submitted with supporting material to the magistrate; off-platform electronic applications require a file, file number, acknowledgement and electronic notification, and submission to the magistrate.
+- **Directive 7 — confidentiality:** clerks must take appropriate steps to ensure confidentiality of all documents and evidence relating to proceedings under the Act and Regulations.
+- **Directive 8 — service and forwarding:** statutory/regulatory time frames must be observed; absent a specified time frame, documents must be served or forwarded without delay; foreseeable delay beyond the clerk's control requires directions from the magistrate; service/forwarding is by hand or electronically, or as ordered.
+- **Directive 9 — discipline:** non-compliance by court managers, office managers, supervisors and clerks constitutes misconduct; the Public Service Regulations and applicable disciplinary code apply.
+- **Model treatment:** the Lean module formalises selected duty clusters and their conjunctions. It does not yet represent every operational detail, staffing roster field, disciplinary procedure or e-justice system requirement.
+
+## 3. R.3283 — weapon value determination
+
+- **Instrument:** Government Notice R.3283, 14 April 2023.
+- **Gazette:** Government Gazette 48419, Regulation Gazette 11571, p. 14.
+- **Enabling provision:** paragraph (i) of the proviso to section 9(3).
+- **Determination:** R200.
+- **Signed/date shown:** Minister Ronald Ozzy Lamola; 31 March 2023.
+- **Model treatment:** R200 is the value threshold in rand for the specific section 9(3) forfeiture ground. It is not a universal forfeiture threshold for every category of seized weapon. Section 9(3) separately identifies the failure to order return within 12 months and safety-interest grounds. The value threshold is versioned and must be rechecked for later determinations.
+
+## 4. R.3364 — revised National Instruction 7 of 1999
+
+- **Instrument:** Government Notice R.3364, 4 May 2023.
+- **Gazette:** Government Gazette 48517.
+- **Issuing authority:** National Commissioner of the South African Police Service.
+- **Official notice:** https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
+- **Revised National Instruction:** https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
+- **SAPS-hosted copy:** https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf
+- **Status/version shown in instruction:** V04.00, Consolidation Notice 06 of 2023, effective 24 April 2023; 57 pages.
+- **Scope:** 21 numbered topics, including background, purpose, scope, regulatory framework, definitions, station commander responsibilities, receiving complaints, member responsibilities, scene security, private-premises entry, arrest, weapon seizure, assistance, shelter, medical treatment, Form 1, safety-monitoring notices, weapon custody/firearm fitness, breach warrants, service, collection of personal property, records/reporting and implementation.
+- **Model treatment:** this is an operational SAPS instruction under section 18(3), not a regulation. Its 21-topic index and version metadata are recorded; full paragraph-level semantics remain a separate completion task. The instruction's operational duties must not be conflated with the Act's text or treated as amending it.
+
+## 5. R.7372 — 2026 amendment to regulation 1
+
+- **Instrument:** Government Notice R.7372, 17 April 2026.
+- **Gazette:** Government Gazette 54519, Regulation Gazette 11932.
+- **Official notice:** https://www.gov.za/documents/notices/domestic-violence-act-domestic-violence-regulations-2022-amendment-17-apr-2026
+- **Official PDF:** https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
+- **Effect:** inserts the definition of “sign” in regulation 1(1). It includes affixing/appending a signature, including an electronic signature comprising the signer's initial or name in any font, style or size intended by that person to serve as a signature, and an advanced electronic signature as provided for in the Electronic Communications and Transactions Act 25 of 2002. “Signed” has a corresponding meaning.
+- **Model treatment:** signature form and intention are represented. This classification does not establish identity, authority, integrity, authenticity or compliance with every requirement of the ECT Act.
+
+## 6. Source limitations and follow-up
+
+1. R.3281 and R.3283 values are encoded with their instrument dates; a later-source search remains necessary before operational reliance.
+2. R.3282 is represented at the selected duty-cluster level, not as a complete line-by-line directive model.
+3. R.3364's official notice and revised instruction are located, but all 57 pages have not yet been converted and formally modelled.
+4. R.7372 is represented in the Lean model, but the complete consolidated Regulations source file has not yet been regenerated from all amendment instruments.
+5. Section 6A commencement is not changed by any of these instruments. Its commencement status must be checked against subsequent proclamations independently.
