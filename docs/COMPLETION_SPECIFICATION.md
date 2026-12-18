@@ -120,12 +120,12 @@ Specific requirements:
 
 ### 2.5 Prescribed forms and the 2025 Form 6A change
 
-The present model registers Forms 1–42 and the separately numbered Form 6A, but the form inventory and a privacy invariant do not constitute a complete formal schema.
+The present model registers Forms 1–42 and the separately numbered Form 6A. Form 6A now has a 53-entry schema checked against the official 12-page J480 PDF, including consent-exception options, oath/affirmation questions, commissioner particulars and repeatable affected-person/witness groups. The other prescribed forms still lack equivalent field-level schemas.
 
 - Obtain every current official prescribed form and all amendments, including the 2025 replacement of the former Form 6 Part 1/Part 2 arrangement with Form 6 and Form 6A.
 - Model each form's purpose, issuing/filing actor, recipient, required and conditional fields, declarations, signatures, annexures, supporting material, service destinations, confidentiality markings, filing route and procedural stage.
 - Distinguish a field being present on a form from a substantive legal precondition, an evidentiary assertion, a judicial finding or an administrative validation rule.
-- Model Form 6A's personal-particulars separation and non-service rule as an enforceable information-flow invariant. Test that no service, disclosure, publication or respondent-facing rendering path accidentally includes Form 6A information, subject only to a precisely sourced exception if one exists.
+- Model Form 6A's personal-particulars separation and non-service rule as an enforceable information-flow invariant. Its field schema must enumerate every complainant, representative, consent exception, affected-person, witness, deponent and commissioner field, and distinguish single from repeatable groups. Test that no service, disclosure, publication or respondent-facing rendering path accidentally includes Form 6A information, subject only to a precisely sourced exception if one exists.
 - Confirm whether all forms are still current and whether the form numbering, labels, fields or prescribed uses have changed since 7 March 2025.
 - Provide field-level traceability to the relevant regulation and official form page/image. Where a form is an image or table, inspect the actual page rather than relying only on extracted text.
 
