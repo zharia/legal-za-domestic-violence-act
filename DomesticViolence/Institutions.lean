@@ -214,7 +214,7 @@ structure MinisterialResponsibilityInterval where
   deriving DecidableEq, Repr
 
 def ministerialResponsibilityHistory : List MinisterialResponsibilityInterval :=
-  [ ⟨.justiceAndCorrectionalServices, none, some "2024-06-19",
+  [ ⟨.justiceAndCorrectionalServices, none, some "2024-06-18",
       "Domestic Violence Act 116 of 1998; Proclamation 199 of 2024 transfer baseline"⟩,
     ⟨.justiceAndConstitutionalDevelopment, some "2024-06-19", none,
       "Proclamation 199 of 2024, GG 51368, 11 October 2024; transfer effective from assumption of office on 19 June 2024"⟩ ]
