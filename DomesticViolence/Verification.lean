@@ -324,4 +324,36 @@ example (p : Section18ProtectedProsecution) :
     ¬ Section18ActionProhibited p .continueProsecution :=
   no_section18_gate_for_continuation p
 
+
+/-- The section 17(1)(a) limb is independently protected without importing
+the aggravating alternatives that qualify the other-offence limb. -/
+def section18TestAggravatingNone : Section18AggravatingFacts :=
+  ⟨False, False, False⟩
+
+def section18TestS17Offence : Section18ProtectedProsecution :=
+  ⟨.contraventionOfSection17_1_a, False, section18TestAggravatingNone⟩
+
+example : section18TestS17Offence.Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies, section18TestS17Offence]
+
+/-- An unrelated offence without a domestic-relationship nexus is not
+brought within section 18(1) merely by an aggravating fact. -/
+def section18TestUnrelatedOffence : Section18ProtectedProsecution :=
+  ⟨.otherOffenceAgainstPersonInDomesticRelationship, False,
+    ⟨True, False, False⟩⟩
+
+example : ¬ section18TestUnrelatedOffence.Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    section18TestUnrelatedOffence]
+
+/-- An offence against a person in a domestic relationship qualifies where
+the complainant or related person is threatened with a weapon. -/
+def section18TestWeaponThreat : Section18ProtectedProsecution :=
+  ⟨.otherOffenceAgainstPersonInDomesticRelationship, True,
+    ⟨False, False, True⟩⟩
+
+example : section18TestWeaponThreat.Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    section18TestWeaponThreat]
+
 end DomesticViolenceAct
