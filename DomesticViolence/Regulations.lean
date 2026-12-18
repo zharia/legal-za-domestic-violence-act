@@ -112,14 +112,58 @@ def prescribedForms : List PrescribedForm :=
 
 theorem prescribed_forms_count : prescribedForms.length = 43 := by decide
 
-/-- Regulations 1(2): scans, electronic documents and repository/portal
-uploads and downloads are treated as originals. -/
+/-- Regulation 1(2) document-origin classes identified in the current
+regulations. Their treatment as originals is an enumerated legal rule, not
+a free-standing Boolean assertion. The source instrument must remain versioned. -/
 inductive ElectronicDocumentOrigin
   | scannedFromOriginal | createdElectronically | uploadedToRepository
   | downloadedFromRepository | uploadedToPortal | downloadedFromPortal
   deriving DecidableEq, Repr
 
-def IsOriginalUnderRegulation1 (_origin : ElectronicDocumentOrigin) : Prop := True
+inductive IsOriginalUnderRegulation1 : ElectronicDocumentOrigin → Prop
+  | scanned : IsOriginalUnderRegulation1 .scannedFromOriginal
+  | created : IsOriginalUnderRegulation1 .createdElectronically
+  | repositoryUpload : IsOriginalUnderRegulation1 .uploadedToRepository
+  | repositoryDownload : IsOriginalUnderRegulation1 .downloadedFromRepository
+  | portalUpload : IsOriginalUnderRegulation1 .uploadedToPortal
+  | portalDownload : IsOriginalUnderRegulation1 .downloadedFromPortal
+
+theorem every_listed_regulation1_origin_is_original
+    (origin : ElectronicDocumentOrigin) :
+    IsOriginalUnderRegulation1 origin := by
+  cases origin with
+  | scannedFromOriginal => exact .scanned
+  | createdElectronically => exact .created
+  | uploadedToRepository => exact .repositoryUpload
+  | downloadedFromRepository => exact .repositoryDownload
+  | uploadedToPortal => exact .portalUpload
+  | downloadedFromPortal => exact .portalDownload
+
+/-- R.7372 (GG 54519, 17 April 2026): the regulation's definition of
+"sign" includes a mark intended as a signature and an advanced electronic
+signature under the ECT Act. This classifies the legal form of a signature;
+it does not prove identity, authority, integrity or authenticity. -/
+inductive RegulatorySignatureKind
+  | initialOrNameIntendedAsSignature
+  | advancedElectronicSignatureUnderECTA
+  deriving DecidableEq, Repr
+
+structure RegulatorySignature where
+  kind : RegulatorySignatureKind
+  intendedAsSignature : Bool
+
+def QualifiesAsSignUnderRegulation1 (s : RegulatorySignature) : Prop :=
+  match s.kind with
+  | .initialOrNameIntendedAsSignature => s.intendedAsSignature = true
+  | .advancedElectronicSignatureUnderECTA => True
+
+theorem ordinary_mark_requires_signature_intention
+    (s : RegulatorySignature)
+    (h : QualifiesAsSignUnderRegulation1 s)
+    (hk : s.kind = .initialOrNameIntendedAsSignature) :
+    s.intendedAsSignature = true := by
+  simp [QualifiesAsSignUnderRegulation1, hk] at h
+  exact h
 
 /-- Regulation 1(3): electronic oath/affirmation is administered only after
 the document has been signed, using audio-visual communication. -/
@@ -166,24 +210,29 @@ theorem electronic_oath_requires_prior_signature
     (s : ElectronicOathSequence) (h : ElectronicOathCompliant s) :
     s.documentSignedFirst := h.1
 
-/-- Regulations 2022 are amended by Government Notice R.5966 of 7 March 2025:
-regulation 7(1A) and the replacement Form 6 / new Form 6A arrangement. -/
+/-- Versioned metadata for the 2025 form amendment; legal compliance is
+proved against actual handling facts above, not by setting metadata fields
+to True. -/
 structure RegulationAmendment where
+  noticeNumber : String
   gazetteNumber : String
   date : String
-  amendsRegulation7 : Prop
-  substitutesForm6Part1 : Prop
-  substitutesForm6Part2WithForm6A : Prop
-  personalInformationNotServed : Prop
-
-def Amendment2025Compliant (a : RegulationAmendment) : Prop :=
-  a.amendsRegulation7 ∧ a.substitutesForm6Part1 ∧
-  a.substitutesForm6Part2WithForm6A ∧ a.personalInformationNotServed
+  affectedRegulation : Nat
+  replacedForm : String
+  addedForm : String
+  deriving Repr
 
 def amendment2025 : RegulationAmendment :=
-  ⟨"52228","7 March 2025",True,True,True,True⟩
+  ⟨"R.5966","52228","7 March 2025",7,"Form 6 Part 1","Form 6A"⟩
 
-theorem regulations_2025_amendment_preserves_privacy :
-    amendment2025.personalInformationNotServed := by trivial
+/-- R.7372 of 2026, GG 54519, inserts the definition of "sign" in
+regulation 1(1). -/
+def amendment2026Notice : String := "R.7372"
+def amendment2026Gazette : String := "54519"
+def amendment2026Date : String := "17 April 2026"
+
+theorem regulations_2025_form_privacy_is_enforced
+    (f : Form6InformationHandling) (h : Form6HandlingCompliant f) :
+    ¬ f.form6AServedOnRespondent := h.2.2
 
 end DomesticViolenceAct
