@@ -1,4 +1,5 @@
-import DomesticViolence.Instruments
+import DomesticViolence
+import DomesticViolence.Verification
 
 open DomesticViolenceAct
 
