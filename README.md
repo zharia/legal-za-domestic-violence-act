@@ -22,10 +22,11 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/Procedure.lean` — case-stage transition relation, final-order routes, service/effectiveness, return-date constraints, variation, appeal and costs.
 - `DomesticViolence/Institutions.lean` — institutional actors, normative-rule records, and a section / inserted-section coverage index.
 - `DomesticViolence/WholeAct.lean` — 35-component Preamble/Act/Schedule inventory, subsection inventory, 92 anchored statutory rules, four Schedule amendment groups, amendment history, 25 external-law dependencies, and additional formal predicates for the operative procedures and powers.
-- `DomesticViolence/Regulations.lean` — all 37 Domestic Violence Regulations, 2022; Forms 1–42 plus the separately numbered Form 6A introduced in 2025; electronic service/document rules, regulatory age thresholds, the Form 6A privacy invariant and a 53-entry Form 6A field inventory.
+- `DomesticViolence/Regulations.lean` — all 37 Domestic Violence Regulations, 2022; Forms 1–42 plus the separately numbered Form 6A introduced in 2025; 19 public-facing / 23 court-official / Form 6A office-use-only classification; electronic service/document rules, regulatory age thresholds, the Form 6A privacy invariant and a 53-entry Form 6A field inventory.
 - `DomesticViolence/Sanctions.lean` — Preamble principles, statutory penalty ceilings, exact section 19A calendar deadlines and late-instrument validity, and dangerous-weapon forfeiture/return predicates.
 - `DomesticViolence/Instruments.lean` — selected formal models of R.3281 ECSP tariffs, R.3282 section 18A directives, R.3283 weapon value determination, R.3364 National Instruction 7 revision, section 18(5) six-month submissions and recurring reports, and section 18B consultation and subject-coverage requirements.
 - `source/regulations-and-commencement-supplement.md` — official Gazette sources for the regulations, 2025 amendment and 2023 commencement proclamation.
+- `source/forms-index-2026-12-19.md` — dated official index of prescribed-form availability and issuer class.
 - `Main.lean` — executable inventory entry point.
 - `DomesticViolence.lean` — aggregate import for the full library.
 - `DomesticViolence/Verification.lean` — compile-time regression examples.
