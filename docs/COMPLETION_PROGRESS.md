@@ -25,6 +25,7 @@ The repository is not legally or semantically complete. Recent changes remove fo
 | R.3282 section 18A directives | Added 11 duty clusters and typed conjunctive models for training, court resources, after-hours rosters, form assistance, confidentiality and service discipline. | DomesticViolence/Instruments.lean; official Justice Gazette PDF |
 | R.3283 weapon value determination | Modelled the R200 value threshold as a dated determination and linked the low-value forfeiture limb to the court's opinion and numeric comparison. | DomesticViolence/Sanctions.lean; DomesticViolence/Instruments.lean; official Justice Gazette PDF |
 | R.3364 National Instruction 7 revision | Added official source links, V04.00 / Consolidation Notice 06 of 2023 metadata, effective date, 57-page/21-topic index and selected incident-response duties. | DomesticViolence/Instruments.lean; official gov.za and SAPS copies |
+| Guarded case-stage transitions | Replaced the unguarded stage graph with transition evidence predicates; added direct application, separate no-interim notice service, interim/final enforcement and eligibility-gated final-order transitions. | DomesticViolence/Procedure.lean; transition theorems |
 | ECT Act dependency | Added the Electronic Communications and Transactions Act 25 of 2002 to the external dependency register because R.7372 incorporates its advanced electronic signature definition. | DomesticViolence/WholeAct.lean |
 | Documentation | Added instrument source record and clarified that rule/form registers do not establish semantic completeness. | source/instruments/2023-2026-instruments.md; docs/FORMALISATION.md |
 
@@ -54,7 +55,7 @@ One intermediate run, 50392710360, failed because an earlier intermediate revisi
 | REG-003 | Partially complete | R.3282 is located and key duty clusters are modelled. Complete paragraph-level semantics, staffing/roster details, disciplinary consequences and all qualifications. |
 | REG-004 | Partially complete | R.3283 and R200 are modelled. Verify whether any later value determination exists and record full source-search evidence. |
 | REG-005 | Partially complete | R.3281 and its three R150 tariffs are modelled. Verify whether any later tariff instrument or amendment exists. |
-| REG-006 | Open — high | Find and model all section 18B departmental directives and other delegated instruments. |
+| REG-006 | Open — critical | Locate and model section 18B directives for all five departments. The DBE Annual Report 2024/25 records DG approval of draft directives; the 27 March 2026 National Assembly question paper asks whether directives were tabled. Neither source proves Gazette publication or commencement. |
 | FORM-001 | Open — critical | Produce current field-level schemas for every prescribed form. The present 43-entry inventory is not a field-level model. |
 | FORM-002 | Partially complete | Form 6A non-service invariant is modelled. Complete form field mapping, information-flow paths, and any sourced disclosure exceptions. |
 | SEM-001 | Partially implemented; review pending | Sections 4(3) and 4(4) representative consent and child routes now have predicates. Complete cross-check of every capacity, form and procedural pathway in section 4(1)–(7). |
