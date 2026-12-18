@@ -1,13 +1,13 @@
 # Domestic Violence Act 116 of 1998 (South Africa)
 
 > **Source document:** supplied PDF `dva1998178.pdf` (58 pages).
-> **Consolidation status stated in source:** updated to 3 April 2024; last checked 19 September 2025.
-> **Editorial note:** This Markdown is a text conversion of the supplied PDF. The statutory wording has not been independently amended or legally verified. Page layout, line wrapping and table formatting have been adapted for Markdown; apparent source-text errors are retained rather than silently corrected.
+> **Consolidation status stated in source:** updated to 3 April 2024; last source review 18 December 2026; base consolidation remains updated to 3 April 2024, with later amendments separately reconciled.
+ > **Editorial note:** This Markdown is a text conversion of the supplied consolidated Act, whose base text is updated to 3 April 2024. Later primary-source amendments are separately reconciled in the instrument register and the relevant provisions below. The transcription has not been certified by the Government Printer or independently approved as legal advice. Page layout and table formatting have been adapted for Markdown.
 
 ---
 
-> [Last checked: 19 September 2025.*]
-> *The last time this Act was reviewed for updates.
+ > [Source review: 18 December 2026.*]
+> *The primary amendment sources and commencement materials were checked on this date; the supplied base consolidation itself remains updated to 3 April 2024.*
 
 > [Updated to 3 April 2024.**]
 > *Date of last changes incorporated into this Act.
@@ -27,7 +27,7 @@ August 2010 [ProcR 41, G. 33448]),
 Independent Police Investigative Directorate Act 1 of 2011 (GN 425, G. 34298, with effect from 1 April  
 2012 [ProcR 3, G. 35018]),  
 Domestic Violence Amendment Act 14 of 2021  
-(G. 45824 of 27 January 2014, with effect from 14 April 2023 [ProcR 117, G. 48419 of 14 April 2023];  
+(G. 45824 of 28 January 2022, with effect from 14 April 2023 [ProcR 117, G. 48419 of 14 April 2023];  
 [s 19A] s 26: 28 January 2022; [s 6A] s 12: To be proclaimed),  
 Judicial Matters Amendment Act 15 of 2023 (G. 50430 with effect from 3 April 2024).  
 
