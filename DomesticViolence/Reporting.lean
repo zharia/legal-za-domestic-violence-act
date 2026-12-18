@@ -97,7 +97,7 @@ theorem section2b_compliance_requires_residual_adult_route
 theorem section2b_compliance_requires_form_reasons_and_submission
     (f : Section2BReportFacts) (h : Section2BCompliant f) :
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
-  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 /-- Good-faith reporting protection is distinct from the duty to report. -/
 structure ReportingProtectionFacts where
