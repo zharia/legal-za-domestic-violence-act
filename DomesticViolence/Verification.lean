@@ -218,4 +218,21 @@ example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
     section18b_valid_issuance_includes_ndpp_consultation f h,
     section18b_valid_issuance_includes_saps_commissioner_consultation f h⟩
 
+
+example : section18CommencementDate = ⟨2023, 4, 14⟩ ∧
+    section18FirstSubmissionDeadline = ⟨2023, 10, 14⟩ :=
+  section18_first_submission_dates
+
+example (f : Section18ReportingFacts)
+    (h : Section18FirstSubmissionsCompliant f) :
+    f.ndppPolicySubmittedBySixMonths ∧
+      f.sapsInstructionsSubmittedBySixMonths :=
+  section18_first_submissions_require_both_policy_and_saps_instructions f h
+
+example (f : Section18ReportingFacts)
+    (h : Section18SixMonthlyReportingCompliant f) :
+    f.secretariatReportsSubmittedEverySixMonths ∧
+      f.sapsReportsSubmittedEverySixMonths :=
+  section18_reporting_requires_six_monthly_secretariat_and_saps_reports f h
+
 end DomesticViolenceAct
