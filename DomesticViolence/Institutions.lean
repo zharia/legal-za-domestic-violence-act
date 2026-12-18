@@ -214,10 +214,10 @@ structure MinisterialResponsibilityInterval where
   deriving DecidableEq, Repr
 
 def ministerialResponsibilityHistory : List MinisterialResponsibilityInterval :=
-  [ ⟨.justiceAndCorrectionalServices, "1998-12-15", some "2024-10-10",
+  [ ⟨.justiceAndCorrectionalServices, "1999-12-15", some "2024-06-18",
       "Domestic Violence Act 116 of 1998; Proclamation 199 of 2024 transfer baseline"⟩,
-    ⟨.justiceAndConstitutionalDevelopment, "2024-10-11", none,
-      "Proclamation 199 of 2024, GG 51368, 11 October 2024"⟩ ]
+    ⟨.justiceAndConstitutionalDevelopment, "2024-06-19", none,
+      "Proclamation 199 of 2024, GG 51368, 11 October 2024; transfer effective from assumption of office on 19 June 2024"⟩ ]
 
 theorem ministerial_responsibility_history_has_two_intervals :
     ministerialResponsibilityHistory.length = 2 := by decide
