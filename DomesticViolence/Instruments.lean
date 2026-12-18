@@ -22,21 +22,13 @@ theorem each_r3281_tariff_is_150_rand (event : ECSPTariffEvent) :
     ecspTariffRand event = 150 := rfl
 
 /-- R.3283 (GG 48419, 14 April 2023): amount determined under s 9(3)(i). -/
-def weaponForfeitureValueThresholdRand : Nat := 200
-def weaponThresholdEffectiveFrom : String := "14 April 2023"
-
 theorem r3283_weapon_value_threshold_is_200_rand :
     weaponForfeitureValueThresholdRand = 200 := rfl
 
-/-- The low-value limb is a comparison against the gazetted R200 threshold.
-It is not itself a forfeiture order: the statute says the court may order
-forfeiture where one of the listed proviso grounds is met. -/
-def BelowR3283WeaponThreshold (valueRand : Nat) : Prop :=
-  valueRand < weaponForfeitureValueThresholdRand
-
+/-- Equality with the gazetted threshold is not a value below that threshold. -/
 theorem value_equal_to_threshold_is_not_below :
-    ¬ BelowR3283WeaponThreshold weaponForfeitureValueThresholdRand := by
-  simp [BelowR3283WeaponThreshold]
+    ¬ (weaponForfeitureValueThresholdRand <
+      weaponForfeitureValueThresholdRand) := Nat.lt_irrefl _
 
 /-- R.3282 duty clusters; details are separately modelled below. -/
 inductive Section18ADirective
