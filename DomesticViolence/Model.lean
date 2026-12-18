@@ -198,6 +198,38 @@ structure ProtectionApplication where
   exParteInitiated : Prop
   supportingAffidavit : Option DocumentId := none
 
+/-- Section 4(3): representative applications require a functionary or
+another person with a material interest in the complainant's wellbeing.
+Written consent is required unless the court considers the application to
+be in the best interests of a child, or the court is of the opinion that the
+complainant cannot provide the required consent. -/
+structure RepresentativeApplicationFacts where
+  applicantIsFunctionary : Prop
+  applicantHasMaterialInterest : Prop
+  writtenConsentOfComplainant : Prop
+  complainantIsChild : Prop
+  courtConsidersApplicationInChildBestInterests : Prop
+  courtConsidersComplainantUnableToConsent : Prop
+
+def RepresentativeApplicationPermitted
+    (f : RepresentativeApplicationFacts) : Prop :=
+  (f.applicantIsFunctionary ∨ f.applicantHasMaterialInterest) ∧
+  (f.writtenConsentOfComplainant ∨
+    (f.complainantIsChild ∧ f.courtConsidersApplicationInChildBestInterests) ∨
+    f.courtConsidersComplainantUnableToConsent)
+
+theorem representative_application_requires_eligible_applicant
+    (f : RepresentativeApplicationFacts)
+    (h : RepresentativeApplicationPermitted f) :
+    f.applicantIsFunctionary ∨ f.applicantHasMaterialInterest := h.1
+
+theorem representative_application_requires_consent_or_statutory_exception
+    (f : RepresentativeApplicationFacts)
+    (h : RepresentativeApplicationPermitted f) :
+    f.writtenConsentOfComplainant ∨
+      (f.complainantIsChild ∧ f.courtConsidersApplicationInChildBestInterests) ∨
+      f.courtConsidersComplainantUnableToConsent := h.2
+
 /-- Section 4(4): a child may apply personally, and any person may apply
 on behalf of a child, without parental consent or assistance. Ages are
 explicit inputs; the predicate does not decide disputed age facts. -/
