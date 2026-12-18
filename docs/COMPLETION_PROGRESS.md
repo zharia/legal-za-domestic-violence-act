@@ -44,7 +44,11 @@ The pinned Lean 4.19.0 build and executable passed on the following runs:
 - 50392722126
 - 50392762644
 
-One intermediate run, 50392710360, failed because an earlier intermediate revision duplicated the R.3283 threshold declarations. The duplicate was removed; subsequent runs passed. Do not treat the failed intermediate commit as the current build result.
+Two intermediate runs failed and were corrected: 50392710360 failed because an earlier revision duplicated the R.3283 threshold declarations; 50393669112 failed because the first Form 6A field-count assertion expected 41 rather than the source-derived 40. The declarations and count were corrected, and subsequent runs passed. Do not treat either failed intermediate commit as the current build result.
+
+## Repository-wide static scan
+
+At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`, `admit`, `axiom`, `by trivial`, or `:= True` / `: Prop := True` placeholder matches. The only remaining `True` token is used as a witness in a contradiction proof; another occurrence is in a documentation comment. This is a useful proof-hole check, not a complete semantic-vacuity audit: the latter remains open.
 
 ## Outstanding work
 
@@ -58,6 +62,7 @@ One intermediate run, 50392710360, failed because an earlier intermediate revisi
 | REG-004 | Partially complete | R.3283 and R200 are modelled. Verify whether any later value determination exists and record full source-search evidence. |
 | REG-005 | Partially complete | R.3281 and its three R150 tariffs are modelled. Verify whether any later tariff instrument or amendment exists. |
 | REG-006 | Partially modelled; critical | Section 18B statutory issuance conditions and nine required subject areas are modelled, and all five departments are represented. Locate and model the actual departmental directives for all five departments. The DBE Annual Report 2024/25 records DG approval of draft directives; the 27 March 2026 National Assembly question paper asks whether directives were tabled. Neither source proves Gazette publication or commencement. |
+| REG-007 | Open — high | Audit section 19A reports to Parliament for late directives/regulations and subsequent reporting intervals; the 2026 parliamentary question asks whether the required reports were tabled, but no answer/report has been verified. |
 | FORM-001 | Partially complete; critical | Form 6A now has a 40-entry field-level inventory. Produce current field-level schemas for all other prescribed forms and verify the Form 6A field list against every official PDF page. |
 | FORM-002 | Partially complete | Form 6A non-service invariant is modelled. Complete form field mapping, information-flow paths, and any sourced disclosure exceptions. |
 | SEM-001 | Partially implemented; review pending | Sections 4(3) and 4(4) representative consent and child routes now have predicates. Complete cross-check of every capacity, form and procedural pathway in section 4(1)–(7). |
