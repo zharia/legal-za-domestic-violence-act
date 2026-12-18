@@ -80,7 +80,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 - National Instruction 7/1999 V04.00 is indexed but not paragraph-level formalised.
 - 25 external statutory dependencies are listed but not fully interfaced.
 - A static scan found no obvious proof-hole placeholders; a semantic-vacuity review remains open.
-- The latest section 18 code commits have no verified CI run in the available repository records; do not infer success from a successful GitHub write.
+- Section 18 model commit `3668d33470893fa4963f473b7083572096593210` passed run [50406620751](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406620751). The later regression-test commit `f7626ca86deae16a497f7ff26ceda6db369f96e5` has build success but its executable inventory step was still running at the latest check; await the exact run before claiming full CI success.
 
 ## Execution ledger
 
