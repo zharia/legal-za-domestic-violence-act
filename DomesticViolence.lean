@@ -7,5 +7,3 @@ import DomesticViolence.Regulations
 import DomesticViolence.Sanctions
 import DomesticViolence.Instruments
 import DomesticViolence.Prosecution
-
-import DomesticViolence.Verification
