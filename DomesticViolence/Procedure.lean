@@ -165,7 +165,7 @@ theorem no_automatic_appeal_stay (a : AppealState)
     (hNoSeparateOrder : ¬ a.executionSuspendedBySeparateCourtOrder) :
     ¬ AppealAloneSuspendsExecution a := by
   intro h
-  exact hAppeal h |>.elim
+  exact hNoSeparateOrder (h hAppeal)
 
 theorem final_order_eligibility_requires_service (e : FinalOrderEligibility)
     (h : EligibleForFinalOrder e) : e.properService := h.1
