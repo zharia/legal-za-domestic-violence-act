@@ -87,7 +87,7 @@ theorem subsection_coverage_has_every_component :
 
 /-- Statutory actors, kept distinct where the Act assigns different powers. -/
 inductive ActActor
-  | complainant | respondent | relatedPerson | child | adultReporter
+  | anyPerson | complainant | respondent | relatedPerson | child | adultReporter
   | functionary | sapsMember | peaceOfficer | court | clerk | sheriff
   | familyAdvocate | designatedSocialWorker | ecsp | stationCommander
   | directorGeneralJustice | directorGeneralCommunications
@@ -216,7 +216,7 @@ def wholeActRules : List ActRule :=
   ⟨.court,.power,.variationOrSetAside,"material change, good cause and proper service established","may vary or set aside; complainant application must be free and voluntary","s 10(2)"⟩,
   ⟨.clerk,.duty,.variationOrSetAside,"order varied or set aside","notify complainant and respondent","s 10(3)"⟩,
   ⟨.court,.power,.closedProceedingsAndPublicationBan,"proceedings under Act","limit attendance to listed persons and permitted support persons; may exclude where interests of justice","s 11(1)"⟩,
-  ⟨.court,.prohibition,.closedProceedingsAndPublicationBan,"identity of party may be revealed directly or indirectly","no person may publish identifying information; court may prohibit other publication subject to bona fide law-report exception","s 11(2)"⟩,
+  ⟨.anyPerson,.prohibition,.closedProceedingsAndPublicationBan,"identity of party may be revealed directly or indirectly","no person may publish identifying information; court may prohibit other publication subject to bona fide law-report exception","s 11(2)"⟩,
   ⟨.court,.entitlement,.jurisdictionAndNationalEnforcement,"complainant or respondent residence, study, business or employment, or cause of action within area","court has jurisdiction; no minimum residence period; order enforceable throughout Republic","s 12"⟩,
   ⟨.clerk,.duty,.serviceAndFeeAssistance,"document requires service","serve immediately by clerk, sheriff or peace officer at prescribed address; personal hand service in specified shared-residence cases; court may authorise alternative method","s 13(1)"⟩,
   ⟨.minister,.duty,.serviceAndFeeAssistance,"party lacks means to pay service fees","regulations must provide State financial assistance","s 13(2)"⟩,
@@ -225,7 +225,7 @@ def wholeActRules : List ActRule :=
   ⟨.court,.duty,.costs,"final protection order issued","must award specified service, provider-information and removal costs against respondent","s 15(2)"⟩,
   ⟨.court,.entitlement,.appealAndReview,"proceedings under Act","appeal and review rules of Magistrates' Courts Act and Superior Courts Act apply","s 16"⟩,
   ⟨.respondent,.prohibition,.offenceAndPenalty,"prohibition, condition, obligation or order under s 7","contravention is offence; penalty escalates on repeat conviction","s 17(1)(a)"⟩,
-  ⟨.adultReporter,.prohibition,.offenceAndPenalty,"publication breach, disobedience of publication direction or material wilful falsehood","offence with separate penalty band","s 17(1)(b)-(d)"⟩,
+  ⟨.anyPerson,.prohibition,.offenceAndPenalty,"publication breach, disobedience of publication direction or material wilful falsehood","offence with separate penalty band","s 17(1)(b)-(d)"⟩,
   ⟨.witness,.prohibition,.offenceAndPenalty,"failure to comply with witness subpoena/warning","offence; maximum six months or fine or both","s 17(2)"⟩,
   ⟨.ecsp,.prohibition,.offenceAndPenalty,"provider contravention listed in s 5B(11)","provider fine up to R10 000; employee fine or imprisonment up to six months or both","s 17(3)"⟩,
   ⟨.adultReporter,.prohibition,.offenceAndPenalty,"failure to report under s 2B(1)","offence; maximum three months or fine or both","s 17(4)"⟩,
