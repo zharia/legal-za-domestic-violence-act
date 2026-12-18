@@ -1,0 +1,65 @@
+# Source currency audit — 19 December 2026
+
+**Review date:** 19 December 2026 (South African time)  
+**Review scope:** targeted official-source refresh for commencement, ministerial responsibility, regulations and prescribed forms.  
+**Result:** new source evidence recorded; this is not a complete Gazette-currency certificate.
+
+## Findings
+
+### 1. Proclamation 199 of 2024 — transfer of ministerial responsibility
+
+Government Gazette 51368 of 11 October 2024, Proclamation 199 of 2024, made under section 97 of the Constitution, transfers the administration and powers/functions for the Domestic Violence Act 116 of 1998 from the Minister of Justice and Correctional Services to the Minister of Justice and Constitutional Development.
+
+Official source: https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf (the Domestic Violence Act entry appears in the schedule at Gazette page 242).
+
+**Legal treatment:** this is a transfer of administration and statutory powers/functions, not an amendment to the substantive text of the Domestic Violence Act. It affects the responsible-minister metadata and interpretation of later references to the minister responsible for administering the Act. It does not transfer the statutory functions assigned to the NDPP, SAPS National Commissioner, five section 18B Directors-General, or Director-General: Justice.
+
+**Model impact:** the existing generic `minister` actor and `ministerResponsibleForJustice` office descriptions should be versioned to distinguish the pre-transfer and post-transfer office-holder. No historical source text should be silently rewritten. A follow-on typed office/portfolio model and regression tests remain open.
+
+### 2. Current Justice Department prescribed-forms index
+
+The Department of Justice domestic-violence forms page was checked on 19 December 2026:
+
+https://www.justice.gov.za/forms/form_dva.htm
+
+It identifies Forms 1–6 as public-facing forms and marks Form 6 as updated 7 March 2025. It then separately labels a set of forms as issued by court officials only, including Forms 10, 12–17, 20, 22–23, 25, 27–33, 36–37, 39–40 and 42.
+
+The official page does not display every numerical form from 1 through 42 as an available downloadable form. Consequently, a field-level schema programme must be based on the actual extant prescribed forms and their intended issuers, not assume that every integer in the range is a separate applicant-completed form. The official regulations and Gazette Annexure remain the authoritative form source; the departmental index is current administrative status evidence.
+
+### 3. Section 6A commencement
+
+The official commencement evidence located remains Proclamation 117 of 2023, which expressly brought the 2021 Amendment Act into force except section 6A. No later official proclamation expressly commencing section 6A was located in this targeted review.
+
+Official source: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+**Model treatment:** retain `awaitingProclamation`. Absence from this targeted search is not proof that no later proclamation exists. A complete Gazette index review remains open.
+
+### 4. Regulations and amendments located
+
+The targeted source refresh located the original Domestic Violence Regulations, 2022 (R.3289, 14 April 2023), amendment R.5966 (7 March 2025), and amendment R.7372 (17 April 2026). The Justice Department form page continues to point to the 2022 Regulations and identifies Form 6 as updated on 7 March 2025. No later DVA regulations amendment was located in this targeted review.
+
+Sources:
+- R.3289: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf
+- R.5966: https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf
+- R.7372: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
+
+The R.7372 amendment inserts the regulation 1 definition of “sign”; it does not itself commence section 6A.
+
+## Explicit limitations
+
+This audit did not establish:
+- publication and commencement of all five departments' section 18B directives;
+- completion of section 19A reports or subsequent reporting intervals;
+- all six-monthly section 18(5) reports;
+- a complete official Gazette search across every relevant department and every Gazette issue through 19 December 2026;
+- page-by-page reconciliation of the principal Act and Schedule;
+- paragraph-level formalisation of all instruments or forms; or
+- independent legal review.
+
+## Required follow-up
+
+1. Add a typed, effective-dated ministerial responsibility record for Proclamation 199 of 2024 and verify any later transfer.
+2. Obtain the actual section 18B directive set and parliamentary/Gazette evidence.
+3. Obtain section 19A and section 18(5) reports and record each reporting interval separately.
+4. Build form schemas from the actual official PDF forms, with issuer/recipient and service classification.
+5. Complete the Gazette-by-Gazette amendment and commencement audit.
