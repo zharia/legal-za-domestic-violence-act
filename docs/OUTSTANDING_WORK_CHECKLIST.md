@@ -80,7 +80,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 - National Instruction 7/1999 V04.00 is indexed but not paragraph-level formalised.
 - 25 external statutory dependencies are listed but not fully interfaced.
 - A static scan found no obvious proof-hole placeholders; a semantic-vacuity review remains open.
-- Earlier runs passed, but their executable entry point imported only the Instruments module and did not compile the new Prosecution module or regression suite. The build graph has now been corrected: Main imports the full aggregate and Verification. Full-graph runs 109 (`50406928123`) and 111 (`50407049294`) exposed Lean proof errors in the newly included Prosecution module. The actual proof and regression-signature corrections are committed in `5013157` and `8d55688`; a successful exact-commit full-graph run is still required.
+- Earlier runs passed, but their executable entry point imported only the Instruments module and did not compile the new Prosecution module or regression suite. The build graph has now been corrected: Main imports the full aggregate and Verification. Full-graph runs 109–113 exposed proof errors in the Prosecution module and latent defects in the pre-existing regression suite. Corrections are committed in `af03265` and `837217c`; a successful exact-commit full-graph run is still required.
 
 ## Execution ledger
 
