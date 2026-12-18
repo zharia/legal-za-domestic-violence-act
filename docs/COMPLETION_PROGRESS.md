@@ -6,6 +6,9 @@
 
 ## Current result
 
+**Last CI-verified code commit:** 1d61b345639f384d696b8766b3115932d1930b52 (Lean build and executable successful; run 50393828548).
+
+
 **PARTIALLY COMPLETE**
 
 The repository is not legally or semantically complete. Recent changes remove four known vacuous legal predicates and add source-grounded models for several delegated instruments. The full statutory text, all prescribed forms, all directives and every operative rule have not yet been formally verified.
