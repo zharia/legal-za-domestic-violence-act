@@ -1,0 +1,41 @@
+# Sections 3 and 3A — source and formalisation record
+
+**Review date:** 19 December 2026  
+**Source:** official Justice Department consolidation of the Domestic Violence Act 116 of 1998, updated to GG 48419 (14 April 2023), read with sections 5 and 6 of the Domestic Violence Amendment Act 14 of 2021. These sections were substituted/inserted and commenced on 14 April 2023.
+
+- Consolidated Act: https://www.justice.gov.za/legislation/acts/1998-116.pdf
+- Amendment Act 14 of 2021: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Official Government source page: https://www.gov.za/documents/domestic-violence-act
+
+## Section 3 — arrest and assistance
+
+Section 3(1) is a discretionary warrantless arrest power. A peace officer must attend the scene of a domestic-violence incident and reasonably suspect that the respondent committed an act of domestic violence constituting an offence under any law. The subsection does **not** add the separate express requirement that the respondent be at the scene.
+
+Section 3(2) is a mandatory warrantless arrest duty. It expressly concerns a respondent at the scene and requires reasonable grounds to believe that the respondent committed an act of domestic violence constituting an offence containing an element of violence against a complainant. The reasonable-suspicion/discretionary route and reasonable-belief/mandatory route are not collapsed.
+
+Under section 3(3), the additional assistance duties attach to a peace officer contemplated in subsection (1) or (2) who is not an SAPS member and who responds to the incident:
+- arrange medical attention where necessary;
+- where no protection order has been issued and no application is pending, provide the prescribed accessible-shelter/public-health-establishment list;
+- if reasonably possible, hand the prescribed notice in the complainant's chosen official language and, if reasonably possible, explain it, including remedies and the right to lay a criminal complaint where applicable;
+- provide further assistance contemplated by section 18B.
+
+The conditional "where necessary" and "if reasonably possible" qualifications are represented as implications rather than unconditional duties. The section 18B further-assistance requirement remains mandatory in the model, while its operational detail depends on the still-unverified departmental directives.
+
+## Section 3A — entry of private residence to obtain evidence
+
+The power is limited to an SAPS member who:
+1. receives a report that an offence containing an element of physical violence was allegedly committed during a domestic-violence incident;
+2. reasonably suspects that a person who may furnish information about that alleged offence is in a private residence; and
+3. enters without a warrant for the purpose of interrogating that person and obtaining a statement.
+
+The member must audibly demand admission and notify the purpose of entry. If the occupier does not admit the member, force may be used only to the extent reasonably necessary to overcome resistance. This is a limited evidence-gathering power; the model does not treat it as a general search power or as authority to enter for unrelated purposes.
+
+## Lean mapping
+
+- `DomesticViolence/ArrestAndEntry.lean`: section 3(1) and (2) separate arrest predicates; section 3(3) non-SAPS assistance conditions; section 3A entry preconditions, mandatory announcement and constrained force.
+- `DomesticViolence/Verification.lean`: regression projections for the distinct arrest thresholds, conditional medical assistance, section 3A trigger, announcement and force constraint.
+- `DomesticViolence.lean`: aggregate import.
+
+## Known limits
+
+This is a formalisation of the cited statutory core, not the full operational law of arrest. It does not model Criminal Procedure Act arrest grounds generally, arrest execution, custody, rights on arrest, release/bail, use-of-force standards outside section 3A, evidentiary admissibility, statement voluntariness, SAPS standing orders or the full section 18B service protocols. National Instruction 7/1999 and relevant cross-statute interfaces remain separate outstanding work. No conclusion about the lawfulness of an actual arrest or entry follows without findings on the facts and applicable law.
