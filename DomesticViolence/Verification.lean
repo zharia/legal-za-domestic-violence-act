@@ -142,4 +142,23 @@ example : Form6AField.writtenConsentAttached.group =
 example : Form6AField.complainantOrRepresentativeSignature.group =
     .executionAndCommissioning := rfl
 
+
+/-- Section 17(1)(d) requires a qualifying affidavit or application
+declaration, wilfulness and materiality. -/
+example (f : FalseStatementOffenceFacts)
+    (h : FalseStatementOffenceConstituted f) :
+    (f.affidavitUnderSection8_4_a ∨
+      f.declarationRelatingToApplicationUnderAct) ∧
+    f.statementMadeWilfully ∧ f.statementFalseInMaterialRespect := h
+
+example (f : FalseStatementOffenceFacts)
+    (h : ¬ f.statementMadeWilfully) :
+    ¬ FalseStatementOffenceConstituted f :=
+  innocent_false_statement_is_not_this_offence f h
+
+example (f : FalseStatementOffenceFacts)
+    (h : ¬ f.statementFalseInMaterialRespect) :
+    ¬ FalseStatementOffenceConstituted f :=
+  immaterial_false_statement_is_not_this_offence f h
+
 end DomesticViolenceAct
