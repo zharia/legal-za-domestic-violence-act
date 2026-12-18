@@ -82,3 +82,11 @@ The section 18B directive requirement must be treated as a separate, critical wo
 - Annual report: https://www.gov.za/sites/default/files/gcis_document/202511/dbeannualreport20242025.pdf
 - Parliamentary question paper: https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf
 - No complete set of operative section 18B Gazette directives or section 19A compliance reports has yet been verified in this repository. The five departments and each reporting obligation must be checked individually. Draft approval must not be treated as legal commencement.
+
+
+## 7. Form 6A (J480) — field-level schema source
+
+- **Official current form:** https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf (Form 6A begins at PDF page 10; see the Department's domestic-violence forms page for current form status).
+- **Regulatory source:** R.5966, Government Gazette 52228, 7 March 2025, regulation 7(1A) and the substituted Annexure.
+- **Form title:** “Personal information for office use and not for service on respondent”.
+- **Model:** `DomesticViolence/Regulations.lean` enumerates 40 field groups/entries across complainant particulars, representative particulars, consent/capacity declaration, affected persons, witnesses and execution/commissioning. Repeated affected-person and witness information is represented as repeatable field groups; the inventory does not make every blank mandatory.\n- **Important distinction:** Form 6A's declaration about why written consent is said to be unnecessary is a form declaration, not a substitute for the statutory legal tests in section 4(3) and section 4(4). The current model keeps the form schema separate from those predicates.\n- **Remaining work:** validate every field against the complete official PDF and add equivalent field-level schemas for Forms 1–5 and 7–42. Confirm if the current Department form page has any later replacement.\n
