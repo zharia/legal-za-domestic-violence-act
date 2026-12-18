@@ -280,7 +280,7 @@ theorem mandatory_threshold_does_not_logically_imply_discretionary_threshold :
     ¬ (∀ a : ArrestAssessment,
       PeaceOfficerMustArrest a → PeaceOfficerMayArrest a) := by
   intro h
-  have impossible : False := h ⟨False, True⟩ True
+  have impossible : False := h ⟨False, True.intro⟩ True.intro
   exact impossible.elim
 
 structure BreachAssessment where
