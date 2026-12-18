@@ -25,6 +25,7 @@ inductive ReportRecipient
 /-- Evidence and process facts for the functionary route in section 2A(2). -/
 structure Section2AReportFacts where
   protectedClass : VulnerableComplainantClass
+  reporterIsFunctionary : Prop
   obtainedInCourseOfDuties : Prop
   informationEvaluated : Prop
   reasonableGroundsBeliefOrSuspicion : Prop
@@ -38,6 +39,7 @@ structure Section2AReportFacts where
 /-- The section 2A(2) mandatory core. Further services under paragraph (c)
 remain discretionary and are not made a condition of compliance. -/
 def Section2ACompliant (f : Section2AReportFacts) : Prop :=
+  f.reporterIsFunctionary ∧
   f.obtainedInCourseOfDuties ∧
   f.informationEvaluated ∧
   f.reasonableGroundsBeliefOrSuspicion ∧
@@ -49,6 +51,7 @@ def Section2ACompliant (f : Section2AReportFacts) : Prop :=
 
 theorem section2a_compliance_requires_all_mandatory_steps
     (f : Section2AReportFacts) (h : Section2ACompliant f) :
+    f.reporterIsFunctionary ∧
     f.obtainedInCourseOfDuties ∧
     f.informationEvaluated ∧
     f.reasonableGroundsBeliefOrSuspicion ∧
