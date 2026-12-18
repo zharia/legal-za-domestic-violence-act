@@ -680,3 +680,15 @@ The ontology distinguishes two non-interchangeable reporting pathways:
 The ontology keeps the report trigger, report process, risk assessment, further services, immunity, confidentiality and offence consequence as distinct concepts. Good-faith immunity is not the reporting duty; reporter-identity confidentiality is subject to the interests-of-justice exception. Further services under section 2A(2)(c) are a discretionary power after risk-assessment evaluation, not an extra element of the mandatory reporting sequence. Section 2B(4)'s offence consequence attaches to failure to comply with subsection (1), not automatically to every defect in a prescribed report.
 
 **Formal source and scope record:** [Sections 2A and 2B primary-source record](../source/sections-2a-2b-reporting.md). **Lean model:** `DomesticViolence/Reporting.lean`. This ontology does not supply the contents of forms or section 18B directives, nor does it decide whether a particular person's belief or suspicion meets the statutory standard.
+
+
+## 14. Sections 3 and 3A — arrest and evidence entry
+
+The section 3 arrest powers are not a single threshold:
+- **Section 3(1):** a peace officer attending the scene may arrest without warrant on reasonable suspicion that the respondent committed an act of domestic violence constituting an offence under any law. The subsection does not expressly require the respondent to be at the scene.
+- **Section 3(2):** a peace officer must arrest without warrant a respondent at the scene where there are reasonable grounds to believe the respondent committed an act of domestic violence constituting an offence containing an element of violence against a complainant.
+- **Section 3(3):** responding non-SAPS peace officers have additional assistance duties, with medical-necessity and reasonable-possibility qualifications and a conditional prescribed-notice branch where no protection order is issued and no application is pending.
+
+Section 3A is a separate SAPS evidence-gathering power. It requires a report of an alleged offence containing an element of physical violence during a domestic-violence incident, reasonable suspicion that a potential information-holder is in a private residence, and entry for interrogation and statement-taking. Audible demand and notification of purpose are mandatory; force after non-admission is constrained by reasonable necessity.
+
+**Formal source record:** [Sections 3 and 3A](../source/sections-3-3a-arrest-and-entry.md). **Lean model:** `DomesticViolence/ArrestAndEntry.lean`. This model is not a general warrantless-search authority and does not replace the Criminal Procedure Act, constitutional arrest safeguards or operational SAPS instructions.
