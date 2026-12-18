@@ -192,3 +192,10 @@ The National Instruction 21-topic index implementation is verified by GitHub Act
 - The Minister's official December 2025 statements say the National Policy Directives on Domestic Violence had been tabled and identify Part 28. The Basic Education 2024/25 Annual Report records approval of draft section 18B directives. Neither item supplies the complete final operative instruments. The actual Part 28 text and five final section 18B Gazette instruments remain open.
 
 **CI status:** no workflow run or combined status was returned for the section 18 implementation commits at the time of this update. The new Lean module must not be described as CI-verified until the exact commit has a successful run. The independent legal review remains outstanding.
+
+
+### Section 18 CI checkpoint — 19 December 2026
+
+GitHub Actions run [50406620751](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406620751) (run 104) completed successfully for code commit [3668d33470893fa4963f473b7083572096593210](https://github.com/zharia/legal-za-domestic-violence-act/commit/3668d33470893fa4963f473b7083572096593210). Pinned toolchain installation, Lake resolution, Lean build and executable inventory all passed. This verifies the section 18 model as of that commit.
+
+A subsequent commit [f7626ca86deae16a497f7ff26ceda6db369f96e5](https://github.com/zharia/legal-za-domestic-violence-act/commit/f7626ca86deae16a497f7ff26ceda6db369f96e5) adds further section 18 scope regression examples. Its run [50406698768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406698768) has completed the Lean build successfully; the executable inventory step is still running at this ledger update. Do not treat that later run as fully green until it completes.
