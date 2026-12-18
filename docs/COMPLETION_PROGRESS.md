@@ -115,4 +115,12 @@ At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`,
 
 ## Completion rule
 
-Do not report the project as complete until every critical item is closed with source, code, proof/test and documentation evidence. The green CI runs above establish that the current Lean code compiles and the inventory executable runs; they do not establish full legal-source currency, complete statutory semantics or legal-review approval.
+Do not report the project as complete until every critical item is closed with source, code, proof/test and documentation evidence. The green CI runs above establish that the current Lean code compiles and the inventory executable runs; they do not establish full legal-source currency, complete statutory semantics or legal-review approval. 
+
+## Additional source-currency work — 19 December 2026
+
+A targeted official-source refresh is recorded in [SOURCE_CURRENCY_AUDIT_2026-12-19.md](../source/SOURCE_CURRENCY_AUDIT_2026-12-19.md). It identified Proclamation 199 of 2024 (GG 51368, 11 October 2024), transferring administration and statutory powers/functions for the Act to the Minister of Justice and Constitutional Development. The instrument is now recorded in the delegated-instrument register. A typed effective-dated model of that transfer remains open.
+
+The Department of Justice forms index was also checked. It distinguishes Forms 1–6 from a selected set issued by court officials; it does not support treating all numbers 1–42 as applicant-completed forms. Form modelling must begin with the actual extant forms and their issuer/recipient/stage classifications.
+
+The targeted review found no later section 6A commencement proclamation or DVA Regulations amendment beyond R.7372, but this is not a complete Gazette-by-Gazette search and does not close source currency.
