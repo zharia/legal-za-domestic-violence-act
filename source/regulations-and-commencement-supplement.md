@@ -39,7 +39,7 @@ This supplement records the official delegated instruments required to operation
 - `DomesticViolence/Regulations.lean` enumerates all 37 regulations and the prescribed forms, including the additional Form 6A introduced in 2025.
 - It formalises the regulatory definition of older-person age thresholds, electronic service channels, original-document status for scanned/electronic/repository/portal documents, electronic oath sequencing, and the Form 6A non-service rule.
 - The complete procedural content of the prescribed forms is not yet represented. The present register records identity and function only; it must not be described as field-level form formalisation.
-- The Act's own section 6A remains marked as not commenced by the 2023 proclamation. The repository model does not assume that section has commenced.
+- The Act's own section 6A remains marked as not commenced by the 2023 proclamation. The Department's 3 December 2025 parliamentary reply also described section 6A as not yet commenced: https://www.justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html. A complete 2026 proclamation search remains outstanding, so this status is retained as the last verified source state rather than certified as current law.
 
 ## Source and currency caveat
 
