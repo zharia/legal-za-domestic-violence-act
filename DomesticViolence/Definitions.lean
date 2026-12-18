@@ -1,0 +1,219 @@
+import DomesticViolence.Model
+
+namespace DomesticViolenceAct
+
+/-- Statutory age test: child means a person under eighteen. -/
+def IsChild (ageInYears : Nat) : Prop := ageInYears < 18
+
+/-- The caregiver definition requires adulthood and either stated care connection. -/
+def IsCareGiver (ageInYears : Nat) (meetsDailyNeeds substantialContact : Prop) : Prop :=
+  18 < ageInYears ∧ (meetsDailyNeeds ∨ substantialContact)
+
+/-- The Act imports the definition of older person from external legislation. -/
+structure OlderPersonStatus where
+  qualifiesUnderOlderPersonsAct : Prop
+
+structure DisabilityStatus where
+  moderatelyToSeverelyLimited : Prop
+  impairmentDomain : DisabilityDomain
+inductive DisabilityDomain
+  | physical | sensory | communication | intellectual | mental | psychological
+  deriving DecidableEq, Repr
+
+/-- The Act's functionary class is partly enumerated and partly directive-designated. -/
+inductive FunctionaryClass
+  | medicalPractitioner
+  | healthCarePersonnel
+  | socialWorker
+  | publicHealthEstablishmentOfficial
+  | educator
+  | careGiver
+  | additionallyDesignated
+  deriving DecidableEq, Repr
+
+inductive DomesticRelationshipRoute
+  | marriedUnderLawCustomOrReligion
+  | cohabitingInNatureOfMarriage
+  | parentOrParentalResponsibility
+  | familyConsanguinityAffinityAdoption
+  | engagedDatingOrCustomaryOrIntimate
+  | closeRelationshipAndSharedResidence
+  deriving DecidableEq, Repr
+
+/-- These are the statutory alternatives; no duration floor is imposed here. -/
+def RelationshipRouteIsStatutory (r : DomesticRelationshipRoute) : Prop := True
+
+inductive CommunicationType
+  | nonElectronicCommunication
+  | electronicCommunication
+  deriving DecidableEq, Repr
+
+inductive ElectronicPayload
+  | voice | sound | data | text | video | animation | stillImage
+  | movingImage | simulatedOrManipulatedImage | combination
+  deriving DecidableEq, Repr
+
+inductive DisclosureAct
+  | sendToIntendedRecipient
+  | sendToOtherRecipient
+  | storeOnAccessibleNetwork
+  | provideLinkToStoredContent
+  deriving DecidableEq, Repr
+
+inductive NetworkKind
+  | electronicCommunicationsNetwork
+  | computerSystem
+  deriving DecidableEq, Repr
+
+inductive ServiceKind
+  | electronicCommunicationsService
+  | broadcastingService
+  deriving DecidableEq, Repr
+
+def WithinElectronicCommunicationsService (k : ServiceKind) : Prop :=
+  k = ServiceKind.electronicCommunicationsService
+
+inductive ResidenceKind
+  | building | house | room | shed | hut | tent | mobileHome | caravan | boat | otherPlace
+  deriving DecidableEq, Repr
+
+structure Residence where
+  id : Nat
+  kind : ResidenceKind
+  usedAsNaturalPersonResidence : Prop
+
+structure ResidenceRelation where
+  complainant : Person
+  respondent : Person
+  shared : Prop
+  complainantExclusivePart : Prop
+
+inductive PropertyInterest
+  | ownership
+  | possession
+  | control
+  | vestedInterest
+  deriving DecidableEq, Repr
+
+structure PropertyRelation where
+  complainant : Person
+  propertyId : Nat
+  interest : PropertyInterest
+
+inductive WeaponClass
+  | airgun
+  | ammunition
+  | imitationFirearm
+  | muzzleLoadingFirearm
+  | firearm
+  | handgun
+  | otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
+  deriving DecidableEq, Repr
+
+inductive AnimalWelfareConnection
+  | welfareAffectsComplainantWellbeing
+  | other
+  deriving DecidableEq, Repr
+
+/-- The statutory conduct category is coupled to its fact pattern elsewhere. -/
+structure ConductClassification where
+  form : ViolenceForm
+  harmBasis : HarmBasis
+  incident : IncidentId
+
+/-- Physical abuse includes withholding or threatening to withhold medication. -/
+inductive PhysicalAbuseMechanism
+  | physicalViolence
+  | threatOfPhysicalViolence
+  | deprivationOfLiberty
+  | threatOfDeprivationOfLiberty
+  | nonConsensualHarmfulSubstanceAdministration
+  | attemptedAdministration
+  | threatenedAdministration
+  | withholdingMedication
+  | threatToWithholdMedication
+  deriving DecidableEq, Repr
+
+inductive EconomicAbuseMechanism
+  | deprivationOfLegallyDueOrNecessaryResources
+  | unauthorisedDisposalOfHouseholdEffects
+  | unauthorisedUseOfFinancialResources
+  | coercionToRelinquishAssetOrIncomeControl
+  | coercionToSignFinancialManagementDocument
+  deriving DecidableEq, Repr
+
+inductive HarassmentMechanism
+  | followingWatchingStalkingPursuingAccosting
+  | loiteringNearRelevantPlace
+  | repeatedElectronicServiceContact
+  | repeatedDeliveryOrPlacement
+  | unauthorisedCommunicationAccess
+  | nonConsensualMonitoringOrTracking
+  | unauthorisedEntryIntoExclusiveArea
+  | interferenceWithExclusiveProperty
+  | abusiveCommunicationToComplainant
+  | abusiveCommunicationMadeAvailableToAnother
+  deriving DecidableEq, Repr
+
+inductive SexualHarassmentMechanism
+  | unwelcomeSexualAttention
+  | unwelcomeSexualConductOrCommunication
+  | promiseOfRewardForSexualCompliance
+  | threatOrReprisalForRefusal
+  deriving DecidableEq, Repr
+
+inductive SpiritualAbuseMechanism
+  | advocacyOfHatredConstitutingIncitement
+  | preventionOfConstitutionalReligiousOrConscienceFreedom
+  | manipulationOfBeliefsToJustifyAbuse
+  deriving DecidableEq, Repr
+
+inductive ControllingBehaviourMechanism
+  | isolationFromSupport
+  | exploitationForPersonalGain
+  | deprivationOfIndependenceResistanceOrEscape
+  | regulationOfEverydayBehaviour
+  deriving DecidableEq, Repr
+
+/-- Residual conduct is not an unrestricted category: its harm threshold remains. -/
+structure ResidualConductFacts where
+  intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating : Prop
+  directedAtComplainant : Prop
+  harmOrReasonableBeliefOfHarm : Prop
+
+def ResidualConductQualifies (f : ResidualConductFacts) : Prop :=
+  f.intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating ∧
+  f.directedAtComplainant ∧ f.harmOrReasonableBeliefOfHarm
+
+/-- Intimidation additionally contains the statutory compulsion/abstention intent. -/
+structure IntimidationFacts where
+  specifiedThreatOrViolenceOrLibertyDeprivation : Prop
+  intentToCompelLawfulActOrAbstention : Prop
+
+def IntimidationQualifies (f : IntimidationFacts) : Prop :=
+  f.specifiedThreatOrViolenceOrLibertyDeprivation ∧
+  f.intentToCompelLawfulActOrAbstention
+
+/-- Related-person abuse must be capable in context of harming the complainant. -/
+structure RelatedPersonAbuseFacts where
+  specifiedThreatOrActAgainstRelatedPersonOrComplainant : Prop
+  capableInCircumstancesOfHarmingComplainant : Prop
+
+def RelatedPersonAbuseQualifies (f : RelatedPersonAbuseFacts) : Prop :=
+  f.specifiedThreatOrActAgainstRelatedPersonOrComplainant ∧
+  f.capableInCircumstancesOfHarmingComplainant
+
+theorem child_iff_under_eighteen (age : Nat) :
+    IsChild age ↔ age < 18 := Iff.rfl
+
+theorem residual_conduct_requires_harm_threshold (f : ResidualConductFacts)
+    (h : ResidualConductQualifies f) : f.harmOrReasonableBeliefOfHarm := h.2.2
+
+theorem intimidation_requires_compulsion_intent (f : IntimidationFacts)
+    (h : IntimidationQualifies f) : f.intentToCompelLawfulActOrAbstention := h.2
+
+theorem related_person_abuse_requires_complainant_harm_link
+    (f : RelatedPersonAbuseFacts) (h : RelatedPersonAbuseQualifies f) :
+    f.capableInCircumstancesOfHarmingComplainant := h.2
+
+end DomesticViolenceAct
