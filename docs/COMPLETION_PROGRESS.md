@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** 7a743b75b4a26b1d8f075793e36732543e9c796c (Lean build and executable successful; run 50395320041).
+**Last CI-verified code commit:** f72a8a79473fe76c40f20bc84492d491efc32d98 (Lean build and executable successful; run 50408845985).
 
 
 **PARTIALLY COMPLETE**
@@ -244,4 +244,4 @@ Added `DomesticViolence/Reporting.lean` and imported it into the aggregate libra
 
 Added compile-time regression projections in `DomesticViolence/Verification.lean`, a primary-source record at `source/sections-2a-2b-reporting.md`, and README documentation. Sources: official Justice consolidation and Domestic Violence Amendment Act 14 of 2021, sections 4–5.
 
-**Limitations retained:** no claim is made that the report forms, risk-assessment methodology, data-retention/disclosure workflow, or section 18B services directives have been fully modelled. The mental-state and reasonable-grounds thresholds remain explicit facts for evaluation, not inferred conclusions. This increment is partial closure of B3 only. CI for the exact verification commit is pending at the time of this ledger entry.
+**Limitations retained:** no claim is made that the report forms, risk-assessment methodology, data-retention/disclosure workflow, or section 18B services directives have been fully modelled. The mental-state and reasonable-grounds thresholds remain explicit facts for evaluation, not inferred conclusions. This increment is partial closure of B3 only. Exact-commit CI run [50408845985](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50408845985) passed for code commit `f72a8a79473fe76c40f20bc84492d491efc32d98`, including pinned Lean installation, Lake resolution, full build and executable inventory. This verifies compilation and smoke execution, not statutory completeness or legal correctness.
