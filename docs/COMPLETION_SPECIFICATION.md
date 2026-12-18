@@ -75,6 +75,21 @@ A 3 December 2025 Ministerial parliamentary oral reply states that the National 
 
 Official evidence: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
 
+
+### 2.2C Judicial Matters Amendment Act 15 of 2023 — section 17(1)(d)
+
+- Reconcile section 19 of Act 15 of 2023 (GG 50430, 3 April 2024) with section 17(1)(d) of the principal Act.
+- The offence must cover both (i) an affidavit referred to in section 8(4)(a), and (ii) a declaration relating to any application contemplated in the Act.
+- Require wilfulness and a false statement in a material respect as separate elements.
+- Preserve the section 17(1)(ii) first/repeat conviction penalty band for paragraphs (b), (c) and (d).
+- Add negative tests for absence of the qualifying document vehicle, absence of wilfulness and absence of materiality.
+- Official Act: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+
+
+### 2.2D Section 19A actual calendar dates and reporting responsibility
+
+The formal model must anchor the statutory twelve-month period to the assent date of the Domestic Violence Amendment Act 14 of 2021 (28 January 2022), not to an arbitrary relative duration. The submission deadline is 28 January 2023. Where the instrument was not submitted in time, the report of failure and reasons is due before the end of the following month, 28 February 2023. Keep distinct (a) timely submission, (b) the failure-report duty, and (c) the statutory preservation of validity for an instrument submitted late and thereafter issued/made. Audit actual reports for section 18A directives, each section 18B departmental directive set, and section 19 regulations separately.
+
 ### 2.3 Whole-Act semantic coverage
 
 - DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 90 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
