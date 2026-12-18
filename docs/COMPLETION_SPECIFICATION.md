@@ -69,6 +69,12 @@ Official evidence leads:
 - Department of Basic Education Annual Report 2024/25: https://www.gov.za/sites/default/files/gcis_document/202511/dbeannualreport20242025.pdf
 - National Assembly Internal Question Paper No. 11 of 2026 (questions 1875–1876): https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf
 
+### 2.2B Section 18(2) prosecution directives
+
+A 3 December 2025 Ministerial parliamentary oral reply states that the National Policy Directives on Domestic Violence for prosecutors had been tabled. This is a separate statutory stream from clerk directives under section 18A and five-department directives under section 18B. Obtain the actual instrument, identify its issuing authority and statutory basis, establish tabling and effective dates, and formalise its operative paragraphs. Do not treat this as evidence that section 18A/18B or section 19A reporting requirements have been met.
+
+Official evidence: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+
 ### 2.3 Whole-Act semantic coverage
 
 - DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 90 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
