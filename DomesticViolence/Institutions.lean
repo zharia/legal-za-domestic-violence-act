@@ -80,7 +80,11 @@ def coreRules : List NormativeRule :=
     ⟨.ndpp, .must, "prosecution policy required under sectionRef 18", .issueProsecutionPolicy, sectionRef 18⟩,
     ⟨.nationalCommissioner, .must, "national instructions required under sectionRef 18", .issuePoliceInstructions, sectionRef 18⟩,
     ⟨.directorGeneral, .must, "directives for clerks required under sectionRef 18A", .issueClerkDirectives, ⟨18, some 1, none⟩⟩,
-    ⟨.healthDepartment, .must, "departmental directives required under sectionRef 18B and consultation conditions met", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.healthDepartment, .must, "section 18B joint departmental directives; prescribed consultations completed", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.socialDevelopmentDepartment, .must, "section 18B joint departmental directives; prescribed consultations completed", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.basicEducationDepartment, .must, "section 18B joint departmental directives; prescribed consultations completed", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.higherEducationDepartment, .must, "section 18B joint departmental directives; prescribed consultations completed", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.communicationsDepartment, .must, "section 18B joint departmental directives; prescribed consultations completed", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
     ⟨.minister, .may, "regulations considered necessary or expedient under sectionRef 19", .makeRegulations, sectionRef 19⟩,
     ⟨.civilianSecretariat, .must, "statutory reporting and oversight trigger arises", .reportToParliament, sectionRef 18⟩ ]
 
