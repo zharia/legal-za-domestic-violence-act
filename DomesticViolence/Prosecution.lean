@@ -35,10 +35,10 @@ def Section18ProtectedProsecution.Qualifies
     (p : Section18ProtectedProsecution) : Prop :=
   (p.offenceClass = .contraventionOfSection17_1_a ∨
     (p.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
-      p.offenceAgainstPersonInDomesticRelationship)) ∧
-  (p.aggravating.grievousBodilyHarmInflictedOnComplainantOrRelatedPerson ∨
-   p.aggravating.dangerousWoundInflictedOnComplainantOrRelatedPerson ∨
-   p.aggravating.complainantOrRelatedPersonThreatenedWithWeapon)
+      p.offenceAgainstPersonInDomesticRelationship ∧
+      (p.aggravating.grievousBodilyHarmInflictedOnComplainantOrRelatedPerson ∨
+       p.aggravating.dangerousWoundInflictedOnComplainantOrRelatedPerson ∨
+       p.aggravating.complainantOrRelatedPersonThreatenedWithWeapon)))
 
 /-- Section 18(1) recognises authority from a DPP, or from a senior
 prosecutorial-authority member designated in writing by a DPP. -/
@@ -119,6 +119,8 @@ theorem section18_authority_requires_written_dpp_designation
     (h : a.Valid)
     (hOffice : a.office = .seniorMemberDesignatedInWritingByDPP) :
     a.writtenDesignationByDPP := by
-  exact h.2.resolve_left (by decide)
+  rcases h.2 with hDpp | hSenior
+  · cases (by simpa [hOffice] using hDpp : False)
+  · exact hSenior.2
 
 end DomesticViolenceAct
