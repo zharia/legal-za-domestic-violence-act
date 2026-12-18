@@ -356,4 +356,22 @@ example : section18TestWeaponThreat.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
     section18TestWeaponThreat]
 
+
+/-- Section 18(2): the NDPP's directive duty requires both consultation
+stages and issuance covering offences arising from domestic violence. -/
+example (f : Section18PolicyDirectiveFacts)
+    (h : Section18PolicyDirectiveDutySatisfied f) :
+    f.ministerConsulted ∧ f.directorsOfPublicProsecutionsConsulted :=
+  section18_2_requires_both_consultation_stages f h
+
+example (f : Section18PolicyDirectiveFacts)
+    (h : Section18PolicyDirectiveDutySatisfied f) :
+    f.ndppDeterminesProsecutionPolicy ∧ f.policyDirectivesIssued :=
+  section18_2_requires_policy_and_directives f h
+
+example (f : Section18PolicyDirectiveFacts)
+    (h : Section18PolicyDirectiveDutySatisfied f) :
+    f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident :=
+  section18_2_directives_cover_domestic_violence_offences f h
+
 end DomesticViolenceAct
