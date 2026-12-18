@@ -244,4 +244,17 @@ example (coverage : Section18BDirectiveCoverage)
   complete_section18b_coverage_includes_each_required_subject
     coverage h subject hRequired
 
+
+example (issuance : Section18BIssuanceFacts)
+    (coverage : Section18BDirectiveCoverage)
+    (h : Section18BDirectiveSetCompliant issuance coverage) :
+    Section18BIssuanceValid issuance :=
+  compliant_section18b_directive_set_has_valid_issuance issuance coverage h
+
+example (issuance : Section18BIssuanceFacts)
+    (coverage : Section18BDirectiveCoverage)
+    (h : Section18BDirectiveSetCompliant issuance coverage) :
+    Section18BSubjectCoverageComplete coverage :=
+  compliant_section18b_directive_set_covers_all_required_subjects issuance coverage h
+
 end DomesticViolenceAct
