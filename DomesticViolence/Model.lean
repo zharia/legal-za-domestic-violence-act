@@ -198,8 +198,30 @@ structure ProtectionApplication where
   exParteInitiated : Prop
   supportingAffidavit : Option DocumentId := none
 
-/-- A child may apply, or have an application made, without parental consent. -/
-def ChildApplicationPermittedWithoutParentalConsent : Prop := True
+/-- Section 4(4): a child may apply personally, and any person may apply
+on behalf of a child, without parental consent or assistance. Ages are
+explicit inputs; the predicate does not decide disputed age facts. -/
+structure ChildApplicationFacts where
+  applicantAgeInYears : Nat
+  complainantAgeInYears : Nat
+  applicantActsOnBehalfOfComplainant : Bool
+
+def ChildApplicationPermittedWithoutParentalConsent
+    (f : ChildApplicationFacts) : Prop :=
+  f.applicantAgeInYears < 18 ∨
+    (f.applicantActsOnBehalfOfComplainant = true ∧
+      f.complainantAgeInYears < 18)
+
+theorem child_can_apply_without_parental_consent
+    (f : ChildApplicationFacts) (hChild : f.applicantAgeInYears < 18) :
+    ChildApplicationPermittedWithoutParentalConsent f := Or.inl hChild
+
+theorem person_can_apply_on_behalf_of_child_without_parental_consent
+    (f : ChildApplicationFacts)
+    (hRepresentative : f.applicantActsOnBehalfOfComplainant = true)
+    (hChild : f.complainantAgeInYears < 18) :
+    ChildApplicationPermittedWithoutParentalConsent f :=
+  Or.inr ⟨hRepresentative, hChild⟩
 
 inductive JurisdictionBasis
   | complainantResidenceStudyBusinessEmployment
@@ -211,8 +233,10 @@ structure Jurisdiction where
   court : Court
   basis : JurisdictionBasis
 
-/-- Protection orders are enforceable throughout the Republic. -/
-def EnforceableThroughoutRepublic (_o : ProtectionOrder) : Prop := True
+/-- Section 12(3): once issued, a protection order is enforceable throughout
+the Republic. Territorial enforceability is not a jurisdictional basis for
+issuing the order; issuance remains an explicit premise. -/
+def EnforceableThroughoutRepublic (o : ProtectionOrder) : Prop := o.issued
 
 structure ServiceRecord where
   document : DocumentId
@@ -428,8 +452,8 @@ def PrivacyConstraints.Satisfied (p : PrivacyConstraints) : Prop :=
   p.repositoryAccessControlledByDirective
 
 theorem national_enforceability_is_separate_from_local_jurisdiction
-    (o : ProtectionOrder) : EnforceableThroughoutRepublic o := by
-  trivial
+    (o : ProtectionOrder) (hIssued : o.issued) :
+    EnforceableThroughoutRepublic o := hIssued
 
 theorem order_effect_requires_issue_and_service
     (o : ProtectionOrder) (h : o.effective) :
