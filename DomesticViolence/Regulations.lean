@@ -1,0 +1,190 @@
+import DomesticViolence.WholeAct
+
+/-!
+# Domestic Violence Regulations, 2022 and 2025 amendment
+
+Delegated instruments are included because section 1 of the Act defines
+"this Act" to include the regulations. This module models the 37 regulations,
+their forms, and the 7 March 2025 amendment to regulation 7 and Form 6.
+The register is anchored to Government Gazette 48428 (14 April 2023) and
+Government Gazette 52228 (7 March 2025).
+-/
+
+namespace DomesticViolenceAct
+
+structure RegulationEntry where
+  number : Nat
+  title : String
+  enablingSection : String
+  operationalSubject : String
+  deriving Repr
+
+def regulationRegister : List RegulationEntry :=
+  [ ⟨1,"Definitions and interpretation","s 19","Electronic service, ICMS, material interest, official languages, older-person age thresholds, online portal, social media, electronic documents and oaths"⟩,
+    ⟨2,"Notice containing information","s 2(b)","Prescribed notice substantially corresponding with Form 1"⟩,
+    ⟨3,"Explanation of notice","s 2(c)","SAPS explanation, handover, reading, rights clarification, referrals and online application information"⟩,
+    ⟨4,"Submission of report and risk assessment by functionary","s 2A(2)(a)","Functionary report form and hand/electronic submission"⟩,
+    ⟨5,"Reporting of knowledge, belief or suspicion","s 2B(2)(a)","Adult report affidavit and hand/electronic submission"⟩,
+    ⟨6,"List of particulars and notice","s 3(3)(b)","Shelter/public-health list and peace-officer notice"⟩,
+    ⟨7,"Manner of applying for protection order","s 4","Application form, supporting information, personal-information separation and Form 6A"⟩,
+    ⟨8,"Clerk information to unrepresented applicant","s 4(2)","Information and assistance by clerk of court"⟩,
+    ⟨9,"Repository capture","ss 4(7), 5(3)-(8), 6(6)","Applications, affidavits, orders, warrants, service returns and prescribed records"⟩,
+    ⟨10,"Safety monitoring notice","s 4A","Application, notice, monitoring and prescribed service/capture"⟩,
+    ⟨11,"Interim protection order and service","s 5(2)-(3)","Prescribed interim order and service package"⟩,
+    ⟨12,"Notice to show cause and service","s 5(4)-(5)","Notice, application and supporting affidavit service"⟩,
+    ⟨13,"Service of interim order and warrant on complainant","s 5(7)-(8)","Complainant copy, warrant, service return and police-station forwarding"⟩,
+    ⟨14,"Subpoena of witness or production","s 5A","Subpoena form and prescribed manner"⟩,
+    ⟨15,"Provider direction and service","s 5B(1)-(2)","Direction to ECSP and prescribed service"⟩,
+    ⟨16,"Provider furnishing information","s 5B(1),(3)","Provider affidavit and information particulars"⟩,
+    ⟨17,"Provider extension or cancellation","s 5B(3)","Application and affidavit for extension or cancellation"⟩,
+    ⟨18,"Additional provider evidence","s 5B(4),(6)","Court request and provider affidavit"⟩,
+    ⟨19,"Provider outcome notice","s 5B(4)(d)","Notification of outcome to provider"⟩,
+    ⟨20,"Removal or disabling access","s 5B(6)","Removal order, provider affidavit and variation order"⟩,
+    ⟨21,"Provider list and changes","s 5B(8)","Provider particulars, updates and availability to courts"⟩,
+    ⟨22,"Refund of provider tariff","s 5B(10)","Refund where State-paid costs are recoverable"⟩,
+    ⟨23,"Final protection order","s 6","Prescribed final-order forms for interim and no-interim routes"⟩,
+    ⟨24,"Extended hearing date","s 6(2A)-(2B)","Notification of extended or new return date"⟩,
+    ⟨25,"Warrant of arrest","s 8(1)","Prescribed warrant form"⟩,
+    ⟨26,"Second or further warrant","s 8(3)","Affidavit for replacement warrant"⟩,
+    ⟨27,"Affidavit regarding contravention","s 8(4)","Complainant affidavit alleging breach"⟩,
+    ⟨28,"Notice to respondent to appear","s 8(4)(c)","Notice-to-appear form and service"⟩,
+    ⟨29,"Final order firearm notification","s 9(4)","Station commander and National Commissioner notification"⟩,
+    ⟨30,"Variation or setting aside","s 10","Application for variation or discharge"⟩,
+    ⟨31,"Notice of variation or setting aside","s 10(3)","Notice to parties after variation or discharge"⟩,
+    ⟨32,"Service and filing","ss 5B, 13, 15","Service fees, filing and prescribed alternative service routes"⟩,
+    ⟨33,"Appeals and reviews","s 16","Appeal/review notices, court outcomes and repository capture"⟩,
+    ⟨34,"Financial assistance","ss 13(2), 19(1)(b)","State payment of service costs for parties without means and witness assistance"⟩,
+    ⟨35,"Granting of legal aid","s 19(1)(c)","Application of legal-aid regulations to specified parties"⟩,
+    ⟨36,"Repeal and transitional provisions","s 21","Repeal of 1999 regulations and saving of prior acts"⟩,
+    ⟨37,"Short title and commencement","s 19","Domestic Violence Regulations, 2022; commencement on Gazette publication"⟩ ]
+
+theorem regulation_register_count : regulationRegister.length = 37 := by decide
+
+structure PrescribedForm where
+  label : String
+  subject : String
+  deriving Repr
+
+def prescribedForms : List PrescribedForm :=
+  [ ⟨"Form 1","Notice handed and explained to complainant by police official"⟩,
+    ⟨"Form 2","Functionary report and risk assessment"⟩,
+    ⟨"Form 3","Adult affidavit reporting knowledge, belief or suspicion"⟩,
+    ⟨"Form 4","Accessible shelters and public health establishments list"⟩,
+    ⟨"Form 5","Notice handed and explained by peace officer"⟩,
+    ⟨"Form 6","Application for protection order"⟩,
+    ⟨"Form 6A","Personal information for office use and not for service on respondent"⟩,
+    ⟨"Form 7","Consent for another person to apply on behalf of complainant"⟩,
+    ⟨"Form 8","Information notice to unrepresented complainant"⟩,
+    ⟨"Form 9","Application for domestic violence safety monitoring notice"⟩,
+    ⟨"Form 10","Domestic violence safety monitoring notice/order"⟩,
+    ⟨"Form 11","SAPS report to court"⟩,
+    ⟨"Form 12","Interim protection order"⟩,
+    ⟨"Form 13","Notice to respondent to show cause"⟩,
+    ⟨"Form 14","Subpoena for witness"⟩,
+    ⟨"Form 15","Subpoena for book, document or object"⟩,
+    ⟨"Form 16","ECSP direction to furnish information"⟩,
+    ⟨"Form 17","Order regarding ECSP costs"⟩,
+    ⟨"Form 18","ECSP affidavit furnishing information"⟩,
+    ⟨"Form 19","ECSP extension or cancellation application"⟩,
+    ⟨"Form 20","Court request for additional evidence on extension"⟩,
+    ⟨"Form 21","ECSP affidavit furnishing additional extension evidence"⟩,
+    ⟨"Form 22","Notice to ECSP of application outcome"⟩,
+    ⟨"Form 23","Order to remove or disable access to electronic communication"⟩,
+    ⟨"Form 24","ECSP application to set aside or amend removal order"⟩,
+    ⟨"Form 25","Court request for additional evidence on removal-order challenge"⟩,
+    ⟨"Form 26","ECSP affidavit furnishing additional evidence on removal-order challenge"⟩,
+    ⟨"Form 27","Order setting aside or amending removal order"⟩,
+    ⟨"Form 28","Order for refund of ECSP costs paid by State"⟩,
+    ⟨"Form 29","Final protection order after interim order"⟩,
+    ⟨"Form 30","Final protection order where no interim order issued"⟩,
+    ⟨"Form 31","Order extending or discharging interim protection order"⟩,
+    ⟨"Form 32","Notification of next hearing date"⟩,
+    ⟨"Form 33","Warrant of arrest"⟩,
+    ⟨"Form 34","Affidavit for second or further warrant"⟩,
+    ⟨"Form 35","Affidavit regarding contravention of protection order"⟩,
+    ⟨"Form 36","Notice to appear before court"⟩,
+    ⟨"Form 37","Information to station commander and National Commissioner"⟩,
+    ⟨"Form 38","Application for variation or setting aside"⟩,
+    ⟨"Form 39","Notice of variation or setting aside"⟩,
+    ⟨"Form 40","Return of service"⟩,
+    ⟨"Form 41","Request for authorisation of alternative service"⟩,
+    ⟨"Form 42","Court order authorising alternative service"⟩ ]
+
+theorem prescribed_forms_count : prescribedForms.length = 43 := by decide
+
+/-- Regulations 1(2): scans, electronic documents and repository/portal
+uploads and downloads are treated as originals. -/
+inductive ElectronicDocumentOrigin
+  | scannedFromOriginal | createdElectronically | uploadedToRepository
+  | downloadedFromRepository | uploadedToPortal | downloadedFromPortal
+  deriving DecidableEq, Repr
+
+def IsOriginalUnderRegulation1 (_origin : ElectronicDocumentOrigin) : Prop := True
+
+/-- Regulation 1(3): electronic oath/affirmation is administered only after
+the document has been signed, using audio-visual communication. -/
+structure ElectronicOathSequence where
+  documentSignedFirst : Prop
+  audioVisualCommunication : Prop
+  clerkAdministersOathOrAffirmation : Prop
+
+def ElectronicOathCompliant (s : ElectronicOathSequence) : Prop :=
+  s.documentSignedFirst ∧ s.audioVisualCommunication ∧
+  s.clerkAdministersOathOrAffirmation
+
+/-- Regulation 1 age thresholds for "older person". The Act imports this
+concept from the Older Persons Act; the regulation supplies the age test. -/
+inductive RegulatorySex | male | female
+  deriving DecidableEq, Repr
+
+def IsOlderPersonUnderRegulations (sex : RegulatorySex) (age : Nat) : Prop :=
+  match sex with
+  | .male => 65 ≤ age
+  | .female => 60 ≤ age
+
+/-- Regulation 1: electronic service channels are explicitly enumerated. -/
+inductive ElectronicServiceChannel
+  | facsimile | email | sms | mms | socialMedia
+  deriving DecidableEq, Repr
+
+/-- The 2025 amendment separates sensitive applicant identity particulars
+from the application served on the respondent. -/
+structure Form6InformationHandling where
+  personalParticularsRecordedOnForm6A : Prop
+  form6AKeptForOfficeUse : Prop
+  form6AServedOnRespondent : Prop
+
+def Form6HandlingCompliant (f : Form6InformationHandling) : Prop :=
+  f.personalParticularsRecordedOnForm6A ∧ f.form6AKeptForOfficeUse ∧
+  ¬ f.form6AServedOnRespondent
+
+theorem form6a_must_not_be_served
+    (f : Form6InformationHandling) (h : Form6HandlingCompliant f) :
+    ¬ f.form6AServedOnRespondent := h.2.2
+
+theorem electronic_oath_requires_prior_signature
+    (s : ElectronicOathSequence) (h : ElectronicOathCompliant s) :
+    s.documentSignedFirst := h.1
+
+/-- Regulations 2022 are amended by Government Notice R.5966 of 7 March 2025:
+regulation 7(1A) and the replacement Form 6 / new Form 6A arrangement. -/
+structure RegulationAmendment where
+  gazetteNumber : String
+  date : String
+  amendsRegulation7 : Prop
+  substitutesForm6Part1 : Prop
+  substitutesForm6Part2WithForm6A : Prop
+  personalInformationNotServed : Prop
+
+def Amendment2025Compliant (a : RegulationAmendment) : Prop :=
+  a.amendsRegulation7 ∧ a.substitutesForm6Part1 ∧
+  a.substitutesForm6Part2WithForm6A ∧ a.personalInformationNotServed
+
+def amendment2025 : RegulationAmendment :=
+  ⟨"52228","7 March 2025",True,True,True,True⟩
+
+theorem 2025_regulations_amendment_preserves_privacy :
+    amendment2025.personalInformationNotServed := by
+  exact amendment2025.right.right.right
+
+end DomesticViolenceAct
