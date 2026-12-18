@@ -6,7 +6,7 @@
 
 ## Current result
 
-**Last CI-verified code commit:** 1d61b345639f384d696b8766b3115932d1930b52 (Lean build and executable successful; run 50393828548).
+**Last CI-verified code commit:** 61f9f28313ad02e3e4efe49c18da0697096fd456 (Lean build and executable successful; run 50394363839).
 
 
 **PARTIALLY COMPLETE**
@@ -94,7 +94,7 @@ At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`,
 - Judicial Matters Amendment Act 15 of 2023, GG 50430 (3 April 2024), section 19, substitutes DVA section 17(1)(d) to include declarations relating to any application under the Act, alongside the specified section 8(4)(a) affidavit. This is now modelled with separate wilfulness and materiality elements. Official text: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf.
 
 - The base Act transcription remains updated to 3 April 2024. The 2024 Judicial Matters Amendment section 17(1)(d) correction is now formally modelled and source-recorded; the 2026 R.7372 regulatory amendment is separately modelled. The entire base consolidation has still not been reconciled page-by-page against all primary sources.
-- The official Justice legislation page for the Act continues to identify provisions not yet proclaimed; the Department's 3 December 2025 parliamentary reply specifically identifies section 6A as not yet commenced. A 2026 official proclamation search is still required before treating this as the current legal state.
+- Section 6A commencement remains unresolved. The official Act text continues to mark it as pending proclamation; the Minister's 3 December 2025 parliamentary reply expressly says the 2021 Amendment Act remains in force except section 6A. A 29 September 2026 Justice speech broadly says the Amendment Act has been operationalised, but does not identify a section 6A proclamation or Gazette number. No official proclamation bringing section 6A into force was located in the 18 December 2026 source search. Do not infer commencement from the broad speech; verify an actual Gazette proclamation before changing the model.
 - R.3281, R.3282 and R.3283 are available as official Justice Department Gazette PDFs:
 - https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3281-DVAA-Tarrifs-ECSP.pdf
 - https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf
