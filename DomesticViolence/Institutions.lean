@@ -62,27 +62,27 @@ structure NormativeRule where
   anchor : SectionRef
 
 def coreRules : List NormativeRule :=
-  [ ⟨.sapsMember, .must, True, .assistAndInformComplainant, section 2⟩,
-    ⟨.functionary, .must, True, .assessRisk, section 2⟩,
-    ⟨.functionary, .must, True, .reportSuspectedAbuse, section 2⟩,
-    ⟨.adultReporter, .must, True, .reportSuspectedAbuse, section 2⟩,
-    ⟨.clerkOfCourt, .must, True, .receiveAndSubmitApplication, section 4⟩,
-    ⟨.court, .must, True, .considerAndDetermineApplication, section 5⟩,
-    ⟨.court, .must, True, .issueProtectionOrder, section 5⟩,
-    ⟨.sheriff, .must, True, .serveDocuments, section 13⟩,
-    ⟨.clerkOfCourt, .must, True, .captureRepositoryRecords, section 6A⟩,
-    ⟨.sapsMember, .must, True, .respondToAllegedBreach, section 8⟩,
-    ⟨.court, .must, True, .seizeWeapon, section 9⟩,
-    ⟨.ecsp, .must, True, .furnishProviderParticulars, section 5⟩,
-    ⟨.ecsp, .must, True, .notifyRespondent, section 5⟩,
-    ⟨.ecsp, .must, True, .removeOrDisableAccess, section 5⟩,
-    ⟨.directorGeneral, .must, True, .establishAndMaintainRepository, section 6A⟩,
-    ⟨.ndpp, .must, True, .issueProsecutionPolicy, section 18⟩,
-    ⟨.nationalCommissioner, .must, True, .issuePoliceInstructions, section 18⟩,
-    ⟨.directorGeneral, .must, True, .issueClerkDirectives, section 18A⟩,
-    ⟨.healthDepartment, .must, True, .issueDepartmentalDirectives, section 18B⟩,
-    ⟨.minister, .may, True, .makeRegulations, section 19⟩,
-    ⟨.civilianSecretariat, .must, True, .reportToParliament, section 18⟩ ]
+  [ ⟨.sapsMember, .must, True.intro, .assistAndInformComplainant, section 2⟩,
+    ⟨.functionary, .must, True.intro, .assessRisk, section 2⟩,
+    ⟨.functionary, .must, True.intro, .reportSuspectedAbuse, section 2⟩,
+    ⟨.adultReporter, .must, True.intro, .reportSuspectedAbuse, section 2⟩,
+    ⟨.clerkOfCourt, .must, True.intro, .receiveAndSubmitApplication, section 4⟩,
+    ⟨.court, .must, True.intro, .considerAndDetermineApplication, section 5⟩,
+    ⟨.court, .must, True.intro, .issueProtectionOrder, section 5⟩,
+    ⟨.sheriff, .must, True.intro, .serveDocuments, section 13⟩,
+    ⟨.clerkOfCourt, .must, True.intro, .captureRepositoryRecords, ⟨6, some 1, none⟩⟩,
+    ⟨.sapsMember, .must, True.intro, .respondToAllegedBreach, section 8⟩,
+    ⟨.court, .must, True.intro, .seizeWeapon, section 9⟩,
+    ⟨.ecsp, .must, True.intro, .furnishProviderParticulars, section 5⟩,
+    ⟨.ecsp, .must, True.intro, .notifyRespondent, section 5⟩,
+    ⟨.ecsp, .must, True.intro, .removeOrDisableAccess, section 5⟩,
+    ⟨.directorGeneral, .must, True.intro, .establishAndMaintainRepository, section 6A⟩,
+    ⟨.ndpp, .must, True.intro, .issueProsecutionPolicy, section 18⟩,
+    ⟨.nationalCommissioner, .must, True.intro, .issuePoliceInstructions, section 18⟩,
+    ⟨.directorGeneral, .must, True.intro, .issueClerkDirectives, ⟨18, some 1, none⟩⟩,
+    ⟨.healthDepartment, .must, True.intro, .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.minister, .may, True.intro, .makeRegulations, section 19⟩,
+    ⟨.civilianSecretariat, .must, True.intro, .reportToParliament, section 18⟩ ]
 
 /-- Section number to legal subject map; section 6A remains separately flagged. -/
 inductive StatutoryDomain
