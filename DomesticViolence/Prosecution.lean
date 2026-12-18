@@ -120,7 +120,7 @@ theorem section18_authority_requires_written_dpp_designation
     (hOffice : a.office = .seniorMemberDesignatedInWritingByDPP) :
     a.writtenDesignationByDPP := by
   rcases h.2 with hDpp | hSenior
-  · have hFalse : False := by simpa [hOffice] using hDpp
+  · have hFalse : False := by simp [hOffice] at hDpp
     exact False.elim hFalse
   · exact hSenior.2
 
