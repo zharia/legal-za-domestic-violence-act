@@ -345,6 +345,24 @@ def Section18BSubjectCoverageComplete
   ∀ subject, subject ∈ section18BRequiredSubjects →
     subject ∈ coverage.subjectsIncluded
 
+def Section18BDirectiveSetCompliant
+    (issuance : Section18BIssuanceFacts)
+    (coverage : Section18BDirectiveCoverage) : Prop :=
+  Section18BIssuanceValid issuance ∧
+    Section18BSubjectCoverageComplete coverage
+
+theorem compliant_section18b_directive_set_has_valid_issuance
+    (issuance : Section18BIssuanceFacts)
+    (coverage : Section18BDirectiveCoverage)
+    (h : Section18BDirectiveSetCompliant issuance coverage) :
+    Section18BIssuanceValid issuance := h.1
+
+theorem compliant_section18b_directive_set_covers_all_required_subjects
+    (issuance : Section18BIssuanceFacts)
+    (coverage : Section18BDirectiveCoverage)
+    (h : Section18BDirectiveSetCompliant issuance coverage) :
+    Section18BSubjectCoverageComplete coverage := h.2
+
 theorem complete_section18b_coverage_includes_each_required_subject
     (coverage : Section18BDirectiveCoverage)
     (h : Section18BSubjectCoverageComplete coverage)
