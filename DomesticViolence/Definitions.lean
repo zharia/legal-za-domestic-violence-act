@@ -204,6 +204,84 @@ def RelatedPersonAbuseQualifies (f : RelatedPersonAbuseFacts) : Prop :=
   f.specifiedThreatOrActAgainstRelatedPersonOrComplainant ∧
   f.capableInCircumstancesOfHarmingComplainant
 
+/-- Emotional/verbal/psychological abuse is tied to mental or psychological harm. -/
+structure EmotionalAbuseFacts where
+  degradingManipulatingThreateningOffensiveIntimidatingOrHumiliatingConduct : Prop
+  causesMentalOrPsychologicalHarm : Prop
+
+def EmotionalAbuseQualifies (f : EmotionalAbuseFacts) : Prop :=
+  f.degradingManipulatingThreateningOffensiveIntimidatingOrHumiliatingConduct ∧
+  f.causesMentalOrPsychologicalHarm
+
+/-- Sexual abuse is defined by violation of sexual integrity, not by a criminal-offence prerequisite. -/
+structure SexualAbuseFacts where
+  abusesHumiliatesDegradesOrViolatesSexualIntegrity : Prop
+
+/-- The statutory definition does not require the conduct to constitute a sexual offence. -/
+def SexualAbuseQualifies (f : SexualAbuseFacts) : Prop :=
+  f.abusesHumiliatesDegradesOrViolatesSexualIntegrity
+
+structure PropertyDamageFacts where
+  wilfulDamageDestructionOrThreat : Prop
+  propertyBelongsToIsPossessedOrControlledByComplainantOrVestedInterest : Prop
+
+def PropertyDamageQualifies (f : PropertyDamageFacts) : Prop :=
+  f.wilfulDamageDestructionOrThreat ∧
+  f.propertyBelongsToIsPossessedOrControlledByComplainantOrVestedInterest
+
+structure CoerciveBehaviourFacts where
+  compelledOrForced : Prop
+  lawfulRightToDoOrAbstainFromConduct : Prop
+
+def CoerciveBehaviourQualifies (f : CoerciveBehaviourFacts) : Prop :=
+  f.compelledOrForced ∧ f.lawfulRightToDoOrAbstainFromConduct
+
+structure ControllingBehaviourFacts where
+  makesComplainantDependentOrSubservient : Prop
+  mechanism : ControllingBehaviourMechanism
+
+def ControllingBehaviourQualifies (f : ControllingBehaviourFacts) : Prop :=
+  f.makesComplainantDependentOrSubservient
+
+structure ChildExposureFacts where
+  intentional : Prop
+  childSeesHearsOrExperiencesEffectsOfDomesticViolence : Prop
+
+def ChildExposureQualifies (f : ChildExposureFacts) : Prop :=
+  f.intentional ∧ f.childSeesHearsOrExperiencesEffectsOfDomesticViolence
+
+inductive UnauthorisedEntryPlace
+  | separatePermanentOrTemporaryResidence
+  | workplaceNotShared
+  | placeOfStudyNotShared
+  deriving DecidableEq, Repr
+
+structure UnauthorisedEntryFacts where
+  withoutConsent : Prop
+  partiesDoNotShareRelevantResidenceWorkplaceOrStudyPlace : Prop
+  place : UnauthorisedEntryPlace
+
+def UnauthorisedEntryQualifies (f : UnauthorisedEntryFacts) : Prop :=
+  f.withoutConsent ∧ f.partiesDoNotShareRelevantResidenceWorkplaceOrStudyPlace
+
+structure ElderAbuseFacts where
+  olderPersonQualifiesUnderOlderPersonsAct : Prop
+  abuseAsContemplatedByOlderPersonsAct : Prop
+  occursWithinDomesticRelationship : Prop
+
+def ElderAbuseQualifies (f : ElderAbuseFacts) : Prop :=
+  f.olderPersonQualifiesUnderOlderPersonsAct ∧
+  f.abuseAsContemplatedByOlderPersonsAct ∧
+  f.occursWithinDomesticRelationship
+
+structure SexualHarassmentFacts where
+  unwelcomeAttentionOrConductOrCommunication : Prop
+  respondentKnowsOrOughtToKnowUnwelcome : Prop
+
+def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
+  f.unwelcomeAttentionOrConductOrCommunication ∧
+  f.respondentKnowsOrOughtToKnowUnwelcome
+
 theorem child_iff_under_eighteen (age : Nat) :
     IsChild age ↔ age < 18 := Iff.rfl
 
