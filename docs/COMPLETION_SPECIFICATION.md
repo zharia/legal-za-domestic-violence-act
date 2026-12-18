@@ -1,0 +1,621 @@
+# Completion specification: Domestic Violence Act formalisation
+
+**Status:** Authoritative work specification; implementation not yet complete  
+**Scope:** Review, audit, correct, complete and document the repository's statutory source corpus, ontology and Lean 4 formalisation  
+**Target:** South African Domestic Violence Act 116 of 1998, as amended, together with regulations and instruments that form part of, or are necessary to understand, its operation  
+**Repository baseline audited:** main at 2cb0d81e035a567a40ccb6fe9116dc968514acfc (18 December 2026)  
+**Governing principle:** Legal coverage is not established by an inventory entry, a descriptive rule catalogue, a successful build, or a theorem that merely proves a placeholder. Completion requires traceable, source-grounded semantics and an explicit account of what remains outside the model.
+
+---
+
+## 1. Purpose and required outcome
+
+This specification governs the remaining work needed to turn the current repository into a reliable, auditable and maintainable formalisation of the Domestic Violence Act 116 of 1998 (the **Act**).
+
+The work must:
+
+1. establish the authoritative, current legislative and delegated-instrument source set, including amendments, commencement, transitional provisions and relevant official determinations;
+2. audit every existing source conversion, ontology entry, Lean type, predicate, transition, rule register, theorem, example and documentation claim against those sources;
+3. correct omissions, transcription errors, stale statements, incorrect legal interpretations, unsound abstractions and misleading completeness claims;
+4. formalise every operative provision to a clearly stated level of semantic fidelity, preserving the difference between duties, powers, prohibitions, rights, immunities, conditions, exceptions, discretions and legal consequences;
+5. model prescribed forms and procedural instruments at the level necessary to represent their operative fields, conditions, routing, service and confidentiality effects;
+6. represent external enactments and delegated instruments through explicit, versioned interfaces where complete formalisation of those sources is outside this repository's scope;
+7. establish a statute-to-source-to-ontology-to-Lean traceability system, meaningful regression properties and negative/counterexample tests;
+8. document all decisions, unresolved interpretive questions, source limitations and remaining work; and
+9. make the repository's public claims accurately reflect what is implemented and verified.
+
+The desired result is a complete and defensible formal model of the in-scope legal materials—not a claim that Lean can decide contested facts, replace judicial discretion, or certify the correctness of legal interpretation.
+
+## 2. Baseline findings and known outstanding work
+
+The following are known work items from the audit of the repository baseline. They are mandatory scope, not an exhaustive ceiling: the audit must discover and add further gaps.
+
+### 2.1 Legislative currency and source corpus
+
+- The Act Markdown conversion identifies itself as updated to **3 April 2024** and last checked **19 September 2025**. It is therefore not a verified current consolidation as at the repository baseline date.
+- The conversion warns that the wording has not been independently legally verified and that apparent source-text errors have been retained. This must be resolved by comparison with authoritative primary sources, not by silently editing the conversion.
+- The delegated-legislation supplement presently lists the 2022 Regulations, the 7 March 2025 amendment and Proclamation 117 of 2023. It omits later instruments identified in the audit.
+- **R.7372, Government Gazette 54519, 17 April 2026** amends regulation 1(1) by inserting a definition of “sign”. The definition includes affixing or appending a signature, including an electronic signature comprising an initial or name in any font, style or size when intended as a signature, and an advanced electronic signature as defined in the Electronic Communications and Transactions Act 25 of 2002. Obtain and preserve the official Gazette instrument; update the source supplement, regulation model, ontology, traceability and tests. Do not conflate the definition of “sign” with proof of identity, authenticity, authority, integrity or compliance with every requirement of the ECT Act.
+- Re-verify all amendment, commencement, repeal, savings and transitional information, including the commencement status of section 6A. Do not perpetuate an “awaiting proclamation” status merely because the 2023 proclamation used that status; search for and verify any later proclamation or amendment.
+- Verify whether any post-2025 amendment, replacement form, regulation, directive, tariff, designation or commencement instrument exists. Record a dated search log and the authoritative sources searched.
+  
+### 2.2 Other delegated and operational instruments
+
+The following instruments were identified as likely missing and must be located, authenticated and assessed from official primary sources:
+
+- **R.3364 (4 May 2023):** reported as a revision of National Instruction 7 of 1999. Verify the instrument's exact title, issuing authority, legal basis, scope, operative text, amendments and current status. Model its operative requirements to the extent they affect implementation of the Act.
+- **R.3282 (2023):** reported as directives under section 18A. Obtain the official instrument, verify its exact designation and content, and model the operative directives and their delegation boundaries.
+- **R.3283 (2023):** reported as a determination concerning the value of a weapon for purposes of the Act. Verify the exact determination, effective date, threshold/value, method and any subsequent revision. Represent time/version-sensitive values explicitly; never hard-code an unverified or timeless value.
+- **R.3281 (2023):** reported as a determination of ECSP tariffs. Verify the official instrument, tariff schedule, effective date, applicability, later changes and any dependencies. Model the tariff rules with explicit effective dates and units.
+- Review section 18B directives and any directives issued under it, and all other delegated instruments referenced by sections 2A, 2B, 4A, 5A–5C, 6A, 18A, 18B and 19A.
+- Identify all ministerial designations, prescribed forms, prescribed manners, instructions, directives, codes, tariff determinations and notices that are incorporated by reference or required to operate a statutory power or duty.
+- Distinguish an instrument that is legally part of the Act's definition of “this Act” from an external instrument that is operationally relevant but legally separate. Record the distinction and the reason for including it.
+
+A third-party compilation or update tracker may be used to discover candidate instruments, but it is not adequate evidence for the operative text. Use the Government Gazette, Department of Justice, SAPS, Government Printing Works or other competent issuing authority as appropriate. If an official source cannot be found, record the failed search and leave the item explicitly unresolved.
+
+### 2.3 Whole-Act semantic coverage
+
+- DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 90 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
+- Every subsection and paragraph must be audited against the primary text. A register entry does not count as formalisation of the provision.
+- Convert every operative provision into typed, source-anchored semantics or explicitly classify it as non-operative/contextual, delegated, external, fact-sensitive, interpretive or not yet formalised.
+- Preserve exact paragraph-level anchors, including inserted provisions and Schedule items. Do not infer completeness from matching list lengths.
+- Audit all four Schedule amendment groups and the 24 external statutory dependencies currently listed. An index is not a model of an amendment or dependency.
+- Model the substantive operation of amendments to other Acts only to the extent required to understand the Act's legal effect; otherwise create precise versioned external interfaces and identify the external source and outstanding dependency.
+
+### 2.4 Known placeholder or weak predicates
+
+The following known placeholders must be reviewed and replaced with meaningful, source-grounded definitions or removed if they do not add legal meaning:
+
+    def ChildApplicationPermittedWithoutParentalConsent : Prop := True
+    def EnforceableThroughoutRepublic (_o : ProtectionOrder) : Prop := True
+    def RelationshipRouteIsStatutory (_r : DomesticRelationshipRoute) : Prop := True
+    def IsOriginalUnderRegulation1 (_origin : ElectronicDocumentOrigin) : Prop := True
+
+The audit must search the entire repository for := True, by trivial, sorry, admit, unproved axioms, vacuous implications, unused fields, unreachable constructors, unconstrained inputs, and theorems whose conclusions merely restate their assumptions. Not every occurrence of True or trivial is automatically wrong: the issue is whether it purports to encode a substantive legal rule without doing so.
+
+Specific requirements:
+
+- **Child application without parental consent:** model the actual statutory capacity, the identity and role of the applicant, the child's circumstances, the court's powers and any applicable safeguards. Do not invent a blanket entitlement or blanket prohibition. Trace every condition to its exact source.
+- **National enforceability:** distinguish jurisdiction to issue an order, the order's legal effect, service, enforcement in another court area, execution by police or other functionaries, and recognition throughout the Republic. Prove only the statutory proposition supported by the text.
+- **Domestic-relationship routes:** encode the statutory categories and their conditions, including any relationship facts or judicial assessment required. Do not mark every constructor “statutory” merely by definition.
+- **Original electronic documents:** model the categories and legal treatment specified in the applicable regulation, including the 2026 definition of “sign”. Keep document provenance, copy/original status, signature, authentication and evidential admissibility conceptually distinct.
+- Inspect RepositoryOperationallySpecified, SourceSection6AStatus, FinalOrderRemainsInForce, privacy predicates, all threshold predicates and all theorem assumptions for similar vacuity or overstatement.
+
+### 2.5 Prescribed forms and the 2025 Form 6A change
+
+The present model registers Forms 1–42 and the separately numbered Form 6A, but the form inventory and a privacy invariant do not constitute a complete formal schema.
+
+- Obtain every current official prescribed form and all amendments, including the 2025 replacement of the former Form 6 Part 1/Part 2 arrangement with Form 6 and Form 6A.
+- Model each form's purpose, issuing/filing actor, recipient, required and conditional fields, declarations, signatures, annexures, supporting material, service destinations, confidentiality markings, filing route and procedural stage.
+- Distinguish a field being present on a form from a substantive legal precondition, an evidentiary assertion, a judicial finding or an administrative validation rule.
+- Model Form 6A's personal-particulars separation and non-service rule as an enforceable information-flow invariant. Test that no service, disclosure, publication or respondent-facing rendering path accidentally includes Form 6A information, subject only to a precisely sourced exception if one exists.
+- Confirm whether all forms are still current and whether the form numbering, labels, fields or prescribed uses have changed since 7 March 2025.
+- Provide field-level traceability to the relevant regulation and official form page/image. Where a form is an image or table, inspect the actual page rather than relying only on extracted text.
+
+### 2.6 External enactments and cross-legislation dependencies
+
+The existing 24-item external dependency register must be audited and expanded. For every dependency:
+
+- record the exact Act, section, definition, regulation or other source;
+- identify the provision of the Domestic Violence Act that depends on it;
+- state whether the dependency is definitional, procedural, jurisdictional, evidential, institutional, criminal, privacy-related, financial or transitional;
+- record the version and effective date relied upon;
+- decide whether to model the rule locally, expose a typed interface, or leave it outside the formalisation, with reasons;
+- identify cross-references that may change over time; and
+- add tests that prevent a local model from silently assuming facts about external law.
+
+At minimum, review all dependencies already listed and any newly discovered references to the Constitution, ECT Act 25 of 2002, Criminal Procedure Act 51 of 1977, Children's Act 38 of 2005, Older Persons Act 13 of 2006, Protection from Harassment Act 17 of 2011, Legal Aid South Africa Act 39 of 2014, POPIA, SAPS legislation, court/jurisdiction legislation and any other enactment actually cited by the Act or its instruments. This list is a discovery prompt, not an assertion that every listed enactment applies to every rule.
+
+### 2.7 Source-to-model fidelity and public documentation
+
+The README currently makes broad claims about “complete” architecture and operative predicates. Those claims must be reconciled with the actual level of semantic implementation. Until the work is complete, documentation must state plainly that the present model contains a mixture of formal semantics, typed representations, inventories and descriptive catalogues.
+
+All documentation must distinguish:
+- source coverage;
+- structural/index coverage;
+- typed conceptual representation;
+- executable decision predicates;
+- transition/system semantics;
+- kernel-checked theorems;
+- external assumptions and explicit inputs; and
+- legal review status.
+
+A successful Lean build proves type-checking of the encoded model. It does not establish that the source is current, the interpretation is correct, or that all statutory provisions have been modelled.
+
+---
+
+## 3. Required audit method
+
+### 3.1 Establish the authoritative source baseline
+
+Create and maintain a source register with, at minimum:
+
+| Field | Required content |
+|---|---|
+| Source ID | Stable identifier |
+| Instrument | Full official title and number |
+| Issuer | Parliament, Minister, department, SAPS, court or other competent authority |
+| Gazette/publication | Gazette number, notice number and date |
+| Effective date | Commencement/effective date, or explicitly unknown |
+| Status | In force, amended, repealed, superseded, partially commenced, pending, or unresolved |
+| Official URL | Direct official source URL |
+| Retrieved/checked | Date of retrieval and last verification |
+| Scope | Provisions, forms, schedules and definitions affected |
+| Integrity | File format, page count, checksum where practicable |
+| Repository location | Preserved source path |
+| Confidence/issue | Transcription or source-quality concerns |
+
+Prefer signed/enacted Acts and official Gazette publications. Use departmental consolidated texts as aids, not as substitutes for amendment and commencement verification. Retain prior versions where necessary to explain historical legal states.
+
+### 3.2 Verify the source conversion
+
+For the Act and every instrument:
+
+1. compare the repository text to the official source page by page;
+2. verify section, subsection, paragraph, proviso, punctuation where legally material, tables, footnotes, schedules, cross-references and definitions;
+3. verify amendment instructions against the text being amended;
+4. distinguish editorial headings and explanatory notes from enacted text;
+5. preserve omissions, illegibility and ambiguity as explicit issues rather than silently reconstructing text;
+6. record each correction and its primary source; and
+7. generate or update a source-to-Markdown validation checklist.
+
+The source conversion must preserve the original wording. Any editorial normalisation must be transparent and must not change legal meaning.
+
+### 3.3 Provision-by-provision audit
+
+Audit the Preamble, sections 1–22, every inserted section, every subsection and paragraph, all provisos and exceptions, the Schedule and every in-scope regulation/form/instrument.
+
+For each provision, record:
+
+- exact legal citation;
+- exact source version and effective period;
+- operative text or a faithful short description;
+- actor(s);
+- legal force: duty, power, prohibition, entitlement, immunity, discretion, deeming rule, condition, exception, defence, offence, penalty, jurisdictional rule, evidential rule or other identified category;
+- trigger and required facts;
+- threshold and burden/standard of proof, where specified;
+- mandatory and optional consequences;
+- temporal requirements and deadlines;
+- procedural prerequisites;
+- exceptions, provisos and qualifications;
+- interaction with other provisions;
+- external-law dependencies;
+- Lean declaration(s) implementing it;
+- tests/theorems validating it;
+- interpretive questions and review status.
+
+A provision with no independent operative effect must still be classified and its treatment explained.
+
+### 3.4 Semantic fidelity rules
+
+The model must not collapse distinctions that matter in law:
+
+- “must” versus “may” versus “may not”;
+- entitlement versus discretion;
+- allegation versus evidence versus finding;
+- prima facie threshold versus final standard of proof;
+- reasonable suspicion versus reasonable grounds to believe;
+- a duty to consider versus a duty to act;
+- issue versus service versus taking effect versus enforcement;
+- application versus interim order versus final order;
+- civil protection proceedings versus criminal proceedings;
+- complainant, applicant, respondent, related person, child, vulnerable person, witness and third party;
+- power to seize versus custody versus forfeiture versus return;
+- provider notice, disclosure, removal/disablement and challenge;
+- confidential information versus information that may lawfully be disclosed;
+- a statutory condition versus a fact supplied by a user or decision-maker;
+- commencement versus enactment/publication; and
+- current law versus historical legal state.
+
+Open-textured standards must remain explicit inputs or be modelled through a separately justified evaluative framework. Do not turn judicial discretion or contextual judgment into a Boolean oracle without explaining the abstraction and its limitations.
+
+### 3.5 Lean quality and soundness audit
+
+Search every Lean module for:
+
+- tautological definitions and placeholder values;
+- sorry, admit, axiom and unsafe trust escapes;
+- theorem assumptions that already contain the conclusion;
+- unused structure fields and parameters;
+- constructors or branches that cannot be reached;
+- incomplete pattern matches;
+- inconsistent duplicated definitions;
+- incorrect units or date arithmetic;
+- integer overflow or boundary errors;
+- assumptions accidentally stronger or weaker than the statute;
+- predicates that encode an interpretation as a fact;
+- Decidable or executable code used where legal discretion cannot be computed; and
+- theorem names/comments that overstate what is actually proved.
+
+All substantive theorem proofs must be kernel-checked. Any axiom must be justified, isolated, documented and approved as an explicit trust boundary; no unacknowledged axiom may be used to simulate proof. Prefer constructive proofs and explicit premises. A test suite must include both positive cases and cases that must be rejected.
+
+---
+
+## 4. Required completion workstreams
+
+### Workstream A — Legislative source and version control
+
+**Deliverables**
+- Current source register and official-source archive.
+- Corrected Act consolidation and amendment history.
+- Updated delegated-instrument supplement.
+- Commencement and transitional-state register.
+- Source verification report with unresolved discrepancies.
+
+**Acceptance**
+- Every in-scope legal text has a primary source or a documented unresolved-source exception.
+- Every amendment instruction is applied to the correct provision and version.
+- Commencement is represented independently from enactment and publication.
+- The current legal state can be reconstructed at a specified date.
+- The 2026 R.7372 “sign” amendment is included and verified.
+- All identified 2023 instruments (R.3364, R.3282, R.3283 and R.3281) have been found and assessed or explicitly marked unresolved with evidence of search.
+- Section 6A status is supported by a current official commencement search.
+
+### Workstream B — Ontology and legal concept audit
+
+**Deliverables**
+- Updated ontology with definitions, relationships, conditions, exceptions, temporal aspects and source anchors.
+- A concept-to-provision and concept-to-Lean map.
+- A list of ambiguous, disputed or externally defined concepts.
+
+**Acceptance**
+- Every statutory defined term and every materially operative legal concept is represented.
+- Terms are not broadened or narrowed beyond their statutory definitions without an explicit abstraction note.
+- Relationship routes, actors, vulnerable classes, conduct categories, remedies and institutional roles are exhaustive against the current source corpus.
+- The ontology distinguishes statutory language from editorial interpretation and modelling vocabulary.
+
+### Workstream C — Complete operative Act semantics
+
+**Deliverables**
+- A substantive Lean model for every operative provision in sections 1–22, inserted sections and Schedule.
+- Paragraph-level rule mapping.
+- Formal representation of duties, powers, prohibitions, entitlements, immunities, conditions, exceptions, procedures, offences and consequences.
+- Explicit classification of provisions not suitable for mechanisation.
+
+**Acceptance**
+- Every provision has a documented formalisation disposition.
+- No operative provision is counted as formalised solely because it appears in allActComponents, subsectionCoverage, wholeActRules or another inventory.
+- Descriptive String fields in rule catalogues are not treated as a substitute for predicates, transition relations or typed legal effects.
+- The 90 current rule entries are each reviewed, corrected and either linked to formal semantics or expressly classified as descriptive metadata.
+- All statutory cross-references resolve to an existing provision or a documented external source.
+
+### Workstream D — Core procedures and remedies
+
+Audit and formalise the entire lifecycle, including as applicable:
+
+- reporting, assistance, risk assessment and referrals;
+- application capacity and who may apply on behalf of whom;
+- child applications and consent/representation safeguards;
+- jurisdiction and transfer/territorial questions;
+- interim protection, urgency and prima facie requirements;
+- notice, service, return dates and proof of service;
+- opposed and unopposed final-order routes;
+- order terms, prohibitions, ancillary relief and conditions;
+- service, commencement of effect, national enforceability and execution;
+- breach, warrants, arrest and notice-to-appear alternatives;
+- criminal complaint and prosecution pathways;
+- variation, suspension, discharge, rescission, appeal and review;
+- costs, legal representation and fee assistance;
+- weapons seizure, custody, forfeiture and return;
+- safety monitoring and related institutional action; and
+- records, privacy, disclosure, publication and reporting.
+
+**Acceptance**
+- Every transition has explicit preconditions, actor, effect, temporal condition and any postcondition.
+- Invalid transitions are excluded by the model or represented as unlawful/ineffective states.
+- Civil and criminal routes remain separate while their statutory interaction is represented.
+- Order effectiveness, service, national enforcement and criminal liability are not conflated.
+- Time limits use a clearly specified calendar model and correct statutory units.
+
+### Workstream E — Regulations, forms and delegated implementation
+
+**Deliverables**
+- Complete, versioned model of all current regulations.
+- Field-level schema and validation model for every current prescribed form.
+- Formalisation of the 2025 Form 6/Form 6A changes and privacy rule.
+- Formalisation of the 2026 definition of “sign”.
+- Models or explicit interfaces for the relevant directives, National Instruction and determinations.
+
+**Acceptance**
+- Each regulation is mapped paragraph-by-paragraph, including provisos and cross-references.
+- Each form field is classified as required, optional, conditional, repeated, confidential, declaration, signature, supporting attachment or other.
+- Service/disclosure routing is represented and tested.
+- Form 6A data cannot flow to respondent service through any modelled route.
+- Electronic signatures and advanced electronic signatures are represented accurately and separately from proof of authenticity and ECT Act compliance.
+- Time-dependent tariff/value determinations carry effective dates and source references.
+
+### Workstream F — External statutory interfaces
+
+**Deliverables**
+- Audited register of all external dependencies.
+- Typed Lean interfaces for dependencies relied upon by local semantics.
+- Version/effective-date metadata and assumptions.
+- Explicit out-of-scope list with reasons.
+
+**Acceptance**
+- All current 24 dependencies are individually reviewed.
+- Newly discovered dependencies are added.
+- No external legal rule is silently invented or frozen as a timeless constant.
+- Local theorems state the assumptions they require from external law.
+- Material changes to an external source are discoverable in the source register.
+
+### Workstream G — Schedule and consequential amendments
+
+**Deliverables**
+- Paragraph-level audit of the Schedule.
+- Corrected models for all four currently registered amendment groups.
+- Versioned interfaces for consequential amendments to external legislation.
+- Tests for the legal effects relied upon by the Act model.
+
+**Acceptance**
+- Every Schedule item is classified and traced.
+- Every amendment instruction is checked against the amended enactment and commencement information.
+- A list of amendments that cannot be fully modelled locally is explicit and justified.
+
+### Workstream H — Verification and regression suite
+
+**Deliverables**
+- Kernel-checked theorem suite.
+- Executable examples for representative legal fact patterns.
+- Positive and negative tests for each material threshold and route.
+- Boundary tests for dates, ages, values, time limits, service, privacy and commencement.
+- Traceability checks ensuring every formal rule has a source anchor.
+
+**Acceptance**
+- No sorry, admit or unapproved axioms.
+- No substantive theorem is vacuous or proves only its own assumption.
+- Every major legal route has at least one valid and one invalid example.
+- Tests exercise exceptions and boundary conditions, not merely nominal cases.
+- The pinned Lean toolchain builds all modules and the executable.
+- CI runs source-independent Lean verification on every relevant change.
+- Any source-validation scripts are deterministic and produce actionable failure output.
+
+### Workstream I — Documentation and audit trail
+
+**Deliverables**
+- This specification as the controlling completion plan.
+- A living task/coverage ledger with status, owner/workstream, source, code location, test evidence and blockers.
+- Updated README, formalisation guide, source register and ontology.
+- A decisions and interpretations log.
+- A limitations and unresolved-issues register.
+- A completion report with commit and CI evidence.
+
+**Acceptance**
+- Documentation describes implementation, not aspiration.
+- Status terms have fixed meanings: not started, in progress, implemented, source verified, formally verified, externally reviewed, blocked and not applicable.
+- An item cannot be called complete merely because code exists; source verification and verification evidence are recorded separately.
+- Each correction is traceable to a source and commit.
+- Remaining work is never hidden by aggregate coverage counts.
+
+---
+
+## 5. Traceability architecture
+
+Establish a durable, machine-checkable traceability structure. A suitable minimum record for each statutory rule is:
+
+| Field | Meaning |
+|---|---|
+| rule_id | Stable unique identifier |
+| source_id | Source-register identifier |
+| citation | Exact section/regulation/form/paragraph |
+| valid_from / valid_to | Legal effective interval |
+| source_text_location | File and page/paragraph/line anchor |
+| legal_force | Duty, power, prohibition, etc. |
+| actor | Statutory actor |
+| trigger | Preconditions/facts |
+| effect | Legal consequence |
+| exceptions | Exceptions and qualifications |
+| external_dependencies | Referenced external rules |
+| lean_declarations | Exact declarations |
+| verification | Theorems/tests |
+| status | Source and formalisation status |
+| notes | Interpretive caveat or unresolved issue |
+
+Use stable identifiers rather than relying solely on line numbers, which change. Retain exact legal citations alongside identifiers. The traceability system must permit both directions of audit:
+
+1. provision → source → ontology → Lean declarations → tests; and
+2. Lean declaration → legal rule → source provision and effective version.
+
+A generated coverage report should identify unmodelled, unanchored, untested, stale and externally dependent rules separately.
+
+---
+
+## 6. Required regression properties and adversarial examples
+
+The exact propositions must follow the verified text, but the verification plan must include, where applicable:
+
+- allegation alone never becomes a finding by implication;
+- a prima facie interim threshold is not substituted for the final standard;
+- all conjunctive statutory conditions are necessary;
+- a discretionary power is not modelled as a duty;
+- a mandatory duty is not weakened to a discretion;
+- a prohibition cannot be bypassed by a nominally valid transition;
+- issue alone is not confused with service or taking effect;
+- service without a valid underlying order does not create an order;
+- an appeal does not have a suspensive effect unless the statute or a separate court order provides it;
+- the child/application route obeys every statutory capacity and safeguard condition;
+- jurisdiction and nationwide enforceability remain distinct;
+- breach arrest and notice-to-appear routes retain their separate conditions;
+- weapon seizure does not imply forfeiture;
+- forfeiture and return each require their own statutory grounds and decision;
+- a provider notice, disclosure direction, removal direction and provider challenge are distinct events;
+- deadlines are checked at exact boundaries and with the correct calendar arithmetic;
+- confidentiality and Form 6A non-service are preserved across every relevant data flow;
+- electronic document status is not treated as proof of authenticity;
+- electronic signature classification follows the current regulation and ECT Act reference;
+- a later amendment changes the model only from its correct effective date;
+- a provision not yet commenced cannot be applied as though in force;
+- a superseded form or instrument cannot silently be selected as current; and
+- external-law assumptions are explicit and cannot be derived from an unrelated local fact.
+
+For each material theorem, include a counterexample or invalid example demonstrating why a tempting but incorrect generalisation fails. Examples must not be represented as judicial predictions or legal advice.
+
+---
+
+## 7. Work ordering and completion gates
+
+Work should proceed in dependency order, with documentation updated continuously. Do not stop for piecemeal user testing or report routine intermediate changes.
+
+### Gate 0 — Repository and claims audit
+- Confirm current default-branch head, CI and repository tree.
+- Inventory all files, declarations, sources, generated artefacts and documentation claims.
+- Identify duplicated, stale, unreferenced or misleading content.
+- Create the living coverage ledger.
+
+### Gate 1 — Source currency and provenance
+- Find and verify current official primary instruments.
+- Reconcile amendments, commencement and forms.
+- Correct the source corpus and preserve provenance.
+
+### Gate 2 — Provision and ontology audit
+- Complete the provision-level legal inventory.
+- Correct definitions, actors, categories, relationships and dependencies.
+- Resolve or explicitly record interpretive uncertainty.
+
+### Gate 3 — Semantic implementation
+- Replace placeholders and weak abstractions.
+- Implement substantive rules and transitions in dependency order.
+- Formalise delegated and external interfaces.
+
+### Gate 4 — Verification
+- Add positive, negative, boundary and adversarial properties.
+- Prove substantive invariants.
+- Remove vacuous proofs and unapproved trust assumptions.
+- Run the complete pinned-toolchain build and executable.
+
+### Gate 5 — Documentation and final audit
+- Reconcile README and all documentation with the actual model.
+- Generate traceability and coverage reports.
+- Re-run source freshness and formal verification checks.
+- Publish a final completion report listing completed, partially completed, blocked and explicitly out-of-scope items.
+
+A gate may be marked passed only when its acceptance criteria are evidenced in the repository. A later gate must not conceal a failed earlier gate.
+
+---
+
+## 8. Definition of done
+
+The project may be described as **complete** only when all of the following are true:
+
+1. The source corpus is current to a stated date and supported by authoritative sources, with all exceptions disclosed.
+2. All amendments, commencement provisions, forms and in-scope delegated instruments have been reconciled.
+3. Every provision has a documented disposition and exact traceability.
+4. Every operative provision is implemented with substantive semantics or is explicitly justified as non-mechanisable/out of scope; no inventory-only entry is counted as formalised.
+5. All known tautologies and placeholders have been corrected, removed or justified as genuine legal tautologies with source evidence.
+6. The child application, national enforceability, relationship routes and electronic-original/signature rules are substantively modelled.
+7. Forms have current field-level schemas and correct privacy/service behaviour.
+8. External dependencies and Schedule amendments are audited and versioned.
+9. The theorem and test suite is non-vacuous, covers positive and negative paths, and has no unapproved axioms or proof holes.
+10. The README, ontology, formalisation guide and status ledger make no claims stronger than the implementation and evidence.
+11. The full build, executable checks and CI pass on the final commit.
+12. The final report identifies the commit, CI run, source verification date, coverage totals by semantic status, and every remaining limitation.
+
+If one or more criteria cannot be satisfied, the repository must report **partially complete** and identify the precise blocker. A large rule count, a green CI run or a fully populated index must never be used as a substitute for these conditions.
+
+## 9. Legal interpretation, review and responsible use
+
+This repository is a formalisation project, not a legal advice system. Lean verifies consequences of the definitions and assumptions supplied to it. It does not establish that those definitions faithfully express South African law.
+
+For each non-obvious interpretive choice:
+- quote or precisely identify the source provision;
+- record competing plausible readings where material;
+- explain the selected abstraction and why it is justified;
+- identify the legal reviewer or review status if available;
+- add tests that would expose a change in interpretation; and
+- avoid presenting an unreviewed interpretation as settled law.
+
+Do not manufacture certainty where the source is ambiguous, conflicting, incomplete or unavailable. Mark the issue, preserve the evidence and isolate the assumption so that a later correction does not require redesigning unrelated modules.
+
+## 10. Initial mandatory task ledger
+
+The following items must be entered into the living ledger at commencement. The list is deliberately explicit; additional findings discovered during the audit must be appended.
+
+| ID | Priority | Task | Minimum evidence for closure |
+|---|---|---|---|
+| SRC-001 | Critical | Refresh and verify the Act consolidation beyond 3 April 2024 | Official-source comparison and dated source register |
+| SRC-002 | Critical | Verify all amendments and commencement, especially section 6A | Current official Gazette search and commencement record |
+| REG-001 | Critical | Add and formalise R.7372 (17 April 2026), definition of “sign” | Official Gazette source, updated model and regression tests |
+| REG-002 | High | Locate and assess R.3364 / revised National Instruction 7 | Official instrument, scope assessment and model/interface |
+| REG-003 | High | Locate and assess R.3282 / section 18A directives | Official instrument and directive-level traceability |
+| REG-004 | High | Locate and assess R.3283 / weapon-value determination | Official instrument, effective-date model and tests |
+| REG-005 | High | Locate and assess R.3281 / ECSP tariff determination | Official instrument, tariff model and tests |
+| REG-006 | High | Audit section 18B directives and all other delegated instruments | Complete delegated-source register |
+| FORM-001 | Critical | Complete current field-level schemas for Forms 1–42 and Form 6A | Verified forms, schemas, source anchors and tests |
+| FORM-002 | Critical | Verify Form 6/Form 6A 2025 amendment and privacy/non-service behaviour | Official form comparison and end-to-end model tests |
+| SEM-001 | Critical | Replace child-application consent placeholder | Source-grounded predicate and positive/negative proofs |
+| SEM-002 | Critical | Replace nationwide enforceability placeholder | Distinct jurisdiction/effect/enforcement semantics |
+| SEM-003 | Critical | Replace relationship-route tautology | Exhaustive statutory routes and route-condition tests |
+| SEM-004 | Critical | Replace electronic-original tautology | Regulation-grounded document-origin and signature model |
+| SEM-005 | Critical | Audit every True, trivial, axiom, proof hole and vacuous theorem | Automated search report and reviewed disposition |
+| ACT-001 | Critical | Convert the 90 descriptive rule records into traceable substantive semantics or classify them accurately | Rule-by-rule mapping and coverage report |
+| ACT-002 | Critical | Audit every subsection/paragraph, proviso and exception | Provision-level disposition ledger |
+| ACT-003 | High | Audit and implement all Schedule amendment groups | Paragraph-level traceability and external-effect assessment |
+| EXT-001 | High | Audit the existing 24 external statutory dependencies | Versioned dependency register and typed interfaces |
+| ONT-001 | High | Audit ontology completeness and fidelity | Updated concept map and provision crosswalk |
+| PROC-001 | High | Verify every procedure, remedy, threshold, deadline and legal consequence | Transition model and adversarial tests |
+| SAN-001 | High | Recheck penalty profiles and dangerous-weapon consequences against current law | Source-cited schedule of penalties and tests |
+| TRACE-001 | Critical | Establish bidirectional source-to-Lean traceability | Machine-checkable traceability records/report |
+| VERIFY-001 | Critical | Establish substantive positive, negative, boundary and counterexample suite | Kernel-checked proofs and executable regression results |
+| DOC-001 | Critical | Correct README and docs that overstate semantic completeness | Claims reconciled with status ledger |
+| DOC-002 | High | Maintain decisions, limitations, source search and completion logs | Version-controlled audit trail |
+| CI-001 | High | Ensure CI checks the complete Lean build and executable, and any deterministic traceability checks | Green final workflow with recorded run ID |
+
+**Priority meanings:** Critical = blocks any claim of legal/formal completeness; High = required for the intended complete scope; Medium = required where the source audit shows material relevance; Low = quality improvement that does not alter legal coverage. Priority may be raised when source verification shows a greater legal effect.
+
+---
+
+## 11. Initial official-source leads
+
+These are starting points, not a closed source list. Verify the current availability, authenticity and content of every link when performing the work.
+
+- Domestic Violence Regulations, 2022, R.3289, Government Gazette 48428 (14 April 2023):  
+  https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf
+- Amendment R.5966, Government Gazette 52228 (7 March 2025):  
+  https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf
+- Amendment R.7372, Government Gazette 54519 (17 April 2026):  
+  https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
+- Official notice page for R.7372:  
+  https://www.gov.za/documents/notices/domestic-violence-act-domestic-violence-regulations-2022-amendment-17-apr-2026
+- Proclamation 117 of 2023 (commencement):  
+  https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Department of Justice domestic violence legislation and prescribed forms landing pages must also be checked for replacements and later notices.
+
+The official source leads above do not establish that no later instrument exists. Currency verification is a recurring obligation.
+
+---
+
+## 12. Reporting format for final completion
+
+The final repository completion report must contain:
+
+1. **Result:** complete / partially complete / blocked, with a concise reason.
+2. **Baseline and final commit:** exact commit hashes.
+3. **Source currency:** last checked date, instruments verified and unresolved sources.
+4. **Coverage:** counts separated into source-verified, semantically implemented, formally verified, externally dependent, unresolved and not applicable.
+5. **Substantive corrections:** legal/source errors and model weaknesses corrected.
+6. **Formal verification:** Lean version, build result, theorem/test categories and CI run URL.
+7. **Residual issues:** every known outstanding item, owner/action needed and impact.
+8. **Trust boundary:** external assumptions, open-textured standards and legal-review limitations.
+9. **Documentation:** links to the source register, traceability report, task ledger and decision log.
+
+Do not report a single headline percentage unless its denominator and status categories are defined and reproducible.
+
+---
+
+## 13. Maintenance after completion
+
+The source register and audit are not one-off artefacts. On every discovered amendment, commencement notice, regulation, prescribed form, directive, tariff or relevant external-law change:
+
+1. add the source and its effective date;
+2. determine the affected legal provisions and historical intervals;
+3. update the source conversion and ontology;
+4. update the Lean semantics and interfaces;
+5. add regression tests for the changed rule and unaffected invariants;
+6. update traceability and public documentation; and
+7. record the verification date and CI evidence.
+
+At minimum, perform a scheduled source-currency review and a review before any release or use of the model in a public-facing legal-information workflow.
+
+---
+
+**Controlling instruction:** Execute this specification as a single coherent completion programme. Keep the task ledger and documentation current as work proceeds. Do not substitute progress narration, inventory growth or green CI for substantive completion. Report to the repository maintainer only when a meaningful milestone is complete or when a genuine blocker requires a decision.
