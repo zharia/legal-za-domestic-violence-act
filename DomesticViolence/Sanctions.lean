@@ -81,6 +81,30 @@ inductive Section19AInstrument
   | implementationRegulations
   deriving DecidableEq, Repr
 
+inductive Section19AResponsibleOffice
+  | directorGeneralJustice
+  | fiveDepartmentDirectorsGeneral
+  | ministerResponsibleForJustice
+  deriving DecidableEq, Repr
+
+def Section19AInstrument.responsibleOffice :
+    Section19AInstrument → Section19AResponsibleOffice
+  | .section18ADirectives => .directorGeneralJustice
+  | .section18BDirectives => .fiveDepartmentDirectorsGeneral
+  | .implementationRegulations => .ministerResponsibleForJustice
+
+theorem section19a_18a_responsibility :
+    Section19AInstrument.section18ADirectives.responsibleOffice =
+      .directorGeneralJustice := rfl
+
+theorem section19a_18b_responsibility :
+    Section19AInstrument.section18BDirectives.responsibleOffice =
+      .fiveDepartmentDirectorsGeneral := rfl
+
+theorem section19a_regulation_responsibility :
+    Section19AInstrument.implementationRegulations.responsibleOffice =
+      .ministerResponsibleForJustice := rfl
+
 /-- Section 19A's submission and failure-report duties are alternatives:
 timely submission satisfies the deadline; otherwise the responsible office
 must report the failure and reasons by the statutory reporting date. -/
