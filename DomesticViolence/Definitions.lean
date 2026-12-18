@@ -13,12 +13,13 @@ def IsCareGiver (ageInYears : Nat) (meetsDailyNeeds substantialContact : Prop) :
 structure OlderPersonStatus where
   qualifiesUnderOlderPersonsAct : Prop
 
-structure DisabilityStatus where
-  moderatelyToSeverelyLimited : Prop
-  impairmentDomain : DisabilityDomain
 inductive DisabilityDomain
   | physical | sensory | communication | intellectual | mental | psychological
   deriving DecidableEq, Repr
+
+structure DisabilityStatus where
+  moderatelyToSeverelyLimited : Prop
+  impairmentDomain : DisabilityDomain
 
 /-- The Act's functionary class is partly enumerated and partly directive-designated. -/
 inductive FunctionaryClass
