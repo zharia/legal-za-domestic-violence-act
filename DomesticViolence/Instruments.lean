@@ -9,6 +9,9 @@ inductive ECSPTariffEvent
   | removeOrDisableAccess
   deriving DecidableEq, Repr
 
+def ecspTariffEvents : List ECSPTariffEvent :=
+  [.informationToCourt, .informationToRespondent, .removeOrDisableAccess]
+
 def ecspTariffRand (_event : ECSPTariffEvent) : Nat := 150
 
 def ecspTariffIncludesVAT : Bool := true
