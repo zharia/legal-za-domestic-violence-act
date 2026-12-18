@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** f72a8a79473fe76c40f20bc84492d491efc32d98 (Lean build and executable successful; run 50408845985).
+**Last CI-verified code commit:** 956a9ed97c9076770a1ef0cb9135be7f84f3d54e (Lean build and executable successful; run 50409059704).
 
 
 **PARTIALLY COMPLETE**
@@ -245,3 +245,10 @@ Added `DomesticViolence/Reporting.lean` and imported it into the aggregate libra
 Added compile-time regression projections in `DomesticViolence/Verification.lean`, a primary-source record at `source/sections-2a-2b-reporting.md`, and README documentation. Sources: official Justice consolidation and Domestic Violence Amendment Act 14 of 2021, sections 4–5.
 
 **Limitations retained:** no claim is made that the report forms, risk-assessment methodology, data-retention/disclosure workflow, or section 18B services directives have been fully modelled. The mental-state and reasonable-grounds thresholds remain explicit facts for evaluation, not inferred conclusions. This increment is partial closure of B3 only. Exact-commit CI run [50408845985](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50408845985) passed for code commit `f72a8a79473fe76c40f20bc84492d491efc32d98`, including pinned Lean installation, Lake resolution, full build and executable inventory. This verifies compilation and smoke execution, not statutory completeness or legal correctness.
+
+
+### Section 2B epistemic-qualifier precision and CI hardening
+
+The section 2B trigger has been refined to preserve the statutory alternatives exactly: **knows**, or **believes on reasonable grounds**, or **suspects on reasonable grounds**. The reasonable-grounds qualifier is not imposed on the separate knowledge limb. Positive and negative boundary examples exercise this distinction. The ontology and primary-source note were aligned.
+
+The CI workflow now runs for changes to source records, ontology and documentation as well as Lean files, has read-only contents permissions and a bounded execution time, and checks patch whitespace before the Lean build. Exact-code workflow [50409059704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50409059704) passed for commit `956a9ed97c9076770a1ef0cb9135be7f84f3d54e`; the run included the refined reporting trigger and regression examples.
