@@ -15,10 +15,20 @@ This supplement records the official delegated instruments required to operation
    - Commenced the 2021 Amendment Act on 14 April 2023 except section 6A. Section 19A commenced separately on 28 January 2022.
 
 
-4. **Domestic Violence Act: tariff for Electronic Communication Service Providers**, Government Notice R.3281, Government Gazette 48419, 14 April 2023. The official Gazette contents identifies the instrument at page 5. The instrument's operative tariff schedule and any later revision must be preserved and modelled before a tariff value is treated as current.
-5. **Domestic Violence Act: directives in terms of section 18A**, Government Notice R.3282, Government Gazette 48419, 14 April 2023. The official Gazette contents identifies the directives at pages 6–9. The directives must be transcribed and audited clause-by-clause.
-6. **Domestic Violence Act: determination of value of weapon in terms of section 9(3)**, Government Notice R.3283, Government Gazette 48419, 14 April 2023. The official Gazette contents identifies the determination at page 14. The threshold must be represented with its effective date and any superseding determination.
-7. **Revision of National Instruction 7 of 1999**, Government Notice R.3364, Government Gazette 48517, 4 May 2023. The revision is identified in the official-source discovery register; obtain and preserve the official Gazette text and audit its operative provisions.
+4. **Domestic Violence Act: tariff for Electronic Communication Service Providers**, Government Notice R.3281, Government Gazette 48419, 14 April 2023.
+   - Official PDF: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3281-DVAA-Tarrifs-ECSP.pdf
+   - Sets three section 5B(9) compensation tariffs at R150 each, inclusive of VAT: information to court, information to respondent, and removal/disablement of access. Modelled in `DomesticViolence/Instruments.lean`; later tariff currency still requires review.
+5. **Domestic Violence Act: directives in terms of section 18A**, Government Notice R.3282, Government Gazette 48419, 14 April 2023.
+   - Official PDF: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf
+   - Directives 1–9 govern definitions, compliance/training, after-hours duty, information notices, application assistance, receipt/processing, confidentiality, service/forwarding and misconduct. Selected clusters are modelled in `DomesticViolence/Instruments.lean`; paragraph-level formalisation remains outstanding.
+6. **Domestic Violence Act: determination of value of weapon in terms of section 9(3)**, Government Notice R.3283, Government Gazette 48419, 14 April 2023.
+   - Official PDF: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3283-DVAA-ValueOfWeapon.pdf
+   - Determines R200 under paragraph (i) of the proviso to section 9(3). Modelled as a dated threshold in `DomesticViolence/Sanctions.lean`; verify later determinations before operational reliance.
+7. **Revision of National Instruction 7 of 1999**, Government Notice R.3364, Government Gazette 48517, 4 May 2023.
+   - Official notice: https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
+   - Revised instruction: https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
+   - SAPS-hosted copy: https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf
+   - V04.00 / Consolidation Notice 06 of 2023, effective 24 April 2023. Selected duties and metadata are modelled; full paragraph-level treatment remains outstanding.
 8. **Domestic Violence Regulations, 2022: Amendment**, Government Notice R.7372, Government Gazette 54519, 17 April 2026.
    - Official notice: https://www.gov.za/documents/notices/domestic-violence-act-domestic-violence-regulations-2022-amendment-17-apr-2026
    - Official Gazette PDF: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
