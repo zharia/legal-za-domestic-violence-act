@@ -1,4 +1,4 @@
-import DomesticViolence.Regulations
+import DomesticViolence.Sanctions
 
 open DomesticViolenceAct
 
@@ -18,3 +18,4 @@ def main : IO Unit := do
   IO.println s!"External statutory dependencies: {externalStatuteDependencies.length}"
   IO.println s!"Domestic Violence Regulations: {regulationRegister.length}"
   IO.println s!"Prescribed forms incl. 2025 Form 6A: {prescribedForms.length}"
+  IO.println s!"Statutory penalty profiles: {penaltyProfiles.length}"
