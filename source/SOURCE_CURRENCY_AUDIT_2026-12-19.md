@@ -63,3 +63,8 @@ This audit did not establish:
 3. Obtain section 19A and section 18(5) reports and record each reporting interval separately.
 4. Build form schemas from the actual official PDF forms, with issuer/recipient and service classification.
 5. Complete the Gazette-by-Gazette amendment and commencement audit.
+
+
+### 5. Current prescribed-form availability index
+
+The Department of Justice forms index was refreshed on 19 December 2026. It lists 19 public-facing forms and 23 forms issued by court officials. Form 6A is separately treated as an office-use-only attachment and is not listed as an ordinary public-facing form. The classification and source hierarchy are preserved in [forms-index-2026-12-19.md](forms-index-2026-12-19.md), and all 43 repository form entries are assigned one of the three classes in the Lean model. This does not yet model recipients, procedural stages, service paths or fields for the remaining forms.
