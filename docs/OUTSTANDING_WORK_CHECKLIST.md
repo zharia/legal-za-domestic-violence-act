@@ -74,13 +74,13 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 ## Current verified partials (do not mistake for closure)
 
 - 92 Act rule catalogue rows exist, but many remain descriptive.
-- The section 18B statutory framework is represented; actual departmental directives remain unverified.
+- Section 18(1) prosecutorial refusal/withdrawal safeguards now have a typed Lean model and regression theorems; section 18(2) Part 28 text and issuance records remain outstanding.\n- The section 18B statutory framework is represented; the Basic Education 2024/25 Annual Report records approved drafts, but final five-department Gazette directives and prior parliamentary submission evidence remain unverified.
 - Section 19A dates and responsible offices are represented; actual reports remain unverified.
 - Form 6A has a 53-entry field inventory; remaining form schemas are incomplete.
 - National Instruction 7/1999 V04.00 is indexed but not paragraph-level formalised.
 - 25 external statutory dependencies are listed but not fully interfaced.
 - A static scan found no obvious proof-hole placeholders; a semantic-vacuity review remains open.
-- The latest follow-up code commits have no verified CI run in the available repository records.
+- The latest section 18 code commits have no verified CI run in the available repository records; do not infer success from a successful GitHub write.
 
 ## Execution ledger
 
