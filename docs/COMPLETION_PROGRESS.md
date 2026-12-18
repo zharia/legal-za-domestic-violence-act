@@ -124,3 +124,14 @@ A targeted official-source refresh is recorded in [SOURCE_CURRENCY_AUDIT_2026-12
 The Department of Justice forms index was also checked. It distinguishes Forms 1–6 from a selected set issued by court officials; it does not support treating all numbers 1–42 as applicant-completed forms. Form modelling must begin with the actual extant forms and their issuer/recipient/stage classifications.
 
 The targeted review found no later section 6A commencement proclamation or DVA Regulations amendment beyond R.7372, but this is not a complete Gazette-by-Gazette search and does not close source currency.
+
+
+### 19 December 2026 — ministerial responsibility and current forms index
+
+- Added [source/SOURCE_CURRENCY_AUDIT_2026-12-19.md](../source/SOURCE_CURRENCY_AUDIT_2026-12-19.md), recording a targeted official-source review of Proclamation 199 of 2024, section 6A commencement, the Regulations amendment chain and the current Justice Department forms index.
+- Added Proclamation 199 of 2024 (GG 51368, 11 October 2024) to the delegated-instrument source register. It transfers administration and statutory ministerial powers/functions for the Act to the Minister of Justice and Constitutional Development, effective from the President's assumption of office on 19 June 2024. It is not a substantive amendment to the Act.
+- Added a typed, effective-dated responsibility history in `DomesticViolence/Institutions.lean`, distinguishing the immediately pre-transfer office from the post-transfer office. The pre-transfer interval intentionally has no inferred start date. Added kernel-checked inventory and post-transfer identity examples in `DomesticViolence/Verification.lean`.
+- Checked the current Justice Department forms index. It distinguishes Forms 1–6 from selected forms issued by court officials. This corrects the assumption that all integers 1–42 should be modelled as applicant-completed forms. U-021 records the need to classify the actual extant forms before field-level modelling.
+- Added U-020 and U-021 to the unresolved issues register. Updated the README and traceability status.
+- **CI:** run 50405441109 passed on the initial ministerial-responsibility model commit. Runs for the subsequent correction/test commits are still in progress/queued at the time of this ledger update; do not treat them as green until GitHub reports success.
+- **Status remains PARTIALLY COMPLETE.** The source audit is targeted, not a complete Gazette review. Section 18B directives, section 19A reports, full source reconciliation, remaining form schemas, full National Instruction semantics, the 92-rule semantic conversion, complete traceability and independent legal review remain open.
