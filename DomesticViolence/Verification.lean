@@ -131,7 +131,7 @@ example (s : RegulatorySignature)
 
 
 /-- Form 6A's current field inventory is explicit and finite. -/
-example : form6AFields.length = 40 := form6a_field_inventory_count
+example : form6AFields.length = 53 := form6a_field_inventory_count
 
 example : Form6AField.representativeSurname.group =
     .representativeParticulars := rfl
@@ -178,5 +178,14 @@ example (f : Section19AComplianceFacts)
     (hLate : f.laterSubmittedToParliament)
     (hNotTimely : ¬ f.submittedToParliamentWithinTwelveMonths) :
     ¬ f.submittedToParliamentWithinTwelveMonths := hNotTimely
+
+example : Form6AField.consentExceptionUnconscious.group =
+    .consentAndCapacityDeclaration := rfl
+
+example : Form6AField.deponentObjectionToOathAnswer.group =
+    .executionAndCommissioning := rfl
+
+example : Form6AField.witnessNameAndContactDetails.multiplicity =
+    .repeatable := rfl
 
 end DomesticViolenceAct
