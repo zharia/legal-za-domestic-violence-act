@@ -75,7 +75,7 @@ example (f : Section2BReportFacts) (h : Section2BCompliant f) :
 adult-reporting trigger applies; a criminal finding is not inferred. -/
 example (f : Section2BReportFacts) (h : Section2BFailureOffence f) :
     f.notSection2AFunctionaryCircumstances ∧ f.reporterIsAdult ∧
-    f.knowsOrBelievesOrSuspectsOnReasonableGrounds ∧
+    Section2BReportingEpistemicTrigger f ∧
     ¬ f.reportMadeAsSoonAsPossible :=
   section2b_failure_offence_requires_trigger_and_omission f h
 
