@@ -124,4 +124,43 @@ theorem section18_authority_requires_written_dpp_designation
     exact False.elim hFalse
   · exact hSenior.2
 
+
+/-- Section 18(2) is an NDPP duty to determine policy and issue directives.
+Consultation with the Minister and prior consultation with the Directors of
+Public Prosecutions are separate mandatory conditions. This models the
+statutory issuance requirements, not the contents or actual existence of
+the Part 28 directive instrument. -/
+structure Section18PolicyDirectiveFacts where
+  ndppDeterminesProsecutionPolicy : Prop
+  ministerConsulted : Prop
+  directorsOfPublicProsecutionsConsulted : Prop
+  policyDirectivesIssued : Prop
+  directivesAddressAnyOffenceArisingFromDomesticViolenceIncident : Prop
+
+def Section18PolicyDirectiveDutySatisfied
+    (f : Section18PolicyDirectiveFacts) : Prop :=
+  f.ndppDeterminesProsecutionPolicy ∧
+  f.ministerConsulted ∧
+  f.directorsOfPublicProsecutionsConsulted ∧
+  f.policyDirectivesIssued ∧
+  f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident
+
+theorem section18_2_requires_both_consultation_stages
+    (f : Section18PolicyDirectiveFacts)
+    (h : Section18PolicyDirectiveDutySatisfied f) :
+    f.ministerConsulted ∧ f.directorsOfPublicProsecutionsConsulted :=
+  ⟨h.2.1, h.2.2.1⟩
+
+theorem section18_2_requires_policy_and_directives
+    (f : Section18PolicyDirectiveFacts)
+    (h : Section18PolicyDirectiveDutySatisfied f) :
+    f.ndppDeterminesProsecutionPolicy ∧ f.policyDirectivesIssued :=
+  ⟨h.1, h.2.2.2.1⟩
+
+theorem section18_2_directives_cover_domestic_violence_offences
+    (f : Section18PolicyDirectiveFacts)
+    (h : Section18PolicyDirectiveDutySatisfied f) :
+    f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident :=
+  h.2.2.2.2.2
+
 end DomesticViolenceAct
