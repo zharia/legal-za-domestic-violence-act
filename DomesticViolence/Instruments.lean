@@ -170,6 +170,57 @@ def SAPSIncidentResponse.Compliant (r : SAPSIncidentResponse) : Prop :=
   r.medicalTreatmentAssistanceOrArrangementsMade ∧
   r.availableEvidenceInvestigated
 
+/-- Section 18(5) requires the first prosecution policy/directives and
+SAPS national instructions to be submitted within six months of commencement.
+The amended Act commenced on 14 April 2023 (except section 6A), making the
+first-submission date 14 October 2023. -/
+def section18CommencementDate : StatutoryCalendarDate :=
+  ⟨2023, 4, 14⟩
+
+def section18FirstSubmissionDeadline : StatutoryCalendarDate :=
+  ⟨2023, 10, 14⟩
+
+structure Section18ReportingFacts where
+  ndppPolicySubmittedBySixMonths : Prop
+  sapsInstructionsSubmittedBySixMonths : Prop
+  secretariatReportsSubmittedEverySixMonths : Prop
+  sapsReportsSubmittedEverySixMonths : Prop
+  secretariatReportsIncludeMatterCountsAndParticulars : Prop
+  secretariatReportsIncludeRecommendations : Prop
+  sapsReportsIncludeComplaints : Prop
+  sapsReportsIncludeDisciplinaryProceedingsAndOutcomes : Prop
+  sapsReportsIncludeStepsOnSecretariatRecommendations : Prop
+
+def Section18FirstSubmissionsCompliant (f : Section18ReportingFacts) : Prop :=
+  f.ndppPolicySubmittedBySixMonths ∧
+  f.sapsInstructionsSubmittedBySixMonths
+
+def Section18SixMonthlyReportingCompliant (f : Section18ReportingFacts) : Prop :=
+  f.secretariatReportsSubmittedEverySixMonths ∧
+  f.sapsReportsSubmittedEverySixMonths ∧
+  f.secretariatReportsIncludeMatterCountsAndParticulars ∧
+  f.secretariatReportsIncludeRecommendations ∧
+  f.sapsReportsIncludeComplaints ∧
+  f.sapsReportsIncludeDisciplinaryProceedingsAndOutcomes ∧
+  f.sapsReportsIncludeStepsOnSecretariatRecommendations
+
+theorem section18_first_submission_dates :
+    section18CommencementDate = ⟨2023,4,14⟩ ∧
+    section18FirstSubmissionDeadline = ⟨2023,10,14⟩ := by
+  decide
+
+theorem section18_first_submissions_require_both_policy_and_saps_instructions
+    (f : Section18ReportingFacts)
+    (h : Section18FirstSubmissionsCompliant f) :
+    f.ndppPolicySubmittedBySixMonths ∧
+      f.sapsInstructionsSubmittedBySixMonths := h
+
+theorem section18_reporting_requires_six_monthly_secretariat_and_saps_reports
+    (f : Section18ReportingFacts)
+    (h : Section18SixMonthlyReportingCompliant f) :
+    f.secretariatReportsSubmittedEverySixMonths ∧
+      f.sapsReportsSubmittedEverySixMonths := ⟨h.1,h.2.1⟩
+
 /-- Section 18B requires a coordinated set of departmental directives.
 This models the statutory issuance conditions, not the content or legal
 effectiveness of any draft directive. -/
