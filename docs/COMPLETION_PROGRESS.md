@@ -6,6 +6,9 @@
 
 ## Current result
 
+**Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
+
+
 **Last CI-verified code commit:** 13a3d5a3dc17777368d6ce4c039e6c02945b788f (Lean build and executable successful; run 50394704374).
 
 
