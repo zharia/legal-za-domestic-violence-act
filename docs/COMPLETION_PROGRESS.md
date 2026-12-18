@@ -50,7 +50,7 @@ The pinned Lean 4.19.0 build and executable passed on the following runs:
 - 50392722126
 - 50392762644
 
-Two intermediate runs failed and were corrected: 50392710360 failed because an earlier revision duplicated the R.3283 threshold declarations; 50393669112 failed because the first Form 6A field-count assertion expected 41 rather than the source-derived 53. The declarations and count were corrected, and subsequent runs passed. Do not treat either failed intermediate commit as the current build result.
+Two intermediate runs failed and were corrected: 50392710360 failed because an earlier revision duplicated the R.3283 threshold declarations; 50393669112 failed because the first Form 6A field-count assertion expected 41 while the initial source inventory contained 40 entries. That initial inventory was later expanded against the official 12-page J480 PDF to 53 entries, including certificate subfields and repeatable groups; subsequent CI runs are the verification gate for the expanded schema. Do not treat either failed intermediate commit as the current build result.
 
 ## Repository-wide static scan
 
