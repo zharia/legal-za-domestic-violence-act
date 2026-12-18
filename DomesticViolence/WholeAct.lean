@@ -426,6 +426,7 @@ def externalStatuteDependencies : List String :=
     "Firearms Control Act 60 of 2000",
     "Protection from Harassment Act 17 of 2011",
     "Electronic Communications Act 36 of 2005",
+    "Electronic Communications and Transactions Act 25 of 2002",
     "National Health Act 61 of 2003",
     "Older Persons Act 13 of 2006",
     "Children's Act 38 of 2005",
