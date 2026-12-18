@@ -117,3 +117,12 @@ Section 18(5) is distinct from the section 19A reporting regime. On commencement
 - **Official status evidence:** The Minister's 3 December 2025 National Assembly reply states that the National Policy Directives on Domestic Violence for prosecutors had been tabled in Parliament. It does not state the exact tabling date or supply the full instrument. https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
 - **Further official status evidence:** The Minister's 6 December 2025 media briefing refers to the Domestic Violence Policy Directives (Part 28) alongside NPA Sexual Offences Policy Directives (Part 27), and says the National Policy Directives on Domestic Violence had been tabled. https://www.justice.gov.za/m_speeches/2025/20251206-Statement-Min.html
 - **Formal model:** `DomesticViolence/Instruments.lean` models the six-month first-submission deadline, the NDPP/SAPS distinction, the Secretariat and SAPS six-monthly reporting cadence, and the statutory minimum report contents.\n- **Outstanding evidence:** obtain the actual Part 28 directive, its approval and tabling records, and every required six-monthly report from the Secretariat and National Commissioner. The Ministerial statements establish tabled status by December 2025 but do not prove timely submission by 14 October 2023 or satisfaction of recurring reporting obligations.\n
+
+## 8. Proclamation 199 of 2024 — transfer of ministerial responsibility
+
+- **Instrument:** Proclamation 199 of 2024, Government Gazette 51368, 11 October 2024, made under section 97 of the Constitution.
+- **Official Gazette:** https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf
+- **Domestic Violence Act entry:** Gazette page 242.
+- **Effect:** transfers administration and the powers/functions for Act 116 of 1998 from the Minister of Justice and Correctional Services to the Minister of Justice and Constitutional Development.
+- **Interpretive boundary:** this is a transfer of executive responsibility, not an amendment of the substantive Act. It does not reassign functions expressly vested in the NDPP, SAPS National Commissioner, the five section 18B Directors-General or the Director-General: Justice.
+- **Model impact:** ministerial responsibility must be versioned by effective date; the generic `minister` actor must not erase the historical distinction. The present Lean model has not yet encoded the transfer as a typed effective-dated office record.
