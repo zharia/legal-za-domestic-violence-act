@@ -118,7 +118,7 @@ scene, reasonable suspicion, and an offence under any law. -/
 example (f : Section3ArrestFacts) (h : Section3MayArrest f) :
     f.attendsSceneOfDomesticViolence ∧ f.reasonablySuspectsDomesticViolenceAct ∧
     f.offenceUnderAnyLaw :=
-  ⟨h.2.1,h.2.2.2.1,h.2.2.2.2⟩
+  ⟨h.2.1,h.2.2.1,h.2.2.2⟩
 
 /-- Section 3(2): mandatory arrest has the distinct reasonable-belief and
 violence-element threshold. -/
