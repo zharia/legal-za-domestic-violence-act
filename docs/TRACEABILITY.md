@@ -67,3 +67,13 @@ The separate section 2A/2B pathways are modelled in `DomesticViolence/Reporting.
 Good-faith immunity, reporter confidentiality and the interests-of-justice exception are distinct. Section 2A further services are represented as discretionary after risk-assessment evaluation. Section 2B's offence predicate is confined to omission of the subsection (1) report where its trigger applies.
 
 This remains partial traceability: the prescribed form schemas, operational risk-assessment methodology, information-flow and retention rules, section 18B service standards, and exact Gazette/page-level crosswalk have not been completed. The exact-code CI run [50409059704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50409059704) passed for commit `956a9ed97c9076770a1ef0cb9135be7f84f3d54e`, including the section 2B epistemic-boundary regression examples.
+
+
+## Sections 3 and 3A traceability increment — 19 December 2026
+
+- **Section 3(1):** official Justice consolidation, section 3(1); model `Section3MayArrest`; tests in `DomesticViolence/Verification.lean`. Conditions: peace officer; attendance at domestic-violence scene; reasonable suspicion of respondent's domestic-violence act; act constitutes an offence under any law. The respondent-at-scene condition is intentionally absent from this limb.
+- **Section 3(2):** official Justice consolidation, section 3(2); model `Section3MustArrest`. Conditions: peace officer; attendance at scene; respondent at scene; reasonable grounds to believe; offence contains an element of violence against complainant.
+- **Section 3(3):** model `Section3AssistanceCompliant`; models non-SAPS responding peace officer, medical necessity, no-order/no-pending-application branch, prescribed list, qualified notice/explanation duties and further section 18B assistance.
+- **Section 3A(1)-(2):** model `Section3AMayEnter` and `Section3AEntryProcedureCompliant`; models SAPS membership, report, alleged physical-violence offence, domestic incident, information-holder suspicion in private residence, purpose-limited warrantless entry, audible demand, purpose notification and reasonable-necessity limit on force.
+
+Primary-source interpretation and explicit exclusions: `source/sections-3-3a-arrest-and-entry.md`. This increment does not model the general Criminal Procedure Act, custody, release/bail, statement admissibility or National Instruction paragraph-level requirements. Source-to-code traceability is provision-level at this increment; page/paragraph IDs and complete bidirectional coverage remain open.
