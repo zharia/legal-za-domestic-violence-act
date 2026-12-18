@@ -62,29 +62,29 @@ structure NormativeRule where
   anchor : SectionRef
 
 def coreRules : List NormativeRule :=
-  [ ⟨.sapsMember, .must, "incident attended or reported; assist and explain rights as soon as reasonably possible", .assistAndInformComplainant, section 2⟩,
+  [ ⟨.sapsMember, .must, "incident attended or reported; assist and explain rights as soon as reasonably possible", .assistAndInformComplainant, sectionRef 2⟩,
     ⟨.functionary, .must, "reasonable belief or suspicion that a child, person with disability or older person may be a complainant", .assessRisk, ⟨2, some 1, none⟩⟩,
-    ⟨.functionary, .must, "section 2A reporting trigger is met", .reportSuspectedAbuse, ⟨2, some 1, none⟩⟩,
+    ⟨.functionary, .must, "sectionRef 2A reporting trigger is met", .reportSuspectedAbuse, ⟨2, some 1, none⟩⟩,
     ⟨.adultReporter, .must, "knows, believes or reasonably suspects domestic violence against a child, person with disability or older person", .reportSuspectedAbuse, ⟨2, some 2, none⟩⟩,
-    ⟨.clerkOfCourt, .must, "application and required accompanying material received", .receiveAndSubmitApplication, section 4⟩,
-    ⟨.court, .must, "application placed before court; consider as soon as reasonably possible", .considerAndDetermineApplication, section 5⟩,
-    ⟨.court, .must, "interim-order statutory threshold is satisfied", .issueProtectionOrder, section 5⟩,
-    ⟨.sheriff, .must, "service required and directed under the Act", .serveDocuments, section 13⟩,
+    ⟨.clerkOfCourt, .must, "application and required accompanying material received", .receiveAndSubmitApplication, sectionRef 4⟩,
+    ⟨.court, .must, "application placed before court; consider as soon as reasonably possible", .considerAndDetermineApplication, sectionRef 5⟩,
+    ⟨.court, .must, "interim-order statutory threshold is satisfied", .issueProtectionOrder, sectionRef 5⟩,
+    ⟨.sheriff, .must, "service required and directed under the Act", .serveDocuments, sectionRef 13⟩,
     ⟨.clerkOfCourt, .must, "repository provision is in force and record is prescribed", .captureRepositoryRecords, ⟨6, some 1, none⟩⟩,
-    ⟨.sapsMember, .must, "warrant and complainant affidavit presented and statutory harm-risk threshold met", .respondToAllegedBreach, section 8⟩,
-    ⟨.court, .must, "one of the section 9 weapon-seizure grounds is established", .seizeWeapon, section 9⟩,
+    ⟨.sapsMember, .must, "warrant and complainant affidavit presented and statutory harm-risk threshold met", .respondToAllegedBreach, sectionRef 8⟩,
+    ⟨.court, .must, "one of the sectionRef 9 weapon-seizure grounds is established", .seizeWeapon, sectionRef 9⟩,
     ⟨.ecsp, .must, "court directs provider to furnish specified particulars", .furnishProviderParticulars, ⟨5, some 2, none⟩⟩,
-    ⟨.ecsp, .must, "provider has furnished information under section 5B", .notifyRespondent, ⟨5, some 2, none⟩⟩,
+    ⟨.ecsp, .must, "provider has furnished information under sectionRef 5B", .notifyRespondent, ⟨5, some 2, none⟩⟩,
     ⟨.ecsp, .must, "protection order issues and court simultaneously makes removal/access-disabling order", .removeOrDisableAccess, ⟨5, some 2, none⟩⟩,
-    ⟨.directorGeneral, .must, "section 6A is commenced and statutory repository duty applies", .establishAndMaintainRepository, ⟨6, some 1, none⟩⟩,
-    ⟨.ndpp, .must, "prosecution policy required under section 18", .issueProsecutionPolicy, section 18⟩,
-    ⟨.nationalCommissioner, .must, "national instructions required under section 18", .issuePoliceInstructions, section 18⟩,
-    ⟨.directorGeneral, .must, "directives for clerks required under section 18A", .issueClerkDirectives, ⟨18, some 1, none⟩⟩,
-    ⟨.healthDepartment, .must, "departmental directives required under section 18B and consultation conditions met", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
-    ⟨.minister, .may, "regulations considered necessary or expedient under section 19", .makeRegulations, section 19⟩,
-    ⟨.civilianSecretariat, .must, "statutory reporting and oversight trigger arises", .reportToParliament, section 18⟩ ]
+    ⟨.directorGeneral, .must, "sectionRef 6A is commenced and statutory repository duty applies", .establishAndMaintainRepository, ⟨6, some 1, none⟩⟩,
+    ⟨.ndpp, .must, "prosecution policy required under sectionRef 18", .issueProsecutionPolicy, sectionRef 18⟩,
+    ⟨.nationalCommissioner, .must, "national instructions required under sectionRef 18", .issuePoliceInstructions, sectionRef 18⟩,
+    ⟨.directorGeneral, .must, "directives for clerks required under sectionRef 18A", .issueClerkDirectives, ⟨18, some 1, none⟩⟩,
+    ⟨.healthDepartment, .must, "departmental directives required under sectionRef 18B and consultation conditions met", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.minister, .may, "regulations considered necessary or expedient under sectionRef 19", .makeRegulations, sectionRef 19⟩,
+    ⟨.civilianSecretariat, .must, "statutory reporting and oversight trigger arises", .reportToParliament, sectionRef 18⟩ ]
 
-/-- Section number to legal subject map; section 6A remains separately flagged. -/
+/-- Section number to legal subject map; sectionRef 6A remains separately flagged. -/
 inductive StatutoryDomain
   | definitions
   | assistance
