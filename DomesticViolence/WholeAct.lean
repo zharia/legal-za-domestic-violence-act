@@ -245,6 +245,8 @@ def wholeActRules : List ActRule :=
   ⟨.minister,.power,.commencement,"date fixed by President by Gazette proclamation","short title is Domestic Violence Act, 1998; Act commences on proclaimed date","s 22"⟩
   ]
 
+theorem whole_act_rule_catalogue_count : wholeActRules.length = 92 := by decide
+
 theorem whole_act_rule_catalogue_nonempty : wholeActRules.length > 80 := by decide
 
 /-- Section 5's two return-date routes are distinct and preserve both statutory
