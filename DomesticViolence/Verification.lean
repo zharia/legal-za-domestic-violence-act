@@ -120,4 +120,13 @@ example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
     f.submittedToParliamentBeforeTakingEffect :=
   valid_section18b_issuance_requires_prior_parliamentary_submission f h
 
+
+/-- An advanced electronic signature qualifies only when it satisfies the
+incorporated ECT Act definition. -/
+example (s : RegulatorySignature)
+    (h : QualifiesAsSignUnderRegulation1 s)
+    (hk : s.kind = .advancedElectronicSignatureUnderECTA) :
+    s.advancedSignatureMeetsECTADefinition :=
+  advanced_signature_requires_ecta_definition s h hk
+
 end DomesticViolenceAct
