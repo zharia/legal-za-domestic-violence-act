@@ -7,9 +7,11 @@ This repository contains a Lean 4 application for machine-checkable modelling of
 Requirements: Lean 4 and Lake, pinned by `lean-toolchain`.
 
 ```sh
-lake build
-lake exe dvaFormalisation
+make setup
+make verify
 ```
+
+Equivalent direct commands are `lake update`, `lake build`, and `lake exe dvaFormalisation`.
 
 No Mathlib dependency is required. The model uses Lean's standard library and is intended to remain reproducible with the pinned toolchain.
 
@@ -20,6 +22,10 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/Procedure.lean` — case-stage transition relation, final-order routes, service/effectiveness, return-date constraints, variation, appeal and costs.
 - `DomesticViolence/Institutions.lean` — institutional actors, normative-rule records, and a section / inserted-section coverage index.
 - `Main.lean` — executable inventory entry point.
+- `DomesticViolence.lean` — aggregate import for the full library.
+- `DomesticViolence/Verification.lean` — compile-time regression examples.
+- `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
+- `Makefile` — convenient setup, build, run and verification targets.
 - `.github/workflows/lean.yml` — build and executable smoke check on relevant changes.
 
 ## Formalisation principles
