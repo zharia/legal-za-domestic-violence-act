@@ -85,7 +85,6 @@ def Section18DecisionPermitted
 
 theorem protected_refusal_requires_authorisation
     (p : Section18ProtectedProsecution)
-    (hQualifies : p.Qualifies)
     (hAction : Section18ActionProhibited p .refuseToInstituteProsecution)
     (a : Option Section18Authorisation)
     (hPermitted : Section18DecisionPermitted p
@@ -98,7 +97,6 @@ theorem protected_refusal_requires_authorisation
 
 theorem protected_withdrawal_requires_authorisation
     (p : Section18ProtectedProsecution)
-    (hQualifies : p.Qualifies)
     (hAction : Section18ActionProhibited p .withdrawCharge)
     (a : Option Section18Authorisation)
     (hPermitted : Section18DecisionPermitted p .withdrawCharge a) :
@@ -112,7 +110,9 @@ theorem no_section18_gate_for_continuation
     (p : Section18ProtectedProsecution) :
     ¬ Section18ActionProhibited p .continueProsecution := by
   intro h
-  exact h.2 (by decide)
+  rcases h.2 with hRefuse | hWithdraw
+  · cases hRefuse
+  · cases hWithdraw
 
 theorem section18_authority_requires_written_dpp_designation
     (a : Section18Authorisation)
