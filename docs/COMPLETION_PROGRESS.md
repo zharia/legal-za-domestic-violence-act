@@ -201,6 +201,16 @@ GitHub Actions run [50406620751](https://github.com/zharia/legal-za-domestic-vio
 A subsequent commit [f7626ca86deae16a497f7ff26ceda6db369f96e5](https://github.com/zharia/legal-za-domestic-violence-act/commit/f7626ca86deae16a497f7ff26ceda6db369f96e5) adds further section 18 scope regression examples. Its run [50406698768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406698768) has completed the Lean build successfully; the executable inventory step is still running at this ledger update. Do not treat that later run as fully green until it completes.
 
 
-The regression-test commit [f7626ca86deae16a497f7ff26ceda6db369f96e5](https://github.com/zharia/legal-za-domestic-violence-act/commit/f7626ca86deae16a497f7ff26ceda6db369f96e5) is now fully verified by GitHub Actions run [50406698768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406698768), run 105. Pinned Lean toolchain installation, Lake resolution, build and executable inventory all passed.
+The regression-test commit [f7626ca86deae16a497f7ff26ceda6db369f96e5](https://github.com/zharia/legal-za-domestic-violence-act/commit/f7626ca86deae16a497f7ff26ceda6db369f96e5) passed GitHub Actions run [50406698768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406698768), run 105. **Qualification discovered on subsequent audit:** the workflow's executable entry point imported only `DomesticViolence.Instruments`; therefore that run did not compile the newly added `DomesticViolence.Prosecution` module or the regression suite. It must not be cited as verification of the section 18 additions.
 
 A further section 18(2) increment now models the NDPP's duty to determine prosecution policy and issue directives after consultation with the Minister and the Directors of Public Prosecutions. Regression theorems assert the two consultation stages, policy determination, issuance and subject scope. Code commit [723ed75be54dda7e23a1dca3b1b1797abc59922b](https://github.com/zharia/legal-za-domestic-violence-act/commit/723ed75be54dda7e23a1dca3b1b1797abc59922b) is awaiting its own exact-commit CI result at this update. The actual Part 28 directive remains unmodelled pending acquisition of its text.
+
+
+### CI dependency-graph correction — 19 December 2026
+
+A review of the actual run-105 build log exposed a coverage defect in CI: `Main.lean` imported only `DomesticViolence.Instruments`, so the executable's dependency graph omitted the aggregate library and the regression module. The previous green build therefore did not verify every Lean module or the examples in `DomesticViolence/Verification.lean`.
+
+Corrected the build graph:
+- `DomesticViolence.lean` now aggregates all implementation modules, including `DomesticViolence.Prosecution`, without importing the regression module back into the aggregate.
+- `Main.lean` imports both the aggregate and `DomesticViolence.Verification`, so the CI build compiles the full model and all regression examples before running the inventory.
+- Exact code commit: [06551447c66aadf5d0cfe8752574eee81852f53c](https://github.com/zharia/legal-za-domestic-violence-act/commit/06551447c66aadf5d0cfe8752574eee81852f53c). Its full-graph CI run is pending at the time of this update. No claim of full-suite verification is made until it passes.
