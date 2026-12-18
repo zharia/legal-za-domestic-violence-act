@@ -1,0 +1,670 @@
+# Ontology of the Domestic Violence Act 116 of 1998
+
+## 1. Purpose, scope and authority
+
+This ontology models the concepts, actors, relationships, conduct, legal instruments, procedures, powers, duties, evidence, information systems and institutional accountability expressed in the **Domestic Violence Act 116 of 1998 (South Africa)** as represented by this repository's consolidated Markdown source.
+
+It is a structured representation of that document, not an independent statement of South African law. The source file records that its consolidation is updated to **3 April 2024** and was last checked on **19 September 2025**. Section 6A is marked in the source as having a commencement date **to be proclaimed**. The source conversion itself warns that statutory wording has not been independently legally verified and that apparent source-text errors have been retained. Those qualifications apply equally to this ontology.
+
+**Primary source:** [Domestic Violence Act 116 of 1998](../source/domestic-violence-act-116-of-1998.md).
+
+### 1.1 Legislative purpose
+
+The Act's stated purpose is to afford victims of domestic violence the maximum protection that the law can provide and to introduce measures ensuring that relevant organs of state give full effect to the Act. Its operative centre is the application for, issue, content, service, recording and enforcement of protection orders, together with connected protective, procedural and institutional measures.
+
+The preamble situates the Act in relation to:
+- domestic violence as a serious social evil occurring in a wide range of domestic relationships;
+- the vulnerability of victims and the inadequacy of remedies previously available;
+- constitutional rights to equality and freedom and security of the person; and
+- South Africa's international commitments concerning violence against women and children, including the named UN conventions on discrimination against women and the rights of the child.
+
+## 2. Ontological conventions
+
+- **Class / concept:** a kind of thing recognised by the Act.
+- **Individual / instance:** a particular person, court, application, order, incident, record or other occurrence.
+- **Relationship:** a legally relevant association between concepts or instances.
+- **Rule / constraint:** a condition, threshold, duty, power, prohibition, deadline or consequence expressed by the Act.
+- **Section reference:** the statutory location in the source document; subsection and paragraph references are included where material.
+- **Must / may / may not:** retain the Act's distinction between mandatory duties, discretionary powers and prohibitions. Do not normalize them into interchangeable permissions.
+
+The ontology distinguishes a person's role in a particular proceeding from their general identity. One person may occupy more than one role, and roles are relational and context-dependent.
+
+## 3. Core domain model
+
+The principal conceptual chain is:
+
+1. A **domestic relationship** connects a **complainant** and a **respondent**.
+2. An alleged or established **act of domestic violence** is conduct by the respondent against the complainant, which may include conduct executed through a **third party actor**.
+3. A complainant, or a permitted representative on the complainant's behalf, may make an **application for a protection order**.
+4. A **court** considers the application and evidence and may or must issue an **interim protection order** or a **final protection order**, depending on the statutory conditions.
+5. A protection order may impose prohibitions, conditions, obligations and other directions under section 7.
+6. The order is served, recorded, supported by a warrant of arrest, and enforced through the statutory mechanisms.
+7. Functionaries, police, court personnel, service providers and state institutions have duties that support protection, reporting, adjudication, service delivery, information handling and accountability.
+
+## 4. Persons, roles and protected interests
+
+### 4.1 Principal proceeding roles
+
+| Concept | Definition / role in the Act | Key relations |
+|---|---|---|
+| **Complainant** | A person who is or has been in a domestic relationship with a respondent and who is or has been subjected, or allegedly subjected, to domestic violence; includes any child in the complainant's care. | Has a domestic relationship with respondent; is the person to be protected; may apply personally or through an eligible applicant. |
+| **Respondent** | A person who is or has been in a domestic relationship with a complainant and who has or allegedly has committed domestic violence against the complainant, personally or by using a third party actor. | Alleged/actual perpetrator in the application; subject to protection-order terms and enforcement. |
+| **Related person** | A member of the complainant's family or household, or a person in a close relationship with the complainant. | May be threatened, harmed, monitored or otherwise implicated in conduct relevant to the complainant; safety and identifying details may be protected. |
+| **Third party actor** | A person who is not and has not been in a domestic relationship with the complainant, who conspired with, was procured by, or was used by the respondent to commit domestic violence, and who committed or allegedly committed the act or aided or allegedly aided the respondent. | Acts at the respondent's instigation or with the respondent's use; the respondent is treated as having personally committed the act for this Act. |
+| **Witness** | A person whose evidence, or whose book, document or object, appears essential to a just decision; may be subpoenaed or warned to remain. | Supplies evidence; can be required to attend and remain; non-compliance may be an offence. |
+| **Child** | A person under 18 years. | May be a complainant; may apply without parental consent or assistance; may be a child in the complainant's care or affected by proceedings; child welfare and best interests inform specified powers. |
+| **Person with a disability** | A person whose ability to function or perform daily activities is moderately to severely limited by a physical, sensory, communication, intellectual, mental or psychological impairment. | May be a complainant; triggers specified reporting, service, risk-assessment and support provisions. |
+| **Older person** | The Act uses this class in its reporting and protection provisions and refers to the Older Persons Act for elder abuse. | May be a complainant; subject of mandatory reporting in section 2B and functionary duties in section 2A. |
+| **Care giver** | A person over 18 who, in relation to a child, person with a disability or older person, takes responsibility for meeting daily needs or is in substantial contact with that person. | Has a care relationship with a protected/vulnerable person; is also a defined type of functionary. |
+
+### 4.2 Domestic relationship
+
+A domestic relationship is a relationship between complainant and respondent arising where they:
+
+1. are or were married, including under any law, custom or religion;
+2. live or lived together in a relationship in the nature of marriage, whether or not married or able to marry, and whether of the same or opposite sex;
+3. are parents of a child or have or had parental responsibility for that child, whether or not simultaneously;
+4. are family members related by consanguinity, affinity or adoption;
+5. are or were engaged, dating or in a customary relationship, including an actual or perceived romantic, intimate or sexual relationship of any duration; or
+6. are or were in a close relationship and share or shared the same residence.
+
+**Close relationship** is assessed by the court with regard to degree of trust, dependence and commitment, duration, frequency of contact, and intimacy. These are assessment criteria, not a checklist that the text makes cumulatively mandatory.
+
+### 4.3 Other defined professional and institutional roles
+
+- **Functionary:** a medical practitioner, health care personnel, social worker, public-health-establishment official, educator or care giver, plus any other person designated under section 2A(1).
+- **Medical practitioner:** a person registered under the Health Professions Act 1974.
+- **Health care personnel:** personnel under the National Health Act 2003 who belong to a category or class designated as functionaries by a section 18B directive.
+- **Official in the employ of a public health establishment:** an employee of such an establishment who belongs to a category or class designated by the Director-General: Health under section 18B.
+- **Educator:** includes persons teaching, educating, training or providing professional educational services at the public and independent schools, colleges, further-education institutions and higher-education institutions described in the definition.
+- **Social worker:** a person registered under section 17 of the Social Service Professions Act 1978.
+- **Member of the South African Police Service (SAPS):** a member as defined in the South African Police Service Act 1995.
+- **Peace officer:** a peace officer as defined in the Criminal Procedure Act 1977.
+- **Clerk of the court:** a clerk appointed under section 13 of the Magistrates' Courts Act 1944, including an assistant clerk.
+- **Sheriff:** a sheriff or acting sheriff appointed under the Sheriffs Act 1986.
+- **Director-General:** Director-General: Justice and Constitutional Development.
+- **Minister:** the Cabinet member responsible for administration of justice.
+- **Electronic communications service provider (ECSP):** an entity or person licensed or exempted from licensing under Chapter 3 of the Electronic Communications Act 2005 to provide an electronic communications service.
+- **Administrator of the integrated electronic repository:** a fit and proper person appointed or designated by the Director-General, with the expertise, experience, conscientiousness and integrity specified in section 6A; accountable to the Director-General.
+
+## 5. Domestic violence: conduct taxonomy
+
+The defined umbrella concept **domestic violence** includes the following categories where the statutory harm / reasonable-belief threshold in the definition is met: conduct harms, or inspires the reasonable belief that harm may be caused to, the complainant.
+
+### 5.1 Enumerated forms
+
+1. **Physical abuse**
+   - physical violence or threats of physical violence;
+   - deprivation of liberty or threats to deprive liberty;
+   - non-consensual administration, attempted administration or threatened administration of specified drugs, scheduled substances or other harmful substances that affect or may affect judgment or decision-making or harm health or wellbeing;
+   - withholding or threatening to withhold medication.
+
+2. **Sexual abuse**
+   - conduct abusing, humiliating, degrading or otherwise violating the complainant's sexual integrity;
+   - whether or not the conduct constitutes a sexual offence under the Criminal Law (Sexual Offences and Related Matters) Amendment Act 2007.
+
+3. **Emotional, verbal or psychological abuse**
+   - degrading, manipulating, threatening, offensive, intimidating or humiliating conduct causing mental or psychological harm;
+   - includes insults, ridicule, name-calling, threats of emotional pain, obsessive possessiveness or jealousy seriously invading privacy/liberty/integrity/security, specified property damage, harm or threats to animals whose welfare affects the complainant, non-consensual disclosure or threatened disclosure of sexual orientation or other private information, threats involving death/injury/property damage to another person, and threats of suicide or self-harm.
+
+4. **Economic abuse**
+   - deprivation of resources legally due or required by necessity, including specified household, housing and education expenses;
+   - unauthorised disposal of household effects or property in which the complainant has an interest;
+   - unauthorised use of complainant's financial resources;
+   - coercion to relinquish control of assets or income, or to sign a document enabling another person to manage the complainant's finances.
+
+5. **Intimidation**
+   - violence or property damage, threats thereof, deprivation or threatened deprivation of liberty, or electronically conveyed threats inducing fear of violence or property damage;
+   - the conduct must be intended to compel the complainant to do something they may lawfully abstain from, or abstain from something they may lawfully do.
+
+6. **Harassment**
+   - unreasonable following, watching, stalking, pursuing or accosting the complainant or a related person;
+   - unreasonable loitering near places where the complainant or related person resides, works, does business, studies or happens to be, where the statutory fear is inspired;
+   - repeated electronic-service contact, whether or not conversation or information results;
+   - repeated delivery or placement of packages, communications or objects;
+   - unauthorised access to communications or electronic communications;
+   - non-consensual monitoring or tracking of movements, activities or interpersonal associations, including by technology;
+   - unauthorised entry into complainant-exclusive parts of a shared residence or other property;
+   - unreasonable interference with property exclusively used by or possessed by the complainant;
+   - disclosure to the complainant, or causing receipt by the complainant, of specified abusive, degrading, offensive, humiliating, sexually violating or fear-inducing communications;
+   - disclosure or making available to another person of communications concerning the complainant with specified private, sexually violating, abusive, degrading, offensive, humiliating or fear-inducing content.
+
+7. **Sexual harassment**
+   - unwelcome sexual attention where the respondent knows or ought reasonably to know it is unwelcome;
+   - unwelcome explicit or implicit behaviour, suggestions, gestures, remarks or communications, including electronic communications, of a sexual nature or concerning the complainant's or a related person's sexual orientation, gender or gender expression, which offends, intimidates or humiliates;
+   - implied or expressed promise of reward for compliance with a sexually oriented request;
+   - implied or expressed threat of reprisal, or actual reprisal, for refusal of a sexually oriented request.
+
+8. **Related person abuse**
+   - threats to the complainant of violence against or property damage to a related person;
+   - threats to a related person of violence against or property damage to that person;
+   - threats to a related person of violence against or property damage to the complainant;
+   - violence against or property damage to a related person;
+   - where the actions can in the circumstances be regarded as causing harm to the complainant.
+
+9. **Spiritual abuse**
+   - advocating hatred against the complainant because of religious or spiritual beliefs where this constitutes incitement to harm;
+   - preventing exercise of constitutional freedoms of conscience, religion, thought, belief and opinion, including external manifestation of convictions;
+   - manipulating religious or spiritual convictions to justify or rationalise abuse.
+
+10. **Damage to property**
+    - wilful damage or destruction, or threats to damage or destroy, property belonging to, possessed or controlled by the complainant, or in which the complainant has a vested interest.
+
+11. **Elder abuse**
+    - abuse of an older person as contemplated in section 30(2) of the Older Persons Act 2006, occurring within a domestic relationship.
+
+12. **Coercive behaviour**
+    - compelling or forcing the complainant to abstain from doing anything they have a lawful right to do, or to do anything they have a lawful right to abstain from doing.
+
+13. **Controlling behaviour**
+    - behaviour having the effect of making the complainant dependent on or subservient to the respondent, including isolation from support, exploitation of resources/capacities for personal gain, deprivation of means of independence/resistance/escape, and regulation of everyday behaviour.
+
+14. **Exposing a child to domestic violence**
+    - intentionally causing a child to see or hear domestic violence, or to experience its effects.
+
+15. **Unauthorised entry**
+    - entry without consent into the complainant's permanent or temporary residence where the parties do not share it; or into the complainant's workplace or place of study where the parties do not share that workplace or place of study.
+
+16. **Residual conduct**
+    - other intimidating, threatening, abusive, degrading, offensive or humiliating behaviour towards the complainant, where it harms or inspires the reasonable belief that harm may be caused.
+
+### 5.2 Related concepts that must not be collapsed
+
+- **Communication** (for the harassment definition) is a means of imparting information or ideas, including letters, texts, photos, video and audio recordings, but excludes an electronic communication.
+- **Electronic communication** is an electronic representation of information disclosed through an electronic communications service; it includes voice, sound, data, text, video, animation, visual and moving images, and real, simulated or manipulated pictures, or parts/combinations thereof.
+- **Disclose by means of an electronic communications service** includes sending to an intended or other recipient, storing on a network where view/copy/download is possible, or making available a link to such stored content.
+- **Electronic communications identity number** is a technical identification label representing the origin or destination of electronic communication.
+- **Electronic communications network** has the meaning in the Electronic Communications Act 2005 and includes a computer system.
+- **Electronic communications service** conveys electronic communication over an electronic communications network, excluding broadcasting services.
+- **Host** (section 5B(12)) means storing electronic communication on a network used to provide an electronic communications service, where it can be viewed, copied or downloaded.
+
+These terms are related but not synonymous: content, communication channel/service, network, provider, identity number, disclosure act and hosting are distinct ontology nodes.
+
+## 6. Places, property, objects and protected interests
+
+- **Residence:** any part of a structure used as a natural person's residence, including buildings, houses, rooms, sheds, huts, tents, mobile homes, caravans, boats or other places, whether or not others also occupy it.
+- **Joint residence / shared residence:** a residence shared by complainant and respondent; relevant to safety monitoring notices, exclusion conditions, entry and service.
+- **Complainant-exclusive area/property:** a part of a joint residence used exclusively by the complainant, or other property of the complainant; relevant to harassment.
+- **Workplace / place of study / place of business:** relevant to domestic-relationship jurisdiction, unauthorised entry, harassment, protection-order restrictions and service.
+- **Property interest:** ownership is not the only relevant connection; possession, control or a vested interest may bring property within the damage-to-property definition.
+- **Weapon:** (a) airgun, ammunition, imitation firearm, muzzle-loading firearm, firearm or handgun as defined in the Firearms Control Act 2000; or (b) another object likely to inflict grievous bodily harm or a dangerous wound if used to commit assault.
+- **Household pet / other animal:** an animal whose welfare affects the complainant's wellbeing may be relevant to emotional, verbal or psychological abuse.
+- **Personal property:** property which may be collected with police assistance under a protection-order condition.
+
+## 7. Legal instruments and records
+
+### 7.1 Protective and procedural instruments
+
+- **Application for protection order:** prescribed-form application to a court, ordinarily ex parte at initiation; may be lodged with the clerk or electronically, with a direct-to-court route for urgent applications outside ordinary court hours / on non-court days.
+- **Supporting affidavit:** affidavit by a person with knowledge of the matter accompanying an application or safety-monitoring application.
+- **Interim protection order (IPO):** order under section 5(2), issued without prior notice to the respondent where prima facie evidence of domestic violence, harm or possible harm, and immediate necessity for protection are established.
+- **Final protection order (FPO):** order under section 6 following the statutory non-appearance or hearing pathways and applicable evidential test.
+- **Protection order:** an order issued under section 5 or 6; in section 6 the term excludes an interim protection order.
+- **Domestic violence safety monitoring notice:** notice under section 4A authorising specified police safety-monitoring activity in relation to a complainant and respondent sharing a joint residence.
+- **Warrant of arrest:** authorised when an IPO or FPO is issued; execution is suspended subject to compliance with section 7 terms, and the warrant remains in force unless the protection order is set aside or the warrant is cancelled after execution.
+- **Notice to appear:** written notice handed to respondent where police consider arrest grounds insufficient after a reported breach, requiring appearance before court on specified charge/date/time.
+- **Court direction:** includes directions to an ECSP to furnish particulars, and other directions made under the Act.
+- **Subpoena:** compels witness attendance or production of a book, document or object.
+- **Return date:** date specified in an IPO or notice for respondent to show cause, or for the matter to proceed.
+- **Return of service:** record confirming service of documents.
+- **Affidavit / declaration / oral evidence / record:** evidentiary forms recognised in proceedings.
+- **Directives:** instruments issued under sections 6A, 18A and 18B, and relevant national instructions/policy directives under section 18.
+- **Regulations:** subordinate rules made under section 19; “this Act” includes the regulations.
+- **Prosecution policy and policy directives:** instruments determined/issued by the National Director of Public Prosecutions under section 18(2).
+- **National instructions:** instructions issued by the National Commissioner of SAPS under section 18(3), including instructions for safety monitoring under section 4A(12).
+- **Law report:** bona fide report of proceedings that does not identify parties or witnesses, within section 11(2)(b).
+
+### 7.2 Repository and case records
+
+The integrated electronic repository for domestic violence protection orders is a statutory information system which the Director-General must develop, establish and maintain (section 6A). Its conceptual contents include, where specified:
+- applications and supporting affidavits;
+- other prescribed application information;
+- interim and final protection orders;
+- warrants of arrest;
+- returns of service;
+- written notice of an anticipated return date;
+- safety-monitoring applications and notices;
+- returns of service of safety-monitoring notices on respondent and station commander;
+- other prescribed information.
+
+The repository ontology also includes:
+- **capture:** storing documents in the manner and format provided by section 6A directives;
+- **administrator:** responsible for repository administration, management and administrative control, directive compliance, and accountable to the Director-General;
+- **authorised party:** a person or class authorised to access repository documents/records by directive;
+- **interface:** specified interface between repository and authorised parties;
+- **information security:** standards governing security of the repository;
+- **retention and production:** secure retention and later production of records required for Act purposes;
+- **processing:** processing of information through the repository.
+
+The Act's text assigns repository governance and detailed technical/access/security rules to directives; this ontology does not invent those specifications.
+
+## 8. Court, jurisdiction and adjudication
+
+### 8.1 Court
+
+For this Act, **court** means a magistrate's court for a district contemplated in the Magistrates' Courts Act 1944. The court is the decision-maker for applications, orders, evidence, conditions, service directions, costs, variation, setting aside and related determinations.
+
+### 8.2 Jurisdiction
+
+A court in an area has jurisdiction if:
+- the complainant permanently or temporarily resides, studies, carries on business or is employed there;
+- the respondent permanently or temporarily resides, studies, carries on business or is employed there; or
+- the cause of action arose there.
+
+No specific minimum period is required for the residence/study/business/employment connections in section 12(1)(a) or (b). A protection order is enforceable throughout the Republic.
+
+### 8.3 Evidence and standards
+
+- The court may consider additional evidence, including oral evidence or affidavits, under section 5(1) and section 4A.
+- Supporting affidavits may accompany applications.
+- A child-welfare investigation may, where circumstances permit, be undertaken by a Family Advocate or designated social worker under section 5(1A).
+- Interim-order threshold: prima facie evidence of respondent's commission/commission-in-progress, complainant suffering or likely to suffer harm, and immediate necessity of the order (section 5(2)).
+- Final-order pathway after an opposed hearing: finding on a balance of probabilities that the respondent committed or is committing domestic violence (section 6(2), (4)).
+- In the specified non-appearance pathway following an interim order, the court must be satisfied of proper service and prima facie evidence (section 6(1)).
+- In the no-interim-order pathway, after proper service and hearing, the court applies the balance-of-probabilities test (section 6(1A)).
+- A court may subpoena witnesses or production of material essential to a just decision (section 5A).
+- Information supplied by an ECSP under section 5B forms part of evidence the court may consider.
+
+### 8.4 Existing and reciprocal orders
+
+Before issuing an IPO or FPO, the court must establish whether another order against either party may bear on the application. Pending applications between the same parties must be dealt with together, with an adjournment for a section 6 hearing and directions on notification/service. Existing orders must be recorded and ordinarily not contradicted by a new order. Urgent relief may nevertheless be issued notwithstanding another order, for a limited period that affords an opportunity to seek amendment, variation or setting aside of the other order (section 5C).
+
+## 9. Procedural lifecycle
+
+This is a conceptual lifecycle, not a claim that every matter follows every branch.
+
+### Stage A — Incident, disclosure or suspicion
+1. An incident or alleged incident of domestic violence occurs or is reported.
+2. SAPS assistance duties arise at the scene, as soon as reasonably possible thereafter, or when the incident is reported (section 2).
+3. A peace officer may or must arrest without warrant in the circumstances and on the thresholds set out in section 3.
+4. SAPS may enter a private residence without warrant for the limited evidence-gathering purpose and subject to the conditions in section 3A.
+
+### Stage B — Reporting and protective referral
+1. Functionary obtains information in course of duties and reasonably believes/suspects that a child, person with a disability or older person may be a complainant: section 2A process applies.
+2. In other circumstances, an adult who knows, believes or reasonably suspects domestic violence against a child, person with a disability or older person must report as soon as possible: section 2B.
+3. Reports use prescribed form/manner and set out grounds.
+4. Good-faith reporting protections and confidentiality apply as specified; failure to comply with section 2B(1) is an offence.
+5. Functionaries conduct risk assessments and may provide or refer for services under section 2A and directives under section 18B.
+
+### Stage C — Application
+1. Complainant may apply ex parte in prescribed form/manner (section 4).
+2. A functionary or person with a material interest in complainant wellbeing may apply on complainant's behalf, ordinarily with written consent; statutory exceptions apply for a child where the court considers it in the child's best interests, or a person unable to provide required consent.
+3. A child, or a person on behalf of a child, may apply without parent/guardian/other-person consent or assistance.
+4. Supporting affidavits may accompany the application.
+5. The clerk captures the application and related materials in the repository and immediately submits the specified application materials to the court.
+6. If urgent harm may occur without immediate consideration, court may consider outside ordinary court hours or on a non-court day.
+
+### Stage D — Safety monitoring branch
+A complainant sharing a joint residence with respondent may apply for a safety monitoring notice simultaneously with the protection-order application, in the specified pre-final-order interval, or while an IPO/FPO is in force. The court may issue it if there are reasonable grounds both to believe the parties share a joint residence and to suspect respondent poses a threat to complainant's personal safety. It may direct periodic electronic contact, visits and private communication, and specified entry if access to complainant is prevented. The Annexure containing the electronic address is not disclosed to respondent. A report is filed at expiry.
+
+### Stage E — Consideration and interim stage
+1. Court considers application as soon as reasonably possible and may receive additional evidence.
+2. Where circumstances permit, court may cause child-welfare investigation.
+3. If section 5(2) thresholds are met, court must issue an IPO notwithstanding lack of prior notice to respondent.
+4. If no IPO is issued, respondent is served with application and notice to show cause on return date.
+5. Service, complainant notification and repository capture follow statutory steps.
+6. Return date may not be less than 10 days after service, subject to respondent's ability to anticipate it on at least 24 hours' written notice.
+7. IPO takes effect when its existence and content are served on respondent and remains in force until set aside by a competent court.
+
+### Stage F — Electronic communication evidence/removal branch
+Where it is necessary to determine whether an electronic communication used to commit domestic violence was disclosed by respondent:
+1. Court may adjourn and direct a believed-capable ECSP to provide prescribed particulars by affidavit.
+2. Provider has five ordinary court days, subject to statutory extension/cancellation applications.
+3. Provider may seek extension or cancellation on the stated grounds; court considers and decides.
+4. Provider must notify respondent within 48 hours after furnishing information.
+5. Information furnished forms part of evidence the court may consider.
+6. If a protection order issues, court must simultaneously order the relevant hosting/disclosing provider to remove the communication or disable access immediately.
+7. Provider may apply within 14 days to set aside or amend that removal/access-disabling order.
+8. Provider non-compliance and specified false statements are offences.
+9. Costs/tariffs are governed by section 5B(9)-(10) and section 15(2).
+
+### Stage G — Final hearing and order
+1. Respondent may appear to oppose or fail to appear.
+2. The court applies the appropriate service and evidential pathway under section 6.
+3. The court must extend the IPO in specified non-appearance scenarios; may discharge it in the stated circumstances.
+4. The court may manage disputed facts, extend the IPO, and regulate questioning/cross-examination as specified.
+5. On the applicable statutory finding, the court issues an FPO.
+6. The original order is served on respondent; certified copy and warrant are served on complainant; copies are forwarded to the complainant's chosen police station; records are captured.
+7. FPO takes effect when existence and content are served on respondent and remains in force until set aside; noting an appeal does not automatically suspend execution, subject to statutory qualifications.
+
+### Stage H — Content, enforcement and ancillary action
+1. Section 7 prohibitions/conditions/obligations may restrict conduct, entry, residence access, communications and other specified acts.
+2. Court may order additional protective measures, personal-property collection assistance, rent/mortgage obligations, emergency monetary relief, child-contact restrictions/conditions and specified referral for substance-abuse enquiry.
+3. Court must authorise a warrant of arrest when issuing an IPO/FPO; execution is suspended while respondent complies with order terms.
+4. On alleged breach, complainant may present warrant and affidavit to SAPS. Depending on reasonable grounds and risk of harm, member must arrest or issue notice to appear.
+5. Court may order seizure of weapons on statutory grounds; firearm fitness process may follow.
+6. Protection orders are enforceable throughout South Africa.
+
+### Stage I — Variation, review and conclusion
+1. Complainant or respondent may apply on written notice to vary or set aside an FPO.
+2. Court requires material change, good cause and proper service; complainant's application must be free and voluntary.
+3. Appeal and review are governed by the Magistrates' Courts Act 1944 and Superior Courts Act 2013.
+4. The FPO remains in force until set aside; appeal does not itself suspend execution.
+5. The Act preserves specified prior proceedings/orders under the repealed provisions of the Prevention of Family Violence Act 1993.
+
+## 10. Protection-order content model
+
+A section 7 order can express one or more of the following:
+
+### 10.1 Prohibitions
+- committing or attempting domestic violence;
+- enlisting another person's help to commit domestic violence;
+- entering a shared residence, where the statutory best-interests condition is met;
+- entering a specified part of a shared residence;
+- entering complainant's residence;
+- entering complainant's workplace or place of study;
+- preventing complainant from entering or remaining in a shared residence or specified part;
+- disclosing specified electronic communications or making specified communications available;
+- committing another act specified in the order.
+
+### 10.2 Additional conditions and positive obligations
+- seizure of weapons under section 9;
+- police accompaniment to collect personal property;
+- respondent's rent or mortgage payment obligations in the specified shared-residence exclusion context;
+- emergency monetary relief for monetary losses and specified maintenance pending maintenance proceedings;
+- child contact refusal or conditional contact where in the child's best interests;
+- referral/order to appear for a substance-abuse enquiry in the circumstances in section 7(4A);
+- any further conditions reasonably necessary to protect and provide for complainant's safety, health or wellbeing.
+
+### 10.3 Privacy and non-disclosure
+The complainant's and related person's physical, home, study and work addresses/contact details are omitted unless necessary to the order's terms. The court may give protective directions. Where complainant or related person is a child, the specified addresses must not be disclosed until a children's court inquiry has been held.
+
+## 11. Arrest, weapons and enforcement
+
+### 11.1 Arrest at incident
+- Section 3(1): peace officer **may** arrest without warrant on reasonable suspicion of respondent committing domestic violence constituting an offence.
+- Section 3(2): peace officer **must** arrest without warrant where, at the scene, reasonable grounds support belief respondent committed domestic violence constituting an offence containing an element of violence against complainant.
+- These are distinct thresholds and must not be conflated.
+
+### 11.2 Warrant and alleged breach
+- Court authorises warrant upon issuing IPO/FPO.
+- Warrant execution is suspended subject to compliance with section 7 terms.
+- On complainant's warrant and affidavit alleging breach, SAPS member assesses reasonable grounds to suspect complainant is suffering or may suffer harm, taking into account risk, seriousness, elapsed time and prior harm.
+- If threshold met, member must immediately arrest.
+- If insufficient grounds, member must immediately hand respondent a notice to appear with specified particulars, court/date/time and certificate of explanation.
+- Member must inform complainant of right to lay a criminal charge, if applicable, and explain how.
+
+### 11.3 Weapon seizure
+The court must order SAPS seizure of a weapon specified in the order if evidence satisfies either:
+- respondent threatened or expressed intention to kill/injure self, a person in the domestic relationship, a related person or any other person, whether or not using the weapon; or
+- possession is not in the best interests of respondent or another person in the domestic relationship because of respondent's state of mind/mental condition, inclination to violence, or use/dependence on intoxicating liquor or drugs.
+
+Firearms and other defined weapons have different custody/return/forfeiture pathways under section 9. A final protection order triggers specified notification and firearm-fitness steps under the Firearms Control Act 2000.
+
+## 12. Electronic communications evidence and provider obligations
+
+This subdomain connects domestic violence, electronic communications, evidentiary attribution and remedial removal.
+
+### 12.1 Distinct entities
+- electronic communication (content);
+- disclosure (act of sending, storing accessibly, or linking);
+- electronic communications identity number (origin/destination label);
+- sender / assigned identity-number holder / recipient;
+- electronic communications network;
+- electronic communications service;
+- hosting provider;
+- disclosing provider;
+- electronic communications service provider;
+- court direction;
+- provider affidavit and particulars;
+- removal or access-disabling order;
+- respondent notification;
+- provider compensation tariff and costs;
+- offence for non-compliance / false statement.
+
+### 12.2 Particulars which may be sought
+The court direction may seek:
+- identity number from which communication originated;
+- assigned person's name, surname, identity number and address;
+- information indicating whether communication was or was not sent from one identity number to another;
+- information assisting identification of discloser or provider serving that person;
+- information assisting identification of provider hosting or used to disclose the communication;
+- provider assessment of ability to remove the communication/link or disable access.
+
+The Act does not make the provider's information automatically conclusive: it is evidence for the court to consider.
+
+## 13. Duties, powers and accountability
+
+### 13.1 SAPS and peace officers
+- SAPS assistance and rights-information duties (s 2).
+- Arrest powers/duties (s 3).
+- Evidence-gathering entry power under specified conditions (s 3A).
+- Safety-monitoring execution under notice and national instructions (s 4A).
+- Enforcement of breach and complainant information duties (s 8).
+- Weapon seizure and firearm-related actions (s 9).
+- National instructions; non-compliance constitutes misconduct and may trigger disciplinary proceedings and reporting (s 18).
+
+### 13.2 Functionaries and adult reporters
+- Functionary designation (s 2A(1)).
+- Functionary reporting duty for suspected child, disabled or older complainant (s 2A(2)).
+- Functionary risk assessment and possible service/referral (s 2A(2)).
+- Good-faith immunity and confidentiality (s 2A(3)).
+- Adult mandatory reporting in other circumstances for child, disabled or older complainants (s 2B(1)-(3)).
+- Failure to report under s 2B(1) is an offence (s 2B(4)).
+
+### 13.3 Court clerks and service officers
+- Application intake, information about relief/criminal complaint, repository capture and submission (s 4).
+- Notices and notification to parties; service arrangements and returns; repository capture (ss 5, 6).
+- Safety-monitoring application processing, notification, certified copies, capture and reports (s 4A).
+- Service by clerk, sheriff or peace officer; alternative service by court order where prescribed service cannot be effected (s 13).
+- Directives and disciplinary provisions for clerks (s 18A).
+
+### 13.4 Courts
+- Adjudicate, receive evidence, issue orders and notices, regulate hearings, protect privacy, determine jurisdiction and service, order costs, vary/set aside orders, and exercise powers under sections 4–16.
+- Must establish relevant existing orders/applications before issuing orders (s 5C).
+- Must authorise warrant upon issuing IPO/FPO (s 8).
+- Must order weapon seizure when s 9 conditions are met.
+- May not refuse relief merely because another legal remedy exists (s 7(7)(a)).
+
+### 13.5 ECSPs
+- Furnish specified particulars by affidavit when directed (s 5B).
+- May seek extension/cancellation on statutory grounds.
+- Notify respondent within 48 hours after furnishing particulars.
+- Comply with removal/access-disabling orders and variations.
+- Update provider particulars for the Director-General's list.
+- Non-compliance and material false statements attract offence provisions.
+
+### 13.6 Executive, prosecutorial and oversight institutions
+- Director-General: repository, administrator, directives for repository, clerk directives, and coordination functions specified by the Act.
+- Minister: regulations, specified directives submission, tariffs, and statutory consultation/oversight functions.
+- National Director of Public Prosecutions: prosecution policy and directives in consultation with Minister and after consultation with Directors of Public Prosecutions.
+- National Commissioner of SAPS: national instructions and reporting.
+- Civilian Secretariat for Police Service: receives reports of SAPS non-compliance, reports to Parliament and may direct otherwise in a particular disciplinary case.
+- Directors-General of Health, Social Development, Basic Education, Higher Education and Training, and Communications and Digital Technologies: section 18B directives with specified consultations.
+- Information Regulator: consulted on repository directives.
+- Parliament: receives policies, instructions, directives, regulations and periodic accountability reports as specified.
+- Legal Aid South Africa: consulted on regulations for legal aid in appropriate cases.
+- Accredited shelters and public health establishments: part of the support/referral service ecosystem.
+
+## 14. Procedure safeguards, costs and confidentiality
+
+- **Ex parte initiation:** application may be brought without prior notice to respondent.
+- **Notice and opportunity to respond:** service and return-date process provides respondent opportunity to show cause and oppose.
+- **Legal representation:** any party may be represented.
+- **Witness support:** court may subpoena; non-compliance is criminalised.
+- **Attendance restrictions:** proceedings are limited to specified participants and support persons, subject to court discretion and interests of justice.
+- **Publication prohibition:** no person may publish information that might directly or indirectly reveal a party's identity; court may prohibit publication of other information, subject to the bona fide anonymised law-report exception.
+- **Service:** immediate service at residence or business/employment/study place in prescribed manner; special personal service rules where parties share residence; alternative manner may be ordered.
+- **Financial assistance:** regulations must provide for State assistance to complainant/respondent unable to pay service fees; section 19 allows regulations for witness assistance and legal aid in appropriate cases.
+- **Costs:** court may order costs against a party acting frivolously, vexatiously or unreasonably; where FPO issued, respondent must bear specified costs under section 15(2).
+- **Privacy:** sensitive addresses/contact details omitted or protected as provided by section 7(5); repository access/security/retention governed by directives.
+
+## 15. Offences and consequences
+
+The Act creates or recognises offences for:
+- contravening a section 7 prohibition, condition, obligation or order;
+- contravening the party-identity publication prohibition in section 11(2)(a);
+- failing to comply with a publication direction under section 11(2)(b);
+- wilfully making a materially false statement in the specified affidavit or declaration;
+- failure to attend/remain/produce material when subpoenaed or warned under section 5A;
+- ECSP/provider or employee failure to furnish information within the statutory period, material false statements, non-compliance with removal/access orders, or failure to notify respondent under section 5B;
+- adult failure to report under section 2B(1);
+- contravention of regulations where regulations create an offence.
+
+Penalties differ by offence class and prior conviction. The ontology deliberately links each offence to its operative provision rather than treating all non-compliance as one generic offence.
+
+Separate institutional consequences include:
+- SAPS non-compliance as misconduct and possible disciplinary proceedings (s 18(4));
+- directives requiring adequate disciplinary steps for clerk/functionary non-compliance (ss 18A(3), 18B(3)).
+
+## 16. Costs, monetary relief and support services
+
+### 16.1 Emergency monetary relief
+Compensation for monetary losses suffered before or at issue of a protection order as a result of domestic violence, including loss of earnings; medical, optical, dental and related expenses; relocation/accommodation; household necessities; education; transport; psychosocial services and counselling. It also includes maintenance of a child, person with a disability or older person in complainant's care, to whom respondent owes a duty of care, pending finalisation of maintenance proceedings.
+
+### 16.2 Other financial mechanisms
+- rent/mortgage payment obligations in the shared-residence exclusion context;
+- State assistance with service fees for parties without means;
+- possible State payment of ECSP-related costs after the court's means inquiry, subject to section 15 and available resources;
+- compensation tariffs for ECSP work;
+- costs orders for frivolous, vexatious or unreasonable conduct;
+- mandatory respondent costs for listed services where an FPO issues;
+- legal aid at State expense in appropriate cases through regulations and consultation with Legal Aid South Africa.
+
+### 16.3 Services and referrals
+The Act's service ecosystem includes shelters, accredited shelters, public health establishments, medical treatment, social work, psychosocial services and counselling, relocation/accommodation assistance, risk assessment, child-welfare investigation and other services under section 18B directives.
+
+## 17. External legal instruments referenced by the Act
+
+These are dependencies, interpretive sources or statutes amended by the Act; their full content is not part of this ontology unless expressly incorporated by the Domestic Violence Act text.
+
+| Instrument | Relationship to this Act |
+|---|---|
+| Constitution of the Republic of South Africa | Preambular rights context: equality; freedom and security of the person; conscience, religion, thought, belief and opinion. |
+| Magistrates' Courts Act 1944 | Defines court/clerk; jurisdictional and procedural context; appeal/review framework. |
+| Criminal Procedure Act 1977 | Defines peace officer; private-residence entry interaction; arrest and Schedule amendment. |
+| Protection from Harassment Act 2011 | Concurrent/alternative relief against qualifying third party actor conduct; amended by Schedule. |
+| Firearms Control Act 2000 | Weapon/firearm definitions, seizure, fitness assessment and Schedule amendment. |
+| Electronic Communications Act 2005 | Defines electronic communications network/service/provider framework. |
+| Protection of Personal Information Act 2013 | Information Regulator consulted on repository directives. |
+| National Health Act 2003 | Defines health care personnel/public health establishment. |
+| Older Persons Act 2006 | Source for elder-abuse concept and older-person protection. |
+| Children's Act 2005 | Designated social worker and child-care/protection investigation. |
+| Mediation in Certain Divorce Matters Act 1987 | Family Advocate investigation concerning child welfare. |
+| Maintenance Act 1998 | Maintenance proceedings and interim maintenance-related relief. |
+| South African Police Service Act 1995 | SAPS member definition, instructions and misconduct context. |
+| Civilian Secretariat for Police Service Act 2011 | Establishes Secretariat and oversight role. |
+| National Prosecuting Authority Act 1998 | Director of Public Prosecutions and National Director framework. |
+| Superior Courts Act 2013 | Appeal/review framework; amended by Schedule. |
+| Health Professions Act 1974 | Medical practitioner registration. |
+| Social Service Professions Act 1978 | Social worker registration. |
+| Sheriffs Act 1986 | Sheriff appointment. |
+| Drugs and Drug Trafficking Act 1992 | Referenced drug definition in physical abuse. |
+| Medicines and Related Substances Act 1965 | Referenced scheduled-substance definition in physical abuse. |
+| Criminal Law (Sexual Offences and Related Matters) Amendment Act 2007 | Referenced to clarify sexual abuse is not limited to conduct constituting a sexual offence. |
+| Prevention of and Treatment for Substance Abuse Act 2008 | Respondent referral/enquiry mechanism under section 7(4A). |
+| South African Schools Act 1996; Further Education and Training Colleges Act 2006; Higher Education Act 1997 | Institutional scope of educator definition. |
+| Prevention of Family Violence Act 1993 | Specified provisions repealed; prior applications, proceedings and interdicts saved/deemed under this Act. |
+
+## 18. Schedule: amendments to other laws
+
+Section 20 and the Schedule amend:
+1. **Criminal Procedure Act 1977:** section 40(1)(q), concerning warrantless arrest where a person is reasonably suspected of domestic violence as contemplated in section 1 and constituting an offence in terms of any law.
+2. **Firearms Control Act 2000:** Schedule 2, item 7(e), concerning the Domestic Violence Act or Protection from Harassment Act.
+3. **Protection from Harassment Act 2011:** section 1(2) and section 10(5)(a), concerning relief under the Domestic Violence Act and the interaction of protection-order remedies.
+4. **Superior Courts Act 2013:** section 47(1), creating the stated exception for applications under the Domestic Violence Act in the provision concerning civil proceedings against judges.
+
+## 19. Principal relationship inventory
+
+The following predicates form a practical graph vocabulary for indexing, cross-linking and knowledge representation:
+
+| Subject | Relationship | Object / target | Source anchor |
+|---|---|---|---|
+| Complainant | hasDomesticRelationshipWith | Respondent | s 1 |
+| Domestic relationship | may ariseFrom | Marriage, cohabitation, parenthood, family tie, engagement/dating/customary relationship, qualifying close relationship | s 1 |
+| Respondent | commitsOrAllegedlyCommits | Act of domestic violence | s 1 |
+| Respondent | uses | Third party actor | s 1(1), (2) |
+| Third party actor | commitsOrAids | Act of domestic violence | s 1 |
+| Complainant | mayBeProtectedBy | Protection order | ss 4–7 |
+| Applicant-on-behalf | appliesFor | Protection order | s 4(3) |
+| Child | mayApplyFor | Protection order | s 4(4) |
+| Court | hasJurisdictionBy | Complainant/respondent territorial connection or cause of action | s 12 |
+| Court | considers | Application and evidence | ss 5–6 |
+| Court | issues | Interim/final protection order | ss 5–6 |
+| Protection order | imposes | Prohibition/condition/obligation/order | s 7 |
+| Protection order | authorises | Warrant of arrest | s 8 |
+| Respondent | mustComplyWith | Protection order | ss 7–8, 17 |
+| Complainant | reportsBreachUsing | Warrant and affidavit | s 8(4) |
+| SAPS member | arrestsOrIssuesNoticeTo | Respondent | s 8(4) |
+| Court | ordersSeizureOf | Weapon | s 9 |
+| Clerk/sheriff/peace officer | serves | Statutory document | s 13 |
+| Clerk of court | captures | Prescribed records | ss 4–6A |
+| Director-General | establishesAndMaintains | Integrated electronic repository | s 6A |
+| ECSP | furnishes | Particulars to court | s 5B |
+| Court | ordersRemovalOrDisablingOfAccessTo | Electronic communication | s 5B(6) |
+| Functionary | reportsAndAssessesRiskFor | Child/person with disability/older person who may be complainant | s 2A |
+| Adult person | mustReport | Suspected domestic violence against child/person with disability/older person | s 2B |
+| SAPS | assistsAndInforms | Complainant | s 2 |
+| Prosecuting authority | appliesPolicyTo | Offences arising from domestic violence | s 18 |
+| SAPS member | nonComplianceConstitutes | Misconduct | s 18(4) |
+| Court | variesOrSetsAside | Final protection order | s 10 |
+| Party | mayAppealOrSeekReviewOf | Proceedings | s 16 |
+
+## 20. Normative constraints and important distinctions
+
+1. **Allegation versus finding:** complainant/respondent definitions and application-stage thresholds expressly include alleged conduct; a final order after hearing requires the applicable statutory finding. Do not model an allegation as a judicial finding.
+2. **Relationship is a gateway:** the Act's complainant/respondent structure depends on a domestic relationship as defined. A third party actor need not have such a relationship; respondent attribution is addressed separately.
+3. **Domestic violence is broader than physical assault:** the statutory taxonomy includes economic, psychological, spiritual, sexual, coercive, controlling, technological/communication-related and other forms.
+4. **Harm standard is part of the umbrella definition:** enumerated or residual conduct must be understood with the definition's concluding harm / reasonable-belief language.
+5. **May versus must:** statutory discretion and mandatory obligations are distinct. Preserve modal force in any rule engine.
+6. **Interim versus final order:** separate instruments, thresholds, service rules and procedural pathways. Section 6's definition of protection order excludes an interim protection order in that section.
+7. **Issue versus effectiveness:** the Act specifies that an IPO/FPO takes effect when existence and content have been served on respondent. Do not equate issuance with service-based effectiveness.
+8. **Warrant versus arrest:** warrant authorisation is made with the order; execution is suspended subject to compliance. Breach response has a separate risk assessment and arrest/notice decision.
+9. **Protection order versus criminal prosecution:** the Act expressly preserves the right to lay a criminal complaint and contains prosecution rules. A protection-order application is not itself a criminal conviction or prosecution.
+10. **Third-party conduct:** a respondent who uses a third party actor is treated as having personally committed the relevant act for purposes of this Act; section 1(2) also preserves specified relief under the Protection from Harassment Act.
+11. **Other remedies:** the availability of other legal remedies alone is not a ground to refuse protection-order relief.
+12. **Existing orders:** courts must check and account for other orders and pending reciprocal applications; urgent temporary relief is expressly accommodated.
+13. **Privacy is substantive:** anonymity, protected addresses, restricted attendance, publication restrictions and repository access controls are part of the statutory architecture.
+14. **Repository technical detail is delegated:** do not infer access roles, interfaces, security controls, retention periods or data schema beyond what directives are to specify.
+15. **Commencement and consolidation caveat:** the source records section 6A as awaiting proclamation and includes a consolidation/editorial caveat. Any implementation must verify current commencement and subsequent amendments against authoritative legislation before treating this model as current law.
+
+## 21. Section-to-ontology coverage index
+
+| Section | Ontology domain |
+|---|---|
+| Preamble | Purpose, constitutional and international context |
+| 1 | Definitions; persons; relationships; conduct taxonomy; electronic communications; third-party attribution |
+| 2 | SAPS assistance and rights information |
+| 2A | Functionary designation, mandatory reporting, risk assessment, referral, immunity/confidentiality |
+| 2B | Adult reporting duty and offence |
+| 3 | Warrantless arrest and peace-officer assistance |
+| 3A | SAPS entry into private residence for evidence |
+| 4 | Application, applicants, consent, child access, evidence, repository intake |
+| 4A | Safety-monitoring notice and police monitoring |
+| 5 | Interim order, evidence, child-welfare inquiry, service and return date |
+| 5A | Witness attendance, subpoena and offence |
+| 5B | ECSP particulars, electronic evidence, removal/access disabling, costs and offences |
+| 5C | Existing/reciprocal orders and applications |
+| 6 | Final order, hearing, evidential standards, service, repository and effect |
+| 6A | Integrated electronic repository governance and directives |
+| 7 | Protection-order prohibitions, conditions, monetary relief, child contact, privacy and referrals |
+| 8 | Warrant of arrest, breach response, arrest/notice and risk factors |
+| 9 | Weapon seizure, custody, forfeiture and firearm fitness |
+| 10 | Variation and setting aside |
+| 11 | Attendance restrictions, in-camera proceedings and publication prohibition |
+| 12 | Jurisdiction and national enforceability |
+| 13 | Service of documents and State assistance |
+| 14 | Legal representation |
+| 15 | Costs |
+| 16 | Appeal and review |
+| 17 | Offences and penalties |
+| 18 | Prosecution policy, SAPS instructions, misconduct and oversight reporting |
+| 18A | Clerk directives and discipline |
+| 18B | Multi-department directives, services, shelters, education and risk assessment |
+| 19 | Regulations, legal aid and financial assistance |
+| 19A | Parliamentary submission timelines and reporting on delay |
+| 20 | Amendment of other laws |
+| 21 | Repeal and savings |
+| 22 | Short title and commencement |
+| Schedule | Amendments to Criminal Procedure Act, Firearms Control Act, Protection from Harassment Act and Superior Courts Act |
+
+## 22. Intended use and limits
+
+This ontology is suitable as a foundation for:
+- a section-linked legal knowledge graph;
+- navigation from a procedural stage to the governing statutory provisions;
+- controlled vocabularies for people, conduct, orders, evidence, records and institutions;
+- structured extraction and cross-referencing of duties, powers, thresholds, deadlines and consequences;
+- a legal-process visualisation or document index.
+
+It is not, without further authoritative verification and formal legal review, a legal opinion, a complete statement of every related statute, a machine-executable ruleset, or proof that all referenced provisions/directives have commenced or been issued. Any downstream application should preserve the source section anchors and distinguish the Act's express rules from implementation choices.
