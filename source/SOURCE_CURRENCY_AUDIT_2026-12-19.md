@@ -68,3 +68,15 @@ This audit did not establish:
 ### 5. Current prescribed-form availability index
 
 The Department of Justice forms index was refreshed on 19 December 2026. It lists 19 public-facing forms and 23 forms issued by court officials. Form 6A is separately treated as an office-use-only attachment and is not listed as an ordinary public-facing form. The classification and source hierarchy are preserved in [forms-index-2026-12-19.md](forms-index-2026-12-19.md), and all 43 repository form entries are assigned one of the three classes in the Lean model. This does not yet model recipients, procedural stages, service paths or fields for the remaining forms.
+
+
+### 5. Current official source refresh — forms and National Instruction
+
+The live Justice Department page was checked again on 19 December 2026. It lists 19 public-facing forms (Forms 1–9, 11, 18, 19, 21, 24, 26, 34, 35, 38 and 41), then expressly labels 23 further forms as issued by court officials only. Form 6 is marked updated 7 March 2025. The page says the forms are currently plain PDFs taken from the 2022 Regulations. This confirms the distribution classification already encoded; it does not supply field-level schemas.
+
+The official Government-hosted R.3364 notice (GG 48517, 4 May 2023) and complete National Instruction confirm V04.00, effective 24 April 2023, amended by Consolidation Notice 06 of 2023, 57 pages. The source record is [national-instruction-7-1999-r3364.md](national-instruction-7-1999-r3364.md). Paragraph-level formalisation remains outstanding.
+
+Sources:
+- https://justice.gov.za/forms/form_dva.htm
+- https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
+- https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
