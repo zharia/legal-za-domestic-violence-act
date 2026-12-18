@@ -1,4 +1,4 @@
-import DomesticViolence.WholeAct
+import DomesticViolence.Regulations
 
 open DomesticViolenceAct
 
@@ -16,3 +16,5 @@ def main : IO Unit := do
   IO.println s!"Whole-Act statutory rules: {wholeActRules.length}"
   IO.println s!"Schedule amendments: {scheduleAmendments.length}"
   IO.println s!"External statutory dependencies: {externalStatuteDependencies.length}"
+  IO.println s!"Domestic Violence Regulations: {regulationRegister.length}"
+  IO.println s!"Prescribed forms incl. 2025 Form 6A: {prescribedForms.length}"
