@@ -25,10 +25,10 @@ example (a : AppealState) (hAppeal : a.appealNoted)
   no_automatic_appeal_stay a hAppeal hNoStayOrder
 
 /-- Whole-Act inventory: every principal and inserted component plus Schedule. -/
-example : allActComponents.length = 34 := all_act_components_count
+example : allActComponents.length = 35 := all_act_components_count
 
 /-- Every component has a subsection register, including unnumbered provisions. -/
-example : subsectionCoverage.length = 34 := by decide
+example : subsectionCoverage.length = 35 := by decide
 
 /-- The statutory rule catalogue is substantive, not an empty section index. -/
 example : wholeActRules.length > 80 := whole_act_rule_catalogue_nonempty
@@ -53,5 +53,19 @@ example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
 /-- Jurisdiction uses any one of the three statutory connecting factors. -/
 example (j : JurisdictionAssessment) (h : CourtHasSection12Jurisdiction j) :
     j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection := h
+
+/-- The Act's delegated regulations are part of the formalisation scope. -/
+example : regulationRegister.length = 37 := regulation_register_count
+
+/-- Original regulation forms plus the separately numbered 2025 Form 6A. -/
+example : prescribedForms.length = 43 := prescribed_forms_count
+
+/-- The 2025 amendment protects the complainant's personal particulars from service. -/
+example (f : Form6InformationHandling) (h : Form6HandlingCompliant f) :
+    ¬ f.form6AServedOnRespondent := form6a_must_not_be_served f h
+
+/-- Electronic oath administration follows document signature. -/
+example (s : ElectronicOathSequence) (h : ElectronicOathCompliant s) :
+    s.documentSignedFirst := electronic_oath_requires_prior_signature s h
 
 end DomesticViolenceAct
