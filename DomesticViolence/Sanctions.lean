@@ -76,8 +76,7 @@ def CourtMayOrderForfeiture (d : DangerousObjectDisposition) : Prop :=
   d.forfeitureNecessaryForSafety
 
 def CourtMayReturnDangerousObject (d : DangerousObjectDisposition) : Prop :=
-  d.courtOrdersReturn ∧ d.returnConditionsSatisfied ∧
-  ¬ CourtMayOrderForfeiture d
+  d.courtOrdersReturn ∧ d.returnConditionsSatisfied
 
 theorem forfeiture_requires_one_statutory_ground
     (d : DangerousObjectDisposition) (h : CourtMayOrderForfeiture d) :
