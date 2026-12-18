@@ -151,11 +151,11 @@ theorem section3a_entry_requires_information_holder_suspicion
 
 theorem section3a_entry_requires_audible_demand_and_notice
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
-    f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := h.1
+    f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := ⟨h.1,h.2.1⟩
 
 theorem section3a_force_is_limited_by_necessity
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
     (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
-    f.forceReasonablyNecessaryToOvercomeResistance := h.2 refused used
+    f.forceReasonablyNecessaryToOvercomeResistance := h.2.2 refused used
 
 end DomesticViolenceAct
