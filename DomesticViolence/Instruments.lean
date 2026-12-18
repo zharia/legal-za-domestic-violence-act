@@ -335,6 +335,24 @@ def section18BRequiredSubjects : List Section18BSubject :=
 theorem section18b_subjects_count :
     section18BRequiredSubjects.length = 9 := by decide
 
+/-- The actual directive text must cover every statutory subject area.
+This is deliberately separate from the issuance/consultation conditions. -/
+structure Section18BDirectiveCoverage where
+  subjectsIncluded : List Section18BSubject
+
+def Section18BSubjectCoverageComplete
+    (coverage : Section18BDirectiveCoverage) : Prop :=
+  ∀ subject, subject ∈ section18BRequiredSubjects →
+    subject ∈ coverage.subjectsIncluded
+
+theorem complete_section18b_coverage_includes_each_required_subject
+    (coverage : Section18BDirectiveCoverage)
+    (h : Section18BSubjectCoverageComplete coverage)
+    (subject : Section18BSubject)
+    (hRequired : subject ∈ section18BRequiredSubjects) :
+    subject ∈ coverage.subjectsIncluded :=
+  h subject hRequired
+
 theorem compliant_saps_response_preserves_each_required_step
     (r : SAPSIncidentResponse) (h : r.Compliant) :
     r.sceneSafetyAssessed ∧ r.complainantLocatedAndSafetyChecked ∧
