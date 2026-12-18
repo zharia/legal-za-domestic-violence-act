@@ -454,6 +454,53 @@ structure OffenceInstance where
   provision : SectionRef
   actor : Person
 
+/-- Section 17(1)(d), as substituted by section 19 of the Judicial Matters
+Amendment Act 15 of 2023 (effective 3 April 2024). The statutory offence
+requires all three elements: a specified evidentiary vehicle, wilfulness,
+and materiality. -/
+structure FalseStatementOffenceFacts where
+  affidavitUnderSection8_4_a : Prop
+  declarationRelatingToApplicationUnderAct : Prop
+  statementMadeWilfully : Prop
+  statementFalseInMaterialRespect : Prop
+
+def FalseStatementOffenceConstituted
+    (f : FalseStatementOffenceFacts) : Prop :=
+  (f.affidavitUnderSection8_4_a ∨
+    f.declarationRelatingToApplicationUnderAct) ∧
+  f.statementMadeWilfully ∧
+  f.statementFalseInMaterialRespect
+
+theorem false_statement_offence_requires_statutory_vehicle
+    (f : FalseStatementOffenceFacts)
+    (h : FalseStatementOffenceConstituted f) :
+    f.affidavitUnderSection8_4_a ∨
+      f.declarationRelatingToApplicationUnderAct := h.1
+
+theorem false_statement_offence_requires_wilfulness
+    (f : FalseStatementOffenceFacts)
+    (h : FalseStatementOffenceConstituted f) :
+    f.statementMadeWilfully := h.2.1
+
+theorem false_statement_offence_requires_materiality
+    (f : FalseStatementOffenceFacts)
+    (h : FalseStatementOffenceConstituted f) :
+    f.statementFalseInMaterialRespect := h.2.2
+
+theorem innocent_false_statement_is_not_this_offence
+    (f : FalseStatementOffenceFacts)
+    (h : ¬ f.statementMadeWilfully) :
+    ¬ FalseStatementOffenceConstituted f := by
+  intro offence
+  exact h offence.2.1
+
+theorem immaterial_false_statement_is_not_this_offence
+    (f : FalseStatementOffenceFacts)
+    (h : ¬ f.statementFalseInMaterialRespect) :
+    ¬ FalseStatementOffenceConstituted f := by
+  intro offence
+  exact h offence.2.2
+
 inductive Institution
   | court
   | clerkOfCourt
