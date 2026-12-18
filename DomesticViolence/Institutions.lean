@@ -227,4 +227,44 @@ theorem post_2024_responsible_minister_is_justice_constitutional_development :
       MinisterialResponsibilityInterval.minister =
         some .justiceAndConstitutionalDevelopment := by decide
 
+
+/-- Typed civil-calendar date for effective-dated portfolio responsibility. -/
+structure ResponsibilityDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+/-- Lexicographic Gregorian date encoding; comparisons are only used for
+known valid dates in the official transfer record. -/
+def ResponsibilityDate.code (d : ResponsibilityDate) : Nat :=
+  d.year * 10000 + d.month * 100 + d.day
+
+def ministerialTransferEffectiveDate : ResponsibilityDate :=
+  ⟨2024, 6, 19⟩
+
+/-- The portfolio transfer took effect when the President assumed office,
+not on the later Gazette publication date. -/
+def ministerResponsibleOn (date : ResponsibilityDate) :
+    DomesticViolenceActMinister :=
+  if date.code < ministerialTransferEffectiveDate.code then
+    .justiceAndCorrectionalServices
+  else
+    .justiceAndConstitutionalDevelopment
+
+theorem minister_before_transfer_retains_prior_portfolio :
+    ministerResponsibleOn ⟨2024,6,18⟩ =
+      .justiceAndCorrectionalServices := by
+  decide
+
+theorem minister_on_transfer_date_has_new_portfolio :
+    ministerResponsibleOn ministerialTransferEffectiveDate =
+      .justiceAndConstitutionalDevelopment := by
+  decide
+
+theorem minister_after_transfer_has_new_portfolio :
+    ministerResponsibleOn ⟨2026,12,19⟩ =
+      .justiceAndConstitutionalDevelopment := by
+  decide
+
 end DomesticViolenceAct
