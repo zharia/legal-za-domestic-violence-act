@@ -151,17 +151,27 @@ inductive RegulatorySignatureKind
 structure RegulatorySignature where
   kind : RegulatorySignatureKind
   intendedAsSignature : Bool
+  advancedSignatureMeetsECTADefinition : Prop
 
 def QualifiesAsSignUnderRegulation1 (s : RegulatorySignature) : Prop :=
   match s.kind with
   | .initialOrNameIntendedAsSignature => s.intendedAsSignature = true
-  | .advancedElectronicSignatureUnderECTA => True
+  | .advancedElectronicSignatureUnderECTA =>
+      s.advancedSignatureMeetsECTADefinition
 
 theorem ordinary_mark_requires_signature_intention
     (s : RegulatorySignature)
     (h : QualifiesAsSignUnderRegulation1 s)
     (hk : s.kind = .initialOrNameIntendedAsSignature) :
     s.intendedAsSignature = true := by
+  simp [QualifiesAsSignUnderRegulation1, hk] at h
+  exact h
+
+theorem advanced_signature_requires_ecta_definition
+    (s : RegulatorySignature)
+    (h : QualifiesAsSignUnderRegulation1 s)
+    (hk : s.kind = .advancedElectronicSignatureUnderECTA) :
+    s.advancedSignatureMeetsECTADefinition := by
   simp [QualifiesAsSignUnderRegulation1, hk] at h
   exact h
 
