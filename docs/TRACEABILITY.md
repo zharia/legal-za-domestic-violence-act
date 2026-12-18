@@ -48,3 +48,8 @@ Until these checks and the provision-by-provision review are implemented, tracea
 The targeted source audit is preserved at [source/SOURCE_CURRENCY_AUDIT_2026-12-19.md](../source/SOURCE_CURRENCY_AUDIT_2026-12-19.md). Proclamation 199 of 2024 was identified and added to the instrument register. It transfers administration and powers/functions for the Act to the Minister of Justice and Constitutional Development. The current model has not yet encoded this as a typed effective-dated transfer; source-to-model traceability remains partial.
 
 The current Justice Department forms index distinguishes public-facing Forms 1–6 from a selected set of forms issued by court officials. The form workstream must enumerate actual prescribed forms and classify issuer, recipient and procedural stage before attempting field-level schemas. A continuous 1–42 applicant-form assumption is not supported by the departmental index.
+
+
+## Form availability traceability (19 December 2026)
+
+The 2026-12-19 Justice Department index classification is recorded in [source/forms-index-2026-12-19.md](../source/forms-index-2026-12-19.md) and encoded in `DomesticViolence/Regulations.lean`. Nineteen forms are classified public-facing, 23 court-official-issued, and Form 6A as an office-use-only attachment. This is administrative distribution metadata, not a field-level or recipient/service-path crosswalk. Complete bidirectional traceability remains open.
