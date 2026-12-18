@@ -1,6 +1,6 @@
 # Lean formalisation application
 
-This repository contains a Lean 4 application for machine-checkable modelling of the South African **Domestic Violence Act 116 of 1998**, using the supplied consolidated text and the repository ontology as its source corpus.
+This repository contains a developing Lean 4 formalisation of the South African **Domestic Violence Act 116 of 1998**, using the supplied consolidated text, delegated instruments and repository ontology as its source corpus. Its present status is partially complete.
 
 ## Build and run
 
@@ -24,12 +24,14 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/WholeAct.lean` — complete 35-component Preamble/Act/Schedule register, subsection inventory, 90 anchored statutory rules, four Schedule amendment groups, amendment history, 24 external-law dependencies, and additional formal predicates for the operative procedures and powers.
 - `DomesticViolence/Regulations.lean` — all 37 Domestic Violence Regulations, 2022; Forms 1–42 plus the separately numbered Form 6A introduced in 2025; electronic service/document rules, regulatory age thresholds, and the Form 6A privacy invariant.
 - `DomesticViolence/Sanctions.lean` — Preamble principles, statutory penalty ceilings, section 19A parliamentary deadlines, and dangerous-weapon forfeiture/return predicates.
+- `DomesticViolence/Instruments.lean` — selected formal models of R.3281 ECSP tariffs, R.3282 section 18A directives, R.3283 weapon value determination, and R.3364 National Instruction 7 revision.
 - `source/regulations-and-commencement-supplement.md` — official Gazette sources for the regulations, 2025 amendment and 2023 commencement proclamation.
 - `Main.lean` — executable inventory entry point.
 - `DomesticViolence.lean` — aggregate import for the full library.
 - `DomesticViolence/Verification.lean` — compile-time regression examples.
 - `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
 - `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
+- `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
 - `.github/workflows/lean.yml` — build and executable smoke check on relevant changes.
 
@@ -47,7 +49,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 
 This is a formal model of the repository's source text, not a legal opinion or a certification that the consolidation is current. The source document says it is updated to **3 April 2024**, was last checked **19 September 2025**, and marks section 6A as **to be proclaimed**. The source conversion itself says the wording has not been independently legally verified and apparent source-text errors have been retained. Those qualifications are inherited by this model.
 
-The model now covers the complete architecture of the supplied Act and Schedule: the Preamble, every principal and inserted section, every subsection, and the operative rule families are registered with statutory anchors and legal modality. Because section 1 includes regulations within “this Act”, the delegated layer is included as well: all 37 regulations and the prescribed forms, including the Form 6A privacy separation introduced by the 7 March 2025 amendment. Core statutory thresholds, deadlines, powers, duties, procedural routes, offences, privacy protections and consequential amendments have formal predicates or typed representations. This is a comprehensive formal model of the supplied consolidation, not a claim that every fact-sensitive judgment or every external enactment can be reduced to a deterministic computation. Where the Act uses open-textured standards (for example, reasonable belief, best interests, good cause, close relationship, or reasonable necessity), the model represents those standards as explicit inputs rather than pretending to decide them mechanically.
+**Completion status: partially complete.** The repository contains a broad index of the supplied Act and Schedule, typed legal concepts, selected operative predicates, procedural models, a register of all 37 regulations and 43 form entries, and selected delegated-instrument models. These layers are not equivalent: an indexed subsection, descriptive rule record, typed placeholder or form title is not proof that the provision or form has been fully formalised. In particular, the 90-entry whole-Act rule catalogue remains partly descriptive; the prescribed forms do not yet have complete field-level schemas; the 2023 operational instruments are only partly modelled; and the source corpus has not yet been reconciled page-by-page against all primary sources. The project must not be described as a complete formalisation until the acceptance criteria in the completion specification are met. Where the Act uses open-textured standards (for example, reasonable belief, best interests, good cause, close relationship, or reasonable necessity), those standards remain explicit inputs unless a separately justified evaluation model is added.
 
 A Lean theorem proves only the proposition encoded in the formal model. It does not prove that the model is a correct interpretation of South African law. Every rule should retain its statutory anchor and be reviewed against authoritative legislation and commencement notices before operational use.
 
