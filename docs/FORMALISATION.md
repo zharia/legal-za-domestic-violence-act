@@ -84,10 +84,10 @@ When extending the model:
 The project is **partially complete**. The following material gaps remain and must not be hidden by inventory counts:
 
 - The Act text still carries a 3 April 2024 consolidation date and has not been fully compared against primary Gazette sources.
-- R.7372 (2026) is now represented for the regulation 1 definition of “sign”; full official-source archival and complete ECT Act interface analysis remain required.
-- R.3364, R.3281, R.3282 and R.3283 have been identified by Gazette number/title but their complete text, effective terms and semantic models remain outstanding.
+- R.7372 (2026) is represented for the regulation 1 definition of “sign”; full consolidated regulation source verification and complete ECT Act interface analysis remain required.
+- R.3281 (three R150 tariffs), R.3282 (selected section 18A duty clusters), R.3283 (R200 weapon threshold) and R.3364 (National Instruction metadata and selected duties) now have partial Lean models. Full paragraph-level modelling and a later-instrument currency search remain outstanding.
 - Form 6A privacy is represented as a handling invariant, but no prescribed form has a complete field-level schema.
 - The whole-Act rule catalogue remains partly descriptive. Each provision still requires an explicit semantic disposition and traceability to formal declarations and tests.
-- External dependencies and Schedule amendments remain registers/interfaces, not complete formal models.
-- Section 6A commencement requires a fresh primary-source check before its status can be represented as current law.
+- The external dependency register now includes the ECT Act 25 of 2002 (25 entries total), but the dependencies and Schedule amendments remain registers/interfaces, not complete formal models.
+- Section 6A remains marked as awaiting proclamation based on Proclamation 117 of 2023 and official Department material through December 2025; a complete search for any 2026 commencement proclamation remains outstanding.
 - Legal review of interpretive choices has not been recorded as complete.
