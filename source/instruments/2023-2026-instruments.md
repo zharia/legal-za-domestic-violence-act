@@ -71,3 +71,14 @@
 3. R.3364's official notice and revised instruction are located, but all 57 pages have not yet been converted and formally modelled.
 4. R.7372 is represented in the Lean model, but the complete consolidated Regulations source file has not yet been regenerated from all amendment instruments.
 5. Section 6A commencement is not changed by any of these instruments. Its commencement status must be checked against subsequent proclamations independently.
+
+
+## 6. Section 18B departmental directives and section 19A reporting — unresolved current status
+
+The section 18B directive requirement must be treated as a separate, critical workstream from the published R.3282 section 18A clerk directives.
+
+- The Department of Basic Education Annual Report 2024/25 records that the Director-General had approved draft departmental directives required by section 18B. This does not establish that the directives were submitted to Parliament, published in the Gazette or took effect.
+- National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, questions the Ministers of Communications and Digital Technologies and Health about whether their departments tabled section 18B directives and section 19A instruments, and whether section 19A non-compliance reports were tabled. The question paper is not a ministerial answer and does not establish the answer.
+- Annual report: https://www.gov.za/sites/default/files/gcis_document/202511/dbeannualreport20242025.pdf
+- Parliamentary question paper: https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf
+- No complete set of operative section 18B Gazette directives or section 19A compliance reports has yet been verified in this repository. The five departments and each reporting obligation must be checked individually. Draft approval must not be treated as legal commencement.
