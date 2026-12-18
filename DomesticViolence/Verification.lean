@@ -89,4 +89,26 @@ example (d : DangerousObjectDisposition) (h : CourtMayOrderForfeiture d) :
 example : weaponForfeitureValueThresholdRand = 200 :=
   r3283_weapon_value_threshold_is_200_rand
 
+
+/-- Representative applications require an eligible applicant and written
+consent or one of the exact statutory exceptions. -/
+example (f : RepresentativeApplicationFacts)
+    (h : RepresentativeApplicationPermitted f) :
+    f.applicantIsFunctionary ∨ f.applicantHasMaterialInterest :=
+  representative_application_requires_eligible_applicant f h
+
+example (f : RepresentativeApplicationFacts)
+    (h : RepresentativeApplicationPermitted f) :
+    f.writtenConsentOfComplainant ∨
+      (f.complainantIsChild ∧ f.courtConsidersApplicationInChildBestInterests) ∨
+      f.courtConsidersComplainantUnableToConsent :=
+  representative_application_requires_consent_or_statutory_exception f h
+
+/-- A close relationship must be assessed by the court and share a residence. -/
+example (e : DomesticRelationshipEvidence)
+    (h : DomesticRelationshipEstablished e)
+    (hr : e.route = .closeRelationshipAndSharedResidence) :
+    e.courtConsidersCloseRelationship ∧ e.sharedOrFormerlySharedResidence :=
+  close_relationship_route_requires_court_assessment_and_shared_residence e h hr
+
 end DomesticViolenceAct
