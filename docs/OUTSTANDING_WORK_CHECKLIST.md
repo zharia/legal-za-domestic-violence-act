@@ -80,7 +80,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 - National Instruction 7/1999 V04.00 is indexed but not paragraph-level formalised.
 - 25 external statutory dependencies are listed but not fully interfaced.
 - A static scan found no obvious proof-hole placeholders; a semantic-vacuity review remains open.
-- Earlier runs passed, but their executable entry point imported only the Instruments module and did not compile the new Prosecution module or regression suite. The build graph has now been corrected: Main imports the full aggregate and Verification. Full-graph runs 109–113 exposed proof errors in the Prosecution module and latent defects in the pre-existing regression suite. Corrections are committed in `af03265` and `837217c`; a successful exact-commit full-graph run is still required.
+- Earlier runs passed, but their executable entry point imported only the Instruments module and did not compile the new Prosecution module or regression suite. The build graph has now been corrected: Main imports the full aggregate and Verification. Full-graph run [50407298541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50407298541) passed for code commit `837217c092b85daec5dce9853fc00fda5cf06741`, compiling `DomesticViolence.Prosecution`, the aggregate library and `DomesticViolence.Verification`, then executing the inventory. This closes the CI verification subtask for the current code state; it does not close legal completeness, semantic-vacuity, source coverage or independent-review items.
 
 ## Execution ledger
 
