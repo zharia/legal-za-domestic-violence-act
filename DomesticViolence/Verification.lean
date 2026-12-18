@@ -188,4 +188,8 @@ example : Form6AField.deponentObjectionToOathAnswer.group =
 example : Form6AField.witnessNameAndContactDetails.multiplicity =
     .repeatable := rfl
 
+
+example : form6a_inventory_fields_have_classified_group :=
+  form6a_inventory_fields_have_classified_group
+
 end DomesticViolenceAct
