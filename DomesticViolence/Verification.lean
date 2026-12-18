@@ -290,4 +290,12 @@ example : ministerResponsibleOn ⟨2026,12,19⟩ =
     .justiceAndConstitutionalDevelopment := by decide
 
 
+
+/-- R.3364 metadata and the 21-topic contents index agree. -/
+example : nationalInstruction7Topics.length = 21 :=
+  national_instruction_7_topics_count
+example : revisedNationalInstruction7.numberedTopics =
+    nationalInstruction7Topics.length :=
+  national_instruction_7_metadata_matches_topic_index
+
 end DomesticViolenceAct
