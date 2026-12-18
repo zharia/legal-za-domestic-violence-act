@@ -317,13 +317,34 @@ def form6AFields : List Form6AField :=
     .complainantOrRepresentativeSignature, .dateOfSignature,
     .commissionerOfOathsCertificate ]
 
-theorem form6a_field_inventory_count : form6AFields.length = 41 := by decide
 
-/-- The Form 6A declaration about why consent is said to be unnecessary is
-captured as a form field only. It does not replace the legal tests in
-sections 4(3) and 4(4), which are modelled separately. -/
-def Form6AConsentDeclarationIsNotLegalDetermination : Prop :=
-  True
+/-- Field grouping for the form's separate sections. -/
+def Form6AField.group : Form6AField → Form6AFieldGroup
+  | .complainantSurname | .complainantFullNames |
+    .complainantIdentityNumberOrDateOfBirth | .complainantGender |
+    .complainantRace | .complainantDisabilityType | .complainantMaritalStatus |
+    .complainantHomeOrTemporaryAddress | .complainantHomeContactTelephone |
+    .complainantCellNumberForProgressMessages | .complainantEmail |
+    .complainantAudioVisualHearingPreference | .complainantAudioVisualLinkContact |
+    .complainantOtherSocialMediaContact | .complainantWorkAddress |
+    .complainantWorkTelephone | .complainantRelationshipToRespondent |
+    .complainantOccupation => .complainantParticulars
+  | .representativeSurname | .representativeFullNames |
+    .representativeIdentityNumberOrDateOfBirth | .representativeGender |
+    .representativeRace | .representativeDisabilityType |
+    .representativeMaritalStatus | .representativeEmail |
+    .representativeWorkAddress | .representativeWorkTelephone |
+    .representativeOccupation | .representativeReasonsForApplyingOnBehalf =>
+      .representativeParticulars
+  | .writtenConsentObtained | .writtenConsentAttached |
+    .reasonWrittenConsentNotNecessary => .consentAndCapacityDeclaration
+  | .affectedPersonNameAgeAndRelationship | .mannerAffectedPersonsAreAffected |
+    .affectedPersonDisabilityDetails => .affectedPersons
+  | .witnessNameAndContactDetails => .witnesses
+  | .complainantOrRepresentativeSignature | .dateOfSignature |
+    .commissionerOfOathsCertificate => .executionAndCommissioning
+
+theorem form6a_field_inventory_count : form6AFields.length = 40 := by decide
 
 
 
