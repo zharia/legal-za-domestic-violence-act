@@ -31,6 +31,8 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence.lean` — aggregate import for the full library.
 - `DomesticViolence/Verification.lean` — compile-time regression examples.
 - `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
+- `docs/OUTSTANDING_WORK_CHECKLIST.md` — controlling, itemised execution checklist with acceptance/closure criteria for all known remaining legislative, delegated-instrument, form, semantic, traceability, verification and review work.
+- `source/national-instruction-7-1999-r3364.md` — official R.3364 and V04.00 National Instruction source record and contents index.
 - `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
 - `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
