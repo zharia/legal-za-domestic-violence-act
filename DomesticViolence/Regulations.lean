@@ -384,8 +384,14 @@ def form6AFields : List Form6AField :=
 
 theorem form6a_field_inventory_count : form6AFields.length = 53 := by decide
 
-theorem form6a_all_fields_have_group :
-    form6AFields.all (fun f => decide (f.group = f.group)) = true := by
+theorem form6a_inventory_fields_have_classified_group :
+    form6AFields.all (fun f =>
+      decide (f.group = .complainantParticulars ∨
+        f.group = .representativeParticulars ∨
+        f.group = .consentAndCapacityDeclaration ∨
+        f.group = .affectedPersons ∨
+        f.group = .witnesses ∨
+        f.group = .executionAndCommissioning)) = true := by
   decide
 
 theorem form6a_affected_person_fields_are_repeatable :
