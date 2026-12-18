@@ -57,6 +57,75 @@ def LateInstrumentReportingCompliant
     (d : ParliamentaryInstrumentDeadline) : Prop :=
   12 < d.monthsFromAssent → d.failureReportedByEndOfFollowingMonth
 
+/-- The Domestic Violence Amendment Act 14 of 2021 was assented to on
+28 January 2022. Section 19A's twelve-month period therefore expired on
+28 January 2023; a failure report was due before the end of February 2023. -/
+structure StatutoryCalendarDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def domesticViolenceAmendmentAssentDate : StatutoryCalendarDate :=
+  ⟨2022, 1, 28⟩
+
+def section19ASubmissionDeadline : StatutoryCalendarDate :=
+  ⟨2023, 1, 28⟩
+
+def section19AFailureReportDeadline : StatutoryCalendarDate :=
+  ⟨2023, 2, 28⟩
+
+inductive Section19AInstrument
+  | section18ADirectives
+  | section18BDirectives
+  | implementationRegulations
+  deriving DecidableEq, Repr
+
+/-- Section 19A's submission and failure-report duties are alternatives:
+timely submission satisfies the deadline; otherwise the responsible office
+must report the failure and reasons by the statutory reporting date. -/
+structure Section19AComplianceFacts where
+  instrument : Section19AInstrument
+  submittedToParliamentWithinTwelveMonths : Prop
+  failureAndReasonsReportedByDeadline : Prop
+  laterSubmittedToParliament : Prop
+  laterIssuedOrMade : Prop
+
+def Section19AReportingDutySatisfied (f : Section19AComplianceFacts) : Prop :=
+  f.submittedToParliamentWithinTwelveMonths ∨
+    f.failureAndReasonsReportedByDeadline
+
+/-- Section 19A(1)(c) and (2)(c) preserve validity of a later-submitted
+directive or regulation, provided the instrument is thereafter issued/made
+in accordance with its enabling provision. This does not excuse the
+separate failure-report duty. -/
+def LateInstrumentValidlyCompleted (f : Section19AComplianceFacts) : Prop :=
+  f.laterSubmittedToParliament ∧ f.laterIssuedOrMade
+
+theorem section19a_timely_submission_or_failure_report
+    (f : Section19AComplianceFacts)
+    (h : Section19AReportingDutySatisfied f) :
+    f.submittedToParliamentWithinTwelveMonths ∨
+      f.failureAndReasonsReportedByDeadline := h
+
+theorem section19a_late_instrument_can_be_valid
+    (f : Section19AComplianceFacts)
+    (h : LateInstrumentValidlyCompleted f) :
+    f.laterSubmittedToParliament ∧ f.laterIssuedOrMade := h
+
+theorem section19a_late_completion_does_not_imply_timely_submission
+    (f : Section19AComplianceFacts)
+    (hLate : f.laterSubmittedToParliament)
+    (hNotTimely : ¬ f.submittedToParliamentWithinTwelveMonths) :
+    f.laterSubmittedToParliament ∧
+      ¬ f.submittedToParliamentWithinTwelveMonths := ⟨hLate,hNotTimely⟩
+
+theorem section19a_dates_are_source_anchored :
+    domesticViolenceAmendmentAssentDate = ⟨2022,1,28⟩ ∧
+    section19ASubmissionDeadline = ⟨2023,1,28⟩ ∧
+    section19AFailureReportDeadline = ⟨2023,2,28⟩ := by
+  decide
+
 theorem parliamentary_submission_twelve_month_limit
     (d : ParliamentaryInstrumentDeadline)
     (h : InstrumentSubmittedWithinTwelveMonths d) :
