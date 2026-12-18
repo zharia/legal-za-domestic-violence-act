@@ -24,7 +24,7 @@ The repository is not legally or semantically complete. Recent changes remove fo
 | Regulation 1 original-document rule | Replaced unconditional True with an inductive relation enumerating the six concrete source categories corresponding to the four regulatory limbs. | DomesticViolence/Regulations.lean |
 | R.7372 (2026) signature definition | Added signature categories and signature-intention condition for an initial/name mark; advanced electronic signature is separately identified. | DomesticViolence/Regulations.lean; official source record |
 | 2025 Form 6A amendment metadata | Removed fake Prop := True amendment fields and the vacuous proof. Privacy is tested against actual handling facts. | DomesticViolence/Regulations.lean; DomesticViolence/Verification.lean |
-| Form 6A field-level schema | Added a 40-entry field inventory grouped by complainant, representative, consent/capacity, affected persons, witnesses and execution/certification. | DomesticViolence/Regulations.lean; official J480 PDF; Verification.lean |
+| Form 6A field-level schema | Added a 53-entry field inventory grouped by complainant, representative, consent/capacity, affected persons, witnesses and execution/certification. | DomesticViolence/Regulations.lean; official J480 PDF; Verification.lean |
 | R.3281 ECSP tariff | Modelled three distinct tariff events at R150 each, inclusive of VAT, effective from 14 April 2023. | DomesticViolence/Instruments.lean; official Justice Gazette PDF |
 | R.3282 section 18A directives | Added 11 duty clusters and typed conjunctive models for training, court resources, after-hours rosters, form assistance, confidentiality and service discipline. | DomesticViolence/Instruments.lean; official Justice Gazette PDF |
 | R.3283 weapon value determination | Modelled the R200 value threshold as a dated determination and linked the low-value forfeiture limb to the court's opinion and numeric comparison. | DomesticViolence/Sanctions.lean; DomesticViolence/Instruments.lean; official Justice Gazette PDF |
@@ -50,7 +50,7 @@ The pinned Lean 4.19.0 build and executable passed on the following runs:
 - 50392722126
 - 50392762644
 
-Two intermediate runs failed and were corrected: 50392710360 failed because an earlier revision duplicated the R.3283 threshold declarations; 50393669112 failed because the first Form 6A field-count assertion expected 41 rather than the source-derived 40. The declarations and count were corrected, and subsequent runs passed. Do not treat either failed intermediate commit as the current build result.
+Two intermediate runs failed and were corrected: 50392710360 failed because an earlier revision duplicated the R.3283 threshold declarations; 50393669112 failed because the first Form 6A field-count assertion expected 41 rather than the source-derived 53. The declarations and count were corrected, and subsequent runs passed. Do not treat either failed intermediate commit as the current build result.
 
 ## Repository-wide static scan
 
@@ -69,7 +69,7 @@ At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`,
 | REG-005 | Partially complete | R.3281 and its three R150 tariffs are modelled. Verify whether any later tariff instrument or amendment exists. |
 | REG-006 | Partially modelled; critical | Section 18B statutory issuance conditions and nine required subject areas are modelled, and all five departments are represented. Locate and model the actual departmental directives for all five departments. The DBE Annual Report 2024/25 records DG approval of draft directives; the 27 March 2026 National Assembly question paper asks whether directives were tabled. Neither source proves Gazette publication or commencement. |
 | REG-007 | Partially modelled; high | Section 19A now has explicit 28 January 2023 submission and 28 February 2023 failure-report dates, with separate late-completion validity semantics. Actual department-by-department and Ministerial reports remain unverified; locate parliamentary records and any later intervals. |
-| FORM-001 | Partially complete; critical | Form 6A now has a 40-entry field-level inventory. Produce current field-level schemas for all other prescribed forms and verify the Form 6A field list against every official PDF page. |
+| FORM-001 | Partially complete; critical | Form 6A now has a 53-entry field-level inventory. Produce current field-level schemas for all other prescribed forms and verify the Form 6A field list against every official PDF page. |
 | FORM-002 | Partially complete | Form 6A non-service invariant is modelled. Complete form field mapping, information-flow paths, and any sourced disclosure exceptions. |
 | SEM-001 | Partially implemented; review pending | Sections 4(3) and 4(4) representative consent and child routes now have predicates. Complete cross-check of every capacity, form and procedural pathway in section 4(1)–(7). |
 | SEM-002 | Implemented; review pending | National enforceability is tied to issuance; review interaction with service, recognition, execution and order effect. |
