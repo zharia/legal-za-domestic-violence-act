@@ -1,0 +1,161 @@
+import DomesticViolence.Model
+
+/-!
+# Sections 3 and 3A — warrantless arrest, complainant assistance and evidence entry
+
+The model keeps the permissive and mandatory arrest thresholds separate. It
+also distinguishes the general Criminal Procedure Act arrest context from
+the specific statutory powers in section 3 and preserves each condition on
+private-residence entry under section 3A.
+-/
+
+namespace DomesticViolenceAct
+
+inductive ArrestOffenceScope
+  | offenceUnderAnyLaw
+  | offenceWithElementOfViolenceAgainstComplainant
+  deriving DecidableEq, Repr
+
+structure Section3ArrestFacts where
+  peaceOfficer : Prop
+  attendsSceneOfDomesticViolence : Prop
+  respondentAtScene : Prop
+  reasonablySuspectsDomesticViolenceAct : Prop
+  reasonableGroundsBeliefDomesticViolenceAct : Prop
+  offenceUnderAnyLaw : Prop
+  offenceContainsElementOfViolenceAgainstComplainant : Prop
+
+/-- Section 3(1): discretionary arrest. The statutory scene and reasonable
+suspicion conditions apply; the offence need only be one under any law. -/
+def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
+  f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
+  f.respondentAtScene ∧ f.reasonablySuspectsDomesticViolenceAct ∧
+  f.offenceUnderAnyLaw
+
+/-- Section 3(2): mandatory arrest has a distinct reasonable-belief threshold
+and requires an offence containing an element of violence against complainant. -/
+def Section3MustArrest (f : Section3ArrestFacts) : Prop :=
+  f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
+  f.respondentAtScene ∧ f.reasonableGroundsBeliefDomesticViolenceAct ∧
+  f.offenceContainsElementOfViolenceAgainstComplainant
+
+theorem section3_discretionary_arrest_requires_scene_and_suspicion
+    (f : Section3ArrestFacts) (h : Section3MayArrest f) :
+    f.attendsSceneOfDomesticViolence ∧ f.respondentAtScene ∧
+    f.reasonablySuspectsDomesticViolenceAct ∧ f.offenceUnderAnyLaw :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+
+theorem section3_mandatory_arrest_requires_violence_offence
+    (f : Section3ArrestFacts) (h : Section3MustArrest f) :
+    f.reasonableGroundsBeliefDomesticViolenceAct ∧
+    f.offenceContainsElementOfViolenceAgainstComplainant :=
+  ⟨h.2.2.2.1,h.2.2.2.2⟩
+
+/-- Section 3(1) and (2) are warrantless statutory powers/duties. -/
+def Section3ArrestWithoutWarrant : Prop := True
+
+structure Section3AssistanceFacts where
+  peaceOfficer : Prop
+  respondsToDomesticViolenceIncident : Prop
+  isNotSapsMember : Prop
+  medicalAttentionNecessary : Prop
+  medicalArrangementsMade : Prop
+  protectionOrderIssued : Prop
+  protectionOrderApplicationPending : Prop
+  prescribedShelterAndHealthListProvided : Prop
+  reasonablyPossibleToHandNotice : Prop
+  noticeInChosenOfficialLanguageHanded : Prop
+  reasonablyPossibleToExplainNotice : Prop
+  noticeExplainedIncludingRemediesAndCriminalComplaintRight : Prop
+  furtherSection18BAssistanceProvided : Prop
+
+def Section3NoOrderOrPendingApplication (f : Section3AssistanceFacts) : Prop :=
+  ¬ f.protectionOrderIssued ∧ ¬ f.protectionOrderApplicationPending
+
+/-- The section 3(3) assistance duty applies to a responding non-SAPS peace
+officer, not to every peace officer indiscriminately. -/
+def Section3AssistanceCompliant (f : Section3AssistanceFacts) : Prop :=
+  f.peaceOfficer ∧ f.respondsToDomesticViolenceIncident ∧ f.isNotSapsMember ∧
+  (f.medicalAttentionNecessary → f.medicalArrangementsMade) ∧
+  (Section3NoOrderOrPendingApplication f →
+    f.prescribedShelterAndHealthListProvided ∧
+    (f.reasonablyPossibleToHandNotice →
+      f.noticeInChosenOfficialLanguageHanded) ∧
+    (f.reasonablyPossibleToExplainNotice →
+      f.noticeExplainedIncludingRemediesAndCriminalComplaintRight)) ∧
+  f.furtherSection18BAssistanceProvided
+
+theorem section3_non_saps_medical_duty_is_conditional
+    (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
+    (necessary : f.medicalAttentionNecessary) :
+    f.medicalArrangementsMade := h.2.2.2.1 necessary
+
+theorem section3_notice_language_condition_is_preserved
+    (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
+    (noOrder : Section3NoOrderOrPendingApplication f)
+    (possible : f.reasonablyPossibleToHandNotice) :
+    f.noticeInChosenOfficialLanguageHanded :=
+  (h.2.2.2.2.1 noOrder).2.1 possible
+
+theorem section3_explanation_condition_is_preserved
+    (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
+    (noOrder : Section3NoOrderOrPendingApplication f)
+    (possible : f.reasonablyPossibleToExplainNotice) :
+    f.noticeExplainedIncludingRemediesAndCriminalComplaintRight :=
+  (h.2.2.2.2.1 noOrder).2.2 possible
+
+theorem section3_further_section18b_assistance_is_required
+    (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f) :
+    f.furtherSection18BAssistanceProvided := h.2.2.2.2.2
+
+structure Section3AEntryFacts where
+  sapsMember : Prop
+  reportReceived : Prop
+  allegedOffenceContainsPhysicalViolenceElement : Prop
+  domesticViolenceIncident : Prop
+  reasonablySuspectsInformantInPrivateResidence : Prop
+  warrantlessEntry : Prop
+  purposeIsInterrogationAndStatement : Prop
+  audibleDemandForAdmission : Prop
+  purposeOfEntryNotified : Prop
+  occupierRefusedAdmission : Prop
+  forceUsed : Prop
+  forceReasonablyNecessaryToOvercomeResistance : Prop
+
+/-- Section 3A(1): the warrantless entry power is limited to an SAPS member,
+a report of the specified alleged offence, reasonable suspicion that a
+potential information-holder is in a private residence, and the stated
+investigative purpose. -/
+def Section3AMayEnter (f : Section3AEntryFacts) : Prop :=
+  f.sapsMember ∧ f.reportReceived ∧
+  f.allegedOffenceContainsPhysicalViolenceElement ∧
+  f.domesticViolenceIncident ∧
+  f.reasonablySuspectsInformantInPrivateResidence ∧
+  f.warrantlessEntry ∧ f.purposeIsInterrogationAndStatement
+
+/-- Entry procedure: audible demand and notification of purpose are mandatory
+for every member exercising the section 3A power. -/
+def Section3AEntryProcedureCompliant (f : Section3AEntryFacts) : Prop :=
+  f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified ∧
+  (f.occupierRefusedAdmission →
+    (f.forceUsed → f.forceReasonablyNecessaryToOvercomeResistance))
+
+theorem section3a_entry_requires_report_and_physical_violence_offence
+    (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
+    f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement :=
+  ⟨h.2.1,h.2.2.1⟩
+
+theorem section3a_entry_requires_information_holder_suspicion
+    (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
+    f.reasonablySuspectsInformantInPrivateResidence := h.2.2.2.2.1
+
+theorem section3a_entry_requires_audible_demand_and_notice
+    (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
+    f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := h.1
+
+theorem section3a_force_is_limited_by_necessity
+    (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
+    (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
+    f.forceReasonablyNecessaryToOvercomeResistance := h.2 refused used
+
+end DomesticViolenceAct
