@@ -12,6 +12,7 @@ The Lean application is arranged as four layers. The layers import in dependency
 | `Institutions` | Institutional actors and actions; normative-rule catalogue with modal force, trigger description and section anchor; coverage map for principal and inserted sections. |
 | `WholeAct` | Whole-Act register for all 35 components (Preamble, sections 1–22, eleven inserted sections and Schedule); subsection register; 90 actor/force/effect rules; Schedule amendments; amendment history; external statutory dependencies; and additional executable models for reporting, evidence entry, provider deadlines, weapons, attendance, jurisdiction and commencement. |
 | `Regulations` | All 37 Domestic Violence Regulations, 2022; Forms 1–42 plus the separate Form 6A introduced in 2025; regulatory age and electronic-service rules; electronic-document/oath rules; and the Form 6A non-service privacy invariant. |
+| `Sanctions` | Preamble principles; all nine penalty-ceiling profiles in sections 17 and 19; section 19A calendar-month deadline; and separate judicial discretion for dangerous-object forfeiture and return. |
 | `Verification` | Compile-time regression examples over core invariants and ontology inventories. |
 
 ## Principal formal invariants
@@ -62,7 +63,7 @@ A proposition-valued field means “this fact or conclusion must be supplied or 
 
 - The Act's own components and operative rule families are represented in the whole-Act register and formal predicates. This is a formal model of the supplied consolidation, not a mechanically verified legal interpretation of every possible fact pattern.
 - The Act's referenced external statutes are represented as dependencies and typed concepts, not re-formalised in full. Where the Act imports a definition, procedure or consequence from another enactment, the relevant external-law determination remains an input.
-- The model does not calculate means-tested State assistance, prescribed tariffs, maintenance amounts or monetary loss quantum; the applicable values depend on regulations, evidence and judicial determination. Penalty bands and statutory offence classes are represented, but no sentencing outcome is inferred.
+- The model does not calculate means-tested State assistance, prescribed tariffs, maintenance amounts or monetary loss quantum; the applicable values depend on regulations, evidence and judicial determination. Statutory penalty ceilings and offence classes are represented, but no sentencing outcome is inferred.
 - The model does not replace prescribed forms, regulations, directives, court rules, evidence or case-specific facts.
 - The source conversion has not been independently legally verified against the Government Gazette and subsequent official amendments. The model therefore inherits any transcription, consolidation or interpretation defect in that source. In particular, the supplied consolidation marks section 6A as awaiting proclamation; the model preserves that source status rather than assuming commencement. Currency of the consolidated text and commencement of every amendment require official-source confirmation.
 
