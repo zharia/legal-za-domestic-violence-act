@@ -57,32 +57,32 @@ inductive StatutoryAction
 structure NormativeRule where
   actor : InstitutionalActor
   modality : Modality
-  trigger : Prop
+  trigger : String
   action : StatutoryAction
   anchor : SectionRef
 
 def coreRules : List NormativeRule :=
-  [ ⟨.sapsMember, .must, True.intro, .assistAndInformComplainant, section 2⟩,
-    ⟨.functionary, .must, True.intro, .assessRisk, section 2⟩,
-    ⟨.functionary, .must, True.intro, .reportSuspectedAbuse, section 2⟩,
-    ⟨.adultReporter, .must, True.intro, .reportSuspectedAbuse, section 2⟩,
-    ⟨.clerkOfCourt, .must, True.intro, .receiveAndSubmitApplication, section 4⟩,
-    ⟨.court, .must, True.intro, .considerAndDetermineApplication, section 5⟩,
-    ⟨.court, .must, True.intro, .issueProtectionOrder, section 5⟩,
-    ⟨.sheriff, .must, True.intro, .serveDocuments, section 13⟩,
-    ⟨.clerkOfCourt, .must, True.intro, .captureRepositoryRecords, ⟨6, some 1, none⟩⟩,
-    ⟨.sapsMember, .must, True.intro, .respondToAllegedBreach, section 8⟩,
-    ⟨.court, .must, True.intro, .seizeWeapon, section 9⟩,
-    ⟨.ecsp, .must, True.intro, .furnishProviderParticulars, section 5⟩,
-    ⟨.ecsp, .must, True.intro, .notifyRespondent, section 5⟩,
-    ⟨.ecsp, .must, True.intro, .removeOrDisableAccess, section 5⟩,
-    ⟨.directorGeneral, .must, True.intro, .establishAndMaintainRepository, section 6A⟩,
-    ⟨.ndpp, .must, True.intro, .issueProsecutionPolicy, section 18⟩,
-    ⟨.nationalCommissioner, .must, True.intro, .issuePoliceInstructions, section 18⟩,
-    ⟨.directorGeneral, .must, True.intro, .issueClerkDirectives, ⟨18, some 1, none⟩⟩,
-    ⟨.healthDepartment, .must, True.intro, .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
-    ⟨.minister, .may, True.intro, .makeRegulations, section 19⟩,
-    ⟨.civilianSecretariat, .must, True.intro, .reportToParliament, section 18⟩ ]
+  [ ⟨.sapsMember, .must, "on the statutory trigger specified in the cited provision", .assistAndInformComplainant, section 2⟩,
+    ⟨.functionary, .must, "on the statutory trigger specified in the cited provision", .assessRisk, section 2⟩,
+    ⟨.functionary, .must, "on the statutory trigger specified in the cited provision", .reportSuspectedAbuse, section 2⟩,
+    ⟨.adultReporter, .must, "on the statutory trigger specified in the cited provision", .reportSuspectedAbuse, section 2⟩,
+    ⟨.clerkOfCourt, .must, "on the statutory trigger specified in the cited provision", .receiveAndSubmitApplication, section 4⟩,
+    ⟨.court, .must, "on the statutory trigger specified in the cited provision", .considerAndDetermineApplication, section 5⟩,
+    ⟨.court, .must, "on the statutory trigger specified in the cited provision", .issueProtectionOrder, section 5⟩,
+    ⟨.sheriff, .must, "on the statutory trigger specified in the cited provision", .serveDocuments, section 13⟩,
+    ⟨.clerkOfCourt, .must, "on the statutory trigger specified in the cited provision", .captureRepositoryRecords, ⟨6, some 1, none⟩⟩,
+    ⟨.sapsMember, .must, "on the statutory trigger specified in the cited provision", .respondToAllegedBreach, section 8⟩,
+    ⟨.court, .must, "on the statutory trigger specified in the cited provision", .seizeWeapon, section 9⟩,
+    ⟨.ecsp, .must, "on the statutory trigger specified in the cited provision", .furnishProviderParticulars, section 5⟩,
+    ⟨.ecsp, .must, "on the statutory trigger specified in the cited provision", .notifyRespondent, section 5⟩,
+    ⟨.ecsp, .must, "on the statutory trigger specified in the cited provision", .removeOrDisableAccess, section 5⟩,
+    ⟨.directorGeneral, .must, "on the statutory trigger specified in the cited provision", .establishAndMaintainRepository, section 6A⟩,
+    ⟨.ndpp, .must, "on the statutory trigger specified in the cited provision", .issueProsecutionPolicy, section 18⟩,
+    ⟨.nationalCommissioner, .must, "on the statutory trigger specified in the cited provision", .issuePoliceInstructions, section 18⟩,
+    ⟨.directorGeneral, .must, "on the statutory trigger specified in the cited provision", .issueClerkDirectives, ⟨18, some 1, none⟩⟩,
+    ⟨.healthDepartment, .must, "on the statutory trigger specified in the cited provision", .issueDepartmentalDirectives, ⟨18, some 2, none⟩⟩,
+    ⟨.minister, .may, "on the statutory trigger specified in the cited provision", .makeRegulations, section 19⟩,
+    ⟨.civilianSecretariat, .must, "on the statutory trigger specified in the cited provision", .reportToParliament, section 18⟩ ]
 
 /-- Section number to legal subject map; section 6A remains separately flagged. -/
 inductive StatutoryDomain
