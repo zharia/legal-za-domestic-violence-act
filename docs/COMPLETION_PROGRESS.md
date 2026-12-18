@@ -146,3 +146,13 @@ The targeted review found no later section 6A commencement proclamation or DVA R
 | Source records | Added a dated form-index source record with the distinction between legal prescription in the Gazette Annexure and administrative availability on the Justice website. | `source/forms-index-2026-12-19.md` |
 
 The two work items above are **partially resolved**, not closed: later ministerial transfers still require review, and form recipients/stages/service paths plus field-level schemas remain outstanding. CI status for the latest three Lean commits must be checked separately; this ledger does not infer a passing run from a successful GitHub write.
+
+
+## Verification record — 19 December 2026 follow-up
+
+- Latest code commit in this pass: [b4747e20334c93cff5f949b2c593c65d889fb542](https://github.com/zharia/legal-za-domestic-violence-act/commit/b4747e20334c93cff5f949b2c593c65d889fb542).
+- Preceding implementation commits: [dea163586c65139a9e91b1b6f034c4bdd1309b26](https://github.com/zharia/legal-za-domestic-violence-act/commit/dea163586c65139a9e91b1b6f034c4bdd1309b26), [aca5d3f2dc23adb46b70178bb14720e3cb9b3b39](https://github.com/zharia/legal-za-domestic-violence-act/commit/aca5d3f2dc23adb46b70178bb14720e3cb9b3b39), [aac821f440c098fe82b055465df54f53042a4743](https://github.com/zharia/legal-za-domestic-violence-act/commit/aac821f440c098fe82b055465df54f53042a4743).
+- GitHub's commit workflow-run and combined-status lookups returned no run/status records for the latest code commit. The changes are therefore **not claimed CI-verified** in this ledger. The earlier successful run 50405441109 predates this follow-up.
+- A local build was not possible in this execution environment because outbound access to GitHub was unavailable and no repository checkout was mounted. The code remains subject to the next successful pinned-toolchain CI run.
+
+This verification limitation is not waived by the earlier green build.
