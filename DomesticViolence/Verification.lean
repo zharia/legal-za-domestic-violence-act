@@ -192,4 +192,14 @@ example : Form6AField.witnessNameAndContactDetails.multiplicity =
 example : form6a_inventory_fields_have_classified_group :=
   form6a_inventory_fields_have_classified_group
 
+
+example : Section19AInstrument.section18ADirectives.responsibleOffice =
+    .directorGeneralJustice := section19a_18a_responsibility
+
+example : Section19AInstrument.section18BDirectives.responsibleOffice =
+    .fiveDepartmentDirectorsGeneral := section19a_18b_responsibility
+
+example : Section19AInstrument.implementationRegulations.responsibleOffice =
+    .ministerResponsibleForJustice := section19a_regulation_responsibility
+
 end DomesticViolenceAct
