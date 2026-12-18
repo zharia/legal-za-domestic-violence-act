@@ -74,7 +74,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 ## Current verified partials (do not mistake for closure)
 
 - 92 Act rule catalogue rows exist, but many remain descriptive.
-- Section 18(1) prosecutorial refusal/withdrawal safeguards now have a typed Lean model and regression theorems; section 18(2) Part 28 text and issuance records remain outstanding.\n- The section 18B statutory framework is represented; the Basic Education 2024/25 Annual Report records approved drafts, but final five-department Gazette directives and prior parliamentary submission evidence remain unverified.
+- Section 18(1) prosecutorial refusal/withdrawal safeguards have a typed Lean model and regression theorems, verified by run 50406698768 for the section 18(1) test commit. Section 18(2) consultation, policy-determination and directive-issuance duties now also have a typed model; the exact-commit CI run for that additional increment remains pending. The Part 28 text and issuance records remain outstanding.\n- The section 18B statutory framework is represented; the Basic Education 2024/25 Annual Report records approved drafts, but final five-department Gazette directives and prior parliamentary submission evidence remain unverified.
 - Section 19A dates and responsible offices are represented; actual reports remain unverified.
 - Form 6A has a 53-entry field inventory; remaining form schemas are incomplete.
 - National Instruction 7/1999 V04.00 is indexed but not paragraph-level formalised.
