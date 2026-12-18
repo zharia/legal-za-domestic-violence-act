@@ -161,4 +161,22 @@ example (f : FalseStatementOffenceFacts)
     ¬ FalseStatementOffenceConstituted f :=
   immaterial_false_statement_is_not_this_offence f h
 
+
+/-- Section 19A's operative dates are explicit calendar dates, not
+a 365-day approximation. -/
+example : section19ASubmissionDeadline = ⟨2023, 1, 28⟩ := rfl
+
+example : section19AFailureReportDeadline = ⟨2023, 2, 28⟩ := rfl
+
+/-- Late submission and subsequent issue/making may preserve the instrument's
+validity but do not establish that the original twelve-month deadline was met. -/
+example (f : Section19AComplianceFacts)
+    (h : LateInstrumentValidlyCompleted f) :
+    f.laterSubmittedToParliament ∧ f.laterIssuedOrMade := h
+
+example (f : Section19AComplianceFacts)
+    (hLate : f.laterSubmittedToParliament)
+    (hNotTimely : ¬ f.submittedToParliamentWithinTwelveMonths) :
+    ¬ f.submittedToParliamentWithinTwelveMonths := hNotTimely
+
 end DomesticViolenceAct
