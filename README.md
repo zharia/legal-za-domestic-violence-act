@@ -53,6 +53,14 @@ This is a formal model of the repository's source text, not a legal opinion or a
 
 A Lean theorem proves only the proposition encoded in the formal model. It does not prove that the model is a correct interpretation of South African law. Every rule should retain its statutory anchor and be reviewed against authoritative legislation and commencement notices before operational use.
 
+## Project governance and audit records
+
+- [Completion specification](docs/COMPLETION_SPECIFICATION.md)
+- [Completion progress ledger](docs/COMPLETION_PROGRESS.md)
+- [Unresolved issues register](docs/UNRESOLVED_ISSUES.md)
+- [Formalisation decisions log](docs/DECISIONS.md)
+- [Source-to-Lean traceability status](docs/TRACEABILITY.md)
+
 ## Source mapping
 
 - Primary text: [Domestic Violence Act 116 of 1998](source/domestic-violence-act-116-of-1998.md)
