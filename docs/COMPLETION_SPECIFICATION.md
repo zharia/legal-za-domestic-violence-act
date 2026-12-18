@@ -585,7 +585,7 @@ The following items must be entered into the living ledger at commencement. The 
 | SEM-003 | Critical | Replace relationship-route tautology | Exhaustive statutory routes and route-condition tests |
 | SEM-004 | Critical | Replace electronic-original tautology | Regulation-grounded document-origin and signature model |
 | SEM-005 | Critical | Audit every True, trivial, axiom, proof hole and vacuous theorem | Automated search report and reviewed disposition |
-| ACT-001 | Critical | Convert the 90 descriptive rule records into traceable substantive semantics or classify them accurately | Rule-by-rule mapping and coverage report |
+| ACT-001 | Critical | Convert the 92 descriptive rule records into traceable substantive semantics or classify them accurately | Rule-by-rule mapping and coverage report |
 | ACT-002 | Critical | Audit every subsection/paragraph, proviso and exception | Provision-level disposition ledger |
 | ACT-003 | High | Audit and implement all Schedule amendment groups | Paragraph-level traceability and external-effect assessment |
 | EXT-001 | High | Audit the existing 24 external statutory dependencies | Versioned dependency register and typed interfaces |
