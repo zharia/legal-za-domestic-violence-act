@@ -27,7 +27,7 @@ Section 2A(3) separately provides good-faith reporting immunity and reporter-ide
 
 ## Section 2B — residual adult-reporting route
 
-Section 2B applies in circumstances other than those contemplated by section 2A(2). An adult person who knows, believes or suspects on reasonable grounds that domestic violence has been committed against a child, person with a disability or older person must report as soon as possible to a social worker or SAPS.
+Section 2B applies in circumstances other than those contemplated by section 2A(2). An adult person who knows, or believes or suspects on reasonable grounds that domestic violence has been committed against a child, person with a disability or older person must report as soon as possible to a social worker or SAPS. The epistemic alternatives are not collapsed: the reasonable-grounds qualifier attaches to belief and suspicion, not to the separate knowledge alternative.
 
 The report must use the prescribed form, set out the reasons, and be submitted in the prescribed manner to a social worker or SAPS member. Section 2B(3) provides the good-faith immunity and confidentiality protection, subject to the interests-of-justice exception. Section 2B(4) makes failure to comply with subsection (1) an offence.
 
