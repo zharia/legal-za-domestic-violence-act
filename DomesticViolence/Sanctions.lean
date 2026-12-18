@@ -62,25 +62,38 @@ theorem parliamentary_submission_twelve_month_limit
     (h : InstrumentSubmittedWithinTwelveMonths d) :
     d.monthsFromAssent ≤ 12 := h
 
+/-- R.3283 (GG 48419, 14 April 2023) determines R200 under s 9(3)(i).
+The amount is versioned and must be rechecked against later Gazettes. -/
+def weaponForfeitureValueThresholdRand : Nat := 200
+def weaponThresholdEffectiveFrom : String := "14 April 2023"
+
 /-- Section 9(3) makes forfeiture a judicial discretion where a listed ground
-exists; forfeiture is not automatic. -/
+exists; forfeiture is not automatic. The low-value limb also requires the
+court's opinion that the weapon is below the gazetted amount. -/
 structure DangerousObjectDisposition where
-  belowGazettedValueThreshold : Prop
+  weaponValueRand : Nat
+  courtConsidersValueBelowThreshold : Prop
   noReturnOrderedWithinTwelveMonths : Prop
   forfeitureNecessaryForSafety : Prop
   courtOrdersReturn : Prop
   returnConditionsSatisfied : Prop
 
+def BelowGazettedWeaponValueThreshold
+    (d : DangerousObjectDisposition) : Prop :=
+  d.courtConsidersValueBelowThreshold ∧
+    d.weaponValueRand < weaponForfeitureValueThresholdRand
+
 def CourtMayOrderForfeiture (d : DangerousObjectDisposition) : Prop :=
-  d.belowGazettedValueThreshold ∨ d.noReturnOrderedWithinTwelveMonths ∨
-  d.forfeitureNecessaryForSafety
+  BelowGazettedWeaponValueThreshold d ∨
+  d.noReturnOrderedWithinTwelveMonths ∨ d.forfeitureNecessaryForSafety
 
 def CourtMayReturnDangerousObject (d : DangerousObjectDisposition) : Prop :=
   d.courtOrdersReturn ∧ d.returnConditionsSatisfied
 
 theorem forfeiture_requires_one_statutory_ground
     (d : DangerousObjectDisposition) (h : CourtMayOrderForfeiture d) :
-    d.belowGazettedValueThreshold ∨ d.noReturnOrderedWithinTwelveMonths ∨
+    BelowGazettedWeaponValueThreshold d ∨
+    d.noReturnOrderedWithinTwelveMonths ∨
     d.forfeitureNecessaryForSafety := h
 
 end DomesticViolenceAct
