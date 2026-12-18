@@ -15,8 +15,9 @@ The repository is not legally or semantically complete. Recent changes remove fo
 | Work item | Result | Evidence |
 |---|---|---|
 | Child application without parental consent | Implemented for an applicant under 18 or a person applying on behalf of a complainant under 18; age and representation facts are explicit inputs. | DomesticViolence/Model.lean; positive proofs and regression examples |
+| Representative application consent | Added section 4(3) eligibility: functionary or materially interested applicant, with written consent unless the child/best-interests or inability-to-consent exception applies. | DomesticViolence/Model.lean; regression projections |
 | National enforceability | Replaced unconditional True with the requirement that the protection order has been issued; separate from local jurisdiction. | DomesticViolence/Model.lean; section 12(3) proof |
-| Domestic-relationship routes | Replaced the all-routes tautology with an explicit list of the six statutory routes and membership predicate. | DomesticViolence/Definitions.lean |
+| Domestic-relationship routes | Replaced the all-routes tautology with an explicit list of the six statutory routes and membership predicate; added route-specific facts and the close-relationship/shared-residence condition. | DomesticViolence/Definitions.lean; regression theorem |
 | Regulation 1 original-document rule | Replaced unconditional True with an inductive relation enumerating the six concrete source categories corresponding to the four regulatory limbs. | DomesticViolence/Regulations.lean |
 | R.7372 (2026) signature definition | Added signature categories and signature-intention condition for an initial/name mark; advanced electronic signature is separately identified. | DomesticViolence/Regulations.lean; official source record |
 | 2025 Form 6A amendment metadata | Removed fake Prop := True amendment fields and the vacuous proof. Privacy is tested against actual handling facts. | DomesticViolence/Regulations.lean; DomesticViolence/Verification.lean |
@@ -56,7 +57,7 @@ One intermediate run, 50392710360, failed because an earlier intermediate revisi
 | REG-006 | Open — high | Find and model all section 18B departmental directives and other delegated instruments. |
 | FORM-001 | Open — critical | Produce current field-level schemas for every prescribed form. The present 43-entry inventory is not a field-level model. |
 | FORM-002 | Partially complete | Form 6A non-service invariant is modelled. Complete form field mapping, information-flow paths, and any sourced disclosure exceptions. |
-| SEM-001 | Implemented; review pending | Child application route is modelled from section 4(4). Complete cross-check of all capacity and consent pathways in section 4(3)–(4). |
+| SEM-001 | Partially implemented; review pending | Sections 4(3) and 4(4) representative consent and child routes now have predicates. Complete cross-check of every capacity, form and procedural pathway in section 4(1)–(7). |
 | SEM-002 | Implemented; review pending | National enforceability is tied to issuance; review interaction with service, recognition, execution and order effect. |
 | SEM-003 | Implemented; review pending | Six statutory relationship routes are enumerated; formalise factual predicates for each route, including close-relationship evaluation and shared residence. |
 | SEM-004 | Implemented; review pending | Original-document categories and signature definition are modelled; review source wording and separate evidential authenticity, integrity and authority. |
