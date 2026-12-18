@@ -90,6 +90,14 @@ Official evidence: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-
 
 The formal model must anchor the statutory twelve-month period to the assent date of the Domestic Violence Amendment Act 14 of 2021 (28 January 2022), not to an arbitrary relative duration. The submission deadline is 28 January 2023. Where the instrument was not submitted in time, the report of failure and reasons is due before the end of the following month, 28 February 2023. Keep distinct (a) timely submission, (b) the failure-report duty, and (c) the statutory preservation of validity for an instrument submitted late and thereafter issued/made. Audit actual reports for section 18A directives, each section 18B departmental directive set, and section 19 regulations separately.
 
+### 2.2E Section 18(5) first submissions and recurring reports
+
+Audit the separate six-month parliamentary submission deadline for the first prosecution policy/directives and first SAPS national instructions under section 18(5)(a)–(b), calculated from 14 April 2023 commencement to 14 October 2023. Model and verify the Secretariat's and National Commissioner's six-monthly reports under section 18(5)(c)–(d), including each required content category. Do not conflate these reports with section 19A reports. The December 2025 Ministerial statements establish that National Policy Directives on Domestic Violence for prosecutors had been tabled by then, but the exact tabling date and complete reporting record remain to be obtained.
+
+Official status sources:
+- https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+- https://www.justice.gov.za/m_speeches/2025/20251206-Statement-Min.html
+
 ### 2.3 Whole-Act semantic coverage
 
 - DomesticViolence/WholeAct.lean currently contains a 35-component register, subsection inventory and 90 ActRule records. Those records identify actor, modality, effect, trigger/consequence descriptions and anchors; the descriptions are not themselves formal legal predicates or transition semantics.
