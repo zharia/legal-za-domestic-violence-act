@@ -24,6 +24,7 @@ inductive CaseTransition
   | considerApplication
   | issueInterimOrder
   | serveRespondent
+  | serveNoticeWithoutInterim
   | proceedToReturnHearing
   | issueFinalOrder
   | enforceOrder
@@ -31,18 +32,50 @@ inductive CaseTransition
   | setAsideOrder
   deriving DecidableEq, Repr
 
-def TransitionAllowed : CaseStage → CaseTransition → CaseStage → Prop
-  | .incident, .reportIncident, .reported => True
-  | .reported, .lodgeApplication, .applicationLodged => True
-  | .applicationLodged, .considerApplication, .interimConsideration => True
-  | .interimConsideration, .issueInterimOrder, .interimIssued => True
-  | .interimIssued, .serveRespondent, .respondentServed => True
-  | .respondentServed, .proceedToReturnHearing, .returnHearing => True
-  | .returnHearing, .issueFinalOrder, .finalOrderIssued => True
-  | .finalOrderIssued, .enforceOrder, .enforcement => True
-  | .enforcement, .applyToVary, .variationPending => True
-  | .variationPending, .setAsideOrder, .setAside => True
-  | _, _, _ => False
+/-- The procedural graph is guarded by evidence of the statutory prerequisites.
+These propositions are explicit inputs; the transition relation does not
+decide disputed facts or exercise judicial discretion. -/
+structure CaseTransitionEvidence where
+  incidentExists : Prop
+  applicantEligible : Prop
+  applicationProperlyLodged : Prop
+  interimThresholdSatisfied : Prop
+  interimOrderIssued : Prop
+  respondentServedWithInterimOrder : Prop
+  noInterimOrderIssued : Prop
+  showCauseNoticeServed : Prop
+  returnHearingHeld : Prop
+  finalOrderEligibilitySatisfied : Prop
+  finalOrderIssued : Prop
+  finalOrderEffective : Prop
+  variationApplicationValid : Prop
+  courtOrdersSetAside : Prop
+
+def TransitionAllowed :
+    CaseStage → CaseTransition → CaseStage →
+      CaseTransitionEvidence → Prop
+  | .incident, .reportIncident, .reported, e => e.incidentExists
+  | .reported, .lodgeApplication, .applicationLodged, e =>
+      e.applicantEligible ∧ e.applicationProperlyLodged
+  | .applicationLodged, .considerApplication, .interimConsideration, e =>
+      e.applicationProperlyLodged
+  | .interimConsideration, .issueInterimOrder, .interimIssued, e =>
+      e.interimThresholdSatisfied
+  | .interimIssued, .serveRespondent, .respondentServed, e =>
+      e.interimOrderIssued ∧ e.respondentServedWithInterimOrder
+  | .interimConsideration, .serveNoticeWithoutInterim, .respondentServed, e =>
+      e.noInterimOrderIssued ∧ e.showCauseNoticeServed
+  | .respondentServed, .proceedToReturnHearing, .returnHearing, e =>
+      e.returnHearingHeld
+  | .returnHearing, .issueFinalOrder, .finalOrderIssued, e =>
+      e.finalOrderEligibilitySatisfied
+  | .finalOrderIssued, .enforceOrder, .enforcement, e =>
+      e.finalOrderIssued ∧ e.finalOrderEffective
+  | .enforcement, .applyToVary, .variationPending, e =>
+      e.finalOrderIssued ∧ e.variationApplicationValid
+  | .variationPending, .setAsideOrder, .setAside, e =>
+      e.courtOrdersSetAside
+  | _, _, _, _ => False
 
 /-- Evidence and service requirements are represented as separate facts. -/
 inductive FinalOrderRoute
@@ -169,5 +202,21 @@ theorem no_automatic_appeal_stay (a : AppealState)
 
 theorem final_order_eligibility_requires_service (e : FinalOrderEligibility)
     (h : EligibleForFinalOrder e) : e.properService := h.1
+
+
+/-- A final order cannot be reached through the ordinary return-hearing
+transition without the final-order eligibility conditions being established. -/
+theorem final_order_transition_requires_eligibility
+    (e : CaseTransitionEvidence)
+    (h : TransitionAllowed .returnHearing .issueFinalOrder .finalOrderIssued e) :
+    e.finalOrderEligibilitySatisfied := h
+
+/-- The no-interim route is distinct: it requires a no-interim decision and
+service of the prescribed show-cause notice before the return hearing. -/
+theorem no_interim_route_requires_notice_service
+    (e : CaseTransitionEvidence)
+    (h : TransitionAllowed .interimConsideration
+      .serveNoticeWithoutInterim .respondentServed e) :
+    e.noInterimOrderIssued ∧ e.showCauseNoticeServed := h
 
 end DomesticViolenceAct
