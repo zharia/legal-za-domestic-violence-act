@@ -1,4 +1,4 @@
-import DomesticViolence.Model
+import DomesticViolence.WholeAct
 
 open DomesticViolenceAct
 
@@ -11,3 +11,8 @@ def main : IO Unit := do
   IO.println s!"Violence categories: {violenceForms.length}"
   IO.println s!"Protection-order term constructors: {orderTerms.length}"
   IO.println s!"Section 6A source status: {repositoryStatus}"
+  IO.println s!"Act components indexed: {allActComponents.length}"
+  IO.println s!"Subsection registers: {subsectionCoverage.length}"
+  IO.println s!"Whole-Act statutory rules: {wholeActRules.length}"
+  IO.println s!"Schedule amendments: {scheduleAmendments.length}"
+  IO.println s!"External statutory dependencies: {externalStatuteDependencies.length}"
