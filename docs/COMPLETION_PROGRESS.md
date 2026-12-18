@@ -180,3 +180,15 @@ The complete 21-topic contents index for National Instruction 7/1999 V04.00 is n
 ### CI verification — 19 December 2026
 
 The National Instruction 21-topic index implementation is verified by GitHub Actions run [50406169101](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50406169101), workflow run 99, for exact code commit [644691809073ffa08a708f1807c2a16b92a9a2fc](https://github.com/zharia/legal-za-domestic-violence-act/commit/644691809073ffa08a708f1807c2a16b92a9a2fc). The build job completed successfully: pinned Lean toolchain installation, Lake workspace resolution, formalisation build and executable inventory all passed. This supersedes the earlier pending status for that commit. It verifies compilation and the inventory smoke test only; it does not close the legal-semantic, source-coverage or independent-review items in the controlling checklist.
+
+
+## Additional implementation — section 18 prosecutorial safeguards (19 December 2026)
+
+- Added `DomesticViolence/Prosecution.lean` and imported it into the library.
+- Formalised the section 18(1) protected classes, aggravating alternatives, refusal/withdrawal actions, and DPP authorisation route.
+- Corrected the statutory scope distinction: the section 17(1)(a) contravention limb is independently protected; the grievous-bodily-harm/dangerous-wound/weapon-threat alternatives qualify the other-offence-against-a-person-in-a-domestic-relationship limb.
+- Added regression theorems for refusal and withdrawal authorisation and for the distinction between continuing a prosecution and refusing/withdrawing it.
+- Added `source/prosecutorial-directives-and-18b-status-2026-12-19.md` recording the official source evidence and evidentiary limitations for Part 28 prosecutorial directives and section 18B departmental directives.
+- The Minister's official December 2025 statements say the National Policy Directives on Domestic Violence had been tabled and identify Part 28. The Basic Education 2024/25 Annual Report records approval of draft section 18B directives. Neither item supplies the complete final operative instruments. The actual Part 28 text and five final section 18B Gazette instruments remain open.
+
+**CI status:** no workflow run or combined status was returned for the section 18 implementation commits at the time of this update. The new Lean module must not be described as CI-verified until the exact commit has a successful run. The independent legal review remains outstanding.
