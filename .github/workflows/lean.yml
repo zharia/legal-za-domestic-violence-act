@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '**.lean'
+      - 'source/**'
+      - 'ontology/**'
+      - 'docs/**'
       - 'lakefile.lean'
       - 'lean-toolchain'
       - '.github/workflows/lean.yml'
@@ -16,9 +19,13 @@ on:
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install elan and pinned Lean toolchain
@@ -26,6 +33,8 @@ jobs:
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Check patch whitespace
+        run: git diff --check
       - name: Resolve Lake workspace
         run: lake update
       - name: Build formalisation
