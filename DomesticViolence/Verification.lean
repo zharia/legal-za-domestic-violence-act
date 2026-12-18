@@ -37,7 +37,7 @@ example : wholeActRules.length > 80 := whole_act_rule_catalogue_nonempty
 example : scheduleAmendments.length = 4 := schedule_amendments_count
 
 /-- The source's external-law dependencies are enumerated. -/
-example : externalStatuteDependencies.length > 20 := external_dependencies_nonempty
+example : externalStatuteDependencies.length > 20 := by decide
 
 /-- Section 3A safeguards are conjunctive. -/
 example (e : EvidenceEntryAssessment) (h : EvidenceEntryCompliant e) :
@@ -177,7 +177,9 @@ example (f : Section19AComplianceFacts)
 example (f : Section19AComplianceFacts)
     (hLate : f.laterSubmittedToParliament)
     (hNotTimely : ¬ f.submittedToParliamentWithinTwelveMonths) :
-    ¬ f.submittedToParliamentWithinTwelveMonths := hNotTimely
+    f.laterSubmittedToParliament ∧
+      ¬ f.submittedToParliamentWithinTwelveMonths :=
+  ⟨hLate, hNotTimely⟩
 
 example : Form6AField.consentExceptionUnconscious.group =
     .consentAndCapacityDeclaration := rfl
@@ -189,7 +191,13 @@ example : Form6AField.witnessNameAndContactDetails.multiplicity =
     .repeatable := rfl
 
 
-example : form6a_inventory_fields_have_classified_group :=
+example : form6AFields.all (fun f =>
+    decide (f.group = .complainantParticulars ∨
+      f.group = .representativeParticulars ∨
+      f.group = .consentAndCapacityDeclaration ∨
+      f.group = .affectedPersons ∨
+      f.group = .witnesses ∨
+      f.group = .executionAndCommissioning)) = true :=
   form6a_inventory_fields_have_classified_group
 
 
