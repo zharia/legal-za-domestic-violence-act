@@ -1,0 +1,29 @@
+name: Lean formalisation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - '**.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and Lake
+        uses: leanprover/lean-action@v1
+      - name: Build formalisation
+        run: lake build
+      - name: Execute model inventory
+        run: lake exe dvaFormalisation
