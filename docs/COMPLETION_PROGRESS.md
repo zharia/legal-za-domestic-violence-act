@@ -30,6 +30,7 @@ The repository is not legally or semantically complete. Recent changes remove fo
 | R.3283 weapon value determination | Modelled the R200 value threshold as a dated determination and linked the low-value forfeiture limb to the court's opinion and numeric comparison. | DomesticViolence/Sanctions.lean; DomesticViolence/Instruments.lean; official Justice Gazette PDF |
 | R.3364 National Instruction 7 revision | Added official source links, V04.00 / Consolidation Notice 06 of 2023 metadata, effective date, 57-page/21-topic index and selected incident-response duties. | DomesticViolence/Instruments.lean; official gov.za and SAPS copies |
 | Guarded case-stage transitions | Replaced the unguarded stage graph with transition evidence predicates; added direct application, separate no-interim notice service, interim/final enforcement and eligibility-gated final-order transitions. | DomesticViolence/Procedure.lean; transition theorems |
+| False declaration offence | Added exact section 17(1)(d) elements after Act 15 of 2023: qualifying affidavit or application declaration, wilfulness and materiality; separated subsections 17(1)(b), (c) and (d) in the whole-Act catalogue. | Model.lean; WholeAct.lean; Verification.lean; Gazette 50430 |
 | Section 18B enabling requirements | Modelled all five participating Directors-General, consultation and publication/submission conditions, and nine required subject areas; actual departmental directives remain unresolved. | DomesticViolence/Institutions.lean; DomesticViolence/Instruments.lean; Verification.lean |
 | ECT Act dependency | Added the Electronic Communications and Transactions Act 25 of 2002 to the external dependency register because R.7372 incorporates its advanced electronic signature definition. | DomesticViolence/WholeAct.lean |
 | Documentation | Added instrument source record and clarified that rule/form registers do not establish semantic completeness. | source/instruments/2023-2026-instruments.md; docs/FORMALISATION.md |
@@ -88,7 +89,9 @@ At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`,
 
 ## Source status and interpretive boundaries
 
-- The Act Markdown file still says it is updated to 3 April 2024 and has not been fully verified page-by-page against official primary sources.
+- Judicial Matters Amendment Act 15 of 2023, GG 50430 (3 April 2024), section 19, substitutes DVA section 17(1)(d) to include declarations relating to any application under the Act, alongside the specified section 8(4)(a) affidavit. This is now modelled with separate wilfulness and materiality elements. Official text: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf.
+
+- The base Act transcription remains updated to 3 April 2024. The 2024 Judicial Matters Amendment section 17(1)(d) correction is now formally modelled and source-recorded; the 2026 R.7372 regulatory amendment is separately modelled. The entire base consolidation has still not been reconciled page-by-page against all primary sources.
 - The official Justice legislation page for the Act continues to identify provisions not yet proclaimed; the Department's 3 December 2025 parliamentary reply specifically identifies section 6A as not yet commenced. A 2026 official proclamation search is still required before treating this as the current legal state.
 - R.3281, R.3282 and R.3283 are available as official Justice Department Gazette PDFs:
 - https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3281-DVAA-Tarrifs-ECSP.pdf
