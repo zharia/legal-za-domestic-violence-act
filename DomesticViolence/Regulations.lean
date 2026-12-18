@@ -112,6 +112,49 @@ def prescribedForms : List PrescribedForm :=
 
 theorem prescribed_forms_count : prescribedForms.length = 43 := by decide
 
+
+/-- Current Department of Justice index classification (checked 19 December
+2026). These are availability/issuer classes, not field schemas or statutory
+validity predicates. Form 6A is a separate office-use-only sheet attached to
+the Form 6 application; it is not a public-facing application form. -/
+inductive FormPublicationClass
+  | publicFacing
+  | courtOfficialIssued
+  | officeUseOnlyAttachment
+  deriving DecidableEq, Repr
+
+def publicFacingFormLabels : List String :=
+  ["Form 1","Form 2","Form 3","Form 4","Form 5","Form 6","Form 7",
+   "Form 8","Form 9","Form 11","Form 18","Form 19","Form 21",
+   "Form 24","Form 26","Form 34","Form 35","Form 38","Form 41"]
+
+def courtOfficialFormLabels : List String :=
+  ["Form 10","Form 12","Form 13","Form 14","Form 15","Form 16",
+   "Form 17","Form 20","Form 22","Form 23","Form 25","Form 27",
+   "Form 28","Form 29","Form 30","Form 31","Form 32","Form 33",
+   "Form 36","Form 37","Form 39","Form 40","Form 42"]
+
+def officeUseOnlyFormLabels : List String := ["Form 6A"]
+
+def formPublicationClass (label : String) : Option FormPublicationClass :=
+  if label ∈ publicFacingFormLabels then some .publicFacing
+  else if label ∈ courtOfficialFormLabels then some .courtOfficialIssued
+  else if label ∈ officeUseOnlyFormLabels then some .officeUseOnlyAttachment
+  else none
+
+theorem public_facing_form_index_count :
+    publicFacingFormLabels.length = 19 := by decide
+
+theorem court_official_form_index_count :
+    courtOfficialFormLabels.length = 23 := by decide
+
+theorem form6a_is_office_use_only_attachment :
+    formPublicationClass "Form 6A" = some .officeUseOnlyAttachment := by decide
+
+theorem every_prescribed_form_has_an_index_class :
+    prescribedForms.all (fun f => (formPublicationClass f.label).isSome) = true := by
+  decide
+
 /-- Regulation 1(2) document-origin classes identified in the current
 regulations. Their treatment as originals is an enumerated legal rule, not
 a free-standing Boolean assertion. The source instrument must remain versioned. -/
