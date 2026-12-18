@@ -1,6 +1,6 @@
 # Completion progress ledger
 
-**Last updated:** 18 December 2026  
+**Last updated:** 19 December 2026  
 **Current branch:** main  
 **Purpose:** Out-of-band record of verified implementation progress and outstanding work under [COMPLETION_SPECIFICATION.md](COMPLETION_SPECIFICATION.md).
 
@@ -135,3 +135,14 @@ The targeted review found no later section 6A commencement proclamation or DVA R
 - Added U-020 and U-021 to the unresolved issues register. Updated the README and traceability status.
 - **CI:** run 50405441109 passed on the initial ministerial-responsibility model commit. Runs for the subsequent correction/test commits are still in progress/queued at the time of this ledger update; do not treat them as green until GitHub reports success.
 - **Status remains PARTIALLY COMPLETE.** The source audit is targeted, not a complete Gazette review. Section 18B directives, section 19A reports, full source reconciliation, remaining form schemas, full National Instruction semantics, the 92-rule semantic conversion, complete traceability and independent legal review remain open.
+
+
+## Additional verified work — 19 December 2026
+
+| Work item | Result | Evidence |
+|---|---|---|
+| Proclamation 199 ministerial transfer | Replaced string-only date reasoning with a typed calendar date and executable portfolio selector. The model distinguishes the pre-transfer day, the effective date (19 June 2024), and a current post-transfer date. The Gazette publication date is not misused as the effective date. | `DomesticViolence/Institutions.lean`; `DomesticViolence/Verification.lean`; Proclamation 199 of 2024, GG 51368 |
+| Prescribed-form availability | Added three administrative classes: 19 public-facing forms, 23 court-official-issued forms, and Form 6A as an office-use-only attachment. Every one of the 43 inventory entries is assigned a class and a compile-time regression checks the complete classification. | `DomesticViolence/Regulations.lean`; `DomesticViolence/Verification.lean`; `source/forms-index-2026-12-19.md`; official Justice forms index |
+| Source records | Added a dated form-index source record with the distinction between legal prescription in the Gazette Annexure and administrative availability on the Justice website. | `source/forms-index-2026-12-19.md` |
+
+The two work items above are **partially resolved**, not closed: later ministerial transfers still require review, and form recipients/stages/service paths plus field-level schemas remain outstanding. CI status for the latest three Lean commits must be checked separately; this ledger does not infer a passing run from a successful GitHub write.
