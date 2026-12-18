@@ -202,4 +202,20 @@ example : Section19AInstrument.section18BDirectives.responsibleOffice =
 example : Section19AInstrument.implementationRegulations.responsibleOffice =
     .ministerResponsibleForJustice := section19a_regulation_responsibility
 
+
+example : section18BRequiredCabinetPortfolios.length = 7 :=
+  section18b_required_cabinet_portfolios_count
+
+example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    Section18BCabinetConsultationComplete f :=
+  section18b_valid_issuance_includes_all_cabinet_consultations f h
+
+example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
+    f.directorGeneralJusticeConsulted ∧
+    f.nationalDirectorPublicProsecutionsConsulted ∧
+    f.nationalCommissionerSAPSConsulted := by
+  exact ⟨section18b_valid_issuance_includes_justice_dg_consultation f h,
+    section18b_valid_issuance_includes_ndpp_consultation f h,
+    section18b_valid_issuance_includes_saps_commissioner_consultation f h⟩
+
 end DomesticViolenceAct
