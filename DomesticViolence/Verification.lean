@@ -257,4 +257,16 @@ example (issuance : Section18BIssuanceFacts)
     Section18BSubjectCoverageComplete coverage :=
   compliant_section18b_directive_set_covers_all_required_subjects issuance coverage h
 
+
+/-- Proclamation 199 of 2024 is represented as an effective-dated transfer
+of executive responsibility, not as an amendment to statutory duties. -/
+example : ministerialResponsibilityHistory.length = 2 :=
+  ministerial_responsibility_history_has_two_intervals
+
+example :
+    ministerialResponsibilityHistory[1]?.map
+      MinisterialResponsibilityInterval.minister =
+        some .justiceAndConstitutionalDevelopment :=
+  post_2024_responsible_minister_is_justice_constitutional_development
+
 end DomesticViolenceAct
