@@ -71,6 +71,40 @@ example (f : Section2BReportFacts) (h : Section2BCompliant f) :
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   section2b_compliance_requires_form_reasons_and_submission f h
 
+/-- Section 2B's unqualified knowledge alternative does not acquire a
+reasonable-grounds condition from the adjacent belief/suspicion alternatives. -/
+example :
+    Section2BReportingEpistemicTrigger
+      { notSection2AFunctionaryCircumstances := True
+        reporterIsAdult := True
+        protectedClass := .child
+        knows := True
+        believesOnReasonableGrounds := False
+        suspectsOnReasonableGrounds := False
+        reportMadeAsSoonAsPossible := True
+        prescribedFormUsed := True
+        reasonsRecorded := True
+        recipient := .socialWorker
+        submittedInPrescribedManner := True } := by
+  exact Or.inl True.intro
+
+/-- Belief and suspicion alternatives require their own reasonable-grounds
+inputs; absent knowledge, neither is inferred. -/
+example :
+    ¬ Section2BReportingEpistemicTrigger
+      { notSection2AFunctionaryCircumstances := True
+        reporterIsAdult := True
+        protectedClass := .olderPerson
+        knows := False
+        believesOnReasonableGrounds := False
+        suspectsOnReasonableGrounds := False
+        reportMadeAsSoonAsPossible := False
+        prescribedFormUsed := False
+        reasonsRecorded := False
+        recipient := .sapsMember
+        submittedInPrescribedManner := False } := by
+  simp [Section2BReportingEpistemicTrigger]
+
 /-- The section 2B offence is confined to failure to report when the statutory
 adult-reporting trigger applies; a criminal finding is not inferred. -/
 example (f : Section2BReportFacts) (h : Section2BFailureOffence f) :
