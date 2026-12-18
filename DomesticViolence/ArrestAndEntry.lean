@@ -29,7 +29,7 @@ structure Section3ArrestFacts where
 suspicion conditions apply; the offence need only be one under any law. -/
 def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
   f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
-  f.respondentAtScene ∧ f.reasonablySuspectsDomesticViolenceAct ∧
+  f.reasonablySuspectsDomesticViolenceAct ∧
   f.offenceUnderAnyLaw
 
 /-- Section 3(2): mandatory arrest has a distinct reasonable-belief threshold
