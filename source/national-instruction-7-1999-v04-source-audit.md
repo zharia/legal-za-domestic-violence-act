@@ -380,3 +380,8 @@ The source requires the attending member to render assistance "as may reasonably
 
 
 **CI confirmation:** code commit `48bde599500adbb6c1619f932192e368b05263bd` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518176606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518176606). Later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+### Removal of unused aggregate assistance abstraction (19 December 2026)
+
+Removed the unused `NIAssistanceFacts` / `NIAssistanceCompliant` aggregate. It bundled shelter, medical-treatment enquiry/assistance, Form 1 and language handling as unconditional conjuncts, obscuring the distinct triggers and feasibility qualifications already represented in the more specific topic 11–14 models. Repository search confirmed no callers or verification examples depended on it. The detailed models remain canonical; no operative duty was removed from those models. Code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0`; CI pending.
