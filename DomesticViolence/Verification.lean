@@ -3821,7 +3821,7 @@ example :
           recipient := .socialWorker
           submittedInPrescribedManner := True
           riskAssessmentConducted := True }
-        Form2Completed := True } := by
+        Form2Completed := True\n        submissionRoute := .handToSocialWorker } := by
   simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
@@ -3849,7 +3849,7 @@ example :
           recipient := .sapsMember
           submittedInPrescribedManner := True
           riskAssessmentConducted := True }
-        Form2Completed := False } := by
+        Form2Completed := False\n        submissionRoute := .electronicallyToPoliceOfficial } := by
   simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
@@ -6667,4 +6667,13 @@ example :
         actionTakenUnderParagraph8 := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
-end DomesticViolenceAct
+
+/-- Topic 8(4)–(5)(a): every allowed hand/electronic and social-worker/
+police-official route is represented as a distinct typed case. -/
+example :
+    NIReportingSubmissionRoutes =
+      [ .handToSocialWorker, .handToPoliceOfficial,
+        .electronicallyToSocialWorker, .electronicallyToPoliceOfficial ] ∧
+    NIReportingSubmissionRoutes.length = 4 := by
+  constructor <;> rfl
+\nend DomesticViolenceAct
