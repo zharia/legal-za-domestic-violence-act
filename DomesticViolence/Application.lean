@@ -228,7 +228,10 @@ def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
     (f.entryActionIncludedInNotice ∧
       f.memberPreventedFromSeeingComplainant →
         f.entryToSeeAndCommunicatePrivately) ∧
-    (f.forceUsedToOvercomeResistance → f.forceWithinReasonableNecessity)
+    (f.forceUsedToOvercomeResistance →
+      (f.entryActionIncludedInNotice ∧
+        f.memberPreventedFromSeeingComplainant ∧
+        f.forceWithinReasonableNecessity))
 
 theorem section4a_entry_and_force_are_conditioned_on_prevention
     (f : Section4AMonitoringTerms)
@@ -242,7 +245,9 @@ theorem section4a_force_must_be_reasonably_necessary
     (f : Section4AMonitoringTerms)
     (hForceUsed : f.forceUsedToOvercomeResistance)
     (h : Section4AMonitoringTermsCompliant f) :
-    f.forceWithinReasonableNecessity :=
+    f.entryActionIncludedInNotice ∧
+      f.memberPreventedFromSeeingComplainant ∧
+      f.forceWithinReasonableNecessity :=
   h.2.2.2.2.2 hForceUsed
 
 /-- Section 4A(8): notice service is owed to both station commander and
