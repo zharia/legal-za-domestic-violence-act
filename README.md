@@ -288,3 +288,42 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 
 **Section 6A commencement:** The section remains modelled as awaiting an express Presidential proclamation. The 19 December 2026 source audit and evidence-gated Lean status are in `source/section-6a-commencement-audit-2026-12-19.md` and `DomesticViolence/Repository.lean`.
+
+
+## Repository SOP and milestone execution
+
+**Contributor and agent instructions:** read [`AGENTS.md`](AGENTS.md) before making changes. It defines source authority, legal-modelling constraints, the required implementation and verification workflow, change control, documentation synchronisation and release boundaries.
+
+### Controlling task and milestone references
+
+The [Outstanding Work Checklist](docs/OUTSTANDING_WORK_CHECKLIST.md) is the controlling item-by-item register. Its A–F groups are the project milestones; each sub-item retains its own status and acceptance criteria.
+
+| Milestone | Scope | Controlling reference |
+|---|---|---|
+| **A — Source authority and currency** | A1–A5: authoritative Act reconstruction, amendments, commencement, institutional responsibility and definitions | [Checklist § A](docs/OUTSTANDING_WORK_CHECKLIST.md#a-primary-legislation-currency-and-commencement) |
+| **B — Operative statutory semantics** | B1–B10: paragraph-level disposition and substantive modelling of sections 1–22 and Schedule | [Checklist § B](docs/OUTSTANDING_WORK_CHECKLIST.md#b-operative-statutory-semantics) |
+| **C — Delegated law and operational instruments** | C1–C11: regulations, directives, National Instruction and other instruments | [Checklist § C](docs/OUTSTANDING_WORK_CHECKLIST.md#c-delegated-legislation-and-operational-instruments) |
+| **D — Forms and information flows** | D1–D6: current prescribed forms, typed schemas, validation, privacy and service/data flows | [Checklist § D](docs/OUTSTANDING_WORK_CHECKLIST.md#d-prescribed-forms-and-information-flows) |
+| **E — External enactments** | E1–E4: incorporated statutes, effective versions, interfaces and Schedule amendments | [Checklist § E](docs/OUTSTANDING_WORK_CHECKLIST.md#e-external-statutory-dependencies) |
+| **F — Verification and release governance** | F1–F9: traceability, semantic audit, adversarial tests, CI, documentation, independent legal review and release decision | [Checklist § F](docs/OUTSTANDING_WORK_CHECKLIST.md#f-verification-and-release-governance) |
+
+### Required operating sequence
+
+1. Resolve source authority and commencement before closing dependent semantics.
+2. Give every operative provision a substantive model or an explicit, reasoned non-mechanisable disposition.
+3. Reconcile delegated instruments and actual prescribed forms against their current official versions.
+4. Version and model external statutory dependencies.
+5. Complete bidirectional traceability, adversarial verification, documentation reconciliation and independent South African legal review.
+6. Make a release decision only when the acceptance criteria are evidenced.
+
+### Living governance records
+
+- [Completion specification](docs/COMPLETION_SPECIFICATION.md) — target state and acceptance standard.
+- [Completion progress ledger](docs/COMPLETION_PROGRESS.md) — dated work, exact commits and CI evidence.
+- [Unresolved issues](docs/UNRESOLVED_ISSUES.md) — blockers and required closure evidence.
+- [Source-to-Lean traceability](docs/TRACEABILITY.md) — source, ontology, Lean and regression mapping.
+- [Formalisation decisions](docs/DECISIONS.md) — durable interpretive decisions.
+- [Formalisation architecture and limits](docs/FORMALISATION.md).
+- [Ontology](ontology/domestic-violence-act-ontology.md).
+
+**Completion rule:** inventory coverage, documentation, a passing Lean build or a successful CI run does not by itself close a task. Use the checklist's acceptance criteria and status convention. Keep the overall project status **PARTIALLY COMPLETE** until every required milestone and independent legal review is genuinely closed.
