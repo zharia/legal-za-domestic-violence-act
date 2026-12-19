@@ -860,4 +860,39 @@ theorem third_party_actor_must_be_outside_domestic_relationship
     (h : a.Qualifies) :
     ¬ a.isOrWasInDomesticRelationshipWithComplainant := h.1
 
+
+/-! ## Section 1(1): child and care-giver age/relationship thresholds -/
+
+def IsChildByAge (ageInYears : Nat) : Prop := ageInYears < 18
+
+structure CareGiverDefinitionAssessment where
+  ageInYears : Nat
+  recipientIsChildPersonWithDisabilityOrOlderPerson : Prop
+  takesResponsibilityForDailyNeeds : Prop
+  inSubstantialContactWithRecipient : Prop
+
+def CareGiverDefinitionAssessment.Qualifies
+    (a : CareGiverDefinitionAssessment) : Prop :=
+  18 < a.ageInYears ∧
+  a.recipientIsChildPersonWithDisabilityOrOlderPerson ∧
+  (a.takesResponsibilityForDailyNeeds ∨
+    a.inSubstantialContactWithRecipient)
+
+theorem child_definition_excludes_eighteen_year_old :
+    ¬ IsChildByAge 18 := by decide
+
+theorem child_definition_includes_seventeen_year_old :
+    IsChildByAge 17 := by decide
+
+theorem caregiver_definition_requires_age_strictly_over_eighteen
+    (a : CareGiverDefinitionAssessment)
+    (h : a.Qualifies) :
+    18 < a.ageInYears := h.1
+
+theorem caregiver_definition_allows_substantial_contact_without_daily_care
+    (a : CareGiverDefinitionAssessment)
+    (h : a.Qualifies)
+    (hNoDailyCare : ¬ a.takesResponsibilityForDailyNeeds) :
+    a.inSubstantialContactWithRecipient := h.2.2.resolve_left hNoDailyCare
+
 end DomesticViolenceAct
