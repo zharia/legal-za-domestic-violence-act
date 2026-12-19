@@ -2975,7 +2975,7 @@ example :
         serverIsNotSapsMember := True
         policeAssistanceRequested := True
         partyRequiringServiceBearsServiceCosts := True } := by
-  simp [Regulation32AuthorityCompliant]
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
 
 example :
     Regulation32AuthorityCompliant
@@ -2991,7 +2991,7 @@ example :
         serverIsNotSapsMember := False
         policeAssistanceRequested := False
         partyRequiringServiceBearsServiceCosts := True } := by
-  simp [Regulation32AuthorityCompliant]
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
 
 example :
     Regulation32ReturnCompliant
