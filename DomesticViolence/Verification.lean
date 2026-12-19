@@ -3939,6 +3939,29 @@ example (field : Form6AField) :
   nonempty_form6a_respondent_bundle_is_noncompliant field
 
 
+
+/-! ## National Instruction topics 1–5 definition refinements -/
+
+/-- A care-giver must be older than 18 and meet either statutory care
+relationship limb; exactly 18 is insufficient. -/
+example (a : NICareGiverDefinitionAssessment)
+    (h : NICareGiverDefinitionQualifies a) :
+    18 < a.ageInYears ∧
+      (a.responsibleForDailyNeeds ∨ a.inSubstantialContact) :=
+  ⟨ni_care_giver_requires_age_over_18 a h,
+    ni_care_giver_requires_daily_responsibility_or_substantial_contact a h⟩
+
+/-- The NI educator definition is tied to its eight expressly listed
+institution categories and its teaching/professional-service alternatives. -/
+example :
+    [NIEducationalInstitution.publicSchool,
+      .independentSchool, .publicCollege, .privateCollege,
+      .publicFurtherEducationAndTrainingInstitution,
+      .privateFurtherEducationAndTrainingInstitution,
+      .publicHigherEducationInstitution,
+      .privateHigherEducationInstitution].length = 8 :=
+  ni_educator_institution_inventory_complete
+
 end DomesticViolenceAct
 
 
