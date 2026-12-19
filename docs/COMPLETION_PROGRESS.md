@@ -466,3 +466,12 @@ Verified the official SAPS 57-page V04.00 PDF, amended by Consolidation Notice 0
 Added DomesticViolence/NationalInstructionAudit.lean, integrated into the aggregate library. It records two material conflicts rather than silently importing the National Instruction as controlling law: paragraph 8(5)(b) states a five-year sentence for failure to report under s 2B, while DVA s 17(4) provides a three-month maximum; paragraph 10(3)(c) describes mandatory arrest using “reasonably suspects”, while DVA s 3(2) uses reasonable-grounds belief. Paragraph 10(2)'s entry threshold wording is also separately represented against s 3A's physical-violence formulation. Regression examples preserve the distinction.
 
 **C8 remains OPEN.** The existing NationalInstruction.lean remains a selected-cluster model, not a paragraph-by-paragraph formalisation of all 57 pages. Every numbered/lettered paragraph, form, role, deadline, exception and cross-referenced instruction still requires coverage and scenario tests; the discrepancies require authoritative legal/SAPS resolution. No interpretation has been silently chosen.
+
+
+## R.3281 and R.3283 delegated instrument closure — 19 December 2026
+
+R.3281 is now represented as three distinct R150 tariff entries: information furnished to the court under s 5B(1)(b), information furnished to the respondent under s 5B(7), and removal/disablement under s 5B(6)(a). Each row records VAT inclusion, the 14 April 2023 effective date and the complainant as initial payer. A separate cost-allocation predicate models the court's means/circumstances inquiry, discretionary State payment subject to available resources, and direction as to refund of State-paid costs. The official Justice Gazette instrument and bounded later-revision search are recorded in source/r3281-ecsp-tariff-source-audit.md.
+
+R.3283 is represented as a dated R200 determination under s 9(3), effective 14 April 2023. Existing forfeiture semantics preserve strict “below” comparison and independent 12-month/no-return and safety grounds; forfeiture remains discretionary. The official Gazette instrument and bounded currency search are recorded in source/r3283-weapon-value-source-audit.md.
+
+Added regression projections for all three tariff rows, VAT, initial payer, State-refund direction, and the R200 threshold/effective date. C9 and C10 are closed for source capture and statutory model increment, subject to future currency checks and the global independent legal review.
