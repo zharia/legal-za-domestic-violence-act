@@ -1022,7 +1022,7 @@ def Regulation32NonServiceCompliant (n : Regulation32NonServiceAndAlternative) :
     n.clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService) ∧
   (n.alternativeServiceRequested →
     (n.requestCorrespondsSubstantiallyWithForm41 ∧
-     n.proposedServiceLikelihoodAssessment.ApplicantDetermined)) ∧
+     n.proposedServiceLikelihoodAssessment.ServiceRequesterDetermined)) ∧
   (n.courtAuthorisesAlternativeService →
     n.courtOrderCorrespondsSubstantiallyWithForm42)
 
