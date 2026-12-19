@@ -5,10 +5,10 @@ namespace DomesticViolenceAct
 /-!
 # Section 18B: departmental directive requirements
 
-Formalises statutory minimum content and instrument lifecycle for the five
-named Directors-General. It does not invent the contents of an unlocated final
-Gazette instrument. Service fields are compliance obligations, not factual
-claims that a particular department currently provides them.
+This module formalises only requirements expressed in enacted section 18B.
+It deliberately does not convert plausible service-design choices into
+statutory minima. The final directive text and its instrument evidence remain
+separate, unverified source inputs.
 -/
 
 inductive Section18BDepartment
@@ -20,10 +20,17 @@ def section18BJointIssuingDepartments : List Section18BDepartment :=
   [.health, .socialDevelopment, .basicEducation,
    .higherEducationAndTraining, .communicationsAndDigitalTechnologies]
 
-theorem section18b_five_departments : section18BJointIssuingDepartments.length = 5 := by decide
+theorem section18b_five_departments :
+    section18BJointIssuingDepartments.length = 5 := by decide
 
+/-- Evidence for each of the five statutory issuing offices is separate:
+section 18B does not require us to assume a single joint Gazette notice. -/
 structure Section18BInstrumentEvidence where
-  allFiveDirectorsGeneralIssuedJointSet : Prop
+  healthDirectorGeneralIssued : Prop
+  socialDevelopmentDirectorGeneralIssued : Prop
+  basicEducationDirectorGeneralIssued : Prop
+  higherEducationAndTrainingDirectorGeneralIssued : Prop
+  communicationsAndDigitalTechnologiesDirectorGeneralIssued : Prop
   allRequiredCabinetConsultationsCompleted : Prop
   justiceDirectorGeneralConsulted : Prop
   nationalDirectorPublicProsecutionsConsulted : Prop
@@ -34,122 +41,126 @@ structure Section18BInstrumentEvidence where
   laterAmendmentOrWithdrawalChecked : Prop
 
 def Section18BInstrumentLifecycleEstablished (e : Section18BInstrumentEvidence) : Prop :=
-  e.allFiveDirectorsGeneralIssuedJointSet ∧ e.allRequiredCabinetConsultationsCompleted ∧
-  e.justiceDirectorGeneralConsulted ∧ e.nationalDirectorPublicProsecutionsConsulted ∧
+  e.healthDirectorGeneralIssued ∧ e.socialDevelopmentDirectorGeneralIssued ∧
+  e.basicEducationDirectorGeneralIssued ∧
+  e.higherEducationAndTrainingDirectorGeneralIssued ∧
+  e.communicationsAndDigitalTechnologiesDirectorGeneralIssued ∧
+  e.allRequiredCabinetConsultationsCompleted ∧ e.justiceDirectorGeneralConsulted ∧
+  e.nationalDirectorPublicProsecutionsConsulted ∧
   e.sapsNationalCommissionerConsulted ∧ e.publishedInGovernmentGazette ∧
   e.submittedToParliamentBeforeTakingEffect ∧ e.effectiveDateEstablished ∧
   e.laterAmendmentOrWithdrawalChecked
 
-theorem section18b_lifecycle_requires_all_five_dgs (e : Section18BInstrumentEvidence)
+theorem section18b_lifecycle_requires_all_five_dgs
+    (e : Section18BInstrumentEvidence)
     (h : Section18BInstrumentLifecycleEstablished e) :
-    e.allFiveDirectorsGeneralIssuedJointSet := h.1
+    e.healthDirectorGeneralIssued ∧ e.socialDevelopmentDirectorGeneralIssued ∧
+    e.basicEducationDirectorGeneralIssued ∧
+    e.higherEducationAndTrainingDirectorGeneralIssued ∧
+    e.communicationsAndDigitalTechnologiesDirectorGeneralIssued :=
+  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
 
 theorem section18b_lifecycle_requires_prior_parliamentary_submission
     (e : Section18BInstrumentEvidence) (h : Section18BInstrumentLifecycleEstablished e) :
-    e.submittedToParliamentBeforeTakingEffect := h.2.2.2.2.2.2.1
+    e.submittedToParliamentBeforeTakingEffect := h.2.2.2.2.2.2.2.2.2.2.1
 
 theorem section18b_gazette_alone_does_not_establish_lifecycle
     (e : Section18BInstrumentEvidence) (h : ¬ e.submittedToParliamentBeforeTakingEffect) :
     ¬ Section18BInstrumentLifecycleEstablished e := by
   intro established
-  exact h established.2.2.2.2.2.2.1
+  exact h established.2.2.2.2.2.2.2.2.2.2.1
 
+/-- Section 18B(2)(a)–(b): services for each named protected class and the
+manner in which functionaries must deal with those complainants to protect
+them against further domestic violence. -/
 structure Section18BVulnerablePersonServices where
-  childServicesSpecified : Prop
-  disabilityAccessibleServicesSpecified : Prop
-  olderPersonServicesSpecified : Prop
-  ageAndDisabilityAppropriateCommunicationSpecified : Prop
-  safeguardingAndFurtherAbusePreventionSpecified : Prop
-  referralAndContinuityOfCareSpecified : Prop
+  servicesForChildComplainantSpecified : Prop
+  servicesForComplainantWithDisabilitySpecified : Prop
+  servicesForOlderComplainantSpecified : Prop
+  protectiveMannerForThoseComplainantsSpecified : Prop
 
 def Section18BVulnerableServicesComplete (f : Section18BVulnerablePersonServices) : Prop :=
-  f.childServicesSpecified ∧ f.disabilityAccessibleServicesSpecified ∧
-  f.olderPersonServicesSpecified ∧ f.ageAndDisabilityAppropriateCommunicationSpecified ∧
-  f.safeguardingAndFurtherAbusePreventionSpecified ∧ f.referralAndContinuityOfCareSpecified
+  f.servicesForChildComplainantSpecified ∧
+  f.servicesForComplainantWithDisabilitySpecified ∧
+  f.servicesForOlderComplainantSpecified ∧
+  f.protectiveMannerForThoseComplainantsSpecified
 
+/-- Section 18B(2)(c) requires services for an adult complainant. The Act
+does not enumerate a clinical, psychosocial or other service catalogue here. -/
 structure Section18BAdultServices where
-  psychosocialSupportSpecified : Prop
-  healthAndClinicalCareSpecified : Prop
-  safetyPlanningSpecified : Prop
-  shelterAndAlternativeAccommodationReferralSpecified : Prop
-  legalAndJusticeInformationSpecified : Prop
-  referralPathwaysAndFollowUpSpecified : Prop
+  servicesForAdultComplainantSpecified : Prop
 
 def Section18BAdultServicesComplete (f : Section18BAdultServices) : Prop :=
-  f.psychosocialSupportSpecified ∧ f.healthAndClinicalCareSpecified ∧ f.safetyPlanningSpecified ∧
-  f.shelterAndAlternativeAccommodationReferralSpecified ∧
-  f.legalAndJusticeInformationSpecified ∧ f.referralPathwaysAndFollowUpSpecified
+  f.servicesForAdultComplainantSpecified
 
+/-- Section 18B(2)(d): scene assistance must address both the complainant
+and affected children, and both statutory responder classes. -/
 structure Section18BSceneAssistance where
-  complainantSafetyAndImmediateNeedsSpecified : Prop
-  affectedChildrenSafetyAndNeedsSpecified : Prop
-  medicalAssistanceOrReferralSpecified : Prop
-  shelterAccessAndSafeTransportAssistanceSpecified : Prop
-  explanationOfRightsAndAvailableRemediesSpecified : Prop
-  evidencePreservationAndReferralSpecified : Prop
+  sapsAssistanceToComplainantSpecified : Prop
+  sapsAssistanceToAffectedChildrenSpecified : Prop
+  peaceOfficerAssistanceToComplainantSpecified : Prop
+  peaceOfficerAssistanceToAffectedChildrenSpecified : Prop
 
 def Section18BSceneAssistanceComplete (f : Section18BSceneAssistance) : Prop :=
-  f.complainantSafetyAndImmediateNeedsSpecified ∧ f.affectedChildrenSafetyAndNeedsSpecified ∧
-  f.medicalAssistanceOrReferralSpecified ∧ f.shelterAccessAndSafeTransportAssistanceSpecified ∧
-  f.explanationOfRightsAndAvailableRemediesSpecified ∧ f.evidencePreservationAndReferralSpecified
+  f.sapsAssistanceToComplainantSpecified ∧
+  f.sapsAssistanceToAffectedChildrenSpecified ∧
+  f.peaceOfficerAssistanceToComplainantSpecified ∧
+  f.peaceOfficerAssistanceToAffectedChildrenSpecified
 
+/-- Section 18B(2)(e): public education must address the Act, relevant
+functionary obligations (including SAPS) and institutions for complaints
+against functionaries, SAPS members and peace officers. -/
 structure Section18BPublicEducation where
-  actRightsAndRemediesExplained : Prop
-  functionaryObligationsExplained : Prop
-  sapsObligationsExplained : Prop
-  complaintInstitutionsIdentified : Prop
-  complaintsAgainstFunctionariesExplained : Prop
-  complaintsAgainstSapsAndPeaceOfficersExplained : Prop
-  accessiblePublicCommunicationSpecified : Prop
+  provisionsOfActExplained : Prop
+  relevantFunctionaryObligationsExplained : Prop
+  sapsObligationsIncluded : Prop
+  institutionsForComplaintsAgainstFunctionariesIdentified : Prop
+  institutionsForComplaintsAgainstSapsMembersIdentified : Prop
+  institutionsForComplaintsAgainstPeaceOfficersIdentified : Prop
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
-  f.actRightsAndRemediesExplained ∧ f.functionaryObligationsExplained ∧ f.sapsObligationsExplained ∧
-  f.complaintInstitutionsIdentified ∧ f.complaintsAgainstFunctionariesExplained ∧
-  f.complaintsAgainstSapsAndPeaceOfficersExplained ∧ f.accessiblePublicCommunicationSpecified
+  f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
+  f.sapsObligationsIncluded ∧
+  f.institutionsForComplaintsAgainstFunctionariesIdentified ∧
+  f.institutionsForComplaintsAgainstSapsMembersIdentified ∧
+  f.institutionsForComplaintsAgainstPeaceOfficersIdentified
 
+/-- Sections 18B(2)(f)–(g): shelter designation and standards/minimum
+conditions for provision of services in accredited shelters are distinct. -/
 structure Section18BShelterGovernance where
-  designationAuthorityAndProcessSpecified : Prop
-  accreditationCriteriaSpecified : Prop
-  applicationAndAssessmentProcessSpecified : Prop
-  serviceStandardsSpecified : Prop
-  minimumSafetyAndAccommodationConditionsSpecified : Prop
-  staffingAndCompetenceRequirementsSpecified : Prop
-  complaintsAndMonitoringMechanismSpecified : Prop
-  suspensionOrWithdrawalCriteriaSpecified : Prop
+  designationOfAccreditedSheltersSpecified : Prop
+  standardsForAccreditedShelterServicesSpecified : Prop
+  minimumConditionsForAccreditedShelterServicesSpecified : Prop
 
 def Section18BShelterGovernanceComplete (f : Section18BShelterGovernance) : Prop :=
-  f.designationAuthorityAndProcessSpecified ∧ f.accreditationCriteriaSpecified ∧
-  f.applicationAndAssessmentProcessSpecified ∧ f.serviceStandardsSpecified ∧
-  f.minimumSafetyAndAccommodationConditionsSpecified ∧ f.staffingAndCompetenceRequirementsSpecified ∧
-  f.complaintsAndMonitoringMechanismSpecified ∧ f.suspensionOrWithdrawalCriteriaSpecified
+  f.designationOfAccreditedSheltersSpecified ∧
+  f.standardsForAccreditedShelterServicesSpecified ∧
+  f.minimumConditionsForAccreditedShelterServicesSpecified
 
+/-- Section 18B(2)(h): the directives must prescribe how risk assessment is
+conducted in respect of a complainant for provision/referral of further services. -/
 structure Section18BRiskAssessment where
-  assessmentTimingAndResponsibleRoleSpecified : Prop
-  structuredRiskFactorsSpecified : Prop
-  complainantAndChildSafetyNeedsIncluded : Prop
-  immediateAndContinuingRiskDistinguished : Prop
-  assessmentAndReasonsRecorded : Prop
-  serviceOrReferralDecisionLinkedToAssessment : Prop
-  reassessmentAndEscalationSpecified : Prop
+  mannerOfRiskAssessmentSpecified : Prop
+  riskAssessmentInRespectOfComplainantSpecified : Prop
+  provisionOrReferralForFurtherServicesLinked : Prop
 
 def Section18BRiskAssessmentComplete (f : Section18BRiskAssessment) : Prop :=
-  f.assessmentTimingAndResponsibleRoleSpecified ∧ f.structuredRiskFactorsSpecified ∧
-  f.complainantAndChildSafetyNeedsIncluded ∧ f.immediateAndContinuingRiskDistinguished ∧
-  f.assessmentAndReasonsRecorded ∧ f.serviceOrReferralDecisionLinkedToAssessment ∧
-  f.reassessmentAndEscalationSpecified
+  f.mannerOfRiskAssessmentSpecified ∧
+  f.riskAssessmentInRespectOfComplainantSpecified ∧
+  f.provisionOrReferralForFurtherServicesLinked
 
+/-- Section 18B(3): adequate disciplinary steps for a functionary or other
+person who fails to comply with any directive. -/
 structure Section18BDiscipline where
-  coveredPersonsAndDutiesIdentified : Prop
-  nonComplianceReportingRouteSpecified : Prop
-  investigationAndFairProcessSpecified : Prop
-  proportionateDisciplinaryStepsSpecified : Prop
-  outcomesAndCorrectiveMeasuresRecorded : Prop
+  adequateStepsForFunctionaryNonComplianceSpecified : Prop
+  adequateStepsForOtherPersonNonComplianceSpecified : Prop
 
 def Section18BDisciplineComplete (f : Section18BDiscipline) : Prop :=
-  f.coveredPersonsAndDutiesIdentified ∧ f.nonComplianceReportingRouteSpecified ∧
-  f.investigationAndFairProcessSpecified ∧ f.proportionateDisciplinaryStepsSpecified ∧
-  f.outcomesAndCorrectiveMeasuresRecorded
+  f.adequateStepsForFunctionaryNonComplianceSpecified ∧
+  f.adequateStepsForOtherPersonNonComplianceSpecified
 
+/-- Statutory-content acceptance predicate covering all mandatory subjects
+in s 18B(2)(a)–(h) and the disciplinary safeguard in s 18B(3). -/
 structure Section18BOperationalContent where
   vulnerableServices : Section18BVulnerablePersonServices
   adultServices : Section18BAdultServices
