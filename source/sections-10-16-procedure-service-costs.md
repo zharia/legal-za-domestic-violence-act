@@ -6,7 +6,7 @@
 
 ## Section-by-section disposition
 
-- **s 10:** either party's written-notice application to vary/set aside; opposition within ten days with grounds/facts; material change, good cause, proper service and free/voluntary complainant application; clerk notification after variation/set-aside. This supplements the earlier generic variation model.
+- **s 10:** either party's written-notice application to vary/set aside; opposition within ten days with grounds/facts; material change, a court-attributed GoodCauseAssessment, proper service and free/voluntary complainant application; clerk notification after variation/set-aside. This supplements the earlier generic variation model.
 - **s 11:** attendance restricted to statutory participant classes, support-person cap of three per party and court-permitted attendees, subject to interests-of-justice exclusion; identity-publication prohibition; discretionary publication restrictions subject to the bona fide non-identifying law-report exception.
 - **s 12:** jurisdictional bases (complainant residence/study/business/employment, respondent equivalents, or cause of action) and Republic-wide enforceability remain in the existing model.
 - **s 13:** immediate prescribed service by clerk, sheriff or peace officer at residence/business/employment/study; special personal hand-service rules where parties share residence; court-authorised alternative service where prescribed service cannot be effected.
