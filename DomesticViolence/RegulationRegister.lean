@@ -30,13 +30,13 @@ def r3289RegulationRegister : List RegulationRegisterEntry :=
   , ⟨12,"Notice to show cause and manner of service of notice, application and supporting affidavits"⟩
   , ⟨13,"Manner of service of interim protection order and warrant of arrest on complainant"⟩
   , ⟨14,"Subpoena of person as witness or to provide book, document or object"⟩
-  , ⟨15,"Form of direction to electronic communications service provider and manner of service"⟩
-  , ⟨16,"Manner ECSP must furnish information and form of affidavit"⟩
-  , ⟨17,"ECSP application for extension or cancellation and affidavit"⟩
-  , ⟨18,"Request for additional evidence and ECSP affidavit"⟩
-  , ⟨19,"Form and manner of informing ECSP of outcome of application"⟩
-  , ⟨20,"Order to remove or disable access, affidavit and court order for variation"⟩
-  , ⟨21,"ECSP changes of particulars and provider list"⟩
+  , ⟨15,"Form of direction directing electronic communications service provider to furnish information to court and manner of service"⟩
+  , ⟨16,"Manner in which electronic communications service provider must furnish information to court and form of affidavit to furnish particulars to court"⟩
+  , ⟨17,"Application by electronic communications service provider for extension of period within which information must be provided to court or cancellation of direction and form of affidavit"⟩
+  , ⟨18,"Manner of requesting additional evidence from electronic communications service provider and form of affidavit by electronic communications service provider"⟩
+  , ⟨19,"Form and manner of informing electronic communications service provider of outcome of application of application"⟩
+  , ⟨20,"Order to remove or disable access to electronic communication, affidavit and court order for variation"⟩
+  , ⟨21,"Manner in which electronic communications service providers must bring change of particulars to the attention of Director-General: Communication and Digital Technologies and list of electronic communications service providers"⟩
   , ⟨22,"Refund of tariff paid to ECSP by State"⟩
   , ⟨23,"Issuing of final protection order"⟩
   , ⟨24,"Form and manner of notifying parties of extended date of hearing"⟩
@@ -44,7 +44,7 @@ def r3289RegulationRegister : List RegulationRegisterEntry :=
   , ⟨26,"Affidavit for second or further warrant of arrest"⟩
   , ⟨27,"Affidavit regarding contravention of protection order"⟩
   , ⟨28,"Written notice to respondent to appear before court"⟩
-  , ⟨29,"Information to station commander and National Commissioner of SAPS of final protection order"⟩
+  , ⟨29,"Form and manner of informing station commander and National Commissioner of South African Police Service of final protection order"⟩
   , ⟨30,"Application for variation or setting aside of protection order"⟩
   , ⟨31,"Notice of variation or setting aside of protection order"⟩
   , ⟨32,"Service and filing of documents"⟩
