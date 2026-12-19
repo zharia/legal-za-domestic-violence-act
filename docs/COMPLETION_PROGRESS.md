@@ -899,3 +899,6 @@ Added `GoodCauseAssessment` with a court-only determination predicate and a sepa
 
 
 **Good-cause regression correction:** run [50502577654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502577654) passed the full library build and identified one remaining simplifier omission in the regulation 20 no-good-cause example. The example now unfolds `GoodCauseAssessment.CourtDetermined`. Latest code commit `7b1f67580d563fc2baf016cc37ec1759ddf9e4c6`; exact-head CI [run 50502665112](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502665112) is queued. No passing result is claimed yet.
+
+
+**Verification passed:** exact code commit `7b1f67580d563fc2baf016cc37ec1759ddf9e4c6` passed pinned Lean CI [run 50502715034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502715034), including the full build, executable model inventory, whitespace and proof-hole checks.
