@@ -163,4 +163,50 @@ theorem section18_2_directives_cover_domestic_violence_offences
     f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident :=
   h.2.2.2.2
 
+
+/-!
+## Section 18(2) — Part 28 instrument evidence boundary
+
+The statutory duty is modelled above. This evidence record distinguishes the
+Minister's public confirmation that the directives were tabled from the
+underlying NDPP-issued instrument, its consultation/approval records and the
+official parliamentary tabling record.
+-/
+
+structure Section18PolicyInstrumentEvidence where
+  ndppDeterminationAndIssueVerified : Prop
+  ministerConsultationVerified : Prop
+  directorsOfPublicProsecutionsConsultationVerified : Prop
+  fullPolicyDirectiveTextObtained : Prop
+  officialParliamentaryTablingRecordObtained : Prop
+  tablingDateVerified : Prop
+  amendmentsAndCurrentVersionChecked : Prop
+
+def Section18PolicyInstrumentFullyVerified
+    (e : Section18PolicyInstrumentEvidence) : Prop :=
+  e.ndppDeterminationAndIssueVerified ∧
+  e.ministerConsultationVerified ∧
+  e.directorsOfPublicProsecutionsConsultationVerified ∧
+  e.fullPolicyDirectiveTextObtained ∧
+  e.officialParliamentaryTablingRecordObtained ∧
+  e.tablingDateVerified ∧
+  e.amendmentsAndCurrentVersionChecked
+
+theorem section18_full_verification_requires_actual_directive_text
+    (e : Section18PolicyInstrumentEvidence)
+    (h : Section18PolicyInstrumentFullyVerified e) :
+    e.fullPolicyDirectiveTextObtained := h.2.2.2.1
+
+theorem section18_full_verification_requires_official_tabling_record
+    (e : Section18PolicyInstrumentEvidence)
+    (h : Section18PolicyInstrumentFullyVerified e) :
+    e.officialParliamentaryTablingRecordObtained := h.2.2.2.2.1
+
+theorem section18_full_verification_requires_consultation
+    (e : Section18PolicyInstrumentEvidence)
+    (h : Section18PolicyInstrumentFullyVerified e) :
+    e.ministerConsultationVerified ∧
+      e.directorsOfPublicProsecutionsConsultationVerified :=
+  ⟨h.2.1,h.2.2.1⟩
+
 end DomesticViolenceAct
