@@ -102,15 +102,21 @@ def dvaLegalDateBefore (a b : LegalDate) : Prop :=
 
 theorem r7372_parliamentary_submission_precedes_gazette_publication :
     dvaLegalDateBefore r7372ParliamentarySubmissionDate
-      r7372GazettePublicationDate := by decide
+      r7372GazettePublicationDate := by
+  unfold dvaLegalDateBefore
+  decide
 
 theorem r7372_atc_correction_follows_original_entry :
     dvaLegalDateBefore r7372ParliamentarySubmissionDate
-      r7372AtcCorrectionDate := by decide
+      r7372AtcCorrectionDate := by
+  unfold dvaLegalDateBefore
+  decide
 
 theorem r7372_committee_referral_follows_gazette :
     dvaLegalDateBefore r7372GazettePublicationDate
-      r7372CommitteeReferralDate := by decide
+      r7372CommitteeReferralDate := by
+  unfold dvaLegalDateBefore
+  decide
 
 def r7372Section19ADeadlineAsLegalDate : LegalDate :=
   ⟨section19ASubmissionDeadline.year,
@@ -122,7 +128,9 @@ theorem r7372_section19a_deadline_is_25_january_2023 :
 
 theorem r7372_submission_is_after_section19a_deadline :
     dvaLegalDateBefore r7372Section19ADeadlineAsLegalDate
-      r7372ParliamentarySubmissionDate := by decide
+      r7372ParliamentarySubmissionDate := by
+  unfold dvaLegalDateBefore
+  decide
 
 /-- This record keeps the underlying submission document and the separate
 Ministerial failure-report obligation open even though the corrected ATC
