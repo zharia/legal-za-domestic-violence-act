@@ -49,3 +49,11 @@ An item closes only when its closure evidence is linked here and in the progress
 ## CI status confirmation — 19 December 2026
 
 The section 3/3A exact-code workflow [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816) completed successfully for `9a1178063ade50492759ef05c51511c7ec432564`. This resolves the pending CI-status question only. It does not resolve any substantive legal/source blocker. The repository remains not release-ready pending the open checklist, especially full Act currency reconciliation, operative sections 4–19A, missing departmental/prosecutorial instruments and reports, form schemas, source-to-Lean coverage, semantic audit and independent legal review.
+
+
+## U-027 — Section 4 and 4A operative procedure coverage
+
+**Status:** Partially addressed, not closed.  
+**Evidence:** `DomesticViolence/Application.lean`, `DomesticViolence/Verification.lean`, and `source/section-4-application.md`.
+
+Section 4(1), (2), (5), (6) and (7) now have typed predicates and regression examples; section 4(3) and (4) are represented by existing representative and child application predicates in `Model.lean`. Outstanding matters include jurisdictional determination, the precise prescribed form/manner schemas and validation, full section 4A notice eligibility and procedure, monitoring conditions, entry/force safeguards, service, confidentiality of the annexure, complainant notification and termination/variation effects. No section 4A completeness claim is made.
