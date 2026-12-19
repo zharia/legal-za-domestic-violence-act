@@ -2467,6 +2467,7 @@ example :
         clerkServesStationCommanderImmediately := True
         stationCommanderAssignsSapsMemberImmediately := True
         memberAttemptsServiceWithin24Hours := True
+        respondentCopyExcludesAnnexure := True
         respondentWasServed := True
         memberContactsComplainantImmediatelyAfterService := True
         memberContactsComplainantForRespondentWhereaboutsIfUnserved := False
@@ -2492,6 +2493,7 @@ example :
         clerkServesStationCommanderImmediately := True
         stationCommanderAssignsSapsMemberImmediately := True
         memberAttemptsServiceWithin24Hours := True
+        respondentCopyExcludesAnnexure := True
         respondentWasServed := False
         memberContactsComplainantImmediatelyAfterService := False
         memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
