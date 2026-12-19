@@ -59,7 +59,7 @@ def prescribedForms1To42 : List PrescribedFormRegisterEntry :=
   , ⟨34,"Affidavit for purposes of second or further warrant of arrest",.regulationsR3289Annexure⟩
   , ⟨35,"Affidavit regarding contravention of protection order",.regulationsR3289Annexure⟩
   , ⟨36,"Notice to appear before Court",.regulationsR3289Annexure⟩
-  , ⟨37,"Information to station commander and National Commissioner of SAPS of final protection order",.regulationsR3289Annexure⟩
+  , ⟨37,"Information to station commander and National Commissioner of South African Police Service of final protection order",.regulationsR3289Annexure⟩
   , ⟨38,"Application for variation or setting aside of protection order",.regulationsR3289Annexure⟩
   , ⟨39,"Notice of variation or setting aside of protection order",.regulationsR3289Annexure⟩
   , ⟨40,"Return of service",.regulationsR3289Annexure⟩
