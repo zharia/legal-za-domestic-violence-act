@@ -1290,3 +1290,8 @@ Corrected over-broad modelling of topic 8(6)–(10): the no-turn-away rule appli
 ### C8 — Topic 8 no-turn-away boundary and legacy predicate cleanup (19 December 2026)
 
 The no-turn-away trigger now includes the complainant's own in-person CSC report even where the telephone/third-party dispatch trigger is absent. The generic reception abstraction has been narrowed to receipt, serious treatment and no-turn-away; dispatch remains in the detailed intake model with its precise trigger. Stale proof projections and fixture fields were corrected after CI surfaced them. Latest verification commit `503bdc5d52dc30f12352946e11fc0adba5cd13aa`; exact-head CI pending. C8 remains open.
+
+
+### C8 — Topics 7(2) / 8(8) source-language precision (19 December 2026)
+
+The intake fact now uses source-exact "endeavour" terminology and no longer introduces an express "reasonable" qualifier that does not appear in V04.00. The model continues to distinguish making the endeavour from obtaining every useful fact. Model commit `e6fda73732aa7833064eca40686eb1361d14126a`; verification commit `7b5f5e65dd5aee1893122e09219c9ecb67f2527e`. CI pending. C8 remains open.
