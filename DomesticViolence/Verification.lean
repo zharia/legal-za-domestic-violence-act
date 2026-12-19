@@ -3968,14 +3968,12 @@ restricted to public and independent schools; it is not a free-standing
 educator route at a college or university. -/
 example (a : NIEducatorDefinitionAssessment)
     (notSchool : a.institution.isSchool = false)
-    (noTeachingOrProfessionalService :
+    (noGeneralRoute :
       ¬ (a.teachesEducatesOrTrains ∨
-        a.providesProfessionalEducationalServices))
-    (therapyOnly : a.providesProfessionalTherapy)
-    (noEducationalPsychology : ¬ a.providesEducationalPsychologicalServices) :
+        a.providesProfessionalEducationalServices)) :
     ¬ NIEducatorDefinitionQualifies a :=
-  ni_educator_non_school_therapy_alone_does_not_qualify a notSchool
-    noTeachingOrProfessionalService therapyOnly noEducationalPsychology
+  ni_educator_special_service_only_outside_school_does_not_qualify a
+    notSchool noGeneralRoute
 
 
 /-- NI topic 5(a) is extensionally identical to the Act's canonical
@@ -4007,8 +4005,8 @@ a care-giver for a child under the Instruction's definition. -/
 example :
     NICareGiverDefinitionQualifies
       { ageInYears := 19, recipientCategory := .child,
-        responsibleForDailyNeeds := True, inSubstantialContact := False } := by
-  decide
+        responsibleForDailyNeeds := True, inSubstantialContact := False } :=
+  ⟨by decide, Or.inl True.intro⟩
 
 /-- An educator appointed exclusively for extracurricular duties
 remains within the express definition when the activity and institution
@@ -4020,8 +4018,8 @@ example :
         providesProfessionalEducationalServices := False,
         providesProfessionalTherapy := False,
         providesEducationalPsychologicalServices := False,
-        appointedExclusivelyForExtracurricularDuties := True } := by
-  decide
+        appointedExclusivelyForExtracurricularDuties := True } :=
+  Or.inl True.intro
 
 /-- Positive witness: professional therapy at an independent school is
 within the Instruction's educator definition even without the general
@@ -4033,8 +4031,8 @@ example :
         providesProfessionalEducationalServices := False,
         providesProfessionalTherapy := True,
         providesEducationalPsychologicalServices := False,
-        appointedExclusivelyForExtracurricularDuties := True } := by
-  decide
+        appointedExclusivelyForExtracurricularDuties := True } :=
+  Or.inr (Or.inr ⟨rfl, Or.inl True.intro⟩)
 
 end DomesticViolenceAct
 
