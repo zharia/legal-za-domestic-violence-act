@@ -69,16 +69,16 @@ persons per party, and persons permitted by the court may attend, subject
 to the court's interests-of-justice exclusion power. -/
 structure Section11AttendanceFacts where
   attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness : Prop
+  attendeeIsSupportPersonOfParty : Prop
   complainantSupportPersons : Nat
   respondentSupportPersons : Nat
-  supportPersonsWithinLimit : Prop
   otherAttendeePermittedByCourt : Prop
   attendeeExcludedByCourtInInterestsOfJustice : Prop
 
 def Section11AttendancePermitted (f : Section11AttendanceFacts) : Prop :=
   ¬ f.attendeeExcludedByCourtInInterestsOfJustice ∧
     (f.attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness ∨
-      (f.supportPersonsWithinLimit ∧
+      (f.attendeeIsSupportPersonOfParty ∧
         f.complainantSupportPersons ≤ 3 ∧
         f.respondentSupportPersons ≤ 3) ∨
       f.otherAttendeePermittedByCourt)
