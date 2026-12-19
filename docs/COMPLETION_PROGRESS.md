@@ -1622,3 +1622,14 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 - Updated the source chronology, checklist and traceability. No Lean code, tests or workflow files changed.
 
 **Status:** bounded Schedule-source inspection and transcription comparison complete. A1/A2 remain open for the complete Act-wide redline, amendment intervals, transitional/savings reconciliation and legal review. This is a documentation/source increment only; no Lean build is claimed.
+
+
+## Act 14 of 2021 — DVA sections 2–4A primary-source tranche (20 December 2026)
+
+- Created `source/act14-2021-sections-3-to-8-amendment-audit.md`, checklist A1/A2, covering Act 14 ss 3–8 and DVA ss 2(c), 2A, 2B, 3, 3A, 4 and 4A.
+- Compared the enacted amendment text with the working principal-Act transcription. Inspected official Gazette page images for printed folios 18, 20, 22, 24 and 26.
+- Recorded the distinct functionary/residual-adult reporting regimes; the discretionary and mandatory arrest thresholds; the limited evidence-gathering entry power; the revised representative/child application and consent rules; and the safety-monitoring notice's joint-residence/personal-safety thresholds and execution/reporting safeguards.
+- Updated the primary amendment chronology, checklist and traceability register.
+- No Lean code, tests or workflow files changed. The model-to-source semantic audit remains outstanding; no build is claimed.
+
+**Status:** targeted primary-source collation and Gazette image check complete for Act 14 ss 3–8. A1/A2 remain open for full Act-wide redline, all historical intervals, transition/savings reconciliation and independent legal review.
