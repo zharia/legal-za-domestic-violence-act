@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified tree:** `3898c62433175c459478b199d985f89c69c43612` (includes the latest section 4A and section 7 corrections; proof-hole scan, full Lean build, regression compilation and executable inventory passed in run [50472706004](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472706004)).
+**Last CI-verified tree:** `7b877de9683e4925f7112034d8c65ede6b9a53fb` (proof-hole scan, full Lean build, regression compilation and executable inventory passed in run [50472831015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472831015)).
 
 
 **PARTIALLY COMPLETE**
@@ -413,3 +413,6 @@ The updated section 4A clerk triggers, section 5(1A) child investigation routes 
 After the section 4A certified-copy trigger correction, section 4A monitoring-action/force constraints, section 5(1A) child-investigation routes, section 7 shared-residence best-interests scope and section 7(4A) substance-abuse warrant route were committed, the latest main tree `3898c62433175c459478b199d985f89c69c43612` passed the proof-hole scan, pinned Lean build, aggregate/regression compilation and executable inventory in [run 50472706004](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472706004).
 
 This is a verified technical build state. It does not convert the remaining source-evidence, full schema, semantic audit or independent-review items into completed work.
+
+
+The subsequent documentation reconciliation commit `7b877de9683e4925f7112034d8c65ede6b9a53fb` also passed the full workflow [50472831015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472831015), including the proof-hole scan and executable inventory.
