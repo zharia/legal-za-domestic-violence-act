@@ -47,3 +47,6 @@ The delegated-instrument register now records R.7372's corrected ATC tabling dat
 - the final Gazette text and commencement/effect date.
 
 The corrected ATC entry is strong evidence that the R.7372 regulations were tabled on 12 March 2026 before Gazette publication on 17 April 2026. It is not evidence that the Minister met the 25 January 2023 s 19A(2)(a) deadline, nor evidence that the required failure report was submitted. No conclusion is drawn about the 2023 R.3289 principal regulations without their own parliamentary submission record.
+
+
+The formal evidence gate now keeps three records distinct: (1) the corrected ATC/underlying submission record for R.7372 in March 2026; (2) the submission date of the initial necessary regulations package (including the R.3289 source record); and (3) the Minister's s 19A(2)(b) failure report/reasons and subsequent reports. Evidence of (1) does not establish (2) or (3).
