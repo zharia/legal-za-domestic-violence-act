@@ -54,7 +54,7 @@ theorem section2a_compliance_requires_all_mandatory_steps
     f.reporterIsFunctionary ∧
     f.obtainedInCourseOfDuties ∧
     f.informationEvaluated ∧
-    f.reasonableGroundsBeliefOrSuspicion.Determined ∧
+    f.reasonableGroundsBeliefOrSuspicion.FunctionaryDetermined ∧
     f.reportCompletedWithoutDelay ∧
     f.prescribedFormUsed ∧
     f.reasonsRecorded ∧
