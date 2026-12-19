@@ -12,7 +12,8 @@ DomesticViolence/Model.lean now defines:
 - BestInterestsAssessment: records the court as decision-maker and its best-interests determination.
 - JudicialOpinionAssessment: records the court's opinion on inability to consent.
 - ReasonablenessAssessment: records the competent functionary, peace officer or SAPS member's assessment of reasonable possibility.
-- LikelihoodAssessment, NecessityAssessment and JustAndEquitableAssessment: explicit evidence-backed determination types for later integration into the relevant operative modules. Likelihood assessments recognise adult reporters, functionaries, peace officers and courts as possible decision-makers where the relevant statutory provision assigns the assessment.
+- LikelihoodAssessment, NecessityAssessment and JustAndEquitableAssessment: explicit evidence-backed determination types for later integration into the relevant operative modules.
+- ReasonableGroundsAssessment: a belief or suspicion on reasonable grounds attributed specifically to a functionary or adult reporter; it preserves belief and suspicion as alternatives and keeps evidence provenance separate. Likelihood assessments recognise adult reporters, functionaries, peace officers and courts as possible decision-makers where the relevant statutory provision assigns the assessment.
 
 Each assessment separates two propositions:
 
@@ -27,10 +28,11 @@ This distinction prevents the formalisation from silently turning a desirable re
 - DVA s 2: notice and explanation “reasonably possible” qualifiers now use ReasonablenessAssessment objects. Section2AssistanceAssessment.Compliant uses the competent actor's determination; EvidenceBacked separately checks source/factor provenance.
 - DVA s 3A: reasonable suspicion of an information-holder and force necessity are evidence assessments attributed to the SAPS member.
 - DVA s 4(5): urgent out-of-hours consideration uses a court-attributed ReasonableBeliefAssessment.
+- DVA ss 2A and 2B: reasonable-grounds belief/suspicion is now represented by ReasonableGroundsAssessment, attributed respectively to the functionary and adult reporter. Section 2B's unqualified knowledge alternative remains independent.
 - DVA s 8 breach response: reasonable suspicion is a member-attributed assessment.
 - Schedule CPA s 40, the whole-Act s 3A rule and National Instruction private-premises entry use actor-attributed suspicion/necessity assessments.
 - Regressions cover positive material-interest, best-interests and judicial-opinion routes; rejection of assessments by the wrong decision-maker; and rejection of unsupported evidence records without converting evidence-record quality into an extra statutory compliance element.
 
 ## Remaining B10 work
 
-LikelihoodAssessment and JustAndEquitableAssessment remain unintegrated. NecessityAssessment is integrated for s 3A and related SAPS entry models but must be propagated to every remaining use. Remaining bare proposition fields include s 2A/2B reasonable-grounds triggers, s 3 arrest suspicion and other uses in ProceedingsAndCosts.lean, Reporting.lean, RegulationSemantics.lean, NationalInstructionAudit.lean and the Schedule. Each use must identify the statutory decision-maker and distinguish the substantive conclusion from evidence sufficiency. No numeric probability threshold or invented checklist is introduced.
+LikelihoodAssessment and JustAndEquitableAssessment remain unintegrated. NecessityAssessment is integrated for s 3A and related SAPS entry models but must be propagated to every remaining use. Remaining bare proposition fields include s 3 arrest suspicion and other uses in ProceedingsAndCosts.lean, RegulationSemantics.lean, NationalInstructionAudit.lean and the Schedule. The legacy FunctionaryReportAssessment in Model.lean also remains to be reconciled with the dedicated Reporting.lean route. Each use must identify the statutory decision-maker and distinguish the substantive conclusion from evidence sufficiency. No numeric probability threshold or invented checklist is introduced.
