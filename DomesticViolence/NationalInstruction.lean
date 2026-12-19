@@ -1439,7 +1439,8 @@ def NIPropertyCollectionForceAuthorised
     (f.respondentRefusesConsentAfterDemand →
       f.refusalConstitutesContemptOfCourt) ∧
     (f.memberElectsToUseForce →
-      (f.forceReasonablyNecessaryToOvercomeResistance ∧
+      (f.respondentRefusesConsentAfterDemand ∧
+       f.forceReasonablyNecessaryToOvercomeResistance ∧
        f.doorOrWindowBrokenOnlyIfReasonablyNecessary))
 
 /-- The instruction expressly characterises refusal after the audible
