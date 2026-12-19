@@ -923,6 +923,131 @@ def NIMemberInvolvedIncidentCompliant
       (f.memberAllegedRespondent →
         (f.pocketBookEntryMade ∧ f.reportedToCommander)))
 
+/-! ## Topic 20 — incidents involving a SAPS member -/
+
+/-- Topics 20(2)–(4): the attending member records and reports an alleged
+member-respondent incident; the attending member's commander ensures SAPS
+508(c) reaches the respondent member's commander within 48 hours; that
+commander then circulates it to the four prescribed offices within 48 hours
+of receipt. -/
+structure NI508cMemberRespondentReportingFacts where
+  anotherMemberAllegedRespondent : Prop
+  attendingMemberPocketBookEntryMade : Prop
+  attendingMemberReportedToCommander : Prop
+  attendingMemberCommanderInformed : Prop
+  SAPS508cCompleted : Prop
+  SAPS508cForwardedToRespondentMemberCommander : Prop
+  SAPS508cForwardedWithin48HoursOfBeingInformed : Prop
+  respondentMemberCommanderReceived508c : Prop
+  copiesForwardedWithin48HoursOfReceipt : Prop
+  copyToProvincialHeadVisiblePolicing : Prop
+  copyToProvincialHeadDisciplineManagement : Prop
+  copyToProvincialHeadHealthAndWellness : Prop
+  copyToRelevantDistrictCommissioner : Prop
+
+def NI508cMemberRespondentReportingCompliant
+    (f : NI508cMemberRespondentReportingFacts) : Prop :=
+  (f.anotherMemberAllegedRespondent →
+    (f.attendingMemberPocketBookEntryMade ∧
+      f.attendingMemberReportedToCommander)) ∧
+  (f.attendingMemberCommanderInformed →
+    (f.SAPS508cCompleted ∧
+      f.SAPS508cForwardedToRespondentMemberCommander ∧
+      f.SAPS508cForwardedWithin48HoursOfBeingInformed)) ∧
+  (f.respondentMemberCommanderReceived508c →
+    (f.copiesForwardedWithin48HoursOfReceipt ∧
+      f.copyToProvincialHeadVisiblePolicing ∧
+      f.copyToProvincialHeadDisciplineManagement ∧
+      f.copyToProvincialHeadHealthAndWellness ∧
+      f.copyToRelevantDistrictCommissioner))
+
+/-- Topic 20(5): a member subject to a protection order or domestic-violence
+charge must report it to the commander. The commander considers placement,
+firearm authorisation and records/reports the decision; statutory
+disqualification bars issue of a firearm. -/
+structure NIMemberRespondentFirearmControlFacts where
+  protectionOrderIssuedAgainstMember : Prop
+  domesticViolenceChargeLaidAgainstMember : Prop
+  memberReportedToCommander : Prop
+  copyOfOrderOrChargeDetailsProvided : Prop
+  commanderConsideredPlacementAwayFromDVComplainants : Prop
+  commanderInvestigatedOfficialFirearmAuthorisation : Prop
+  decisionAndMotivationRecorded : Prop
+  decisionReportedToDistrictCommissioner : Prop
+  decisionReportedToProvincialCommissioner : Prop
+  NI4Of2016FirearmPermitProcedureFollowed : Prop
+  NI3Of2019FirearmFitnessProcedureFollowed : Prop
+  memberDisqualifiedUnderFCASection9_2_d_to_pOr102Or103 : Prop
+  firearmIssuedToMember : Prop
+
+def NIMemberRespondentFirearmControlCompliant
+    (f : NIMemberRespondentFirearmControlFacts) : Prop :=
+  ((f.protectionOrderIssuedAgainstMember ∨
+    f.domesticViolenceChargeLaidAgainstMember) →
+      (f.memberReportedToCommander ∧
+       f.copyOfOrderOrChargeDetailsProvided ∧
+       f.commanderConsideredPlacementAwayFromDVComplainants ∧
+       f.commanderInvestigatedOfficialFirearmAuthorisation ∧
+       f.decisionAndMotivationRecorded ∧
+       f.decisionReportedToDistrictCommissioner ∧
+       f.decisionReportedToProvincialCommissioner ∧
+       f.NI4Of2016FirearmPermitProcedureFollowed ∧
+       f.NI3Of2019FirearmFitnessProcedureFollowed)) ∧
+  (f.memberDisqualifiedUnderFCASection9_2_d_to_pOr102Or103 →
+    ¬ f.firearmIssuedToMember)
+
+/-- Topic 20(6): a sworn statement alleging unfitness, or the commander's
+independent awareness of unfitness, triggers precautionary dispossession
+of both official and private firearms pending the section 102 inquiry. -/
+structure NICommanderPrecautionaryFirearmDispossessionFacts where
+  swornStatementAllegesMemberUnfitUnderFCASection102_1 : Prop
+  commanderOtherwiseAwareMemberUnfit : Prop
+  officialFirearmTakenFromMember : Prop
+  privateFirearmsTakenFromMember : Prop
+  dispossessionPendingSection102Inquiry : Prop
+
+def NICommanderPrecautionaryFirearmDispossessionCompliant
+    (f : NICommanderPrecautionaryFirearmDispossessionFacts) : Prop :=
+  ((f.swornStatementAllegesMemberUnfitUnderFCASection102_1 ∨
+    f.commanderOtherwiseAwareMemberUnfit) →
+      (f.officialFirearmTakenFromMember ∧
+       f.privateFirearmsTakenFromMember ∧
+       f.dispossessionPendingSection102Inquiry))
+
+/-- Topic 20(7): where the complainant is a member, the attending member
+completes SAPS 508(d) and sends it to the three prescribed offices. -/
+structure NI508dMemberComplainantReportingFacts where
+  complainantIsSAPSMember : Prop
+  SAPS508dCompleted : Prop
+  sentToProvincialHeadVisiblePolicing : Prop
+  sentToProvincialHeadDisciplineManagement : Prop
+  sentToRelevantDistrictCommissioner : Prop
+
+def NI508dMemberComplainantReportingCompliant
+    (f : NI508dMemberComplainantReportingFacts) : Prop :=
+  f.complainantIsSAPSMember →
+    (f.SAPS508dCompleted ∧
+      f.sentToProvincialHeadVisiblePolicing ∧
+      f.sentToProvincialHeadDisciplineManagement ∧
+      f.sentToRelevantDistrictCommissioner)
+
+/-- Topic 20(8)–(9): the complainant-member's commander identifies available
+support services and encourages their use; SAPS 508(c)/(d) are confidential. -/
+structure NIMemberComplainantSupportAndConfidentialityFacts where
+  memberIsComplainant : Prop
+  commanderInformedMemberOfAvailableSupportServices : Prop
+  commanderEncouragedSupportServiceUse : Prop
+  SAPS508cOr508dCompleted : Prop
+  SAPS508cOr508dTreatedConfidentially : Prop
+
+def NIMemberComplainantSupportAndConfidentialityCompliant
+    (f : NIMemberComplainantSupportAndConfidentialityFacts) : Prop :=
+  (f.memberIsComplainant →
+    (f.commanderInformedMemberOfAvailableSupportServices ∧
+      f.commanderEncouragedSupportServiceUse)) ∧
+  (f.SAPS508cOr508dCompleted →
+    f.SAPS508cOr508dTreatedConfidentially)
+
 /-- Topic 21: implementation requires station-level dissemination and
 member capability/training; these are operational conditions, not Act
 commencement conditions. -/
