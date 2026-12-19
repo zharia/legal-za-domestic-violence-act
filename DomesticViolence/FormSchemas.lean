@@ -615,7 +615,7 @@ inductive Form32Field
   | courtCaseAndPartyIdentity
   | nextHearingDateAndTime
   | extensionOrDischargeStatus
-  | 24HourEarlierDateNotice
+  | earlierDateWith24HourNotice
   | clerkServiceAndDate
   deriving DecidableEq, Repr
 
