@@ -1498,3 +1498,14 @@ Located the original Act as Government Gazette 19537, 2 December 1998, through t
 **Result:** source hierarchy corrected; primary original Act acquisition path established. **Not closed:** no complete page/paragraph comparison or discrepancy disposition has yet been performed; amendment-by-amendment historical reconstruction remains open.
 
 **Sources:** https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf ; https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf ; https://www.saflii.org/za/legis/consol_act/dva1998178/ ; https://www.justice.gov.za/legislation/acts/1998-116.pdf .
+
+
+## A1 — original Gazette provision index and historical boundary pass (19 December 2026)
+
+**DVA anchor:** Act 116 of 1998, long title, Preamble and ss 1–22. **Acceptance criterion:** authoritative provision locators and correct separation of original enactment from later insertions/substitutions.
+
+Reviewed the original Government Gazette 19537 text and created `source/original-act-gazette-reconciliation.md`. The register indexes the original Preamble and each of ss 1–22 to printed Gazette folios; distinguishes s 20's consequential amendment to CPA s 40 from DVA provisions; records that the original instrument contains no DVA Schedule; and identifies historical differences that must not be backdated (original s 1 numbering and definitions, s 17(d), s 18 institutional names, and s 21 savings). It records separate assent, publication and commencement events.
+
+**Result:** original Act structure and source locators established. **Not closed:** this is not an exhaustive paragraph/token redline, not a visual verification of every scanned Gazette page, and not a complete amendment overlay. ss 4–22 remain to be fully reconciled against the converted consolidation and every amending instrument. A1/A2 remain open.
+
+**Primary sources:** https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf ; https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf ; https://www.gov.za/documents/domestic-violence-act .
