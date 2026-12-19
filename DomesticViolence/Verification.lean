@@ -2247,4 +2247,39 @@ example (m : MedicalPractitionerQualification)
   hNotRegistered
 
 
+
+/-! ## Section 1: National Health Act personnel and public-health establishment gates -/
+
+example :
+    IsDvaHealthCarePersonnel
+      { qualifiesUnderNationalHealthActSection1 := True
+        categoryDesignatedByDGHealthUnder18B := True } := by
+  simp [IsDvaHealthCarePersonnel]
+
+example (h : HealthCarePersonnelQualification)
+    (hNoDesignation : ¬ h.categoryDesignatedByDGHealthUnder18B) :
+    ¬ IsDvaHealthCarePersonnel h := by
+  intro qualifies
+  exact hNoDesignation qualifies.2
+
+example :
+    IsDvaPublicHealthOfficial
+      { employedByPublicHealthEstablishment := True
+        employerQualifiesAsPublicHealthEstablishmentUnderNationalHealthActSection1 := True
+        categoryDesignatedByDGHealthUnder18B := True } := by
+  simp [IsDvaPublicHealthOfficial]
+
+example (p : PublicHealthOfficialQualification)
+    (hNoEstablishment : ¬ p.employerQualifiesAsPublicHealthEstablishmentUnderNationalHealthActSection1) :
+    ¬ IsDvaPublicHealthOfficial p := by
+  intro qualifies
+  exact hNoEstablishment qualifies.2.1
+
+example (p : PublicHealthOfficialQualification)
+    (hNoDesignation : ¬ p.categoryDesignatedByDGHealthUnder18B) :
+    ¬ IsDvaPublicHealthOfficial p := by
+  intro qualifies
+  exact hNoDesignation qualifies.2.2
+
+
 end DomesticViolenceAct
