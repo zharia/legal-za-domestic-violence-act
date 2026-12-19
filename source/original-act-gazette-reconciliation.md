@@ -54,9 +54,9 @@ The locators below refer to the printed Gazette folios shown in the PDF text. Wh
 | Segment | Source locator established | Comparison against converted consolidation | Status |
 |---|---|---|---|
 | Long title, Preamble, ss 1–3 | Gazette 19537, printed folios 2–6; PDF OCR lines 58–184 | Original s 1 printed folios 2, 4 and 6 visually inspected; section 1 working transcription checked against the original page images | Partial; no exhaustive token-level redline of ss 2–3 or full definition-by-definition collation |
-| ss 4–9 | Gazette 19537, printed folios 8–16; PDF OCR lines 190–357 | Provision boundaries and original structure indexed | Not yet fully reconciled |
-| ss 10–19 | Gazette 19537, printed folios 16–20; PDF OCR lines 358–477 | Provision boundaries and original structure indexed | Not yet fully reconciled |
-| ss 20–22 | Gazette 19537, printed folio 20; PDF OCR lines 478–491 | Original CPA amendment, savings and commencement boundaries indexed | Not yet fully reconciled |
+| ss 4–9 | Gazette 19537, printed folios 8–16; PDF OCR lines 190–357 | Original ss 7–9 page images visually inspected; ss 4–6 have a separate historical-lineage audit | Partial; ss 4–6 original page-image verification and full retained-text redline remain open |
+| ss 10–19 | Gazette 19537, printed folios 16–20; PDF OCR lines 358–477 | Original folios 16, 18 and 20 visually inspected; source-version audit added for ss 10–19 | Partial; full character-level redline and retained-text verification remain open |
+| ss 20–22 | Gazette 19537, printed folio 20; PDF OCR lines 478–491 | Original folio 20 visually inspected; original CPA amendment, savings and commencement lineage recorded | Partial; full character-level redline and all transitional effects remain open |
 
 **Important limitation:** the online PDF's OCR/text extraction is a navigational aid. Final acceptance requires visual verification against the Gazette pages for all text, punctuation, paragraph lettering, provisos and tables, followed by a redline against each amending instrument. No claim is made that the converted current consolidation has been fully reconciled by this index.
 
