@@ -949,3 +949,11 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Section 13(2) regulatory assistance scheme:** the Ministerial regulation-making framework must provide for State financial assistance to either a complainant or respondent who lacks means to pay fees for any service under the Act. The statutory object is a required regulatory provision covering both party classes. It is not modelled as an automatic, individually quantified payment or as proof that a particular applicant qualifies.
 - **Section 14 representation entitlement:** every party to DVA proceedings may be represented by a legal representative. The entitlement belongs to the class `partyToProceedings`; it is not confined to the complainant and does not impose an obligation to retain a representative.
 - Lean anchors: `Section13FinancialAssistanceProvisionRequired`, `Section14RepresentationEntitlement`, and `ActActor.partyToProceedings`.
+
+
+## Section 13(1) — service of documents
+
+- **Ordinary service route:** service is effected immediately on the person affected, at their residence, place of business, employment or study, in the prescribed manner, by a clerk of the court, sheriff or peace officer. The actor and place alternatives are closed statutory sets.
+- **Shared-residence personal service:** where complainant and respondent share a residence, the enumerated respondent-document set is handed personally to the respondent and the enumerated complainant-document set is handed personally to the complainant. These are separate recipient/document branches, not a general rule that every document must be hand-served.
+- **Alternative service:** only the court may authorise a specified alternative form or manner, and only where the court is satisfied that service in the prescribed manner cannot be effected.
+- Lean anchors: `Section13ServiceFacts`, `Section13ServiceCompliant`, `Section13SharedResidenceServiceCompliant`, `Section13AlternativeServiceFacts` and `Section13AlternativeServicePermitted`.
