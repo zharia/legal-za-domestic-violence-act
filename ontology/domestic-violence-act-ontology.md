@@ -492,7 +492,7 @@ The Act does not make the provider's information automatically conclusive: it is
 - **Publication prohibition:** no person may publish information that might directly or indirectly reveal a party's identity; court may prohibit publication of other information, subject to the bona fide anonymised law-report exception.
 - **Service:** immediate service at residence or business/employment/study place in prescribed manner; special personal service rules where parties share residence; alternative manner may be ordered.
 - **Financial assistance:** regulations must provide for State assistance to complainant/respondent unable to pay service fees; section 19 allows regulations for witness assistance and legal aid in appropriate cases.
-- **Costs:** court may order costs against a party acting frivolously, vexatiously or unreasonably; where FPO issued, respondent must bear specified costs under section 15(2).
+- **Costs:** section 15(1) permits a conduct-based costs order against any party where the court is satisfied of frivolous, vexatious or unreasonable conduct. Under s 15(2), issue of a final protection order requires a costs order against the respondent; the four enumerated service/section 5B heads are included where costs under those heads were incurred. This is distinct from the discretionary misconduct gateway.
 - **Privacy:** sensitive addresses/contact details omitted or protected as provided by section 7(5); repository access/security/retention governed by directives.
 
 ## 15. Offences and consequences

@@ -204,24 +204,35 @@ def Section15DiscretionaryCostsPermitted
     (f : Section15DiscretionaryCostsFacts) : Prop :=
   f.costsOrderedAgainstParty → f.conductAssessment.Determined
 
-/-- Section 15(2): final-order issuance requires a costs order against the
-respondent for the enumerated service and section 5B cost categories. -/
+/-- Section 15(2): issuing a final protection order triggers a mandatory
+costs order against the respondent. The four statutory heads define its
+scope; an individual head is included when costs under that head were
+incurred. This avoids treating every listed kind of cost as necessarily
+incurred in every case. -/
 structure Section15MandatoryFinalOrderCosts where
   finalProtectionOrderIssued : Prop
   costsOrderAgainstRespondent : Prop
+  processAndDocumentServiceCostsIncurred : Prop
   processAndDocumentServiceCostsIncluded : Prop
+  section5B_1_bInformationCostsIncurred : Prop
   section5B_1_bInformationCostsIncluded : Prop
+  section5B_6ReferencedCostsIncurred : Prop
   section5B_6ReferencedCostsIncluded : Prop
+  section5B_7ReferencedCostsIncurred : Prop
   section5B_7ReferencedCostsIncluded : Prop
 
 def Section15MandatoryCostsDuty
     (f : Section15MandatoryFinalOrderCosts) : Prop :=
   f.finalProtectionOrderIssued →
     (f.costsOrderAgainstRespondent ∧
-      f.processAndDocumentServiceCostsIncluded ∧
-      f.section5B_1_bInformationCostsIncluded ∧
-      f.section5B_6ReferencedCostsIncluded ∧
-      f.section5B_7ReferencedCostsIncluded)
+      (f.processAndDocumentServiceCostsIncurred →
+        f.processAndDocumentServiceCostsIncluded) ∧
+      (f.section5B_1_bInformationCostsIncurred →
+        f.section5B_1_bInformationCostsIncluded) ∧
+      (f.section5B_6ReferencedCostsIncurred →
+        f.section5B_6ReferencedCostsIncluded) ∧
+      (f.section5B_7ReferencedCostsIncurred →
+        f.section5B_7ReferencedCostsIncluded))
 
 /-- Section 16: appeals/reviews use the Magistrates' Courts Act and
 Superior Courts Act procedures; this is an explicit external-law boundary. -/

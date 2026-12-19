@@ -1286,17 +1286,86 @@ example :
   simp [Section15DiscretionaryCostsPermitted,
     Section15ConductAssessment.Determined]
 
-/-- Section 15(2): final-order issuance triggers the mandatory respondent
-costs order across each statutory cost category. -/
+/-- Section 15(2): a final order always requires a respondent costs
+order, while each enumerated head is included when costs under that head
+were incurred. -/
 example (f : Section15MandatoryFinalOrderCosts)
     (hFinal : f.finalProtectionOrderIssued)
     (h : Section15MandatoryCostsDuty f) :
     f.costsOrderAgainstRespondent ∧
-      f.processAndDocumentServiceCostsIncluded ∧
-      f.section5B_1_bInformationCostsIncluded ∧
-      f.section5B_6ReferencedCostsIncluded ∧
-      f.section5B_7ReferencedCostsIncluded :=
+      (f.processAndDocumentServiceCostsIncurred →
+        f.processAndDocumentServiceCostsIncluded) ∧
+      (f.section5B_1_bInformationCostsIncurred →
+        f.section5B_1_bInformationCostsIncluded) ∧
+      (f.section5B_6ReferencedCostsIncurred →
+        f.section5B_6ReferencedCostsIncluded) ∧
+      (f.section5B_7ReferencedCostsIncurred →
+        f.section5B_7ReferencedCostsIncluded) :=
   h hFinal
+
+/-- Section 15(2): the mandatory order remains required even where none of
+the four enumerated cost heads was incurred. -/
+example :
+    Section15MandatoryCostsDuty
+      { finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := True
+        processAndDocumentServiceCostsIncurred := False
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False } := by
+  simp [Section15MandatoryCostsDuty]
+
+/-- Section 15(2): incurred service costs cannot be omitted from the
+mandatory respondent costs order. -/
+example :
+    ¬ Section15MandatoryCostsDuty
+      { finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := True
+        processAndDocumentServiceCostsIncurred := True
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False } := by
+  simp [Section15MandatoryCostsDuty]
+
+/-- Section 15(2): incurred costs in one head are included without
+inventing costs in the other statutory heads. -/
+example :
+    Section15MandatoryCostsDuty
+      { finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := True
+        processAndDocumentServiceCostsIncurred := True
+        processAndDocumentServiceCostsIncluded := True
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False } := by
+  simp [Section15MandatoryCostsDuty]
+
+/-- Section 15(2): a final order cannot omit the mandatory respondent
+costs order, even if no enumerated expenses were incurred. -/
+example :
+    ¬ Section15MandatoryCostsDuty
+      { finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := False
+        processAndDocumentServiceCostsIncurred := False
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False } := by
+  simp [Section15MandatoryCostsDuty]
 
 /-- Section 16: appeal/review remains an explicit external statutory
 procedure interface. -/

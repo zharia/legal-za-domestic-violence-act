@@ -1880,3 +1880,16 @@ The user expressly directed that work return to formalising the Act and stop cha
 ### Verification correction and CI record
 
 The first full-workflow attempts after strengthening `Section13ServiceCompliant` exposed a stale projection theorem in `Verification.lean`: it still projected only immediacy and prescribed manner and omitted the newly explicit affected-person condition. The compiler error was not suppressed. The projection was corrected to expose all three conjuncts in commit `574423dc2f7b46e786e1343b06afe7c9ddfbd61e`. The pinned Lean build then passed on that exact code commit in [workflow run 50555785170](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50555785170); the executable model-inventory step was still running at the time this progress note was written. Earlier failing runs 50555625626, 50555639026, 50555659000, 50555677195, 50555682205, 50555687367, 50555723241 and 50555732178 all failed at the same stale projection in `Verification.lean`; these are retained as failed runs, not represented as successful checks. Exact final workflow completion remains unverified until run 50555785170 concludes.
+
+
+## Section 15(2) mandatory costs refinement — 20 December 2026
+
+**Checklist:** B8. **DVA anchor:** s 15(2), substituted by Act 14 of 2021 s 20, effective 14 April 2023. **Acceptance target:** distinguish the mandatory respondent costs order on final-order issue from the four enumerated cost heads, without assuming that each kind of expense was necessarily incurred.
+
+- Audited the current provision text in `source/domestic-violence-act-116-of-1998.md` and the amendment audit. Section 15(2) says the court must make a costs order against the respondent in respect of the four listed heads when a final protection order is issued.
+- Corrected an over-strong abstraction in `Section15MandatoryCostsDuty`: the prior predicate required every listed cost head to be included in every final-order case, even where no expense of that kind had arisen.
+- The refined structure records, separately for each head, whether costs were incurred and whether they were included. A final order always requires a respondent costs order; each incurred head must be included. The model does not require fictional or non-existent expenses.
+- Added regressions for (i) no enumerated expenses incurred but mandatory order still made, (ii) one incurred head correctly included, (iii) omission of incurred service costs, and (iv) omission of the mandatory respondent costs order.
+- Updated B8 status detail, source-to-Lean traceability, ontology and decision log. B8 remains partial; this does not formalise costs quantum, taxation, proof of expenditure or all service/fee interfaces.
+- Source: DVA s 15(2), as substituted by Act 14/2021 s 20, GG 45824, printed folio 54; commencement 14 April 2023 under Proclamation R.117/2023. The consolidated source and provision audit are retained in `source/domestic-violence-act-116-of-1998.md` and `source/act14-2021-sections-19-to-28-amendment-audit.md`.
+- Verification: new Lean regressions added; exact-head build and CI result to be recorded after the workflow completes. No claim of proof or CI success is made before that result.

@@ -40,3 +40,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-025 | Keep FCA s 102 Registrar-declaration procedure separate from DVA s 9 seizure/referral, and distinguish operative original text from amendments awaiting proclamation. | Operative s 102(2)(e) already contains the prior-court bar for firearm conviction facts; the 2006 muzzle-loader extension and s 102(2A) non-attendance route remain separately typed as uncommenced on the reviewed source record. | `DomesticViolence/NationalInstruction.lean`; `source/fca-section-102-registrar-process.md` |
+
+
+| DEC-026 | For DVA s 15(2), final-order issue always triggers a respondent costs order, but each of the four enumerated cost heads is included where costs under that head were incurred. | The statute mandates an order in respect of the listed heads; the model must not imply that all four kinds of expense necessarily arise in every case. This separates the mandatory order from the existence/amount of each expense. | `DomesticViolence/ProceedingsAndCosts.lean`; `Section15MandatoryCostsDuty`; regressions in `Verification.lean` (20 December 2026) |
