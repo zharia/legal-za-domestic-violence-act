@@ -2966,7 +2966,6 @@ example :
       { serviceMode := .inPerson
         specialHandServiceDocument := True
         actor := .sheriff
-        actorIsClerkSheriffOrPeaceOfficer := True
         otherwiseSpecifiedByActOrRegulations := False
         clerkServesByCertifiedCopyOrElectronicService := False
         certifiedCopyHandedToPersonServed := True
@@ -2983,7 +2982,6 @@ example :
       { serviceMode := .electronic
         specialHandServiceDocument := False
         actor := .clerkOfCourt
-        actorIsClerkSheriffOrPeaceOfficer := False
         otherwiseSpecifiedByActOrRegulations := False
         clerkServesByCertifiedCopyOrElectronicService := True
         certifiedCopyHandedToPersonServed := False
