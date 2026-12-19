@@ -1405,8 +1405,14 @@ example : prescribedForms1To42.length = 42 :=
 
 example :
     prescribedForms1To42.map PrescribedFormRegisterEntry.number =
-      List.range 42 |>.map (fun n => n + 1) :=
+      (List.range 42).map (fun n => n + 1) :=
   prescribed_form_numbers_are_contiguous
+
+
+example :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 6 ∧ form.source = .amendmentR5966Replacement :=
+  form6_uses_2025_replacement
 
 example :
     prescribedForm6A.officeUseOnly = true ∧
