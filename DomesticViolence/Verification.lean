@@ -3079,6 +3079,22 @@ example :
         disposalAuthorisedByApprovedSchedule := False } := by
   simp [NIIncidentFileControlCompliant]
 
+
+/-- Even after a proper audible demand, force is not authorised if the
+respondent has not refused consent. -/
+example :
+    ¬ NIPropertyCollectionForceAuthorised
+      { audibleDemandForAdmissionMade := True,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := False,
+        refusalConstitutesContemptOfCourt := False,
+        memberElectsToUseForce := True,
+        memberElectsToArrestRespondent := False,
+        forceReasonablyNecessaryToOvercomeResistance := True,
+        doorOrWindowBrokenOnlyIfReasonablyNecessary := True } := by
+  simp [NIPropertyCollectionForceAuthorised]
+
+
 end DomesticViolenceAct
 
 
