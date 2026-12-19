@@ -4010,6 +4010,19 @@ example :
         responsibleForDailyNeeds := True, inSubstantialContact := False } := by
   decide
 
+/-- An educator appointed exclusively for extracurricular duties
+remains within the express definition when the activity and institution
+criteria are met. -/
+example :
+    NIEducatorDefinitionQualifies
+      { institution := .publicSchool,
+        teachesEducatesOrTrains := True,
+        providesProfessionalEducationalServices := False,
+        providesProfessionalTherapy := False,
+        providesEducationalPsychologicalServices := False,
+        appointedExclusivelyForExtracurricularDuties := True } := by
+  decide
+
 /-- Positive witness: professional therapy at an independent school is
 within the Instruction's educator definition even without the general
 teaching/training route. -/
@@ -4019,7 +4032,8 @@ example :
         teachesEducatesOrTrains := False,
         providesProfessionalEducationalServices := False,
         providesProfessionalTherapy := True,
-        providesEducationalPsychologicalServices := False } := by
+        providesEducationalPsychologicalServices := False,
+        appointedExclusivelyForExtracurricularDuties := True } := by
   decide
 
 end DomesticViolenceAct
