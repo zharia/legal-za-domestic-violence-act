@@ -332,3 +332,8 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **Topic 16 trigger and legacy-predicate correction:** full CI for the conditional inspection change in code commit ead6545d1115028c3242d8978eea543566cc7c38 passed in run 50513883686. A further audit removed the unused NIIncidentRecordControls predicate, whose single incidentOccurred trigger incorrectly bundled SAPS 508(a), register and process-file duties despite their distinct statutory triggers. The replacement operational models preserve separate attendance, station-report, order-receipt and contravention triggers. Removal commit 7025460abc6e7b03681a6df0b86c5c5972cbbc53 is undergoing exact-code CI.
+
+
+### Topic 6(8) — conditional radio-control distribution (19 December 2026)
+
+A semantic review found that the generic station operational-controls predicate had made provision of radio-control contact details unconditional, while the dedicated topic 6(8) distribution predicate correctly gated radio-control distribution on the existence of a multi-station radio-control area. The generic predicate now carries that same condition: absence of such an area does not create a radio-control distribution breach; where the area exists, the contact-detail duty applies. The separate predicate continues to cover delivery of the original directory/station orders and later updates. Positive, negative and boundary regressions cover both branches. This is a narrow model correction; it does not close topic 6 paragraph reconciliation or C8. Source: SAPS National Instruction 7/1999 V04.00, topic 6(8), printed pp. 15–16, official SAPS PDF https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf.
