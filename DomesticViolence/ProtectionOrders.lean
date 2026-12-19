@@ -229,11 +229,11 @@ structure Section9SeizureGrounds where
   courtOrdersSAPSSeizure : Prop
 
 def Section9SeizureDuty (f : Section9SeizureGrounds) : Prop :=
-  f.evidenceBeforeCourt ∧
+  (f.evidenceBeforeCourt ∧
     (f.respondentThreatenedOrExpressedIntentToKillOrInjure ∨
-      f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants) ∧
-    f.seizureOrderedRegardlessOfEmploymentPossessionRequirements →
-      f.courtOrdersSAPSSeizure
+      f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants)) →
+      (f.courtOrdersSAPSSeizure ∧
+        f.seizureOrderedRegardlessOfEmploymentPossessionRequirements)
 
 /-- The post-seizure custody rules differ for firearms/arms and other
 weapons. -/
