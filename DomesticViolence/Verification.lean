@@ -644,7 +644,7 @@ example (f : Section6OpposedHearing)
     (hOpposes : f.respondentAppearsToOppose)
     (hDispute : f.disputeOfFactExists)
     (hApplication : f.partyAppliesForAdjournment) :
-    f.proceedingsAdjourned ∧ f.interimOrderExtended :=
+    f.proceedingsAdjourned ∧ f.interimOrderExtended := by
   have hResult := h hOpposes
   have hDisputeAndApplication : f.disputeOfFactExists ∧
       f.partyAppliesForAdjournment := ⟨hDispute, hApplication⟩
