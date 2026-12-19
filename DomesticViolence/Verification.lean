@@ -3655,6 +3655,134 @@ example :
   simp [NIIncidentMonthlyReturnCompliant,
     NIIncidentMonthlyReturnHasAllCategories]
 
+
+/-! ## National Instruction topics 6–8 station-readiness and intake regressions -/
+
+/-- The station support directory includes service details, availability,
+fees, contacts and medical resources, and is refreshed at least every six
+months. -/
+example :
+    NIStationSupportDirectoryCompliant
+      { liaisedWithDepartmentOfSocialDevelopment := True,
+        liaisedWithCommunityPoliceForum := True,
+        liaisedWithOtherRelevantLocalInstitutions := True,
+        willingAndAbleSupportOrganisationsIdentified := True,
+        servicesRenderedByEachOrganisationRecorded := True,
+        afterHoursWeekendHolidayAvailabilityRecorded := True,
+        freeOrFeeBasisRecorded := True,
+        organisationContactParticularsRecorded := True,
+        hospitalsAmbulanceServicesAndMedicalPractitionersIncluded := True,
+        directoryCompiled := True,
+        originalDirectoryKeptByStationCommander := True,
+        directoryUpdatedAtLeastEverySixMonths := True } ∧
+    ¬ NIStationSupportDirectoryCompliant
+      { liaisedWithDepartmentOfSocialDevelopment := True,
+        liaisedWithCommunityPoliceForum := True,
+        liaisedWithOtherRelevantLocalInstitutions := True,
+        willingAndAbleSupportOrganisationsIdentified := True,
+        servicesRenderedByEachOrganisationRecorded := True,
+        afterHoursWeekendHolidayAvailabilityRecorded := False,
+        freeOrFeeBasisRecorded := True,
+        organisationContactParticularsRecorded := True,
+        hospitalsAmbulanceServicesAndMedicalPractitionersIncluded := True,
+        directoryCompiled := True,
+        originalDirectoryKeptByStationCommander := True,
+        directoryUpdatedAtLeastEverySixMonths := True } := by
+  constructor <;> simp [NIStationSupportDirectoryCompliant]
+
+/-- Station orders, CSC copies and attending-vehicle forms are independent
+readiness controls; radio distribution is conditional on a shared unit. -/
+example :
+    NIStationDocumentAvailabilityCompliant
+      { ActAvailableInCSC := True,
+        RegulationsAvailableInCSC := True,
+        NationalInstructionAvailableInCSC := True,
+        StationOrdersAvailableInCSC := True,
+        SupportDirectoryAvailableInCSC := True,
+        SupportDirectoryAvailableInEveryAttendingPoliceVehicle := True,
+        Form1AvailableInEveryAttendingPoliceVehicle := True,
+        SAPS508aAvailableInEveryAttendingPoliceVehicle := True } ∧
+    NIStationOrdersCompliant
+      { stationOrdersIssued := True,
+        complainantMustBeInformedOfListedServices := True,
+        methodOfInformingComplainantSpecified := True,
+        assistanceStepsOnRequestSpecified := True,
+        medicalTreatmentAccessStepsSpecified := True,
+        stationSpecificSpecialNeedsInstructionsIncluded := True } ∧
+    NIRadioControlDirectoryDistributionCompliant
+      { multiStationRadioControlAreaExists := False,
+        originalDirectorySentToRadioControlCommander := False,
+        stationOrdersSentToRadioControlCommander := False,
+        updatedDirectorySentWhenChanged := False,
+        amendedStationOrdersSentWhenChanged := False } ∧
+    ¬ NIRadioControlDirectoryDistributionCompliant
+      { multiStationRadioControlAreaExists := True,
+        originalDirectorySentToRadioControlCommander := True,
+        stationOrdersSentToRadioControlCommander := True,
+        updatedDirectorySentWhenChanged := False,
+        amendedStationOrdersSentWhenChanged := True } := by
+  constructor
+  · simp [NIStationDocumentAvailabilityCompliant]
+  constructor
+  · simp [NIStationOrdersCompliant]
+  constructor <;> simp [NIRadioControlDirectoryDistributionCompliant]
+
+/-- Third-party intake requires sufficient information, dispatch without
+unreasonable delay and crew briefing; an in-person complainant at the CSC
+uses the separate paragraph 9(2)(a)–(d) route. -/
+example :
+    NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := True,
+        inPersonReportByOtherThanComplainantAtCSC := False,
+        sufficientIncidentInformationObtained := True,
+        vehicleDispatchedWithoutUnreasonableDelay := True,
+        appropriateRadioControlUnitOrStationUsed := True,
+        crewInformedOfViolenceOrThreat := True,
+        crewInformedOfComplainantIdentity := True,
+        crewInformedWhetherRespondentHasFirearm := True,
+        complainantReportsInPersonAtCSC := True,
+        paragraph9_2_a_to_dStepsTaken := True,
+        reportMadeToMember := True,
+        personTreatedProfessionally := True,
+        personReassuredReportTakenSeriouslyAndInvestigated := True,
+        personTurnedAway := False,
+        actionTakenUnderParagraph8 := True } ∧
+    ¬ NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := True,
+        inPersonReportByOtherThanComplainantAtCSC := False,
+        sufficientIncidentInformationObtained := True,
+        vehicleDispatchedWithoutUnreasonableDelay := True,
+        appropriateRadioControlUnitOrStationUsed := True,
+        crewInformedOfViolenceOrThreat := True,
+        crewInformedOfComplainantIdentity := True,
+        crewInformedWhetherRespondentHasFirearm := False,
+        complainantReportsInPersonAtCSC := True,
+        paragraph9_2_a_to_dStepsTaken := True,
+        reportMadeToMember := True,
+        personTreatedProfessionally := True,
+        personReassuredReportTakenSeriouslyAndInvestigated := True,
+        personTurnedAway := False,
+        actionTakenUnderParagraph8 := True } := by
+  constructor <;> simp [NIComplaintIntakeDispatchCompliant]
+
+/-- Adult reporter identity is protected; member training remains an
+independent station-level obligation. -/
+example :
+    NIAdultReporterConfidentialityCompliant
+      { adultReportMade := True,
+        reporterIdentityKeptConfidential := True } ∧
+    ¬ NIAdultReporterConfidentialityCompliant
+      { adultReportMade := True,
+        reporterIdentityKeptConfidential := False } ∧
+    NIStationDomesticViolenceTrainingCompliant
+      { membersUndergoRegularDomesticViolenceTraining := True } := by
+  constructor
+  · simp [NIAdultReporterConfidentialityCompliant]
+  constructor
+  · simp [NIAdultReporterConfidentialityCompliant]
+  · simp [NIStationDomesticViolenceTrainingCompliant]
+
+
 end DomesticViolenceAct
 
 
