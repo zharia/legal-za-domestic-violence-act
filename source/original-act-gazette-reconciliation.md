@@ -67,3 +67,11 @@ The locators below refer to the printed Gazette folios shown in the PDF text. Wh
 - Official commencement record: https://www.gov.za/documents/domestic-violence-act
 - Justice Department consolidation (updated to 14 April 2023): https://www.justice.gov.za/legislation/acts/1998-116.pdf
 - SAFLII consolidated comparison (updated to 3 April 2024): https://www.saflii.org/za/legis/consol_act/dva1998178/
+
+
+
+## Section 1 amendment lineage — targeted update (19 December 2026)
+
+The full-section replacement enacted by s 2 of Act 14 of 2021 is now recorded in `source/section-1-lineage-audit.md`. The version sequence is: original 1998 s 1; the 2008 Schedule 1 item 1 substitution of the “court” definition (effective 9 August 2010); and the complete s 1 replacement by Act 14 of 2021 s 2 (effective 14 April 2023). The 2021 amendment expressly describes the replaced text as s 1 “as amended by section 10 of Act 31 of 2008”.
+
+The replacement must not be treated as a mere insertion of new definitions. It deletes and revises existing text as well as adding definitions. Notable visible changes include the “recently shared” residence limb, removal of the standalone “stalking” definition/list item while retaining stalking conduct within harassment, and the new “weapon” definition. The audit identifies these as examples, not a complete redline. Definition-by-definition collation and visual verification remain open.
