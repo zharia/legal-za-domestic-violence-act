@@ -338,3 +338,10 @@ The ECSP procedural chain is formalised from Form 16 direction through Forms 18�
 | R.3289 regs 23–31, 33–37 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
 
 The model covers final-order variants, service, interim extension/discharge notices, warrants, breach affidavits, written appearance notice, final-order notifications, variation/set-aside, appeal/review register, discretionary service-cost assistance, legal-aid cross-reference, repeal/transitional rule and commencement date. Regulation 32 remains outstanding and is a shared dependency.
+
+
+### R.3289 regulation 32 — 19 December 2026
+
+| R.3289 reg 32(1)–(18) | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+Common service actor/method, service returns, non-service returns, 24-hour filing, electronic proof, substituted/alternative service and amended-document capture are separately modelled. Section 13(1)(b) remains an explicit condition. The regulation set now has typed model coverage from regs 1–37; paragraph-level reconciliation and legal review remain outstanding.
