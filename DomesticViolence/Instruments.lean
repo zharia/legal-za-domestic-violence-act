@@ -206,7 +206,7 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨2,"Purpose",2,2,.frontMatterAndDefinitionCrosswalk⟩
   , ⟨3,"Scope",3,3,.frontMatterAndDefinitionCrosswalk⟩
   , ⟨4,"Regulatory framework",3,3,.frontMatterAndDefinitionCrosswalk⟩
-  , ⟨5,"Definitions",4,14,.frontMatterAndDefinitionCrosswalk⟩
+  , ⟨5,"Definitions",4,15,.frontMatterAndDefinitionCrosswalk⟩
   , ⟨6,"Responsibilities of station commander",15,16,.selectedOperationalClusters⟩
   , ⟨7,"Receiving complaints of domestic violence: Community Service Centre commander",17,18,.selectedOperationalClusters⟩
   , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.selectedOperationalClusters⟩
