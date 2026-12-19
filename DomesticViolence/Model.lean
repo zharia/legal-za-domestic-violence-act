@@ -706,4 +706,63 @@ theorem close_basis_support_requires_s1f_category
     (h : DomesticRelationshipCloseBasisSupported relationship route) :
     relationship.basis = .closeRelationshipAndSharedResidence := h.1
 
+
+/-! ## Section 2: assistance and rights notice
+
+The section imposes an unconditional duty to render assistance required by
+the circumstances, while the notice and explanation duties are expressly
+qualified by reasonable possibility. The complainant's chosen official
+language applies to the notice. The explanation includes available remedies
+and the right to lodge a criminal complaint, if applicable. -/
+
+structure Section2AssistanceAssessment where
+  responseTimingSatisfied : Prop
+  assistanceRequiredByCircumstancesRendered : Prop
+  shelterArrangedIfRequired : Prop
+  medicalTreatmentArrangedIfRequired : Prop
+  noticeReasonablyPossible : Prop
+  noticeHandedToComplainant : Prop
+  noticeInChosenOfficialLanguage : Prop
+  explanationReasonablyPossible : Prop
+  noticeContentExplained : Prop
+  remediesExplained : Prop
+  criminalComplaintRightApplicable : Prop
+  criminalComplaintRightExplained : Prop
+
+def Section2AssistanceAssessment.Compliant
+    (a : Section2AssistanceAssessment) : Prop :=
+  a.responseTimingSatisfied ∧
+  a.assistanceRequiredByCircumstancesRendered ∧
+  a.shelterArrangedIfRequired ∧
+  a.medicalTreatmentArrangedIfRequired ∧
+  (a.noticeReasonablyPossible →
+    (a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage)) ∧
+  (a.explanationReasonablyPossible →
+    (a.noticeContentExplained ∧ a.remediesExplained ∧
+      (a.criminalComplaintRightApplicable →
+        a.criminalComplaintRightExplained)))
+
+theorem section2_assistance_duty_is_not_excused_by_notice_impossibility
+    (a : Section2AssistanceAssessment)
+    (h : a.Compliant) :
+    a.assistanceRequiredByCircumstancesRendered ∧
+      a.shelterArrangedIfRequired ∧ a.medicalTreatmentArrangedIfRequired :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem section2_notice_conditionally_requires_preferred_language
+    (a : Section2AssistanceAssessment)
+    (h : a.Compliant)
+    (hPossible : a.noticeReasonablyPossible) :
+    a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage :=
+  h.2.2.2.2.1 hPossible
+
+theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
+    (a : Section2AssistanceAssessment)
+    (h : a.Compliant)
+    (hPossible : a.explanationReasonablyPossible) :
+    a.noticeContentExplained ∧ a.remediesExplained ∧
+      (a.criminalComplaintRightApplicable →
+        a.criminalComplaintRightExplained) :=
+  h.2.2.2.2.2 hPossible
+
 end DomesticViolenceAct
