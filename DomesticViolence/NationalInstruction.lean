@@ -577,7 +577,7 @@ structure FCASection104DisposalFacts where
   registrarWrittenNoticeReceived : Prop
   disposedWithinApplicable60Days : Prop
   registrarExtendedPeriodOnGoodCause : Prop
-  60DayPeriodExpiredWithoutDisposal : Prop
+  sixtyDayPeriodExpiredWithoutDisposal : Prop
   firearmAndAmmunitionForfeitedToState : Prop
 
 def FCASection104DisposalCompliant (f : FCASection104DisposalFacts) : Prop :=
@@ -611,7 +611,7 @@ def FCASection104ReliefCompliant (f : FCASection104ReliefFacts) : Prop :=
   (f.fiveYearsElapsedFromUnfitnessDecision →
     f.newApplicationMadeInAccordanceWithAct)
 
-/- The Domestic Violence Act s 3A private-residence entry power is/- The Domestic Violence Act s 3A private-residence entry power is
+/- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
 for this FCA s 110 / CPA Chapter 2 route, and this route does not enlarge
 the limited interrogation-and-statement purpose of DVA s 3A. -/
