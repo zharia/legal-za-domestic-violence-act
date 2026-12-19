@@ -558,3 +558,8 @@ Code commit `fe2b948425879463ffbde19a2bf75a76c3dc3a2b` passed GitHub Actions [ru
 ## Section 18(5) report-content and historical evidence gates — 19 December 2026
 
 Expanded `Section18InitialSubmissionEvidence` to require the first NDPP policy/directives text, issue date, Minister and DPP consultation records, parliamentary submission record/date, and the corresponding first SAPS national instruction text, Gazette publication and parliamentary submission record/date. Added `Section18PeriodicReportFacts` with separate Secretariat and National Commissioner content requirements and six-month interval/Parliament submission gates. The Secretariat report requires matter counts/particulars and recommendations; the National Commissioner report requires complaints against members, disciplinary proceedings/decisions and steps taken in response to Secretariat recommendations. Verification examples compile these distinctions. Actual reports and first submission records remain unavailable, so the evidence workstream remains open.
+
+
+## Verification checkpoint — 19 December 2026 (Section 18(5) report model)
+
+Code commit `7efea0de4e7247f32d8ff88b7dbbda49971e493a` passed GitHub Actions [run 50480094533](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50480094533). The run passed pinned Lean toolchain, whitespace, proof-hole scan, full aggregate build including all Verification examples, and executable inventory. It includes the separate historical first-submission evidence gates and six-monthly Secretariat/National Commissioner report content model. Subsequent commits are documentation/source-evidence updates only.
