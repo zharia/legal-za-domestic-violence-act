@@ -1884,7 +1884,8 @@ example :
         respondentArrestedWithoutWarrant := True
         allSuspectedRespondentsArrested := True
         sceneSecured := True
-        complainantAndRespondentSeparatedWhereNecessary := True } := by
+        separationNecessary := True
+        complainantAndRespondentSeparated := True } := by
   simp [NIArrestAtSceneCompliant, NIParagraph10_3cMandatoryArrestRequired,
     NIParagraph10_3bDiscretionaryArrestAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined]
@@ -1909,7 +1910,8 @@ example :
         respondentArrestedWithoutWarrant := True
         allSuspectedRespondentsArrested := False
         sceneSecured := True
-        complainantAndRespondentSeparatedWhereNecessary := True } := by
+        separationNecessary := True
+        complainantAndRespondentSeparated := True } := by
   simp [NIArrestAtSceneCompliant, NIParagraph10_3cMandatoryArrestRequired,
     NIParagraph10_3bDiscretionaryArrestAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined]
