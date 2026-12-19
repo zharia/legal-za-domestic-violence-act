@@ -24,7 +24,7 @@ def Section17Subsection1OffenceCommitted
     (f : Section17Subsection1Facts) : Prop :=
   match f.offence with
   | .contraventionOfSection7OrderTerm =>
-      f.contraveneSection7ProhibitionConditionObligationOrOrder
+      f.contravenesSection7ProhibitionConditionObligationOrOrder
   | .identityRevealingPublicationUnderSection11_2_a =>
       f.publishesInformationThatMayIdentifyParty
   | .failureToComplyWithSection11_2_bDirection =>
