@@ -21,12 +21,14 @@ structure Section7ProhibitionFacts where
   bestInterestsOfComplainant : Prop
 
 def Section7ProhibitionPermitted (f : Section7ProhibitionFacts) : Prop :=
-  (f.prohibition = .enteringSharedResidence) →
+  (f.prohibition = .enteringSharedResidence ∨
+    f.prohibition = .enteringSpecifiedPartOfSharedResidence) →
     f.bestInterestsOfComplainant
 
 theorem section7_sharedResidenceExclusionRequiresBestInterests
     (f : Section7ProhibitionFacts)
-    (hShared : f.prohibition = .enteringSharedResidence)
+    (hShared : f.prohibition = .enteringSharedResidence ∨
+      f.prohibition = .enteringSpecifiedPartOfSharedResidence)
     (h : Section7ProhibitionPermitted f) :
     f.bestInterestsOfComplainant := h hShared
 
