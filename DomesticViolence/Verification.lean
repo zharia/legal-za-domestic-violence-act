@@ -797,8 +797,9 @@ section 8(4)(a) affidavit, material falsity and wilfulness. -/
 example (f : Section17Subsection1Facts)
     (h : Section17Subsection1OffenceCommitted f)
     (hKind : f.offence =
-      .wilfullyFalseMaterialStatementInSection8_4_aAffidavit) :
-    f.affidavitMadeUnderSection8_4_a ∧
+      .wilfullyFalseMaterialStatementInAffidavitOrDeclaration) :
+    (f.affidavitMadeUnderSection8_4_a ∨
+      f.declarationRelatingToAnyApplicationUnderAct) ∧
       f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully := by
   cases hKind
   exact h
