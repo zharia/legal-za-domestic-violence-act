@@ -207,3 +207,8 @@ DomesticViolence/PrescribedFormRegister.lean inventories Forms 1–42 and separa
 ## Domestic Violence Regulations R.3289
 
 DomesticViolence/RegulationRegister.lean inventories all 37 regulation headings. The official Gazette source and special Finance/Legal Aid consultation conditions are recorded in source/r3289-regulation-heading-inventory.md. Full operative subregulation formalisation remains in progress.
+
+
+## R.5966 amendment
+
+The R.5966 publication/effective date, regulation 7 amendment, replacement Form 6 and separate Form 6A are modelled in DomesticViolence/Regulations.lean. Form 6A is separately inventoried and prohibited from respondent service. Full form-field validation remains tracked under D2/D4.
