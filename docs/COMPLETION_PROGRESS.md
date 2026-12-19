@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified tree:** `59075301e99362a0348f30acc84e71fefcd70452` (pinned Lean toolchain, whitespace gate, proof-hole scan, full aggregate build and executable inventory passed in run [50473979406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50473979406)).
+**Last CI-verified code tree:** `5ce190794a47a5a9f1b6397d232abb25c21b5acb` (pinned Lean toolchain, whitespace gate, proof-hole scan, full aggregate build and executable inventory passed in run [50474371895](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50474371895)). Subsequent commits in this increment are documentation-only.
 
 
 **PARTIALLY COMPLETE**
@@ -18,7 +18,7 @@ The repository is not legally or semantically complete. Recent changes add dedic
 
 ## Verified completed changes
 
-| R.3282 section 18A directive formalisation | All nine numbered directives transcribed and mapped to typed duty/condition structures. Issuer and Gazette publication are separate from the unverified prior parliamentary-submission condition required before effect. | `DomesticViolence/ClerkDirectives.lean`; `source/section-18a-r3282-clerk-directives.md`; exact-code CI pending |
+| R.3282 section 18A directive formalisation | All nine numbered directives transcribed and mapped to typed duty/condition structures. Issuer and Gazette publication are separate from the unverified prior parliamentary-submission condition required before effect. | `DomesticViolence/ClerkDirectives.lean`; `source/section-18a-r3282-clerk-directives.md`; exact-code CI passed in run [50474371895](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50474371895) |
 
 | R.7372 (2026) regulation 1 “sign” definition | Official Gazette text captured; initial/name intention and ECTA advanced-signature routes remain distinct; negative regression rejects an unintended mark. Source/model limits are documented. | `source/regulation-7372-2026-signature-definition.md`; `DomesticViolence/Regulations.lean`; exact-code CI passed in run [50473979406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50473979406) |
 
