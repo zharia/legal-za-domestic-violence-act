@@ -205,7 +205,9 @@ def NIParagraph10_3bDiscretionaryArrestAvailable
 
 def NIParagraph10_3cMandatoryArrestRequired
     (f : NIArrestAtSceneFacts) : Prop :=
-  f.respondentAtScene ∧
+  f.personIsOrWasInDomesticRelationship ∧
+    f.offenceAgainstComplainant ∧
+    f.respondentAtScene ∧
     f.offenceContainsElementOfViolence ∧
     f.reasonableSuspicionAssessment.SAPSMemberDetermined
 
