@@ -700,6 +700,119 @@ def NIDocumentServiceCompliant (f : NIDocumentServiceFacts) : Prop :=
     (f.returnOfNonServiceFiledWithClerk ∧
       f.locatingStepsRecordedInPocketBook))
 
+/-- Topic 15(3)(a)–(f): warrant-and-affidavit receipt, electronic
+uncertified documents, the member's harm-suspicion arrest duty, the Form 36
+fallback, docket/court timing and advice about a simultaneous criminal
+charge are modelled as separate routes. -/
+structure NIWarrantBreachExecutionFacts where
+  complainantHandsWarrantAndAffidavitToMember : Prop
+  documentsInElectronicForm : Prop
+  certificationRequired : Prop
+  memberSuspicionAssessment : ReasonableSuspicionAssessment
+  respondentArrestedImmediatelyOnWarrant : Prop
+  memberConsidersGroundsInsufficientForArrest : Prop
+  respondentTooIntoxicatedToReceiveNotice : Prop
+  form36NoticeHandedImmediately : Prop
+  firstCourtDayInsertedAsAppearanceDate : Prop
+  form36CertificateCompleted : Prop
+  contraventionDocketOpened : Prop
+  duplicateOriginalNoticeIncludedInDocket : Prop
+  docketTakenToCourtOnFirstCourtDay : Prop
+  complainantInformedOfRightToLaySimultaneousCharge : Prop
+  complainantToldHowToLayCharge : Prop
+  simultaneousChargeApplicable : Prop
+
+def NIWarrantBreachExecutionCompliant
+    (f : NIWarrantBreachExecutionFacts) : Prop :=
+  f.complainantHandsWarrantAndAffidavitToMember ∧
+  (f.documentsInElectronicForm → ¬ f.certificationRequired) ∧
+  (f.memberSuspicionAssessment.SAPSMemberDetermined →
+    f.respondentArrestedImmediatelyOnWarrant) ∧
+  (f.respondentTooIntoxicatedToReceiveNotice →
+    f.respondentArrestedImmediatelyOnWarrant) ∧
+  (f.memberConsidersGroundsInsufficientForArrest →
+    (f.respondentTooIntoxicatedToReceiveNotice →
+      f.respondentArrestedImmediatelyOnWarrant)) ∧
+  (f.memberConsidersGroundsInsufficientForArrest →
+    (¬ f.respondentTooIntoxicatedToReceiveNotice →
+      (f.form36NoticeHandedImmediately ∧
+       f.firstCourtDayInsertedAsAppearanceDate ∧
+       f.form36CertificateCompleted ∧
+       f.contraventionDocketOpened ∧
+       f.duplicateOriginalNoticeIncludedInDocket ∧
+       f.docketTakenToCourtOnFirstCourtDay))) ∧
+  (f.simultaneousChargeApplicable →
+    (f.complainantInformedOfRightToLaySimultaneousCharge ∧
+      f.complainantToldHowToLayCharge))
+
+/-- Topic 15(4): the interim/final and shared/non-shared residence routes
+have different personal-service, document, and deadline requirements. -/
+structure NIProtectionOrderServiceFacts where
+  courtOrderedMemberToServe : Prop
+  complainantAndRespondentShareResidence : Prop
+  interimProtectionOrderToServe : Prop
+  finalProtectionOrderToServe : Prop
+  servedPersonallyOnRespondent : Prop
+  servedByHandOrElectronicallyOnRespondent : Prop
+  interimApplicationAffidavitAndEvidenceIncluded : Prop
+  serviceAsSoonAsPossible : Prop
+  serviceAsSoonAsReasonablyPossible : Prop
+  interimServedWithin24Hours : Prop
+  finalServedWithin48Hours : Prop
+  serviceOrAttemptOccurred : Prop
+  form40ReturnCompleted : Prop
+  form40FiledWithClerkWithin24Hours : Prop
+  complainantCopyAndOriginalWarrantRequired : Prop
+  complainantCopyAndWarrantServedByHand : Prop
+  complainantCopyAndWarrantServedByHandOrElectronically : Prop
+  electronicServiceUsed : Prop
+  deliveryReportOrScreenshotObtained : Prop
+  electronicProofAttachedToReturn : Prop
+  electronicProofFiledWithReturn : Prop
+  unableToServeByHandAfterReasonableSteps : Prop
+  returnOfNonServiceFiledWithClerk : Prop
+  locatingStepsRecordedInPocketBook : Prop
+  SAPS5DiaryCopyAttached : Prop
+  serviceStepsRecordedInSAPS5 : Prop
+  SAPS5Inspected : Prop
+  PocketBookEntryMade : Prop
+  OccurrenceBookEntryMade : Prop
+
+def NIProtectionOrderServiceCompliant
+    (f : NIProtectionOrderServiceFacts) : Prop :=
+  (f.courtOrderedMemberToServe →
+    (if f.complainantAndRespondentShareResidence then
+      ((f.interimProtectionOrderToServe →
+        (f.servedPersonallyOnRespondent ∧
+         f.interimApplicationAffidavitAndEvidenceIncluded ∧
+         f.serviceAsSoonAsPossible ∧ f.interimServedWithin24Hours)) ∧
+       (f.finalProtectionOrderToServe →
+        (f.servedPersonallyOnRespondent ∧
+         f.serviceAsSoonAsReasonablyPossible ∧ f.finalServedWithin48Hours)))
+     else
+      ((f.interimProtectionOrderToServe →
+        (f.servedByHandOrElectronicallyOnRespondent ∧
+         f.interimApplicationAffidavitAndEvidenceIncluded ∧
+         f.serviceAsSoonAsPossible ∧ f.interimServedWithin24Hours)) ∧
+       (f.finalProtectionOrderToServe →
+        (f.servedByHandOrElectronicallyOnRespondent ∧
+         f.serviceAsSoonAsReasonablyPossible ∧ f.finalServedWithin48Hours))))) ∧
+  (f.serviceOrAttemptOccurred →
+    (f.form40ReturnCompleted ∧ f.form40FiledWithClerkWithin24Hours)) ∧
+  (f.complainantCopyAndOriginalWarrantRequired →
+    (if f.complainantAndRespondentShareResidence then
+      f.complainantCopyAndWarrantServedByHand
+     else f.complainantCopyAndWarrantServedByHandOrElectronically)) ∧
+  (f.electronicServiceUsed →
+    (f.deliveryReportOrScreenshotObtained ∧
+      f.electronicProofAttachedToReturn ∧ f.electronicProofFiledWithReturn)) ∧
+  (f.unableToServeByHandAfterReasonableSteps →
+    (f.returnOfNonServiceFiledWithClerk ∧
+      f.locatingStepsRecordedInPocketBook)) ∧
+  (f.courtOrderedMemberToServe →
+    (f.SAPS5DiaryCopyAttached ∧ f.serviceStepsRecordedInSAPS5 ∧
+      f.SAPS5Inspected ∧ f.PocketBookEntryMade ∧ f.OccurrenceBookEntryMade))
+
 /-- Topic 16: all incidents are documented on SAPS 508(a), irrespective
 of whether a criminal offence has been committed. -/
 structure NIIncidentRecordFacts where
