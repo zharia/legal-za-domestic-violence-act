@@ -1295,3 +1295,8 @@ The no-turn-away trigger now includes the complainant's own in-person CSC report
 ### C8 — Topics 7(2) / 8(8) source-language precision (19 December 2026)
 
 The intake fact now uses source-exact "endeavour" terminology and no longer introduces an express "reasonable" qualifier that does not appear in V04.00. The model continues to distinguish making the endeavour from obtaining every useful fact. Model commit `e6fda73732aa7833064eca40686eb1361d14126a`; verification commit `7b5f5e65dd5aee1893122e09219c9ecb67f2527e`. CI pending. C8 remains open.
+
+
+### C8 — Topic 8(5)(c) reporter confidentiality and statutory exception (19 December 2026)
+
+Corrected the absolute confidentiality predicate to preserve the Domestic Violence Act s 2B(3)(b) exception: the adult reporter's identity is confidential unless the interests of justice require otherwise. Updated the Form 3 implementation model and standalone confidentiality predicate. Regressions cover the default rule, disclosure without the exception and disclosure where the exception applies. Model commit `17b3964e355af75a4a429f5893f0aab80d5ba570`; verification commits `a10227166de0df481cacc2a4c1a796d17f79d48c`, `a8891512bab3ef371d69cc960064d7e2e20f4055`. CI pending. C8 remains open.
