@@ -113,3 +113,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest semantic-correction CI:** code commit `02b3f08cea8f40d3dc4243931d3100dd4dc68492` passed [run 50482001067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482001067), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the corrected s 6A legal-effect classification and commencement evidence regressions.
+
+
+**Latest full-graph CI:** code commit `2cca7917a6c9cd5aa97264022980e31937e42433` passed [run 50482420305](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482420305), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the section 2 unconditional-assistance / conditional-notice model and regressions. Later changes in this tranche are source/documentation updates only.
