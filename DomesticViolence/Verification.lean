@@ -3566,13 +3566,32 @@ example : nationalInstructionFrameworkReferences.Nodup :=
   ni_framework_references_are_unique
 
 
+
+private def niSection25SupportedEvidenceBasis : OpenTexturedEvidenceBasis :=
+  { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+    relevantFactorsConsidered := True, reasonsRecorded := True }
+
+private def niSection25UnsupportedSourceEvidenceBasis : OpenTexturedEvidenceBasis :=
+  { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
+    relevantFactorsConsidered := True, reasonsRecorded := True }
+
+private def niSection25ArticleGroundOffence : NIChapter2ArticleGrounds :=
+  { articleConcernedInOffence := True, articleMayAffordEvidence := False,
+    articleIntendedForOffence := False,
+    firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False }
+
+private def niSection25NoArticleGround : NIChapter2ArticleGrounds :=
+  { articleConcernedInOffence := False, articleMayAffordEvidence := False,
+    articleIntendedForOffence := False,
+    firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False }
+
 /-! ## CPA section 25 premises-entry authority regressions -/
 
 private def niSection25ExecutionValid : NIChapter2Section25Execution :=
   { entryAtReasonableTime := True,
     investigationOrPreventionPurpose := False,
     searchForSection20Article := True,
-    section20ArticleGrounds := niArticleGroundOffence,
+    section20ArticleGrounds := niSection25ArticleGroundOffence,
     reasonableGroundsArticleAtPremises := True,
     articleFoundByAuthorisedSearch := True,
     seizureOfArticleFound := True }
@@ -3585,7 +3604,7 @@ private def niSection25WarrantValid : NIChapter2Section25WarrantAssessment :=
     section21_1AListedOffence := False }
 
 private def niSection25BeliefValid : ReasonableBeliefAssessment :=
-  { basis := niSupportedEvidenceBasis,
+  { basis := niSection25SupportedEvidenceBasis,
     decisionMaker := .sapsMember,
     reasonableBeliefFound := True }
 
@@ -3614,7 +3633,7 @@ example :
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
     niSection25WarrantValid, niSection25ExecutionValid,
-    niArticleGroundOffence]
+    niSection25ArticleGroundOffence]
 
 /-- Section 25(1)(a)'s separate State-security/law-and-order meeting
 ground is retained alongside the offence/preparation ground in paragraph (b). -/
@@ -3657,7 +3676,7 @@ example :
 belief that a warrant would issue and a belief that delay would defeat its
 object. -/
 example :
-    NIChapter2PremisesEntryAssessment.AuthorityAvailable
+    NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable
       { entryAttempted := True,
         warrantIssued := False,
         warrantInForce := False,
@@ -3676,7 +3695,7 @@ example :
     OpenTexturedEvidenceBasis.Supported,
     niSection25WarrantValid, niSection25ExecutionValid,
     niSection25WarrantlessValid, niSection25BeliefValid,
-    niArticleGroundOffence, niSupportedEvidenceBasis]
+    niSection25ArticleGroundOffence, niSection25SupportedEvidenceBasis]
 
 example :
     ¬ NIChapter2Section25WarrantlessEntryAssessment.Available
@@ -3691,13 +3710,13 @@ example :
     ReasonableBeliefAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported,
     niSection25BeliefValid, niSection25ExecutionValid,
-    niArticleGroundOffence, niSupportedEvidenceBasis]
+    niSection25ArticleGroundOffence, niSection25SupportedEvidenceBasis]
 
 example :
     ¬ NIChapter2Section25WarrantlessEntryAssessment.Available
       { entryWithoutWarrant := True,
         warrantWouldIssueAssessment :=
-          { basis := niUnsupportedSourceEvidenceBasis,
+          { basis := niSection25UnsupportedSourceEvidenceBasis,
             decisionMaker := .sapsMember,
             reasonableBeliefFound := True },
         delayWouldDefeatObject := True,
@@ -3708,8 +3727,8 @@ example :
     ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported,
-    niSection25ExecutionValid, niArticleGroundOffence,
-    niUnsupportedSourceEvidenceBasis]
+    niSection25ExecutionValid, niSection25ArticleGroundOffence,
+    niSection25UnsupportedSourceEvidenceBasis]
 
 /-- An attempted entry cannot rely on s 25(1)-(3) if its execution does
 not meet the statutory search-purpose/article-ground conditions. -/
@@ -3723,7 +3742,7 @@ example :
           { entryAtReasonableTime := True,
             investigationOrPreventionPurpose := False,
             searchForSection20Article := True,
-            section20ArticleGrounds := niNoArticleGround,
+            section20ArticleGrounds := niSection25NoArticleGround,
             reasonableGroundsArticleAtPremises := True,
             articleFoundByAuthorisedSearch := False,
             seizureOfArticleFound := True },
@@ -3736,8 +3755,8 @@ example :
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
     niSection25WarrantValid, niSection25WarrantlessValid,
-    niSection25ExecutionValid, niArticleGroundOffence,
-    niNoArticleGround]
+    niSection25ExecutionValid, niSection25ArticleGroundOffence,
+    niSection25NoArticleGround]
 
 /-- Under s 25(2), an issued warrant that has already been executed or
 cancelled is no longer an available authority for a fresh entry. -/
@@ -3757,8 +3776,8 @@ example :
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
     niSection25WarrantValid, niSection25ExecutionValid,
-    niSection25WarrantlessValid, niArticleGroundOffence,
-    niNoArticleGround]
+    niSection25WarrantlessValid, niSection25ArticleGroundOffence,
+    niSection25NoArticleGround]
 
 /-- Section 25 is not an abstract fallback where no premises entry was
 attempted; the separate CPA s 22 search route remains independently modelled. -/
