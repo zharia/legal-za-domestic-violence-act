@@ -656,3 +656,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **CI verification:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` passed all workflow steps, including executable model inventory, in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). Earlier failures were stale regression-proof structure/fixture fields after the model refinements; corrected in source and verified. The run does not cover later documentation-only commits.
+
+
+**Final CI confirmation:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` completed successfully in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). All steps passed, including the executable model inventory. The later changes to source audit, ontology, traceability, checklist and progress ledger are documentation-only and are not represented as exact-head CI-tested.
