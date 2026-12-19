@@ -4617,6 +4617,44 @@ namespace DomesticViolenceAct
 example : dvaEnactmentChronology.length = 8 :=
   dva_amendment_chronology_has_eight_events
 
+example : dvaPrimaryAmendmentLinks.length = 5 :=
+  dva_primary_amendment_link_count
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 19" ∧
+      link.dvaProvision = "DVA s 5(1A)" ∧
+      link.effectiveDate = ⟨2005,3,31⟩ :=
+  dva_2003_amendment_links_family_advocate_investigation
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "Schedule 1, item 1" ∧
+      link.dvaProvision = "DVA s 1, definition of court" ∧
+      link.effectiveDate = ⟨2010,8,9⟩ :=
+  dva_2008_amendment_links_court_definition
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "Schedule 1, item 1(a)" ∧
+      link.dvaProvision = "DVA s 18(4)(a)–(b)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ :=
+  dva_2011_amendment_links_section18_4
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "Schedule 1, item 1(b)" ∧
+      link.dvaProvision = "DVA s 18(5)(c)–(d)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ :=
+  dva_2011_amendment_links_section18_5
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 19" ∧
+      link.dvaProvision = "DVA s 17(1)(d)" ∧
+      link.effectiveDate = ⟨2024,4,3⟩ :=
+  dva_2024_amendment_links_section17_false_statement
+
 example :
     ∃ event ∈ dvaEnactmentChronology,
       event.assentDate = some ⟨2022,1,25⟩ ∧
