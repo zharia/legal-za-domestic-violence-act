@@ -2906,26 +2906,44 @@ example :
 
 /-! ## National Instruction topic 21 implementation oversight regressions -/
 
-/-- Topic 21(1): identified member contravention requires disciplinary
-steps and, where applicable, criminal charges. -/
+/-- Topic 21(1): the provincial commissioner must ensure commander
+action after a National Instruction contravention; where a criminal charge
+is applicable, that action must also be ensured and taken. -/
 example :
     NIProvincialImplementationOversightCompliant
       { provincialCommissionerMonitorsCompliance := True
-        memberContraventionIdentified := True
+        memberContraventionOfInstructionIdentified := True
+        provincialCommissionerEnsuresCommanderInstitutesDisciplinarySteps := True
         commanderInstitutedDisciplinarySteps := True
         criminalChargeApplicable := True
-        criminalChargeInstituted := True } := by
+        provincialCommissionerEnsuresCommanderInstitutesCriminalCharge := True
+        commanderInstitutedCriminalCharge := True } := by
   simp [NIProvincialImplementationOversightCompliant]
 
-/-- Topic 21(1) negative: monitoring without the required disciplinary
-steps after a contravention is not compliant. -/
+/-- Topic 21(1) negative: a commander acting without the Provincial
+Commissioner's required oversight/ensuring action is not sufficient. -/
 example :
     ¬ NIProvincialImplementationOversightCompliant
       { provincialCommissionerMonitorsCompliance := True
-        memberContraventionIdentified := True
-        commanderInstitutedDisciplinarySteps := False
-        criminalChargeApplicable := True
-        criminalChargeInstituted := True } := by
+        memberContraventionOfInstructionIdentified := True
+        provincialCommissionerEnsuresCommanderInstitutesDisciplinarySteps := False
+        commanderInstitutedDisciplinarySteps := True
+        criminalChargeApplicable := False
+        provincialCommissionerEnsuresCommanderInstitutesCriminalCharge := False
+        commanderInstitutedCriminalCharge := False } := by
+  simp [NIProvincialImplementationOversightCompliant]
+
+/-- Topic 21(1) boundary: where no criminal charge is applicable, the
+criminal-charge action is not imposed as an additional condition. -/
+example :
+    NIProvincialImplementationOversightCompliant
+      { provincialCommissionerMonitorsCompliance := True
+        memberContraventionOfInstructionIdentified := True
+        provincialCommissionerEnsuresCommanderInstitutesDisciplinarySteps := True
+        commanderInstitutedDisciplinarySteps := True
+        criminalChargeApplicable := False
+        provincialCommissionerEnsuresCommanderInstitutesCriminalCharge := False
+        commanderInstitutedCriminalCharge := False } := by
   simp [NIProvincialImplementationOversightCompliant]
 
 /-- Topic 21(2): because SOP/monitoring/evaluation are permissive powers,
