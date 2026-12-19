@@ -600,3 +600,8 @@ Re-audited the commencement exclusion against the official Act 14/2021, Proclama
 ## Verification checkpoint — 19 December 2026 (section 6A commencement evidence gate)
 
 Code commit `384ce06d99f16e2f241ec50196035f3d8c1081af` passed GitHub Actions [run 50481834763](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50481834763). All steps passed: pinned Lean installation, whitespace, proof-hole scan, aggregate formalisation build and executable inventory. The verified code adds a typed section 6A proclamation evidence record and a status function which will not report commencement without that record. The dated official-source audit remains bounded; it does not certify non-existence of a future or undiscovered proclamation.
+
+
+## Whole-Act catalogue semantic correction — 19 December 2026
+
+A targeted audit found that the two s 6A rows in `WholeAct.lean` were incorrectly classified under `referralAndRiskAssessment`. Added a dedicated `repositoryEstablishmentAndGovernance` legal-effect constructor and reclassified both repository establishment and governance rows. Added Verification regressions for the s 6A(1) source/effect mapping and the evidence-derived commencement state. This corrects a concrete semantic misclassification; the remaining 91 ActRule rows and all other catalogue fields still require the broader B2 audit.
