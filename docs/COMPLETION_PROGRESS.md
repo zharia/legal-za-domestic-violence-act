@@ -1384,3 +1384,14 @@ Added four positive/negative regressions in `DomesticViolence/Verification.lean`
 Added two negative regressions to `DomesticViolence/Verification.lean`. First, FCA s 102(1)(c)'s inclination-to-violence or substance-dependence risk factors, without an independent CPA s 20(a)–(c) ground or the specific physical/mental-condition incapacity/danger test in s 20(d), do not establish an article-seizure ground. Second, an article outside FCA s 110(1)'s enumerated firearms-control scope is rejected even where consent to search is asserted. The source record now explains why the FCA s 102(1)(c) unfitness criteria do not expand CPA s 20(d), and why NI 10(4)'s “any weapon” wording is not treated as enlarging FCA s 110(1).
 
 This closes the two specific model-construction questions at the text/interface level. It does not resolve whether SAPS intended a wider operational scope in NI 10(4); that remains for authoritative clarification or independent legal review. Exact-head CI pending.
+
+
+## 19 December 2026 — FCA section 102 commencement correction
+
+A source audit found that the prior implementation had treated several enacted amendment provisions as operative merely because they appeared in later consolidated displays. This was corrected against the original Government Gazette publication of FCA 60 of 2000, the SAPS-hosted Juta consolidation updated to 22 February 2013, the Government's Act 28 of 2006 commencement record, and the commencement notices for 2010/2012.
+
+The operative s 102(2)(e) firearm rule is already present in the original 2001 Act: the Registrar may not rely solely on the same conviction facts where a court determined under s 103(1) or (2) that the person is not unfit. The 2006 amendment's replacement extends that protection to muzzle-loading firearms and is marked as awaiting proclamation. The proposed s 102(2)(c) evidence-specific formulation and s 102(2A) non-attendance inquiry power are also marked uncommenced in the SAPS/Juta and SAFLII annotations. The Protection from Harassment Act s 21 insertion of s 102(1)(aA) and FCA s 30(d) insertion of s 102(1)(f) are likewise shown as awaiting proclamation in the source set.
+
+The Lean model now distinguishes the operative pre-amendment s 102(2) procedure from the uncommenced 2006 amendment variants. Active tests cover due consideration and the operative firearm prior-court safeguard; separate tests cover the proposed evidence-specific rule, muzzle-loader extension and s 102(2A) inquiry route. The source note records the commencement boundary and source links.
+
+**Verification status:** source and code changes are committed; exact-head pinned Lean CI must pass before this correction is considered verified. The commencement review did not identify a proclamation bringing Act 28 of 2006 s 24 into force; a release-grade currency audit remains open.
