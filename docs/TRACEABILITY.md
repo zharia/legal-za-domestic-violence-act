@@ -688,3 +688,17 @@ The formalisation remains distinct from the Act s 3A entry model. The source wor
 
 
 **CI verification:** model commit `562d2a0af78b6a9572f071480a81fb08b0df3251` and regression commit `f220a9c1030c8c613b7ba5b7222dacc1851dafed` passed the full pinned Lean workflow in [run 50518750549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518750549). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all completed successfully. No check was bypassed. Later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+## Topic 10(3)–(4) — arrest and weapon seizure statutory traceability
+
+| Source provision | Statutory/Instruction rule | Lean representation | Verification |
+|---|---|---|---|
+| NI 10(3)(b); DVA s 3(1) | Instruction suspicion wording kept distinct from amended Act's scene-attendance, domestic-violence-act and offence conditions | NIParagraph10_3bInstructionThreshold; DVASection3_1ArrestPowerAvailable; NIParagraph10_3bDiscretionaryArrestAvailable | Supported assessment; statutory gateway blocks Instruction-only overreach |
+| NI 10(3)(c); DVA s 3(2) | Instruction suspicion trigger is not equated with Act reasonable-grounds belief; statutory threshold drives mandatory arrest | NIParagraph10_3cInstructionThreshold; DVASection3_2ArrestRequired; NIParagraph10_3cInstructionStatutoryConflict | Suspicion-only conflict; statutory belief independently sufficient; all suspected respondents |
+| NI 10(4); FCA s 110(1)–(2); CPA s 20 | Listed article scope and CPA article grounds, including FCA-added s 20(d) | NIChapter2ArticleGrounds; NIChapter2WarrantlessSearchAssessment | Article-scope and statutory-ground negative/positive cases |
+| FCA s 110(1); CPA s 22 | Warrantless route: consent, or reasonable grounds for warrant plus delay defeating object | NIChapter2WarrantlessSearchAssessment.Available | Consent, urgent route, and missing-urgency regressions |
+| CPA s 27 | Force reasonably necessary; audible demand/purpose notice unless destruction/disposal exception | NIChapter2ForceAssessment.Compliant | Necessity and demand/exception regressions |
+| NI 10(4); FCA s 102(1)(a)–(e) | Five statutory purposes enumerated separately | NISection102PurposeGrounds.Satisfied | Individual category and empty-ground regressions |
+
+**Unresolved:** the Instruction's “any weapon” wording versus FCA s 110(1)'s enumerated article scope, and whether risk factors such as inclination to violence or substance dependence alone satisfy CPA s 20 where the FCA s 110(2) addition is limited to physical/mental condition causing incapacity or danger. No extra seizure authority is inferred.
