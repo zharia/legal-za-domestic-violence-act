@@ -2,6 +2,14 @@
 
 This repository contains a developing Lean 4 formalisation of the South African **Domestic Violence Act 116 of 1998**, using the supplied consolidated text, delegated instruments and repository ontology as its source corpus. Its present status is partially complete.
 
+## Controlling scope and gold path
+
+**The primary deliverable is a faithful, source-grounded formalisation of the Domestic Violence Act 116 of 1998 as enacted and amended.** This repository is not a general-purpose formalisation of every statute or operational instrument connected to domestic violence.
+
+Execution is dependency-ordered: **(A) reconstruct the authoritative, effective-dated Act → (B) formalise every operative Act provision → (C/D) reconcile only the delegated instruments and forms needed to implement or understand those provisions → (E) model only the minimum external-law interfaces required by a specific Act dependency → (F) verify, document and obtain independent legal review.**
+
+The next task must be selected from the [controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md) in that order. No adjacent statute or instrument may become a parallel project merely because it is referenced in the repository. External-law work is in scope only where its exact dependency on a Domestic Violence Act provision is identified and necessary to complete that provision. Existing code and prior work do not authorise scope expansion. See the mandatory [agent scope lock](AGENTS.md#scope-lock--mandatory-not-optional).
+
 ## Build and run
 
 Requirements: Lean 4 and Lake, pinned by `lean-toolchain`.
