@@ -1490,12 +1490,11 @@ example :
       { reportReceivedByCSCOrMember := True
         reportTreatedSeriously := True
         noComplainantTurnedAway := True
-        actionTakenUnderParagraph8 := True } ∧
+ ∧
     ¬ NIComplaintReceptionCompliant
       { reportReceivedByCSCOrMember := True
         reportTreatedSeriously := True
-        noComplainantTurnedAway := True
-        actionTakenUnderParagraph8 := False } := by
+        noComplainantTurnedAway := False } := by
   constructor <;> simp [NIComplaintReceptionCompliant]
 
 /-- A criminal-charge/docket obligation is deliberately not folded into
@@ -1505,7 +1504,7 @@ example :
       { reportReceivedByCSCOrMember := True
         reportTreatedSeriously := True
         noComplainantTurnedAway := True
-        actionTakenUnderParagraph8 := True } := by
+ := by
   simp [NIComplaintReceptionCompliant]
 
 /-- National Instruction topic 15(1): service and reporting of safety
@@ -3154,7 +3153,7 @@ example :
         personTreatedProfessionally := True,
         personReassuredReportTakenSeriouslyAndInvestigated := True,
         personTurnedAway := False,
-        actionTakenUnderParagraph8 := True } ∧
+ ∧
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True,
         inPersonReportByOtherThanComplainantAtCSC := False,
@@ -3170,7 +3169,7 @@ example :
         personTreatedProfessionally := True,
         personReassuredReportTakenSeriouslyAndInvestigated := True,
         personTurnedAway := False,
-        actionTakenUnderParagraph8 := True } := by
+ := by
   constructor <;> simp [NIComplaintIntakeDispatchCompliant]
 
 
@@ -6068,7 +6067,7 @@ example :
         personTreatedProfessionally := False
         personReassuredReportTakenSeriouslyAndInvestigated := False
         personTurnedAway := False
-        actionTakenUnderParagraph8 := False } := by
+        noComplainantTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
 /-- Dispatch cannot be treated as compliant if the receiving official makes
@@ -6089,7 +6088,7 @@ example :
         personTreatedProfessionally := False
         personReassuredReportTakenSeriouslyAndInvestigated := False
         personTurnedAway := False
-        actionTakenUnderParagraph8 := False } := by
+        noComplainantTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
 
