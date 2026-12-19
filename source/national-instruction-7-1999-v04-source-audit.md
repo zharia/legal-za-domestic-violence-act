@@ -81,6 +81,17 @@ The search and seizure are distinct exercises of the permissive power. A search 
 
 NIIncidentWeaponSeizureFacts now distinguishes warrantless search from warrantless seizure. Both exercises require the member-attributed reason-to-believe gateway and the s 102 purpose; seizure requires an arm/ammunition seizure, while a search-only route does not. A firearm seizure requires the licensing check and, if unlicensed, the docket charge. Positive and negative regressions preserve the discretionary search-only route and the post-seizure duties.
 
+### 3.4 Topics 11–13: assistance, shelter and medical treatment (printed pp. 26–29)
+
+Topic 11(1) makes docket opening and registration conditional on a criminal charge being laid by the complainant; counselling/conciliation cannot be used to avoid that duty. Paragraph 11(2) requires assistance reasonably required when the member locates the complainant after receiving a complaint or the complainant reports at the CSC. Paragraph 11(3)(a) separately requires assistance required by station orders, including assistance to lay a criminal charge. Family/friend contact is a qualified discretionary power only where reasonable. Paragraph 11(4) requires an Occurrence Book record at the CSC, with a CAS number if a docket is opened, or a Pocket Book (SAPS 206) record elsewhere. Paragraph 11(5) requires compliance with National Instruction 2 of 2012 where a member attends to the complainant; the external instruction's detailed procedure is not inferred here.
+
+Topic 12 requires suitable-shelter assistance or arrangements, compliance with station orders, and at least provision of local organisation names/contact numbers/addresses. Contacting an organisation and arranging transport are request-triggered; organisation contact is additionally qualified by reasonable possibility. Police-vehicle shelter transport is a last resort, only if a vehicle is available and no other transport exists, with the complainant informed of own-risk transport. Assistance records use the same CSC/other-location split.
+
+Topic 13 requires the member to ask whether medical treatment is required and, if so, assist or arrange it. A criminal charge triggers issue of both J88 and SAPS 308 for completion by a registered medical practitioner. Where possible and transport is available, the member must arrange transport to the practitioner. Police-vehicle medical transport is only a last resort where a vehicle is available and no other transport exists, with an own-risk warning. Medical-assistance records additionally describe injuries observed by the member.
+
+The model was corrected in this increment: the National Instruction 2 of 2012 referral is now conditional on attendance to the complainant, rather than imposed on every generic assistance record; the docket trigger is explicitly a charge laid by the complainant; station-order assistance is separately mandatory when required; and shelter/medical station-order compliance is explicit. Added regressions for the conditional NI 2/2012 boundary, station-order omission, missing CAS number and missing observed-injury record. Existing shelter/medical conditional and last-resort transport tests remain. This does not claim to formalise the external NI 2/2012 procedure itself.
+
+
 ## 4. Other high-value operative clusters verified
 
 The source confirms, among other matters:
