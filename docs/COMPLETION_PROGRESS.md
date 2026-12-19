@@ -357,3 +357,10 @@ Added `DomesticViolence/Repository.lean`, imported into the aggregate. It models
 Crucially, the operative implementation predicate is conditional on section 6A being commenced. The current status remains `awaitingPresidentialProclamation`: Proclamation 117 of 2023 expressly excluded section 6A, the Justice 2023/24 Annual Report recorded it as not finalised, and the Minister's 3 December 2025 reply again stated it remained excluded. No later commencement proclamation was located in the targeted official-source search. This is not a complete Gazette search or proof that no later instrument exists.
 
 Added regression examples, Main inventory output and `source/section-6a-repository-governance.md`; checklist and currency records updated. Actual administrator appointment, final directives/regulations, parliamentary submission and commencement evidence remain outstanding.
+
+
+## 19 December 2026 — National Instruction 7/1999 operational formalisation increment
+
+Added `DomesticViolence/NationalInstruction.lean`, imported into the aggregate. It formalises operational clusters for station-commander support directories; complaint reception and no-turn-away safeguards; private-premises entry safeguards; shelter/medical/Form 1 assistance; safety-monitoring service and expiry reporting; firearm licence checks; breach response with the four risk factors and intoxication exception; electronic service proof/non-service records; SAPS 508(a) incident recording; monthly misconduct reporting deadlines; member-involved incidents; and implementation responsibilities.
+
+Added regression examples, Main inventory output and `source/national-instruction-7-1999-formalisation.md`. This is not full paragraph-level formalisation of the 57-page instruction. Detailed station orders, every CSC response subparagraph, complete shelter/medical workflows, firearms procedures, all report data fields and cross-referenced National Instructions remain open. The original source record continues to distinguish the 21-topic index from full semantic coverage.
