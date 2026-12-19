@@ -413,6 +413,57 @@ def Form6AField.group : Form6AField → Form6AFieldGroup
     .commissionerAreaForWhichAppointed | .commissionerWorkAddress =>
       .executionAndCommissioning
 
+
+inductive Form6AFieldApplicability
+  | alwaysDisplayed
+  | representativeApplication
+  | writtenConsentObtained
+  | consentExceptionApplies
+  | affectedPersonsPresent
+  | witnessesAvailable
+  deriving DecidableEq, Repr
+
+def Form6AField.applicability : Form6AField → Form6AFieldApplicability
+  | .complainantSurname | .complainantFullNames |
+    .complainantIdentityNumberOrDateOfBirth | .complainantGender |
+    .complainantRace | .complainantDisabilityType | .complainantMaritalStatus |
+    .complainantHomeOrTemporaryAddress | .complainantHomeContactTelephone |
+    .complainantCellNumberForProgressMessages | .complainantEmail |
+    .complainantAudioVisualHearingPreference | .complainantAudioVisualLinkContact |
+    .complainantOtherSocialMediaContact | .complainantWorkAddress |
+    .complainantWorkTelephone | .complainantRelationshipToRespondent |
+    .complainantOccupation => .alwaysDisplayed
+  | .representativeSurname | .representativeFullNames |
+    .representativeIdentityNumberOrDateOfBirth | .representativeGender |
+    .representativeRace | .representativeDisabilityType |
+    .representativeMaritalStatus | .representativeEmail |
+    .representativeWorkAddress | .representativeWorkTelephone |
+    .representativeOccupation | .representativeReasonsForApplyingOnBehalf |
+    .writtenConsentObtained => .representativeApplication
+  | .writtenConsentAttached => .writtenConsentObtained
+  | .consentExceptionChildCannotBringApplication |
+    .consentExceptionPersonWithMentalDisability |
+    .consentExceptionUnconscious |
+    .consentExceptionUnableToProvideConsentReason => .consentExceptionApplies
+  | .affectedPersonNameAgeAndRelationship |
+    .mannerAffectedPersonsAreAffected |
+    .affectedPersonDisabilityDetails => .affectedPersonsPresent
+  | .witnessNameAndContactDetails => .witnessesAvailable
+  | .complainantOrRepresentativeSignature | .dateOfSignature |
+    .deponentUnderstandsDeclarationAnswer | .deponentObjectionToOathAnswer |
+    .deponentOathBindingOnConscienceAnswer | .oathOrAffirmationPlace |
+    .oathOrAffirmationDate | .deponentSignatureThumbprintOrMarkWitnessed |
+    .commissionerSignature | .commissionerFullNames | .commissionerDesignation |
+    .commissionerAreaForWhichAppointed | .commissionerWorkAddress =>
+      .alwaysDisplayed
+
+inductive Form6AFieldPrivacy
+  | officeUseOnlyNotForRespondentService
+  deriving DecidableEq, Repr
+
+def Form6AField.privacy (_ : Form6AField) : Form6AFieldPrivacy :=
+  .officeUseOnlyNotForRespondentService
+
 def Form6AField.multiplicity : Form6AField → Form6AFieldMultiplicity
   | .affectedPersonNameAgeAndRelationship
   | .mannerAffectedPersonsAreAffected
