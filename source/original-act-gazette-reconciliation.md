@@ -78,3 +78,8 @@ The replacement must not be treated as a mere insertion of new definitions. It d
 
 
 **Markup correction (20 December 2026):** Act 14 of 2021 s 2 prints the domestic-relationship limb as `share or [recently] shared the same residence`. Under the Gazette's express convention, “recently” is omitted from the operative replacement. The current consolidated transcription's `share or shared` is correct on this point. The prior description of this as an insertion was erroneous and has been corrected in `source/section-1-lineage-audit.md` and `source/primary-act-amendment-chronology.md`.
+
+
+## Sections 2 and 3 — original text and amendment lineage (20 December 2026)
+
+The original s 2 and s 3 wording on GG 19537, printed folio 6, has been compared with Act 14 of 2021 ss 3, 5 and 6. Section 2(a) and (b) remain unchanged in the checked amendment record; s 2(c) was substituted, retaining its reasonable-possibility condition and changing “his or her” to “their”. The original single discretionary s 3 arrest power was wholly replaced by distinct discretionary and mandatory arrest routes in s 3(1)–(2), plus a non-SAPS peace-officer assistance duty in s 3(3). New s 3A was inserted after s 3. The amendments commenced on 14 April 2023; the s 6A exception does not defer them. Full locator and limitation record: source/sections-2-and-3-historical-text-lineage-audit.md.
