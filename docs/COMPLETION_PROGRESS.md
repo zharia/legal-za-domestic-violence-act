@@ -1706,3 +1706,15 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Added `source/section-1-gazette-transcription-corrections.md` and updated the statutory collation and controlling checklist.
 
 **Boundary:** this is a bounded source-transcription correction, not the full 52-term redline or Act-wide page-image review. No Lean code/tests changed and no build/test result is claimed. A1/A2/A5 remain open.
+
+
+## A1/A2 — Principal Act amendment-currency review (20 December 2026)
+
+**DVA anchor:** Act 116 of 1998 and its amendment lineage. **Acceptance criterion:** check the current official Act source record for later principal-Act amendments and distinguish amendments to the Act from delegated instruments made under it.
+
+- Reviewed the current South African Government Domestic Violence Act landing page. It continues to list five amending Acts: 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023.
+- Investigated the 2026 Gazette item GN R.7372, GG 54519, 17 April 2026, printed p. 17. It is expressly made under DVA s 19(1) and amends regulation 1(1) by inserting “sign”; it is a Regulations amendment, not a principal-Act amendment.
+- Recorded the source hierarchy, classification and bounded-search limitation in `source/primary-act-currency-review-2026-12-20.md`; cross-referenced it from the principal amendment chronology and A1 checklist.
+- No later principal-Act amendment was identified in this bounded review. This is not a claim that every Gazette or unindexed instrument has been exhaustively searched. The GN R.7372 definition is left for the C/D regulations workstream; no scope expansion was undertaken here.
+
+**Verification boundary:** documentation/source-currency increment only. No Lean, ontology or tests changed; no build or CI success is claimed. A1/A2 remain open for full paragraph redline, historical text intervals, transitional/savings analysis and complete source reconciliation.
