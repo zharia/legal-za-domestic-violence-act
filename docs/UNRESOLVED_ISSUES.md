@@ -44,3 +44,8 @@ An item closes only when its closure evidence is linked here and in the progress
 
 
 | U-026 | High — partially resolved | Sections 3 and 3A arrest and evidence-entry semantics | New Lean models distinguish s 3(1) discretionary arrest from s 3(2) mandatory arrest, encode s 3(3) non-SAPS assistance qualifications, and model s 3A report/physical-violence/information-holder entry thresholds, audible demand, purpose notice and force necessity. Source record: `source/sections-3-3a-arrest-and-entry.md`. | Complete CPA arrest-ground and custody/release interfaces; reconcile National Instruction 7/1999 paragraph-by-paragraph; model arrest execution, constitutional rights, general force rules, statement-taking/admissibility and complete s 18B operational standards; add full positive/negative scenario suite and independent legal review. |
+
+
+## CI status confirmation — 19 December 2026
+
+The section 3/3A exact-code workflow [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816) completed successfully for `9a1178063ade50492759ef05c51511c7ec432564`. This resolves the pending CI-status question only. It does not resolve any substantive legal/source blocker. The repository remains not release-ready pending the open checklist, especially full Act currency reconciliation, operative sections 4–19A, missing departmental/prosecutorial instruments and reports, form schemas, source-to-Lean coverage, semantic audit and independent legal review.
