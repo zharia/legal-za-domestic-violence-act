@@ -924,3 +924,6 @@ Also removed the unused parallel Boolean `VariationApplication` model from `Proc
 Replaced the two bare section 4A notice-issuance propositions with typed assessments. Joint residence now requires `ReasonableBeliefAssessment.CourtDetermined`; the personal-safety threat requires `ReasonableSuspicionAssessment.CourtDetermined`. The sworn/affirmed-information requirement and discretionary "may issue" structure are preserved. Added negative regressions rejecting an applicant's belief and a peace officer's suspicion as substitutes for the court's findings. Updated the section 4 source record, B10 audit, traceability, checklist and README.
 
 **Code commits:** `505825f108294f80fc07dacf9e5eaedc2a667cca`, `4bb17e796cb1e5f9b7ad6580aac58a674857b3f3`, `c4701470468040cd55019737b73545e07f785557`. Exact-head CI is pending; no pass is claimed.
+
+
+**Verification passed:** exact code commit `c4701470468040cd55019737b73545e07f785557` passed pinned Lean CI [run 50503147369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503147369), including the complete model inventory. Section 4A court-attribution regressions are verified.
