@@ -185,7 +185,7 @@ example (f : Section3ArrestFacts) (h : Section3MayArrest f) :
       f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
       f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
       f.offenceUnderAnyLaw := by
-  exact ⟨h.2.1,h.2.2.1.1,h.2.2.1.2,h.2.2.2.2⟩
+  exact ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
 
 /-- Section 3(2): mandatory arrest has the distinct reasonable-belief and
 violence-element threshold. -/
