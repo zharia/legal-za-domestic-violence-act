@@ -1848,3 +1848,17 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - No additional transcription defect was identified in this targeted comparison. Recorded the result in `source/sections-7-to-12-historical-text-lineage-audit.md`. No Lean/model/test changes.
 
 **Verification boundary:** targeted page-image cross-check, not a complete retained-text redline. No exact-head CI result is claimed. A1/A2 remain open.
+
+
+## Return to substantive Act formalisation — 20 December 2026
+
+The user expressly directed that work return to formalising the Act and stop character-level reconciliation. The active execution priority is therefore checklist B, using the existing consolidated text, amendment maps and provision-specific source notes. No A1/A2 closure is claimed; the remaining source limitations are retained as documented risks, but no further token-level redline or transcription pass is undertaken absent renewed authorisation.
+
+### DVA sections 13(2) and 14
+
+- Added `Section13FinancialAssistanceScheme` and `Section13FinancialAssistanceProvisionRequired` in `DomesticViolence/ProceedingsAndCosts.lean`. The predicate captures the s 13(2) duty that the regulations provide State financial assistance for fees of any service under the Act to both complainants and respondents who lack means. It deliberately models the required scope of the regulatory scheme, not a direct individual payment entitlement.
+- Added a projection theorem and positive/negative regressions in `DomesticViolence/Verification.lean`; a scheme covering complainants but not respondents fails.
+- Corrected the s 14 `ActRule` actor in `DomesticViolence/WholeAct.lean` from complainant to the new precise `partyToProceedings` actor. The substantive `Section14RepresentationEntitlement` remains an entitlement, not a duty to retain counsel. Added positive and non-party negative regressions.
+- Updated the ontology, source-to-Lean traceability, checklist and active execution instructions to reflect the return to B work.
+- Primary provision basis: DVA s 13(2) and s 14 in `source/domestic-violence-act-116-of-1998.md`; amendment chronology records no later amendment to these provisions in the checked register. This is not an independent certification of the complete amendment corpus.
+- Verification: pending exact-head Lean build and CI at the time of this entry. No claim of compilation or CI success is made.
