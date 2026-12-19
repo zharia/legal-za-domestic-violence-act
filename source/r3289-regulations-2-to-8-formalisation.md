@@ -53,3 +53,19 @@ Regulation 14 distinguishes a witness subpoena (Form 14) from a subpoena to prod
 For production, the material is due before noon on the day before hearing, by hand, electronically if practical or portal if practical. Objections must be written before that deadline, notify the clerk in person/electronically with grounds, and be raised by attendance at the hearing. Audio-visual testimony has a conditional branch: the link is sent before hearing; if the witness fails to attend, proof of link and any response is submitted; if unable to connect, the witness reports the inability to the clerk for assistance.
 
 The Lean model preserves witness and production routes, conditional hand-copy and audio-visual requirements, the 10-day minimum, pre-hearing production and objection deadlines, and the audio-visual failure/assistance branches.
+
+
+## Regulations 15–22 — ECSP direction, evidence and tariff workflow
+
+The model now formalises the provider-facing sequence:
+
+- **Reg 15:** Form 16 direction, hand/electronic service and ICMS capture of the direction/return; if a tariff order is made after inquiry, Form 17 and service on the person liable to pay.
+- **Reg 16:** provider Form 18 affidavit sent to clerk by hand/electronically; clerk uploads/captures and submits to court.
+- **Reg 17:** provider extension/cancellation application on Form 19 affidavit, filed by hand/electronically; clerk captures and submits.
+- **Reg 18:** Form 20 additional-evidence request, provider service and capture of request/return; Form 21 provider affidavit; clerk capture and submission to court.
+- **Reg 19:** Form 22 outcome served on provider; clerk captures form and return on ICMS/repository.
+- **Reg 20:** Form 23 removal order and immediate electronic service no later than one hour after order; conditional provider Form 24 challenge within 14 days after service; conditional Form 25/26 additional-evidence request/affidavit; and Form 27 variation/set-aside order only where court is satisfied of good cause.
+- **Reg 21:** provider changes of particulars are notified to the communications DG in writing; the provider list is available on the department's internal website and transmitted by the communications DG to the Justice DG by email or hand delivery.
+- **Reg 22:** a State tariff-refund order, if made, must correspond substantially with Form 28.
+
+Conditionality is preserved: the model does not require a tariff order, provider challenge, additional-evidence request, good-cause variation, or State refund where that procedural event has not occurred. It does not infer the underlying section 5B merits or tariff quantum.
