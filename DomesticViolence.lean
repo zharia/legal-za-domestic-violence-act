@@ -20,6 +20,7 @@ import DomesticViolence.Offences
 import DomesticViolence.ElectronicCommunications
 import DomesticViolence.Repository
 import DomesticViolence.NationalInstruction
+import DomesticViolence.NationalInstructionFrontMatter
 import DomesticViolence.NationalInstructionAudit
 import DomesticViolence.DelegatedInstrumentRegister
 import DomesticViolence.PrescribedFormRegister
