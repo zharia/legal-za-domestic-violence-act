@@ -709,9 +709,9 @@ structure NIWarrantBreachExecutionFacts where
   documentsInElectronicForm : Prop
   certificationRequired : Prop
   memberSuspicionAssessment : ReasonableSuspicionAssessment
+  harmAssessment : NIBreachResponseFacts
   respondentArrestedImmediatelyOnWarrant : Prop
   memberConsidersGroundsInsufficientForArrest : Prop
-  respondentTooIntoxicatedToReceiveNotice : Prop
   form36NoticeHandedImmediately : Prop
   firstCourtDayInsertedAsAppearanceDate : Prop
   form36CertificateCompleted : Prop
@@ -726,15 +726,15 @@ def NIWarrantBreachExecutionCompliant
     (f : NIWarrantBreachExecutionFacts) : Prop :=
   f.complainantHandsWarrantAndAffidavitToMember ∧
   (f.documentsInElectronicForm → ¬ f.certificationRequired) ∧
+  NIBreachResponseCompliant f.harmAssessment ∧
   (f.memberSuspicionAssessment.SAPSMemberDetermined →
-    f.respondentArrestedImmediatelyOnWarrant) ∧
-  (f.respondentTooIntoxicatedToReceiveNotice →
-    f.respondentArrestedImmediatelyOnWarrant) ∧
+    (f.respondentArrestedImmediatelyOnWarrant ∧
+      f.harmAssessment.respondentArrested)) ∧
   (f.memberConsidersGroundsInsufficientForArrest →
-    (f.respondentTooIntoxicatedToReceiveNotice →
+    (f.harmAssessment.respondentTooIntoxicatedToReceiveNotice →
       f.respondentArrestedImmediatelyOnWarrant)) ∧
   (f.memberConsidersGroundsInsufficientForArrest →
-    (¬ f.respondentTooIntoxicatedToReceiveNotice →
+    (¬ f.harmAssessment.respondentTooIntoxicatedToReceiveNotice →
       (f.form36NoticeHandedImmediately ∧
        f.firstCourtDayInsertedAsAppearanceDate ∧
        f.form36CertificateCompleted ∧
