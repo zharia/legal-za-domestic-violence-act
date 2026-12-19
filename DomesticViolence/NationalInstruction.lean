@@ -214,4 +214,133 @@ def NIImplementationCompliant (f : NIImplementationFacts) : Prop :=
     f.stationCommanderEnsuresImplementation ∧
     f.membersInformedOfResponsibilities
 
+
+/-- Topic 6 additional station-command implementation controls: periodic
+directory maintenance, operational availability and member capability. -/
+structure NIStationCommanderOperationalControls where
+  supportDirectoryReviewedAtLeastEverySixMonths : Prop
+  directoryCopiesAvailableInCSCAndPatrolVehicles : Prop
+  localStationOrdersIssued : Prop
+  radioControlRoomGivenRelevantContactDetails : Prop
+  membersReceiveRegularDomesticViolenceTraining : Prop
+
+def NIStationCommanderOperationalControlsCompliant
+    (f : NIStationCommanderOperationalControls) : Prop :=
+  f.supportDirectoryReviewedAtLeastEverySixMonths ∧
+  f.directoryCopiesAvailableInCSCAndPatrolVehicles ∧
+  f.localStationOrdersIssued ∧
+  f.radioControlRoomGivenRelevantContactDetails ∧
+  f.membersReceiveRegularDomesticViolenceTraining
+
+/-- Topics 7–8 additional intake route: a third-party report is dispatched
+to a member without delay and the correct statutory reporting form is used. -/
+structure NIComplaintDispatchFacts where
+  thirdPartyReportReceivedByTelephoneOrInPerson : Prop
+  memberDispatchedWithoutDelay : Prop
+  reporterDetailsAndIncidentFactsRecorded : Prop
+  functionaryReportReceived : Prop
+  form2FunctionaryReportCompleted : Prop
+  adultReportReceived : Prop
+  form3AdultReportCompleted : Prop
+  criminalOffenceDisclosed : Prop
+  investigationDocketOpened : Prop
+
+def NIComplaintDispatchCompliant (f : NIComplaintDispatchFacts) : Prop :=
+  (f.thirdPartyReportReceivedByTelephoneOrInPerson →
+    (f.memberDispatchedWithoutDelay ∧
+     f.reporterDetailsAndIncidentFactsRecorded)) ∧
+  (f.functionaryReportReceived → f.form2FunctionaryReportCompleted) ∧
+  (f.adultReportReceived → f.form3AdultReportCompleted) ∧
+  (f.criminalOffenceDisclosed → f.investigationDocketOpened)
+
+/-- Topics 11–13 expanded assistance: transport/shelter and medical
+documentation are conditional on the complainant's identified needs. -/
+structure NIAssistanceDocumentationFacts where
+  shelterOrTransportNeeded : Prop
+  suitableShelterIdentified : Prop
+  transportToShelterArranged : Prop
+  medicalTreatmentNeeded : Prop
+  medicalFacilityContactedOrReferralMade : Prop
+  J88RequestedWhereRelevant : Prop
+  SAPS308CompletedWhereRelevant : Prop
+  complainantInformedOfMedicalAndShelterOptions : Prop
+
+def NIAssistanceDocumentationCompliant
+    (f : NIAssistanceDocumentationFacts) : Prop :=
+  (f.shelterOrTransportNeeded →
+    (f.suitableShelterIdentified ∧ f.transportToShelterArranged)) ∧
+  (f.medicalTreatmentNeeded →
+    (f.medicalFacilityContactedOrReferralMade ∧
+     f.J88RequestedWhereRelevant ∧ f.SAPS308CompletedWhereRelevant)) ∧
+  f.complainantInformedOfMedicalAndShelterOptions
+
+/-- Topic 15(1) separates the member's service return from the expiry report:
+the return is filed within 12 hours; the expiry report within 48 hours. -/
+structure NISafetyMonitoringReturnFacts where
+  noticeReceivedForService : Prop
+  noticeServedWithin24Hours : Prop
+  complainantContactedImmediatelyAfterService : Prop
+  serviceReturnFiledWithin12Hours : Prop
+  unableToServeRespondent : Prop
+  nonServiceReturnFiledWithin12Hours : Prop
+  expiryReportFiledWithin48Hours : Prop
+
+def NISafetyMonitoringReturnCompliant
+    (f : NISafetyMonitoringReturnFacts) : Prop :=
+  f.noticeReceivedForService →
+    (f.noticeServedWithin24Hours ∧
+     f.complainantContactedImmediatelyAfterService ∧
+     (f.unableToServeRespondent →
+       f.nonServiceReturnFiledWithin12Hours) ∧
+     (¬ f.unableToServeRespondent →
+       f.serviceReturnFiledWithin12Hours) ∧
+     f.expiryReportFiledWithin48Hours)
+
+/-- Topic 16 record-keeping extends beyond the initial SAPS 508(a) incident
+report to the prescribed register and process/file-control records. -/
+structure NIIncidentRecordControls where
+  incidentOccurred : Prop
+  SAPS508aCompleted : Prop
+  SAPS508bCompletedWhereRequired : Prop
+  domesticViolenceRegisterUpdated : Prop
+  docketAndProcessFileControlMaintained : Prop
+
+def NIIncidentRecordControlsCompliant (f : NIIncidentRecordControls) : Prop :=
+  f.incidentOccurred →
+    (f.SAPS508aCompleted ∧
+     f.SAPS508bCompletedWhereRequired ∧
+     f.domesticViolenceRegisterUpdated ∧
+     f.docketAndProcessFileControlMaintained)
+
+/-- Topic 19: monthly incident reports are distinct from the misconduct
+returns in topics 17–18. -/
+structure NIIncidentMonthlyReportingFacts where
+  monthlyIncidentReturnSubmitted : Prop
+  stationCountsAndParticularsIncluded : Prop
+  districtConsolidationSubmitted : Prop
+  provincialConsolidationSubmitted : Prop
+
+def NIIncidentMonthlyReportingCompliant
+    (f : NIIncidentMonthlyReportingFacts) : Prop :=
+  f.monthlyIncidentReturnSubmitted ∧
+  f.stationCountsAndParticularsIncluded ∧
+  f.districtConsolidationSubmitted ∧
+  f.provincialConsolidationSubmitted
+
+/-- Topic 21 provincial implementation controls remain operational duties
+and do not change the statutory commencement date. -/
+structure NIProvincialImplementationFacts where
+  provincialMonitoringConducted : Prop
+  implementationProblemsEscalated : Prop
+  nonComplianceAddressedThroughDisciplineOrCriminalProcessWhereApplicable : Prop
+  stationAndMemberImplementationConfirmed : Prop
+
+def NIProvincialImplementationCompliant
+    (f : NIProvincialImplementationFacts) : Prop :=
+  f.provincialMonitoringConducted ∧
+  f.implementationProblemsEscalated ∧
+  f.nonComplianceAddressedThroughDisciplineOrCriminalProcessWhereApplicable ∧
+  f.stationAndMemberImplementationConfirmed
+
+
 end DomesticViolenceAct
