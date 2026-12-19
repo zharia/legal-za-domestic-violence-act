@@ -92,6 +92,13 @@ Topic 13 requires the member to ask whether medical treatment is required and, i
 The model was corrected in this increment: the National Instruction 2 of 2012 referral is now conditional on attendance to the complainant, rather than imposed on every generic assistance record; the docket trigger is explicitly a charge laid by the complainant; station-order assistance is separately mandatory when required; and shelter/medical station-order compliance is explicit. Added regressions for the conditional NI 2/2012 boundary, station-order omission, missing CAS number and missing observed-injury record. Existing shelter/medical conditional and last-resort transport tests remain. This does not claim to formalise the external NI 2/2012 procedure itself.
 
 
+### 3.5 Topic 14(1)–(7): Form 1 handover, language and acknowledgement (printed pp. 30–32)
+
+The source makes Form 1 handover conditional on it being reasonably possible. The member must ascertain the language understood by the complainant. For an official language, the appropriate translated form is used; where the member can speak and understand it, the member hands over and explains it, otherwise an available person is requested to explain it or reasonable steps are taken to find such a person. For a non-official language, the member conveys the contents directly if able, otherwise requests an available communicator or takes reasonable steps to find one. Search steps under paragraph 14(4)(c) are recorded in the Occurrence Book at a CSC (with CAS number if a docket is opened) or in SAPS 206 elsewhere. The complainant is asked to sign the relevant entry; where the complainant refuses or cannot sign, a witness to the explanation is asked to certify that fact. Paragraph 14(7) applies the same procedure where another person acts on the complainant's behalf.
+
+The model retains separate official/non-official routes and the search-found/no-person-found branches. New regressions confirm that the handover duty is not made absolute where it is not reasonably possible, that omission of handover is non-compliant where reasonably possible, and that the signature/witness sequence is conditional on the paragraph 14(4)(c) search-record trigger. Existing regressions cover the available/found interpreter and communicator branches, recording location/CAS, witness status and representative handling. This is a selected formalisation of topic 14, not yet a complete field-by-field model of every Form 1 operational record.
+
+
 ## 4. Other high-value operative clusters verified
 
 The source confirms, among other matters:
