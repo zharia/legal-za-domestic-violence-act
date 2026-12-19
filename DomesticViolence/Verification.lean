@@ -3219,23 +3219,27 @@ example :
 
 example :
     NIAssistanceDocumentationCompliant
-      { shelterOrTransportNeeded := True
+      { shelterNeeded := True
         suitableShelterIdentified := True
+        transportNeeded := True
         transportToShelterArranged := True
         medicalTreatmentNeeded := True
         medicalFacilityContactedOrReferralMade := True
-        J88RequestedWhereRelevant := True
-        SAPS308CompletedWhereRelevant := True
+        J88Relevant := True
+        J88Requested := True
+        SAPS308Relevant := True
+        SAPS308Completed := True
         complainantInformedOfMedicalAndShelterOptions := True } := by
   simp [NIAssistanceDocumentationCompliant]
 
 example :
     NISafetyMonitoringReturnCompliant
       { noticeReceivedForService := True
-        noticeServedWithin24Hours := True
+        serviceAttemptedWithin24Hours := True
+        respondentSuccessfullyServed := True
         complainantContactedImmediatelyAfterService := True
+        complainantContactedForWhereaboutsAssistanceIfUnserved := False
         serviceReturnFiledWithin12Hours := True
-        unableToServeRespondent := False
         nonServiceReturnFiledWithin12Hours := False
         expiryReportFiledWithin48Hours := True } := by
   simp [NISafetyMonitoringReturnCompliant]
@@ -3243,10 +3247,11 @@ example :
 example :
     NISafetyMonitoringReturnCompliant
       { noticeReceivedForService := True
-        noticeServedWithin24Hours := True
+        serviceAttemptedWithin24Hours := True
+        respondentSuccessfullyServed := False
         complainantContactedImmediatelyAfterService := False
+        complainantContactedForWhereaboutsAssistanceIfUnserved := True
         serviceReturnFiledWithin12Hours := False
-        unableToServeRespondent := True
         nonServiceReturnFiledWithin12Hours := True
         expiryReportFiledWithin48Hours := True } := by
   simp [NISafetyMonitoringReturnCompliant]
@@ -3255,7 +3260,8 @@ example :
     NIIncidentRecordControlsCompliant
       { incidentOccurred := True
         SAPS508aCompleted := True
-        SAPS508bCompletedWhereRequired := True
+        SAPS508bRequired := True
+        SAPS508bCompleted := True
         domesticViolenceRegisterUpdated := True
         docketAndProcessFileControlMaintained := True } := by
   simp [NIIncidentRecordControlsCompliant]
@@ -3272,7 +3278,8 @@ example :
     NIProvincialImplementationCompliant
       { provincialMonitoringConducted := True
         implementationProblemsEscalated := True
-        nonComplianceAddressedThroughDisciplineOrCriminalProcessWhereApplicable := True
+        nonComplianceFound := True
+        nonComplianceAddressedThroughDisciplineOrCriminalProcess := True
         stationAndMemberImplementationConfirmed := True } := by
   simp [NIProvincialImplementationCompliant]
 
