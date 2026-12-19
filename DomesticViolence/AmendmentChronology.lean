@@ -85,8 +85,10 @@ def dvaEnactmentChronology : List DVAEnactmentEvent :=
 theorem dva_amendment_chronology_has_eight_events :
     dvaEnactmentChronology.length = 8 := by decide
 
-theorem dva_amendment_2021_s19a_commenced_on_assent :
+theorem dva_amendment_2021_s19a_commenced_on_publication :
     ∃ event ∈ dvaEnactmentChronology,
+      event.assentDate = some ⟨2022,1,25⟩ ∧
+      event.publicationDate = ⟨2022,1,28⟩ ∧
       event.commencementDate = some ⟨2022,1,28⟩ ∧
       event.targets = [.section19A] := by decide
 
