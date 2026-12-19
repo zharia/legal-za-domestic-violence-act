@@ -208,9 +208,9 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨3,"Scope",3,3,.frontMatterAndDefinitionCrosswalk⟩
   , ⟨4,"Regulatory framework",3,3,.frontMatterAndDefinitionCrosswalk⟩
   , ⟨5,"Definitions",4,15,.frontMatterAndDefinitionCrosswalk⟩
-  , ⟨6,"Responsibilities of station commander",15,16,.selectedOperationalClusters⟩
-  , ⟨7,"Receiving complaints of domestic violence: Community Service Centre commander",17,18,.selectedOperationalClusters⟩
-  , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.selectedOperationalClusters⟩
+  , ⟨6,"Responsibilities of station commander",15,16,.expandedOperationalClusters⟩
+  , ⟨7,"Receiving complaints of domestic violence: Community Service Centre commander",17,18,.expandedOperationalClusters⟩
+  , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.expandedOperationalClusters⟩
   , ⟨9,"Responsibility of a member",21,22,.expandedOperationalClusters⟩
   , ⟨10,"Securing a scene of domestic violence",22,26,.expandedOperationalClusters⟩
   , ⟨11,"Duty to render general assistance to the complainant",26,27,.expandedOperationalClusters⟩
@@ -225,6 +225,14 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨20,"Incidents of domestic violence where a member is involved",54,56,.expandedOperationalClusters⟩
   , ⟨21,"Implementation",57,57,.expandedOperationalClusters⟩
   ]
+
+theorem national_instruction_topics_6_8_are_expanded :
+    List.drop 5
+      (nationalInstruction7TopicEntries.map
+        (fun entry => (entry.firstPage, entry.lastPage, entry.coverage))) =
+      [(15,16,.expandedOperationalClusters),
+       (17,18,.expandedOperationalClusters),
+       (19,20,.expandedOperationalClusters)] := by decide
 
 theorem national_instruction_topics_17_18_and_20_21_coverage :
     List.drop 16
