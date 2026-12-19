@@ -1823,3 +1823,16 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - No Lean, ontology or test changes were made. The changes correct transcription/structure only and do not alter the model's legal propositions.
 
 **Verification boundary:** visually checked against the official Gazette page image; no full token-level redline or exact-head CI success is claimed. A1/A2 remain open.
+
+
+## A1 — Sections 7–9 targeted Gazette transcription corrections (20 December 2026)
+
+**Checklist:** A1 (with source-version evidence supporting A2). **DVA anchors:** ss 7(1)(c), 7(5)(a), 7(5)(c), 8(4)(c), 9(1)(a)–(b). **Acceptance advanced:** verify amended text against the official Gazette page images and correct transcription defects.
+
+- Visually inspected Act 14/2021 GG 45824 printed p. 46 (DVA s 7 amendment), p. 48 (s 8 amendment), and pp. 50–52 (s 9 replacement).
+- Corrected s 7(1)(c)'s missing parentheses in “subsection (1)(c)” and removed two spurious spaces before punctuation in s 7(5).
+- Restored the omitted “in the prescribed form” qualification in s 8(4)(c).
+- Corrected s 9(1)(a)'s wording to “themselves, any person in the domestic relationship or a related person, or any other person”; restored “or a related person” in s 9(1)(b).
+- Added `source/sections-7-to-9-gazette-transcription-audit.md`; updated the ss 7–12 lineage audit, original-Gazette reconciliation, checklist and traceability. No Lean declarations, ontology entries or tests changed.
+
+**Verification boundary:** page-image-backed targeted corrections only, not a complete character-level redline of ss 7–12. No exact-head CI result is claimed for these source/documentation changes. A1/A2 remain open.
