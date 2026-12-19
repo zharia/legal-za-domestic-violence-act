@@ -35,20 +35,20 @@ def prescribedForms1To42 : List PrescribedFormRegisterEntry :=
   , ⟨10,"Court order for domestic violence safety monitoring",.regulationsR3289Annexure⟩
   , ⟨11,"Report by member of South African Police Service to court",.regulationsR3289Annexure⟩
   , ⟨12,"Interim protection order",.regulationsR3289Annexure⟩
-  , ⟨13,"Notice to respondent to show cause why protection order should not be issued",.regulationsR3289Annexure⟩
+  , ⟨13,"Notice to respondent to show cause (submit reasons) why protection order should not be issued",.regulationsR3289Annexure⟩
   , ⟨14,"Subpoena for witness",.regulationsR3289Annexure⟩
-  , ⟨15,"Subpoena for book, document or object",.regulationsR3289Annexure⟩
+  , ⟨15,"Subpoena for book, document, or objects",.regulationsR3289Annexure⟩
   , ⟨16,"Direction issued to electronic communications service provider to furnish information to court",.regulationsR3289Annexure⟩
   , ⟨17,"Court order regarding payment of costs of electronic communications service provider",.regulationsR3289Annexure⟩
   , ⟨18,"Affidavit by electronic communications service provider furnishing information to court",.regulationsR3289Annexure⟩
-  , ⟨19,"Application by electronic communications service provider for extension or cancellation of direction",.regulationsR3289Annexure⟩
+  , ⟨19,"Application by electronic communications service provider for extension of period within which information must be provided to court or cancellation of direction",.regulationsR3289Annexure⟩
   , ⟨20,"Request for additional evidence by court regarding extension of time period",.regulationsR3289Annexure⟩
-  , ⟨21,"Affidavit by electronic communications service provider furnishing additional evidence regarding extension of time",.regulationsR3289Annexure⟩
+  , ⟨21,"Affidavit by electronic communications service provider furnishing additional evidence to court regarding extension of time",.regulationsR3289Annexure⟩
   , ⟨22,"Information to electronic communications service provider of outcome of application",.regulationsR3289Annexure⟩
   , ⟨23,"Court order to electronic communications service provider to remove or disable access to electronic communication",.regulationsR3289Annexure⟩
   , ⟨24,"Application by electronic communications service provider to set aside or amend court order",.regulationsR3289Annexure⟩
   , ⟨25,"Request for additional evidence regarding application to set aside or amend court order",.regulationsR3289Annexure⟩
-  , ⟨26,"Affidavit by electronic communications service provider furnishing additional evidence regarding set-aside or amendment",.regulationsR3289Annexure⟩
+  , ⟨26,"Affidavit by electronic communications service provider furnishing additional evidence to court regarding application to set aside or amend court order",.regulationsR3289Annexure⟩
   , ⟨27,"Court order setting aside or amending court order",.regulationsR3289Annexure⟩
   , ⟨28,"Court order for refund of costs paid to electronic communications service provider by State",.regulationsR3289Annexure⟩
   , ⟨29,"Final protection order where interim protection order was issued",.regulationsR3289Annexure⟩
