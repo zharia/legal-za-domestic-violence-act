@@ -3121,6 +3121,48 @@ example :
 
 /-! ## Form field inventories: Forms 5, 7–10 and 12–15 -/
 
+
+/-! ## Section 1 related-person definition: family, household and close relationship -/
+
+example (e : RelatedPersonDefinitionEvidence)
+    (hFamily : e.familyMemberOfComplainant) :
+    IsRelatedPersonByStatutoryDefinition e :=
+  related_person_family_route_suffices e hFamily
+
+example (e : RelatedPersonDefinitionEvidence)
+    (hHousehold : e.memberOfComplainantHousehold) :
+    IsRelatedPersonByStatutoryDefinition e :=
+  related_person_household_route_suffices e hHousehold
+
+example :
+    IsRelatedPersonByStatutoryDefinition
+      { complainant := Person.mk 1
+        person := Person.mk 2
+        familyMemberOfComplainant := False
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := some
+          { evidence :=
+              { trustEvidence := False
+                dependenceOrCommitmentEvidence := False
+                durationEvidence := False
+                contactFrequencyEvidence := False
+                intimacyEvidence := False }
+            trustCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := True
+            durationCriterionConsidered := True
+            contactFrequencyCriterionConsidered := True
+            intimacyCriterionConsidered := True
+            courtDeterminesRelationshipClose := True } } := by
+  simp [IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
+
+example (e : RelatedPersonDefinitionEvidence)
+    (h : IsRelatedPersonByStatutoryDefinition e)
+    (notFamily : ¬ e.familyMemberOfComplainant)
+    (notHousehold : ¬ e.memberOfComplainantHousehold) :
+    ∃ a, e.closeRelationshipAssessment = some a ∧ a.Valid :=
+  related_person_close_route_requires_court_assessment e h notFamily notHousehold
+
 example : form5ContentInventory.length = 12 := by decide
 example : form7Fields.length = 8 := by decide
 example : form8Sections.length = 17 := by decide
