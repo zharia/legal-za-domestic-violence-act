@@ -359,3 +359,10 @@ Field/content inventories and count assertions now cover these forms; Form 8 inc
 | Forms 16–17, 20–28 | FormSchemas.lean | source/forms-16-28-field-schema-audit.md | Verification.lean |
 
 Structured field/content inventories and count assertions now cover the ECSP provider forms. Together with prior forms, Forms 1–28 are inventoried. Exact field datatypes, optionality, conditional visibility, validation, coordinates and scenarios remain open.
+
+
+### Forms 29–42 — 19 December 2026
+
+| Forms 29–42 | FormSchemas.lean | source/forms-29-42-field-schema-audit.md | Verification.lean |
+
+All Annexure Forms 1–42 now have content/field inventory coverage. Form 6A remains a separate office-use-only schema. Exact PDF reconciliation, typed field metadata, conditionality, validation, privacy and end-to-end scenarios remain outstanding.
