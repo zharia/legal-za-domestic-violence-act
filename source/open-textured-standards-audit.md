@@ -24,9 +24,13 @@ This distinction prevents the formalisation from silently turning a desirable re
 ## Integrated provisions
 
 - DVA s 4(3): representative eligibility now uses a MaterialInterestAssessment rather than a bare Boolean; the child best-interests exception and inability-to-consent exception use separate court assessment records.
-- DVA s 2: notice and explanation “reasonably possible” qualifiers now use ReasonablenessAssessment objects. Section2AssistanceAssessment.Compliant uses the member's determination; EvidenceBacked separately checks source/factor provenance.
+- DVA s 2: notice and explanation “reasonably possible” qualifiers now use ReasonablenessAssessment objects. Section2AssistanceAssessment.Compliant uses the competent actor's determination; EvidenceBacked separately checks source/factor provenance.
+- DVA s 3A: reasonable suspicion of an information-holder and force necessity are evidence assessments attributed to the SAPS member.
+- DVA s 4(5): urgent out-of-hours consideration uses a court-attributed ReasonableBeliefAssessment.
+- DVA s 8 breach response: reasonable suspicion is a member-attributed assessment.
+- Schedule CPA s 40, the whole-Act s 3A rule and National Instruction private-premises entry use actor-attributed suspicion/necessity assessments.
 - Regressions cover positive material-interest, best-interests and judicial-opinion routes; rejection of assessments by the wrong decision-maker; and rejection of unsupported evidence records without converting evidence-record quality into an extra statutory compliance element.
 
 ## Remaining B10 work
 
-The assessment types for likelihood, necessity and just-and-equitable standards are defined but not yet integrated into every use. Remaining bare proposition fields must be migrated in ArrestAndEntry.lean, Application.lean, ProtectionOrders.lean, ProceedingsAndCosts.lean, Reporting.lean, NationalInstruction.lean, RegulationSemantics.lean and the Schedule. Each use must identify the statutory decision-maker and distinguish the substantive conclusion from evidence sufficiency. No numeric probability threshold or invented checklist is introduced.
+LikelihoodAssessment and JustAndEquitableAssessment remain unintegrated. NecessityAssessment is integrated for s 3A and related SAPS entry models but must be propagated to every remaining use. Remaining bare proposition fields include s 2A/2B reasonable-grounds triggers, s 3 arrest suspicion and other uses in ProceedingsAndCosts.lean, Reporting.lean, RegulationSemantics.lean, NationalInstructionAudit.lean and the Schedule. Each use must identify the statutory decision-maker and distinguish the substantive conclusion from evidence sufficiency. No numeric probability threshold or invented checklist is introduced.
