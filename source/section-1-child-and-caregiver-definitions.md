@@ -1,0 +1,39 @@
+# Section 1 child and care-giver definitions
+
+**Primary source:** Domestic Violence Act 116 of 1998, s 1(1), official Justice consolidation updated to GG 48419 of 14 April 2023.  
+**Audit date:** 19 December 2026.
+
+## Child
+
+The Act defines a child as a person under 18 years of age. The boundary is strict: a person aged 17 qualifies; a person aged 18 does not.
+
+## Care-giver
+
+The Act defines a care-giver as any person older than 18 years who, in relation to a child, a person with a disability or an older person:
+- takes responsibility for meeting the person's daily needs; or
+- is in substantial contact with that person.
+
+The two relationship limbs are alternatives. A care-giver need not both take responsibility for daily needs and be in substantial contact. The age threshold is strictly older than 18; a person exactly 18 years old does not satisfy the definition.
+
+## Lean and regression coverage
+
+Model.lean defines IsChildByAge and CareGiverDefinitionAssessment. The care-giver predicate preserves:
+- age strictly greater than 18;
+- recipient in one of the three statutory classes; and
+- either responsibility for daily needs or substantial contact.
+
+Verification.lean tests:
+- 17 qualifies as a child;
+- 18 does not qualify as a child;
+- a 19-year-old with substantial contact but no daily-care responsibility qualifies as a care-giver;
+- a person aged exactly 18 cannot qualify as a care-giver.
+
+## Source locator
+
+Official Justice consolidated Act, s 1(1):
+- “care giver”: lines 117–118;
+- “child”: lines 119–120.
+
+Source: https://justice.gov.za/legislation/acts/1998-116.pdf
+
+This model formalises the statutory age and alternative relationship thresholds. It does not determine whether a person in a real case has substantial contact or responsibility for daily needs.
