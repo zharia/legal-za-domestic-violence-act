@@ -470,7 +470,7 @@ in terms of a directive contemplated in section 18B, as a functionary;
 
 (ii)    any Scheduled substance as defined in section 1(1) of the Medicines and Related  
 Substances Act, 1965 (Act No. 101 of 1965), that affects or may affect a complainant’s  
-judgment or decision-making abilities or is harmful to the health or wellbeing of  
+judgement or decision-making abilities or is harmful to the health or wellbeing of  
 the complainant; or  
 
 (iii)   any chemical or other substance that is harmful to the health or wellbeing of the  
