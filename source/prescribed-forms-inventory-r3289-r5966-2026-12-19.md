@@ -42,7 +42,7 @@ The current Justice page lists a subset of forms for public download and states 
 | 22 | Information to electronic communications service provider of outcome of application | R.3289 |
 | 23 | Court order to electronic communications service provider to remove or disable access to electronic communication | R.3289 |
 | 24 | Application by electronic communications service provider to set aside or amend court order | R.3289 |
-| 25 | Request for additional evidence regarding application to set aside or amend court order | R.3289 |
+| 25 | Request for additional evidence from electronic communications service provider regarding application to set aside or amend court order | R.3289 |
 | 26 | Affidavit by electronic communications service provider furnishing additional evidence to court regarding application to set aside or amend court order | R.3289 |
 | 27 | Court order setting aside or amending court order | R.3289 |
 | 28 | Court order for refund of costs paid to electronic communications service provider by State | R.3289 |
