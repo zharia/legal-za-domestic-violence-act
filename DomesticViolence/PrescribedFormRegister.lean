@@ -83,10 +83,11 @@ theorem prescribed_form_inventory_has_42_numbered_forms :
 
 theorem prescribed_form_numbers_are_contiguous :
     prescribedForms1To42.map PrescribedFormRegisterEntry.number =
-      List.range 42 |>.map (fun n => n + 1) := by decide
+      (List.range 42).map (fun n => n + 1) := by decide
 
 theorem form6_uses_2025_replacement :
-    (prescribedForms1To42[5]!).source = .amendmentR5966Replacement := by decide
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 6 ∧ form.source = .amendmentR5966Replacement := by decide
 
 theorem form6a_is_distinct_office_use_and_not_served :
     prescribedForm6A.officeUseOnly = true ∧
