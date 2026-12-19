@@ -244,6 +244,11 @@ def regulation9DocumentKinds : List Regulation9DocumentKind :=
 theorem regulation9_document_kind_count :
     regulation9DocumentKinds.length = 19 := by decide
 
+theorem every_regulation9_document_kind_is_registered
+    (kind : Regulation9DocumentKind) :
+    kind ∈ regulation9DocumentKinds := by
+  cases kind <;> simp [regulation9DocumentKinds]
+
 structure Regulation9Capture where
   documentKind : Regulation9DocumentKind
   scannedOrConvertedToRepositoryCompatibleFormat : Prop
@@ -276,6 +281,7 @@ structure Regulation10SafetyMonitoringWorkflow where
   stationCommanderAssignsSapsMemberImmediately : Prop
   assignedMemberServesRespondentWithin24Hours : Prop
   respondentCopyExcludesAnnexure : Prop
+  respondentWasServed : Prop
   memberContactsComplainantImmediatelyAfterService : Prop
   memberContactsComplainantForRespondentWhereaboutsIfUnserved : Prop
   returnOfServiceSubmittedAsSoonAsReasonablyPossible : Prop
@@ -299,12 +305,14 @@ def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.stationCommanderAssignsSapsMemberImmediately ∧
   w.assignedMemberServesRespondentWithin24Hours ∧
   w.respondentCopyExcludesAnnexure ∧
-  w.memberContactsComplainantImmediatelyAfterService ∧
-  w.memberContactsComplainantForRespondentWhereaboutsIfUnserved ∧
-  w.returnOfServiceSubmittedAsSoonAsReasonablyPossible ∧
-  w.returnOfServiceSubmittedWithin12HoursAfterService ∧
-  w.returnOfNonServiceFiledWithin12HoursOfInability ∧
-  w.returnOfNonServiceStatesReason ∧
+  (w.respondentWasServed →
+    (w.memberContactsComplainantImmediatelyAfterService ∧
+     w.returnOfServiceSubmittedAsSoonAsReasonablyPossible ∧
+     w.returnOfServiceSubmittedWithin12HoursAfterService)) ∧
+  (¬ w.respondentWasServed →
+    (w.memberContactsComplainantForRespondentWhereaboutsIfUnserved ∧
+     w.returnOfNonServiceFiledWithin12HoursOfInability ∧
+     w.returnOfNonServiceStatesReason)) ∧
   w.clerkNotifiesComplainantImmediatelyOfServiceOrNonService ∧
   w.clerkUploadsNoticeAndReturnInformationToRepository ∧
   w.reportCorrespondsSubstantiallyWithForm11 ∧
