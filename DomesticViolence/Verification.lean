@@ -481,4 +481,44 @@ example (f : Section18PolicyDirectiveFacts)
     f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident :=
   section18_2_directives_cover_domestic_violence_offences f h
 
+
+/-- Section 4(1): an application is ex parte and follows the prescribed
+form and manner before a court with jurisdiction. -/
+example (f : Section4ApplicationFacts)
+    (h : Section4ApplicationPermitted f) :
+    f.exParte ∧ f.prescribedForm ∧ f.prescribedManner :=
+  section4_application_requires_ex_parte_and_prescribed_process f h
+
+/-- Section 4(2): both available relief and the criminal-complaint right
+must be explained to the unrepresented applicant. -/
+example (f : Section4ClerkInformationFacts)
+    (hUnrepresented : f.complainantOrRepresentativeUnrepresented)
+    (h : Section4ClerkInformationDuty f) :
+    f.reliefExplained ∧ f.criminalComplaintRightExplained :=
+  section4_unrepresented_applicant_receives_both_explanations
+    f hUnrepresented h
+
+/-- Section 4(5): urgent after-hours consideration depends on information
+in the application supporting the statutory reasonable belief. -/
+example (f : Section4UrgentConsiderationFacts)
+    (h : Section4UrgentConsiderationGateway f) :
+    f.informationContainedInApplication ∧
+      f.reasonableBeliefOfHarmIfNotImmediate :=
+  section4_urgent_consideration_requires_application_information f h
+
+/-- Section 4(6): supporting affidavits are permitted, not a universal
+mandatory precondition to lodging an application. -/
+example (f : Section4SupportingAffidavitFacts)
+    (h : Section4SupportingAffidavitPermitted f) :
+    f.personHasKnowledgeOfMatter ∧ f.affidavitAccompaniesApplication := h
+
+/-- Section 4(7): the clerk's immediate submission duty covers the
+application and supporting affidavits on the ordinary filing route. -/
+example (f : Section4ImmediateSubmissionFacts)
+    (hOrdinary : f.ordinarySection4Lodgement)
+    (h : Section4ImmediateSubmissionCompliant f) :
+    f.applicationSubmittedToCourt ∧ f.supportingAffidavitsSubmitted :=
+  section4_clerk_must_immediately_submit_application_and_affidavits
+    f hOrdinary h
+
 end DomesticViolenceAct
