@@ -19,23 +19,26 @@ The notice is a regulation amendment made under section 19(1). It is not a secti
 
 ## Formalisation
 
-`DomesticViolence/Regulations.lean` represents the two express routes separately:
+`DomesticViolence/Regulations.lean` requires `affixedOrAppended` and represents the two express routes separately:
 
 - `initialOrNameIntendedAsSignature` requires `intendedAsSignature = true`;
 - `advancedElectronicSignatureUnderECTA` requires the supplied proposition that the signature meets the ECT Act definition.
+
+The model therefore rejects a detached initial/name and an affixed mark expressly not intended to serve as a signature.
 
 The model deliberately does not infer identity, authority, authenticity, integrity, informed consent, or compliance with any other form-specific execution requirement from the fact that an item qualifies as a “sign” under this regulation.
 
 Regression coverage includes:
 - a positive implication that the initial/name route requires intention;
-- a positive implication that the advanced-signature route requires the ECT Act qualification; and
-- a negative theorem that an initial/name mark expressly not intended as a signature does not qualify under that limb.
+- a positive implication that the advanced-signature route requires the ECT Act qualification;
+- a negative theorem that an initial/name mark expressly not intended as a signature does not qualify under that limb; and
+- a negative theorem that a detached mark which is not affixed/appended cannot qualify.
 
 ## Source and interpretation boundary
 
 The Gazette's operative text is the primary source. This record is a structured interpretation of the inserted definition, not an exhaustive ECT Act formalisation and not a conclusion that any particular document has been validly executed. The ECT Act interface, form-specific signature requirements, proof of signer identity/authority, and evidentiary authentication remain separate questions.
 
-**Verification state:** source text verified against the official one-page Gazette PDF on 19 December 2026; Lean regression added. Exact-code CI must pass before this increment is described as CI-verified.
+**Verification state:** source text verified against the official one-page Gazette PDF on 19 December 2026. Exact-code pinned Lean CI passed in run [50488387767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488387767), including the affixing/appending regression.
 
 ## Parliamentary tabling and referral
 
