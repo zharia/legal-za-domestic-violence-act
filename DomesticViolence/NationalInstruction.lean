@@ -417,18 +417,63 @@ def FCASection102AppearanceRightsCompliant
 persons called under s 102(2)(a), including witnesses; CPA s 181 applies
 with necessary changes to a witness whose appearance was requested under
 s 102(3)(b). The underlying CPA procedures remain an external dependency. -/
+/-- Detailed CPA s 183 interface. Because FCA s 102(4)(a) applies
+s 183 with necessary changes to the person called under s 102(2)(a) and
+every witness called under s 102, the written-advice trigger is recorded
+as an adapted fact; the model does not assume that the literal criminal-
+proceedings/police-official wording transfers unchanged to the Registrar's
+inquiry. -/
 structure FCASection102WitnessProcedureFacts where
   personCalledUnderSection102_2a : Prop
+  witnessCalledUnderSection102 : Prop
   CPASection183AppliedWithNecessaryChanges : Prop
+  writtenAdviceUnderAdaptedSection183 : Prop
+  addressKeptCurrentUntilReleaseOrFinalDisposal : Prop
+  inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired : Prop
   witnessAppearanceRequestedUnderSection102_3b : Prop
   CPASection181AppliedWithNecessaryChanges : Prop
+  subpoenaServed : Prop
+  subpoenaServedOutsideRelevantMagisterialDistrict : Prop
+  witnessRequiredToTravelToInquiry : Prop
+  necessaryExpensesDemanded : Prop
+  necessaryTravelAndSojournExpensesPaidAtService : Prop
+
+def FCASection102CPA183AddressDutySatisfied
+    (f : FCASection102WitnessProcedureFacts) : Prop :=
+  ¬ f.writtenAdviceUnderAdaptedSection183 ∨
+    f.inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired ∨
+    f.addressKeptCurrentUntilReleaseOrFinalDisposal
+
+/-- The incorporated s 183(2) offence trigger is kept separate from
+procedural compliance. No penalty amount is imported into this model. -/
+def FCASection102CPA183OffenceTriggered
+    (f : FCASection102WitnessProcedureFacts) : Prop :=
+  f.writtenAdviceUnderAdaptedSection183 ∧
+    ¬ f.inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired ∧
+    ¬ f.addressKeptCurrentUntilReleaseOrFinalDisposal
+
+/-- CPA s 181 pre-payment is due only where the requested witness is
+subpoenaed outside the relevant magisterial district, must travel, and
+demands the necessary travel and sojourn expenses. -/
+def FCASection102CPA181ExpensesDue
+    (f : FCASection102WitnessProcedureFacts) : Prop :=
+  f.witnessAppearanceRequestedUnderSection102_3b ∧
+    f.subpoenaServed ∧
+    f.subpoenaServedOutsideRelevantMagisterialDistrict ∧
+    f.witnessRequiredToTravelToInquiry ∧
+    f.necessaryExpensesDemanded
 
 def FCASection102WitnessProcedureCompliant
     (f : FCASection102WitnessProcedureFacts) : Prop :=
-  (f.personCalledUnderSection102_2a →
+  ((f.personCalledUnderSection102_2a ∨ f.witnessCalledUnderSection102) →
     f.CPASection183AppliedWithNecessaryChanges) ∧
+  (f.writtenAdviceUnderAdaptedSection183 →
+    (f.personCalledUnderSection102_2a ∨ f.witnessCalledUnderSection102)) ∧
+  FCASection102CPA183AddressDutySatisfied f ∧
   (f.witnessAppearanceRequestedUnderSection102_3b →
-    f.CPASection181AppliedWithNecessaryChanges)
+    f.CPASection181AppliedWithNecessaryChanges) ∧
+  (FCASection102CPA181ExpensesDue f →
+    f.necessaryTravelAndSojournExpensesPaidAtService)
 
 /- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
