@@ -927,3 +927,12 @@ Replaced the two bare section 4A notice-issuance propositions with typed assessm
 
 
 **Verification passed:** exact code commit `c4701470468040cd55019737b73545e07f785557` passed pinned Lean CI [run 50503147369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503147369), including the complete model inventory. Section 4A court-attribution regressions are verified.
+
+
+## D2 — R.5966 Form 6 field-to-source locator increment (19 December 2026)
+
+Extended `DomesticViolence/Form6CurrentVersion.lean` with a total mapping from every detailed Form 6 field group to its prescribed section and printed Gazette page(s), covering pp. 25–31. The mapping preserves page-spanning incident/history groups. Added explicit source-qualification lists for the representative-applicant block ("if applicable") and respondent particulars ("if known"/availability-qualified), and identified the 18 requested-prohibition/additional-condition fields as applicant selections rather than findings or existing court orders. Added compile-time and executable regressions for complete page/section locators and these source distinctions.
+
+Updated the Form 6 source audit, D2 checklist, traceability and README. This is a material D2 increment, not closure: exact PDF coordinates, complete required/optional/conditional status, field datatypes, validation, actors/stages and end-to-end Form 6/Form 6A information-flow scenarios remain outstanding.
+
+**Code commits:** `a78b92d9633ba5fe0bb9587d53df6836ee09494b` and `95878272f4ca058680ef3b13fc28835c0571ab80`. Exact-head CI is pending; no pass is claimed.
