@@ -3928,6 +3928,31 @@ example :
         personCompliesWithNotice := False } := by
   simp [FCASection102InquiryMayProceed]
 
+
+/-- FCA s 102(1)(c) risk factors (inclination to violence or substance
+dependence) do not, without more, establish CPA s 20(d): that incorporated
+ground requires a physical/mental condition causing incapacity to control a
+firearm or danger of harm. -/
+example :
+    ¬ NIChapter2ArticleGrounds.Satisfied
+      { articleConcernedInOffence := False,
+        articleMayAffordEvidence := False,
+        articleIntendedForOffence := False,
+        firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False } := by
+  simp [NIChapter2ArticleGrounds.Satisfied]
+
+/-- The National Instruction's phrase "any weapon" cannot by itself enlarge
+FCA s 110(1)'s enumerated article scope. -/
+example :
+    ¬ NIChapter2WarrantlessSearchAssessment.Available
+      { articleWithinFirearmsControlAct110_1Scope := False,
+        articleGrounds := niNoArticleGround,
+        consentToSearchAndSeizure := True,
+        reasonableGroundsWarrantWouldIssue := False,
+        delayWouldDefeatObjectOfSearch := False } := by
+  simp [NIChapter2WarrantlessSearchAssessment.Available,
+    NIChapter2ArticleGrounds.Satisfied, niNoArticleGround]
+
 end DomesticViolenceAct
 
 
