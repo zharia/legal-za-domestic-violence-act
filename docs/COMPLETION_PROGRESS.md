@@ -1426,3 +1426,18 @@ Code commit: `76733141cac57a1c03732ee5e74ee633eac3ad58`. Regression commit: `b39
 Returned the workstream to the primary Domestic Violence Act. The 2024 substitution made by s 19 of the Judicial Matters Amendment Act 15 of 2023 is now decomposed into its exact statutory logic: an s 8(4)(a) affidavit OR a declaration relating to any application contemplated in the Act; a statement false in a material respect; and wilfulness. The two document routes are alternatives, while materiality and wilfulness are cumulative. Added independent positive regressions for each route and negative regressions for an unrelated declaration, absence of wilfulness and absence of material falsity. Expanded the source note with the 3 April 2024 commencement boundary and explicitly retained pre-commencement temporal selection as outstanding. Updated the traceability row and A1/B9 checklist entries. Primary sources: Act 15 of 2023 s 19, GG 50430 (3 April 2024), and the Department of Justice commencement factsheet.
 
 Verification commit: `88fea15229cf9d554bb8a8ea5c93547846c097b9`. Source note: `source/judicial-matters-amendment-act-15-2023-domestic-violence.md`. Traceability: `docs/TRACEABILITY.md`. This increment does not close A1 or B9.
+
+
+## Scope-control correction — 19 December 2026
+
+**Documentation/governance increment only.** The project scope is now explicitly locked to the gold path: faithful formalisation of the Domestic Violence Act 116 of 1998 as enacted and amended. The prior scope drift into expanding adjacent external legislation is prohibited unless a specific DVA provision creates a necessary, source-verified dependency.
+
+Updated:
+- `AGENTS.md`: mandatory scope lock, dependency-ordered gold path, task-anchor requirement, prohibition on unsolicited adjacent work, blocked-item handling and user-authorised expansion rule.
+- `README.md`: public statement of the controlling deliverable and ordered execution path.
+- `docs/COMPLETION_SPECIFICATION.md`: binding scope and priority statement.
+- `docs/OUTSTANDING_WORK_CHECKLIST.md`: execution lock and requirement to justify each delegated/external dependency by an exact DVA anchor.
+
+**Operational consequence:** the next task is selected from the earliest incomplete checklist item in A → B → C/D → E → F order. No unrelated FCA/CPA expansion or other adjacent work is to be undertaken. Existing external-law models are retained as implementation artefacts pending audit; their existence does not authorise further expansion.
+
+No legal provision was changed and no Lean model was modified. This governance change does not close any substantive checklist item. CI/build status is not claimed by this documentation-only entry.
