@@ -379,3 +379,14 @@ Created `source/act31-2008-dva-court-definition-audit.md`. The official Governme
 **New provenance issue U-054:** the official R.41 facsimile header reads 2 August 2010, while the gov.za Act landing page cites Gazette 33448 as 6 August 2010. The commencement date is unambiguous; the Gazette publication-date metadata conflict remains open pending Government Printer confirmation.
 
 **Status:** source-verification increment complete; A1/A2 remain open. No Lean code changed. This does not close the whole Act amendment redline, all commencement audit, or transitional legal review.
+
+
+### A1/A2 — Act 55 of 2003 and Act 1 of 2011 DVA amendment audit (20 December 2026)
+
+**DVA anchors:** s 5(1A); s 18(4)(a)–(b); s 18(5)(c)–(d). **Sources:** Act 55 of 2003 s 19, GG 26206, printed folio 16; Act 1 of 2011 Schedule 1 item 1, GG 34298, printed folios 36–38; Proclamations R.13 and R.3. **Acceptance criterion:** verify the exact amended paragraphs and commencement boundaries from promulgated sources, then identify precisely what the 2021 amendment later superseded.
+
+Created `source/act55-2003-and-act1-2011-dva-amendment-audit.md`. Act 55/2003 s 19 inserts DVA s 5(1A), a conditional discretionary Family Advocate investigation route concerning an affected minor/dependent child's welfare. It commenced 31 March 2005; s 19 was not excluded from the proclamation. Act 14/2021 s 9 later substitutes the whole of s 5 from 14 April 2023.
+
+Act 1/2011 Schedule 1 item 1 replaces s 18(4) in full and s 18(5)(c) and (d); commencement was 1 April 2012. The audit distinguishes the Secretariat notification duty from SAPS's default duty to institute disciplinary proceedings (subject to a specific contrary direction). It also records that paragraph (d) was substituted as a whole, so text not reproduced in that replacement must not be presumed to survive. Act 14/2021 s 23(b) later replaces only s 18(4)(a), leaving s 18(4)(b) and s 18(5)(c)–(d) untouched by that amendment.
+
+**Status:** source audit increment complete; A1/A2 remain open. No Lean code changed; no external statute has been formalised beyond the existing narrow DVA interfaces.
