@@ -1570,3 +1570,7 @@ Created `source/section-1-lineage-audit.md` and updated the original Gazette rec
 - No Lean source changed. No A1/A2/A5 milestone is closed; the increment is not yet a complete word-for-word redline or independent legal review.
 
 **Next:** inspect all pages of the 2021 amending Gazette and 2008 court-definition amendment; verify any official correction to the consolidation discrepancy; then complete the whole-Act amendment delta register before further formalisation.
+
+## A5 — Section 1(2) model coverage qualification (20 December 2026)
+
+A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` and `Verification.lean` confirmed that the existing third-party attribution model covers the core of s 1(2)(c), including the actor-outside-relationship, respondent-link and commission/aiding alternatives. No distinct executable predicate was identified for s 1(2)(a)'s preserved Protection from Harassment Act remedy or s 1(2)(b)'s simultaneous-application route. The Act's inclusion in the external-law inventory does not close those gaps. Added the explicit disposition to the statutory collation, source/model note and checklist. No Lean code changed; implementation is deferred pending A1/A2 gate completion and must remain limited to the DVA's necessary external-law interface.
