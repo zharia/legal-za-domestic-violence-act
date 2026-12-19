@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code tree:** `3783e620dec55ee9cec08ef5510ba47ba98e015b` (pinned Lean toolchain, whitespace gate, proof-hole scan, full aggregate build, R.3282 regression suite and executable inventory passed in run [50474786012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50474786012)).
+**Last CI-verified code tree:** `85ba702f7d2c50e60c0aebecc80157fbafa434a1` (pinned Lean toolchain, whitespace gate, proof-hole scan, full aggregate build, and executable model inventory all passed in [run 50543271981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50543271981)). The current `main` head is `25b1c8d38193cabd557ded7a1305af917abaede4`, a documentation-only descendant of that verified code commit.
 
 
 **PARTIALLY COMPLETE**
@@ -1476,3 +1476,14 @@ Extended the A1/A2 amendment crosswalk from simple effective dates to version bo
 The Lean crosswalk now records inclusive effective-from dates, optional exclusive end dates and explicit superseding instrument references. It has six entries; Verification contains interval and non-supersession regressions. The source chronology and traceability record the distinction and the limits of the interval model.
 
 Code commits: `c6984787fcc6b771069badefb898cedca248f9c0` (effective intervals/supersession) and `85ba702f7d2c50e60c0aebecc80157fbafa434a1` (Verification regressions). The full pinned Lean workflow must pass before this increment is treated as verified. This remains an A1/A2 increment, not closure of either item.
+
+
+## Milestone plan audit and source-first execution reset — 19 December 2026
+
+**Scope:** Cross-cutting F7 governance/documentation control; active source anchors A1–A3/A5, principally DVA ss 1–22 and the Schedule. **Audit basis:** `AGENTS.md`, `README.md`, `docs/COMPLETION_SPECIFICATION.md`, `docs/OUTSTANDING_WORK_CHECKLIST.md`, `docs/UNRESOLVED_ISSUES.md` and the current `main` head `25b1c8d38193cabd557ded7a1305af917abaede4`.
+
+**Findings:** (1) A–F dependency order is consistently declared across the governance documents; (2) execution history nevertheless contains extensive B/C/D/E increments while A1–A3 remain open; (3) A1/A2 wording correctly treats the amendment chronology and six provision links as partial, but the milestone summary did not make the source-first freeze operationally explicit; (4) the progress header was stale and pointed to an older CI run despite a later exact-head run.
+
+**Corrections:** added an explicit active A-gate, ordered next-task queue and gate-exit criteria to the checklist and completion specification; updated the specification baseline to the audited main head; corrected the progress ledger's last CI-verified code SHA and run. Downstream partial work is preserved, not certified or discarded. No new B–E scope is authorised by this audit.
+
+**Verification:** latest code commit `85ba702f7d2c50e60c0aebecc80157fbafa434a1` passed all workflow jobs in [run 50543271981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50543271981), including full Lean build and executable inventory. The audit changes are documentation-only; they do not alter Lean code or claim a legal milestone closed.
