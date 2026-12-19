@@ -11,8 +11,8 @@ DomesticViolence/Model.lean now defines:
 - MaterialInterestAssessment: records the connection to the complainant's wellbeing, the assessor and the conclusion that the interest is material.
 - BestInterestsAssessment: records the court as decision-maker and its best-interests determination.
 - JudicialOpinionAssessment: records the court's opinion on inability to consent.
-- ReasonablenessAssessment: records the SAPS member's assessment of reasonable possibility.
-- LikelihoodAssessment, NecessityAssessment and JustAndEquitableAssessment: explicit evidence-backed determination types for later integration into the relevant operative modules.
+- ReasonablenessAssessment: records the competent functionary, peace officer or SAPS member's assessment of reasonable possibility.
+- LikelihoodAssessment, NecessityAssessment and JustAndEquitableAssessment: explicit evidence-backed determination types for later integration into the relevant operative modules. Likelihood assessments recognise adult reporters, functionaries, peace officers and courts as possible decision-makers where the relevant statutory provision assigns the assessment.
 
 Each assessment separates two propositions:
 
