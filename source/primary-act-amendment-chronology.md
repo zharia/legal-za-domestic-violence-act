@@ -10,6 +10,17 @@ The official Justice consolidation of Act 116 of 1998 expressly states that it i
 Official consolidation: https://www.justice.gov.za/legislation/acts/1998-116.pdf  
 South African Government Act page: https://www.gov.za/documents/domestic-violence-act
 
+## Original promulgated text — primary source
+
+The original Act is available as the promulgated Government Gazette, not merely as a later consolidation:
+
+- **Government Gazette 19537, 2 December 1998, Act 116 of 1998:** official South African Government copy: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf . The Gazette identifies Vol. 402, Cape Town, 2 December 1998, No. 19537, and the President's notice of assent/publication.
+- **Parliament-hosted Gazette copy:** https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf . This is a second institutional access point for the same promulgated instrument, not a separate enactment.
+- **SAFLII consolidated comparison text:** https://www.saflii.org/za/legis/consol_act/dva1998178/ (updated 3 April 2024). Use it as a comparison aid only; it does not replace the Gazette/amending-Act reconstruction.
+- **Justice Department consolidation:** https://www.justice.gov.za/legislation/acts/1998-116.pdf (front matter updated to 14 April 2023). This is a government consolidation but predates the 3 April 2024 amendment to s 17(1)(d).
+
+The source corpus must preserve these as distinct source classes: (a) original promulgated text, (b) amending Acts and their commencement instruments, and (c) secondary or official consolidated comparison texts. Do not label the SAFLII 3 April 2024 compilation as an official Government Printer consolidation.
+
 ## Enactment history
 
 | Instrument | Assent / publication | Commencement affecting DVA | DVA change |
