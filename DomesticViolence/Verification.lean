@@ -1641,4 +1641,10 @@ example (e : Section18InitialSubmissionEvidence)
   ⟨section18_initial_submission_verification_requires_ndpp_record e h,
     section18_initial_submission_verification_requires_saps_record e h⟩
 
+example (e : Section18InitialSubmissionEvidence)
+    (h : Section18InitialSubmissionsFullyVerified e) :
+    e.ndppFirstSubmissionBy15June2000Verified ∧
+      e.sapsFirstSubmissionBy15June2000Verified :=
+  section18_initial_submissions_met_historical_deadline e h
+
 end DomesticViolenceAct
