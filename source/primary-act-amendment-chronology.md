@@ -21,6 +21,10 @@ The original Act is available as the promulgated Government Gazette, not merely 
 
 The source corpus must preserve these as distinct source classes: (a) original promulgated text, (b) amending Acts and their commencement instruments, and (c) secondary or official consolidated comparison texts. Do not label the SAFLII 3 April 2024 compilation as an official Government Printer consolidation.
 
+## Original Act provision reconciliation register
+
+The original promulgated text is separately indexed by section and printed Gazette folio in [`source/original-act-gazette-reconciliation.md`](original-act-gazette-reconciliation.md). That register distinguishes the original 1998 enactment from the later consolidated text, records the original 24-entry s 1 definition sequence, identifies the original ss 20–22 boundaries, and marks the remaining exhaustive redline work as open. It is a structural locator register, not a completed text collation.
+
 ## Enactment history
 
 | Instrument | Assent / publication | Commencement affecting DVA | DVA change |
