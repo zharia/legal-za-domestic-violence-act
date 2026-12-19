@@ -882,3 +882,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Station orders — mandatory and discretionary content:** topic 6(7)(a)–(b) require service-information and requested-assistance procedures in station orders. Topic 6(7)(c) covers additional station-area treatment matters (including special needs) only where the station commander deems them necessary. The additional content must not be treated as universally mandatory.
+
+
+- **Support directory:** identifying willing/able support organisations triggers per-organisation details (services, availability, fees and contacts). Compilation of the directory, inclusion of hospitals/ambulance/medical-practitioner resources, retention of the original and six-monthly updating remain separate station-commander duties, even where no support organisation is identified.
