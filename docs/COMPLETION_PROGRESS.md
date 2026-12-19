@@ -1875,3 +1875,8 @@ The user expressly directed that work return to formalising the Act and stop cha
 - Source: `source/domestic-violence-act-116-of-1998.md`, s 13(1)(a)–(c); substituted by Act 14/2021 s 19 effective 14 April 2023. Code models statutory gates, not prescribed forms, proof of service or the full service packet.
 - Updated B8 and traceability. B8 remains partial; no wider service procedure or external procedural Act was imported.
 - Code commits: `0571898fb6b1eacf38d9448dc814eb5be6b5b821` and `c0c2e222a6cde337763f3410ba19974f5949a076`. Exact-head verification pending.
+
+
+### Verification correction and CI record
+
+The first full-workflow attempts after strengthening `Section13ServiceCompliant` exposed a stale projection theorem in `Verification.lean`: it still projected only immediacy and prescribed manner and omitted the newly explicit affected-person condition. The compiler error was not suppressed. The projection was corrected to expose all three conjuncts in commit `574423dc2f7b46e786e1343b06afe7c9ddfbd61e`. The pinned Lean build then passed on that exact code commit in [workflow run 50555785170](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50555785170); the executable model-inventory step was still running at the time this progress note was written. Earlier failing runs 50555625626, 50555639026, 50555659000, 50555677195, 50555682205, 50555687367, 50555723241 and 50555732178 all failed at the same stale projection in `Verification.lean`; these are retained as failed runs, not represented as successful checks. Exact final workflow completion remains unverified until run 50555785170 concludes.
