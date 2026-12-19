@@ -426,4 +426,4 @@ All 51 terms in the working consolidated text have a corresponding Lean declarat
 
 | DVA ss 2 and 4(3), plus standard families | Model.lean: evidence-backed assessments | source/open-textured-standards-audit.md | Verification.lean |
 
-The operative s 2 and s 4(3) paths use explicit assessments. The framework distinguishes substantive determination from evidence-record quality. Remaining modules still contain bare proposition fields and require migration.
+The operative s 2, s 3A, s 4(3), s 4(5), s 8 breach, Schedule CPA s 40 and selected National Instruction/whole-Act entry paths use explicit actor-attributed assessments. The framework distinguishes substantive determination from evidence-record quality. Remaining modules still contain bare proposition fields and require migration.
