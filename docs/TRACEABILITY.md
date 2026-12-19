@@ -984,3 +984,8 @@ The original DVA s 2 and s 3 page on GG 19537, printed folio 6, and Act 14/2021 
 ## Section 3 transcription correction trace — 20 December 2026
 
 Act 14/2021, GG 45824, s 5, printed p. 20 (PDF page 10), visually confirms that DVA s 3(2) uses “whom they” and that s 3(3)(c) is a separate paragraph following s 3(3)(b)(iii). The working transcription has been corrected accordingly. Source audit: `source/sections-2-and-3-historical-text-lineage-audit.md`. These are source-text/paragraph-structure corrections; no Lean declaration or regression mapping changed.
+
+
+## Sections 7–9 transcription-correction trace — 20 December 2026
+
+Act 14/2021 GG 45824 printed pp. 46, 48 and 50–52 are the primary source for the amended s 7–9 text. The working transcription now restores the prescribed-form phrase in s 8(4)(c), the related-person language and correct coordination in s 9(1)(a)–(b), and the s 7 subsection reference/punctuation. Exact source-to-text changes are recorded in `source/sections-7-to-9-gazette-transcription-audit.md`. This is source-text traceability only; no Lean declaration or regression mapping changed and no B item is closed.
