@@ -215,3 +215,8 @@ The Act 31 of 2008 chronology locator has been corrected against the official Ga
 
 
 The delegated-instrument register also proves the R.3289 Gazette publication date (14 April 2023) falls after the s 19A(2) twelve-month date (25 January 2023). It does not infer the prior parliamentary submission date from publication; the Ministerial submission/receipt record and any s 19A(2)(b) report remain outstanding.
+
+
+### External parliamentary-source transcription checks
+
+The 2025 Parliamentary Guide to Tabling of Papers (printed p. 19) still refers to the Independent Complaints Directorate for DVA s 18(5)(c); the current amended Act uses the Secretariat following IPID Act 1 of 2011. The formal model follows the current Act. The 21 April 2026 replacement ATC entry for R.7372 also misstates the principal Act number as 118 of 1998; the correct number is 116 of 1998. These source errors are recorded rather than propagated into the model.
