@@ -778,3 +778,8 @@ The primary enactment chronology is formalised in `DomesticViolence/AmendmentChr
 ### Section 6A commencement evidence
 
 Section 6A's implementation duties are activated only by express Presidential commencement proclamation. The formal model requires a Gazette evidence record before changing the status from awaiting proclamation. The latest bounded official-source audit is dated 19 December 2026; no later proclamation was located. Repository development or a general statement about the wider Amendment Act is not a substitute.
+
+
+### Close relationship (s 1(1))
+
+A close relationship is a judicially evaluative category. The five statutory criteria (trust; mutual dependence/commitment; duration; contact frequency; intimacy) are considerations, not five cumulative factual elements. The separate s 1(1)(f) domestic-relationship limb requires that the parties share or have shared the same residence. The Lean model preserves the court's conclusion as an input and does not automate evidential evaluation. Source audit: `source/section-1-close-relationship-definition-audit.md`.
