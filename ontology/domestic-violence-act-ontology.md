@@ -894,3 +894,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **No-turn-away scope:** the no-turn-away rule covers each report mode represented in the model, including the complainant's own in-person CSC report. This does not convert that report into the separate third-party/telephone dispatch trigger.
+
+
+- **Information-gathering standard:** topics 7(2) and 8(8) require an endeavour to obtain sufficient information. The model does not add an express reasonableness qualifier and does not convert the endeavour into a guarantee of success.
