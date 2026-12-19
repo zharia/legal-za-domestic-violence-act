@@ -1108,3 +1108,63 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
       f.requiredHeadOfCourtOrChiefJusticeConsentObtained) := h
 
 end DomesticViolenceAct
+
+
+/-! ## Section 18A / R.3282 directive regressions -/
+
+/-- R.3282 is not treated as effective merely because it was gazetted:
+the prior parliamentary-submission condition is necessary. -/
+example (s : R3282InstrumentStatus)
+    (h : ¬ s.submittedToParliamentBeforeEffect) :
+    ¬ R3282MayTakeEffect s :=
+  gazette_publication_alone_does_not_establish_effect s h
+
+/-- Where issuer, Gazette publication and prior parliamentary submission
+are all evidenced, the model's section 18A effect gate is satisfied. -/
+example (s : R3282InstrumentStatus)
+    (hIssuer : s.issuedByDirectorGeneralJustice)
+    (hGazette : s.publishedInGazette48419)
+    (hParliament : s.submittedToParliamentBeforeEffect) :
+    R3282MayTakeEffect s :=
+  ⟨hIssuer, hGazette, hParliament⟩
+
+/-- The two electronic receipt channels retain their distinct required steps. -/
+example (f : R3282ElectronicReceipt)
+    (h : R3282ElectronicReceiptSatisfied f)
+    (hPlatform : f.lodgedOnElectronicPlatform) :
+    f.platformFileNumberAllocated ∧
+      f.platformApplicationAndAttachmentsSubmittedToMagistrate :=
+  h.1 hPlatform
+
+example (f : R3282ElectronicReceipt)
+    (h : R3282ElectronicReceiptSatisfied f)
+    (hOffPlatform : f.lodgedElectronicallyOffPlatform) :
+    f.offPlatformFileOpenedAndNumberAllocated ∧
+      f.offPlatformReceiptAcknowledged ∧
+      f.offPlatformApplicantNotifiedElectronicallyOfFileNumber ∧
+      f.offPlatformFileHandedToMagistrate :=
+  h.2 hOffPlatform
+
+/-- Form 6 completion assistance is conditional on inability to complete it. -/
+example (f : R3282ApplicationAssistance)
+    (h : R3282ApplicationAssistanceSatisfied f)
+    (hUnable : f.unableToCompleteForm6) :
+    f.clerkCompletesForm6ForApplicant :=
+  h.1 hUnable
+
+/-- A foreseeable delay beyond the clerk's control triggers an approach
+to the magistrate for directions. -/
+example (f : R3282ServiceAndForwarding)
+    (h : R3282ServiceAndForwardingSatisfied f)
+    (hDelay : f.foreseeableUncontrollableDelay) :
+    f.magistrateDirectionsSought :=
+  h.2.2.1 hDelay
+
+/-- Directive 9 treats non-compliance as misconduct and applies the public
+service disciplinary framework for each specified role. -/
+example (f : R3282DisciplinaryFacts)
+    (h : R3282DisciplinaryConsequence f)
+    (hFailure : f.failedToComplyWithDirective) :
+    f.misconductConstituted ∧
+      f.publicServiceRegulationsAndResolution2Applied :=
+  h hFailure
