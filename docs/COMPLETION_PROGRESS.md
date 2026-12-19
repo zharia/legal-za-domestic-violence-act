@@ -502,3 +502,8 @@ This closes the full-heading source inventory only. C1 remains open for all oper
 Refined the RegulationAmendment metadata in DomesticViolence/Regulations.lean to distinguish publication and effective dates and explicitly record R.5966/GG 52228, 7 March 2025, regulation 7, replacement of Form 6 Part 1 and addition of Form 6A. The existing Form6InformationHandling predicate preserves the personal-information separation, office-use restriction and prohibition on serving Form 6A on the respondent. The 53 Form 6A fields and repeatability groups are inventoried. Added regressions for the amendment overlay and non-service requirement.
 
 C2 is closed for primary amendment capture and operative version boundary. The remaining full Form 6 schema and Form 6A page-by-page/field validation are tracked separately under D2 and D4.
+
+
+## Verification checkpoint — 19 December 2026
+
+The combined code tranche covering the section 19A reporting refinement, section 18(2) evidence gates, National Instruction V04.00 discrepancy audit, R.3281/R.3283 schedules, delegated instrument register, Forms 1–42/Form 6A inventory, R.3289 37-heading register and R.5966 version metadata passed the exact-code CI gates in run [50477803337](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50477803337) for code commit `6a5b46812724fb13f68593529b45fbbc5af8dee7`. Pinned Lean build, proof-hole scan, aggregate/regression compilation and executable inventory all passed. Later commits in this tranche are documentation-only. This verifies compilation and inventory execution, not legal completeness or independent review.
