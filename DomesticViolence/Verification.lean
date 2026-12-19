@@ -6676,7 +6676,7 @@ necessity and demand/exception rules. -/
 theorem ni_topic10_4_force_must_comply_with_cpa_section27
     (f : NIIncidentWeaponSeizureFacts)
     (h : NIIncidentWeaponSeizureCompliant f) :
-    f.chapter2ForceAssessment.Compliant := h.2.1
+    f.chapter2ForceAssessment.Compliant := h.2.2.1
 
 
 /-- Consent does not remove the requirement that the article be within
