@@ -2082,7 +2082,7 @@ example :
 example (c : CourtQualification)
     (hNotDistrict : ¬ c.isForDistrict) : ¬ IsDvaCourt c := by
   intro h
-  exact h.2.1 hNotDistrict
+  exact hNotDistrict h.2.1
 
 example :
     IsDvaClerkOfCourt
@@ -2124,7 +2124,7 @@ example (c : CaptureQualification)
     (hNoFormat : ¬ c.prescribedFormatUnder6A3i) :
     ¬ IsDvaCapture c := by
   intro h
-  exact h.2.2.1 hNoFormat
+  exact hNoFormat h.2.2.1
 
 example :
     IsDvaIntegratedElectronicRepository
@@ -2180,7 +2180,7 @@ example (d : ElectronicDisclosureFacts)
     ¬ IsDvaElectronicDisclosure d := by
   intro h
   rw [hStore] at h
-  exact h.2.2.2.2 hUnavailable
+  exact h.2.2.2 hUnavailable
 
 example :
     QualifiesAsEmergencyMonetaryRelief
