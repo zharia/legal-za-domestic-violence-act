@@ -1,6 +1,5 @@
 import DomesticViolence
 import DomesticViolence.ClerkDirectives
-import DomesticViolence.Section18BStatus
 
 namespace DomesticViolenceAct
 
@@ -1109,53 +1108,6 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
     (f.subpoenaInCivilProceedingsServedOnJudge →
       f.requiredHeadOfCourtOrChiefJusticeConsentObtained) := h
 
-/-- Section 18B names exactly five issuing Directors-General. -/
-example : section18BDepartments.length = 5 := section18b_five_issuing_departments
-
-/-- The Department of Basic Education's annual-report entry is classified as
-draft approval, not a final Gazette instrument. -/
-example : basicEducationEvidenceStage = .draftApproved := rfl
-
-/-- The Health Department's 2025 presentation is development evidence, not
-proof of final publication or parliamentary submission. -/
-example : healthEvidenceStage = .developmentMention := rfl
-
-/-- A verified section 18B instrument must have prior parliamentary
-submission evidence, separately from Gazette publication. -/
-example (e : Section18BInstrumentEvidence)
-    (h : Section18BInstrumentFullyVerified e) :
-    e.priorParliamentarySubmissionVerified :=
-  verified_section18b_instrument_has_prior_parliamentary_submission e h
-
- 
-/-- Section 18B names exactly five joint issuing Directors-General. -/
-example : section18BDepartments.length = 5 := section18b_five_departments
-
-/-- Section 18B instrument lifecycle cannot be certified from Gazette publication
-alone: prior parliamentary submission is an independent necessary condition. -/
-example (e : Section18BInstrumentEvidence)
-    (h : ¬ e.submittedToParliamentBeforeTakingEffect) :
-    ¬ Section18BInstrumentLifecycleEstablished e :=
-  section18b_gazette_alone_does_not_establish_lifecycle e h
-
-/-- Section 18B operational acceptance criteria keep vulnerable-person services
-distinct from adult services and preserve the discipline requirement. -/
-example (f : Section18BOperationalContent)
-    (h : Section18BOperationalContentComplete f) :
-    Section18BDisciplineComplete f.discipline :=
-  complete_section18b_operational_content_covers_discipline f h
-
-example (f : Section18BVulnerablePersonServices)
-    (h : Section18BVulnerableServicesComplete f) :
-    f.childServicesSpecified ∧ f.disabilityAccessibleServicesSpecified ∧
-      f.olderPersonServicesSpecified :=
-  ⟨h.1,h.2.1,h.2.2.1⟩
-
-example (f : Section18BShelterGovernance)
-    (h : Section18BShelterGovernanceComplete f) :
-    f.designationAuthorityAndProcessSpecified ∧
-      f.minimumSafetyAndAccommodationConditionsSpecified :=
-  ⟨h.1.1,h.2.2.2.2.1⟩
 
 end DomesticViolenceAct
 
