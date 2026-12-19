@@ -99,28 +99,25 @@ structure Section5ReturnDateFacts where
   noticeGivenToCourt : Prop
 
 def Section5ReturnDateCompliant (f : Section5ReturnDateFacts) : Prop :=
-  if f.respondentAnticipatesDate then
-    24 ≤ f.writtenNoticeHours ∧ f.noticeGivenToComplainant ∧
-      f.noticeGivenToCourt
-  else
-    10 ≤ f.daysAfterService
+  (f.respondentAnticipatesDate →
+    (24 ≤ f.writtenNoticeHours ∧ f.noticeGivenToComplainant ∧
+      f.noticeGivenToCourt)) ∧
+  (¬ f.respondentAnticipatesDate → 10 ≤ f.daysAfterService)
 
 theorem section5_ordinary_return_date_minimum
     (f : Section5ReturnDateFacts)
     (hNotAnticipated : ¬ f.respondentAnticipatesDate)
     (h : Section5ReturnDateCompliant f) :
-    10 ≤ f.daysAfterService := by
-  simp [Section5ReturnDateCompliant, hNotAnticipated] at h
-  exact h
+    10 ≤ f.daysAfterService :=
+  h.2 hNotAnticipated
 
 theorem section5_anticipated_return_date_requires_notice
     (f : Section5ReturnDateFacts)
     (hAnticipated : f.respondentAnticipatesDate)
     (h : Section5ReturnDateCompliant f) :
     24 ≤ f.writtenNoticeHours ∧ f.noticeGivenToComplainant ∧
-      f.noticeGivenToCourt := by
-  simp [Section5ReturnDateCompliant, hAnticipated] at h
-  exact h
+      f.noticeGivenToCourt :=
+  h.1 hAnticipated
 
 /-- Section 5(6): the interim order takes effect only when its existence
 and content have been served on the respondent. -/
