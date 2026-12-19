@@ -514,3 +514,10 @@ The combined code tranche covering the section 19A reporting refinement, section
 Added `DomesticViolence/AmendmentChronology.lean` and `source/primary-act-amendment-chronology.md`. The typed register distinguishes assent, publication and commencement for the original Act and Acts 55 of 2003, 31 of 2008, 1 of 2011, 14 of 2021 and 15 of 2023. It preserves the separate 28 January 2022 commencement of s 19A, the 14 April 2023 general commencement, the still-proclamation-gated s 6A and the 3 April 2024 s 17(1)(d) amendment. Regression proofs were added to Verification.lean.
 
 The s 19A and s 18B evidence records now include National Assembly Question Paper No. 10 of 2026 (questions 1500/1501, Basic Education and Higher Education) and No. 11 of 2026 (questions 1875/1876, Communications and Digital Technologies and Health). These establish parliamentary questions only, not ministerial answers, report contents or non-compliance. Social Development and the s 18A Justice DG are not covered by these four questions. The exact answers and underlying reports remain unverified.
+
+
+## Exact Gazette title and commencement-state corrections — 19 December 2026
+
+Cross-checked the R.3289 Arrangement of Regulations (printed pp. 266–267) and Arrangement of Forms (printed pp. 267–268) against the full official 96-page PDF. Corrected transcription errors and shortened headings in the typed 37-regulation and 42-form registers; added exact-title regression proofs for selected edge cases. The arrangement pages are not misrepresented as page locators for every individual form template.
+
+Refined `AmendmentChronology.lean`: commencement is now `Option LegalDate`, so uncommenced s 6A has no commencement date rather than an invented date. The 14 April 2023 general-commencement event expressly excludes s 19A, which commenced on assent on 28 January 2022. This prevents duplicate/misleading effective-date representation.
