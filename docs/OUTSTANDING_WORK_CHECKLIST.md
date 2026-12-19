@@ -131,3 +131,8 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest full-graph CI:** code commit `9c089bbc4eb2eb21bee0b886e812652b29701d93` passed [run 50483417819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483417819), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the older-person external-definition thresholds and unaddressed-category handling.
+
+
+### C8 — targeted semantic correction (19 December 2026)
+
+Topic 7(2)–(3) has been refined: successful acquisition of sufficient incident information is no longer treated as a precondition to dispatch. The model now requires the receiving official's endeavour, while independently requiring dispatch without unreasonable delay and all three crew-briefing particulars. Positive/negative Verification cases cover the distinction. This closes that specific semantic mismatch only; topic 7–8 full paragraph/exception reconciliation remains open.
