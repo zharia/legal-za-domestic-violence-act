@@ -327,6 +327,8 @@ structure Section18InitialSubmissionEvidence where
   sapsGazettePublicationVerified : Prop
   sapsFirstParliamentarySubmissionRecordObtained : Prop
   sapsFirstSubmissionDateVerified : Prop
+  ndppFirstSubmissionBy15June2000Verified : Prop
+  sapsFirstSubmissionBy15June2000Verified : Prop
 
 def Section18InitialSubmissionsFullyVerified
     (e : Section18InitialSubmissionEvidence) : Prop :=
@@ -339,7 +341,9 @@ def Section18InitialSubmissionsFullyVerified
   e.firstSapsNationalInstructionTextObtained ∧
   e.sapsGazettePublicationVerified ∧
   e.sapsFirstParliamentarySubmissionRecordObtained ∧
-  e.sapsFirstSubmissionDateVerified
+  e.sapsFirstSubmissionDateVerified ∧
+  e.ndppFirstSubmissionBy15June2000Verified ∧
+  e.sapsFirstSubmissionBy15June2000Verified
 
 theorem section18_initial_submission_verification_requires_ndpp_record
     (e : Section18InitialSubmissionEvidence)
