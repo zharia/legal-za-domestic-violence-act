@@ -1,0 +1,189 @@
+import DomesticViolence.InterimOrders
+
+namespace DomesticViolenceAct
+
+/-- Section 6(1): non-appearance after an interim order permits/makes
+mandatory a final order only on proper service and prima facie evidence. -/
+structure Section6NoAppearanceAfterInterim where
+  respondentDidNotAppearOnSection5_3ReturnDate : Prop
+  properServiceEffected : Prop
+  applicationContainsPrimaFacieEvidenceOfDomesticViolence : Prop
+
+def Section6FinalOrderMustIssueAfterInterimNonAppearance
+    (f : Section6NoAppearanceAfterInterim) : Prop :=
+  f.respondentDidNotAppearOnSection5_3ReturnDate ∧
+    f.properServiceEffected ∧
+    f.applicationContainsPrimaFacieEvidenceOfDomesticViolence
+
+/-- Section 6(1A): non-appearance after the no-interim/show-cause route
+requires proper service, a hearing, consideration of prior and further
+evidence, and a balance-of-probabilities finding. -/
+structure Section6NoAppearanceWithoutInterim where
+  respondentDidNotAppearOnSection5_4ReturnDate : Prop
+  properServiceEffected : Prop
+  hearingHeld : Prop
+  priorSection5_1EvidenceConsidered : Prop
+  furtherAffidavitOrOralEvidenceConsidered : Prop
+  balanceOfProbabilitiesDomesticViolenceFinding : Prop
+
+def Section6FinalOrderMustIssueWithoutInterimNonAppearance
+    (f : Section6NoAppearanceWithoutInterim) : Prop :=
+  f.respondentDidNotAppearOnSection5_4ReturnDate ∧
+    f.properServiceEffected ∧ f.hearingHeld ∧
+    f.priorSection5_1EvidenceConsidered ∧
+    f.furtherAffidavitOrOralEvidenceConsidered ∧
+    f.balanceOfProbabilitiesDomesticViolenceFinding
+
+/-- Section 6(2): an opposed return-date hearing considers prior and further
+evidence. A factual dispute, where a party applies for an adjournment,
+requires both adjournment and extension of the interim order. -/
+structure Section6OpposedHearing where
+  respondentAppearsToOppose : Prop
+  priorSection5_1EvidenceConsidered : Prop
+  furtherAffidavitOrOralEvidenceConsidered : Prop
+  disputeOfFactExists : Prop
+  partyAppliesForAdjournment : Prop
+  proceedingsAdjourned : Prop
+  interimOrderExtended : Prop
+
+def Section6OpposedHearingCompliant (f : Section6OpposedHearing) : Prop :=
+  f.respondentAppearsToOppose →
+    (f.priorSection5_1EvidenceConsidered ∧
+      f.furtherAffidavitOrOralEvidenceConsidered ∧
+      (f.disputeOfFactExists ∧ f.partyAppliesForAdjournment →
+        (f.proceedingsAdjourned ∧ f.interimOrderExtended)))
+
+/-- Section 6(2A): on the interim-order route, where respondent appears
+but complainant does not, or neither appears, the court must extend both
+the interim order and return date. Notification recipients depend on who
+failed to appear. -/
+structure Section6InterimRouteNonAppearance where
+  returnDateUnderSection5_3 : Prop
+  respondentAppears : Prop
+  complainantAppears : Prop
+  interimOrderExtended : Prop
+  returnDateExtended : Prop
+  complainantNotified : Prop
+  respondentNotifiedWhereBothAbsent : Prop
+  complainantAbsentOnExtendedDate : Prop
+  interimOrderDischargedOnExtendedDate : Prop
+
+def Section6InterimRouteNonAppearanceCompliant
+    (f : Section6InterimRouteNonAppearance) : Prop :=
+  (f.returnDateUnderSection5_3 ∧
+    ((f.respondentAppears ∧ ¬ f.complainantAppears) ∨
+      (¬ f.respondentAppears ∧ ¬ f.complainantAppears))) →
+    (f.interimOrderExtended ∧ f.returnDateExtended ∧
+      f.complainantNotified ∧
+      ((¬ f.respondentAppears) → f.respondentNotifiedWhereBothAbsent))
+
+/-- The court may discharge on the extended date if the complainant again
+does not appear; discharge is not encoded as mandatory. -/
+def Section6InterimDischargePermitted
+    (f : Section6InterimRouteNonAppearance) : Prop :=
+  f.complainantAbsentOnExtendedDate →
+    f.interimOrderDischargedOnExtendedDate
+
+/-- Section 6(2B): on the no-interim route, after due consideration of
+previous evidence, the court may set a new oral-evidence date or discharge
+the matter when respondent appears but complainant does not, or both are
+absent. -/
+structure Section6NoInterimRouteNonAppearance where
+  returnDateUnderSection5_4 : Prop
+  respondentAppears : Prop
+  complainantAppears : Prop
+  priorEvidenceDulyConsidered : Prop
+  newReturnDateForOralEvidenceSet : Prop
+  matterDischarged : Prop
+  partiesNotifiedOfExtendedDate : Prop
+
+def Section6NoInterimRouteNonAppearancePermitted
+    (f : Section6NoInterimRouteNonAppearance) : Prop :=
+  f.returnDateUnderSection5_4 ∧
+    ((f.respondentAppears ∧ ¬ f.complainantAppears) ∨
+      (¬ f.respondentAppears ∧ ¬ f.complainantAppears)) ∧
+    f.priorEvidenceDulyConsidered ∧
+    (f.newReturnDateForOralEvidenceSet ∨ f.matterDischarged) ∧
+    (f.newReturnDateForOralEvidenceSet → f.partiesNotifiedOfExtendedDate)
+
+/-- Section 6(3)(b): where the statutory special-witness procedure does not
+apply, the court may, in the interests of justice, prohibit direct
+cross-examination by an unrepresented respondent and require questions to
+be put through the court. -/
+structure Section6ProtectedQuestioningFacts where
+  specialMagistratesCourtsActProcedureApplies : Prop
+  respondentUnrepresented : Prop
+  interestsOfJusticeRequireProtection : Prop
+  courtOrdersQuestionsThroughCourt : Prop
+
+def Section6ProtectedQuestioningPermitted
+    (f : Section6ProtectedQuestioningFacts) : Prop :=
+  ¬ f.specialMagistratesCourtsActProcedureApplies ∧
+    f.respondentUnrepresented ∧ f.interestsOfJusticeRequireProtection ∧
+    f.courtOrdersQuestionsThroughCourt
+
+/-- Section 6(4): after an opposed hearing, a final order must issue if the
+court finds domestic violence on a balance of probabilities. -/
+structure Section6FinalFinding where
+  hearingUnderSection6_2Completed : Prop
+  balanceOfProbabilitiesDomesticViolenceFinding : Prop
+
+def Section6FinalOrderMustIssueAfterHearing
+    (f : Section6FinalFinding) : Prop :=
+  f.hearingUnderSection6_2Completed ∧
+    f.balanceOfProbabilitiesDomesticViolenceFinding
+
+/-- Section 6(5)-(6): service, forwarding and repository duties after
+issuance of a final protection order. -/
+structure Section6FinalOrderAdministration where
+  finalOrderIssued : Prop
+  originalOrderServedOnRespondentWithin48HoursOrAsSoonAsReasonablyPossible : Prop
+  certifiedOrderAndOriginalWarrantServedOnComplainant : Prop
+  orderAndWarrantForwardedImmediatelyToChosenPoliceStation : Prop
+  finalOrderCaptured : Prop
+  warrantCaptured : Prop
+  respondentServiceReturnCaptured : Prop
+  complainantServiceReturnsCaptured : Prop
+
+def Section6FinalOrderAdministrationCompliant
+    (f : Section6FinalOrderAdministration) : Prop :=
+  f.finalOrderIssued →
+    (f.originalOrderServedOnRespondentWithin48HoursOrAsSoonAsReasonablyPossible ∧
+      f.certifiedOrderAndOriginalWarrantServedOnComplainant ∧
+      f.orderAndWarrantForwardedImmediatelyToChosenPoliceStation ∧
+      f.finalOrderCaptured ∧ f.warrantCaptured ∧
+      f.respondentServiceReturnCaptured ∧ f.complainantServiceReturnsCaptured)
+
+/-- Section 6(7): final-order effectiveness depends on service of its
+existence and content; it remains in force until set aside, and appeal alone
+does not suspend execution. -/
+structure Section6FinalOrderStatus where
+  finalOrderIssued : Prop
+  existenceAndContentServedOnRespondent : Prop
+  setAside : Prop
+  appealNoted : Prop
+  separateSuspensionOrder : Prop
+
+def Section6FinalOrderEffective (f : Section6FinalOrderStatus) : Prop :=
+  f.finalOrderIssued ∧ f.existenceAndContentServedOnRespondent
+
+def Section6FinalOrderRemainsInForce (f : Section6FinalOrderStatus) : Prop :=
+  f.finalOrderIssued ∧ ¬ f.setAside
+
+def Section6AppealDoesNotAutomaticallySuspend
+    (f : Section6FinalOrderStatus) : Prop :=
+  f.appealNoted → f.separateSuspensionOrder
+
+theorem section6_final_order_effect_requires_service
+    (f : Section6FinalOrderStatus) (h : Section6FinalOrderEffective f) :
+    f.finalOrderIssued ∧ f.existenceAndContentServedOnRespondent := h
+
+theorem section6_appeal_alone_is_not_a_stay
+    (f : Section6FinalOrderStatus)
+    (hAppeal : f.appealNoted)
+    (hNoStay : ¬ f.separateSuspensionOrder) :
+    ¬ Section6AppealDoesNotAutomaticallySuspend f := by
+  intro h
+  exact hNoStay (h hAppeal)
+
+end DomesticViolenceAct
