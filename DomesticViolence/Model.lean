@@ -296,6 +296,39 @@ def ReasonablenessAssessment.Valid
     (a : ReasonablenessAssessment) : Prop :=
   a.Determined ∧ a.basis.Supported
 
+structure ReasonableSuspicionAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  reasonableSuspicionFound : Prop
+
+def ReasonableSuspicionAssessment.Determined
+    (a : ReasonableSuspicionAssessment) : Prop :=
+  (a.decisionMaker = .adultReporter ∨
+    a.decisionMaker = .functionary ∨
+    a.decisionMaker = .peaceOfficer ∨
+    a.decisionMaker = .sapsMember) ∧
+  a.reasonableSuspicionFound
+
+def ReasonableSuspicionAssessment.Valid
+    (a : ReasonableSuspicionAssessment) : Prop :=
+  a.Determined ∧ a.basis.Supported
+
+structure ReasonableBeliefAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  reasonableBeliefFound : Prop
+
+def ReasonableBeliefAssessment.Determined
+    (a : ReasonableBeliefAssessment) : Prop :=
+  (a.decisionMaker = .court ∨
+    a.decisionMaker = .peaceOfficer ∨
+    a.decisionMaker = .sapsMember) ∧
+  a.reasonableBeliefFound
+
+def ReasonableBeliefAssessment.Valid
+    (a : ReasonableBeliefAssessment) : Prop :=
+  a.Determined ∧ a.basis.Supported
+
 structure LikelihoodAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
