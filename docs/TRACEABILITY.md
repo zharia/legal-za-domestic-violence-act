@@ -392,3 +392,10 @@ The model distinguishes affixing/appending, ordinary initials/name intended as s
 | SAPS NI V04.00 topics 6–21 selected paragraphs | NationalInstruction.lean | source/national-instruction-7-1999-v04-source-audit.md | Verification.lean |
 
 Additional station controls, third-party report dispatch, Forms 2/3, shelter/medical documentation, service and return deadlines, incident records, monthly incident reports and provincial oversight are now typed. Full paragraph formalisation and discrepancy resolution remain open.
+
+
+### Domestic Violence Amendment Act 14 of 2021 — 25 amendment sections / 29 principal-Act targets
+
+| Act 14/2021 ss 2–26 | AmendmentChronology.lean: dva2021AmendmentMap | source/act14-2021-provision-amendment-map.md | compile-time count and grouped-target regressions |
+
+The map distinguishes the uncommenced DVA s 6A insertion (Act s 12) from s 19A (Act s 26, commenced 28 January 2022) and the general 14 April 2023 commencement. Full redline and transitional/savings analysis remain open.
