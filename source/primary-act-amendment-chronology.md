@@ -18,7 +18,7 @@ South African Government Act page: https://www.gov.za/documents/domestic-violenc
 | Judicial Matters Second Amendment Act 55 of 2003 | Assent 25 Mar 2004; GG 26206, 31 Mar 2004 | 31 Mar 2005 | s 19 inserts DVA s 5(1A), Family Advocate investigation concerning welfare of minor/dependent child |
 | Jurisdiction of Regional Courts Amendment Act 31 of 2008 | Assent 1 Nov 2008; GG 31642, 24 Nov 2008 | 9 Aug 2010 | Schedule amends DVA s 1 definition of “court” |
 | Independent Police Investigative Directorate Act 1 of 2011 | Assent 12 May 2011; GG 34298, 16 May 2011 | 1 Apr 2012 | Schedule amends DVA s 18(4)–(5): Secretariat replaces Independent Complaints Directorate; reporting and disciplinary oversight arrangements |
-| Domestic Violence Amendment Act 14 of 2021 | Assent/publication 28 Jan 2022; GG 45824 | s 19A on 28 Jan 2022; general commencement 14 Apr 2023 | Extensive amendments and inserted ss 2A, 2B, 3A, 4A, 5A–5C, 6A, 18A, 18B, 19A; s 6A excluded from general commencement |
+| Domestic Violence Amendment Act 14 of 2021 | Assent/publication 28 Jan 2022; GG 45824 | s 19A on 28 Jan 2022; general commencement 14 Apr 2023 | Extensive amendments and inserted ss 2A, 2B, 3A, 4A, 5A–5C, 6A, 18A, 18B and 19A; s 19A commenced immediately on assent, the remaining provisions other than s 6A commenced 14 Apr 2023, and s 6A has no verified commencement date |
 | Judicial Matters Amendment Act 15 of 2023 | Assent 26 Mar 2024; GG 50430, 3 Apr 2024 | 3 Apr 2024 on publication | s 19 substitutes DVA s 17(1)(d): false material statement in s 8(4)(a) affidavit OR declaration relating to any application under the Act |
 
 ## Official source locators
@@ -31,7 +31,7 @@ South African Government Act page: https://www.gov.za/documents/domestic-violenc
    https://www.justice.gov.za/legislation/acts/2008-031.pdf
 4. **Act 1 of 2011:** Schedule, DVA row, amends s 18(4) and associated s 18(5) reporting provisions; official Government page records commencement 1 April 2012.
    https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
-5. **Act 14 of 2021:** ss 23–26, including s 19A; official Government Act page records s 19A commencement 28 January 2022 and general commencement 14 April 2023 except s 6A.
+5. **Act 14 of 2021:** ss 23–26, including s 19A; official Government Act page records s 19A commencement 28 January 2022 and general commencement 14 April 2023 except s 6A; s 19A had already commenced on 28 January 2022.
    https://www.justice.gov.za/legislation/acts/2021-014.pdf
    https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
 6. **Act 15 of 2023:** s 19 amends DVA s 17(1)(d); official Gazette 50430, 3 April 2024; Act commencement generally on publication.
@@ -40,7 +40,7 @@ South African Government Act page: https://www.gov.za/documents/domestic-violenc
 
 ## Formal representation
 
-`DomesticViolence/AmendmentChronology.lean` gives each event separate assent, publication and commencement dates, a commencement mode, affected DVA target and official source locator. The regression suite checks the split commencement of Act 14 of 2021, the still-proclamation-gated s 6A, and the 2024 s 17(1)(d) amendment.
+`DomesticViolence/AmendmentChronology.lean` gives each event separate assent, publication and commencement dates, a commencement mode, affected DVA target and official source locator. The regression suite checks the split commencement of Act 14 of 2021, the still-proclamation-gated s 6A (with no commencement date assigned), the exclusion of s 19A from the later general-commencement event, and the 2024 s 17(1)(d) amendment.
 
 ## Remaining chronology work
 
