@@ -2389,6 +2389,78 @@ example :
         communicatorFound := False } := by
   simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
 
+/-- Topic 14(1): where it is not reasonably possible to hand over Form 1,
+the conditional handover/explanation duty does not become an absolute duty. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := False
+        form1HandedToComplainant := False
+        complainantLanguageAscertained := False
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
+        route := .officialLanguageNoInterpreterFound
+        officialLanguageTranslationUsed := False
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant]
+
+/-- Topic 14(1): if handing over Form 1 is reasonably possible, failure to
+hand it over defeats the conditional duty even if the language is known. -/
+example :
+    ¬ NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := False
+        complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := True
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
+        route := .officialLanguageMemberSpeaks
+        officialLanguageTranslationUsed := True
+        form1HandedInChosenOfficialLanguage := True
+        contentsExplainedByMember := True
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- Topic 14(5): the signature/witness sequence is conditional on language
+search steps under paragraph 14(4)(c), not an unconditional signature field. -/
+example :
+    NIForm1AcknowledgementCompliant
+      { recordingPlace := .otherLocation
+        caseDocketOpened := False
+        languageSearchStepsTaken := False
+        recordedInOccurrenceBook := False
+        occurrenceBookIncludesCASNumber := False
+        recordedInPocketBook := False
+        complainantAskedToSign := False
+        complainantSigned := False
+        complainantRefusedOrUnableToSign := False
+        thirdPersonWitnessedExplanation := False
+        thirdPersonAskedToSign := False
+        thirdPersonSigned := False
+        personActingOnBehalf := False
+        sameProcedureAppliedToRepresentative := False } := by
+  simp [NIForm1AcknowledgementCompliant]
+
 /-- Topic 14(4)(c)–(6): a CSC language-search record carries the CAS number
 where a docket is opened; refusal to sign invokes the witness certification. -/
 example :
