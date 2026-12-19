@@ -575,3 +575,8 @@ R.7372's 12 March 2026 submission is after the 25 January 2023 date. Whether s 1
 ## Verification checkpoint — 19 December 2026 (R.7372 parliamentary chronology)
 
 Code commit `c09e825307924372cba3de0ed132080127b49646` passed GitHub Actions [run 50480602742](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50480602742): pinned Lean toolchain, whitespace, proof-hole scan, full aggregate build/Verification and executable inventory. This includes the R.7372 corrected ATC tabling date, Gazette publication date, committee referral, late-submission comparison to the 25 January 2023 section 19A date, and a separate evidence gate for the Minister's failure report. Subsequent commits are documentation/source-evidence updates only.
+
+
+### Amendment chronology source correction — Act 31 of 2008
+
+A primary-Gazette recheck corrected the Act 31 of 2008 publication locator from the erroneous GG 31642 / 24 November entry to **GG 31579 / 5 November 2008**. The assent date remains 1 November 2008 and commencement remains 9 August 2010. `AmendmentChronology.lean` and its regression now assert the correct Gazette number/date and commencement.
