@@ -174,11 +174,13 @@ structure Regulation8ClerkInformation where
   confirmationScannedAndCapturedOnICMS : Prop
   confirmationFiledInCourtFile : Prop
   form8AvailableOnPortalInAllOfficialLanguages : Prop
+  onlinePortalUsed : Prop
   portalUserConfirmsNoticeReadAndUnderstood : Prop
   applicantIsSection4_3Representative : Prop
 
 def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
-  (f.complainantNotRepresented ∧ f.beforeApplication) →
+  ((f.complainantNotRepresented ∨ f.applicantIsSection4_3Representative) ∧
+    f.beforeApplication) →
     (f.noticeCorrespondsSubstantiallyWithForm8 ∧
      f.noticeInChosenOfficialLanguage ∧
      (f.complainantUnableToRead → f.noticeReadIfUnableToRead) ∧
@@ -189,16 +191,14 @@ def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
      f.confirmationScannedAndCapturedOnICMS ∧
      f.confirmationFiledInCourtFile) ∧
   (f.form8AvailableOnPortalInAllOfficialLanguages ∧
-   f.portalUserConfirmsNoticeReadAndUnderstood) ∧
-  (f.applicantIsSection4_3Representative →
-    f.noticeCorrespondsSubstantiallyWithForm8)
+   (f.onlinePortalUsed → f.portalUserConfirmsNoticeReadAndUnderstood))
 
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
     (hTrigger : r.reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant)
     (hCompliant : Regulation4Compliant r)
     (hPortal : r.channel = .onlinePortal) : False := by
-  have hNotPortal := hCompliant hTrigger |>.2.2.2
+  have hNotPortal := (hCompliant hTrigger).2.2.2
   exact hNotPortal hPortal
 
 theorem regulation5_requires_prompt_affidavit
@@ -208,7 +208,9 @@ theorem regulation5_requires_prompt_affidavit
     (hCompliant : Regulation5Compliant r) :
     r.submittedAsSoonAsPossible ∧ r.affidavitPrepared ∧
       r.affidavitCorrespondsSubstantiallyWithForm3 ∧
-      r.affidavitSignedByAdultReporter := hCompliant hTrigger
+      r.affidavitSignedByAdultReporter := by
+  have h := hCompliant hTrigger
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
 theorem regulation7_representative_requires_material_interest_and_capacity
     (a : Regulation7Application)
