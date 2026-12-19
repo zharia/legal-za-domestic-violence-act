@@ -675,3 +675,13 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **CI confirmation:** code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518353768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518353768). The cleanup is verified; later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+## National Instruction topic 10(2)(a)–(b) — private-premises entry and force
+
+| Provision | Source | Legal concept | Lean predicate | Required regressions | Status |
+|---|---|---|---|---|---|
+| 10(2)(a) | SAPS V04.00, printed pp. 22–23 | Information of violent-element offence; member's reasonable suspicion; information-holder present; permissive entry | `NIParagraph10_2EntryPowerAvailable`; `NIPrivatePremisesEntryCompliant` | Power not exercised; supported grounds; unsupported suspicion rejected | Targeted evidential-strength correction |
+| 10(2)(b) | SAPS V04.00, printed pp. 22–23 | Audible demand, purpose notice, refusal, force only as reasonably necessary | `NIPrivatePremisesEntryCompliant`; `NecessityAssessment.Valid` | Supported member necessity; unsupported necessity rejected | Targeted evidential-strength correction |
+
+The formalisation remains distinct from the Act s 3A entry model. The source wording interaction is an open legal issue; this implementation does not resolve it.
