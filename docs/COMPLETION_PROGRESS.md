@@ -737,3 +737,10 @@ FormSchemas.lean now has explicit field/content inventories for every Annexure F
 Compile-time counts and targeted assertions cover the new Forms 5, 7–10, 12–17, 20–42 inventories. Code checkpoint commit 39d185680927c7b88f499fdcbad4c1910727ceac passed pinned Lean CI run [50488059073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488059073), including aggregate build and model inventory.
 
 **D3 status remains PARTIAL:** these are structured inventories, not fully executable forms. Required/optional/conditional status, exact field datatypes/cardinality, conditional visibility, validation, actors/recipients, page coordinates, privacy classification, cross-form referential constraints and end-to-end scenarios remain outstanding. D4 (Form 6A exact schema/office-use boundary) also remains open.
+
+
+## R.7372, Form 6A and specification reconciliation — 19 December 2026
+
+R.7372's regulation 1(1) “sign” amendment is now sourced and modelled with a distinct affixing/appending condition, and the ontology and source supplement are reconciled. Regression rejects a detached mark. Form 6A now has explicit applicability classes, office-use-only privacy metadata, and fixed multiplicity: four affected-person rows and two witness rows. Forms 1–42 have field/content inventories; Form 6A remains a separate 53-field schema. Exact field datatypes, requiredness, validation and end-to-end non-service data-flow proof remain open.
+
+**Code verification:** commit b4bf75f43108e327b9156a96eeae25431201d46f passed pinned Lean CI run [50488387767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488387767), including aggregate build and executable inventory. Subsequent changes in this batch are documentation/ontology-only.
