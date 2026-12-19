@@ -70,11 +70,22 @@ inductive Section17ECSPActor
 structure Section17ECSPOffenceFacts where
   actor : Section17ECSPActor
   failure : Section17ECSPFailure
-  failureElementEstablished : Prop
+  requiredInformationNotProvidedWithinFiveDaysOrExtension : Prop
+  materiallyFalseStatementInSpecifiedAffidavit : Prop
+  removalOrDisablingOrderNotCompliedWith : Prop
+  respondentNotNotifiedWithin48Hours : Prop
 
 def Section17ECSPOffenceCommitted
     (f : Section17ECSPOffenceFacts) : Prop :=
-  f.failureElementEstablished
+  match f.failure with
+  | .failureToProvideRequiredInformationInTime =>
+      f.requiredInformationNotProvidedWithinFiveDaysOrExtension
+  | .materiallyFalseAffidavitStatement =>
+      f.materiallyFalseStatementInSpecifiedAffidavit
+  | .failureToComplyWithRemovalOrDisablingOrder =>
+      f.removalOrDisablingOrderNotCompliedWith
+  | .failureToNotifyRespondentWithin48Hours =>
+      f.respondentNotNotifiedWithin48Hours
 
 /-- Section 17(4): the s 2B(4) offence is failure to comply with the
 adult-reporting duty, not mere failure to report outside its trigger. -/
