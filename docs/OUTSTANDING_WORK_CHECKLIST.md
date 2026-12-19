@@ -201,6 +201,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 6(7)(c) refinement:** the additional station-area treatment content (including special-needs instructions) is now conditional on the station commander deeming it necessary; the mandatory topic 6(7)(a)–(b) content remains required. Positive, negative and boundary regressions were added. Model commit `437545c602a775357cb499ec833b3ce6a6aa6dea`; verification commit `8b814d67b7e34f6d05c01a89c93b06ea5dac30ac`. CI pending.
 
+
+
+**Topic 6(3)–(4) refinement:** per-organisation service details remain conditional on organisations being identified, but compilation of the directory, inclusion of medical resources, retention of the original and six-monthly updating are now unconditional. Added an empty-organisation positive case and missing-medical-resource negative case. Model commit `1c55c28359c1d966aa84025056c55d41036b4ef0`; verification commit `2807db3ed63a0873878eb0ef7aa597eeb2413d54`. The preceding station-order test run exposed a regression-proof tactic issue (the Lean build passed); the proof was corrected before this integrated increment. CI pending.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
