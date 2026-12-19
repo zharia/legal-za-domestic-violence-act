@@ -909,8 +909,9 @@ structure Regulation32ServiceAuthority where
 def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
   (a.specialHandServiceDocument ∧ a.serviceMode = .inPerson →
     a.actorIsClerkSheriffOrPeaceOfficer) ∧
-  (¬ a.otherwiseSpecifiedByActOrRegulations →
-    a.actor = .clerkOfCourt) ∧
+  (¬ (a.specialHandServiceDocument ∧ a.serviceMode = .inPerson) ∧
+    ¬ a.otherwiseSpecifiedByActOrRegulations →
+      a.actor = .clerkOfCourt) ∧
   (a.serviceMode = .inPerson →
     a.certifiedCopyHandedToPersonServed) ∧
   (a.actor = .clerkOfCourt →
