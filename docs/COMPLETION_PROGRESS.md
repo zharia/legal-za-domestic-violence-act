@@ -914,3 +914,6 @@ Also removed the unused parallel Boolean `VariationApplication` model from `Proc
 
 
 **Procedure duplicate-removal syntax correction:** run [50502839011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502839011) passed the library build but rejected two adjacent Lean documentation comments left after removing the obsolete variation model. Converted the explanatory note to an ordinary block comment. Latest code commit `4a5ee01a44c1cdeb00f6d2f1ee9977ba12f7df6a`; exact-head CI [run 50503013546](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503013546) is queued.
+
+
+**Verification passed:** exact code commit `4a5ee01a44c1cdeb00f6d2f1ee9977ba12f7df6a` passed pinned Lean CI [run 50503013546](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503013546), including full build and executable model inventory. This verifies the section 5B court-attributed good-cause branch and the removal of the obsolete parallel variation model.
