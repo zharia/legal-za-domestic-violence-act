@@ -243,3 +243,6 @@ Official Justice consolidation s 2(a)–(c), lines 376–383. Lean predicate: Se
 ### Section 1 complainant, respondent and third-party actor
 
 Official Justice consolidation s 1(1), complainant lines 138–139; respondent lines 337–340; third-party actor lines 357–363; attribution s 1(2)(c), lines 369–375. Lean structures: ComplainantDefinitionAssessment, RespondentDefinitionAssessment and ThirdPartyActorDefinitionAssessment in DomesticViolence/Model.lean. Verification covers child-in-care extension, third-party attribution and the outsider condition. Source note: source/section-1-complainant-respondent-third-party-definitions.md.
+
+
+The existing ThirdPartyAttribution structure in Model.lean now independently encodes the outsider requirement, respondent conspiracy/procurement/use alternatives, and commission/alleged commission versus aiding/alleged aiding alternatives. Verification includes positive cases for commission and aiding and a negative case for an actor within the domestic relationship. This replaces the earlier overcompressed conjunction.
