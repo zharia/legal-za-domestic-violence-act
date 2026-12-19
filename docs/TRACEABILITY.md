@@ -1,6 +1,6 @@
 # Source-to-Lean traceability status
 
-**Last reviewed:** 18 December 2026  
+**Last reviewed:** 19 December 2026  
 **Status:** Partial — no complete bidirectional machine-checkable crosswalk exists yet.
 
 ## Current architecture
