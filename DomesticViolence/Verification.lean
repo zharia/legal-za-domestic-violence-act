@@ -4617,7 +4617,7 @@ namespace DomesticViolenceAct
 example : dvaEnactmentChronology.length = 8 :=
   dva_amendment_chronology_has_eight_events
 
-example : dvaPrimaryAmendmentLinks.length = 5 :=
+example : dvaPrimaryAmendmentLinks.length = 6 :=
   dva_primary_amendment_link_count
 
 example :
@@ -4637,9 +4637,41 @@ example :
 example :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
       link.amendingProvision = "Schedule 1, item 1(a)" ∧
-      link.dvaProvision = "DVA s 18(4)(a)–(b)" ∧
+      link.dvaProvision = "DVA s 18(4)(a)" ∧
       link.effectiveDate = ⟨2012,4,1⟩ :=
-  dva_2011_amendment_links_section18_4
+  dva_2011_amendment_links_section18_4a
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 18(4)(b)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ ∧
+      link.effectiveUntilExclusive = none ∧
+      link.supersededBy = none :=
+  dva_2011_amendment_links_section18_4b_retained
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 5(1A)" ∧
+      link.effectiveDate = ⟨2005,3,31⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
+      link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 9" :=
+  dva_2003_section5_1a_historical_interval
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 1, definition of court" ∧
+      link.effectiveDate = ⟨2010,8,9⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
+      link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 2" :=
+  dva_2008_court_definition_historical_interval
+
+example :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 18(4)(a)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
+      link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 23(b)" :=
+  dva_2011_section18_4a_historical_interval
 
 example :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
