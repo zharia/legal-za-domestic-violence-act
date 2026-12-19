@@ -249,3 +249,6 @@ The latest code milestone is green. Documentation-only changes after it are bein
 
 
 **CI confirmation:** code commit `48bde599500adbb6c1619f932192e368b05263bd` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518176606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518176606). Later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+**CI confirmation:** code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518353768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518353768). The cleanup is verified; later documentation-only commits are not claimed as exact-head CI-tested.
