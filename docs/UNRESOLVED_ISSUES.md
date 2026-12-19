@@ -85,3 +85,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-038 | Medium | Future currency checks for R.3281 and R.3283 | Official R.3281 and R.3283 source texts and statutory semantics are captured; bounded official-index searches through 19 December 2026 found no later tariff or weapon-threshold determination. | Recheck official Gazette indexes on each future legal currency audit; no present source gap identified in the located official records. |
+
+
+| U-039 | High | Exhaustive delegated-instrument discovery | A 12-entry source/evidence register now covers identified commencement, tariff, clerk-directive, weapon-value, regulations, National Instruction, amendment, prosecutorial-policy and departmental-directive materials, plus s 2A designation and s 6A commencement gaps. | Search every delegated power in ss 2A, 2B, 4A, 5A–5C, 6A, 18, 18A, 18B and 19 across official Gazette and parliamentary records; add every located notice and full paragraph mapping. A bounded not-located result is not proof of non-existence. |
