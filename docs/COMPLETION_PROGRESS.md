@@ -688,3 +688,23 @@ A cross-document audit found stale dates in the completion specification, decisi
 ## Section 1 functionary qualification — 19 December 2026
 
 Corrected the functionary model after a paragraph-level audit found that a flat class enumeration obscured two statutory designation conditions. The definition now distinguishes the directly enumerated routes (registered medical practitioner, social worker, educator and DVA care giver), the two DG Health section 18B routes (National Health Act health-care personnel category designated as functionary; public-health-establishment employee whose category is so designated), and the separate Ministerial Gazette designation under section 2A(1). `FunctionaryQualification` and `IsFunctionary` encode these alternatives without assuming the content of unavailable directives/notices. Positive derivation regressions prove the DG Health designation cannot be omitted for either conditional route. Source map: `source/section-1-functionary-definition.md`. This is a targeted A5 increment, not completion of all definitions or incorporated external-law interfaces.
+
+
+## Section 1 definitions — expanded semantic batch and verification (19 December 2026)
+
+The A5 workstream received a further substantive batch. In addition to the previously recorded close-relationship, child/care-giver, disability, older-person, complainant/respondent/third-party and functionary models, the current batch adds:
+
+- Educator activity and institution classes, including the express rule that an exclusively extracurricular appointment is not disqualifying.
+- Electronic network/service/provider predicates preserving the ECA incorporation, computer-system inclusion, wholly-or-mainly conveyance threshold, broadcasting exclusion and Chapter 3 licence/exemption condition.
+- Electronic communications identity-number and non-electronic communication distinctions; electronic payload disclosure; and the three disclosure routes, with view/copy/download accessibility required only for network storage and link disclosure.
+- Emergency monetary relief as separate compensation and maintenance alternatives, including the seven enumerated compensation heads, the before/at-issue temporal limit and domestic-violence causation; and the maintenance care, respondent-duty and pending-Maintenance-Act-proceedings conditions.
+- Institutional and imported definitions for the district magistrates' court, appointed clerk/assistant clerk, sheriff/acting sheriff, registered social worker, peace officer, SAPS member, Director-General and Minister; s 19 prescribed matters; the inclusion of regulations in “this Act”; capture manner/format/storage; integrated-repository purpose; and the s 6-specific interim-order exclusion.
+- Medical-practitioner HPA registration and the separate National Health Act / DG Health s 18B gates for health-care personnel and public-health-establishment officials.
+
+Source audits added or expanded: source/section-1-educator-electronic-communications-audit.md, source/section-1-institutional-repository-definitions.md, source/section-1-electronic-disclosure-emergency-relief-audit.md, and source/section-1-functionary-definition.md.
+
+The ontology, traceability register, checklist, completion specification and formalisation guide were reconciled. The specification's stale placeholder examples were corrected: child application, national enforceability, statutory relationship-route membership and regulation 1 original-document categories are no longer unrestricted True placeholders. The external dependency count was corrected from 24 to 25. WholeAct.lean module documentation was softened so the coverage register is not represented as complete semantic formalisation.
+
+**Code verification:** commit 123030bd8e6994abd028534b4345808fa7de4de3 passed pinned Lean CI run [50486063524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50486063524), including the aggregate build and executable model inventory. This checkpoint covers the National Health Act designation tests and all preceding A5 definition regressions in that code tree. Later documentation commits do not change Lean source.
+
+**Status:** A5 remains PARTIAL. This batch does not close every statutory definition, external-enactment currency, all section 18B directive evidence, or full paragraph-level traceability. It does not close B1–B10, C1–C11, D1–D6, E1–E4 or F1–F9.
