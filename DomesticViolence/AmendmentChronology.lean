@@ -56,8 +56,8 @@ def dvaEnactmentChronology : List DVAEnactmentEvent :=
       ⟨2004,3,31⟩,some ⟨2004,3,25⟩,some ⟨2005,3,31⟩,
       .fixedDate,[.section5_1A],
       "https://www.justice.gov.za/legislation/acts/2003-055.pdf"⟩
-  , ⟨"Jurisdiction of Regional Courts Amendment Act 31 of 2008","GG 31642",
-      ⟨2008,11,24⟩,some ⟨2008,11,1⟩,some ⟨2010,8,9⟩,
+  , ⟨"Jurisdiction of Regional Courts Amendment Act 31 of 2008","GG 31579",
+      ⟨2008,11,5⟩,some ⟨2008,11,1⟩,some ⟨2010,8,9⟩,
       .fixedDate,[.section1CourtDefinition],
       "https://www.justice.gov.za/legislation/acts/2008-031.pdf"⟩
   , ⟨"Independent Police Investigative Directorate Act 1 of 2011","GG 34298",
