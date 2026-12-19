@@ -324,6 +324,46 @@ def NIChapter2ForceAssessment.Compliant
       (a.audibleDemandAndPurposeNotice ∨
         a.reasonableGroundsArticleMayBeDestroyedOrDisposed))
 
+
+/-- Firearms Control Act s 102(2): a Registrar declaration requires the
+specified notice, a reasonable opportunity to answer, consideration of the
+permitted evidence, an affirmative unfitness determination, and compliance
+with the prior-court-determination limitation. These are separate procedural
+conditions, not consequences inferred from a DVA firearm-seizure referral. -/
+structure FCASection102RegistrarDecisionFacts where
+  declarationIssued : Prop
+  informationInStatementUnderOathOrAffirmation : Prop
+  noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace : Prop
+  reasonableOpportunityToAdvanceReasons : Prop
+  reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered : Prop
+  otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered : Prop
+  registrarSatisfiedPersonIsUnfitOnSection102_1Ground : Prop
+  reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 : Prop
+
+def FCASection102RegistrarDecisionCompliant
+    (f : FCASection102RegistrarDecisionFacts) : Prop :=
+  f.declarationIssued →
+    (f.informationInStatementUnderOathOrAffirmation ∧
+      f.noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace ∧
+      f.reasonableOpportunityToAdvanceReasons ∧
+      (f.reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered ∨
+       f.otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered) ∧
+      f.registrarSatisfiedPersonIsUnfitOnSection102_1Ground ∧
+      ¬ f.reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2)
+
+/-- FCA s 102(2A): proof of delivery or tender of the s 102(2)(a) notice
+permits the Registrar to proceed at the notified time, even if the person
+does not comply with the notice. It does not dispense with the substantive
+s 102(2) decision safeguards. -/
+structure FCASection102InquiryAttendanceFacts where
+  inquiryProceedsAtNotifiedTime : Prop
+  proofNoticeDulyDeliveredOrTendered : Prop
+  personCompliesWithNotice : Prop
+
+def FCASection102InquiryMayProceed
+    (f : FCASection102InquiryAttendanceFacts) : Prop :=
+  f.inquiryProceedsAtNotifiedTime → f.proofNoticeDulyDeliveredOrTendered
+
 /- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
 for this FCA s 110 / CPA Chapter 2 route, and this route does not enlarge
