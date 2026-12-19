@@ -1,0 +1,32 @@
+# Section 1 — functionary definition audit
+
+**Review date:** 19 December 2026  
+**Primary source:** Domestic Violence Act 116 of 1998, section 1 definitions of “functionary”, “health care personnel”, “medical practitioner” and “official in the employ of a public health establishment”; sections 2A(1) and 18B.  
+**Repository source text:** [consolidated Act text](domestic-violence-act-116-of-1998.md), section 1, and [section 2A text](domestic-violence-act-116-of-1998.md#2a-obligations-of-functionaries-relating-to-domestic-violence).
+
+## Statutory route structure
+
+The functionary definition is not a flat list of interchangeable occupations:
+
+1. A medical practitioner must meet the incorporated Health Professions Act registration definition.
+2. A social worker must meet the applicable incorporated legal classification.
+3. An educator is directly enumerated.
+4. A care giver must meet the DVA definition (including the strict age and alternative care/contact limbs already modelled).
+5. Health-care personnel must both fall within the National Health Act definition and belong to a category/class designated as a functionary by the Director-General: Health under a section 18B directive.
+6. An official employed by a public health establishment must both be employed by an establishment within the National Health Act definition and belong to a category/class designated by the Director-General: Health under a section 18B directive.
+7. The Minister may, by Gazette notice under section 2A(1), designate another person belonging to a class/category or employed by a class/category of entities.
+
+The two section 18B routes have separate qualification gates. A National Health Act professional category is not automatically a DVA functionary. Likewise, employment by a public health establishment alone is insufficient. The section 2A(1) route is distinct: it is a Ministerial Gazette designation, not a DG Health directive.
+
+## Formal model
+
+`DomesticViolence/Definitions.lean` now defines `FunctionaryQualification` and `IsFunctionary`. The model preserves each statutory route as a separate proposition and makes the designation conditions conjunctive with the relevant underlying class/employment condition. It does not invent the contents of any section 18B directive or Gazette designation; those remain evidence inputs.
+
+`DomesticViolence/Verification.lean` includes derivation tests showing that, when all alternative routes are excluded, a health-care-personnel claimant must satisfy the DG Health category designation, and a public-health-establishment official must satisfy both employment and the DG Health category designation.
+
+## Boundaries and remaining work
+
+- Obtain and version the actual section 18B directives and any section 2A(1) designation notices before instantiating these evidence inputs for real classes.
+- Verify incorporated definitions for medical practitioner, health-care personnel, public health establishment, social worker and educator against the operative versions of their external enactments.
+- Audit functionary/reporting cross-links in sections 2A, 18B, prescribed forms and SAPS/departmental operational instruments.
+- This note closes a targeted semantic increment only; it does not close A5, C5, C11, or the external-enactment workstream E1–E4.
