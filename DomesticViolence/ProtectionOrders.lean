@@ -228,9 +228,9 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
             f.respondentIdentityAndAppearanceParticularsIncluded ∧
             f.noticeImportExplainedAndCertified ∧
             f.duplicateOriginalImmediatelyForwardedToClerk)) ∧
-        (f.reasonableSuspicionOfHarmFromAllegedBreach ∨
+        (f.reasonableSuspicionAssessment.Determined ∨
           f.insufficientGroundsForArrest) ∧
-        ¬ (f.reasonableSuspicionOfHarmFromAllegedBreach ∧
+        ¬ (f.reasonableSuspicionAssessment.Determined ∧
           f.insufficientGroundsForArrest)))
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
