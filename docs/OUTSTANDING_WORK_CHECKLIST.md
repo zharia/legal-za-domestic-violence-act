@@ -125,3 +125,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest full-graph CI:** code commit `c7fcdff8fc43468d69169398c25f98c5e2c90930` passed [run 50483133205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483133205), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the section 1 child/care-giver boundary regressions and all preceding increments in this tranche.
+
+
+**Latest full-graph CI:** code commit `c1b4687c4b9d05edf2f1f55d2ea3f540bb15323c` passed [run 50483268226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483268226), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the disability-definition category/severity model and regressions.
