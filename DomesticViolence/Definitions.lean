@@ -150,6 +150,43 @@ inductive ElectronicPayload
   | movingImage | simulatedOrManipulatedImage | combination
   deriving DecidableEq, Repr
 
+
+/-- The electronic-communication definition is a payload disclosed through
+a qualifying electronic communications service. The payload list is open-ended
+because the Act says “includes without limitation”. -/
+structure ElectronicCommunicationQualification where
+  payload : ElectronicPayload
+  disclosedByMeansOfDvaElectronicCommunicationsService : Prop
+
+def IsDvaElectronicCommunication
+    (e : ElectronicCommunicationQualification) : Prop :=
+  e.disclosedByMeansOfDvaElectronicCommunicationsService
+
+inductive NonElectronicCommunicationContent
+  | letter
+  | text
+  | photo
+  | videoRecording
+  | audioRecording
+  | otherInformationOrIdeas
+  deriving DecidableEq, Repr
+
+structure CommunicationQualification where
+  content : NonElectronicCommunicationContent
+  usedToImpartInformationOrIdeas : Prop
+  isElectronicCommunication : Prop
+
+def IsDvaCommunication (c : CommunicationQualification) : Prop :=
+  c.usedToImpartInformationOrIdeas ∧ ¬ c.isElectronicCommunication
+
+/-- The DVA definition of “medical practitioner” imports registration under
+the Health Professions Act 1974. -/
+structure MedicalPractitionerQualification where
+  registeredUnderHealthProfessionsAct : Prop
+
+def IsDvaMedicalPractitioner (m : MedicalPractitionerQualification) : Prop :=
+  m.registeredUnderHealthProfessionsAct
+
 inductive DisclosureAct
   | sendToIntendedRecipient
   | sendToOtherRecipient
