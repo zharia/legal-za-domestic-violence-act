@@ -954,3 +954,8 @@ The source lineage for DVA s 2(a)–(c), s 3(1)–(3) and inserted s 3A is recor
 ## Sections 4–6 source-version traceability — 20 December 2026
 
 The original-to-current source lineage for DVA ss 4–6 is recorded in source/sections-4-to-6-historical-text-lineage-audit.md. Section 4 was wholly substituted by Act 14/2021 s 7; s 4A was inserted by s 8. Section 5 was amended by Act 55/2003 s 19 (former subsection (1A)) and wholly substituted by Act 14/2021 s 9; ss 5A–5C were inserted by s 10. Section 6 was wholly substituted by s 11. These 2021 operations commenced 14 April 2023. This is source-version traceability only; no complete Lean declaration/test mapping is asserted and no B item is closed by this record.
+
+
+## Sections 7–12 source-version traceability — 20 December 2026
+
+The original-to-current lineage for DVA ss 7–12 is recorded in `source/sections-7-to-12-historical-text-lineage-audit.md`. Act 14/2021 s 13 partially amends s 7 and inserts s 7(4A); s 14 partially amends s 8; s 15 substitutes the whole of s 9; s 16 substitutes s 10(1)–(2); s 17 substitutes s 11(2); and s 18 substitutes s 12(1)–(2). These operations commenced on 14 April 2023. The audit preserves continuing original subsections and records two verified transcription corrections (s 9 heading; s 7(4A)(a)). This is source-version traceability only; no complete Lean declaration/test mapping is asserted and no B item is closed.
