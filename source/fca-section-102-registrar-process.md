@@ -63,6 +63,36 @@ FCA s 102(1)(c)'s operative wording concerns mental condition, inclination to vi
 
 The NI 10(4) phrase “any weapon” is also not treated as enlarging FCA s 110(1)'s listed articles. The topic 10(4) no-warrant search model requires the article to fall within that list and to satisfy a CPA s 20 article ground plus a distinct CPA s 22 or s 25(3) warrantless gateway, as applicable.
 
+## Appeal and post-declaration consequences: FCA ss 133 and 104
+
+### Appeal to the Appeal Board
+
+FCA s 133(1) provides an appeal to the Appeal Board for the listed adverse administrative decisions, including a notice of an administrative decision under the Act that may detrimentally affect rights. A Registrar's s 102 declaration is an administrative decision; the model records eligibility by the statutory category rather than assuming that every communication or police seizure is itself an appealable s 102 declaration.
+
+Section 133(2) empowers the Board to confirm, vary or reverse the decision. Section 133(3) restricts new evidence not before the Registrar: the late presentation must be reasonably explained, and the Registrar must have sufficient opportunity to verify and answer it. Section 133(4) expressly provides that a pending appeal does not, by itself, excuse compliance with the Act. The s 133(5) subpoena-like evidence notice is marked as an uncommenced Act 28 of 2006 amendment and is not treated as operative.
+
+Firearms Control Regulations 2004 reg 91 supplies the appeal procedure:
+- appeal notice within 90 days after the Registrar's decision, in the prescribed Annexure A form;
+- the decision and date, grounds of appeal and supporting written submissions must be identified/attached, together with the notification under reg 89(c);
+- late filing may be condoned on good cause;
+- receipt is acknowledged in writing and the decision-making official is given the appeal papers and 21 days to respond;
+- the Board must finalise the appeal within 45 days after expiry of that 21-day response period and notify the appellant in writing within 14 days of its decision;
+- if the Board requests oral submissions, both parties must be afforded the opportunity to make them.
+
+The formalisation treats the 90-day filing period, official's 21-day response, Board's 45-day finalisation period and 14-day notification period as distinct clocks. It does not turn the Board's reg 91 target into a condition that suspends the appellant's continuing statutory obligations. Sources: FCA s 133 in the SAFLII consolidation (updated to 14 April 2023; last checked 3 October 2025), https://www.saflii.org/za/legis/consol_act/fca2000192/; official Government Gazette Firearms Control Regulations, 2004 (GN R.345), https://www.gov.za/ts/documents/notices/firearms-control-act-regulations-26-mar-2004-1 (reg 91, printed p. 63 in the consolidated Gazette PDF).
+
+### Consequences of unfitness under FCA s 104
+
+The operative firearm-only s 104 text is represented separately from the uncommenced 2006 muzzle-loading amendments:
+- Under s 104(1), competency certificates, licences, authorisations and permits cease to be valid from the conviction or declaration date, as applicable. Under s 104(1)(b), unfitness remains in effect while an appeal is pending.
+- Under s 104(2), the person must surrender the listed instruments, firearms and ammunition to the nearest police station within 24 hours.
+- Under s 104(3), after an unsuccessful appeal, the firearm and ammunition must be disposed of within 60 days after finalisation; if no appeal is lodged, the period runs from receipt of the Registrar's written notice. The Registrar may extend the 60-day period on good cause; non-disposal after expiry results in forfeiture to the State.
+- Under s 104(4), the holder of an additional licence may apply for a new licence. The additional licence lapses if the application is not made within 30 days after the appeal period expires, or after finalisation of an appeal that does not affect unfitness.
+- Under s 104(5), where the decision producing unfitness is set aside, seized or surrendered firearms, ammunition and instruments must be returned.
+- Under s 104(6), after five years from the decision producing unfitness, a fresh application may be made subject to s 9(3)(b) and the Act's ordinary requirements.
+
+The 2006 amendments substituting s 104(2), (3), (5) and (6) to extend the provisions to muzzle-loading firearms are explicitly boxed as uncommenced in the SAFLII consolidation. The model therefore does not silently expand the operative firearm-only text to muzzle-loading firearms. Source: SAFLII consolidation, s 104, https://www.saflii.org/za/legis/consol_act/fca2000192/ (printed PDF pp. 81–82; extracted lines 2459–2544).
+
 ## Limits and unresolved work
 
 This is a typed interface, not a model of the Registrar's full administrative process, appeal/review under the FCA, licence consequences, or every s 102(1) ground. The proposition that a person is unfit remains a Registrar-supplied determination, not a fact inferred by Lean. The commencement audit should be repeated against the latest Government Gazette/proclamation record before release. The exact commencement status of the 2006 s 102 amendments and 2011 s 102(1)(aA) insertion remains a source-currency item until an official proclamation search is conclusively documented.
