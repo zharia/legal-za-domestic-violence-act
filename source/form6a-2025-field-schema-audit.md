@@ -21,7 +21,7 @@ The 53 constructors are enumerated in Regulations.lean. Each is assigned a group
 
 ## Field-to-page reconciliation increment
 
-`DomesticViolence/Regulations.lean` now maps each of the 53 `Form6AField` constructors to the printed Gazette page or page span on which it appears (pp. 31–34). A compile-time regression requires every field to have a non-empty locator within that range. A second regression checks that every field retains the prescribed office-use-only/not-for-respondent-service classification. The page map is a field-group locator; it does not claim exact coordinates within the PDF page.
+`DomesticViolence/Regulations.lean` now maps each of the 53 `Form6AField` constructors to the printed Gazette page or page span on which it appears (pp. 31–34). A compile-time regression requires every field to have a non-empty locator within that range. A second regression checks that every field retains the prescribed office-use-only/not-for-respondent-service classification. The page map is a field-group locator; it does not claim exact coordinates within the PDF page. A new typed `Form6AInformationBundle` boundary distinguishes office-use records from respondent-service bundles. Its compliance predicate requires a respondent-service bundle's Form 6A field list to be empty; a theorem proves this for every compliant bundle, and regressions reject any non-empty respondent bundle. This is a model-level information-flow invariant; integration with the actual service-bundle assembly path remains open.
 
 ## Remaining schema work
 
