@@ -115,4 +115,12 @@ theorem prescribed_form_37_exact_title :
         "Information to station commander and National Commissioner of South African Police Service of final protection order" := by
   simp [prescribedForms1To42]
 
+
+theorem prescribed_form_31_exact_title :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 31 ∧
+      form.title =
+        "Court order for the extension or discharge of interim protection order" := by
+  simp [prescribedForms1To42]
+
 end DomesticViolenceAct
