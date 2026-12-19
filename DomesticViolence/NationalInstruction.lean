@@ -277,26 +277,6 @@ theorem ni_topic10_4_search_or_seizure_requires_reason_to_believe
     NIWeaponSeizurePowerAvailable f :=
   (h.1 hSearchOrSeizure).1
 
-/-- Topics 11–14: assistance includes docket registration where a charge is
-laid, shelter and medical assistance/arrangements, and Form 1 provision and
-explanation in the complainant's chosen language where reasonably possible. -/
-structure NIAssistanceFacts where
-  shelterAssistanceOrArrangements : Prop
-  medicalTreatmentAssistanceOrArrangements : Prop
-  complainantAskedAboutMedicalTreatment : Prop
-  form1Provided : Prop
-  form1ExplainedInChosenLanguageWhereReasonablyPossible : Prop
-  interpretationOrReasonableLanguageStepsTaken : Prop
-
-def NIAssistanceCompliant (f : NIAssistanceFacts) : Prop :=
-  f.shelterAssistanceOrArrangements ∧
-    f.complainantAskedAboutMedicalTreatment ∧
-    f.medicalTreatmentAssistanceOrArrangements ∧
-    f.form1Provided ∧
-    f.form1ExplainedInChosenLanguageWhereReasonablyPossible ∧
-    f.interpretationOrReasonableLanguageStepsTaken
-
-
 /-! ## Topic 14 — Form 1 language, explanation and acknowledgement -/
 
 inductive NIForm1LanguageRoute
