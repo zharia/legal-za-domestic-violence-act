@@ -1303,3 +1303,6 @@ Corrected the absolute confidentiality predicate to preserve the Domestic Violen
 
 
 **Verification update:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` passed the full pinned Lean workflow in [CI run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263): whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. Prior failures in this increment were stale/incomplete regression proof branches and fixtures; they were corrected, not bypassed. Documentation commits followed this verified code commit, so exact-head CI for the latest docs-only revision is not claimed.
+
+
+**Final CI confirmation:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` completed successfully in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). All steps passed, including the executable model inventory. The later changes to source audit, ontology, traceability, checklist and progress ledger are documentation-only and are not represented as exact-head CI-tested.
