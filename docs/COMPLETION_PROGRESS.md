@@ -610,3 +610,8 @@ A targeted audit found that the two s 6A rows in `WholeAct.lean` were incorrectl
 ## Verification checkpoint — 19 December 2026 (section 6A ActRule classification)
 
 Code commit `02b3f08cea8f40d3dc4243931d3100dd4dc68492` passed GitHub Actions [run 50482001067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482001067): pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. The regression confirms that the s 6A(1) ActRule row uses the repository-governance effect and that commencement status is evidence-gated.
+
+
+## Section 1 close-relationship semantics — 19 December 2026
+
+Added a typed judicial-assessment model for the five s 1(1) close-relationship criteria (trust; dependence/commitment; duration; contact frequency; intimacy). The model distinguishes evidence about each criterion from the court's consideration of it and its evaluative conclusion. The separate s 1(1)(f) domestic-relationship route requires current or former shared residence. A regression with no positive evidence on any one of the five factors confirms that the model does not turn the factors into cumulative factual elements; a second regression preserves the shared-residence condition. Source mapping and interpretation are recorded in `source/section-1-close-relationship-definition-audit.md`. This is one definition-level increment; the full definition/cross-reference audit remains open.
