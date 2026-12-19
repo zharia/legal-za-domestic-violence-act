@@ -225,6 +225,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 11–14 model hygiene:** removed the unused aggregate assistance predicate that required shelter, medical, Form 1 and language actions unconditionally. The detailed paragraph-specific models remain and preserve their own statutory triggers and reasonable-possibility conditions. Code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0`; CI pending.
 
+
+
+**Topic 10(2) evidence-basis refinement:** the entry-power predicate now requires a supported `ReasonableSuspicionAssessment.Valid` attributed to the SAPS member, rather than merely a member-attributed boolean suspicion conclusion. Where force is used after refusal of admission, it requires a supported `NecessityAssessment.Valid` by that member. The permissive entry power remains non-compulsory. Added non-exercise, supported positive, unsupported-suspicion negative and unsupported-force-necessity negative regressions. Model commit `562d2a0af78b6a9572f071480a81fb08b0df3251`; verification commit `f220a9c1030c8c613b7ba5b7222dacc1851dafed`. CI run 50518750549 queued at time of documentation; result to be recorded after completion. C8 remains open.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
