@@ -62,7 +62,7 @@ The typed refusal/withdrawal gate is implemented in `DomesticViolence/Prosecutio
 
 ## Regulation 32(15) alternative-service likelihood traceability — 19 December 2026
 
-Government Notice R.3289, GG 48428 (14 April 2023), reg 32(15), printed p. 284, and Form 41, printed p. 360: the person requesting alternative service must provide reasons why the proposed method will result in successful service; Form 41 attributes the belief to its declarant. Model `Regulation32NonServiceAndAlternative.proposedServiceLikelihoodAssessment` uses `LikelihoodAssessment.ApplicantDetermined`. The court's subsequent authorisation and Form 42 are separate conditions. Positive/negative regression cases reject a court-attributed belief and a non-positive applicant conclusion. The evidence-basis record is not made an extra statutory requirement.
+Government Notice R.3289, GG 48428 (14 April 2023), reg 32(15), printed p. 284, and Form 41, printed p. 360: the person requesting alternative service must provide reasons why the proposed method will result in successful service; Form 41 attributes the belief to its declarant. Model `Regulation32NonServiceAndAlternative.proposedServiceLikelihoodAssessment` uses `LikelihoodAssessment.ServiceRequesterDetermined`. The court's subsequent authorisation and Form 42 are separate conditions. Positive/negative regression cases reject a court-attributed belief and a non-positive applicant conclusion. The evidence-basis record is not made an extra statutory requirement.
 
 ## Regulations 4 and 5 reporting-trigger traceability — 19 December 2026
 
