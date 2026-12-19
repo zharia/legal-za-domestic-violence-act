@@ -2180,7 +2180,7 @@ example (d : ElectronicDisclosureFacts)
     ¬ IsDvaElectronicDisclosure d := by
   intro h
   rw [hStore] at h
-  exact h.2.2.2 hUnavailable
+  exact hUnavailable h.2.2.2
 
 example :
     QualifiesAsEmergencyMonetaryRelief
