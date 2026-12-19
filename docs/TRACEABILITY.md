@@ -282,3 +282,10 @@ The model represents each imported office/qualification as an external evidence 
 | s 1 electronic disclosure and emergency monetary relief | Definitions.lean | source/section-1-electronic-disclosure-emergency-relief-audit.md | Verification.lean |
 
 The three disclosure routes remain distinct; view/copy/download accessibility is required only for network storage and link disclosure. Emergency relief is modelled as alternative compensation and maintenance branches with their own statutory conditions. The source note documents all enumerated compensation heads and the maintenance beneficiary/duty/pending-proceedings conditions. The model does not determine quantum or grant discretion.
+
+
+### Section 1 electronic communication and medical practitioner — 19 December 2026
+
+| s 1 electronic communication; general communication; medical practitioner | Definitions.lean | source/section-1-electronic-disclosure-emergency-relief-audit.md | Verification.lean |
+
+The electronic payload definition remains non-exhaustive and requires disclosure by means of a qualifying service. The general communication term is expressly non-electronic; medical practitioner status is tied to Health Professions Act registration. This targeted mapping does not close the incorporated ECA/HPA source currency work.
