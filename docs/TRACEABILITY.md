@@ -632,3 +632,11 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **Topic 6(1) actor/outcome boundary:** `NIStationSupportDirectoryCompliant` requires liaison with the prescribed local representatives, not the existence of an organisation willing and able to provide services. The actual identification result is a conditional trigger for paragraph 6(2) data collection. This prevents the model from making the station commander strictly liable for the absence of a willing local provider.
+
+
+## National Instruction topic 8(6)–(10) — reception and dispatch trigger separation
+
+| Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
+|---|---|---|---|---|---|
+| Topic 8(6)–(7) | SAPS V04.00, printed p. 20 | Service reception; no-turn-away; professional treatment/reassurance | `NIComplaintReceptionFacts`; `NIComplaintIntakeDispatchFacts` | Universal Service-report no-turn-away; member-report professional-treatment trigger | Targeted correction |
+| Topic 8(8)–(10) | SAPS V04.00, printed pp. 20–21 | Third-party/telephone dispatch trigger; complainant in-person CSC route | `NIComplaintIntakeDispatchFacts` | No-trigger/no-turn-away; telephone dispatch and crew briefing; in-person CSC cross-reference | Partial; full topic 8 reconciliation remains open |
