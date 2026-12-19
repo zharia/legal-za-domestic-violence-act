@@ -240,3 +240,6 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 
 **R.7372 parliamentary status:** The corrected 21 April 2026 ATC entry identifies the 12 March tabling as amended Domestic Violence Regulations, and the 8 May ATC refers R.7372 to the Justice Committee. The underlying submission paper and s 19A(2) failure-report evidence remain outstanding. The 12 March ATC's original description as NPA directives was replaced and is not treated as NPA tabling proof.
+
+
+**Section 6A commencement:** The section remains modelled as awaiting an express Presidential proclamation. The 19 December 2026 source audit and evidence-gated Lean status are in `source/section-6a-commencement-audit-2026-12-19.md` and `DomesticViolence/Repository.lean`.
