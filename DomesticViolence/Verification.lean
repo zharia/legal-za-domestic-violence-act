@@ -1207,3 +1207,44 @@ example (f : Section18BOperationalContent)
     Section18BDisciplineComplete f.discipline := h.2.2.2.2.2.2
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 18B lifecycle and enacted-text regressions -/
+
+/-- The five issuing offices are independently represented; no single joint
+Gazette notice is assumed by the model. -/
+example : section18BJointIssuingDepartments.length = 5 := section18b_five_departments
+
+example (e : Section18BInstrumentEvidence)
+    (h : Section18BInstrumentLifecycleEstablished e) :
+    e.healthDirectorGeneralIssued ∧ e.socialDevelopmentDirectorGeneralIssued ∧
+      e.basicEducationDirectorGeneralIssued ∧
+      e.higherEducationAndTrainingDirectorGeneralIssued ∧
+      e.communicationsAndDigitalTechnologiesDirectorGeneralIssued :=
+  section18b_lifecycle_requires_all_five_dgs e h
+
+example (e : Section18BInstrumentEvidence)
+    (h : ¬ e.submittedToParliamentBeforeTakingEffect) :
+    ¬ Section18BInstrumentLifecycleEstablished e :=
+  section18b_gazette_alone_does_not_establish_lifecycle e h
+
+example (f : Section18BVulnerablePersonServices)
+    (h : Section18BVulnerableServicesComplete f) :
+    f.servicesForChildComplainantSpecified ∧
+      f.servicesForComplainantWithDisabilitySpecified ∧
+      f.servicesForOlderComplainantSpecified ∧
+      f.protectiveMannerForThoseComplainantsSpecified :=
+  h
+
+example (f : Section18BPublicEducation)
+    (h : Section18BPublicEducationComplete f) :
+    f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
+      f.sapsObligationsIncluded ∧
+      f.institutionsForComplaintsAgainstFunctionariesIdentified ∧
+      f.institutionsForComplaintsAgainstSapsMembersIdentified ∧
+      f.institutionsForComplaintsAgainstPeaceOfficersIdentified :=
+  h
+
+end DomesticViolenceAct
