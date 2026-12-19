@@ -1682,3 +1682,16 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 **Files:** source/act14-2021-sections-19-to-28-amendment-audit.md; source/act14-2021-provision-amendment-map.md; source/judicial-matters-amendment-act-15-2023-domestic-violence.md; docs/OUTSTANDING_WORK_CHECKLIST.md; this progress ledger.
 
 **Verification boundary:** documentation/source correction only; no Lean code or tests changed. Existing regression declarations were inspected in DomesticViolence/Offences.lean and DomesticViolence/Verification.lean. The full Act redline and historical offence-law selector remain open; no legal review is claimed.
+
+
+## A1/A2 — DVA section 14 legal-representation version continuity (20 December 2026)
+
+**DVA anchor:** s 14. **Acceptance criterion:** verify the original provision, commencement, amendment lineage and current model disposition against the enacted Act and the identified amending Acts.
+
+- Created `source/section-14-version-continuity-audit.md`.
+- Verified the original s 14 text: any party to proceedings under the Act may be represented by a legal representative. The principal Act commenced on 15 December 1999 under Proclamation R.97.
+- Cross-checked the repository's amendment target records for Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023. None identifies s 14 as amended. The audit records the resulting 15 December 1999–present interval as a bounded finding, expressly subject to the incomplete A1/A2 source-corpus gate.
+- Inspected the existing model: `Section14RepresentationEntitlement` requires party status and does not create a duty to retain counsel. The existing positive regression is identified; no negative non-party regression is claimed.
+- Updated the controlling checklist and traceability register. No Lean source, tests, ontology or workflow files changed.
+
+**Verification boundary:** source/documentation-only increment. No Lean build or test result is claimed. A1/A2 remain open for the complete Act redline, historical version model, transitional/savings analysis, Gazette discrepancy closure and independent legal review.
