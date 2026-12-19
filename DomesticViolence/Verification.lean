@@ -1479,6 +1479,7 @@ example :
 example :
     ∃ event ∈ dvaEnactmentChronology,
       event.commencementMode = .proclamationOutstanding ∧
+      event.commencementDate = none ∧
       event.targets = [.section6A] :=
   dva_amendment_2021_s6a_remains_proclamation_gated
 
@@ -1487,6 +1488,12 @@ example :
       event.commencementDate = some ⟨2024,4,3⟩ ∧
       event.targets = [.section17_1_d] :=
   judicial_matters_2024_amends_false_declaration_offence
+
+example :
+    ∃ event ∈ dvaEnactmentChronology,
+      event.commencementDate = some ⟨2023,4,14⟩ ∧
+      event.targets = [.remaining2021AmendmentsExcept6AAnd19A] :=
+  dva_amendment_general_commencement_excludes_s19a
 
 end DomesticViolenceAct
 
