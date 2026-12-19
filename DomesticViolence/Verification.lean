@@ -1790,6 +1790,15 @@ example :
         usedToCommitAssault := False } := by
   simp [NIWeaponDefinitionQualifies]
 
+
+/-- The source/topic register no longer misclassifies topics 1–5 as
+mere source-index entries: their front matter and definition crosswalk
+has a typed module and source-page regressions. -/
+example :
+    (nationalInstruction7TopicEntries.take 5).all
+      (fun topic => topic.coverage = .frontMatterAndDefinitionCrosswalk) = true :=
+  national_instruction_topics_one_to_five_front_matter_covered
+
 end DomesticViolenceAct
 
 
