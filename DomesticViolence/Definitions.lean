@@ -64,7 +64,7 @@ theorem functionary_health_care_personnel_requires_both_conditions
       ¬ f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
       ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
     f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := by
-  rcases h with hp | hs | he | hc | hh | ho | hm | hm
+  rcases h with hp | hs | he | hc | hh | ho | hm1 | hm2
   · exact False.elim (not_other_routes.1 hp)
   · exact False.elim (not_other_routes.2.1 hs)
   · exact False.elim (not_other_routes.2.2.1 he)
