@@ -879,3 +879,10 @@ A source-text audit found no "just and equitable" phrase in the current consolid
 Also removed the parallel Boolean reporting abstraction in `WholeAct.lean`: `FunctionaryReportAssessment` / `AdultReportAssessment` are now aliases to the operative `Section2AReportFacts` / `Section2BReportFacts` models in `Reporting.lean`. The Whole-Act regression now projects the full s 2A compliance theorem, including the functionary-attributed assessment, prescribed form, reasons, submission and risk-assessment duties. This closes a source of semantic drift between the whole-act inventory and operative reporting module.
 
 **Code commits:** `b0c9a22fdaf999c66a1921ee44fe68115cc10ad4`, `11d868503739659954895e1dd4bcb4556b47e720`, `fcbd490f3f851982d890e9f323414f66b526e78a`, `7dacd45f8aec2d543121e565b39fdb72745779b4`. Exact-head CI is pending; no pass is claimed.
+
+
+## National Instruction paragraph 10 — actor-attributed threshold discrepancy (19 December 2026)
+
+The full SAPS V04.00 text (R.3364/GG 48517) assigns paragraph 10(2) private-entry suspicion and paragraph 10(3)(c) mandatory-arrest suspicion to "the member". The Act's s 3(2) threshold remains a distinct reasonable-grounds belief by a peace officer. Replaced bare propositions in `NationalInstructionAudit.lean` with typed assessments: `SAPSMemberDetermined` for the Instruction's suspicion and `PeaceOfficerDetermined` for the Act's belief. The private-entry threshold is likewise member-attributed. Added regressions rejecting cross-attribution while preserving the legal threshold discrepancies. Updated the NI source audit, operational formalisation note, traceability, B10 source audit and U-037. The penalty and substantive threshold conflicts remain open for authoritative clarification/legal review.
+
+**Code commit:** `5252797f55a8622026145e51acd6ce5a73ab75ab`. Exact-head CI [run 50502374788](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502374788) is queued; no pass is claimed.
