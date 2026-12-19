@@ -897,3 +897,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Information-gathering standard:** topics 7(2) and 8(8) require an endeavour to obtain sufficient information. The model does not add an express reasonableness qualifier and does not convert the endeavour into a guarantee of success.
+
+
+- **Adult reporter confidentiality:** default confidentiality is subject to the Domestic Violence Act s 2B(3)(b) exception where the interests of justice require disclosure. The National Instruction's confidentiality direction is not modelled as removing the statutory exception.
