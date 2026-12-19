@@ -104,3 +104,8 @@ C8 remains open until every numbered and lettered paragraph in topics 1–21 has
 - Topic 21: provincial monitoring, escalation, applicable discipline/criminal process and station/member implementation.
 
 Positive examples cover the principal branches; non-service is not forced to satisfy the successful-service return. These are additional clusters, not a complete paragraph-by-paragraph model of V04.00. Topics 1–5 still need reasoned dispositions/crosswalk, and all topics 6–21 retain unmodelled subparagraphs, details and exceptions. The three material discrepancies in section 3 remain unresolved by authoritative SAPS/legal clarification.
+
+
+## Actor attribution for paragraph 10 thresholds
+
+The full instruction text assigns paragraph 10(2) private-residence entry and paragraph 10(3)(c) mandatory arrest suspicion to the SAPS member ("the member"). The Act's s 3(2) threshold is separately expressed as reasonable-grounds belief by a peace officer. `NationalInstructionAudit.lean` now models the Instruction's suspicion as a `ReasonableSuspicionAssessment.SAPSMemberDetermined` and the Act threshold as a `ReasonableBeliefAssessment.PeaceOfficerDetermined`. The paragraph 10(2) entry suspicion is likewise SAPS-member-attributed. The different standards and actors remain separate; no equivalence or implied amendment is assumed. Primary source: [National Instruction V04.00, paras 10(2)–(3), pp. 23–25](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
