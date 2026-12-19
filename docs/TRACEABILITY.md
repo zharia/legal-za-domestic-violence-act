@@ -399,3 +399,10 @@ Additional station controls, third-party report dispatch, Forms 2/3, shelter/med
 | Act 14/2021 ss 2–26 | AmendmentChronology.lean: dva2021AmendmentMap | source/act14-2021-provision-amendment-map.md | compile-time count and grouped-target regressions |
 
 The map distinguishes the uncommenced DVA s 6A insertion (Act s 12) from s 19A (Act s 26, commenced 28 January 2022) and the general 14 April 2023 commencement. Full redline and transitional/savings analysis remain open.
+
+
+### External dependency interfaces — 25 enactments
+
+| 25 external enactments | WholeAct.lean: externalDependencyInterfaces | source/external-dependency-interface-register.md | compile-time count/status regressions |
+
+The typed register distinguishes direct/integrated/candidate/historical bases and does not invent version intervals. Twenty-four current or potentially current enactments still lack verified effective intervals and full provision interfaces; the Prevention of Family Violence Act is historical-only.
