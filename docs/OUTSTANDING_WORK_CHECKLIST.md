@@ -213,6 +213,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 7(2) / 8(8) wording refinement:** renamed the intake fact from `reasonableEndeavourToObtainSufficientIncidentInformation` to `endeavourMadeToObtainSufficientIncidentInformation` to match the source's "must endeavour" language without adding an express reasonableness qualifier. The endeavour remains distinct from the success of obtaining all useful facts. Model commit `e6fda73732aa7833064eca40686eb1361d14126a`; verification commit `7b5f5e65dd5aee1893122e09219c9ecb67f2527e`. CI pending.
 
+
+
+**Topic 8(5)(c) confidentiality refinement:** harmonised the Instruction's confidentiality direction with the Act s 2B(3)(b) exception. Reporter identity remains confidential by default, but disclosure is permitted where the interests of justice require otherwise. The standalone confidentiality predicate and Form 3 implementation now model the exception; positive, negative and boundary regressions added. Model commit `17b3964e355af75a4a429f5893f0aab80d5ba570`; verification commits `a10227166de0df481cacc2a4c1a796d17f79d48c`, `a8891512bab3ef371d69cc960064d7e2e20f4055`. CI pending.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
