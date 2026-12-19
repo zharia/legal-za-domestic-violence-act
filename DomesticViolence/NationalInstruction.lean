@@ -730,13 +730,15 @@ def NIWarrantBreachExecutionCompliant
   NIBreachResponseCompliant f.harmAssessment ∧
   (f.memberSuspicionAssessment.SAPSMemberDetermined →
     (f.respondentArrestedImmediatelyOnWarrant ∧
-      f.harmAssessment.respondentArrested)) ∧
+      f.harmAssessment.respondentArrested ∧
+      ¬ f.harmAssessment.noticeFallbackUsed)) ∧
   (f.memberConsidersGroundsInsufficientForArrest →
     (f.harmAssessment.respondentTooIntoxicatedToReceiveNotice →
       f.respondentArrestedImmediatelyOnWarrant)) ∧
   (f.memberConsidersGroundsInsufficientForArrest →
     (¬ f.harmAssessment.respondentTooIntoxicatedToReceiveNotice →
       (f.form36NoticeHandedImmediately ∧
+       f.harmAssessment.noticeFallbackUsed ∧
        f.firstCourtDayInsertedAsAppearanceDate ∧
        f.form36CertificateCompleted ∧
        f.contraventionDocketOpened ∧
