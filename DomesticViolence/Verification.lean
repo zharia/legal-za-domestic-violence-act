@@ -702,6 +702,22 @@ example (f : Section7ProhibitionFacts)
   section7_sharedResidenceExclusionRequiresBestInterests f
     (Or.inl hShared) h
 
+/-- Section 7(4A): failure to attend the substance-abuse enquiry requires
+a warrant on prosecutor request; execution triggers production before court. -/
+example (f : Section7SubstanceAbuseWarrantFacts)
+    (h : Section7SubstanceAbuseWarrantDuty f)
+    (hFailure : f.appearanceOrderIssued ∧ f.personFailsToAppear ∧
+      f.prosecutorRequestsWarrant) :
+    f.courtIssuesWarrant :=
+  h.1 hFailure
+
+example (f : Section7SubstanceAbuseWarrantFacts)
+    (h : Section7SubstanceAbuseWarrantDuty f)
+    (hExecuted : f.warrantExecuted) :
+    f.personBroughtBeforeCourt ∧
+      f.SubstanceAbuseActSection35Applied :=
+  h.2 hExecuted
+
 /-- Section 7(5): child address disclosure is prohibited pending a
 children's court inquiry. -/
 example (f : Section7AddressProtectionFacts)
