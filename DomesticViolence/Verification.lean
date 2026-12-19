@@ -6255,9 +6255,6 @@ private def niNoArticleGround : NIChapter2ArticleGrounds :=
     articleIntendedForOffence := False,
     firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False }
 
-private def niForceBasisUnsupported : OpenTexturedEvidenceBasis :=
-  niUnsupportedEvidenceBasis
-
 /-! ## National Instruction topic 10(2): private-premises entry and force boundaries -/
 
 /-- The paragraph 10(2) power is permissive: its availability does not
@@ -6299,7 +6296,8 @@ example :
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported, NecessityAssessment.Valid,
-    NecessityAssessment.Determined]
+    NecessityAssessment.Determined, niUnsupportedEvidenceBasis,
+    niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- A bare subjective assertion of suspicion, unsupported by identified
 evidence and available facts, does not authorise no-warrant entry. -/
