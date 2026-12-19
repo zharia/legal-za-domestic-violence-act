@@ -1594,3 +1594,16 @@ example :
   national_instruction_topic_pages_within_source
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## National Instruction versus Act threshold counterexample -/
+
+example (f : NIEntryThresholdFacts)
+    (ni : NIParagraph10_2EntryThreshold f)
+    (notAct : ¬ ActSection3AEntryThreshold f) :
+    NIParagraph10_2EntryThreshold f ∧ ¬ ActSection3AEntryThreshold f :=
+  ni_entry_threshold_can_be_satisfied_without_act_threshold f ni notAct
+
+end DomesticViolenceAct
