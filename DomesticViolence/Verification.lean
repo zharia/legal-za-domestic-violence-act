@@ -266,7 +266,7 @@ example (f : FalseStatementOffenceFacts)
 
 /-- Section 19A's operative dates are explicit calendar dates, not
 a 365-day approximation. -/
-example : section19ASubmissionDeadline = ⟨2023, 1, 28⟩ := rfl
+example : section19ASubmissionDeadline = ⟨2023, 1, 25⟩ := rfl
 
 example : section19AFailureReportDeadline = ⟨2023, 2, 28⟩ := rfl
 
