@@ -1303,7 +1303,9 @@ structure NIPropertyCollectionEntryPowerFacts where
   audibleDemandForAdmissionMade : Prop
   occupantInformedOfPurposeOfEntry : Prop
   respondentRefusesConsentAfterDemand : Prop
+  refusalConstitutesContemptOfCourt : Prop
   memberElectsToUseForce : Prop
+  memberElectsToArrestRespondent : Prop
   forceReasonablyNecessaryToOvercomeResistance : Prop
   doorOrWindowBrokenOnlyIfReasonablyNecessary : Prop
 
@@ -1311,10 +1313,22 @@ def NIPropertyCollectionForceAuthorised
     (f : NIPropertyCollectionEntryPowerFacts) : Prop :=
   f.audibleDemandForAdmissionMade ∧
     f.occupantInformedOfPurposeOfEntry ∧
-    f.respondentRefusesConsentAfterDemand ∧
+    (f.respondentRefusesConsentAfterDemand →
+      f.refusalConstitutesContemptOfCourt) ∧
     (f.memberElectsToUseForce →
       (f.forceReasonablyNecessaryToOvercomeResistance ∧
        f.doorOrWindowBrokenOnlyIfReasonablyNecessary))
+
+/-- The instruction expressly characterises refusal after the audible
+demand as contempt and authorises arrest in that branch. This is a power,
+not an obligation to arrest in every case. -/
+def NIPropertyCollectionArrestAuthorised
+    (f : NIPropertyCollectionEntryPowerFacts) : Prop :=
+  f.audibleDemandForAdmissionMade ∧
+    f.occupantInformedOfPurposeOfEntry ∧
+    f.respondentRefusesConsentAfterDemand ∧
+    f.refusalConstitutesContemptOfCourt ∧
+    f.memberElectsToArrestRespondent
 
 theorem ni_property_collection_force_requires_prior_demand_and_refusal
     (f : NIPropertyCollectionEntryPowerFacts)
