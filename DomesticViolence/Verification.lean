@@ -4001,6 +4001,27 @@ example :
   ⟨national_instruction_definition_terms_are_unique,
     national_instruction_definition_semantic_anchors_are_unique⟩
 
+
+/-- Positive witness: a 19-year-old with daily-needs responsibility is
+a care-giver for a child under the Instruction's definition. -/
+example :
+    NICareGiverDefinitionQualifies
+      { ageInYears := 19, recipientCategory := .child,
+        responsibleForDailyNeeds := True, inSubstantialContact := False } := by
+  decide
+
+/-- Positive witness: professional therapy at an independent school is
+within the Instruction's educator definition even without the general
+teaching/training route. -/
+example :
+    NIEducatorDefinitionQualifies
+      { institution := .independentSchool,
+        teachesEducatesOrTrains := False,
+        providesProfessionalEducationalServices := False,
+        providesProfessionalTherapy := True,
+        providesEducationalPsychologicalServices := False } := by
+  decide
+
 end DomesticViolenceAct
 
 
