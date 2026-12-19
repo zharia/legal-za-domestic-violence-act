@@ -495,3 +495,10 @@ D1 remains partially open for exact per-form page boundaries, live-page file rec
 Added DomesticViolence/RegulationRegister.lean with all 37 regulation headings, contiguous-number proof and targeted checks for regulations 22, 32 and 35. Added source/r3289-regulation-heading-inventory.md from the official R.3289 Gazette PDF. The Gazette preamble expressly records consultation with the Minister of Finance for regulations 22 and 32 and Legal Aid South Africa for regulation 35; these authority facts are preserved separately. R.5966 and R.7372 remain amendment overlays, not silently merged into the 2023 baseline.
 
 This closes the full-heading source inventory only. C1 remains open for all operative subregulations, actor/trigger/exception semantics, exact page locators, versioned amendments and scenario tests.
+
+
+## R.5966 amendment overlay — 19 December 2026
+
+Refined the RegulationAmendment metadata in DomesticViolence/Regulations.lean to distinguish publication and effective dates and explicitly record R.5966/GG 52228, 7 March 2025, regulation 7, replacement of Form 6 Part 1 and addition of Form 6A. The existing Form6InformationHandling predicate preserves the personal-information separation, office-use restriction and prohibition on serving Form 6A on the respondent. The 53 Form 6A fields and repeatability groups are inventoried. Added regressions for the amendment overlay and non-service requirement.
+
+C2 is closed for primary amendment capture and operative version boundary. The remaining full Form 6 schema and Form 6A page-by-page/field validation are tracked separately under D2 and D4.
