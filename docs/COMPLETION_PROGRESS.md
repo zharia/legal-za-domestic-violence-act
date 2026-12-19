@@ -383,3 +383,10 @@ Scanned all 26 Lean files in the repository for `sorry`, `admit`, `axiom`, `by t
 Added `DomesticViolence/Schedule.lean` with operative predicates for the four target enactments in the Schedule: Criminal Procedure Act s 40(1)(q); Firearms Control Act Schedule 2 item 7(e); Protection from Harassment Act ss 1(2) and 10(5)(a); and Superior Courts Act s 47(1). The CPA ground is kept distinct from the DVA's own section 3 arrest routes; the PHA concurrent application and other-remedies protections are separately represented; the Superior Courts Act DVA-application exception is separated from the subpoena-consent rule.
 
 Added regression examples, Main inventory output and `source/schedule-consequential-amendments.md`. Checklist E3 is partial, not closed: full external enactment currency and later amendment interactions remain open.
+
+
+## Exact-code full-graph CI — 19 December 2026
+
+The expanded implementation (sections 4–17, section 6A governance, section 19/21, Schedule amendments, National Instruction operational clusters and core prescribed-form inventories) passed the pinned Lean full build and executable inventory on exact code commit [76aa072558b588dc0ccc441b4d767a3deca00995](https://github.com/zharia/legal-za-domestic-violence-act/commit/76aa072558b588dc0ccc441b4d767a3deca00995), workflow [50472136927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472136927).
+
+The workflow compiled the aggregate library and regression suite, then executed the inventory. This closes the build/inventory check for that code commit only. It does not close source completeness, legal correctness, the full semantic-vacuity audit, missing delegated instruments/reports, remaining form/regulation schemas or independent review. Subsequent documentation-only commits have their own CI runs pending at the time of this entry.
