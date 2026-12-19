@@ -217,3 +217,10 @@ Created source/act14-2021-sections-9-to-18-amendment-audit.md after comparing Ac
 - Act 14 ss 13–18 amend DVA ss 7–12: protection-order terms and substance-abuse enquiry; warrant and breach-arrest procedure; weapon seizure/custody and firearm-fitness checks; variation/set-aside; publication; and jurisdiction.
 
 The source audit preserves the statutory modality and distinct procedural branches. External references in ss 7(4A) and 9 are treated only as narrow DVA dependencies; no adjacent statute is being formalised. No Lean code changed. A1/A2 remain open for the full Act redline, historical intervals, transitional/savings analysis and source-to-model reconciliation.
+
+
+## Act 14 of 2021 — DVA sections 13–19A amendment tranche (20 December 2026)
+
+Created `source/act14-2021-sections-19-to-26-amendment-audit.md` for Act 14 ss 19–26, GG 45824, printed folios 54–64. The tranche amends DVA s 13(1) (service), substitutes s 15 (costs), s 16 (appeal/review) and s 17 (offences), amends s 18(1)–(2) and s 18(4)(a), inserts ss 18A–18B (directives), substitutes s 19 (regulations), and inserts s 19A (submission periods). The audit distinguishes discretionary from mandatory costs, offence bases and penalty bands, the two directive regimes, and the two parliamentary submission regimes. It also reconciles Act 1/2011's earlier s 18 replacements and Act 15/2023's later amendment to s 17(1)(d).
+
+Commencement is split: s 19A commenced on publication, 28 January 2022; ss 19–25 commenced 14 April 2023 under Proclamation R.117/2023. The s 19A 12-month period is measured from assent on 25 January 2022 and expired on 25 January 2023. Gazette page-image verification for folios 54–62, the full original-to-current redline and historical interval model remain outstanding. No Lean code changed; A1/A2 remain open.
