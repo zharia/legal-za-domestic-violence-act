@@ -1,0 +1,30 @@
+# R.3289 regulations 2–8 — substantive formalisation audit
+
+**Source:** Government Notice R.3289, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023.  
+**Official Gazette PDF:** https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf  
+**Printed pages:** regs 1–8 appear on Gazette pp. 268–272 (PDF pages 3–7).
+
+## Implemented regulatory rules
+
+| Regulation | Formalised content | Lean model |
+|---|---|---|
+| 2 | Section 2(b) notice must correspond substantially with Form 1. | Regulation2Notice / Regulation2Compliant |
+| 3 | If reasonably possible, explain the statutory assistance, protection-order and monitoring options, criminal-complaint right and notice purpose; hand/read/direct to website; inquire about understanding and further information; provide requested explanation; identify clerk and online routes. | Regulation3Explanation / Regulation3Compliant |
+| 4 | Functionary report corresponds substantially with Form 2, is prepared and signed, and is submitted by hand or electronically to a social worker or SAPS member. | Regulation4FunctionaryReport / Regulation4Compliant |
+| 5 | Adult report is made as soon as possible as a signed affidavit substantially corresponding with Form 3, submitted by hand or electronically to a social worker or SAPS member. | Regulation5AdultReport / Regulation5Compliant |
+| 6 | Form 4 shelter/public-health-establishment list and Form 5 notice; publication, delivery, access directions and conditional official-language availability. | Regulation6ListAndNotice / Regulation6Compliant |
+| 7 | Form 6 application channels, mandatory affidavit contents, representative affidavit particulars, written-consent/Form 7 condition subject to s 4(3)(b) exceptions, and optional supporting affidavits. | Regulation7Application / Regulation7Compliant |
+| 8 | Pre-application information notice (Form 8) to unrepresented applicants; language, reading assistance, understanding/further-information checks, requested explanation, written confirmation, ICMS capture and court-file retention; multilingual portal copy and portal confirmation; extension to s 4(3) applicants. | Regulation8ClerkInformation / Regulation8Compliant |
+
+## Formalisation boundaries and interpretation flags
+
+- “Corresponds substantially” is preserved as an evidential/validation input. The model does not claim that a form's title or existence proves substantial correspondence.
+- Regulations 4 and 5 permit hand or electronic submission; the model expressly rejects the online-portal channel for these reports, because the Gazette names only hand or electronic submission.
+- Regulation 6's chosen-language duty is conditional on reasonable possibility; the model does not turn that qualifier into an absolute obligation.
+- Regulation 7's literal requirement that a representative affidavit state grounds for material interest is recorded. Its interaction with the Act's distinct functionary and materially-interested-person routes under s 4(3) requires qualified legal review; the model does not silently resolve any tension.
+- Regulation 8's portal confirmation is conditional on portal use; it is not imposed on hand/electronic applicants. Its multilingual portal availability requirement is separately represented.
+- The module does not yet formalise regulations 9–37. In particular, repository capture (reg 9), monitoring notice service (reg 10), interim/final order process, ECSP, costs, appeals and financial assistance remain outstanding C1 work.
+
+## Code and tests
+
+DomesticViolence/RegulationSemantics.lean contains the typed rules and positive/negative regressions are in DomesticViolence/Verification.lean. The module is imported by the public aggregate DomesticViolence.lean. The exact-code CI result is recorded in the completion progress ledger once the aggregate build and model inventory pass.
