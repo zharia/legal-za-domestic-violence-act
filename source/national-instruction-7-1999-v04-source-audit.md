@@ -88,7 +88,7 @@ The existing `NationalInstruction.lean` selected models are retained. No unsuppo
 
 ## 6. Closure requirements
 
-C8 remains open until every numbered and lettered paragraph in topics 1–21 has a source locator, disposition and model or reasoned non-mechanisable classification; every operative rule has positive, negative, boundary and exception tests; all forms and cross-referenced National Instructions are mapped; the two discrepancies above are resolved by authoritative correction or reasoned legal interpretation; and an independent South African legal review is recorded.
+C8 remains open until every numbered and lettered paragraph in topics 1–21 has a source locator, disposition and model or reasoned non-mechanisable classification; every operative rule has positive, negative, boundary and exception tests; all forms and cross-referenced National Instructions are mapped; the three discrepancies above are resolved by authoritative correction or reasoned legal interpretation; and an independent South African legal review is recorded.
 
 
 ## Additional typed operational clusters — 19 December 2026
@@ -123,3 +123,16 @@ The 2023 V04.00 source places topics 1–2 (Background and Purpose) on printed p
 - Topic 5 enumerates all 23 defined terms and gives each its exact printed page or page span. Concepts already formalised in the Act model reuse aliases to those canonical types/predicates; external CPA/FCA references remain versioned dependencies. The instruction-specific Community Service Centre Commander definition has its own two-route predicate. The weapon definition reuses the canonical `WeaponClass` and adds the residual-object condition that the object be likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault.
 
 Regression coverage checks the five topic dispositions, the 15 framework references, all 23 definition locators, the member/reservist scope, the two CSC commander routes and the residual-object weapon conditions. This closes the former source-index-only treatment of topics 1–5 at the front-matter/definition-crosswalk level. It does not close C8: topic 5 still depends on external enactment version verification, and topics 6–21 remain selected operational clusters rather than paragraph-complete models.
+
+
+## 8. Topics 9–10 — member attendance, scene safety, arrest and weapon seizure
+
+The source text for topic 9 is printed pp. 21–22; topic 10 is printed pp. 22–26. `DomesticViolence/NationalInstruction.lean` now expands these selected clusters:
+
+- Topic 9: the attending member must assess danger, take reasonable steps to secure the scene and protect the complainant; once secured, render reasonable assistance, provide/explain Form 1 where reasonably possible, assist with shelter and medical treatment, investigate and gather all available evidence.
+- Topic 10(1): the "should not go alone" wording is a qualified recommendation, not converted into an unconditional duty. The scene model distinguishes outside-building immediate-danger interviews and responses from inside-building offence-suspicion assessment, statement-taking, docket-opening and the paragraph 10(3) response.
+- Topic 10(2)(c): post-entry SAPS 206 records cover observations/injuries, information conveyed and persons interrogated; no-danger findings require withdrawal and recorded reasons, while danger requires paragraph 10(3) action.
+- Topic 10(3): discretionary arrest for a suspected offence against a complainant by a person in a domestic relationship is separate from the instruction's mandatory violence-element arrest threshold. The latter preserves the SAPS-member suspicion actor and the requirement to arrest all suspected respondents. This remains distinct from the Act's reasonable-grounds-belief predicate in `NationalInstructionAudit.lean`.
+- Topic 10(4): the two Firearms Control Act s 110(1) grounds are separated; warrantless search/seizure is conditional on the member's reason to believe and the stated purpose, followed by firearm-licence checking and charge recording if unlicensed.
+
+Positive, negative and conditional-branch regressions cover the principal paths. The 21-topic register marks topics 9–10 as expanded operational clusters, not complete topics; paragraph-level details and cross-referenced instrument review remain open.
