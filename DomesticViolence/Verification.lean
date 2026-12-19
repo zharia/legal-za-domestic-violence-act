@@ -2282,4 +2282,156 @@ example (p : PublicHealthOfficialQualification)
   exact hNoDesignation qualifies.2.2
 
 
+
+/-! ## R.3289 regulations 2–8: source-specific procedural constraints -/
+
+example :
+    Regulation2Compliant
+      { correspondsSubstantiallyWithForm1 := True } :=
+  True.intro
+
+example :
+    Regulation3Compliant
+      { reasonablyPossibleToPerformRegulation3 := False
+        explainsShelterAndMedicalAssistance := False
+        explainsProtectionOrderRightEvenWithoutCriminalComplaint := False
+        explainsSafetyMonitoringNoticeOption := False
+        explainsCriminalComplaintRight := False
+        explainsPurposeOfNotice := False
+        handsNoticeToComplainant := False
+        readsNoticeToComplainant := False
+        directsComplainantToWebsiteForNotice := False
+        asksWhetherContentsUnderstood := False
+        asksWhetherFurtherInformationRequired := False
+        complainantRequestsFurtherExplanation := False
+        explainsUnunderstoodNoticePartOnRequest := False
+        explainsRemediesAndComplaintRightOnRequest := False
+        informsClerkCanAnswerRemainingQuestions := False
+        informsOfOnlineApplicationOptionAndAccess := False } := by
+  simp [Regulation3Compliant]
+
+example :
+    Regulation4Compliant
+      { reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant := True
+        reportPrepared := True
+        reportCorrespondsSubstantiallyWithForm2 := True
+        reportSignedByFunctionary := True
+        recipient := .socialWorker
+        channel := .electronically } := by
+  simp [Regulation4Compliant]
+
+example :
+    Regulation5Compliant
+      { reporterIsAdult := True
+        knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson := True
+        submittedAsSoonAsPossible := True
+        affidavitPrepared := True
+        affidavitCorrespondsSubstantiallyWithForm3 := True
+        affidavitSignedByAdultReporter := True
+        recipient := .sapsMember
+        channel := .byHand } := by
+  simp [Regulation5Compliant]
+
+example :
+    ¬ Regulation5Compliant
+      { reporterIsAdult := True
+        knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson := True
+        submittedAsSoonAsPossible := False
+        affidavitPrepared := True
+        affidavitCorrespondsSubstantiallyWithForm3 := True
+        affidavitSignedByAdultReporter := True
+        recipient := .sapsMember
+        channel := .byHand } := by
+  simp [Regulation5Compliant]
+
+example :
+    Regulation6Compliant
+      { listCorrespondsSubstantiallyWithForm4 := True
+        listPublishedOnHealthJusticeAndSocialDevelopmentWebsites := True
+        listGivenByHandOrElectronically := True
+        recipientOrRepresentativeDirectedToAccessLocation := True
+        reasonablyPossibleToProvideChosenOfficialLanguage := False
+        listProvidedInChosenOfficialLanguage := False
+        noticeCorrespondsSubstantiallyWithForm5 := True
+        listAndNoticeAccessibleOnJusticeWebsite := True
+        relevantDepartmentWebsiteAddressIncluded := True } := by
+  simp [Regulation6Compliant]
+
+example :
+    ¬ Regulation7Compliant
+      { formCorrespondsSubstantiallyWithForm6 := True
+        channel := .onlinePortal
+        affidavitStatesUnderlyingFacts := True
+        affidavitStatesNatureOfOrder := True
+        affidavitStatesPoliceStationForLikelyBreachReport := True
+        affidavitStatesPreferredOrAttendableCourt := True
+        madeByRepresentative := True
+        representativeStatesMaterialInterestGrounds := True
+        representativeStatesOccupationAndCapacity := True
+        statutoryConsentExceptionApplies := False
+        proofOfWrittenConsentIncluded := False
+        consentFormCorrespondsSubstantiallyWithForm7 := True
+        supportingAffidavitSubmitted := False } := by
+  simp [Regulation7Compliant]
+
+example :
+    Regulation7Compliant
+      { formCorrespondsSubstantiallyWithForm6 := True
+        channel := .onlinePortal
+        affidavitStatesUnderlyingFacts := True
+        affidavitStatesNatureOfOrder := True
+        affidavitStatesPoliceStationForLikelyBreachReport := True
+        affidavitStatesPreferredOrAttendableCourt := True
+        madeByRepresentative := True
+        representativeStatesMaterialInterestGrounds := True
+        representativeStatesOccupationAndCapacity := True
+        statutoryConsentExceptionApplies := True
+        proofOfWrittenConsentIncluded := False
+        consentFormCorrespondsSubstantiallyWithForm7 := True
+        supportingAffidavitSubmitted := False } := by
+  simp [Regulation7Compliant]
+
+example :
+    Regulation8Compliant
+      { complainantNotRepresented := True
+        beforeApplication := True
+        noticeCorrespondsSubstantiallyWithForm8 := True
+        noticeInChosenOfficialLanguage := True
+        complainantUnableToRead := False
+        noticeReadIfUnableToRead := False
+        asksWhetherNoticeUnderstood := True
+        asksWhetherFurtherInformationRequired := True
+        furtherExplanationRequested := False
+        furtherExplanationProvided := False
+        informsWrittenConfirmationRequired := True
+        confirmationScannedAndCapturedOnICMS := True
+        confirmationFiledInCourtFile := True
+        form8AvailableOnPortalInAllOfficialLanguages := True
+        onlinePortalUsed := False
+        portalUserConfirmsNoticeReadAndUnderstood := False
+        applicantIsSection4_3Representative := False } := by
+  simp [Regulation8Compliant]
+
+example :
+    ¬ Regulation8Compliant
+      { complainantNotRepresented := True
+        beforeApplication := True
+        noticeCorrespondsSubstantiallyWithForm8 := True
+        noticeInChosenOfficialLanguage := True
+        complainantUnableToRead := False
+        noticeReadIfUnableToRead := False
+        asksWhetherNoticeUnderstood := True
+        asksWhetherFurtherInformationRequired := True
+        furtherExplanationRequested := False
+        furtherExplanationProvided := False
+        informsWrittenConfirmationRequired := True
+        confirmationScannedAndCapturedOnICMS := True
+        confirmationFiledInCourtFile := True
+        form8AvailableOnPortalInAllOfficialLanguages := True
+        onlinePortalUsed := True
+        portalUserConfirmsNoticeReadAndUnderstood := False
+        applicantIsSection4_3Representative := False } := by
+  simp [Regulation8Compliant]
+
+
 end DomesticViolenceAct
