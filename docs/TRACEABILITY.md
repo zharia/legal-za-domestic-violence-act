@@ -672,3 +672,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **Legacy aggregate removal:** removed the unused `NIAssistanceFacts` / `NIAssistanceCompliant` abstraction because it bundled topics 11–14 as unconditional conjuncts and duplicated the more precise paragraph-specific models. Repository search found no callers. The specific shelter, medical, Form 1 and language models remain; this is a removal of an unused abstraction, not an operative-duty deletion. Code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0`; CI pending.
+
+
+**CI confirmation:** code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518353768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518353768). The cleanup is verified; later documentation-only commits are not claimed as exact-head CI-tested.
