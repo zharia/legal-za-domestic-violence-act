@@ -406,3 +406,10 @@ The map distinguishes the uncommenced DVA s 6A insertion (Act s 12) from s 19A (
 | 25 external enactments | WholeAct.lean: externalDependencyInterfaces | source/external-dependency-interface-register.md | compile-time count/status regressions |
 
 The typed register distinguishes direct/integrated/candidate/historical bases and does not invent version intervals. Twenty-four current or potentially current enactments still lack verified effective intervals and full provision interfaces; the Prevention of Family Violence Act is historical-only.
+
+
+### Section 1 “related person” — 19 December 2026
+
+| DVA s 1(1) “related person” | Definitions.lean: RelatedPersonDefinitionEvidence | source/section-1-related-person-definition-audit.md | Verification.lean |
+
+Family, household and close-relationship alternatives are separate. The related-person close-relationship route requires judicial assessment but does not inherit the shared-residence condition specific to s 1(1)(f) domestic relationship.
