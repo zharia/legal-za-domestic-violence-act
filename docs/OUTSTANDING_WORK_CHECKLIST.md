@@ -368,3 +368,14 @@ Created `source/section-1-statutory-text-collation.md`. The register now covers 
 ### A5 — Section 1(2) external-remedy and concurrent-application gap (20 December 2026)
 
 The new paragraph-level collation confirms s 1(2)(a)–(c) is part of the 2021 whole-section replacement. Paragraph (c) is partially represented by `ThirdPartyAttribution` and `RespondentDefinitionAssessment` with regressions. Paragraphs (a) and (b) are not separately formalised: the external dependency inventory's reference to the Protection from Harassment Act is not an executable model of the preserved remedy or simultaneous application. Keep this as an explicit A5 task. The implementation must be limited to the minimum DVA interface and must not expand into a general Protection from Harassment Act formalisation. Defer code changes until the A1/A2 source-reconstruction gate is complete.
+
+
+### A1/A2 — Act 31 of 2008 DVA court-definition and commencement audit (20 December 2026)
+
+**DVA anchor:** s 1 definition of “court”; Act 31 of 2008 Schedule 1 item 1; Act 31 ss 9–11; Proclamation R.41 of 2010. **Acceptance criterion:** verify the promulgated amendment wording, effective date and relevant transitional/savings disposition against primary Gazette sources.
+
+Created `source/act31-2008-dva-court-definition-audit.md`. The official Government Gazette 31579 Schedule confirms that Act 31 Schedule 1 item 1 substitutes the DVA “court” definition and omits the former family-court alternative. Proclamation R.41 expressly fixes commencement at 9 August 2010; this historical definition therefore runs until the whole-section substitution effective 14 April 2023. The Act 31 ss 9–10 transition/savings provisions concern legacy Divorce Courts and their conversion; no DVA-specific protection-order transition or preservation of the deleted family-court alternative is expressly stated.
+
+**New provenance issue U-054:** the official R.41 facsimile header reads 2 August 2010, while the gov.za Act landing page cites Gazette 33448 as 6 August 2010. The commencement date is unambiguous; the Gazette publication-date metadata conflict remains open pending Government Printer confirmation.
+
+**Status:** source-verification increment complete; A1/A2 remain open. No Lean code changed. This does not close the whole Act amendment redline, all commencement audit, or transitional legal review.
