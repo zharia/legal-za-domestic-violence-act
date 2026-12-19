@@ -1464,3 +1464,15 @@ Implementation:
 - `docs/OUTSTANDING_WORK_CHECKLIST.md`: A1/A2 progress and residual acceptance criteria.
 
 Code commits: `be13d5ee3cef05d35353b7972bd10f874fb67ca9` (typed crosswalk) and `428196ad8dfd4e009c4ee636975c0428727887e0` (Verification regressions). Full pinned Lean CI is required before this increment is called verified. This does not close A1 or A2; no external-statute scope was expanded.
+
+
+## 19 December 2026 — Historical amendment intervals and supersession
+
+Extended the A1/A2 amendment crosswalk from simple effective dates to version boundaries. The primary source review identified three important supersession relationships in Act 14 of 2021:
+- Section 9 substitutes DVA s 5 as amended by Act 55 of 2003. The old 2003 s 5(1A) text therefore ends on 14 April 2023; the 2021 replacement retains a modified Family Advocate route and adds a designated-social-worker route.
+- Section 2 substitutes DVA s 1 as amended by Act 31 of 2008. The 2008 “court” definition is represented as a historical text version ending on 14 April 2023.
+- Section 23(b) amends only DVA s 18(4)(a) of the 2011-derived text. The 2011 s 18(4)(b) disciplinary duty and s 18(5)(c)–(d) reporting paragraphs are kept separate; the 2021 change does not silently supersede those paragraphs.
+
+The Lean crosswalk now records inclusive effective-from dates, optional exclusive end dates and explicit superseding instrument references. It has six entries; Verification contains interval and non-supersession regressions. The source chronology and traceability record the distinction and the limits of the interval model.
+
+Code commits: `c6984787fcc6b771069badefb898cedca248f9c0` (effective intervals/supersession) and `85ba702f7d2c50e60c0aebecc80157fbafa434a1` (Verification regressions). The full pinned Lean workflow must pass before this increment is treated as verified. This remains an A1/A2 increment, not closure of either item.
