@@ -2946,6 +2946,139 @@ example :
   constructor <;> simp [NIPropertyCollectionArrestAuthorised]
 
 
+
+/-! ## National Instruction topic 16 register and file-control regressions -/
+
+/-- Topic 16(1), (8): an attended complainant gets a fresh, complete 508(b)
+entry even where a prior entry exists; order receipt and breach each get
+their own complete entry, and safety notices enter SAPS 264 before filing. -/
+example :
+    NIIncidentRegisterEntryCompliant
+      { incidentReportedToPoliceStation := True
+        stationCommanderEnsuresRegisterAccuracy := True
+        SAPS508bEntryMade := True
+        complainantAttendedTo := True
+        SAPS508aCompleted := True
+        priorEntryExists := True
+        newSAPS508bEntryMadeForAttendance := True
+        allColumnsCompletedForAttendance := True
+        protectionOrderReceived := True
+        newSAPS508bEntryMadeForProtectionOrder := True
+        allColumnsCompletedForProtectionOrder := True
+        breachReported := True
+        newSAPS508bEntryMadeForBreach := True
+        allColumnsCompletedForBreach := True
+        safetyMonitoringNoticeReceived := True
+        SAPS264ProcessRegisterEntryMadeBeforeFiling := True
+        StandingOrderGeneral307ProcedureFollowed := True } := by
+  simp [NIIncidentRegisterEntryCompliant]
+
+/-- Topic 16 negative: an earlier entry does not excuse a new SAPS 508(b)
+entry when a complainant is attended to. -/
+example :
+    ¬ NIIncidentRegisterEntryCompliant
+      { incidentReportedToPoliceStation := True
+        stationCommanderEnsuresRegisterAccuracy := True
+        SAPS508bEntryMade := True
+        complainantAttendedTo := True
+        SAPS508aCompleted := True
+        priorEntryExists := True
+        newSAPS508bEntryMadeForAttendance := False
+        allColumnsCompletedForAttendance := True
+        protectionOrderReceived := False
+        newSAPS508bEntryMadeForProtectionOrder := False
+        allColumnsCompletedForProtectionOrder := False
+        breachReported := False
+        newSAPS508bEntryMadeForBreach := False
+        allColumnsCompletedForBreach := False
+        safetyMonitoringNoticeReceived := False
+        SAPS264ProcessRegisterEntryMadeBeforeFiling := False
+        StandingOrderGeneral307ProcedureFollowed := False } := by
+  simp [NIIncidentRegisterEntryCompliant]
+
+/-- Topic 16(2): a municipal-police incident copy is requested and obtained;
+the transfer is recorded in red ink with the municipal serial and CAS docket. -/
+example :
+    NIMunicipalPoliceIncidentTransferCompliant
+      { complainantLaysChargeAfterMunicipalPoliceReport := True
+        copyRequestedFromComplainant := True
+        municipalSAPS508aCopyAvailable := True
+        copyObtained := True
+        municipalOfficeContactedForCopy := False
+        incidentEnteredInRedInk := True
+        municipalMonthlySerialRecordedInColumn6 := True
+        docketOpenedAndRegisteredOnCAS := True } := by
+  simp [NIMunicipalPoliceIncidentTransferCompliant]
+
+/-- Topic 16(2) alternative: if the complainant has no municipal SAPS 508(a)
+copy, the member contacts the municipal office to obtain it. -/
+example :
+    NIMunicipalPoliceIncidentTransferCompliant
+      { complainantLaysChargeAfterMunicipalPoliceReport := True
+        copyRequestedFromComplainant := True
+        municipalSAPS508aCopyAvailable := False
+        copyObtained := False
+        municipalOfficeContactedForCopy := True
+        incidentEnteredInRedInk := True
+        municipalMonthlySerialRecordedInColumn6 := True
+        docketOpenedAndRegisteredOnCAS := True } := by
+  simp [NIMunicipalPoliceIncidentTransferCompliant]
+
+/-- Topic 16(3)–(10): monthly incident files, no-charge/no-arrest reasons,
+separate protection-order files, SAPS 264/SAPS 5 controls, inspections and
+approved disposal are all represented. -/
+example :
+    NIIncidentFileControlCompliant
+      { incidentDocumentedOnSAPS508a := True
+        monthlyIncidentFileOpened := True
+        monthlyIncidentFileReferenceCorrect := True
+        monthRecordedInFileReference := True
+        allMonthlySAPS508aFormsFiled := True
+        noChargeOrArrestAfterSceneAttendance := True
+        reasonsRecordedInPocketBook := True
+        reasonsRecordedInOccurrenceBook := True
+        protectionOrderOrNoticeOrWarrantReceived := True
+        protectionOrderOrSafetyMonitoringNoticeReceived := True
+        protectionOrderReceivedForService := True
+        separateProtectionOrderFileOpened := True
+        protectionOrderFileReferenceCorrect := True
+        caseNumberAllocatedToProtectionOrderFile := True
+        protectionOrderFileAccessibleAfterHours := True
+        SAPS264ProcessRegisterEntryMadeBeforeFiling := True
+        SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService := True
+        serviceStepsRecordedAndInspected := True
+        recordInspectionsPerformedUnderApplicablePrescripts := True
+        filesDisposed := False
+        disposalAuthorisedByApprovedSchedule := False } := by
+  simp [NIIncidentFileControlCompliant]
+
+/-- Topic 16 negative: a file disposal without the approved disposal
+authorisation is not compliant. -/
+example :
+    ¬ NIIncidentFileControlCompliant
+      { incidentDocumentedOnSAPS508a := False
+        monthlyIncidentFileOpened := False
+        monthlyIncidentFileReferenceCorrect := False
+        monthRecordedInFileReference := False
+        allMonthlySAPS508aFormsFiled := False
+        noChargeOrArrestAfterSceneAttendance := False
+        reasonsRecordedInPocketBook := False
+        reasonsRecordedInOccurrenceBook := False
+        protectionOrderOrNoticeOrWarrantReceived := False
+        protectionOrderOrSafetyMonitoringNoticeReceived := False
+        protectionOrderReceivedForService := False
+        separateProtectionOrderFileOpened := False
+        protectionOrderFileReferenceCorrect := False
+        caseNumberAllocatedToProtectionOrderFile := False
+        protectionOrderFileAccessibleAfterHours := False
+        SAPS264ProcessRegisterEntryMadeBeforeFiling := False
+        SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService := False
+        serviceStepsRecordedAndInspected := False
+        recordInspectionsPerformedUnderApplicablePrescripts := True
+        filesDisposed := True
+        disposalAuthorisedByApprovedSchedule := False } := by
+  simp [NIIncidentFileControlCompliant]
+
 end DomesticViolenceAct
 
 
