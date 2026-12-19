@@ -441,7 +441,7 @@ Official SAPS V04.00 printed pp. 27–30. Lean: `NIShelterAssistanceFacts`, `NIM
 
 ### National Instruction V04.00 topic 19 — monthly incident reporting return
 
-Official SAPS V04.00 printed pp. 51–53. Lean: `NIIncidentMonthlyReturnFacts` in `DomesticViolence/NationalInstruction.lean`. All fourteen categories are represented as `Option Nat`, preserving reported zero versus omitted data. Compliance requires every category, supporting documents, station return before the third working day, district consolidation of all stations before the seventh working day, and provincial consolidation of all districts before the tenth working day. Verification includes complete all-zero, omitted-category and missed-deadline regressions.
+Official SAPS V04.00 printed pp. 52–53. Lean: `NIIncidentMonthlyReturnFacts` in `DomesticViolence/NationalInstruction.lean`. All fourteen categories are represented as optional typed values, preserving reported zero versus omitted data; the s 102 inquiry item includes both count and per-inquiry status, and seized arms/weapons are counted when kept in SAPS 13. Compliance requires every category, supporting documents, station return before the third working day, district consolidation of all stations before the seventh working day, and provincial consolidation of all areas before the tenth working day. Verification includes complete all-zero, omitted-category and missed-deadline regressions.
 
 ### National Instruction V04.00 topic 16 — incident register and file control
 
