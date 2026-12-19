@@ -903,3 +903,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Reasonably required assistance:** the attending member must render assistance to the extent reasonably required by the circumstances; the model does not demand a positive assistance act where no assistance is reasonably required.
+
+
+- **Assistance modelling:** avoid an aggregate predicate that treats shelter, medical care, Form 1 and language handling as unconditional conjuncts. Use the paragraph-specific models with their own need, request, charge and reasonable-possibility triggers.
