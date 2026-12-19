@@ -1,0 +1,91 @@
+# SAPS National Instruction 7/1999 — V04.00 source and discrepancy audit
+
+**Review date:** 19 December 2026  
+**Status:** official 57-page source verified; existing operational models remain partial; two material textual discrepancies require legal resolution.
+
+## 1. Controlling source and version
+
+The controlling revised instrument reviewed is SAPS National Instruction 7 of 1999, Domestic Violence, V04.00, amended by Consolidation Notice 06 of 2023, effective 24 April 2023. The official SAPS PDF is 57 pages and contains 21 numbered topics.
+
+- SAPS official V04.00 PDF: https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf
+- Government Notice R.3364, Government Gazette 48517, 4 May 2023: https://media.lawlibrary.org.za/media/legislation/310942/source_file/4a07ca478e06ce9a/national-instruction-7-of-1999-domestic-violence.pdf
+- SAPS Resource Centre lists the revised instruction as uploaded 25 April 2023: https://www.saps.gov.za/resource_centre/rc_index.php
+
+R.3364 states that the revised National Instruction issued under DVA s 18(3) is published for general information and identifies the National Commissioner as issuer. The Gazette notice itself is four pages; the operative 57-page instruction is hosted by SAPS.
+
+## 2. Full topic/page map
+
+| Topic | Subject | PDF pages |
+|---|---|---:|
+| 1 | Background | 2 |
+| 2 | Purpose | 2 |
+| 3 | Scope | 3 |
+| 4 | Regulatory framework | 3 |
+| 5 | Definitions | 4–14 |
+| 6 | Responsibilities of station commander | 15–16 |
+| 7 | CSC commander: receiving complaints | 17–18 |
+| 8 | Receiving a report at a police station | 19–20 |
+| 9 | Responsibility of a member | 21 |
+| 10 | Securing a scene | 22–26 |
+| 11 | General assistance | 26 |
+| 12 | Shelter assistance | 27–28 |
+| 13 | Medical treatment | 29 |
+| 14 | Form 1 and explanation | 30–32 |
+| 15 | Specific statutory powers/duties | 33–44 |
+| 16 | Incident records | 45–47 |
+| 17 | Non-compliance and Secretariat notification | 48–49 |
+| 18 | Records and reporting of complaints against members | 50–51 |
+| 19 | Reporting on incidents | 52–53 |
+| 20 | Incidents involving a member | 54–56 |
+| 21 | Implementation | 57 |
+
+The contents page and all 57 pages were reviewed. Existing `DomesticViolence/NationalInstruction.lean` contains selected typed operational clusters across topics 6–21, but it is not yet a paragraph-by-paragraph formalisation of the entire instruction. `DomesticViolence/NationalInstructionAudit.lean` records version metadata and material source conflicts rather than treating all instruction statements as valid statutory law.
+
+## 3. Material source discrepancies
+
+### 3.1 Paragraph 8(5)(b): penalty for section 2B failure
+
+V04.00 paragraph 8(5)(b), PDF page 20, states that an adult who fails to comply with the section 2B reporting obligation commits an offence and may be sentenced to a fine or five years' imprisonment.
+
+The current Act's section 17(4), as inserted by Act 14 of 2021, provides a maximum of three months' imprisonment or a fine or both for the section 2B(4) offence. The National Instruction cannot amend the Act's penalty. The five-year statement is therefore not encoded as the penalty; it is recorded as an apparent instrument error requiring formal correction/clarification by SAPS.
+
+### 3.2 Paragraph 10(3)(c): mandatory arrest epistemic threshold
+
+V04.00 paragraph 10(3)(c), PDF page 25, describes the mandatory section 3(2) arrest threshold using “reasonably suspects”. Act section 3(2) states that the peace officer must arrest where they have reasonable-grounds belief that the respondent committed an offence containing an element of violence against a complainant.
+
+The instruction's wording is not silently treated as equivalent to the enacted Act wording. The model records the two predicates separately and does not use the instruction to lower the statutory threshold. This is a material interpretation/correction issue for independent South African legal review and SAPS clarification.
+
+### 3.3 Paragraph 10(2): entry threshold
+
+V04.00 paragraph 10(2), PDF pages 23–24, refers to an offence containing an element of violence, including common assault. Act section 3A refers to an offence containing an element of physical violence. These formulations are separately recorded; no blanket equivalence is assumed. The precise scope of the instruction's operational guidance must be assessed against the Act and the facts of any contemplated entry.
+
+## 4. Other high-value operative clusters verified
+
+The source confirms, among other matters:
+
+- Topic 6: station commander liaison with Social Development/Community Police Forum, support-service directory, six-monthly updates, copies in CSC and patrol vehicles, local station orders, radio-control sharing and regular member training.
+- Topics 7–8: third-party telephone/in-person report dispatch; Form 2 functionary reports; Form 3 adult reports; no turning complainants away; investigation and professional treatment.
+- Topics 9–10: safety-first response, separation, private-premises entry, Pocket Book records, discretionary and mandatory arrest, firearm seizure and licensing checks.
+- Topics 11–14: general assistance, shelter and transport assistance, medical care/J88/SAPS 308, Form 1 and language/interpretation/read-back/acknowledgement procedures.
+- Topic 15: safety-monitoring service and 24-hour/12-hour/48-hour deadlines; firearm seizure under court order and fitness inquiry; warrant execution/breach response; protection-order service and returns; accompaniment to collect personal property.
+- Topic 16: SAPS 508(a), 508(b), process register and file-control obligations.
+- Topics 17–18: misconduct and exemption route, SAPS 508(e)/(f), 48-hour reporting, monthly escalation chain and disciplinary codes.
+- Topic 19: monthly incident return and district/provincial consolidation.
+- Topic 20: special treatment, notification and firearm/fitness controls where a member is involved.
+- Topic 21: provincial monitoring, discipline/criminal charges where applicable, and SOP authority.
+
+These are not all yet represented at paragraph-level in Lean. The existing module's typed predicates cover selected clusters, not every branch, field, deadline, role or exception.
+
+## 5. Formal audit
+
+`DomesticViolence/NationalInstructionAudit.lean`:
+- records R.3364/GG 48517, V04.00, effective date and 57-page/21-topic metadata;
+- records the paragraph 8(5)(b) five-year vs Act three-month penalty discrepancy;
+- keeps the paragraph 10(3)(c) “reasonable suspicion” wording separate from the Act's “reasonable grounds belief”; and
+- keeps paragraph 10(2)'s entry wording separate from the Act s 3A physical-violence threshold.
+
+The existing `NationalInstruction.lean` selected models are retained. No unsupported claim of full paragraph formalisation is made.
+
+## 6. Closure requirements
+
+C8 remains open until every numbered and lettered paragraph in topics 1–21 has a source locator, disposition and model or reasoned non-mechanisable classification; every operative rule has positive, negative, boundary and exception tests; all forms and cross-referenced National Instructions are mapped; the two discrepancies above are resolved by authoritative correction or reasoned legal interpretation; and an independent South African legal review is recorded.
