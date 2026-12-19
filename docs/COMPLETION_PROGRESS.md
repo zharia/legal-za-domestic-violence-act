@@ -543,3 +543,8 @@ The exact code commit `160d9115a31e709317cf3eef3d1477cf3f2f74c4` passed GitHub A
 ## Historical section 18(5)(a) directive evidence — 19 December 2026
 
 The prosecutorial-directive source audit now records two earlier sources: the Justice Department 1999 annual report describes the National Prosecution Policy and Directives as work in progress before the Act's implementation; a 18 March 2003 National Assembly debate refers to a “National Directive on Domestic Violence” and describes its victim-assistance purpose. These support historical existence/development of a domestic-violence prosecutorial directive by 2003, but do not establish its exact text, NDPP issue date or first parliamentary submission by 15 June 2000. Nor do they prove whether the 2025 Part 28 directives are a first issue or later revision. Added `Section18InitialSubmissionEvidence` to Instruments.lean to require separate first-NDPP and first-SAPS texts, issue/publication and parliamentary submission records/dates before marking the historical duties verified.
+
+
+## National Instruction topic/page register — 19 December 2026
+
+Added a typed 21-entry page-located register for SAPS National Instruction 7/1999 V04.00 to `DomesticViolence/Instruments.lean`. Each topic now has its exact contents title, first/last PDF page and a conservative coverage classification. Compile-time proofs check the 21 count, exact title equality with the existing contents index, contiguous numbering and all page bounds within the 57-page source. Topics 1–5 are marked source-index-only; topics 6–21 are marked selected operational clusters, explicitly not complete topic formalisation. The two statutory conflicts in the separate audit module remain unresolved pending authoritative correction/legal review.
