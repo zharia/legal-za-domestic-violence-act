@@ -18,6 +18,7 @@ import DomesticViolence.Offences
 import DomesticViolence.ElectronicCommunications
 import DomesticViolence.Repository
 import DomesticViolence.NationalInstruction
+import DomesticViolence.NationalInstructionAudit
 import DomesticViolence.ClerkDirectives
 import DomesticViolence.FormSchemas
 import DomesticViolence.Schedule
