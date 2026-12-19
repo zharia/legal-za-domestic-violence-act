@@ -182,3 +182,8 @@ The statutory deadline and responsible-office model is in `DomesticViolence/Sanc
 ## Section 18(2) prosecutorial policy directives
 
 The statutory issuance/consultation duty and instrument evidence gates are in `DomesticViolence/Prosecution.lean`. The Minister confirmed in the National Assembly on 3 December 2025 that the National Policy Directives had been tabled during 2025. The full Part 28 text, exact tabling record/date, NDPP issue record and consultation evidence remain outstanding; see `source/section-18-prosecution-policy-directives-status-2026-12-19.md`.
+
+
+## SAPS National Instruction 7/1999
+
+The official V04.00 source audit, 21-topic page map and known textual conflicts with the Act are recorded in source/national-instruction-7-1999-v04-source-audit.md. Selected operational models remain in DomesticViolence/NationalInstruction.lean; DomesticViolence/NationalInstructionAudit.lean records discrepancies without treating the National Instruction as capable of amending the Act. Full paragraph-level formalisation remains in progress.
