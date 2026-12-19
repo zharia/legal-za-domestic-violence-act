@@ -27,16 +27,16 @@ threshold using reasonable suspicion. The Act uses reasonable-grounds
 belief. They are recorded as separate evidence predicates; this model does
 not presume the terms are legally equivalent. -/
 structure NIMandatoryArrestThresholdFacts where
-  reasonablySuspectsViolentOffence : Prop
-  reasonableGroundsBeliefViolentOffence : Prop
+  instructionSuspicionAssessment : ReasonableSuspicionAssessment
+  actBeliefAssessment : ReasonableBeliefAssessment
 
 def NIParagraph10_3cThreshold
     (f : NIMandatoryArrestThresholdFacts) : Prop :=
-  f.reasonablySuspectsViolentOffence
+  f.instructionSuspicionAssessment.SAPSMemberDetermined
 
 def ActSection3_2Threshold
     (f : NIMandatoryArrestThresholdFacts) : Prop :=
-  f.reasonableGroundsBeliefViolentOffence
+  f.actBeliefAssessment.PeaceOfficerDetermined
 
 theorem ni_threshold_can_be_satisfied_without_act_threshold
     (f : NIMandatoryArrestThresholdFacts)
@@ -51,12 +51,12 @@ physical-violence offence condition. -/
 structure NIEntryThresholdFacts where
   reportedOffenceContainsElementOfViolence : Prop
   reportedOffenceContainsElementOfPhysicalViolence : Prop
-  reasonableSuspicionInformationHolderInside : Prop
+  informationHolderSuspicionAssessment : ReasonableSuspicionAssessment
 
 def NIParagraph10_2EntryThreshold
     (f : NIEntryThresholdFacts) : Prop :=
   f.reportedOffenceContainsElementOfViolence ∧
-    f.reasonableSuspicionInformationHolderInside
+    f.informationHolderSuspicionAssessment.SAPSMemberDetermined
 
 def ActSection3AEntryThreshold
     (f : NIEntryThresholdFacts) : Prop :=
