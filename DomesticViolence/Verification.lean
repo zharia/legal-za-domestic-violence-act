@@ -1269,7 +1269,8 @@ example (f : Section19AFailureReportFacts)
     (h : Section19AInitialFailureReportCompliant f)
     (missed : f.failedToSubmitWithinTwelveMonths)
     (later : f.instrumentLaterSubmitted) :
-    f.reportOfFailureAndReasonsSubmittedBy28February2023 :=
+    f.reportOfFailureAndReasonsSubmittedBy28February2023 ∧
+      f.instrumentLaterSubmitted :=
   section19a_late_issuance_does_not_cure_initial_reporting_failure f h missed later
 
 /-- Continuing reports are due only at intervals Parliament has determined;
