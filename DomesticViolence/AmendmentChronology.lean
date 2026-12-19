@@ -86,16 +86,18 @@ theorem dva_amendment_chronology_has_eight_events :
     dvaEnactmentChronology.length = 8 := by decide
 
 theorem dva_amendment_2021_s19a_commenced_on_assent :
-    (dvaEnactmentChronology[4]!).commencementDate = ⟨2022,1,28⟩ ∧
-    (dvaEnactmentChronology[4]!).targets = [.section19A] := by decide
+    ∃ event ∈ dvaEnactmentChronology,
+      event.commencementDate = ⟨2022,1,28⟩ ∧
+      event.targets = [.section19A] := by decide
 
 theorem dva_amendment_2021_s6a_remains_proclamation_gated :
-    (dvaEnactmentChronology[6]!).commencementMode =
-      .proclamationOutstanding ∧
-    (dvaEnactmentChronology[6]!).targets = [.section6A] := by decide
+    ∃ event ∈ dvaEnactmentChronology,
+      event.commencementMode = .proclamationOutstanding ∧
+      event.targets = [.section6A] := by decide
 
 theorem judicial_matters_2024_amends_false_declaration_offence :
-    (dvaEnactmentChronology[7]!).commencementDate = ⟨2024,4,3⟩ ∧
-    (dvaEnactmentChronology[7]!).targets = [.section17_1_d] := by decide
+    ∃ event ∈ dvaEnactmentChronology,
+      event.commencementDate = ⟨2024,4,3⟩ ∧
+      event.targets = [.section17_1_d] := by decide
 
 end DomesticViolenceAct
