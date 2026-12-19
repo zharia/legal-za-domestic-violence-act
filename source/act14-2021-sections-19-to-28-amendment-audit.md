@@ -42,9 +42,9 @@ The replacement section creates four principal offence routes in subsection (1):
 1. contravention of a prohibition, condition, obligation or order imposed under s 7;
 2. contravention of s 11(2)(a);
 3. failure to comply with a direction under s 11(2)(b); and
-4. a wilfully false statement in a material respect in the s 8(4)(a) affidavit.
+4. a wilfully false statement in a material respect in an affidavit referred to in s 8(4)(a). **At the 14 April 2023 commencement of this replacement, the affidavit was the only document route in paragraph (d); Act 15 of 2023 s 19 later substituted paragraph (d), effective 3 April 2024, to add a declaration relating to any application contemplated in the DVA.** The current text therefore has two alternative document routes, with wilfulness and material falsity remaining cumulative elements.
 
-It assigns separate penalty bands: the s 17(1)(a) route carries up to five years for a first conviction and up to ten years for a second or subsequent conviction; the routes in paragraphs (b)–(d) carry up to two years for a first conviction and up to four years for a second or subsequent conviction. Subsections (2)–(4) separately prescribe penalties for s 5A(3), specified s 5B(11) ECSP/provider or employee offences, and s 2B(4). Preserve the distinct offence elements, defendant classes and penalty routes. The later Act 15 of 2023 s 19 amendment to s 17(1)(d), effective 3 April 2024, is a subsequent event and must be read cumulatively with this replacement; see the separate Act 15 source audit.
+It assigns separate penalty bands: the s 17(1)(a) route carries up to five years for a first conviction and up to ten years for a second or subsequent conviction; the routes in paragraphs (b)–(d) carry up to two years for a first conviction and up to four years for a second or subsequent conviction. Subsections (2)–(4) separately prescribe penalties for s 5A(3), specified s 5B(11) ECSP/provider or employee offences, and s 2B(4). Preserve the distinct offence elements, defendant classes and penalty routes. The later Act 15 of 2023 s 19 amendment to s 17(1)(d), effective 3 April 2024, is a subsequent event and must be applied as the current paragraph (d) wording; see source/judicial-matters-amendment-act-15-2023-domestic-violence.md.
 
 ### Act 14 s 23 — amendments to DVA s 18
 
