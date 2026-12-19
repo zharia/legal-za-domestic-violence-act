@@ -3095,6 +3095,50 @@ example :
   simp [NIPropertyCollectionForceAuthorised]
 
 
+
+/-! ## National Instruction topic 16 clerk-copy and inspection regressions -/
+
+/-- The clerk's certified-copy forwarding duty is tied to the complainant's
+chosen CSC and applies to protection orders and warrants. -/
+example :
+    NIClerkCertifiedCopyDistributionCompliant
+      { certifiedProtectionOrderIssued := True,
+        certifiedWarrantOfArrestIssued := False,
+        complainantChoiceOfCommunityServiceCentreKnown := True,
+        certifiedCopiesForwardedToChosenCommunityServiceCentre := True } ∧
+    ¬ NIClerkCertifiedCopyDistributionCompliant
+      { certifiedProtectionOrderIssued := True,
+        certifiedWarrantOfArrestIssued := True,
+        complainantChoiceOfCommunityServiceCentreKnown := True,
+        certifiedCopiesForwardedToChosenCommunityServiceCentre := False } := by
+  constructor <;> simp [NIClerkCertifiedCopyDistributionCompliant]
+
+/-- First-level, second-level and provincial inspections retain their
+separate source-prescribed instruments. -/
+example :
+    NIIncidentRecordInspectionCompliant
+      { domesticViolenceRecordsExist := True,
+        firstLevelInspectionConducted := True,
+        StandingOrderGeneral301Followed := True,
+        StandingOrderGeneral256Followed := True,
+        secondLevelInspectionConducted := True,
+        NationalInstruction2Of2015Followed := True,
+        NationalInstruction13Of2016Followed := True,
+        provincialInspectionConducted := True,
+        StandingOrderGeneral225Followed := True } ∧
+    ¬ NIIncidentRecordInspectionCompliant
+      { domesticViolenceRecordsExist := True,
+        firstLevelInspectionConducted := True,
+        StandingOrderGeneral301Followed := True,
+        StandingOrderGeneral256Followed := True,
+        secondLevelInspectionConducted := True,
+        NationalInstruction2Of2015Followed := False,
+        NationalInstruction13Of2016Followed := True,
+        provincialInspectionConducted := True,
+        StandingOrderGeneral225Followed := True } := by
+  constructor <;> simp [NIIncidentRecordInspectionCompliant]
+
+
 end DomesticViolenceAct
 
 
