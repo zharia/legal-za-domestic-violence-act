@@ -63,6 +63,208 @@ def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
       f.forceNecessityAssessment.Determined ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember))
 
+
+/-! ## Topics 9–10 — member attendance and scene security -/
+
+/-- Topic 9(1)–(2): the attending member assesses danger, takes reasonable
+steps to secure the scene and protect the complainant, then performs the
+post-security assistance, Form 1, shelter/medical and investigation duties. -/
+structure NIMemberSceneAttendanceFacts where
+  memberAttendsScene : Prop
+  dangerAssessmentMade : Prop
+  reasonableStepsToSecureScene : Prop
+  reasonableStepsToProtectComplainant : Prop
+  sceneSecured : Prop
+  reasonableAssistanceRendered : Prop
+  form1ReasonablyPossible : Prop
+  form1HandedAndExplained : Prop
+  shelterAssistanceOrArrangements : Prop
+  medicalTreatmentAssistanceOrArrangements : Prop
+  incidentInvestigated : Prop
+  allAvailableEvidenceForAnyOffenceGathered : Prop
+
+def NIMemberSceneAttendanceCompliant
+    (f : NIMemberSceneAttendanceFacts) : Prop :=
+  f.memberAttendsScene →
+    (f.dangerAssessmentMade ∧
+      f.reasonableStepsToSecureScene ∧
+      f.reasonableStepsToProtectComplainant ∧
+      (f.sceneSecured →
+        (f.reasonableAssistanceRendered ∧
+          (f.form1ReasonablyPossible → f.form1HandedAndExplained) ∧
+          f.shelterAssistanceOrArrangements ∧
+          f.medicalTreatmentAssistanceOrArrangements ∧
+          f.incidentInvestigated ∧
+          f.allAvailableEvidenceForAnyOffenceGathered)))
+
+/-- Topic 10(1)(a): "should, whenever reasonably possible, not go alone"
+is retained as a recommended practice, not silently upgraded to an
+unqualified mandatory duty. -/
+structure NISoloAttendanceRecommendationFacts where
+  reasonablyPossibleToHaveSecondMember : Prop
+  anotherMemberAttends : Prop
+
+def NIShouldNotAttendAloneWhenReasonablyPossible
+    (f : NISoloAttendanceRecommendationFacts) : Prop :=
+  ¬ f.reasonablyPossibleToHaveSecondMember ∨ f.anotherMemberAttends
+
+/-- Topic 10(1)(b)–(d): the member locates the complainant and determines
+danger; outside a building the complainant is interviewed about immediate
+danger; inside a building the member determines suspicion of an offence,
+and if the threshold is met obtains a statement, opens a docket and acts
+under paragraph 10(3). -/
+structure NISceneSafetyAssessmentFacts where
+  memberArrivedAtScene : Prop
+  complainantLocationSearchAttempted : Prop
+  dangerAssessmentMade : Prop
+  complainantOutsideBuilding : Prop
+  outsideComplainantInterviewed : Prop
+  immediateDangerOutside : Prop
+  paragraph9_2StepsFollowedWhereNoImmediateDanger : Prop
+  necessarySafetyStepsTakenWhereDanger : Prop
+  complainantInsideBuilding : Prop
+  insideOffenceSuspicionAssessmentCompleted : Prop
+  insideAssessmentDecisionMaker : OpenTexturedDecisionMaker
+  reasonableGroundsToSuspectOffenceFound : Prop
+  complainantOrWitnessStatementObtained : Prop
+  docketOpened : Prop
+  paragraph10_3ActionTaken : Prop
+
+def NISceneSafetyAssessmentCompliant
+    (f : NISceneSafetyAssessmentFacts) : Prop :=
+  f.memberArrivedAtScene →
+    (f.complainantLocationSearchAttempted ∧
+      f.dangerAssessmentMade ∧
+      (f.complainantOutsideBuilding →
+        (f.outsideComplainantInterviewed ∧
+          (¬ f.immediateDangerOutside →
+            f.paragraph9_2StepsFollowedWhereNoImmediateDanger) ∧
+          (f.immediateDangerOutside →
+            f.necessarySafetyStepsTakenWhereDanger))) ∧
+      (f.complainantInsideBuilding →
+        (f.insideOffenceSuspicionAssessmentCompleted ∧
+          f.insideAssessmentDecisionMaker = .sapsMember ∧
+          (f.reasonableGroundsToSuspectOffenceFound →
+            (f.complainantOrWitnessStatementObtained ∧
+              f.docketOpened ∧ f.paragraph10_3ActionTaken)))))
+
+/-- Topic 10(2)(c): after private-premises entry the member records
+observations, information received and persons interrogated in SAPS 206;
+where no person is believed to be in danger the member withdraws and
+records reasons, otherwise the paragraph 10(3) response follows. -/
+structure NIPrivatePremisesEntryRecordFacts where
+  entryOccurred : Prop
+  observationsAndInjuriesRecorded : Prop
+  informationConveyedToMemberRecorded : Prop
+  PersonsInterrogatedParticularsRecorded : Prop
+  noReasonableGroundsToBelieveAnyoneInDanger : Prop
+  memberWithdraws : Prop
+  reasonsForWithdrawalRecorded : Prop
+  anyPersonInDanger : Prop
+  paragraph10_3ActionTaken : Prop
+
+def NIPrivatePremisesEntryRecordCompliant
+    (f : NIPrivatePremisesEntryRecordFacts) : Prop :=
+  (f.entryOccurred →
+    (f.observationsAndInjuriesRecorded ∧
+      f.informationConveyedToMemberRecorded ∧
+      f.PersonsInterrogatedParticularsRecorded)) ∧
+  (f.noReasonableGroundsToBelieveAnyoneInDanger →
+    (f.memberWithdraws ∧ f.reasonsForWithdrawalRecorded)) ∧
+  (f.anyPersonInDanger → f.paragraph10_3ActionTaken)
+
+/-- Topic 10(3)(b)–(c): the Instruction records discretionary arrest for
+any suspected offence against a complainant by a person in a domestic
+relationship, and mandatory arrest for its stated violence-element
+threshold. These are SAPS-member suspicion predicates, kept distinct from
+the Act's separately modelled peace-officer reasonable-grounds belief. -/
+structure NIArrestAtSceneFacts where
+  personIsOrWasInDomesticRelationship : Prop
+  offenceAgainstComplainant : Prop
+  respondentAtScene : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
+  offenceContainsElementOfViolence : Prop
+  moreThanOneRespondentSuspected : Prop
+  respondentArrestedWithoutWarrant : Prop
+  allSuspectedRespondentsArrested : Prop
+  sceneSecured : Prop
+  complainantAndRespondentSeparatedWhereNecessary : Prop
+
+def NIParagraph10_3bDiscretionaryArrestAvailable
+    (f : NIArrestAtSceneFacts) : Prop :=
+  f.personIsOrWasInDomesticRelationship ∧
+    f.offenceAgainstComplainant ∧
+    f.reasonableSuspicionAssessment.SAPSMemberDetermined
+
+def NIParagraph10_3cMandatoryArrestRequired
+    (f : NIArrestAtSceneFacts) : Prop :=
+  f.respondentAtScene ∧
+    f.offenceContainsElementOfViolence ∧
+    f.reasonableSuspicionAssessment.SAPSMemberDetermined
+
+def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
+  f.sceneSecured ∧
+    (f.respondentArrestedWithoutWarrant →
+      NIParagraph10_3bDiscretionaryArrestAvailable f ∨
+        NIParagraph10_3cMandatoryArrestRequired f) ∧
+    (NIParagraph10_3cMandatoryArrestRequired f →
+      (f.respondentArrestedWithoutWarrant ∧
+        (f.moreThanOneRespondentSuspected →
+          f.allSuspectedRespondentsArrested)))
+
+/-- Topic 10(4): the Instruction's Firearms Control Act s 110(1) seizure
+power is conditional on one of its two stated reason-to-believe grounds.
+The subsequent firearm-licence and charge-recording duties are separate. -/
+structure NIIncidentWeaponSeizureFacts where
+  memberHasReasonToBelieve : Prop
+  threatOrIntentionToKillOrInjureWithWeapon : Prop
+  personPossessesFirearm : Prop
+  possessionNotInPersonOrOthersInterest : Prop
+  physicalOrMentalCondition : Prop
+  inclinationToViolence : Prop
+  dependenceOnIntoxicatingLiquorOrNarcoticDrug : Prop
+  searchOrSeizureWithoutWarrant : Prop
+  seizureForFirearmsControlAct102Purposes : Prop
+  armOrAmmunitionSeized : Prop
+  firearmSeized : Prop
+  firearmLicenceChecked : Prop
+  firearmUnlicensed : Prop
+  relevantChargeRecorded : Prop
+
+def NIWeaponSeizurePowerAvailable
+    (f : NIIncidentWeaponSeizureFacts) : Prop :=
+  f.memberHasReasonToBelieve ∧
+    (f.threatOrIntentionToKillOrInjureWithWeapon ∨
+      (f.personPossessesFirearm ∧
+        f.possessionNotInPersonOrOthersInterest ∧
+        (f.physicalOrMentalCondition ∨ f.inclinationToViolence ∨
+          f.dependenceOnIntoxicatingLiquorOrNarcoticDrug)))
+
+def NIIncidentWeaponSeizureCompliant
+    (f : NIIncidentWeaponSeizureFacts) : Prop :=
+  (f.searchOrSeizureWithoutWarrant →
+    (NIWeaponSeizurePowerAvailable f ∧
+      f.seizureForFirearmsControlAct102Purposes ∧
+      f.armOrAmmunitionSeized)) ∧
+  (f.firearmSeized →
+    (f.firearmLicenceChecked ∧
+      (f.firearmUnlicensed → f.relevantChargeRecorded)))
+
+theorem ni_topic10_3c_multiple_respondents_all_arrested
+    (f : NIArrestAtSceneFacts)
+    (h : NIArrestAtSceneCompliant f)
+    (hMandatory : NIParagraph10_3cMandatoryArrestRequired f)
+    (hMultiple : f.moreThanOneRespondentSuspected) :
+    f.allSuspectedRespondentsArrested :=
+  h.2.2 hMandatory |>.2 hMultiple
+
+theorem ni_topic10_4_seizure_requires_reason_to_believe
+    (f : NIIncidentWeaponSeizureFacts)
+    (h : NIIncidentWeaponSeizureCompliant f)
+    (hSearch : f.searchOrSeizureWithoutWarrant) :
+    NIWeaponSeizurePowerAvailable f :=
+  (h.1 hSearch).1
+
 /-- Topics 11–14: assistance includes docket registration where a charge is
 laid, shelter and medical assistance/arrangements, and Form 1 provision and
 explanation in the complainant's chosen language where reasonably possible. -/
