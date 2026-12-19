@@ -989,3 +989,8 @@ Act 14/2021, GG 45824, s 5, printed p. 20 (PDF page 10), visually confirms that 
 ## Sections 7–9 transcription-correction trace — 20 December 2026
 
 Act 14/2021 GG 45824 printed pp. 46, 48 and 50–52 are the primary source for the amended s 7–9 text. The working transcription now restores the prescribed-form phrase in s 8(4)(c), the related-person language and correct coordination in s 9(1)(a)–(b), and the s 7 subsection reference/punctuation. Exact source-to-text changes are recorded in `source/sections-7-to-9-gazette-transcription-audit.md`. This is source-text traceability only; no Lean declaration or regression mapping changed and no B item is closed.
+
+
+## Sections 10–12 Gazette cross-check — 20 December 2026
+
+The working text for DVA ss 10(1)–(3), 11(1)–(2) and 12(1)–(3) was checked against Act 14/2021 GG 45824 printed pp. 52 and 54. The amended provisions and the retained s 11(1)/s 12(3) boundaries match the targeted page-image review; no new transcription discrepancy was found. Source audit: `source/sections-7-to-12-historical-text-lineage-audit.md`. This is not a complete provision-to-Lean/test trace.
