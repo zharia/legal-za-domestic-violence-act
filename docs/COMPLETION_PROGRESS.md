@@ -1285,3 +1285,8 @@ The topic 6(3)–(4) model no longer makes directory compilation, medical-resour
 ### C8 — Topic 8 reception/dispatch trigger correction (19 December 2026)
 
 Corrected over-broad modelling of topic 8(6)–(10): the no-turn-away rule applies to every incident reported to SAPS; professional treatment/reassurance applies when a person reports to a member; dispatch and crew briefing apply only to the specified telephone and third-party in-person report modes. The complainant's own in-person CSC report follows the distinct paragraph 8(10) / paragraph 9(2)(a)–(d) route. The generic reception predicate no longer demands paragraph 8 dispatch for every report. Added positive, negative and boundary cases. Model commit `2f464511e526c67e22975dd12650effde132967c`; verification/fix commits `acdac620b0d6262ab20b8d11063f66cb6328fc6b`, `d9b40beb67ae71dc59415aa3641b5250c692e718`, `79067a46ff5c9d916193ab526ccdd4582b205d3e`. CI run [50517459505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517459505) queued. C8 remains open.
+
+
+### C8 — Topic 8 no-turn-away boundary and legacy predicate cleanup (19 December 2026)
+
+The no-turn-away trigger now includes the complainant's own in-person CSC report even where the telephone/third-party dispatch trigger is absent. The generic reception abstraction has been narrowed to receipt, serious treatment and no-turn-away; dispatch remains in the detailed intake model with its precise trigger. Stale proof projections and fixture fields were corrected after CI surfaced them. Latest verification commit `503bdc5d52dc30f12352946e11fc0adba5cd13aa`; exact-head CI pending. C8 remains open.
