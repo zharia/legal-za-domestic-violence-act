@@ -3394,7 +3394,7 @@ example :
           goodCauseFound := False }
         variationOrSetAsideOrderCorrespondsWithForm27 := False
         clerkServesVariationOrSetAsideOrderOnProvider := False } := by
-  simp [Regulation20Compliant]
+  simp [Regulation20Compliant, GoodCauseAssessment.CourtDetermined]
 
 
 /-- Regulation 20: the court's good-cause assessment activates the
