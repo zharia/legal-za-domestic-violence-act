@@ -943,4 +943,41 @@ theorem disability_definition_requires_causal_impairment_link
     (h : a.Qualifies) :
     a.limitationResultsFromImpairment := h.2
 
+
+/-! ## External definition: “older person” under Older Persons Act 13 of 2006
+
+The DVA uses “older person” without restating its age definition. The
+currently operative Older Persons Act s 1 uses sex-specific thresholds.
+The Older Persons Amendment Act 1 of 2025 has been published but is listed
+by gov.za as “to be proclaimed”; it must not be applied before commencement. -/
+
+inductive OlderPersonStatutoryCategory
+  | male
+  | female
+  | notSpecifiedByCurrentDefinition
+  deriving DecidableEq, Repr
+
+def olderPersonAgeDetermination
+    (category : OlderPersonStatutoryCategory) (ageInYears : Nat) :
+    Option Bool :=
+  match category with
+  | .male => some (65 ≤ ageInYears)
+  | .female => some (60 ≤ ageInYears)
+  | .notSpecifiedByCurrentDefinition => none
+
+theorem older_person_male_threshold_is_65 :
+    olderPersonAgeDetermination .male 65 = some true := by decide
+
+theorem older_person_female_threshold_is_60 :
+    olderPersonAgeDetermination .female 60 = some true := by decide
+
+theorem older_person_male_age_64_not_yet_qualifies :
+    olderPersonAgeDetermination .male 64 = some false := by decide
+
+theorem older_person_female_age_59_not_yet_qualifies :
+    olderPersonAgeDetermination .female 59 = some false := by decide
+
+theorem older_person_unaddressed_category_remains_undetermined :
+    olderPersonAgeDetermination .notSpecifiedByCurrentDefinition 70 = none := by decide
+
 end DomesticViolenceAct
