@@ -213,7 +213,7 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.selectedOperationalClusters⟩
   , ⟨9,"Responsibility of a member",21,22,.expandedOperationalClusters⟩
   , ⟨10,"Securing a scene of domestic violence",22,26,.expandedOperationalClusters⟩
-  , ⟨11,"Duty to render general assistance to the complainant",26,26,.selectedOperationalClusters⟩
+  , ⟨11,"Duty to render general assistance to the complainant",26,27,.expandedOperationalClusters⟩
   , ⟨12,"Duty to assist the complainant to find suitable shelter",27,28,.expandedOperationalClusters⟩
   , ⟨13,"Duty to assist the complainant to obtain medical treatment",29,30,.expandedOperationalClusters⟩
   , ⟨14,"Provide complainant with Form J471 (Form 1) and explain its content",30,33,.expandedOperationalClusters⟩
@@ -241,10 +241,11 @@ theorem national_instruction_topics_one_to_five_front_matter_covered :
     (nationalInstruction7TopicEntries.take 5).all
       (fun topic => topic.coverage = .frontMatterAndDefinitionCrosswalk) = true := by decide
 
-theorem national_instruction_topics_nine_ten_twelve_thirteen_fourteen_expanded :
+theorem national_instruction_topics_nine_through_fourteen_expanded :
     (nationalInstruction7TopicEntries.filter
       (fun topic => topic.number = 9 ∨ topic.number = 10 ∨
-        topic.number = 12 ∨ topic.number = 13 ∨ topic.number = 14)).all
+        topic.number = 11 ∨ topic.number = 12 ∨ topic.number = 13 ∨
+        topic.number = 14)).all
       (fun topic => topic.coverage = .expandedOperationalClusters) = true := by decide
 
 theorem national_instruction_topic_pages_within_source :
