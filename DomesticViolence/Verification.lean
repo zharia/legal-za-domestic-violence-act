@@ -1500,10 +1500,9 @@ example :
 this reception predicate; it is modelled separately under topic 11. -/
 example :
     NIComplaintReceptionCompliant
-      { reportReceivedByCSCOrMember := True
-        reportTreatedSeriously := True
-        noComplainantTurnedAway := True
- := by
+      { reportReceivedByCSCOrMember := True,
+        reportTreatedSeriously := True,
+        noComplainantTurnedAway := True } := by
   simp [NIComplaintReceptionCompliant]
 
 /-- National Instruction topic 15(1): service and reporting of safety
