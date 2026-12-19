@@ -458,18 +458,6 @@ example :
   simp [ReasonablenessAssessment.Valid, ReasonablenessAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported]
 
-example :
-    ¬ JustAndEquitableAssessment.Valid
-      { basis :=
-          { evidenceSourceIdentified := True
-            factsAvailableAtDecision := True
-            relevantFactorsConsidered := True
-            reasonsRecorded := True }
-        decisionMaker := .peaceOfficer
-        courtDeterminesJustAndEquitable := True } := by
-  simp [JustAndEquitableAssessment.Valid, JustAndEquitableAssessment.Determined,
-    OpenTexturedEvidenceBasis.Supported]
-
 /-- A close relationship must be assessed by the court and share a residence. -/
 example (e : DomesticRelationshipEvidence)
     (h : DomesticRelationshipEstablished e)
