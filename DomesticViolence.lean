@@ -5,6 +5,7 @@ import DomesticViolence.Institutions
 import DomesticViolence.WholeAct
 import DomesticViolence.AmendmentChronology
 import DomesticViolence.Regulations
+import DomesticViolence.RegulationSemantics
 import DomesticViolence.Sanctions
 import DomesticViolence.Instruments
 import DomesticViolence.Prosecution
