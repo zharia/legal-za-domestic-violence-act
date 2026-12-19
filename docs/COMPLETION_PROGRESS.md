@@ -1441,3 +1441,26 @@ Updated:
 **Operational consequence:** the next task is selected from the earliest incomplete checklist item in A → B → C/D → E → F order. No unrelated FCA/CPA expansion or other adjacent work is to be undertaken. Existing external-law models are retained as implementation artefacts pending audit; their existence does not authorise further expansion.
 
 No legal provision was changed and no Lean model was modified. This governance change does not close any substantive checklist item. CI/build status is not claimed by this documentation-only entry.
+
+
+## 19 December 2026 — Primary Act amendment crosswalk
+
+**Gold-path task:** A1/A2 — provision-level reconstruction of the principal Act's amendment lineage.
+
+Verified the exact DVA amendment targets against the official amending instruments and added a typed crosswalk:
+- Act 55 of 2003, s 19 → DVA s 5(1A), effective 31 March 2005.
+- Act 31 of 2008, Schedule 1 item 1 → DVA s 1 “court” definition, effective 9 August 2010.
+- Act 1 of 2011, Schedule 1 item 1(a) → DVA s 18(4)(a)–(b), effective 1 April 2012.
+- Act 1 of 2011, Schedule 1 item 1(b) → DVA s 18(5)(c)–(d), effective 1 April 2012.
+- Act 15 of 2023, s 19 → DVA s 17(1)(d), effective 3 April 2024.
+
+The Act 1/2011 changes are deliberately split: the misconduct/disciplinary pathway in s 18(4) and the two parliamentary reporting paragraphs in s 18(5) are distinct statutory changes. The Act 31/2008 substitution removes the former family-court alternative from the DVA definition of “court”; this is not described as a general expansion to regional courts. The Act 55/2003 insertion is recorded as a discretionary Family Advocate investigation route with its statutory conditions, not as an unconditional investigation duty.
+
+Implementation:
+- `DomesticViolence/AmendmentChronology.lean`: five typed amendment links, official source URL per link, exact DVA target and effective date, count and target/date assertions.
+- `DomesticViolence/Verification.lean`: five regression projections, one for each amendment link.
+- `source/primary-act-amendment-chronology.md`: substantive effect descriptions and Gazette/source locators.
+- `docs/TRACEABILITY.md`: crosswalk status and explicit remaining limitations.
+- `docs/OUTSTANDING_WORK_CHECKLIST.md`: A1/A2 progress and residual acceptance criteria.
+
+Code commits: `be13d5ee3cef05d35353b7972bd10f874fb67ca9` (typed crosswalk) and `428196ad8dfd4e009c4ee636975c0428727887e0` (Verification regressions). Full pinned Lean CI is required before this increment is called verified. This does not close A1 or A2; no external-statute scope was expanded.
