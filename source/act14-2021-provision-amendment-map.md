@@ -1,0 +1,43 @@
+# Domestic Violence Amendment Act 14 of 2021 — provision-level amendment map
+
+**Primary source:** Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022. Official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+
+The Act's section 1 is the arrangement-of-sections clause. Sections 2–26 amend or insert 29 principal-Act provisions as follows:
+
+| Amendment Act section | Principal Act target | Nature of change |
+|---:|---|---|
+| 2 | DVA s 1 | Definitions and scope terms. |
+| 3 | DVA s 2 | Functionary/peace-officer information and explanation duty. |
+| 4 | DVA ss 2A–2B | Functionary duties and mandatory reporting by adults. |
+| 5 | DVA s 3 | Arrest and complainant assistance. |
+| 6 | DVA s 3A | SAPS entry into private residence to obtain evidence. |
+| 7 | DVA s 4 | Protection-order application. |
+| 8 | DVA s 4A | Domestic-violence safety-monitoring notice. |
+| 9 | DVA s 5 | Interim protection order process. |
+| 10 | DVA ss 5A–5C | Witness subpoenas; ECSP information/removal procedure; existing and reciprocal orders. |
+| 11 | DVA s 6 | Final protection order process. |
+| 12 | DVA s 6A | Integrated electronic repository. |
+| 13 | DVA s 7 | Prohibitions, conditions and additional relief. |
+| 14 | DVA s 8 | Warrant of arrest. |
+| 15 | DVA s 9 | Weapons. |
+| 16 | DVA s 10 | Variation and setting aside. |
+| 17 | DVA s 11 | Publication and confidentiality. |
+| 18 | DVA s 12 | Jurisdiction. |
+| 19 | DVA s 13 | Service. |
+| 20 | DVA s 15 | Costs. |
+| 21 | DVA s 16 | Regulations. |
+| 22 | DVA s 17 | Offences. |
+| 23 | DVA s 18 | Reporting and oversight. |
+| 24 | DVA ss 18A–18B | Directives for clerks and five departmental directives. |
+| 25 | DVA s 19 | Regulations and prescribed matters. |
+| 26 | DVA s 19A | Parliamentary submission deadlines and failure reports. |
+
+The machine-readable mapping is `dva2021AmendmentMap` in `DomesticViolence/AmendmentChronology.lean`. It has 25 amendment-section entries and 29 principal-Act targets, with compile-time assertions for both totals and the s 5A–5C / s 18A–18B grouped insertions.
+
+## Commencement overlay
+
+- Amendment Act s 26 (inserting DVA s 19A) commenced on assent/publication: 28 January 2022.
+- Amendment Act s 12 (inserting DVA s 6A) remains subject to a separate proclamation and is represented as uncommenced pending that instrument.
+- The remaining operative amendments commenced on 14 April 2023 under Proclamation R117, GG 48419.
+
+This map is not a complete redline. The amendment Act's bracketed deletions/insertions still need to be reconciled against the repository's consolidated Act text paragraph by paragraph, with transitional/savings consequences and interactions with the 2003, 2008, 2011 and 2023 amending Acts. In particular, DVA s 14 is not a target in Act 14 of 2021; absence from this map is deliberate.
