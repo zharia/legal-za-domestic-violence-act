@@ -296,3 +296,10 @@ The electronic payload definition remains non-exhaustive and requires disclosure
 | s 1 “health care personnel” and “official in the employ of a public health establishment”; s 18B designation condition | Definitions.lean | source/section-1-functionary-definition.md | Verification.lean |
 
 Health-care personnel require both NHA s 1 status and DG Health designation. Public-health officials require employment by a qualifying NHA public health establishment plus DG Health designation. These conditions are separate from the content of the actual directives, which remains C5 evidence work.
+
+
+### R.3289 regulations 2–8 — 19 December 2026
+
+| R.3289 regs 2–8 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+The module models notice correspondence, explanation and delivery conditions, functionary/adult reporting, Form 4/5 distribution, Form 6 filing/affidavit/representative-consent details and Form 8 pre-application clerk information/confirmation. It keeps reasonable-possibility and portal-only conditions conditional. Reg 7's literal material-interest affidavit requirement versus s 4(3)'s separate functionary route is flagged for legal review. Regs 9–37 remain open.
