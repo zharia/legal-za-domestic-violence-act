@@ -89,3 +89,13 @@ C6 remains open until the source corpus includes, for each relevant office:
 6. the Minister's answers to questions 1875 and 1876, or a documented parliamentary search establishing that no answer is published in the accessible record.
 
 Do not infer breach by a particular DG or Minister solely from the question paper or from failure to locate a report.
+
+
+### 4.4 Further National Assembly questions (March 2026)
+
+National Assembly Internal Question Paper No. 10 of 2026, dated 20 March 2026, contains questions 1500 and 1501 to the Ministers of Basic Education and Higher Education. They ask whether their departments tabled the section 18B directives within the 12-month period and whether formal non-compliance reports were tabled.
+
+Source:  
+https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2a6d36pv4rux5gj3tkjgzfvztqc.pdf (printed page 499; PDF page 22).
+
+Together with Question Paper No. 11 (questions 1875 and 1876 to Communications and Digital Technologies and Health), these questions cover four of the five section 18B departments. They are evidence of parliamentary scrutiny and unresolved questions, not answers, admissions or proof that any named DG failed to comply. No corresponding official answers or underlying section 19A reports were located in the targeted search.
