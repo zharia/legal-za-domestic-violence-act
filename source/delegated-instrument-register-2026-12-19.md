@@ -49,3 +49,17 @@ The inventory is represented in DomesticViolence/DelegatedInstrumentRegister.lea
 ## Remaining work
 
 C11 remains open. Expand the source search to every notice/designation/directive incorporated by ss 2A, 2B, 4A, 5A–5C, 6A, 18, 18A, 18B and 19; obtain exact official PDFs and parliamentary papers; identify current versions and effective dates; and map every operative paragraph into Lean. The register is a discovery index, not a substitute for the full source-to-model formalisation.
+
+
+### R.7372 — corrected parliamentary tabling record
+
+The R.7372 signature-definition amendment was tabled as “Amended Domestic Violence Regulations 2026” on 12 March 2026 according to the corrected entry in ATC No. 68–2026 (21 April 2026, p. 4), which expressly replaces item 2(a) under the Minister's tablings in ATC No. 44–2026 (12 March 2026). The original 12 March entry had described item 2(a) as “Amended National Prosecuting Authority Policy Directives”; the 21 April replacement changes it to the amended Domestic Violence Regulations. ATC No. 79–2026 (8 May 2026, p. 3) subsequently refers R.7372 to the Portfolio Committee on Justice and Constitutional Development.
+
+The corrected ATC record is evidence of a 12 March 2026 parliamentary tabling event before Gazette publication on 17 April 2026, but the underlying Ministerial submission paper and receipt record remain to be obtained. This does not establish compliance with s 19A(2)'s 25 January 2023 deadline. The Minister's s 19A(2)(b) failure report and subsequent reports have not been located. Section 19A(2)(c) preserves validity of late-submitted regulations that are made thereafter; this does not extinguish the separate reporting duty.
+
+Official ATC sources:
+- https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wgbmnqipla5yuvb2hhlpm7mnpeg5.pdf
+- https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wghxhbaiuiisinaycpyfjmcjeozt.pdf
+- https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wghipk7yjq7tmng272dk6bqkozmm.pdf
+
+The 21 April replacement also means the 12 March ATC item must not be cited as proof that the amended NPA Policy Directives were tabled on 12 March. The Minister's separate 3 December 2025 statement remains the only affirmative public confirmation located for the Part 28 directives' 2025 tabling.
