@@ -273,7 +273,8 @@ Open legal issues remain: whether NI 10(4)'s “any weapon” wording extends be
 **CI verification:** the complete topic 10(3)–(4) code and regression set at code commit `951b267f5cc3fa83db91336a010410c81aab96c9` passed the pinned Lean workflow in [run 50519880451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50519880451). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. Earlier runs in this increment exposed stale predicate references, fixture elaboration and proof-unfolding errors; these were corrected in source and the final run passed without bypassing any check. Documentation-only commits following the verified code commit are not represented as exact-head CI-tested.
 
 
-- [x] Model CPA s 25(1) warrant-based premises entry, including sworn information, reasonable grounds and s 25(1A) territorial exception.
-- [x] Model CPA s 25(3) warrantless entry with supported SAPS-member belief that a warrant would issue and delay would defeat its object.
+- [x] Model both alternative CPA s 25(1) warrant grounds (State-security/law-and-order meeting; offence/preparation), sworn information and s 25(1A) territorial exception.
+- [x] Model CPA s 25(2) warrant validity through execution/cancellation status.
+- [x] Model s 25(3) warrantless entry with supported SAPS-member belief that a warrant would issue on the substantive/territorial facts and delay would defeat its object.
 - [x] Keep s 25 execution purpose/article/seizure conditions distinct from the CPA s 22 warrantless-search route and DVA s 3A.
 - [ ] Obtain authoritative legal review of the interaction between FCA s 110(1)'s "without warrant" wording and the imported CPA Chapter 2 s 25 warrant route, including any necessary statutory construction.
