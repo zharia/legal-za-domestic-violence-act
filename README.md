@@ -12,9 +12,9 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Active milestone gate — 19 December 2026
+## Active milestone gate — 20 December 2026
 
-The current execution gate is **A: authoritative reconstruction of the principal Act**. A1/A2 remain open: the existing amendment chronology and provision crosswalk are partial, not a complete consolidated-text reconstruction or historical version model. New implementation work is therefore restricted to A1–A3/A5 until the Act source baseline is reconciled. Downstream B–E work already in the repository is retained as partial implementation and is not treated as source-complete. See the [milestone plan audit and active gate](docs/OUTSTANDING_WORK_CHECKLIST.md#milestone-plan-audit-and-active-gate--19-december-2026).
+The current execution gate is **A: authoritative reconstruction of the principal Act**. A1/A2 remain open: the existing amendment chronology and provision crosswalk are partial, not a complete consolidated-text reconstruction or historical version model. New implementation work is therefore restricted to A1–A3/A5 until the Act source baseline is reconciled. Downstream B–E work already in the repository is retained as partial implementation and is not treated as source-complete. The latest A1/A2 increment audits DVA s 20 and the four-row Schedule in Act 14 of 2021; it does not formalise the four external Acts. See the [milestone plan audit and active gate](docs/OUTSTANDING_WORK_CHECKLIST.md#milestone-plan-audit-and-active-gate--19-december-2026).
 
 ## Build and run
 
