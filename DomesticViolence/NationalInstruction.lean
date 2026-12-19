@@ -846,6 +846,12 @@ def NIMisconductReportingCompliant (f : NIMisconductReportingFacts) : Prop :=
 
 /-! ## Topic 19 — complete monthly incident return content and consolidation -/
 
+/-- Topic 19(1)(f): the s 102 inquiry category records both the count
+and the status of each inquiry. -/
+structure NISection102InquiryMonthlyStatus where
+  inquiryCount : Nat
+  inquiryStatuses : List String
+
 /-- Topic 19(1) enumerates fourteen station-level incident/reporting
 categories. Options preserve the distinction between a reported zero and
 an omitted category. -/
@@ -854,8 +860,8 @@ structure NIIncidentMonthlyReturnFacts where
   municipalPoliceReferrals : Option Nat
   membersTrainedInDomesticViolenceHandling : Option Nat
   docketsOpenedAndRegisteredOnCAS : Option Nat
-  armsAndDangerousWeaponsSeized : Option Nat
-  section102FitnessInquiriesLodged : Option Nat
+  armsAndDangerousWeaponsSeizedAndKeptInSAPS13Store : Option Nat
+  section102FitnessInquiriesAndStatus : Option NISection102InquiryMonthlyStatus
   section103UnfitDeclarations : Option Nat
   finalProtectionOrdersServed : Option Nat
   interimProtectionOrdersServed : Option Nat
@@ -868,7 +874,7 @@ structure NIIncidentMonthlyReturnFacts where
   supportingDocumentsIncluded : Prop
   districtReturnConsolidatesAllStations : Prop
   districtReturnSubmittedBeforeSeventhWorkingDay : Prop
-  provincialReturnConsolidatesAllDistricts : Prop
+  provincialReturnConsolidatesAllAreas : Prop
   provincialReturnSubmittedBeforeTenthWorkingDay : Prop
 
 def NIIncidentMonthlyReturnHasAllCategories
@@ -877,8 +883,10 @@ def NIIncidentMonthlyReturnHasAllCategories
     f.municipalPoliceReferrals.isSome ∧
     f.membersTrainedInDomesticViolenceHandling.isSome ∧
     f.docketsOpenedAndRegisteredOnCAS.isSome ∧
-    f.armsAndDangerousWeaponsSeized.isSome ∧
-    f.section102FitnessInquiriesLodged.isSome ∧
+    f.armsAndDangerousWeaponsSeizedAndKeptInSAPS13Store.isSome ∧
+    (match f.section102FitnessInquiriesAndStatus with
+      | some status => status.inquiryStatuses.length = status.inquiryCount
+      | none => False) ∧
     f.section103UnfitDeclarations.isSome ∧
     f.finalProtectionOrdersServed.isSome ∧
     f.interimProtectionOrdersServed.isSome ∧
@@ -895,7 +903,7 @@ def NIIncidentMonthlyReturnCompliant
     f.supportingDocumentsIncluded ∧
     f.districtReturnConsolidatesAllStations ∧
     f.districtReturnSubmittedBeforeSeventhWorkingDay ∧
-    f.provincialReturnConsolidatesAllDistricts ∧
+    f.provincialReturnConsolidatesAllAreas ∧
     f.provincialReturnSubmittedBeforeTenthWorkingDay
 
 /-- Topic 20: a member involved in an incident, whether complainant or
