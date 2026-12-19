@@ -605,3 +605,8 @@ Code commit `384ce06d99f16e2f241ec50196035f3d8c1081af` passed GitHub Actions [ru
 ## Whole-Act catalogue semantic correction — 19 December 2026
 
 A targeted audit found that the two s 6A rows in `WholeAct.lean` were incorrectly classified under `referralAndRiskAssessment`. Added a dedicated `repositoryEstablishmentAndGovernance` legal-effect constructor and reclassified both repository establishment and governance rows. Added Verification regressions for the s 6A(1) source/effect mapping and the evidence-derived commencement state. This corrects a concrete semantic misclassification; the remaining 91 ActRule rows and all other catalogue fields still require the broader B2 audit.
+
+
+## Verification checkpoint — 19 December 2026 (section 6A ActRule classification)
+
+Code commit `02b3f08cea8f40d3dc4243931d3100dd4dc68492` passed GitHub Actions [run 50482001067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482001067): pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. The regression confirms that the s 6A(1) ActRule row uses the repository-governance effect and that commencement status is evidence-gated.
