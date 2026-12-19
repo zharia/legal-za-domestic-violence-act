@@ -111,3 +111,10 @@ This is partial coverage. External statutory interfaces, full prescribed-form an
 A dedicated module models the principal variation/set-aside gates, hearing attendance and publication restrictions, service rules, legal-representation entitlement, costs and external appeal/review interfaces. The existing jurisdiction model is reused. See [the source/model note](source/sections-10-16-procedure-service-costs.md).
 
 These provisions remain partial pending detailed forms, external statutory procedure, complete scenarios and independent review.
+
+
+## Sections 17, 19 and 21 — offences, regulations and savings
+
+A dedicated module models principal offence classes and statutory penalty maxima, regulation-making process constraints and the savings treatment of legacy applications/proceedings/interdicts. See [the source/model note](source/sections-17-19-21-offences-regulations-savings.md).
+
+This is partial coverage; full fault/defence analysis, Schedule reconciliation, commencement chronology and independent review remain open.
