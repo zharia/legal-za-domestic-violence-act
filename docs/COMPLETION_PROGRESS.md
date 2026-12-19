@@ -1055,3 +1055,12 @@ Official source: [National Instruction V04.00, topic 15(5)](https://www.gov.za/s
 Added `NIIncidentRegisterEntryFacts`, `NIMunicipalPoliceIncidentTransferFacts` and `NIIncidentFileControlFacts`. Topic 16 now covers SAPS 508(a)/(b) completion and fresh entries regardless of prior records; station-commander accuracy; municipal-police report transfer (copy request/contact, red-ink entry, municipal serial in column 6 and CAS docket); monthly 39/4/2/3 files; Pocket Book and Occurrence Book reasons when no charge/arrest follows; SAPS 264 process-register entry under SO(G)307; separate 39/4/3/1 protection-order/notice/warrant files; SAPS 5 service records; inspection and approved disposal. Added positive/negative regressions, corrected topic 16 page range to pp. 44–47, marked it expanded, and updated source audit, C8 checklist, traceability and README.
 
 **Code commits:** `f3eba53e8fff6d18011e7ab2f51379a3f13392d8`, `d3501151512e4bdf3a02b9deb5fab0f1b3b85ce8`, `abfb2b928adf5c7e7c094a4385720c5dcf06fdf6`, `fb3fe965e0e93da290d155e5cced47f3f75a450f`, `44c95b3e156004b4d1668d598bf22d0171ecba9f`. Exact-head CI pending.
+
+
+## C8 — National Instruction topic 16 clerk-copy and inspection controls (19 December 2026)
+
+Extended topic 16 beyond the SAPS 508(a)/(b), municipal-transfer, SAPS 264, file-reference and disposal controls. Added the topic 16(5) clerk duty to forward certified protection orders and warrants to the complainant's chosen CSC. Added distinct topic 16(9) first-level inspection (SO G301/G256), second-level inspection (NI 2/2015 and NI 13/2016) and provincial inspection (SO G225) controls. Added executable regressions for correct CSC routing and failure when a prescribed inspection instrument is omitted.
+
+Updated the source audit, traceability, C8 checklist and README. The external SO/NI procedures are referenced but not represented as fully formalised; topic 16 remains an expanded selected cluster.
+
+**Code commits:** `4a97e179269cdbf4b8a2356e728c91b5bedaafbd`, `9e4343e4995c11d754b31b5d8d90f553c925c809`, `01bbf99ca10589529a7999d4b2f2f26f2fa8dd1a`. Exact-head CI pending.
