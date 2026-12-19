@@ -585,3 +585,8 @@ A primary-Gazette recheck corrected the Act 31 of 2008 publication locator from 
 ### R.3289 publication / s 19A date boundary
 
 The delegated instrument register now records R.3289's Gazette publication date (14 April 2023) and proves that publication occurred after the 25 January 2023 s 19A(2) twelve-month date. This is deliberately only a publication-date fact: it does **not** prove when the Minister submitted the regulations to Parliament before publication under s 19(2)(a), nor establish the s 19A(2)(b) failure report obligation without the underlying submission date. The initial R.3289 submission record and Ministerial report remain open.
+
+
+## Verification checkpoint — 19 December 2026 (consolidated legal-source tranche)
+
+Code commit `da207b94857161c93f94c57fce92c5fe8cc19b70` passed GitHub Actions [run 50481121173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50481121173): pinned Lean toolchain, whitespace, proof-hole scan, full aggregate build/Verification and executable inventory. This includes the Act 31 of 2008 Gazette correction, the section 18(5) historical deadline, section 19A assent/publication split, National Instruction topic/page register, detailed Form 6 schema and corrected R.7372 parliamentary record. Subsequent commits are documentation/source-evidence updates only.
