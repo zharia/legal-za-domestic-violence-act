@@ -822,6 +822,12 @@ theorem complainant_definition_includes_child_in_care
     (a : ComplainantDefinitionAssessment)
     (h : a.Qualifies)
     (hChild : a.personIsChildInCareOfPrincipal) :
+    a.person = a.principalComplainant ∨
+      a.personIsChildInCareOfPrincipal := Or.inr hChild
+
+theorem complainant_definition_requires_principal_allegation
+    (a : ComplainantDefinitionAssessment)
+    (h : a.Qualifies) :
     a.principalSubjectedOrAllegedlySubjected := h.2.2
 
 theorem respondent_definition_includes_third_party_use
@@ -830,7 +836,7 @@ theorem respondent_definition_includes_third_party_use
     (hThirdParty : a.usedOrAllegedlyUsedThirdPartyActor) :
     a.person = a.relationship.respondent ∧
       a.usedOrAllegedlyUsedThirdPartyActor :=
-  ⟨h.1, h.2.resolve_left (fun hAct => False.elim (hThirdParty hAct))⟩
+  ⟨h.1, hThirdParty⟩
 
 theorem third_party_actor_must_be_outside_domestic_relationship
     (a : ThirdPartyActorDefinitionAssessment)
