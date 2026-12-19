@@ -153,3 +153,8 @@ R.3281 is mapped in source/r3281-ecsp-tariff-source-audit.md to three tariff eve
 ### Delegated instrument register
 
 DomesticViolence/DelegatedInstrumentRegister.lean is the typed discovery/evidence index; source/delegated-instrument-register-2026-12-19.md provides the official source index and unresolved searches. Each instrument status is distinct (Gazette text, ministerial tabling confirmation, draft evidence, bounded not-located search, or commencement awaiting proclamation). This register does not replace paragraph-level source-to-Lean traceability. C11 remains open pending exhaustive instrument discovery and full mapping.
+
+
+### Prescribed forms inventory
+
+R.3289 Annexure (printed pp. 22–96) is mapped to Forms 1–42 in DomesticViolence/PrescribedFormRegister.lean. R.5966 is mapped to the replacement Form 6 and separate Form 6A. The current Justice forms page is cross-referenced in source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md; because it publishes only a subset, it is not used as the exclusive inventory authority. Field-level and per-form page traceability remains incomplete under D2–D4.
