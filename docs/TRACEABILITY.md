@@ -734,3 +734,6 @@ CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the
 | FCA s 102(2A) | Inquiry may proceed at notified time on proof of delivery or tender, whether or not person complies | FCASection102InquiryMayProceed | Non-attendance positive case; missing-notice negative case |
 
 **Version boundary:** National Instruction topic 10(4)'s s 102(1)(a)–(e) reference remains the operative scope of that Instruction model. FCA s 102(1)(aA) and (f) are not silently imported into that reference. See `source/fca-section-102-registrar-process.md`.
+
+
+| FCA s 102(1)(c); FCA s 110(1)–(2); CPA s 20(a)–(d); NI 10(4) | FCA s 102(1)(c) risk factors are not interchangeable with CPA s 20(d); the latter requires condition-caused incapacity/danger. NI “any weapon” does not enlarge the FCA s 110(1) article list. | NIChapter2ArticleGrounds.Satisfied; NIChapter2WarrantlessSearchAssessment.Available | Negative tests: risk factor without an article ground rejected; out-of-scope article rejected despite consent |
