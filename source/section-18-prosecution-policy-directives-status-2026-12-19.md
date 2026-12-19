@@ -46,7 +46,7 @@ C7 remains open until the source corpus contains:
 2. NDPP determination/issue record and version date;
 3. proof of consultation with the Minister and Directors of Public Prosecutions;
 4. the official parliamentary tabling paper/ATC record and exact date;
-5. explanation/evidence of the timing relative to 14 October 2023;
+5. explanation/evidence of the timing relative to the 15 June 2000 historical deadline, including whether the 2025 instrument was the first set contemplated by s 18(5)(a);
 6. amendment, replacement or withdrawal history; and
 7. paragraph-level Lean formalisation, positive/negative/boundary tests and traceability.
 
