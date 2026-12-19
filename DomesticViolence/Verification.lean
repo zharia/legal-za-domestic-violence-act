@@ -6318,7 +6318,7 @@ example :
           basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
   simp [NIParagraph10_2EntryPowerAvailable, ReasonableSuspicionAssessment.Valid,
-    ReasonableSuspicionAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
+    ReasonableSuspicionAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- Force after refusal still needs a supported necessity assessment; a
 member's unsupported conclusion does not suffice. -/
@@ -6367,7 +6367,7 @@ example :
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
   simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
-    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- Even where the Instruction's paragraph 10(3)(b) description is met,
 the discretionary statutory power is not available unless the Act's
@@ -6414,7 +6414,7 @@ example :
   constructor
   · simp [NIParagraph10_3bInstructionThreshold,
       ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
-      OpenTexturedEvidenceBasis.Supported]
+      OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
   · simp [NIParagraph10_3bDiscretionaryArrestAvailable,
       DVASection3_1ArrestPowerAvailable]
 
@@ -6442,7 +6442,7 @@ example :
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
   simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
-    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-! ## National Instruction topic 10(4): Firearms Control Act s 110 and CPA Chapter 2 -/
 
@@ -6455,7 +6455,7 @@ example :
         consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := False } := by
-  simp [NIChapter2WarrantlessSearchAssessment.Available]
+  simp [NIChapter2WarrantlessSearchAssessment.Available, NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 example :
     NIChapter2WarrantlessSearchAssessment.Available
@@ -6464,7 +6464,7 @@ example :
         consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := True } := by
-  simp [NIChapter2WarrantlessSearchAssessment.Available]
+  simp [NIChapter2WarrantlessSearchAssessment.Available, NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 example :
     NIChapter2WarrantlessSearchAssessment.Available
@@ -6473,7 +6473,7 @@ example :
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
-  simp [NIChapter2WarrantlessSearchAssessment.Available]
+  simp [NIChapter2WarrantlessSearchAssessment.Available, NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 /-- CPA s 27 permits the demand proviso to be omitted only on the stated
 destruction/disposal ground; necessity of force remains mandatory. -/
@@ -6528,7 +6528,7 @@ example :
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
   simp [NIChapter2WarrantlessSearchAssessment.Available,
-    NIChapter2ArticleGrounds.Satisfied]
+    NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 /-- A firearm/ammunition article within the statutory list may meet the
 additional s 20(d) ground only where the person's physical or mental
@@ -6541,7 +6541,7 @@ example :
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
   simp [NIChapter2WarrantlessSearchAssessment.Available,
-    NIChapter2ArticleGrounds.Satisfied]
+    NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 /-- The Instruction's lower suspicion formulation can be present without
 the statutory s 3(2) belief threshold. This is recorded as a source conflict,
@@ -6570,7 +6570,7 @@ example :
     NIParagraph10_3cInstructionThreshold, DVASection3_2ArrestRequired,
     ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
     ReasonableBeliefAssessment.Valid, ReasonableBeliefAssessment.Determined,
-    OpenTexturedEvidenceBasis.Supported]
+    OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- The Act's s 3(2) mandatory threshold is independently met by the
 supported reasonable-grounds belief; the Instruction's suspicion field is
@@ -6596,7 +6596,7 @@ example :
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
   simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
-    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 
 /-- Each express Firearms Control Act s 102(1)(a)-(e) category is retained
