@@ -80,8 +80,8 @@ A domestic relationship is a relationship between complainant and respondent ari
 - **Social worker:** a person registered under section 17 of the Social Service Professions Act 1978.
 - **Member of the South African Police Service (SAPS):** a member as defined in the South African Police Service Act 1995.
 - **Peace officer:** a peace officer as defined in the Criminal Procedure Act 1977.
-- **Clerk of the court:** a clerk appointed under section 13 of the Magistrates' Courts Act 1944, including an assistant clerk.
-- **Sheriff:** a sheriff or acting sheriff appointed under the Sheriffs Act 1986.
+- **Clerk of the court:** a clerk appointed under section 13 of the Magistrates' Courts Act 1944, including an assistant clerk so appointed.
+- **Sheriff:** a sheriff appointed under section 2(1), or an acting sheriff appointed under section 5(1), of the Sheriffs Act 1986.
 - **Director-General:** Director-General: Justice and Constitutional Development.
 - **Minister:** the Cabinet member responsible for administration of justice.
 - **Electronic communications service provider (ECSP):** a person or entity licensed or exempted under Chapter 3 of the Electronic Communications Act 2005 to provide a qualifying DVA electronic communications service. The service must consist wholly or mainly of conveyance over an electronic communications network; broadcasting services are excluded. The DVA expressly includes a computer system in the network concept.
