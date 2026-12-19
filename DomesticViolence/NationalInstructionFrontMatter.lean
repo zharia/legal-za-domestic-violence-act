@@ -239,6 +239,7 @@ abbrev NIDefinedElectronicCommunicationsIdentityNumber :=
   ElectronicCommunicationsIdentityNumber
 abbrev NIDefinedElectronicNetwork := ElectronicNetworkQualification
 abbrev NIDefinedElectronicService := ElectronicServiceQualification
+abbrev NIDefinedOlderPerson := OlderPersonStatus
 abbrev NIDefinedRelatedPerson := RelatedPersonDefinitionEvidence
 abbrev NIDefinedResidence := Residence
 abbrev NIDefinedResidenceRelation := ResidenceRelation
