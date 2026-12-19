@@ -108,4 +108,12 @@ theorem judicial_matters_2024_amends_false_declaration_offence :
       event.commencementDate = some ⟨2024,4,3⟩ ∧
       event.targets = [.section17_1_d] := by decide
 
+theorem regional_courts_act_2008_publication_and_commencement :
+    ∃ event ∈ dvaEnactmentChronology,
+      event.gazette = "GG 31579" ∧
+      event.publicationDate = ⟨2008,11,5⟩ ∧
+      event.commencementDate = some ⟨2010,8,9⟩ ∧
+      event.targets = [.section1CourtDefinition] := by decide
+
+
 end DomesticViolenceAct
