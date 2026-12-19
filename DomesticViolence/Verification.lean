@@ -1668,11 +1668,13 @@ example :
     r7372Section19ADeadlineAsLegalDate = ⟨2023,1,25⟩ :=
   r7372_section19a_deadline_is_25_january_2023
 
-example (e : R7372Section19AEvidence)
-    (h : R7372Section19AReportingEvidenceComplete e) :
+example (e : Section19ARegulationsReportingEvidence)
+    (h : Section19ARegulationsReportingEvidenceComplete e) :
     e.correctedAtcEntryIdentifiesR7372 ∧
+      e.initialNecessaryRegulationsSubmissionDateVerified ∧
       e.ministerFailureReportBy28February2023Obtained :=
   ⟨r7372_corrected_atc_record_is_required e h,
+    e.initialNecessaryRegulationsSubmissionDateVerified,
     r7372_section19a_failure_report_is_separate e h⟩
 
 end DomesticViolenceAct
