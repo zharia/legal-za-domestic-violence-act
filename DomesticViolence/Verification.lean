@@ -1115,6 +1115,8 @@ namespace DomesticViolenceAct
 
 /-! ## Section 18A / R.3282 directive regressions -/
 
+example : r3282DirectiveNumbers.length = 9 := r3282_directive_count
+
 /-- R.3282 is not treated as effective merely because it was gazetted:
 the prior parliamentary-submission condition is necessary. -/
 example (s : R3282InstrumentStatus)
