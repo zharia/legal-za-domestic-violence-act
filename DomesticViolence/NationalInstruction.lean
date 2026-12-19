@@ -1278,7 +1278,8 @@ structure NIStationOrdersFacts where
   methodOfInformingComplainantSpecified : Prop
   assistanceStepsOnRequestSpecified : Prop
   medicalTreatmentAccessStepsSpecified : Prop
-  stationSpecificSpecialNeedsInstructionsIncluded : Prop
+  additionalStationSpecificTreatmentMatterDeemedNecessary : Prop
+  correspondingAdditionalStationOrderIncluded : Prop
 
 def NIStationOrdersCompliant (f : NIStationOrdersFacts) : Prop :=
   f.stationOrdersIssued ∧
@@ -1286,8 +1287,8 @@ def NIStationOrdersCompliant (f : NIStationOrdersFacts) : Prop :=
     f.methodOfInformingComplainantSpecified ∧
     f.assistanceStepsOnRequestSpecified ∧
     f.medicalTreatmentAccessStepsSpecified ∧
-    f.stationSpecificSpecialNeedsInstructionsIncluded
-
+    (f.additionalStationSpecificTreatmentMatterDeemedNecessary →
+      f.correspondingAdditionalStationOrderIncluded)
 /-- Topic 6(8): in a multi-station radio-control area, the commander sends
 the current directory and station orders, and sends each updated version. -/
 structure NIRadioControlDirectoryDistributionFacts where
