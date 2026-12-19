@@ -590,3 +590,6 @@ SAPS V04.00 topic 16, printed pp. 45–47: replaced the broad incident-record tr
 
 
 **Topic 16 verification and trigger correction:** duplicate topic 16 definitions were removed in favour of the repository's canonical existing typed models; the regression suite was reconciled to those models. Commit 05de95063f0996efd0f9daf413a4db082e071efe passed full workflow run 50513779425. A subsequent audit removed an unconditional inspection requirement from NIIncidentFileControlCompliant; record inspections remain separately conditional on records existing in NIIncidentRecordInspectionCompliant. The code correction is in commits 74c304b5d435ec718925ffe7e03c223686bee7ee and ead6545d1115028c3242d8978eea543566cc7c38; exact-code CI pending.
+
+
+**Topic 16 final trigger refinement:** commit ead6545d1115028c3242d8978eea543566cc7c38 passed full CI, including executable inventory, in run 50513883686. Removed the unused NIIncidentRecordControls predicate because its generic incidentOccurred trigger conflated SAPS 508(a), SAPS 508(b), and process/file-control duties. The event-specific NIIncidentRegisterEntryFacts, NIIncidentRecordFacts, NIMunicipalPoliceIncidentTransferFacts and NIIncidentFileControlFacts models remain authoritative. Removal commit 7025460abc6e7b03681a6df0b86c5c5972cbbc53; exact-code CI pending.
