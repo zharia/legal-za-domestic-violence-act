@@ -1195,6 +1195,7 @@ structure NISection2BForm3ImplementationFacts where
   statutoryReport : Section2BReportFacts
   Form3AffidavitCompleted : Prop
   submissionRoute : NIReportingSubmissionRoute
+  reporterIdentityDisclosureRequiredByInterestsOfJustice : Prop
   adultReporterIdentityKeptConfidential : Prop
 
 /-- The Form 3 affidavit uses the same four permitted transmission
@@ -1208,7 +1209,8 @@ def NISection2BForm3ImplementationCompliant
     (f : NISection2BForm3ImplementationFacts) : Prop :=
   Section2BCompliant f.statutoryReport ∧
     f.Form3AffidavitCompleted ∧
-    f.adultReporterIdentityKeptConfidential
+    (f.reporterIdentityDisclosureRequiredByInterestsOfJustice ∨
+      f.adultReporterIdentityKeptConfidential)
 
 /-! ## Topics 6–8 — station readiness and complaint intake -/
 
@@ -1355,11 +1357,14 @@ def NIComplaintIntakeDispatchCompliant
 /-- Topic 8(5)(c): the identity of an adult reporter is confidential. -/
 structure NIAdultReporterConfidentialityFacts where
   adultReportMade : Prop
+  interestsOfJusticeRequireDisclosure : Prop
   reporterIdentityKeptConfidential : Prop
 
 def NIAdultReporterConfidentialityCompliant
     (f : NIAdultReporterConfidentialityFacts) : Prop :=
-  f.adultReportMade → f.reporterIdentityKeptConfidential
+  f.adultReportMade →
+    (f.interestsOfJusticeRequireDisclosure ∨
+      f.reporterIdentityKeptConfidential)
 
 /-- Topics 11–13 expanded assistance: transport/shelter and medical
 documentation are conditional on the complainant's identified needs. -/
