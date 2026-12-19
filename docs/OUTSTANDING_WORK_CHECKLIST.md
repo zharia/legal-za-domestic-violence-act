@@ -390,3 +390,16 @@ Created `source/act55-2003-and-act1-2011-dva-amendment-audit.md`. Act 55/2003 s 
 Act 1/2011 Schedule 1 item 1 replaces s 18(4) in full and s 18(5)(c) and (d); commencement was 1 April 2012. The audit distinguishes the Secretariat notification duty from SAPS's default duty to institute disciplinary proceedings (subject to a specific contrary direction). It also records that paragraph (d) was substituted as a whole, so text not reproduced in that replacement must not be presumed to survive. Act 14/2021 s 23(b) later replaces only s 18(4)(a), leaving s 18(4)(b) and s 18(5)(c)–(d) untouched by that amendment.
 
 **Status:** source audit increment complete; A1/A2 remain open. No Lean code changed; no external statute has been formalised beyond the existing narrow DVA interfaces.
+
+
+## A1/A2 — DVA section 20 and 2021 Schedule source increment (20 December 2026)
+
+**DVA anchor:** s 20 and Schedule, as substituted/inserted by Act 14 of 2021 s 27.  
+**Primary source:** Act 14 of 2021, GG 45824, printed folios 64 and 66; Proclamation R.117/2023, GG 48419.  
+**Acceptance performed:** visually inspect the enacted Schedule page, identify all four amended external provisions, record the DVA dependency and commencement boundary, and compare the Schedule transcription against the working Act text.
+
+The source audit `source/act14-2021-s20-schedule-audit.md` records the four rows: Criminal Procedure Act s 40(1)(q), Firearms Control Act Schedule 2 item 7(e), Protection from Harassment Act ss 1(2) and 10(5)(a), and Superior Courts Act s 47(1). The Schedule's amendments commenced on 14 April 2023 under Proclamation R.117/2023; they did not commence on assent/publication and are not covered by the s 6A exception. The special 28 January 2022 commencement of DVA s 19A is separate.
+
+The Gazette page image confirms paragraph (q) in the Criminal Procedure Act row. The OCR layer's isolated “(g)” is not enacted text; the working consolidated Schedule already correctly identifies (q). The Protection from Harassment Act row's deletion of “or stalking” does not remove stalking from DVA harassment: Act 14 s 2 retains stalking within harassment while deleting the standalone definition/list item.
+
+**Disposition:** this closes a bounded Schedule-source inspection and transcription check only. No external Act is being formalised. A1/A2 remain open for complete Act-wide redline, all amendment/commencement intervals, transitional/savings reconciliation and independent legal review. No Lean code or tests changed.
