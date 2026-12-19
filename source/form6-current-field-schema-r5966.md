@@ -31,6 +31,18 @@ DomesticViolence/Form6CurrentVersion.lean records the twelve sections and more t
 
 The earlier 23-item form6Fields list in FormSchemas.lean remains a high-level content catalogue. The new detailed inventory supplements it; it does not imply that each item has yet been assigned a field-level required/optional/conditional status or exact individual PDF coordinate.
 
+## Field-level locator and qualification overlay
+
+The detailed field inventory now has a total Lean mapping from every `Form6CurrentField` constructor to one of the twelve form sections and the printed Gazette page(s) containing it (pp. 25–31). The locator mapping preserves page-spanning fields/groups, including the abuse-history and recent-incident layouts. Regression theorems check that no inventory field is left without a valid page and section locator.
+
+The source wording is also classified without inventing mandatory completion rules:
+- the representative-applicant block is expressly conditional ("if applicable");
+- respondent particulars are qualified by availability ("in so far as such particulars are available" / "if known");
+- requested prohibitions and additional conditions are applicant selections, not factual findings or orders;
+- repeated incident/property groups remain distinct from the fixed A–E annexure index.
+
+This is a section/page locator and explicit source-qualifier overlay, not an exact coordinate map or a complete required/optional/conditional validation schema.
+
 ## Remaining Form 6 work
 
 D2 remains open for:
