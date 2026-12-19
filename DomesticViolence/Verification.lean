@@ -3263,6 +3263,36 @@ example :
   simp [NISafetyMonitoringReturnCompliant]
 
 example :
+    ¬ NISafetyMonitoringReturnCompliant
+      { noticeReceivedForService := True
+        complainantContactedAsSoonAsPossibleAfterAssignment := True
+        respondentServed := False
+        respondentServedWithin24Hours := False
+        unableToServeWithin24Hours := True
+        complainantContactedForWhereaboutsAssistance := False
+        unableDespiteComplainantAssistance := True
+        complainantContactedImmediatelyAfterService := False
+        serviceReturnFiledWithin12Hours := False
+        nonServiceReturnFiledWithin12HoursOfInability := True
+        expiryReportFiledWithin48Hours := True } := by
+  simp [NISafetyMonitoringReturnCompliant]
+
+example :
+    ¬ NISafetyMonitoringReturnCompliant
+      { noticeReceivedForService := True
+        complainantContactedAsSoonAsPossibleAfterAssignment := True
+        respondentServed := True
+        respondentServedWithin24Hours := True
+        unableToServeWithin24Hours := False
+        complainantContactedForWhereaboutsAssistance := False
+        unableDespiteComplainantAssistance := False
+        complainantContactedImmediatelyAfterService := False
+        serviceReturnFiledWithin12Hours := True
+        nonServiceReturnFiledWithin12HoursOfInability := False
+        expiryReportFiledWithin48Hours := True } := by
+  simp [NISafetyMonitoringReturnCompliant]
+
+example :
     NIIncidentRecordControlsCompliant
       { incidentOccurred := True
         SAPS508aCompleted := True
