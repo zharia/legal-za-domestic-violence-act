@@ -1,6 +1,6 @@
 # Source-to-Lean traceability status
 
-**Last reviewed:** 19 December 2026  
+**Last reviewed:** 20 December 2026  
 **Status:** Partial — no complete bidirectional machine-checkable crosswalk exists yet.
 
 ## Current architecture
@@ -786,3 +786,12 @@ Act 14 of 2021 s 9 expressly substitutes s 5 as amended by Act 55 of 2003; s 2 s
 | s 1, original definition sequence | Act 116 of 1998, s 1 | 15 December 1999 to the 2008 amendment commencement boundary only for the affected definition; other original wording persists until 2021 substitution | Original Gazette s 1, printed folios 2–6; original definitions (i)–(xxiv) | Original source indexed; exhaustive redline open |
 
 **Boundary note:** Act 14 of 2021 s 2 is a complete replacement, not a set of additive definition patches. Examples of its visible deletions/revisions/additions are documented in the source audit but are not represented as exhaustive. The s 6A commencement exception does not defer s 1's 14 April 2023 commencement.
+
+
+## Section 1 statutory-lineage to Lean impact audit — 20 December 2026
+
+The targeted impact register in `source/section-1-lean-impact-audit.md` maps the Act 14 of 2021 s 2 changes to existing Lean declarations, including domestic-relationship evidence, court qualification, harassment mechanisms, violence forms, weapon classes, emotional/economic/physical abuse, intimidation, related-person status and third-party attribution. It distinguishes a declaration's logical proof status from source-version fidelity and records where historical-version selectors are absent.
+
+**Source correction:** the Gazette text `share or [recently] shared the same residence` marks “recently” as an omission under the Act's express square-bracket convention. The prior audit incorrectly described it as inserted. The source note and checklist have been corrected. No Lean change is required for this qualifier; the working consolidated transcription and current model do not impose it.
+
+This is a targeted traceability increment, not a complete per-definition redline, bidirectional crosswalk, or legal review. No Lean code changed. The remaining work is exact source text reconciliation, term-level semantic disposition, historical interval modelling where the wording differs, and cross-section use reconciliation.
