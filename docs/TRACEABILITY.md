@@ -685,3 +685,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 | 10(2)(b) | SAPS V04.00, printed pp. 22–23 | Audible demand, purpose notice, refusal, force only as reasonably necessary | `NIPrivatePremisesEntryCompliant`; `NecessityAssessment.Valid` | Supported member necessity; unsupported necessity rejected | Targeted evidential-strength correction |
 
 The formalisation remains distinct from the Act s 3A entry model. The source wording interaction is an open legal issue; this implementation does not resolve it.
+
+
+**CI verification:** model commit `562d2a0af78b6a9572f071480a81fb08b0df3251` and regression commit `f220a9c1030c8c613b7ba5b7222dacc1851dafed` passed the full pinned Lean workflow in [run 50518750549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518750549). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all completed successfully. No check was bypassed. Later documentation-only commits are not claimed as exact-head CI-tested.
