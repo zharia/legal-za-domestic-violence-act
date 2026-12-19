@@ -3997,7 +3997,8 @@ classified as uncommenced; its delivery/tender condition is not treated as
 an operative DVA interface rule. -/
 example :
     FCASection102UncommencedInquiryMayProceed
-      { muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False,
+      { declarationIssued := False,
+        muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False,
         inquiryProceedsAtNotifiedTime := True,
         proofNoticeDulyDeliveredOrTendered := True,
         personCompliesWithNotice := False } := by
