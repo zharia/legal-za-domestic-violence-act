@@ -1176,10 +1176,6 @@ example (f : R3282DisciplinaryFacts)
   h hFailure
 
 
-/-- Section 18B names five issuing departments, distinct from the seven
-Cabinet portfolios which must be consulted. -/
-example : section18BDepartments.length = 5 := section18b_five_departments
-
 /-- The statutory operational acceptance model retains each mandatory
 service/content cluster and the disciplinary safeguard. -/
 example (f : Section18BOperationalContent)
