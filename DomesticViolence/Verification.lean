@@ -3891,7 +3891,8 @@ example :
         noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
         reasonableOpportunityToAdvanceReasons := True,
         matterDulyConsidered := True,
-        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True } := by
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
+        firearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False } := by
   simp [FCASection102RegistrarDecisionCompliant]
 
 /-- The operative Registrar declaration cannot omit the duty to duly
@@ -3903,7 +3904,8 @@ example :
         noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
         reasonableOpportunityToAdvanceReasons := True,
         matterDulyConsidered := False,
-        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True } := by
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
+        firearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False } := by
   simp [FCASection102RegistrarDecisionCompliant]
 
 /-- The 2006 proposed evidence-specific safeguard is conditional on the
@@ -3916,16 +3918,31 @@ example :
         registrarConsideredOtherSwornInformationOrEvidence := True } := by
   simp [FCASection102UncommencedEvidenceSafeguardCompliant]
 
-/-- The proposed 2006 s 102(2)(e) safeguard rejects sole reliance on
-the same conviction facts after a court found the person not unfit. -/
+/-- Operative FCA s 102(2)(e) already prohibits sole reliance on the
+same conviction facts where a court made a not-unfit determination under
+s 103(1) or (2), for firearm declarations. -/
 example :
-    ¬ FCASection102UncommencedPriorCourtSafeguard
+    ¬ FCASection102RegistrarDecisionCompliant
       { declarationIssued := True,
-        declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := True,
+        informationInStatementUnderOathOrAffirmation := True,
+        noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
+        reasonableOpportunityToAdvanceReasons := True,
+        matterDulyConsidered := True,
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
+        firearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := True } := by
+  simp [FCASection102RegistrarDecisionCompliant]
+
+/-- The 2006 amendment proposes extending the same prior-court protection
+to declarations concerning muzzle-loading firearms; that extension is
+kept separate from the operative firearm rule. -/
+example :
+    ¬ FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard
+      { declarationIssued := True,
+        muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := True,
         inquiryProceedsAtNotifiedTime := False,
         proofNoticeDulyDeliveredOrTendered := False,
         personCompliesWithNotice := False } := by
-  simp [FCASection102UncommencedPriorCourtSafeguard]
+  simp [FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard]
 
 /-- The proposed 2006 s 102(2A) inquiry provision remains explicitly
 classified as uncommenced; its delivery/tender condition is not treated as
