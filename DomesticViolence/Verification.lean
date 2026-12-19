@@ -2009,7 +2009,7 @@ example :
   simp [Section2AssistanceAssessment.Compliant]
 
 example :
-    (Section2AssistanceAssessment.EvidenceBacked
+    ¬ (Section2AssistanceAssessment.EvidenceBacked
       { responseTimingSatisfied := True
         assistanceRequiredByCircumstancesRendered := True
         shelterArrangedIfRequired := True
@@ -2035,8 +2035,10 @@ example :
         noticeContentExplained := False
         remediesExplained := False
         criminalComplaintRightApplicable := True
-        criminalComplaintRightExplained := False }) = False := by
-  rfl
+        criminalComplaintRightExplained := False }) := by
+  simp [Section2AssistanceAssessment.EvidenceBacked,
+    ReasonablenessAssessment.Valid, ReasonablenessAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported]
 
 example (a : Section2AssistanceAssessment)
     (hPossible : a.noticeReasonablenessAssessment.reasonablyPossible)
