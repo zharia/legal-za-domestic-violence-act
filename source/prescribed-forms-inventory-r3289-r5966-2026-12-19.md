@@ -5,7 +5,7 @@
 
 ## Primary sources
 
-1. **R.3289**, Domestic Violence Regulations 2022, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023. The Annexure containing Forms 1–42 appears in the Gazette's printed pages 22–96. Official Justice PDF:  
+1. **R.3289**, Domestic Violence Regulations 2022, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023. The Annexure's Arrangement of Forms appears on printed pages 267–268 (PDF pages 2–3); the individual form templates continue through the Annexure on subsequent printed pages. Official Justice PDF:  
    https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf
 2. **R.5966**, Government Gazette 52228, 7 March 2025. It inserts regulation 7(1A), substitutes Form 6 Part 1 with the replacement Form 6, and substitutes Form 6 Part 2 with Form 6A. Official Justice PDF:  
    https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf
@@ -30,20 +30,20 @@ The current Justice page lists a subset of forms for public download and states 
 | 10 | Court order for domestic violence safety monitoring | R.3289 |
 | 11 | Report by member of South African Police Service to court | R.3289 |
 | 12 | Interim protection order | R.3289 |
-| 13 | Notice to respondent to show cause why protection order should not be issued | R.3289 |
+| 13 | Notice to respondent to show cause (submit reasons) why protection order should not be issued | R.3289 |
 | 14 | Subpoena for witness | R.3289 |
-| 15 | Subpoena for book, document or object | R.3289 |
+| 15 | Subpoena for book, document, or objects | R.3289 |
 | 16 | Direction issued to electronic communications service provider to furnish information to court | R.3289 |
 | 17 | Court order regarding payment of costs of electronic communications service provider | R.3289 |
 | 18 | Affidavit by electronic communications service provider furnishing information to court | R.3289 |
-| 19 | Application by electronic communications service provider for extension or cancellation of direction | R.3289 |
+| 19 | Application by electronic communications service provider for extension of period within which information must be provided to court or cancellation of direction | R.3289 |
 | 20 | Request for additional evidence by court regarding extension of time period | R.3289 |
-| 21 | Affidavit by electronic communications service provider furnishing additional evidence regarding extension of time | R.3289 |
+| 21 | Affidavit by electronic communications service provider furnishing additional evidence to court regarding extension of time | R.3289 |
 | 22 | Information to electronic communications service provider of outcome of application | R.3289 |
 | 23 | Court order to electronic communications service provider to remove or disable access to electronic communication | R.3289 |
 | 24 | Application by electronic communications service provider to set aside or amend court order | R.3289 |
 | 25 | Request for additional evidence regarding application to set aside or amend court order | R.3289 |
-| 26 | Affidavit by electronic communications service provider furnishing additional evidence regarding set-aside or amendment | R.3289 |
+| 26 | Affidavit by electronic communications service provider furnishing additional evidence to court regarding application to set aside or amend court order | R.3289 |
 | 27 | Court order setting aside or amending court order | R.3289 |
 | 28 | Court order for refund of costs paid to electronic communications service provider by State | R.3289 |
 | 29 | Final protection order where interim protection order was issued | R.3289 |
@@ -54,7 +54,7 @@ The current Justice page lists a subset of forms for public download and states 
 | 34 | Affidavit for purposes of second or further warrant of arrest | R.3289 |
 | 35 | Affidavit regarding contravention of protection order | R.3289 |
 | 36 | Notice to appear before Court | R.3289 |
-| 37 | Information to station commander and National Commissioner of SAPS of final protection order | R.3289 |
+| 37 | Information to station commander and National Commissioner of South African Police Service of final protection order | R.3289 |
 | 38 | Application for variation or setting aside of protection order | R.3289 |
 | 39 | Notice of variation or setting aside of protection order | R.3289 |
 | 40 | Return of service | R.3289 |
