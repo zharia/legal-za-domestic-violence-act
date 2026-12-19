@@ -238,3 +238,8 @@ The s 1(1)(f) route also binds the assessment to the complainant/respondent pair
 ### Section 2 assistance and rights notice
 
 Official Justice consolidation s 2(a)–(c), lines 376–383. Lean predicate: Section2AssistanceAssessment.Compliant in DomesticViolence/Model.lean; positive/negative conditional-duty regressions in DomesticViolence/Verification.lean. Assistance required by circumstances is unconditional; notice handover in the chosen official language and explanation of remedies/criminal-complaint right are conditional on reasonable possibility. Context-dependent timing/assistance facts remain inputs. See source/section-2-assistance-and-rights-notice-audit.md.
+
+
+### Section 1 complainant, respondent and third-party actor
+
+Official Justice consolidation s 1(1), complainant lines 138–139; respondent lines 337–340; third-party actor lines 357–363; attribution s 1(2)(c), lines 369–375. Lean structures: ComplainantDefinitionAssessment, RespondentDefinitionAssessment and ThirdPartyActorDefinitionAssessment in DomesticViolence/Model.lean. Verification covers child-in-care extension, third-party attribution and the outsider condition. Source note: source/section-1-complainant-respondent-third-party-definitions.md.
