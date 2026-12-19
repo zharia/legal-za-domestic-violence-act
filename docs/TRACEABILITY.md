@@ -366,3 +366,10 @@ Structured field/content inventories and count assertions now cover the ECSP pro
 | Forms 29–42 | FormSchemas.lean | source/forms-29-42-field-schema-audit.md | Verification.lean |
 
 All Annexure Forms 1–42 now have content/field inventory coverage. Form 6A remains a separate office-use-only schema. Exact PDF reconciliation, typed field metadata, conditionality, validation, privacy and end-to-end scenarios remain outstanding.
+
+
+### R.7372 of 2026 — regulation 1(1) “sign” — 19 December 2026
+
+| R.7372, GG 54519, 17 April 2026 | Regulations.lean | source/r3289-regulations-full-formalisation.md | Verification.lean |
+
+The model distinguishes affixing/appending, ordinary initials/name intended as signature, and ECTA advanced electronic signature. It does not infer identity or authenticity.
