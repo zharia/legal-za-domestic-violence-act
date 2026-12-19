@@ -3073,4 +3073,30 @@ example :
   simp [Regulation32AmendedDocumentCompliant]
 
 
+
+/-! ## Form field inventories: Forms 5, 7–10 and 12–15 -/
+
+example : form5ContentInventory.length = 12 := by decide
+example : form7Fields.length = 8 := by decide
+example : form8Sections.length = 17 := by decide
+example : form9Fields.length = 13 := by decide
+example : form10Fields.length = 14 := by decide
+example : form12Fields.length = 16 := by decide
+example : form13Fields.length = 7 := by decide
+example : form14Fields.length = 10 := by decide
+example : form15Fields.length = 10 := by decide
+
+example :
+    Form8ReceiptComplete
+      { applicationNumberAndDate := True
+        complainantOrRepresentativeIdentity := True
+        noticeGivenInChosenOfficialLanguage := True
+        noticeReadByOrToRecipient := True
+        understandingChecked := True
+        unclearPartsExplained := True
+        recipientSignatureThumbprintOrMark := True
+        clerkIdentitySignatureAndStamp := True } := by
+  simp [Form8ReceiptComplete]
+
+
 end DomesticViolenceAct
