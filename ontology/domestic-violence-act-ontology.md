@@ -838,3 +838,15 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 - **Incident weapon-search power:** a permissive SAPS-member power under National Instruction 7/1999 paragraph 10(4) to search a place or person without a warrant on either of the specified reason-to-believe grounds, for Firearms Control Act s 102(1)(a)–(e) purposes.
 - **Incident weapon seizure:** a distinct exercise of that power to seize arms or ammunition; a search alone does not establish that a weapon was found or seized. A seized firearm triggers a licence check and, if unlicensed, recording of the relevant charge.
+
+## 11. Assistance, referral and assistance records
+
+- **Reasonably required complainant assistance:** assistance required by circumstances when a member locates the complainant after receiving a complaint or the complainant reports at the CSC.
+- **Station-order assistance:** assistance specifically required by station orders, including help to lay a criminal charge; it is modelled separately from the general circumstances-based duty.
+- **Complainant-laid criminal charge:** the trigger in National Instruction 7/1999 topic 11(1) for opening and registering a docket for investigation; counselling or conciliation cannot be substituted.
+- **Victim-empowerment referral:** compliance with National Instruction 2 of 2012 where a member attends to the complainant. The referenced instruction remains an external dependency until its authoritative version and operative procedure are separately audited.
+- **Assistance record location:** assistance at a CSC is recorded in the Occurrence Book, with a CAS number if a docket is opened; assistance elsewhere is recorded in the attending member's Pocket Book (SAPS 206).
+- **Shelter assistance:** suitable-shelter assistance/arrangements and local provider particulars, with organisation contact and transport arrangement duties triggered by the complainant's request and applicable qualifications.
+- **Medical-treatment assistance:** ask whether treatment is required; if required, assist or arrange it. A criminal charge triggers J88 and SAPS 308 for registered-practitioner completion.
+- **Last-resort police transport:** police-vehicle transport for shelter or medical treatment is permitted only as a last resort, where a vehicle is available and no other transport exists, with the complainant informed of own-risk transport.
+- **Observed-injury record:** where medical assistance is recorded, observed injuries are included in the relevant Occurrence Book or Pocket Book entry.
