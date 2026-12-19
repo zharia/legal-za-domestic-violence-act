@@ -29,7 +29,7 @@ This distinction prevents the formalisation from silently turning a desirable re
 - DVA ss 3 and 3A: discretionary s 3(1) suspicion and mandatory s 3(2) reasonable belief are now attributed to the attending peace officer; s 3A information-holder suspicion and force necessity are attributed to the SAPS member.
 - DVA s 4(5): urgent out-of-hours consideration uses a court-attributed ReasonableBeliefAssessment.
 - DVA ss 2A and 2B, and R.3289 regs 4 and 5: reasonable-grounds belief/suspicion is represented by ReasonableGroundsAssessment, attributed respectively to the functionary and adult reporter. Section 2B/regulation 5 knowledge alternatives remain independent.
-- R.3289 reg 32(15) / Form 41: proposed alternative-service success is represented by LikelihoodAssessment and attributed to the person requesting service; the court's separate authorisation is not conflated with the applicant's belief.
+- R.3289 reg 32(15) / Form 41: proposed alternative-service success is represented by LikelihoodAssessment and attributed to the service requester; the court's separate authorisation is not conflated with the applicant's belief.
 - DVA s 8 breach response: reasonable suspicion is a member-attributed assessment.
 - Schedule CPA s 40, the whole-Act s 3A rule and National Instruction private-premises entry use actor-attributed suspicion/necessity assessments.
 - Regressions cover positive material-interest, best-interests and judicial-opinion routes; rejection of assessments by the wrong decision-maker; and rejection of unsupported evidence records without converting evidence-record quality into an extra statutory compliance element.
