@@ -3574,6 +3574,57 @@ example :
     NIMemberComplainantSupportAndConfidentialityCompliant]
 
 
+
+/-! ## National Instruction topic 21 implementation oversight regressions -/
+
+/-- Topic 21(1): identified member contravention requires disciplinary
+steps and, where applicable, criminal charges. -/
+example :
+    NIProvincialImplementationOversightCompliant
+      { provincialCommissionerMonitorsCompliance := True
+        memberContraventionIdentified := True
+        commanderInstitutedDisciplinarySteps := True
+        criminalChargeApplicable := True
+        criminalChargeInstituted := True } := by
+  simp [NIProvincialImplementationOversightCompliant]
+
+/-- Topic 21(1) negative: monitoring without the required disciplinary
+steps after a contravention is not compliant. -/
+example :
+    ¬ NIProvincialImplementationOversightCompliant
+      { provincialCommissionerMonitorsCompliance := True
+        memberContraventionIdentified := True
+        commanderInstitutedDisciplinarySteps := False
+        criminalChargeApplicable := True
+        criminalChargeInstituted := True } := by
+  simp [NIProvincialImplementationOversightCompliant]
+
+/-- Topic 21(2): because SOP/monitoring/evaluation are permissive powers,
+not exercising them is not itself a breach. -/
+example :
+    NIDivisionalCommissionerImplementationActionWithinAuthority
+      { SOPIssued := False
+        SOPIssuedByDivisionalCommissioner := False
+        SOPRelatesToAnAspectOfInstruction := False
+        monitoringMeasuresDeveloped := False
+        monitoringMeasuresDevelopedByDivisionalCommissioner := False
+        evaluationMeasuresImplemented := False
+        evaluationMeasuresImplementedByDivisionalCommissioner := False } := by
+  simp [NIDivisionalCommissionerImplementationActionWithinAuthority]
+
+/-- Topic 21(2) negative: an SOP under this clause must be issued by the
+Divisional Commissioner and relate to an aspect of the Instruction. -/
+example :
+    ¬ NIDivisionalCommissionerImplementationActionWithinAuthority
+      { SOPIssued := True
+        SOPIssuedByDivisionalCommissioner := False
+        SOPRelatesToAnAspectOfInstruction := True
+        monitoringMeasuresDeveloped := False
+        monitoringMeasuresDevelopedByDivisionalCommissioner := False
+        evaluationMeasuresImplemented := False
+        evaluationMeasuresImplementedByDivisionalCommissioner := False } := by
+  simp [NIDivisionalCommissionerImplementationActionWithinAuthority]
+
 end DomesticViolenceAct
 
 
