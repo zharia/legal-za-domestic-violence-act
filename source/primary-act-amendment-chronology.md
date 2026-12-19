@@ -187,3 +187,21 @@ The primary-source audit `source/act14-2021-s20-schedule-audit.md` checks Act 14
 - The PHA Schedule row deletes “or stalking” from two DVA cross-references. This must be read with Act 14 s 2: the standalone stalking definition/list item is deleted, but “stalking” remains expressly included in the DVA harassment definition. The DVA s 1(2)(a)–(b) third-party PHA remedy/concurrent application route is a distinct provision.
 
 This is a DVA source and dependency register, not a formalisation of the four external enactments. A1/A2 remain open for complete redline and historical version reconstruction.
+
+
+## Act 14 of 2021 — DVA sections 2–4A amendment tranche (20 December 2026)
+
+Created `source/act14-2021-sections-3-to-8-amendment-audit.md` after checking Act 14 of 2021 ss 3–8, GG 45824, printed folios 18, 20, 22, 24 and 26, against the official Gazette text and page images.
+
+| Amending provision | DVA target | Operation |
+|---|---|---|
+| s 3 | s 2(c) | Substitutes the notice-explanation paragraph, including remedies under the Act and the right to lodge a criminal complaint if applicable. |
+| s 4 | ss 2A–2B | Inserts functionary designation/reporting/risk-assessment rules and a distinct residual adult reporting duty, with stated protections and offence consequence. |
+| s 5 | s 3 | Replaces the arrest and non-SAPS assistance provision; discretionary arrest for any offence under law is distinct from mandatory arrest for an offence containing an element of violence against a complainant. |
+| s 6 | s 3A | Inserts a condition-bound warrantless SAPS entry power for obtaining evidence of an alleged physical-violence offence during a domestic-violence incident. |
+| s 7 | s 4 | Replaces application routes, electronic filing, representation/consent rules, child applications, urgent consideration, repository capture and immediate court submission. |
+| s 8 | s 4A | Inserts the domestic-violence safety-monitoring notice procedure for a complainant sharing a joint residence, with specified judicial thresholds, police execution powers, confidentiality and reporting. |
+
+All these amendments commenced on 14 April 2023 under Proclamation R.117/2023. The separate publication commencement of s 19A does not apply to this tranche.
+
+The audit preserves statutory distinctions rather than flattening them into generic “reporting”, “arrest” or “application” features. No Lean changes were made. Existing model coverage remains to be checked provision by provision; the source audit is not a certification of semantic completeness.
