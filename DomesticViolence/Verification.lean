@@ -3738,14 +3738,14 @@ example :
   · simp [NIRadioControlDirectoryDistributionCompliant]
   · simp [NIRadioControlDirectoryDistributionCompliant]
 
-/-- Third-party intake requires sufficient information, dispatch without
-unreasonable delay and crew briefing; an in-person complainant at the CSC
+/-- Third-party intake requires an endeavour to obtain sufficient information,
+dispatch without unreasonable delay and crew briefing; an in-person complainant at the CSC
 uses the separate paragraph 9(2)(a)–(d) route. -/
 example :
     NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        sufficientIncidentInformationObtained := True,
+        reasonableEndeavourToObtainSufficientIncidentInformation := True,
         vehicleDispatchedWithoutUnreasonableDelay := True,
         appropriateRadioControlUnitOrStationUsed := True,
         crewInformedOfViolenceOrThreat := True,
@@ -3761,7 +3761,7 @@ example :
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        sufficientIncidentInformationObtained := True,
+        reasonableEndeavourToObtainSufficientIncidentInformation := True,
         vehicleDispatchedWithoutUnreasonableDelay := True,
         appropriateRadioControlUnitOrStationUsed := True,
         crewInformedOfViolenceOrThreat := True,
