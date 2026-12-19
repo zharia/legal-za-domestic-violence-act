@@ -132,29 +132,44 @@ structure DVAPrimaryAmendmentLink where
   amendingProvision : String
   dvaProvision : String
   effectiveDate : LegalDate
+  /-- Exclusive end of this text version; none means no later substitution is recorded. -/
+  effectiveUntilExclusive : Option LegalDate
+  supersededBy : Option String
   officialSource : String
   deriving DecidableEq, Repr
 
 def dvaPrimaryAmendmentLinks : List DVAPrimaryAmendmentLink :=
   [ ⟨"Judicial Matters Second Amendment Act 55 of 2003",
       "s 19", "DVA s 5(1A)", ⟨2005,3,31⟩,
+      some ⟨2023,4,14⟩,
+      some "Domestic Violence Amendment Act 14 of 2021, s 9",
       "https://www.justice.gov.za/legislation/acts/2003-055.pdf"⟩
   , ⟨"Jurisdiction of Regional Courts Amendment Act 31 of 2008",
       "Schedule 1, item 1", "DVA s 1, definition of court", ⟨2010,8,9⟩,
+      some ⟨2023,4,14⟩,
+      some "Domestic Violence Amendment Act 14 of 2021, s 2",
       "https://www.justice.gov.za/legislation/acts/2008-031.pdf"⟩
   , ⟨"Independent Police Investigative Directorate Act 1 of 2011",
-      "Schedule 1, item 1(a)", "DVA s 18(4)(a)–(b)", ⟨2012,4,1⟩,
+      "Schedule 1, item 1(a)", "DVA s 18(4)(a)", ⟨2012,4,1⟩,
+      some ⟨2023,4,14⟩,
+      some "Domestic Violence Amendment Act 14 of 2021, s 23(b)",
+      "https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf"⟩
+  , ⟨"Independent Police Investigative Directorate Act 1 of 2011",
+      "Schedule 1, item 1(a)", "DVA s 18(4)(b)", ⟨2012,4,1⟩,
+      none, none,
       "https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf"⟩
   , ⟨"Independent Police Investigative Directorate Act 1 of 2011",
       "Schedule 1, item 1(b)", "DVA s 18(5)(c)–(d)", ⟨2012,4,1⟩,
+      none, none,
       "https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf"⟩
   , ⟨"Judicial Matters Amendment Act 15 of 2023",
       "s 19", "DVA s 17(1)(d)", ⟨2024,4,3⟩,
+      none, none,
       "https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf"⟩
   ]
 
 theorem dva_primary_amendment_link_count :
-    dvaPrimaryAmendmentLinks.length = 5 := by decide
+    dvaPrimaryAmendmentLinks.length = 6 := by decide
 
 theorem dva_2003_amendment_links_family_advocate_investigation :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
@@ -168,17 +183,45 @@ theorem dva_2008_amendment_links_court_definition :
       link.dvaProvision = "DVA s 1, definition of court" ∧
       link.effectiveDate = ⟨2010,8,9⟩ := by decide
 
-theorem dva_2011_amendment_links_section18_4 :
+theorem dva_2011_amendment_links_section18_4a :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
       link.amendingProvision = "Schedule 1, item 1(a)" ∧
-      link.dvaProvision = "DVA s 18(4)(a)–(b)" ∧
+      link.dvaProvision = "DVA s 18(4)(a)" ∧
       link.effectiveDate = ⟨2012,4,1⟩ := by decide
+
+theorem dva_2011_amendment_links_section18_4b_retained :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 18(4)(b)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ ∧
+      link.effectiveUntilExclusive = none ∧
+      link.supersededBy = none := by decide
 
 theorem dva_2011_amendment_links_section18_5 :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
       link.amendingProvision = "Schedule 1, item 1(b)" ∧
       link.dvaProvision = "DVA s 18(5)(c)–(d)" ∧
       link.effectiveDate = ⟨2012,4,1⟩ := by decide
+
+theorem dva_2003_section5_1a_historical_interval :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 5(1A)" ∧
+      link.effectiveDate = ⟨2005,3,31⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
+      link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 9" := by decide
+
+theorem dva_2008_court_definition_historical_interval :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 1, definition of court" ∧
+      link.effectiveDate = ⟨2010,8,9⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
+      link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 2" := by decide
+
+theorem dva_2011_section18_4a_historical_interval :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 18(4)(a)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
+      link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 23(b)" := by decide
 
 theorem dva_2024_amendment_links_section17_false_statement :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
