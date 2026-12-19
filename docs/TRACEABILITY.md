@@ -978,7 +978,7 @@ For DVA ss 2(a)–(c), 3(1)–(3) and inserted s 3A, the source audit `source/se
 
 ## Sections 2–3 primary Gazette page-image verification — 20 December 2026
 
-The original DVA s 2 and s 3 page on GG 19537, printed folio 6, and Act 14/2021 amendment pages printed pp. 18, 20 and 22 have been visually inspected. The images confirm the original s 2(a)–(c) and single discretionary s 3 rule, Act 14 s 3's limited substitution of s 2(c), s 5's whole-section substitution of s 3, and s 6's insertion of s 3A. No new transcription defect was identified. This is a targeted visual verification, not a full word-for-word redline or A1/A2 closure.
+The original DVA s 2 and s 3 page on GG 19537, printed folio 6, and Act 14/2021 amendment pages printed pp. 18, 20 and 22 have been visually inspected. The images confirm the original s 2(a)–(c) and single discretionary s 3 rule, Act 14 s 3's limited substitution of s 2(c), s 5's whole-section substitution of s 3, and s 6's insertion of s 3A. A subsequent focused word-and-paragraph comparison identified two s 3 transcription defects, now corrected and separately recorded in the source audit. This is a targeted visual verification, not a full word-for-word redline or A1/A2 closure.
 
 
 ## Section 3 transcription correction trace — 20 December 2026
