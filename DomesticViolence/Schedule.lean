@@ -7,12 +7,13 @@ arrest power applies where a person is reasonably suspected of a DVA act
 that constitutes an offence under any law. This remains distinct from the
 DVA's own s 3 arrest routes. -/
 structure ScheduleCPASection40Facts where
-  reasonableSuspicionPersonCommittedDomesticViolenceAct : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
   actContemplatedInSection1OfDomesticViolenceAct : Prop
   actConstitutesOffenceUnderAnyLaw : Prop
 
 def ScheduleCPASection40Ground (f : ScheduleCPASection40Facts) : Prop :=
-  f.reasonableSuspicionPersonCommittedDomesticViolenceAct ∧
+  f.reasonableSuspicionAssessment.Determined ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
     f.actContemplatedInSection1OfDomesticViolenceAct ∧
     f.actConstitutesOffenceUnderAnyLaw
 
