@@ -226,7 +226,7 @@ def form9Fields : List Form9Field :=
     .respondentIdentityAndContactParticulars, .respondentSocialMediaAccountsAndHandles,
     .respondentResidenceWorkStudyAndOccupation,
     .existingOrSimultaneousProtectionOrderStatus, .sharedResidenceWithRespondent,
-    .reasonsForSafetyMonitoring, .breachArrestBailAndThreatDetails,
+    .reasonsForSafetyMonitoring, .breachArrestBailThreatAndDetails,
     .furtherReasonsAndParticulars, .optionalSupportingAffidavitAndAnnexureIndex,
     .applicantSignatureOrMark, .oathOrAffirmationCertificate ]
 
