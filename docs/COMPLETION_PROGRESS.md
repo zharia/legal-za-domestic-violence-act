@@ -638,3 +638,8 @@ Verification: code commit `6373833edf66140332bae2423f56616879509bc9` passed [CI 
 
 
 The core ThirdPartyAttribution predicate was also corrected to preserve the exact statutory structure: the actor must be outside the complainant's domestic relationship; the respondent must have conspired with, procured or used the actor; and the actor must have committed/allegedly committed the act or aided/allegedly aided it. Commission and aiding are alternatives. The former predicate incorrectly omitted the outsider condition and used a generic combined field; the new predicate and Verification regressions now expose each limb. A further theorem derives the respondent's third-party route where personal commission is not established.
+
+
+## Verification checkpoint — 19 December 2026 (section 1 third-party attribution)
+
+Code commit `a3bf9def555fbbe4a91852e9c4058a14acbf90e0` passed GitHub Actions [run 50482807809](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482807809). Pinned Lean setup, whitespace, proof-hole scan, aggregate build and executable inventory all passed. This includes the corrected outsider condition, respondent-link alternatives, commission/aiding alternatives, and the positive/negative attribution regressions.
