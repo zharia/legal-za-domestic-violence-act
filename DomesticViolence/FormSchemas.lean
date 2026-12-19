@@ -553,6 +553,246 @@ def form28Fields : List Form28Field :=
 
 theorem form28_field_inventory_count : form28Fields.length = 5 := by decide
 
+
+/-- Forms 29–30: final protection-order outcomes for the interim-issued and
+no-interim/Criminal Procedure Act s 60(12) routes. -/
+inductive Form29Field
+  | courtCaseAndPartyIdentity
+  | interimOrderIssueDate
+  | evidenceConsideredAndOutcome
+  | confirmationAmendmentOrSetAsideElection
+  | amendedFinalOrderTerms
+  | policeStationForOrderAndWarrantDelivery
+  | magistrateDateAndSignature
+  deriving DecidableEq, Repr
+
+def form29Fields : List Form29Field :=
+  [ .courtCaseAndPartyIdentity, .interimOrderIssueDate,
+    .evidenceConsideredAndOutcome, .confirmationAmendmentOrSetAsideElection,
+    .amendedFinalOrderTerms, .policeStationForOrderAndWarrantDelivery,
+    .magistrateDateAndSignature ]
+
+theorem form29_field_inventory_count : form29Fields.length = 7 := by decide
+
+inductive Form30Field
+  | courtCaseAndPartyIdentity
+  | respondentHomeWorkAndContact
+  | applicationAndCriminalCourtRoute
+  | evidenceAndDismissalOrGrantDecision
+  | prohibitedConductCategories
+  | sharedResidenceWorkStudyAndContactRestrictions
+  | maintenanceRentMortgageAndPropertyRelief
+  | weaponSurrenderChildAndOtherConditions
+  | warrantAndServiceDirections
+  | magistrateDateAndSignature
+  deriving DecidableEq, Repr
+
+def form30Fields : List Form30Field :=
+  [ .courtCaseAndPartyIdentity, .respondentHomeWorkAndContact,
+    .applicationAndCriminalCourtRoute, .evidenceAndDismissalOrGrantDecision,
+    .prohibitedConductCategories, .sharedResidenceWorkStudyAndContactRestrictions,
+    .maintenanceRentMortgageAndPropertyRelief, .weaponSurrenderChildAndOtherConditions,
+    .warrantAndServiceDirections, .magistrateDateAndSignature ]
+
+theorem form30_field_inventory_count : form30Fields.length = 10 := by decide
+
+inductive Form31Field
+  | courtCaseAndPartyIdentity
+  | interimOrderDateAndReturnDate
+  | extensionOrDischargeElection
+  | extendedReturnDateAndReasons
+  | magistrateDateAndSignature
+  deriving DecidableEq, Repr
+
+def form31Fields : List Form31Field :=
+  [ .courtCaseAndPartyIdentity, .interimOrderDateAndReturnDate,
+    .extensionOrDischargeElection, .extendedReturnDateAndReasons,
+    .magistrateDateAndSignature ]
+
+theorem form31_field_inventory_count : form31Fields.length = 5 := by decide
+
+inductive Form32Field
+  | courtCaseAndPartyIdentity
+  | nextHearingDateAndTime
+  | extensionOrDischargeStatus
+  | 24HourEarlierDateNotice
+  | clerkServiceAndDate
+  deriving DecidableEq, Repr
+
+def form32Fields : List Form32Field :=
+  [ .courtCaseAndPartyIdentity, .nextHearingDateAndTime,
+    .extensionOrDischargeStatus, .24HourEarlierDateNotice,
+    .clerkServiceAndDate ]
+
+theorem form32_field_inventory_count : form32Fields.length = 5 := by decide
+
+inductive Form33Field
+  | courtCaseAndPartyIdentity
+  | respondentIdentityAndAddress
+  | protectionOrderAndBreachReference
+  | warrantAuthorisationAndIssueDate
+  | executingPoliceStationAndMember
+  | warrantReturnAndExecutionStatus
+  deriving DecidableEq, Repr
+
+def form33Fields : List Form33Field :=
+  [ .courtCaseAndPartyIdentity, .respondentIdentityAndAddress,
+    .protectionOrderAndBreachReference, .warrantAuthorisationAndIssueDate,
+    .executingPoliceStationAndMember, .warrantReturnAndExecutionStatus ]
+
+theorem form33_field_inventory_count : form33Fields.length = 6 := by decide
+
+inductive Form34Field
+  | complainantAndRespondentIdentity
+  | protectionOrderAndExistingWarrantDetails
+  | needForFurtherWarrantForComplainantProtection
+  | existingWarrantExecutedCancelledLostOrDestroyed
+  | supportingFactsAndAnnexures
+  | deponentSignatureAndOath
+  deriving DecidableEq, Repr
+
+def form34Fields : List Form34Field :=
+  [ .complainantAndRespondentIdentity, .protectionOrderAndExistingWarrantDetails,
+    .needForFurtherWarrantForComplainantProtection,
+    .existingWarrantExecutedCancelledLostOrDestroyed,
+    .supportingFactsAndAnnexures, .deponentSignatureAndOath ]
+
+theorem form34_field_inventory_count : form34Fields.length = 6 := by decide
+
+inductive Form35Field
+  | complainantAndRespondentIdentity
+  | protectionOrderAndIssueDate
+  | contravenedProhibitionConditionObligationOrOrder
+  | dateTimeAndPlaceOfContravention
+  | mannerAndExtentOfContravention
+  | supportingEvidenceAndWitnesses
+  | deponentSignatureAndOath
+  deriving DecidableEq, Repr
+
+def form35Fields : List Form35Field :=
+  [ .complainantAndRespondentIdentity, .protectionOrderAndIssueDate,
+    .contravenedProhibitionConditionObligationOrOrder, .dateTimeAndPlaceOfContravention,
+    .mannerAndExtentOfContravention, .supportingEvidenceAndWitnesses,
+    .deponentSignatureAndOath ]
+
+theorem form35_field_inventory_count : form35Fields.length = 7 := by decide
+
+inductive Form36Field
+  | courtCaseAndRespondentIdentity
+  | noticeToAppearDateTimeAndCourt
+  | reasonForAppearanceAndOrderReference
+  | failureToAppearOrRemainOffenceWarning
+  | serviceAndReturnDetails
+  deriving DecidableEq, Repr
+
+def form36Fields : List Form36Field :=
+  [ .courtCaseAndRespondentIdentity, .noticeToAppearDateTimeAndCourt,
+    .reasonForAppearanceAndOrderReference, .failureToAppearOrRemainOffenceWarning,
+    .serviceAndReturnDetails ]
+
+theorem form36_field_inventory_count : form36Fields.length = 5 := by decide
+
+inductive Form37Field
+  | finalOrderAndCaseDetails
+  | respondentIdentityAndResidenceStudyBusinessEmployment
+  | relevantStationCommanderAndArea
+  | nationalCommissionerNotification
+  | issueDateAnd24HourNotificationDeadline
+  | serviceAndReturnDetails
+  deriving DecidableEq, Repr
+
+def form37Fields : List Form37Field :=
+  [ .finalOrderAndCaseDetails, .respondentIdentityAndResidenceStudyBusinessEmployment,
+    .relevantStationCommanderAndArea, .nationalCommissionerNotification,
+    .issueDateAnd24HourNotificationDeadline, .serviceAndReturnDetails ]
+
+theorem form37_field_inventory_count : form37Fields.length = 6 := by decide
+
+inductive Form38Field
+  | applicantAndRespondentIdentity
+  | existingProtectionOrderAndCourt
+  | variationOrSetAsideElection
+  | groundsAndSupportingFacts
+  | requestedAmendmentsOrRelief
+  | supportingAffidavitAndAnnexures
+  | applicantSignatureAndOath
+  deriving DecidableEq, Repr
+
+def form38Fields : List Form38Field :=
+  [ .applicantAndRespondentIdentity, .existingProtectionOrderAndCourt,
+    .variationOrSetAsideElection, .groundsAndSupportingFacts,
+    .requestedAmendmentsOrRelief, .supportingAffidavitAndAnnexures,
+    .applicantSignatureAndOath ]
+
+theorem form38_field_inventory_count : form38Fields.length = 7 := by decide
+
+inductive Form39Field
+  | courtCaseAndPartyIdentity
+  | existingOrderAndVariationApplicationDetails
+  | hearingDateTimeAndCourt
+  | complainantAndRespondentNotice
+  | clerkServiceAndReturnDetails
+  deriving DecidableEq, Repr
+
+def form39Fields : List Form39Field :=
+  [ .courtCaseAndPartyIdentity, .existingOrderAndVariationApplicationDetails,
+    .hearingDateTimeAndCourt, .complainantAndRespondentNotice,
+    .clerkServiceAndReturnDetails ]
+
+theorem form39_field_inventory_count : form39Fields.length = 5 := by decide
+
+inductive Form40Field
+  | serverAndAuthorityIdentity
+  | documentServedAndCaseReference
+  | intendedRecipientAndAddress
+  | actualRecipientIdentityAgeAndRelationship
+  | serviceMethodDateTimeAndPlace
+  | electronicDestinationAndDeliveryProof
+  | nonServiceReasonAndAttempts
+  | serverSignatureAndDate
+  deriving DecidableEq, Repr
+
+def form40Fields : List Form40Field :=
+  [ .serverAndAuthorityIdentity, .documentServedAndCaseReference,
+    .intendedRecipientAndAddress, .actualRecipientIdentityAgeAndRelationship,
+    .serviceMethodDateTimeAndPlace, .electronicDestinationAndDeliveryProof,
+    .nonServiceReasonAndAttempts, .serverSignatureAndDate ]
+
+theorem form40_field_inventory_count : form40Fields.length = 8 := by decide
+
+inductive Form41Field
+  | courtCaseAndPersonToBeServed
+  | documentsAndPriorServiceAttempts
+  | reasonOrdinaryServiceNotPossible
+  | proposedAlternativeServiceMethod
+  | reasonsMethodLikelyToAchieveSuccessfulService
+  | supportingInformationAndEvidence
+  | clerkOrApplicantSignatureAndDate
+  deriving DecidableEq, Repr
+
+def form41Fields : List Form41Field :=
+  [ .courtCaseAndPersonToBeServed, .documentsAndPriorServiceAttempts,
+    .reasonOrdinaryServiceNotPossible, .proposedAlternativeServiceMethod,
+    .reasonsMethodLikelyToAchieveSuccessfulService,
+    .supportingInformationAndEvidence, .clerkOrApplicantSignatureAndDate ]
+
+theorem form41_field_inventory_count : form41Fields.length = 7 := by decide
+
+inductive Form42Field
+  | courtCaseAndPersonToBeServed
+  | alternativeServiceApplicationAndReasons
+  | courtAuthorisedAlternativeMethod
+  | conditionsAndProofOfService
+  | orderDateAndJudicialSignature
+  deriving DecidableEq, Repr
+
+def form42Fields : List Form42Field :=
+  [ .courtCaseAndPersonToBeServed, .alternativeServiceApplicationAndReasons,
+    .courtAuthorisedAlternativeMethod, .conditionsAndProofOfService,
+    .orderDateAndJudicialSignature ]
+
+theorem form42_field_inventory_count : form42Fields.length = 5 := by decide
+
 /-- Form 6 (J480): main protection-order application, excluding its
 separately classified office-use-only Form 6A attachment. -/
 inductive Form6Field
