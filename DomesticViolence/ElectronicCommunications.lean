@@ -79,7 +79,7 @@ def Section5BDefaultResponseInTime (f : Section5BResponseTiming) : Prop :=
 def Section5BExtensionPermitted (f : Section5BResponseTiming) : Prop :=
   f.extensionGranted →
     (f.affidavitForExtensionOrCancellation ∧ f.cannotProvideTimeously ∧
-      f.furtherOrdinaryCourtDays ≤ 5)
+      f.furtherOrdinaryCourtDays = 5)
 
 def Section5BCancellationPermitted (f : Section5BResponseTiming) : Prop :=
   f.cancellationRequested →
@@ -114,12 +114,15 @@ interim relief on the adjourned date. -/
 structure Section5BInformationEvidenceFacts where
   providerAffidavitReceived : Prop
   informationFormsPartOfSection5_1Evidence : Prop
+  proceedingsAdjournedToSpecifiedDate : Prop
   courtConsidersInterimOrderOnAdjournedDate : Prop
 
 def Section5BInformationEvidenceCompliant
     (f : Section5BInformationEvidenceFacts) : Prop :=
-  f.providerAffidavitReceived →
-    f.informationFormsPartOfSection5_1Evidence
+  (f.providerAffidavitReceived →
+    f.informationFormsPartOfSection5_1Evidence) ∧
+  (f.courtConsidersInterimOrderOnAdjournedDate →
+    (f.providerAffidavitReceived ∧ f.proceedingsAdjournedToSpecifiedDate))
 
 /-- Section 5B(6): if a protection order issues, the court must at the same
 time issue the prescribed removal/disabling order to the hosting/disclosing
