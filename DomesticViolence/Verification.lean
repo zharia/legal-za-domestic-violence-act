@@ -669,4 +669,62 @@ example (f : Section6FinalOrderStatus)
     ¬ Section6AppealDoesNotAutomaticallySuspend f :=
   section6_appeal_alone_is_not_a_stay f hAppeal hNoStay
 
+
+/-- Section 7(1)(c): a shared-residence exclusion is available only if
+the court finds it to be in the complainant's best interests. -/
+example (f : Section7ProhibitionFacts)
+    (hShared : f.sharedResidenceEntryProhibition)
+    (h : Section7ProhibitionPermitted f) :
+    f.bestInterestsOfComplainant :=
+  section7_sharedResidenceExclusionRequiresBestInterests f hShared h
+
+/-- Section 7(5): child address disclosure is prohibited pending a
+children's court inquiry. -/
+example (f : Section7AddressProtectionFacts)
+    (h : Section7AddressProtectionCompliant f)
+    (hChild : f.complainantOrRelatedPersonIsChild)
+    (hNoInquiry : ¬ f.childrensCourtInquiryHeld) :
+    ¬ f.childPhysicalHomeOrWorkAddressDisclosed := by
+  exact (h.2 hChild).resolve_left hNoInquiry
+
+/-- Section 8(1): an issued interim/final order requires a prescribed
+arrest-warrant authorisation, suspended subject to compliance. -/
+example (f : Section8WarrantIssueFacts)
+    (hIssued : f.section5_2OrSection6ProtectionOrderIssued)
+    (h : Section8WarrantIssueDuty f) :
+    f.warrantIssueAuthorisedInPrescribedForm ∧
+      f.executionSuspendedSubjectToCompliance :=
+  h hIssued
+
+/-- Section 8(4)-(5): the assessment records all four statutory risk
+factors before the arrest/notice decision. -/
+example (f : Section8BreachAssessmentFacts)
+    (h : Section8BreachResponseCompliant f)
+    (hPresented : f.warrantAndPrescribedBreachAffidavitPresented) :
+    f.riskToSafetyHealthWellbeingOrPropertyConsidered ∧
+      f.seriousnessOfAllegedBreachConsidered ∧
+      f.timeSinceAllegedBreachConsidered ∧
+      f.priorHarmInDomesticRelationshipConsidered :=
+  (h hPresented).1
+
+/-- Section 9(1): either statutory seizure ground, with evidence before
+the court, triggers the mandatory SAPS seizure order. -/
+example (f : Section9SeizureGrounds)
+    (hGround : f.evidenceBeforeCourt ∧
+      (f.respondentThreatenedOrExpressedIntentToKillOrInjure ∨
+        f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants))
+    (h : Section9SeizureDuty f) :
+    f.courtOrdersSAPSSeizure ∧
+      f.seizureOrderedRegardlessOfEmploymentPossessionRequirements :=
+  h hGround
+
+/-- Section 9(3): each forfeiture ground is an independent alternative,
+and forfeiture remains a judicial discretion. -/
+example (f : Section9ForfeitureFacts)
+    (h : Section9ForfeiturePermitted f)
+    (hOtherWeapon : f.weaponIsOtherWeapon)
+    (hSafety : f.forfeitureInInterestOfSafety) :
+    f.courtOrdersForfeitureToState :=
+  h ⟨hOtherWeapon, Or.inr (Or.inr hSafety)⟩
+
 end DomesticViolenceAct
