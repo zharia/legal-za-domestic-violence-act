@@ -1115,3 +1115,10 @@ Official source: [National Instruction V04.00, topic 20](https://www.gov.za/site
 Added `NIProvincialImplementationOversightFacts` and `NIDivisionalCommissionerImplementationAuthorityFacts`. Topic 21(1) now requires provincial compliance monitoring and, when a member contravenes the Act/Instruction, disciplinary steps and criminal charges where applicable. Topic 21(2)'s "may" is preserved as permissive authority: no SOP or monitoring/evaluation measure is required in every case, but any such action must be attributable to the Divisional Commissioner and within scope. Added positive/negative regressions, marked topic 21 expanded, and updated source audit, checklist, traceability and README.
 
 **Code commits:** `b81f67f3073d473e0fece06a41bb816ab24c3d25`, `dc4769f186a1e38cf4bbed9ce3ee4f03a3bf1e4a`, `474ace7dcd7183f822e4f7a77b059c1830a707ca`, `be6a32e2895faf910116a7234ac5b7f3e0136fec`. Exact-head CI pending.
+
+
+## C8 — National Instruction topic 21 implementation oversight (19 December 2026)
+
+Expanded topic 21, printed p. 57. Added a Provincial Commissioner compliance-monitoring predicate with conditional disciplinary steps and criminal charges where applicable, plus a separate Divisional Commissioner authority predicate for SOPs, monitoring and evaluation. The model preserves these latter powers as permissive rather than manufacturing a duty to issue an SOP or create a measure in every case; when exercised, the action must be attributable to the Divisional Commissioner and remain within the Instruction's scope. Added positive/negative regressions and updated the source audit, traceability, C8 checklist and README. Topic 21 is now marked expanded in the 21-topic register.
+
+**Code commits:** `b81f67f3073d473e0fece06a41bb816ab24c3d25`, `474ace7dcd7183f822e4f7a77b059c1830a707ca`. Exact-head CI pending.
