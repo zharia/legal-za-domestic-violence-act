@@ -27,10 +27,12 @@ The amending Act's square-bracket and underline conventions are substantive edit
 
 - deletion of the former “arm” and “dangerous weapon” definitions from s 1;
 - deletion of the standalone “stalking” definition and removal of “stalking” as a separate item in the domestic-violence list, while stalking conduct remains expressly included in the revised harassment definition;
-- insertion of “recently” in the shared-residence limb of “domestic relationship”;
+- deletion of “recently” from the shared-residence limb of “domestic relationship” (the Gazette prints it as `[recently]`, and square-bracketed bold text denotes an omission);
 - insertion of definitions including “coercive behaviour”, “controlling behaviour”, “related person”, “related person abuse”, “sexual harassment”, “spiritual abuse”, “third party actor”, “residence” and “weapon”;
 - substantial revision of the definitions of “domestic violence”, “economic abuse”, “emotional, verbal or psychological abuse”, “harassment”, “intimidation” and “physical abuse”; and
 - amendments to the “court” definition's statutory citation, without restoring the former family-court alternative removed in 2008.
+
+Correction recorded 20 December 2026: the earlier draft incorrectly called “recently” an insertion. It is an omission under the Gazette's express markup convention. The working consolidated text's “share or shared” wording is correct on this point. See `source/section-1-lean-impact-audit.md` for the model-impact disposition.
 
 This list is an orientation to visible legislative changes, not an exhaustive redline of every word in s 1. The full replacement includes further definitions and detailed paragraph-level changes. A complete definition-by-definition redline remains required before A1/A5 can close.
 
