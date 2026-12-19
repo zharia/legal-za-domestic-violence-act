@@ -1335,7 +1335,7 @@ namespace DomesticViolenceAct
 
 example : niParagraph8_5bStatedPenaltyMonths = 60 := rfl
 example : actSection17_4MaximumPenaltyMonths = 3 := rfl
-example : ni_paragraph8_5b_penalty_conflicts_with_act := by decide
+example : niParagraph8_5bStatedPenaltyMonths ≠ actSection17_4MaximumPenaltyMonths := by decide
 
 example (f : NIMandatoryArrestThresholdFacts)
     (ni : NIParagraph10_3cThreshold f)
