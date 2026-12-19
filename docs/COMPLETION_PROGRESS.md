@@ -1230,3 +1230,7 @@ The topic 16 regression suite was reconciled to canonical predicates already pre
 ### C8 — Topic 16 legacy trigger removal (19 December 2026)
 
 The conditional inspection correction passed full pinned Lean CI, including executable model inventory, in run 50513883686 for code commit ead6545d1115028c3242d8978eea543566cc7c38. Removed the unused NIIncidentRecordControls predicate because its generic incidentOccurred trigger conflated the separate SAPS 508(a), SAPS 508(b), and process/file-control duties. The event-specific models remain authoritative. Removal commit 7025460abc6e7b03681a6df0b86c5c5972cbbc53; exact-code CI pending.
+
+### C8 — Topic 17 exemption/discipline interaction (19 December 2026)
+
+Connected the default disciplinary-proceeding duty to the exceptional Secretariat exemption. A member's failure to comply remains misconduct requiring disciplinary proceedings unless the Civilian Secretariat has actually granted the paragraph 17 exemption; a commander's opinion or pending application is not enough. NIMisconductResolutionCompliant requires the granted exemption to follow the reasoned application and commander/district/provincial approval chain. Added positive/negative regressions for ordinary discipline, valid grant and incomplete approval chain. Exact-code CI for 8f2f3abdff495bc960daa0fa37a64140a1cafda7 pending. C8 remains open.
