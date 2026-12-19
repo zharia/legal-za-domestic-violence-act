@@ -214,6 +214,102 @@ structure ProtectionApplication where
   exParteInitiated : Prop
   supportingAffidavit : Option DocumentId := none
 
+
+/-- Decision-makers and evidence records for standards that the Act leaves
+open-textured. These records preserve provenance and the assessor's
+conclusion; they deliberately do not invent numerical thresholds. -/
+inductive OpenTexturedDecisionMaker
+  | applicant
+  | functionary
+  | sapsMember
+  | peaceOfficer
+  | court
+  deriving DecidableEq, Repr
+
+structure OpenTexturedEvidenceBasis where
+  evidenceSourceIdentified : Prop
+  factsAvailableAtDecision : Prop
+  relevantFactorsConsidered : Prop
+  reasonsRecorded : Prop
+
+def OpenTexturedEvidenceBasis.Supported
+    (e : OpenTexturedEvidenceBasis) : Prop :=
+  e.evidenceSourceIdentified ∧
+  e.factsAvailableAtDecision ∧
+  e.relevantFactorsConsidered
+
+structure MaterialInterestAssessment where
+  basis : OpenTexturedEvidenceBasis
+  assessedBy : OpenTexturedDecisionMaker
+  interestRelatesToComplainantWellbeing : Prop
+  assessmentConcludesMaterialInterest : Prop
+
+def MaterialInterestAssessment.Valid
+    (a : MaterialInterestAssessment) : Prop :=
+  a.basis.Supported ∧
+  a.interestRelatesToComplainantWellbeing ∧
+  a.assessmentConcludesMaterialInterest
+
+structure BestInterestsAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  courtDeterminesBestInterests : Prop
+
+def BestInterestsAssessment.Valid
+    (a : BestInterestsAssessment) : Prop :=
+  a.basis.Supported ∧
+  a.decisionMaker = .court ∧
+  a.courtDeterminesBestInterests
+
+structure JudicialOpinionAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  courtIsOfOpinionUnableToConsent : Prop
+
+def JudicialOpinionAssessment.Valid
+    (a : JudicialOpinionAssessment) : Prop :=
+  a.basis.Supported ∧
+  a.decisionMaker = .court ∧
+  a.courtIsOfOpinionUnableToConsent
+
+structure ReasonablenessAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  reasonablyPossible : Prop
+
+def ReasonablenessAssessment.Valid
+    (a : ReasonablenessAssessment) : Prop :=
+  a.basis.Supported ∧ a.decisionMaker = .sapsMember
+
+structure LikelihoodAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  harmOrEventLikely : Prop
+
+def LikelihoodAssessment.Valid
+    (a : LikelihoodAssessment) : Prop :=
+  a.basis.Supported
+
+structure NecessityAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  necessityDetermined : Prop
+
+def NecessityAssessment.Valid
+    (a : NecessityAssessment) : Prop :=
+  a.basis.Supported
+
+structure JustAndEquitableAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  courtDeterminesJustAndEquitable : Prop
+
+def JustAndEquitableAssessment.Valid
+    (a : JustAndEquitableAssessment) : Prop :=
+  a.basis.Supported ∧
+  a.decisionMaker = .court ∧
+  a.courtDeterminesJustAndEquitable
+
 /-- Section 4(3): representative applications require a functionary or
 another person with a material interest in the complainant's wellbeing.
 Written consent is required unless the court considers the application to
@@ -221,30 +317,34 @@ be in the best interests of a child, or the court is of the opinion that the
 complainant cannot provide the required consent. -/
 structure RepresentativeApplicationFacts where
   applicantIsFunctionary : Prop
-  applicantHasMaterialInterest : Prop
+  applicantMaterialInterestAssessment : Option MaterialInterestAssessment
   writtenConsentOfComplainant : Prop
   complainantIsChild : Prop
-  courtConsidersApplicationInChildBestInterests : Prop
-  courtConsidersComplainantUnableToConsent : Prop
+  childBestInterestsAssessment : Option BestInterestsAssessment
+  inabilityToConsentJudicialOpinion : Option JudicialOpinionAssessment
 
 def RepresentativeApplicationPermitted
     (f : RepresentativeApplicationFacts) : Prop :=
-  (f.applicantIsFunctionary ∨ f.applicantHasMaterialInterest) ∧
+  (f.applicantIsFunctionary ∨
+    ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Valid) ∧
   (f.writtenConsentOfComplainant ∨
-    (f.complainantIsChild ∧ f.courtConsidersApplicationInChildBestInterests) ∨
-    f.courtConsidersComplainantUnableToConsent)
+    (f.complainantIsChild ∧
+      ∃ a, f.childBestInterestsAssessment = some a ∧ a.Valid) ∨
+    ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid)
 
 theorem representative_application_requires_eligible_applicant
     (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
-    f.applicantIsFunctionary ∨ f.applicantHasMaterialInterest := h.1
+    f.applicantIsFunctionary ∨
+      ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Valid := h.1
 
-theorem representative_application_requires_consent_or_statutory_exception
+theorem representative_application_requires_consent_or_evidence_backed_exception
     (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
     f.writtenConsentOfComplainant ∨
-      (f.complainantIsChild ∧ f.courtConsidersApplicationInChildBestInterests) ∨
-      f.courtConsidersComplainantUnableToConsent := h.2
+      (f.complainantIsChild ∧
+        ∃ a, f.childBestInterestsAssessment = some a ∧ a.Valid) ∨
+      ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid := h.2
 
 /-- Section 4(4): a child may apply personally, and any person may apply
 on behalf of a child, without parental consent or assistance. Ages are
