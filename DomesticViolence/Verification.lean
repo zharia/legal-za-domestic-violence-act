@@ -1327,3 +1327,23 @@ example (e : Section18PolicyInstrumentEvidence)
     (section18_full_verification_requires_actual_directive_text e verified)
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## National Instruction V04.00 discrepancy regressions -/
+
+example : niParagraph8_5bStatedPenaltyMonths = 60 := rfl
+example : actSection17_4MaximumPenaltyMonths = 3 := rfl
+example : ni_paragraph8_5b_penalty_conflicts_with_act := by decide
+
+example (f : NIMandatoryArrestThresholdFacts)
+    (ni : NIParagraph10_3cThreshold f)
+    (notAct : ¬ ActSection3_2Threshold f) :
+    NIParagraph10_3cThreshold f ∧ ¬ ActSection3_2Threshold f :=
+  ni_threshold_can_be_satisfied_without_act_threshold f ni notAct
+
+example : nationalInstructionV04Source.pageCount = 57 := by decide
+example : nationalInstructionV04Source.numberedTopics = 21 := by decide
+
+end DomesticViolenceAct
