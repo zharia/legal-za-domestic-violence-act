@@ -913,7 +913,8 @@ def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
     a.actor = .clerkOfCourt) ∧
   (a.serviceMode = .inPerson →
     a.certifiedCopyHandedToPersonServed) ∧
-  a.clerkServesByCertifiedCopyOrElectronicService ∧
+  (a.actor = .clerkOfCourt →
+    a.clerkServesByCertifiedCopyOrElectronicService) ∧
   (a.documentForwardedRatherThanServed →
     a.forwardedElectronicallyOrCertifiedCopyByHand) ∧
   (a.resistanceEncounteredOrReasonablyAnticipated ∧
@@ -1048,7 +1049,7 @@ theorem regulation32_return_deadline_is_24_hours
     (h : Regulation32ReturnCompliant r)
     (hServiceOrAttempt : r.serviceOccurred ∨ r.nonServiceOccurred) :
     r.returnFiledWithin24HoursOfServiceOrAttempt :=
-  (h.2 hServiceOrAttempt).2
+  (h.2.2 hServiceOrAttempt).2
 
 theorem regulation32_electronic_service_is_original
     (e : Regulation32ElectronicProof)
