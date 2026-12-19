@@ -28,7 +28,7 @@ structure Section2AReportFacts where
   reporterIsFunctionary : Prop
   obtainedInCourseOfDuties : Prop
   informationEvaluated : Prop
-  reasonableGroundsBeliefOrSuspicion : Prop
+  reasonableGroundsBeliefOrSuspicion : ReasonableGroundsAssessment
   reportCompletedWithoutDelay : Prop
   prescribedFormUsed : Prop
   reasonsRecorded : Prop
@@ -42,7 +42,7 @@ def Section2ACompliant (f : Section2AReportFacts) : Prop :=
   f.reporterIsFunctionary ∧
   f.obtainedInCourseOfDuties ∧
   f.informationEvaluated ∧
-  f.reasonableGroundsBeliefOrSuspicion ∧
+  f.reasonableGroundsBeliefOrSuspicion.Determined ∧
   f.reportCompletedWithoutDelay ∧
   f.prescribedFormUsed ∧
   f.reasonsRecorded ∧
@@ -78,8 +78,7 @@ structure Section2BReportFacts where
   reporterIsAdult : Prop
   protectedClass : VulnerableComplainantClass
   knows : Prop
-  believesOnReasonableGrounds : Prop
-  suspectsOnReasonableGrounds : Prop
+  reasonableGroundsAssessment : ReasonableGroundsAssessment
   reportMadeAsSoonAsPossible : Prop
   prescribedFormUsed : Prop
   reasonsRecorded : Prop
@@ -87,7 +86,7 @@ structure Section2BReportFacts where
   submittedInPrescribedManner : Prop
 
 def Section2BReportingEpistemicTrigger (f : Section2BReportFacts) : Prop :=
-  f.knows ∨ f.believesOnReasonableGrounds ∨ f.suspectsOnReasonableGrounds
+  f.knows ∨ f.reasonableGroundsAssessment.Determined
 
 def Section2BCompliant (f : Section2BReportFacts) : Prop :=
   f.notSection2AFunctionaryCircumstances ∧
