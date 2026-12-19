@@ -875,6 +875,188 @@ def Regulation36Compliant (t : Regulation36Transitional) : Prop :=
 14 April 2023. -/
 def Regulation37CommencementDate : String := "2023-04-14"
 
+
+/-! ## Regulation 32: common service, filing, electronic proof and substituted service -/
+
+inductive Regulation32ServiceActor
+  | clerkOfCourt
+  | sheriff
+  | peaceOfficer
+  | otherActorAuthorisedByActOrRegulations
+  deriving DecidableEq, Repr
+
+inductive Regulation32FilingChannel
+  | handDelivery
+  | emailOrFacsimile
+  | onlinePortal
+  deriving DecidableEq, Repr
+
+structure Regulation32ServiceAuthority where
+  serviceMode : RegulationServiceMode
+  specialHandServiceDocument : Prop
+  actor : Regulation32ServiceActor
+  actorIsClerkSheriffOrPeaceOfficer : Prop
+  otherwiseSpecifiedByActOrRegulations : Prop
+  clerkServesByCertifiedCopyOrElectronicService : Prop
+  certifiedCopyHandedToPersonServed : Prop
+  documentForwardedRatherThanServed : Prop
+  forwardedElectronicallyOrCertifiedCopyByHand : Prop
+  resistanceEncounteredOrReasonablyAnticipated : Prop
+  serverIsNotSapsMember : Prop
+  policeAssistanceRequested : Prop
+  partyRequiringServiceBearsServiceCosts : Prop
+
+def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
+  (a.specialHandServiceDocument ∧ a.serviceMode = .inPerson →
+    a.actorIsClerkSheriffOrPeaceOfficer) ∧
+  (¬ a.otherwiseSpecifiedByActOrRegulations →
+    a.actor = .clerkOfCourt) ∧
+  (a.serviceMode = .inPerson →
+    a.certifiedCopyHandedToPersonServed) ∧
+  a.clerkServesByCertifiedCopyOrElectronicService ∧
+  (a.documentForwardedRatherThanServed →
+    a.forwardedElectronicallyOrCertifiedCopyByHand) ∧
+  (a.resistanceEncounteredOrReasonablyAnticipated ∧
+    a.serverIsNotSapsMember ∧ a.policeAssistanceRequested →
+      a.actorIsClerkSheriffOrPeaceOfficer) ∧
+  a.partyRequiringServiceBearsServiceCosts
+
+structure Regulation32ServiceReturn where
+  serviceOccurred : Prop
+  returnOfServiceFiledByHandOrElectronically : Prop
+  serviceDateAndTimeRecorded : Prop
+  emailPhysicalAddressOrSocialMediaDestinationRecorded : Prop
+  serviceWasByHand : Prop
+  fullNamesAndAgeOfPersonServedRecorded : Prop
+  personServedWasNotIntendedRecipient : Prop
+  relationshipToIntendedRecipientRecorded : Prop
+  nonServiceOccurred : Prop
+  returnOfNonServiceStatesReason : Prop
+  returnOfNonServiceStatesAttemptsMade : Prop
+  returnFiledAsSoonAsPossible : Prop
+  returnFiledWithin24HoursOfServiceOrAttempt : Prop
+
+def Regulation32ReturnCompliant (r : Regulation32ServiceReturn) : Prop :=
+  (r.serviceOccurred →
+    (r.returnOfServiceFiledByHandOrElectronically ∧
+     r.serviceDateAndTimeRecorded ∧
+     r.emailPhysicalAddressOrSocialMediaDestinationRecorded ∧
+     (r.serviceWasByHand →
+       (r.fullNamesAndAgeOfPersonServedRecorded ∧
+        (r.personServedWasNotIntendedRecipient →
+          r.relationshipToIntendedRecipientRecorded)))) ∧
+  (r.nonServiceOccurred →
+    (r.returnOfServiceFiledByHandOrElectronically ∧
+     r.returnOfNonServiceStatesReason ∧
+     r.returnOfNonServiceStatesAttemptsMade)) ∧
+  (r.serviceOccurred ∨ r.nonServiceOccurred →
+    (r.returnFiledAsSoonAsPossible ∧
+     r.returnFiledWithin24HoursOfServiceOrAttempt))
+
+structure Regulation32ElectronicProof where
+  electronicTransmissionUsed : Prop
+  transmissionPermittedSubjectToSection13_1b : Prop
+  faxOrOtherElectronicMediumUsed : Prop
+  transmittedDocumentHasSameForceAsOriginal : Prop
+  deliveryReportScreenshotOrFaxReportObtained : Prop
+  returnOfServiceCompleted : Prop
+  proofOfDeliveryAttachedToReturn : Prop
+  electronicFilingUsed : Prop
+  proofOfFilingKept : Prop
+  deliveryReportAndReturnKeptAsProof : Prop
+  documentServedElectronically : Prop
+  electronicDocumentRegardedAsOriginalWithoutCertification : Prop
+
+def Regulation32ElectronicCompliant (e : Regulation32ElectronicProof) : Prop :=
+  (e.electronicTransmissionUsed →
+    (e.transmissionPermittedSubjectToSection13_1b ∧
+     e.faxOrOtherElectronicMediumUsed ∧
+     e.transmittedDocumentHasSameForceAsOriginal ∧
+     e.deliveryReportScreenshotOrFaxReportObtained ∧
+     e.returnOfServiceCompleted ∧
+     e.proofOfDeliveryAttachedToReturn)) ∧
+  (e.electronicFilingUsed → e.proofOfFilingKept) ∧
+  ((e.electronicTransmissionUsed ∨ e.electronicFilingUsed) →
+    e.deliveryReportAndReturnKeptAsProof) ∧
+  (e.documentServedElectronically →
+    e.electronicDocumentRegardedAsOriginalWithoutCertification)
+
+structure Regulation32NonServiceAndAlternative where
+  handServiceRequired : Prop
+  respondentCannotBeLocatedOrMovedToOtherServiceArea : Prop
+  returnOfNonServiceStatesCannotLocateOrMoved : Prop
+  clerkContactsPersonRequiringServiceForNewDetails : Prop
+  newDetailsObtained : Prop
+  clerkAmendsAddressOrDetails : Prop
+  clerkSignsNextToAmendment : Prop
+  clerkSendsDocumentToCorrectPoliceOrSheriffArea : Prop
+  personCannotBeServedByAnyPermittedMeans : Prop
+  clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService : Prop
+  alternativeServiceRequested : Prop
+  requestCorrespondsSubstantiallyWithForm41 : Prop
+  reasonsShowProposedMethodLikelyToSucceed : Prop
+  courtAuthorisesAlternativeService : Prop
+  courtOrderCorrespondsSubstantiallyWithForm42 : Prop
+
+def Regulation32NonServiceCompliant (n : Regulation32NonServiceAndAlternative) : Prop :=
+  (n.handServiceRequired ∧
+    n.respondentCannotBeLocatedOrMovedToOtherServiceArea →
+      (n.returnOfNonServiceStatesCannotLocateOrMoved ∧
+       n.clerkContactsPersonRequiringServiceForNewDetails ∧
+       (n.newDetailsObtained →
+         (n.clerkAmendsAddressOrDetails ∧
+          n.clerkSignsNextToAmendment ∧
+          n.clerkSendsDocumentToCorrectPoliceOrSheriffArea)))) ∧
+  (n.personCannotBeServedByAnyPermittedMeans →
+    n.clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService) ∧
+  (n.alternativeServiceRequested →
+    (n.requestCorrespondsSubstantiallyWithForm41 ∧
+     n.reasonsShowProposedMethodLikelyToSucceed)) ∧
+  (n.courtAuthorisesAlternativeService →
+    n.courtOrderCorrespondsSubstantiallyWithForm42)
+
+structure Regulation32AmendedDocument where
+  amendedDocumentExists : Prop
+  amendedDocumentListedInRegulation9 : Prop
+  listedDocumentCapturedInIntegratedRepository : Prop
+  amendedDocumentCaptured : Prop
+  icmsInformationUpdated : Prop
+  repositoryInformationUpdated : Prop
+
+def Regulation32AmendedDocumentCompliant (a : Regulation32AmendedDocument) : Prop :=
+  (a.amendedDocumentExists →
+    (a.amendedDocumentCaptured ∧
+     a.icmsInformationUpdated ∧
+     a.repositoryInformationUpdated)) ∧
+  (a.amendedDocumentExists ∧ a.amendedDocumentListedInRegulation9 →
+    a.listedDocumentCapturedInIntegratedRepository)
+
+def Regulation32Compliant
+    (authority : Regulation32ServiceAuthority)
+    (returns : Regulation32ServiceReturn)
+    (electronic : Regulation32ElectronicProof)
+    (nonService : Regulation32NonServiceAndAlternative)
+    (amended : Regulation32AmendedDocument) : Prop :=
+  Regulation32AuthorityCompliant authority ∧
+  Regulation32ReturnCompliant returns ∧
+  Regulation32ElectronicCompliant electronic ∧
+  Regulation32NonServiceCompliant nonService ∧
+  Regulation32AmendedDocumentCompliant amended
+
+theorem regulation32_return_deadline_is_24_hours
+    (r : Regulation32ServiceReturn)
+    (h : Regulation32ReturnCompliant r)
+    (hServiceOrAttempt : r.serviceOccurred ∨ r.nonServiceOccurred) :
+    r.returnFiledWithin24HoursOfServiceOrAttempt :=
+  (h.2 hServiceOrAttempt).2
+
+theorem regulation32_electronic_service_is_original
+    (e : Regulation32ElectronicProof)
+    (h : Regulation32ElectronicCompliant e)
+    (hElectronic : e.documentServedElectronically) :
+    e.electronicDocumentRegardedAsOriginalWithoutCertification :=
+  h.2.2.2 hElectronic
+
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
