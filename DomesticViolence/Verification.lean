@@ -2667,7 +2667,15 @@ example :
 
 example :
     Regulation4Compliant
-      { reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant := True
+      { reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .functionary
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := True }
         reportPrepared := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -2678,7 +2686,16 @@ example :
 example :
     Regulation5Compliant
       { reporterIsAdult := True
-        knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson := True
+        knows := True
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
         submittedAsSoonAsPossible := True
         affidavitPrepared := True
         affidavitCorrespondsSubstantiallyWithForm3 := True
@@ -2698,6 +2715,76 @@ example :
         recipient := .sapsMember
         channel := .byHand } := by
   simp [Regulation5Compliant]
+
+
+/-- Regulation 4 cannot be triggered by an adult reporter's assessment;
+the functionary's own reasonable-grounds determination is required. -/
+example :
+    ¬ Regulation4ReportingTrigger
+      { reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := True
+          suspicionOnReasonableGrounds := False }
+        reportPrepared := True
+        reportCorrespondsSubstantiallyWithForm2 := True
+        reportSignedByFunctionary := True
+        recipient := .socialWorker
+        channel := .byHand } := by
+  simp [Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+/-- Regulation 5 preserves knowledge as a separate trigger even where
+there is no reasonable-grounds belief or suspicion. -/
+example :
+    Regulation5ReportingTrigger
+      { reporterIsAdult := True
+        knows := True
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
+        submittedAsSoonAsPossible := False
+        affidavitPrepared := False
+        affidavitCorrespondsSubstantiallyWithForm3 := False
+        affidavitSignedByAdultReporter := False
+        recipient := .sapsMember
+        channel := .byHand } := by
+  simp [Regulation5ReportingTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
+/-- Regulation 5 cannot be triggered by a functionary's assessment when
+the adult reporter has neither knowledge nor their own reasonable grounds. -/
+example :
+    ¬ Regulation5ReportingTrigger
+      { reporterIsAdult := True
+        knows := False
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .functionary
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := True }
+        submittedAsSoonAsPossible := False
+        affidavitPrepared := False
+        affidavitCorrespondsSubstantiallyWithForm3 := False
+        affidavitSignedByAdultReporter := False
+        recipient := .sapsMember
+        channel := .byHand } := by
+  simp [Regulation5ReportingTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
 
 example :
     Regulation6Compliant
