@@ -1509,3 +1509,10 @@ Reviewed the original Government Gazette 19537 text and created `source/original
 **Result:** original Act structure and source locators established. **Not closed:** this is not an exhaustive paragraph/token redline, not a visual verification of every scanned Gazette page, and not a complete amendment overlay. ss 4–22 remain to be fully reconciled against the converted consolidation and every amending instrument. A1/A2 remain open.
 
 **Primary sources:** https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf ; https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf ; https://www.gov.za/documents/domestic-violence-act .
+
+
+## A3 — further official Gazette index currency check (19 December 2026)
+
+**DVA anchor:** Act 14 of 2021 s 12 / inserted DVA s 6A; commencement controlled by Act 14 of 2021 s 28(1) and Proclamation R.117 of 2023. Checked the Justice Department's live Gazette notices index, which labels its 2026 archive “As on 07 Dec 2026”; visible latest entries extend to 4 December 2026 (GG 55824). No s 6A commencement proclamation appears in the visible indexed entries. Updated the existing s 6A source audit with the date, exact scope and limitation of this check. This remains a bounded negative result, not proof of non-existence; the only located commencement instrument still expressly excludes s 6A. No code or commencement date changed.
+
+Source: https://www.justice.gov.za/legislation/notices/notice_list.html .
