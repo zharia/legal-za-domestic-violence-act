@@ -27,3 +27,8 @@ The model uses a closed type for the seven compensation heads and a separate mai
 DomesticViolence/Definitions.lean adds ElectronicDisclosureFacts, EmergencyCompensationFacts, EmergencyMaintenanceFacts and the disjoint relief-kind alternatives. DomesticViolence/Verification.lean tests the conditional branches. These predicates model the statutory definition only; they do not determine the quantum, reasonableness, evidential sufficiency or judicial exercise of a separate power to grant relief. Those remain matters for the relevant substantive section and adjudicator.
 
 Official source: https://www.justice.gov.za/legislation/acts/1998-116.pdf
+
+
+## Additional section 1 terms formalised in the next increment
+
+The same source audit now also maps the “electronic communication” definition as an electronic payload disclosed through a qualifying DVA electronic communications service, preserving the statutory non-exhaustive payload list. The general “communication” definition has a separate non-electronic content type (letter, text, photo, video/audio recording or other means of imparting information/ideas) and expressly rejects an electronic communication. The “medical practitioner” term is explicitly tied to registration under the Health Professions Act 1974. Regressions cover simulated/manipulated images, non-electronic audio recordings, exclusion of electronic communications from the general communication definition, and the registration gate. See Definitions.lean and Verification.lean.
