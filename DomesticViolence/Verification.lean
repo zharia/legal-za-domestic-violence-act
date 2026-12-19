@@ -3599,7 +3599,8 @@ private def niSection25ExecutionValid : NIChapter2Section25Execution :=
     seizureOfArticleFound := True }
 
 private def niSection25WarrantValid : NIChapter2Section25WarrantAssessment :=
-  { informationOnOath := True,
+  { issuedByMagistrateOrJustice := True,
+    informationOnOath := True,
     reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
     reasonableGroundsOffenceOrPreparationAtPremises := True,
     withinIssuingAuthorityArea := True,
@@ -3644,9 +3645,24 @@ example :
 ground is retained alongside the offence/preparation ground in paragraph (b). -/
 example :
     NIChapter2Section25WarrantAssessment.Available
-      { informationOnOath := True,
+      { issuedByMagistrateOrJustice := True,
+        informationOnOath := True,
         reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := True,
         reasonableGroundsOffenceOrPreparationAtPremises := False,
+        withinIssuingAuthorityArea := True,
+        section21_1AListedOffence := False } := by
+  simp [NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence]
+
+/-- A warrant purportedly issued by someone other than a magistrate
+or justice does not satisfy CPA s 25(1). -/
+example :
+    ¬ NIChapter2Section25WarrantAssessment.Available
+      { issuedByMagistrateOrJustice := False,
+        informationOnOath := True,
+        reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
+        reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := True,
         section21_1AListedOffence := False } := by
   simp [NIChapter2Section25WarrantAssessment.Available,
@@ -3657,7 +3673,8 @@ example :
 the sworn-information or reasonable-grounds requirements. -/
 example :
     NIChapter2Section25WarrantAssessment.Available
-      { informationOnOath := True,
+      { issuedByMagistrateOrJustice := True,
+        informationOnOath := True,
         reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
         reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := False,
@@ -3668,7 +3685,8 @@ example :
 
 example :
     ¬ NIChapter2Section25WarrantAssessment.Available
-      { informationOnOath := True,
+      { issuedByMagistrateOrJustice := True,
+        informationOnOath := True,
         reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
         reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := False,
