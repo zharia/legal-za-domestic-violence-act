@@ -397,19 +397,6 @@ def NecessityAssessment.Valid
     (a : NecessityAssessment) : Prop :=
   a.Determined ∧ a.basis.Supported
 
-structure JustAndEquitableAssessment where
-  basis : OpenTexturedEvidenceBasis
-  decisionMaker : OpenTexturedDecisionMaker
-  courtDeterminesJustAndEquitable : Prop
-
-def JustAndEquitableAssessment.Determined
-    (a : JustAndEquitableAssessment) : Prop :=
-  a.decisionMaker = .court ∧ a.courtDeterminesJustAndEquitable
-
-def JustAndEquitableAssessment.Valid
-    (a : JustAndEquitableAssessment) : Prop :=
-  a.Determined ∧ a.basis.Supported
-
 /-- Section 4(3): representative applications require a functionary or
 another person with a material interest in the complainant's wellbeing.
 Written consent is required unless the court considers the application to
