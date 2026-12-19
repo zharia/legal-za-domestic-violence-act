@@ -1152,3 +1152,6 @@ Updated the NI source audit, traceability, C8 checklist and README. Official SAP
 
 
 **Topic 5(j) refinement:** the educator model now distinguishes the general teaching/training and professional-educational-service routes from the specifically enumerated professional therapy and educational-psychological service inclusion at public and independent schools. The eight institution categories remain explicit. Added a negative regression rejecting a non-school therapy-only qualification. This avoids broadening the instruction's school-specific special-service language.
+
+
+**Topic 5(a)/(f) canonical reuse:** proved the NI care-giver predicate extensionally equivalent to the existing Act `IsCareGiver` definition and reused the Act's six-domain `DisabilityStatus` type for the NI disability definition, retaining the moderate-to-severe limitation gate. Added executable crosswalk regressions; no duplicate or divergent disability ontology was introduced.
