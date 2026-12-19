@@ -174,3 +174,16 @@ Created `source/act55-2003-and-act1-2011-dva-amendment-audit.md` after inspectin
 - **Act 14 of 2021 s 23** later replaces s 18(4)(a) only, updating the Secretariat Act year and changing “forthwith” to “immediately”. It does not replace s 18(4)(b) or s 18(5)(c)–(d). Act 14 s 9 replaces the whole of s 5, superseding the historical s 5(1A) wording from 14 April 2023.
 
 The amendment audit is a source-level clarification, not a full redline or legal review of the referenced external Acts. No Lean code changed; A1/A2 remain open.
+
+
+## DVA section 20 and Act 14 of 2021 Schedule — source audit (20 December 2026)
+
+The primary-source audit `source/act14-2021-s20-schedule-audit.md` checks Act 14 of 2021 ss 27–28 and the Schedule, GG 45824, printed folios 64 and 66, against the official Gazette PDF and page image.
+
+- Act 14 s 27 substitutes DVA s 20 and inserts the four-row Schedule of consequential amendments.
+- The four targets are Criminal Procedure Act 51 of 1977 s 40(1)(q); Firearms Control Act 60 of 2000, Schedule 2 item 7(e); Protection from Harassment Act 17 of 2011 ss 1(2) and 10(5)(a); and Superior Courts Act 10 of 2013 s 47(1).
+- The Schedule rows are operative from 14 April 2023 under Proclamation R.117/2023. Act 14 s 19A alone commenced on publication, 28 January 2022; that special commencement does not apply to s 20 or the Schedule. Section 6A is the only exception to the 14 April 2023 general commencement proclamation.
+- The Criminal Procedure Act Schedule row visibly targets paragraph (q). An OCR extraction returned “(g)” in the introductory phrase, but the Gazette page image and replacement text both show (q); the working consolidated Schedule is correct.
+- The PHA Schedule row deletes “or stalking” from two DVA cross-references. This must be read with Act 14 s 2: the standalone stalking definition/list item is deleted, but “stalking” remains expressly included in the DVA harassment definition. The DVA s 1(2)(a)–(b) third-party PHA remedy/concurrent application route is a distinct provision.
+
+This is a DVA source and dependency register, not a formalisation of the four external enactments. A1/A2 remain open for complete redline and historical version reconstruction.
