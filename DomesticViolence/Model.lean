@@ -869,7 +869,7 @@ theorem section2_assistance_duty_is_not_excused_by_notice_impossibility
     a.assistanceRequiredByCircumstancesRendered ∧
       a.shelterArrangedIfRequired ∧ a.medicalTreatmentArrangedIfRequired :=
   by
-    rcases h with ⟨_, hAssistance, hShelter, hMedical, _, _⟩
+    rcases h with ⟨_, hAssistance, hShelter, hMedical, _, _, _, _⟩
     exact ⟨hAssistance, hShelter, hMedical⟩
 
 theorem section2_notice_conditionally_requires_preferred_language
@@ -878,7 +878,7 @@ theorem section2_notice_conditionally_requires_preferred_language
     (hPossible : a.noticeReasonablenessAssessment.reasonablyPossible) :
     a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage :=
   by
-    rcases h with ⟨_, _, _, _, hNotice, _⟩
+    rcases h with ⟨_, _, _, _, _, _, hNotice, _⟩
     exact hNotice hPossible
 
 theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
@@ -889,7 +889,7 @@ theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
       (a.criminalComplaintRightApplicable →
         a.criminalComplaintRightExplained) :=
   by
-    rcases h with ⟨_, _, _, _, _, hExplanation⟩
+    rcases h with ⟨_, _, _, _, _, _, _, hExplanation⟩
     exact hExplanation hPossible
 
 
