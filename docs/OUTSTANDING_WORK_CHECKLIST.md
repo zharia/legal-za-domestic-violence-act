@@ -54,7 +54,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 ## E. External enactments and cross-statute interfaces
 
-- [ ] **E1 — Dependency inventory.** Validate all 25 registered external statutes and identify missing instruments.
+- [ ] **E1 — Dependency inventory.** **PARTIAL:** all 25 registered enactments now have typed identity, dependency-basis classification, candidate DVA anchors and explicit version status in WholeAct.lean; source map: source/external-dependency-interface-register.md. The Prevention of Family Violence Act is marked historical-only. Confirm completeness of the 25-item set and locate any missing instruments.
 - [ ] **E2 — Per-statute interfaces.** For every dependency, record exact relied-on provisions, current source/version, incorporated definitions, powers, offence/penalty interfaces, precedence and effective intervals.
 - [ ] **E3 — Schedule amendments.** Formalise each amendment made by the Act's Schedule, including amended text, target enactment, commencement and interaction with later amendments. **Partial:** `DomesticViolence/Schedule.lean` now models the four target enactments: CPA s 40(1)(q), Firearms Control Act Schedule 2 item 7(e), PHA ss 1(2) and 10(5)(a), and Superior Courts Act s 47(1). Full external Act currency and later amendment interactions remain open.
 - [ ] **E4 — ECTA 25 of 2002.** Model only the relevant electronic-signature provisions and distinguish ordinary electronic signatures from advanced electronic signatures; do not assume that R.7372 displaces other statutory requirements.
