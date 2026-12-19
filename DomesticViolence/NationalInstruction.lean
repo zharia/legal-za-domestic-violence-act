@@ -1263,4 +1263,65 @@ theorem ni_508f_requires_all_three_recipients
       f.sentToRelevantDistrictCommissioner := h aware
 
 
+
+/-- Topic 15(5): accompaniment is limited to property identified in the
+protection order. The member's function is complainant safety, not
+adjudication of ownership. -/
+structure NIPropertyCollectionAssistanceFacts where
+  courtOrderDirectsPeaceOfficerAccompaniment : Prop
+  memberApproachedForAccompaniment : Prop
+  collectionPlaceSpecifiedInProtectionOrder : Prop
+  propertySpecifiedInProtectionOrder : Prop
+  memberAccompaniesComplainant : Prop
+  reasonableSafetyStepsTakenDuringCollection : Prop
+  privateDwellingToBeEntered : Prop
+  audibleDemandForAdmissionMade : Prop
+  occupantInformedOfPurposeOfEntry : Prop
+  respondentRefusesConsentAfterDemand : Prop
+  memberCannotAccompanyImmediately : Prop
+  noOtherPeaceOfficerAvailable : Prop
+  reasonableAlternativeTimeArranged : Prop
+
+def NIPropertyCollectionAssistanceCompliant
+    (f : NIPropertyCollectionAssistanceFacts) : Prop :=
+  (f.courtOrderDirectsPeaceOfficerAccompaniment ∧
+    f.memberApproachedForAccompaniment →
+      (f.collectionPlaceSpecifiedInProtectionOrder ∧
+       f.propertySpecifiedInProtectionOrder ∧
+       f.memberAccompaniesComplainant ∧
+       f.reasonableSafetyStepsTakenDuringCollection)) ∧
+  (f.memberAccompaniesComplainant ∧ f.privateDwellingToBeEntered →
+    (f.audibleDemandForAdmissionMade ∧
+      f.occupantInformedOfPurposeOfEntry)) ∧
+  (f.memberCannotAccompanyImmediately ∧ f.noOtherPeaceOfficerAvailable →
+    f.reasonableAlternativeTimeArranged)
+
+/-- Paragraph 15(5)(c) creates a conditional power, not an unconditional
+duty to break entry. After audible demand and refusal, any force actually
+used must be reasonably necessary to overcome resistance. -/
+structure NIPropertyCollectionEntryPowerFacts where
+  audibleDemandForAdmissionMade : Prop
+  occupantInformedOfPurposeOfEntry : Prop
+  respondentRefusesConsentAfterDemand : Prop
+  memberElectsToUseForce : Prop
+  forceReasonablyNecessaryToOvercomeResistance : Prop
+  doorOrWindowBrokenOnlyIfReasonablyNecessary : Prop
+
+def NIPropertyCollectionForceAuthorised
+    (f : NIPropertyCollectionEntryPowerFacts) : Prop :=
+  f.audibleDemandForAdmissionMade ∧
+    f.occupantInformedOfPurposeOfEntry ∧
+    f.respondentRefusesConsentAfterDemand ∧
+    (f.memberElectsToUseForce →
+      (f.forceReasonablyNecessaryToOvercomeResistance ∧
+       f.doorOrWindowBrokenOnlyIfReasonablyNecessary))
+
+theorem ni_property_collection_force_requires_prior_demand_and_refusal
+    (f : NIPropertyCollectionEntryPowerFacts)
+    (h : NIPropertyCollectionForceAuthorised f) :
+    f.audibleDemandForAdmissionMade ∧
+      f.occupantInformedOfPurposeOfEntry ∧
+      f.respondentRefusesConsentAfterDemand := ⟨h.1,h.2.1,h.2.2.1⟩
+
+
 end DomesticViolenceAct
