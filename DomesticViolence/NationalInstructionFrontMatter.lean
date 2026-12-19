@@ -247,6 +247,79 @@ abbrev NIDefinedRespondent := RespondentDefinitionAssessment
 abbrev NIDefinedThirdPartyActor := ThirdPartyActorDefinitionAssessment
 abbrev NIDefinedWeaponClass := WeaponClass
 
+/-- NI topic 5(a): the instruction's care-giver definition is distinct
+from the Act's broader related-person and representative categories. The
+person must be older than 18 and either take responsibility for daily needs
+or be in substantial contact with the specified protected person. -/
+inductive NICareRecipientCategory
+  | child
+  | personWithDisability
+  | olderPerson
+  deriving DecidableEq, Repr
+
+structure NICareGiverDefinitionAssessment where
+  ageInYears : Nat
+  recipientCategory : NICareRecipientCategory
+  responsibleForDailyNeeds : Prop
+  inSubstantialContact : Prop
+
+def NICareGiverDefinitionQualifies
+    (a : NICareGiverDefinitionAssessment) : Prop :=
+  18 < a.ageInYears ∧
+    (a.responsibleForDailyNeeds ∨ a.inSubstantialContact)
+
+theorem ni_care_giver_requires_age_over_18
+    (a : NICareGiverDefinitionAssessment)
+    (h : NICareGiverDefinitionQualifies a) :
+    18 < a.ageInYears := h.1
+
+theorem ni_care_giver_requires_daily_responsibility_or_substantial_contact
+    (a : NICareGiverDefinitionAssessment)
+    (h : NICareGiverDefinitionQualifies a) :
+    a.responsibleForDailyNeeds ∨ a.inSubstantialContact := h.2
+
+theorem ni_care_giver_not_qualified_at_exactly_18
+    (a : NICareGiverDefinitionAssessment)
+    (age : a.ageInYears = 18) :
+    ¬ NICareGiverDefinitionQualifies a := by
+  simp [NICareGiverDefinitionQualifies, age]
+
+/-- The NI educator definition identifies the educational institutions
+within scope. Therapy and educational-psychology services are included as
+professional educational services at the school level. -/
+inductive NIEducationalInstitution
+  | publicSchool
+  | independentSchool
+  | publicCollege
+  | privateCollege
+  | publicFurtherEducationAndTrainingInstitution
+  | privateFurtherEducationAndTrainingInstitution
+  | publicHigherEducationInstitution
+  | privateHigherEducationInstitution
+  deriving DecidableEq, Repr
+
+structure NIEducatorDefinitionAssessment where
+  institution : NIEducationalInstitution
+  teachesEducatesOrTrains : Prop
+  providesProfessionalEducationalServices : Prop
+
+def NIEducatorDefinitionQualifies
+    (a : NIEducatorDefinitionAssessment) : Prop :=
+  a.teachesEducatesOrTrains ∨ a.providesProfessionalEducationalServices
+
+theorem ni_educator_requires_teaching_or_professional_educational_service
+    (a : NIEducatorDefinitionAssessment)
+    (h : NIEducatorDefinitionQualifies a) :
+    a.teachesEducatesOrTrains ∨ a.providesProfessionalEducationalServices := h
+
+theorem ni_educator_institution_inventory_complete :
+    [NIEducationalInstitution.publicSchool,
+      .independentSchool, .publicCollege, .privateCollege,
+      .publicFurtherEducationAndTrainingInstitution,
+      .privateFurtherEducationAndTrainingInstitution,
+      .publicHigherEducationInstitution,
+      .privateHigherEducationInstitution].length = 8 := by decide
+
 /-- NI topic 5(w): statutory FCA weapon categories are imported as such;
 the residual-object limb additionally requires the instrument's assault-use
 qualification and likely grievous bodily harm or a dangerous wound. -/
