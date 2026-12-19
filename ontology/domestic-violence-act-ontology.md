@@ -794,3 +794,8 @@ A close relationship is a judicially evaluative category. The five statutory cri
 ## Regulatory signature (R.7372 of 2026)
 
 A regulatory “sign” is an act of affixing or appending a signature. It includes an electronic signature consisting of the signer's initial or name in any font, style or size where that person intends it to serve as a signature, and an advanced electronic signature under ECTA 25 of 2002. This concept is distinct from proof of identity, authority, document integrity, authenticity or admissibility. The formal model represents affixing/appending as a necessary condition and then tests either the intended initial/name route or the ECTA advanced-signature route.
+
+
+### National Instruction front matter — source distinctions
+
+Topics 1–2 of SAPS National Instruction 7/1999 V04.00 distinguish contextual statements about domestic violence and the Act from the Instruction's interpretive purpose of directing members' complaint responses towards compliance with Act obligations. Topic 3 defines the Instruction's personnel scope (all SAPS members, including reservists). Topic 4 identifies fifteen instruments by which the Instruction is *inter alia* informed; this is a reference relationship and does not itself establish currentness, incorporation or precedence of each external instrument. Formal predicates and source locators are maintained in `DomesticViolence/NationalInstructionFrontMatter.lean`.
