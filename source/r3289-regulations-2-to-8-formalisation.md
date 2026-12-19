@@ -35,3 +35,12 @@ DomesticViolence/RegulationSemantics.lean contains the typed rules and positive/
 Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
 
 Regulation 10 now models the Form 9/Form 10 route and the distinct actor/deadline chain: clerk notice within two hours, immediate service on station commander, immediate assignment, member service attempt within 24 hours, and conditional post-attempt branches. Successful service requires immediate complainant contact and a service return as soon as reasonably possible and within 12 hours; non-service requires contact for whereabouts assistance, a reasoned non-service return within 12 hours, and the same clerk notification/capture workflow. The member's Form 11 report includes contact details, injury/threat, property damage/threat, animal harm/threat and medical/shelter referrals. The 24-hour duty is modelled as an attempt, not as a guarantee of successful service.
+
+
+## Regulations 11–13 — interim order, show-cause and complainant service
+
+Regulation 11 requires the interim order to correspond substantially with Form 12; certified copies of the order, application and supporting affidavit are served on the respondent under regulation 32 as soon as possible, with the 24-hour maximum expressly modelled for in-person service. The clerk must immediately notify the complainant of issue through a permitted channel.
+
+Regulation 12 requires Form 13 and service of the notice, application and supporting affidavits under regulation 32. Where no interim order was issued, the clerk must notify the complainant of that fact, the notice to show cause and the hearing date. Regulation 13 separately requires the certified interim-order copy and original warrant to be served on the complainant under regulation 32.
+
+The model keeps regulation 32's service mechanics as a referenced condition; regulations 32 and related alternative-service procedures remain to be formalised. The 24-hour in-person rule is not incorrectly imposed as an unconditional electronic-service deadline.
