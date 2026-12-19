@@ -54,12 +54,14 @@ structure NIPrivatePremisesEntryFacts where
 
 def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
   (f.informationOfViolentOffenceAgainstComplainant ∧
-    f.reasonableSuspicionAssessment.Determined →
+    f.reasonableSuspicionAssessment.Determined ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember →
       (f.entryForInterrogationAndStatementOnly ∧
         f.audibleDemandForAdmission ∧ f.purposeOfEntryAnnounced)) ∧
   (f.forceUsed →
     (f.occupierRefusesAdmission ∧
-      f.forceNecessityAssessment.Determined))
+      f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember))
 
 /-- Topics 11–14: assistance includes docket registration where a charge is
 laid, shelter and medical assistance/arrangements, and Form 1 provision and
