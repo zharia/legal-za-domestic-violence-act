@@ -24,7 +24,7 @@ Sources:
 - Official Justice Ministerial oral replies, 3 December 2025: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
 - National Assembly un-revised Hansard, 3 December 2025, page 35: https://www.parliament.gov.za/storage/app/media/Docs/hansard/01mfgh4vwztobs5lkglfb24ilbpetks6yr.pdf
 
-This is affirmative ministerial evidence that tabling occurred during 2025. It does not identify the exact tabling date, parliamentary paper/ATC reference, full instrument text, NDPP issue date, or the consultation records. It also indicates a tabling date later than the 14 October 2023 first-submission deadline; the actual date and record must be established before calculating the precise delay.
+This is affirmative ministerial evidence that tabling occurred during 2025. It does not identify the exact tabling date, parliamentary paper/ATC reference, full instrument text, NDPP issue date, or the consultation records. It is a later tabling event than the historical 15 June 2000 deadline, but this alone does not establish a breach: the evidence does not show whether the 2025 Part 28 directives were the first policy/directives contemplated by section 18(5)(a), or whether earlier instruments were submitted.
 
 ### 2.2 Text and official parliamentary record
 
@@ -36,7 +36,7 @@ No directive paragraphs are inferred from the stated policy objective. A ministe
 
 - `DomesticViolence/Prosecution.lean` models the section 18(2) duty: NDPP determination, Minister consultation, consultation with Directors of Public Prosecutions, issuance, and coverage of any offence arising from a domestic-violence incident.
 - The same module now has `Section18PolicyInstrumentEvidence`, which keeps NDPP issue, both consultation stages, complete text, official tabling record, tabling date and amendment/current-version review as distinct evidence requirements.
-- `DomesticViolence/Instruments.lean` records the six-month first-submission deadline of 14 October 2023.
+- `DomesticViolence/Instruments.lean` records the six-month first-submission deadline of 15 June 2000.
 - The actual Part 28 paragraph-level semantic model remains blocked on obtaining the text.
 
 ## 4. Closure requirements
