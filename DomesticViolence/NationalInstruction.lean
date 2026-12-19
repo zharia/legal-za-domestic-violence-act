@@ -1170,6 +1170,7 @@ adds the Instruction's prescribed Form 2 requirement. -/
 structure NISection2AForm2ImplementationFacts where
   statutoryReport : Section2AReportFacts
   Form2Completed : Prop
+  submissionRoute : NIReportingSubmissionRoute
 
 def NISection2AForm2ImplementationCompliant
     (f : NISection2AForm2ImplementationFacts) : Prop :=
@@ -1180,6 +1181,7 @@ adds the prescribed affidavit and keeps the reporter's identity confidential. -/
 structure NISection2BForm3ImplementationFacts where
   statutoryReport : Section2BReportFacts
   Form3AffidavitCompleted : Prop
+  submissionRoute : NIReportingSubmissionRoute
   adultReporterIdentityKeptConfidential : Prop
 
 def NISection2BForm3ImplementationCompliant
