@@ -81,3 +81,17 @@ Source:
 https://www.academia.edu/32663888/MONITORING_THE_IMPLEMENTATION_OF_THE_DOMESTIC_VIOLENCE_ACT_First_Research_Report_2000_2001
 
 This is stronger historical evidence than the 2003 Hansard reference that a Domestic Violence prosecutorial directive existed during the Act's first implementation years. It does not supply the full directive, its date of issue, proof that it was the first set under s 18(2), or a parliamentary submission record. It therefore does not close the 15 June 2000 s 18(5)(a) deadline question.
+
+
+### 2.5 NPA 2024/25 Annual Report — current directive and circular evidence
+
+The NPA 2024/25 Annual Report, SOCA section, printed page 101, states that the NPA developed GBV-specific policy directives which prosecutors must observe, and that the directives relate to sexual offences, trafficking, domestic violence, child justice and maintenance. The report does not append the directive text or identify its exact issue, approval or parliamentary submission dates.
+
+The same report records:
+- SOCA rolling out a Domestic Violence Protocol to all Thuthuzela Care Centres (printed p. 101); and
+- the Gauteng Division releasing Circular 2 of 2024 on domestic violence after civil-litigation training (printed p. 137).
+
+Official NPA Annual Report 2024/25:
+https://www.npa.gov.za/sites/default/files/uploads/NPA%202025%20Annual%20Report_2025_v14b.pdf
+
+These are distinct evidence categories: a national GBV policy-directive programme, a SOCA operational protocol for TCCs, and a Gauteng divisional circular. They must not be assumed to be identical to one another or to the Part 28 National Policy Directives on Domestic Violence that the Minister said were tabled during 2025. The full national directive text, the 2024 circular, issue/approval dates and parliamentary submission records remain required.
