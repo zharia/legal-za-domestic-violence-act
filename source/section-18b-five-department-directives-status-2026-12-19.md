@@ -23,7 +23,7 @@ Section 18B(2) requires the directives, without limiting their scope, to provide
 | 18B(2)(g) | Standards and minimum service conditions in accredited shelters |
 | 18B(2)(h) | Risk-assessment method used to provide or refer complainants for further services |
 
-Section 18B(3) requires adequate disciplinary steps against a functionary or person who fails to comply with a directive. Under section 18B(4), directives must be submitted to Parliament before they take effect. Section 19A(1) separately imposed a twelve-month submission period measured from assent on 28 January 2022, with a failure-reporting duty and a late-submission validity rule. The statutory twelve-month date was 28 January 2023; a later submission would not establish timely compliance.
+Section 18B(3) requires adequate disciplinary steps against a functionary or person who fails to comply with a directive. Under section 18B(4), directives must be submitted to Parliament before they take effect. Section 19A(1) separately imposed a twelve-month submission period measured from assent on 25 January 2022 (distinct from publication and commencement on 28 January 2022), with a failure-reporting duty and a late-submission validity rule. The statutory twelve-month date was 25 January 2023; a later submission would not establish timely compliance.
 
 The five issuing departments must not be confused with the seven Cabinet portfolios to be consulted. The latter include Science and Innovation and Police, although those are not among the five named issuing departments.
 
@@ -106,7 +106,7 @@ C5 may close only after obtaining and verifying:
 7. The effective-date clause or other legally sufficient commencement evidence.
 8. Every subsequent amendment, replacement, withdrawal or supersession.
 9. Paragraph-level source-to-Lean mapping for every operative directive clause, with positive, negative and boundary tests.
-10. The relevant section 19A failure reports if the 28 January 2023 deadline was missed, plus subsequent reports at intervals Parliament determined.
+10. The relevant section 19A failure reports if the 25 January 2023 deadline was missed, plus subsequent reports at intervals Parliament determined.
 11. Independent South African legal review.
 
 Until those records are obtained, section 18B's statutory minimum architecture is modelled, but the five departmental instruments are not formally complete and C5 remains open.
