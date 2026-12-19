@@ -58,8 +58,9 @@ def LateInstrumentReportingCompliant
   12 < d.monthsFromAssent → d.failureReportedByEndOfFollowingMonth
 
 /-- The Domestic Violence Amendment Act 14 of 2021 was assented to on
-28 January 2022. Section 19A's twelve-month period therefore expired on
-28 January 2023; a failure report was due before the end of February 2023. -/
+25 January 2022 and published on 28 January 2022. Section 19A's twelve-month
+period therefore expired on 25 January 2023; a failure report was due before
+the end of February 2023. -/
 structure StatutoryCalendarDate where
   year : Nat
   month : Nat
@@ -67,10 +68,10 @@ structure StatutoryCalendarDate where
   deriving DecidableEq, Repr
 
 def domesticViolenceAmendmentAssentDate : StatutoryCalendarDate :=
-  ⟨2022, 1, 28⟩
+  ⟨2022, 1, 25⟩
 
 def section19ASubmissionDeadline : StatutoryCalendarDate :=
-  ⟨2023, 1, 28⟩
+  ⟨2023, 1, 25⟩
 
 def section19AFailureReportDeadline : StatutoryCalendarDate :=
   ⟨2023, 2, 28⟩
@@ -145,8 +146,8 @@ theorem section19a_late_completion_does_not_imply_timely_submission
       ¬ f.submittedToParliamentWithinTwelveMonths := ⟨hLate,hNotTimely⟩
 
 theorem section19a_dates_are_source_anchored :
-    domesticViolenceAmendmentAssentDate = ⟨2022,1,28⟩ ∧
-    section19ASubmissionDeadline = ⟨2023,1,28⟩ ∧
+    domesticViolenceAmendmentAssentDate = ⟨2022,1,25⟩ ∧
+    section19ASubmissionDeadline = ⟨2023,1,25⟩ ∧
     section19AFailureReportDeadline = ⟨2023,2,28⟩ := by
   decide
 
