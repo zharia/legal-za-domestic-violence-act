@@ -26,7 +26,6 @@ to counselling/conciliation instead of registering a docket. -/
 structure NIComplaintReceptionFacts where
   reportReceivedByCSCOrMember : Prop
   reportTreatedSeriously : Prop
-  sufficientIncidentInformationObtainedWhereThirdPartyReport : Prop
   noComplainantTurnedAway : Prop
   actionTakenUnderInstruction : Prop
   criminalChargeLaid : Prop
