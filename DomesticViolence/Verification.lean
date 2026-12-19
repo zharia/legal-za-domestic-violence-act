@@ -1088,11 +1088,43 @@ voluntary before the court may grant it. -/
 example (f : Section10MeritsFacts)
     (hGrant : f.courtGrantsVariationOrSetAside)
     (h : Section10OrderPermitted f) :
-    f.materialChangeSinceOriginalOrder ∧ f.goodCause ∧
+    f.materialChangeSinceOriginalOrder ∧ f.goodCauseAssessment.CourtDetermined ∧
       f.properServiceOnRespondent ∧
       (f.applicantIsComplainant →
         f.complainantApplicationFreeAndVoluntary) :=
   h hGrant
+
+
+/-- Section 10(2): a party's assertion of good cause cannot replace the
+court's own good-cause determination. -/
+example :
+    ¬ Section10OrderPermitted
+      { materialChangeSinceOriginalOrder := True
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .applicant
+          goodCauseFound := True }
+        properServiceOnRespondent := True
+        applicantIsComplainant := False
+        complainantApplicationFreeAndVoluntary := False
+        courtGrantsVariationOrSetAside := True } := by
+  simp [Section10OrderPermitted, GoodCauseAssessment.CourtDetermined]
+
+/-- Good cause is not established merely by a non-court actor's view. -/
+example :
+    ¬ GoodCauseAssessment.CourtDetermined
+      { basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .applicant
+        goodCauseFound := True } := by
+  simp [GoodCauseAssessment.CourtDetermined]
 
 /-- Section 11(2): publication that may identify a party is prohibited. -/
 example (f : Section11PublicationFacts)
@@ -3352,10 +3384,47 @@ example :
         additionalEvidenceRequestServedOnProviderByHandOrElectronically := False
         providerAdditionalEvidenceAffidavitCorrespondsWithForm26 := False
         providerAdditionalEvidenceSubmittedByHandOrElectronically := False
-        courtSatisfiedGoodCauseForVariationOrSetAside := False
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          goodCauseFound := False }
         variationOrSetAsideOrderCorrespondsWithForm27 := False
         clerkServesVariationOrSetAsideOrderOnProvider := False } := by
   simp [Regulation20Compliant]
+
+
+/-- Regulation 20: the court's good-cause assessment activates the
+variation/set-aside order and provider-service requirements. -/
+example :
+    Regulation20Compliant
+      { removalOrderCorrespondsSubstantiallyWithForm23 := True
+        clerkServesProviderElectronically := True
+        serviceImmediate := True
+        serviceNoLaterThanOneHourAfterOrder := True
+        providerChallengeMade := False
+        providerChallengeAffidavitCorrespondsWithForm24 := False
+        providerChallengeWithin14DaysAfterService := False
+        providerChallengeServedOnClerkByHandOrElectronically := False
+        courtRequestsAdditionalEvidence := False
+        additionalEvidenceRequestCorrespondsWithForm25 := False
+        additionalEvidenceRequestServedOnProviderByHandOrElectronically := False
+        providerAdditionalEvidenceAffidavitCorrespondsWithForm26 := False
+        providerAdditionalEvidenceSubmittedByHandOrElectronically := False
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          goodCauseFound := True }
+        variationOrSetAsideOrderCorrespondsWithForm27 := True
+        clerkServesVariationOrSetAsideOrderOnProvider := True } := by
+  simp [Regulation20Compliant, GoodCauseAssessment.CourtDetermined]
 
 example (r : Regulation20RemovalAndChallenge)
     (h : Regulation20Compliant r)
