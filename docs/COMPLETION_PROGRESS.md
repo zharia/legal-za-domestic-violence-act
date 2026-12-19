@@ -1731,3 +1731,17 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Added source/sections-2-and-3-historical-text-lineage-audit.md and cross-referenced it from the original-Gazette reconciliation register and A1 checklist.
 
 **Verification boundary:** source/documentation-only. No Lean, ontology or tests changed; no build/CI result is claimed. Whole-Act paragraph redline, effective-version model, transitional/savings audit and independent legal review remain open.
+
+
+## A1/A2 — Sections 4–6 historical text lineage (20 December 2026)
+
+**DVA anchors:** ss 4(1)–(7), 4A, 5(1)–(9), 5A–5C and 6(1)–(7). **Acceptance criterion:** reconcile original Gazette text, intermediate amendment history, replacement/insertion operations and commencement boundaries for this procedural tranche.
+
+- Compared original Act 116 of 1998, GG 19537, printed folios 8–10, with the working consolidated transcription and Act 14/2021 Gazette text.
+- Recorded the original s 4 application, consent exceptions, minor route, undue-hardship urgent filing, supporting affidavits and clerk lodgement/dispatch rules; contrasted these with Act 14 s 7's ex parte/electronic/direct urgent filing, revised consent and child routes, harm threshold and repository capture.
+- Recorded original s 5 and the intermediate Act 55/2003 s 19 insertion of subsection (1A), then the complete substitution by Act 14 s 9. The interim-order threshold is now conjunctive: prima facie domestic violence, actual/potential harm to the complainant, and immediate necessity to protect against that harm. Service, notice, effective-time and repository obligations were distinguished.
+- Recorded the original single non-appearance route under s 6 and Act 14 s 11's separate s 5(3) prima facie route and s 5(4) balance-of-probabilities hearing route, together with complainant non-appearance and service/effect provisions.
+- Identified ss 4A and 5A–5C as new 2021 insertions without original 1998 predecessors; existing amendment audit remains the detailed source for those sections.
+- Added source/sections-4-to-6-historical-text-lineage-audit.md and cross-referenced the A1 checklist.
+
+**Verification boundary:** source/documentation-only. Text-layer source comparison; no Gazette page images independently inspected for this tranche. No Lean, ontology or tests changed; no build/CI result is claimed. A1/A2 remain open for full page-image and paragraph redline, complete effective-version model, transitional/savings reconciliation and independent legal review.
