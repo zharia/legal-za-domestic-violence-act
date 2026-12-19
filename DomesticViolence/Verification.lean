@@ -1681,6 +1681,29 @@ example :
   ⟨form6a_every_field_has_a_source_page,
     form6a_all_field_locators_remain_office_only⟩
 
+
+/-! ## Form 6 explicit completion qualifier regressions -/
+
+/-- The prescribed form's express qualifiers are represented, while
+unqualified fields are not automatically declared mandatory or optional. -/
+example :
+    form6RepresentativeConditionalFields.all
+      (fun f => f.completionQualifier = .ifApplicable) ∧
+    form6RespondentAvailabilityQualifiedFields.all
+      (fun f => f.completionQualifier = .ifKnownOrAvailable) :=
+  ⟨form6_representative_qualifier_is_explicit,
+    form6_respondent_qualifier_is_explicit⟩
+
+/-- Urgency fields, selected relief, repeatable content and the fixed
+annexure index retain distinct completion semantics. -/
+example :
+    form6_urgency_is_context_not_general_requiredness ∧
+    form6_requested_relief_is_applicant_selection ∧
+    form6_annexure_and_repeatability_qualifiers :=
+  ⟨form6_urgency_is_context_not_general_requiredness,
+    form6_requested_relief_is_applicant_selection,
+    form6_annexure_and_repeatability_qualifiers⟩
+
 end DomesticViolenceAct
 
 
