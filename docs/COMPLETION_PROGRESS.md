@@ -1718,3 +1718,16 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - No later principal-Act amendment was identified in this bounded review. This is not a claim that every Gazette or unindexed instrument has been exhaustively searched. The GN R.7372 definition is left for the C/D regulations workstream; no scope expansion was undertaken here.
 
 **Verification boundary:** documentation/source-currency increment only. No Lean, ontology or tests changed; no build or CI success is claimed. A1/A2 remain open for full paragraph redline, historical text intervals, transitional/savings analysis and complete source reconciliation.
+
+
+## A1/A2 — Sections 2 and 3 original-text lineage (20 December 2026)
+
+**DVA anchors:** ss 2(a)–(c), 3(1)–(3) and inserted s 3A. **Acceptance criterion:** establish the original Gazette wording, amendment operation and effective boundary for this provision tranche.
+
+- Visually checked original Act 116 of 1998, GG 19537, printed folio 6. The original s 2 imposes SAPS assistance and conditional notice/explanation duties; original s 3 contains one discretionary warrantless-arrest power.
+- Reconciled Act 14/2021 s 3: s 2(a)–(b) are unchanged in the checked amendment record; s 2(c) is substituted, retaining the reasonable-possibility condition and changing “his or her” to “their”.
+- Reconciled Act 14/2021 s 5: the whole of s 3 is substituted. The current section separates discretionary s 3(1) arrest, mandatory s 3(2) arrest and the non-SAPS peace-officer assistance duty in s 3(3). Act 14 s 6 inserts s 3A after s 3.
+- Recorded the 14 April 2023 commencement boundary and the distinction between the s 6A exception and the commenced amendments to ss 2 and 3.
+- Added source/sections-2-and-3-historical-text-lineage-audit.md and cross-referenced it from the original-Gazette reconciliation register and A1 checklist.
+
+**Verification boundary:** source/documentation-only. No Lean, ontology or tests changed; no build/CI result is claimed. Whole-Act paragraph redline, effective-version model, transitional/savings audit and independent legal review remain open.
