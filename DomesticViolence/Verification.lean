@@ -1483,20 +1483,19 @@ example (f : NIComplaintReceptionFacts)
   exact ⟨h.2.1, h.2.2.1⟩
 
 
-/-- Topic 8(6): every received incident is treated seriously, not turned
-away, and actioned under paragraph 8. -/
+/-- Topic 8(6)–(7): reports received by the Service are taken seriously
+and not turned away. Paragraph 8(8)–(9) dispatch remains separately
+triggered by the specified telephone/third-party in-person modes. -/
 example :
     NIComplaintReceptionCompliant
-      { reportReceivedByCSCOrMember := True
-        reportTreatedSeriously := True
-        noComplainantTurnedAway := True
- ∧
+      { reportReceivedByCSCOrMember := True,
+        reportTreatedSeriously := True,
+        noComplainantTurnedAway := True } ∧
     ¬ NIComplaintReceptionCompliant
-      { reportReceivedByCSCOrMember := True
-        reportTreatedSeriously := True
+      { reportReceivedByCSCOrMember := True,
+        reportTreatedSeriously := True,
         noComplainantTurnedAway := False } := by
   constructor <;> simp [NIComplaintReceptionCompliant]
-
 /-- A criminal-charge/docket obligation is deliberately not folded into
 this reception predicate; it is modelled separately under topic 11. -/
 example :
@@ -3149,11 +3148,11 @@ example :
         crewInformedWhetherRespondentHasFirearm := True,
         complainantReportsInPersonAtCSC := True,
         paragraph9_2_a_to_dStepsTaken := True,
+        incidentReportedToService := True,
         reportMadeToMember := True,
         personTreatedProfessionally := True,
         personReassuredReportTakenSeriouslyAndInvestigated := True,
-        personTurnedAway := False,
- ∧
+        personTurnedAway := False } ∧
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True,
         inPersonReportByOtherThanComplainantAtCSC := False,
@@ -3165,13 +3164,12 @@ example :
         crewInformedWhetherRespondentHasFirearm := False,
         complainantReportsInPersonAtCSC := True,
         paragraph9_2_a_to_dStepsTaken := True,
+        incidentReportedToService := True,
         reportMadeToMember := True,
         personTreatedProfessionally := True,
         personReassuredReportTakenSeriouslyAndInvestigated := True,
-        personTurnedAway := False,
- := by
+        personTurnedAway := False } := by
   constructor <;> simp [NIComplaintIntakeDispatchCompliant]
-
 
 /-- The no-turn-away rule applies to every report to the Service, but
 does not itself force the specialised telephone/third-party dispatch
