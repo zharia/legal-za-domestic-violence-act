@@ -871,3 +871,20 @@ The commencement boundary is Act 14 s 28(1) read with Proclamation R.117/2023, G
 | s 4A | Act 14 of 2021 s 8 | From 14 Apr 2023 | Joint-residence safety-monitoring notice; dual reasonable-grounds threshold; conditional police contact/visit/entry; annexure confidentiality; service, capture and expiry reporting. | Gazette source/page image checked; model reconciliation open. |
 
 Detailed source audit: `source/act14-2021-sections-3-to-8-amendment-audit.md`. The corresponding Gazette page images (printed folios 18, 20, 22, 24 and 26) were inspected. This is source-to-provision traceability only; it does not assert that any existing Lean type/predicate is semantically complete. No code or regression mapping was changed.
+
+## Act 14 of 2021 — DVA ss 5–12 traceability tranche (20 December 2026)
+
+| DVA anchor | Amending source | Effective interval | Source-to-model consequence | Status |
+|---|---|---|---|---|
+| s 5 | Act 14 of 2021 s 9 | From 14 Apr 2023 | New interim-order threshold requires prima facie domestic violence, harm suffered/may be suffered, and immediate necessity; includes two child-investigation routes, evidence, service, return-date and repository processes. | Gazette text/page images checked; model reconciliation open. |
+| ss 5A–5C | Act 14 of 2021 s 10 | From 14 Apr 2023 | Adds witness subpoena/attendance offences, ECSP particulars and removal/disablement process, and existing/reciprocal order coordination. | Gazette text/page images checked; model reconciliation open. |
+| s 6 | Act 14 of 2021 s 11 | From 14 Apr 2023 | Differentiates default/contested final-order routes, non-appearance outcomes, cross-examination safeguards, service, legal effect and appeal treatment. | Gazette text/page images checked; model reconciliation open. |
+| s 6A | Act 14 of 2021 s 12 | Not established; expressly excluded from 14 Apr 2023 proclamation | Director-General repository and administrator duties plus consultation/directive framework. | Enacted text checked; commencement remains unverified (U-055). |
+| s 7 | Act 14 of 2021 s 13 | From 14 Apr 2023 | Revises prohibited conduct and additional conditions; inserts substance-abuse enquiry interface; strengthens address confidentiality and alternative-remedy treatment. | Gazette text/page images checked; model reconciliation open. |
+| s 8 | Act 14 of 2021 s 14 | From 14 Apr 2023 | Revises warrant suspension and breach response; arrest threshold is reasonable grounds to suspect harm, with specified assessment factors and notice alternative. | Gazette text/page images checked; model reconciliation open. |
+| s 9 | Act 14 of 2021 s 15 | From 14 Apr 2023 | Replaces weapon seizure grounds, distinguishes weapon categories/custody and adds firearm fitness notification route. | Gazette text/page images checked; model reconciliation open. |
+| s 10 | Act 14 of 2021 s 16 | From 14 Apr 2023 | Adds written notice/opposition within 10 days, material change/good cause/service requirements and free/voluntary complainant application safeguard. | Gazette text/page images checked; model reconciliation open. |
+| s 11(2) | Act 14 of 2021 s 17 | From 14 Apr 2023 | Replaces party-identity publication restriction and court non-publication direction, with bona fide law-report exception. | Gazette text/page images checked; model reconciliation open. |
+| s 12(1)–(2) | Act 14 of 2021 s 18 | From 14 Apr 2023 | Establishes jurisdictional connections and expressly removes a specific minimum-period requirement for the listed connections. | Gazette text/page images checked; model reconciliation open. |
+
+Detailed source audit: source/act14-2021-sections-9-to-18-amendment-audit.md. The corresponding official Gazette page images for printed folios 28, 40, 42, 44, 46, 48, 50, 52 and 54 were inspected. No Lean declaration, test or ontology mapping was changed. This table records source-to-provision traceability only and does not certify existing model coverage.
