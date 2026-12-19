@@ -805,3 +805,13 @@ This is a targeted traceability increment, not a complete per-definition redline
 | Act 14 of 2021 s 2 | 31 new defined-term identities; 21 continuing identities; 52 terms in replacement | GG 45824, printed pp. 4–18; effective 14 April 2023 | Reconciled against corrected 52-term coverage matrix; no historical Lean selector inferred | Identity/count pass complete; exact redline and semantic qualification open |
 
 The detailed term-by-term register is `source/section-1-definition-identity-crosswalk.md`. “Continuing” does not mean unchanged: damage to property, domestic relationship, domestic violence, economic abuse, emergency monetary relief, emotional/verbal/psychological abuse, harassment, intimidation, physical abuse, residence, respondent and sexual abuse are among the materially revised identities. This register is not a word-level redline or a substitute for cross-section source-to-Lean verification.
+
+## Section 1 paragraph-level source collation — 20 December 2026
+
+| Source anchor | Statutory delta / operation | Effective interval | Source-to-model consequence | Status |
+|---|---|---|---|---|
+| Original s 1(i)–(xxiv); Act 31 of 2008 Sch 1 item 1; Act 14 of 2021 s 2 | Paragraph-level dispositions for 21 continuing identities, 3 deletions and 31 additions are registered in `source/section-1-statutory-text-collation.md` | Original DVA commencement 15 Dec 1999; court version from 9 Aug 2010; whole s 1 replacement from 14 Apr 2023 | Keep versioned court definition; do not infer historical predicates from current text | Paragraph-level classification done; full text/page audit open |
+| Act 14 of 2021 s 2, new DVA s 1(2)(a)–(c) | Protection from Harassment Act interface, concurrent application and third-party actor attribution | From 14 Apr 2023 | Treat as operative statutory rules, not definition rows | Source delta recorded; full Lean cross-use audit open |
+| Act 14 of 2021 s 2, harassment para (a)(i) | Enacted Gazette retains “stalking”; Justice 2023 consolidation rendering omits it | From 14 Apr 2023 | Working Act text retains stalking in harassment; do not delete on basis of consolidation rendering | U-053 open; official correction search bounded |
+
+The collation audit also records textual differences between the enacted Gazette and the 2023 consolidation in “educator”, “electronic communications identity number”, “residence” and “health care personnel”. The enacted Gazette is treated as the controlling source for the substituted text pending any official erratum.
