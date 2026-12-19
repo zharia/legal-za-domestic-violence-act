@@ -1862,3 +1862,16 @@ The user expressly directed that work return to formalising the Act and stop cha
 - Updated the ontology, source-to-Lean traceability, checklist and active execution instructions to reflect the return to B work.
 - Primary provision basis: DVA s 13(2) and s 14 in `source/domestic-violence-act-116-of-1998.md`; amendment chronology records no later amendment to these provisions in the checked register. This is not an independent certification of the complete amendment corpus.
 - Verification: pending exact-head Lean build and CI at the time of this entry. No claim of compilation or CI success is made.
+
+
+## Section 13(1) service formalisation — 20 December 2026
+
+**Checklist:** B8, DVA s 13(1)(a)–(c). **Acceptance target:** encode the service actor, recipient, place, timing, prescribed manner, shared-residence personal-service branches and court-controlled alternative-service gateway; add positive/negative boundary regressions; map each route to its source and ontology.
+
+- Strengthened `Section13ServiceFacts` and `Section13ServiceCompliant` in `DomesticViolence/ProceedingsAndCosts.lean`: service must be on the person affected, immediately and in the prescribed manner. The actor and place are closed inductive types, limiting the routes to clerk/sheriff/peace officer and residence/business/employment/study respectively.
+- Retained the two separate s 13(1)(b) shared-residence document/recipient branches and added a regression rejecting failure to hand-serve the respondent personally in the specified respondent-document branch.
+- Recast s 13(1)(c)'s trigger as the court's satisfaction that prescribed service cannot be effected; an alternative-service order must specify the alternative form or manner.
+- Added positive and negative regressions for ordinary service, affected-person recipient, shared-residence hand service and the alternative-service gateway in `DomesticViolence/Verification.lean`.
+- Source: `source/domestic-violence-act-116-of-1998.md`, s 13(1)(a)–(c); substituted by Act 14/2021 s 19 effective 14 April 2023. Code models statutory gates, not prescribed forms, proof of service or the full service packet.
+- Updated B8 and traceability. B8 remains partial; no wider service procedure or external procedural Act was imported.
+- Code commits: `0571898fb6b1eacf38d9448dc814eb5be6b5b821` and `c0c2e222a6cde337763f3410ba19974f5949a076`. Exact-head verification pending.
