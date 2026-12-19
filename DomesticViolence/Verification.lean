@@ -3792,6 +3792,123 @@ example :
   · simp [NIStationDomesticViolenceTrainingCompliant]
 
 
+
+/-! ## National Instruction topics 8(4)–(5) statutory Form 2/Form 3 crosswalk regressions -/
+
+/-- The Instruction's Form 2 is an implementation layer over the
+authoritative section 2A functionary-report model. -/
+example :
+    NISection2AForm2ImplementationCompliant
+      { statutoryReport := {
+          protectedClass := .child
+          reporterIsFunctionary := True
+          obtainedInCourseOfDuties := True
+          informationEvaluated := True
+          reasonableGroundsBeliefOrSuspicion := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .functionary
+            beliefOnReasonableGrounds := True
+            suspicionOnReasonableGrounds := False }
+          reportCompletedWithoutDelay := True
+          prescribedFormUsed := True
+          reasonsRecorded := True
+          recipient := .socialWorker
+          submittedInPrescribedManner := True
+          riskAssessmentConducted := True }
+        Form2Completed := True } := by
+  simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+/-- A statutory section 2A report does not satisfy the Instruction if
+the prescribed Form 2 implementation step is omitted. -/
+example :
+    ¬ NISection2AForm2ImplementationCompliant
+      { statutoryReport := {
+          protectedClass := .personWithDisability
+          reporterIsFunctionary := True
+          obtainedInCourseOfDuties := True
+          informationEvaluated := True
+          reasonableGroundsBeliefOrSuspicion := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .functionary
+            beliefOnReasonableGrounds := True
+            suspicionOnReasonableGrounds := False }
+          reportCompletedWithoutDelay := True
+          prescribedFormUsed := True
+          reasonsRecorded := True
+          recipient := .sapsMember
+          submittedInPrescribedManner := True
+          riskAssessmentConducted := True }
+        Form2Completed := False } := by
+  simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+/-- The Instruction's adult Form 3 route reuses section 2B's residual
+adult-report trigger and adds affidavit completion/confidentiality. -/
+example :
+    NISection2BForm3ImplementationCompliant
+      { statutoryReport := {
+          notSection2AFunctionaryCircumstances := True
+          reporterIsAdult := True
+          protectedClass := .olderPerson
+          knows := False
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .adultReporter
+            beliefOnReasonableGrounds := False
+            suspicionOnReasonableGrounds := True }
+          reportMadeAsSoonAsPossible := True
+          prescribedFormUsed := True
+          reasonsRecorded := True
+          recipient := .sapsMember
+          submittedInPrescribedManner := True }
+        Form3AffidavitCompleted := True
+        adultReporterIdentityKeptConfidential := True } := by
+  simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
+/-- An otherwise compliant Form 3 report fails the Instruction's
+confidentiality safeguard if the adult reporter's identity is disclosed. -/
+example :
+    ¬ NISection2BForm3ImplementationCompliant
+      { statutoryReport := {
+          notSection2AFunctionaryCircumstances := True
+          reporterIsAdult := True
+          protectedClass := .child
+          knows := True
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .adultReporter
+            beliefOnReasonableGrounds := False
+            suspicionOnReasonableGrounds := False }
+          reportMadeAsSoonAsPossible := True
+          prescribedFormUsed := True
+          reasonsRecorded := True
+          recipient := .socialWorker
+          submittedInPrescribedManner := True }
+        Form3AffidavitCompleted := True
+        adultReporterIdentityKeptConfidential := False } := by
+  simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
 end DomesticViolenceAct
 
 
