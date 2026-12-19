@@ -993,14 +993,14 @@ structure NIExemptionApplicationFacts where
   pocketBookEntryAttachedWhereApplicable : Prop
   arrestWarrantAttachedWhereApplicable : Prop
   investigatingOfficerStatementAttachedWhereDocketOpened : Prop
-  complainantStatementAttached : Prop
+  complainantStatementAttachedWhereApplicable : Prop
   applicationForwardedToDistrictWithin30DaysOfComplaint : Prop
   districtCommissionerAgreesNoDiscipline : Prop
   districtSubmissionToProvincialCommissionerWithin14Days : Prop
   provincialCommissionerAgreesNoDiscipline : Prop
   provincialCommissionerImmediatelySubmitsToProvincialSecretariat : Prop
   noSecretariatResponseWithin30Days : Prop
-  provincialSecretariatStatusFollowUpMade : Prop
+  provincialOfficeInformedCommissionerOfSecretariatStatus : Prop
 
 def NIExemptionApplicationCompliant
     (f : NIExemptionApplicationFacts) : Prop :=
@@ -1012,14 +1012,14 @@ def NIExemptionApplicationCompliant
        f.pocketBookEntryAttachedWhereApplicable ∧
        f.arrestWarrantAttachedWhereApplicable ∧
        f.investigatingOfficerStatementAttachedWhereDocketOpened ∧
-       f.complainantStatementAttached ∧
+       f.complainantStatementAttachedWhereApplicable ∧
        f.applicationForwardedToDistrictWithin30DaysOfComplaint)) ∧
   (f.districtCommissionerAgreesNoDiscipline →
     f.districtSubmissionToProvincialCommissionerWithin14Days) ∧
   (f.provincialCommissionerAgreesNoDiscipline →
     f.provincialCommissionerImmediatelySubmitsToProvincialSecretariat) ∧
   (f.noSecretariatResponseWithin30Days →
-    f.provincialSecretariatStatusFollowUpMade)
+    f.provincialOfficeInformedCommissionerOfSecretariatStatus)
 
 /-- Topic 17(9)–(11): monthly progress reports, implementation reports
 and Provincial Compliance Forum representation are distinct controls. -/
@@ -1028,13 +1028,15 @@ structure NIProvincialDisciplineOversightFacts where
   monthlyProgressReportToDistrictByStationOrUnitCommander : Prop
   monthlyProvincialCommissionerImplementationReport : Prop
   provincialCommissionerDesignatedForumMembers : Prop
+  designatedMembersAttendProvincialComplianceForum : Prop
 
 def NIProvincialDisciplineOversightCompliant
     (f : NIProvincialDisciplineOversightFacts) : Prop :=
   (f.disciplinaryProceedingsUnderActSection18_4 →
     f.monthlyProgressReportToDistrictByStationOrUnitCommander) ∧
   f.monthlyProvincialCommissionerImplementationReport ∧
-  f.provincialCommissionerDesignatedForumMembers
+  (f.provincialCommissionerDesignatedForumMembers →
+    f.designatedMembersAttendProvincialComplianceForum)
 
 inductive NIMisconductReturnForm
   | SAPS508e
