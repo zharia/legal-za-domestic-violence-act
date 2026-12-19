@@ -1320,7 +1320,6 @@ example (e : Section18PolicyInstrumentEvidence)
 /-- A public confirmation of tabling is not silently promoted to proof that
 the complete directive text and consultation record have been obtained. -/
 example (e : Section18PolicyInstrumentEvidence)
-    (ministerConfirmedTabling : True)
     (noTextLocated : ¬ e.fullPolicyDirectiveTextObtained) :
     ¬ Section18PolicyInstrumentFullyVerified e := by
   intro verified
