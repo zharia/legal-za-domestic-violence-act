@@ -261,3 +261,10 @@ Official Justice consolidation s 1(1), “disability”, lines 165–167. Lean: 
 ### “Older person” external definition
 
 DVA s 1(1) relies on Older Persons Act 13 of 2006 s 1 for the current age definition: male 65+, female 60+. Older Persons Amendment Act 1 of 2025 would replace this with 60+ but is listed by gov.za as awaiting proclamation. Lean: OlderPersonStatutoryCategory and olderPersonAgeDetermination in Model.lean; threshold regressions in Verification.lean. Source audit: source/older-person-definition-external-statute-audit-2026-12-19.md.
+
+
+### Section 1 educator and electronic communications — 19 December 2026
+
+| s 1 educator; electronic network/service/provider; identity number; communication distinction | `Definitions.lean` | `source/section-1-educator-electronic-communications-audit.md` | `Verification.lean` |
+
+The model distinguishes statutory activity and institution classes for educator status, including the extracurricular appointment clause. Electronic communications predicates preserve the DVA's ECA incorporation, computer-system inclusion, broadcast exclusion and licensing/exemption requirement. The source note records the precise statutory scope and evidence limits. This is a targeted mapping, not full A5 or E1–E2 closure.
