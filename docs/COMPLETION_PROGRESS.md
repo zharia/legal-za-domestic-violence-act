@@ -760,3 +760,8 @@ Added typed predicates and regressions for station support-directory maintenance
 
 
 **National Instruction verification:** code commit b0aa042af196dfecc255332ba94fc9405ecd323e passed pinned Lean CI run [50489222597](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50489222597), including aggregate build and executable model inventory. C8 remains open for complete paragraph-level coverage and authoritative resolution of the three source discrepancies.
+
+
+## Act 14 of 2021 — provision-level amendment map (19 December 2026)
+
+Expanded AmendmentChronology.lean from a broad “remaining amendments” bucket to a machine-readable map of every operative amendment Act section 2–26. The 25 entries map to 29 principal-Act provisions, including the grouped insertions of ss 2A/2B, 5A–5C and 18A/18B. Compile-time checks assert both totals and the two key grouped insertions. Source map: source/act14-2021-provision-amendment-map.md. This is a target map, not a redline; exact deleted/inserted paragraph comparison and transitional/savings analysis remain open.
