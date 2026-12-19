@@ -719,3 +719,12 @@ The model deliberately preserves conditional branches: reasonable-possibility du
 Source map: source/r3289-regulations-full-formalisation.md. Checklist and traceability register now record model coverage for regulations 1–37. C1 remains PARTIAL: the typed model is not a substitute for paragraph-by-paragraph reconciliation against the Gazette, full field-level form schemas, external section 13(1)(b) analysis, and independent South African legal review.
 
 **Code verification:** commit 350478a22dc2490c1f1af47f1976deacb5bd414b passed pinned Lean CI run [50487459148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50487459148), including aggregate build and executable model inventory. Later commits in this batch are source/documentation-only.
+
+
+## Forms 5, 7–10 and 12–15 — field/content inventory batch (19 December 2026)
+
+Added typed field/content inventories to DomesticViolence/FormSchemas.lean for Forms 5, 7, 8, 9, 10, 12, 13, 14 and 15. Form 8's 17 information sections are individually enumerated, with a separate receipt-confirmation structure. Form 10 distinguishes the non-service annexure. Forms 14 and 15 distinguish witness subpoenas from production subpoenas. Compile-time inventory counts and a receipt-completion test are in Verification.lean.
+
+Source audit: source/forms-5-15-field-schema-audit.md. Checklist, traceability register and formalisation guide updated. These are content/field inventories, not yet complete executable form schemas: required/optional/conditional metadata, field types/cardinality, validation, actors/recipients, page coordinates, privacy classifications and end-to-end form scenarios remain open. Forms 16–17 and 20–42 still need inventories.
+
+**Code verification:** commit 7b9c2e4e2fd1d9e2f? [exact commit recorded in CI run 50487649924] passed pinned Lean CI, including aggregate build and model inventory. This commit includes the new Form 5, 7–10 and 12–15 inventory assertions.
