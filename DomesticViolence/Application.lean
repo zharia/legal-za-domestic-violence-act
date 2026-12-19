@@ -130,11 +130,23 @@ inductive Section4ASubmissionWindow
 structure Section4AApplicationFacts where
   complainantAndRespondentShareJointResidence : Prop
   submissionWindow : Section4ASubmissionWindow
+  simultaneousWithSection4Application : Prop
+  noInterimOrderIssued : Prop
+  beforeFinalOrderOrDischarge : Prop
+  interimOrFinalOrderInForce : Prop
   prescribedFormAndManner : Prop
   courtHasJurisdiction : Prop
 
+def Section4AWindowPermitted (f : Section4AApplicationFacts) : Prop :=
+  match f.submissionWindow with
+  | .withSection4Application => f.simultaneousWithSection4Application
+  | .beforeFinalOrderOrDischargeWithoutInterimOrder =>
+      f.noInterimOrderIssued ∧ f.beforeFinalOrderOrDischarge
+  | .whileInterimOrFinalOrderInForce => f.interimOrFinalOrderInForce
+
 def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
   f.complainantAndRespondentShareJointResidence ∧
+    Section4AWindowPermitted f ∧
     f.prescribedFormAndManner ∧ f.courtHasJurisdiction
 
 theorem section4a_application_requires_joint_residence
@@ -199,26 +211,27 @@ structure Section4AMonitoringTerms where
   stationCommanderServesComplainantArea : Prop
   periodSpecified : Prop
   conditionsSpecified : Prop
+  atLeastOneMonitoringActionOrdered : Prop
   electronicWellbeingContacts : Prop
   regularResidenceVisitsAndPrivateCommunication : Prop
   memberPreventedFromSeeingComplainant : Prop
   entryToSeeAndCommunicatePrivately : Prop
-  forceReasonablyRequiredToOvercomeResistance : Prop
+  forceUsedToOvercomeResistance : Prop
+  forceWithinReasonableNecessity : Prop
 
 def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
   f.stationCommanderServesComplainantArea ∧ f.periodSpecified ∧
-    f.conditionsSpecified ∧
+    f.conditionsSpecified ∧ f.atLeastOneMonitoringActionOrdered ∧
     (f.memberPreventedFromSeeingComplainant →
-      (f.entryToSeeAndCommunicatePrivately ∧
-        f.forceReasonablyRequiredToOvercomeResistance))
+      f.entryToSeeAndCommunicatePrivately) ∧
+    (f.forceUsedToOvercomeResistance → f.forceWithinReasonableNecessity)
 
 theorem section4a_entry_and_force_are_conditioned_on_prevention
     (f : Section4AMonitoringTerms)
     (hPrevented : f.memberPreventedFromSeeingComplainant)
     (h : Section4AMonitoringTermsCompliant f) :
-    f.entryToSeeAndCommunicatePrivately ∧
-      f.forceReasonablyRequiredToOvercomeResistance :=
-  h.2.2.2 hPrevented
+    f.entryToSeeAndCommunicatePrivately := by
+  exact h.2.2.2.2.1 hPrevented
 
 /-- Section 4A(8): notice service is owed to both station commander and
 respondent, but the electronic-contact annexure must not be disclosed to
