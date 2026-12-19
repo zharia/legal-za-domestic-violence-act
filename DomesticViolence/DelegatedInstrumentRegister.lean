@@ -162,6 +162,12 @@ theorem r7372_section19a_failure_report_is_separate
     (h : Section19ARegulationsReportingEvidenceComplete e) :
     e.ministerFailureReportBy28February2023Obtained := h.2.2.2.1
 
+theorem r7372_initial_regulations_submission_date_is_required
+    (e : Section19ARegulationsReportingEvidence)
+    (h : Section19ARegulationsReportingEvidenceComplete e) :
+    e.initialNecessaryRegulationsSubmissionDateVerified := h.2.2.1
+
+
 theorem dva_delegated_register_has_twelve_entries :
     dvaDelegatedInstrumentRegister.length = 12 := by decide
 
