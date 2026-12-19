@@ -1963,9 +1963,9 @@ example :
 21-topic register; they are still not represented as fully closed topics. -/
 example :
     (nationalInstruction7TopicEntries.filter
-      (fun topic => topic.number = 9 ∨ topic.number = 10)).all
+      (fun topic => topic.number = 9 ∨ topic.number = 10 ∨ topic.number = 14)).all
       (fun topic => topic.coverage = .expandedOperationalClusters) = true :=
-  national_instruction_topics_nine_and_ten_expanded
+  national_instruction_topics_nine_ten_and_fourteen_expanded
 
 
 /-! ## National Instruction topic 14 Form 1 language and acknowledgement regressions -/
