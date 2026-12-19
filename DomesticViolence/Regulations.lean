@@ -532,6 +532,73 @@ def Form6AField.multiplicity : Form6AField → Form6AFieldMultiplicity
   | .witnessNameAndContactDetails => .fixedRowsTwo
   | _ => .single
 
+/-- Printed Gazette page(s) containing each Form 6A field in R.5966,
+GG 52228 (7 March 2025), pp. 31–34. This locator is not a requiredness
+or disclosure permission. -/
+def Form6AField.printedPages : Form6AField → List Nat
+  | .complainantSurname => [31]
+  | .complainantFullNames => [31]
+  | .complainantIdentityNumberOrDateOfBirth => [32]
+  | .complainantGender => [32]
+  | .complainantRace => [32]
+  | .complainantDisabilityType => [32]
+  | .complainantMaritalStatus => [32]
+  | .complainantHomeOrTemporaryAddress => [32]
+  | .complainantHomeContactTelephone => [32]
+  | .complainantCellNumberForProgressMessages => [32]
+  | .complainantEmail => [32]
+  | .complainantAudioVisualHearingPreference => [32]
+  | .complainantAudioVisualLinkContact => [32]
+  | .complainantOtherSocialMediaContact => [32]
+  | .complainantWorkAddress => [32]
+  | .complainantWorkTelephone => [32]
+  | .complainantRelationshipToRespondent => [32]
+  | .complainantOccupation => [32]
+  | .representativeSurname => [32, 33]
+  | .representativeFullNames => [32, 33]
+  | .representativeIdentityNumberOrDateOfBirth => [32, 33]
+  | .representativeGender => [32, 33]
+  | .representativeRace => [32, 33]
+  | .representativeDisabilityType => [32, 33]
+  | .representativeMaritalStatus => [32, 33]
+  | .representativeEmail => [32, 33]
+  | .representativeWorkAddress => [32, 33]
+  | .representativeWorkTelephone => [32, 33]
+  | .representativeOccupation => [32, 33]
+  | .representativeReasonsForApplyingOnBehalf => [32, 33]
+  | .writtenConsentObtained => [32, 33]
+  | .writtenConsentAttached => [32, 33]
+  | .consentExceptionChildCannotBringApplication => [32, 33]
+  | .consentExceptionPersonWithMentalDisability => [32, 33]
+  | .consentExceptionUnconscious => [32, 33]
+  | .consentExceptionUnableToProvideConsentReason => [32, 33]
+  | .affectedPersonNameAgeAndRelationship => [33]
+  | .mannerAffectedPersonsAreAffected => [33]
+  | .affectedPersonDisabilityDetails => [33]
+  | .witnessNameAndContactDetails => [33]
+  | .complainantOrRepresentativeSignature => [33]
+  | .dateOfSignature => [33]
+  | .deponentUnderstandsDeclarationAnswer => [33, 34]
+  | .deponentObjectionToOathAnswer => [33, 34]
+  | .deponentOathBindingOnConscienceAnswer => [33, 34]
+  | .oathOrAffirmationPlace => [33, 34]
+  | .oathOrAffirmationDate => [33, 34]
+  | .deponentSignatureThumbprintOrMarkWitnessed => [33, 34]
+  | .commissionerSignature => [33, 34]
+  | .commissionerFullNames => [33, 34]
+  | .commissionerDesignation => [33, 34]
+  | .commissionerAreaForWhichAppointed => [33, 34]
+  | .commissionerWorkAddress => [33, 34]
+
+theorem form6a_every_field_has_a_source_page :
+    form6AFields.all
+      (fun f => f.printedPages ≠ [] ∧
+        f.printedPages.all (fun p => 31 ≤ p ∧ p ≤ 34)) := by decide
+
+theorem form6a_all_field_locators_remain_office_only :
+    form6AFields.all
+      (fun f => f.privacy = .officeUseOnlyNotForRespondentService) := by decide
+
 def form6AFields : List Form6AField :=
   [ .complainantSurname, .complainantFullNames,
     .complainantIdentityNumberOrDateOfBirth, .complainantGender,
