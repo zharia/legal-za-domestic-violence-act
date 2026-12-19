@@ -364,3 +364,10 @@ Added regression examples, Main inventory output and `source/section-6a-reposito
 Added `DomesticViolence/NationalInstruction.lean`, imported into the aggregate. It formalises operational clusters for station-commander support directories; complaint reception and no-turn-away safeguards; private-premises entry safeguards; shelter/medical/Form 1 assistance; safety-monitoring service and expiry reporting; firearm licence checks; breach response with the four risk factors and intoxication exception; electronic service proof/non-service records; SAPS 508(a) incident recording; monthly misconduct reporting deadlines; member-involved incidents; and implementation responsibilities.
 
 Added regression examples, Main inventory output and `source/national-instruction-7-1999-formalisation.md`. This is not full paragraph-level formalisation of the 57-page instruction. Detailed station orders, every CSC response subparagraph, complete shelter/medical workflows, firearms procedures, all report data fields and cross-referenced National Instructions remain open. The original source record continues to distinguish the 21-topic index from full semantic coverage.
+
+
+## 19 December 2026 — core prescribed-form field inventories
+
+Added `DomesticViolence/FormSchemas.lean` with typed content/field inventories for Forms 1, 2, 3, 4, 6, 11, 18 and 19. Form 6's 23 major content fields exclude the separate Form 6A attachment; Form 6A remains the existing 53-entry office-use-only inventory in `Regulations.lean`. The forms cover rights notice, section 2A/2B reports, shelter/health directory, protection-order application, SAPS monitoring report and ECSP information/extension workflows.
+
+Added compile-time inventory checks, Main output and `source/prescribed-form-field-schemas-2026-12-19.md` with the official PDF source links. This is partial D2/D3 progress: full types, cardinality, required/optional/conditional flags, page/field locators, privacy/recipient/service-stage metadata and Forms 5, 7–10, 12–17, 20–42 remain open.
