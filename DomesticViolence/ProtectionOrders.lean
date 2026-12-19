@@ -199,7 +199,11 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
           (f.prescribedWrittenNoticeHandedToRespondent ∧
             f.respondentIdentityAndAppearanceParticularsIncluded ∧
             f.noticeImportExplainedAndCertified ∧
-            f.duplicateOriginalImmediatelyForwardedToClerk))))
+            f.duplicateOriginalImmediatelyForwardedToClerk)) ∧
+        (f.reasonableSuspicionOfHarmFromAllegedBreach ∨
+          f.insufficientGroundsForArrest) ∧
+        ¬ (f.reasonableSuspicionOfHarmFromAllegedBreach ∧
+          f.insufficientGroundsForArrest)))
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
 the complainant must be told of the right to lay a simultaneous criminal
@@ -219,6 +223,7 @@ def Section8ComplainantInformationDuty
 evidentiary ground is satisfied. -/
 structure Section9SeizureGrounds where
   evidenceBeforeCourt : Prop
+  seizureOrderedRegardlessOfEmploymentPossessionRequirements : Prop
   respondentThreatenedOrExpressedIntentToKillOrInjure : Prop
   possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants : Prop
   courtOrdersSAPSSeizure : Prop
@@ -226,7 +231,8 @@ structure Section9SeizureGrounds where
 def Section9SeizureDuty (f : Section9SeizureGrounds) : Prop :=
   f.evidenceBeforeCourt ∧
     (f.respondentThreatenedOrExpressedIntentToKillOrInjure ∨
-      f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants) →
+      f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants) ∧
+    f.seizureOrderedRegardlessOfEmploymentPossessionRequirements →
       f.courtOrdersSAPSSeizure
 
 /-- The post-seizure custody rules differ for firearms/arms and other
@@ -276,7 +282,7 @@ determines fitness under Firearms Control Act s 102, and reports the
 decision to the National Commissioner. -/
 structure Section9FinalOrderFirearmReview where
   finalProtectionOrderIssued : Prop
-  clerkInformsStationCommanderAndNationalCommissioner : Prop
+  clerkInformsStationCommanderAndNationalCommissionerAsSoonAsReasonablyPossible : Prop
   stationCommanderDeterminesFirearmAuthorisation : Prop
   stationCommanderDeterminesFitnessUnderSection102 : Prop
   decisionSentToNationalCommissioner : Prop
@@ -284,7 +290,7 @@ structure Section9FinalOrderFirearmReview where
 def Section9FinalOrderFirearmReviewDuty
     (f : Section9FinalOrderFirearmReview) : Prop :=
   f.finalProtectionOrderIssued →
-    (f.clerkInformsStationCommanderAndNationalCommissioner ∧
+    (f.clerkInformsStationCommanderAndNationalCommissionerAsSoonAsReasonablyPossible ∧
       f.stationCommanderDeterminesFirearmAuthorisation ∧
       f.stationCommanderDeterminesFitnessUnderSection102 ∧
       f.decisionSentToNationalCommissioner)
