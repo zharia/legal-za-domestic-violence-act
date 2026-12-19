@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified tree:** `7b877de9683e4925f7112034d8c65ede6b9a53fb` (proof-hole scan, full Lean build, regression compilation and executable inventory passed in run [50472831015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472831015)).
+**Last CI-verified tree:** `59075301e99362a0348f30acc84e71fefcd70452` (pinned Lean toolchain, whitespace gate, proof-hole scan, full aggregate build and executable inventory passed in run [50473979406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50473979406)).
 
 
 **PARTIALLY COMPLETE**
@@ -18,7 +18,7 @@ The repository is not legally or semantically complete. Recent changes add dedic
 
 ## Verified completed changes
 
-| R.7372 (2026) regulation 1 “sign” definition | Official Gazette text captured; initial/name intention and ECTA advanced-signature routes remain distinct; negative regression rejects an unintended mark. Source/model limits are documented. | `source/regulation-7372-2026-signature-definition.md`; `DomesticViolence/Regulations.lean`; exact-code CI pending at time of update |
+| R.7372 (2026) regulation 1 “sign” definition | Official Gazette text captured; initial/name intention and ECTA advanced-signature routes remain distinct; negative regression rejects an unintended mark. Source/model limits are documented. | `source/regulation-7372-2026-signature-definition.md`; `DomesticViolence/Regulations.lean`; exact-code CI passed in run [50473979406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50473979406) |
 
 | Work item | Result | Evidence |
 |---|---|---|
