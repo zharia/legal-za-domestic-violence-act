@@ -3848,7 +3848,7 @@ example :
           submittedInPrescribedManner := True
           riskAssessmentConducted := True }
         Form2Completed := True
-        submissionRoute := .handToSocialWorker } := by
+        submissionRoute := NIReportingSubmissionRoute.handToSocialWorker } := by
   simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
@@ -3877,7 +3877,7 @@ example :
           submittedInPrescribedManner := True
           riskAssessmentConducted := True }
         Form2Completed := False
-        submissionRoute := .electronicallyToPoliceOfficial } := by
+        submissionRoute := NIReportingSubmissionRoute.electronicallyToPoliceOfficial } := by
   simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
@@ -3905,7 +3905,7 @@ example :
           recipient := .sapsMember
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
-        submissionRoute := .handToPoliceOfficial
+        submissionRoute := NIReportingSubmissionRoute.handToPoliceOfficial
         adultReporterIdentityKeptConfidential := True } := by
   simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger,
@@ -3935,7 +3935,7 @@ example :
           recipient := .socialWorker
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
-        submissionRoute := .electronicallyToSocialWorker
+        submissionRoute := NIReportingSubmissionRoute.electronicallyToSocialWorker
         adultReporterIdentityKeptConfidential := False } := by
   simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger,
@@ -6676,8 +6676,8 @@ example :
 police-official route is represented as a distinct typed case. -/
 example :
     NIReportingSubmissionRoutes =
-      [ .handToSocialWorker, .handToPoliceOfficial,
-        .electronicallyToSocialWorker, .electronicallyToPoliceOfficial ] ∧
+      [ NIReportingSubmissionRoute.handToSocialWorker, NIReportingSubmissionRoute.handToPoliceOfficial,
+        NIReportingSubmissionRoute.electronicallyToSocialWorker, NIReportingSubmissionRoute.electronicallyToPoliceOfficial ] ∧
     NIReportingSubmissionRoutes.length = 4 := by
   constructor <;> rfl
 
