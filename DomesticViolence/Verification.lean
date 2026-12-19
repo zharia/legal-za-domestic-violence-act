@@ -3516,12 +3516,12 @@ example :
             factsAvailableAtDecision := True
             relevantFactorsConsidered := True
             reasonsRecorded := True }
-          decisionMaker := .applicant
+          decisionMaker := .serviceRequester
           harmOrEventLikely := True }
         courtAuthorisesAlternativeService := True
         courtOrderCorrespondsSubstantiallyWithForm42 := True } := by
   simp [Regulation32NonServiceCompliant,
-    LikelihoodAssessment.ApplicantDetermined]
+    LikelihoodAssessment.ServiceRequesterDetermined]
 
 
 /-- Regulation 32(15) requires the person seeking alternative service to
@@ -3551,7 +3551,7 @@ example :
         courtAuthorisesAlternativeService := False
         courtOrderCorrespondsSubstantiallyWithForm42 := False } := by
   simp [Regulation32NonServiceCompliant,
-    LikelihoodAssessment.ApplicantDetermined]
+    LikelihoodAssessment.ServiceRequesterDetermined]
 
 /-- The applicant's conclusion alone must still be positive; actor identity
 cannot substitute for the statutory likelihood assertion. -/
@@ -3575,12 +3575,12 @@ example :
             factsAvailableAtDecision := False
             relevantFactorsConsidered := False
             reasonsRecorded := False }
-          decisionMaker := .applicant
+          decisionMaker := .serviceRequester
           harmOrEventLikely := False }
         courtAuthorisesAlternativeService := False
         courtOrderCorrespondsSubstantiallyWithForm42 := False } := by
   simp [Regulation32NonServiceCompliant,
-    LikelihoodAssessment.ApplicantDetermined]
+    LikelihoodAssessment.ServiceRequesterDetermined]
 
 example :
     Regulation32AmendedDocumentCompliant
