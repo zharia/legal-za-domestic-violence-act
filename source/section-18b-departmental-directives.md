@@ -77,3 +77,8 @@ Two National Assembly question papers ask four of the five issuing departments a
   https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf
 
 The questions establish that these matters were put to the Ministers. They are not answers, reports, proof of non-compliance or proof that final directives do not exist. No conclusion is drawn for Social Development, which is not included in these four questions. The actual ministerial answers and any reports attached or tabled remain outstanding.
+
+
+### 2.5 Terminology used in 2026 parliamentary questions
+
+Question Papers 10 and 11 refer to “directives of section 19A and section 18B”. Section 19A does not itself authorize directives; it governs parliamentary submission and failure reporting for directives issued under sections 18A and 18B. The question papers are evidence of parliamentary scrutiny, but their shorthand is not adopted as the legal source of authority.
