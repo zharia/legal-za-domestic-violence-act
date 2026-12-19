@@ -36,7 +36,7 @@ Likewise, the proposed s 102(2)(e) bar against sole reliance on the same convict
 `DomesticViolence/NationalInstruction.lean` now separates:
 - `FCASection102RegistrarDecisionFacts` / `FCASection102RegistrarDecisionCompliant`: operative pre-amendment s 102(2) safeguards;
 - `FCASection102UncommencedEvidenceSafeguardFacts` / `FCASection102UncommencedEvidenceSafeguardCompliant`: proposed s 102(2)(c) detail;
-- `FCASection102UncommencedAmendmentFacts`, `FCASection102UncommencedPriorCourtSafeguard` and `FCASection102UncommencedInquiryMayProceed`: proposed s 102(2)(e) and s 102(2A), explicitly not current law.
+- `FCASection102UncommencedAmendmentFacts`, `FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard` and `FCASection102UncommencedInquiryMayProceed`: proposed extension of s 102(2)(e) to muzzle-loading firearms and proposed s 102(2A), explicitly not current law.
 
 Regression examples in `DomesticViolence/Verification.lean` test operative safeguards and the separate proposed amendment paths. The NI topic 10(4) purpose inventory remains restricted to the instruction's s 102(1)(a)–(e) reference.
 
