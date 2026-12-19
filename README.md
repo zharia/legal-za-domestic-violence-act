@@ -223,3 +223,8 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 
 **Exact-source regression:** The R.3289 form and regulation registers have been reconciled to the official Gazette's Arrangement of Forms and Arrangement of Regulations. Selected title assertions are part of the Lean verification module. The amendment chronology distinguishes s 19A's immediate commencement from the later general commencement and does not assign a commencement date to uncommenced s 6A.
+
+
+## Current Form 6 schema
+
+`DomesticViolence/Form6CurrentVersion.lean` adds a detailed section/field-group schema for the 7 March 2025 Form 6 replacement, with explicit repeatability and annexure handling. See `source/form6-current-field-schema-r5966.md`. Field-level conditionality, exact PDF coordinates and validation remain tracked separately.
