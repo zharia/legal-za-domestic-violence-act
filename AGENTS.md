@@ -18,6 +18,32 @@ Use these documents in this order:
 
 If two records disagree, do not silently choose one. Identify the inconsistency, verify the underlying primary source, correct all affected records and record the resolution. The checklist controls task status; the README is a navigable summary, not a substitute for the detailed acceptance criteria.
 
+## Scope lock — mandatory, not optional
+
+**The deliverable is the faithful formalisation of the South African Domestic Violence Act 116 of 1998 as enacted and amended, with its operative legal effect established from authoritative sources.** The controlling objective is not to build a general domestic-violence legal knowledge base, a broad criminal-procedure model, a generic compliance platform, or an implementation of every law that happens to be mentioned by an instrument.
+
+The gold path is, in this order:
+
+1. Establish the complete authoritative text of the principal Act, including every amendment, inserted/deleted passage, commencement event, transitional rule and Schedule change (checklist A).
+2. Formalise the Act itself provision by provision: definitions, actors, duties, powers, rights, prohibitions, conditions, exceptions, discretions, offences, remedies and consequences (checklist B).
+3. Only then reconcile regulations, prescribed forms, directives and National Instructions to the extent that they implement, evidence, qualify or are expressly required to understand an Act provision (checklist C and D).
+4. Model external enactments only to the minimum precise extent needed to represent a dependency created by the Act. Prefer a versioned typed interface and an explicit boundary over importing or expanding an unrelated statute (checklist E).
+5. Complete traceability, adversarial verification, documentation and independent legal review (checklist F).
+
+### Scope decision rules
+
+- **The principal Act is the controlling legal subject.** An instrument, website feature, external statute, policy, operational process or attractive technical improvement is not a substitute for completing the Act.
+- **No scope drift.** Do not start, expand or prioritise an adjacent workstream merely because it is mentioned in an existing file, is technically interesting, or appears useful. In particular, do not expand the Firearms Control Act, Criminal Procedure Act or another external enactment beyond a narrowly necessary, source-verified interface to a specific DVA provision or instrument paragraph.
+- **Ancillary work must be dependency-led.** Before touching an external or delegated instrument, identify the exact DVA provision it implements or depends upon, the precise unresolved acceptance criterion, and why the task cannot be completed without that work. If that link cannot be stated, do not do the work.
+- **Do not let the current codebase dictate the legal scope.** Existing modules, inventories, declarations and prior commits are implementation artefacts, not authority to broaden the deliverable. Audit them against the Act and remove, narrow or quarantine irrelevant overreach when appropriate; do not perpetuate it merely because it exists.
+- **The next task is selected from the controlling checklist, not invented ad hoc.** Work the earliest incomplete item in the prescribed dependency order: A before B, B before C/D, C/D before E, and F as cross-cutting verification/documentation. Within a group, honour explicit dependencies and blockers. Do not skip ahead to a convenient or interesting task.
+- **No silent reprioritisation.** If the next item is blocked, document the exact missing evidence and move only to the next checklist item whose dependencies are genuinely independent. Do not replace the blocked item with unrelated work.
+- **User scope instructions prevail.** A user instruction that narrows or corrects scope must be applied immediately to the current task and recorded where durable. Do not require the user to repeat an established scope boundary. Only the user may authorise a material expansion beyond the gold path.
+- **Every task must state its DVA anchor.** Before implementation, record the DVA section/subsection/paragraph (or explain that the task is a cross-cutting A/F control), checklist ID, acceptance criterion and source. If no such anchor or cross-cutting control exists, the task is out of scope.
+- **A task is not complete because adjacent work is complete.** Do not report progress in an external statute or delegated instrument as progress on the Act's own operative semantics unless the exact dependency is demonstrated.
+
+When uncertain, stop before editing and resolve the scope against the checklist and this section. Do not ask the user to adjudicate scope that these rules already settle.
+
 ## 2. Core legal and modelling principles
 
 - Work from primary legal sources: Acts as assented/published, Government Gazettes, commencement proclamations, regulations, official directives, prescribed forms and authoritative parliamentary records. Prefer official government and Parliament repositories.
@@ -34,6 +60,7 @@ If two records disagree, do not silently choose one. Identify the inconsistency,
 
 ## 3. Required workflow for every task
 
+0. **Apply the scope lock.** Read the scope lock above and the README gold-path statement. Identify the next incomplete checklist item in dependency order and its exact DVA anchor. Reject adjacent work that is not necessary to close that item. Do not reinterpret the project as a general legal-instrument formalisation.
 1. **Select a checklist item.** State its ID and inspect its current status, dependencies, acceptance criteria and related unresolved issues. Work in the prescribed execution order: primary sources/currency (A), operative semantics (B), delegated instruments (C), forms/data flows (D), external enactments (E), verification/release governance (F).
 2. **Inspect before editing.** Read the relevant official source, source note, Lean module, tests, ontology concepts, decisions and related documentation. Search for every occurrence of the affected concept and every downstream theorem/projection.
 3. **Establish the legal proposition.** Write down the exact actor, trigger, modality, conditions, exceptions, timing, consequence and source locator. Identify uncertainties and keep them explicit.
