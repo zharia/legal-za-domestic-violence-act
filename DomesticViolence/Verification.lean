@@ -1674,7 +1674,7 @@ example (e : Section19ARegulationsReportingEvidence)
       e.initialNecessaryRegulationsSubmissionDateVerified ∧
       e.ministerFailureReportBy28February2023Obtained :=
   ⟨r7372_corrected_atc_record_is_required e h,
-    e.initialNecessaryRegulationsSubmissionDateVerified,
+    r7372_initial_regulations_submission_date_is_required e h,
     r7372_section19a_failure_report_is_separate e h⟩
 
 end DomesticViolenceAct
