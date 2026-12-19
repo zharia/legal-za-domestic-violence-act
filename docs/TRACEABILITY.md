@@ -823,3 +823,13 @@ The collation audit also records textual differences between the enacted Gazette
 - **s 1(2)(c):** personal attribution to a respondent who uses a third-party actor. Partially represented by `ThirdPartyAttribution` and `RespondentDefinitionAssessment`, with verification cases. See `source/section-1-complainant-respondent-third-party-definitions.md`.
 
 Do not infer full s 1(2) coverage from the paragraph (c) model. The minimum (a)/(b) interface is deferred until A1/A2 source reconstruction is complete; no general Protection from Harassment Act formalisation is authorised.
+
+
+## Act 31 of 2008 — DVA court-definition source verification (20 December 2026)
+
+| DVA anchor | Amending source | Operative interval | Source-to-model consequence | Status |
+|---|---|---|---|---|
+| s 1, definition of “court” | Act 31 of 2008, Schedule 1, Act 116 of 1998 row, item 1; GG 31579, 5 Nov 2008 | 9 Aug 2010 to 14 Apr 2023 | Removes the former family-court alternative; does not add regional-division courts to the DVA definition. Superseded by Act 14 of 2021 s 2 whole-section substitution. | Primary Gazette wording and commencement verified; full historical text/model reconciliation remains open. |
+| s 1, definition of “court” — commencement | Proclamation R.41 of 2010, GG 33448, folio 3 | Effective 9 Aug 2010 | Chronology boundary is explicit in the proclamation. Gazette publication-date metadata conflict (2 Aug facsimile vs 6 Aug landing page) is U-054. | Effective date verified; publication metadata clarification outstanding. |
+
+Source audit: `source/act31-2008-dva-court-definition-audit.md`. No separate DVA protection-order transitional rule is identified in Act 31 ss 9–10; those provisions address legacy Divorce Courts and institutional conversion. Do not infer a DVA-specific savings effect without legal authority.
