@@ -1349,3 +1349,10 @@ Strengthened topic 10(2)(a): the no-warrant entry gateway now requires both the 
 
 
 **Scope boundary:** the completed topic 10(4) increment models CPA ss 20, 22 and 27. CPA s 25(1)–(3) premises-entry authority/warrantless-entry conditions remain explicitly open because FCA s 110(1) applies Chapter 2 to entry as well as search and seizure. The s 22 model is not represented as a complete premises-entry analysis.
+
+
+### C8 — Topic 10(4) CPA s 25 premises-entry integration (19 December 2026)
+
+Added typed CPA s 25(1) warrant and s 25(3) warrantless-entry assessments to the topic 10(4) model. The warrant gateway requires sworn information and reasonable grounds, with the s 25(1A) listed-offence exception confined to territorial competence. The warrantless route requires a supported SAPS-member reasonable-belief assessment that a warrant would issue and that delay would defeat its object. Execution now carries reasonable-time, purpose, CPA s 20 article-ground, and consequential-seizure constraints. Topic 10(4) distinguishes s 22 warrantless search from s 25 premises entry and recognises the s 25 warrant route as well as s 25(3) warrantless entry. Added regressions for valid warrant entry, valid s 25(3) entry, missing urgency, unsupported belief, territorial exception and failure, invalid article/seizure purpose, and non-entry cases. The DVA s 3A interrogation/statement entry power remains expressly separate.
+
+Model commit: cf1bb21ca9f65cb7a631a092713591fba3915eeb. Verification commits: 1d0dfc2999169dfa2ee1f89cefde133d94b90de7, 9f1d715540dd6a757b4ffd9c3647d1c31e8374d0 and b60e0f7fad06cffd2fe760edef59531ec88ab659. CI validation is pending; the implementation is not marked complete until the pinned workflow passes. The unresolved construction question—how FCA s 110(1)'s "without warrant" wording interacts with Chapter 2's s 25 warrant route—remains explicitly assigned for legal review.
