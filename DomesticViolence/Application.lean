@@ -118,4 +118,184 @@ theorem section4_clerk_must_immediately_submit_application_and_affidavits
     f.applicationSubmittedToCourt ∧ f.supportingAffidavitsSubmitted :=
   h hOrdinary
 
+/-- Section 4A(1): the complainant and respondent must share a joint
+residence, and the application must fall within one of the three statutory
+procedural windows. -/
+inductive Section4ASubmissionWindow
+  | withSection4Application
+  | beforeFinalOrderOrDischargeWithoutInterimOrder
+  | whileInterimOrFinalOrderInForce
+  deriving DecidableEq, Repr
+
+structure Section4AApplicationFacts where
+  complainantAndRespondentShareJointResidence : Prop
+  submissionWindow : Section4ASubmissionWindow
+  prescribedFormAndManner : Prop
+  courtHasJurisdiction : Prop
+
+def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
+  f.complainantAndRespondentShareJointResidence ∧
+    f.prescribedFormAndManner ∧ f.courtHasJurisdiction
+
+theorem section4a_application_requires_joint_residence
+    (f : Section4AApplicationFacts) (h : Section4AApplicationPermitted f) :
+    f.complainantAndRespondentShareJointResidence := h.1
+
+/-- Section 4A(2): the application uses either clerk filing or the court's
+electronic address. -/
+inductive Section4ALodgement
+  | withCourtClerk
+  | electronicCourtAddress
+  deriving DecidableEq, Repr
+
+/-- Section 4A(3): supporting affidavits from persons with knowledge may
+accompany the application; they are not made a universal precondition. -/
+structure Section4ASupportingEvidence where
+  personHasKnowledgeOfMatter : Prop
+  affidavitAccompaniesApplication : Prop
+
+def Section4ASupportingEvidencePermitted (f : Section4ASupportingEvidence) : Prop :=
+  f.personHasKnowledgeOfMatter ∧ f.affidavitAccompaniesApplication
+
+/-- Sections 4A(4)-(5): clerk submission and court consideration are each
+required as soon as reasonably possible. The court may receive further
+evidence, including oral evidence or affidavits, which enters the record. -/
+structure Section4AProcessingFacts where
+  applicationLodged : Prop
+  clerkSubmitsAsSoonAsReasonablyPossible : Prop
+  courtConsidersAsSoonAsReasonablyPossible : Prop
+  additionalEvidenceReceived : Prop
+  additionalEvidenceFormsPartOfRecord : Prop
+
+def Section4AProcessingCompliant (f : Section4AProcessingFacts) : Prop :=
+  f.applicationLodged →
+    (f.clerkSubmitsAsSoonAsReasonablyPossible ∧
+      f.courtConsidersAsSoonAsReasonablyPossible ∧
+      (f.additionalEvidenceReceived → f.additionalEvidenceFormsPartOfRecord))
+
+/-- Section 4A(6): both statutory grounds must be supported by information
+on oath or affirmation in the application and any additional evidence.
+Issuance remains discretionary ("may"). -/
+structure Section4ANoticeIssuanceFacts where
+  informationOnOathOrAffirmation : Prop
+  reasonableGroundsJointResidence : Prop
+  reasonableGroundsToSuspectPersonalSafetyThreat : Prop
+
+def Section4ANoticeIssuanceGateway (f : Section4ANoticeIssuanceFacts) : Prop :=
+  f.informationOnOathOrAffirmation ∧
+    f.reasonableGroundsJointResidence ∧
+    f.reasonableGroundsToSuspectPersonalSafetyThreat
+
+theorem section4a_notice_requires_both_safety_and_residence_grounds
+    (f : Section4ANoticeIssuanceFacts)
+    (h : Section4ANoticeIssuanceGateway f) :
+    f.reasonableGroundsJointResidence ∧
+      f.reasonableGroundsToSuspectPersonalSafetyThreat := ⟨h.2.1, h.2.2⟩
+
+/-- Section 4A(7): the court may direct the station commander to deploy a
+subordinate member for a specified period and subject to specified conditions.
+Each listed action is separately selectable. -/
+structure Section4AMonitoringTerms where
+  stationCommanderServesComplainantArea : Prop
+  periodSpecified : Prop
+  conditionsSpecified : Prop
+  electronicWellbeingContacts : Prop
+  regularResidenceVisitsAndPrivateCommunication : Prop
+  memberPreventedFromSeeingComplainant : Prop
+  entryToSeeAndCommunicatePrivately : Prop
+  forceReasonablyRequiredToOvercomeResistance : Prop
+
+def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
+  f.stationCommanderServesComplainantArea ∧ f.periodSpecified ∧
+    f.conditionsSpecified ∧
+    (f.memberPreventedFromSeeingComplainant →
+      (f.entryToSeeAndCommunicatePrivately ∧
+        f.forceReasonablyRequiredToOvercomeResistance))
+
+theorem section4a_entry_and_force_are_conditioned_on_prevention
+    (f : Section4AMonitoringTerms)
+    (hPrevented : f.memberPreventedFromSeeingComplainant)
+    (h : Section4AMonitoringTermsCompliant f) :
+    f.entryToSeeAndCommunicatePrivately ∧
+      f.forceReasonablyRequiredToOvercomeResistance :=
+  h.2.2.2 hPrevented
+
+/-- Section 4A(8): notice service is owed to both station commander and
+respondent, but the electronic-contact annexure must not be disclosed to
+the respondent. -/
+structure Section4ANoticeServiceFacts where
+  servedOnStationCommander : Prop
+  servedOnRespondent : Prop
+  annexureDisclosedToRespondent : Prop
+
+def Section4ANoticeServiceCompliant (f : Section4ANoticeServiceFacts) : Prop :=
+  f.servedOnStationCommander ∧ f.servedOnRespondent ∧
+    ¬ f.annexureDisclosedToRespondent
+
+theorem section4a_annexure_must_remain_withheld_from_respondent
+    (f : Section4ANoticeServiceFacts)
+    (h : Section4ANoticeServiceCompliant f) :
+    ¬ f.annexureDisclosedToRespondent := h.2.2
+
+/-- Section 4A(9): complainant notification of the outcome is mandatory;
+after notice service/return, further notification and a certified copy are
+required. The application, notice, returns and service on the station
+commander are repository records. -/
+structure Section4AClerkAdministrationFacts where
+  applicationOutcomeNotified : Prop
+  noticeIssued : Prop
+  noticeServedOnRespondentOrReturnReceived : Prop
+  complainantNotifiedOfService : Prop
+  certifiedNoticeCopyForwardedToComplainant : Prop
+  applicationCaptured : Prop
+  noticeCaptured : Prop
+  returnOfServiceCaptured : Prop
+  stationCommanderServiceCaptured : Prop
+  otherPrescribedInformationCaptured : Prop
+
+def Section4AClerkAdministrationCompliant
+    (f : Section4AClerkAdministrationFacts) : Prop :=
+  f.applicationOutcomeNotified ∧
+    (f.noticeIssued ∧ f.noticeServedOnRespondentOrReturnReceived →
+      (f.complainantNotifiedOfService ∧
+        f.certifiedNoticeCopyForwardedToComplainant)) ∧
+    f.applicationCaptured ∧ f.noticeCaptured ∧ f.returnOfServiceCaptured ∧
+    f.stationCommanderServiceCaptured ∧ f.otherPrescribedInformationCaptured
+
+/-- Section 4A(10): the member's execution of residence visits/entry is
+subject to the prescribed manner; this is not a general entry power. -/
+structure Section4AExecutionFacts where
+  noticeDirectsVisitOrEntry : Prop
+  memberExecutesInPrescribedManner : Prop
+
+def Section4AExecutionCompliant (f : Section4AExecutionFacts) : Prop :=
+  f.noticeDirectsVisitOrEntry → f.memberExecutesInPrescribedManner
+
+/-- Section 4A(11): at expiry, the station commander or delegate must file
+the prescribed report with the clerk in the prescribed manner. -/
+structure Section4AExpiryReportFacts where
+  noticePeriodExpired : Prop
+  filedByStationCommanderOrDelegate : Prop
+  prescribedInformationIncluded : Prop
+  filedWithClerkInPrescribedManner : Prop
+
+def Section4AExpiryReportDuty (f : Section4AExpiryReportFacts) : Prop :=
+  f.noticePeriodExpired →
+    (f.filedByStationCommanderOrDelegate ∧
+      f.prescribedInformationIncluded ∧ f.filedWithClerkInPrescribedManner)
+
+/-- Section 4A(12): National Commissioner must consult the Director-General
+and issue such national instructions as may be necessary under section 18(3). -/
+structure Section4ANationalInstructionFacts where
+  directorGeneralConsulted : Prop
+  necessaryInstructionsIssued : Prop
+
+def Section4ANationalInstructionDuty (f : Section4ANationalInstructionFacts) : Prop :=
+  f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued
+
+theorem section4a_national_instruction_requires_consultation_and_issuance
+    (f : Section4ANationalInstructionFacts)
+    (h : Section4ANationalInstructionDuty f) :
+    f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued := h
+
 end DomesticViolenceAct
