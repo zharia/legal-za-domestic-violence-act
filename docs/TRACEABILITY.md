@@ -427,6 +427,10 @@ R.5966, GG 52228 (7 March 2025), Form 6A, printed pp. 31–34. `DomesticViolence
 53 fields now have a total data-type mapping in Regulations.lean, alongside group, applicability, multiplicity and privacy metadata. Regression tests cover representative types; exhaustive Lean pattern matching checks the full constructor set. Exact choice values, requiredness, validation and end-to-end isolation remain open.
 
 
+### National Instruction 7/1999 V04.00 topics 1–5 — front matter and definitions
+
+Official SAPS V04.00, Consolidation Notice 06 of 2023, effective 24 April 2023: topic 1 Background p. 2; topic 2 Purpose p. 2; topic 3 Scope p. 3; topic 4 Regulatory framework p. 3; topic 5 Definitions pp. 4–15. Lean: `DomesticViolence/NationalInstructionFrontMatter.lean`. Topics 1–2 are classified as context/interpretive purpose, not standalone duties; topic 3 applies to SAPS members including reservists; topic 4 inventories all 15 listed instruments; topic 5 maps all 23 defined terms to exact printed pages and canonical Act semantic anchors, with separate CSC commander and weapon-definition predicates. External CPA/FCA currency and other incorporated instruments remain E2/C8 dependencies. The topic register in `Instruments.lean` now marks topics 1–5 as front-matter/definition-crosswalk coverage, not source-index-only.
+
 ### National Instruction 7/1999 V04.00 — expanded topic 6–21 models — 19 December 2026
 
 | SAPS NI V04.00 topics 6–21 selected paragraphs | NationalInstruction.lean | source/national-instruction-7-1999-v04-source-audit.md | Verification.lean |
