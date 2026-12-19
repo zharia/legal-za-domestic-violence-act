@@ -771,4 +771,70 @@ theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
     rcases h with ⟨_, _, _, _, _, hExplanation⟩
     exact hExplanation hPossible
 
+
+/-! ## Section 1(1): complainant, respondent and third-party actor
+
+The definition of complainant includes a child in the care of the complainant.
+The child need not independently satisfy the “subjected or allegedly
+subjected” limb. A respondent may be attributed conduct committed or allegedly
+committed through a third-party actor. The third-party actor must not be or
+have been in a domestic relationship with the complainant. -/
+
+structure ComplainantDefinitionAssessment where
+  person : Person
+  principalComplainant : Person
+  principalRelationship : DomesticRelationship
+  principalSubjectedOrAllegedlySubjected : Prop
+  personIsChildInCareOfPrincipal : Prop
+
+def ComplainantDefinitionAssessment.Qualifies
+    (a : ComplainantDefinitionAssessment) : Prop :=
+  a.principalComplainant = a.principalRelationship.complainant ∧
+  (a.person = a.principalComplainant ∨
+    a.personIsChildInCareOfPrincipal) ∧
+  a.principalSubjectedOrAllegedlySubjected
+
+structure RespondentDefinitionAssessment where
+  person : Person
+  relationship : DomesticRelationship
+  committedOrAllegedlyCommittedAct : Prop
+  usedOrAllegedlyUsedThirdPartyActor : Prop
+
+def RespondentDefinitionAssessment.Qualifies
+    (a : RespondentDefinitionAssessment) : Prop :=
+  a.person = a.relationship.respondent ∧
+  (a.committedOrAllegedlyCommittedAct ∨
+    a.usedOrAllegedlyUsedThirdPartyActor)
+
+structure ThirdPartyActorDefinitionAssessment where
+  actor : Person
+  isOrWasInDomesticRelationshipWithComplainant : Prop
+  conspiredOrProcuredOrUsedByRespondent : Prop
+  committedOrAllegedlyCommittedOrAidedAct : Prop
+
+def ThirdPartyActorDefinitionAssessment.Qualifies
+    (a : ThirdPartyActorDefinitionAssessment) : Prop :=
+  ¬ a.isOrWasInDomesticRelationshipWithComplainant ∧
+  a.conspiredOrProcuredOrUsedByRespondent ∧
+  a.committedOrAllegedlyCommittedOrAidedAct
+
+theorem complainant_definition_includes_child_in_care
+    (a : ComplainantDefinitionAssessment)
+    (h : a.Qualifies)
+    (hChild : a.personIsChildInCareOfPrincipal) :
+    a.principalSubjectedOrAllegedlySubjected := h.2.2
+
+theorem respondent_definition_includes_third_party_use
+    (a : RespondentDefinitionAssessment)
+    (h : a.Qualifies)
+    (hThirdParty : a.usedOrAllegedlyUsedThirdPartyActor) :
+    a.person = a.relationship.respondent ∧
+      a.usedOrAllegedlyUsedThirdPartyActor :=
+  ⟨h.1, h.2.resolve_left (fun hAct => False.elim (hThirdParty hAct))⟩
+
+theorem third_party_actor_must_be_outside_domestic_relationship
+    (a : ThirdPartyActorDefinitionAssessment)
+    (h : a.Qualifies) :
+    ¬ a.isOrWasInDomesticRelationshipWithComplainant := h.1
+
 end DomesticViolenceAct
