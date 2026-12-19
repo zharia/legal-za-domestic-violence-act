@@ -319,7 +319,8 @@ structure ReasonableSuspicionAssessment where
 
 def ReasonableSuspicionAssessment.Determined
     (a : ReasonableSuspicionAssessment) : Prop :=
-  (a.decisionMaker = .adultReporter ∨
+  (a.decisionMaker = .court ∨
+    a.decisionMaker = .adultReporter ∨
     a.decisionMaker = .functionary ∨
     a.decisionMaker = .peaceOfficer ∨
     a.decisionMaker = .sapsMember) ∧
@@ -328,6 +329,10 @@ def ReasonableSuspicionAssessment.Determined
 def ReasonableSuspicionAssessment.SAPSMemberDetermined
     (a : ReasonableSuspicionAssessment) : Prop :=
   a.decisionMaker = .sapsMember ∧ a.reasonableSuspicionFound
+
+def ReasonableSuspicionAssessment.CourtDetermined
+    (a : ReasonableSuspicionAssessment) : Prop :=
+  a.decisionMaker = .court ∧ a.reasonableSuspicionFound
 
 def ReasonableSuspicionAssessment.Valid
     (a : ReasonableSuspicionAssessment) : Prop :=
@@ -348,6 +353,10 @@ def ReasonableBeliefAssessment.Determined
 def ReasonableBeliefAssessment.PeaceOfficerDetermined
     (a : ReasonableBeliefAssessment) : Prop :=
   a.decisionMaker = .peaceOfficer ∧ a.reasonableBeliefFound
+
+def ReasonableBeliefAssessment.CourtDetermined
+    (a : ReasonableBeliefAssessment) : Prop :=
+  a.decisionMaker = .court ∧ a.reasonableBeliefFound
 
 def ReasonableBeliefAssessment.Valid
     (a : ReasonableBeliefAssessment) : Prop :=
