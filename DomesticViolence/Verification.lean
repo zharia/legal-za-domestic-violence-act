@@ -1939,3 +1939,22 @@ example (a : DisabilityDefinitionAssessment)
   exact hNoDailyLimitation h.1
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Older Persons Act dependency and uncommenced 2025 amendment -/
+
+example :
+    olderPersonAgeDetermination .male 65 = some true :=
+  older_person_male_threshold_is_65
+
+example :
+    olderPersonAgeDetermination .female 60 = some true :=
+  older_person_female_threshold_is_60
+
+example :
+    olderPersonAgeDetermination .notSpecifiedByCurrentDefinition 70 = none :=
+  older_person_unaddressed_category_remains_undetermined
+
+end DomesticViolenceAct
