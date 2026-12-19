@@ -363,3 +363,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **National Instruction topic 14 (19 December 2026):** added Form 1 conditional-handover and language-search acknowledgement regressions, preserving official/non-official language routes, recording and witness requirements. Exact-code CI pending for commit e65f0fb1e57d3ab2b787e477340d940f4c101ef8; C8 remains open.
+
+
+**National Instruction topic 16 (19 December 2026):** expanded incident-record formalisation to distinguish SAPS 508(a)/(b), municipal-police transfers, no-charge/no-arrest reasons, SAPS 264, protection-order files, inspections and disposal. Added positive/negative regressions. External prescripts remain identified dependencies; C8 remains open.
