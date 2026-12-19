@@ -188,7 +188,8 @@ structure NIArrestAtSceneFacts where
   respondentArrestedWithoutWarrant : Prop
   allSuspectedRespondentsArrested : Prop
   sceneSecured : Prop
-  complainantAndRespondentSeparatedWhereNecessary : Prop
+  separationNecessary : Prop
+  complainantAndRespondentSeparated : Prop
 
 def NIParagraph10_3bDiscretionaryArrestAvailable
     (f : NIArrestAtSceneFacts) : Prop :=
@@ -203,7 +204,8 @@ def NIParagraph10_3cMandatoryArrestRequired
     f.reasonableSuspicionAssessment.SAPSMemberDetermined
 
 def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
-  f.sceneSecured ∧ f.complainantAndRespondentSeparatedWhereNecessary ∧
+  f.sceneSecured ∧
+    (f.separationNecessary → f.complainantAndRespondentSeparated) ∧
     (f.respondentArrestedWithoutWarrant →
       NIParagraph10_3bDiscretionaryArrestAvailable f ∨
         NIParagraph10_3cMandatoryArrestRequired f) ∧
