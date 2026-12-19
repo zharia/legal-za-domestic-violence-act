@@ -1966,9 +1966,9 @@ example :
       (fun topic => topic.number = 9 ∨ topic.number = 10 ∨
         topic.number = 11 ∨ topic.number = 12 ∨ topic.number = 13 ∨
         topic.number = 14 ∨ topic.number = 15 ∨ topic.number = 16 ∨
-        topic.number = 19)).all
+        topic.number = 19 ∨ topic.number = 21)).all
       (fun topic => topic.coverage = .expandedOperationalClusters) = true :=
-  national_instruction_topics_nine_through_sixteen_and_nineteen_expanded
+  national_instruction_topics_nine_through_sixteen_nineteen_and_twentyone_expanded
 
 
 /-! ## National Instruction topic 14 Form 1 language and acknowledgement regressions -/
