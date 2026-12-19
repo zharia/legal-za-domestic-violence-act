@@ -193,3 +193,8 @@ Section 18(5)(a)–(b) uses the commencement of the principal Act, not the comme
 
 
 Historical evidence for section 18(5)(a) now includes the Justice Department 1999 annual report and a 2003 National Assembly debate referring to a “National Directive on Domestic Violence”. These are evidence of development/existence by 2003, not proof of the first submission to Parliament by 15 June 2000. The 2025 Ministerial statement remains a separate later tabling assertion. The historical evidence gate is formalised in `Section18InitialSubmissionEvidence`.
+
+
+### National Instruction V04.00 page-located index
+
+`nationalInstruction7TopicEntries` in `DomesticViolence/Instruments.lean` now maps all 21 numbered topics to their official V04.00 PDF page ranges and conservative coverage status. Verification proves the page ranges lie within the 57-page source and that the titles match the complete contents list. This remains a navigation/coverage index, not paragraph-level semantic formalisation.
