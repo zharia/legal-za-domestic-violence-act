@@ -19,6 +19,7 @@ import DomesticViolence.ElectronicCommunications
 import DomesticViolence.Repository
 import DomesticViolence.NationalInstruction
 import DomesticViolence.FormSchemas
+import DomesticViolence.Schedule
 import DomesticViolence.ProtectionOrders
 import DomesticViolence.FinalOrders
 
