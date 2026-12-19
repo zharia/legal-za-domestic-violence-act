@@ -8,7 +8,7 @@ inductive Section17Subsection1Offence
   | contraventionOfSection7OrderTerm
   | identityRevealingPublicationUnderSection11_2_a
   | failureToComplyWithSection11_2_bDirection
-  | wilfullyFalseMaterialStatementInSection8_4_aAffidavit
+  | wilfullyFalseMaterialStatementInAffidavitOrDeclaration
   deriving DecidableEq, Repr
 
 structure Section17Subsection1Facts where
@@ -17,6 +17,7 @@ structure Section17Subsection1Facts where
   publishesInformationThatMayIdentifyParty : Prop
   failsToComplyWithCourtPublicationDirection : Prop
   affidavitMadeUnderSection8_4_a : Prop
+  declarationRelatingToAnyApplicationUnderAct : Prop
   statementFalseInMaterialRespect : Prop
   statementMadeWilfully : Prop
 
