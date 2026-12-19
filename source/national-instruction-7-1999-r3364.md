@@ -36,6 +36,11 @@ The published contents identify all 21 numbered topics. The complete list is enc
 14. Provide complainant with Form J471 (Form 1) and explain its content
 15. Specific powers and duties of members in terms of the Act
 16. Keeping of records relating to incidents of domestic violence
+17. Complaints regarding non-compliance by members and notification to the Civilian Secretariat of Police Service
+18. Keeping records and reporting on complaints against members for failure to comply with the Act or National Instruction
+19. Reporting on incidents of domestic violence
+20. Incidents of domestic violence where a member is involved
+21. Implementation
 
 The instruction has detailed subparagraphs and operational provisions beyond this high-level contents index. The list above is not a claim that the 57 pages have been fully semantically modelled.
 
