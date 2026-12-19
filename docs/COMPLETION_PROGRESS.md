@@ -1607,3 +1607,6 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 - Updated the primary amendment chronology, controlling checklist and traceability register. No Lean code changed and no general external-Act formalisation was undertaken.
 
 **Status:** source-audit increment complete; A1/A2 remain open. The provision-to-model semantic audit and full Act redline remain outstanding.
+
+
+**Exact-head verification boundary:** the documentation increment was committed on `main` at `0f92666539da3ad51dbaa1a1ee368d7c7eb65271`. The push-event workflow query returned no Actions run for that exact SHA. The increment changes five Markdown files only; no Lean source, test or workflow file changed. The five files were re-fetched from `main` and checked for the new audit and s 18 version-boundary entries. No new Lean-build result is claimed.
