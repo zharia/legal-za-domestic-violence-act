@@ -90,3 +90,10 @@ This is a partial section 4/4A increment, not completion of the full application
 A dedicated Lean module now formalises key section 5 interim-protection-order thresholds, service and administrative consequences, return-date rules and service-based effectiveness, together with section 5A subpoena essentiality and witness non-compliance offence trigger. See [the source and model note](source/sections-5-5a-interim-orders.md).
 
 This increment does not complete section 6, sections 5B/5C, all service protocols, prescribed-form schemas or the wider procedural lifecycle. The controlling outstanding-work checklist remains authoritative.
+
+
+## Section 6 — final protection orders
+
+A dedicated module now distinguishes the final-order routes after non-appearance with and without an interim order, contested hearings, adjournment and extension, separate complainant non-appearance rules, the final evidentiary threshold, service and repository consequences, effectiveness and appeal/stay treatment. See [the section 6 source and model note](source/section-6-final-protection-order.md).
+
+The model is a partial statutory formalisation. It does not complete the wider sections 7–22, detailed court-service workflows, all external procedural interfaces or independent legal review.
