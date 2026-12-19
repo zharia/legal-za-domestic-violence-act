@@ -107,3 +107,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest full-graph CI:** code commit `384ce06d99f16e2f241ec50196035f3d8c1081af` passed [run 50481834763](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50481834763): pinned Lean toolchain, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the proclamation-evidence-gated section 6A commencement model. Subsequent commits in this tranche are source/documentation updates only.
+
+
+**B2 increment (19 December 2026):** corrected the two s 6A `ActRule` rows to use a dedicated `repositoryEstablishmentAndGovernance` legal-effect constructor instead of the unrelated `referralAndRiskAssessment` category. Added a regression that checks the s 6A(1) catalogue row and both branches of the proclamation-evidence status function. This is one targeted catalogue correction, not completion of the 92-row semantic audit.
