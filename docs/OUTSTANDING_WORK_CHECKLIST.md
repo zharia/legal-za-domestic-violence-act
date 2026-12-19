@@ -403,3 +403,21 @@ The source audit `source/act14-2021-s20-schedule-audit.md` records the four rows
 The Gazette page image confirms paragraph (q) in the Criminal Procedure Act row. The OCR layer's isolated “(g)” is not enacted text; the working consolidated Schedule already correctly identifies (q). The Protection from Harassment Act row's deletion of “or stalking” does not remove stalking from DVA harassment: Act 14 s 2 retains stalking within harassment while deleting the standalone definition/list item.
 
 **Disposition:** this closes a bounded Schedule-source inspection and transcription check only. No external Act is being formalised. A1/A2 remain open for complete Act-wide redline, all amendment/commencement intervals, transitional/savings reconciliation and independent legal review. No Lean code or tests changed.
+
+
+## A1/A2 — Act 14 of 2021 sections 3–8 primary-source tranche (20 December 2026)
+
+**DVA anchors:** ss 2(c), 2A, 2B, 3, 3A, 4 and 4A.  
+**Amending source:** Act 14 of 2021 ss 3–8, GG 45824, printed folios 18–26.  
+**Acceptance performed:** reconcile each amendment's target and operative delta; inspect the corresponding official Gazette page images; compare the current working transcription and preserve statutory modality, conditions and exceptions.
+
+The source audit `source/act14-2021-sections-3-to-8-amendment-audit.md` records the seven affected DVA provisions. Particular distinctions preserved include:
+- the functionary regime under s 2A and residual adult reporting regime under s 2B;
+- discretionary arrest under s 3(1) versus mandatory arrest under s 3(2), with different offence thresholds;
+- the tightly conditioned evidence-gathering entry power in s 3A;
+- the consent, best-interests and inability-to-consent routes for representative applications under s 4; and
+- the joint-residence and personal-safety thresholds, execution powers, confidentiality and reporting duties under s 4A.
+
+The Gazette images for printed folios 18, 20, 22, 24 and 26 were inspected. The working consolidated transcription contains the corresponding provisions and amendment annotations. This closes the targeted source collation/image check for this tranche only. It is not a line-by-line redline of the whole amending Act and does not establish that existing Lean predicates fully represent these rules.
+
+**Disposition:** A1/A2 remain open. The provision-to-model audit, full Act-wide redline, historical version intervals and independent legal review remain outstanding. No Lean code or tests changed.
