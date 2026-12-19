@@ -1249,3 +1249,8 @@ No proof holes or CI checks were bypassed. Intermediate failures were resolved a
 - Topic 20 commander-notification/SAPS 508(c) trigger commits 71e72b8a622c4cb446336097627135e1a76ed958 and fec49d37da130c8640e6ad282c8817298bea74ae passed runs 50514380504 and 50514405795 respectively.
 
 The latest code milestone is green. Documentation-only changes after it are being checked separately; no claim is made that the latest README commit has already completed CI.
+
+
+### C8 — National Instruction topic 21 actor attribution and trigger correction (19 December 2026)
+
+Reconciled topic 21(1) directly against the official V04.00 PDF, printed p. 57. The source trigger is a member's contravention of the National Instruction, not a general Act-contravention trigger. Refined `NIProvincialImplementationOversightFacts` to separate Provincial Commissioner monitoring, the Instruction-specific trigger, the Commissioner's duty to ensure the member's commander institutes disciplinary steps, and the commander's resulting action. Criminal-charge action is separately attributed and conditional on applicability. Topic 21(2) remains permissive. Added positive, negative and conditional-boundary regressions. Updated the source audit, ontology, traceability and controlling checklist. Code commits: model `030a6c05e489e7e68cbad1da2f3ed1a748383929`; regressions `aa641ace7fc6308a8d39128dc8ac319af9134ef7`. Exact-head CI has not yet been confirmed; do not close C8.
