@@ -28,3 +28,10 @@
 ## Code and tests
 
 DomesticViolence/RegulationSemantics.lean contains the typed rules and positive/negative regressions are in DomesticViolence/Verification.lean. The module is imported by the public aggregate DomesticViolence.lean. The exact-code CI result is recorded in the completion progress ledger once the aggregate build and model inventory pass.
+
+
+## Regulations 9–10 — additional substantive model
+
+Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
+
+Regulation 10 now models the Form 9/Form 10 route and the distinct actor/deadline chain: clerk notice within two hours, immediate service on station commander, immediate assignment, member service attempt within 24 hours, and conditional post-attempt branches. Successful service requires immediate complainant contact and a service return as soon as reasonably possible and within 12 hours; non-service requires contact for whereabouts assistance, a reasoned non-service return within 12 hours, and the same clerk notification/capture workflow. The member's Form 11 report includes contact details, injury/threat, property damage/threat, animal harm/threat and medical/shelter referrals. The 24-hour duty is modelled as an attempt, not as a guarantee of successful service.
