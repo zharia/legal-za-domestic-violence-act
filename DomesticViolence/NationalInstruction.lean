@@ -649,8 +649,8 @@ def NICourtOrderedWeaponSeizureCompliant
       (f.weaponDisposedOf → f.disposalAuthorisedByCourtOrder))) ∧
   (f.weaponReturned →
     (f.courtOrderAuthorisesReturn ∧ f.returnConditionsSetByCourt ∧
-      (if f.respondentIsWeaponOwner then f.returnedToRespondent
-       else f.returnedToOwner))) ∧
+      (f.respondentIsWeaponOwner → f.returnedToRespondent) ∧
+      (¬ f.respondentIsWeaponOwner → f.returnedToOwner))) ∧
   (f.finalProtectionOrderIssued →
     (f.clerkNotifiedStationCommanderAndDivisionalCommissioner ∧
       f.stationCommanderDeterminedFirearmAuthorisations ∧
