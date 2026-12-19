@@ -146,3 +146,10 @@ The final appointment, directives, regulations, parliamentary submission and com
 Selected operational duties are now modelled for station-command support directories, complaint reception, private-premises entry, assistance, safety-monitoring, firearms, breach response, service, records, misconduct reporting and member-involved incidents. See [the National Instruction formalisation note](source/national-instruction-7-1999-formalisation.md).
 
 This is not yet a complete paragraph-level model of the 57-page instruction. The remaining detailed operational clauses and cross-referenced National Instructions remain on the outstanding-work checklist.
+
+
+## Prescribed-form field inventories
+
+Typed content/field inventories now cover Forms 1–4, 6, 11, 18 and 19. Form 6 is kept separate from the office-use-only Form 6A attachment, whose 53-entry inventory remains in the regulations module. See [the official-PDF form inventory note](source/prescribed-form-field-schemas-2026-12-19.md).
+
+These are partial field inventories, not fully validated schemas. The remaining forms and field types, conditionality, repeatability, recipients, privacy classes and procedural stages remain outstanding.
