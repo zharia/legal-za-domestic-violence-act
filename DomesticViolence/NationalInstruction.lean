@@ -1138,6 +1138,7 @@ structure NIStationCommanderOperationalControls where
   supportDirectoryReviewedAtLeastEverySixMonths : Prop
   directoryCopiesAvailableInCSCAndPatrolVehicles : Prop
   localStationOrdersIssued : Prop
+  multiStationRadioControlAreaExists : Prop
   radioControlRoomGivenRelevantContactDetails : Prop
   membersReceiveRegularDomesticViolenceTraining : Prop
 
@@ -1146,7 +1147,8 @@ def NIStationCommanderOperationalControlsCompliant
   f.supportDirectoryReviewedAtLeastEverySixMonths ∧
   f.directoryCopiesAvailableInCSCAndPatrolVehicles ∧
   f.localStationOrdersIssued ∧
-  f.radioControlRoomGivenRelevantContactDetails ∧
+  (f.multiStationRadioControlAreaExists →
+    f.radioControlRoomGivenRelevantContactDetails) ∧
   f.membersReceiveRegularDomesticViolenceTraining
 
 /-- Topic 8(4)–(5)(a): reports may be submitted by hand or electronically
