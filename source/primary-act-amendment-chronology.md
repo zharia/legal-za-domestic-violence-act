@@ -1,0 +1,49 @@
+# Primary Act amendment and commencement chronology
+
+**Review date:** 19 December 2026  
+**Status:** Typed chronology added; complete paragraph-by-paragraph reconstruction remains open.
+
+## Source hierarchy and currency warning
+
+The official Justice consolidation of Act 116 of 1998 expressly states that it is updated to GG 48419 dated 14 April 2023. It therefore does not, by itself, include the later amendment to s 17(1)(d) made by s 19 of the Judicial Matters Amendment Act 15 of 2023, published 3 April 2024. The 2024 amendment must be overlaid when constructing the current text.
+
+Official consolidation: https://www.justice.gov.za/legislation/acts/1998-116.pdf  
+South African Government Act page: https://www.gov.za/documents/domestic-violence-act
+
+## Enactment history
+
+| Instrument | Assent / publication | Commencement affecting DVA | DVA change |
+|---|---|---|---|
+| Domestic Violence Act 116 of 1998 | Assent 20 Nov 1998; GG 19537, 2 Dec 1998 | 15 Dec 1999 | Principal Act |
+| Judicial Matters Second Amendment Act 55 of 2003 | Assent 25 Mar 2004; GG 26206, 31 Mar 2004 | 31 Mar 2005 | s 19 inserts DVA s 5(1A), Family Advocate investigation concerning welfare of minor/dependent child |
+| Jurisdiction of Regional Courts Amendment Act 31 of 2008 | Assent 1 Nov 2008; GG 31642, 24 Nov 2008 | 9 Aug 2010 | Schedule amends DVA s 1 definition of “court” |
+| Independent Police Investigative Directorate Act 1 of 2011 | Assent 12 May 2011; GG 34298, 16 May 2011 | 1 Apr 2012 | Schedule amends DVA s 18(4)–(5): Secretariat replaces Independent Complaints Directorate; reporting and disciplinary oversight arrangements |
+| Domestic Violence Amendment Act 14 of 2021 | Assent/publication 28 Jan 2022; GG 45824 | s 19A on 28 Jan 2022; general commencement 14 Apr 2023 | Extensive amendments and inserted ss 2A, 2B, 3A, 4A, 5A–5C, 6A, 18A, 18B, 19A; s 6A excluded from general commencement |
+| Judicial Matters Amendment Act 15 of 2023 | Assent 26 Mar 2024; GG 50430, 3 Apr 2024 | 3 Apr 2024 on publication | s 19 substitutes DVA s 17(1)(d): false material statement in s 8(4)(a) affidavit OR declaration relating to any application under the Act |
+
+## Official source locators
+
+1. **Act 116 of 1998:** official Justice consolidation, front matter and commencement note; Act original assent/commencement; official Gazette 19537.
+   https://www.justice.gov.za/legislation/acts/1998-116.pdf
+2. **Act 55 of 2003:** GG 26206, 31 March 2004, s 19 (printed p. 16) inserts s 5(1A); assent shown as 25 March 2004; consolidation records effective date 31 March 2005.
+   https://www.justice.gov.za/legislation/acts/2003-055.pdf
+3. **Act 31 of 2008:** Schedule, DVA row, amends s 1 definition of “court”; consolidation records effective date 9 August 2010.
+   https://www.justice.gov.za/legislation/acts/2008-031.pdf
+4. **Act 1 of 2011:** Schedule, DVA row, amends s 18(4) and associated s 18(5) reporting provisions; official Government page records commencement 1 April 2012.
+   https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
+5. **Act 14 of 2021:** ss 23–26, including s 19A; official Government Act page records s 19A commencement 28 January 2022 and general commencement 14 April 2023 except s 6A.
+   https://www.justice.gov.za/legislation/acts/2021-014.pdf
+   https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+6. **Act 15 of 2023:** s 19 amends DVA s 17(1)(d); official Gazette 50430, 3 April 2024; Act commencement generally on publication.
+   https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+   https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm
+
+## Formal representation
+
+`DomesticViolence/AmendmentChronology.lean` gives each event separate assent, publication and commencement dates, a commencement mode, affected DVA target and official source locator. The regression suite checks the split commencement of Act 14 of 2021, the still-proclamation-gated s 6A, and the 2024 s 17(1)(d) amendment.
+
+## Remaining chronology work
+
+A2 remains open for a complete provision-by-provision comparison against every amending instrument, the exact historical text for each affected provision, all commencement proclamations and savings/transitional clauses, and a historical interval model. The table is a verified high-level chronology, not the complete redline.
+
+A1 remains open for a complete reconstructed current Act text and paragraph-level disposition. The current official consolidation is not a current consolidation through 2026: it is expressly updated only to 14 April 2023. The 2024 amendment overlay is therefore mandatory; no claim is made that the official consolidation is complete.
