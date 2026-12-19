@@ -143,19 +143,7 @@ structure OrderDistribution where
   chosenStationForwardedCopy : Prop
   repositoryCaptureCompleted : Prop
 
-/-- Variation/set-aside requires written notice, material change and good cause. -/
-structure VariationApplication where
-  writtenNotice : Prop
-  materialChangeInCircumstances : Prop
-  goodCause : Prop
-  properService : Prop
-  applicantIsComplainant : Prop
-  complainantApplicationFreeAndVoluntary : Prop
-
-def VariationEligible (v : VariationApplication) : Prop :=
-  v.writtenNotice ∧ v.materialChangeInCircumstances ∧ v.goodCause ∧
-  v.properService ∧
-  (v.applicantIsComplainant → v.complainantApplicationFreeAndVoluntary)
+/-- Variation/set-aside merits are defined authoritatively in ProceedingsAndCosts.lean; this module does not maintain a parallel Boolean rule. -/
 
 /-- An appeal does not itself suspend execution of a final protection order. -/
 structure AppealState where
@@ -195,10 +183,6 @@ theorem anticipated_return_date_minimum_notice (d : AnticipatedReturnDate)
 theorem order_effect_still_requires_service (st : OrderServiceState)
     (h : OrderHasTakenEffect st) :
     st.issued ∧ st.existenceAndContentServedOnRespondent := h
-
-theorem variation_requires_good_cause_and_material_change
-    (v : VariationApplication) (h : VariationEligible v) :
-    v.materialChangeInCircumstances ∧ v.goodCause := ⟨h.2.1, h.2.2.1⟩
 
 theorem no_automatic_appeal_stay (a : AppealState)
     (hAppeal : a.appealNoted)
