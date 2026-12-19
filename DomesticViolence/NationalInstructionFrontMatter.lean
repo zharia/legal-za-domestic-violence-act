@@ -302,15 +302,56 @@ structure NIEducatorDefinitionAssessment where
   institution : NIEducationalInstitution
   teachesEducatesOrTrains : Prop
   providesProfessionalEducationalServices : Prop
+  providesProfessionalTherapy : Prop
+  providesEducationalPsychologicalServices : Prop
+
+def NIEducationalInstitution.isSchool :
+    NIEducationalInstitution → Bool
+  | .publicSchool | .independentSchool => true
+  | _ => false
 
 def NIEducatorDefinitionQualifies
     (a : NIEducatorDefinitionAssessment) : Prop :=
-  a.teachesEducatesOrTrains ∨ a.providesProfessionalEducationalServices
+  a.teachesEducatesOrTrains ∨
+    a.providesProfessionalEducationalServices ∨
+    (a.institution.isSchool = true ∧
+      (a.providesProfessionalTherapy ∨
+        a.providesEducationalPsychologicalServices))
 
-theorem ni_educator_requires_teaching_or_professional_educational_service
+theorem ni_educator_requires_a_listed_qualifying_activity
     (a : NIEducatorDefinitionAssessment)
     (h : NIEducatorDefinitionQualifies a) :
-    a.teachesEducatesOrTrains ∨ a.providesProfessionalEducationalServices := h
+    a.teachesEducatesOrTrains ∨
+      a.providesProfessionalEducationalServices ∨
+      (a.institution.isSchool = true ∧
+        (a.providesProfessionalTherapy ∨
+          a.providesEducationalPsychologicalServices)) := h
+
+theorem ni_educator_therapy_is_school_limited
+    (a : NIEducatorDefinitionAssessment)
+    (h : NIEducatorDefinitionQualifies a)
+    (notTeachingOrProfessionalService :
+      ¬ (a.teachesEducatesOrTrains ∨
+        a.providesProfessionalEducationalServices))
+    (therapyOnly : a.providesProfessionalTherapy)
+    (noEducationalPsychology : ¬ a.providesEducationalPsychologicalServices) :
+    a.institution.isSchool = true := by
+  rcases h with h | h | ⟨hSchool, hSpecial⟩
+  · exact False.elim (notTeachingOrProfessionalService (Or.inl h))
+  · exact False.elim (notTeachingOrProfessionalService (Or.inr h))
+  · exact hSchool
+
+theorem ni_educator_non_school_therapy_alone_does_not_qualify
+    (a : NIEducatorDefinitionAssessment)
+    (notSchool : a.institution.isSchool = false)
+    (notTeachingOrProfessionalService :
+      ¬ (a.teachesEducatesOrTrains ∨
+        a.providesProfessionalEducationalServices))
+    (therapyOnly : a.providesProfessionalTherapy)
+    (noEducationalPsychology : ¬ a.providesEducationalPsychologicalServices) :
+    ¬ NIEducatorDefinitionQualifies a := by
+  simp [NIEducatorDefinitionQualifies, notSchool,
+    notTeachingOrProfessionalService, noEducationalPsychology]
 
 theorem ni_educator_institution_inventory_complete :
     [NIEducationalInstitution.publicSchool,
