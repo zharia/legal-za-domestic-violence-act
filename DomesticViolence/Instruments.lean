@@ -214,8 +214,8 @@ def section18FirstSubmissionDeadline : StatutoryCalendarDate :=
   ⟨2023, 10, 14⟩
 
 structure Section18ReportingFacts where
-  ndppPolicySubmittedBySixMonths : Prop
-  sapsInstructionsSubmittedBySixMonths : Prop
+  initialNdppPolicyAndDirectivesSubmittedBy15June2000 : Prop
+  initialSapsInstructionsSubmittedBy15June2000 : Prop
   secretariatReportsSubmittedEverySixMonths : Prop
   sapsReportsSubmittedEverySixMonths : Prop
   secretariatReportsIncludeMatterCountsAndParticulars : Prop
@@ -225,8 +225,8 @@ structure Section18ReportingFacts where
   sapsReportsIncludeStepsOnSecretariatRecommendations : Prop
 
 def Section18FirstSubmissionsCompliant (f : Section18ReportingFacts) : Prop :=
-  f.ndppPolicySubmittedBySixMonths ∧
-  f.sapsInstructionsSubmittedBySixMonths
+  f.initialNdppPolicyAndDirectivesSubmittedBy15June2000 ∧
+  f.initialSapsInstructionsSubmittedBy15June2000
 
 def Section18SixMonthlyReportingCompliant (f : Section18ReportingFacts) : Prop :=
   f.secretariatReportsSubmittedEverySixMonths ∧
@@ -238,8 +238,8 @@ def Section18SixMonthlyReportingCompliant (f : Section18ReportingFacts) : Prop :
   f.sapsReportsIncludeStepsOnSecretariatRecommendations
 
 theorem section18_first_submission_dates :
-    section18CommencementDate = ⟨2023,4,14⟩ ∧
-    section18FirstSubmissionDeadline = ⟨2023,10,14⟩ := by
+    section18CommencementDate = ⟨1999,12,15⟩ ∧
+    section18FirstSubmissionDeadline = ⟨2000,6,15⟩ := by
   decide
 
 theorem section18_first_submissions_require_both_policy_and_saps_instructions
