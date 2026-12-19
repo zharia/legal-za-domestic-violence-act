@@ -728,3 +728,12 @@ Added typed field/content inventories to DomesticViolence/FormSchemas.lean for F
 Source audit: source/forms-5-15-field-schema-audit.md. Checklist, traceability register and formalisation guide updated. These are content/field inventories, not yet complete executable form schemas: required/optional/conditional metadata, field types/cardinality, validation, actors/recipients, page coordinates, privacy classifications and end-to-end form scenarios remain open. Forms 16–17 and 20–42 still need inventories.
 
 **Code verification:** commit 26c742222ff5149007c0fbc32e60e282287bcc4b passed pinned Lean CI, including aggregate build and model inventory. This commit includes the new Form 5, 7–10 and 12–15 inventory assertions.
+
+
+## Prescribed-form inventory coverage — Forms 1–42 (19 December 2026)
+
+FormSchemas.lean now has explicit field/content inventories for every Annexure Form 1–42. The inventory batches are documented in source/forms-5-15-field-schema-audit.md, source/forms-16-28-field-schema-audit.md and source/forms-29-42-field-schema-audit.md. Form 6A remains a separate 53-entry office-use-only schema, not an Annexure Form 43 and not part of the respondent-served Form 6.
+
+Compile-time counts and targeted assertions cover the new Forms 5, 7–10, 12–17, 20–42 inventories. Code checkpoint commit 39d185680927c7b88f499fdcbad4c1910727ceac passed pinned Lean CI run [50488059073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488059073), including aggregate build and model inventory.
+
+**D3 status remains PARTIAL:** these are structured inventories, not fully executable forms. Required/optional/conditional status, exact field datatypes/cardinality, conditional visibility, validation, actors/recipients, page coordinates, privacy classification, cross-form referential constraints and end-to-end scenarios remain outstanding. D4 (Form 6A exact schema/office-use boundary) also remains open.
