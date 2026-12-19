@@ -888,3 +888,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Identification outcome vs duty:** the station commander must undertake the prescribed liaison/identification exercise; a positive result (an organisation actually willing and able) is not itself a condition of compliance. Per-organisation data collection is triggered only when such organisations are identified.
+
+
+- **Complaint reception and dispatch:** all reports to SAPS must be taken seriously and not turned away; professional treatment/reassurance applies when a person reports to a member. The dispatch/crew-briefing duty is conditional on the specific telephone or third-party in-person report modes in topic 8(8)–(9), rather than every report.
