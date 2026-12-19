@@ -1779,6 +1779,53 @@ example (f : NIMandatoryArrestThresholdFacts)
     NIParagraph10_3cThreshold f ∧ ¬ ActSection3_2Threshold f :=
   ni_threshold_can_be_satisfied_without_act_threshold f ni notAct
 
+
+/-- NI paragraph 10(3)(c) attributes its reasonable-suspicion formulation
+to the SAPS member; it is not satisfied by an unrelated peace officer. -/
+example :
+    NIParagraph10_3cThreshold
+      { instructionSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        actBeliefAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableBeliefFound := False } } := by
+  simp [NIParagraph10_3cThreshold,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- The Act's section 3(2) reasonable-grounds belief is separately
+attributed to the peace officer, not the SAPS member under the Instruction. -/
+example :
+    ¬ ActSection3_2Threshold
+      { instructionSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        actBeliefAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          reasonableBeliefFound := True } } := by
+  simp [ActSection3_2Threshold,
+    ReasonableBeliefAssessment.PeaceOfficerDetermined]
+
 example : nationalInstructionV04Source.pageCount = 57 := by decide
 example : nationalInstructionV04Source.numberedTopics = 21 := by decide
 
@@ -2043,6 +2090,24 @@ end DomesticViolenceAct
 namespace DomesticViolenceAct
 
 /-! ## National Instruction versus Act threshold counterexample -/
+
+
+/-- NI paragraph 10(2) requires the member's own information-holder
+suspicion assessment. -/
+example :
+    ¬ NIParagraph10_2EntryThreshold
+      { reportedOffenceContainsElementOfViolence := True
+        reportedOffenceContainsElementOfPhysicalViolence := True
+        informationHolderSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .peaceOfficer
+          reasonableSuspicionFound := True } } := by
+  simp [NIParagraph10_2EntryThreshold,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
 
 example (f : NIEntryThresholdFacts)
     (ni : NIParagraph10_2EntryThreshold f)
