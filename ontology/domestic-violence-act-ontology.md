@@ -909,3 +909,7 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Private-premises entry (topic 10(2)):** the no-warrant power is permissive and requires both statutory gateways plus a supported reasonable-suspicion assessment attributed to the SAPS member. Force after refusal requires a supported necessity assessment by that member. A subjective conclusion without an evidence basis is not sufficient. The topic 10(2) / Act s 3A formulation difference remains unresolved and must not be silently harmonised.
+
+
+- **Arrest threshold separation (topic 10(3)):** keep the National Instruction's suspicion wording distinct from the amended Domestic Violence Act s 3(1) suspicion power and s 3(2) reasonable-grounds-belief duty. The Instruction's topic 10(3)(c) “reasonably suspects” wording does not replace the Act's “on reasonable grounds believe” requirement. The statutory s 3(2) predicate, not the Instruction's paraphrase, governs the mandatory-arrest duty; mismatches are explicitly flagged for legal clarification.
+- **Firearm search/seizure cross-reference (topic 10(4)):** FCA s 110(1) imports CPA Chapter 2. A warrantless search requires a CPA s 20 article ground and the s 22 consent or warrant-plus-urgency route. Force must satisfy s 27 necessity and demand/notice rules or its destruction/disposal exception. Keep FCA s 110(1) article scope distinct from the Instruction's broader phrase “any weapon”. Model FCA s 102(1)(a)–(e) purposes individually.
