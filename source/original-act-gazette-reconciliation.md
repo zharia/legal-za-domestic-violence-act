@@ -1,0 +1,69 @@
+# Original promulgated Act — Gazette provision reconciliation register
+
+**Instrument:** Domestic Violence Act 116 of 1998, Government Gazette 19537, 2 December 1998, Vol. 402, Notice 1551. **Primary source:** [South African Government Gazette PDF](https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf); [Parliament-hosted copy](https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf). **Review:** 19 December 2026.
+
+## Source authority and boundaries
+
+The Gazette notice states that the President assented to Act 116 of 1998 and publishes it for general information. The English text is signed by the President and records assent on 20 November 1998. The Act's commencement clause is s 22: commencement was fixed by presidential proclamation, and the South African Government records 15 December 1999 (Proclamation 97, GG 20469, 13 September 1999). Publication (2 December 1998), assent (20 November 1998), and commencement (15 December 1999) are distinct events.
+
+The promulgated DVA text is arranged as sections 1–22. Section 20 is an amendment to s 40 of the Criminal Procedure Act; it is part of Act 116's text but does not create an additional DVA section. Sections 21 and 22 are the repeal/savings and short-title/commencement provisions. The original 1998 instrument contains no DVA Schedule. The present-day Schedule and inserted provisions must therefore be attributed to later amending instruments, not silently projected backwards into the original enactment.
+
+## Provision locator index
+
+The locators below refer to the printed Gazette folios shown in the PDF text. Where a section begins or continues across a folio, the range is inclusive; use the section/subsection number as the controlling locator, not PDF viewer page count.
+
+| Original provision | Gazette printed folio(s) | Structural subject / disposition |
+|---|---:|---|
+| Preamble and long title | 2 | Original purpose and enactment text |
+| s 1 | 2–6 | Original definitions and interpretation (24 roman-numbered definitions) |
+| s 2 | 6 | SAPS duty to assist and inform |
+| s 3 | 6 | Warrantless arrest power |
+| s 4 | 8 | Application for protection order |
+| s 5 | 8–10 | Interim protection order |
+| s 6 | 10 | Issuing protection order |
+| s 7 | 10–12 | Court powers in protection order |
+| s 8 | 12–14 | Warrant of arrest |
+| s 9 | 14–16 | Seizure of arms and dangerous weapons |
+| s 10 | 16 | Variation or setting aside |
+| s 11 | 16 | Attendance and publication restrictions |
+| s 12 | 16–18 | Jurisdiction |
+| s 13 | 18 | Service of documents |
+| s 14 | 18 | Legal representation |
+| s 15 | 18 | Costs |
+| s 16 | 18 | Appeal and review |
+| s 17 | 18–20 | Offences |
+| s 18 | 20 | Prosecuting authority and SAPS application |
+| s 19 | 20 | Regulations |
+| s 20 | 20 | Amendment to Criminal Procedure Act 51 of 1977, s 40(1) |
+| s 21 | 20 | Repeal and savings concerning Prevention of Family Violence Act 133 of 1993 |
+| s 22 | 20 | Short title and proclamation-based commencement |
+
+## Original text features requiring historical preservation
+
+1. **s 1 definition order:** the original definitions are numbered (i)–(xxiv). Their roman numerals in the Gazette are not the same as current consolidated subparagraph numbering. Later amendments inserted, substituted and renumbered definitions; do not use present s 1 numbering as the original text's structure.
+2. **s 1 “court”:** original s 1(iv) included courts contemplated in the Magistrates' Courts Act and any family court established under an Act of Parliament. Act 31 of 2008 later substituted this definition; Act 14 of 2021 later substituted it again.
+3. **s 1 “domestic relationship”:** the original six routes in s 1(vii)(a)–(f), including the then-current residence route, are not the expanded present-day definition. Later amendments must be applied in their effective order.
+4. **s 1 “domestic violence”:** the original list in s 1(viii)(a)–(j) is materially shorter than the present statutory definition. The 2021 replacement and additions must not be backdated.
+5. **s 17(d):** original wording criminalised a wilfully false material statement in an affidavit referred to in s 8(4)(a). The 2023 amendment (effective 3 April 2024) adds the declaration route; that route is not part of the 1998 text.
+6. **s 18:** original references include the Independent Complaints Directorate and older statutory names. Later changes (including the 2011 IPID Act and 2021 amendments) need to be applied only from their commencement dates.
+7. **s 20:** the original consequential amendment to CPA s 40(1) is not an amendment to the DVA's own s 20 text in later consolidations; it remains an enactment clause in the original Act and must be distinguished from the external Act's later history.
+8. **s 21 savings:** the original savings clause deems specified applications, proceedings and interdicts under the repealed 1993 Act to have been made, instituted or granted under the DVA. This is a historical transitional rule, not a current general deeming power.
+
+## Reconciliation status
+
+| Segment | Source locator established | Comparison against converted consolidation | Status |
+|---|---|---|---|
+| Long title, Preamble, ss 1–3 | Gazette 19537, printed folios 2–6; PDF OCR lines 58–184 | Structural/source comparison and selected original wording reviewed | Partial; no exhaustive token-level redline |
+| ss 4–9 | Gazette 19537, printed folios 8–16; PDF OCR lines 190–357 | Provision boundaries and original structure indexed | Not yet fully reconciled |
+| ss 10–19 | Gazette 19537, printed folios 16–20; PDF OCR lines 358–477 | Provision boundaries and original structure indexed | Not yet fully reconciled |
+| ss 20–22 | Gazette 19537, printed folio 20; PDF OCR lines 478–491 | Original CPA amendment, savings and commencement boundaries indexed | Not yet fully reconciled |
+
+**Important limitation:** the online PDF's OCR/text extraction is a navigational aid. Final acceptance requires visual verification against the Gazette pages for all text, punctuation, paragraph lettering, provisos and tables, followed by a redline against each amending instrument. No claim is made that the converted current consolidation has been fully reconciled by this index.
+
+## Sources
+
+- Original Gazette: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Parliament copy: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
+- Official commencement record: https://www.gov.za/documents/domestic-violence-act
+- Justice Department consolidation (updated to 14 April 2023): https://www.justice.gov.za/legislation/acts/1998-116.pdf
+- SAFLII consolidated comparison (updated to 3 April 2024): https://www.saflii.org/za/legis/consol_act/dva1998178/
