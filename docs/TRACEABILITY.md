@@ -345,3 +345,10 @@ The model covers final-order variants, service, interim extension/discharge noti
 | R.3289 reg 32(1)–(18) | RegulationSemantics.lean | source/r3289-regulations-full-formalisation.md | Verification.lean |
 
 Common service actor/method, service returns, non-service returns, 24-hour filing, electronic proof, substituted/alternative service and amended-document capture are separately modelled. Section 13(1)(b) remains an explicit condition. The regulation set now has typed model coverage from regs 1–37; paragraph-level reconciliation and legal review remain outstanding.
+
+
+### Forms 5, 7–10 and 12–15 — 19 December 2026
+
+| Forms 5, 7–10, 12–15 | FormSchemas.lean | source/forms-5-15-field-schema-audit.md | Verification.lean |
+
+Field/content inventories and count assertions now cover these forms; Form 8 includes a separate receipt confirmation, Form 10 distinguishes the non-service annexure, and Forms 14/15 distinguish witness and production subpoenas. Full typed field metadata and form scenarios remain open.
