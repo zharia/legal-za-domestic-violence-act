@@ -111,22 +111,16 @@ Official status sources:
 
 ### 2.4 Known placeholder or weak predicates
 
-The following known placeholders must be reviewed and replaced with meaningful, source-grounded definitions or removed if they do not add legal meaning:
+The four previously identified placeholders have been replaced with source-grounded predicates or enumerated legal classifications:
 
-    def ChildApplicationPermittedWithoutParentalConsent : Prop := True
-    def EnforceableThroughoutRepublic (_o : ProtectionOrder) : Prop := True
-    def RelationshipRouteIsStatutory (_r : DomesticRelationshipRoute) : Prop := True
-    def IsOriginalUnderRegulation1 (_origin : ElectronicDocumentOrigin) : Prop := True
+- **Child application without parental consent:** `ChildApplicationPermittedWithoutParentalConsent` now models either an applicant who is themselves under 18 or a person applying on behalf of a complainant under 18. The distinction is tested in `Model.lean` and remains subject to the precise s 4(4) scope.
+- **National enforceability:** `EnforceableThroughoutRepublic` requires an issued order under s 12(3); territorial jurisdiction to issue the order remains a separate `JurisdictionBasis`, and service/effectiveness remains separately modelled. This does not collapse issue, service and execution.
+- **Domestic-relationship routes:** `RelationshipRouteIsStatutory` is membership in the explicit six-route statutory list; each route has separate evidence, and the close-relationship route requires a court assessment and shared/former shared residence.
+- **Original electronic documents:** `IsOriginalUnderRegulation1` is an inductive classification over the six regulation 1(2) origins rather than an unrestricted Boolean. The separate R.7372 “sign” model distinguishes signature intention from an advanced electronic signature under the ECTA. Provenance, authenticity, authority and evidential admissibility remain separate questions and are not inferred from original status alone.
 
-The audit must search the entire repository for := True, by trivial, sorry, admit, unproved axioms, vacuous implications, unused fields, unreachable constructors, unconstrained inputs, and theorems whose conclusions merely restate their assumptions. Not every occurrence of True or trivial is automatically wrong: the issue is whether it purports to encode a substantive legal rule without doing so.
+These are targeted corrections, not closure of the full semantic-vacuity audit. Continue to search the entire repository for `:= True`, `by trivial`, `sorry`, `admit`, unproved axioms, vacuous implications, unused fields, unreachable constructors, unconstrained inputs, and theorems whose conclusions merely restate assumptions. Not every occurrence of `True` or `trivial` is automatically wrong: assess whether it encodes a substantive legal rule without support.
 
-Specific requirements:
-
-- **Child application without parental consent:** model the actual statutory capacity, the identity and role of the applicant, the child's circumstances, the court's powers and any applicable safeguards. Do not invent a blanket entitlement or blanket prohibition. Trace every condition to its exact source.
-- **National enforceability:** distinguish jurisdiction to issue an order, the order's legal effect, service, enforcement in another court area, execution by police or other functionaries, and recognition throughout the Republic. Prove only the statutory proposition supported by the text.
-- **Domestic-relationship routes:** encode the statutory categories and their conditions, including any relationship facts or judicial assessment required. Do not mark every constructor “statutory” merely by definition.
-- **Original electronic documents:** model the categories and legal treatment specified in the applicable regulation, including the 2026 definition of “sign”. Keep document provenance, copy/original status, signature, authentication and evidential admissibility conceptually distinct.
-- Inspect RepositoryOperationallySpecified, SourceSection6AStatus, FinalOrderRemainsInForce, privacy predicates, all threshold predicates and all theorem assumptions for similar vacuity or overstatement.
+The remaining audit must inspect `RepositoryOperationallySpecified`, `SourceSection6AStatus`, `FinalOrderRemainsInForce`, privacy predicates, all threshold predicates and theorem assumptions for similar vacuity or overstatement.
 
 ### 2.5 Prescribed forms and the 2025 Form 6A change
 
@@ -141,7 +135,7 @@ The present model registers Forms 1–42 and the separately numbered Form 6A. Fo
 
 ### 2.6 External enactments and cross-legislation dependencies
 
-The existing 24-item external dependency register must be audited and expanded. For every dependency:
+The existing 25-item external dependency register must be audited and expanded. For every dependency:
 
 - record the exact Act, section, definition, regulation or other source;
 - identify the provision of the Domestic Violence Act that depends on it;
