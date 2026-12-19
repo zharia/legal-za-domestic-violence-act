@@ -1184,11 +1184,12 @@ example (f : Section11PublicationFacts)
     Section11PublicationProhibited f :=
   Or.inl ⟨hIdentity, hPublished⟩
 
-/-- Section 13: service is by an authorised actor, immediately and in the
-prescribed manner; service place is enumerated in the service record. -/
+/-- Section 13(1)(a): compliant service entails service on the person
+affected, immediately and in the prescribed manner; actor and place are
+restricted by their statutory inductive types. -/
 example (f : Section13ServiceFacts)
     (h : Section13ServiceCompliant f) :
-    f.serviceImmediate ∧ f.prescribedManner := h
+    f.documentServedOnPersonAffected ∧ f.serviceImmediate ∧ f.prescribedManner := h
 
 /-- Section 14: any party has an entitlement to legal representation; the
 model does not turn that entitlement into a duty to retain counsel. -/
