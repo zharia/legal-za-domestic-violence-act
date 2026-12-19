@@ -272,14 +272,14 @@ theorem ordinary_return_requires_ten_days
 must be present, and force is bounded by reasonable necessity. -/
 structure EvidenceEntryAssessment where
   reportedPhysicalViolenceOffence : Prop
-  reasonableSuspicionInformationHolderInside : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
   audibleDemandMade : Prop
   purposeAnnounced : Prop
-  forceReasonablyNecessary : Prop
+  forceNecessityAssessment : NecessityAssessment
 
 def EvidenceEntryCompliant (e : EvidenceEntryAssessment) : Prop :=
-  e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionInformationHolderInside ∧
-  e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceReasonablyNecessary
+  e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionAssessment.Determined ∧
+  e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceNecessityAssessment.Determined
 
 /-- Section 2A and 2B have different reporters and trigger pathways. -/
 structure FunctionaryReportAssessment where
