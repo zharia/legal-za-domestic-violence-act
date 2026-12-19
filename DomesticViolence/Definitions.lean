@@ -71,8 +71,8 @@ theorem functionary_health_care_personnel_requires_both_conditions
   · exact False.elim (not_other_routes.2.2.2.1 hc)
   · exact hh.2
   · exact False.elim (not_other_routes.2.2.2.2.1 ⟨ho.1, ho.2⟩)
-  · exact False.elim (not_other_routes.2.2.2.2.2.1 hm)
-  · exact False.elim (not_other_routes.2.2.2.2.2.2 hm)
+  · exact False.elim (not_other_routes.2.2.2.2.2.1 hm1)
+  · exact False.elim (not_other_routes.2.2.2.2.2.2 hm2)
 
 inductive DomesticRelationshipRoute
   | marriedUnderLawCustomOrReligion
