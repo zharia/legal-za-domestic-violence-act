@@ -1084,3 +1084,16 @@ Added positive and adversarial route regressions. Updated the source audit, trac
 Official source: [National Instruction V04.00, topics 15(3)–(4)](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
 
 **Code commits:** `7bdfccc664a8c6d051478c6fdd95e2fe4e8502d4`, `f7428ba79b5929da10a77b8e4e58e48b419e843e`, `2c66659cf2cd9dc2c658c05745680ecfe9986ae8`, `aecdef1742b08a23c9bc9db4083554f04821fbb0`. Exact-head CI pending.
+
+
+## Verification ledger — formalisation checkpoints (19 December 2026)
+
+The following exact-code milestones have passed the repository's pinned Lean CI, full build and executable model inventory:
+
+- Actor-attributed section 4A/10/5B and related open-textured assessments: [run 50504348564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50504348564) and [run 50504441561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50504441561).
+- National Instruction topics 1–5 front matter and definition crosswalk: [run 50505066877](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50505066877).
+- National Instruction topics 9–10 scene attendance, safety, arrest and seizure: [run 50505519675](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50505519675).
+- National Instruction topics 11–14 assistance, shelter, medical treatment, records and Form 1 language/acknowledgement: [run 50506167650](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50506167650).
+- National Instruction topics 15(1)–(2) monitoring execution/filing and court-ordered weapon custody, together with topic 16 register/file-control models: [run 50507166727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50507166727).
+
+Topic 19's fourteen-category return model and its tests have been added, but its exact-head CI is not yet green because the subsequently integrated topic 15(3)–(4) warrant/service changes have current non-decidable proposition-conditional build failures. Those are being corrected in the same mainline workstream; no pass is claimed for topic 19 until the complete head passes.
