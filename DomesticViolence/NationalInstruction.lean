@@ -729,6 +729,61 @@ def NIMisconductReportingCompliant (f : NIMisconductReportingFacts) : Prop :=
     f.provincialConsolidatedReturnByTenthWorkingDay ∧
     f.disciplinaryOutcomeReportedWithin48HoursOfAwareness
 
+
+/-! ## Topic 19 — complete monthly incident return content and consolidation -/
+
+/-- Topic 19(1) enumerates fourteen station-level incident/reporting
+categories. Options preserve the distinction between a reported zero and
+an omitted category. -/
+structure NIIncidentMonthlyReturnFacts where
+  domesticViolenceIncidentsReported : Option Nat
+  municipalPoliceReferrals : Option Nat
+  membersTrainedInDomesticViolenceHandling : Option Nat
+  docketsOpenedAndRegisteredOnCAS : Option Nat
+  armsAndDangerousWeaponsSeized : Option Nat
+  section102FitnessInquiriesLodged : Option Nat
+  section103UnfitDeclarations : Option Nat
+  finalProtectionOrdersServed : Option Nat
+  interimProtectionOrdersServed : Option Nat
+  membersAllegedAsPerpetrators : Option Nat
+  membersAllegedNonCompliance : Option Nat
+  incidentsWithMemberAsComplainant : Option Nat
+  membersKilledByDomesticRelationshipPartner : Option Nat
+  membersSuspectedOfKillingDomesticRelationshipPartner : Option Nat
+  stationReturnSubmittedBeforeThirdWorkingDay : Prop
+  supportingDocumentsIncluded : Prop
+  districtReturnConsolidatesAllStations : Prop
+  districtReturnSubmittedBeforeSeventhWorkingDay : Prop
+  provincialReturnConsolidatesAllDistricts : Prop
+  provincialReturnSubmittedBeforeTenthWorkingDay : Prop
+
+def NIIncidentMonthlyReturnHasAllCategories
+    (f : NIIncidentMonthlyReturnFacts) : Prop :=
+  f.domesticViolenceIncidentsReported.isSome ∧
+    f.municipalPoliceReferrals.isSome ∧
+    f.membersTrainedInDomesticViolenceHandling.isSome ∧
+    f.docketsOpenedAndRegisteredOnCAS.isSome ∧
+    f.armsAndDangerousWeaponsSeized.isSome ∧
+    f.section102FitnessInquiriesLodged.isSome ∧
+    f.section103UnfitDeclarations.isSome ∧
+    f.finalProtectionOrdersServed.isSome ∧
+    f.interimProtectionOrdersServed.isSome ∧
+    f.membersAllegedAsPerpetrators.isSome ∧
+    f.membersAllegedNonCompliance.isSome ∧
+    f.incidentsWithMemberAsComplainant.isSome ∧
+    f.membersKilledByDomesticRelationshipPartner.isSome ∧
+    f.membersSuspectedOfKillingDomesticRelationshipPartner.isSome
+
+def NIIncidentMonthlyReturnCompliant
+    (f : NIIncidentMonthlyReturnFacts) : Prop :=
+  NIIncidentMonthlyReturnHasAllCategories f ∧
+    f.stationReturnSubmittedBeforeThirdWorkingDay ∧
+    f.supportingDocumentsIncluded ∧
+    f.districtReturnConsolidatesAllStations ∧
+    f.districtReturnSubmittedBeforeSeventhWorkingDay ∧
+    f.provincialReturnConsolidatesAllDistricts ∧
+    f.provincialReturnSubmittedBeforeTenthWorkingDay
+
 /-- Topic 20: a member involved in an incident, whether complainant or
 respondent, is treated as any other member of the public; an involved
 respondent is recorded and reported to the member's commander. -/
