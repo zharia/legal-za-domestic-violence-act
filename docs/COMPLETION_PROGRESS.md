@@ -323,3 +323,10 @@ Added regression examples, Main inventory output and `source/sections-7-9-protec
 Added `DomesticViolence/ProceedingsAndCosts.lean`, imported by the aggregate. It formalises section 10 written-notice applications, ten-day opposition particulars, material-change/good-cause/service/free-and-voluntary gates and post-order notice; section 11 attendance classes/support-person caps/exclusion and identity/publication restrictions; section 13 authorised immediate service, shared-residence personal service and court-directed alternative service; section 14 representation entitlement without imposing a duty to retain counsel; section 15 discretionary and mandatory costs; and section 16 appeal/review as an explicit external-law interface. Existing section 12 jurisdiction bases are reused.
 
 Added regressions, Main inventory output and `source/sections-10-16-procedure-service-costs.md`. This is partial B8: external procedural Acts, service and costs schemas, exhaustive scenario tests, and full source-to-Lean coverage remain open. Exact-code CI is pending.
+
+
+## 19 December 2026 — sections 17, 19 and 21 offences, regulations and savings
+
+Added `DomesticViolence/Offences.lean` to the aggregate. It separates the four section 17(1) offence classes and preserves the wilful/material false-affidavit elements; links the section 5A, 5B and 2B offence predicates; represents first/subsequent conviction maxima and fine/imprisonment alternatives; models the section 19(2) prior-parliamentary-submission and conditional finance-consultation requirements; requires an express regulation offence provision for section 19(2)(c) criminality; and represents section 21(2) continuation of legacy applications, proceedings and interdicts.
+
+Added regression examples, Main inventory output and `source/sections-17-19-21-offences-regulations-savings.md`. B9 remains partial: fault/defence and sentencing law, full Schedule semantics, section 22 commencement chronology and current-source reconciliation remain open. Exact-code CI is pending.
