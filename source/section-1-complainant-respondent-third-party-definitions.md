@@ -48,3 +48,8 @@ Official Justice consolidated Act:
 Source: https://justice.gov.za/legislation/acts/1998-116.pdf
 
 The model does not determine whether an alleged act occurred or whether the relationship facts are established. Those remain evidence inputs for the competent court.
+
+
+### Third-party attribution refinement
+
+The core ThirdPartyAttribution structure was also corrected. It now requires that the actor is not or has not been in a domestic relationship with the complainant; that the actor conspired with, was procured by, or was used by the respondent; and that the actor committed or allegedly committed an act, or aided or allegedly aided its commission. Commission and aiding are alternative limbs, not cumulative requirements. The regression suite tests a procured actor who commits the act, a conspirator who aids the act, and rejection where the actor is within the domestic relationship.
