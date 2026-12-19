@@ -1028,3 +1028,12 @@ Official source: [National Instruction 7/1999 V04.00, topics 17–18](https://ww
 Expanded topic 15(1) with `NISafetyMonitoringAssignmentFacts`, `NISafetyMonitoringInteractionFacts` and `NISafetyMonitoringFileControlFacts`. Coverage includes immediate assignment, court-directed contact/visit intervals, danger response, respondent service within 24 hours without the Annexure, mode-appropriate explanation of member authority, immediate post-service complainant contact, whereabouts assistance and Pocket Book records, 12-hour service/non-service returns, interaction enquiries about complainant/related-person harm, property and animals, date/time and response records, conditional medical/shelter/charge referrals, Occurrence Book email and Pocket Book visit records/signatures, single Form 11 within 48 hours, monthly file 39/4/2/3 and proof of clerk receipt. Added positive/negative regressions and marked topic 15 expanded. Topics 15(2)–(4) remain partial. Updated source audit, C8 checklist, traceability and README.
 
 **Code commits:** `90d93b4e3c7a5079b2d5441f47552020478dc03d`, `dee7df29c3aa9f8c8a7c9d37de172a2865b4adf6`, `b881e57a5023ff41730ffc4a29f1de8a337cfcef`, `e0a013a61733d587cf83c3cf6da9e3204dafa8e8`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topic 15(2) court-ordered weapon seizure and custody (19 December 2026)
+
+Added `NIParagraph15_2WeaponCategory` and `NICourtOrderedWeaponSeizureFacts`. The model covers the court-order/possession-or-control trigger, seizure and station hand-in, SAPS 13 tagging, court-determined retention, FCA ss 102/103 procedure for the source-listed categories, NI 8/2017 and Standing Order (General) 336 exhibit procedures, court-only disposal and return, and the final-protection-order licence/permit/competency check, s 102 fitness inquiry and Divisional Commissioner notification. Added positive/negative regressions.
+
+The available official-PDF text rendering says "initiation firearm" in topic 15(2)(b), whereas topic 5(w) and the FCA category use "imitation firearm". The formalisation preserves the topic 15(2) wording as `initiationFirearmAsPrinted` rather than silently correcting it; added unresolved issue U-051 for authoritative page-image/erratum or SAPS clarification. Updated source audit, traceability, checklist and README.
+
+**Code commits:** `c97486cebd2d5bb1ce98639c225fbe570091660c`, `6880328e7f90ad1461acac1173a419cf5f6a2a57`. Exact-head CI pending.
