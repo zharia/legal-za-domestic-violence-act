@@ -702,3 +702,6 @@ The formalisation remains distinct from the Act s 3A entry model. The source wor
 | NI 10(4); FCA s 102(1)(a)–(e) | Five statutory purposes enumerated separately | NISection102PurposeGrounds.Satisfied | Individual category and empty-ground regressions |
 
 **Unresolved:** the Instruction's “any weapon” wording versus FCA s 110(1)'s enumerated article scope, and whether risk factors such as inclination to violence or substance dependence alone satisfy CPA s 20 where the FCA s 110(2) addition is limited to physical/mental condition causing incapacity or danger. No extra seizure authority is inferred.
+
+
+**CI verification:** the complete topic 10(3)–(4) code and regression set at code commit `951b267f5cc3fa83db91336a010410c81aab96c9` passed the pinned Lean workflow in [run 50519880451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50519880451). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. Earlier runs in this increment exposed stale predicate references, fixture elaboration and proof-unfolding errors; these were corrected in source and the final run passed without bypassing any check. Documentation-only commits following the verified code commit are not represented as exact-head CI-tested.
