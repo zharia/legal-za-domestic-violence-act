@@ -233,3 +233,8 @@ Official Justice consolidation s 1(1), “close relationship” paras (a)–(e),
 
 
 The s 1(1)(f) route also binds the assessment to the complainant/respondent pair in the DomesticRelationship record. Positive matching-party and negative mismatched-respondent tests are in Verification.lean.
+
+
+### Section 2 assistance and rights notice
+
+Official Justice consolidation s 2(a)–(c), lines 376–383. Lean predicate: Section2AssistanceAssessment.Compliant in DomesticViolence/Model.lean; positive/negative conditional-duty regressions in DomesticViolence/Verification.lean. Assistance required by circumstances is unconditional; notice handover in the chosen official language and explanation of remedies/criminal-complaint right are conditional on reasonable possibility. Context-dependent timing/assistance facts remain inputs. See source/section-2-assistance-and-rights-notice-audit.md.
