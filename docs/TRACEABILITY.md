@@ -168,3 +168,12 @@ The official Gazette Arrangement of Regulations (GG 48428, printed pp. 265–267
 ### R.5966 amendment overlay
 
 R.5966 (GG 52228, 7 March 2025) is mapped to regulation 7(1A), substitution of Form 6 Part 1 and substitution of Form 6 Part 2 with Form 6A. DomesticViolence/Regulations.lean now records publication/effective date and affected form identities; Form6InformationHandling models office-only personal particulars and non-service to respondent; Form6A field inventory is in Regulations.lean. D2/D4 retain full field-level and exact-page reconciliation.
+
+
+### Primary Act chronology
+
+`DomesticViolence/AmendmentChronology.lean` maps the original Act and the five identified amending Acts to affected provisions, assent/publication/commencement dates and official source URLs. `source/primary-act-amendment-chronology.md` records the Gazette locators and the important currency limitation: the official Justice consolidation identifies itself as updated only to GG 48419 (14 April 2023), so Act 15 of 2023 s 19 (GG 50430, 3 April 2024) must be overlaid to obtain the current s 17(1)(d). The chronology is not yet a full paragraph-level redline.
+
+### 2026 section 19A/18B parliamentary questions
+
+Source notes record NA Question Paper 10/2026 questions 1500–1501 and Paper 11/2026 questions 1875–1876. These are questions to four departmental Ministers, not proof of answers, tabling or failure. No inference is made about the fifth s 18B department or s 18A.
