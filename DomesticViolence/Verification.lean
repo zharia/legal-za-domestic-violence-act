@@ -1531,3 +1531,24 @@ example :
   decide
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Current Form 6 (R.5966) field-level regressions -/
+
+example : form6CurrentSections.length = 12 :=
+  form6_current_section_count
+
+example : form6CurrentFieldInventory.length > 60 :=
+  form6_current_field_inventory_exceeds_sixty
+
+example :
+    form6RepeatedFieldGroups.length = 2 ∧
+    form6RepeatedFieldGroups[0]? ≠ form6RepeatedFieldGroups[1]? :=
+  form6_repeated_groups_are_distinct
+
+example : form6AnnexureLabels.length = 5 :=
+  form6_annexure_index_has_five_slots
+
+end DomesticViolenceAct
