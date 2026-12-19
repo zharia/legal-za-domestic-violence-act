@@ -1730,6 +1730,17 @@ example :
     Form6AField.writtenConsentObtained.dataType = .consentPathChoice :=
   form6a_open_entry_fields_are_not_controlled_choices
 
+
+/-- The prescribed Form 6A image has three explicit consent-exception
+checkboxes; no field is rendered as a generic yes/no control. -/
+example :
+    [Form6AField.consentExceptionChildCannotBringApplication,
+      .consentExceptionPersonWithMentalDisability,
+      .consentExceptionUnconscious].all
+        (fun f => f.dataType = .controlledChoice) = true ∧
+    form6AFields.all (fun f => f.dataType ≠ .yesNoChoice) = true :=
+  form6a_controlled_choice_inventory_is_limited_to_consent_exceptions
+
 end DomesticViolenceAct
 
 
