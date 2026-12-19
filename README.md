@@ -34,6 +34,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/Verification.lean` — compile-time regression examples.
 - `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
 - `docs/OUTSTANDING_WORK_CHECKLIST.md` — controlling, itemised execution checklist with acceptance/closure criteria for all known remaining legislative, delegated-instrument, form, semantic, traceability, verification and review work.
+- `source/section-18a-r3282-clerk-directives.md` — Gazette source and paragraph-level disposition of all nine R.3282 directives, with parliamentary-submission evidence boundary.
 - `source/national-instruction-7-1999-r3364.md` — official R.3364 and V04.00 National Instruction source record and contents index.
 - `source/sections-3-3a-arrest-and-entry.md` — primary-source record and formalisation boundary for sections 3 and 3A. 
 - `source/sections-2a-2b-reporting.md` — primary-source record and formalisation boundary for sections 2A and 2B.\n- `source/prosecutorial-directives-and-18b-status-2026-12-19.md` — section 18/18B instrument evidence, formalisation scope and unresolved primary-source gaps.
