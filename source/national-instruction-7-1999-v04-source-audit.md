@@ -420,3 +420,6 @@ Primary sources: SAPS National Instruction 7/1999 V04.00, topic 10(3)–(4), pri
 
 
 **CI verification:** the complete topic 10(3)–(4) code and regression set at code commit `951b267f5cc3fa83db91336a010410c81aab96c9` passed the pinned Lean workflow in [run 50519880451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50519880451). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. Earlier runs in this increment exposed stale predicate references, fixture elaboration and proof-unfolding errors; these were corrected in source and the final run passed without bypassing any check. Documentation-only commits following the verified code commit are not represented as exact-head CI-tested.
+
+
+**Additional Chapter 2 boundary retained as open:** this increment formalises CPA ss 20, 22 and 27 for the topic 10(4) warrantless search/seizure route. It does not yet separately formalise CPA s 25(1)–(3), which concerns entry of premises under warrant and the corresponding warrantless-entry conditions. Because FCA s 110(1) imports Chapter 2 for entry as well as search and seizure, the premises-entry path must be reconciled explicitly before topic 10(4) can be considered closed. Do not infer that the s 22 search gateway alone exhausts the legal conditions for every premises-entry route.
