@@ -843,9 +843,60 @@ example (f : Section4AApplicationFacts)
 necessary before the court's discretionary notice-issuing power arises. -/
 example (f : Section4ANoticeIssuanceFacts)
     (h : Section4ANoticeIssuanceGateway f) :
-    f.reasonableGroundsJointResidence ∧
-      f.reasonableGroundsToSuspectPersonalSafetyThreat :=
+    f.reasonableGroundsJointResidence.CourtDetermined ∧
+      f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined :=
   section4a_notice_requires_both_safety_and_residence_grounds f h
+
+
+/-- Section 4A(6): the court must itself reach both statutory grounds;
+a complainant's or applicant's assertion cannot supply the court's finding. -/
+example :
+    ¬ Section4ANoticeIssuanceGateway
+      { informationOnOathOrAffirmation := True
+        reasonableGroundsJointResidence := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .applicant
+          reasonableBeliefFound := True }
+        reasonableGroundsToSuspectPersonalSafetyThreat := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableSuspicionFound := True } } := by
+  simp [Section4ANoticeIssuanceGateway,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- Section 4A(6): a police officer's suspicion cannot replace the court's
+reasonable-grounds suspicion finding for the notice gateway. -/
+example :
+    ¬ Section4ANoticeIssuanceGateway
+      { informationOnOathOrAffirmation := True
+        reasonableGroundsJointResidence := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableBeliefFound := True }
+        reasonableGroundsToSuspectPersonalSafetyThreat := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .peaceOfficer
+          reasonableSuspicionFound := True } } := by
+  simp [Section4ANoticeIssuanceGateway,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
 
 /-- Section 4A(7)(c): where the member is prevented from seeing the
 complainant, entry to communicate privately is required. -/
