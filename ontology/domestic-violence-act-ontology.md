@@ -809,3 +809,6 @@ The intake ontology distinguishes (1) a report arriving through a prescribed cha
 ### National Instruction topic 8 — typed reporting routes
 
 NIReportingSubmissionRoute is a closed four-case ontology for the two expressly authorised submission channels (hand/electronic) and two recipients (social worker/police official). Form 2 and Form 3 implementation records each carry one route. This route is not a new statutory reporting threshold; it refines the operational transmission layer while reusing the Act's section 2A/2B semantics. The adult Form 3 confidentiality safeguard remains a distinct concept. The five-year NI penalty statement and three-month Act maximum are conflicting source assertions, not values to be merged.
+
+
+**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. Exact-head CI is pending.
