@@ -1799,6 +1799,59 @@ end DomesticViolenceAct
 
 namespace DomesticViolenceAct
 
+
+/-! ## Section 5B provider challenge good-cause attribution -/
+
+/-- A provider's variation/set-aside order requires the court's own
+good-cause determination and notification of the outcome. -/
+example :
+    Section5BRemovalChallengeCompliant
+      { providerAppliesToVaryOrSetAside := True
+        removalOrderServedOnProvider := True
+        daysFromService := 10
+        prescribedAffidavitFiled := True
+        courtConsidersAsSoonAsReasonablyPossible := True
+        courtRequestsAdditionalAffidavit := False
+        additionalAffidavitReceived := False
+        additionalAffidavitFormsPartOfRecord := False
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          goodCauseFound := True }
+        courtVariesOrSetsAside := True
+        providerInformedOfOutcome := True } := by
+  simp [Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined]
+
+/-- A provider's assertion of good cause cannot substitute for the
+court's determination under section 5B(6). -/
+example :
+    ¬ Section5BRemovalChallengeCompliant
+      { providerAppliesToVaryOrSetAside := True
+        removalOrderServedOnProvider := True
+        daysFromService := 10
+        prescribedAffidavitFiled := True
+        courtConsidersAsSoonAsReasonablyPossible := True
+        courtRequestsAdditionalAffidavit := False
+        additionalAffidavitReceived := False
+        additionalAffidavitFormsPartOfRecord := False
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .applicant
+          goodCauseFound := True }
+        courtVariesOrSetsAside := True
+        providerInformedOfOutcome := True } := by
+  simp [Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined]
+
 /-! ## National Instruction V04.00 discrepancy regressions -/
 
 example : niParagraph8_5bStatedPenaltyMonths = 60 := rfl
