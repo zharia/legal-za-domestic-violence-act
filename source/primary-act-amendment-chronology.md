@@ -205,3 +205,15 @@ Created `source/act14-2021-sections-3-to-8-amendment-audit.md` after checking Ac
 All these amendments commenced on 14 April 2023 under Proclamation R.117/2023. The separate publication commencement of s 19A does not apply to this tranche.
 
 The audit preserves statutory distinctions rather than flattening them into generic “reporting”, “arrest” or “application” features. No Lean changes were made. Existing model coverage remains to be checked provision by provision; the source audit is not a certification of semantic completeness.
+
+## Act 14 of 2021 — DVA sections 5–12 amendment tranche (20 December 2026)
+
+Created source/act14-2021-sections-9-to-18-amendment-audit.md after comparing Act 14 of 2021 ss 9–18, GG 45824, printed folios 28–54, with the working DVA transcription and inspecting the official Gazette page images.
+
+- Act 14 s 9 substitutes DVA s 5 in full, replacing the historical s 5(1A) inserted by Act 55 of 2003. The replacement includes two distinct child-welfare investigation routes, a conjunctive interim-order test (prima facie domestic violence, harm, and immediate necessity), differentiated service paths and return-date rules.
+- Act 14 s 10 inserts DVA ss 5A–5C: witness attendance/subpoena procedure and offence; ECSP information, removal/disablement, provider response, cost and offence regime; and existing/reciprocal order coordination.
+- Act 14 s 11 substitutes DVA s 6, with distinct final-order pathways for respondent non-appearance on different return dates, contested hearings, complainant non-appearance, cross-examination safeguards, service, repository capture and legal effect.
+- Act 14 s 12 inserts DVA s 6A, establishing the integrated electronic repository and administrator/directive framework. **It is not established as commenced:** Proclamation R.117/2023 expressly excepts Act s 6A from the 14 April 2023 commencement. The consolidated-source annotation says commencement is “to be proclaimed”; no later official commencement proclamation was located in the bounded search. See U-055. This does not defer repository-capture obligations under other commenced sections.
+- Act 14 ss 13–18 amend DVA ss 7–12: protection-order terms and substance-abuse enquiry; warrant and breach-arrest procedure; weapon seizure/custody and firearm-fitness checks; variation/set-aside; publication; and jurisdiction.
+
+The source audit preserves the statutory modality and distinct procedural branches. External references in ss 7(4A) and 9 are treated only as narrow DVA dependencies; no adjacent statute is being formalised. No Lean code changed. A1/A2 remain open for the full Act redline, historical intervals, transitional/savings analysis and source-to-model reconciliation.
