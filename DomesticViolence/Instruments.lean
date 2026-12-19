@@ -184,6 +184,63 @@ theorem national_instruction_7_metadata_matches_topic_index :
     revisedNationalInstruction7.numberedTopics =
       nationalInstruction7Topics.length := by decide
 
+/-- Topic-level page locators and coverage classification for the full
+57-page V04.00 National Instruction. “Selected clusters” never means that
+the entire topic has been formalised. -/
+inductive NITopicCoverage
+  | sourceIndexOnly
+  | selectedOperationalClusters
+  deriving DecidableEq, Repr
+
+structure NationalInstructionTopicEntry where
+  number : Nat
+  title : String
+  firstPage : Nat
+  lastPage : Nat
+  coverage : NITopicCoverage
+  deriving Repr
+
+def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
+  [ ⟨1,"Background",2,2,.sourceIndexOnly⟩
+  , ⟨2,"Purpose",2,2,.sourceIndexOnly⟩
+  , ⟨3,"Scope",3,3,.sourceIndexOnly⟩
+  , ⟨4,"Regulatory framework",3,3,.sourceIndexOnly⟩
+  , ⟨5,"Definitions",4,14,.sourceIndexOnly⟩
+  , ⟨6,"Responsibilities of station commander",15,16,.selectedOperationalClusters⟩
+  , ⟨7,"Receiving complaints of domestic violence: Community Service Centre commander",17,18,.selectedOperationalClusters⟩
+  , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.selectedOperationalClusters⟩
+  , ⟨9,"Responsibility of a member",21,21,.selectedOperationalClusters⟩
+  , ⟨10,"Securing a scene of domestic violence",22,26,.selectedOperationalClusters⟩
+  , ⟨11,"Duty to render general assistance to the complainant",26,26,.selectedOperationalClusters⟩
+  , ⟨12,"Duty to assist the complainant to find suitable shelter",27,28,.selectedOperationalClusters⟩
+  , ⟨13,"Duty to assist the complainant to obtain medical treatment",29,29,.selectedOperationalClusters⟩
+  , ⟨14,"Provide complainant with Form J471 (Form 1) and explain its content",30,32,.selectedOperationalClusters⟩
+  , ⟨15,"Specific powers and duties of members in terms of the Act",33,44,.selectedOperationalClusters⟩
+  , ⟨16,"Keeping of records relating to incidents of domestic violence",45,47,.selectedOperationalClusters⟩
+  , ⟨17,"Complaints regarding non-compliance by members and notification to the Civilian Secretariat",48,49,.selectedOperationalClusters⟩
+  , ⟨18,"Record and reporting of complaints against members for failure to comply",50,51,.selectedOperationalClusters⟩
+  , ⟨19,"Reporting on incidents of domestic violence",52,53,.selectedOperationalClusters⟩
+  , ⟨20,"Incidents of domestic violence where a member is involved",54,56,.selectedOperationalClusters⟩
+  , ⟨21,"Implementation",57,57,.selectedOperationalClusters⟩
+  ]
+
+theorem national_instruction_topic_entries_count :
+    nationalInstruction7TopicEntries.length = 21 := by decide
+
+theorem national_instruction_topic_entries_match_contents_titles :
+    nationalInstruction7TopicEntries.map NationalInstructionTopicEntry.title =
+      nationalInstruction7Topics := by decide
+
+theorem national_instruction_topic_numbers_contiguous :
+    nationalInstruction7TopicEntries.map NationalInstructionTopicEntry.number =
+      (List.range 21).map (fun n => n + 1) := by decide
+
+theorem national_instruction_topic_pages_within_source :
+    nationalInstruction7TopicEntries.all
+      (fun topic => decide (topic.firstPage ≤ topic.lastPage ∧
+        topic.lastPage ≤ revisedNationalInstruction7.pageCount)) = true := by decide
+
+
 /-- Selected operational duties in the revised National Instruction. This
 remains an operational instruction interface, not an amendment to the Act. -/
 structure SAPSIncidentResponse where
