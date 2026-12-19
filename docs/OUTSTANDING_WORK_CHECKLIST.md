@@ -73,7 +73,7 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 ## Current verified partials (do not mistake for closure)
 
-- Sections 4/4A through 17, 19 and 21 now have dedicated Lean modules/source notes for material provisions, including 5B/5C. These remain partial formalisation increments; delegated-instrument completeness, Schedule reconciliation, full commencement chronology, exhaustive traceability and legal review are still open.
+- Sections 4/4A through 17, 19 and 21 and the uncommenced s 6A governance architecture now have dedicated Lean modules/source notes for material provisions, including 5B/5C. These remain partial formalisation increments; delegated-instrument completeness, Schedule reconciliation, full commencement chronology, exhaustive traceability and legal review are still open.
 
 - 92 Act rule catalogue rows exist, but many remain descriptive.
 - Sections 2A and 2B now have a separate reporting model, primary-source record and regression projections; this is partial B3 progress, not closure. Exact-code CI run [50409059704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50409059704) passed for commit `956a9ed97c9076770a1ef0cb9135be7f84f3d54e` (full build and executable inventory), including the distinct section 2B knowledge / reasonable-grounds belief / reasonable-grounds suspicion alternatives.
