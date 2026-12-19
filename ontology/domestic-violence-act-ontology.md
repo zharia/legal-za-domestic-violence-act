@@ -891,3 +891,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Complaint reception and dispatch:** all reports to SAPS must be taken seriously and not turned away; professional treatment/reassurance applies when a person reports to a member. The dispatch/crew-briefing duty is conditional on the specific telephone or third-party in-person report modes in topic 8(8)–(9), rather than every report.
+
+
+- **No-turn-away scope:** the no-turn-away rule covers each report mode represented in the model, including the complainant's own in-person CSC report. This does not convert that report into the separate third-party/telephone dispatch trigger.
