@@ -177,3 +177,7 @@ Corrected the topic 11–13 models against official SAPS V04.00 printed pp. 26�
 ### C8 — Topic 14 Form 1 conditionality and acknowledgement regressions (19 December 2026)
 
 Added explicit positive/negative tests for the reasonable-possibility handover condition and the paragraph 14(4)(c) search-record trigger for signatures/witness certification. The existing model preserves official and non-official language routes, interpreter/communicator availability and search outcomes, correct recording location, CAS number, and representative handling. Code commit e65f0fb1e57d3ab2b787e477340d940f4c101ef8; exact-code CI pending. C8 remains open pending full paragraph-level and form-field reconciliation.
+
+### C8 — Topic 16 register and record-control formalisation (19 December 2026)
+
+Expanded topic 16 from a generic incident-record predicate into separate typed triggers for SAPS 508(a), SAPS 508(b), attended complainants, protection-order receipt, contravention reporting, municipal-police transfer, no-charge/no-arrest reasons, clerk/CSC routing, SAPS 264, the 39/4/3/1 file, inspection and disposal. Added regressions for the event boundaries, red-ink/Column 6/CAS transfer requirements, missing municipal-copy retrieval, dual-book reasons and governance controls. External Standing Orders and record-classification/inspection prescripts remain dependencies, not invented procedures. Code commit 813433310eca9c15fa64d1989f334b83d246fbbd; exact-code CI pending. C8 remains open.
