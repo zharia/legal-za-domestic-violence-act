@@ -1822,9 +1822,6 @@ def NIExemptionApplicationCompliant
   (f.provincialCommissionerAgreesNoDiscipline →
     f.provincialCommissionerImmediatelySubmitsToProvincialSecretariat) ∧
   (f.noSecretariatResponseWithin30Days →
-    f.provincialOfficeInformedCommissionerOfSecretariatStatus)
-
-  (f.noSecretariatResponseWithin30Days →
     f.provincialOfficeInformedCommissionerOfSecretariatStatus) ∧
   (f.exemptionGrantedByCivilianSecretariat →
     (f.commanderOfDefaultingMember ∧
