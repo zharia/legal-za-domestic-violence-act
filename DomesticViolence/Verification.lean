@@ -3254,6 +3254,8 @@ example :
   · simp [NIAdultReporterConfidentialityCompliant]
   constructor
   · simp [NIAdultReporterConfidentialityCompliant]
+  constructor
+  · simp [NIAdultReporterConfidentialityCompliant]
   · simp [NIStationDomesticViolenceTrainingCompliant]
 
 
