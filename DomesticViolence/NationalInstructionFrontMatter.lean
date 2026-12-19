@@ -415,6 +415,13 @@ theorem national_instruction_all_definitions_have_page_locators :
       (fun t => t.printedPages ≠ [] ∧
         t.printedPages.all (fun p => 4 ≤ p ∧ p ≤ 15)) = true := by decide
 
+theorem national_instruction_definition_terms_are_unique :
+    nationalInstructionDefinitionTerms.Nodup := by decide
+
+theorem national_instruction_definition_semantic_anchors_are_unique :
+    (nationalInstructionDefinitionTerms.map
+      NationalInstructionDefinitionTerm.semanticAnchor).Nodup := by decide
+
 theorem national_instruction_definition_count :
     nationalInstructionDefinitionTerms.length = 23 := by decide
 
