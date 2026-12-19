@@ -95,3 +95,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest full-graph verification:** code commit `fe2b948425879463ffbde19a2bf75a76c3dc3a2b` passed [CI run 50479952092](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50479952092), including pinned Lean setup, whitespace gate, proof-hole scan, aggregate build/Verification compilation and executable inventory. This run includes the corrected s 18(5) 15 June 2000 deadline, corrected s 19A assent/publication distinction and 25 January 2023 submission deadline, historical s 18(5) evidence gate, 21-topic National Instruction page register and explicit threshold counterexamples. Later commits in this tranche are documentation/source-evidence updates only.
+
+
+**Latest full-graph CI:** code commit `7efea0de4e7247f32d8ff88b7dbbda49971e493a` passed [run 50480094533](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50480094533), including pinned Lean, whitespace, proof-hole scan, aggregate build/Verification and executable inventory. This includes the latest Section 18(5) historical evidence and periodic-report model. Later commits are documentation/source updates only.
