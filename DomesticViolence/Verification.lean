@@ -4235,6 +4235,40 @@ example :
         alternativeFormOrMannerSpecified := True } := by
   simp [Section13AlternativeServicePermitted]
 
+
+/-- Shared-residence complainant documents must likewise be handed
+personally to the complainant. -/
+example :
+    ¬ Section13SharedResidenceServiceCompliant
+      { partiesShareResidence := True,
+        documentSetForRespondentUnderSections5_3a_5_4_6_5a := False,
+        documentSetForComplainantUnderSections5_7c_6_5b := True,
+        respondentServedPersonallyByHand := False,
+        complainantServedPersonallyByHand := False } := by
+  simp [Section13SharedResidenceServiceCompliant]
+
+/-- The special personal-hand-service branches do not apply merely because
+the specified documents exist; the parties must share the residence. -/
+example :
+    Section13SharedResidenceServiceCompliant
+      { partiesShareResidence := False,
+        documentSetForRespondentUnderSections5_3a_5_4_6_5a := True,
+        documentSetForComplainantUnderSections5_7c_6_5b := True,
+        respondentServedPersonallyByHand := False,
+        complainantServedPersonallyByHand := False } := by
+  simp [Section13SharedResidenceServiceCompliant]
+
+/-- Section 13(1)(a)'s immediacy requirement is independent of prescribed
+manner and service on the affected person. -/
+example :
+    ¬ Section13ServiceCompliant
+      { actor := Section13ServiceActor.peaceOfficer,
+        place := Section13ServicePlace.placeOfStudy,
+        documentServedOnPersonAffected := True,
+        serviceImmediate := False,
+        prescribedManner := True } := by
+  simp [Section13ServiceCompliant]
+
 end DomesticViolenceAct
 
 
