@@ -249,13 +249,14 @@ def DVASection3_2ArrestRequired
     f.statutoryReasonableBeliefAssessment.Valid ∧
     f.statutoryReasonableBeliefAssessment.decisionMaker = .sapsMember
 
-/-- Mandatory arrest compliance requires both the Instruction's stated
-suspicion condition and the Act's separate reasonable-grounds-belief
-condition. The different legal standards remain separately inspectable. -/
-def NIParagraph10_3cMandatoryArrestRequired
+/-- The Instruction's paragraph 10(3)(c) suspicion trigger is broader
+in formulation than the Act's s 3(2) reasonable-grounds-belief trigger.
+This predicate exposes the gap rather than treating the standards as
+equivalent. -/
+def NIParagraph10_3cInstructionStatutoryConflict
     (f : NIArrestAtSceneFacts) : Prop :=
   NIParagraph10_3cInstructionThreshold f ∧
-    DVASection3_2ArrestRequired f
+    ¬ DVASection3_2ArrestRequired f
 
 def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
   f.sceneSecured ∧
@@ -263,25 +264,45 @@ def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
     (f.respondentArrestedWithoutWarrant →
       NIParagraph10_3bDiscretionaryArrestAvailable f ∨
         NIParagraph10_3cMandatoryArrestRequired f) ∧
-    (NIParagraph10_3cMandatoryArrestRequired f →
+    (DVASection3_2ArrestRequired f →
       (f.respondentArrestedWithoutWarrant ∧
         (f.moreThanOneRespondentSuspected →
           f.allSuspectedRespondentsArrested)))
 
 /-- Firearms Control Act s 110(1) applies Chapter 2 of the Criminal
-Procedure Act to entry, search and seizure. Section 22 therefore supplies
-the separate warrantless-search gateways: consent, or reasonable grounds
-that a warrant would issue and delay would defeat the search. -/
+Procedure Act to the listed firearm-control articles. The article must
+still fall within CPA s 20, including the additional s 20(d) ground inserted
+by Firearms Control Act s 110(2). -/
+structure NIChapter2ArticleGrounds where
+  articleConcernedInOffence : Prop
+  articleMayAffordEvidence : Prop
+  articleIntendedForOffence : Prop
+  firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger : Prop
+
+def NIChapter2ArticleGrounds.Satisfied
+    (g : NIChapter2ArticleGrounds) : Prop :=
+  g.articleConcernedInOffence ∨ g.articleMayAffordEvidence ∨
+    g.articleIntendedForOffence ∨
+    g.firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger
+
+/-- Firearms Control Act s 110(1) is confined to the articles it lists:
+firearms, muzzle-loading firearms, imitation firearms, airguns, devices and
+ammunition. The Instruction's broader phrase "any weapon" is not silently
+treated as expanding that statutory list. -/
 structure NIChapter2WarrantlessSearchAssessment where
+  articleWithinFirearmsControlAct110_1Scope : Prop
+  articleGrounds : NIChapter2ArticleGrounds
   consentToSearchAndSeizure : Prop
   reasonableGroundsWarrantWouldIssue : Prop
   delayWouldDefeatObjectOfSearch : Prop
 
 def NIChapter2WarrantlessSearchAssessment.Available
     (a : NIChapter2WarrantlessSearchAssessment) : Prop :=
-  a.consentToSearchAndSeizure ∨
-    (a.reasonableGroundsWarrantWouldIssue ∧
-      a.delayWouldDefeatObjectOfSearch)
+  a.articleWithinFirearmsControlAct110_1Scope ∧
+    a.articleGrounds.Satisfied ∧
+    (a.consentToSearchAndSeizure ∨
+      (a.reasonableGroundsWarrantWouldIssue ∧
+        a.delayWouldDefeatObjectOfSearch))
 
 /-- Criminal Procedure Act s 27 governs force against resistance during a
 lawful search/entry: force must be reasonably necessary and ordinarily
@@ -351,7 +372,7 @@ def NIIncidentWeaponSeizureCompliant
 theorem ni_topic10_3c_multiple_respondents_all_arrested
     (f : NIArrestAtSceneFacts)
     (h : NIArrestAtSceneCompliant f)
-    (hMandatory : NIParagraph10_3cMandatoryArrestRequired f)
+    (hMandatory : DVASection3_2ArrestRequired f)
     (hMultiple : f.moreThanOneRespondentSuspected) :
     f.allSuspectedRespondentsArrested :=
   h.2.2.2 hMandatory |>.2 hMultiple
