@@ -20,7 +20,5 @@ import DomesticViolence.Repository
 import DomesticViolence.NationalInstruction
 import DomesticViolence.FormSchemas
 import DomesticViolence.Schedule
-import DomesticViolence.ProtectionOrders
-import DomesticViolence.FinalOrders
 
 -- The aggregate includes reporting, arrest and evidence-entry provisions, with regression suite imported by Main.
