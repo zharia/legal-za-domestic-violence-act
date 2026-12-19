@@ -1441,3 +1441,23 @@ example :
   r3289_special_finance_and_legal_aid_consultation_regulations
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## R.5966 amendment overlay regression -/
+
+example :
+    amendment2025.noticeNumber = "R.5966" ∧
+    amendment2025.affectedRegulation = 7 ∧
+    amendment2025.replacedForm = "Form 6 Part 1" ∧
+    amendment2025.addedForm = "Form 6A" ∧
+    amendment2025.effectiveDate = "7 March 2025" :=
+  r5966_amends_regulation7_and_form6
+
+example (f : Form6InformationHandling)
+    (h : Form6HandlingCompliant f) :
+    ¬ f.form6AServedOnRespondent :=
+  form6a_must_not_be_served f h
+
+end DomesticViolenceAct
