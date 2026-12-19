@@ -804,6 +804,28 @@ example (f : Section17Subsection1Facts)
   cases hKind
   exact h
 
+/-- Section 17(3): each ECSP offence branch is tied to its own statutory
+failure element, rather than a generic uninterpreted failure flag. -/
+example (f : Section17ECSPOffenceFacts) :
+    Section17ECSPOffenceCommitted
+      { f with failure := .failureToProvideRequiredInformationInTime } =
+      f.requiredInformationNotProvidedWithinFiveDaysOrExtension := rfl
+
+example (f : Section17ECSPOffenceFacts) :
+    Section17ECSPOffenceCommitted
+      { f with failure := .materiallyFalseAffidavitStatement } =
+      f.materiallyFalseStatementInSpecifiedAffidavit := rfl
+
+example (f : Section17ECSPOffenceFacts) :
+    Section17ECSPOffenceCommitted
+      { f with failure := .failureToComplyWithRemovalOrDisablingOrder } =
+      f.removalOrDisablingOrderNotCompliedWith := rfl
+
+example (f : Section17ECSPOffenceFacts) :
+    Section17ECSPOffenceCommitted
+      { f with failure := .failureToNotifyRespondentWithin48Hours } =
+      f.respondentNotNotifiedWithin48Hours := rfl
+
 /-- Section 17(4): the reporting offence requires an operative section 2B
 trigger as well as omission of the report. -/
 example (f : Section17AdultReportingOffenceFacts)
