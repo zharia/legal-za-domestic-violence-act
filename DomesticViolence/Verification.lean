@@ -2456,7 +2456,8 @@ are required; requested contact/transport and police-vehicle constraints
 remain conditional. -/
 example :
     NIShelterAssistanceCompliant
-      { shelterAssistanceRenderedOrArranged := True
+      { stationOrdersCompliedWith := True
+        shelterAssistanceRenderedOrArranged := True
         suitableShelterProviderParticularsGiven := True
         complainantRequestedOrganisationContact := False
         reasonablyPossibleToContactOrganisation := False
@@ -2475,7 +2476,8 @@ resort, where the vehicle is available and no other transport exists,
 with the complainant informed of the risk. -/
 example :
     NIShelterAssistanceCompliant
-      { shelterAssistanceRenderedOrArranged := True
+      { stationOrdersCompliedWith := True
+        shelterAssistanceRenderedOrArranged := True
         suitableShelterProviderParticularsGiven := True
         complainantRequestedOrganisationContact := True
         reasonablyPossibleToContactOrganisation := True
@@ -2493,7 +2495,8 @@ example :
 does not satisfy the last-resort condition. -/
 example :
     ¬ NIShelterAssistanceCompliant
-      { shelterAssistanceRenderedOrArranged := True
+      { stationOrdersCompliedWith := True
+        shelterAssistanceRenderedOrArranged := True
         suitableShelterProviderParticularsGiven := True
         complainantRequestedOrganisationContact := False
         reasonablyPossibleToContactOrganisation := False
@@ -2511,7 +2514,8 @@ example :
 no criminal charge is laid, the conditional medical/form duties do not fire. -/
 example :
     NIMedicalTreatmentAssistanceCompliant
-      { memberAskedWhetherTreatmentRequired := True
+      { stationOrdersCompliedWith := True
+        memberAskedWhetherTreatmentRequired := True
         medicalTreatmentRequired := False
         treatmentAssistanceOrArrangementsProvided := False
         criminalChargeLaid := False
@@ -2530,7 +2534,8 @@ example :
 possible transport to a registered practitioner must be arranged. -/
 example :
     NIMedicalTreatmentAssistanceCompliant
-      { memberAskedWhetherTreatmentRequired := True
+      { stationOrdersCompliedWith := True
+        memberAskedWhetherTreatmentRequired := True
         medicalTreatmentRequired := True
         treatmentAssistanceOrArrangementsProvided := True
         criminalChargeLaid := True
@@ -2549,7 +2554,8 @@ example :
 where other transport is available. -/
 example :
     ¬ NIMedicalTreatmentAssistanceCompliant
-      { memberAskedWhetherTreatmentRequired := True
+      { stationOrdersCompliedWith := True
+        memberAskedWhetherTreatmentRequired := True
         medicalTreatmentRequired := True
         treatmentAssistanceOrArrangementsProvided := True
         criminalChargeLaid := False
@@ -2603,11 +2609,14 @@ example :
     NIGeneralAssistanceCompliant
       { assistanceReasonablyRequired := True
         assistanceRendered := True
-        criminalChargeLaid := True
+        assistanceRequiredByStationOrders := False
+        stationOrderAssistanceRendered := False
+        criminalChargeLaidByComplainant := True
         docketOpenedAndRegisteredForInvestigation := True
         complainantDivertedToCounsellingOrConciliationInsteadOfDocket := False
         familyOrFriendContactedForSupport := False
         familyOrFriendContactReasonable := False
+        memberAttendedToComplainant := True
         nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
   simp [NIGeneralAssistanceCompliant]
 
@@ -2617,11 +2626,14 @@ example :
     ¬ NIGeneralAssistanceCompliant
       { assistanceReasonablyRequired := True
         assistanceRendered := True
-        criminalChargeLaid := True
+        assistanceRequiredByStationOrders := False
+        stationOrderAssistanceRendered := False
+        criminalChargeLaidByComplainant := True
         docketOpenedAndRegisteredForInvestigation := False
         complainantDivertedToCounsellingOrConciliationInsteadOfDocket := True
         familyOrFriendContactedForSupport := False
         familyOrFriendContactReasonable := False
+        memberAttendedToComplainant := True
         nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
   simp [NIGeneralAssistanceCompliant]
 
@@ -2631,11 +2643,14 @@ example :
     ¬ NIGeneralAssistanceCompliant
       { assistanceReasonablyRequired := False
         assistanceRendered := False
-        criminalChargeLaid := False
+        assistanceRequiredByStationOrders := False
+        stationOrderAssistanceRendered := False
+        criminalChargeLaidByComplainant := False
         docketOpenedAndRegisteredForInvestigation := False
         complainantDivertedToCounsellingOrConciliationInsteadOfDocket := False
         familyOrFriendContactedForSupport := True
         familyOrFriendContactReasonable := False
+        memberAttendedToComplainant := True
         nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
   simp [NIGeneralAssistanceCompliant]
 
