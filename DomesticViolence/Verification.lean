@@ -3709,6 +3709,13 @@ example :
         assistanceStepsOnRequestSpecified := True,
         medicalTreatmentAccessStepsSpecified := True,
         stationSpecificSpecialNeedsInstructionsIncluded := True } ∧
+    ¬ NIStationOrdersCompliant
+      { stationOrdersIssued := False,
+        complainantMustBeInformedOfListedServices := True,
+        methodOfInformingComplainantSpecified := True,
+        assistanceStepsOnRequestSpecified := True,
+        medicalTreatmentAccessStepsSpecified := True,
+        stationSpecificSpecialNeedsInstructionsIncluded := True } ∧
     NIRadioControlDirectoryDistributionCompliant
       { multiStationRadioControlAreaExists := False,
         originalDirectorySentToRadioControlCommander := False,
@@ -3724,7 +3731,9 @@ example :
   constructor
   · simp [NIStationDocumentAvailabilityCompliant]
   constructor
-  · simp [NIStationOrdersCompliant]
+  · constructor
+    · simp [NIStationOrdersCompliant]
+    · simp [NIStationOrdersCompliant]
   constructor <;> simp [NIRadioControlDirectoryDistributionCompliant]
 
 /-- Third-party intake requires sufficient information, dispatch without
