@@ -1027,6 +1027,8 @@ def NIIncidentRegisterEntryCompliant
   (f.complainantAttendedTo →
     (f.SAPS508aCompleted ∧ f.newSAPS508bEntryMadeForAttendance ∧
       f.allColumnsCompletedForAttendance)) ∧
+  (f.complainantAttendedTo ∧ f.priorEntryExists →
+    f.newSAPS508bEntryMadeForAttendance) ∧
   (f.protectionOrderReceived →
     (f.newSAPS508bEntryMadeForProtectionOrder ∧
       f.allColumnsCompletedForProtectionOrder)) ∧
@@ -1077,6 +1079,8 @@ structure NIIncidentFileControlFacts where
   reasonsRecordedInPocketBook : Prop
   reasonsRecordedInOccurrenceBook : Prop
   protectionOrderOrNoticeOrWarrantReceived : Prop
+  protectionOrderOrSafetyMonitoringNoticeReceived : Prop
+  protectionOrderReceivedForService : Prop
   separateProtectionOrderFileOpened : Prop
   protectionOrderFileReferenceCorrect : Prop
   caseNumberAllocatedToProtectionOrderFile : Prop
@@ -1085,6 +1089,7 @@ structure NIIncidentFileControlFacts where
   SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService : Prop
   serviceStepsRecordedAndInspected : Prop
   recordInspectionsPerformedUnderApplicablePrescripts : Prop
+  filesDisposed : Prop
   disposalAuthorisedByApprovedSchedule : Prop
 
 def NIIncidentFileControlCompliant
@@ -1100,12 +1105,14 @@ def NIIncidentFileControlCompliant
     (f.separateProtectionOrderFileOpened ∧
       f.protectionOrderFileReferenceCorrect ∧
       f.caseNumberAllocatedToProtectionOrderFile ∧
-      f.protectionOrderFileAccessibleAfterHours ∧
-      f.SAPS264ProcessRegisterEntryMadeBeforeFiling)) ∧
-  (f.SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService →
-    f.serviceStepsRecordedAndInspected) ∧
+      f.protectionOrderFileAccessibleAfterHours)) ∧
+  (f.protectionOrderOrSafetyMonitoringNoticeReceived →
+    f.SAPS264ProcessRegisterEntryMadeBeforeFiling) ∧
+  (f.protectionOrderReceivedForService →
+    (f.SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService ∧
+      f.serviceStepsRecordedAndInspected)) ∧
   f.recordInspectionsPerformedUnderApplicablePrescripts ∧
-  (f.disposalAuthorisedByApprovedSchedule)
+  (f.filesDisposed → f.disposalAuthorisedByApprovedSchedule)
 
 /-- Topic 19: monthly incident reports are distinct from the misconduct
 returns in topics 17–18. -/
