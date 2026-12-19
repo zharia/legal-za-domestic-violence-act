@@ -413,10 +413,13 @@ def FCASection102AppearanceRightsCompliant
         f.personElectsToExamineCalledPerson →
           f.examinationOrExaminationByLegalRepresentativePermitted))
 
-/-- Operative FCA s 102(4): CPA s 183 applies with necessary changes to
-persons called under s 102(2)(a), including witnesses; CPA s 181 applies
-with necessary changes to a witness whose appearance was requested under
-s 102(3)(b). The underlying CPA procedures remain an external dependency. -/
+/-- Detailed FCA s 102(4) interface. CPA s 183 applies with necessary
+changes to the person called under s 102(2)(a) and every witness called
+under s 102; CPA s 181 applies with necessary changes to a witness whose
+appearance was requested under s 102(3)(b). Because s 183 is adapted, the
+written-advice trigger is recorded as an explicit fact; the model does not
+assume the literal criminal-proceedings/police-official wording transfers
+unchanged to the Registrar inquiry. -/
 /-- Detailed CPA s 183 interface. Because FCA s 102(4)(a) applies
 s 183 with necessary changes to the person called under s 102(2)(a) and
 every witness called under s 102, the written-advice trigger is recorded
