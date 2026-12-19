@@ -126,3 +126,17 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-054 | Medium | Act 31 of 2008 Proclamation R.41 publication-date metadata conflict | The official Gazette facsimile for Proclamation R.41, Gazette No. 33448, visibly bears the header date 2 August 2010; the South African Government Act landing page cites Gazette 33448 as 6 August 2010. The proclamation itself is dated 1 August 2010 and unambiguously fixes commencement of Act 31 of 2008 on 9 August 2010. The date discrepancy does not alter the stated commencement date but affects source provenance. | Obtain confirmation from the Government Printer/official Gazette index of the correct publication date or a corrected metadata record. Until then preserve both observations, cite the facsimile's printed header and landing-page metadata separately, and do not silently choose one. | `source/act31-2008-dva-court-definition-audit.md`; Proclamation R.41, GG 33448, folio 3. |
+
+## U-055 — DVA s 6A commencement not established (20 December 2026)
+
+**Severity:** High  
+**Category:** Primary-source / commencement  
+**Anchor:** Act 14 of 2021 s 12 (inserting DVA s 6A); Act 14 s 28; Proclamation R.117 of 2023, GG 48419.
+
+Proclamation R.117 expressly fixes 14 April 2023 as the commencement date for Act 14 of 2021 **with the exception of section 6A**. The South African Law Reports consolidated-source annotation for DVA s 6A states: “Date of commencement of s 6A: To be proclaimed.” A bounded search of the official source set during the 20 December 2026 audit did not locate a subsequent commencement proclamation.
+
+**Disposition:** do not assign DVA s 6A an effective start date of 14 April 2023. Treat its text as enacted but commencement unresolved until an authoritative later proclamation or other legally sufficient commencement instrument is found. Do not infer that the exception suspends repository-capture obligations independently imposed by other DVA provisions that did commence.
+
+**Closure evidence required:** locate and inspect the primary Gazette instrument proclaiming commencement (if issued), record its exact date and scope, and update the effective-version chronology. The negative search is bounded evidence only and does not prove that no proclamation exists.
+
+Source audit: source/act14-2021-sections-9-to-18-amendment-audit.md.
