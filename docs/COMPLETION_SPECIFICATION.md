@@ -43,13 +43,14 @@ The following are known work items from the audit of the repository baseline. Th
   
 ### 2.2 Other delegated and operational instruments
 
-The following instruments were identified as likely missing and must be located, authenticated and assessed from official primary sources:
+The following instruments have now been located and assessed from official primary sources; the remaining legal/model work is recorded explicitly:
 
-- **R.3364 (4 May 2023):** reported as a revision of National Instruction 7 of 1999. Verify the instrument's exact title, issuing authority, legal basis, scope, operative text, amendments and current status. Model its operative requirements to the extent they affect implementation of the Act.
-- **R.3282 (2023):** reported as directives under section 18A. Obtain the official instrument, verify its exact designation and content, and model the operative directives and their delegation boundaries.
-- **R.3283 (2023):** reported as a determination concerning the value of a weapon for purposes of the Act. Verify the exact determination, effective date, threshold/value, method and any subsequent revision. Represent time/version-sensitive values explicitly; never hard-code an unverified or timeless value.
-- **R.3281 (2023):** reported as a determination of ECSP tariffs. Verify the official instrument, tariff schedule, effective date, applicability, later changes and any dependencies. Model the tariff rules with explicit effective dates and units.
-- Review section 18B directives and any directives issued under it, and all other delegated instruments referenced by sections 2A, 2B, 4A, 5A–5C, 6A, 18A, 18B and 19A.
+- **R.3364 (4 May 2023):** verified as the revised National Instruction 7 of 1999, V04.00, 57 pages, effective 24 April 2023 and amended by Consolidation Notice 06/2023. Selected operational clusters are now modelled; full paragraph-level coverage and three material textual discrepancies remain open.
+- **R.3282 (2023):** the nine section 18A directives have an official source record and typed model. Section 18A(2)'s prior parliamentary-submission evidence/date remains unresolved, so legal effect is not inferred from Gazette publication alone.
+- **R.3283 (2023):** the weapon-value determination and threshold are registered/modelled; subsequent revision/effective-date currency must still be confirmed.
+- **R.3281 (2023):** the ECSP tariff schedule and three R150 tariff categories are registered/modelled; later tariff changes and full effective-date/currency checks remain open.
+- **Section 18B:** no final published set of the five departmental directives was located in the bounded official-source search. Drafts, consultation documents and parliamentary questions/answers are not treated as final instruments.
+- Continue the Gazette/Parliamentary search for all other instruments referenced by sections 2A, 2B, 4A, 5A–5C, 6A, 18A, 18B and 19A.
 - Identify all ministerial designations, prescribed forms, prescribed manners, instructions, directives, codes, tariff determinations and notices that are incorporated by reference or required to operate a statutory power or duty.
 - Distinguish an instrument that is legally part of the Act's definition of “this Act” from an external instrument that is operationally relevant but legally separate. Record the distinction and the reason for including it.
 
@@ -576,11 +577,11 @@ The following items must be entered into the living ledger at commencement. The 
 | SRC-001 | Critical | Refresh and verify the Act consolidation beyond 3 April 2024 | **PARTIAL** — five-amendment chronology and official-source audit refreshed through 19 Dec 2026; paragraph-level redline against each amending Act remains open |
 | SRC-002 | Critical | Verify all amendments and commencement, especially section 6A | **PARTIAL** — s 6A bounded official index/Gazette search through 19 Dec 2026; no later proclamation located, but no proof of absence outside searched sources |
 | REG-001 | Critical | Add and formalise R.7372 (17 April 2026), definition of “sign” | **COMPLETED 19 Dec 2026** — official Gazette, model, traceability and affixing/appending regression; full source audit in source/r3289-regulations-full-formalisation.md |
-| REG-002 | High | Locate and assess R.3364 / revised National Instruction 7 | Official instrument, scope assessment and model/interface |
-| REG-003 | High | Locate and assess R.3282 / section 18A directives | Official instrument and directive-level traceability |
-| REG-004 | High | Locate and assess R.3283 / weapon-value determination | Official instrument, effective-date model and tests |
-| REG-005 | High | Locate and assess R.3281 / ECSP tariff determination | Official instrument, tariff model and tests |
-| REG-006 | Critical | Locate, verify and formalise section 18B directives for all five departments; distinguish approved drafts from instruments submitted to Parliament, gazetted and in force | Actual directive text, consultation/submission/Gazette evidence, paragraph-level model |
+| REG-002 | High | Locate and assess R.3364 / revised National Instruction 7 | **PARTIAL** — official V04.00 source/version verified; selected topic 6–21 clusters modelled and CI-verified; complete 57-page paragraph model and three discrepancies remain open |
+| REG-003 | High | Locate and assess R.3282 / section 18A directives | **PARTIAL** — nine directives modelled; section 18A(2) prior parliamentary-submission evidence/date unresolved |
+| REG-004 | High | Locate and assess R.3283 / weapon-value determination | **PARTIAL** — source and threshold model registered; later revision/effective-date currency check remains open |
+| REG-005 | High | Locate and assess R.3281 / ECSP tariff determination | **PARTIAL** — three R150 tariff categories modelled; later tariff changes and effective-date/currency check remain open |
+| REG-006 | Critical | Locate, verify and formalise section 18B directives for all five departments; distinguish approved drafts from instruments submitted to Parliament, gazetted and in force | **BLOCKED/PARTIAL** — no final published set located in bounded official search; obtain each signed directive and its submission/Gazette evidence before modelling |
 | REG-007 | High | Audit section 19A reports to Parliament for late directives/regulations and any subsequent reporting intervals | Official parliamentary reports and instrument-specific compliance status |
 | FORM-001 | Critical | Complete current field-level schemas for Forms 1–42 and Form 6A | **PARTIAL** — all Forms 1–42 inventoried; Form 6A has 53-field applicability/privacy/fixed-row model; exact datatypes, requiredness, validation and scenarios remain open |
 | FORM-002 | Critical | Verify Form 6/Form 6A 2025 amendment and privacy/non-service behaviour | **PARTIAL** — R.5966 source, separate 53-field Form 6A model and no-service predicate exist; end-to-end data-flow isolation remains open |
