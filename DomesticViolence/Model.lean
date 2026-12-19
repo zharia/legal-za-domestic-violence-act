@@ -108,11 +108,27 @@ structure DomesticViolenceAct where
 structure ThirdPartyAttribution where
   respondent : Person
   actor : Person
-  conspiredOrProcuredOrUsed : Prop
-  committedOrAided : Prop
+  actorIsOrWasInDomesticRelationshipWithComplainant : Prop
+  conspiredWithRespondent : Prop
+  procuredByRespondent : Prop
+  usedByRespondent : Prop
+  committedOrAllegedlyCommitted : Prop
+  aidedOrAllegedlyAided : Prop
 
 def RespondentAttributed (a : ThirdPartyAttribution) : Prop :=
-  a.conspiredOrProcuredOrUsed ∧ a.committedOrAided
+  ¬ a.actorIsOrWasInDomesticRelationshipWithComplainant ∧
+  (a.conspiredWithRespondent ∨ a.procuredByRespondent ∨
+    a.usedByRespondent) ∧
+  (a.committedOrAllegedlyCommitted ∨ a.aidedOrAllegedlyAided)
+
+
+theorem respondent_attribution_requires_external_actor
+    (a : ThirdPartyAttribution) (h : RespondentAttributed a) :
+    ¬ a.actorIsOrWasInDomesticRelationshipWithComplainant := h.1
+
+theorem respondent_attribution_allows_commitment_or_aiding
+    (a : ThirdPartyAttribution) (h : RespondentAttributed a) :
+    a.committedOrAllegedlyCommitted ∨ a.aidedOrAllegedlyAided := h.2.2
 
 /-- Allegations are not findings; findings carry an explicit evidential standard. -/
 structure Allegation where
