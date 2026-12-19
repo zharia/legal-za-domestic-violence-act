@@ -125,6 +125,12 @@ The 2023 V04.00 source places topics 1–2 (Background and Purpose) on printed p
 Regression coverage checks the five topic dispositions, the 15 framework references, all 23 definition locators, the member/reservist scope, the two CSC commander routes and the residual-object weapon conditions. This closes the former source-index-only treatment of topics 1–5 at the front-matter/definition-crosswalk level. It does not close C8: topic 5 still depends on external enactment version verification, and topics 6–21 remain selected operational clusters rather than paragraph-complete models.
 
 
+## Topics 1–5 definition-model refinement — 19 December 2026
+
+The front-matter module now gives the topic 5(a) care-giver and 5(j) educator definitions their own executable predicates rather than relying solely on semantic crosswalk labels. A care-giver must be older than 18 and either take responsibility for meeting the daily needs of, or be in substantial contact with, a child, person with a disability or older person. The exact-age-18 negative case is proved. The educator inventory enumerates the eight listed institution categories (public/independent schools; public/private colleges; public/private further-education-and-training institutions; public/private higher-education institutions) and preserves teaching/educating/training and professional educational services as alternatives. These are the NI's own definitions; they are not substituted for the DVA's separate definitions.
+
+Source: official SAPS V04.00 PDF, printed pp. 4 and 12–13. The remaining defined terms are crosswalked to existing Act/external-law semantic anchors; the crosswalk is not a claim that every incorporated external instrument has been fully version-audited.
+
 ## 8. Topics 9–10 — member attendance, scene safety, arrest and weapon seizure
 
 The source text for topic 9 is printed pp. 21–22; topic 10 is printed pp. 22–26. `DomesticViolence/NationalInstruction.lean` now expands these selected clusters:
