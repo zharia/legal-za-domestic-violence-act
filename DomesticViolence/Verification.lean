@@ -1482,6 +1482,32 @@ example (f : NIComplaintReceptionFacts)
     f.reportTreatedSeriously ∧ f.noComplainantTurnedAway := by
   exact ⟨h.2.1, h.2.2.1⟩
 
+
+/-- Topic 8(6): every received incident is treated seriously, not turned
+away, and actioned under paragraph 8. -/
+example :
+    NIComplaintReceptionCompliant
+      { reportReceivedByCSCOrMember := True
+        reportTreatedSeriously := True
+        noComplainantTurnedAway := True
+        actionTakenUnderParagraph8 := True } ∧
+    ¬ NIComplaintReceptionCompliant
+      { reportReceivedByCSCOrMember := True
+        reportTreatedSeriously := True
+        noComplainantTurnedAway := True
+        actionTakenUnderParagraph8 := False } := by
+  constructor <;> simp [NIComplaintReceptionCompliant]
+
+/-- A criminal-charge/docket obligation is deliberately not folded into
+this reception predicate; it is modelled separately under topic 11. -/
+example :
+    NIComplaintReceptionCompliant
+      { reportReceivedByCSCOrMember := True
+        reportTreatedSeriously := True
+        noComplainantTurnedAway := True
+        actionTakenUnderParagraph8 := True } := by
+  simp [NIComplaintReceptionCompliant]
+
 /-- National Instruction topic 15(1): service and reporting of safety
 monitoring notices preserve the 24-hour and 48-hour periods. -/
 example (f : NISafetyMonitoringExecutionFacts)
