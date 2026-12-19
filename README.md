@@ -139,3 +139,10 @@ The implementation remains partial pending live provider records, complete presc
 The statutory governance model now covers the Director-General, fit-and-proper administrator, accountability, Information Regulator consultation and ten directive subject areas. Its duties are activated only when section 6A is proclaimed into force. The current model status remains awaiting proclamation. See [the section 6A source and status note](source/section-6a-repository-governance.md).
 
 The final appointment, directives, regulations, parliamentary submission and commencement evidence remain outstanding; the repository must not be described as operational on the strength of the model alone.
+
+
+## SAPS National Instruction 7/1999 V04.00
+
+Selected operational duties are now modelled for station-command support directories, complaint reception, private-premises entry, assistance, safety-monitoring, firearms, breach response, service, records, misconduct reporting and member-involved incidents. See [the National Instruction formalisation note](source/national-instruction-7-1999-formalisation.md).
+
+This is not yet a complete paragraph-level model of the 57-page instruction. The remaining detailed operational clauses and cross-referenced National Instructions remain on the outstanding-work checklist.
