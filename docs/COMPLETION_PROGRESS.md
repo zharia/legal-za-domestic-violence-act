@@ -1122,3 +1122,14 @@ Added `NIProvincialImplementationOversightFacts` and `NIDivisionalCommissionerIm
 Expanded topic 21, printed p. 57. Added a Provincial Commissioner compliance-monitoring predicate with conditional disciplinary steps and criminal charges where applicable, plus a separate Divisional Commissioner authority predicate for SOPs, monitoring and evaluation. The model preserves these latter powers as permissive rather than manufacturing a duty to issue an SOP or create a measure in every case; when exercised, the action must be attributable to the Divisional Commissioner and remain within the Instruction's scope. Added positive/negative regressions and updated the source audit, traceability, C8 checklist and README. Topic 21 is now marked expanded in the 21-topic register.
 
 **Code commits:** `b81f67f3073d473e0fece06a41bb816ab24c3d25`, `474ace7dcd7183f822e4f7a77b059c1830a707ca`. Exact-head CI pending.
+
+
+## C8 — National Instruction topics 6–8 station readiness and complaint intake (19 December 2026)
+
+Expanded topics 6–8, printed pp. 15–20. Topic 6 now models station-command liaison and support-directory compilation (services, after-hours/weekend/holiday availability, fees, contacts and health resources), six-monthly updates, always-available CSC documents, attending-vehicle Form 1/SAPS 508(a)/directory copies, mandatory station-order content, conditional radio-control distribution and regular training. Topics 7–8 now distinguish third-party telephone/in-person intake, sufficient information and dispatch without unreasonable delay, crew briefing on violence/threat, complainant identity and respondent firearm possession, the in-person CSC paragraph 9 response, professional treatment/no-turn-away safeguards, Form 2/Form 3 reporting and adult reporter confidentiality.
+
+Added positive/negative regressions for incomplete directory fields, missing station orders, radio distribution, crew briefing and confidentiality. Updated the 21-topic register to mark topics 6–8 expanded, plus source audit, traceability, checklist and README. These remain expanded selected clusters, not a claim of exhaustive paragraph-level closure.
+
+Official source: [National Instruction V04.00, topics 6–8](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
+
+**Code commits:** `72b3854a678bc30137314d80115f843dd71b39b8`, `7ac033e235ac69a19990d9ab092971beefd36f6a`, `a8ac5db1cd3854062beb7735073f6b5a4ca1df9a`, `e2097ccb63ac5bbde2a4fc81fe07670bc89fca2a`, `c6120f090582882347d967f6e5890524c8bcb477`. Exact-head CI pending.
