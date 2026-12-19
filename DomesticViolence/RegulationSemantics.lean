@@ -642,6 +642,236 @@ theorem regulation20_challenge_has_14_day_limit
     r.providerChallengeWithin14DaysAfterService :=
   ((h.2.2.2.2.1 hChallenge).2.1)
 
+
+/-! ## Regulations 23–31 and 33–37: final orders, warrants, breach, service,
+appeals, assistance and commencement. Regulation 32 is modelled separately. -/
+
+/-- Regulation 23: final order form depends on the interim-order/criminal-court
+route; service to respondent and complainant are different instruments. -/
+structure Regulation23FinalProtectionOrder where
+  interimOrderWasIssued : Prop
+  issuedUnderCriminalProcedureActSection60_12 : Prop
+  finalOrderForm29CorrespondsSubstantially : Prop
+  finalOrderForm30CorrespondsSubstantially : Prop
+  criminalCourtRecordSubmittedToProtectionOrderClerk : Prop
+  originalFinalOrderServedOnRespondent : Prop
+  certifiedFinalOrderCopyServedOnComplainant : Prop
+  originalWarrantServedOnComplainant : Prop
+
+def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
+  (o.interimOrderWasIssued ∧
+    ¬ o.issuedUnderCriminalProcedureActSection60_12 →
+      o.finalOrderForm29CorrespondsSubstantially) ∧
+  (¬ o.interimOrderWasIssued ∨
+    o.issuedUnderCriminalProcedureActSection60_12 →
+      o.finalOrderForm30CorrespondsSubstantially) ∧
+  (o.issuedUnderCriminalProcedureActSection60_12 →
+    o.criminalCourtRecordSubmittedToProtectionOrderClerk) ∧
+  o.originalFinalOrderServedOnRespondent ∧
+  o.certifiedFinalOrderCopyServedOnComplainant ∧
+  o.originalWarrantServedOnComplainant
+
+/-- Regulation 24: extension/discharge and extended-date notices, service
+on both parties, and conditional alternative-service request. -/
+structure Regulation24ExtendedDateNotice where
+  interimOrderExtendedOrDischarged : Prop
+  orderOrDischargeCorrespondsSubstantiallyWithForm31 : Prop
+  interimOrderExtended : Prop
+  extendedDateNoticeCorrespondsSubstantiallyWithForm32 : Prop
+  formsServedOnComplainantAndRespondentByHandOrElectronically : Prop
+  clerkUnableToServeOneOrBothParties : Prop
+  form40NonServiceReturnCompleted : Prop
+  form41AlternativeServiceRequestCompleted : Prop
+  clerkApproachesCourtForAlternativeService : Prop
+  forms40And41CapturedOnICMSAndRepositoryAfterService : Prop
+
+def Regulation24Compliant (n : Regulation24ExtendedDateNotice) : Prop :=
+  (n.interimOrderExtendedOrDischarged →
+    n.orderOrDischargeCorrespondsSubstantiallyWithForm31) ∧
+  (n.interimOrderExtended →
+    n.extendedDateNoticeCorrespondsSubstantiallyWithForm32) ∧
+  n.formsServedOnComplainantAndRespondentByHandOrElectronically ∧
+  (n.clerkUnableToServeOneOrBothParties →
+    (n.form40NonServiceReturnCompleted ∧
+     n.form41AlternativeServiceRequestCompleted ∧
+     n.clerkApproachesCourtForAlternativeService)) ∧
+  n.forms40And41CapturedOnICMSAndRepositoryAfterService
+
+/-- Regulation 25: Form 33 warrant and same-day ICMS/repository capture and
+delivery to the police station selected by the complainant. -/
+structure Regulation25WarrantIssue where
+  warrantCorrespondsSubstantiallyWithForm33 : Prop
+  capturedOnICMSOnDayOfIssue : Prop
+  uploadedToRepositoryWithRelevantInformation : Prop
+  certifiedWarrantAndProtectionOrderSentToChosenPoliceStation : Prop
+
+def Regulation25Compliant (w : Regulation25WarrantIssue) : Prop :=
+  w.warrantCorrespondsSubstantiallyWithForm33 ∧
+  w.capturedOnICMSOnDayOfIssue ∧
+  w.uploadedToRepositoryWithRelevantInformation ∧
+  w.certifiedWarrantAndProtectionOrderSentToChosenPoliceStation
+
+/-- Regulation 26: second/further warrant requires Form 34 affidavit grounds;
+the clerk then captures, sends the warrant/order to the chosen station and
+electronically notifies the complainant. -/
+structure Regulation26FurtherWarrant where
+  affidavitCorrespondsSubstantiallyWithForm34 : Prop
+  affidavitStatesWarrantRequiredForComplainantProtection : Prop
+  affidavitStatesExistingWarrantExecutedCancelledLostOrDestroyed : Prop
+  affidavitSubmittedByHandOrElectronically : Prop
+  warrantCapturedOnDayOfIssue : Prop
+  warrantAndRelevantInformationUploadedToRepository : Prop
+  certifiedWarrantAndProtectionOrderSentToChosenPoliceStation : Prop
+  complainantNotifiedElectronicallyOfSubmission : Prop
+
+def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
+  w.affidavitCorrespondsSubstantiallyWithForm34 ∧
+  w.affidavitStatesWarrantRequiredForComplainantProtection ∧
+  w.affidavitStatesExistingWarrantExecutedCancelledLostOrDestroyed ∧
+  w.affidavitSubmittedByHandOrElectronically ∧
+  w.warrantCapturedOnDayOfIssue ∧
+  w.warrantAndRelevantInformationUploadedToRepository ∧
+  w.certifiedWarrantAndProtectionOrderSentToChosenPoliceStation ∧
+  w.complainantNotifiedElectronicallyOfSubmission
+
+/-- Regulation 27: Form 35 must identify the breached term and the manner
+or extent of breach; electronic order/warrant copies need not be certified. -/
+structure Regulation27BreachAffidavit where
+  affidavitCorrespondsSubstantiallyWithForm35 : Prop
+  identifiesContravenedProhibitionConditionObligationOrOrder : Prop
+  statesMannerOrExtentOfContravention : Prop
+  affidavitHandedToPoliceWithOrderAndOriginalWarrant : Prop
+  orderAndWarrantAreElectronic : Prop
+  electronicCopiesNeedNotBeCertified : Prop
+
+def Regulation27Compliant (b : Regulation27BreachAffidavit) : Prop :=
+  b.affidavitCorrespondsSubstantiallyWithForm35 ∧
+  b.identifiesContravenedProhibitionConditionObligationOrOrder ∧
+  b.statesMannerOrExtentOfContravention ∧
+  b.affidavitHandedToPoliceWithOrderAndOriginalWarrant ∧
+  (b.orderAndWarrantAreElectronic → b.electronicCopiesNeedNotBeCertified)
+
+/-- Regulation 28: Form 36 notice, ICMS/docket filing and conditional
+offence/warrant consequences for failure to appear or remain. -/
+structure Regulation28WrittenNotice where
+  noticeCorrespondsSubstantiallyWithForm36 : Prop
+  noticeCapturedOnICMS : Prop
+  sapsMemberFilesCopyInDocketForProsecutorByHearingDate : Prop
+  sapsMemberSendsCopyToProtectionOrderClerk : Prop
+  respondentFailsToAppearOrRemain : Prop
+  failureConstitutesOffence : Prop
+  courtSatisfiedDuplicateNoticeProvesFailure : Prop
+  courtIssuesWarrantForArrest : Prop
+
+def Regulation28Compliant (n : Regulation28WrittenNotice) : Prop :=
+  n.noticeCorrespondsSubstantiallyWithForm36 ∧
+  n.noticeCapturedOnICMS ∧
+  n.sapsMemberFilesCopyInDocketForProsecutorByHearingDate ∧
+  n.sapsMemberSendsCopyToProtectionOrderClerk ∧
+  (n.respondentFailsToAppearOrRemain → n.failureConstitutesOffence) ∧
+  (n.courtSatisfiedDuplicateNoticeProvesFailure → n.courtIssuesWarrantForArrest)
+
+/-- Regulation 29: Form 37 notification to the station commander for the
+respondent's relevant area and the National Commissioner within 24 hours. -/
+structure Regulation29FinalOrderNotification where
+  form37CorrespondsSubstantially : Prop
+  stationCommanderAreaMatchesRespondentResidenceStudyBusinessOrEmployment : Prop
+  nationalCommissionerNotified : Prop
+  notificationWithin24HoursOfIssue : Prop
+  servedInRegulation32Manner : Prop
+  formAndReturnCapturedOnICMS : Prop
+
+def Regulation29Compliant (n : Regulation29FinalOrderNotification) : Prop :=
+  n.form37CorrespondsSubstantially ∧
+  n.stationCommanderAreaMatchesRespondentResidenceStudyBusinessOrEmployment ∧
+  n.nationalCommissionerNotified ∧
+  n.notificationWithin24HoursOfIssue ∧
+  n.servedInRegulation32Manner ∧
+  n.formAndReturnCapturedOnICMS
+
+/-- Regulations 30–31: Form 38 application and Form 39 notice are separate
+documents with different filing/forwarding obligations. -/
+structure Regulation30VariationApplication where
+  applicationCorrespondsSubstantiallyWithForm38 : Prop
+  submittedToClerkByHandOrElectronically : Prop
+
+def Regulation30Compliant (a : Regulation30VariationApplication) : Prop :=
+  a.applicationCorrespondsSubstantiallyWithForm38 ∧
+  a.submittedToClerkByHandOrElectronically
+
+structure Regulation31VariationNotice where
+  noticeCorrespondsSubstantiallyWithForm39 : Prop
+  clerkForwardsToComplainantByHandOrElectronically : Prop
+  clerkForwardsToRespondentByHandOrElectronically : Prop
+
+def Regulation31Compliant (n : Regulation31VariationNotice) : Prop :=
+  n.noticeCorrespondsSubstantiallyWithForm39 ∧
+  n.clerkForwardsToComplainantByHandOrElectronically ∧
+  n.clerkForwardsToRespondentByHandOrElectronically
+
+/-- Regulation 33: appeal/review register contains notices, outcomes and
+orders, with ICMS and repository capture. -/
+structure Regulation33AppealReviewRegister where
+  registerMaintainedByClerk : Prop
+  allAppealAndReviewNoticesRecorded : Prop
+  allOutcomesRecorded : Prop
+  allRelatedCourtOrdersRecorded : Prop
+  noticesAndOutcomesCapturedOnICMS : Prop
+  noticesAndOutcomesUploadedToRepository : Prop
+
+def Regulation33Compliant (r : Regulation33AppealReviewRegister) : Prop :=
+  r.registerMaintainedByClerk ∧
+  r.allAppealAndReviewNoticesRecorded ∧
+  r.allOutcomesRecorded ∧
+  r.allRelatedCourtOrdersRecorded ∧
+  r.noticesAndOutcomesCapturedOnICMS ∧
+  r.noticesAndOutcomesUploadedToRepository
+
+/-- Regulation 34: financial assistance is discretionary, evidence-based,
+and available where a party lacks means to pay service costs at the relevant time. -/
+structure Regulation34FinancialAssistance where
+  courtConsidersProofItRequires : Prop
+  partyLacksMeansAtTimeServiceRequired : Prop
+  courtOrdersStateToPayServiceCosts : Prop
+  witnessAssistanceGovernedByMagistratesCourtsAct : Prop
+
+def Regulation34Compliant (a : Regulation34FinancialAssistance) : Prop :=
+  (a.partyLacksMeansAtTimeServiceRequired →
+    (a.courtConsidersProofItRequires →
+     a.courtOrdersStateToPayServiceCosts)) ∧
+  a.witnessAssistanceGovernedByMagistratesCourtsAct
+
+/-- Regulation 35 imports the 2017 legal-aid regulations for the listed
+protected classes, insofar as applicable to DVA proceedings. -/
+structure Regulation35LegalAidScope where
+  complainantCovered : Prop
+  respondentCovered : Prop
+  personWithDisabilityCovered : Prop
+  olderPersonCovered : Prop
+  childCovered : Prop
+  2017LegalAidRegulationsApplyInsofarRelevant : Prop
+
+def Regulation35Compliant (a : Regulation35LegalAidScope) : Prop :=
+  a.2017LegalAidRegulationsApplyInsofarRelevant ∧
+  a.complainantCovered ∧ a.respondentCovered ∧
+  a.personWithDisabilityCovered ∧ a.olderPersonCovered ∧ a.childCovered
+
+/-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
+have been done under a corresponding provision of the new regulations. -/
+structure Regulation36Transitional where
+  priorRegulationsR1311Repealed : Prop
+  priorActCouldHaveBeenDoneUnderCorrespondingNewProvision : Prop
+  priorActTreatedAsDoneUnderNewProvision : Prop
+
+def Regulation36Compliant (t : Regulation36Transitional) : Prop :=
+  t.priorRegulationsR1311Repealed ∧
+  (t.priorActCouldHaveBeenDoneUnderCorrespondingNewProvision →
+    t.priorActTreatedAsDoneUnderNewProvision)
+
+/-- Regulation 37 commenced the 2022 Regulations on Gazette publication,
+14 April 2023. -/
+def Regulation37CommencementDate : String := "2023-04-14"
+
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
