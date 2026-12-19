@@ -101,3 +101,11 @@ Section 17(1)(d) has been corrected to include both the section 8(4)(a) affidavi
 The ministerial responsibility transfer under Proclamation 199 of 2024 is represented by the effective-dated ministerial office/portfolio model in `DomesticViolence/Institutions.lean`; the earlier statement that this was not yet encoded is superseded.
 
 **Remaining traceability gaps:** stable immutable source IDs and hashes; Gazette/page/paragraph locators for every declaration; effective intervals on every rule; generated reverse coverage from every source paragraph; orphan/duplicate checks; complete 92-row semantic crosswalk; all form and instrument schemas; independent legal review. The new table is a navigation crosswalk, not a closure of F1.
+
+
+### Form and National Instruction source mappings — 19 December 2026
+
+- Forms 1, 2, 3, 4, 6, 11, 18 and 19 have structured content/field inventories in `DomesticViolence/FormSchemas.lean`; their official PDF URLs and coverage limits are in `source/prescribed-form-field-schemas-2026-12-19.md`. Form 6A's 53 fields remain in `DomesticViolence/Regulations.lean`.
+- National Instruction 7/1999 V04.00 operational clusters for topics 6–21 are represented in `DomesticViolence/NationalInstruction.lean`; topic-level and paragraph coverage limits are in `source/national-instruction-7-1999-formalisation.md`.
+
+These are provision/form-level navigation records. They do not yet carry immutable source hashes, Gazette page/paragraph locators for every field, field cardinality/conditionality or reverse coverage guarantees.
