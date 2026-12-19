@@ -1480,7 +1480,7 @@ complainants are not turned away. -/
 example (f : NIComplaintReceptionFacts)
     (h : NIComplaintReceptionCompliant f) :
     f.reportTreatedSeriously ∧ f.noComplainantTurnedAway := by
-  exact ⟨h.2.1, h.2.2.1⟩
+  exact h.2
 
 
 /-- Topic 8(6)–(7): reports received by the Service are taken seriously
@@ -6086,6 +6086,7 @@ example :
         reportMadeToMember := False
         personTreatedProfessionally := False
         personReassuredReportTakenSeriouslyAndInvestigated := False
+        incidentReportedToService := True
         personTurnedAway := False
         noComplainantTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
@@ -6107,6 +6108,7 @@ example :
         reportMadeToMember := False
         personTreatedProfessionally := False
         personReassuredReportTakenSeriouslyAndInvestigated := False
+        incidentReportedToService := True
         personTurnedAway := False
         noComplainantTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
