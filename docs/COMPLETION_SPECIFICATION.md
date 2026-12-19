@@ -8,6 +8,20 @@
 
 ---
 
+## Scope lock and priority of work
+
+This specification is governed by the repository's mandatory [AGENTS.md scope lock](../AGENTS.md#scope-lock--mandatory-not-optional). The legal subject is the **Domestic Violence Act 116 of 1998 itself, as enacted and amended**. The project must not drift into a general formalisation of related statutes, policies, operational practice or technology.
+
+The required gold path is:
+
+1. **A — Principal Act source authority and currency:** reconstruct the exact operative Act from the original and amending Acts, Gazettes, commencement proclamations and transitional provisions.
+2. **B — Principal Act semantics:** audit and formalise each operative DVA provision, subsection, paragraph, proviso, definition and Schedule item.
+3. **C/D — Implementation instruments:** reconcile regulations, prescribed forms, directives and SAPS National Instructions only insofar as they implement, evidence or are necessary to understand a DVA obligation, power, right or procedure.
+4. **E — External enactments:** create only the minimum versioned interface required by a specifically identified DVA dependency. Do not build out the external statute as an independent workstream.
+5. **F — Verification and release:** complete bidirectional traceability, regression/semantic audits, documentation and independent South African legal review.
+
+A checklist item may not be displaced by a more convenient or interesting task. If blocked, record the exact missing source/evidence and proceed only to a dependency-independent item in the same ordered path. Every implementation task must identify its checklist ID and DVA provision anchor (or a cross-cutting F control). Material expansion beyond this scope requires the user's express instruction. Prior repository content is not authority to expand scope.
+
 ## 1. Purpose and required outcome
 
 The live, itemised execution checklist is maintained in [docs/OUTSTANDING_WORK_CHECKLIST.md](OUTSTANDING_WORK_CHECKLIST.md). It is the operational closure register and must be updated alongside this specification and the progress/issues ledgers.
