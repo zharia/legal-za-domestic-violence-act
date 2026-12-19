@@ -521,4 +521,42 @@ example (f : Section4ImmediateSubmissionFacts)
   section4_clerk_must_immediately_submit_application_and_affidavits
     f hOrdinary h
 
+
+/-- Section 4A: eligibility requires a shared joint residence and preserves
+the statutory filing-window distinction. -/
+example (f : Section4AApplicationFacts)
+    (h : Section4AApplicationPermitted f) :
+    f.complainantAndRespondentShareJointResidence :=
+  section4a_application_requires_joint_residence f h
+
+/-- Section 4A(6): both sworn residence and personal-safety grounds are
+necessary before the court's discretionary notice-issuing power arises. -/
+example (f : Section4ANoticeIssuanceFacts)
+    (h : Section4ANoticeIssuanceGateway f) :
+    f.reasonableGroundsJointResidence ∧
+      f.reasonableGroundsToSuspectPersonalSafetyThreat :=
+  section4a_notice_requires_both_safety_and_residence_grounds f h
+
+/-- Section 4A(7): entry and force safeguards apply only when the member
+is prevented from seeing the complainant. -/
+example (f : Section4AMonitoringTerms)
+    (hPrevented : f.memberPreventedFromSeeingComplainant)
+    (h : Section4AMonitoringTermsCompliant f) :
+    f.entryToSeeAndCommunicatePrivately ∧
+      f.forceReasonablyRequiredToOvercomeResistance :=
+  section4a_entry_and_force_are_conditioned_on_prevention f hPrevented h
+
+/-- Section 4A(8): the confidential annexure is not served on the respondent. -/
+example (f : Section4ANoticeServiceFacts)
+    (h : Section4ANoticeServiceCompliant f) :
+    ¬ f.annexureDisclosedToRespondent :=
+  section4a_annexure_must_remain_withheld_from_respondent f h
+
+/-- Section 4A(12): national instructions require consultation with the
+Director-General and issuance by the National Commissioner. -/
+example (f : Section4ANationalInstructionFacts)
+    (h : Section4ANationalInstructionDuty f) :
+    f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued :=
+  section4a_national_instruction_requires_consultation_and_issuance f h
+
 end DomesticViolenceAct
