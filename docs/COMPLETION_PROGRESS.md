@@ -727,4 +727,4 @@ Added typed field/content inventories to DomesticViolence/FormSchemas.lean for F
 
 Source audit: source/forms-5-15-field-schema-audit.md. Checklist, traceability register and formalisation guide updated. These are content/field inventories, not yet complete executable form schemas: required/optional/conditional metadata, field types/cardinality, validation, actors/recipients, page coordinates, privacy classifications and end-to-end form scenarios remain open. Forms 16–17 and 20–42 still need inventories.
 
-**Code verification:** commit 7b9c2e4e2fd1d9e2f? [exact commit recorded in CI run 50487649924] passed pinned Lean CI, including aggregate build and model inventory. This commit includes the new Form 5, 7–10 and 12–15 inventory assertions.
+**Code verification:** commit 26c742222ff5149007c0fbc32e60e282287bcc4b passed pinned Lean CI, including aggregate build and model inventory. This commit includes the new Form 5, 7–10 and 12–15 inventory assertions.
