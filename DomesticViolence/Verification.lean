@@ -3565,6 +3565,165 @@ example (f : NIPurposeAssessment)
 example : nationalInstructionFrameworkReferences.Nodup :=
   ni_framework_references_are_unique
 
+
+/-! ## CPA section 25 premises-entry authority regressions -/
+
+private def niSection25ExecutionValid : NIChapter2Section25Execution :=
+  { entryAtReasonableTime := True,
+    investigationOrPreventionPurpose := False,
+    searchForSection20Article := True,
+    section20ArticleGrounds := niArticleGroundOffence,
+    reasonableGroundsArticleAtPremises := True,
+    articleFoundByAuthorisedSearch := True,
+    seizureOfArticleFound := True }
+
+private def niSection25WarrantValid : NIChapter2Section25WarrantAssessment :=
+  { informationOnOath := True,
+    reasonableGroundsOffenceOrPreparationAtPremises := True,
+    withinIssuingAuthorityArea := True,
+    section21_1AListedOffence := False }
+
+private def niSection25BeliefValid : ReasonableBeliefAssessment :=
+  { basis := niSupportedEvidenceBasis,
+    decisionMaker := .sapsMember,
+    reasonableBeliefFound := True }
+
+private def niSection25WarrantlessValid :
+    NIChapter2Section25WarrantlessEntryAssessment :=
+  { entryWithoutWarrant := True,
+    warrantWouldIssueAssessment := niSection25BeliefValid,
+    delayWouldDefeatObject := True,
+    execution := niSection25ExecutionValid }
+
+/-- A properly supported s 25(1) warrant, within the issuing authority's
+area, permits entry for the authorised search and consequential seizure. -/
+example :
+    NIChapter2PremisesEntryAssessment.AuthorityAvailable
+      { entryAttempted := True,
+        warrantIssued := True,
+        warrantAssessment := niSection25WarrantValid,
+        execution := niSection25ExecutionValid,
+        warrantlessAssessment := niSection25WarrantlessValid } := by
+  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+    NIChapter2PremisesEntryAssessment.Compliant,
+    NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25Execution.PurposeCompliant,
+    NIChapter2ArticleGrounds.Satisfied,
+    niSection25WarrantValid, niSection25ExecutionValid,
+    niArticleGroundOffence]
+
+/-- The s 25(1A) listed-offence jurisdictional exception does not remove
+the sworn-information or reasonable-grounds requirements. -/
+example :
+    NIChapter2Section25WarrantAssessment.Available
+      { informationOnOath := True,
+        reasonableGroundsOffenceOrPreparationAtPremises := True,
+        withinIssuingAuthorityArea := False,
+        section21_1AListedOffence := True } := by
+  simp [NIChapter2Section25WarrantAssessment.Available]
+
+example :
+    ¬ NIChapter2Section25WarrantAssessment.Available
+      { informationOnOath := True,
+        reasonableGroundsOffenceOrPreparationAtPremises := True,
+        withinIssuingAuthorityArea := False,
+        section21_1AListedOffence := False } := by
+  simp [NIChapter2Section25WarrantAssessment.Available]
+
+/-- Warrantless s 25(3) entry requires both a supported member-attributed
+belief that a warrant would issue and a belief that delay would defeat its
+object. -/
+example :
+    NIChapter2PremisesEntryAssessment.AuthorityAvailable
+      { entryAttempted := True,
+        warrantIssued := False,
+        warrantAssessment := niSection25WarrantValid,
+        execution := niSection25ExecutionValid,
+        warrantlessAssessment := niSection25WarrantlessValid } := by
+  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+    NIChapter2PremisesEntryAssessment.Compliant,
+    NIChapter2Section25WarrantlessEntryAssessment.Available,
+    NIChapter2Section25Execution.PurposeCompliant,
+    NIChapter2ArticleGrounds.Satisfied,
+    ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported,
+    niSection25WarrantValid, niSection25ExecutionValid,
+    niSection25WarrantlessValid, niSection25BeliefValid,
+    niArticleGroundOffence, niSupportedEvidenceBasis]
+
+example :
+    ¬ NIChapter2Section25WarrantlessEntryAssessment.Available
+      { entryWithoutWarrant := True,
+        warrantWouldIssueAssessment := niSection25BeliefValid,
+        delayWouldDefeatObject := False,
+        execution := niSection25ExecutionValid } := by
+  simp [NIChapter2Section25WarrantlessEntryAssessment.Available,
+    NIChapter2Section25Execution.PurposeCompliant,
+    NIChapter2ArticleGrounds.Satisfied,
+    ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported,
+    niSection25BeliefValid, niSection25ExecutionValid,
+    niArticleGroundOffence, niSupportedEvidenceBasis]
+
+example :
+    ¬ NIChapter2Section25WarrantlessEntryAssessment.Available
+      { entryWithoutWarrant := True,
+        warrantWouldIssueAssessment :=
+          { basis := niUnsupportedSourceEvidenceBasis,
+            decisionMaker := .sapsMember,
+            reasonableBeliefFound := True },
+        delayWouldDefeatObject := True,
+        execution := niSection25ExecutionValid } := by
+  simp [NIChapter2Section25WarrantlessEntryAssessment.Available,
+    NIChapter2Section25Execution.PurposeCompliant,
+    NIChapter2ArticleGrounds.Satisfied,
+    ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported,
+    niSection25ExecutionValid, niArticleGroundOffence,
+    niUnsupportedSourceEvidenceBasis]
+
+/-- An attempted entry cannot rely on s 25(1)-(3) if its execution does
+not meet the statutory search-purpose/article-ground conditions. -/
+example :
+    ¬ NIChapter2PremisesEntryAssessment.AuthorityAvailable
+      { entryAttempted := True,
+        warrantIssued := True,
+        warrantAssessment := niSection25WarrantValid,
+        execution :=
+          { entryAtReasonableTime := True,
+            investigationOrPreventionPurpose := False,
+            searchForSection20Article := True,
+            section20ArticleGrounds := niNoArticleGround,
+            reasonableGroundsArticleAtPremises := True,
+            articleFoundByAuthorisedSearch := False,
+            seizureOfArticleFound := True },
+        warrantlessAssessment := niSection25WarrantlessValid } := by
+  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+    NIChapter2PremisesEntryAssessment.Compliant,
+    NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25Execution.PurposeCompliant,
+    NIChapter2ArticleGrounds.Satisfied,
+    niSection25WarrantValid, niSection25WarrantlessValid,
+    niSection25ExecutionValid, niArticleGroundOffence,
+    niNoArticleGround]
+
+/-- Section 25 is not an abstract fallback where no premises entry was
+attempted; the separate CPA s 22 search route remains independently modelled. -/
+example :
+    ¬ NIChapter2PremisesEntryAssessment.AuthorityAvailable
+      { entryAttempted := False,
+        warrantIssued := False,
+        warrantAssessment := niSection25WarrantValid,
+        execution := niSection25ExecutionValid,
+        warrantlessAssessment := niSection25WarrantlessValid } := by
+  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+    NIChapter2PremisesEntryAssessment.Compliant,
+    niSection25WarrantValid, niSection25ExecutionValid,
+    niSection25WarrantlessValid]
+
 end DomesticViolenceAct
 
 
