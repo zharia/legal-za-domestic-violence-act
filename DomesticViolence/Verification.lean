@@ -2580,4 +2580,104 @@ example :
   simp [Regulation13Compliant]
 
 
+
+/-! ## R.3289 regulation 14: subpoena branches and procedural safeguards -/
+
+example :
+    Regulation14Compliant
+      { purpose := .witnessAppearance
+        form14Or15CorrespondsSubstantially := True
+        appearanceDateAndTimeIncluded := True
+        physicalCourtAddressAndCourtroomIncluded := True
+        audiovisualTestimonySuitable := False
+        audiovisualContactIncludedWhenSuitable := False
+        consequencesOfNonComplianceIncluded := True
+        serviceMode := .electronic
+        copyGivenIfServedByHand := False
+        purposeExplainedToPersonServed := True
+        consequencesExplainedToPersonServed := True
+        rightToObjectExplainedForProductionSubpoena := False
+        returnOfServiceAndDuplicateSubmittedToClerk := True
+        returnAndDuplicateCapturedOnICMSAndRepository := True
+        servedAtLeast10DaysBeforeHearing := True
+        productionChannel := .byHand
+        producedBeforeNoonDayBeforeHearing := False
+        objectionRaised := False
+        objectionWrittenBeforeNoonDayBeforeHearing := False
+        objectionNotifiedToClerkInPersonOrElectronically := False
+        objectionGroundsStated := False
+        objectorAttendsHearingToRaiseObjection := False
+        audiovisualTestimonyUsed := False
+        audiovisualLinkSentBeforeHearing := False
+        witnessFailsToAttendAudiovisualHearing := False
+        proofOfLinkAndAnyResponseSubmittedToCourt := False
+        witnessUnableToConnect := False
+        inabilityReportedToClerkForAssistance := False } := by
+  simp [Regulation14Compliant]
+
+example :
+    Regulation14Compliant
+      { purpose := .produceBookDocumentOrObject
+        form14Or15CorrespondsSubstantially := True
+        appearanceDateAndTimeIncluded := True
+        physicalCourtAddressAndCourtroomIncluded := True
+        audiovisualTestimonySuitable := True
+        audiovisualContactIncludedWhenSuitable := True
+        consequencesOfNonComplianceIncluded := True
+        serviceMode := .inPerson
+        copyGivenIfServedByHand := True
+        purposeExplainedToPersonServed := True
+        consequencesExplainedToPersonServed := True
+        rightToObjectExplainedForProductionSubpoena := True
+        returnOfServiceAndDuplicateSubmittedToClerk := True
+        returnAndDuplicateCapturedOnICMSAndRepository := True
+        servedAtLeast10DaysBeforeHearing := True
+        productionChannel := .electronicallyWhenPractical
+        producedBeforeNoonDayBeforeHearing := True
+        objectionRaised := False
+        objectionWrittenBeforeNoonDayBeforeHearing := False
+        objectionNotifiedToClerkInPersonOrElectronically := False
+        objectionGroundsStated := False
+        objectorAttendsHearingToRaiseObjection := False
+        audiovisualTestimonyUsed := True
+        audiovisualLinkSentBeforeHearing := True
+        witnessFailsToAttendAudiovisualHearing := False
+        proofOfLinkAndAnyResponseSubmittedToCourt := False
+        witnessUnableToConnect := False
+        inabilityReportedToClerkForAssistance := False } := by
+  simp [Regulation14Compliant]
+
+example :
+    ¬ Regulation14Compliant
+      { purpose := .witnessAppearance
+        form14Or15CorrespondsSubstantially := True
+        appearanceDateAndTimeIncluded := True
+        physicalCourtAddressAndCourtroomIncluded := True
+        audiovisualTestimonySuitable := False
+        audiovisualContactIncludedWhenSuitable := False
+        consequencesOfNonComplianceIncluded := True
+        serviceMode := .electronic
+        copyGivenIfServedByHand := False
+        purposeExplainedToPersonServed := True
+        consequencesExplainedToPersonServed := True
+        rightToObjectExplainedForProductionSubpoena := False
+        returnOfServiceAndDuplicateSubmittedToClerk := True
+        returnAndDuplicateCapturedOnICMSAndRepository := True
+        servedAtLeast10DaysBeforeHearing := False
+        productionChannel := .byHand
+        producedBeforeNoonDayBeforeHearing := False
+        objectionRaised := False
+        objectionWrittenBeforeNoonDayBeforeHearing := False
+        objectionNotifiedToClerkInPersonOrElectronically := False
+        objectionGroundsStated := False
+        objectorAttendsHearingToRaiseObjection := False
+        audiovisualTestimonyUsed := False
+        audiovisualLinkSentBeforeHearing := False
+        witnessFailsToAttendAudiovisualHearing := False
+        proofOfLinkAndAnyResponseSubmittedToCourt := False
+        witnessUnableToConnect := False
+        inabilityReportedToClerkForAssistance := False } := by
+  simp [Regulation14Compliant]
+
+
 end DomesticViolenceAct
