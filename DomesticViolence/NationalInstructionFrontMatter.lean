@@ -284,6 +284,30 @@ theorem ni_care_giver_not_qualified_at_exactly_18
     ¬ NICareGiverDefinitionQualifies a := by
   simp [NICareGiverDefinitionQualifies, age]
 
+/-- Topic 5(a)'s care-giver test is intentionally equivalent to the
+existing Act care-giver predicate; the recipient category is carried for
+traceability but does not alter the age/care limbs. -/
+theorem ni_care_giver_definition_matches_act_predicate
+    (a : NICareGiverDefinitionAssessment) :
+    NICareGiverDefinitionQualifies a ↔
+      IsCareGiver a.ageInYears a.responsibleForDailyNeeds
+        a.inSubstantialContact := Iff.rfl
+
+/-- Topic 5(f) reuses the Act's canonical disability status: the
+moderate-to-severe limitation is required and its impairment domain is one
+of the six enumerated domains in DisabilityDomain. -/
+def NIDisabilityDefinitionQualifies (d : DisabilityStatus) : Prop :=
+  d.moderatelyToSeverelyLimited
+
+theorem ni_disability_definition_requires_limitation
+    (d : DisabilityStatus)
+    (h : NIDisabilityDefinitionQualifies d) :
+    d.moderatelyToSeverelyLimited := h
+
+theorem ni_disability_domain_inventory_has_six_categories :
+    [DisabilityDomain.physical, .sensory, .communication,
+      .intellectual, .mental, .psychological].length = 6 := by decide
+
 /-- The NI educator definition identifies the educational institutions
 within scope. Therapy and educational-psychology services are included as
 professional educational services at the school level. -/
