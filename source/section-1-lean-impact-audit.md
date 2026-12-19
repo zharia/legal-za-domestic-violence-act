@@ -67,6 +67,6 @@ No Lean source was changed in this audit increment. The previously checked workf
 
 ## Identity crosswalk result — 20 December 2026
 
-The original-to-replacement identity pass is now recorded in `source/section-1-definition-identity-crosswalk.md`. It reconciles all 24 original defined-term identities: arm, dangerous weapon and standalone stalking are deleted; 21 identities continue, although several are materially revised; 30 defined-term identities are new in the 2021 replacement. The count (21 + 30 = 51) matches the existing 51-term coverage matrix.
+The original-to-replacement identity pass is now recorded in `source/section-1-definition-identity-crosswalk.md`. It reconciles all 24 original defined-term identities: arm, dangerous weapon and standalone stalking are deleted; 21 identities continue, although several are materially revised; 31 defined-term identities are new in the 2021 replacement. The correct count is 21 + 31 = 52. Cross-checking exposed that the existing 51-row coverage matrix omitted “capture”, although `IsDvaCapture` already exists in `Definitions.lean`; the matrix is being corrected.
 
 This count check is not a token-level redline and does not qualify every Lean declaration. The next A1/A2/A5 increment is exact phrase/paragraph collation for each identity, followed by the source-version/interval and operative-use mapping. No historical selector or Lean change is authorised by the identity pass.
