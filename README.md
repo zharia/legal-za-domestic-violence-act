@@ -212,3 +212,8 @@ DomesticViolence/RegulationRegister.lean inventories all 37 regulation headings.
 ## R.5966 amendment
 
 The R.5966 publication/effective date, regulation 7 amendment, replacement Form 6 and separate Form 6A are modelled in DomesticViolence/Regulations.lean. Form 6A is separately inventoried and prohibited from respondent service. Full form-field validation remains tracked under D2/D4.
+
+
+## Amendment chronology
+
+`DomesticViolence/AmendmentChronology.lean` records the original Act and amendments by Acts 55 of 2003, 31 of 2008, 1 of 2011, 14 of 2021 and 15 of 2023, distinguishing assent, publication and commencement. Source locators and the 2024 overlay required because the official consolidation is updated only to April 2023 are in `source/primary-act-amendment-chronology.md`. Full paragraph-level redline remains outstanding.
