@@ -125,3 +125,10 @@ This is partial coverage; full fault/defence analysis, Schedule reconciliation, 
 The repository records the additional section 17(1)(d) false-declaration offence introduced by section 19 of the Judicial Matters Amendment Act 15 of 2023, effective 3 April 2024. The offence now covers a wilfully false material statement in either the specified affidavit or a declaration relating to any application under the Act. See [the amendment source note](source/judicial-matters-amendment-act-15-2023-domestic-violence.md).
 
 The Justice-hosted principal Act consolidation still identifies its update date as 14 April 2023 and omits this amendment. Full Act reconstruction and amendment-by-amendment reconciliation therefore remain outstanding.
+
+
+## Sections 5B and 5C — electronic communications and reciprocal orders
+
+The model now covers the principal electronic communications service-provider disclosure/removal process, response/challenge deadlines, notification and cost duties, together with existing-order inquiry, consolidation of reciprocal applications and limited-period urgent relief. See [the source/model note](source/sections-5b-5c-electronic-communications.md).
+
+The implementation remains partial pending live provider records, complete prescribed forms, detailed evidentiary provenance, exhaustive scenarios and legal review.
