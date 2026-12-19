@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** `76aa072558b588dc0ccc441b4d767a3deca00995` (expanded full-graph Lean build, regression compilation and executable inventory successful; run [50472136927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472136927)).
+**Last CI-verified code commit:** `cfee953da12b605d6e39d35227368b25611c25b2` (expanded full-graph Lean build, regression compilation and executable inventory successful; run [50472607330](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472607330)).
 
 
 **PARTIALLY COMPLETE**
@@ -401,3 +401,8 @@ A further review against the official consolidated statutory text identified and
 3. Section 7(4A)(b)–(c): added the warrant-on-prosecutor-request route after failure to appear for a substance-abuse enquiry and the bring-before-court/section 35 consequences on execution.
 
 Section 4A's monitoring action model was also tightened so an entry action must be included in the notice and a member must be prevented from seeing the complainant before entry is required; force is constrained only if used, and then only within reasonable necessity. Section 7's best-interests condition now applies to both whole shared-residence and specified-part entry exclusions. Exact-code CI is pending for these corrections.
+
+
+## Exact-code CI after statutory precision corrections
+
+The updated section 4A clerk triggers, section 5(1A) child investigation routes and section 7(4A) substance-abuse warrant route passed full-graph Lean build and executable inventory on exact code commit [cfee953da12b605d6e39d35227368b25611c25b2](https://github.com/zharia/legal-za-domestic-violence-act/commit/cfee953da12b605d6e39d35227368b25611c25b2), run [50472607330](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472607330). This also ran the proof-hole scan gate added to CI. Compilation and inventory are verified; legal/source completeness remains partial.
