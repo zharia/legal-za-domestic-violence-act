@@ -902,3 +902,12 @@ Added `GoodCauseAssessment` with a court-only determination predicate and a sepa
 
 
 **Verification passed:** exact code commit `7b1f67580d563fc2baf016cc37ec1759ddf9e4c6` passed pinned Lean CI [run 50502715034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502715034), including the full build, executable model inventory, whitespace and proof-hole checks.
+
+
+## Section 5B(6) — court-attributed good cause for provider-order variation (19 December 2026)
+
+Replaced `goodCauseShown` in `Section5BRemovalChallengeFacts` with `GoodCauseAssessment`; the court's decision to vary/set aside the provider removal order now requires `CourtDetermined`. Added a positive court-finding regression and a negative applicant-attribution regression. Updated the section 5B source note, B10 audit, traceability, checklist and U-028.
+
+Also removed the unused parallel Boolean `VariationApplication` model from `Procedure.lean`; section 10 variation merits now have one authoritative implementation in `ProceedingsAndCosts.lean`, using the court-attributed good-cause assessment.
+
+**Code commits:** `1a0678e852da8f278de1529c981259f63b8dbcef`, `387afc5bdfb438c8681277314fd1e42731939657`, and `5697ee71f02c488f94de180cdd5dfab879a903d6`. Exact-head CI is pending; no pass is claimed.
