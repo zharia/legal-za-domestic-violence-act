@@ -1404,3 +1404,6 @@ Formalised the rights of a person appearing before the Registrar under s 102(2)(
 Added the s 102(4) cross-reference boundary: CPA s 183 applies with necessary changes to persons called under s 102(2)(a), including witnesses; CPA s 181 applies with necessary changes to a witness whose appearance was requested under s 102(3)(b). The detailed CPA witness procedures remain external dependencies. Added four regression examples, including denial of representation and omission of the s 183 procedure.
 
 The operative s 102(2)(e) firearm prior-court safeguard and the uncommenced muzzle-loading extension remain explicitly separated. Source record and statutory commencement evidence are in `source/fca-section-102-registrar-process.md`. Exact-head CI pending.
+
+
+**CI verification:** code commit `15a0a07aeb5ea065b3d07c0c531ece337f126b68` passed the complete pinned Lean workflow in [run 50540337257](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50540337257). Pinned Lean installation, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. The preceding inventory failure was a missing `declarationIssued` field in the proposed s 102(2A) test fixture; the fixture was corrected, not bypassed. Subsequent documentation-only commits are not claimed as exact-head CI-tested until their own run completes.
