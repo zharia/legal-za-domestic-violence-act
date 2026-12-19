@@ -1,0 +1,24 @@
+# Form 6A — 2025 prescribed office-use information form
+
+**Primary source:** Government Notice R.5966, Government Gazette 52228, Regulation Gazette 11803, 7 March 2025, Annexure, Form 6A, printed pp. 31–34. Official Justice PDF: https://justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf
+
+## Legal separation from Form 6
+
+R.5966 inserted regulation 7(1A): personal information of the complainant or the person applying on the complainant's behalf must be set out on a form substantially corresponding with Form 6A, and that form must not be served on the respondent. The notice substituted the former Form 6 Part 1 with Form 6 and former Part 2 with Form 6A, now titled “Personal information for office use and not for service on respondent”. The separate handling rule is mandatory, not a discretionary privacy label.
+
+## Field inventory
+
+The Lean model contains 53 semantic field constructors grouped into six areas:
+
+1. **Complainant particulars:** surname/full names; identity number or DOB; gender, race, disability type, marital status; home/temporary address and contact channels; progress-message cell number; email; audio-visual preference/link contact; social-media contact; work address/telephone; relationship to respondent; occupation.
+2. **Representative particulars:** identity and contact/employment particulars; occupation; reasons for applying on behalf.
+3. **Consent and capacity:** whether written consent was obtained/attached; statutory exception choices (child unable to apply, mental disability, unconsciousness) and other inability-to-consent reason.
+4. **Affected persons:** name/age/relationship rows, how affected and disability details. The printed form has four rows for affected persons.
+5. **Witnesses:** name/contact rows. The printed form has two witness rows.
+6. **Execution and commissioning:** complainant/representative signature and date; deponent understanding, objection and conscience answers; place/date of oath or affirmation; signature/thumbprint/mark witnessed; commissioner signature, full names, designation, appointment area and work address.
+
+The 53 constructors are enumerated in Regulations.lean. Each is assigned a group, applicability class and office-use-only privacy class. Repeated fields are not treated as unbounded: affected-person fields are fixed at four printed rows and witness particulars at two printed rows. Form 6A is not merged into the served Form 6, and the respondent-service prohibition is enforced by the Form6HandlingCompliant predicate.
+
+## Remaining schema work
+
+The field inventory is now more precise, but D4 remains partial until every field is reconciled against the PDF image, exact field datatype and choice list are typed, required/optional status is established from the instrument (not guessed), conditional visibility and validation are formalised, and end-to-end capture/storage/service tests verify that no Form 6A field enters the respondent service bundle. The form's sensitive contents do not justify inferring additional legal restrictions beyond the prescribed non-service rule without authority.
