@@ -4184,6 +4184,57 @@ example :
       { partyToProceedings := False } := by
   simp [Section14RepresentationEntitlement]
 
+
+/-- Section 13(1)(a): service on the affected person, immediately and in
+the prescribed manner, through a typed statutory actor/place route complies. -/
+example :
+    Section13ServiceCompliant
+      { actor := Section13ServiceActor.clerkOfCourt,
+        place := Section13ServicePlace.residence,
+        documentServedOnPersonAffected := True,
+        serviceImmediate := True,
+        prescribedManner := True } := by
+  simp [Section13ServiceCompliant]
+
+/-- Service on someone other than the person affected is not compliant,
+even where timing and prescribed manner are otherwise satisfied. -/
+example :
+    ¬ Section13ServiceCompliant
+      { actor := Section13ServiceActor.sheriff,
+        place := Section13ServicePlace.placeOfEmployment,
+        documentServedOnPersonAffected := False,
+        serviceImmediate := True,
+        prescribedManner := True } := by
+  simp [Section13ServiceCompliant]
+
+/-- Shared-residence respondent documents require personal hand service. -/
+example :
+    ¬ Section13SharedResidenceServiceCompliant
+      { partiesShareResidence := True,
+        documentSetForRespondentUnderSections5_3a_5_4_6_5a := True,
+        documentSetForComplainantUnderSections5_7c_6_5b := False,
+        respondentServedPersonallyByHand := False,
+        complainantServedPersonallyByHand := False } := by
+  simp [Section13SharedResidenceServiceCompliant]
+
+/-- Where prescribed service cannot be effected, the court may specify an
+alternative form or manner. -/
+example :
+    Section13AlternativeServicePermitted
+      { courtSatisfiedPrescribedServiceCannotBeEffected := True,
+        courtOrdersAlternativeService := True,
+        alternativeFormOrMannerSpecified := True } := by
+  simp [Section13AlternativeServicePermitted]
+
+/-- An alternative-service order without the court's satisfaction that
+prescribed service cannot be effected is not authorised by section 13(1)(c). -/
+example :
+    ¬ Section13AlternativeServicePermitted
+      { courtSatisfiedPrescribedServiceCannotBeEffected := False,
+        courtOrdersAlternativeService := True,
+        alternativeFormOrMannerSpecified := True } := by
+  simp [Section13AlternativeServicePermitted]
+
 end DomesticViolenceAct
 
 
