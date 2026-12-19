@@ -789,3 +789,8 @@ Section 6A's implementation duties are activated only by express Presidential co
 ### Close relationship (s 1(1))
 
 A close relationship is a judicially evaluative category. The five statutory criteria (trust; mutual dependence/commitment; duration; contact frequency; intimacy) are considerations, not five cumulative factual elements. The separate s 1(1)(f) domestic-relationship limb requires that the parties share or have shared the same residence. The Lean model preserves the court's conclusion as an input and does not automate evidential evaluation. Source audit: `source/section-1-close-relationship-definition-audit.md`.
+
+
+## Regulatory signature (R.7372 of 2026)
+
+A regulatory “sign” is an act of affixing or appending a signature. It includes an electronic signature consisting of the signer's initial or name in any font, style or size where that person intends it to serve as a signature, and an advanced electronic signature under ECTA 25 of 2002. This concept is distinct from proof of identity, authority, document integrity, authenticity or admissibility. The formal model represents affixing/appending as a necessary condition and then tests either the intended initial/name route or the ECTA advanced-signature route.
