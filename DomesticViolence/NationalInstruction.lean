@@ -1176,19 +1176,21 @@ theorem ni_misconduct_outcome_code_count :
 
 theorem ni_508e_requires_all_three_recipients
     (f : NI508eInitialReportFacts)
-    (h : NI508eInitialReportCompliant f) :
+    (h : NI508eInitialReportCompliant f)
+    (aware : f.commanderAwareOfMisconductAllegation) :
     f.SAPS508eCompleted ∧ f.completedWithin48HoursOfAwareness ∧
       f.sentToProvincialHeadVisiblePolicing ∧
       f.sentToProvincialHeadDisciplineManagement ∧
-      f.sentToRelevantDistrictCommissioner := h
+      f.sentToRelevantDistrictCommissioner := h aware
 
 theorem ni_508f_requires_all_three_recipients
     (f : NI508fOutcomeReportFacts)
-    (h : NI508fOutcomeReportCompliant f) :
+    (h : NI508fOutcomeReportCompliant f)
+    (aware : f.commanderAwareOfDisciplinaryOutcome) :
     f.SAPS508fCompleted ∧ f.completedWithin48HoursOfAwareness ∧
       f.sentToProvincialHeadVisiblePolicing ∧
       f.sentToProvincialHeadDisciplineManagement ∧
-      f.sentToRelevantDistrictCommissioner := h
+      f.sentToRelevantDistrictCommissioner := h aware
 
 
 end DomesticViolenceAct
