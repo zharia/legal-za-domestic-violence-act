@@ -136,3 +136,8 @@ Update each checkbox in this file only when its closure evidence is committed. A
 ### C8 — targeted semantic correction (19 December 2026)
 
 Topic 7(2)–(3) has been refined: successful acquisition of sufficient incident information is no longer treated as a precondition to dispatch. The model now requires the receiving official's endeavour, while independently requiring dispatch without unreasonable delay and all three crew-briefing particulars. Positive/negative Verification cases cover the distinction. This closes that specific semantic mismatch only; topic 7–8 full paragraph/exception reconciliation remains open.
+
+
+### C8 — National Instruction topic 8(4)–(5) route refinement (19 December 2026)
+
+Added the four typed Form 2/Form 3 submission routes (hand/electronic × social worker/police official) from V04.00 printed pp. 19–20, with regressions enumerating all four. The statutory s 2A/s 2B trigger models remain canonical and distinct from the NI form/transmission layer. The five-year NI paragraph 8(5)(b) statement remains in conflict with Act s 17(4)'s three-month maximum; no attempted harmonisation. Topic 8(6)–(8), field-level form schemas, privacy/retention controls and the full paragraph crosswalk remain open.
