@@ -1,0 +1,140 @@
+# Section 1 statutory text collation — 1998 baseline to 2021 replacement
+
+**Review date:** 20 December 2026  
+**Checklist anchors:** A1, A2, A5  
+**Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
+**Status:** paragraph-level delta classification completed for the 1998 s 1 definitions and newly enacted s 1(2); exact full-text collation and legal review remain open.
+
+## Controlling sources and method
+
+1. **1998 baseline:** Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, s 1, printed folios 2–8.
+2. **Intermediate court version:** Jurisdiction of Regional Courts Amendment Act 31 of 2008, Schedule 1 item 1, effective 9 August 2010 under Proclamation R.41.
+3. **2021 replacement:** Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, s 2, printed pp. 4–18. The Act expressly states that bold words in square brackets are omissions and underlining denotes insertions.
+4. **Effective interval:** the replacement s 1 commenced on 14 April 2023 under Proclamation R.117/2023. Section 6A was excepted from commencement; that exception does not defer the replacement of s 1.
+5. **Later overlay:** Act 15 of 2023, s 19, amended DVA s 17(1)(d), not s 1. No later amendment to s 1 is identified in the checked amendment register. This is a bounded finding, not a claim that every possible later instrument has been exhausted.
+
+The following is a structured delta classification, not a reproduction of the full statutory text. Original and replacement terms are matched by identity, never by their ordinal position. “Unchanged” means no textual amendment is indicated by Act 14 of 2021 s 2; it does not certify the accuracy of every later consolidation transcription.
+
+## Original 24 defined-term identities
+
+| Original identity | 2008 / 2021 disposition | Paragraph-level operation in the 2021 replacement |
+|---|---|---|
+| arm | Deleted | The original s 1 definition is bracketed as omitted. No corresponding current s 1 definition. |
+| clerk of the court | Continuing | No substantive amendment marked in s 2. The appointment and assistant-clerk inclusion remain. |
+| complainant | Continuing | No substantive amendment marked in s 2. The domestic-relationship, subjection/allegation and child-in-care elements remain. |
+| court | Changed in 2008; replaced again in 2021 | Act 31 of 2008 replaced the original “any court … or any family court” formulation with the district magistrates' court formulation. Act 14 of 2021 deletes the parenthetical “Act 32 of 1944” citation from that definition. |
+| damage to property | Continuing, materially revised | Recast as two express limbs: wilful damage/destruction and threats to damage/destroy. The property nexus expressly includes property belonging to, possessed by, or controlled by the complainant, or in which the complainant has a vested interest. |
+| dangerous weapon | Deleted | The former defined term is omitted. A distinct “weapon” definition is inserted; do not treat it as a mere renaming of the Dangerous Weapons Act definition. |
+| domestic relationship | Continuing, materially revised | Six routes remain, but paragraph (f) now requires persons in a “close relationship” who “share or shared” the same residence. “Recently” is expressly omitted. The close-relationship definition is newly inserted. |
+| domestic violence | Continuing, materially revised | List adds sexual harassment, related person abuse, elder abuse, coercive behaviour, controlling behaviour and intentional child exposure; “stalking” is removed as a standalone form and retained within harassment. Entry limb extends to permanent/temporary residence and workplace/place of study, with consent language updated. Catch-all limb and harm formulation are replaced. |
+| economic abuse | Continuing, materially revised | “Unreasonable” is omitted from deprivation and disposal limbs. Education expenses and accommodation wording are included; unauthorised use of financial resources and coercion concerning assets/income or financial-management documents are express limbs. |
+| emergency monetary relief | Continuing, materially revised | Timing expands to losses suffered before or at issue of the order. The list is restructured and expanded to optical, related, education, transport and psychosocial/counselling expenses. A separate maintenance limb is added for specified dependants in the complainant's care pending Maintenance Act proceedings. |
+| emotional, verbal and psychological abuse | Continuing, materially revised | Heading changes “and” to “or”. “Pattern” and “repeated” qualifiers are removed. The definition requires conduct causing mental or psychological harm and expands the examples from three to eight, including property damage, animal harm, disclosure of private information, threats concerning others and self-harm threats. |
+| harassment | Continuing, materially revised | Introductory pattern/fear formula and repeated qualifier before following/loitering are omitted. Stalking remains expressly listed in paragraph (a). Related persons are included. The telephone-call limb is replaced by electronic-service contact; new limbs address packages/communications, unauthorised access, tracking, exclusive-use areas/property, interference and electronic disclosure to the complainant or another person. |
+| intimidation | Continuing, materially revised | Former general threat/fear definition is replaced by four limbs: physical violence/property damage; threats thereof; deprivation/threatened deprivation of liberty; and specified electronic threats. The concluding intention-to-compel lawful conduct condition is added. |
+| member of the South African Police Service | Continuing | No substantive amendment marked in s 2. |
+| peace officer | Continuing | No substantive amendment marked in s 2. |
+| physical abuse | Continuing, materially revised | “Means any act or threatened act of physical violence” becomes “includes”. Express limbs cover physical violence/threats, deprivation of liberty, administration/attempt/threat to administer drugs or other harmful substances without consent, and withholding/threatening to withhold medication. |
+| prescribed | Continuing | No substantive amendment marked in s 2. |
+| protection order | Continuing | No substantive amendment marked in s 2. The section 6 exclusion of interim orders remains. |
+| residence | Continuing, materially revised | Former inclusion of institutions for children, elderly and disabled persons is replaced by a definition covering any part of a structure or other place used as a natural person's residence, irrespective of other occupants. |
+| respondent | Continuing, materially revised | Retains the domestic-relationship gateway and adds the alternative that the person used or allegedly used a third-party actor to commit or allegedly commit domestic violence. |
+| sexual abuse | Continuing, amended | Adds express clarification that the conduct need not constitute a sexual offence under the Sexual Offences legislation. |
+| sheriff | Continuing | No substantive amendment marked in s 2. |
+| stalking | Deleted as a separate defined term | The standalone definition is omitted. The conduct is not removed from the Act: “stalking” is expressly retained in harassment paragraph (a)(i). |
+| this Act | Continuing | Definition continues to include regulations; punctuation is conformed in the replacement text. |
+
+**Identity count:** 24 original identities = 3 deleted + 21 continuing. The 2021 replacement adds 31 new defined-term identities, giving 52 current s 1(1) defined terms. The separate coverage matrix records those 52 identities.
+
+## Thirty-one new defined-term identities
+
+The following terms are absent as defined terms from original s 1 and are introduced by Act 14 of 2021 s 2:
+
+| New identity | Function / source locator |
+|---|---|
+| capture | Repository capture manner and format; printed p. 4 |
+| care giver | Age and care/contact criteria; p. 4 |
+| child | Under-18 threshold; p. 4 |
+| close relationship | Court-assessed relationship criteria; p. 4 |
+| coercive behaviour | Compulsion concerning lawful acts/abstentions; p. 4 |
+| communication | Non-electronic information/ideas used in harassment; p. 6 |
+| controlling behaviour | Dependency/subservience and listed conduct; p. 6 |
+| disclose by means of an electronic communications service | Send, store or link disclosure routes; p. 6 |
+| Director-General | Named office-holder; p. 6 |
+| disability | Impairment and moderate-to-severe functional limitation; p. 6 |
+| educator | Educational activity and specified institutions; p. 8 |
+| elder abuse | Older Persons Act s 30(2) abuse in a domestic relationship; p. 8 |
+| electronic communication | Electronic representations disclosed by qualifying service; p. 8 |
+| electronic communications identity number | Technical origin/destination label; p. 8 |
+| electronic communications network | ECA definition plus computer system; p. 8 |
+| electronic communications service | Conveyance service, broadcasting exclusion; p. 10 |
+| electronic communications service provider | Licensed/exempt Chapter 3 provider; p. 10 |
+| expose a child to domestic violence | Intentional causing of sight, hearing or experience of effects; p. 10 |
+| functionary | Enumerated roles and s 2A(1) designation; p. 10 |
+| health care personnel | National Health Act category plus s 18B designation; p. 12 |
+| integrated electronic repository | Repository established under s 6A; p. 12 |
+| medical practitioner | Health Professions Act registration; p. 14 |
+| Minister | Cabinet member responsible for justice; p. 14 |
+| official in the employ of a public health establishment | Public-health employment plus s 18B designation; p. 14 |
+| related person | Family, household or close-relationship route; p. 14 |
+| related person abuse | Four threat/violence/property-damage routes; p. 14 |
+| sexual harassment | Four conduct categories; p. 16 |
+| social worker | Social Service Professions Act registration; p. 16 |
+| spiritual abuse | Three belief/religion/conscience-related routes; p. 16 |
+| third party actor | Outsider, respondent-link and commission/aiding conditions; p. 16 |
+| weapon | Firearms Control Act categories and residual grievous-harm object limb; pp. 16–18 |
+
+## New subsection 1(2): non-definition text also requiring formalisation
+
+The whole-section substitution adds a new subsection 1(2), which the 24-to-52 definition count does not capture. Its three paragraphs must be tracked independently:
+
+- **s 1(2)(a):** preserves a complainant's ability to seek relief under the Protection from Harassment Act 17 of 2011 against a third-party actor where the conduct would amount to domestic violence if committed by a respondent and constitutes harassment under that Act.
+- **s 1(2)(b):** permits that application to be made simultaneously with a DVA s 4 protection-order application.
+- **s 1(2)(c):** treats a respondent who uses a third-party actor to commit domestic violence as having personally committed the act for DVA purposes.
+
+These provisions create an express external-law interface and a statutory attribution rule. They are not merely definitions and must not be omitted from the A1 text inventory or B-stage provision formalisation.
+
+## Source-transcription discrepancies identified
+
+A visual comparison of the 2021 amending Gazette with the Justice Department consolidation updated to 14 April 2023 identifies the following differences. The amending Act's enacted text is the primary source for what s 2 substituted; the consolidation is a convenience text and must not silently override the Gazette.
+
+| Locator | Act 14 of 2021 enacted text | Justice consolidation / transcription | Disposition |
+|---|---|---|---|
+| s 1(1), “harassment” para (a)(i), printed p. 12 | Expressly includes “following, watching, **stalking**, pursuing or accosting” | The rendered 2023 consolidation page omits “stalking” from the list | Material omission in the consolidation rendering; preserve “stalking” in the working statutory text and flag for independent verification/erratum search |
+| s 1(1), “educator”, printed p. 8 | “education psychological services” | Consolidation renders “educational psychological services” | Textual discrepancy; retain enacted Gazette wording pending official correction evidence |
+| s 1(1), “electronic communications identity number”, printed p. 8 | “origin or destination of electronic communication” (singular) | Consolidation renders “electronic communications” (plural) | Textual discrepancy; retain enacted Gazette wording |
+| s 1(1), “residence”, printed p. 16 | “irrespective **of** whether” | Consolidation renders “irrespective whether” | Textual discrepancy; retain enacted Gazette wording; correct repository transcription |
+| s 1(1), “health care personnel”, printed p. 12 | “in terms of **a** directive contemplated in section 18B” | Consolidation rendering omits “a” | Textual discrepancy; retain enacted Gazette wording |
+| s 1(1), “this Act”, printed p. 16 | “includes the regulations[.]; and” with bracketed punctuation showing replacement | Consolidation renders “includes the regulations; and” | Markup operation is punctuation-level; operative reading remains “includes the regulations; and” |
+
+The “stalking” omission is especially consequential: the Gazette both deletes the standalone stalking definition and retains the word within harassment. Deleting it from harassment would wrongly convert deletion of a definition into deletion of the conduct itself.
+
+## Repository transcription corrections required
+
+The working text at `source/domestic-violence-act-116-of-1998.md` was checked against the Gazette. Correct the following extraction/typing defects while retaining enacted wording where the Gazette and consolidation differ:
+
+- “as denned” → “as defined” in the electronic communications service definition;
+- “1992m(Act” → “1992 (Act” in physical abuse;
+- “decision—making” → “decision-making” in physical abuse;
+- “ofmaintenance” → “of maintenance” in emergency monetary relief;
+- “irrespective whether” → “irrespective of whether” in residence.
+
+Do **not** “correct” the enacted “education psychological services” to the consolidation's “educational psychological services”; that is a source discrepancy, not an obvious transcription error. Preserve the enacted singular “electronic communication” in the identity-number definition and the enacted “a directive” phrase.
+
+## Acceptance still outstanding
+
+1. Inspect every Gazette page of Act 14 of 2021 s 2, including all underlining/bracket markup, against the current repository text; this pass has visually checked the pages containing the identified discrepancies and representative material changes, not every character on every page.
+2. Obtain the 2008 Act and Proclamation R.41 page images and retain the intermediate court definition as a separate version.
+3. Compare all 52 current definitions and new s 1(2)(a)–(c) against the ontology and Lean semantics; this document identifies source operations but does not close A5.
+4. Search for any official erratum or later amending instrument affecting the identified consolidation discrepancies. Absence from the bounded search is not proof that none exists.
+5. Reconcile the full Act, not only s 1, provision by provision and paragraph by paragraph for A1/A2 gate exit.
+6. Add source-to-model regressions only after exact wording and effective intervals are fixed; no historical selector is authorised by this audit.
+
+## Primary sources
+
+- Original DVA, GG 19537, 2 December 1998, s 1, printed folios 2–8: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Act 31 of 2008, Schedule 1 item 1: https://www.justice.gov.za/legislation/acts/2008-031.pdf
+- Act 14 of 2021, GG 45824, s 2, printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Justice Department consolidation, updated to GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/acts/1998-116.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Act 15 of 2023, s 19, GG 50430, 3 April 2024 (DVA s 17(1)(d), not s 1).
