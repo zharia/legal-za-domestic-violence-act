@@ -3616,6 +3616,19 @@ example :
     niSection25WarrantValid, niSection25ExecutionValid,
     niArticleGroundOffence]
 
+/-- Section 25(1)(a)'s separate State-security/law-and-order meeting
+ground is retained alongside the offence/preparation ground in paragraph (b). -/
+example :
+    NIChapter2Section25WarrantAssessment.Available
+      { informationOnOath := True,
+        reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := True,
+        reasonableGroundsOffenceOrPreparationAtPremises := False,
+        withinIssuingAuthorityArea := True,
+        section21_1AListedOffence := False } := by
+  simp [NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence]
+
 /-- The s 25(1A) listed-offence jurisdictional exception does not remove
 the sworn-information or reasonable-grounds requirements. -/
 example :
