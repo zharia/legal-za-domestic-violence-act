@@ -101,3 +101,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest CI verification:** code commit `c09e825307924372cba3de0ed132080127b49646` passed [run 50480602742](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50480602742), including pinned Lean setup, whitespace, proof-hole scan, aggregate build/Verification and executable inventory. This includes the R.7372 corrected ATC chronology and s 19A evidence gate. Later changes are documentation/source evidence only.
+
+
+**Latest full-graph CI:** code commit `da207b94857161c93f94c57fce92c5fe8cc19b70` passed [run 50481121173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50481121173), including pinned Lean, whitespace, proof-hole scan, aggregate build/Verification and executable inventory. This includes the corrected amendment chronology, section 18/19A timing, 21-topic National Instruction index, detailed Form 6 schema and R.7372 parliamentary evidence gates. Later commits are source/documentation updates only.
