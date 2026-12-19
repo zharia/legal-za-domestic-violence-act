@@ -2680,4 +2680,116 @@ example :
   simp [Regulation14Compliant]
 
 
+
+/-! ## R.3289 regulations 15–22: ECSP directions, affidavits, challenge and tariff -/
+
+example :
+    Regulation15Compliant
+      { directionCorrespondsSubstantiallyWithForm16 := True
+        directionServedOnProviderByHandOrElectronically := True
+        directionAndReturnCapturedOnICMS := True
+        tariffOrderMade := False
+        tariffOrderCorrespondsSubstantiallyWithForm17 := False
+        tariffOrderServedOnPersonLiableToPay := False } := by
+  simp [Regulation15Compliant]
+
+example :
+    Regulation15Compliant
+      { directionCorrespondsSubstantiallyWithForm16 := True
+        directionServedOnProviderByHandOrElectronically := True
+        directionAndReturnCapturedOnICMS := True
+        tariffOrderMade := True
+        tariffOrderCorrespondsSubstantiallyWithForm17 := True
+        tariffOrderServedOnPersonLiableToPay := True } := by
+  simp [Regulation15Compliant]
+
+example :
+    Regulation16Compliant
+      { affidavitCorrespondsSubstantiallyWithForm18 := True
+        affidavitSentToClerkByHandOrElectronically := True
+        clerkUploadsAndCapturesAffidavitOnICMS := True
+        clerkSubmitsAffidavitToCourt := True } := by
+  simp [Regulation16Compliant]
+
+example :
+    Regulation17Compliant
+      { affidavitCorrespondsSubstantiallyWithForm19 := True
+        applicationFiledWithClerkByHandOrElectronically := True
+        clerkCapturesApplicationOnICMS := True
+        clerkSubmitsApplicationToCourt := True } := by
+  simp [Regulation17Compliant]
+
+example :
+    Regulation18Compliant
+      { requestCorrespondsSubstantiallyWithForm20 := True
+        requestServedOnProviderByHandOrElectronically := True
+        requestAndReturnCapturedOnICMSAndRepository := True
+        providerAffidavitCorrespondsSubstantiallyWithForm21 := True
+        providerAffidavitSubmittedToClerkByHandOrElectronically := True
+        clerkCapturesAdditionalEvidenceOnICMS := True
+        clerkSubmitsAdditionalEvidenceToCourt := True } := by
+  simp [Regulation18Compliant]
+
+example :
+    Regulation19Compliant
+      { outcomeCorrespondsSubstantiallyWithForm22 := True
+        outcomeServedOnProviderByHandOrElectronically := True
+        outcomeAndReturnCapturedOnICMSAndRepository := True } := by
+  simp [Regulation19Compliant]
+
+example :
+    Regulation20Compliant
+      { removalOrderCorrespondsSubstantiallyWithForm23 := True
+        clerkServesProviderElectronically := True
+        serviceImmediate := True
+        serviceNoLaterThanOneHourAfterOrder := True
+        providerChallengeMade := False
+        providerChallengeAffidavitCorrespondsWithForm24 := False
+        providerChallengeWithin14DaysAfterService := False
+        providerChallengeServedOnClerkByHandOrElectronically := False
+        courtRequestsAdditionalEvidence := False
+        additionalEvidenceRequestCorrespondsWithForm25 := False
+        additionalEvidenceRequestServedOnProviderByHandOrElectronically := False
+        providerAdditionalEvidenceAffidavitCorrespondsWithForm26 := False
+        providerAdditionalEvidenceSubmittedByHandOrElectronically := False
+        courtSatisfiedGoodCauseForVariationOrSetAside := False
+        variationOrSetAsideOrderCorrespondsWithForm27 := False
+        clerkServesVariationOrSetAsideOrderOnProvider := False } := by
+  simp [Regulation20Compliant]
+
+example (r : Regulation20RemovalAndChallenge)
+    (h : Regulation20Compliant r)
+    (hChallenge : r.providerChallengeMade) :
+    r.providerChallengeWithin14DaysAfterService :=
+  regulation20_challenge_has_14_day_limit r h hChallenge
+
+example :
+    Regulation21Compliant
+      { providerParticularsChanged := False
+        providerNotifiesCommunicationsDGInWritingOfChangedParticulars := False
+        providerListAvailableOnCommunicationsDepartmentInternalWebsite := True
+        communicationsDGEmailsOrHandDeliversListToJusticeDG := True } := by
+  simp [Regulation21Compliant]
+
+example :
+    Regulation21Compliant
+      { providerParticularsChanged := True
+        providerNotifiesCommunicationsDGInWritingOfChangedParticulars := True
+        providerListAvailableOnCommunicationsDepartmentInternalWebsite := True
+        communicationsDGEmailsOrHandDeliversListToJusticeDG := True } := by
+  simp [Regulation21Compliant]
+
+example :
+    Regulation22Compliant
+      { refundOrderMade := False
+        refundOrderCorrespondsSubstantiallyWithForm28 := False } := by
+  simp [Regulation22Compliant]
+
+example :
+    ¬ Regulation22Compliant
+      { refundOrderMade := True
+        refundOrderCorrespondsSubstantiallyWithForm28 := False } := by
+  simp [Regulation22Compliant]
+
+
 end DomesticViolenceAct
