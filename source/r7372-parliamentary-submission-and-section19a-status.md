@@ -50,3 +50,8 @@ The corrected ATC entry is strong evidence that the R.7372 regulations were tabl
 
 
 The formal evidence gate now keeps three records distinct: (1) the corrected ATC/underlying submission record for R.7372 in March 2026; (2) the submission date of the initial necessary regulations package (including the R.3289 source record); and (3) the Minister's s 19A(2)(b) failure report/reasons and subsequent reports. Evidence of (1) does not establish (2) or (3).
+
+
+## ATC transcription errors
+
+The 21 April replacement entry identifies the Domestic Violence Act as “Act No. 118 of 1998”. The correct principal statute is the Domestic Violence Act 116 of 1998. The same entry is otherwise identified by its title, section 19(1) and the linked R.7372 Gazette notice. This incorrect Act number is treated as a parliamentary transcription error, not as a different enabling Act.
