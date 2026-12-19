@@ -659,3 +659,10 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **Final CI confirmation:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` completed successfully in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). All steps passed, including the executable model inventory. The later changes to source audit, ontology, traceability, checklist and progress ledger are documentation-only and are not represented as exact-head CI-tested.
+
+
+## National Instruction topic 9(2)(a) — assistance necessity trigger
+
+| Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
+|---|---|---|---|---|---|
+| Topic 9(2)(a) | SAPS V04.00, printed p. 21 | Circumstance-dependent assistance duty | `NIMemberSceneAttendanceFacts`; `NIMemberSceneAttendanceCompliant` | No assistance reasonably required; assistance required and rendered; assistance required but omitted | Targeted correction; broader topic 9–10 audit remains open |
