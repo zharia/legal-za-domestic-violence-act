@@ -198,3 +198,6 @@ Historical evidence for section 18(5)(a) now includes the Justice Department 199
 ### National Instruction V04.00 page-located index
 
 `nationalInstruction7TopicEntries` in `DomesticViolence/Instruments.lean` now maps all 21 numbered topics to their official V04.00 PDF page ranges and conservative coverage status. Verification proves the page ranges lie within the 57-page source and that the titles match the complete contents list. This remains a navigation/coverage index, not paragraph-level semantic formalisation.
+
+
+The section 18(5) model now distinguishes historical first-submission evidence (including NDPP consultation with the Minister and DPPs, SAPS Gazette publication, and each first parliamentary submission record) from recurring reports. `Section18PeriodicReportFacts` requires a six-month interval, parliamentary submission and authority-specific content for the Secretariat or National Commissioner. The model does not invent calendar dates for recurring reports where the Act states only “every six months”.
