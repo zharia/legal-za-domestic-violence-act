@@ -791,4 +791,54 @@ example (f : Section16AppealReviewFacts)
         f.superiorCourtsActProcedureApplied) :=
   h hAppeal
 
+
+/-- Section 17(1)(d): the affidavit offence requires the specified
+section 8(4)(a) affidavit, material falsity and wilfulness. -/
+example (f : Section17Subsection1Facts)
+    (h : Section17Subsection1OffenceCommitted f)
+    (hKind : f.offence =
+      .wilfullyFalseMaterialStatementInSection8_4_aAffidavit) :
+    f.affidavitMadeUnderSection8_4_a ∧
+      f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully := by
+  cases hKind
+  exact h
+
+/-- Section 17(4): the reporting offence requires an operative section 2B
+trigger as well as omission of the report. -/
+example (f : Section17AdultReportingOffenceFacts)
+    (h : Section17AdultReportingOffenceCommitted f) :
+    f.section2BTriggerApplies ∧ f.reportOmitted := h
+
+/-- Section 19(2)(c): regulations cannot create this offence unless they
+expressly provide for it. -/
+example (f : Section19RegulationOffenceFacts)
+    (h : Section19RegulationOffenceCommitted f) :
+    f.regulationExpresslyCreatesOffence ∧
+      f.personContravenesProvisionOrFailsToComply := h
+
+/-- Section 19(2): finance consultation is conditional on potential State
+expenditure, while prior parliamentary submission is always required. -/
+example (f : Section19RegulationMakingFacts)
+    (hMade : f.regulationMade)
+    (h : Section19RegulationMakingCompliant f) :
+    f.submittedToParliamentBeforeGazettePublication ∧
+      (f.mayResultInStateExpenditure →
+        f.financeCabinetMemberConsulted) :=
+  h hMade
+
+/-- Section 21(2): legacy applications/proceedings/interdicts are preserved
+as proceedings under the Domestic Violence Act. -/
+example (f : Section21SavingsFacts)
+    (hLegacy : f.applicationUnderPreventionOfFamilyViolenceAct)
+    (h : Section21SavingsApplies f) :
+    f.treatedAsUnderDomesticViolenceAct :=
+  h (Or.inl hLegacy)
+
+/-- Section 17 penalty ceilings remain maxima and preserve the first versus
+subsequent conviction distinction for section 17(1)(a). -/
+example :
+    (Section17_1_aPenalty .firstConviction).imprisonmentMonths = 60 ∧
+      (Section17_1_aPenalty .secondOrSubsequentConviction).imprisonmentMonths = 120 := by
+  decide
+
 end DomesticViolenceAct
