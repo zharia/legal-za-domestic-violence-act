@@ -3962,6 +3962,21 @@ example :
       .privateHigherEducationInstitution].length = 8 :=
   ni_educator_institution_inventory_complete
 
+
+/-- The NI's special therapy and educational-psychology inclusion is
+restricted to public and independent schools; it is not a free-standing
+educator route at a college or university. -/
+example (a : NIEducatorDefinitionAssessment)
+    (notSchool : a.institution.isSchool = false)
+    (noTeachingOrProfessionalService :
+      ¬ (a.teachesEducatesOrTrains ∨
+        a.providesProfessionalEducationalServices))
+    (therapyOnly : a.providesProfessionalTherapy)
+    (noEducationalPsychology : ¬ a.providesEducationalPsychologicalServices) :
+    ¬ NIEducatorDefinitionQualifies a :=
+  ni_educator_non_school_therapy_alone_does_not_qualify a notSchool
+    noTeachingOrProfessionalService therapyOnly noEducationalPsychology
+
 end DomesticViolenceAct
 
 
