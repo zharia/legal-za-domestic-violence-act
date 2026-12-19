@@ -795,3 +795,13 @@ The targeted impact register in `source/section-1-lean-impact-audit.md` maps the
 **Source correction:** the Gazette text `share or [recently] shared the same residence` marks “recently” as an omission under the Act's express square-bracket convention. The prior audit incorrectly described it as inserted. The source note and checklist have been corrected. No Lean change is required for this qualifier; the working consolidated transcription and current model do not impose it.
 
 This is a targeted traceability increment, not a complete per-definition redline, bidirectional crosswalk, or legal review. No Lean code changed. The remaining work is exact source text reconciliation, term-level semantic disposition, historical interval modelling where the wording differs, and cross-section use reconciliation.
+
+## Section 1 defined-term identity crosswalk — 20 December 2026
+
+| Source anchor | Statutory identity result | Source/interval | Formalisation consequence | Status |
+|---|---|---|---|---|
+| Original DVA s 1(i)–(xxiv) | 24 original defined-term identities fully accounted for; 3 deleted (arm, dangerous weapon, stalking) and 21 continuing | Act 116 of 1998, GG 19537, printed folios 2–8; whole-section replacement by Act 14 of 2021 s 2 effective 14 April 2023 | Do not map by ordinal position; continue exact text and semantic review by term identity | Identity pass complete; exact redline open |
+| Act 31 of 2008, Schedule 1 item 1 | DVA “court” definition separately substituted | 9 August 2010 to 14 April 2023 | Historical court version boundary; not a general s 1 amendment | Event identified; full Act reconstruction open |
+| Act 14 of 2021 s 2 | 30 new defined-term identities; 21 continuing identities; 51 terms in replacement | GG 45824, printed pp. 4–18; effective 14 April 2023 | Reconcile against existing 51-term coverage matrix; no historical Lean selector inferred | Identity/count pass complete; exact redline and semantic qualification open |
+
+The detailed term-by-term register is `source/section-1-definition-identity-crosswalk.md`. “Continuing” does not mean unchanged: damage to property, domestic relationship, domestic violence, economic abuse, emergency monetary relief, emotional/verbal/psychological abuse, harassment, intimidation, physical abuse, residence, respondent and sexual abuse are among the materially revised identities. This register is not a word-level redline or a substitute for cross-section source-to-Lean verification.
