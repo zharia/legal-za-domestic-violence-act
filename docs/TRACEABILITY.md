@@ -138,7 +138,7 @@ The enacted s 19A text is reproduced in Act 14 of 2021, s 26 (GG 45824, 28 Janua
 
 ### Section 18(2) prosecution policy instrument — evidence update
 
-Section 18(2) is modelled in `DomesticViolence/Prosecution.lean`; the new evidence predicate requires NDPP issue, Minister consultation, consultation with the Directors of Public Prosecutions, the complete directive text, official parliamentary tabling record/date and amendment currency review. The 3 December 2025 Ministerial oral replies and Hansard state that the Minister tabled the National Policy Directives during 2025. This statement supports the fact of tabling but not the exact date or the directive's paragraph content. The statutory first submission deadline under s 18(5)(a) was 14 October 2023. See `source/section-18-prosecution-policy-directives-status-2026-12-19.md`; paragraph-level traceability awaits the actual Part 28 instrument.
+Section 18(2) is modelled in `DomesticViolence/Prosecution.lean`; the new evidence predicate requires NDPP issue, Minister consultation, consultation with the Directors of Public Prosecutions, the complete directive text, official parliamentary tabling record/date and amendment currency review. The 3 December 2025 Ministerial oral replies and Hansard state that the Minister tabled the National Policy Directives during 2025. This statement supports the fact of tabling but not the exact date or the directive's paragraph content. **Correction:** the statutory first submission deadline under s 18(5)(a) was 15 June 2000, six months after the principal Act commenced on 15 December 1999. The 2021 amendment did not reset the deadline. The exact historical first-submission record remains outstanding. See `source/section18-reporting-obligations.md`. See `source/section-18-prosecution-policy-directives-status-2026-12-19.md`; paragraph-level traceability awaits the actual Part 28 instrument.
 
 
 ### National Instruction 7/1999 V04.00 source audit
@@ -185,3 +185,8 @@ The R.3289 typed regulation and form registers have been checked against the off
 ### Current Form 6 field structure
 
 R.5966 Form 6 (printed pp. 25–31) is mapped at section/field-group level in `DomesticViolence/Form6CurrentVersion.lean`; `source/form6-current-field-schema-r5966.md` records the source mapping. It supplements the earlier 23-field high-level inventory with more than 60 detailed field groups and explicit repeatable incident/property structures. Exact coordinate/conditionality/validation mapping remains outstanding.
+
+
+### Section 18(5) deadline anchor correction
+
+Section 18(5)(a)–(b) uses the commencement of the principal Act, not the commencement of the 2021 Amendment Act. The typed deadline is 15 June 2000. The 14 October 2023 date previously stated in some notes was erroneous and is superseded by source/section18-reporting-obligations.md and the corrected Instruments.lean regression.
