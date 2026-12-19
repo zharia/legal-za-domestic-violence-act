@@ -22,6 +22,7 @@ def main : IO Unit := do
   IO.println "Section 6A repository governance: modelled but awaiting proclamation"
   IO.println "National Instruction 7/1999 V04.00: operational duties partially formalised"
   IO.println "Forms 1–4, 6, 11, 18 and 19: field inventories partially formalised"
+  IO.println "Schedule consequential amendments: four target enactments modelled"
   IO.println s!"Section 6A source status: {repositoryStatus}"
   IO.println s!"Act components indexed: {allActComponents.length}"
   IO.println s!"Subsection registers: {subsectionCoverage.length}"
