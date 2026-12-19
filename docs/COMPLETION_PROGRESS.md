@@ -1071,3 +1071,16 @@ Updated the source audit, traceability, C8 checklist and README. The external SO
 Added `NIIncidentMonthlyReturnFacts` and `NIIncidentMonthlyReturnHasAllCategories`. All fourteen prescribed return categories are represented as `Option Nat`, distinguishing an explicit zero from an omitted category. The compliance predicate requires all fourteen categories, supporting documents, station submission before the third working day, district consolidation of all stations before the seventh working day and provincial consolidation of all districts before the tenth working day. Added positive/negative regressions for complete zero counts, omitted categories and missed deadlines; corrected topic 19's page range to pp. 51–53; marked it expanded; and updated source audit, checklist, traceability and README.
 
 **Code commits:** `e54aa65f7405742ab28f46f0f25182124c3f0dfc`, `3833fd72e2ce1aca2dacd43f2f627111b1aacd32`, `a5b5a3408e433a9cec8e5c843f099ed20770f65a`, `edfee7a2be67cb6763ef2c6814853f3b10486d97`. Exact-head CI pending.
+
+
+## C8 — National Instruction topics 15(3)–(4) warrant breach and service routes (19 December 2026)
+
+Expanded topic 15(3), printed pp. 39–40, with `NIWarrantBreachExecutionFacts` and `NIWarrantBreachExecutionCompliant`. The model links the member-attributed reasonable-suspicion assessment to the four harm factors; preserves the electronic-document certification exception; requires immediate arrest on the harm-suspicion route; preserves the intoxication override; and models the insufficient-grounds Form 36 path, first-court-day particulars, certificate, docket, duplicate notice and simultaneous-charge advice.
+
+Expanded topic 15(4), printed pp. 41–43, with `NIProtectionOrderServiceFacts` and `NIProtectionOrderServiceCompliant`. The model distinguishes interim/final orders and shared/non-shared residences, personal versus hand/electronic service, the 24-hour/48-hour deadlines, Form 40 filing, complainant copy/warrant service, electronic delivery proof, non-service after reasonable locating steps, and SAPS 5/Pocket Book/Occurrence Book controls.
+
+Added positive and adversarial route regressions. Updated the source audit, traceability, C8 checklist and README. Topic 15 is now an expanded selected cluster across subtopics (1)–(5), not a claim of complete paragraph-level closure or formalisation of all cross-referenced external forms/instructions.
+
+Official source: [National Instruction V04.00, topics 15(3)–(4)](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
+
+**Code commits:** `7bdfccc664a8c6d051478c6fdd95e2fe4e8502d4`, `f7428ba79b5929da10a77b8e4e58e48b419e843e`, `2c66659cf2cd9dc2c658c05745680ecfe9986ae8`, `aecdef1742b08a23c9bc9db4083554f04821fbb0`. Exact-head CI pending.
