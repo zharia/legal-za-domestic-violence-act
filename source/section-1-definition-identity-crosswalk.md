@@ -40,11 +40,11 @@ This crosswalk matches terms by identity, not ordinal position. It records wheth
 | Folio 8, s 1(xxiii): stalking | No standalone definition; stalking conduct is expressly retained within harassment | Deleted as a defined term; conduct subsumed |
 | Folio 8, s 1(xxiv): this Act | Definition retained; punctuation/closing syntax altered in the replacement | Retained; textual collation outstanding |
 
-**Count check:** 24 original defined terms comprise 3 deletions (arm, dangerous weapon, stalking) and 21 continuing defined-term identities. The 2021 replacement introduces 30 additional defined-term identities, yielding 51 terms in the replacement text. This reconciles to the existing 51-term coverage matrix; it is a count and identity check, not a semantic completeness assertion.
+**Count check:** 24 original defined terms comprise 3 deletions (arm, dangerous weapon, stalking) and 21 continuing defined-term identities. The 2021 replacement introduces 31 additional defined-term identities, yielding 52 terms in the replacement text. This corrects the prior 51-term inventory: the existing coverage matrix omitted “capture”, although the Lean model already contains `IsDvaCapture`. It is a count and identity check, not a semantic completeness assertion.
 
 ## New defined-term identities in the 2021 replacement
 
-The following 30 defined terms do not appear as defined terms in the original 1998 s 1. Locators refer to Act 14 of 2021, s 2, printed Gazette pages:
+The following 31 defined terms do not appear as defined terms in the original 1998 s 1. Locators refer to Act 14 of 2021, s 2, printed Gazette pages:
 
 | New term | 2021 Gazette locator |
 |---|---|
@@ -67,6 +67,7 @@ The following 30 defined terms do not appear as defined terms in the original 19
 | electronic communications service provider | p. 10 |
 | expose a child to domestic violence | p. 10 |
 | functionary | p. 10 |
+| health care personnel | p. 12 |
 | integrated electronic repository | p. 12 |
 | medical practitioner | p. 14 |
 | Minister | p. 14 |
