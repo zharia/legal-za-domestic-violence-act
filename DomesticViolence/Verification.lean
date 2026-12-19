@@ -3602,6 +3602,7 @@ example :
     NIChapter2PremisesEntryAssessment.AuthorityAvailable
       { entryAttempted := True,
         warrantIssued := True,
+        warrantInForce := True,
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
@@ -3646,6 +3647,7 @@ example :
     NIChapter2PremisesEntryAssessment.AuthorityAvailable
       { entryAttempted := True,
         warrantIssued := False,
+        warrantInForce := False,
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
@@ -3702,6 +3704,7 @@ example :
     ¬ NIChapter2PremisesEntryAssessment.AuthorityAvailable
       { entryAttempted := True,
         warrantIssued := True,
+        warrantInForce := True,
         warrantAssessment := niSection25WarrantValid,
         execution :=
           { entryAtReasonableTime := True,
@@ -3723,12 +3726,34 @@ example :
     niSection25ExecutionValid, niArticleGroundOffence,
     niNoArticleGround]
 
+/-- Under s 25(2), an issued warrant that has already been executed or
+cancelled is no longer an available authority for a fresh entry. -/
+example :
+    ¬ NIChapter2PremisesEntryAssessment.AuthorityAvailable
+      { entryAttempted := True,
+        warrantIssued := True,
+        warrantInForce := False,
+        warrantAssessment := niSection25WarrantValid,
+        execution := niSection25ExecutionValid,
+        warrantlessAssessment := niSection25WarrantlessValid } := by
+  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+    NIChapter2PremisesEntryAssessment.Compliant,
+    NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence,
+    NIChapter2Section25Execution.PurposeCompliant,
+    NIChapter2ArticleGrounds.Satisfied,
+    niSection25WarrantValid, niSection25ExecutionValid,
+    niSection25WarrantlessValid, niArticleGroundOffence,
+    niNoArticleGround]
+
 /-- Section 25 is not an abstract fallback where no premises entry was
 attempted; the separate CPA s 22 search route remains independently modelled. -/
 example :
     ¬ NIChapter2PremisesEntryAssessment.AuthorityAvailable
       { entryAttempted := False,
         warrantIssued := False,
+        warrantInForce := False,
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
