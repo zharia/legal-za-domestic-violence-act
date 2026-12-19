@@ -66,3 +66,15 @@ This list is an orientation to visible legislative changes, not an exhaustive re
 The original 24 roman-numbered definitions have now been reconciled by defined-term identity against the 2021 whole-section replacement in `source/section-1-definition-identity-crosswalk.md`. The crosswalk records 3 deleted defined-term identities (arm, dangerous weapon, stalking), 21 continuing identities (including terms whose wording was substantively revised), and 31 newly defined identities. The 2008 Act's sole DVA s 1 change—substitution of “court”—is recorded as a separate historical event, effective 9 August 2010.
 
 The arithmetic reconciles the current replacement to 52 defined terms (21 continuing + 31 new). This is an identity/count reconciliation only. It does not establish word-for-word fidelity, exact semantic equivalence, complete Gazette visual verification or cross-section use coverage. A1/A2/A5 remain open; no Lean source was changed.
+
+## Paragraph-level collation and consolidation discrepancy findings — 20 December 2026
+
+Created `source/section-1-statutory-text-collation.md`. This advances the earlier high-level identity register by classifying the exact paragraph-level operations for all 21 continuing original definitions, identifying all 31 new definitions, accounting for the three deletions, and separately recording the new subsection 1(2)(a)–(c). It does not yet constitute a character-by-character full redline or complete Gazette page audit.
+
+**Material consolidation discrepancy:** Act 14 of 2021 s 2, printed p. 12, expressly retains “stalking” in the harassment definition (a)(i), while deleting the standalone “stalking” definition and domestic-violence list item. The Justice Department consolidation updated to 14 April 2023 omits “stalking” from that harassment list in its rendered text/page image. The working source transcription retains it, consistent with the amending Act. No Gazette erratum was located in the bounded search; absence from that search is not proof that none exists. Do not remove stalking from the operative model on the strength of the consolidation alone.
+
+The same comparison found wording differences in “educator”, “electronic communications identity number”, “residence” and the “health care personnel” directive phrase. The enacted Gazette wording is retained in the source collation pending any official correction. Five obvious transcription defects in the working Act text were corrected separately (defined/denned; drug-act line break; decision-making hyphen; maintenance word join; residence “of”).
+
+**New statutory text:** s 1(2)(a)–(c) was added by the whole-section substitution. It is not included in the 52-definition count and must be tracked as operative text, including its Protection from Harassment Act interface and respondent/third-party attribution rule.
+
+A new unresolved issue U-053 records the consolidation discrepancy and the need for official clarification/erratum evidence. A1/A2/A5 remain open.
