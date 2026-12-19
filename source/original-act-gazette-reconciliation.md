@@ -98,3 +98,8 @@ Original DVA ss 7–12 are located in GG 19537, printed folios 10–16. Their op
 ## Sections 13–22 original Gazette lineage — 20 December 2026
 
 Original DVA ss 13–22 appear at GG 19537, printed folios 16–20. The original page images for folios 16, 18 and 20 have now been visually inspected. The new source audit maps those provisions to the known amendments: Act 14/2021 s 19 (s 13(1)); no identified amendment to s 14; Act 14 ss 20–22 (ss 15–17); Act 1/2011 Schedule 1 item 1 and Act 14 s 23 (staged s 18 changes); Act 14 s 24 (ss 18A–18B); ss 25–26 (ss 19–19A); s 27 (s 20/Schedule); and the bounded no-amendment findings for ss 21–22. The audit distinguishes original s 20's amendment of CPA s 40(1) from the current DVA s 20 Schedule clause. It also corrects the s 18(4)(a) missing space and the s 18(5)(d) lineage annotation. See `source/sections-13-to-22-historical-text-lineage-audit.md`. This is not a complete token-level redline or closure of A1/A2.
+
+
+## Sections 4–6 page-image verification — 20 December 2026
+
+The earlier text-layer-only limitation for the ss 4–6 source tranche has been partly resolved. Original GG 19537 printed folios 8 and 10 were visually inspected; Act 55/2003 GG 26206 printed folio 16 was inspected for s 19; and selected Act 14/2021 GG 45824 printed folios 22, 24, 28, 30, 32, 40 and 42 were inspected for ss 7–11. See `source/sections-4-to-6-historical-text-lineage-audit.md` for the provision-by-provision findings and explicit coverage qualification. No new transcription defect was identified. This does not complete the whole-Act visual redline or A1/A2.

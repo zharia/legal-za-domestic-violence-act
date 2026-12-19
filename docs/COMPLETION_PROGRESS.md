@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code tree:** `85ba702f7d2c50e60c0aebecc80157fbafa434a1` (pinned Lean toolchain, whitespace gate, proof-hole scan, full aggregate build, and executable model inventory all passed in [run 50543271981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50543271981)). The current `main` head is `25b1c8d38193cabd557ded7a1305af917abaede4`, a documentation-only descendant of that verified code commit.
+**Last exact-head CI verification before this documentation increment:** `65bef08a107b1a6ecf2b74516f7f6790afc12718` passed the pinned Lean toolchain, whitespace gate, proof-hole scan, aggregate build and model inventory in [run 50553484313](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50553484313). The source/documentation-only changes recorded below are not covered by that run; a new exact-head run is required after this commit.
 
 
 **PARTIALLY COMPLETE**
@@ -1773,3 +1773,16 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Added `source/sections-13-to-22-historical-text-lineage-audit.md`; updated the original-Gazette reconciliation, checklist and traceability.
 
 **Verification boundary:** source/documentation increment; original Gazette page images for folios 16, 18 and 20 inspected, and prior amendment audits relied upon for the relevant amendment Gazette images and commencement evidence. No Lean, ontology or tests changed. No build/CI result is claimed. This is not a full token-level redline or closure of A1/A2.
+
+
+## A1/A2 — Sections 4–6 page-image verification (20 December 2026)
+
+**DVA anchors:** ss 4(1)–(7), 5(1)–(7), 6(1)–(7), with the intermediate former s 5(1A). **Acceptance advanced:** visually inspect the original promulgated text and the page images of the amending provisions, then reconcile their operation and structure against the existing source audit.
+
+- Inspected original Act 116/1998, GG 19537, printed folios 8 and 10. These pages contain original s 4, the continuation of s 5, and original s 6. The visual check confirms the previously recorded application, interim-order and final-order structures.
+- Inspected Act 55/2003, GG 26206, printed folio 16, s 19. The page image confirms the insertion of former DVA s 5(1A) after subsection (1), rather than a substitution or amendment to another subsection.
+- Inspected selected Act 14/2021, GG 45824 page images: folios 22 and 24 (s 7 and s 8); 28 and 30 (s 9); 32 (s 10); and 40 and 42 (s 11). The images confirm the whole-section substitution operations for ss 4, 5 and 6, the new s 4A and ss 5A–5C insertion headings, the revised conjunctive s 5 interim-order threshold, and the two separate s 6 non-appearance routes.
+- No new transcription discrepancy was identified in this targeted pass. The prior legal lineage conclusions remain unchanged.
+- Updated the dedicated source audit, A1/A2 checklist record, original-Gazette reconciliation and source-to-Lean traceability. No Lean code, ontology or tests changed.
+
+**Verification boundary:** source/documentation-only. This is targeted visual inspection of the cited pages, not a complete page-by-page inspection of every inserted provision or a full token-level redline. No local Lean build was run. The prior exact-head CI run 50553484313 passed at parent commit `65bef08a107b1a6ecf2b74516f7f6790afc12718`; it does not verify this new documentation commit. A1/A2 remain open.

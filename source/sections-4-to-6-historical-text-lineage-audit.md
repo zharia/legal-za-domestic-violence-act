@@ -4,7 +4,7 @@
 **Checklist anchors:** A1, A2  
 **DVA anchors:** ss 4(1)–(7), 4A, 5(1)–(9), 5A–5C, 6(1)–(7)  
 **Primary instruments:** DVA 116 of 1998, GG 19537, printed folios 8–10; Judicial Matters Second Amendment Act 55 of 2003 s 19; Domestic Violence Amendment Act 14 of 2021 ss 7–12; Proclamation R.117 of 2023, GG 48419.  
-**Status:** source text and amendment sequence reconciled at provision/subsection level for ss 4–6; not a full character-level redline, page-image verification or legal opinion.
+**Status:** original and amendment Gazette page images for the principal ss 4–6 text and the 2003 s 5(1A) insertion have now been visually inspected at the locators listed below; provision/subsection lineage is reconciled. This remains short of a complete character-level redline or legal opinion.
 
 ## 1. Section 4 — application for protection order
 
@@ -108,4 +108,18 @@ No Lean declarations, ontology entries or tests were changed. Existing applicati
 - Domestic Violence Amendment Act 14 of 2021, GG 45824: s 7 (s 4 substitution), printed folios 22–24; s 8 (s 4A insertion), folios 24–26; s 9 (s 5 substitution), folios 28–30; s 10 (ss 5A–5C insertion), folios 32–38; s 11 (s 6 substitution), folios 40–42. Official Gazette: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 
-**Verification boundary:** source/documentation-only. Original and amendment Gazette text layers were compared; page images for this tranche were not independently inspected in this increment. No Lean build or test result is claimed.
+**Verification boundary:** source/documentation-only. The cited original Act, Act 55/2003 and selected Act 14/2021 Gazette page images have been visually inspected. This is targeted visual verification, not an exhaustive page-by-page or token-level redline. No Lean build or test result is claimed.
+
+
+## 6. Page-image verification increment — 20 December 2026
+
+The earlier audit relied on extracted Gazette text for this tranche. That limitation is now partly resolved by direct visual inspection of the official Gazette page images:
+
+- **Original Act 116/1998, GG 19537:** printed folios 8 and 10 (South African Government PDF pages 5 and 6 in zero-based screenshot indexing). Folio 8 visually confirms original s 4(1)–(7) and the beginning of s 5; folio 10 confirms the remainder of s 5 and original s 6. The original s 5(1)–(4) wording and s 6 procedural routes were checked against the image, not merely the OCR layer.
+- **Act 55/2003, GG 26206:** printed folio 16, s 19 (Justice Department Gazette PDF page 9). The image confirms the operation is an insertion of subsection (1A) after s 5(1), and confirms the Family Advocate investigation wording. The source audit retains the commencement interval from Proclamation R.13.
+- **Act 14/2021, GG 45824:** printed folios 22 and 24 for s 7 (s 4 substitution) and s 8 (new s 4A); folios 28 and 30 for s 9 (whole s 5 substitution); folio 32 for s 10 (insertion of ss 5A–5C); and folios 40 and 42 for s 11 (whole s 6 substitution). The selected page images confirm the relevant operation headings, paragraph structure, the s 5 conjunctive interim-order threshold, and the distinct s 6(1)/(1A) non-appearance routes.
+- **Commencement:** Proclamation R.117/2023 remains the commencement authority for Act 14 ss 7–11 from 14 April 2023. The image review does not alter the effective-date conclusion.
+
+No additional transcription defect was identified in this targeted visual pass. In particular, the image review corroborates rather than changes the prior lineage conclusions: Act 55 s 19 inserted former s 5(1A); Act 14 s 9 expressly substitutes the whole section 5, displacing that former subsection; Act 14 s 11 substitutes the whole section 6 and separates the two respondent non-appearance routes.
+
+**Coverage qualification:** the selected images verify the cited operative replacement/insertion pages; this is not a claim that every page of the Act 14/2021 ss 8–10 insertions (including every line of ss 4A and 5A–5C) has been independently inspected. The whole-Act retained-text redline, all transitional/savings effects and discrepancy disposition remain open under A1/A2. No Lean declarations, ontology entries or tests changed.

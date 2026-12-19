@@ -405,3 +405,8 @@ This is a bounded source tranche, not a complete Act redline or model-coverage c
 ### Latest source increment — Act 14 of 2021 ss 19–26
 
 The source audit `source/act14-2021-sections-19-to-26-amendment-audit.md` now records the 2021 changes to DVA ss 13, 15–19A. It distinguishes immediate and personal service, discretionary/mandatory costs, offence elements and penalty bands, prosecution rules, the separate ss 18A/18B directive regimes, regulation powers and s 19A parliamentary deadlines. Section 19A commenced on publication (28 January 2022); ss 19–25 commenced on 14 April 2023. This remains a bounded source audit: Gazette page-image verification and the whole-Act redline are outstanding, and A1/A2 remain open.
+
+
+### Latest source increment — sections 4–6 page-image verification
+
+The audit `source/sections-4-to-6-historical-text-lineage-audit.md` now records visual inspection of original Act 116/1998 GG 19537 folios 8 and 10, Act 55/2003 GG 26206 folio 16, and selected Act 14/2021 GG 45824 folios 22, 24, 28, 30, 32, 40 and 42. This verifies the cited original procedural text, the former s 5(1A) insertion and the 2021 whole-section substitutions of ss 4–6. It is targeted page-image verification, not a complete token-level redline; A1/A2 remain open. No Lean code or tests changed.
