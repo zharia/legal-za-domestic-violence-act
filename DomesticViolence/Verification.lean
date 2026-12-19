@@ -1885,3 +1885,31 @@ example (a : ThirdPartyAttribution)
   exact h.1 hDomestic
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 child and care-giver age boundaries -/
+
+example : ¬ IsChildByAge 18 :=
+  child_definition_excludes_eighteen_year_old
+
+example : IsChildByAge 17 :=
+  child_definition_includes_seventeen_year_old
+
+example :
+    let caregiver : CareGiverDefinitionAssessment :=
+      { ageInYears := 19
+        recipientIsChildPersonWithDisabilityOrOlderPerson := True
+        takesResponsibilityForDailyNeeds := False
+        inSubstantialContactWithRecipient := True }
+    caregiver.Qualifies := by
+  simp [CareGiverDefinitionAssessment.Qualifies]
+
+example (a : CareGiverDefinitionAssessment)
+    (hAge : a.ageInYears = 18) :
+    ¬ a.Qualifies := by
+  intro h
+  omega
+
+end DomesticViolenceAct
