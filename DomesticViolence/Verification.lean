@@ -1254,6 +1254,8 @@ namespace DomesticViolenceAct
 
 /-! ## Section 19A reporting regressions -/
 
+/-- The reporting office inventory and deadline gates are source-derived. -/
+
 example : section19ADirectiveReportingOffices.length = 6 :=
   section19a_six_directive_reporting_offices
 
