@@ -78,10 +78,19 @@ theorem verified_section18b_instrument_has_prior_parliamentary_submission
     (h : Section18BInstrumentFullyVerified e) :
     e.priorParliamentarySubmissionVerified := h.2.2.2.2.2.2.1
 
-/-- Draft approval is not itself proof of final Gazette publication. -/
-theorem draft_approval_alone_does_not_entail_gazette_publication
-    (draftApproved : Prop) (gazetted : Prop)
-    (h : draftApproved) : draftApproved := h
+/-- A concrete evidence state can record approval of a draft while
+leaving final Gazette publication unverified. -/
+structure DraftApprovalOnlyEvidence where
+  draftApproved : Prop
+  finalGazettePublicationVerified : Prop
+
+def exampleDraftApprovalOnly : DraftApprovalOnlyEvidence :=
+  ⟨True, False⟩
+
+theorem draft_approval_only_does_not_verify_final_publication :
+    exampleDraftApprovalOnly.draftApproved ∧
+      ¬ exampleDraftApprovalOnly.finalGazettePublicationVerified := by
+  exact ⟨True.intro, fun h => h⟩
 
 /-- The 2024/25 DBE annual report records approval of *draft* directives.
 This metadata must not be promoted to a final-instrument status. -/
