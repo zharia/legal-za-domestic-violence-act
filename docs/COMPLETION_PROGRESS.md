@@ -420,3 +420,12 @@ This is a verified technical build state. It does not convert the remaining sour
 
 
 The subsequent documentation reconciliation commit `7b877de9683e4925f7112034d8c65ede6b9a53fb` also passed the full workflow [50472831015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472831015), including the proof-hole scan and executable inventory.
+
+
+## Section 18B statutory-content model increment — 19 December 2026
+
+Added `DomesticViolence/DepartmentalDirectives.lean` and integrated it into the aggregate library. The module separates the five issuing departments and adds typed operational acceptance criteria for the eight mandatory subject areas in s 18B(2)(a)–(h), with distinct vulnerable-person and adult services, scene assistance to complainants and affected children, public education/complaint institutions, shelter designation/accreditation and minimum standards, risk assessment/service referral, and adequate disciplinary steps. It also models the complete instrument lifecycle evidence gate, including all five DGs, required consultations, Gazette publication, prior parliamentary submission, effective date and later amendment/withdrawal review.
+
+Added regression projections for the five-department inventory, the prior-submission condition, vulnerable-person service distinctions, shelter governance and discipline. Added `source/section-18b-departmental-directives.md` with primary-source links, the DBE draft-approval evidence boundary and exact closure evidence.
+
+**C5 remains OPEN.** Public-source review located statutory text and DBE draft-approval evidence, but not the final joint five-department Gazette instrument or parliamentary submission record. No final directive contents or commencement date are inferred. CI verification for this increment is pending.
