@@ -1,4 +1,5 @@
 import DomesticViolence
+import DomesticViolence.ClerkDirectives
 
 namespace DomesticViolenceAct
 
