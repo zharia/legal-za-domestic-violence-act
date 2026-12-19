@@ -193,3 +193,7 @@ The conditional inspection correction passed full pinned Lean CI, including exec
 ### C8 — Topic 17 exemption/discipline interaction (19 December 2026)
 
 Connected the default disciplinary-proceeding duty to the exceptional Secretariat exemption. A member's failure to comply remains misconduct requiring disciplinary proceedings unless the Civilian Secretariat has actually granted the paragraph 17 exemption; a commander's opinion or pending application is not enough. NIMisconductResolutionCompliant requires the granted exemption to follow the reasoned application and commander/district/provincial approval chain. Added positive/negative regressions for ordinary discipline, valid grant and incomplete approval chain. Code commit 8f2f3abdff495bc960daa0fa37a64140a1cafda7 passed full pinned Lean CI, including executable model inventory, in run 50514184852. C8 remains open.
+
+### C8 — Topic 20 SAPS 508(c) notification trigger (19 December 2026)
+
+The attending-member report to the commander is now explicitly tied to the commander-informed event that starts the separate SAPS 508(c) 48-hour clock. This prevents a record from satisfying the attending-member duty while suppressing the downstream form/reporting branch. Added a negative regression for an alleged member-respondent where the commander is not treated as informed. Code commit fec49d37da130c8640e6ad282c8817298bea74ae; exact-code CI pending. C8 remains open.
