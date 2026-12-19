@@ -121,7 +121,8 @@ example :
         reasonsRecorded := False
         recipient := .sapsMember
         submittedInPrescribedManner := False } := by
-  simp [Section2BReportingEpistemicTrigger]
+  simp [Section2BReportingEpistemicTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
 
 
 /-- Section 2A reasonable grounds must be assessed by the functionary,
