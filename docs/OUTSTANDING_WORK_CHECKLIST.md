@@ -287,3 +287,6 @@ Open legal issues remain: whether NI 10(4)'s “any weapon” wording extends be
 
 
 **C8 / FCA s 102(3)–(4) increment (19 December 2026):** formalised the appearing person's rights to legal representation, to request the Registrar to call a statement-maker, and to examine a person called under s 102(1) or on request. Added a separate s 102(4) incorporation boundary for CPA ss 183 and 181. Positive and negative regressions cover denied representation and omitted CPA s 183 application. The detailed CPA witness procedures remain external dependencies. See `source/fca-section-102-registrar-process.md`.
+
+
+**CI verification for FCA s 102 increments:** the operative/uncommenced distinction and s 102(3)–(4) code/regression suite at `15a0a07aeb5ea065b3d07c0c531ece337f126b68` passed all pinned Lean workflow steps, including executable model inventory, in [run 50540337257](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50540337257). An earlier run exposed a missing fixture field for the proposed s 102(2A) amendment scenario; corrected at source before the successful run. Later documentation-only commits remain separately subject to CI.
