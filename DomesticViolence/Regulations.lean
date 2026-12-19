@@ -463,6 +463,7 @@ inductive Form6AFieldDataType
   | personName
   | identityNumberOrDateOfBirth
   | controlledChoice
+  | consentPathChoice
   | freeText
   | postalAddress
   | telephoneNumber
@@ -485,9 +486,8 @@ def Form6AField.dataType : Form6AField → Form6AFieldDataType
     .commissionerFullNames => .personName
   | .complainantIdentityNumberOrDateOfBirth |
     .representativeIdentityNumberOrDateOfBirth => .identityNumberOrDateOfBirth
-  | .complainantGender | .complainantRace | .complainantMaritalStatus |
-    .representativeGender | .representativeRace | .representativeMaritalStatus =>
-      .controlledChoice
+  | .representativeGender | .representativeRace | .representativeMaritalStatus =>
+      .freeText
   | .complainantDisabilityType | .complainantOccupation |
     .complainantRelationshipToRespondent | .representativeDisabilityType |
     .representativeOccupation | .representativeReasonsForApplyingOnBehalf |
@@ -505,10 +505,13 @@ def Form6AField.dataType : Form6AField → Form6AFieldDataType
   | .complainantAudioVisualHearingPreference |
     .writtenConsentObtained | .consentExceptionChildCannotBringApplication |
     .consentExceptionPersonWithMentalDisability |
-    .consentExceptionUnconscious |
+    .consentExceptionUnconscious => .controlledChoice
+  | .writtenConsentObtained => .consentPathChoice
+  | .complainantGender | .complainantRace | .complainantMaritalStatus |
+    .complainantAudioVisualHearingPreference |
     .deponentUnderstandsDeclarationAnswer |
     .deponentObjectionToOathAnswer |
-    .deponentOathBindingOnConscienceAnswer => .yesNoChoice
+    .deponentOathBindingOnConscienceAnswer => .freeText
   | .writtenConsentAttached => .attachment
   | .affectedPersonNameAgeAndRelationship => .personAgeRelationshipRow
   | .witnessNameAndContactDetails => .witnessContactRow
@@ -637,6 +640,23 @@ theorem form6a_inventory_fields_have_classified_group :
         f.group = .witnesses ∨
         f.group = .executionAndCommissioning)) = true := by
   decide
+
+/-- R.5966's blank gender/race/marital-status and audio-visual
+preference cells are free-entry fields, not a closed list of prescribed
+choices. The oath certificate expressly records the deponent's answers
+on lines; they are not prescribed yes/no boxes. -/
+theorem form6a_open_entry_fields_are_not_controlled_choices :
+    Form6AField.complainantGender.dataType = .freeText ∧
+    Form6AField.complainantRace.dataType = .freeText ∧
+    Form6AField.complainantMaritalStatus.dataType = .freeText ∧
+    Form6AField.representativeGender.dataType = .freeText ∧
+    Form6AField.representativeRace.dataType = .freeText ∧
+    Form6AField.representativeMaritalStatus.dataType = .freeText ∧
+    Form6AField.complainantAudioVisualHearingPreference.dataType = .freeText ∧
+    Form6AField.deponentUnderstandsDeclarationAnswer.dataType = .freeText ∧
+    Form6AField.deponentObjectionToOathAnswer.dataType = .freeText ∧
+    Form6AField.deponentOathBindingOnConscienceAnswer.dataType = .freeText ∧
+    Form6AField.writtenConsentObtained.dataType = .consentPathChoice := by decide
 
 theorem form6a_affected_person_fields_have_four_rows :
     Form6AField.affectedPersonNameAgeAndRelationship.multiplicity = .fixedRowsFour ∧
