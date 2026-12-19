@@ -6228,6 +6228,18 @@ example :
   · simp [NIMemberSceneAttendanceCompliant]
   · simp [NIMemberSceneAttendanceCompliant]
 
+private def niUnsupportedEvidenceBasis : OpenTexturedEvidenceBasis :=
+  { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
+    relevantFactorsConsidered := False, reasonsRecorded := False }
+
+private def niSupportedEvidenceBasis : OpenTexturedEvidenceBasis :=
+  { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+    relevantFactorsConsidered := True, reasonsRecorded := True }
+
+private def niUnsupportedSourceEvidenceBasis : OpenTexturedEvidenceBasis :=
+  { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
+    relevantFactorsConsidered := True, reasonsRecorded := True }
+
 /-! ## National Instruction topic 10(2): private-premises entry and force boundaries -/
 
 /-- The paragraph 10(2) power is permissive: its availability does not
@@ -6236,8 +6248,7 @@ example :
     NIPrivatePremisesEntryCompliant
       { informationOfViolentOffenceAgainstComplainant := False,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
-            relevantFactorsConsidered := False, reasonsRecorded := False },
+          basis := niUnsupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := False },
         personWhoMayFurnishInformationInPrivateResidence := False,
         entryWithoutWarrantUnderParagraph10_2 := False,
@@ -6258,8 +6269,7 @@ example :
     NIPrivatePremisesEntryCompliant
       { informationOfViolentOffenceAgainstComplainant := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         personWhoMayFurnishInformationInPrivateResidence := True,
         entryWithoutWarrantUnderParagraph10_2 := True,
@@ -6281,8 +6291,7 @@ example :
     ¬ NIParagraph10_2EntryPowerAvailable
       { informationOfViolentOffenceAgainstComplainant := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niUnsupportedSourceEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         personWhoMayFurnishInformationInPrivateResidence := True,
         entryWithoutWarrantUnderParagraph10_2 := False,
