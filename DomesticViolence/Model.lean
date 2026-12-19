@@ -343,6 +343,16 @@ def ReasonableGroundsAssessment.Determined
   (a.decisionMaker = .functionary ∨ a.decisionMaker = .adultReporter) ∧
     (a.beliefOnReasonableGrounds ∨ a.suspicionOnReasonableGrounds)
 
+def ReasonableGroundsAssessment.FunctionaryDetermined
+    (a : ReasonableGroundsAssessment) : Prop :=
+  a.decisionMaker = .functionary ∧
+    (a.beliefOnReasonableGrounds ∨ a.suspicionOnReasonableGrounds)
+
+def ReasonableGroundsAssessment.AdultReporterDetermined
+    (a : ReasonableGroundsAssessment) : Prop :=
+  a.decisionMaker = .adultReporter ∧
+    (a.beliefOnReasonableGrounds ∨ a.suspicionOnReasonableGrounds)
+
 def ReasonableGroundsAssessment.Valid
     (a : ReasonableGroundsAssessment) : Prop :=
   a.Determined ∧ a.basis.Supported
