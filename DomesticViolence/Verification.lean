@@ -3140,6 +3140,91 @@ example :
   constructor <;> simp [NIIncidentRecordInspectionCompliant]
 
 
+
+/-! ## National Instruction topic 19 complete monthly incident-return regressions -/
+
+/-- Topic 19: a station return contains all fourteen prescribed count
+categories, supporting documents and the third/seventh/tenth working-day
+station/district/provincial consolidation chain. Zero is a reported count. -/
+example :
+    NIIncidentMonthlyReturnCompliant
+      { domesticViolenceIncidentsReported := some 0
+        municipalPoliceReferrals := some 0
+        membersTrainedInDomesticViolenceHandling := some 0
+        docketsOpenedAndRegisteredOnCAS := some 0
+        armsAndDangerousWeaponsSeized := some 0
+        section102FitnessInquiriesLodged := some 0
+        section103UnfitDeclarations := some 0
+        finalProtectionOrdersServed := some 0
+        interimProtectionOrdersServed := some 0
+        membersAllegedAsPerpetrators := some 0
+        membersAllegedNonCompliance := some 0
+        incidentsWithMemberAsComplainant := some 0
+        membersKilledByDomesticRelationshipPartner := some 0
+        membersSuspectedOfKillingDomesticRelationshipPartner := some 0
+        stationReturnSubmittedBeforeThirdWorkingDay := True
+        supportingDocumentsIncluded := True
+        districtReturnConsolidatesAllStations := True
+        districtReturnSubmittedBeforeSeventhWorkingDay := True
+        provincialReturnConsolidatesAllDistricts := True
+        provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
+  simp [NIIncidentMonthlyReturnCompliant,
+    NIIncidentMonthlyReturnHasAllCategories]
+
+/-- Topic 19 negative: a category omitted from the monthly return is not
+silently treated as a zero count. -/
+example :
+    ¬ NIIncidentMonthlyReturnCompliant
+      { domesticViolenceIncidentsReported := some 0
+        municipalPoliceReferrals := some 0
+        membersTrainedInDomesticViolenceHandling := some 0
+        docketsOpenedAndRegisteredOnCAS := some 0
+        armsAndDangerousWeaponsSeized := some 0
+        section102FitnessInquiriesLodged := some 0
+        section103UnfitDeclarations := some 0
+        finalProtectionOrdersServed := some 0
+        interimProtectionOrdersServed := some 0
+        membersAllegedAsPerpetrators := some 0
+        membersAllegedNonCompliance := some 0
+        incidentsWithMemberAsComplainant := some 0
+        membersKilledByDomesticRelationshipPartner := some 0
+        membersSuspectedOfKillingDomesticRelationshipPartner := none
+        stationReturnSubmittedBeforeThirdWorkingDay := True
+        supportingDocumentsIncluded := True
+        districtReturnConsolidatesAllStations := True
+        districtReturnSubmittedBeforeSeventhWorkingDay := True
+        provincialReturnConsolidatesAllDistricts := True
+        provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
+  simp [NIIncidentMonthlyReturnCompliant,
+    NIIncidentMonthlyReturnHasAllCategories]
+
+/-- Topic 19 negative: a complete station return is insufficient if the
+district or provincial consolidation deadline is missed. -/
+example :
+    ¬ NIIncidentMonthlyReturnCompliant
+      { domesticViolenceIncidentsReported := some 1
+        municipalPoliceReferrals := some 0
+        membersTrainedInDomesticViolenceHandling := some 1
+        docketsOpenedAndRegisteredOnCAS := some 1
+        armsAndDangerousWeaponsSeized := some 0
+        section102FitnessInquiriesLodged := some 0
+        section103UnfitDeclarations := some 0
+        finalProtectionOrdersServed := some 1
+        interimProtectionOrdersServed := some 1
+        membersAllegedAsPerpetrators := some 0
+        membersAllegedNonCompliance := some 0
+        incidentsWithMemberAsComplainant := some 0
+        membersKilledByDomesticRelationshipPartner := some 0
+        membersSuspectedOfKillingDomesticRelationshipPartner := some 0
+        stationReturnSubmittedBeforeThirdWorkingDay := True
+        supportingDocumentsIncluded := True
+        districtReturnConsolidatesAllStations := True
+        districtReturnSubmittedBeforeSeventhWorkingDay := False
+        provincialReturnConsolidatesAllDistricts := True
+        provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
+  simp [NIIncidentMonthlyReturnCompliant,
+    NIIncidentMonthlyReturnHasAllCategories]
+
 end DomesticViolenceAct
 
 
