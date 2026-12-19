@@ -598,3 +598,8 @@ SAPS V04.00 topic 16, printed pp. 45–47: replaced the broad incident-record tr
 ## National Instruction topic 17 exemption and discipline interaction — 19 December 2026
 
 The default topic 17(1)–(3) duty to institute disciplinary proceedings is now linked to the paragraph 17(4)–(8) exemption route. NIMisconductDisciplineCompliant permits non-institution only where the Civilian Secretariat has actually granted an exemption; a commander's view or a pending application is insufficient. NIMisconductResolutionCompliant links that grant to a compliant application with the prescribed report, supporting documents where applicable, 30-day commander-to-district step, district agreement/14-day submission, and provincial agreement/immediate submission. Positive/negative regressions cover discipline, valid grant and an incomplete approval chain. Code commit 8f2f3abdff495bc960daa0fa37a64140a1cafda7 passed full pinned Lean CI, including executable model inventory, in run 50514184852.
+
+
+## National Instruction topic 20 SAPS 508(c) trigger — 19 December 2026
+
+The alleged-member-respondent branch now requires the attending member's report to reach the attending member's commander, explicitly establishing the commander-informed event that starts the distinct 48-hour SAPS 508(c) completion/forwarding clock. Added a negative regression where the commander is not informed despite the attending member's report. Code commit fec49d37da130c8640e6ad282c8817298bea74ae; exact-code CI pending.
