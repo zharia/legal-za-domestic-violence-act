@@ -155,7 +155,7 @@ def Regulation7Compliant (a : Regulation7Application) : Prop :=
      a.representativeStatesOccupationAndCapacity ∧
      (a.statutoryConsentExceptionApplies ∨
        (a.proofOfWrittenConsentIncluded ∧
-        a.consentFormCorrespondsSubstantiallyWithForm7)))
+        a.consentFormCorrespondsSubstantiallyWithForm7))))
 
 /-- Regulation 8 adds an auditable information/confirmation workflow for
 unrepresented applicants and applies with necessary changes to s 4(3) persons. -/
