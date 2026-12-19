@@ -590,3 +590,8 @@ The delegated instrument register now records R.3289's Gazette publication date 
 ## Verification checkpoint — 19 December 2026 (consolidated legal-source tranche)
 
 Code commit `da207b94857161c93f94c57fce92c5fe8cc19b70` passed GitHub Actions [run 50481121173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50481121173): pinned Lean toolchain, whitespace, proof-hole scan, full aggregate build/Verification and executable inventory. This includes the Act 31 of 2008 Gazette correction, the section 18(5) historical deadline, section 19A assent/publication split, National Instruction topic/page register, detailed Form 6 schema and corrected R.7372 parliamentary record. Subsequent commits are documentation/source-evidence updates only.
+
+
+## Section 6A commencement re-audit — 19 December 2026
+
+Re-audited the commencement exclusion against the official Act 14/2021, Proclamation 117/2023 and the Minister's 3 December 2025 National Assembly replies. A targeted official-source search for a later proclamation expressly commencing s 6A did not locate one. The 2023 Deputy Minister's repository-development announcement is treated as implementation intent, not commencement. `Repository.lean` now gates a transition to commenced status on a specific proclamation evidence record; no evidence means awaiting proclamation. This is a dated, bounded search result, not proof that no later instrument exists. Administrator appointment, s 6A(3) directives and consultation evidence remain open. Full audit: `source/section-6a-commencement-audit-2026-12-19.md`.
