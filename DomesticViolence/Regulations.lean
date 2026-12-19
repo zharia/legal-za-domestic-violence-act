@@ -458,6 +458,66 @@ def Form6AField.applicability : Form6AField → Form6AFieldApplicability
     .commissionerAreaForWhichAppointed | .commissionerWorkAddress =>
       .alwaysDisplayed
 
+
+inductive Form6AFieldDataType
+  | personName
+  | identityNumberOrDateOfBirth
+  | controlledChoice
+  | freeText
+  | postalAddress
+  | telephoneNumber
+  | emailAddress
+  | contactDetails
+  | socialMediaHandle
+  | yesNoChoice
+  | attachment
+  | personAgeRelationshipRow
+  | witnessContactRow
+  | signatureThumbprintOrMark
+  | date
+  | oathOrAffirmationPlace
+  | commissionerParticular
+  deriving DecidableEq, Repr
+
+def Form6AField.dataType : Form6AField → Form6AFieldDataType
+  | .complainantSurname | .complainantFullNames |
+    .representativeSurname | .representativeFullNames |
+    .commissionerFullNames => .personName
+  | .complainantIdentityNumberOrDateOfBirth |
+    .representativeIdentityNumberOrDateOfBirth => .identityNumberOrDateOfBirth
+  | .complainantGender | .complainantRace | .complainantMaritalStatus |
+    .representativeGender | .representativeRace | .representativeMaritalStatus =>
+      .controlledChoice
+  | .complainantDisabilityType | .complainantOccupation |
+    .complainantRelationshipToRespondent | .representativeDisabilityType |
+    .representativeOccupation | .representativeReasonsForApplyingOnBehalf |
+    .consentExceptionUnableToProvideConsentReason |
+    .mannerAffectedPersonsAreAffected | .affectedPersonDisabilityDetails |
+    .commissionerDesignation | .commissionerAreaForWhichAppointed =>
+      .freeText
+  | .complainantHomeOrTemporaryAddress | .complainantWorkAddress |
+    .representativeWorkAddress | .commissionerWorkAddress => .postalAddress
+  | .complainantHomeContactTelephone | .complainantCellNumberForProgressMessages |
+    .complainantWorkTelephone | .representativeWorkTelephone => .telephoneNumber
+  | .complainantEmail | .representativeEmail => .emailAddress
+  | .complainantAudioVisualLinkContact => .contactDetails
+  | .complainantOtherSocialMediaContact => .socialMediaHandle
+  | .complainantAudioVisualHearingPreference |
+    .writtenConsentObtained | .consentExceptionChildCannotBringApplication |
+    .consentExceptionPersonWithMentalDisability |
+    .consentExceptionUnconscious |
+    .deponentUnderstandsDeclarationAnswer |
+    .deponentObjectionToOathAnswer |
+    .deponentOathBindingOnConscienceAnswer => .yesNoChoice
+  | .writtenConsentAttached => .attachment
+  | .affectedPersonNameAgeAndRelationship => .personAgeRelationshipRow
+  | .witnessNameAndContactDetails => .witnessContactRow
+  | .complainantOrRepresentativeSignature |
+    .deponentSignatureThumbprintOrMarkWitnessed |
+    .commissionerSignature => .signatureThumbprintOrMark
+  | .dateOfSignature | .oathOrAffirmationDate => .date
+  | .oathOrAffirmationPlace => .oathOrAffirmationPlace
+
 inductive Form6AFieldPrivacy
   | officeUseOnlyNotForRespondentService
   deriving DecidableEq, Repr
