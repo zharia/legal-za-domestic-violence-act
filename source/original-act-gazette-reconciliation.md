@@ -87,7 +87,7 @@ The original s 2 and s 3 wording on GG 19537, printed folio 6, has been compared
 
 ## Sections 4–6 historical lineage — 20 December 2026
 
-Original DVA ss 4, 5 and 6 are located at GG 19537, printed folios 8–10. Section 5 was later amended by Act 55/2003 s 19 (inserting former s 5(1A), effective 31 March 2005) before Act 14/2021 s 9 substituted the whole section from 14 April 2023. Act 14/2021 s 7 substituted s 4 and s 11 substituted s 6; ss 4A and 5A–5C were inserted as new provisions. The detailed source-version and procedural delta record is source/sections-4-to-6-historical-text-lineage-audit.md. This tranche was compared against Gazette text layers; no claim of page-image inspection is made.
+Original DVA ss 4, 5 and 6 are located at GG 19537, printed folios 8–10. Section 5 was later amended by Act 55/2003 s 19 (inserting former s 5(1A), effective 31 March 2005) before Act 14/2021 s 9 substituted the whole section from 14 April 2023. Act 14/2021 s 7 substituted s 4 and s 11 substituted s 6; ss 4A and 5A–5C were inserted as new provisions. The detailed source-version and procedural delta record is source/sections-4-to-6-historical-text-lineage-audit.md. Original Gazette folios 8 and 10 and selected Act 14 Gazette pages have since been visually inspected as recorded in the dedicated audit; the complete paragraph redline remains open.
 
 
 ## Sections 7–12 historical lineage — 20 December 2026
