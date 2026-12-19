@@ -1541,3 +1541,15 @@ Created `source/section-1-lineage-audit.md` and updated the original Gazette rec
 - No Lean source changed: the audit found no basis to alter the current domestic-relationship predicate for the “recently” point, and the remaining changes require exhaustive text reconciliation before code is changed.
 
 **Status:** targeted source/model-impact increment complete; A1, A2 and A5 remain open. **CI:** run 50544680411 completed successfully for commit `670bfec325542b272c70785d8d2e34265ae3e046`; this run predates the present documentation-only commits and is not represented as CI for the current head.
+
+## A1/A2/A5 — Section 1 defined-term identity reconciliation (20 December 2026)
+
+**DVA anchor:** s 1(1); original s 1(i)–(xxiv); Act 31 of 2008 Schedule 1 item 1; Act 14 of 2021 s 2. **Acceptance criterion:** account for every original definition by identity in the 2021 whole-section replacement and reconcile the current term count.
+
+- Created `source/section-1-definition-identity-crosswalk.md` using the official original Act Gazette and the official 2021 Amendment Act Gazette.
+- Accounted for all 24 original identities: 3 deleted (arm, dangerous weapon, standalone stalking) and 21 continuing identities. “Continuing” does not mean textually unchanged; the crosswalk classifies the material revisions.
+- Identified 30 new defined-term identities in the 2021 replacement. The resulting 51-term count matches the existing section 1 coverage matrix.
+- Recorded the 2008 “court” definition substitution as a distinct historical event effective 9 August 2010; did not infer a DVA-specific transitional effect from general Act 31 provisions.
+- No Lean source changed. The increment is identity/count reconciliation, not a complete word-level redline, legal review or source-fidelity certification.
+
+**Status:** this defined-term identity task is complete; A1, A2 and A5 remain open. Next: complete phrase/paragraph collation, visually verify Gazette markup, then reconcile each operative definition with its DVA uses and Lean semantics.
