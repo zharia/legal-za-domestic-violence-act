@@ -310,6 +310,10 @@ def ReasonableSuspicionAssessment.Determined
     a.decisionMaker = .sapsMember) ∧
   a.reasonableSuspicionFound
 
+def ReasonableSuspicionAssessment.SAPSMemberDetermined
+    (a : ReasonableSuspicionAssessment) : Prop :=
+  a.decisionMaker = .sapsMember ∧ a.reasonableSuspicionFound
+
 def ReasonableSuspicionAssessment.Valid
     (a : ReasonableSuspicionAssessment) : Prop :=
   a.Determined ∧ a.basis.Supported
@@ -325,6 +329,10 @@ def ReasonableBeliefAssessment.Determined
     a.decisionMaker = .peaceOfficer ∨
     a.decisionMaker = .sapsMember) ∧
   a.reasonableBeliefFound
+
+def ReasonableBeliefAssessment.PeaceOfficerDetermined
+    (a : ReasonableBeliefAssessment) : Prop :=
+  a.decisionMaker = .peaceOfficer ∧ a.reasonableBeliefFound
 
 def ReasonableBeliefAssessment.Valid
     (a : ReasonableBeliefAssessment) : Prop :=
