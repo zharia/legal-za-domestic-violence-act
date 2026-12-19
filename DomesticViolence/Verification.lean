@@ -673,7 +673,7 @@ example (f : Section6FinalOrderStatus)
 /-- Section 7(1)(c): a shared-residence exclusion is available only if
 the court finds it to be in the complainant's best interests. -/
 example (f : Section7ProhibitionFacts)
-    (hShared : f.sharedResidenceEntryProhibition)
+    (hShared : f.prohibition = .enteringSharedResidence)
     (h : Section7ProhibitionPermitted f) :
     f.bestInterestsOfComplainant :=
   section7_sharedResidenceExclusionRequiresBestInterests f hShared h
@@ -685,7 +685,7 @@ example (f : Section7AddressProtectionFacts)
     (hChild : f.complainantOrRelatedPersonIsChild)
     (hNoInquiry : ¬ f.childrensCourtInquiryHeld) :
     ¬ f.childPhysicalHomeOrWorkAddressDisclosed := by
-  exact (h.2 hChild).resolve_left hNoInquiry
+  exact (h.2.2 hChild).resolve_left hNoInquiry
 
 /-- Section 8(1): an issued interim/final order requires a prescribed
 arrest-warrant authorisation, suspended subject to compliance. -/
@@ -718,13 +718,14 @@ example (f : Section9SeizureGrounds)
       f.seizureOrderedRegardlessOfEmploymentPossessionRequirements :=
   h hGround
 
-/-- Section 9(3): each forfeiture ground is an independent alternative,
-and forfeiture remains a judicial discretion. -/
+/-- Section 9(3): forfeiture is discretionary, but any order must rest on
+an eligible non-firearm weapon and at least one statutory ground. -/
 example (f : Section9ForfeitureFacts)
-    (h : Section9ForfeiturePermitted f)
-    (hOtherWeapon : f.weaponIsOtherWeapon)
-    (hSafety : f.forfeitureInInterestOfSafety) :
-    f.courtOrdersForfeitureToState :=
-  h ⟨hOtherWeapon, Or.inr (Or.inr hSafety)⟩
+    (h : Section9ForfeitureOrderLawful f)
+    (hOrder : f.courtOrdersForfeitureToState) :
+    f.weaponIsOtherWeapon ∧
+      (f.valueBelowGazettedThreshold ∨ f.noReturnOrderWithin12Months ∨
+        f.forfeitureInInterestOfSafety) :=
+  h hOrder
 
 end DomesticViolenceAct
