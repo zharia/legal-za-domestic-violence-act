@@ -1741,6 +1741,55 @@ example :
     form6AFields.all (fun f => f.dataType ≠ .yesNoChoice) = true :=
   form6a_controlled_choice_inventory_is_limited_to_consent_exceptions
 
+
+/-! ## National Instruction V04.00 topics 1–5 front-matter regressions -/
+
+/-- The five front-matter topics are classified by legal function; the
+explanatory background and purpose are not fabricated as separate duties. -/
+example :
+    NationalInstructionFrontMatterTopic.background.disposition =
+      .contextualStatement ∧
+    NationalInstructionFrontMatterTopic.purpose.disposition =
+      .interpretivePurpose ∧
+    NationalInstructionFrontMatterTopic.scope.disposition =
+      .operativeScope ∧
+    NationalInstructionFrontMatterTopic.regulatoryFramework.disposition =
+      .crossInstrumentReference ∧
+    NationalInstructionFrontMatterTopic.definitions.disposition =
+      .semanticDefinitions := by decide
+
+/-- Topics 1–5 now have their source page map, all fifteen framework
+references and all twenty-three definition entries. -/
+example :
+    nationalInstructionFrameworkReferences.length = 15 ∧
+    nationalInstructionDefinitionTerms.length = 23 ∧
+    nationalInstructionDefinitionTerms.all
+      (fun t => t.printedPages ≠ [] ∧
+        t.printedPages.all (fun p => 4 ≤ p ∧ p ≤ 15)) = true :=
+  ⟨by decide, national_instruction_definition_count,
+    national_instruction_all_definitions_have_page_locators⟩
+
+/-- Topic 3 expressly includes reservists within the instruction's scope. -/
+example (a : NationalInstructionScopeAssessment)
+    (h : NationalInstructionApplies a) :
+    a.personIsSAPSMemberOrReservist :=
+  national_instruction_scope_requires_saps_member_or_reservist a h
+
+/-- The CSC commander definition has two alternative routes. -/
+example (a : NICommunityServiceCentreCommanderAssessment)
+    (h : NIIsCommunityServiceCentreCommander a) :
+    a.memberInCommandDuringShift ∨ a.performingCSCCommanderFunctions := h
+
+/-- The residual-object weapon definition requires both likely serious
+injury capability and use in committing an assault. -/
+example :
+    ¬ NIWeaponDefinitionQualifies
+      { weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
+        isDefinedInFirearmsControlActWhereApplicable := False
+        likelyToInflictGrievousBodilyHarmOrDangerousWound := True
+        usedToCommitAssault := False } := by
+  simp [NIWeaponDefinitionQualifies]
+
 end DomesticViolenceAct
 
 
