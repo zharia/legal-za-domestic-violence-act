@@ -173,4 +173,198 @@ theorem form6_annexure_index_has_five_slots :
 theorem form6_current_schema_is_distinct_from_form6a :
     form6Fields.length = 23 ∧ form6AFields.length = 53 := by decide
 
+
+/-- Gazette section locator for each detailed Form 6 field group (R.5966,
+printed pages 25–31). This is a source locator, not a validation rule. -/
+def Form6CurrentField.section : Form6CurrentField → Form6CurrentSection
+  | .complainantSurname => .complainant
+  | .complainantFullNames => .complainant
+  | .applicantSurname => .applicantOnBehalf
+  | .applicantFullNames => .applicantOnBehalf
+  | .applicantCapacityOrRelationship => .applicantOnBehalf
+  | .applicantFunctionaryOrRelationshipCategory => .applicantOnBehalf
+  | .respondentRelationshipOptions => .respondent
+  | .respondentSurname => .respondent
+  | .respondentFullNamesOrKnownName => .respondent
+  | .respondentIdentityBirthDateOrEstimatedAge => .respondent
+  | .respondentHomeAddress => .respondent
+  | .respondentHomeWorkOrOtherTelephone => .respondent
+  | .respondentCellNumber => .respondent
+  | .respondentEmail => .respondent
+  | .respondentSocialMediaPlatforms => .respondent
+  | .respondentSocialMediaHandles => .respondent
+  | .respondentWorkSchoolOrStudyAddress => .respondent
+  | .respondentOccupation => .respondent
+  | .abuseHistoryDatesTimesPlacesTypesWeaponsInjuriesTreatment => .actsOfDomesticViolence
+  | .recentIncidentDetailsGroup => .actsOfDomesticViolence
+  | .incidentDate => .actsOfDomesticViolence
+  | .incidentPlace => .actsOfDomesticViolence
+  | .incidentNarrative => .actsOfDomesticViolence
+  | .incidentInjuriesAndCause => .actsOfDomesticViolence
+  | .incidentMedicalPsychologicalOrOtherTreatment => .actsOfDomesticViolence
+  | .incidentHarmOrDamage => .actsOfDomesticViolence
+  | .otherIncidentInformationForCourt => .actsOfDomesticViolence
+  | .urgencyReasonsAndRiskOfDelay => .urgency
+  | .otherReasonsForProtectionOrderToday => .urgency
+  | .complainantAndRespondentStillShareResidence => .urgency
+  | .weaponsInSharedHouse => .urgency
+  | .respondentWorkRelatedFirearmAccess => .urgency
+  | .fearForLifeOrSafetyOfComplainantChildrenOrOthers => .urgency
+  | .respondentDrugUseAndTreatmentReferral => .urgency
+  | .requestedProhibitionsAndDomesticViolenceCategories => .requestedProtectionTerms
+  | .prohibitionOnGettingAnotherPersonToCommitAbuse => .requestedProtectionTerms
+  | .exclusionFromSharedResidence => .requestedProtectionTerms
+  | .exclusionFromSpecifiedPartOfSharedResidence => .requestedProtectionTerms
+  | .exclusionFromComplainantResidence => .requestedProtectionTerms
+  | .exclusionFromWorkplaceOrPlaceOfStudy => .requestedProtectionTerms
+  | .prohibitionOnPreventingComplainantOrChildAccess => .requestedProtectionTerms
+  | .restrictionOnElectronicCommunicationDisclosure => .requestedProtectionTerms
+  | .otherRequestedProhibition => .requestedProtectionTerms
+  | .peaceOfficerPropertyCollectionAssistance => .additionalConditions
+  | .requestedWeaponSeizure => .additionalConditions
+  | .interimRentOrMortgage => .additionalConditions
+  | .interimMaintenance => .additionalConditions
+  | .interimEmergencyMonetaryRelief => .additionalConditions
+  | .refusalOfRespondentContactWithChild => .additionalConditions
+  | .permittedRespondentContactWithChild => .additionalConditions
+  | .nonDisclosureOfComplainantAddress => .additionalConditions
+  | .otherAdditionalConditions => .additionalConditions
+  | .personalPropertyDescriptionGroundsAndLocation => .personalProperty
+  | .policeStationForReportingBreach => .breachPoliceStation
+  | .courtComplainantCanAttend => .hearingCourt
+  | .annexureIndexAtoE => .annexureIndex
+  | .complainantOrApplicantSignature => .annexureIndex
+  | .signatureDate => .annexureIndex
+  | .oathKnowledgeAndUnderstandingQuestion => .oathAndCommissionerCertificate
+  | .oathObjectionQuestion => .oathAndCommissionerCertificate
+  | .oathConscienceQuestion => .oathAndCommissionerCertificate
+  | .deponentAcknowledgementOfOathOrAffirmation => .oathAndCommissionerCertificate
+  | .placeAndDateOfOathOrAffirmation => .oathAndCommissionerCertificate
+  | .commissionerSignature => .oathAndCommissionerCertificate
+  | .commissionerFullNames => .oathAndCommissionerCertificate
+  | .commissionerDesignation => .oathAndCommissionerCertificate
+  | .commissionerAreaOfAppointment => .oathAndCommissionerCertificate
+  | .commissionerWorkAddress => .oathAndCommissionerCertificate
+  | .deleteInapplicableOathOptions => .oathAndCommissionerCertificate
+
+/-- Printed Gazette page(s) containing each field group. Repeated layouts
+spanning a page break are represented by both pages. -/
+def Form6CurrentField.printedPages : Form6CurrentField → List Nat
+  | .complainantSurname => [25]
+  | .complainantFullNames => [25]
+  | .applicantSurname => [25]
+  | .applicantFullNames => [25]
+  | .applicantCapacityOrRelationship => [25]
+  | .applicantFunctionaryOrRelationshipCategory => [25]
+  | .respondentRelationshipOptions => [25]
+  | .respondentSurname => [26]
+  | .respondentFullNamesOrKnownName => [26]
+  | .respondentIdentityBirthDateOrEstimatedAge => [26]
+  | .respondentHomeAddress => [26]
+  | .respondentHomeWorkOrOtherTelephone => [26]
+  | .respondentCellNumber => [26]
+  | .respondentEmail => [26]
+  | .respondentSocialMediaPlatforms => [26]
+  | .respondentSocialMediaHandles => [26]
+  | .respondentWorkSchoolOrStudyAddress => [26]
+  | .respondentOccupation => [26]
+  | .abuseHistoryDatesTimesPlacesTypesWeaponsInjuriesTreatment => [26, 27]
+  | .recentIncidentDetailsGroup => [27, 28]
+  | .incidentDate => [27, 28]
+  | .incidentPlace => [27, 28]
+  | .incidentNarrative => [27, 28]
+  | .incidentInjuriesAndCause => [27, 28]
+  | .incidentMedicalPsychologicalOrOtherTreatment => [27, 28]
+  | .incidentHarmOrDamage => [27, 28]
+  | .otherIncidentInformationForCourt => [28]
+  | .urgencyReasonsAndRiskOfDelay => [28]
+  | .otherReasonsForProtectionOrderToday => [28]
+  | .complainantAndRespondentStillShareResidence => [28]
+  | .weaponsInSharedHouse => [28]
+  | .respondentWorkRelatedFirearmAccess => [29]
+  | .fearForLifeOrSafetyOfComplainantChildrenOrOthers => [29]
+  | .respondentDrugUseAndTreatmentReferral => [29]
+  | .requestedProhibitionsAndDomesticViolenceCategories => [29]
+  | .prohibitionOnGettingAnotherPersonToCommitAbuse => [29]
+  | .exclusionFromSharedResidence => [29]
+  | .exclusionFromSpecifiedPartOfSharedResidence => [29]
+  | .exclusionFromComplainantResidence => [29]
+  | .exclusionFromWorkplaceOrPlaceOfStudy => [29]
+  | .prohibitionOnPreventingComplainantOrChildAccess => [29]
+  | .restrictionOnElectronicCommunicationDisclosure => [29]
+  | .otherRequestedProhibition => [29]
+  | .peaceOfficerPropertyCollectionAssistance => [30]
+  | .requestedWeaponSeizure => [30]
+  | .interimRentOrMortgage => [30]
+  | .interimMaintenance => [30]
+  | .interimEmergencyMonetaryRelief => [30]
+  | .refusalOfRespondentContactWithChild => [30]
+  | .permittedRespondentContactWithChild => [30]
+  | .nonDisclosureOfComplainantAddress => [30]
+  | .otherAdditionalConditions => [30]
+  | .personalPropertyDescriptionGroundsAndLocation => [30]
+  | .policeStationForReportingBreach => [30]
+  | .courtComplainantCanAttend => [31]
+  | .annexureIndexAtoE => [31]
+  | .complainantOrApplicantSignature => [31]
+  | .signatureDate => [31]
+  | .oathKnowledgeAndUnderstandingQuestion => [31]
+  | .oathObjectionQuestion => [31]
+  | .oathConscienceQuestion => [31]
+  | .deponentAcknowledgementOfOathOrAffirmation => [31]
+  | .placeAndDateOfOathOrAffirmation => [31]
+  | .commissionerSignature => [31]
+  | .commissionerFullNames => [31]
+  | .commissionerDesignation => [31]
+  | .commissionerAreaOfAppointment => [31]
+  | .commissionerWorkAddress => [31]
+  | .deleteInapplicableOathOptions => [31]
+
+/-- Fields belonging to the representative block expressly headed "if
+applicable". This does not decide whether statutory representative-application
+conditions are met. -/
+def form6RepresentativeConditionalFields : List Form6CurrentField :=
+  [ .applicantSurname, .applicantFullNames, .applicantCapacityOrRelationship,
+    .applicantFunctionaryOrRelationshipCategory ]
+
+/-- Respondent particulars are expressly qualified by availability in Form 6. -/
+def form6RespondentAvailabilityQualifiedFields : List Form6CurrentField :=
+  [ .respondentSurname, .respondentFullNamesOrKnownName,
+    .respondentIdentityBirthDateOrEstimatedAge, .respondentHomeAddress,
+    .respondentHomeWorkOrOtherTelephone, .respondentCellNumber,
+    .respondentEmail, .respondentSocialMediaPlatforms,
+    .respondentSocialMediaHandles, .respondentWorkSchoolOrStudyAddress,
+    .respondentOccupation ]
+
+/-- Requested prohibitions and additional conditions are applicant selections,
+not findings or orders. -/
+def form6RequestedReliefFields : List Form6CurrentField :=
+  [ .requestedProhibitionsAndDomesticViolenceCategories, .prohibitionOnGettingAnotherPersonToCommitAbuse, .exclusionFromSharedResidence, .exclusionFromSpecifiedPartOfSharedResidence, .exclusionFromComplainantResidence, .exclusionFromWorkplaceOrPlaceOfStudy, .prohibitionOnPreventingComplainantOrChildAccess, .restrictionOnElectronicCommunicationDisclosure, .otherRequestedProhibition, .peaceOfficerPropertyCollectionAssistance, .requestedWeaponSeizure, .interimRentOrMortgage, .interimMaintenance, .interimEmergencyMonetaryRelief, .refusalOfRespondentContactWithChild, .permittedRespondentContactWithChild, .nonDisclosureOfComplainantAddress, .otherAdditionalConditions ]
+
+theorem form6_every_field_has_a_source_page :
+    form6CurrentFieldInventory.all
+      (fun f => f.printedPages ≠ [] ∧
+        f.printedPages.all (fun p => 25 ≤ p ∧ p ≤ 31)) := by decide
+
+theorem form6_every_field_has_a_section_locator :
+    form6CurrentFieldInventory.all
+      (fun f => form6CurrentSections.contains f.section) := by decide
+
+theorem form6_representative_fields_are_conditional :
+    form6RepresentativeConditionalFields.length = 4 ∧
+    form6RepresentativeConditionalFields.all
+      (fun f => f.section = .applicantOnBehalf) := by decide
+
+theorem form6_respondent_particulars_availability_qualified :
+    form6RespondentAvailabilityQualifiedFields.length = 11 ∧
+    form6RespondentAvailabilityQualifiedFields.all
+      (fun f => f.section = .respondent) := by decide
+
+theorem form6_requested_relief_not_findings :
+    form6RequestedReliefFields.length = 18 ∧
+    form6RequestedReliefFields.all
+      (fun f => f.section = .requestedProtectionTerms ∨
+        f.section = .additionalConditions) := by decide
+
+
 end DomesticViolenceAct
