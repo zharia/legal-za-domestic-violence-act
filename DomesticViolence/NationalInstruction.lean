@@ -325,20 +325,19 @@ def NIChapter2ForceAssessment.Compliant
         a.reasonableGroundsArticleMayBeDestroyedOrDisposed))
 
 
-/-- Firearms Control Act s 102(2): a Registrar declaration requires the
-specified notice, a reasonable opportunity to answer, consideration of the
-permitted evidence, an affirmative unfitness determination, and compliance
-with the prior-court-determination limitation. These are separate procedural
-conditions, not consequences inferred from a DVA firearm-seizure referral. -/
+/-- Operative FCA s 102(2) Registrar safeguards, on the pre-2006
+provisions still in force: sworn information, hand-delivered notice to
+appear at a specified time/place, reasonable opportunity to advance reasons,
+due consideration of the matter, and the Registrar's satisfaction that a
+s 102(1) ground is established. Later s 30 amendments to Act 28 of 2006
+must not be imported unless their commencement is established. -/
 structure FCASection102RegistrarDecisionFacts where
   declarationIssued : Prop
   informationInStatementUnderOathOrAffirmation : Prop
   noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace : Prop
   reasonableOpportunityToAdvanceReasons : Prop
-  reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered : Prop
-  otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered : Prop
+  matterDulyConsidered : Prop
   registrarSatisfiedPersonIsUnfitOnSection102_1Ground : Prop
-  reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 : Prop
 
 def FCASection102RegistrarDecisionCompliant
     (f : FCASection102RegistrarDecisionFacts) : Prop :=
@@ -346,23 +345,44 @@ def FCASection102RegistrarDecisionCompliant
     (f.informationInStatementUnderOathOrAffirmation ∧
       f.noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace ∧
       f.reasonableOpportunityToAdvanceReasons ∧
-      (f.reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered ∨
-       f.otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered) ∧
-      f.registrarSatisfiedPersonIsUnfitOnSection102_1Ground ∧
-      ¬ f.reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2)
+      f.matterDulyConsidered ∧
+      f.registrarSatisfiedPersonIsUnfitOnSection102_1Ground)
 
-/-- FCA s 102(2A): proof of delivery or tender of the s 102(2)(a) notice
-permits the Registrar to proceed at the notified time, even if the person
-does not comply with the notice. It does not dispense with the substantive
-s 102(2) decision safeguards. -/
-structure FCASection102InquiryAttendanceFacts where
+/-- Act 28 of 2006 s 30(f) proposed replacement of FCA s 102(2)(c).
+SAFLII/Juta identify this text as subject to proclamation. Keep its
+specified evidence-consideration test separate from the operative
+pre-amendment duty to duly consider the matter. -/
+structure FCASection102UncommencedEvidenceSafeguardFacts where
+  personAdvancedReasonsSubmissionsOrEvidenceUnderOathOrAffirmation : Prop
+  registrarConsideredThoseReasonsSubmissionsAndEvidence : Prop
+  otherSwornInformationOrEvidenceAtRegistrarsDisposal : Prop
+  registrarConsideredOtherSwornInformationOrEvidence : Prop
+
+def FCASection102UncommencedEvidenceSafeguardCompliant
+    (f : FCASection102UncommencedEvidenceSafeguardFacts) : Prop :=
+  (f.personAdvancedReasonsSubmissionsOrEvidenceUnderOathOrAffirmation →
+    f.registrarConsideredThoseReasonsSubmissionsAndEvidence) ∧
+  (f.otherSwornInformationOrEvidenceAtRegistrarsDisposal →
+    f.registrarConsideredOtherSwornInformationOrEvidence)
+
+/-- Act 28 of 2006 s 30(g)–(h): the prior-conviction limitation in proposed
+s 102(2)(e) and the s 102(2A) non-attendance inquiry power are recorded as
+enacted-but-uncommenced provisions, not current operative law. -/
+structure FCASection102UncommencedAmendmentFacts where
+  declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 : Prop
   inquiryProceedsAtNotifiedTime : Prop
   proofNoticeDulyDeliveredOrTendered : Prop
   personCompliesWithNotice : Prop
 
-def FCASection102InquiryMayProceed
-    (f : FCASection102InquiryAttendanceFacts) : Prop :=
-  f.inquiryProceedsAtNotifiedTime → f.proofNoticeDulyDeliveredOrTendered
+def FCASection102UncommencedPriorCourtSafeguard
+    (f : FCASection102UncommencedAmendmentFacts) : Prop :=
+  f.inquiryProceedsAtNotifiedTime →
+    f.proofNoticeDulyDeliveredOrTendered
+
+def FCASection102UncommencedInquiryMayProceed
+    (f : FCASection102UncommencedAmendmentFacts) : Prop :=
+  f.inquiryProceedsAtNotifiedTime →
+    f.proofNoticeDulyDeliveredOrTendered
 
 /- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
