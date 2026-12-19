@@ -109,3 +109,8 @@ The ministerial responsibility transfer under Proclamation 199 of 2024 is repres
 - National Instruction 7/1999 V04.00 operational clusters for topics 6–21 are represented in `DomesticViolence/NationalInstruction.lean`; topic-level and paragraph coverage limits are in `source/national-instruction-7-1999-formalisation.md`.
 
 These are provision/form-level navigation records. They do not yet carry immutable source hashes, Gazette page/paragraph locators for every field, field cardinality/conditionality or reverse coverage guarantees.
+
+
+### Schedule amendment crosswalk — 19 December 2026
+
+The four target enactments in section 20/Schedule are now mapped to `DomesticViolence/Schedule.lean` and `source/schedule-consequential-amendments.md`: CPA s 40(1)(q); Firearms Control Act Schedule 2 item 7(e); PHA ss 1(2) and 10(5)(a); Superior Courts Act s 47(1). The model covers the DVA interface only; external Act currency, amendment history and full semantic interfaces remain open.
