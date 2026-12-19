@@ -102,3 +102,11 @@ The 2008 Act also contains its own transitional provisions (s 9) and repeal/savi
 - Proclamation R.41, GG 33448, 9 August 2010 (commencement of relevant Act 31 of 2008 provisions).
 - Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, 28 January 2022, printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+## Paragraph-level collation supplement — 20 December 2026
+
+The more detailed statutory operation register is now in `source/section-1-statutory-text-collation.md`. It records the paragraph-level changes for each of the 21 continuing original defined-term identities, all 31 new defined-term identities, the 3 deleted identities, and the separate 2008 court-definition event.
+
+The supplement also identifies the newly enacted s 1(2)(a)–(c), which are statutory operative text rather than definitions and therefore are not counted among the 52 terms. They establish the Protection from Harassment Act interface, concurrent application route and personal attribution where a respondent uses a third-party actor.
+
+The comparison exposed discrepancies between the 2021 enacted Gazette and the Justice Department's 2023 consolidation rendering, including omission of “stalking” from harassment paragraph (a)(i). The enacted Gazette retains “stalking” in that paragraph while deleting only the standalone definition/list item. See the supplement's discrepancy table.
