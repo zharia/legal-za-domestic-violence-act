@@ -53,7 +53,7 @@ The locators below refer to the printed Gazette folios shown in the PDF text. Wh
 
 | Segment | Source locator established | Comparison against converted consolidation | Status |
 |---|---|---|---|
-| Long title, Preamble, ss 1–3 | Gazette 19537, printed folios 2–6; PDF OCR lines 58–184 | Structural/source comparison and selected original wording reviewed | Partial; no exhaustive token-level redline |
+| Long title, Preamble, ss 1–3 | Gazette 19537, printed folios 2–6; PDF OCR lines 58–184 | Original s 1 printed folios 2, 4 and 6 visually inspected; section 1 working transcription checked against the original page images | Partial; no exhaustive token-level redline of ss 2–3 or full definition-by-definition collation |
 | ss 4–9 | Gazette 19537, printed folios 8–16; PDF OCR lines 190–357 | Provision boundaries and original structure indexed | Not yet fully reconciled |
 | ss 10–19 | Gazette 19537, printed folios 16–20; PDF OCR lines 358–477 | Provision boundaries and original structure indexed | Not yet fully reconciled |
 | ss 20–22 | Gazette 19537, printed folio 20; PDF OCR lines 478–491 | Original CPA amendment, savings and commencement boundaries indexed | Not yet fully reconciled |
