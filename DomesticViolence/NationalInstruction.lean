@@ -309,6 +309,10 @@ structure NIForm1LanguageFacts where
   form1ReasonablyPossibleToProvide : Prop
   form1HandedToComplainant : Prop
   complainantLanguageAscertained : Prop
+  memberCanExplainOfficialLanguage : Prop
+  interpreterAvailable : Prop
+  memberCanCommunicateNonOfficialLanguage : Prop
+  communicatorAvailable : Prop
   route : NIForm1LanguageRoute
   officialLanguageTranslationUsed : Prop
   form1HandedInChosenOfficialLanguage : Prop
@@ -326,28 +330,36 @@ structure NIForm1LanguageFacts where
 def NIForm1LanguageRouteCompliant (f : NIForm1LanguageFacts) : Prop :=
   match f.route with
   | .officialLanguageMemberSpeaks =>
-      f.officialLanguageTranslationUsed ∧
+      f.memberCanExplainOfficialLanguage ∧
+        f.officialLanguageTranslationUsed ∧
         f.form1HandedInChosenOfficialLanguage ∧
         f.contentsExplainedByMember
   | .officialLanguageInterpreterAvailable =>
-      f.officialLanguageTranslationUsed ∧
+      ¬ f.memberCanExplainOfficialLanguage ∧ f.interpreterAvailable ∧
+        f.officialLanguageTranslationUsed ∧
         f.interpreterRequestedToExplain ∧ f.interpreterExplainedContents
   | .officialLanguageInterpreterFoundAfterSearch =>
-      f.officialLanguageTranslationUsed ∧
+      ¬ f.memberCanExplainOfficialLanguage ∧
+        f.officialLanguageTranslationUsed ∧
         f.reasonableStepsToFindInterpreter ∧ f.interpreterFound ∧
         f.interpreterRequestedToExplain ∧ f.interpreterExplainedContents
   | .officialLanguageNoInterpreterFound =>
-      f.officialLanguageTranslationUsed ∧
+      ¬ f.memberCanExplainOfficialLanguage ∧
+        f.officialLanguageTranslationUsed ∧
         f.reasonableStepsToFindInterpreter ∧ ¬ f.interpreterFound
   | .nonOfficialLanguageMemberCommunicates =>
-      f.contentsConveyedByMemberInNonOfficialLanguage
+      f.memberCanCommunicateNonOfficialLanguage ∧
+        f.contentsConveyedByMemberInNonOfficialLanguage
   | .nonOfficialLanguageCommunicatorAvailable =>
-      f.communicatorRequestedToConvey ∧ f.communicatorConveyedContents
+      ¬ f.memberCanCommunicateNonOfficialLanguage ∧
+        f.communicatorAvailable ∧ f.communicatorRequestedToConvey ∧ f.communicatorConveyedContents
   | .nonOfficialLanguageCommunicatorFoundAfterSearch =>
-      f.reasonableStepsToFindCommunicator ∧ f.communicatorFound ∧
+      ¬ f.memberCanCommunicateNonOfficialLanguage ∧
+        f.reasonableStepsToFindCommunicator ∧ f.communicatorFound ∧
         f.communicatorRequestedToConvey ∧ f.communicatorConveyedContents
   | .nonOfficialLanguageNoCommunicatorFound =>
-      f.reasonableStepsToFindCommunicator ∧ ¬ f.communicatorFound
+      ¬ f.memberCanCommunicateNonOfficialLanguage ∧
+        f.reasonableStepsToFindCommunicator ∧ ¬ f.communicatorFound
 
 def NIForm1LanguageCompliant (f : NIForm1LanguageFacts) : Prop :=
   f.form1ReasonablyPossibleToProvide →
