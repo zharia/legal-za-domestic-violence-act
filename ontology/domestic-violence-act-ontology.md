@@ -773,3 +773,8 @@ These fields are statutory acceptance criteria, not evidence that an extant depa
 ## Amendment chronology and source currency
 
 The primary enactment chronology is formalised in `DomesticViolence/AmendmentChronology.lean`. It distinguishes the 2021 amendment's immediate s 19A commencement, general 2023 commencement and uncommenced s 6A from the 2024 Judicial Matters Amendment Act change to s 17(1)(d). The official 2023 consolidation is not treated as current without the 2024 overlay. See `source/primary-act-amendment-chronology.md`.
+
+
+### Section 6A commencement evidence
+
+Section 6A's implementation duties are activated only by express Presidential commencement proclamation. The formal model requires a Gazette evidence record before changing the status from awaiting proclamation. The latest bounded official-source audit is dated 19 December 2026; no later proclamation was located. Repository development or a general statement about the wider Amendment Act is not a substitute.
