@@ -69,13 +69,15 @@ def Section4UrgentConsiderationGateway
     (f : Section4UrgentConsiderationFacts) : Prop :=
   f.courtOutsideOrdinaryHoursOrNonCourtDay ∧
     f.informationContainedInApplication ∧
-    f.reasonableBeliefOfHarmIfNotImmediate.Determined
+    (f.reasonableBeliefOfHarmIfNotImmediate.Determined ∧
+      f.reasonableBeliefOfHarmIfNotImmediate.decisionMaker = .court)
 
 theorem section4_urgent_consideration_requires_application_information
     (f : Section4UrgentConsiderationFacts)
     (h : Section4UrgentConsiderationGateway f) :
     f.informationContainedInApplication ∧
-      f.reasonableBeliefOfHarmIfNotImmediate.Determined := ⟨h.2.1, h.2.2⟩
+      (f.reasonableBeliefOfHarmIfNotImmediate.Determined ∧
+        f.reasonableBeliefOfHarmIfNotImmediate.decisionMaker = .court) := ⟨h.2.1, h.2.2⟩
 
 /-- Section 4(6) is permissive: knowledgeable persons' supporting affidavits
 may accompany the application; their absence is not made a filing bar here. -/
