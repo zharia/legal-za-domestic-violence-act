@@ -448,6 +448,116 @@ def externalStatuteDependencies : List String :=
 theorem external_dependencies_nonempty :
     externalStatuteDependencies.length > 0 := by decide
 
+
+/-- Typed identity for the 25 external enactments currently recorded by the
+whole-Act audit. This register is an interface map, not imported semantics. -/
+inductive ExternalStatuteKey
+  | constitution
+  | magistratesCourtsAct
+  | criminalProcedureAct
+  | preventionFamilyViolenceAct
+  | firearmsControlAct
+  | protectionFromHarassmentAct
+  | electronicCommunicationsAct
+  | electronicCommunicationsAndTransactionsAct
+  | nationalHealthAct
+  | olderPersonsAct
+  | childrensAct
+  | mediationInCertainDivorceMattersAct
+  | maintenanceAct
+  | sexualOffencesAct
+  | substanceAbuseAct
+  | sapsAct
+  | civilianSecretariatAct
+  | npaAct
+  | popia
+  | superiorCourtsAct
+  | southAfricanSchoolsAct
+  | fetCollegesAct
+  | higherEducationAct
+  | socialServiceProfessionsAct
+  | sheriffsAct
+  deriving DecidableEq, Repr
+
+inductive ExternalDependencyBasis
+  | constitutionalFramework
+  | courtDefinitionOrJurisdiction
+  | criminalProcedureAndOffence
+  | historicalPredecessorOrRepeal
+  | weaponsAndSchedule
+  | reciprocalProtectionOrders
+  | electronicCommunicationsProviderDefinition
+  | electronicSignatureAndDataMessage
+  | healthPersonnelAndEstablishmentDefinition
+  | olderPersonDefinition
+  | childAndCareDefinition
+  | possibleMediationInterfaceNeedsCrosswalk
+  | maintenanceRelief
+  | sexualOffenceDefinitionOrOffence
+  | treatmentAndReferral
+  | policeMemberAndOversight
+  | civilianOversight
+  | prosecutionAuthority
+  | personalInformationProcessing
+  | superiorCourtAndSchedule
+  | educatorOrSchoolDefinition
+  | educatorOrCollegeDefinition
+  | educatorOrHigherEducationDefinition
+  | socialWorkerDefinition
+  | sheriffAndService
+  deriving DecidableEq, Repr
+
+inductive ExternalDependencyVersionStatus
+  | currentVersionAndEffectiveIntervalNotYetVerified
+  | historicalPredecessorOnly
+  deriving DecidableEq, Repr
+
+structure ExternalDependencyInterface where
+  statute : ExternalStatuteKey
+  basis : ExternalDependencyBasis
+  dvaProvisionAnchors : List String
+  versionStatus : ExternalDependencyVersionStatus
+  deriving Repr
+
+def externalDependencyInterfaces : List ExternalDependencyInterface :=
+  [ ⟨.constitution,.constitutionalFramework,["constitutional framework for the Act"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.magistratesCourtsAct,.courtDefinitionOrJurisdiction,["s 1","s 4","s 12"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.criminalProcedureAct,.criminalProcedureAndOffence,["ss 3, 5, 6, 8, 17","s 60(12) in Form 12"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.preventionFamilyViolenceAct,.historicalPredecessorOrRepeal,["s 22 repeal/history"],.historicalPredecessorOnly⟩
+  , ⟨.firearmsControlAct,.weaponsAndSchedule,["s 9","Schedule"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.protectionFromHarassmentAct,.reciprocalProtectionOrders,["ss 5C, 6","Schedule"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.electronicCommunicationsAct,.electronicCommunicationsProviderDefinition,["s 5B","Regulations 32"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.electronicCommunicationsAndTransactionsAct,.electronicSignatureAndDataMessage,["s 13(1)(b)","Regulation 1","Regulation 32"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.nationalHealthAct,.healthPersonnelAndEstablishmentDefinition,["s 1","s 18B","Regulation 1"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.olderPersonsAct,.olderPersonDefinition,["s 1","Regulation 1"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.childrensAct,.childAndCareDefinition,["s 1","ss 4, 7, 8","Form 6A"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.mediationInCertainDivorceMattersAct,.possibleMediationInterfaceNeedsCrosswalk,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.maintenanceAct,.maintenanceRelief,["s 7"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.sexualOffencesAct,.sexualOffenceDefinitionOrOffence,["ss 1, 3, 17"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.substanceAbuseAct,.treatmentAndReferral,["s 7"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.sapsAct,.policeMemberAndOversight,["ss 1, 3, 18, 18A, 18B"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.civilianSecretariatAct,.civilianOversight,["s 18(5)","s 18B"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.npaAct,.prosecutionAuthority,["s 18B"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.popia,.personalInformationProcessing,["ss 2A, 2B, 11","Form 6A","Regulation 32"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.superiorCourtsAct,.superiorCourtAndSchedule,["s 12","Schedule"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.southAfricanSchoolsAct,.educatorOrSchoolDefinition,["s 1 definition crosswalk"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.fetCollegesAct,.educatorOrCollegeDefinition,["s 1 definition crosswalk"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.higherEducationAct,.educatorOrHigherEducationDefinition,["s 1 definition crosswalk"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.socialServiceProfessionsAct,.socialWorkerDefinition,["s 1"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.sheriffsAct,.sheriffAndService,["s 13","Regulation 32"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  ]
+
+theorem external_dependency_interface_count :
+    externalDependencyInterfaces.length = 25 := by decide
+
+theorem external_dependency_historical_predecessor_count :
+    (externalDependencyInterfaces.filter
+      (fun e => e.versionStatus = .historicalPredecessorOnly)).length = 1 := by decide
+
+theorem external_dependency_version_intervals_not_silently_assumed :
+    (externalDependencyInterfaces.filter
+      (fun e => e.versionStatus = .currentVersionAndEffectiveIntervalNotYetVerified)).length = 24 := by decide
+
 /-- Source limitations are machine-visible status, not silently repaired. -/
 inductive SourceAssurance
   | suppliedConsolidationNotIndependentlyVerified
