@@ -3115,4 +3115,23 @@ example : form27Fields.length = 5 := by decide
 example : form28Fields.length = 5 := by decide
 
 
+
+/-! ## Form field inventories: Forms 29–42 -/
+
+example : form29Fields.length = 7 := by decide
+example : form30Fields.length = 10 := by decide
+example : form31Fields.length = 5 := by decide
+example : form32Fields.length = 5 := by decide
+example : form33Fields.length = 6 := by decide
+example : form34Fields.length = 6 := by decide
+example : form35Fields.length = 7 := by decide
+example : form36Fields.length = 5 := by decide
+example : form37Fields.length = 6 := by decide
+example : form38Fields.length = 7 := by decide
+example : form39Fields.length = 5 := by decide
+example : form40Fields.length = 8 := by decide
+example : form41Fields.length = 7 := by decide
+example : form42Fields.length = 5 := by decide
+
+
 end DomesticViolenceAct
