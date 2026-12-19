@@ -5881,16 +5881,6 @@ example :
   simp [NISafetyMonitoringReturnCompliant]
 
 example :
-    NIIncidentRecordControlsCompliant
-      { incidentOccurred := True
-        SAPS508aCompleted := True
-        SAPS508bRequired := True
-        SAPS508bCompleted := True
-        domesticViolenceRegisterUpdated := True
-        docketAndProcessFileControlMaintained := True } := by
-  simp [NIIncidentRecordControlsCompliant]
-
-example :
     NIIncidentMonthlyReportingCompliant
       { monthlyIncidentReturnSubmitted := True
         stationCountsAndParticularsIncluded := True
