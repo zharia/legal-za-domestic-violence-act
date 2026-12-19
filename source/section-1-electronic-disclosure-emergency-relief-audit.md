@@ -1,0 +1,29 @@
+# Section 1 — electronic disclosure and emergency monetary relief
+
+**Audit date:** 19 December 2026  
+**Primary source:** Domestic Violence Act 116 of 1998, s 1(1), definitions of “disclose by means of an electronic communications service” and “emergency monetary relief”; official Justice consolidation updated to GG 48419 (14 April 2023), read with the Maintenance Act 99 of 1998.
+
+## Electronic disclosure
+
+The definition contains three routes:
+
+1. Sending an electronic communication to its intended recipient or to any other person.
+2. Storing an electronic communication on an electronic communications network where it can be viewed, copied or downloaded.
+3. Sending or otherwise making available a link to an electronic communication stored on such a network where it can be viewed, copied or downloaded.
+
+All routes must be disclosure by means of an electronic communications service. The accessibility condition applies to the stored-content and link routes; it is not an extra condition on the direct-send routes. The model preserves that distinction and tests the failure of the accessibility condition for storage.
+
+## Emergency monetary relief
+
+The definition has two legally distinct limbs:
+
+- **Compensation:** monetary loss suffered before or at the time the protection order is issued, resulting from domestic violence. Enumerated heads are loss of earnings; medical, optical, dental and related expenses; relocation/accommodation; household necessities; education; transportation; and psychosocial services/counselling.
+- **Maintenance:** maintenance of a child, person with a disability or older person in the complainant's care, where the respondent owes a duty of care, pending finalisation of Maintenance Act proceedings.
+
+The model uses a closed type for the seven compensation heads and a separate maintenance beneficiary type. The two branches cannot be collapsed: compensation requires both the temporal and causation conditions; maintenance requires the care relationship, respondent's duty of care and pending maintenance proceedings. The tests include positive examples and negative causation/duty-of-care cases.
+
+## Implementation and limits
+
+DomesticViolence/Definitions.lean adds ElectronicDisclosureFacts, EmergencyCompensationFacts, EmergencyMaintenanceFacts and the disjoint relief-kind alternatives. DomesticViolence/Verification.lean tests the conditional branches. These predicates model the statutory definition only; they do not determine the quantum, reasonableness, evidential sufficiency or judicial exercise of a separate power to grant relief. Those remain matters for the relevant substantive section and adjudicator.
+
+Official source: https://www.justice.gov.za/legislation/acts/1998-116.pdf
