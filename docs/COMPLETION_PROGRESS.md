@@ -648,3 +648,8 @@ Code commit `a3bf9def555fbbe4a91852e9c4058a14acbf90e0` passed GitHub Actions [ru
 ## Section 1 child and care-giver definitions — 19 December 2026
 
 Added explicit age and relationship predicates: a child is under 18; a care-giver is strictly older than 18 and, in relation to a child, person with disability or older person, either takes responsibility for daily needs or is in substantial contact. The two care-giver relationship limbs are alternatives. Regressions cover 17/18 child age boundaries, 19-year-old substantial contact without daily-care responsibility, and exclusion at age 18. Source mapping: source/section-1-child-and-caregiver-definitions.md.
+
+
+## Verification checkpoint — 19 December 2026 (section 1 child/care-giver thresholds)
+
+Code commit `c7fcdff8fc43468d69169398c25f98c5e2c90930` passed GitHub Actions [run 50483133205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483133205): pinned Lean setup, whitespace, proof-hole scan, aggregate build and executable inventory. The verified model includes child under-18 and care-giver strictly-over-18 thresholds, with the alternative daily-care/substantial-contact limb and age-boundary regressions.
