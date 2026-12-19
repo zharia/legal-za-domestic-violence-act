@@ -179,7 +179,7 @@ structure Regulation8ClerkInformation where
   applicantIsSection4_3Representative : Prop
 
 def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
-  ((f.complainantNotRepresented ∨ f.applicantIsSection4_3Representative) ∧
+  (((f.complainantNotRepresented ∨ f.applicantIsSection4_3Representative) ∧
     f.beforeApplication) →
     (f.noticeCorrespondsSubstantiallyWithForm8 ∧
      f.noticeInChosenOfficialLanguage ∧
@@ -189,9 +189,9 @@ def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
      (f.furtherExplanationRequested → f.furtherExplanationProvided) ∧
      f.informsWrittenConfirmationRequired ∧
      f.confirmationScannedAndCapturedOnICMS ∧
-     f.confirmationFiledInCourtFile) ∧
-  (f.form8AvailableOnPortalInAllOfficialLanguages ∧
-   (f.onlinePortalUsed → f.portalUserConfirmsNoticeReadAndUnderstood))
+     f.confirmationFiledInCourtFile)) ∧
+  f.form8AvailableOnPortalInAllOfficialLanguages ∧
+  (f.onlinePortalUsed → f.portalUserConfirmsNoticeReadAndUnderstood)
 
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
@@ -217,7 +217,9 @@ theorem regulation7_representative_requires_material_interest_and_capacity
     (h : Regulation7Compliant a)
     (hRepresentative : a.madeByRepresentative) :
     a.representativeStatesMaterialInterestGrounds ∧
-      a.representativeStatesOccupationAndCapacity :=
-  (h.2.2.2.2.2.2.2 hRepresentative).1
+      a.representativeStatesOccupationAndCapacity := by
+  rcases h with ⟨_, _, _, _, _, _, hRep⟩
+  have hFields := hRep hRepresentative
+  exact ⟨hFields.1, hFields.2.1⟩
 
 end DomesticViolenceAct
