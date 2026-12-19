@@ -188,3 +188,18 @@ Topic 15(4) is printed pp. 41–43. `NIDocumentServiceFacts` models electronic d
 Topic 15(5) is printed pp. 43–44. `NIPropertyCollectionAssistanceFacts` now models court-ordered accompaniment, the place and property specified in the order, safety as the member's purpose (not ownership adjudication), audible demand and notice of purpose before private-dwelling entry, and arranging a reasonable alternative time if no other peace officer is available. `NIPropertyCollectionForceAuthorised` preserves the conditional force threshold after refusal, including reasonable necessity; `NIPropertyCollectionArrestAuthorised` records the contempt consequence and conditional arrest power. Positive/negative regressions cover safe accompaniment, scheduling, demand/refusal and the force preconditions.
 
 **Textual anomaly preserved:** the available official-PDF text rendering of topic 15(2)(b) reads "initiation firearm"; the topic 5(w) weapon definition and the FCA category use "imitation firearm". The Lean category is therefore `initiationFirearmAsPrinted`; it is not silently normalised. This is tracked as U-051 pending authoritative page-image/erratum or SAPS clarification.
+
+
+## 14. Topic 16 — incident register, municipal-police transfer and file control
+
+Topic 16 is printed pp. 44–47. Lean structures `NIIncidentRegisterEntryFacts`, `NIMunicipalPoliceIncidentTransferFacts` and `NIIncidentFileControlFacts` cover:
+- SAPS 508(b) entries for every reported incident, station-commander accuracy oversight, and fresh fully completed entries for each attended complainant, protection-order receipt and reported breach, regardless of prior entries;
+- SAPS 508(a) completion for every attended complainant regardless of whether an offence was committed;
+- municipal-police first-report transfer: request the SAPS 508(a) copy, contact the municipal office if unavailable, red-ink entry, municipal monthly serial in column 6 and CAS docket registration;
+- monthly 39/4/2/3 files for SAPS 508(a) forms, including the month in the reference;
+- Pocket Book and Occurrence Book reasons when no charge or arrest follows scene attendance;
+- SAPS 264 process-register entry before filing protection orders/safety-monitoring notices under Standing Order (General) 307;
+- separate 39/4/3/1 protection-order/notice/warrant files with case number and after-hours accessibility; SAPS 5 diary copies and service-step records for protection orders received for service;
+- inspection under applicable prescripts and disposal only under approved authorisation.
+
+The new positive/negative regressions test repeat entries, municipal transfer alternatives, file and register controls, and conditional disposal. Topic 16 is marked an expanded selected cluster, not complete; the external process-control and inspection instruments remain versioned dependencies.
