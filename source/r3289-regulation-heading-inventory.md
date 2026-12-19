@@ -56,3 +56,12 @@ These are distinct authority/consultation facts and must not be flattened into t
 ## Scope boundary
 
 The heading register does **not** complete the operative formalisation of each regulation. C1 remains open for paragraph/subregulation-level source mapping, conditional branches, prescribed forms, actors, deadlines, procedural effects, amendment overlays and positive/negative/boundary tests. In particular, R.5966 changes regulation 7 and Forms 6/6A; R.7372 changes the definition of “sign” in regulation 1. Those amendments must be applied to the correct current-version text without treating the 2023 baseline as current in every respect.
+
+
+## Parliamentary submission and section 19A status
+
+Section 19(2)(a) requires regulations to be submitted to Parliament before Gazette publication. Section 19A(2)(a) separately required necessary/required implementation regulations to be submitted within 12 months from assent of Act 14 of 2021 (25 January 2022), with a failure-and-reasons report due before the end of February 2023 if the deadline was missed.
+
+The official Gazette publication date for R.3289 is 14 April 2023. That publication date does not establish the earlier parliamentary submission date. A targeted search of the official Parliament ATC index did not locate the R.3289 submission paper or a Ministerial failure report. The R.7372 corrected ATC record from 2026 concerns the later 2026 amendment, not the original R.3289 regulations, and cannot be used as evidence of the R.3289 submission date.
+
+Accordingly, the R.3289 text and Gazette date are verified, but its prior parliamentary submission date, compliance with the 25 January 2023 s 19A(2)(a) deadline, and any s 19A(2)(b) failure report remain open. Late-submission validity under s 19A(2)(c) is a separate question from reporting compliance.
