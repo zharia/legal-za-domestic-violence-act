@@ -38,7 +38,7 @@ good cause and proper service; a complainant's application must be free
 and voluntary. -/
 structure Section10MeritsFacts where
   materialChangeSinceOriginalOrder : Prop
-  goodCause : Prop
+  goodCauseAssessment : GoodCauseAssessment
   properServiceOnRespondent : Prop
   applicantIsComplainant : Prop
   complainantApplicationFreeAndVoluntary : Prop
@@ -46,7 +46,7 @@ structure Section10MeritsFacts where
 
 def Section10OrderPermitted (f : Section10MeritsFacts) : Prop :=
   f.courtGrantsVariationOrSetAside →
-    (f.materialChangeSinceOriginalOrder ∧ f.goodCause ∧
+    (f.materialChangeSinceOriginalOrder ∧ f.goodCauseAssessment.CourtDetermined ∧
       f.properServiceOnRespondent ∧
       (f.applicantIsComplainant →
         f.complainantApplicationFreeAndVoluntary))
