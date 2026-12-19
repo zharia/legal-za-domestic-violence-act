@@ -2655,6 +2655,65 @@ example :
         proofOfClerkReceiptFiled := True } := by
   simp [NISafetyMonitoringFileControlCompliant]
 
+
+/-- Topic 17 exemption is an exceptional, documented route with distinct
+commander, district and provincial stages; a missed 30-day step fails. -/
+example :
+    NIExemptionApplicationCompliant
+      { commanderOfDefaultingMember := True,
+        commanderConsidersNoDisciplineShouldBeInstituted := True,
+        exemptionApplicationSentToCivilianSecretariat := True,
+        fullReportWithReasonsAttached := True,
+        occurrenceBookEntryAttachedWhereApplicable := True,
+        pocketBookEntryAttachedWhereApplicable := True,
+        arrestWarrantAttachedWhereApplicable := True,
+        investigatingOfficerStatementAttachedWhereDocketOpened := True,
+        complainantStatementAttachedWhereApplicable := True,
+        applicationForwardedToDistrictWithin30DaysOfComplaint := True,
+        districtCommissionerAgreesNoDiscipline := True,
+        districtSubmissionToProvincialCommissionerWithin14Days := True,
+        provincialCommissionerAgreesNoDiscipline := True,
+        provincialCommissionerImmediatelySubmitsToProvincialSecretariat := True,
+        noSecretariatResponseWithin30Days := True,
+        provincialOfficeInformedCommissionerOfSecretariatStatus := True } ∧
+    ¬ NIExemptionApplicationCompliant
+      { commanderOfDefaultingMember := True,
+        commanderConsidersNoDisciplineShouldBeInstituted := True,
+        exemptionApplicationSentToCivilianSecretariat := True,
+        fullReportWithReasonsAttached := True,
+        occurrenceBookEntryAttachedWhereApplicable := True,
+        pocketBookEntryAttachedWhereApplicable := True,
+        arrestWarrantAttachedWhereApplicable := True,
+        investigatingOfficerStatementAttachedWhereDocketOpened := True,
+        complainantStatementAttachedWhereApplicable := True,
+        applicationForwardedToDistrictWithin30DaysOfComplaint := False,
+        districtCommissionerAgreesNoDiscipline := False,
+        districtSubmissionToProvincialCommissionerWithin14Days := False,
+        provincialCommissionerAgreesNoDiscipline := False,
+        provincialCommissionerImmediatelySubmitsToProvincialSecretariat := False,
+        noSecretariatResponseWithin30Days := False,
+        provincialOfficeInformedCommissionerOfSecretariatStatus := False } := by
+  constructor <;> simp [NIExemptionApplicationCompliant]
+
+/-- Provincial oversight preserves conditional forum attendance: designation
+creates the attendance duty, not a free-standing requirement where nobody
+has been designated. -/
+example :
+    NIProvincialDisciplineOversightCompliant
+      { disciplinaryProceedingsUnderActSection18_4 := True,
+        monthlyProgressReportToDistrictByStationOrUnitCommander := True,
+        monthlyProvincialCommissionerImplementationReport := True,
+        provincialCommissionerDesignatedForumMembers := True,
+        designatedMembersAttendProvincialComplianceForum := True } ∧
+    ¬ NIProvincialDisciplineOversightCompliant
+      { disciplinaryProceedingsUnderActSection18_4 := True,
+        monthlyProgressReportToDistrictByStationOrUnitCommander := True,
+        monthlyProvincialCommissionerImplementationReport := True,
+        provincialCommissionerDesignatedForumMembers := True,
+        designatedMembersAttendProvincialComplianceForum := False } := by
+  constructor <;> simp [NIProvincialDisciplineOversightCompliant]
+
+
 end DomesticViolenceAct
 
 
