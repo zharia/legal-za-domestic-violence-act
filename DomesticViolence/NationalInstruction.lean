@@ -234,7 +234,8 @@ structure NIIncidentWeaponSeizureFacts where
   physicalOrMentalCondition : Prop
   inclinationToViolence : Prop
   dependenceOnIntoxicatingLiquorOrNarcoticDrug : Prop
-  searchOrSeizureWithoutWarrant : Prop
+  searchWithoutWarrant : Prop
+  seizureWithoutWarrant : Prop
   seizureForFirearmsControlAct102Purposes : Prop
   armOrAmmunitionSeized : Prop
   firearmSeized : Prop
@@ -253,12 +254,12 @@ def NIWeaponSeizurePowerAvailable
 
 def NIIncidentWeaponSeizureCompliant
     (f : NIIncidentWeaponSeizureFacts) : Prop :=
-  (f.searchOrSeizureWithoutWarrant →
+  ((f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) →
     (NIWeaponSeizurePowerAvailable f ∧
-      f.seizureForFirearmsControlAct102Purposes ∧
-      f.armOrAmmunitionSeized)) ∧
+      f.seizureForFirearmsControlAct102Purposes)) ∧
+  (f.seizureWithoutWarrant → f.armOrAmmunitionSeized) ∧
   (f.firearmSeized →
-    (f.firearmLicenceChecked ∧
+    (f.armOrAmmunitionSeized ∧ f.firearmLicenceChecked ∧
       (f.firearmUnlicensed → f.relevantChargeRecorded)))
 
 theorem ni_topic10_3c_multiple_respondents_all_arrested
