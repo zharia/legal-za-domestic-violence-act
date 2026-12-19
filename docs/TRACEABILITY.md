@@ -593,3 +593,8 @@ SAPS V04.00 topic 16, printed pp. 45–47: replaced the broad incident-record tr
 
 
 **Topic 16 final trigger refinement:** commit ead6545d1115028c3242d8978eea543566cc7c38 passed full CI, including executable inventory, in run 50513883686. Removed the unused NIIncidentRecordControls predicate because its generic incidentOccurred trigger conflated SAPS 508(a), SAPS 508(b), and process/file-control duties. The event-specific NIIncidentRegisterEntryFacts, NIIncidentRecordFacts, NIMunicipalPoliceIncidentTransferFacts and NIIncidentFileControlFacts models remain authoritative. Removal commit 7025460abc6e7b03681a6df0b86c5c5972cbbc53; exact-code CI pending.
+
+
+## National Instruction topic 17 exemption and discipline interaction — 19 December 2026
+
+The default topic 17(1)–(3) duty to institute disciplinary proceedings is now linked to the paragraph 17(4)–(8) exemption route. NIMisconductDisciplineCompliant permits non-institution only where the Civilian Secretariat has actually granted an exemption; a commander's view or a pending application is insufficient. NIMisconductResolutionCompliant links that grant to a compliant application with the prescribed report, supporting documents where applicable, 30-day commander-to-district step, district agreement/14-day submission, and provincial agreement/immediate submission. Positive/negative regressions cover discipline, valid grant and an incomplete approval chain. Exact-code CI for commit 8f2f3abdff495bc960daa0fa37a64140a1cafda7 pending.
