@@ -279,7 +279,7 @@ structure Regulation10SafetyMonitoringWorkflow where
   clerkNotifiesComplainantWithinTwoHoursAfterDecision : Prop
   clerkServesStationCommanderImmediately : Prop
   stationCommanderAssignsSapsMemberImmediately : Prop
-  assignedMemberServesRespondentWithin24Hours : Prop
+  memberAttemptsServiceWithin24Hours : Prop
   respondentCopyExcludesAnnexure : Prop
   respondentWasServed : Prop
   memberContactsComplainantImmediatelyAfterService : Prop
@@ -303,7 +303,7 @@ def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.clerkNotifiesComplainantWithinTwoHoursAfterDecision ∧
   w.clerkServesStationCommanderImmediately ∧
   w.stationCommanderAssignsSapsMemberImmediately ∧
-  w.assignedMemberServesRespondentWithin24Hours ∧
+  w.memberAttemptsServiceWithin24Hours ∧
   w.respondentCopyExcludesAnnexure ∧
   (w.respondentWasServed →
     (w.memberContactsComplainantImmediatelyAfterService ∧
@@ -330,7 +330,7 @@ theorem regulation9_requires_case_or_unique_reference
 theorem regulation10_requires_24_hour_service
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
-    w.assignedMemberServesRespondentWithin24Hours := h.2.2.2.2.2.2
+    w.memberAttemptsServiceWithin24Hours := h.2.2.2.2.2.1
 
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
