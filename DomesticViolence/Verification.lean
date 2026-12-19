@@ -1902,7 +1902,8 @@ example :
         provincialCommissionerAgreesNoDiscipline := True,
         provincialCommissionerImmediatelySubmitsToProvincialSecretariat := True,
         noSecretariatResponseWithin30Days := True,
-        provincialOfficeInformedCommissionerOfSecretariatStatus := True } ∧
+        provincialOfficeInformedCommissionerOfSecretariatStatus := True,
+        exemptionGrantedByCivilianSecretariat := True } ∧
     ¬ NIExemptionApplicationCompliant
       { commanderOfDefaultingMember := True,
         commanderConsidersNoDisciplineShouldBeInstituted := True,
@@ -1919,8 +1920,92 @@ example :
         provincialCommissionerAgreesNoDiscipline := False,
         provincialCommissionerImmediatelySubmitsToProvincialSecretariat := False,
         noSecretariatResponseWithin30Days := False,
-        provincialOfficeInformedCommissionerOfSecretariatStatus := False } := by
+        provincialOfficeInformedCommissionerOfSecretariatStatus := False,
+        exemptionGrantedByCivilianSecretariat := False } := by
   constructor <;> simp [NIExemptionApplicationCompliant]
+
+/-- A failure to comply requires disciplinary proceedings unless the
+Civilian Secretariat has granted the prescribed exemption. -/
+example :
+    NIMisconductDisciplineCompliant
+      { memberFailedActOrInstructionObligation := True
+        misconductAllegationMade := True
+        allegationInvestigatedAndFinalisedAsSoonAsPossible := True
+        memberCommanderInstitutedDisciplinaryProceedings := True
+        exemptionGrantedByCivilianSecretariat := False } ∧
+    NIMisconductDisciplineCompliant
+      { memberFailedActOrInstructionObligation := True
+        misconductAllegationMade := True
+        allegationInvestigatedAndFinalisedAsSoonAsPossible := True
+        memberCommanderInstitutedDisciplinaryProceedings := False
+        exemptionGrantedByCivilianSecretariat := True } ∧
+    ¬ NIMisconductDisciplineCompliant
+      { memberFailedActOrInstructionObligation := True
+        misconductAllegationMade := True
+        allegationInvestigatedAndFinalisedAsSoonAsPossible := True
+        memberCommanderInstitutedDisciplinaryProceedings := False
+        exemptionGrantedByCivilianSecretariat := False } := by
+  constructor
+  · simp [NIMisconductDisciplineCompliant]
+  constructor <;> simp [NIMisconductDisciplineCompliant]
+
+/-- A granted exemption is accepted as the alternative to discipline only
+when its commander/district/provincial application chain is compliant. -/
+example :
+    NIMisconductResolutionCompliant
+      { memberFailedActOrInstructionObligation := True
+        misconductAllegationMade := True
+        allegationInvestigatedAndFinalisedAsSoonAsPossible := True
+        memberCommanderInstitutedDisciplinaryProceedings := False
+        exemptionGrantedByCivilianSecretariat := True }
+      { commanderOfDefaultingMember := True
+        commanderConsidersNoDisciplineShouldBeInstituted := True
+        exemptionApplicationSentToCivilianSecretariat := True
+        fullReportWithReasonsAttached := True
+        occurrenceBookEntryAttachedWhereApplicable := True
+        pocketBookEntryAttachedWhereApplicable := True
+        arrestWarrantAttachedWhereApplicable := True
+        investigatingOfficerStatementAttachedWhereDocketOpened := True
+        complainantStatementAttachedWhereApplicable := True
+        applicationForwardedToDistrictWithin30DaysOfComplaint := True
+        districtCommissionerAgreesNoDiscipline := True
+        districtSubmissionToProvincialCommissionerWithin14Days := True
+        provincialCommissionerAgreesNoDiscipline := True
+        provincialCommissionerImmediatelySubmitsToProvincialSecretariat := True
+        noSecretariatResponseWithin30Days := False
+        provincialOfficeInformedCommissionerOfSecretariatStatus := False
+        exemptionGrantedByCivilianSecretariat := True } := by
+  simp [NIMisconductResolutionCompliant, NIMisconductDisciplineCompliant,
+    NIExemptionApplicationCompliant]
+
+/-- A purported exemption without the district/provincial approval chain
+cannot displace the disciplinary duty. -/
+example :
+    ¬ NIMisconductResolutionCompliant
+      { memberFailedActOrInstructionObligation := True
+        misconductAllegationMade := True
+        allegationInvestigatedAndFinalisedAsSoonAsPossible := True
+        memberCommanderInstitutedDisciplinaryProceedings := False
+        exemptionGrantedByCivilianSecretariat := True }
+      { commanderOfDefaultingMember := True
+        commanderConsidersNoDisciplineShouldBeInstituted := True
+        exemptionApplicationSentToCivilianSecretariat := True
+        fullReportWithReasonsAttached := True
+        occurrenceBookEntryAttachedWhereApplicable := True
+        pocketBookEntryAttachedWhereApplicable := True
+        arrestWarrantAttachedWhereApplicable := True
+        investigatingOfficerStatementAttachedWhereDocketOpened := True
+        complainantStatementAttachedWhereApplicable := True
+        applicationForwardedToDistrictWithin30DaysOfComplaint := True
+        districtCommissionerAgreesNoDiscipline := False
+        districtSubmissionToProvincialCommissionerWithin14Days := False
+        provincialCommissionerAgreesNoDiscipline := False
+        provincialCommissionerImmediatelySubmitsToProvincialSecretariat := False
+        noSecretariatResponseWithin30Days := False
+        provincialOfficeInformedCommissionerOfSecretariatStatus := False
+        exemptionGrantedByCivilianSecretariat := True } := by
+  simp [NIMisconductResolutionCompliant, NIMisconductDisciplineCompliant,
+    NIExemptionApplicationCompliant]
 
 /-- Provincial oversight preserves conditional forum attendance: designation
 creates the attendance duty, not a free-standing requirement where nobody
