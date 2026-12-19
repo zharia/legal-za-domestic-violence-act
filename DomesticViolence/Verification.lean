@@ -2813,6 +2813,26 @@ example :
         copyToRelevantDistrictCommissioner := True } := by
   constructor <;> simp [NI508cMemberRespondentReportingCompliant]
 
+/-- Topic 20(2)–(3): once another member is alleged to be the respondent,
+the attending member's report to the commander is the event that starts the
+separate SAPS 508(c) reporting clock. -/
+example :
+    ¬ NI508cMemberRespondentReportingCompliant
+      { anotherMemberAllegedRespondent := True,
+        attendingMemberPocketBookEntryMade := True,
+        attendingMemberReportedToCommander := True,
+        attendingMemberCommanderInformed := False,
+        SAPS508cCompleted := False,
+        SAPS508cForwardedToRespondentMemberCommander := False,
+        SAPS508cForwardedWithin48HoursOfBeingInformed := False,
+        respondentMemberCommanderReceived508c := False,
+        copiesForwardedWithin48HoursOfReceipt := False,
+        copyToProvincialHeadVisiblePolicing := False,
+        copyToProvincialHeadDisciplineManagement := False,
+        copyToProvincialHeadHealthAndWellness := False,
+        copyToRelevantDistrictCommissioner := False } := by
+  simp [NI508cMemberRespondentReportingCompliant]
+
 /-- A member subject to a protection order or domestic-violence charge
 must report it and trigger command review; a statutory firearm
 disqualification prevents issue. -/
