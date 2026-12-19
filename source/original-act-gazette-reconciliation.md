@@ -83,3 +83,8 @@ The replacement must not be treated as a mere insertion of new definitions. It d
 ## Sections 2 and 3 — original text and amendment lineage (20 December 2026)
 
 The original s 2 and s 3 wording on GG 19537, printed folio 6, has been compared with Act 14 of 2021 ss 3, 5 and 6. Section 2(a) and (b) remain unchanged in the checked amendment record; s 2(c) was substituted, retaining its reasonable-possibility condition and changing “his or her” to “their”. The original single discretionary s 3 arrest power was wholly replaced by distinct discretionary and mandatory arrest routes in s 3(1)–(2), plus a non-SAPS peace-officer assistance duty in s 3(3). New s 3A was inserted after s 3. The amendments commenced on 14 April 2023; the s 6A exception does not defer them. Full locator and limitation record: source/sections-2-and-3-historical-text-lineage-audit.md.
+
+
+## Sections 4–6 historical lineage — 20 December 2026
+
+Original DVA ss 4, 5 and 6 are located at GG 19537, printed folios 8–10. Section 5 was later amended by Act 55/2003 s 19 (inserting former s 5(1A), effective 31 March 2005) before Act 14/2021 s 9 substituted the whole section from 14 April 2023. Act 14/2021 s 7 substituted s 4 and s 11 substituted s 6; ss 4A and 5A–5C were inserted as new provisions. The detailed source-version and procedural delta record is source/sections-4-to-6-historical-text-lineage-audit.md. This tranche was compared against Gazette text layers; no claim of page-image inspection is made.
