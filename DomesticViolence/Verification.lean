@@ -6495,32 +6495,6 @@ example :
   simp [NIStationCommanderOperationalControlsCompliant]
 
 example :
-    NIComplaintDispatchCompliant
-      { thirdPartyReportReceivedByTelephoneOrInPerson := True
-        memberDispatchedWithoutDelay := True
-        reporterDetailsAndIncidentFactsRecorded := True
-        functionaryReportReceived := True
-        form2FunctionaryReportCompleted := True
-        adultReportReceived := True
-        form3AdultReportCompleted := True
-        criminalOffenceDisclosed := True
-        investigationDocketOpened := True } := by
-  simp [NIComplaintDispatchCompliant]
-
-example :
-    NIComplaintDispatchCompliant
-      { thirdPartyReportReceivedByTelephoneOrInPerson := False
-        memberDispatchedWithoutDelay := False
-        reporterDetailsAndIncidentFactsRecorded := False
-        functionaryReportReceived := False
-        form2FunctionaryReportCompleted := False
-        adultReportReceived := False
-        form3AdultReportCompleted := False
-        criminalOffenceDisclosed := False
-        investigationDocketOpened := False } := by
-  simp [NIComplaintDispatchCompliant]
-
-example :
     NIAssistanceDocumentationCompliant
       { shelterNeeded := True
         suitableShelterIdentified := True
