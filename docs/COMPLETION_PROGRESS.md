@@ -1695,3 +1695,14 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Updated the controlling checklist and traceability register. No Lean source, tests, ontology or workflow files changed.
 
 **Verification boundary:** source/documentation-only increment. No Lean build or test result is claimed. A1/A2 remain open for the complete Act redline, historical version model, transitional/savings analysis, Gazette discrepancy closure and independent legal review.
+
+
+## A1/A2 — Section 1 Gazette transcription fidelity correction (20 December 2026)
+
+- Compared the working DVA s 1 transcription with the original 1998 Gazette and the enacted Act 14/2021 s 2 replacement.
+- Corrected 19 statutory citations by restoring the enacted “Act No.” form. Kept the repository's editorial amendment annotations separate from statutory text.
+- Corrected three additional transcription artefacts: “judgement” to “judgment”; “Director—General” to “Director-General”; and `section 6A(3) (i)` to `section 6A(3)(i)`.
+- Visually inspected Act 14 Gazette printed p. 16 for the respondent and third-party actor definitions, retained stalking within harassment, the conjunction structure, the “this Act” punctuation and the weapon definition.
+- Added `source/section-1-gazette-transcription-corrections.md` and updated the statutory collation and controlling checklist.
+
+**Boundary:** this is a bounded source-transcription correction, not the full 52-term redline or all-page visual review. No Lean code/tests changed and no build/test result is claimed. A1/A2/A5 remain open.
