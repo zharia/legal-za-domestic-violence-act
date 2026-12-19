@@ -1295,3 +1295,36 @@ example (f : Section19ARegulationScopeFacts)
   section19a_regulation_reporting_is_scope_conditioned f h scope
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 18(2) Part 28 evidence-boundary regressions -/
+
+example (e : Section18PolicyInstrumentEvidence)
+    (h : Section18PolicyInstrumentFullyVerified e) :
+    e.fullPolicyDirectiveTextObtained :=
+  section18_full_verification_requires_actual_directive_text e h
+
+example (e : Section18PolicyInstrumentEvidence)
+    (h : Section18PolicyInstrumentFullyVerified e) :
+    e.officialParliamentaryTablingRecordObtained :=
+  section18_full_verification_requires_official_tabling_record e h
+
+example (e : Section18PolicyInstrumentEvidence)
+    (h : Section18PolicyInstrumentFullyVerified e) :
+    e.ministerConsultationVerified ∧
+      e.directorsOfPublicProsecutionsConsultationVerified :=
+  section18_full_verification_requires_consultation e h
+
+/-- A public confirmation of tabling is not silently promoted to proof that
+the complete directive text and consultation record have been obtained. -/
+example (e : Section18PolicyInstrumentEvidence)
+    (ministerConfirmedTabling : True)
+    (noTextLocated : ¬ e.fullPolicyDirectiveTextObtained) :
+    ¬ Section18PolicyInstrumentFullyVerified e := by
+  intro verified
+  exact noTextLocated
+    (section18_full_verification_requires_actual_directive_text e verified)
+
+end DomesticViolenceAct
