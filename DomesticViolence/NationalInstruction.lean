@@ -367,9 +367,10 @@ def FCASection102UncommencedEvidenceSafeguardCompliant
   (f.otherSwornInformationOrEvidenceAtRegistrarsDisposal →
     f.registrarConsideredOtherSwornInformationOrEvidence)
 
-/-- Act 28 of 2006 s 30(g)–(h): the prior-conviction limitation in proposed
-s 102(2)(e) and the s 102(2A) non-attendance inquiry power are recorded as
-enacted-but-uncommenced provisions, not current operative law. -/
+/-- Act 28 of 2006 s 30(g)–(h): the proposed extension of the existing
+s 102(2)(e) prior-court safeguard to muzzle-loading firearms and the
+s 102(2A) non-attendance inquiry power are recorded as enacted-but-
+uncommenced provisions, not current operative law. -/
 structure FCASection102UncommencedAmendmentFacts where
   declarationIssued : Prop
   muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 : Prop
