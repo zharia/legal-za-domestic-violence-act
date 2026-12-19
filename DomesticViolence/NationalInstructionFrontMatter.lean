@@ -1,0 +1,281 @@
+import DomesticViolence.Definitions
+import DomesticViolence.Regulations
+
+namespace DomesticViolenceAct
+
+/-!
+# National Instruction 7/1999 V04.00 — front matter and definitions
+
+This module disposes topics 1–5 of the 57-page instruction. Explanatory
+background and purpose are not invented as independent duties. The scope
+clause is modelled, the regulatory-framework references are inventoried,
+and topic 5 is mapped to the Act's existing typed definitions wherever
+the concepts coincide. The instruction-specific CSC commander and weapon
+definitions receive separate predicates.
+-/
+
+inductive NationalInstructionFrontMatterTopic
+  | background
+  | purpose
+  | scope
+  | regulatoryFramework
+  | definitions
+  deriving DecidableEq, Repr
+
+inductive NationalInstructionTopicDisposition
+  | contextualStatement
+  | interpretivePurpose
+  | operativeScope
+  | crossInstrumentReference
+  | semanticDefinitions
+  deriving DecidableEq, Repr
+
+def NationalInstructionFrontMatterTopic.disposition :
+    NationalInstructionFrontMatterTopic → NationalInstructionTopicDisposition
+  | .background => .contextualStatement
+  | .purpose => .interpretivePurpose
+  | .scope => .operativeScope
+  | .regulatoryFramework => .crossInstrumentReference
+  | .definitions => .semanticDefinitions
+
+def NationalInstructionFrontMatterTopic.printedPages :
+    NationalInstructionFrontMatterTopic → List Nat
+  | .background => [2]
+  | .purpose => [2]
+  | .scope => [3]
+  | .regulatoryFramework => [3]
+  | .definitions => [4,5,6,7,8,9,10,11,12,13,14,15]
+
+/-- Topic 3 applies to every SAPS member, expressly including reservists. -/
+structure NationalInstructionScopeAssessment where
+  personIsSAPSMemberOrReservist : Prop
+
+def NationalInstructionApplies (a : NationalInstructionScopeAssessment) : Prop :=
+  a.personIsSAPSMemberOrReservist
+
+theorem national_instruction_scope_requires_saps_member_or_reservist
+    (a : NationalInstructionScopeAssessment)
+    (h : NationalInstructionApplies a) :
+    a.personIsSAPSMemberOrReservist := h
+
+inductive NationalInstructionFrameworkReference
+  | constitution1996
+  | criminalProcedureAct1977
+  | domesticViolenceAct1998
+  | firearmsControlAct2000
+  | nationalInstruction2Of2010ChildrenInConflictWithLaw
+  | nationalInstruction3Of2010CareAndProtectionOfChildren
+  | nationalInstruction2Of2012VictimEmpowerment
+  | nationalInstruction1Of2016UseOfForce
+  | nationalInstruction3Of2016BailAndRelease
+  | nationalInstruction4Of2016FirearmPermitAndTraining
+  | nationalInstruction8Of2016MedicalTreatmentOfPersonsInCustody
+  | nationalInstruction3Of2019UnfitFirearmPossession
+  | nationalInstruction11Of2019ArrestTreatmentAndTransportation
+  | southAfricanPoliceServiceAct1995
+  | sapsDisciplineRegulations2016
+  deriving DecidableEq, Repr
+
+def nationalInstructionFrameworkReferences :
+    List NationalInstructionFrameworkReference :=
+  [ .constitution1996, .criminalProcedureAct1977,
+    .domesticViolenceAct1998, .firearmsControlAct2000,
+    .nationalInstruction2Of2010ChildrenInConflictWithLaw,
+    .nationalInstruction3Of2010CareAndProtectionOfChildren,
+    .nationalInstruction2Of2012VictimEmpowerment,
+    .nationalInstruction1Of2016UseOfForce,
+    .nationalInstruction3Of2016BailAndRelease,
+    .nationalInstruction4Of2016FirearmPermitAndTraining,
+    .nationalInstruction8Of2016MedicalTreatmentOfPersonsInCustody,
+    .nationalInstruction3Of2019UnfitFirearmPossession,
+    .nationalInstruction11Of2019ArrestTreatmentAndTransportation,
+    .southAfricanPoliceServiceAct1995, .sapsDisciplineRegulations2016 ]
+
+theorem national_instruction_framework_reference_count :
+    nationalInstructionFrameworkReferences.length = 15 := by decide
+
+/-- Topic 5's 23 defined terms, preserving the instrument's own vocabulary. -/
+inductive NationalInstructionDefinitionTerm
+  | careGiver
+  | child
+  | communityServiceCentreCommander
+  | complainant
+  | criminalProcedureAct
+  | disability
+  | discloseByMeansOfElectronicCommunicationsService
+  | domesticRelationship
+  | domesticViolence
+  | educator
+  | electronically
+  | electronicCommunications
+  | electronicCommunicationsIdentityNumber
+  | electronicCommunicationsNetwork
+  | electronicCommunicationsService
+  | olderPerson
+  | relatedPerson
+  | residence
+  | respondent
+  | theAct
+  | firearmsControlAct
+  | thirdPartyActor
+  | weapon
+  deriving DecidableEq, Repr
+
+def nationalInstructionDefinitionTerms :
+    List NationalInstructionDefinitionTerm :=
+  [ .careGiver, .child, .communityServiceCentreCommander, .complainant,
+    .criminalProcedureAct, .disability,
+    .discloseByMeansOfElectronicCommunicationsService,
+    .domesticRelationship, .domesticViolence, .educator, .electronically,
+    .electronicCommunications, .electronicCommunicationsIdentityNumber,
+    .electronicCommunicationsNetwork, .electronicCommunicationsService,
+    .olderPerson, .relatedPerson, .residence, .respondent, .theAct,
+    .firearmsControlAct, .thirdPartyActor, .weapon ]
+
+/-- Exact printed Gazette page(s) for each topic 5 definition. -/
+def NationalInstructionDefinitionTerm.printedPages :
+    NationalInstructionDefinitionTerm → List Nat
+  | .careGiver | .child | .communityServiceCentreCommander |
+    .complainant | .criminalProcedureAct | .disability => [4]
+  | .discloseByMeansOfElectronicCommunicationsService => [4,5]
+  | .domesticRelationship => [5]
+  | .domesticViolence => [5,6,7,8,9,10,11,12]
+  | .educator => [12,13]
+  | .electronically | .electronicCommunications |
+    .electronicCommunicationsIdentityNumber |
+    .electronicCommunicationsNetwork |
+    .electronicCommunicationsService | .olderPerson => [13]
+  | .relatedPerson | .residence | .respondent | .theAct |
+    .firearmsControlAct => [14]
+  | .thirdPartyActor => [14,15]
+  | .weapon => [15]
+
+/-- Reuse anchors to the already typed Act/external-law concepts. The
+anchor does not assert that an external enactment's version has been
+independently reconciled; that remains E2 work. -/
+inductive NationalInstructionDefinitionSemanticAnchor
+  | actCareGiver
+  | actChild
+  | instructionSpecificCommanderRole
+  | actComplainant
+  | externalCriminalProcedureAct
+  | actDisability
+  | actElectronicDisclosure
+  | actDomesticRelationship
+  | actDomesticViolenceForms
+  | actEducator
+  | actElectronicServiceChannel
+  | actElectronicCommunication
+  | actElectronicCommunicationsIdentityNumber
+  | actElectronicCommunicationsNetwork
+  | actElectronicCommunicationsService
+  | actOlderPersonExternalDefinition
+  | actRelatedPerson
+  | actResidence
+  | actRespondent
+  | domesticViolenceActIdentity
+  | externalFirearmsControlAct
+  | actThirdPartyActor
+  | instructionWeaponDefinition
+  deriving DecidableEq, Repr
+
+def NationalInstructionDefinitionTerm.semanticAnchor :
+    NationalInstructionDefinitionTerm →
+      NationalInstructionDefinitionSemanticAnchor
+  | .careGiver => .actCareGiver
+  | .child => .actChild
+  | .communityServiceCentreCommander => .instructionSpecificCommanderRole
+  | .complainant => .actComplainant
+  | .criminalProcedureAct => .externalCriminalProcedureAct
+  | .disability => .actDisability
+  | .discloseByMeansOfElectronicCommunicationsService => .actElectronicDisclosure
+  | .domesticRelationship => .actDomesticRelationship
+  | .domesticViolence => .actDomesticViolenceForms
+  | .educator => .actEducator
+  | .electronically => .actElectronicServiceChannel
+  | .electronicCommunications => .actElectronicCommunication
+  | .electronicCommunicationsIdentityNumber =>
+      .actElectronicCommunicationsIdentityNumber
+  | .electronicCommunicationsNetwork => .actElectronicCommunicationsNetwork
+  | .electronicCommunicationsService => .actElectronicCommunicationsService
+  | .olderPerson => .actOlderPersonExternalDefinition
+  | .relatedPerson => .actRelatedPerson
+  | .residence => .actResidence
+  | .respondent => .actRespondent
+  | .theAct => .domesticViolenceActIdentity
+  | .firearmsControlAct => .externalFirearmsControlAct
+  | .thirdPartyActor => .actThirdPartyActor
+  | .weapon => .instructionWeaponDefinition
+
+/-- The definition of Community Service Centre Commander is instruction-
+specific: the member commanding the CSC during a shift, or the member
+performing that commander's functions. -/
+structure NICommunityServiceCentreCommanderAssessment where
+  memberInCommandDuringShift : Prop
+  performingCSCCommanderFunctions : Prop
+
+def NIIsCommunityServiceCentreCommander
+    (a : NICommunityServiceCentreCommanderAssessment) : Prop :=
+  a.memberInCommandDuringShift ∨ a.performingCSCCommanderFunctions
+
+/-- NI topic 5(w): statutory FCA weapon categories are imported as such;
+the residual-object limb additionally requires the instrument's assault-use
+qualification and likely grievous bodily harm or a dangerous wound. -/
+inductive NIWeaponDefinitionClass
+  | airgun
+  | ammunition
+  | imitationFirearm
+  | muzzleLoadingFirearm
+  | firearm
+  | handgun
+  | otherObject
+  deriving DecidableEq, Repr
+
+structure NIWeaponDefinitionAssessment where
+  weaponClass : NIWeaponDefinitionClass
+  isDefinedInFirearmsControlActWhereApplicable : Prop
+  likelyToInflictGrievousBodilyHarmOrDangerousWound : Prop
+  usedToCommitAssault : Prop
+
+def NIWeaponDefinitionQualifies (a : NIWeaponDefinitionAssessment) : Prop :=
+  match a.weaponClass with
+  | .otherObject =>
+      a.likelyToInflictGrievousBodilyHarmOrDangerousWound ∧
+        a.usedToCommitAssault
+  | _ => a.isDefinedInFirearmsControlActWhereApplicable
+
+theorem NIWeaponDefinitionQualifies.residualObjectRequiresBothConditions
+    (a : NIWeaponDefinitionAssessment)
+    (h : NIWeaponDefinitionQualifies a)
+    (kind : a.weaponClass = .otherObject) :
+    a.likelyToInflictGrievousBodilyHarmOrDangerousWound ∧
+      a.usedToCommitAssault := by
+  simp [NIWeaponDefinitionQualifies, kind] at h
+  exact h
+
+theorem national_instruction_all_definitions_have_page_locators :
+    nationalInstructionDefinitionTerms.all
+      (fun t => t.printedPages ≠ [] ∧
+        t.printedPages.all (fun p => 4 ≤ p ∧ p ≤ 15)) = true := by decide
+
+theorem national_instruction_definition_count :
+    nationalInstructionDefinitionTerms.length = 23 := by decide
+
+theorem national_instruction_definition_anchor_count :
+    nationalInstructionDefinitionTerms.map
+      NationalInstructionDefinitionTerm.semanticAnchor |>.length = 23 := by decide
+
+theorem national_instruction_topic_1_to_5_page_map :
+    NationalInstructionFrontMatterTopic.background.printedPages = [2] ∧
+    NationalInstructionFrontMatterTopic.purpose.printedPages = [2] ∧
+    NationalInstructionFrontMatterTopic.scope.printedPages = [3] ∧
+    NationalInstructionFrontMatterTopic.regulatoryFramework.printedPages = [3] := by decide
+
+theorem ni_weapon_residual_object_cannot_qualify_without_assault_use
+    (a : NIWeaponDefinitionAssessment)
+    (kind : a.weaponClass = .otherObject)
+    (notAssaultUse : ¬ a.usedToCommitAssault) :
+    ¬ NIWeaponDefinitionQualifies a := by
+  simp [NIWeaponDefinitionQualifies, kind, notAssaultUse]
+
+end DomesticViolenceAct
