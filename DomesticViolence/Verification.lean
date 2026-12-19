@@ -577,6 +577,25 @@ example (f : Section4ANationalInstructionFacts)
   section4a_national_instruction_requires_consultation_and_issuance f h
 
 
+/-- Section 5(1A)(a): a Family Advocate welfare investigation is
+discretionary and requires circumstances permitting it and an affected child. -/
+example (f : Section5FamilyAdvocateInvestigationFacts)
+    (hOrder : f.courtOrdersWelfareInvestigation)
+    (h : Section5FamilyAdvocateInvestigationPermitted f) :
+    f.circumstancesPermit ∧ f.childAffectedByProceedings ∧
+      f.MediationInCertainDivorceMattersActAppliedWithContextualChanges :=
+  h hOrder
+
+/-- Section 5(1A)(b): a designated social-worker investigation requires
+circumstances permitting it and a child appearing in need of care/protection. -/
+example (f : Section5DesignatedSocialWorkerInvestigationFacts)
+    (hOrder : f.courtOrdersSocialWorkerInvestigation)
+    (h : Section5DesignatedSocialWorkerInvestigationPermitted f) :
+    f.circumstancesPermit ∧ f.childInvolvedOrAffectedByProceedings ∧
+      f.childAppearsInNeedOfCareAndProtection ∧
+      f.ChildrensActAppliedWithContextualChanges :=
+  h hOrder
+
 /-- Section 5(2): interim relief requires all three statutory findings. -/
 example (f : Section5InterimThresholdFacts)
     (h : Section5InterimOrderMustIssue f) :
