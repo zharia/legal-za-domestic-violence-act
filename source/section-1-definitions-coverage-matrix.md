@@ -2,10 +2,11 @@
 
 **Primary source:** Domestic Violence Act 116 of 1998, s 1(1)–(2), in `source/domestic-violence-act-116-of-1998.md`. Audit date: 19 December 2026.
 
-All 51 defined terms in the repository's consolidated section 1 text now have a corresponding Lean semantic declaration, type, predicate or explicit cross-reference. The matrix records the implementation location; it does not claim that every incorporated external definition is current or that every cross-section use has been reconciled.
+All 52 defined terms in the repository's consolidated section 1 text now have a corresponding Lean semantic declaration, type, predicate or explicit cross-reference. The prior matrix omitted “capture”; its existing Lean anchor is `IsDvaCapture`. The matrix records the implementation location; it does not claim that every incorporated external definition is current or that every cross-section use has been reconciled.
 
 | Statutory term | Lean model anchor |
 |---|---|
+| capture | `IsDvaCapture` |
 | care giver | `IsCareGiver`; `CareGiverDefinitionAssessment.Qualifies` |
 | child | `IsChild`; `IsChildByAge`; `IsChildInCare` |
 | clerk of court | `IsDvaClerkOfCourt` |
@@ -65,4 +66,4 @@ All 51 defined terms in the repository's consolidated section 1 text now have a 
 3. **Judicial/evidential standards:** court assessments (close relationship, disability, harm, related-person status) are modelled as evidence-sensitive predicates; the model does not replace adjudication or infer facts.
 4. **Source consolidation:** the working consolidated Act is dated 3 April 2024. Full paragraph redline against every amending Act remains open.
 
-A5 is therefore **PARTIAL**: term-level model coverage is now complete for the consolidated section 1 text; external-law versioning and cross-section reconciliation remain open under E2, A1 and B1–B10.
+A5 is therefore **PARTIAL**: term-level model coverage is now represented for all 52 defined terms in the consolidated section 1 text; external-law versioning and cross-section reconciliation remain open under E2, A1 and B1–B10.
