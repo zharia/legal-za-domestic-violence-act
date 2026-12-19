@@ -2153,4 +2153,65 @@ example :
   simp [IsDvaProtectionOrder]
 
 
+
+/-! ## Section 1: electronic disclosure and emergency monetary relief -/
+
+example :
+    IsDvaElectronicDisclosure
+      { act := .sendToOtherRecipient
+        isElectronicCommunication := True
+        madeByMeansOfElectronicCommunicationsService := True
+        storedContentOnElectronicCommunicationsNetwork := False
+        storedContentCanBeViewedCopiedOrDownloaded := False } := by
+  simp [IsDvaElectronicDisclosure]
+
+example :
+    IsDvaElectronicDisclosure
+      { act := .storeOnAccessibleNetwork
+        isElectronicCommunication := True
+        madeByMeansOfElectronicCommunicationsService := True
+        storedContentOnElectronicCommunicationsNetwork := True
+        storedContentCanBeViewedCopiedOrDownloaded := True } := by
+  simp [IsDvaElectronicDisclosure]
+
+example (d : ElectronicDisclosureFacts)
+    (hUnavailable : ¬ d.storedContentCanBeViewedCopiedOrDownloaded)
+    (hStore : d.act = .storeOnAccessibleNetwork) :
+    ¬ IsDvaElectronicDisclosure d := by
+  intro h
+  rw [hStore] at h
+  exact h.2.2.2.2 hUnavailable
+
+example :
+    QualifiesAsEmergencyMonetaryRelief
+      (.compensation
+        { lossKind := .relocationOrAccommodationExpenses
+          lossSufferedBeforeOrAtProtectionOrderIssue := True
+          lossResultedFromDomesticViolence := True }) := by
+  simp [QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyCompensation]
+
+example (f : EmergencyCompensationFacts)
+    (hNotCausedByDomesticViolence : ¬ f.lossResultedFromDomesticViolence) :
+    ¬ QualifiesAsEmergencyCompensation f := by
+  intro h
+  exact h.2 hNotCausedByDomesticViolence
+
+example :
+    QualifiesAsEmergencyMonetaryRelief
+      (.maintenance
+        { beneficiary := .olderPerson
+          beneficiaryInComplainantCare := True
+          respondentHasDutyOfCare := True
+          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True }) := by
+  simp [QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance]
+
+example (f : EmergencyMaintenanceFacts)
+    (hNoDuty : ¬ f.respondentHasDutyOfCare) :
+    ¬ QualifiesAsEmergencyMaintenance f := by
+  intro h
+  exact h.2.1 hNoDuty
+
+
 end DomesticViolenceAct
