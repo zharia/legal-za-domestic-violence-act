@@ -589,6 +589,74 @@ def NISeizedFirearmCompliant (f : NISeizedFirearmFacts) : Prop :=
     (f.licenceChecked ∧
       (f.firearmUnlicensed → f.relevantChargeRecorded))
 
+
+/-- Topic 15(2)'s category wording is preserved verbatim. In particular,
+the source text says "initiation firearm"; it is not silently normalised to
+the FCA term "imitation firearm". The textual discrepancy is tracked
+separately pending authoritative clarification. -/
+inductive NIParagraph15_2WeaponCategory
+  | airgun
+  | ammunition
+  | initiationFirearmAsPrinted
+  | muzzleLoadingFirearm
+  | handgun
+  | otherWeapon
+  deriving DecidableEq, Repr
+
+def NIParagraph15_2RequiresFCA102or103
+    (category : NIParagraph15_2WeaponCategory) : Prop :=
+  category = .airgun ∨ category = .ammunition ∨
+    category = .initiationFirearmAsPrinted ∨
+    category = .muzzleLoadingFirearm ∨ category = .handgun
+
+/-- Topic 15(2): court-ordered weapon seizure, station custody, SAPS 13
+tagging, court-controlled retention/return/disposal, exhibit procedures,
+and the post-final-order firearm-fitness inquiry. -/
+structure NICourtOrderedWeaponSeizureFacts where
+  courtOrdersSeizure : Prop
+  weaponInRespondentPossessionOrControl : Prop
+  weaponSeized : Prop
+  weaponCategory : NIParagraph15_2WeaponCategory
+  handedInAtPoliceStation : Prop
+  SAPS13TagAttached : Prop
+  retainedForCourtDeterminedPeriod : Prop
+  FCASection102Or103ProcedureFollowed : Prop
+  NationalInstruction8Of2017ProcedureFollowed : Prop
+  StandingOrderGeneral336Followed : Prop
+  weaponDisposedOf : Prop
+  disposalAuthorisedByCourtOrder : Prop
+  weaponReturned : Prop
+  courtOrderAuthorisesReturn : Prop
+  respondentIsWeaponOwner : Prop
+  returnedToRespondent : Prop
+  returnedToOwner : Prop
+  returnConditionsSetByCourt : Prop
+  finalProtectionOrderIssued : Prop
+  clerkNotifiedStationCommanderAndDivisionalCommissioner : Prop
+  stationCommanderDeterminedFirearmAuthorisations : Prop
+  stationCommanderInstitutedSection102FitnessInquiry : Prop
+  fitnessDecisionCommunicatedToDivisionalCommissioner : Prop
+
+def NICourtOrderedWeaponSeizureCompliant
+    (f : NICourtOrderedWeaponSeizureFacts) : Prop :=
+  ((f.courtOrdersSeizure ∧ f.weaponInRespondentPossessionOrControl) →
+    (f.weaponSeized ∧ f.handedInAtPoliceStation ∧
+      f.SAPS13TagAttached ∧ f.retainedForCourtDeterminedPeriod ∧
+      (NIParagraph15_2RequiresFCA102or103 f.weaponCategory →
+        f.FCASection102Or103ProcedureFollowed) ∧
+      f.NationalInstruction8Of2017ProcedureFollowed ∧
+      f.StandingOrderGeneral336Followed ∧
+      (f.weaponDisposedOf → f.disposalAuthorisedByCourtOrder))) ∧
+  (f.weaponReturned →
+    (f.courtOrderAuthorisesReturn ∧ f.returnConditionsSetByCourt ∧
+      (if f.respondentIsWeaponOwner then f.returnedToRespondent
+       else f.returnedToOwner))) ∧
+  (f.finalProtectionOrderIssued →
+    (f.clerkNotifiedStationCommanderAndDivisionalCommissioner ∧
+      f.stationCommanderDeterminedFirearmAuthorisations ∧
+      f.stationCommanderInstitutedSection102FitnessInquiry ∧
+      f.fitnessDecisionCommunicatedToDivisionalCommissioner))
+
 /-- Topic 15(3): the breach response uses the four statutory factors. If
 the respondent is so intoxicated that a notice cannot be handed over, the
 instruction requires arrest rather than the notice fallback. -/
