@@ -439,12 +439,19 @@ def NIChapter2PremisesEntryAssessment.Compliant
         a.warrantlessAssessment.Available))
 
 /-- Section 25 authority is relevant only where premises entry is
-actually attempted. It includes both a valid s 25(1) warrant route and the
-separate cumulative s 25(3) warrantless route. A non-entry search cannot
-borrow s 25 as its authority. -/
+actually attempted. This general predicate includes both a valid s 25(1)
+warrant route and the separate cumulative s 25(3) warrantless route. -/
 def NIChapter2PremisesEntryAssessment.AuthorityAvailable
     (a : NIChapter2PremisesEntryAssessment) : Prop :=
   a.entryAttempted ∧ a.Compliant
+
+/-- For the National Instruction's expressly warrantless topic 10(4)
+action, only the s 25(3) branch can be an alternative no-warrant entry
+basis. A s 25(1) warrant cannot be used to justify an action described as
+occurring without a warrant. -/
+def NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable
+    (a : NIChapter2PremisesEntryAssessment) : Prop :=
+  a.entryAttempted ∧ ¬ a.warrantIssued ∧ a.Compliant
 
 /-- Topic 10(4): the Instruction's Firearms Control Act s 110(1) seizure
 power is conditional on one of its two stated reason-to-believe grounds.
@@ -488,7 +495,7 @@ def NIIncidentWeaponSeizureCompliant
     (NIWeaponSeizurePowerAvailable f ∧
       f.section102PurposeGrounds.Satisfied ∧
       (f.chapter2WarrantlessSearchAssessment.Available ∨
-        f.chapter2PremisesEntryAssessment.AuthorityAvailable))) ∧
+        f.chapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable))) ∧
   f.chapter2PremisesEntryAssessment.Compliant ∧
   (f.chapter2ForceAssessment.Compliant) ∧
   (f.seizureWithoutWarrant → f.armOrAmmunitionSeized) ∧
