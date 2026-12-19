@@ -5,6 +5,16 @@
 **Affected provision:** section 17(1)(d) of the Domestic Violence Act 116 of 1998.  
 **Commencement:** 3 April 2024 (publication).
 
+## Primary Gazette locator and temporal overlay
+
+The operative text is section 19 of Act 15 of 2023, Government Gazette 50430, Government Notice 4597, printed page 22. The official Gazette PDF shows the exact substituted paragraph (d): the affidavit route is retained and the declaration route is added. The amendment commenced on publication, 3 April 2024; the Act's exception for section 9 does not affect section 19.
+
+The resulting version sequence for DVA s 17(1)(d) is:
+- **15 December 1999 to 2 April 2024:** the original affidavit-only document route, subject to the Act 14/2021 replacement from 14 April 2023; that replacement still specified only the s 8(4)(a) affidavit.
+- **From 3 April 2024:** the Act 15/2023 substituted wording applies: s 8(4)(a) affidavit OR declaration relating to any application contemplated in the Act, plus wilfulness AND a false statement in a material respect.
+
+The first interval statement describes the document-route element only; the exact historical wording and all other s 17 changes must be read from the relevant version of the principal Act. Do not apply the 2024 declaration route retrospectively.
+
 ## Operative amendment
 
 Section 19 substitutes section 17(1)(d) so that the offence covers a person who, in an affidavit referred to in section 8(4)(a), **or in a declaration relating to any application contemplated in the Domestic Violence Act**, wilfully makes a false statement in a material respect.
