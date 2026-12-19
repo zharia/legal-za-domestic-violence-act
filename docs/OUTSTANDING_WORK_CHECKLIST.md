@@ -119,3 +119,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest full-graph CI:** code commit `6373833edf66140332bae2423f56616879509bc9` passed [run 50482566669](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482566669), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the section 1 complainant/respondent/third-party actor definition regressions. Later commits in this tranche are source/documentation updates only.
+
+
+**Latest full-graph CI:** code commit `a3bf9def555fbbe4a91852e9c4058a14acbf90e0` passed [run 50482807809](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482807809), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the corrected third-party attribution alternatives and regressions.
