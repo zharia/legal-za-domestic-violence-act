@@ -211,9 +211,9 @@ structure Section4AMonitoringTerms where
   stationCommanderServesComplainantArea : Prop
   periodSpecified : Prop
   conditionsSpecified : Prop
-  atLeastOneMonitoringActionOrdered : Prop
-  electronicWellbeingContacts : Prop
-  regularResidenceVisitsAndPrivateCommunication : Prop
+  electronicWellbeingContactsOrdered : Prop
+  regularResidenceVisitsAndPrivateCommunicationOrdered : Prop
+  entryActionIncludedInNotice : Prop
   memberPreventedFromSeeingComplainant : Prop
   entryToSeeAndCommunicatePrivately : Prop
   forceUsedToOvercomeResistance : Prop
@@ -221,17 +221,22 @@ structure Section4AMonitoringTerms where
 
 def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
   f.stationCommanderServesComplainantArea ∧ f.periodSpecified ∧
-    f.conditionsSpecified ∧ f.atLeastOneMonitoringActionOrdered ∧
-    (f.memberPreventedFromSeeingComplainant →
-      f.entryToSeeAndCommunicatePrivately) ∧
+    f.conditionsSpecified ∧
+    (f.electronicWellbeingContactsOrdered ∨
+      f.regularResidenceVisitsAndPrivateCommunicationOrdered ∨
+      f.entryActionIncludedInNotice) ∧
+    (f.entryActionIncludedInNotice ∧
+      f.memberPreventedFromSeeingComplainant →
+        f.entryToSeeAndCommunicatePrivately) ∧
     (f.forceUsedToOvercomeResistance → f.forceWithinReasonableNecessity)
 
 theorem section4a_entry_and_force_are_conditioned_on_prevention
     (f : Section4AMonitoringTerms)
+    (hEntryOrdered : f.entryActionIncludedInNotice)
     (hPrevented : f.memberPreventedFromSeeingComplainant)
     (h : Section4AMonitoringTermsCompliant f) :
     f.entryToSeeAndCommunicatePrivately := by
-  exact h.2.2.2.2.1 hPrevented
+  exact h.2.2.2.2.1 ⟨h.2.2.2.1.2, hPrevented⟩
 
 theorem section4a_force_must_be_reasonably_necessary
     (f : Section4AMonitoringTerms)
