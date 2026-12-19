@@ -380,3 +380,8 @@ The model distinguishes affixing/appending, ordinary initials/name intended as s
 | R.5966, Form 6A, pp. 31–34 | Regulations.lean | source/form6a-2025-field-schema-audit.md | Verification.lean |
 
 53 semantic fields are grouped, applicability-classified and office-use-only; affected-person rows are fixed at four and witness rows at two. The no-service-on-respondent rule is enforced. Exact datatypes, field-level validation and end-to-end service-bundle isolation remain open.
+
+
+### Form 6A typed data classes — 19 December 2026
+
+53 fields now have a total data-type mapping in Regulations.lean, alongside group, applicability, multiplicity and privacy metadata. Regression tests cover representative types; exhaustive Lean pattern matching checks the full constructor set. Exact choice values, requiredness, validation and end-to-end isolation remain open.
