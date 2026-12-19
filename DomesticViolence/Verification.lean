@@ -621,4 +621,49 @@ example (f : Section5AWitnessDutyFacts)
     f.subpoenaedOrWarnedToRemain ∧
       f.failsToAttendOrRemainOrProduceAsRequired := h
 
+
+/-- Section 6(1): proper service and prima facie evidence are both
+necessary on the post-interim non-appearance route. -/
+example (f : Section6NoAppearanceAfterInterim)
+    (h : Section6FinalOrderMustIssueAfterInterimNonAppearance f) :
+    f.properServiceEffected ∧
+      f.applicationContainsPrimaFacieEvidenceOfDomesticViolence :=
+  ⟨h.2.1, h.2.2⟩
+
+/-- Section 6(1A): the no-interim route requires a hearing and a
+balance-of-probabilities finding after evidence is considered. -/
+example (f : Section6NoAppearanceWithoutInterim)
+    (h : Section6FinalOrderMustIssueWithoutInterimNonAppearance f) :
+    f.hearingHeld ∧ f.balanceOfProbabilitiesDomesticViolenceFinding :=
+  ⟨h.2.2.1, h.2.2.2.2.2⟩
+
+/-- Section 6(2): a factual dispute plus a party's adjournment application
+requires both adjournment and extension of the interim order. -/
+example (f : Section6OpposedHearing)
+    (h : Section6OpposedHearingCompliant f)
+    (hOpposes : f.respondentAppearsToOppose)
+    (hDispute : f.disputeOfFactExists)
+    (hApplication : f.partyAppliesForAdjournment) :
+    f.proceedingsAdjourned ∧ f.interimOrderExtended :=
+  h hOpposes |>.2.2.1 ⟨hDispute, hApplication⟩
+
+/-- Section 6(4): after hearing, a balance-of-probabilities finding is
+required for the mandatory final-order route. -/
+example (f : Section6FinalFinding)
+    (h : Section6FinalOrderMustIssueAfterHearing f) :
+    f.balanceOfProbabilitiesDomesticViolenceFinding := h.2
+
+/-- Section 6(7): a final order is effective only after service of its
+existence and content. -/
+example (f : Section6FinalOrderStatus)
+    (h : Section6FinalOrderEffective f) :
+    f.finalOrderIssued ∧ f.existenceAndContentServedOnRespondent := h
+
+/-- Section 6(7): noting an appeal does not itself suspend execution. -/
+example (f : Section6FinalOrderStatus)
+    (hAppeal : f.appealNoted)
+    (hNoStay : ¬ f.separateSuspensionOrder) :
+    ¬ Section6AppealDoesNotAutomaticallySuspend f :=
+  section6_appeal_alone_is_not_a_stay f hAppeal hNoStay
+
 end DomesticViolenceAct
