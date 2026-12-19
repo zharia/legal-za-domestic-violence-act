@@ -1379,3 +1379,18 @@ example :
   r3283_determination_value_and_effective_date
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Delegated instrument register regressions -/
+
+example : dvaDelegatedInstrumentRegister.length = 12 :=
+  dva_delegated_register_has_twelve_entries
+
+example :
+    ∃ entry ∈ dvaDelegatedInstrumentRegister,
+      entry.instrument = .section6ADatabaseDirectives :=
+  dva_delegated_register_records_uncommenced_6a
+
+end DomesticViolenceAct
