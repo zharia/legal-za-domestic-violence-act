@@ -218,6 +218,18 @@ theorem advanced_signature_requires_ecta_definition
   simp [QualifiesAsSignUnderRegulation1, hk] at h
   exact h
 
+/-- A mark that is not intended to function as a signature does not qualify
+under the initial/name limb, even if it visually resembles a signature. -/
+theorem ordinary_mark_without_intention_is_not_a_sign
+    (s : RegulatorySignature)
+    (hk : s.kind = .initialOrNameIntendedAsSignature)
+    (hf : s.intendedAsSignature = false) :
+    ¬ QualifiesAsSignUnderRegulation1 s := by
+  intro h
+  have intended := ordinary_mark_requires_signature_intention s h hk
+  rw [hf] at intended
+  contradiction
+
 /-- Regulation 1(3): electronic oath/affirmation is administered only after
 the document has been signed, using audio-visual communication. -/
 structure ElectronicOathSequence where
