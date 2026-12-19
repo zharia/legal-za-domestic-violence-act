@@ -765,3 +765,8 @@ Added typed predicates and regressions for station support-directory maintenance
 ## Act 14 of 2021 — provision-level amendment map (19 December 2026)
 
 Expanded AmendmentChronology.lean from a broad “remaining amendments” bucket to a machine-readable map of every operative amendment Act section 2–26. The 25 entries map to 29 principal-Act provisions, including the grouped insertions of ss 2A/2B, 5A–5C and 18A/18B. Compile-time checks assert both totals and the two key grouped insertions. Source map: source/act14-2021-provision-amendment-map.md. This is a target map, not a redline; exact deleted/inserted paragraph comparison and transitional/savings analysis remain open.
+
+
+**National Instruction timing verification:** commit 4006f311e1b598d9a1df8a6af0e1dbc8ff7131f5 passed pinned Lean CI run [50489636712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50489636712). The model now distinguishes initial contact as soon as possible, service by the 24-hour deadline, whereabouts assistance if not served, immediate complainant contact after service, service/non-service returns within 12 hours, and the 48-hour expiry report. Negative regressions reject missing assistance and missing immediate post-service contact.
+
+**2021 amendment map verification:** commit 7accff1b9b44f34a7898bac6b1a5aea2cb736d2f passed pinned Lean CI run [50489895375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50489895375), including assertions for 25 amendment Act sections, 29 principal-Act targets and the grouped s 5A–5C and s 18A–18B insertions.
