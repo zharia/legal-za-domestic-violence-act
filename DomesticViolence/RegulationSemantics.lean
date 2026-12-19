@@ -327,7 +327,7 @@ theorem regulation9_requires_case_or_unique_reference
     (h : Regulation9Compliant c) :
     c.uploadedUnderCaseOrUniqueReference := h.2.1
 
-theorem regulation10_requires_24_hour_service
+theorem regulation10_requires_24_hour_service_attempt
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
     w.memberAttemptsServiceWithin24Hours := h.2.2.2.2.2.1
