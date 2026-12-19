@@ -369,3 +369,6 @@ The Instruction says the adult reporter's identity should be kept confidential. 
 
 
 **Integrated verification:** model commit `4470cb5b8d0426e59473884f28cac7b9c91a6112` and the integrated station-order/intake/confidentiality regression commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` passed the complete pinned Lean workflow in [CI run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. Earlier failures were limited to stale Verification proof branches/field fixtures exposed by the new cases; these were corrected, not bypassed. Subsequent documentation-only commits are not represented as exact-head CI-tested.
+
+
+**Final CI confirmation:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` completed successfully in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). All steps passed, including the executable model inventory. The later changes to source audit, ontology, traceability, checklist and progress ledger are documentation-only and are not represented as exact-head CI-tested.
