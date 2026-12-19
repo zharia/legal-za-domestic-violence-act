@@ -1769,3 +1769,44 @@ example (relationship : DomesticRelationship)
   exact hDifferentRespondent h.2.2.1
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 2: assistance is unconditional; notice/explanation are conditional -/
+
+example :
+    let assessment : Section2AssistanceAssessment :=
+      { responseTimingSatisfied := True
+        assistanceRequiredByCircumstancesRendered := True
+        shelterArrangedIfRequired := True
+        medicalTreatmentArrangedIfRequired := True
+        noticeReasonablyPossible := False
+        noticeHandedToComplainant := False
+        noticeInChosenOfficialLanguage := False
+        explanationReasonablyPossible := False
+        noticeContentExplained := False
+        remediesExplained := False
+        criminalComplaintRightApplicable := True
+        criminalComplaintRightExplained := False }
+    assessment.Compliant := by
+  simp [Section2AssistanceAssessment.Compliant]
+
+example (a : Section2AssistanceAssessment)
+    (hPossible : a.noticeReasonablyPossible)
+    (hNotHanded : ¬ a.noticeHandedToComplainant) :
+    ¬ a.Compliant := by
+  intro h
+  exact hNotHanded
+    (section2_notice_conditionally_requires_preferred_language a h hPossible).1
+
+example (a : Section2AssistanceAssessment)
+    (hPossible : a.explanationReasonablyPossible)
+    (hNotExplained : ¬ a.remediesExplained) :
+    ¬ a.Compliant := by
+  intro h
+  exact hNotExplained
+    (section2_explanation_conditionally_covers_remedies_and_complaint_right
+      a h hPossible).2.1
+
+end DomesticViolenceAct
