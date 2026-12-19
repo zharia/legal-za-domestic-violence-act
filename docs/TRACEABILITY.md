@@ -515,11 +515,11 @@ The typed register distinguishes direct/integrated/candidate/historical bases an
 Family, household and close-relationship alternatives are separate. The related-person close-relationship route requires judicial assessment but does not inherit the shared-residence condition specific to s 1(1)(f) domestic relationship.
 
 
-### Section 1 — all 51 defined terms
+### Section 1 — all 52 defined terms
 
 | DVA s 1(1)–(2) | Definitions.lean and Model.lean | source/section-1-definitions-coverage-matrix.md | definition-specific regressions in Verification.lean |
 
-All 51 terms in the working consolidated text have a corresponding Lean declaration/type/predicate. Incorporated external versions and cross-section usage remain open.
+All 52 terms in the working consolidated text have a corresponding Lean declaration/type/predicate. The previous matrix omitted “capture”; `IsDvaCapture` was already present in `Definitions.lean` and is now included. Incorporated external versions and cross-section usage remain open.
 
 
 ### Open-textured standards — B10 evidence provenance
@@ -802,6 +802,6 @@ This is a targeted traceability increment, not a complete per-definition redline
 |---|---|---|---|---|
 | Original DVA s 1(i)–(xxiv) | 24 original defined-term identities fully accounted for; 3 deleted (arm, dangerous weapon, stalking) and 21 continuing | Act 116 of 1998, GG 19537, printed folios 2–8; whole-section replacement by Act 14 of 2021 s 2 effective 14 April 2023 | Do not map by ordinal position; continue exact text and semantic review by term identity | Identity pass complete; exact redline open |
 | Act 31 of 2008, Schedule 1 item 1 | DVA “court” definition separately substituted | 9 August 2010 to 14 April 2023 | Historical court version boundary; not a general s 1 amendment | Event identified; full Act reconstruction open |
-| Act 14 of 2021 s 2 | 30 new defined-term identities; 21 continuing identities; 51 terms in replacement | GG 45824, printed pp. 4–18; effective 14 April 2023 | Reconcile against existing 51-term coverage matrix; no historical Lean selector inferred | Identity/count pass complete; exact redline and semantic qualification open |
+| Act 14 of 2021 s 2 | 31 new defined-term identities; 21 continuing identities; 52 terms in replacement | GG 45824, printed pp. 4–18; effective 14 April 2023 | Reconciled against corrected 52-term coverage matrix; no historical Lean selector inferred | Identity/count pass complete; exact redline and semantic qualification open |
 
 The detailed term-by-term register is `source/section-1-definition-identity-crosswalk.md`. “Continuing” does not mean unchanged: damage to property, domestic relationship, domestic violence, economic abuse, emergency monetary relief, emotional/verbal/psychological abuse, harassment, intimidation, physical abuse, residence, respondent and sexual abuse are among the materially revised identities. This register is not a word-level redline or a substitute for cross-section source-to-Lean verification.
