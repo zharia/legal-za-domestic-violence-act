@@ -25,6 +25,7 @@ import DomesticViolence.PrescribedFormRegister
 import DomesticViolence.RegulationRegister
 import DomesticViolence.ClerkDirectives
 import DomesticViolence.FormSchemas
+import DomesticViolence.Form6CurrentVersion
 import DomesticViolence.Schedule
 import DomesticViolence.DepartmentalDirectives
 
