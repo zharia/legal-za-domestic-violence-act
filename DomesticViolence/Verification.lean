@@ -6228,4 +6228,95 @@ example :
   · simp [NIMemberSceneAttendanceCompliant]
   · simp [NIMemberSceneAttendanceCompliant]
 
+/-! ## National Instruction topic 10(2): private-premises entry and force boundaries -/
+
+/-- The paragraph 10(2) power is permissive: its availability does not
+compel entry. -/
+example :
+    NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := False,
+        reasonableSuspicionAssessment := {
+          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False, reasonsRecorded := False },
+          decisionMaker := .sapsMember, reasonableSuspicionFound := False },
+        personWhoMayFurnishInformationInPrivateResidence := False,
+        entryWithoutWarrantUnderParagraph10_2 := False,
+        entryForInterrogationAndStatementOnly := False,
+        audibleDemandForAdmission := False, purposeOfEntryAnnounced := False,
+        occupierRefusesAdmission := False, forceUsed := False,
+        forceNecessityAssessment := {
+          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False, reasonsRecorded := False },
+          decisionMaker := .sapsMember, necessityDetermined := False } } := by
+  simp [NIPrivatePremisesEntryCompliant]
+
+/-- Entry requires both source gateways, a supported reasonable-suspicion
+assessment attributed to the SAPS member, the restricted purpose, and the
+audible demand/notice. Force additionally requires refusal and a supported
+member-determined necessity assessment. -/
+example :
+    NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := True,
+        reasonableSuspicionAssessment := {
+          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, reasonableSuspicionFound := True },
+        personWhoMayFurnishInformationInPrivateResidence := True,
+        entryWithoutWarrantUnderParagraph10_2 := True,
+        entryForInterrogationAndStatementOnly := True,
+        audibleDemandForAdmission := True, purposeOfEntryAnnounced := True,
+        occupierRefusesAdmission := True, forceUsed := True,
+        forceNecessityAssessment := {
+          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, necessityDetermined := True } } := by
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, NecessityAssessment.Valid,
+    NecessityAssessment.Determined]
+
+/-- A bare subjective assertion of suspicion, unsupported by identified
+evidence and available facts, does not authorise no-warrant entry. -/
+example :
+    ¬ NIParagraph10_2EntryPowerAvailable
+      { informationOfViolentOffenceAgainstComplainant := True,
+        reasonableSuspicionAssessment := {
+          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, reasonableSuspicionFound := True },
+        personWhoMayFurnishInformationInPrivateResidence := True,
+        entryWithoutWarrantUnderParagraph10_2 := False,
+        entryForInterrogationAndStatementOnly := False,
+        audibleDemandForAdmission := False, purposeOfEntryAnnounced := False,
+        occupierRefusesAdmission := False, forceUsed := False,
+        forceNecessityAssessment := {
+          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, necessityDetermined := True } } := by
+  simp [NIParagraph10_2EntryPowerAvailable, ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
+
+/-- Force after refusal still needs a supported necessity assessment; a
+member's unsupported conclusion does not suffice. -/
+example :
+    ¬ NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := True,
+        reasonableSuspicionAssessment := {
+          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, reasonableSuspicionFound := True },
+        personWhoMayFurnishInformationInPrivateResidence := True,
+        entryWithoutWarrantUnderParagraph10_2 := True,
+        entryForInterrogationAndStatementOnly := True,
+        audibleDemandForAdmission := True, purposeOfEntryAnnounced := True,
+        occupierRefusesAdmission := True, forceUsed := True,
+        forceNecessityAssessment := {
+          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, necessityDetermined := True } } := by
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, NecessityAssessment.Valid,
+    NecessityAssessment.Determined]
+
 end DomesticViolenceAct
