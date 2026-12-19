@@ -11,6 +11,11 @@ section 18A(2) pre-effect parliamentary-submission condition is not inferred
 from Gazette publication and remains an evidence input.
 -/
 
+/-- Gazette R.3282 contains nine numbered directives in its Schedule. -/
+def r3282DirectiveNumbers : List Nat := [1,2,3,4,5,6,7,8,9]
+
+theorem r3282_directive_count : r3282DirectiveNumbers.length = 9 := by decide
+
 /-- The instrument's issuing authority and publication facts are kept distinct
 from the condition that it may take effect under section 18A(2). -/
 structure R3282InstrumentStatus where
