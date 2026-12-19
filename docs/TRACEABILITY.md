@@ -646,3 +646,10 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **Topics 7(2) / 8(8) language:** the source uses "must endeavour". The formalisation names the fact `endeavourMadeToObtainSufficientIncidentInformation`, avoiding an imported "reasonable" qualifier. The successful outcome remains distinct from making the required endeavour.
+
+
+## National Instruction topic 8(5)(c) — adult reporter confidentiality exception
+
+| Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
+|---|---|---|---|---|---|
+| Topic 8(5)(c) | SAPS V04.00 p. 20; DVA s 2B(3)(b) | Reporter identity confidentiality; interests-of-justice disclosure exception | `NIAdultReporterConfidentialityFacts`; `NISection2BForm3ImplementationFacts`; `ReportingIdentityConfidentialityCompliant` | Confidential by default; disclosure without exception fails; interests-of-justice disclosure passes | Targeted correction |
