@@ -1394,3 +1394,23 @@ example :
   dva_delegated_register_records_uncommenced_6a
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Prescribed form inventory regressions -/
+
+example : prescribedForms1To42.length = 42 :=
+  prescribed_form_inventory_has_42_numbered_forms
+
+example :
+    prescribedForms1To42.map PrescribedFormRegisterEntry.number =
+      List.range 42 |>.map (fun n => n + 1) :=
+  prescribed_form_numbers_are_contiguous
+
+example :
+    prescribedForm6A.officeUseOnly = true ∧
+      prescribedForm6A.mustNotBeServedOnRespondent = true :=
+  form6a_is_distinct_office_use_and_not_served
+
+end DomesticViolenceAct
