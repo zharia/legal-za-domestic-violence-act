@@ -1,0 +1,45 @@
+# Section 6A commencement — official-source audit
+
+**Audit date:** 19 December 2026  
+**Status:** No express section 6A commencement proclamation verified. The section remains modelled as awaiting Presidential proclamation.
+
+## Controlling primary instruments
+
+1. Domestic Violence Amendment Act 14 of 2021, s 12, inserts s 6A into Act 116 of 1998. The Act was assented to on 25 January 2022 and published in GG 45824 on 28 January 2022. The insertion does not itself bring s 6A into operation.
+2. Proclamation Notice 117 of 2023, GG 48419, 14 April 2023, fixes 14 April 2023 as commencement of Act 14 of 2021 **with the exception of section 6A**. It is an express exclusion, not an implied commencement.
+3. The Minister of Justice and Constitutional Development's National Assembly replies of 3 December 2025 expressly describe the Domestic Violence Amendment Act as still excepting s 6A, which concerns appointment of an administrator and the repository. This is later executive confirmation of the excluded status, although it is not itself the commencement instrument.
+
+Official sources:
+- Act 14 of 2021: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation 117 of 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DV-Commencement.pdf
+- Ministerial replies, 3 December 2025: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+- Justice consolidated Act: https://justice.gov.za/legislation/acts/1998-116.pdf
+
+## Subsequent search
+
+A targeted official-source search was conducted on 19 December 2026 across the Justice legislation/notices index, gov.za, and Parliament-indexed material for:
+- an express proclamation commencing section 6A;
+- a proclamation appointing or designating the repository administrator;
+- an official notice stating that the integrated repository has commenced under s 6A.
+
+The search returned Proclamation 117 of 2023 and the 2025 Ministerial statement, but no later proclamation expressly commencing s 6A. Searches for the exact phrase “section 6A” with “Domestic Violence Amendment Act” and “proclamation” did not identify a later commencement instrument. This is a bounded search result, not proof that no such instrument exists.
+
+A 30 May 2023 Deputy Minister's budget speech stated that the repository was to be developed during that financial year so that the whole Amendment Act could come into effect. That is evidence of a planned implementation project, not commencement. The 3 December 2025 Ministerial statement is later and confirms the exception remained. General statements that the Amendment Act is operationalised, repository development, pilots, or administrative preparations cannot substitute for the statutory proclamation.
+
+## Legal and modelling consequence
+
+- The repository duties in s 6A(1), administrator appointment/designation in s 6A(2), and directives under s 6A(3) are not treated as operative until an express commencement proclamation is produced.
+- The model does not infer commencement from the 14 April 2023 general commencement date.
+- The model requires a specific proclamation evidence object containing notice number, Gazette number, publication date, express commencement date and official Gazette source before the status changes.
+- Once such evidence is found, the model's evidence-derived status function changes from awaiting proclamation to commenced. The current-state constant remains an evidence snapshot as at this audit date.
+- The commencement status must be re-audited whenever a new Gazette or official commencement notice is published.
+
+## Outstanding evidence
+
+The following are still not verified:
+1. Any post-2023 Presidential proclamation expressly commencing s 6A.
+2. The actual appointment/designation of the administrator, if made in anticipation of commencement.
+3. The final s 6A(3) directives and consultation record with the administrator and Information Regulator.
+4. The repository's formal commencement date and legally authorised access categories.
+
+The source audit and evidence gate do not certify the technical or privacy compliance of any repository implementation.
