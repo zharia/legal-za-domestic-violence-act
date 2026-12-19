@@ -50,9 +50,14 @@ example (e : EvidenceEntryAssessment) (h : EvidenceEntryCompliant e) :
 
 /-- Section 2A functionary and section 2B adult reports have separate triggers. -/
 example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
-    r.obtainedInCourseOfDuties ∧ r.evaluatedInformation ∧
-    r.reasonableGroundsBeliefOrSuspicion ∧ r.reportWithoutDelay ∧
-    r.prescribedFormAndSubmission := h
+    r.reporterIsFunctionary ∧
+    r.obtainedInCourseOfDuties ∧
+    r.informationEvaluated ∧
+    r.reasonableGroundsBeliefOrSuspicion.FunctionaryDetermined ∧
+    r.reportCompletedWithoutDelay ∧
+    r.prescribedFormUsed ∧ r.reasonsRecorded ∧
+    r.submittedInPrescribedManner ∧ r.riskAssessmentConducted :=
+  section2a_compliance_requires_all_mandatory_steps r h
 
 /-- Section 2A: functionary reporting requires evaluation, reasonable grounds,
 a prompt prescribed report, reasons, submission and risk assessment. -/
