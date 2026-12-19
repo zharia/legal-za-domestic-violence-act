@@ -443,4 +443,59 @@ theorem ni_weapon_residual_object_cannot_qualify_without_assault_use
     ¬ NIWeaponDefinitionQualifies a := by
   simp [NIWeaponDefinitionQualifies, kind, notAssaultUse]
 
+
+/-- Topics 1(1)–(3), printed p. 2: descriptive context is represented
+as source assertions, not converted into independent member duties. -/
+structure NIBackgroundFacts where
+  domesticViolenceIsSeriousSocialEvil : Prop
+  highIncidenceWithinSouthAfricanSociety : Prop
+  victimsAmongMostVulnerableMembers : Prop
+  multipleFormsOfDomesticViolence : Prop
+  actsOccurAcrossWideRangeOfDomesticRelationships : Prop
+  ActAffordsMaximumProtectionFromAbuse : Prop
+  ActMeasuresEnsureOrgansOfStateGiveFullEffect : Prop
+  ActConfersPowersOnReceivingMember : Prop
+  ActImposesObligationsOnReceivingMember : Prop
+
+def NIBackgroundStatementsRecorded (f : NIBackgroundFacts) : Prop :=
+  f.domesticViolenceIsSeriousSocialEvil ∧
+  f.highIncidenceWithinSouthAfricanSociety ∧
+  f.victimsAmongMostVulnerableMembers ∧
+  f.multipleFormsOfDomesticViolence ∧
+  f.actsOccurAcrossWideRangeOfDomesticRelationships ∧
+  f.ActAffordsMaximumProtectionFromAbuse ∧
+  f.ActMeasuresEnsureOrgansOfStateGiveFullEffect ∧
+  f.ActConfersPowersOnReceivingMember ∧
+  f.ActImposesObligationsOnReceivingMember
+
+/-- Topic 2, printed p. 2: the stated purpose is direction to a member
+responding to a complaint, directed to compliance with obligations under
+the Act. This purpose clause is not itself a substitute for those duties. -/
+structure NIPurposeAssessment where
+  memberRespondsToComplaintOfDomesticViolence : Prop
+  clearDirectionProvidedOnResponse : Prop
+  responseDirectionAimsAtComplianceWithActObligations : Prop
+
+def NIPurposeConsistent (f : NIPurposeAssessment) : Prop :=
+  f.memberRespondsToComplaintOfDomesticViolence →
+    (f.clearDirectionProvidedOnResponse ∧
+      f.responseDirectionAimsAtComplianceWithActObligations)
+
+theorem ni_purpose_requires_direction_and_act_compliance
+    (f : NIPurposeAssessment)
+    (h : NIPurposeConsistent f)
+    (responds : f.memberRespondsToComplaintOfDomesticViolence) :
+    f.clearDirectionProvidedOnResponse ∧
+      f.responseDirectionAimsAtComplianceWithActObligations :=
+  h responds
+
+theorem ni_framework_references_are_unique :
+    nationalInstructionFrameworkReferences.Nodup := by decide
+
+theorem ni_front_matter_page_locators_are_exact :
+    NationalInstructionFrontMatterTopic.background.printedPages = [2] ∧
+    NationalInstructionFrontMatterTopic.purpose.printedPages = [2] ∧
+    NationalInstructionFrontMatterTopic.scope.printedPages = [3] ∧
+    NationalInstructionFrontMatterTopic.regulatoryFramework.printedPages = [3] := by decide
+
 end DomesticViolenceAct
