@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** `cfee953da12b605d6e39d35227368b25611c25b2` (expanded full-graph Lean build, regression compilation and executable inventory successful; run [50472607330](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472607330)).
+**Last CI-verified tree:** `3898c62433175c459478b199d985f89c69c43612` (includes the latest section 4A and section 7 corrections; proof-hole scan, full Lean build, regression compilation and executable inventory passed in run [50472706004](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472706004)).
 
 
 **PARTIALLY COMPLETE**
@@ -406,3 +406,10 @@ Section 4A's monitoring action model was also tightened so an entry action must 
 ## Exact-code CI after statutory precision corrections
 
 The updated section 4A clerk triggers, section 5(1A) child investigation routes and section 7(4A) substance-abuse warrant route passed full-graph Lean build and executable inventory on exact code commit [cfee953da12b605d6e39d35227368b25611c25b2](https://github.com/zharia/legal-za-domestic-violence-act/commit/cfee953da12b605d6e39d35227368b25611c25b2), run [50472607330](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472607330). This also ran the proof-hole scan gate added to CI. Compilation and inventory are verified; legal/source completeness remains partial.
+
+
+## Final exact-tree CI — 19 December 2026
+
+After the section 4A certified-copy trigger correction, section 4A monitoring-action/force constraints, section 5(1A) child-investigation routes, section 7 shared-residence best-interests scope and section 7(4A) substance-abuse warrant route were committed, the latest main tree `3898c62433175c459478b199d985f89c69c43612` passed the proof-hole scan, pinned Lean build, aggregate/regression compilation and executable inventory in [run 50472706004](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472706004).
+
+This is a verified technical build state. It does not convert the remaining source-evidence, full schema, semantic audit or independent-review items into completed work.
