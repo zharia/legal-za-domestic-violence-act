@@ -619,7 +619,7 @@ assisting with transport on request. Police-vehicle transport is last resort
 only, where a vehicle is available and no other transport exists, with the
 complainant informed of the risk. -/
 structure NIShelterAssistanceFacts where
-  shelterAssistanceRequired : Prop
+  shelterAssistanceRenderedOrArranged : Prop
   suitableShelterProviderParticularsGiven : Prop
   complainantRequestedOrganisationContact : Prop
   reasonablyPossibleToContactOrganisation : Prop
@@ -633,8 +633,8 @@ structure NIShelterAssistanceFacts where
   complainantInformedOfOwnRisk : Prop
 
 def NIShelterAssistanceCompliant (f : NIShelterAssistanceFacts) : Prop :=
-  f.shelterAssistanceRequired →
-    (f.suitableShelterProviderParticularsGiven ∧
+  f.shelterAssistanceRenderedOrArranged ∧
+    f.suitableShelterProviderParticularsGiven ∧
       (f.complainantRequestedOrganisationContact ∧
         f.reasonablyPossibleToContactOrganisation →
           f.organisationContactedOnComplainantBehalf) ∧
