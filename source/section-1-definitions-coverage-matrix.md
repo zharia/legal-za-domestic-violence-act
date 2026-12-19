@@ -1,0 +1,68 @@
+# Section 1 statutory-definition coverage matrix
+
+**Primary source:** Domestic Violence Act 116 of 1998, s 1(1)–(2), in `source/domestic-violence-act-116-of-1998.md`. Audit date: 19 December 2026.
+
+All 51 defined terms in the repository's consolidated section 1 text now have a corresponding Lean semantic declaration, type, predicate or explicit cross-reference. The matrix records the implementation location; it does not claim that every incorporated external definition is current or that every cross-section use has been reconciled.
+
+| Statutory term | Lean model anchor |
+|---|---|
+| care giver | `IsCareGiver`; `CareGiverDefinitionAssessment.Qualifies` |
+| child | `IsChild`; `IsChildByAge`; `IsChildInCare` |
+| clerk of court | `IsDvaClerkOfCourt` |
+| close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
+| coercive behaviour | `CoerciveBehaviourQualifies` |
+| communication | `IsDvaCommunication` |
+| complainant | `ComplainantDefinitionAssessment.Qualifies` |
+| controlling behaviour | `ControllingBehaviourQualifies` |
+| court | `IsDvaCourt` |
+| damage to property | `PropertyDamageQualifies` |
+| disclose by means of electronic communications service | `IsDvaElectronicDisclosure` |
+| Director-General | `IsDvaDirectorGeneral` |
+| disability | `DisabilityStatus`; `DisabilityDefinitionAssessment.Qualifies` |
+| domestic relationship | `DomesticRelationshipEstablished` |
+| domestic violence | `DomesticViolenceAct`; `violenceForms` |
+| economic abuse | `EconomicAbuseMechanism` |
+| educator | `IsDvaEducator` |
+| elder abuse | `ElderAbuseQualifies` |
+| electronic communication | `IsDvaElectronicCommunication` |
+| electronic communications identity number | `IsDvaElectronicCommunicationsIdentityNumber` |
+| electronic communications network | `IsDvaElectronicCommunicationsNetwork` |
+| electronic communications service | `IsDvaElectronicCommunicationsService` |
+| electronic communications service provider | `IsDvaElectronicCommunicationsServiceProvider` |
+| emergency monetary relief | `QualifiesAsEmergencyMonetaryRelief` |
+| emotional, verbal or psychological abuse | `EmotionalAbuseQualifies` |
+| expose a child to domestic violence | `ChildExposureQualifies` |
+| functionary | `IsFunctionary` |
+| harassment | `HarassmentMechanism` |
+| health care personnel | `IsDvaHealthCarePersonnel` |
+| integrated electronic repository | `IsDvaIntegratedElectronicRepository` |
+| intimidation | `IntimidationQualifies` |
+| medical practitioner | `IsDvaMedicalPractitioner` |
+| member of the South African Police Service | `IsDvaSAPSMember` |
+| Minister | `IsDvaMinister` |
+| official in the employ of a public health establishment | `IsDvaPublicHealthOfficial` |
+| peace officer | `IsDvaPeaceOfficer` |
+| physical abuse | `PhysicalAbuseMechanism` |
+| prescribed | `IsDvaPrescribed` |
+| protection order | `IsDvaProtectionOrder` |
+| related person | `IsRelatedPersonByStatutoryDefinition` |
+| related person abuse | `RelatedPersonAbuseQualifies` |
+| residence | `Residence`; `ResidenceRelation` |
+| respondent | `RespondentDefinitionAssessment.Qualifies` |
+| sexual abuse | `SexualAbuseQualifies` |
+| sexual harassment | `SexualHarassmentQualifies` |
+| sheriff | `IsDvaSheriff` |
+| social worker | `IsDvaSocialWorker` |
+| spiritual abuse | `SpiritualAbuseMechanism` |
+| third party actor | `ThirdPartyActorDefinitionAssessment.Qualifies` |
+| this Act | `DvaActIncludesRegulations` |
+| weapon | `WeaponClass`; `ConductClassification` |
+
+## Remaining qualification
+
+1. **Incorporated enactments:** the National Health Act, Children's Act, Older Persons Act, Health Professions Act, Social Service Professions Act, SAPS Act, ECTA/ECA and education-sector enactments still require current-version and effective-interval verification. See `source/external-dependency-interface-register.md`.
+2. **Cross-section usage:** each definition must be traced to every operative use in the Act, Schedule, Regulations, forms, section 18A/18B directives and National Instruction. A defined term's existence in `Definitions.lean` does not close that traceability task.
+3. **Judicial/evidential standards:** court assessments (close relationship, disability, harm, related-person status) are modelled as evidence-sensitive predicates; the model does not replace adjudication or infer facts.
+4. **Source consolidation:** the working consolidated Act is dated 3 April 2024. Full paragraph redline against every amending Act remains open.
+
+A5 is therefore **PARTIAL**: term-level model coverage is now complete for the consolidated section 1 text; external-law versioning and cross-section reconciliation remain open under E2, A1 and B1–B10.
