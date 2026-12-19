@@ -129,6 +129,7 @@ otherwise complete Form 6; online assistance; read-back, acknowledgement and
 commissioning; and advice on supporting affidavits, evidence and safety
 monitoring. -/
 structure R3282ApplicationAssistance where
+  applicantNotRepresented : Prop
   unableToCompleteForm6 : Prop
   clerkCompletesForm6ForApplicant : Prop
   onlineApplicationAssistanceProvided : Prop
@@ -147,10 +148,11 @@ def R3282ApplicationAssistanceSatisfied (f : R3282ApplicationAssistance) : Prop 
     (f.clerkCompletesForm6ForApplicant →
       (f.clerkCompletedFormReadOut ∧ f.applicantAcknowledgesCorrectness ∧
         f.applicationCommissioned)) ∧
-    f.informedOfSupportingAffidavits ∧ f.informedOfEvidenceSubmission ∧
-    (f.sharedResidenceWithRespondent →
-      (f.informedOfSafetyMonitoringApplicationWindow ∧
-        f.safetyMonitoringPurposeAndOperationExplained))
+    (f.applicantNotRepresented →
+      (f.informedOfSupportingAffidavits ∧ f.informedOfEvidenceSubmission ∧
+        (f.sharedResidenceWithRespondent →
+          (f.informedOfSafetyMonitoringApplicationWindow ∧
+            f.safetyMonitoringPurposeAndOperationExplained))))
 
 /-- Directive 6(1): separate processing paths for platform and non-platform
 electronic lodgement. -/
