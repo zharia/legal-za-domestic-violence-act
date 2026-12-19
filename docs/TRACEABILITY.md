@@ -413,3 +413,10 @@ The typed register distinguishes direct/integrated/candidate/historical bases an
 | DVA s 1(1) “related person” | Definitions.lean: RelatedPersonDefinitionEvidence | source/section-1-related-person-definition-audit.md | Verification.lean |
 
 Family, household and close-relationship alternatives are separate. The related-person close-relationship route requires judicial assessment but does not inherit the shared-residence condition specific to s 1(1)(f) domestic relationship.
+
+
+### Section 1 — all 51 defined terms
+
+| DVA s 1(1)–(2) | Definitions.lean and Model.lean | source/section-1-definitions-coverage-matrix.md | definition-specific regressions in Verification.lean |
+
+All 51 terms in the working consolidated text have a corresponding Lean declaration/type/predicate. Incorporated external versions and cross-section usage remain open.
