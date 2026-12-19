@@ -6337,7 +6337,8 @@ example :
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported, NecessityAssessment.Valid,
-    NecessityAssessment.Determined]
+    NecessityAssessment.Determined, niUnsupportedEvidenceBasis,
+    niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 
 /-! ## National Instruction topic 10(3): arrest thresholds and statutory cross-reference -/
