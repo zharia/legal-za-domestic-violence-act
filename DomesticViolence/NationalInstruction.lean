@@ -380,7 +380,7 @@ structure NIChapter2Section25Execution where
   investigationOrPreventionPurpose : Prop
   searchForSection20Article : Prop
   section20ArticleGrounds : NIChapter2ArticleGrounds
-  reasonableGroundsArticleAtPremises : Prop
+  articleAtPremisesSuspicionAssessment : ReasonableSuspicionAssessment
   articleFoundByAuthorisedSearch : Prop
   seizureOfArticleFound : Prop
 
@@ -389,11 +389,15 @@ def NIChapter2Section25Execution.PurposeCompliant
   (a.investigationOrPreventionPurpose ∨
     (a.searchForSection20Article ∧
       a.section20ArticleGrounds.Satisfied ∧
-      a.reasonableGroundsArticleAtPremises)) ∧
+      a.articleAtPremisesSuspicionAssessment.Valid ∧
+      a.articleAtPremisesSuspicionAssessment.decisionMaker = .sapsMember ∧
+      a.articleAtPremisesSuspicionAssessment.reasonableSuspicionFound)) ∧
     (a.seizureOfArticleFound →
       (a.searchForSection20Article ∧
         a.section20ArticleGrounds.Satisfied ∧
-        a.reasonableGroundsArticleAtPremises ∧
+        a.articleAtPremisesSuspicionAssessment.Valid ∧
+        a.articleAtPremisesSuspicionAssessment.decisionMaker = .sapsMember ∧
+        a.articleAtPremisesSuspicionAssessment.reasonableSuspicionFound ∧
         a.articleFoundByAuthorisedSearch))
 
 /-- CPA s 25(3) permits warrantless action under s 25(1)(i)-(iii) only
@@ -403,7 +407,7 @@ evidence-supported and attributed to the SAPS member in this model. -/
 structure NIChapter2Section25WarrantlessEntryAssessment where
   entryWithoutWarrant : Prop
   warrantWouldIssueAssessment : ReasonableBeliefAssessment
-  delayWouldDefeatObject : Prop
+  delayWouldDefeatObjectAssessment : ReasonableBeliefAssessment
   execution : NIChapter2Section25Execution
 
 def NIChapter2Section25WarrantlessEntryAssessment.Available
@@ -412,7 +416,9 @@ def NIChapter2Section25WarrantlessEntryAssessment.Available
     a.warrantWouldIssueAssessment.Valid ∧
     a.warrantWouldIssueAssessment.decisionMaker = .sapsMember ∧
     a.warrantWouldIssueAssessment.reasonableBeliefFound ∧
-    a.delayWouldDefeatObject ∧
+    a.delayWouldDefeatObjectAssessment.Valid ∧
+    a.delayWouldDefeatObjectAssessment.decisionMaker = .sapsMember ∧
+    a.delayWouldDefeatObjectAssessment.reasonableBeliefFound ∧
     a.execution.entryAtReasonableTime ∧
     a.execution.PurposeCompliant
 
