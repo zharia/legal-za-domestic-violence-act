@@ -1279,7 +1279,7 @@ violence/threat, complainant identity and respondent firearm possession. -/
 structure NIComplaintIntakeDispatchFacts where
   telephoneReportByComplainantOrOtherPerson : Prop
   inPersonReportByOtherThanComplainantAtCSC : Prop
-  sufficientIncidentInformationObtained : Prop
+  reasonableEndeavourToObtainSufficientIncidentInformation : Prop
   vehicleDispatchedWithoutUnreasonableDelay : Prop
   appropriateRadioControlUnitOrStationUsed : Prop
   crewInformedOfViolenceOrThreat : Prop
@@ -1297,7 +1297,7 @@ def NIComplaintIntakeDispatchCompliant
     (f : NIComplaintIntakeDispatchFacts) : Prop :=
   ((f.telephoneReportByComplainantOrOtherPerson ∨
     f.inPersonReportByOtherThanComplainantAtCSC) →
-      (f.sufficientIncidentInformationObtained ∧
+      (f.reasonableEndeavourToObtainSufficientIncidentInformation ∧
        f.vehicleDispatchedWithoutUnreasonableDelay ∧
        f.appropriateRadioControlUnitOrStationUsed ∧
        f.crewInformedOfViolenceOrThreat ∧
