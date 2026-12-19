@@ -1691,3 +1691,24 @@ example (e : Section19ARegulationsReportingEvidence)
     r7372_section19a_failure_report_is_separate e h⟩
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 6A source-effect classification and commencement gate -/
+
+example :
+    wholeActRules.any (fun rule =>
+      rule.anchor == "s 6A(1)" &&
+      rule.effect == .repositoryEstablishmentAndGovernance) = true := by decide
+
+example :
+    section6AStatusFromEvidence none =
+      .awaitingPresidentialProclamation :=
+  section6a_no_proclamation_evidence_means_not_commenced
+
+example (e : Section6AProclamationEvidence) :
+    section6AStatusFromEvidence (some e) = .commenced :=
+  section6a_proclamation_evidence_changes_status e
+
+end DomesticViolenceAct
