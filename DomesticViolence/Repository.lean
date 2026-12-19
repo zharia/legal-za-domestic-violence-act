@@ -96,7 +96,7 @@ def Section6ADirectivesCompliant
     f.directorGeneralConsultedInformationRegulator ∧
     f.directivesIssued ∧ Section6ADirectiveCoverageComplete f
 
-/-- Section 6A(4): statutory repository implementation requirements are
+/-- Statutory repository implementation requirements are
 activated only by a proclamation commencing section 6A. -/
 structure Section6AImplementationFacts where
   repositoryDuty : Section6ARepositoryDutyFacts
