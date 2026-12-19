@@ -653,3 +653,8 @@ Added explicit age and relationship predicates: a child is under 18; a care-give
 ## Verification checkpoint — 19 December 2026 (section 1 child/care-giver thresholds)
 
 Code commit `c7fcdff8fc43468d69169398c25f98c5e2c90930` passed GitHub Actions [run 50483133205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483133205): pinned Lean setup, whitespace, proof-hole scan, aggregate build and executable inventory. The verified model includes child under-18 and care-giver strictly-over-18 thresholds, with the alternative daily-care/substantial-contact limb and age-boundary regressions.
+
+
+## Section 1 disability definition — 19 December 2026
+
+Added a typed disability assessment preserving the six statutory impairment categories (physical, sensory, communication, intellectual, mental and psychological), the moderate/severe limitation threshold, and the required causal link between impairment and limitation of functioning or daily activities. A positive sensory/moderate case and a negative no-limitation case are compiled in Verification.lean. Severity and causal/functional facts remain evidence inputs, not automated findings. Source map: source/section-1-disability-definition-audit.md.
