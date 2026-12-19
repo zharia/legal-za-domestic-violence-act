@@ -30,3 +30,8 @@ The two section 18B routes have separate qualification gates. A National Health 
 - Verify incorporated definitions for medical practitioner, health-care personnel, public health establishment, social worker and educator against the operative versions of their external enactments.
 - Audit functionary/reporting cross-links in sections 2A, 18B, prescribed forms and SAPS/departmental operational instruments.
 - This note closes a targeted semantic increment only; it does not close A5, C5, C11, or the external-enactment workstream E1–E4.
+
+
+## Incorporated National Health Act qualification detail
+
+The model now separately represents (1) health-care personnel within the National Health Act s 1 definition and (2) officials employed by a qualifying public health establishment under that Act. Each is conjoined with the applicable DG Health section 18B category/class designation. The public-health-official route separately requires employment and a qualifying establishment. Positive and negative regressions demonstrate that neither National Health Act classification nor employment alone bypasses the designation gate. This does not resolve the content/version of any DG Health directive; that remains C5.
