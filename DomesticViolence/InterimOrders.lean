@@ -16,6 +16,39 @@ def Section5ConsiderationCompliant (f : Section5ConsiderationFacts) : Prop :=
     (f.consideredAsSoonAsReasonablyPossible ∧
       (f.additionalEvidenceReceived → f.additionalEvidenceFormsPartOfRecord))
 
+/-- Section 5(1A)(a): where circumstances permit, the court may direct a
+Family Advocate investigation into the welfare of a child affected by the
+proceedings; the Mediation in Certain Divorce Matters Act applies with
+necessary contextual changes. -/
+structure Section5FamilyAdvocateInvestigationFacts where
+  circumstancesPermit : Prop
+  childAffectedByProceedings : Prop
+  courtOrdersWelfareInvestigation : Prop
+  MediationInCertainDivorceMattersActAppliedWithContextualChanges : Prop
+
+def Section5FamilyAdvocateInvestigationPermitted
+    (f : Section5FamilyAdvocateInvestigationFacts) : Prop :=
+  f.courtOrdersWelfareInvestigation →
+    (f.circumstancesPermit ∧ f.childAffectedByProceedings ∧
+      f.MediationInCertainDivorceMattersActAppliedWithContextualChanges)
+
+/-- Section 5(1A)(b): where it appears that a child involved in or affected
+by the proceedings is in need of care and protection, the court may direct
+a designated social-worker investigation under the Children's Act. -/
+structure Section5DesignatedSocialWorkerInvestigationFacts where
+  circumstancesPermit : Prop
+  childInvolvedOrAffectedByProceedings : Prop
+  childAppearsInNeedOfCareAndProtection : Prop
+  courtOrdersSocialWorkerInvestigation : Prop
+  ChildrensActAppliedWithContextualChanges : Prop
+
+def Section5DesignatedSocialWorkerInvestigationPermitted
+    (f : Section5DesignatedSocialWorkerInvestigationFacts) : Prop :=
+  f.courtOrdersSocialWorkerInvestigation →
+    (f.circumstancesPermit ∧ f.childInvolvedOrAffectedByProceedings ∧
+      f.childAppearsInNeedOfCareAndProtection ∧
+      f.ChildrensActAppliedWithContextualChanges)
+
 /-- Section 5(2): the court must issue an interim order if all three
 substantive findings are satisfied. Notice to the respondent is not a
 precondition to that interim order. -/
