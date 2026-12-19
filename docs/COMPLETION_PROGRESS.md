@@ -1155,3 +1155,6 @@ Updated the NI source audit, traceability, C8 checklist and README. Official SAP
 
 
 **Topic 5(a)/(f) canonical reuse:** proved the NI care-giver predicate extensionally equivalent to the existing Act `IsCareGiver` definition and reused the Act's six-domain `DisabilityStatus` type for the NI disability definition, retaining the moderate-to-severe limitation gate. Added executable crosswalk regressions; no duplicate or divergent disability ontology was introduced.
+
+
+**Topic 5 inventory integrity:** added compile-time and executable regressions proving all 23 definition constructors are unique and their 23 canonical semantic anchors are pairwise distinct. This supplements the page-range proof and prevents an apparently complete count from concealing a duplicate or omitted definition.
