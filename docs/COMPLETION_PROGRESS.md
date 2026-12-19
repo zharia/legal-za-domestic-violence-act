@@ -917,3 +917,10 @@ Also removed the unused parallel Boolean `VariationApplication` model from `Proc
 
 
 **Verification passed:** exact code commit `4a5ee01a44c1cdeb00f6d2f1ee9977ba12f7df6a` passed pinned Lean CI [run 50503013546](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503013546), including full build and executable model inventory. This verifies the section 5B court-attributed good-cause branch and the removal of the obsolete parallel variation model.
+
+
+## Section 4A(6) — court-attributed residence and personal-safety grounds (19 December 2026)
+
+Replaced the two bare section 4A notice-issuance propositions with typed assessments. Joint residence now requires `ReasonableBeliefAssessment.CourtDetermined`; the personal-safety threat requires `ReasonableSuspicionAssessment.CourtDetermined`. The sworn/affirmed-information requirement and discretionary "may issue" structure are preserved. Added negative regressions rejecting an applicant's belief and a peace officer's suspicion as substitutes for the court's findings. Updated the section 4 source record, B10 audit, traceability, checklist and README.
+
+**Code commits:** `505825f108294f80fc07dacf9e5eaedc2a667cca`, `4bb17e796cb1e5f9b7ad6580aac58a674857b3f3`, `c4701470468040cd55019737b73545e07f785557`. Exact-head CI is pending; no pass is claimed.
