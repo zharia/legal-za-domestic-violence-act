@@ -463,3 +463,12 @@ Created `source/section-14-version-continuity-audit.md`. The original section 14
 The existing `Section14RepresentationEntitlement` in `DomesticViolence/ProceedingsAndCosts.lean` correctly expresses the party condition without imposing a duty to retain counsel; `Verification.lean` contains a positive entitlement regression. No Lean code or tests changed. The absence of a non-party negative regression is recorded rather than concealed.
 
 **Status:** bounded section 14 source-lineage increment complete; A1/A2 remain open. This does not close the full Act redline, historical interval model, transitional/savings review, complete test suite or independent legal review.
+
+
+## A1/A2 — Section 1 Gazette transcription fidelity correction (20 December 2026)
+
+**DVA anchor:** s 1(1)–(2). **Acceptance criterion:** compare the current section 1 transcription with the original Act Gazette and the complete Act 14/2021 s 2 replacement; correct demonstrable extraction/typing defects without silently rewriting enacted wording.
+
+Created `source/section-1-gazette-transcription-corrections.md`. Restored the enacted “Act No.” form in all 19 statutory citations within s 1; corrected “judgement” to “judgment”, “Director—General” to “Director-General”, and the capture cross-reference spacing to `section 6A(3)(i)`. The amendment annotations were kept distinct from enacted statutory text. The official Gazette p. 16 image was visually checked for respondent, stalking, third-party actor, punctuation and weapon-definition structure.
+
+**Status:** bounded transcription correction complete. The complete 52-term word-for-word redline, all-page visual verification, historical intervals and A5 model reconciliation remain open. No Lean code or tests changed; no build/test result is claimed.
