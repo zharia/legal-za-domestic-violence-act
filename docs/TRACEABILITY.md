@@ -77,3 +77,27 @@ This remains partial traceability: the prescribed form schemas, operational risk
 - **Section 3A(1)-(2):** model `Section3AMayEnter` and `Section3AEntryProcedureCompliant`; models SAPS membership, report, alleged physical-violence offence, domestic incident, information-holder suspicion in private residence, purpose-limited warrantless entry, audible demand, purpose notification and reasonable-necessity limit on force.
 
 Primary-source interpretation and explicit exclusions: `source/sections-3-3a-arrest-and-entry.md`. This increment does not model the general Criminal Procedure Act, custody, release/bail, statement admissibility or National Instruction paragraph-level requirements. Source-to-code traceability is provision-level at this increment; page/paragraph IDs and complete bidirectional coverage remain open.
+
+
+## Expanded provision-to-module crosswalk — 19 December 2026
+
+The following provision-level mappings were added after the earlier traceability review. They are not yet source-hash/Gazette-page bidirectional records; they identify the current Lean proof surfaces and regression suite.
+
+| Provision / instrument | Lean module(s) | Source record | Verification |
+|---|---|---|---|
+| ss 4(1)–(7), 4A(1)–(12) | `Application.lean` | `source/section-4-application.md` | `Verification.lean` |
+| s 5(1)–(9), s 5A | `InterimOrders.lean` | `source/sections-5-5a-interim-orders.md` | `Verification.lean` |
+| s 5B, s 5C | `ElectronicCommunications.lean` | `source/sections-5b-5c-electronic-communications.md` | `Verification.lean` |
+| s 6(1)–(7) | `FinalOrders.lean` | `source/section-6-final-protection-order.md` | `Verification.lean` |
+| s 6A (conditional on commencement) | `Repository.lean` | `source/section-6a-repository-governance.md` | `Verification.lean` |
+| ss 7–9 | `ProtectionOrders.lean` | `source/sections-7-9-protection-orders-warrants-weapons.md` | `Verification.lean` |
+| ss 10–16 | `ProceedingsAndCosts.lean`; existing jurisdiction model | `source/sections-10-16-procedure-service-costs.md` | `Verification.lean` |
+| s 17 offences and maxima; s 19(2); s 21 savings | `Offences.lean` | `source/sections-17-19-21-offences-regulations-savings.md` | `Verification.lean` |
+| s 17(1)(d) amendment effective 3 April 2024 | `Offences.lean`; `WholeAct.lean` amendment history | `source/judicial-matters-amendment-act-15-2023-domestic-violence.md` | `Verification.lean` |
+| National Instruction 7/1999 V04.00 selected operational clusters | `NationalInstruction.lean`; `Instruments.lean` | `source/national-instruction-7-1999-r3364.md`; `source/national-instruction-7-1999-formalisation.md` | `Verification.lean` |
+
+Section 17(1)(d) has been corrected to include both the section 8(4)(a) affidavit and a declaration relating to any application contemplated in the Act, following section 19 of the Judicial Matters Amendment Act 15 of 2023. The 14 April 2023 Justice consolidation is not current for that paragraph.
+
+The ministerial responsibility transfer under Proclamation 199 of 2024 is represented by the effective-dated ministerial office/portfolio model in `DomesticViolence/Institutions.lean`; the earlier statement that this was not yet encoded is superseded.
+
+**Remaining traceability gaps:** stable immutable source IDs and hashes; Gazette/page/paragraph locators for every declaration; effective intervals on every rule; generated reverse coverage from every source paragraph; orphan/duplicate checks; complete 92-row semantic crosswalk; all form and instrument schemas; independent legal review. The new table is a navigation crosswalk, not a closure of F1.
