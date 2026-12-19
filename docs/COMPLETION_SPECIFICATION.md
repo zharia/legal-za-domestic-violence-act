@@ -36,8 +36,8 @@ The following are known work items from the audit of the repository baseline. Th
 
 - The Act Markdown conversion identifies itself as updated to **3 April 2024** and last checked **19 September 2025**. It is therefore not a verified current consolidation as at the repository baseline date.
 - The conversion warns that the wording has not been independently legally verified and that apparent source-text errors have been retained. This must be resolved by comparison with authoritative primary sources, not by silently editing the conversion.
-- The delegated-legislation supplement presently lists the 2022 Regulations, the 7 March 2025 amendment and Proclamation 117 of 2023. It omits later instruments identified in the audit.
-- **R.7372, Government Gazette 54519, 17 April 2026** amends regulation 1(1) by inserting a definition of “sign”. The definition includes affixing or appending a signature, including an electronic signature comprising an initial or name in any font, style or size when intended as a signature, and an advanced electronic signature as defined in the Electronic Communications and Transactions Act 25 of 2002. Obtain and preserve the official Gazette instrument; update the source supplement, regulation model, ontology, traceability and tests. Do not conflate the definition of “sign” with proof of identity, authenticity, authority, integrity or compliance with every requirement of the ECT Act.
+- The delegated-legislation supplement now records the 2022 Regulations, R.5966 of 2025, R.7372 of 2026 and Proclamation 117 of 2023. It still requires full capture and semantic assessment of R.3364, R.3282, R.3283 and R.3281, plus later directive/designation instruments.
+- **R.7372, Government Gazette 54519, 17 April 2026** amends regulation 1(1) by inserting a definition of “sign”. The official Gazette, source supplement, regulation model, traceability and regression tests are now present. The model requires affixing/appending and then either an intended initial/name or an ECTA-compliant advanced electronic signature. It does not infer identity, authenticity, authority, integrity or compliance with every ECTA requirement. The ontology and exact field-level form signature links remain subject to final reconciliation.
 - Re-verify all amendment, commencement, repeal, savings and transitional information, including the commencement status of section 6A. Do not perpetuate an “awaiting proclamation” status merely because the 2023 proclamation used that status; search for and verify any later proclamation or amendment.
 - Verify whether any post-2025 amendment, replacement form, regulation, directive, tariff, designation or commencement instrument exists. Record a dated search log and the authoritative sources searched.
   
@@ -116,7 +116,7 @@ The four previously identified placeholders have been replaced with source-groun
 - **Child application without parental consent:** `ChildApplicationPermittedWithoutParentalConsent` now models either an applicant who is themselves under 18 or a person applying on behalf of a complainant under 18. The distinction is tested in `Model.lean` and remains subject to the precise s 4(4) scope.
 - **National enforceability:** `EnforceableThroughoutRepublic` requires an issued order under s 12(3); territorial jurisdiction to issue the order remains a separate `JurisdictionBasis`, and service/effectiveness remains separately modelled. This does not collapse issue, service and execution.
 - **Domestic-relationship routes:** `RelationshipRouteIsStatutory` is membership in the explicit six-route statutory list; each route has separate evidence, and the close-relationship route requires a court assessment and shared/former shared residence.
-- **Original electronic documents:** `IsOriginalUnderRegulation1` is an inductive classification over the six regulation 1(2) origins rather than an unrestricted Boolean. The separate R.7372 “sign” model distinguishes signature intention from an advanced electronic signature under the ECTA. Provenance, authenticity, authority and evidential admissibility remain separate questions and are not inferred from original status alone.
+- **Original electronic documents:** `IsOriginalUnderRegulation1` is an inductive classification over the six regulation 1(2) origins rather than an unrestricted Boolean. The R.7372 “sign” model requires affixing/appending plus either an initial/name intended as signature or an ECTA-compliant advanced electronic signature. Provenance, authenticity, authority and evidential admissibility remain separate questions and are not inferred from original status alone.
 
 These are targeted corrections, not closure of the full semantic-vacuity audit. Continue to search the entire repository for `:= True`, `by trivial`, `sorry`, `admit`, unproved axioms, vacuous implications, unused fields, unreachable constructors, unconstrained inputs, and theorems whose conclusions merely restate assumptions. Not every occurrence of `True` or `trivial` is automatically wrong: assess whether it encodes a substantive legal rule without support.
 
@@ -124,7 +124,7 @@ The remaining audit must inspect `RepositoryOperationallySpecified`, `SourceSect
 
 ### 2.5 Prescribed forms and the 2025 Form 6A change
 
-The present model registers Forms 1–42 and the separately numbered Form 6A. Form 6A now has a 53-entry schema checked against the official 12-page J480 PDF, including consent-exception options, oath/affirmation questions, commissioner particulars and repeatable affected-person/witness groups. The other prescribed forms still lack equivalent field-level schemas.
+The present model registers Forms 1–42 and the separately numbered Form 6A. Forms 1–42 now have structured field/content inventories and count regressions. Form 6A has 53 semantic field constructors, six groups, applicability classes, office-use-only privacy classification and fixed four-row affected-person/two-row witness multiplicity. These are inventories, not complete executable schemas: exact PDF field types, required/optional status, validation, coordinates, privacy flows and end-to-end form scenarios remain outstanding.
 
 - Obtain every current official prescribed form and all amendments, including the 2025 replacement of the former Form 6 Part 1/Part 2 arrangement with Form 6 and Form 6A.
 - Model each form's purpose, issuing/filing actor, recipient, required and conditional fields, declarations, signatures, annexures, supporting material, service destinations, confidentiality markings, filing route and procedural stage.
@@ -575,30 +575,30 @@ The following items must be entered into the living ledger at commencement. The 
 |---|---|---|---|
 | SRC-001 | Critical | Refresh and verify the Act consolidation beyond 3 April 2024 | Official-source comparison and dated source register |
 | SRC-002 | Critical | Verify all amendments and commencement, especially section 6A | Current official Gazette search and commencement record |
-| REG-001 | Critical | Add and formalise R.7372 (17 April 2026), definition of “sign” | Official Gazette source, updated model and regression tests |
+| REG-001 | Critical | Add and formalise R.7372 (17 April 2026), definition of “sign” | **COMPLETED 19 Dec 2026** — official Gazette, model, traceability and affixing/appending regression; full source audit in source/r3289-regulations-full-formalisation.md |
 | REG-002 | High | Locate and assess R.3364 / revised National Instruction 7 | Official instrument, scope assessment and model/interface |
 | REG-003 | High | Locate and assess R.3282 / section 18A directives | Official instrument and directive-level traceability |
 | REG-004 | High | Locate and assess R.3283 / weapon-value determination | Official instrument, effective-date model and tests |
 | REG-005 | High | Locate and assess R.3281 / ECSP tariff determination | Official instrument, tariff model and tests |
 | REG-006 | Critical | Locate, verify and formalise section 18B directives for all five departments; distinguish approved drafts from instruments submitted to Parliament, gazetted and in force | Actual directive text, consultation/submission/Gazette evidence, paragraph-level model |
 | REG-007 | High | Audit section 19A reports to Parliament for late directives/regulations and any subsequent reporting intervals | Official parliamentary reports and instrument-specific compliance status |
-| FORM-001 | Critical | Complete current field-level schemas for Forms 1–42 and Form 6A | Verified forms, schemas, source anchors and tests |
-| FORM-002 | Critical | Verify Form 6/Form 6A 2025 amendment and privacy/non-service behaviour | Official form comparison and end-to-end model tests |
-| SEM-001 | Critical | Replace child-application consent placeholder | Source-grounded predicate and positive/negative proofs |
-| SEM-002 | Critical | Replace nationwide enforceability placeholder | Distinct jurisdiction/effect/enforcement semantics |
-| SEM-003 | Critical | Replace relationship-route tautology | Exhaustive statutory routes and route-condition tests |
-| SEM-004 | Critical | Replace electronic-original tautology | Regulation-grounded document-origin and signature model |
+| FORM-001 | Critical | Complete current field-level schemas for Forms 1–42 and Form 6A | **PARTIAL** — all Forms 1–42 inventoried; Form 6A has 53-field applicability/privacy/fixed-row model; exact datatypes, requiredness, validation and scenarios remain open |
+| FORM-002 | Critical | Verify Form 6/Form 6A 2025 amendment and privacy/non-service behaviour | **PARTIAL** — R.5966 source, separate 53-field Form 6A model and no-service predicate exist; end-to-end data-flow isolation remains open |
+| SEM-001 | Critical | Replace child-application consent placeholder | **COMPLETED** — source-grounded capacity routes and regression proofs; see Model.lean and Verification.lean |
+| SEM-002 | Critical | Replace nationwide enforceability placeholder | **COMPLETED** — issued-order effect separated from jurisdiction and service; see Model.lean and Verification.lean |
+| SEM-003 | Critical | Replace relationship-route tautology | **COMPLETED** — explicit statutory route list and evidence conditions; see Definitions.lean and Verification.lean |
+| SEM-004 | Critical | Replace electronic-original tautology | **COMPLETED** — regulation 1 origin classes and R.7372 sign model; provenance/authenticity remain separate |
 | SEM-005 | Critical | Audit every True, trivial, axiom, proof hole and vacuous theorem | Automated search report and reviewed disposition |
 | ACT-001 | Critical | Convert the 92 descriptive rule records into traceable substantive semantics or classify them accurately | Rule-by-rule mapping and coverage report |
 | ACT-002 | Critical | Audit every subsection/paragraph, proviso and exception | Provision-level disposition ledger |
 | ACT-003 | High | Audit and implement all Schedule amendment groups | Paragraph-level traceability and external-effect assessment |
-| EXT-001 | High | Audit the existing 24 external statutory dependencies | Versioned dependency register and typed interfaces |
+| EXT-001 | High | Audit the existing 25 external statutory dependencies | **PARTIAL** — register count corrected to 25; provision-level currency and typed interfaces remain open |
 | ONT-001 | High | Audit ontology completeness and fidelity | Updated concept map and provision crosswalk |
 | PROC-001 | High | Verify every procedure, remedy, threshold, deadline and legal consequence | Transition model and adversarial tests |
 | SAN-001 | High | Recheck penalty profiles and dangerous-weapon consequences against current law | Source-cited schedule of penalties and tests |
 | TRACE-001 | Critical | Establish bidirectional source-to-Lean traceability | Machine-checkable traceability records/report |
 | VERIFY-001 | Critical | Establish substantive positive, negative, boundary and counterexample suite | Kernel-checked proofs and executable regression results |
-| DOC-001 | Critical | Correct README and docs that overstate semantic completeness | Claims reconciled with status ledger |
+| DOC-001 | Critical | Correct README and docs that overstate semantic completeness | **PARTIAL** — README execution map and multiple overclaim corrections made; full repository-wide claim audit remains open |
 | DOC-002 | High | Maintain decisions, limitations, source search and completion logs | Version-controlled audit trail |
 | CI-001 | High | Ensure CI checks the complete Lean build and executable, and any deterministic traceability checks | Green final workflow with recorded run ID |
 
