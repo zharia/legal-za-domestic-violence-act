@@ -21,16 +21,58 @@ structure DisabilityStatus where
   moderatelyToSeverelyLimited : Prop
   impairmentDomain : DisabilityDomain
 
-/-- The Act's functionary class is partly enumerated and partly directive-designated. -/
-inductive FunctionaryClass
-  | medicalPractitioner
-  | healthCarePersonnel
-  | socialWorker
-  | publicHealthEstablishmentOfficial
-  | educator
-  | careGiver
-  | additionallyDesignated
-  deriving DecidableEq, Repr
+/-- The functionary definition has five directly enumerated routes and
+two routes that require a separate section 18B designation. The section
+2A(1) Ministerial designation is an additional, Gazette-based route. -/
+structure FunctionaryQualification where
+  registeredMedicalPractitioner : Prop
+  qualifiesAsSocialWorker : Prop
+  educator : Prop
+  careGiver : Prop
+  healthCarePersonnelUnderNationalHealthAct : Prop
+  healthCarePersonnelCategoryDesignatedByDGHealthUnder18B : Prop
+  employedByPublicHealthEstablishment : Prop
+  publicHealthOfficialCategoryDesignatedByDGHealthUnder18B : Prop
+  otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 : Prop
+  otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 : Prop
+
+/-- A functionary qualifies only through an enacted route. In particular,
+health-care personnel and public-health-establishment officials are not
+automatically included: each must satisfy its own section 18B designation
+condition. The separate section 2A(1) route requires a Gazette designation
+by the Minister. -/
+def IsFunctionary (f : FunctionaryQualification) : Prop :=
+  f.registeredMedicalPractitioner ∨
+  f.qualifiesAsSocialWorker ∨
+  f.educator ∨
+  f.careGiver ∨
+  (f.healthCarePersonnelUnderNationalHealthAct ∧
+    f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B) ∨
+  (f.employedByPublicHealthEstablishment ∧
+    f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∨
+  f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∨
+  f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1
+
+theorem functionary_health_care_personnel_requires_both_conditions
+    (f : FunctionaryQualification) (h : IsFunctionary f)
+    (route : f.healthCarePersonnelUnderNationalHealthAct)
+    (not_other_routes :
+      ¬ f.registeredMedicalPractitioner ∧ ¬ f.qualifiesAsSocialWorker ∧
+      ¬ f.educator ∧ ¬ f.careGiver ∧
+      ¬ (f.employedByPublicHealthEstablishment ∧
+        f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∧
+      ¬ f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
+      ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
+    f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := by
+  rcases h with hp | hs | he | hc | hh | ho | hm | hm
+  · exact False.elim (not_other_routes.1 hp)
+  · exact False.elim (not_other_routes.2.1 hs)
+  · exact False.elim (not_other_routes.2.2.1 he)
+  · exact False.elim (not_other_routes.2.2.2.1 hc)
+  · exact hh.2
+  · exact False.elim (not_other_routes.2.2.2.2.1 ⟨ho.1, ho.2⟩)
+  · exact False.elim (not_other_routes.2.2.2.2.2.1 hm)
+  · exact False.elim (not_other_routes.2.2.2.2.2.2 hm)
 
 inductive DomesticRelationshipRoute
   | marriedUnderLawCustomOrReligion
