@@ -1083,7 +1083,7 @@ Added positive and adversarial route regressions. Updated the source audit, trac
 
 Official source: [National Instruction V04.00, topics 15(3)–(4)](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
 
-**Code commits:** `7bdfccc664a8c6d051478c6fdd95e2fe4e8502d4`, `f7428ba79b5929da10a77b8e4e58e48b419e843e`, `2c66659cf2cd9dc2c658c05745680ecfe9986ae8`, `aecdef1742b08a23c9bc9db4083554f04821fbb0`. Exact-head CI pending.
+**Code commits:** `7bdfccc664a8c6d051478c6fdd95e2fe4e8502d4`, `f7428ba79b5929da10a77b8e4e58e48b419e843e`, `2c66659cf2cd9dc2c658c05745680ecfe9986ae8`, `aecdef1742b08a23c9bc9db4083554f04821fbb0`. The code and verification state at commit `0dc655601f791ed9beebc61ec5c592bf4c3f58ff` passed full pinned Lean CI, including executable model inventory, in [run 50508218001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50508218001). Subsequent topic 6–8 and topic 20/21 documentation/inventory refinements are being validated separately; the current repository head is not yet declared green.
 
 
 ## Verification ledger — formalisation checkpoints (19 December 2026)
