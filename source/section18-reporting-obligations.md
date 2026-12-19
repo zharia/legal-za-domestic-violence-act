@@ -52,3 +52,13 @@ https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
 
 
 The initial necessary-regulations submission date under s 19A(2)(a) must be evidenced independently of later amendment tablings. The corrected 12 March 2026 ATC entry concerns the 2026 amended regulations (R.7372); it does not establish when the original R.3289 regulations were submitted or whether the Minister filed the required 2023 failure report.
+
+
+## Parliamentary tabling guide — outdated institutional name
+
+The Parliament's 2025 *Guide to Tabling of Papers*, printed page 19, gives section 18(5)(c) as an example but still names the “Independent Complaints Directorate” as the reporting institution. That is obsolete terminology for the current text. Section 36 of the Independent Police Investigative Directorate Act 1 of 2011 amended DVA section 18(4)–(5), replacing the ICD references with the Civilian Secretariat for Police Service / Secretariat. The current official Justice consolidation uses “Secretariat” in section 18(5)(c) and (d).
+
+The formal model follows the amended Act, not the outdated terminology in the tabling guide. This is a source-quality discrepancy, not a basis to revive the repealed institutional name.
+
+Official Parliament guide:
+https://www.parliament.gov.za/storage/app/media/BusinessPubs/2025/7-july/03-07-2025/Guide_to_Tabling_of_Papers_in_Parliament.pdf
