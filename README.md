@@ -18,7 +18,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 ## Project structure
 
 - `DomesticViolence/Model.lean` — core actors, roles, domestic relationships, violence forms, harm basis, allegations/findings, order kinds and terms, warrants, reporting, arrest thresholds, ECSP deadlines, repository records, offences, privacy constraints and proved invariants, including the 2024 section 17(1)(d) false-declaration offence elements.
-- `DomesticViolence/Definitions.lean` — statutory classes and detailed vocabularies for functionaries, related persons, disability, communication, disclosure, residence, property, weapons and selected conduct mechanisms.
+- `DomesticViolence/Definitions.lean` — semantic declarations for all 51 defined terms in the working consolidated section 1 text, including functionaries, related persons, disability, communication, disclosure, residence, property, weapons and conduct mechanisms. The term-by-term crosswalk is in `source/section-1-definitions-coverage-matrix.md`.
 - `DomesticViolence/Procedure.lean` — case-stage transition relation, final-order routes, service/effectiveness, return-date constraints, variation, appeal and costs.
 - `DomesticViolence/Institutions.lean` — institutional actors, normative-rule records, and a section / inserted-section coverage index.
 - `DomesticViolence/WholeAct.lean` — 35-component Preamble/Act/Schedule inventory, subsection inventory, 92 anchored statutory rules, four Schedule amendment groups, amendment history, and 25 unique typed external-dependency interfaces with explicit version gaps.
