@@ -1080,7 +1080,7 @@ theorem regulation10_requires_24_hour_service_attempt
 
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
-    (hTrigger : r.reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant)
+    (hTrigger : Regulation4ReportingTrigger r)
     (hCompliant : Regulation4Compliant r)
     (hPortal : r.channel = .onlinePortal) : False := by
   have hNotPortal := (hCompliant hTrigger).2.2.2
@@ -1088,8 +1088,7 @@ theorem regulation4_rejects_portal_submission
 
 theorem regulation5_requires_prompt_affidavit
     (r : Regulation5AdultReport)
-    (hTrigger : r.reporterIsAdult ∧
-      r.knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson)
+    (hTrigger : Regulation5ReportingTrigger r)
     (hCompliant : Regulation5Compliant r) :
     r.submittedAsSoonAsPossible ∧ r.affidavitPrepared ∧
       r.affidavitCorrespondsSubstantiallyWithForm3 ∧
