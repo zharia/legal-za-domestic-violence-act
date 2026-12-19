@@ -2868,6 +2868,7 @@ example :
         propertySpecifiedInProtectionOrder := True,
         memberAccompaniesComplainant := True,
         reasonableSafetyStepsTakenDuringCollection := True,
+        memberInvolvedInOwnershipDispute := False,
         privateDwellingToBeEntered := True,
         audibleDemandForAdmissionMade := True,
         occupantInformedOfPurposeOfEntry := True,
