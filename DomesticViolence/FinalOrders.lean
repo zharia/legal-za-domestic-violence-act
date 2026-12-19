@@ -138,6 +138,7 @@ issuance of a final protection order. -/
 structure Section6FinalOrderAdministration where
   finalOrderIssued : Prop
   originalOrderServedOnRespondentWithin48HoursOrAsSoonAsReasonablyPossible : Prop
+  servedByClerkSheriffOrIdentifiedPeaceOfficer : Prop
   certifiedOrderAndOriginalWarrantServedOnComplainant : Prop
   orderAndWarrantForwardedImmediatelyToChosenPoliceStation : Prop
   finalOrderCaptured : Prop
@@ -161,6 +162,8 @@ structure Section6FinalOrderStatus where
   finalOrderIssued : Prop
   existenceAndContentServedOnRespondent : Prop
   setAside : Prop
+  limitedPeriodUnderSection5COr7_7_b : Prop
+  limitedPeriodExpired : Prop
   appealNoted : Prop
   separateSuspensionOrder : Prop
 
@@ -168,7 +171,8 @@ def Section6FinalOrderEffective (f : Section6FinalOrderStatus) : Prop :=
   f.finalOrderIssued ∧ f.existenceAndContentServedOnRespondent
 
 def Section6FinalOrderRemainsInForce (f : Section6FinalOrderStatus) : Prop :=
-  f.finalOrderIssued ∧ ¬ f.setAside
+  f.finalOrderIssued ∧ ¬ f.setAside ∧
+    ¬ (f.limitedPeriodUnderSection5COr7_7_b ∧ f.limitedPeriodExpired)
 
 def Section6AppealDoesNotAutomaticallySuspend
     (f : Section6FinalOrderStatus) : Prop :=
