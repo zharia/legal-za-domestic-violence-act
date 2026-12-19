@@ -220,3 +220,6 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 
 **Source title fidelity:** Form and regulation titles in the two typed registers have been cross-checked against the official R.3289 Gazette arrangement and corrected to match the printed wording. The Arrangement of Regulations is at printed pages 266–267; the Arrangement of Forms is at printed pages 267–268. These arrangement pages are not represented as the page boundaries of the individual form templates.
+
+
+**Exact-source regression:** The R.3289 form and regulation registers have been reconciled to the official Gazette's Arrangement of Forms and Arrangement of Regulations. Selected title assertions are part of the Lean verification module. The amendment chronology distinguishes s 19A's immediate commencement from the later general commencement and does not assign a commencement date to uncommenced s 6A.
