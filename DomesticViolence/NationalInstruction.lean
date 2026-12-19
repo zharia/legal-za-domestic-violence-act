@@ -942,6 +942,21 @@ def NIProtectionOrderRecordControlCompliant
       f.fileAccessibleAfterHours ∧
       f.RegistrationAndRecordControlProcedureFollowed))
 
+/-- Topic 16(9)–(10): inspection and disposal remain governed by the
+existing SAPS inspection prescripts and approved disposal authorisation. -/
+structure NIIncidentRecordGovernanceFacts where
+  domesticViolenceRecordsExist : Prop
+  recordsInspected : Prop
+  inspectionPrescriptsFollowed : Prop
+  recordsDisposed : Prop
+  approvedDisposalAuthorisationFollowed : Prop
+
+def NIIncidentRecordGovernanceCompliant
+    (f : NIIncidentRecordGovernanceFacts) : Prop :=
+  (f.domesticViolenceRecordsExist →
+    (f.recordsInspected ∧ f.inspectionPrescriptsFollowed)) ∧
+  (f.recordsDisposed → f.approvedDisposalAuthorisationFollowed)
+
 /-- Topics 17–18: monthly misconduct returns follow the instruction's
 third/seventh/tenth working-day chain; disciplinary outcomes are reported
 within 48 hours after the commander becomes aware. -/
