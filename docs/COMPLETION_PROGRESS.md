@@ -618,3 +618,8 @@ Added a typed judicial-assessment model for the five s 1(1) close-relationship c
 
 
 The close-relationship route is additionally bound to the same complainant and respondent identifiers held by the DomesticRelationship record. Verification accepts a matching pair and rejects a mismatched respondent, preventing reuse of a judicial finding across different parties.
+
+
+## Section 2 assistance and rights notice — 19 December 2026
+
+Formalised s 2(a)–(c) in Section2AssistanceAssessment. The model distinguishes the unconditional duty to render assistance required by the circumstances (including shelter and medical arrangements where required) from the reasonable-possibility qualifications that apply to handing over the prescribed notice and explaining it. The notice must be in the complainant's chosen official language; explanation includes remedies and the criminal-complaint right where applicable. Added a positive boundary case where notice/explanation are not reasonably possible but assistance remains required, plus negative tests for failures where those steps were reasonably possible. The response-timing reasonableness and incident-specific assistance remain explicit evidence inputs. Source mapping: source/section-2-assistance-and-rights-notice-audit.md.
