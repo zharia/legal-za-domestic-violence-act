@@ -12,9 +12,9 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Active milestone gate — 20 December 2026
+## Active execution priority — 20 December 2026
 
-The current execution gate is **A: authoritative reconstruction of the principal Act**. A1/A2 remain open: the existing amendment chronology and provision crosswalk are partial, not a complete consolidated-text reconstruction or historical version model. New implementation work is therefore restricted to A1–A3/A5 until the Act source baseline is reconciled. Downstream B–E work already in the repository is retained as partial implementation and is not treated as source-complete. The latest A1/A2 increments audit Act 14 of 2021 ss 3–8, 9–18 and 19–28 (DVA ss 2(c), 2A, 2B, 3, 3A, 4, 4A, 5–13, 15–20, 18A–18B and 19A), plus the four-row Schedule. Original and amending Gazette page images for DVA ss 2–9 have now received targeted visual inspection, alongside prior page-image tranches for ss 10–22 and s 1. The s 7–9 pass corrected omitted wording in s 8(4)(c), related-person categories in s 9(1)(a)–(b), and minor s 7 transcription defects. These are bounded source checks, not a complete Act redline or external-Act formalisation; see `source/sections-7-to-9-gazette-transcription-audit.md`. See the [milestone plan audit and active gate](docs/OUTSTANDING_WORK_CHECKLIST.md#milestone-plan-audit-and-active-gate--19-december-2026).
+The current workstream is **B: substantive formalisation of the Domestic Violence Act itself**. This follows the user's explicit direction to stop character-level Act reconciliation and resume provision-level legal semantics. Work proceeds from the existing statutory text, amendment maps and provision-specific source audits. Do not undertake character-level/token-level redlines or further transcription passes unless expressly reauthorised. A1/A2 source-corpus limitations remain open and visible; they are not treated as complete, but do not suspend formalisation of provisions with an adequate source basis. The active B work is to replace descriptive catalogue entries with typed legal predicates and transitions, correct actor/modality/condition gaps, add positive/negative/boundary regressions, and synchronise ontology and traceability. The controlling item register remains [the checklist](docs/OUTSTANDING_WORK_CHECKLIST.md).
 
 ## Build and run
 
