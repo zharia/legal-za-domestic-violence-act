@@ -33,12 +33,18 @@ def NIComplaintReceptionCompliant (f : NIComplaintReceptionFacts) : Prop :=
   f.reportReceivedByCSCOrMember ∧ f.reportTreatedSeriously ∧
     f.noComplainantTurnedAway ∧ f.actionTakenUnderParagraph8
 
-/-- Topic 10: the instruction's private-premises entry procedure supplements
-the Act and preserves the statutory purpose, audible demand and necessity
-limits. -/
+/-- Topic 10(2)(a)–(b): the no-warrant private-residence entry power
+has two cumulative gateways: information that an offence containing an
+element of violence was committed against the complainant, and the SAPS
+member's reasonable suspicion that a person who may furnish information
+about that offence is in the private residence. Exercise remains permissive.
+An entry under this paragraph is confined to interrogation/obtaining a
+statement and requires an audible demand and notice of purpose. -/
 structure NIPrivatePremisesEntryFacts where
   informationOfViolentOffenceAgainstComplainant : Prop
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
+  personWhoMayFurnishInformationInPrivateResidence : Prop
+  entryWithoutWarrantUnderParagraph10_2 : Prop
   entryForInterrogationAndStatementOnly : Prop
   audibleDemandForAdmission : Prop
   purposeOfEntryAnnounced : Prop
@@ -46,14 +52,20 @@ structure NIPrivatePremisesEntryFacts where
   forceUsed : Prop
   forceNecessityAssessment : NecessityAssessment
 
+def NIParagraph10_2EntryPowerAvailable
+    (f : NIPrivatePremisesEntryFacts) : Prop :=
+  f.informationOfViolentOffenceAgainstComplainant ∧
+    f.reasonableSuspicionAssessment.SAPSMemberDetermined ∧
+    f.personWhoMayFurnishInformationInPrivateResidence
+
 def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
-  (f.informationOfViolentOffenceAgainstComplainant ∧
-    f.reasonableSuspicionAssessment.Determined ∧
-    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember →
-      (f.entryForInterrogationAndStatementOnly ∧
-        f.audibleDemandForAdmission ∧ f.purposeOfEntryAnnounced)) ∧
+  (f.entryWithoutWarrantUnderParagraph10_2 →
+    (NIParagraph10_2EntryPowerAvailable f ∧
+      f.entryForInterrogationAndStatementOnly ∧
+      f.audibleDemandForAdmission ∧ f.purposeOfEntryAnnounced)) ∧
   (f.forceUsed →
-    (f.occupierRefusesAdmission ∧
+    (f.entryWithoutWarrantUnderParagraph10_2 ∧
+      f.occupierRefusesAdmission ∧
       f.forceNecessityAssessment.Determined ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember))
 
