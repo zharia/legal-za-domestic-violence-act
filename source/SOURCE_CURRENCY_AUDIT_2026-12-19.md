@@ -100,7 +100,7 @@ This audit did not establish:
 - all six-monthly section 18(5) reports;
 - full paragraph-by-paragraph legal reconciliation of the principal Act, Schedule and all regulations;
 - complete field-level executable schemas for Forms 1–42 and Form 6A;
-- complete external-enactment provision interfaces/effective intervals; or
+- complete external-enactment provision interfaces/effective intervals (the 25-entry typed register is at source/external-dependency-interface-register.md; 24 effective intervals remain unverified); or
 - independent South African legal review.
 
 The controlling task map is `docs/OUTSTANDING_WORK_CHECKLIST.md`; progress and exact-code CI evidence are recorded in `docs/COMPLETION_PROGRESS.md`.
