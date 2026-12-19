@@ -93,3 +93,14 @@ Official sources:
 - https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm
 
 **Currency consequence:** the previous description of the 2023 Justice consolidation as the current operative text was incomplete. The amendment chronology must include Act 15 of 2023 and the principal Act must be reconstructed from the base consolidation plus subsequent amendment Acts/Gazettes. This is a targeted amendment finding, not a complete Gazette-currency certificate.
+
+
+### 7. Ministerial transfer cross-check and bounded subsequent-instrument search
+
+The official Proclamation 199 of 2024 PDF was checked directly. Its operative clause transfers the administration and statutory powers/functions listed in the schedule from the former Cabinet member immediately before the President assumed office on 19 June 2024 to the successor Cabinet member. The Domestic Violence Act entry is on Gazette page 242 and names the Minister of Justice and Correctional Services as transferor and the Minister of Justice and Constitutional Development as transferee. The Gazette publication date (11 October 2024) is therefore not the effective date used by the model.
+
+The official Justice constitutional amendments index was also checked for subsequent section 97 transfer instruments. It lists the relevant 2024 transfer proclamations but the bounded search did not identify a later transfer of the Domestic Violence Act portfolio through 19 December 2026. This is a dated search result, not proof that no later instrument exists outside the searched index. The model retains the 19 June 2024 effective date and the repository-wide Gazette currency audit remains open.
+
+Official evidence:
+- Proclamation 199 of 2024, GG 51368, schedule p. 242: https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf
+- Justice constitutional amendments index: https://www.justice.gov.za/legislation/constitution/amendments.html
