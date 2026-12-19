@@ -410,3 +410,8 @@ The source audit `source/act14-2021-sections-19-to-26-amendment-audit.md` now re
 ### Latest source increment — sections 4–6 page-image verification
 
 The audit `source/sections-4-to-6-historical-text-lineage-audit.md` now records visual inspection of original Act 116/1998 GG 19537 folios 8 and 10, Act 55/2003 GG 26206 folio 16, and selected Act 14/2021 GG 45824 folios 22, 24, 28, 30, 32, 40 and 42. This verifies the cited original procedural text, the former s 5(1A) insertion and the 2021 whole-section substitutions of ss 4–6. It is targeted page-image verification, not a complete token-level redline; A1/A2 remain open. No Lean code or tests changed.
+
+
+### Latest source increment — sections 2–3 page-image verification
+
+The audit `source/sections-2-and-3-historical-text-lineage-audit.md` now records visual inspection of original Act 116/1998 GG 19537 folio 6 and Act 14/2021 GG 45824 folios 18, 20 and 22. This confirms the original s 2–3 structure, the limited s 2(c) substitution, the whole-s 3 substitution and the s 3A insertion. It is targeted page-image verification, not a complete token-level redline; A1/A2 remain open. No Lean code or tests changed.

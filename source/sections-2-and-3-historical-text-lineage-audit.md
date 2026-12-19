@@ -62,3 +62,17 @@ The current repository transcription preserves the unamended s 2(a) and (b) assi
 - Obtain independent South African legal review. No such review is claimed here.
 
 **Verification boundary:** source/documentation-only. No Lean code, ontology or tests changed; no build or CI result is claimed.
+
+
+## Page-image verification increment — 20 December 2026
+
+The original Act and the relevant 2021 amending provisions for DVA ss 2–3 have now been visually checked against the Gazette facsimiles, rather than relying solely on their extracted text layers.
+
+- **Original Act 116/1998, GG 19537:** printed folio 6 (PDF page index 3) was visually inspected. It confirms the operative structure of s 2(a)–(c): the SAPS assistance duty, conditional notice handover and conditional explanation of the notice; and original s 3's single discretionary warrantless-arrest power, with the respondent, incident-scene, reasonable-suspicion and violence-element conditions.
+- **Act 14/2021, GG 45824:** printed folio 18 (PDF page index 8) was visually inspected for s 3's substitution of DVA s 2(c), including the enacted replacement of “his or her” with “their”, and the separate insertion heading for ss 2A and 2B. Printed folio 20 (PDF page index 9) was visually inspected for s 5's whole-section substitution of DVA s 3. It confirms the new s 3(1) discretionary route, s 3(2) mandatory route, and s 3(3) assistance duties imposed on non-SAPS peace officers. Printed folio 22 (PDF page index 10) was visually inspected to confirm s 6 inserts s 3A after s 3.
+- **Operation and version:** Act 14 s 3 substitutes only DVA s 2(c); it does not replace s 2(a) or (b). Act 14 s 5 expressly substitutes the whole of s 3. Act 14 s 6 inserts s 3A. These provisions commenced on 14 April 2023 under Proclamation R.117/2023; the proclamation's s 6A exception does not defer them.
+- No additional transcription defect was identified in this targeted visual pass. The existing lineage conclusions remain unchanged.
+
+**Coverage qualification:** the images verify the original s 2–3 text and the cited amendment operations/structures. The page 18 inspection is not a complete visual audit of all the separately inserted s 2A–2B text, and the page 22 inspection is directed to the s 3A insertion heading and text, not a whole-Act redline. No character-by-character retained-text comparison is claimed.
+
+**Verification boundary:** source/documentation-only. No Lean declarations, ontology entries or tests changed. The exact-head CI run 1985 passed at parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; this new documentation commit requires its own exact-head CI. A1/A2 remain open.

@@ -969,3 +969,8 @@ The original-to-current version sequence for DVA ss 13–22 is recorded in `sour
 ## Sections 4–6 page-image source verification — 20 December 2026
 
 For DVA ss 4–6 and the intermediate former s 5(1A), the source audit `source/sections-4-to-6-historical-text-lineage-audit.md` now records direct visual inspection of original Act 116/1998 GG 19537 folios 8 and 10; Act 55/2003 GG 26206 folio 16, s 19; and selected Act 14/2021 GG 45824 folios 22, 24, 28, 30, 32, 40 and 42. This strengthens the source-version evidence for the original procedural text, the 2003 insertion, and the 2021 whole-section substitutions. It remains source-level traceability: no complete declaration-by-declaration or regression mapping is asserted, and no B item is closed.
+
+
+## Sections 2–3 page-image source verification — 20 December 2026
+
+For DVA ss 2(a)–(c), 3(1)–(3) and inserted s 3A, the source audit `source/sections-2-and-3-historical-text-lineage-audit.md` now records visual inspection of original Act 116/1998 GG 19537 printed folio 6 and Act 14/2021 GG 45824 printed folios 18, 20 and 22. The images corroborate the original s 2 and s 3 structures, the limited substitution of s 2(c), the whole-section substitution of s 3 and the insertion of s 3A. This is source-level traceability only; no complete Lean declaration/test mapping is asserted and no B item is closed.

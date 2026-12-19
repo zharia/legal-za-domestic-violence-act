@@ -1786,3 +1786,15 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Updated the dedicated source audit, A1/A2 checklist record, original-Gazette reconciliation and source-to-Lean traceability. No Lean code, ontology or tests changed.
 
 **Verification boundary:** source/documentation-only. This is targeted visual inspection of the cited pages, not a complete page-by-page inspection of every inserted provision or a full token-level redline. No local Lean build was run. The prior exact-head CI run 50553484313 passed at parent commit `65bef08a107b1a6ecf2b74516f7f6790afc12718`; it does not verify this new documentation commit. A1/A2 remain open.
+
+
+## A1/A2 — Sections 2–3 page-image verification (20 December 2026)
+
+**DVA anchors:** ss 2(a)–(c), 3(1)–(3), and inserted s 3A. **Checklist anchors:** A1 and A2. **Acceptance advanced:** visually inspect the original DVA wording and the page images of the 2021 amendment operations; reconcile retained, substituted and inserted provisions and their effective boundary.
+
+- Inspected original Act 116/1998, GG 19537, printed folio 6. The image confirms the original s 2 assistance/notice structure and the single discretionary s 3 warrantless-arrest rule.
+- Inspected Act 14/2021, GG 45824, printed folio 18 for s 3's substitution of DVA s 2(c) and the separate s 2A/2B insertion heading; printed folio 20 for s 5's whole-section substitution of DVA s 3; and printed folio 22 for s 6's insertion of s 3A.
+- Confirmed the amendment boundary: s 2(a)–(b) remain unchanged in the checked instrument; s 2(c) is substituted; s 3 is wholly substituted; s 3A is inserted. The relevant amendments commenced 14 April 2023 under Proclamation R.117/2023; s 6A's exception does not defer them.
+- No additional transcription defect was identified. Updated the dedicated source audit, checklist, traceability, README and original-Gazette reconciliation. No Lean code, ontology or tests changed.
+
+**Verification boundary:** targeted primary-source/page-image and documentation work only. The images are not a full token-level redline; inserted ss 2A–2B are not fully page-image audited by this increment. CI run 1985 passed at parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; no exact-head CI result is claimed for this new documentation commit. A1/A2 remain open.
