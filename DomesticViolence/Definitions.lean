@@ -258,6 +258,112 @@ theorem educator_extracurricular_appointment_does_not_disqualify
     (e : EducatorQualification) (h : IsDvaEducator e) :
     IsDvaEducator e := h
 
+/-! ## Imported office, appointment and repository terms (s 1) -/
+
+/-- The DVA court definition is limited to a district magistrates' court
+within the Magistrates' Courts Act framework. -/
+structure CourtQualification where
+  isMagistratesCourt : Prop
+  isForDistrict : Prop
+  contemplatedByMagistratesCourtsAct : Prop
+
+def IsDvaCourt (c : CourtQualification) : Prop :=
+  c.isMagistratesCourt ∧ c.isForDistrict ∧
+  c.contemplatedByMagistratesCourtsAct
+
+structure ClerkQualification where
+  appointedUnderMagistratesCourtsActSection13 : Prop
+  isAssistantClerkSoAppointed : Prop
+
+def IsDvaClerkOfCourt (c : ClerkQualification) : Prop :=
+  c.appointedUnderMagistratesCourtsActSection13 ∨
+  c.isAssistantClerkSoAppointed
+
+structure SheriffQualification where
+  appointedUnderSheriffsActSection2 : Prop
+  actingSheriffAppointedUnderSection5 : Prop
+
+def IsDvaSheriff (s : SheriffQualification) : Prop :=
+  s.appointedUnderSheriffsActSection2 ∨
+  s.actingSheriffAppointedUnderSection5
+
+structure SocialWorkerQualification where
+  registeredUnderSocialServiceProfessionsActSection17 : Prop
+
+def IsDvaSocialWorker (s : SocialWorkerQualification) : Prop :=
+  s.registeredUnderSocialServiceProfessionsActSection17
+
+structure PeaceOfficerQualification where
+  qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 : Prop
+
+def IsDvaPeaceOfficer (p : PeaceOfficerQualification) : Prop :=
+  p.qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1
+
+structure SAPSMemberQualification where
+  qualifiesAsMemberUnderSAPSActSection1 : Prop
+
+def IsDvaSAPSMember (m : SAPSMemberQualification) : Prop :=
+  m.qualifiesAsMemberUnderSAPSActSection1
+
+structure DirectorGeneralQualification where
+  holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice : Prop
+
+def IsDvaDirectorGeneral (d : DirectorGeneralQualification) : Prop :=
+  d.holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice
+
+structure MinisterQualification where
+  cabinetMemberResponsibleForAdministrationOfJustice : Prop
+
+def IsDvaMinister (m : MinisterQualification) : Prop :=
+  m.cabinetMemberResponsibleForAdministrationOfJustice
+
+/-- Capture is not mere upload: the document is stored in the integrated
+repository using both the manner and format provided by s 6A(3)(i) directives. -/
+structure CaptureQualification where
+  document : DocumentId
+  integratedRepositoryEstablishedUnder6A : Prop
+  prescribedMannerUnder6A3i : Prop
+  prescribedFormatUnder6A3i : Prop
+  documentStoredInRepository : Prop
+
+def IsDvaCapture (c : CaptureQualification) : Prop :=
+  c.integratedRepositoryEstablishedUnder6A ∧
+  c.prescribedMannerUnder6A3i ∧
+  c.prescribedFormatUnder6A3i ∧
+  c.documentStoredInRepository
+
+structure IntegratedRepositoryQualification where
+  establishedUnderSection6A : Prop
+  forDomesticViolenceProtectionOrders : Prop
+
+def IsDvaIntegratedElectronicRepository
+    (r : IntegratedRepositoryQualification) : Prop :=
+  r.establishedUnderSection6A ∧ r.forDomesticViolenceProtectionOrders
+
+/-- “Prescribed” is a reference to a regulation made under section 19. -/
+structure PrescribedMatter where
+  providedForBySection19Regulation : Prop
+
+def IsDvaPrescribed (p : PrescribedMatter) : Prop :=
+  p.providedForBySection19Regulation
+
+/-- The definition of “this Act” includes regulations made under it. -/
+def DvaActIncludesRegulations : Prop := True
+
+/-- Protection-order status is context-sensitive: an interim order issued
+under s 5 is within the general definition, but s 6 expressly excludes an
+interim protection order when that section uses the term. -/
+structure ProtectionOrderDefinitionAssessment where
+  issuedUnderSection5 : Prop
+  issuedUnderSection6 : Prop
+  interimProtectionOrder : Prop
+  termUsedInSection6 : Prop
+
+def IsDvaProtectionOrder (p : ProtectionOrderDefinitionAssessment) : Prop :=
+  (p.issuedUnderSection5 ∨ p.issuedUnderSection6) ∧
+  (¬ p.termUsedInSection6 ∨ ¬ p.interimProtectionOrder)
+
+
 
 inductive ResidenceKind
   | building | house | room | shed | hut | tent | mobileHome | caravan | boat | otherPlace
