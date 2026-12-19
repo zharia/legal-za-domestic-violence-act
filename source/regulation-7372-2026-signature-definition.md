@@ -36,3 +36,11 @@ Regression coverage includes:
 The Gazette's operative text is the primary source. This record is a structured interpretation of the inserted definition, not an exhaustive ECT Act formalisation and not a conclusion that any particular document has been validly executed. The ECT Act interface, form-specific signature requirements, proof of signer identity/authority, and evidentiary authentication remain separate questions.
 
 **Verification state:** source text verified against the official one-page Gazette PDF on 19 December 2026; Lean regression added. Exact-code CI must pass before this increment is described as CI-verified.
+
+## Parliamentary tabling and referral
+
+The amended regulations were tabled under the corrected entry in Parliament's ATC No. 68–2026 (21 April 2026, p. 4), which expressly replaces item 2(a) in ATC No. 44–2026 (12 March 2026). The corrected entry identifies “Amended Domestic Violence Regulations 2026” as the paper tabled on 12 March. The original 12 March entry had mistakenly identified the paper as amended NPA policy directives; the correction must be respected. ATC No. 79–2026 (8 May 2026, p. 3) refers R.7372 to the Portfolio Committee on Justice and Constitutional Development.
+
+The corrected parliamentary record supports a 12 March 2026 submission before Gazette publication on 17 April 2026, satisfying the apparent prior-submission sequence in s 19(2)(a), subject to obtaining the underlying Ministerial submission/receipt record. It was nevertheless submitted after the s 19A(2)(a) twelve-month period ending 25 January 2023. No s 19A(2)(b) failure report and reasons due before the end of February 2023, or later reports at intervals Parliament determined, have been located. Section 19A(2)(c) preserves validity of late-submitted regulations made thereafter; it does not remove the reporting obligation.
+
+The original 12 March ATC entry, as corrected, is not evidence that the amended NPA policy directives were tabled on 12 March. The separate Ministerial statement of 3 December 2025 is retained as evidence of a 2025 tabling statement about the National Policy Directives on Domestic Violence for prosecutors.
