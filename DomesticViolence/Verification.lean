@@ -1568,3 +1568,29 @@ example : form6AnnexureLabels.length = 5 :=
   form6_annexure_index_has_five_slots
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## National Instruction V04.00 page-located topic coverage -/
+
+example : nationalInstruction7TopicEntries.length = 21 :=
+  national_instruction_topic_entries_count
+
+example :
+    nationalInstruction7TopicEntries.map NationalInstructionTopicEntry.title =
+      nationalInstruction7Topics :=
+  national_instruction_topic_entries_match_contents_titles
+
+example :
+    nationalInstruction7TopicEntries.map NationalInstructionTopicEntry.number =
+      (List.range 21).map (fun n => n + 1) :=
+  national_instruction_topic_numbers_contiguous
+
+example :
+    nationalInstruction7TopicEntries.all
+      (fun topic => decide (topic.firstPage ≤ topic.lastPage ∧
+        topic.lastPage ≤ revisedNationalInstruction7.pageCount)) = true :=
+  national_instruction_topic_pages_within_source
+
+end DomesticViolenceAct
