@@ -95,3 +95,16 @@ Official NPA Annual Report 2024/25:
 https://www.npa.gov.za/sites/default/files/uploads/NPA%202025%20Annual%20Report_2025_v14b.pdf
 
 These are distinct evidence categories: a national GBV policy-directive programme, a SOCA operational protocol for TCCs, and a Gauteng divisional circular. They must not be assumed to be identical to one another or to the Part 28 National Policy Directives on Domestic Violence that the Minister said were tabled during 2025. The full national directive text, the 2024 circular, issue/approval dates and parliamentary submission records remain required.
+
+
+### 2.6 Correction to the 12 March 2026 ATC entry — not proof of NPA directive tabling
+
+ATC No. 44–2026 (12 March 2026, p. 4) originally listed “Amended National Prosecuting Authority Policy Directives, issued in terms of section 18(2), read with section 18(5)”. ATC No. 68–2026 (21 April 2026, p. 4) expressly states that its entry replaces item 2(a) under the Minister's tablings in the 12 March ATC, and the replacement identifies “Amended Domestic Violence Regulations 2026” under s 19(1).
+
+The 12 March entry therefore cannot be relied upon as proof that the amended NPA policy directives were tabled on that date. The correction identifies the amended regulations as the item. The Minister's separate statement on 3 December 2025 remains evidence that the National Policy Directives on Domestic Violence for prosecutors were tabled during 2025, but the exact 2025 ATC paper and submission record remain outstanding.
+
+Official ATC No. 44–2026:
+https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wgbmnqipla5yuvb2hhlpm7mnpeg5.pdf
+
+Official correction, ATC No. 68–2026:
+https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wghxhbaiuiisinaycpyfjmcjeozt.pdf
