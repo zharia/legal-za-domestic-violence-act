@@ -1319,3 +1319,6 @@ Corrected `NIMemberSceneAttendanceCompliant`: assistance is now required only wh
 ### C8 — Removal of unused aggregate assistance abstraction (19 December 2026)
 
 Removed unused `NIAssistanceFacts` / `NIAssistanceCompliant`, which combined distinct topic 11–14 duties as unconditional conjuncts. Repository search confirmed no callers. The paragraph-specific assistance, shelter, medical, Form 1 and language models remain in place with their own triggers and qualifications. Code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0`; CI pending. C8 remains open.
+
+
+**CI confirmation:** code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518353768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518353768). The cleanup is verified; later documentation-only commits are not claimed as exact-head CI-tested.
