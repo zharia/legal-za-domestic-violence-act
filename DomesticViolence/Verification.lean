@@ -5834,14 +5834,33 @@ example : form42Fields.length = 5 := by decide
 
 /-! ## National Instruction V04.00 additional topic 6–21 operational controls -/
 
+/-- Radio-control contact details are not a universal station duty:
+the obligation applies when the station belongs to a multi-station area. -/
 example :
     NIStationCommanderOperationalControlsCompliant
       { supportDirectoryReviewedAtLeastEverySixMonths := True
         directoryCopiesAvailableInCSCAndPatrolVehicles := True
         localStationOrdersIssued := True
+        multiStationRadioControlAreaExists := False
+        radioControlRoomGivenRelevantContactDetails := False
+        membersReceiveRegularDomesticViolenceTraining := True } ∧
+    NIStationCommanderOperationalControlsCompliant
+      { supportDirectoryReviewedAtLeastEverySixMonths := True
+        directoryCopiesAvailableInCSCAndPatrolVehicles := True
+        localStationOrdersIssued := True
+        multiStationRadioControlAreaExists := True
         radioControlRoomGivenRelevantContactDetails := True
+        membersReceiveRegularDomesticViolenceTraining := True } ∧
+    ¬ NIStationCommanderOperationalControlsCompliant
+      { supportDirectoryReviewedAtLeastEverySixMonths := True
+        directoryCopiesAvailableInCSCAndPatrolVehicles := True
+        localStationOrdersIssued := True
+        multiStationRadioControlAreaExists := True
+        radioControlRoomGivenRelevantContactDetails := False
         membersReceiveRegularDomesticViolenceTraining := True } := by
-  simp [NIStationCommanderOperationalControlsCompliant]
+  constructor
+  · simp [NIStationCommanderOperationalControlsCompliant]
+  constructor <;> simp [NIStationCommanderOperationalControlsCompliant]
 
 example :
     NIAssistanceDocumentationCompliant
