@@ -3468,6 +3468,112 @@ example :
   simp [NIProtectionOrderServiceCompliant]
 
 
+
+/-! ## National Instruction topic 20 member-involved incident regressions -/
+
+/-- SAPS 508(c) uses two separate 48-hour clocks and four distinct
+recipients; missing any recipient defeats the reporting duty. -/
+example :
+    NI508cMemberRespondentReportingCompliant
+      { anotherMemberAllegedRespondent := True,
+        attendingMemberPocketBookEntryMade := True,
+        attendingMemberReportedToCommander := True,
+        attendingMemberCommanderInformed := True,
+        SAPS508cCompleted := True,
+        SAPS508cForwardedToRespondentMemberCommander := True,
+        SAPS508cForwardedWithin48HoursOfBeingInformed := True,
+        respondentMemberCommanderReceived508c := True,
+        copiesForwardedWithin48HoursOfReceipt := True,
+        copyToProvincialHeadVisiblePolicing := True,
+        copyToProvincialHeadDisciplineManagement := True,
+        copyToProvincialHeadHealthAndWellness := True,
+        copyToRelevantDistrictCommissioner := True } ∧
+    ¬ NI508cMemberRespondentReportingCompliant
+      { anotherMemberAllegedRespondent := True,
+        attendingMemberPocketBookEntryMade := True,
+        attendingMemberReportedToCommander := True,
+        attendingMemberCommanderInformed := True,
+        SAPS508cCompleted := True,
+        SAPS508cForwardedToRespondentMemberCommander := True,
+        SAPS508cForwardedWithin48HoursOfBeingInformed := True,
+        respondentMemberCommanderReceived508c := True,
+        copiesForwardedWithin48HoursOfReceipt := True,
+        copyToProvincialHeadVisiblePolicing := True,
+        copyToProvincialHeadDisciplineManagement := True,
+        copyToProvincialHeadHealthAndWellness := False,
+        copyToRelevantDistrictCommissioner := True } := by
+  constructor <;> simp [NI508cMemberRespondentReportingCompliant]
+
+/-- A member subject to a protection order or domestic-violence charge
+must report it and trigger command review; a statutory firearm
+disqualification prevents issue. -/
+example :
+    NIMemberRespondentFirearmControlCompliant
+      { protectionOrderIssuedAgainstMember := True,
+        domesticViolenceChargeLaidAgainstMember := False,
+        memberReportedToCommander := True,
+        copyOfOrderOrChargeDetailsProvided := True,
+        commanderConsideredPlacementAwayFromDVComplainants := True,
+        commanderInvestigatedOfficialFirearmAuthorisation := True,
+        decisionAndMotivationRecorded := True,
+        decisionReportedToDistrictCommissioner := True,
+        decisionReportedToProvincialCommissioner := True,
+        NI4Of2016FirearmPermitProcedureFollowed := True,
+        NI3Of2019FirearmFitnessProcedureFollowed := True,
+        memberDisqualifiedUnderFCASection9_2_d_to_pOr102Or103 := True,
+        firearmIssuedToMember := False } ∧
+    ¬ NIMemberRespondentFirearmControlCompliant
+      { protectionOrderIssuedAgainstMember := True,
+        domesticViolenceChargeLaidAgainstMember := False,
+        memberReportedToCommander := True,
+        copyOfOrderOrChargeDetailsProvided := True,
+        commanderConsideredPlacementAwayFromDVComplainants := True,
+        commanderInvestigatedOfficialFirearmAuthorisation := True,
+        decisionAndMotivationRecorded := True,
+        decisionReportedToDistrictCommissioner := True,
+        decisionReportedToProvincialCommissioner := True,
+        NI4Of2016FirearmPermitProcedureFollowed := True,
+        NI3Of2019FirearmFitnessProcedureFollowed := True,
+        memberDisqualifiedUnderFCASection9_2_d_to_pOr102Or103 := True,
+        firearmIssuedToMember := True } := by
+  constructor <;> simp [NIMemberRespondentFirearmControlCompliant]
+
+/-- A sworn unfitness statement or commander's own awareness triggers
+precautionary removal of official and private firearms pending inquiry. -/
+example :
+    NICommanderPrecautionaryFirearmDispossessionCompliant
+      { swornStatementAllegesMemberUnfitUnderFCASection102_1 := True,
+        commanderOtherwiseAwareMemberUnfit := False,
+        officialFirearmTakenFromMember := True,
+        privateFirearmsTakenFromMember := True,
+        dispossessionPendingSection102Inquiry := True } ∧
+    ¬ NICommanderPrecautionaryFirearmDispossessionCompliant
+      { swornStatementAllegesMemberUnfitUnderFCASection102_1 := True,
+        commanderOtherwiseAwareMemberUnfit := False,
+        officialFirearmTakenFromMember := True,
+        privateFirearmsTakenFromMember := False,
+        dispossessionPendingSection102Inquiry := True } := by
+  constructor <;> simp [NICommanderPrecautionaryFirearmDispossessionCompliant]
+
+/-- A member complainant follows SAPS 508(d) reporting and receives
+available support information; member-incident forms remain confidential. -/
+example :
+    NI508dMemberComplainantReportingCompliant
+      { complainantIsSAPSMember := True,
+        SAPS508dCompleted := True,
+        sentToProvincialHeadVisiblePolicing := True,
+        sentToProvincialHeadDisciplineManagement := True,
+        sentToRelevantDistrictCommissioner := True } ∧
+    NIMemberComplainantSupportAndConfidentialityCompliant
+      { memberIsComplainant := True,
+        commanderInformedMemberOfAvailableSupportServices := True,
+        commanderEncouragedSupportServiceUse := True,
+        SAPS508cOr508dCompleted := True,
+        SAPS508cOr508dTreatedConfidentially := True } := by
+  constructor <;> simp [NI508dMemberComplainantReportingCompliant,
+    NIMemberComplainantSupportAndConfidentialityCompliant]
+
+
 end DomesticViolenceAct
 
 
