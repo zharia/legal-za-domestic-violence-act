@@ -44,6 +44,8 @@ def main : IO Unit := do
   IO.println s!"Section 18B statutory subject areas: {section18BRequiredSubjects.length}"
   IO.println "Section 18B final instrument evidence: unresolved; draft/development evidence distinguished"
   IO.println s!"Section 18B Cabinet portfolios to consult: {section18BRequiredCabinetPortfolios.length}"
+  IO.println s!"Section 18B issuing departments: {section18BDepartments.length}"
+  IO.println "Section 18B service, shelter, risk and discipline requirements: operational acceptance model"
   IO.println s!"Section 18(5) first submission deadline: {section18FirstSubmissionDeadline.day}/{section18FirstSubmissionDeadline.month}/{section18FirstSubmissionDeadline.year}"
   IO.println s!"Section 19A failure-report deadline: {section19AFailureReportDeadline.day}/{section19AFailureReportDeadline.month}/{section19AFailureReportDeadline.year}"
   IO.println s!"Revised National Instruction pages (R.3364): {revisedNationalInstruction7.pageCount}"
