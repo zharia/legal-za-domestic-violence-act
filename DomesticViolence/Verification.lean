@@ -3881,6 +3881,54 @@ example :
     niSection25WarrantlessValid]
 
 
+/-- A person appearing before the Registrar can exercise all three
+s 102(3) rights: representation, requesting a statement-maker's attendance,
+and examining a person called. -/
+example :
+    FCASection102AppearanceRightsCompliant
+      { personAppearsPursuantToNotice := True,
+        personElectsLegalRepresentation := True,
+        legalRepresentationPermitted := True,
+        personRequestsRegistrarToCallStatementMaker := True,
+        requestToCallWitnessPermitted := True,
+        witnessCalledUnderSection102_1_or_3b := True,
+        personElectsToExamineCalledPerson := True,
+        examinationOrExaminationByLegalRepresentativePermitted := True } := by
+  simp [FCASection102AppearanceRightsCompliant]
+
+/-- Denying an elected legal representative violates the s 102(3)(a) right. -/
+example :
+    ¬ FCASection102AppearanceRightsCompliant
+      { personAppearsPursuantToNotice := True,
+        personElectsLegalRepresentation := True,
+        legalRepresentationPermitted := False,
+        personRequestsRegistrarToCallStatementMaker := False,
+        requestToCallWitnessPermitted := False,
+        witnessCalledUnderSection102_1_or_3b := False,
+        personElectsToExamineCalledPerson := False,
+        examinationOrExaminationByLegalRepresentativePermitted := False } := by
+  simp [FCASection102AppearanceRightsCompliant]
+
+/-- Section 102(4) applies CPA s 183 to persons called under s 102(2)(a)
+and CPA s 181 to a witness whose appearance is requested under s 102(3)(b). -/
+example :
+    FCASection102WitnessProcedureCompliant
+      { personCalledUnderSection102_2a := True,
+        CPASection183AppliedWithNecessaryChanges := True,
+        witnessAppearanceRequestedUnderSection102_3b := True,
+        CPASection181AppliedWithNecessaryChanges := True } := by
+  simp [FCASection102WitnessProcedureCompliant]
+
+/-- Omitting the incorporated CPA s 183 procedure for a person called
+under s 102(2)(a) is non-compliant. -/
+example :
+    ¬ FCASection102WitnessProcedureCompliant
+      { personCalledUnderSection102_2a := True,
+        CPASection183AppliedWithNecessaryChanges := False,
+        witnessAppearanceRequestedUnderSection102_3b := False,
+        CPASection181AppliedWithNecessaryChanges := False } := by
+  simp [FCASection102WitnessProcedureCompliant]
+
 /-- Operative FCA s 102(2): declaration requires the active sworn
 information, hand-delivered notice, opportunity, due consideration and
 Registrar-satisfaction safeguards. -/
@@ -3949,7 +3997,7 @@ classified as uncommenced; its delivery/tender condition is not treated as
 an operative DVA interface rule. -/
 example :
     FCASection102UncommencedInquiryMayProceed
-      { declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False,
+      { muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False,
         inquiryProceedsAtNotifiedTime := True,
         proofNoticeDulyDeliveredOrTendered := True,
         personCompliesWithNotice := False } := by
