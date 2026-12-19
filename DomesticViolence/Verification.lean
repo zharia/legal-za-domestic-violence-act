@@ -6436,21 +6436,33 @@ example :
 s 22: absent consent, warrant grounds and urgency must both be present. -/
 example :
     ¬ NIChapter2WarrantlessSearchAssessment.Available
-      { consentToSearchAndSeizure := False,
+      { articleWithinFirearmsControlAct110_1Scope := True,
+        articleGrounds := { articleConcernedInOffence := True,
+          articleMayAffordEvidence := False, articleIntendedForOffence := False,
+          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False },
+        consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := False } := by
   simp [NIChapter2WarrantlessSearchAssessment.Available]
 
 example :
     NIChapter2WarrantlessSearchAssessment.Available
-      { consentToSearchAndSeizure := False,
+      { articleWithinFirearmsControlAct110_1Scope := True,
+        articleGrounds := { articleConcernedInOffence := True,
+          articleMayAffordEvidence := False, articleIntendedForOffence := False,
+          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False },
+        consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := True } := by
   simp [NIChapter2WarrantlessSearchAssessment.Available]
 
 example :
     NIChapter2WarrantlessSearchAssessment.Available
-      { consentToSearchAndSeizure := True,
+      { articleWithinFirearmsControlAct110_1Scope := True,
+        articleGrounds := { articleConcernedInOffence := False,
+          articleMayAffordEvidence := False, articleIntendedForOffence := False,
+          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := True },
+        consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
   simp [NIChapter2WarrantlessSearchAssessment.Available]
@@ -6496,5 +6508,94 @@ theorem ni_topic10_4_force_must_comply_with_cpa_section27
     (f : NIIncidentWeaponSeizureFacts)
     (h : NIIncidentWeaponSeizureCompliant f) :
     f.chapter2ForceAssessment.Compliant := h.2.1
+
+
+/-- Consent does not remove the requirement that the article be within
+the Firearms Control Act s 110(1) list and satisfy a CPA s 20 ground. -/
+example :
+    ¬ NIChapter2WarrantlessSearchAssessment.Available
+      { articleWithinFirearmsControlAct110_1Scope := False,
+        articleGrounds := { articleConcernedInOffence := False,
+          articleMayAffordEvidence := False, articleIntendedForOffence := False,
+          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False },
+        consentToSearchAndSeizure := True,
+        reasonableGroundsWarrantWouldIssue := False,
+        delayWouldDefeatObjectOfSearch := False } := by
+  simp [NIChapter2WarrantlessSearchAssessment.Available,
+    NIChapter2ArticleGrounds.Satisfied]
+
+/-- A firearm/ammunition article within the statutory list may meet the
+additional s 20(d) ground only where the person's physical or mental
+condition causes incapacity or danger. -/
+example :
+    NIChapter2WarrantlessSearchAssessment.Available
+      { articleWithinFirearmsControlAct110_1Scope := True,
+        articleGrounds := { articleConcernedInOffence := False,
+          articleMayAffordEvidence := False, articleIntendedForOffence := False,
+          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := True },
+        consentToSearchAndSeizure := True,
+        reasonableGroundsWarrantWouldIssue := False,
+        delayWouldDefeatObjectOfSearch := False } := by
+  simp [NIChapter2WarrantlessSearchAssessment.Available,
+    NIChapter2ArticleGrounds.Satisfied]
+
+/-- The Instruction's lower suspicion formulation can be present without
+the statutory s 3(2) belief threshold. This is recorded as a source conflict,
+not converted into a lawful mandatory-arrest power. -/
+example :
+    NIParagraph10_3cInstructionStatutoryConflict
+      { memberAttendsScene := True,
+        personIsOrWasInDomesticRelationship := True,
+        actOfDomesticViolence := True,
+        offenceConstitutesOffenceInLaw := True,
+        offenceAgainstComplainant := True,
+        respondentAtScene := True,
+        reasonableSuspicionAssessment := {
+          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, reasonableSuspicionFound := True },
+        statutoryReasonableBeliefAssessment := {
+          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, reasonableBeliefFound := True },
+        offenceContainsElementOfViolence := True,
+        moreThanOneRespondentSuspected := False,
+        respondentArrestedWithoutWarrant := False,
+        allSuspectedRespondentsArrested := False,
+        sceneSecured := True, separationNecessary := False,
+        complainantAndRespondentSeparated := False } := by
+  simp [NIParagraph10_3cInstructionStatutoryConflict,
+    NIParagraph10_3cInstructionThreshold, DVASection3_2ArrestRequired,
+    ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
+    ReasonableBeliefAssessment.Valid, ReasonableBeliefAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported]
+
+/-- The Act's s 3(2) mandatory threshold is independently met by the
+supported reasonable-grounds belief; the Instruction's suspicion field is
+not a substitute or an additional statutory jurisdictional fact. -/
+example :
+    DVASection3_2ArrestRequired
+      { memberAttendsScene := True,
+        personIsOrWasInDomesticRelationship := True,
+        actOfDomesticViolence := True,
+        offenceConstitutesOffenceInLaw := True,
+        offenceAgainstComplainant := True,
+        respondentAtScene := True,
+        reasonableSuspicionAssessment := {
+          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False, reasonsRecorded := False },
+          decisionMaker := .sapsMember, reasonableSuspicionFound := False },
+        statutoryReasonableBeliefAssessment := {
+          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
+            relevantFactorsConsidered := True, reasonsRecorded := True },
+          decisionMaker := .sapsMember, reasonableBeliefFound := True },
+        offenceContainsElementOfViolence := True,
+        moreThanOneRespondentSuspected := False,
+        respondentArrestedWithoutWarrant := False,
+        allSuspectedRespondentsArrested := False,
+        sceneSecured := True, separationNecessary := False,
+        complainantAndRespondentSeparated := False } := by
+  simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
 
 end DomesticViolenceAct
