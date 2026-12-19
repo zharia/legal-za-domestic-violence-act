@@ -405,6 +405,94 @@ theorem regulation12_no_interim_order_requires_three_notices
       n.complainantNotifiedHearingDate :=
   h.2.2.2 hNoInterim
 
+
+inductive Regulation14SubpoenaPurpose
+  | witnessAppearance
+  | produceBookDocumentOrObject
+  deriving DecidableEq, Repr
+
+inductive Regulation14ProductionChannel
+  | byHand
+  | electronicallyWhenPractical
+  | onlinePortalWhenPractical
+  deriving DecidableEq, Repr
+
+/-- Regulation 14's subpoena content, service, timing, production, objection
+and audio-visual testimony branches. -/
+structure Regulation14Subpoena where
+  purpose : Regulation14SubpoenaPurpose
+  form14Or15CorrespondsSubstantially : Prop
+  appearanceDateAndTimeIncluded : Prop
+  physicalCourtAddressAndCourtroomIncluded : Prop
+  audiovisualContactIncludedWhenSuitable : Prop
+  consequencesOfNonComplianceIncluded : Prop
+  servedByHandOrElectronically : Prop
+  copyGivenIfServedByHand : Prop
+  purposeExplainedToPersonServed : Prop
+  consequencesExplainedToPersonServed : Prop
+  rightToObjectExplainedForProductionSubpoena : Prop
+  returnOfServiceAndDuplicateSubmittedToClerk : Prop
+  returnAndDuplicateCapturedOnICMSAndRepository : Prop
+  servedAtLeast10DaysBeforeHearing : Prop
+  productionChannel : Regulation14ProductionChannel
+  producedBeforeNoonDayBeforeHearing : Prop
+  objectionRaised : Prop
+  objectionWrittenBeforeNoonDayBeforeHearing : Prop
+  objectionNotifiedToClerkInPersonOrElectronically : Prop
+  objectionGroundsStated : Prop
+  objectorAttendsHearingToRaiseObjection : Prop
+  audiovisualTestimonyUsed : Prop
+  audiovisualLinkSentBeforeHearing : Prop
+  witnessFailsToAttendAudiovisualHearing : Prop
+  proofOfLinkAndAnyResponseSubmittedToCourt : Prop
+  witnessUnableToConnect : Prop
+  inabilityReportedToClerkForAssistance : Prop
+
+def Regulation14Compliant (s : Regulation14Subpoena) : Prop :=
+  s.form14Or15CorrespondsSubstantially ∧
+  s.appearanceDateAndTimeIncluded ∧
+  s.physicalCourtAddressAndCourtroomIncluded ∧
+  s.audiovisualContactIncludedWhenSuitable ∧
+  s.consequencesOfNonComplianceIncluded ∧
+  s.servedByHandOrElectronically ∧
+  s.copyGivenIfServedByHand ∧
+  s.purposeExplainedToPersonServed ∧
+  s.consequencesExplainedToPersonServed ∧
+  (s.purpose = .produceBookDocumentOrObject →
+    s.rightToObjectExplainedForProductionSubpoena) ∧
+  s.returnOfServiceAndDuplicateSubmittedToClerk ∧
+  s.returnAndDuplicateCapturedOnICMSAndRepository ∧
+  s.servedAtLeast10DaysBeforeHearing ∧
+  (s.purpose = .produceBookDocumentOrObject →
+    (s.producedBeforeNoonDayBeforeHearing ∧
+     (s.productionChannel = .byHand ∨
+      s.productionChannel = .electronicallyWhenPractical ∨
+      s.productionChannel = .onlinePortalWhenPractical))) ∧
+  (s.objectionRaised →
+    (s.purpose = .produceBookDocumentOrObject ∧
+     s.objectionWrittenBeforeNoonDayBeforeHearing ∧
+     s.objectionNotifiedToClerkInPersonOrElectronically ∧
+     s.objectionGroundsStated ∧
+     s.objectorAttendsHearingToRaiseObjection)) ∧
+  (s.audiovisualTestimonyUsed →
+    (s.audiovisualLinkSentBeforeHearing ∧
+     (s.witnessFailsToAttendAudiovisualHearing →
+       s.proofOfLinkAndAnyResponseSubmittedToCourt) ∧
+     (s.witnessUnableToConnect →
+       s.inabilityReportedToClerkForAssistance)))
+
+theorem regulation14_subpoena_requires_ten_days_notice
+    (s : Regulation14Subpoena)
+    (h : Regulation14Compliant s) :
+    s.servedAtLeast10DaysBeforeHearing := h.2.2.2.2.2.2.2.2.2.2.2.2
+
+theorem regulation14_production_requires_pre_hearing_deadline
+    (s : Regulation14Subpoena)
+    (h : Regulation14Compliant s)
+    (hProduction : s.purpose = .produceBookDocumentOrObject) :
+    s.producedBeforeNoonDayBeforeHearing :=
+  (h.2.2.2.2.2.2.2.2.2.2.2.2.2 hProduction).1
+
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
