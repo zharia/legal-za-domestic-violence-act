@@ -20,9 +20,9 @@ def NIStationCommanderSupportDirectoryCompliant
     f.feeStatusAndContactParticularsRecorded ∧
     f.directoryCompiledAndKeptAvailableAtStation
 
-/-- Topics 7–9: complaints must be treated seriously, received and acted
-upon; members may not turn a complainant away or divert a criminal charge
-to counselling/conciliation instead of registering a docket. -/
+/-- Topics 7–8: records the basic reception facts and the universal
+no-turn-away rule. The specific dispatch route and topic 11 criminal
+docket obligation are modelled separately with their own triggers. -/
 structure NIComplaintReceptionFacts where
   reportReceivedByCSCOrMember : Prop
   reportTreatedSeriously : Prop
@@ -1344,7 +1344,10 @@ def NIComplaintIntakeDispatchCompliant
        f.crewInformedWhetherRespondentHasFirearm)) ∧
   (f.complainantReportsInPersonAtCSC →
     f.paragraph9_2_a_to_dStepsTaken) ∧
-  (f.incidentReportedToService → ¬ f.personTurnedAway) ∧
+  ((f.incidentReportedToService ∨
+    f.telephoneReportByComplainantOrOtherPerson ∨
+    f.inPersonReportByOtherThanComplainantAtCSC ∨
+    f.complainantReportsInPersonAtCSC) → ¬ f.personTurnedAway) ∧
   (f.reportMadeToMember →
     (f.personTreatedProfessionally ∧
       f.personReassuredReportTakenSeriouslyAndInvestigated))
