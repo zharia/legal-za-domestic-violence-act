@@ -376,7 +376,8 @@ inductive Form6AFieldGroup
 
 inductive Form6AFieldMultiplicity
   | single
-  | repeatable
+  | fixedRowsTwo
+  | fixedRowsFour
   deriving DecidableEq, Repr
 
 def Form6AField.group : Form6AField → Form6AFieldGroup
@@ -467,8 +468,8 @@ def Form6AField.privacy (_ : Form6AField) : Form6AFieldPrivacy :=
 def Form6AField.multiplicity : Form6AField → Form6AFieldMultiplicity
   | .affectedPersonNameAgeAndRelationship
   | .mannerAffectedPersonsAreAffected
-  | .affectedPersonDisabilityDetails
-  | .witnessNameAndContactDetails => .repeatable
+  | .affectedPersonDisabilityDetails => .fixedRowsFour
+  | .witnessNameAndContactDetails => .fixedRowsTwo
   | _ => .single
 
 def form6AFields : List Form6AField :=
@@ -510,14 +511,14 @@ theorem form6a_inventory_fields_have_classified_group :
         f.group = .executionAndCommissioning)) = true := by
   decide
 
-theorem form6a_affected_person_fields_are_repeatable :
-    Form6AField.affectedPersonNameAgeAndRelationship.multiplicity = .repeatable ∧
-    Form6AField.mannerAffectedPersonsAreAffected.multiplicity = .repeatable ∧
-    Form6AField.affectedPersonDisabilityDetails.multiplicity = .repeatable := by
+theorem form6a_affected_person_fields_have_four_rows :
+    Form6AField.affectedPersonNameAgeAndRelationship.multiplicity = .fixedRowsFour ∧
+    Form6AField.mannerAffectedPersonsAreAffected.multiplicity = .fixedRowsFour ∧
+    Form6AField.affectedPersonDisabilityDetails.multiplicity = .fixedRowsFour := by
   decide
 
-theorem form6a_witness_field_is_repeatable :
-    Form6AField.witnessNameAndContactDetails.multiplicity = .repeatable := by
+theorem form6a_witness_field_has_two_rows :
+    Form6AField.witnessNameAndContactDetails.multiplicity = .fixedRowsTwo := by
   decide
 
 theorem regulations_2025_form_privacy_is_enforced
