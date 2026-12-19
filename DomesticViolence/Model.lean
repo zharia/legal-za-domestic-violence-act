@@ -879,10 +879,14 @@ def CareGiverDefinitionAssessment.Qualifies
     a.inSubstantialContactWithRecipient)
 
 theorem child_definition_excludes_eighteen_year_old :
-    ¬ IsChildByAge 18 := by decide
+    ¬ IsChildByAge 18 := by
+  unfold IsChildByAge
+  decide
 
 theorem child_definition_includes_seventeen_year_old :
-    IsChildByAge 17 := by decide
+    IsChildByAge 17 := by
+  unfold IsChildByAge
+  decide
 
 theorem caregiver_definition_requires_age_strictly_over_eighteen
     (a : CareGiverDefinitionAssessment)
