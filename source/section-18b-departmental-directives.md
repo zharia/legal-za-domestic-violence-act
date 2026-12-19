@@ -21,7 +21,7 @@ Section 18B(2)(a)–(h) requires directives to address: services for children, p
 
 ### 2.1 Draft-stage evidence
 
-The Department of Basic Education Annual Report 2024/25 records that its Director-General approved draft departmental directives required by section 18B. This is evidence of draft approval within that department only. It does not establish joint issuance by all five Directors-General, completed consultations, final text, Gazette publication, prior parliamentary submission, effective date or amendment/withdrawal history.
+The Department of Basic Education Annual Report 2024/25 records that its Director-General approved draft departmental directives required by section 18B. This is evidence of draft approval within that department only. It does not establish issuance by each of the five Directors-General, completed consultations, final text, Gazette publication, prior parliamentary submission, effective date or amendment/withdrawal history.
 
 https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75foweprxouo3zdjwopaw5vvq77f.pdf
 
@@ -39,7 +39,7 @@ Targeted searches of official Justice, Government and Parliament indexed materia
 
 DomesticViolence/Instruments.lean models the statutory issuance gates, five issuing Directors-General, seven Cabinet portfolios, three additional institutional consultations, Gazette publication, prior parliamentary submission, eight mandatory content subjects and discipline. DomesticViolence/DepartmentalDirectives.lean adds explicit operational acceptance criteria for vulnerable-person and adult services, scene assistance, public education, shelter governance, risk assessment and disciplinary process.
 
-These are statutory requirements translated into explicit model fields, not assertions that an extant instrument contains them. The model does not invent departmental service levels, clinical protocols, accreditation thresholds, risk scores, shelter capacity, time limits or sanctions absent from a verified instrument.
+These are statutory requirements translated into explicit model fields, not assertions that an extant instrument contains them. The five issuing offices are represented separately; the model does not assume that the Act requires one combined Gazette notice. The model does not invent departmental service levels, clinical protocols, accreditation thresholds, risk scores, shelter capacity, time limits or sanctions absent from a verified instrument.
 
 ## 4. Lifecycle and closure evidence
 
@@ -55,12 +55,12 @@ A further targeted search identified two additional evidence leads:
 - The Department of Health KnowledgeHub presentation dated 15 October 2025 has a section headed “Health Directives under the Domestic Violence Act, 1998”. It says directives were developed and describes them as setting out the Department's and health-care workers' roles when encountering a domestic-violence victim. It does not reproduce the directive text, identify a Gazette notice or establish the joint five-DG process or prior parliamentary submission. Source: https://knowledgehub.health.gov.za/system/files/2025-10/Sexual%20Offenses%20Course%20KH%20launch%20presentation%202025-10-15.pdf (slides/pages with extracted headings and statements at pp. 11–17).
 - National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, contains questions 1875 and 1876 to the Ministers of Communications and Digital Technologies and Health asking whether their departments tabled the s 18B directives and s 19A failure reports. A question is not the Minister's answer and proves neither compliance nor non-compliance. Source: https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf (printed p. 623).
 
-These leads do not change the evidence classification: Health development mention and DBE draft approval are not final joint directives. The final text, Gazette publication, prior parliamentary submission, effective date and amendment history remain unverified. The expanded source-by-source record is preserved in source/section-18b-five-department-directives-status-2026-12-19.md.
+These leads do not change the evidence classification: Health development mention and DBE draft approval are not final directives. The final text, Gazette publication, prior parliamentary submission, effective date and amendment history remain unverified. The expanded source-by-source record is preserved in source/section-18b-five-department-directives-status-2026-12-19.md.
 
 
 ## 5. Further search qualification
 
-A targeted search was also run against the official domains for Health, Social Development, Basic Education, Higher Education and Training, Communications and Digital Technologies, Justice, Government and Parliament. It returned the enacted section 18B text and general statutory material, but no final five-department directive instrument or parliamentary submission record. This remains a bounded indexed-search result, not proof of non-existence.
+A targeted search was also run against the official domains for Health, Social Development, Basic Education, Higher Education and Training, Communications and Digital Technologies, Justice, Government and Parliament. It returned the enacted section 18B text and general statutory material, but no final section 18B directive instrument or parliamentary submission record. This remains a bounded indexed-search result, not proof of non-existence.
 
 An older 2020 Domestic Violence Amendment Bill text surfaced in search results. Its proposed section 18B wording and subject list differ materially from the enacted section 18B inserted by Act 14 of 2021. It is legislative-history material only and is expressly excluded as an authority for the current statutory requirements or as a substitute for the final directives.
 
