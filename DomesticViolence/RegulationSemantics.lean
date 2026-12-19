@@ -593,7 +593,7 @@ structure Regulation20RemovalAndChallenge where
   additionalEvidenceRequestServedOnProviderByHandOrElectronically : Prop
   providerAdditionalEvidenceAffidavitCorrespondsWithForm26 : Prop
   providerAdditionalEvidenceSubmittedByHandOrElectronically : Prop
-  courtSatisfiedGoodCauseForVariationOrSetAside : Prop
+  goodCauseAssessment : GoodCauseAssessment
   variationOrSetAsideOrderCorrespondsWithForm27 : Prop
   clerkServesVariationOrSetAsideOrderOnProvider : Prop
 
@@ -611,7 +611,7 @@ def Regulation20Compliant (r : Regulation20RemovalAndChallenge) : Prop :=
      r.additionalEvidenceRequestServedOnProviderByHandOrElectronically ∧
      r.providerAdditionalEvidenceAffidavitCorrespondsWithForm26 ∧
      r.providerAdditionalEvidenceSubmittedByHandOrElectronically)) ∧
-  (r.courtSatisfiedGoodCauseForVariationOrSetAside →
+  (r.goodCauseAssessment.CourtDetermined →
     (r.variationOrSetAsideOrderCorrespondsWithForm27 ∧
      r.clerkServesVariationOrSetAsideOrderOnProvider))
 
