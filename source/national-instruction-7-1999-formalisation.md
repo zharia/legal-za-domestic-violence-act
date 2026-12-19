@@ -14,7 +14,7 @@ The new `DomesticViolence/NationalInstruction.lean` module supplements the 21-to
 |---|---|
 | 6 — Station commander | Liaison with Social Development, Community Police Forum and local organisations; support-directory services, after-hours availability, fees and contacts; directory availability. |
 | 7–9 — Complaint reception | Serious treatment of reports, information gathering for third-party reports, no turning complainants away, action under the Instruction, docket registration where a criminal charge is laid, no diversion from criminal process. |
-| 10 — Scene security/private entry | Entry threshold and investigative purpose; audible demand and purpose notification; force only after refusal and only to reasonable necessity. This supplements section 3A. |
+| 10 — Scene security/private entry | Entry threshold and investigative purpose; audible demand and purpose notification; force only after refusal and only to reasonable necessity. The suspicion assessment is attributed to the SAPS member. This supplements section 3A. |
 | 11–14 — Assistance | Shelter, medical-treatment enquiry and arrangements, Form 1 provision, explanation in chosen language where reasonably possible and language assistance steps. |
 | 15(1) — Safety monitoring | Service within 24 hours, immediate complainant contact after respondent service, visits/contacts and observations, expiry report within 48 hours. |
 | 15(2) — Weapon/firearm | Licence check after firearm seizure and relevant charge record where unlicensed. |
