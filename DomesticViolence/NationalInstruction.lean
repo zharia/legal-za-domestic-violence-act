@@ -1235,8 +1235,7 @@ def NIStationSupportDirectoryCompliant
     (f : NIStationSupportDirectoryFacts) : Prop :=
   (f.liaisedWithDepartmentOfSocialDevelopment ∧
     f.liaisedWithCommunityPoliceForum ∧
-    f.liaisedWithOtherRelevantLocalInstitutions ∧
-    f.willingAndAbleSupportOrganisationsIdentified) ∧
+    f.liaisedWithOtherRelevantLocalInstitutions) ∧
   (f.willingAndAbleSupportOrganisationsIdentified →
     (f.servicesRenderedByEachOrganisationRecorded ∧
      f.afterHoursWeekendHolidayAvailabilityRecorded ∧
