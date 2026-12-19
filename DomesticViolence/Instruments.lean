@@ -221,7 +221,7 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨16,"Keeping of records relating to incidents of domestic violence",44,47,.expandedOperationalClusters⟩
   , ⟨17,"Complaints regarding non-compliance by members and notification to the Civilian Secretariat",48,50,.expandedOperationalClusters⟩
   , ⟨18,"Record and reporting of complaints against members for failure to comply",50,52,.expandedOperationalClusters⟩
-  , ⟨19,"Reporting on incidents of domestic violence",51,53,.expandedOperationalClusters⟩
+  , ⟨19,"Reporting on incidents of domestic violence",52,53,.expandedOperationalClusters⟩
   , ⟨20,"Incidents of domestic violence where a member is involved",54,56,.selectedOperationalClusters⟩
   , ⟨21,"Implementation",57,57,.selectedOperationalClusters⟩
   ]
@@ -232,7 +232,7 @@ theorem national_instruction_topics_17_18_are_expanded :
         (fun entry => (entry.firstPage, entry.lastPage, entry.coverage))) =
       [(48,50,.expandedOperationalClusters),
        (50,52,.expandedOperationalClusters),
-       (52,53,.selectedOperationalClusters),
+       (52,53,.expandedOperationalClusters),
        (54,56,.selectedOperationalClusters),
        (57,57,.selectedOperationalClusters)] := by decide
 
