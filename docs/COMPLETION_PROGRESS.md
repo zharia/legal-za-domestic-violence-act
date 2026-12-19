@@ -1,6 +1,6 @@
 # Completion progress ledger
 
-**Last updated:** 19 December 2026  
+**Last updated:** 20 December 2026  
 **Current branch:** main  
 **Purpose:** Out-of-band record of verified implementation progress and outstanding work under [COMPLETION_SPECIFICATION.md](COMPLETION_SPECIFICATION.md).
 
@@ -1523,8 +1523,21 @@ Source: https://www.justice.gov.za/legislation/notices/notice_list.html .
 
 **Gold-path task:** A1/A2 — establish the exact historical version sequence for DVA s 1, the definitions and interpretation provision.
 
-Verified Act 14 of 2021 s 2 against the official Gazette text. It expressly substitutes the whole of s 1 “as amended by section 10 of Act 31 of 2008”. The version chain is now documented as original 1998 s 1, the 2008 Schedule 1 item 1 “court” definition substitution (effective 9 August 2010), and the complete 2021 replacement (effective 14 April 2023). The audit records representative deletions, additions and revisions, including the treatment of stalking within harassment and the “recently shared” residence wording. It expressly avoids claiming an exhaustive redline.
+Verified Act 14 of 2021 s 2 against the official Gazette text. It expressly substitutes the whole of s 1 “as amended by section 10 of Act 31 of 2008”. The version chain is now documented as original 1998 s 1, the 2008 Schedule 1 item 1 “court” definition substitution (effective 9 August 2010), and the complete 2021 replacement (effective 14 April 2023). The audit records representative deletions, additions and revisions, including the treatment of stalking within harassment. A 20 December 2026 recheck corrected an erroneous interpretation: “recently” is bracketed as an omission in the shared-residence limb, not an insertion. The current consolidated wording is correct on that point. The targeted Lean impact audit maps affected model anchors and identifies further semantic comparisons; it does not claim an exhaustive redline.
 
 Created `source/section-1-lineage-audit.md` and updated the original Gazette reconciliation register, primary amendment chronology, checklist and traceability matrix.
 
 **Remaining:** complete the per-definition delta table; visually verify Gazette amendment markup; compare the complete replacement with the 2024 comparison text and later instruments; then map each operative definition to existing formal models and add historical/boundary regressions where needed. A1/A2/A5 remain open. No Lean code was changed in this increment.
+
+
+## A1/A2/A5 — section 1 amendment markup and Lean impact (20 December 2026)
+
+**DVA anchor:** s 1(1)–(2); Act 14 of 2021 s 2; historical court-definition change under Act 31 of 2008 Schedule 1 item 1. **Acceptance criterion:** primary-source interpretation of amendment markup, correction of the source record and disposition of existing Lean models.
+
+- Rechecked the official Act 14 of 2021 Gazette PDF and its express rule: bold square-bracketed text denotes omissions; underlined text denotes insertions.
+- Corrected the earlier mistaken description of “recently” as an insertion. The Gazette reads `share or [recently] shared the same residence`; “recently” was deleted. The working consolidated transcription and current Lean evidence field do not impose that deleted qualifier.
+- Created `source/section-1-lean-impact-audit.md`, mapping changed clusters to `DomesticViolence/Definitions.lean`, `Model.lean`, `ProtectionOrders.lean` and `Sanctions.lean`. It records stalking's correct location within harassment, the current court-definition boundary, weapon-definition replacement, and the definition clusters still requiring exact semantic comparison.
+- Corrected `source/section-1-lineage-audit.md`, `source/primary-act-amendment-chronology.md`, `source/original-act-gazette-reconciliation.md` and the controlling checklist.
+- No Lean source changed: the audit found no basis to alter the current domestic-relationship predicate for the “recently” point, and the remaining changes require exhaustive text reconciliation before code is changed.
+
+**Status:** targeted source/model-impact increment complete; A1, A2 and A5 remain open. **CI:** run 50544680411 completed successfully for commit `670bfec325542b272c70785d8d2e34265ae3e046`; this run predates the present documentation-only commits and is not represented as CI for the current head.
