@@ -107,8 +107,7 @@ and Training and Communications and Digital Technologies
 
 (b)    format,  
 
-in the integrated electronic repository, as may be provided for in the directives contemplated in section  
-6A(3) (i);  
+in the integrated electronic repository, as may be provided for in the directives contemplated in section 6A(3)(i);  
 
 “care giver” means any person older than 18 years who, in relation to a child, a person with a disability  
 or an older person, takes responsibility for meeting the daily needs of, or is in substantial contact with,  
@@ -117,7 +116,7 @@ such person;
 “child” means a person under the age of 18 years;  
 
 “clerk of the court” means a clerk of the court appointed in terms of section 13 of the Magistrates’  
-Courts Act, 1944 (Act 32 of 1944), and includes an assistant clerk of the court so appointed;  
+Courts Act, 1944 (Act No. 32 of 1944), and includes an assistant clerk of the court so appointed;  
 
 “close relationship” means a relationship between the complainant and any other person, which the  
 court, with regard to the following criteria:  
@@ -271,14 +270,14 @@ by another person;
 “educator” means any person, including a person who is appointed to exclusively perform  
 extracurricular duties, who teaches, educates or trains other persons or who provides professional  
 educational services, including professional therapy and education psychological services, at all public  
-and independent schools as defined in the South African Schools Act, 1996 (Act 84 of 1996), all public  
+and independent schools as defined in the South African Schools Act, 1996 (Act No. 84 of 1996), all public  
 and private colleges and all public and private further education and training institutions established,  
-declared or registered in terms of the Further Education and Training Colleges Act, 2006 (Act 16 of  
+declared or registered in terms of the Further Education and Training Colleges Act, 2006 (Act No. 16 of  
 2006), and all public and private higher education institutions defined in the Higher Education Act, 1997  
-(Act 101 of 1997);  
+(Act No. 101 of 1997);  
 
 “elder abuse” means abuse of an older person as contemplated in section 30(2) of the Older Persons  
-Act, 2006 (Act 13 of 2006), occurring within a domestic relationship;  
+Act, 2006 (Act No. 13 of 2006), occurring within a domestic relationship;  
 
 “electronic communication” means electronic representations of information in any form, and  
 includes without limitation voice, sound, data, text, video, animation, visual images, moving images and  
@@ -289,7 +288,7 @@ means of an electronic communications service;
 represents the origin or destination of electronic communication;  
 
 “electronic communications network” means an “electronic communications network” as  
-defined in section 1 of the Electronic Communications Act, 2005 (Act 36 of 2005), and includes a  
+defined in section 1 of the Electronic Communications Act, 2005 (Act No. 36 of 2005), and includes a  
 computer system;  
 
 “electronic communications service” means any service which consists wholly or mainly of the  
@@ -321,7 +320,7 @@ issue of a protection order as a result of the domestic violence, including—
 
 (b)   maintenance of any child, person with a disability or older person in the care of the  
 complainant, to whom the respondent has a duty of care, pending finalisation  
-of maintenance proceedings in terms of the Maintenance Act, 1998 (Act 99 of 1998);  
+of maintenance proceedings in terms of the Maintenance Act, 1998 (Act No. 99 of 1998);  
 
 “emotional, verbal or psychological abuse” means degrading, manipulating, threatening, offensive,  
 intimidating or humiliating conduct towards a complainant that causes mental or psychological harm to  
@@ -419,7 +418,7 @@ person concerning a complainant, which—
 or their property may be damaged;  
 
 “health care personnel” means health care personnel as defined in section 1 of the National Health  
-Act, 2003 (Act 61 of 2003), and who belongs to any category or class of health care personnel  
+Act, 2003 (Act No. 61 of 2003), and who belongs to any category or class of health care personnel  
 designated, as a functionary in terms of a directive contemplated in section 18B;  
 
 “integrated electronic repository” means the integrated electronic repository for domestic violence  
@@ -442,23 +441,22 @@ where such conduct is intended to compel a complainant to abstain from doing any
 a lawful right to do, or to do anything that they have a lawful right to abstain from doing;  
 
 “medical practitioner” means a person registered as a medical practitioner in terms of the Health  
-Professions Act, 1974 (Act 56 of 1974);  
+Professions Act, 1974 (Act No. 56 of 1974);  
 
 “member of the South African Police Service” means any member as defined in section 1 of the  
-South African Police Service Act, 1995 (Act 68 of 1995);  
+South African Police Service Act, 1995 (Act No. 68 of 1995);  
 
 “Minister” means the Cabinet member responsible for the administration of justice;  
 
 “official in the employ of a public health establishment” means a person who—  
 
 (a)      is in the employ of a public health establishment as defined in section 1 of the National  
-Health Act, 2003 (Act 61 of 2003); and  
+Health Act, 2003 (Act No. 61 of 2003); and  
 
-(b)      belongs to any category or class of persons designated by the Director—General: Health  
+(b)      belongs to any category or class of persons designated by the Director-General: Health  
 in terms of a directive contemplated in section 18B, as a functionary;  
 
-“peace officer” means a peace officer as defined in section 1 of the Criminal Procedure Act, 1977 (Act  
-51 of 1977);  
+“peace officer” means a peace officer as defined in section 1 of the Criminal Procedure Act, 1977 (Act No. 51 of 1977);  
 
 “physical abuse” includes—  
 
@@ -468,11 +466,11 @@ in terms of a directive contemplated in section 18B, as a functionary;
 
 (c)      to administer, attempt to administer or threaten to administer—  
 
-(i)     any drug as defined in section 1(1) of the Drugs and Drug Trafficking Act, 1992 (Act 140 of 1992);  
+(i)     any drug as defined in section 1(1) of the Drugs and Drug Trafficking Act, 1992 (Act No. 140 of 1992);  
 
 (ii)    any Scheduled substance as defined in section 1(1) of the Medicines and Related  
-Substances Act, 1965 (Act 101 of 1965), that affects or may affect a complainant’s  
-judgement or decision-making abilities or is harmful to the health or wellbeing of  
+Substances Act, 1965 (Act No. 101 of 1965), that affects or may affect a complainant’s  
+judgment or decision-making abilities or is harmful to the health or wellbeing of  
 the complainant; or  
 
 (iii)   any chemical or other substance that is harmful to the health or wellbeing of the  
@@ -520,8 +518,7 @@ an act of domestic violence against the complainant;
 
 “sexual abuse” means any conduct that abuses, humiliates, degrades or otherwise violates the sexual  
 integrity of the complainant, irrespective of whether or not such conduct constitutes a sexual offence as  
-contemplated in the Criminal Law (Sexual Offences and Related Matters) Amendment Act, 2007 (Act  
-32 of 2007);  
+contemplated in the Criminal Law (Sexual Offences and Related Matters) Amendment Act, 2007 (Act No. 32 of 2007);  
 
 “sexual harassment” means any—  
 
@@ -546,11 +543,11 @@ sexually oriented request; or
 (d)      implied or expressed threat of reprisal made to, or actual reprisal against, the complainant  
 for refusal to comply with a sexually oriented request;  
 
-“sheriff” means a sheriff appointed in terms of section 2(1) of the Sheriffs Act, 1986 (Act 90 of 1986),  
+“sheriff” means a sheriff appointed in terms of section 2(1) of the Sheriffs Act, 1986 (Act No. 90 of 1986),  
 or an acting sheriff appointed in terms of section 5(1) of the said Act;  
 
 “social worker” means a person registered as a social worker in terms of section 17 of the Social  
-Service Professions Act, 1978 (Act 110 of 1978);  
+Service Professions Act, 1978 (Act No. 110 of 1978);  
 
 “spiritual abuse” means—  
 
@@ -584,14 +581,14 @@ violence against the complainant;
 “weapon” means—  
 
 (a)    any airgun, ammunition, imitation firearm, muzzle loading firearm, firearm or handgun as  
-defined in section 1 of the Firearms Control Act, 2000 (Act 60 of 2000); or  
+defined in section 1 of the Firearms Control Act, 2000 (Act No. 60 of 2000); or  
 
 (b)   any object, other than that which is referred to in paragraph (a), which is likely to inflict  
 grievous bodily harm or a dangerous wound, if it were used to commit an assault.  
 
 (2)  
 (a)   This Act does not prevent a complainant from applying for relief in terms of the Protection  
-from Harassment Act, 2011 (Act 17 of 2011), where a third party actor committed an act  
+from Harassment Act, 2011 (Act No. 17 of 2011), where a third party actor committed an act  
 which, if committed by a respondent would amount to domestic violence against the  
 complainant, and which constitutes harassment in terms of that Act.  
 
@@ -601,8 +598,7 @@ section 4, also apply for the relief referred to in paragraph (a) against a thir
 (c)   A respondent who uses a third party actor to commit an act of domestic violence against  
 a complainant, is for purposes of this Act regarded as having committed such act of  
 domestic violence, personally.  
-[S 1 amended by s 10(2) of Act 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act  
-14 of 2021 with effect from 14 April 2023.]  
+[S 1 amended by s 10(2) of Act No. 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act No. 14 of 2021 with effect from 14 April 2023.]  
 
 ## 2. Duty to assist and inform complainant of rights
 
