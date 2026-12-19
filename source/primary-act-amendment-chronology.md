@@ -87,7 +87,7 @@ Primary evidence:
 - **Act 55 of 2003:** Government Gazette 26206, 31 March 2004, s 19, printed p. 16 (insertion of DVA s 5(1A)); the official DVA consolidation records the 31 March 2005 commencement.
   - https://www.justice.gov.za/legislation/acts/2003-055.pdf
   - https://www.justice.gov.za/legislation/acts/1998-116.pdf
-- **Act 31 of 2008:** Government Gazette 31579, 5 November 2008, Schedule 1, DVA row (substitution of the s 1 “court” definition); commencement 9 August 2010.
+- **Act 31 of 2008:** Government Gazette 31579, 5 November 2008, Schedule 1, DVA row (substitution of the s 1 “court” definition); commencement 9 August 2010 under Proclamation R.41; Gazette publication-date metadata conflict is recorded in `source/act31-2008-dva-court-definition-audit.md` and U-054.
   - https://www.justice.gov.za/legislation/acts/2008-031.pdf
   - https://www.gov.za/documents/jurisdiction-regional-courts-amendment-act
 - **Act 1 of 2011:** Government Gazette 34298, 16 May 2011, Schedule 1, DVA row, item 1(a) and (b); commencement 1 April 2012.
@@ -150,3 +150,16 @@ The crosswalk separately records the 2008 court-definition substitution and its 
 `source/section-1-statutory-text-collation.md` now records the paragraph-level disposition of all original s 1 definition identities, all 31 new identities and the newly substituted s 1(2)(a)–(c). The latter creates an express Protection from Harassment Act 17 of 2011 interface, simultaneous application route and respondent attribution rule for third-party actors.
 
 The Gazette comparison also identifies discrepancies in the Justice Department's 14 April 2023 consolidation rendering, most materially the omission of “stalking” from harassment para (a)(i), although Act 14 of 2021 s 2 expressly retains it there. The working statutory transcription follows the enacted Gazette pending official correction evidence. The discrepancy is tracked as U-053; no inference is made that the consolidation overrides the enacted amendment.
+
+
+## Act 31 of 2008 — primary Gazette and commencement audit (20 December 2026)
+
+Created `source/act31-2008-dva-court-definition-audit.md` after checking the official Government Gazette 31579 (5 November 2008) and the facsimile of Proclamation R.41 of 2010.
+
+The Gazette Schedule, Act 116 of 1998 row, item 1, confirms that the 2008 amendment substituted the DVA s 1 definition of “court” and omitted the alternative “or any family court established in terms of an Act of Parliament”. It did not add regional-division courts to the DVA definition. The resulting definition operated from 9 August 2010 until the whole-section replacement by Act 14 of 2021 s 2 commenced on 14 April 2023.
+
+Proclamation R.41 expressly fixes 9 August 2010. A provenance discrepancy was identified: the official proclamation facsimile's Gazette header reads 2 August 2010, while the gov.za Act landing page describes Gazette 33448 as dated 6 August 2010. The proclamation's commencement date is unambiguous; the conflicting publication metadata is now U-054 and is not silently resolved.
+
+Act 31 of 2008 ss 9–10 transitional/savings text concerns legacy Divorce Courts, their conversion, office-holders, jurisdictional areas, rules and specified ministerial powers. No DVA-specific transition for protection-order proceedings or preservation of the deleted family-court alternative is expressly stated. The audit does not infer one.
+
+No Lean code changed. A1/A2 remain open; only the primary-source increment for this historical DVA definition and its commencement evidence is complete.
