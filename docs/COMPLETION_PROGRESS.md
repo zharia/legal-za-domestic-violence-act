@@ -1656,3 +1656,16 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 - No Lean code, tests or ontology changed. This is a targeted source audit; page-image verification for printed folios 54–62, complete whole-Act redline, effective-interval model, transitional/savings review and subsection-level model reconciliation remain outstanding. A1/A2 remain open.
 
 **Verification boundary:** source/documentation-only increment. The audit was committed on `efdb0978910ca9712087a95e27959060b831b619`; exact-head CI status is to be checked after documentation synchronisation. No Lean build is claimed.
+
+
+## A1/A2 — Act 14 of 2021 sections 19–28 source tranche (20 December 2026)
+
+**DVA anchors:** ss 13, 15–20, 18A–18B, 19A; Act s 28 commencement. **Acceptance criterion:** establish the exact statutory delta, affected DVA provisions, Gazette locator and effective interval for Act 14 ss 19–28.
+
+Created `source/act14-2021-sections-19-to-28-amendment-audit.md`. Checked Act 14 of 2021, GG 45824, printed folios 54, 56, 58, 60, 62, 64 and 66 against the official Gazette page images and text layer, and checked Proclamation R.117 of 2023 separately.
+
+The audit records the substituted DVA s 13(1) service rules; s 15 costs; s 16 appeal/review reference; s 17 offence routes and penalty tiers; s 18 prosecution provisions and the narrow s 18(4)(a) replacement; inserted ss 18A–18B; substituted s 19; inserted s 19A; substituted s 20; and s 28 commencement. It expressly preserves the 2011 text of s 18(4)(b) and s 18(5)(c)–(d), and notes that DVA s 14 is not amended by this tranche.
+
+**Temporal result:** DVA s 19A commenced 28 January 2022 under Act 14 s 28(2). Act 14 ss 19–25 and 27 and the Schedule commenced 14 April 2023 under Proclamation R.117/2023. Act 14 s 6A remains excepted and without a verified commencement date (U-055). The 12-month s 19A submission period runs from assent on 25 January 2022, not publication or general commencement.
+
+**Verification boundary:** source/documentation-only increment. No Lean source, ontology or tests changed; no build is claimed. The Gazette page-image check covered printed folios 54–66. The Act-wide redline, full effective-version history, transitional/savings review, source discrepancy resolution and subsection-level model reconciliation remain open. The new audit is not a legal opinion or a review of all instruments issued under ss 18A–19A.
