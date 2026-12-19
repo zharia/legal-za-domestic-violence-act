@@ -236,7 +236,7 @@ theorem section4a_entry_and_force_are_conditioned_on_prevention
     (hPrevented : f.memberPreventedFromSeeingComplainant)
     (h : Section4AMonitoringTermsCompliant f) :
     f.entryToSeeAndCommunicatePrivately := by
-  exact h.2.2.2.2.1 ⟨h.2.2.2.1.2, hPrevented⟩
+  exact h.2.2.2.2.1 ⟨hEntryOrdered, hPrevented⟩
 
 theorem section4a_force_must_be_reasonably_necessary
     (f : Section4AMonitoringTerms)
