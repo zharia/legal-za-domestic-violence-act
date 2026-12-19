@@ -7,7 +7,7 @@
 
 ## Primary-source comparison
 
-The working transcription in `source/domestic-violence-act-116-of-1998.md` was compared against the original Act 116 of 1998, GG 19537, printed folios 2–8, and the full replacement enacted by Act 14 of 2021 s 2, GG 45824, printed pp. 4–18. The 2021 Gazette expressly defines bold square-bracketed text as omissions and underlining as insertions. The source extraction was used as a locator; the page image for printed p. 16 was also visually inspected for the respondent, sexual abuse, sexual harassment, sheriff, social worker, spiritual abuse, stalking, third-party actor, “this Act” and weapon definitions.
+The working transcription in `source/domestic-violence-act-116-of-1998.md` was compared against the original Act 116 of 1998, GG 19537, printed folios 2–8, and the full replacement enacted by Act 14 of 2021 s 2, GG 45824, printed pp. 4–18. The 2021 Gazette expressly defines bold square-bracketed text as omissions and underlining as insertions. The source extraction was used as a locator. All three original Act s 1 Gazette pages (printed folios 2, 4 and 6) were visually inspected, using the Parliament-hosted facsimile for folio 2 and the Government Gazette facsimile for folios 4 and 6. All eight Act 14 of 2021 s 2 pages (printed pp. 4, 6, 8, 10, 12, 14, 16 and 18) were also visually inspected.
 
 ## Corrections applied to the working statutory transcription
 
