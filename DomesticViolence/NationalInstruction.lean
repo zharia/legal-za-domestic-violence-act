@@ -256,44 +256,49 @@ def NIComplaintDispatchCompliant (f : NIComplaintDispatchFacts) : Prop :=
 /-- Topics 11–13 expanded assistance: transport/shelter and medical
 documentation are conditional on the complainant's identified needs. -/
 structure NIAssistanceDocumentationFacts where
-  shelterOrTransportNeeded : Prop
+  shelterNeeded : Prop
   suitableShelterIdentified : Prop
+  transportNeeded : Prop
   transportToShelterArranged : Prop
   medicalTreatmentNeeded : Prop
   medicalFacilityContactedOrReferralMade : Prop
-  J88RequestedWhereRelevant : Prop
-  SAPS308CompletedWhereRelevant : Prop
+  J88Relevant : Prop
+  J88Requested : Prop
+  SAPS308Relevant : Prop
+  SAPS308Completed : Prop
   complainantInformedOfMedicalAndShelterOptions : Prop
 
 def NIAssistanceDocumentationCompliant
     (f : NIAssistanceDocumentationFacts) : Prop :=
-  (f.shelterOrTransportNeeded →
-    (f.suitableShelterIdentified ∧ f.transportToShelterArranged)) ∧
-  (f.medicalTreatmentNeeded →
-    (f.medicalFacilityContactedOrReferralMade ∧
-     f.J88RequestedWhereRelevant ∧ f.SAPS308CompletedWhereRelevant)) ∧
+  (f.shelterNeeded → f.suitableShelterIdentified) ∧
+  (f.transportNeeded → f.transportToShelterArranged) ∧
+  (f.medicalTreatmentNeeded → f.medicalFacilityContactedOrReferralMade) ∧
+  (f.J88Relevant → f.J88Requested) ∧
+  (f.SAPS308Relevant → f.SAPS308Completed) ∧
   f.complainantInformedOfMedicalAndShelterOptions
 
 /-- Topic 15(1) separates the member's service return from the expiry report:
 the return is filed within 12 hours; the expiry report within 48 hours. -/
 structure NISafetyMonitoringReturnFacts where
   noticeReceivedForService : Prop
-  noticeServedWithin24Hours : Prop
+  serviceAttemptedWithin24Hours : Prop
+  respondentSuccessfullyServed : Prop
   complainantContactedImmediatelyAfterService : Prop
+  complainantContactedForWhereaboutsAssistanceIfUnserved : Prop
   serviceReturnFiledWithin12Hours : Prop
-  unableToServeRespondent : Prop
   nonServiceReturnFiledWithin12Hours : Prop
   expiryReportFiledWithin48Hours : Prop
 
 def NISafetyMonitoringReturnCompliant
     (f : NISafetyMonitoringReturnFacts) : Prop :=
   f.noticeReceivedForService →
-    (f.noticeServedWithin24Hours ∧
-     f.complainantContactedImmediatelyAfterService ∧
-     (f.unableToServeRespondent →
-       f.nonServiceReturnFiledWithin12Hours) ∧
-     (¬ f.unableToServeRespondent →
-       f.serviceReturnFiledWithin12Hours) ∧
+    (f.serviceAttemptedWithin24Hours ∧
+     (f.respondentSuccessfullyServed →
+       (f.complainantContactedImmediatelyAfterService ∧
+        f.serviceReturnFiledWithin12Hours)) ∧
+     (¬ f.respondentSuccessfullyServed →
+       (f.complainantContactedForWhereaboutsAssistanceIfUnserved ∧
+        f.nonServiceReturnFiledWithin12Hours)) ∧
      f.expiryReportFiledWithin48Hours)
 
 /-- Topic 16 record-keeping extends beyond the initial SAPS 508(a) incident
@@ -301,14 +306,15 @@ report to the prescribed register and process/file-control records. -/
 structure NIIncidentRecordControls where
   incidentOccurred : Prop
   SAPS508aCompleted : Prop
-  SAPS508bCompletedWhereRequired : Prop
+  SAPS508bRequired : Prop
+  SAPS508bCompleted : Prop
   domesticViolenceRegisterUpdated : Prop
   docketAndProcessFileControlMaintained : Prop
 
 def NIIncidentRecordControlsCompliant (f : NIIncidentRecordControls) : Prop :=
   f.incidentOccurred →
     (f.SAPS508aCompleted ∧
-     f.SAPS508bCompletedWhereRequired ∧
+     (f.SAPS508bRequired → f.SAPS508bCompleted) ∧
      f.domesticViolenceRegisterUpdated ∧
      f.docketAndProcessFileControlMaintained)
 
@@ -332,14 +338,16 @@ and do not change the statutory commencement date. -/
 structure NIProvincialImplementationFacts where
   provincialMonitoringConducted : Prop
   implementationProblemsEscalated : Prop
-  nonComplianceAddressedThroughDisciplineOrCriminalProcessWhereApplicable : Prop
+  nonComplianceFound : Prop
+  nonComplianceAddressedThroughDisciplineOrCriminalProcess : Prop
   stationAndMemberImplementationConfirmed : Prop
 
 def NIProvincialImplementationCompliant
     (f : NIProvincialImplementationFacts) : Prop :=
   f.provincialMonitoringConducted ∧
   f.implementationProblemsEscalated ∧
-  f.nonComplianceAddressedThroughDisciplineOrCriminalProcessWhereApplicable ∧
+  (f.nonComplianceFound →
+    f.nonComplianceAddressedThroughDisciplineOrCriminalProcess) ∧
   f.stationAndMemberImplementationConfirmed
 
 
