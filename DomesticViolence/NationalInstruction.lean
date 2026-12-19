@@ -351,6 +351,7 @@ preparation in/on the premises, within the issuing magistrate/justice's
 area. Section 25(1A) supplies the defined cross-jurisdiction exception for
 the offences listed in CPA s 21(1A)(a)-(d). -/
 structure NIChapter2Section25WarrantAssessment where
+  issuedByMagistrateOrJustice : Prop
   informationOnOath : Prop
   reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting : Prop
   reasonableGroundsOffenceOrPreparationAtPremises : Prop
@@ -368,7 +369,8 @@ def NIChapter2Section25WarrantAssessment.TerritorialCompetence
 
 def NIChapter2Section25WarrantAssessment.Available
     (a : NIChapter2Section25WarrantAssessment) : Prop :=
-  a.informationOnOath ∧ a.SubstantiveGrounds ∧ a.TerritorialCompetence
+  a.issuedByMagistrateOrJustice ∧
+    a.informationOnOath ∧ a.SubstantiveGrounds ∧ a.TerritorialCompetence
 
 /-- CPA s 25(1)(i)-(iii) limits execution to a reasonable time and the
 specified investigation/prevention, section 20 search and consequential
