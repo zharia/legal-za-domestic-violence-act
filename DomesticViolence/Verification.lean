@@ -1667,6 +1667,20 @@ example :
         f.section = .additionalConditions) :=
   form6_requested_relief_not_findings
 
+
+/-! ## R.5966 Form 6A page and privacy regressions -/
+
+/-- Every Form 6A field is tied to its printed Gazette page(s) and remains
+classified as office-use-only, not for respondent service. -/
+example :
+    form6AFields.all
+      (fun f => f.printedPages ≠ [] ∧
+        f.printedPages.all (fun p => 31 ≤ p ∧ p ≤ 34)) ∧
+    form6AFields.all
+      (fun f => f.privacy = .officeUseOnlyNotForRespondentService) :=
+  ⟨form6a_every_field_has_a_source_page,
+    form6a_all_field_locators_remain_office_only⟩
+
 end DomesticViolenceAct
 
 
