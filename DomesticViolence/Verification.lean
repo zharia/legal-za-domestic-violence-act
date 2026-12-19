@@ -4156,6 +4156,34 @@ example :
         personCompliesWithNotice := False } := by
   simp [FCASection102UncommencedInquiryMayProceed]
 
+
+/-- Section 13(2): the regulatory assistance scheme must cover complainants
+and respondents who lack means, for fees of any service under the Act. -/
+example (f : Section13FinancialAssistanceScheme)
+    (h : Section13FinancialAssistanceProvisionRequired f) :
+    f.complainantWithoutMeansCoveredForAnyActService ∧
+      f.respondentWithoutMeansCoveredForAnyActService :=
+  section13_financial_assistance_requires_both_party_classes f h
+
+/-- A scheme that covers only complainants does not satisfy section 13(2). -/
+example :
+    ¬ Section13FinancialAssistanceProvisionRequired
+      { complainantWithoutMeansCoveredForAnyActService := True
+        respondentWithoutMeansCoveredForAnyActService := False } := by
+  simp [Section13FinancialAssistanceProvisionRequired]
+
+/-- Section 14's entitlement is available to any party, not only the
+complainant. -/
+example (f : Section14RepresentationFacts) (h : Section14RepresentationEntitlement f) :
+    f.partyToProceedings := h
+
+/-- A person who is not a party has no section 14 representation entitlement
+under this provision. -/
+example :
+    ¬ Section14RepresentationEntitlement
+      { partyToProceedings := False } := by
+  simp [Section14RepresentationEntitlement]
+
 end DomesticViolenceAct
 
 
