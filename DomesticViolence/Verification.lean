@@ -3226,6 +3226,220 @@ example :
   simp [NIIncidentMonthlyReturnCompliant,
     NIIncidentMonthlyReturnHasAllCategories]
 
+
+/-! ## National Instruction topic 15(3) warrant breach and 15(4) service regressions -/
+
+/-- A member's own suspicion of harm on receipt of the warrant and affidavit
+triggers immediate arrest; electronic documents do not require certification. -/
+example :
+    NIWarrantBreachExecutionCompliant
+      { complainantHandsWarrantAndAffidavitToMember := True,
+        documentsInElectronicForm := True,
+        certificationRequired := False,
+        memberSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False,
+            factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False,
+            reasonsRecorded := False },
+          decisionMaker := .sapsMember,
+          reasonableSuspicionFound := True },
+        respondentArrestedImmediatelyOnWarrant := True,
+        memberConsidersGroundsInsufficientForArrest := False,
+        respondentTooIntoxicatedToReceiveNotice := False,
+        form36NoticeHandedImmediately := False,
+        firstCourtDayInsertedAsAppearanceDate := False,
+        form36CertificateCompleted := False,
+        contraventionDocketOpened := False,
+        duplicateOriginalNoticeIncludedInDocket := False,
+        docketTakenToCourtOnFirstCourtDay := False,
+        complainantInformedOfRightToLaySimultaneousCharge := True,
+        complainantToldHowToLayCharge := True,
+        simultaneousChargeApplicable := True } ∧
+    ¬ NIWarrantBreachExecutionCompliant
+      { complainantHandsWarrantAndAffidavitToMember := True,
+        documentsInElectronicForm := True,
+        certificationRequired := False,
+        memberSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False,
+            factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False,
+            reasonsRecorded := False },
+          decisionMaker := .sapsMember,
+          reasonableSuspicionFound := True },
+        respondentArrestedImmediatelyOnWarrant := False,
+        memberConsidersGroundsInsufficientForArrest := False,
+        respondentTooIntoxicatedToReceiveNotice := False,
+        form36NoticeHandedImmediately := False,
+        firstCourtDayInsertedAsAppearanceDate := False,
+        form36CertificateCompleted := False,
+        contraventionDocketOpened := False,
+        duplicateOriginalNoticeIncludedInDocket := False,
+        docketTakenToCourtOnFirstCourtDay := False,
+        complainantInformedOfRightToLaySimultaneousCharge := True,
+        complainantToldHowToLayCharge := True,
+        simultaneousChargeApplicable := True } := by
+  constructor <;> simp [NIWarrantBreachExecutionCompliant,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- Where the member considers arrest grounds insufficient, the Form 36
+route requires immediate notice, first-court-day particulars and docket
+delivery; intoxication that prevents handover instead requires arrest. -/
+example :
+    NIWarrantBreachExecutionCompliant
+      { complainantHandsWarrantAndAffidavitToMember := True,
+        documentsInElectronicForm := False,
+        certificationRequired := False,
+        memberSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False,
+            factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False,
+            reasonsRecorded := False },
+          decisionMaker := .sapsMember,
+          reasonableSuspicionFound := False },
+        respondentArrestedImmediatelyOnWarrant := False,
+        memberConsidersGroundsInsufficientForArrest := True,
+        respondentTooIntoxicatedToReceiveNotice := False,
+        form36NoticeHandedImmediately := True,
+        firstCourtDayInsertedAsAppearanceDate := True,
+        form36CertificateCompleted := True,
+        contraventionDocketOpened := True,
+        duplicateOriginalNoticeIncludedInDocket := True,
+        docketTakenToCourtOnFirstCourtDay := True,
+        complainantInformedOfRightToLaySimultaneousCharge := False,
+        complainantToldHowToLayCharge := False,
+        simultaneousChargeApplicable := False } ∧
+    NIWarrantBreachExecutionCompliant
+      { complainantHandsWarrantAndAffidavitToMember := True,
+        documentsInElectronicForm := False,
+        certificationRequired := False,
+        memberSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False,
+            factsAvailableAtDecision := False,
+            relevantFactorsConsidered := False,
+            reasonsRecorded := False },
+          decisionMaker := .sapsMember,
+          reasonableSuspicionFound := False },
+        respondentArrestedImmediatelyOnWarrant := True,
+        memberConsidersGroundsInsufficientForArrest := True,
+        respondentTooIntoxicatedToReceiveNotice := True,
+        form36NoticeHandedImmediately := False,
+        firstCourtDayInsertedAsAppearanceDate := False,
+        form36CertificateCompleted := False,
+        contraventionDocketOpened := False,
+        duplicateOriginalNoticeIncludedInDocket := False,
+        docketTakenToCourtOnFirstCourtDay := False,
+        complainantInformedOfRightToLaySimultaneousCharge := False,
+        complainantToldHowToLayCharge := False,
+        simultaneousChargeApplicable := False } := by
+  constructor <;> simp [NIWarrantBreachExecutionCompliant,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- Shared-residence interim orders require personal service and the
+application/evidence bundle; Form 40 and the SAPS 5/Pocket/Occurrence
+Book records remain separate controls. -/
+example :
+    NIProtectionOrderServiceCompliant
+      { courtOrderedMemberToServe := True,
+        complainantAndRespondentShareResidence := True,
+        interimProtectionOrderToServe := True,
+        finalProtectionOrderToServe := False,
+        servedPersonallyOnRespondent := True,
+        servedByHandOrElectronicallyOnRespondent := False,
+        interimApplicationAffidavitAndEvidenceIncluded := True,
+        serviceAsSoonAsPossible := True,
+        serviceAsSoonAsReasonablyPossible := False,
+        interimServedWithin24Hours := True,
+        finalServedWithin48Hours := False,
+        serviceOrAttemptOccurred := True,
+        form40ReturnCompleted := True,
+        form40FiledWithClerkWithin24Hours := True,
+        complainantCopyAndOriginalWarrantRequired := True,
+        complainantCopyAndWarrantServedByHand := True,
+        complainantCopyAndWarrantServedByHandOrElectronically := False,
+        electronicServiceUsed := False,
+        deliveryReportOrScreenshotObtained := False,
+        electronicProofAttachedToReturn := False,
+        electronicProofFiledWithReturn := False,
+        unableToServeByHandAfterReasonableSteps := False,
+        returnOfNonServiceFiledWithClerk := False,
+        locatingStepsRecordedInPocketBook := False,
+        SAPS5DiaryCopyAttached := True,
+        serviceStepsRecordedInSAPS5 := True,
+        SAPS5Inspected := True,
+        PocketBookEntryMade := True,
+        OccurrenceBookEntryMade := True } ∧
+    ¬ NIProtectionOrderServiceCompliant
+      { courtOrderedMemberToServe := True,
+        complainantAndRespondentShareResidence := True,
+        interimProtectionOrderToServe := True,
+        finalProtectionOrderToServe := False,
+        servedPersonallyOnRespondent := False,
+        servedByHandOrElectronicallyOnRespondent := True,
+        interimApplicationAffidavitAndEvidenceIncluded := True,
+        serviceAsSoonAsPossible := True,
+        serviceAsSoonAsReasonablyPossible := False,
+        interimServedWithin24Hours := True,
+        finalServedWithin48Hours := False,
+        serviceOrAttemptOccurred := True,
+        form40ReturnCompleted := True,
+        form40FiledWithClerkWithin24Hours := True,
+        complainantCopyAndOriginalWarrantRequired := True,
+        complainantCopyAndWarrantServedByHand := True,
+        complainantCopyAndWarrantServedByHandOrElectronically := False,
+        electronicServiceUsed := True,
+        deliveryReportOrScreenshotObtained := True,
+        electronicProofAttachedToReturn := True,
+        electronicProofFiledWithReturn := True,
+        unableToServeByHandAfterReasonableSteps := False,
+        returnOfNonServiceFiledWithClerk := False,
+        locatingStepsRecordedInPocketBook := False,
+        SAPS5DiaryCopyAttached := True,
+        serviceStepsRecordedInSAPS5 := True,
+        SAPS5Inspected := True,
+        PocketBookEntryMade := True,
+        OccurrenceBookEntryMade := True } := by
+  constructor <;> simp [NIProtectionOrderServiceCompliant]
+
+/-- Non-shared final-order electronic service uses the 48-hour route,
+delivery evidence and the non-shared complainant-copy route. -/
+example :
+    NIProtectionOrderServiceCompliant
+      { courtOrderedMemberToServe := True,
+        complainantAndRespondentShareResidence := False,
+        interimProtectionOrderToServe := False,
+        finalProtectionOrderToServe := True,
+        servedPersonallyOnRespondent := False,
+        servedByHandOrElectronicallyOnRespondent := True,
+        interimApplicationAffidavitAndEvidenceIncluded := False,
+        serviceAsSoonAsPossible := False,
+        serviceAsSoonAsReasonablyPossible := True,
+        interimServedWithin24Hours := False,
+        finalServedWithin48Hours := True,
+        serviceOrAttemptOccurred := True,
+        form40ReturnCompleted := True,
+        form40FiledWithClerkWithin24Hours := True,
+        complainantCopyAndOriginalWarrantRequired := True,
+        complainantCopyAndWarrantServedByHand := False,
+        complainantCopyAndWarrantServedByHandOrElectronically := True,
+        electronicServiceUsed := True,
+        deliveryReportOrScreenshotObtained := True,
+        electronicProofAttachedToReturn := True,
+        electronicProofFiledWithReturn := True,
+        unableToServeByHandAfterReasonableSteps := False,
+        returnOfNonServiceFiledWithClerk := False,
+        locatingStepsRecordedInPocketBook := False,
+        SAPS5DiaryCopyAttached := True,
+        serviceStepsRecordedInSAPS5 := True,
+        SAPS5Inspected := True,
+        PocketBookEntryMade := True,
+        OccurrenceBookEntryMade := True } := by
+  simp [NIProtectionOrderServiceCompliant]
+
+
 end DomesticViolenceAct
 
 
