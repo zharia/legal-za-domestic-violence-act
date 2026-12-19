@@ -2724,7 +2724,8 @@ example :
         affidavitSignedByAdultReporter := True
         recipient := .sapsMember
         channel := .byHand } := by
-  simp [Regulation5Compliant]
+  simp [Regulation5Compliant, Regulation5ReportingTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
 
 
 /-- Regulation 4 cannot be triggered by an adult reporter's assessment;
