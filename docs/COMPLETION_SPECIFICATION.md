@@ -573,8 +573,8 @@ The following items must be entered into the living ledger at commencement. The 
 
 | ID | Priority | Task | Minimum evidence for closure |
 |---|---|---|---|
-| SRC-001 | Critical | Refresh and verify the Act consolidation beyond 3 April 2024 | Official-source comparison and dated source register |
-| SRC-002 | Critical | Verify all amendments and commencement, especially section 6A | Current official Gazette search and commencement record |
+| SRC-001 | Critical | Refresh and verify the Act consolidation beyond 3 April 2024 | **PARTIAL** — five-amendment chronology and official-source audit refreshed through 19 Dec 2026; paragraph-level redline against each amending Act remains open |
+| SRC-002 | Critical | Verify all amendments and commencement, especially section 6A | **PARTIAL** — s 6A bounded official index/Gazette search through 19 Dec 2026; no later proclamation located, but no proof of absence outside searched sources |
 | REG-001 | Critical | Add and formalise R.7372 (17 April 2026), definition of “sign” | **COMPLETED 19 Dec 2026** — official Gazette, model, traceability and affixing/appending regression; full source audit in source/r3289-regulations-full-formalisation.md |
 | REG-002 | High | Locate and assess R.3364 / revised National Instruction 7 | Official instrument, scope assessment and model/interface |
 | REG-003 | High | Locate and assess R.3282 / section 18A directives | Official instrument and directive-level traceability |
@@ -592,6 +592,7 @@ The following items must be entered into the living ledger at commencement. The 
 | ACT-001 | Critical | Convert the 92 descriptive rule records into traceable substantive semantics or classify them accurately | Rule-by-rule mapping and coverage report |
 | ACT-002 | Critical | Audit every subsection/paragraph, proviso and exception | Provision-level disposition ledger |
 | ACT-003 | High | Audit and implement all Schedule amendment groups | Paragraph-level traceability and external-effect assessment |
+| ACT-004 | Critical | Complete paragraph-level amendment redlines and transitional/savings analysis for Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 | The 2021 Act now has a 25-section/29-target map in AmendmentChronology.lean and source/act14-2021-provision-amendment-map.md; full deleted/inserted text redlines and savings analysis for all five Acts remain open |
 | EXT-001 | High | Audit the existing 25 external statutory dependencies | **PARTIAL** — register count corrected to 25; provision-level currency and typed interfaces remain open |
 | ONT-001 | High | Audit ontology completeness and fidelity | Updated concept map and provision crosswalk |
 | PROC-001 | High | Verify every procedure, remedy, threshold, deadline and legal consequence | Transition model and adversarial tests |
