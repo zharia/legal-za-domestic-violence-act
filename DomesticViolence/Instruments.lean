@@ -226,7 +226,7 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨21,"Implementation",57,57,.expandedOperationalClusters⟩
   ]
 
-theorem national_instruction_topics_17_18_and_20_coverage :
+theorem national_instruction_topics_17_18_and_20_21_coverage :
     List.drop 16
       (nationalInstruction7TopicEntries.map
         (fun entry => (entry.firstPage, entry.lastPage, entry.coverage))) =
