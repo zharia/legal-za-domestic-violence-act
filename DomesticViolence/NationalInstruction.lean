@@ -287,6 +287,120 @@ def NIAssistanceCompliant (f : NIAssistanceFacts) : Prop :=
     f.form1ExplainedInChosenLanguageWhereReasonablyPossible ∧
     f.interpretationOrReasonableLanguageStepsTaken
 
+
+/-! ## Topic 14 — Form 1 language, explanation and acknowledgement -/
+
+inductive NIForm1LanguageRoute
+  | officialLanguageMemberSpeaks
+  | officialLanguageInterpreterAvailable
+  | officialLanguageInterpreterFoundAfterSearch
+  | officialLanguageNoInterpreterFound
+  | nonOfficialLanguageMemberCommunicates
+  | nonOfficialLanguageCommunicatorAvailable
+  | nonOfficialLanguageCommunicatorFoundAfterSearch
+  | nonOfficialLanguageNoCommunicatorFound
+  deriving DecidableEq, Repr
+
+/-- Topic 14(3)–(4): the complainant's language is ascertained; official
+languages use the prescribed translation and an available speaker or
+reasonable search, while a non-official language uses direct communication
+or an available/located communicator. -/
+structure NIForm1LanguageFacts where
+  form1ReasonablyPossibleToProvide : Prop
+  form1HandedToComplainant : Prop
+  complainantLanguageAscertained : Prop
+  route : NIForm1LanguageRoute
+  officialLanguageTranslationUsed : Prop
+  form1HandedInChosenOfficialLanguage : Prop
+  contentsExplainedByMember : Prop
+  interpreterRequestedToExplain : Prop
+  interpreterExplainedContents : Prop
+  reasonableStepsToFindInterpreter : Prop
+  interpreterFound : Prop
+  contentsConveyedByMemberInNonOfficialLanguage : Prop
+  communicatorRequestedToConvey : Prop
+  communicatorConveyedContents : Prop
+  reasonableStepsToFindCommunicator : Prop
+  communicatorFound : Prop
+
+def NIForm1LanguageRouteCompliant (f : NIForm1LanguageFacts) : Prop :=
+  match f.route with
+  | .officialLanguageMemberSpeaks =>
+      f.officialLanguageTranslationUsed ∧
+        f.form1HandedInChosenOfficialLanguage ∧
+        f.contentsExplainedByMember
+  | .officialLanguageInterpreterAvailable =>
+      f.officialLanguageTranslationUsed ∧
+        f.interpreterRequestedToExplain ∧ f.interpreterExplainedContents
+  | .officialLanguageInterpreterFoundAfterSearch =>
+      f.officialLanguageTranslationUsed ∧
+        f.reasonableStepsToFindInterpreter ∧ f.interpreterFound ∧
+        f.interpreterRequestedToExplain ∧ f.interpreterExplainedContents
+  | .officialLanguageNoInterpreterFound =>
+      f.officialLanguageTranslationUsed ∧
+        f.reasonableStepsToFindInterpreter ∧ ¬ f.interpreterFound
+  | .nonOfficialLanguageMemberCommunicates =>
+      f.contentsConveyedByMemberInNonOfficialLanguage
+  | .nonOfficialLanguageCommunicatorAvailable =>
+      f.communicatorRequestedToConvey ∧ f.communicatorConveyedContents
+  | .nonOfficialLanguageCommunicatorFoundAfterSearch =>
+      f.reasonableStepsToFindCommunicator ∧ f.communicatorFound ∧
+        f.communicatorRequestedToConvey ∧ f.communicatorConveyedContents
+  | .nonOfficialLanguageNoCommunicatorFound =>
+      f.reasonableStepsToFindCommunicator ∧ ¬ f.communicatorFound
+
+def NIForm1LanguageCompliant (f : NIForm1LanguageFacts) : Prop :=
+  f.form1ReasonablyPossibleToProvide →
+    (f.form1HandedToComplainant ∧
+      f.complainantLanguageAscertained ∧ NIForm1LanguageRouteCompliant f)
+
+/-- Topic 14(4)(c)–(6): reasonable steps to find language assistance are
+recorded in the Occurrence Book at a CSC (with CAS number where a docket is
+opened) or in SAPS 206 elsewhere. The complainant is asked to sign; where
+unable/refusing, a witnessing third person is asked to certify. The same
+procedure applies to a person acting on the complainant's behalf. -/
+inductive NIForm1RecordingPlace
+  | communityServiceCentre
+  | otherLocation
+  deriving DecidableEq, Repr
+
+structure NIForm1AcknowledgementFacts where
+  recordingPlace : NIForm1RecordingPlace
+  caseDocketOpened : Prop
+  languageSearchStepsTaken : Prop
+  recordedInOccurrenceBook : Prop
+  occurrenceBookIncludesCASNumber : Prop
+  recordedInPocketBook : Prop
+  complainantAskedToSign : Prop
+  complainantSigned : Prop
+  complainantRefusedOrUnableToSign : Prop
+  thirdPersonWitnessedExplanation : Prop
+  thirdPersonAskedToSign : Prop
+  thirdPersonSigned : Prop
+  personActingOnBehalf : Prop
+  sameProcedureAppliedToRepresentative : Prop
+
+def NIForm1AcknowledgementCompliant
+    (f : NIForm1AcknowledgementFacts) : Prop :=
+  (f.languageSearchStepsTaken →
+    (match f.recordingPlace with
+      | .communityServiceCentre =>
+          f.recordedInOccurrenceBook ∧
+            (f.caseDocketOpened → f.occurrenceBookIncludesCASNumber)
+      | .otherLocation => f.recordedInPocketBook)) ∧
+  (f.languageSearchStepsTaken →
+    (f.complainantAskedToSign ∧
+      (f.complainantRefusedOrUnableToSign →
+        (f.thirdPersonWitnessedExplanation ∧
+          f.thirdPersonAskedToSign ∧ f.thirdPersonSigned)))) ∧
+  (f.personActingOnBehalf → f.sameProcedureAppliedToRepresentative)
+
+def NIForm1ProcedureCompliant
+    (language : NIForm1LanguageFacts)
+    (acknowledgement : NIForm1AcknowledgementFacts) : Prop :=
+  NIForm1LanguageCompliant language ∧
+    NIForm1AcknowledgementCompliant acknowledgement
+
 /-- Topic 15(1): safety-monitoring notices are served within 24 hours; after
 service the complainant is contacted, observations are recorded, and the
 expiry report is submitted within 48 hours. -/
