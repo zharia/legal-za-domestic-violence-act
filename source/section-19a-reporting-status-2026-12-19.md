@@ -18,8 +18,8 @@ The Act provides two separate reporting regimes:
 
 ## 2. Statutory calendar
 
-- Assent/publication: 28 January 2022.
-- Twelve-month submission period expires: 28 January 2023.
+- Assent: 25 January 2022; publication and section 19A commencement: 28 January 2022.
+- Twelve-month submission period expires: 25 January 2023.
 - Initial failure report deadline: before the end of February 2023 (represented as 28 February 2023 in the calendar model).
 
 The exact statutory expression is “before the end of the month”; the Lean date is a calendar boundary representation, not an assertion that a report delivered at any time on 28 February necessarily satisfies the literal wording. Operational compliance must be tested as *no later than the instant before 1 March 2023*. This qualification is retained in this source record.
