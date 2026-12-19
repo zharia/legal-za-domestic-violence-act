@@ -201,3 +201,8 @@ Historical evidence for section 18(5)(a) now includes the Justice Department 199
 
 
 The section 18(5) model now distinguishes historical first-submission evidence (including NDPP consultation with the Minister and DPPs, SAPS Gazette publication, and each first parliamentary submission record) from recurring reports. `Section18PeriodicReportFacts` requires a six-month interval, parliamentary submission and authority-specific content for the Secretariat or National Commissioner. The model does not invent calendar dates for recurring reports where the Act states only “every six months”.
+
+
+### R.7372 parliamentary record and corrected NPA entry
+
+R.7372 is now linked to the corrected ATC chronology: No. 44–2026 (12 March) originally listed amended NPA directives; No. 68–2026 (21 April) replaced that item with Amended Domestic Violence Regulations 2026; No. 79–2026 (8 May) referred R.7372 to the Justice Portfolio Committee. The 12 March corrected tabling precedes Gazette publication on 17 April 2026, subject to obtaining the underlying submission/receipt paper. The initial 12 March entry is not evidence of NPA directives tabling. R.7372 was tabled after the 25 January 2023 s 19A(2)(a) deadline; the Minister's s 19A(2)(b) failure report and reasons remain unlocated.
