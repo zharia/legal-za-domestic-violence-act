@@ -339,3 +339,12 @@ A targeted review of amendments after the Justice-hosted 14 April 2023 consolida
 Corrected `DomesticViolence/Offences.lean` and its regression test to include both document routes. Added `source/judicial-matters-amendment-act-15-2023-domestic-violence.md` and updated `source/SOURCE_CURRENCY_AUDIT_2026-12-19.md` and checklist A1/A2. Official sources: the Amendment Act PDF and Justice Department factsheet.
 
 **Important correction:** the principal Act consolidation hosted by Justice identifies its currency only to 14 April 2023 and does not include this 2024 amendment. The repository must not treat that consolidation as a complete current text. The Act-by-Act/Gazette reconciliation remains open; this is one identified correction, not a completed currency audit.
+
+
+## 19 December 2026 — sections 5B and 5C electronic communications and reciprocal orders
+
+Added `DomesticViolence/ElectronicCommunications.lean`, imported into the aggregate. Section 5B models the direction gateway and six information categories; provider service; five ordinary court-day response and one further five-day extension; cancellation grounds; court decision/outcome notification; evidence treatment; simultaneous removal/disabling order; 14-day provider challenge and good-cause variation/set-aside; 48-hour respondent notice; DG provider-list and update duties; tariff events; complainant cost liability/means inquiry/State payment/refund; and the statutory "host" definition. Four section 5B offence branches now have separate typed failure predicates in `Offences.lean`.
+
+Section 5C models prior-order inquiry, mandatory consolidation/adjournment/directions for same-party pending applications, recording existing orders and non-contradiction, and urgent relief notwithstanding an existing order for a limited period to allow an amendment/variation/set-aside application.
+
+Added regression examples, Main aggregate import and source note `source/sections-5b-5c-electronic-communications.md`; B7 is now partial rather than unmodelled. Provider list contents, actual provider records, prescribed forms, evidentiary provenance, complete scenarios and independent review remain open. Exact-code CI is pending.
