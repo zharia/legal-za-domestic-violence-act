@@ -159,10 +159,11 @@ def Section13AlternativeServicePermitted
 /-- Section 14: any party may be represented by a legal representative. -/
 structure Section14RepresentationFacts where
   partyToProceedings : Prop
-  representedByLegalRepresentative : Prop
 
-def Section14RepresentationPermitted (f : Section14RepresentationFacts) : Prop :=
-  f.partyToProceedings → True
+/-- Section 14 creates an entitlement, not an obligation to retain counsel. -/
+def Section14RepresentationEntitlement
+    (f : Section14RepresentationFacts) : Prop :=
+  f.partyToProceedings
 
 /-- Section 15(1): discretionary costs against a party require frivolous,
 vexatious or unreasonable conduct. -/
@@ -184,8 +185,8 @@ structure Section15MandatoryFinalOrderCosts where
   costsOrderAgainstRespondent : Prop
   processAndDocumentServiceCostsIncluded : Prop
   section5B_1_bInformationCostsIncluded : Prop
-  section5B_6RespondentInformationCostsIncluded : Prop
-  section5B_7RemovalOrDisablingCostsIncluded : Prop
+  section5B_6ReferencedCostsIncluded : Prop
+  section5B_7ReferencedCostsIncluded : Prop
 
 def Section15MandatoryCostsDuty
     (f : Section15MandatoryFinalOrderCosts) : Prop :=
@@ -193,20 +194,22 @@ def Section15MandatoryCostsDuty
     (f.costsOrderAgainstRespondent ∧
       f.processAndDocumentServiceCostsIncluded ∧
       f.section5B_1_bInformationCostsIncluded ∧
-      f.section5B_6RespondentInformationCostsIncluded ∧
-      f.section5B_7RemovalOrDisablingCostsIncluded)
+      f.section5B_6ReferencedCostsIncluded ∧
+      f.section5B_7ReferencedCostsIncluded)
 
 /-- Section 16: appeals/reviews use the Magistrates' Courts Act and
 Superior Courts Act procedures; this is an explicit external-law boundary. -/
 structure Section16AppealReviewFacts where
   appealOrReviewProceeding : Prop
   magistratesCourtsActProcedureApplied : Prop
-  superiorCourtsActProcedureAppliedWhereApplicable : Prop
+  proceedingBeforeSuperiorCourt : Prop
+  superiorCourtsActProcedureApplied : Prop
 
 def Section16ExternalProcedureInterface
     (f : Section16AppealReviewFacts) : Prop :=
   f.appealOrReviewProceeding →
     (f.magistratesCourtsActProcedureApplied ∧
-      f.superiorCourtsActProcedureAppliedWhereApplicable)
+      (f.proceedingBeforeSuperiorCourt →
+        f.superiorCourtsActProcedureApplied))
 
 end DomesticViolenceAct
