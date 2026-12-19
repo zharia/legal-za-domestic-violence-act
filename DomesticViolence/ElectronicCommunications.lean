@@ -1,0 +1,281 @@
+import DomesticViolence.Offences
+
+namespace DomesticViolenceAct
+
+/-- Section 5B(1): the disclosure-direction power is ancillary to a
+section 4 application and is triggered by the need to determine whether
+the respondent disclosed an electronic communication used in the act. -/
+structure Section5BDirectionGateway where
+  section4ApplicationMade : Prop
+  electronicCommunicationUsedToCommitDomesticViolence : Prop
+  necessaryToDetermineWhetherRespondentDisclosedCommunication : Prop
+  providerBelievedAbleToFurnishParticulars : Prop
+
+def Section5BDirectionPermitted (f : Section5BDirectionGateway) : Prop :=
+  f.section4ApplicationMade ∧
+    f.electronicCommunicationUsedToCommitDomesticViolence ∧
+    f.necessaryToDetermineWhetherRespondentDisclosedCommunication ∧
+    f.providerBelievedAbleToFurnishParticulars
+
+/-- The six information categories which a section 5B(1)(b) direction
+may require. -/
+inductive Section5BParticular
+  | originatingElectronicIdentityNumber
+  | assignedSubscriberNameIdentityAndAddress
+  | transmissionOriginAndDestinationInformation
+  | informationIdentifyingDiscloserOrTheirProvider
+  | informationIdentifyingHostingOrDisclosureProvider
+  | providerAssessmentOfRemovalOrDisablingCapability
+  deriving DecidableEq, Repr
+
+structure Section5BParticularsProvided where
+  particulars : List Section5BParticular
+
+def Section5BAllRequiredParticularsProvided
+    (f : Section5BParticularsProvided) : Prop :=
+  ∀ p, p ∈ [Section5BParticular.originatingElectronicIdentityNumber,
+    .assignedSubscriberNameIdentityAndAddress,
+    .transmissionOriginAndDestinationInformation,
+    .informationIdentifyingDiscloserOrTheirProvider,
+    .informationIdentifyingHostingOrDisclosureProvider,
+    .providerAssessmentOfRemovalOrDisablingCapability] →
+    p ∈ f.particulars
+
+/-- Section 5B(1)(b) and (2): the provider furnishes the particulars by
+prescribed affidavit and service is prescribed, with court-directed
+alternative service available if prescribed service cannot be effected. -/
+structure Section5BDirectionServiceFacts where
+  prescribedDirectionIssued : Prop
+  providerCanBeServedInPrescribedManner : Prop
+  servedInPrescribedManner : Prop
+  courtOrdersAlternativeService : Prop
+  alternativeServiceFormSpecifiedByCourt : Prop
+
+def Section5BDirectionServiceCompliant
+    (f : Section5BDirectionServiceFacts) : Prop :=
+  f.prescribedDirectionIssued →
+    (f.providerCanBeServedInPrescribedManner →
+      f.servedInPrescribedManner) ∧
+    (¬ f.providerCanBeServedInPrescribedManner →
+      (f.courtOrdersAlternativeService →
+        f.alternativeServiceFormSpecifiedByCourt))
+
+/-- Section 5B(3): five ordinary court days is the default; the court may
+extend by one further five-day period or cancel on one of three grounds. -/
+structure Section5BResponseTiming where
+  ordinaryCourtDaysFromService : Nat
+  extensionGranted : Prop
+  furtherOrdinaryCourtDays : Nat
+  affidavitForExtensionOrCancellation : Prop
+  cannotProvideTimeously : Prop
+  cancellationRequested : Prop
+  noServiceToComplainantOrRespondent : Prop
+  informationNotInProviderRecords : Prop
+  providerNotHostOrDiscloser : Prop
+
+def Section5BDefaultResponseInTime (f : Section5BResponseTiming) : Prop :=
+  f.ordinaryCourtDaysFromService ≤ 5
+
+def Section5BExtensionPermitted (f : Section5BResponseTiming) : Prop :=
+  f.extensionGranted →
+    (f.affidavitForExtensionOrCancellation ∧ f.cannotProvideTimeously ∧
+      f.furtherOrdinaryCourtDays ≤ 5)
+
+def Section5BCancellationPermitted (f : Section5BResponseTiming) : Prop :=
+  f.cancellationRequested →
+    (f.affidavitForExtensionOrCancellation ∧
+      (f.noServiceToComplainantOrRespondent ∨
+        f.informationNotInProviderRecords ∨
+        f.providerNotHostOrDiscloser))
+
+/-- Section 5B(4): the court must consider, decide and communicate the
+outcome of a provider extension/cancellation application; further affidavit
+evidence is discretionary. -/
+structure Section5BProviderApplicationDecision where
+  providerApplicationReceived : Prop
+  courtConsidersApplication : Prop
+  courtRequestsAdditionalAffidavitEvidence : Prop
+  additionalEvidenceSupplied : Prop
+  courtDecidesApplication : Prop
+  providerInformedOfOutcomeInPrescribedForm : Prop
+
+def Section5BProviderApplicationDecisionCompliant
+    (f : Section5BProviderApplicationDecision) : Prop :=
+  f.providerApplicationReceived →
+    (f.courtConsidersApplication ∧ f.courtDecidesApplication ∧
+      f.providerInformedOfOutcomeInPrescribedForm ∧
+      (f.courtRequestsAdditionalAffidavitEvidence →
+        f.additionalEvidenceSupplied))
+
+/-- Section 5B(5): information furnished under the direction becomes
+evidence under section 5(1); after affidavit receipt, court may consider
+interim relief on the adjourned date. -/
+structure Section5BInformationEvidenceFacts where
+  providerAffidavitReceived : Prop
+  informationFormsPartOfSection5_1Evidence : Prop
+  courtConsidersInterimOrderOnAdjournedDate : Prop
+
+def Section5BInformationEvidenceCompliant
+    (f : Section5BInformationEvidenceFacts) : Prop :=
+  f.providerAffidavitReceived →
+    f.informationFormsPartOfSection5_1Evidence
+
+/-- Section 5B(6): if a protection order issues, the court must at the same
+time issue the prescribed removal/disabling order to the hosting/disclosing
+provider. -/
+structure Section5BRemovalOrderFacts where
+  protectionOrderIssued : Prop
+  providerHostsOrDisclosesCommunication : Prop
+  removalOrDisablingOrderIssuedAtSameTime : Prop
+  providerServedWithOrder : Prop
+
+def Section5BRemovalOrderDuty (f : Section5BRemovalOrderFacts) : Prop :=
+  f.protectionOrderIssued ∧ f.providerHostsOrDisclosesCommunication →
+    (f.removalOrDisablingOrderIssuedAtSameTime ∧ f.providerServedWithOrder)
+
+/-- Section 5B(6)(b)-(d): provider may apply within fourteen days; court
+considers as soon as reasonably possible, may request more evidence, and
+may vary/set aside only on good cause, then informs provider of outcome. -/
+structure Section5BRemovalChallengeFacts where
+  removalOrderServedOnProvider : Prop
+  daysFromService : Nat
+  providerAppliesToVaryOrSetAside : Prop
+  prescribedAffidavitFiled : Prop
+  courtConsidersAsSoonAsReasonablyPossible : Prop
+  courtRequestsAdditionalAffidavit : Prop
+  additionalAffidavitFormsPartOfRecord : Prop
+  goodCauseShown : Prop
+  courtVariesOrSetsAside : Prop
+  providerInformedOfOutcome : Prop
+
+def Section5BRemovalChallengeInTime (f : Section5BRemovalChallengeFacts) : Prop :=
+  f.providerAppliesToVaryOrSetAside →
+    (f.removalOrderServedOnProvider ∧ f.daysFromService ≤ 14 ∧
+      f.prescribedAffidavitFiled)
+
+def Section5BRemovalChallengeCompliant (f : Section5BRemovalChallengeFacts) : Prop :=
+  f.providerAppliesToVaryOrSetAside →
+    (f.courtConsidersAsSoonAsReasonablyPossible ∧
+      (f.courtRequestsAdditionalAffidavit →
+        f.additionalAffidavitFormsPartOfRecord) ∧
+      (f.courtVariesOrSetsAside →
+        (f.goodCauseShown ∧ f.providerInformedOfOutcome)))
+
+/-- Section 5B(7): provider must electronically notify respondent within
+48 hours of furnishing the information, including the information,
+direction reference number and issuing court address. -/
+structure Section5BRespondentNotification where
+  informationFurnishedToCourtAtHour : Nat
+  respondentNotifiedAtHour : Nat
+  electronicCommunicationUsed : Prop
+  informationProvidedToCourtDisclosed : Prop
+  directionReferenceNumberIncluded : Prop
+  issuingCourtAddressIncluded : Prop
+
+def Section5BRespondentNotificationCompliant
+    (f : Section5BRespondentNotification) : Prop :=
+  f.respondentNotifiedAtHour ≤ f.informationFurnishedToCourtAtHour + 48 ∧
+    f.electronicCommunicationUsed ∧
+    f.informationProvidedToCourtDisclosed ∧
+    f.directionReferenceNumberIncluded ∧ f.issuingCourtAddressIncluded
+
+/-- Section 5B(8): provider-list governance and update obligations. -/
+structure Section5BProviderListFacts where
+  directorGeneralCompilesAndMaintainsList : Prop
+  providerNameAndPhysicalPostalAddressesRecorded : Prop
+  emailAddressRecorded : Prop
+  telephoneAndFacsimileRecorded : Prop
+  responsiblePersonsRecorded : Prop
+  providerNotifiesChangesWithoutUndueDelay : Prop
+  directorGeneralMakesListAvailableToAllCourtsWithoutUndueDelay : Prop
+
+def Section5BProviderListCompliant (f : Section5BProviderListFacts) : Prop :=
+  f.directorGeneralCompilesAndMaintainsList ∧
+    f.providerNameAndPhysicalPostalAddressesRecorded ∧
+    f.emailAddressRecorded ∧ f.telephoneAndFacsimileRecorded ∧
+    f.responsiblePersonsRecorded ∧
+    f.providerNotifiesChangesWithoutUndueDelay ∧
+    f.directorGeneralMakesListAvailableToAllCourtsWithoutUndueDelay
+
+/-- Section 5B(9): the three tariff events are separately identified. -/
+inductive Section5BTariffEvent
+  | furnishInformationToCourt
+  | notifyRespondentOfInformation
+  | removeOrDisableCommunication
+  deriving DecidableEq, Repr
+
+/-- Section 5B(10): complainant initially bears the tariff costs; the court
+may inquire into means and other circumstances and may direct State payment
+within available resources, with a refund direction. -/
+structure Section5BCostsFacts where
+  tariffCostsIncurred : Prop
+  complainantInitiallyLiable : Prop
+  courtHoldsMeansInquiry : Prop
+  meansAndOtherCircumstancesConsidered : Prop
+  statePaymentOrderedWithinAvailableResources : Prop
+  refundPersonDirected : Prop
+
+def Section5BCostsCompliant (f : Section5BCostsFacts) : Prop :=
+  f.tariffCostsIncurred → f.complainantInitiallyLiable ∧
+    (f.courtHoldsMeansInquiry →
+      (f.meansAndOtherCircumstancesConsidered ∧
+        (f.statePaymentOrderedWithinAvailableResources →
+          f.refundPersonDirected))
+
+/-- Section 5B(12): statutory meaning of "host". -/
+structure Section5BHostFacts where
+  storesElectronicCommunicationOnServiceNetwork : Prop
+  communicationCanBeViewedCopiedOrDownloaded : Prop
+
+def Section5BHost (f : Section5BHostFacts) : Prop :=
+  f.storesElectronicCommunicationOnServiceNetwork ∧
+    f.communicationCanBeViewedCopiedOrDownloaded
+
+/-- Section 5C(1): before interim or final order, court must establish
+whether a prior order against either party may bear on the application. -/
+structure Section5CExistingOrderInquiry where
+  beforeInterimOrFinalOrder : Prop
+  courtEstablishesWhetherRelevantPriorOrderExists : Prop
+
+def Section5CExistingOrderInquiryDuty (f : Section5CExistingOrderInquiry) : Prop :=
+  f.beforeInterimOrFinalOrder →
+    f.courtEstablishesWhetherRelevantPriorOrderExists
+
+/-- Section 5C(2): pending cross-applications between the same parties
+must be consolidated, adjourned for section 6 hearing and accompanied by
+notification/service directions. -/
+structure Section5CPendingApplications where
+  anotherSection5_1ApplicationPendingBetweenSameParties : Prop
+  bothApplicationsDealtWithTogether : Prop
+  matterAdjournedForSection6Hearing : Prop
+  directionsForPartyNotificationAndDocumentService : Prop
+
+def Section5CPendingApplicationsDuty (f : Section5CPendingApplications) : Prop :=
+  f.anotherSection5_1ApplicationPendingBetweenSameParties →
+    (f.bothApplicationsDealtWithTogether ∧
+      f.matterAdjournedForSection6Hearing ∧
+      f.directionsForPartyNotificationAndDocumentService)
+
+/-- Section 5C(3): existing orders are recorded and non-contradiction is
+mandatory. Urgent relief may override another order for a limited period
+to permit an amendment, variation or set-aside application. -/
+structure Section5CExistingOrdersFacts where
+  existingOrdersInPlace : Prop
+  existingOrdersRecordedOnCourtFile : Prop
+  newProtectionOrderOrSection7ConditionIssued : Prop
+  newOrderDoesNotContradictExistingOrders : Prop
+  urgentReliefNecessary : Prop
+  reliefIssuedNotwithstandingOtherOrder : Prop
+  limitedPeriodDeterminedByCourt : Prop
+  opportunityToApplyToAmendVaryOrSetAsideOtherOrder : Prop
+
+def Section5CExistingOrdersCompliant (f : Section5CExistingOrdersFacts) : Prop :=
+  f.existingOrdersInPlace →
+    (f.existingOrdersRecordedOnCourtFile ∧
+      (f.newProtectionOrderOrSection7ConditionIssued →
+        f.newOrderDoesNotContradictExistingOrders) ∧
+      (f.urgentReliefNecessary ∧ f.reliefIssuedNotwithstandingOtherOrder →
+        (f.limitedPeriodDeterminedByCourt ∧
+          f.opportunityToApplyToAmendVaryOrSetAsideOtherOrder)))
+
+end DomesticViolenceAct
