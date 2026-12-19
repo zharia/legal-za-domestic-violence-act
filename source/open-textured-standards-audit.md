@@ -13,7 +13,7 @@ DomesticViolence/Model.lean now defines:
 - JudicialOpinionAssessment: records the court's opinion on inability to consent.
 - ReasonablenessAssessment: records the competent functionary, peace officer or SAPS member's assessment of reasonable possibility.
 - LikelihoodAssessment, NecessityAssessment and JustAndEquitableAssessment: explicit evidence-backed determination types for later integration into the relevant operative modules.
-- ReasonableGroundsAssessment: a belief or suspicion on reasonable grounds attributed specifically to a functionary or adult reporter; it preserves belief and suspicion as alternatives and keeps evidence provenance separate. Likelihood assessments recognise adult reporters, functionaries, peace officers and courts as possible decision-makers where the relevant statutory provision assigns the assessment.
+- ReasonableGroundsAssessment: a belief or suspicion on reasonable grounds attributed specifically to a functionary or adult reporter; role-specific `FunctionaryDetermined` and `AdultReporterDetermined` predicates prevent one actor's assessment from satisfying the other's duty. Belief and suspicion remain alternatives and evidence provenance remains separate. Likelihood assessments recognise adult reporters, functionaries, peace officers and courts as possible decision-makers where the relevant statutory provision assigns the assessment.
 
 Each assessment separates two propositions:
 
