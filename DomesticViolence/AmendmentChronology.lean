@@ -65,15 +65,15 @@ def dvaEnactmentChronology : List DVAEnactmentEvent :=
       .fixedDate,[.section18SecretariatAndReporting],
       "https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011"⟩
   , ⟨"Domestic Violence Amendment Act 14 of 2021","GG 45824",
-      ⟨2022,1,28⟩,some ⟨2022,1,28⟩,some ⟨2022,1,28⟩,
+      ⟨2022,1,28⟩,some ⟨2022,1,25⟩,some ⟨2022,1,28⟩,
       .splitCommencement,[.section19A],
       "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
   , ⟨"Domestic Violence Amendment Act 14 of 2021 (general commencement)","GG 48419",
-      ⟨2023,4,14⟩,some ⟨2022,1,28⟩,some ⟨2023,4,14⟩,
+      ⟨2023,4,14⟩,some ⟨2022,1,25⟩,some ⟨2023,4,14⟩,
       .splitCommencement,[.remaining2021AmendmentsExcept6AAnd19A],
       "https://www.justice.gov.za/legislation/notices/notice2023.html"⟩
   , ⟨"Domestic Violence Amendment Act 14 of 2021 (uncommenced repository provisions)","GG 45824",
-      ⟨2022,1,28⟩,some ⟨2022,1,28⟩,none,
+      ⟨2022,1,28⟩,some ⟨2022,1,25⟩,none,
       .proclamationOutstanding,[.section6A],
       "https://www.justice.gov.za/legislation/notices/notice2023.html"⟩
   , ⟨"Judicial Matters Amendment Act 15 of 2023","GG 50430",
