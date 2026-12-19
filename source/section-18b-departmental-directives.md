@@ -46,3 +46,13 @@ These are statutory requirements translated into explicit model fields, not asse
 C5 cannot be closed until the source corpus contains the final text and paragraph/page locators; proof of issuance by all five Directors-General; all seven Cabinet portfolio consultations; consultation evidence from the Justice Director-General, NDPP and SAPS National Commissioner; Gazette number/date/full text; parliamentary paper and submission date tested against ss 18B(4) and 19A; effective date; subsequent amendments, withdrawal or supersession; and paragraph-level source-to-Lean traceability with positive, negative and boundary tests.
 
 A draft, annual-report milestone, public statement, Gazette publication or tabling record cannot substitute for the other distinct legal/evidentiary requirements.
+
+
+## 5. Supplemental source review — 19 December 2026
+
+A further targeted search identified two additional evidence leads:
+
+- The Department of Health KnowledgeHub presentation dated 15 October 2025 has a section headed “Health Directives under the Domestic Violence Act, 1998”. It says directives were developed and describes them as setting out the Department's and health-care workers' roles when encountering a domestic-violence victim. It does not reproduce the directive text, identify a Gazette notice or establish the joint five-DG process or prior parliamentary submission. Source: https://knowledgehub.health.gov.za/system/files/2025-10/Sexual%20Offenses%20Course%20KH%20launch%20presentation%202025-10-15.pdf (slides/pages with extracted headings and statements at pp. 11–17).
+- National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, contains questions 1875 and 1876 to the Ministers of Communications and Digital Technologies and Health asking whether their departments tabled the s 18B directives and s 19A failure reports. A question is not the Minister's answer and proves neither compliance nor non-compliance. Source: https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf (printed p. 623).
+
+These leads do not change the evidence classification: Health development mention and DBE draft approval are not final joint directives. The final text, Gazette publication, prior parliamentary submission, effective date and amendment history remain unverified. The expanded source-by-source record is preserved in source/section-18b-five-department-directives-status-2026-12-19.md.
