@@ -187,3 +187,8 @@ The statutory issuance/consultation duty and instrument evidence gates are in `D
 ## SAPS National Instruction 7/1999
 
 The official V04.00 source audit, 21-topic page map and known textual conflicts with the Act are recorded in source/national-instruction-7-1999-v04-source-audit.md. Selected operational models remain in DomesticViolence/NationalInstruction.lean; DomesticViolence/NationalInstructionAudit.lean records discrepancies without treating the National Instruction as capable of amending the Act. Full paragraph-level formalisation remains in progress.
+
+
+## R.3281 and R.3283 delegated instruments
+
+The R.3281 tariff schedule and cost-allocation rules, and the dated R.3283 R200 weapon-value determination, are formally represented in DomesticViolence/Instruments.lean and DomesticViolence/Sanctions.lean. Official source and currency audits: source/r3281-ecsp-tariff-source-audit.md and source/r3283-weapon-value-source-audit.md.
