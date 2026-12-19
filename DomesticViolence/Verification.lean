@@ -259,6 +259,24 @@ example : Form6AField.consentExceptionUnconscious.applicability =
 example : Form6AField.witnessNameAndContactDetails.applicability =
     .witnessesAvailable := rfl
 
+example : Form6AField.complainantIdentityNumberOrDateOfBirth.dataType =
+    .identityNumberOrDateOfBirth := rfl
+
+example : Form6AField.complainantHomeOrTemporaryAddress.dataType =
+    .postalAddress := rfl
+
+example : Form6AField.writtenConsentAttached.dataType =
+    .attachment := rfl
+
+example : Form6AField.affectedPersonNameAgeAndRelationship.dataType =
+    .personAgeRelationshipRow := rfl
+
+example : Form6AField.witnessNameAndContactDetails.dataType =
+    .witnessContactRow := rfl
+
+example : Form6AField.deponentSignatureThumbprintOrMarkWitnessed.dataType =
+    .signatureThumbprintOrMark := rfl
+
 /-- Form 6A's current field inventory is explicit and finite. -/
 example : form6AFields.length = 53 := form6a_field_inventory_count
 
