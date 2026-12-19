@@ -62,7 +62,7 @@ def dvaDelegatedInstrumentRegister : List DVAInstrumentRegisterEntry :=
       "R200 value determination under s 9(3)."⟩
   , ⟨.noticeR3289Regulations,.officialGazetteTextVerified,
       "https://www.justice.gov.za/legislation/notices/notice2023.html",
-      "Principal 2023 regulations; full 37-regulation semantic audit open."⟩
+      "Principal 2023 regulations; 37-heading inventory and partial semantics; parliamentary submission date under ss 19(2)(a)/19A(2)(a) and any failure report remain unverified."⟩
   , ⟨.noticeR3364NationalInstructionRevision,.officialGazetteTextVerified,
       "source/national-instruction-7-1999-v04-source-audit.md",
       "SAPS National Instruction 7/1999 V04.00, 57 pages."⟩
