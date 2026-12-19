@@ -838,4 +838,80 @@ example :
       (Section17_1_aPenalty .secondOrSubsequentConviction).imprisonmentMonths = 120 := by
   decide
 
+
+/-- Section 5B(1): a provider disclosure direction requires a section 4
+application and necessity to determine whether respondent disclosed the
+communication used in the domestic-violence act. -/
+example (f : Section5BDirectionGateway)
+    (h : Section5BDirectionPermitted f) :
+    f.section4ApplicationMade ∧
+      f.electronicCommunicationUsedToCommitDomesticViolence ∧
+      f.necessaryToDetermineWhetherRespondentDisclosedCommunication ∧
+      f.providerBelievedAbleToFurnishParticulars := h
+
+/-- Section 5B(3): the default provider response period is five ordinary
+court days. -/
+example (f : Section5BResponseTiming)
+    (h : Section5BDefaultResponseInTime f) :
+    f.ordinaryCourtDaysFromService ≤ 5 := h
+
+/-- Section 5B(3): extension is a further five ordinary court days and
+requires an affidavit plus inability to provide timeously. -/
+example (f : Section5BResponseTiming)
+    (h : Section5BExtensionPermitted f)
+    (hExtension : f.extensionGranted) :
+    f.affidavitForExtensionOrCancellation ∧
+      f.cannotProvideTimeously ∧ f.furtherOrdinaryCourtDays = 5 :=
+  h hExtension
+
+/-- Section 5B(7): the respondent notification deadline is 48 hours and
+the prescribed information must be included. -/
+example (f : Section5BRespondentNotification)
+    (h : Section5BRespondentNotificationCompliant f) :
+    f.respondentNotifiedAtHour ≤
+      f.informationFurnishedToCourtAtHour + 48 ∧
+      f.electronicCommunicationUsed ∧
+      f.informationProvidedToCourtDisclosed ∧
+      f.directionReferenceNumberIncluded ∧ f.issuingCourtAddressIncluded := h
+
+/-- Section 5B(8): provider list governance includes maintaining the list,
+its required contact/role details and prompt updates to courts. -/
+example (f : Section5BProviderListFacts)
+    (h : Section5BProviderListCompliant f) :
+    f.directorGeneralCompilesAndMaintainsList ∧
+      f.providerNameAndPhysicalPostalAddressesRecorded ∧
+      f.emailAddressRecorded ∧ f.telephoneAndFacsimileRecorded ∧
+      f.responsiblePersonsRecorded ∧
+      f.providerNotifiesChangesWithoutUndueDelay ∧
+      f.directorGeneralMakesListAvailableToAllCourtsWithoutUndueDelay := h
+
+/-- Section 5C(1): relevant prior-order inquiry precedes interim/final issue. -/
+example (f : Section5CExistingOrderInquiry)
+    (hBefore : f.beforeInterimOrFinalOrder)
+    (h : Section5CExistingOrderInquiryDuty f) :
+    f.courtEstablishesWhetherRelevantPriorOrderExists :=
+  h hBefore
+
+/-- Section 5C(2): same-party pending applications must be dealt with
+together and adjourned for a section 6 hearing. -/
+example (f : Section5CPendingApplications)
+    (hPending : f.anotherSection5_1ApplicationPendingBetweenSameParties)
+    (h : Section5CPendingApplicationsDuty f) :
+    f.bothApplicationsDealtWithTogether ∧
+      f.matterAdjournedForSection6Hearing ∧
+      f.directionsForPartyNotificationAndDocumentService :=
+  h hPending
+
+/-- Section 5C(3): urgent override of an existing order is limited and
+preserves the complainant's opportunity to seek amendment/variation/set-aside. -/
+example (f : Section5CExistingOrdersFacts)
+    (hExisting : f.existingOrdersInPlace)
+    (hNewOrder : f.newProtectionOrderOrSection7ConditionIssued)
+    (h : Section5CExistingOrdersCompliant f)
+    (hOverride : f.reliefIssuedNotwithstandingOtherOrder) :
+    f.urgentReliefNecessary ∧ f.limitedPeriodDeterminedByCourt ∧
+      f.opportunityToApplyToAmendVaryOrSetAsideOtherOrder := by
+  have hCompliant := h hExisting
+  exact (hCompliant.2.2 hNewOrder).1 hOverride
+
 end DomesticViolenceAct
