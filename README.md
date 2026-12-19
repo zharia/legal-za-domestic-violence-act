@@ -400,3 +400,8 @@ The primary-source audit source/act14-2021-sections-9-to-18-amendment-audit.md n
 **Commencement qualification:** Act 14 s 12 inserts DVA s 6A, but Proclamation R.117/2023 expressly excepts Act s 6A from the 14 April 2023 commencement. Its commencement remains unverified and is tracked as U-055; do not represent DVA s 6A as operative from that date. This does not suspend repository-capture duties in other commenced DVA sections.
 
 This is a bounded source tranche, not a complete Act redline or model-coverage certification. No Lean code or tests changed; A1/A2 remain open.
+
+
+### Latest source increment — Act 14 of 2021 ss 19–26
+
+The source audit `source/act14-2021-sections-19-to-26-amendment-audit.md` now records the 2021 changes to DVA ss 13, 15–19A. It distinguishes immediate and personal service, discretionary/mandatory costs, offence elements and penalty bands, prosecution rules, the separate ss 18A/18B directive regimes, regulation powers and s 19A parliamentary deadlines. Section 19A commenced on publication (28 January 2022); ss 19–25 commenced on 14 April 2023. This remains a bounded source audit: Gazette page-image verification and the whole-Act redline are outstanding, and A1/A2 remain open.
