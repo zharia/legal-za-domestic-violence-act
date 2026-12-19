@@ -291,3 +291,12 @@ Extended `DomesticViolence/Application.lean` to cover the principal operative pa
 A precision correction was made during implementation: force is not encoded as something that must be used. The model constrains force if it is used. The selected timing window is also checked against its own statutory condition rather than being a decorative enum. Regression examples cover the timing gate, joint-residence threshold, sworn dual grounds, conditional entry and force necessity, annexure confidentiality and national-instruction duty.
 
 Updated `source/section-4-application.md`, checklist and inventory. This is still partial B5: prescribed-form field validation, complete National Instruction 7/1999 implementation, full scenario coverage and jurisdictional adjudication remain open. Exact-code CI is pending for the final section 4/4A module and regressions; no pass is claimed yet.
+
+
+## 19 December 2026 — sections 5 and 5A formalisation increment
+
+Added `DomesticViolence/InterimOrders.lean`, imported by the aggregate library and executable verification entry point. Section 5(1) consideration and evidence record, the three conjunctive s 5(2) interim-order findings, the cumulative respondent service packet, show-cause route, immediate complainant notification/repository capture, no-interim route, 10-day ordinary and 24-hour anticipated return-date rules, service-based effectiveness, post-service complainant/warrant service, chosen-station forwarding and continuing force until set aside are represented with typed predicates.
+
+Section 5A models the court's discretionary subpoena power conditioned on essentiality to a just decision, and the offence trigger as a failure to comply with a subpoena/warning-linked attendance, continued-attendance or production duty. The module does not yet decompose every statutory failure subtype or procedural exception.
+
+Added regression examples, Main inventory output and `source/sections-5-5a-interim-orders.md`. Checklist B6 is partial for section 5; B7 is partial for section 5A only. Section 6, sections 5B/5C and all remaining checklist work remain open. Exact-code CI is pending; no success is claimed.
