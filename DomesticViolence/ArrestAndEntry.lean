@@ -20,8 +20,8 @@ structure Section3ArrestFacts where
   peaceOfficer : Prop
   attendsSceneOfDomesticViolence : Prop
   respondentAtScene : Prop
-  reasonablySuspectsDomesticViolenceAct : Prop
-  reasonableGroundsBeliefDomesticViolenceAct : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
+  reasonableGroundsBeliefAssessment : ReasonableBeliefAssessment
   offenceUnderAnyLaw : Prop
   offenceContainsElementOfViolenceAgainstComplainant : Prop
 
@@ -29,25 +29,31 @@ structure Section3ArrestFacts where
 suspicion conditions apply; the offence need only be one under any law. -/
 def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
   f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
-  f.reasonablySuspectsDomesticViolenceAct ∧
+  f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+  f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
   f.offenceUnderAnyLaw
 
 /-- Section 3(2): mandatory arrest has a distinct reasonable-belief threshold
 and requires an offence containing an element of violence against complainant. -/
 def Section3MustArrest (f : Section3ArrestFacts) : Prop :=
   f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
-  f.respondentAtScene ∧ f.reasonableGroundsBeliefDomesticViolenceAct ∧
+  f.respondentAtScene ∧
+  f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
+  f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
   f.offenceContainsElementOfViolenceAgainstComplainant
 
 theorem section3_discretionary_arrest_requires_scene_and_suspicion
     (f : Section3ArrestFacts) (h : Section3MayArrest f) :
     f.attendsSceneOfDomesticViolence ∧
-    f.reasonablySuspectsDomesticViolenceAct ∧ f.offenceUnderAnyLaw :=
+    f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+    f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
+    f.offenceUnderAnyLaw :=
   ⟨h.2.1,h.2.2.1,h.2.2.2⟩
 
 theorem section3_mandatory_arrest_requires_violence_offence
     (f : Section3ArrestFacts) (h : Section3MustArrest f) :
-    f.reasonableGroundsBeliefDomesticViolenceAct ∧
+    f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
+    f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
     f.offenceContainsElementOfViolenceAgainstComplainant :=
   ⟨h.2.2.2.1,h.2.2.2.2⟩
 
