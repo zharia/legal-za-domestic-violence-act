@@ -9,12 +9,12 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** `9a1178063ade50492759ef05c51511c7ec432564` (full Lean build and executable inventory successful; run [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816)).
+**Last CI-verified code commit:** `76aa072558b588dc0ccc441b4d767a3deca00995` (expanded full-graph Lean build, regression compilation and executable inventory successful; run [50472136927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472136927)).
 
 
 **PARTIALLY COMPLETE**
 
-The repository is not legally or semantically complete. Recent changes remove four known vacuous legal predicates and add source-grounded models for several delegated instruments. The full statutory text, all prescribed forms, all directives and every operative rule have not yet been formally verified.
+The repository is not legally or semantically complete. Recent changes add dedicated Lean modules for sections 4–17, section 6A governance, sections 19 and 21, Schedule amendments, selected National Instruction duties and core prescribed-form inventories; a static proof-hole scan found no admitted proofs or axioms. The full statutory text, all prescribed forms, all directives and every operative rule have not yet been formally verified.
 
 ## Verified completed changes
 
