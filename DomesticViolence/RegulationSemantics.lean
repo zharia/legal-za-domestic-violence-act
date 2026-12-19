@@ -218,7 +218,7 @@ theorem regulation7_representative_requires_material_interest_and_capacity
     (hRepresentative : a.madeByRepresentative) :
     a.representativeStatesMaterialInterestGrounds ∧
       a.representativeStatesOccupationAndCapacity := by
-  rcases h with ⟨_, _, _, _, _, _, hRep⟩
+  have hRep := h.2.2.2.2.2.2
   have hFields := hRep hRepresentative
   exact ⟨hFields.1, hFields.2.1⟩
 
