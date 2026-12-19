@@ -17,10 +17,10 @@
 | R.3281 | GG 48419, 14 Apr 2023 | ECSP tariffs under s 5B(9) | Three tariff events and costs modelled; see r3281 audit |
 | R.3282 | GG 48419, 14 Apr 2023 | Clerk directives under s 18A | Nine directives modelled; prior parliamentary submission/effect evidence open |
 | R.3283 | GG 48419, 14 Apr 2023 | Weapon value under s 9(3) | R200 dated determination modelled; see r3283 audit |
-| R.3289 | GG 48428, 14 Apr 2023 | Domestic Violence Regulations 2022 | Regulation/form model partial; full 37-regulation audit open |
+| R.3289 | GG 48428, 14 Apr 2023 | Domestic Violence Regulations 2022 | Typed semantics cover regulations 1–37; paragraph-level legal reconciliation, form crosswalk and independent review remain open |
 | R.3364 | GG 48517, 4 May 2023 | Revision of National Instruction 7/1999 | Official 57-page V04.00 source audited; paragraph model partial |
-| R.5966 | GG 52228, 7 Mar 2025 | Amendment to regulation 7 and Form 6 | Source/model increment partial; full field-level Form 6 reconciliation open |
-| R.7372 | GG 54519, 17 Apr 2026 | Amendment to definition of “sign” in regulation 1 | One-page source and signature-intention/ECTA model complete |
+| R.5966 | GG 52228, 7 Mar 2025 | Amendment to regulation 7 and Form 6 | R.5966 source/model complete for regulation 7 and Form 6A separation; 53-field Form 6A data/applicability/privacy/fixed-row model and no-service invariant; exact field validation and end-to-end service isolation remain open |
+| R.7372 | GG 54519, 17 Apr 2026 | Amendment to definition of “sign” in regulation 1 | One-page source and model complete: affixing/appending plus intended initial/name or ECTA advanced-signature route; detached-mark regression passes |
 
 ## Delegated materials whose full operative text/effect remains incomplete
 
