@@ -46,7 +46,7 @@ structure DVAInstrumentRegisterEntry where
 
 def dvaDelegatedInstrumentRegister : List DVAInstrumentRegisterEntry :=
   [ ⟨.proclamationR117Commencement,.officialGazetteTextVerified,
-      "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571p117-DVAA-Commencement.pdf",
+      "https://www.justice.gov.za/legislation/notices/notice2023.html",
       "Most 2021 amendments commenced 14 April 2023; s 6A excluded."⟩
   , ⟨.noticeR3281ECSPTariff,.officialGazetteTextVerified,
       "source/r3281-ecsp-tariff-source-audit.md",
@@ -58,13 +58,13 @@ def dvaDelegatedInstrumentRegister : List DVAInstrumentRegisterEntry :=
       "source/r3283-weapon-value-source-audit.md",
       "R200 value determination under s 9(3)."⟩
   , ⟨.noticeR3289Regulations,.officialGazetteTextVerified,
-      "https://www.justice.gov.za/legislation/notices/notice2023.html#R3289",
+      "https://www.justice.gov.za/legislation/notices/notice2023.html",
       "Principal 2023 regulations; full 37-regulation semantic audit open."⟩
   , ⟨.noticeR3364NationalInstructionRevision,.officialGazetteTextVerified,
       "source/national-instruction-7-1999-v04-source-audit.md",
       "SAPS National Instruction 7/1999 V04.00, 57 pages."⟩
   , ⟨.noticeR5966RegulationAndForm6Amendment,.officialGazetteTextVerified,
-      "https://www.gov.za/documents/notices/domestic-violence-act-regulations-amendment-7-mar-2025",
+      "https://www.gov.za/documents/notices",
       "Regulation 7 and Form 6 amendment; field-level reconciliation open."⟩
   , ⟨.noticeR7372SignatureDefinition,.officialGazetteTextVerified,
       "source/regulation-7372-2026-signature-definition.md",
