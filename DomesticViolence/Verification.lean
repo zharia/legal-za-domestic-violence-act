@@ -3510,10 +3510,76 @@ example :
         clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService := False
         alternativeServiceRequested := True
         requestCorrespondsSubstantiallyWithForm41 := True
-        reasonsShowProposedMethodLikelyToSucceed := True
+        proposedServiceLikelihoodAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .applicant
+          harmOrEventLikely := True }
         courtAuthorisesAlternativeService := True
         courtOrderCorrespondsSubstantiallyWithForm42 := True } := by
   simp [Regulation32NonServiceCompliant]
+
+
+/-- Regulation 32(15) requires the person seeking alternative service to
+state their own belief that the proposed method will successfully effect service. -/
+example :
+    ¬ Regulation32NonServiceCompliant
+      { handServiceRequired := False
+        respondentCannotBeLocatedOrMovedToOtherServiceArea := False
+        returnOfNonServiceStatesCannotLocateOrMoved := False
+        clerkContactsPersonRequiringServiceForNewDetails := False
+        newDetailsObtained := False
+        clerkAmendsAddressOrDetails := False
+        clerkSignsNextToAmendment := False
+        clerkSendsDocumentToCorrectPoliceOrSheriffArea := False
+        personCannotBeServedByAnyPermittedMeans := False
+        clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService := False
+        alternativeServiceRequested := True
+        requestCorrespondsSubstantiallyWithForm41 := True
+        proposedServiceLikelihoodAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          harmOrEventLikely := True }
+        courtAuthorisesAlternativeService := False
+        courtOrderCorrespondsSubstantiallyWithForm42 := False } := by
+  simp [Regulation32NonServiceCompliant,
+    LikelihoodAssessment.ApplicantDetermined]
+
+/-- The applicant's conclusion alone must still be positive; actor identity
+cannot substitute for the statutory likelihood assertion. -/
+example :
+    ¬ Regulation32NonServiceCompliant
+      { handServiceRequired := False
+        respondentCannotBeLocatedOrMovedToOtherServiceArea := False
+        returnOfNonServiceStatesCannotLocateOrMoved := False
+        clerkContactsPersonRequiringServiceForNewDetails := False
+        newDetailsObtained := False
+        clerkAmendsAddressOrDetails := False
+        clerkSignsNextToAmendment := False
+        clerkSendsDocumentToCorrectPoliceOrSheriffArea := False
+        personCannotBeServedByAnyPermittedMeans := False
+        clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService := False
+        alternativeServiceRequested := True
+        requestCorrespondsSubstantiallyWithForm41 := True
+        proposedServiceLikelihoodAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .applicant
+          harmOrEventLikely := False }
+        courtAuthorisesAlternativeService := False
+        courtOrderCorrespondsSubstantiallyWithForm42 := False } := by
+  simp [Regulation32NonServiceCompliant,
+    LikelihoodAssessment.ApplicantDetermined]
 
 example :
     Regulation32AmendedDocumentCompliant
