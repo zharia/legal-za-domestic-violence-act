@@ -825,19 +825,122 @@ def NIProtectionOrderServiceCompliant
     (f.SAPS5DiaryCopyAttached ∧ f.serviceStepsRecordedInSAPS5 ∧
       f.SAPS5Inspected ∧ f.PocketBookEntryMade ∧ f.OccurrenceBookEntryMade))
 
-/-- Topic 16: all incidents are documented on SAPS 508(a), irrespective
-of whether a criminal offence has been committed. -/
+/-- Topic 16(3)–(4): a member's response to an incident is documented
+on SAPS 508(a) regardless of whether an offence occurred. Where the member
+attends the scene and neither charge nor arrest follows, reasons are recorded
+in both the Pocket Book and Occurrence Book. -/
 structure NIIncidentRecordFacts where
-  domesticViolenceIncidentOccurred : Prop
+  memberAttendedToIncident : Prop
   incidentRecordedOnSAPS508a : Prop
   recordedRegardlessOfCriminalOffence : Prop
-  domesticViolenceRegisterUpdatedWhereRequired : Prop
+  memberAttendedScene : Prop
+  noChargesLaid : Prop
+  noArrestsMade : Prop
+  reasonsForNoChargeOrArrestRecordedInPocketBook : Prop
+  reasonsForNoChargeOrArrestRecordedInOccurrenceBook : Prop
 
 def NIIncidentRecordCompliant (f : NIIncidentRecordFacts) : Prop :=
-  f.domesticViolenceIncidentOccurred →
+  (f.memberAttendedToIncident →
     (f.incidentRecordedOnSAPS508a ∧
-      f.recordedRegardlessOfCriminalOffence ∧
-      f.domesticViolenceRegisterUpdatedWhereRequired)
+      f.recordedRegardlessOfCriminalOffence)) ∧
+  (f.memberAttendedScene ∧ f.noChargesLaid ∧ f.noArrestsMade →
+    (f.reasonsForNoChargeOrArrestRecordedInPocketBook ∧
+      f.reasonsForNoChargeOrArrestRecordedInOccurrenceBook))
+
+/-- Topic 16(1) and 16(8): the register trigger is not conflated with the
+SAPS 508(a) response record. Each event type has its own entry and completeness
+condition; attended complainants and reported contraventions create fresh
+entries even if a prior entry exists. -/
+structure NIDomesticViolenceRegisterFacts where
+  incidentReportedToPoliceStation : Prop
+  stationCommanderEnsuresAccurateRegister : Prop
+  reportedIncidentEnteredInSAPS508b : Prop
+  complainantAttendedTo : Prop
+  SAPS508aCompleted : Prop
+  attendedIncidentEnteredInSAPS508b : Prop
+  attendedEntryAllColumnsCompleted : Prop
+  protectionOrderReceivedAtStation : Prop
+  newEntryForProtectionOrder : Prop
+  protectionOrderEntryAllColumnsCompleted : Prop
+  contraventionReported : Prop
+  newEntryForContravention : Prop
+  contraventionEntryAllColumnsCompleted : Prop
+
+def NIDomesticViolenceRegisterCompliant
+    (f : NIDomesticViolenceRegisterFacts) : Prop :=
+  (f.incidentReportedToPoliceStation →
+    (f.stationCommanderEnsuresAccurateRegister ∧
+      f.reportedIncidentEnteredInSAPS508b)) ∧
+  (f.complainantAttendedTo →
+    (f.SAPS508aCompleted ∧ f.attendedIncidentEnteredInSAPS508b ∧
+      f.attendedEntryAllColumnsCompleted)) ∧
+  (f.protectionOrderReceivedAtStation →
+    (f.newEntryForProtectionOrder ∧
+      f.protectionOrderEntryAllColumnsCompleted)) ∧
+  (f.contraventionReported →
+    (f.newEntryForContravention ∧
+      f.contraventionEntryAllColumnsCompleted))
+
+/-- Topic 16(2): a complainant who arrives to lay a charge arising from an
+incident first reported to a municipal police service triggers a transfer
+reconciliation. The municipal SAPS 508(a) copy is obtained, its source
+register serial is entered in SAPS 508(b) Column 6 in red ink, and a CAS
+docket is opened. -/
+structure NIMunicipalPoliceIncidentTransferFacts where
+  complainantArrivesToLayCharge : Prop
+  chargeResultsFromDomesticViolenceIncident : Prop
+  incidentFirstReportedToMunicipalPoliceService : Prop
+  complainantHasMunicipalSAPS508aCopy : Prop
+  memberRequestsCopyFromComplainant : Prop
+  memberContactsMunicipalOfficeForCopy : Prop
+  municipalSAPS508aCopyObtained : Prop
+  redInkRegisterEntryMade : Prop
+  municipalRegisterMonthlySerialRecordedInColumn6 : Prop
+  docketOpenedAndRegisteredOnCAS : Prop
+
+def NIMunicipalPoliceIncidentTransferCompliant
+    (f : NIMunicipalPoliceIncidentTransferFacts) : Prop :=
+  (f.complainantArrivesToLayCharge ∧
+    f.chargeResultsFromDomesticViolenceIncident ∧
+    f.incidentFirstReportedToMunicipalPoliceService →
+      ((f.memberRequestsCopyFromComplainant ∧
+          (¬ f.complainantHasMunicipalSAPS508aCopy →
+            (f.memberContactsMunicipalOfficeForCopy ∧
+              f.municipalSAPS508aCopyObtained))) ∧
+        (f.complainantHasMunicipalSAPS508aCopy →
+          f.municipalSAPS508aCopyObtained) ∧
+        f.redInkRegisterEntryMade ∧
+        f.municipalRegisterMonthlySerialRecordedInColumn6 ∧
+        f.docketOpenedAndRegisteredOnCAS))
+
+/-- Topic 16(5)–(7): clerk routing, process-register entry and monthly file
+control are distinct from incident register entries. The external Record
+Classification System and Standing Order (General) 307 remain referenced
+dependencies rather than invented internal procedures. -/
+structure NIProtectionOrderRecordControlFacts where
+  certifiedProtectionOrderAndWarrantReceivedByClerk : Prop
+  forwardedToCSCOfComplainantChoice : Prop
+  protectionOrderOrMonitoringNoticeReceivedAtStation : Prop
+  SAPS264ProcessRegisterEntryMade : Prop
+  entryMadeBeforeFiling : Prop
+  StandingOrderGeneral307ProcedureFollowed : Prop
+  protectionOrderMonitoringNoticeAndWarrantCopyReceived : Prop
+  separateFile39_4_3_1Opened : Prop
+  fileCaseNumberAllocated : Prop
+  fileAccessibleAfterHours : Prop
+  RegistrationAndRecordControlProcedureFollowed : Prop
+
+def NIProtectionOrderRecordControlCompliant
+    (f : NIProtectionOrderRecordControlFacts) : Prop :=
+  (f.certifiedProtectionOrderAndWarrantReceivedByClerk →
+    f.forwardedToCSCOfComplainantChoice) ∧
+  (f.protectionOrderOrMonitoringNoticeReceivedAtStation →
+    (f.SAPS264ProcessRegisterEntryMade ∧ f.entryMadeBeforeFiling ∧
+      f.StandingOrderGeneral307ProcedureFollowed)) ∧
+  (f.protectionOrderMonitoringNoticeAndWarrantCopyReceived →
+    (f.separateFile39_4_3_1Opened ∧ f.fileCaseNumberAllocated ∧
+      f.fileAccessibleAfterHours ∧
+      f.RegistrationAndRecordControlProcedureFollowed))
 
 /-- Topics 17–18: monthly misconduct returns follow the instruction's
 third/seventh/tenth working-day chain; disciplinary outcomes are reported
