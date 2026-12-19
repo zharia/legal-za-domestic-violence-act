@@ -84,7 +84,7 @@ theorem subsection_coverage_has_every_component :
 
 /-- Statutory actors, kept distinct where the Act assigns different powers. -/
 inductive ActActor
-  | anyPerson | complainant | respondent | relatedPerson | child | adultReporter
+  | anyPerson | partyToProceedings | complainant | respondent | relatedPerson | child | adultReporter
   | functionary | sapsMember | peaceOfficer | court | clerk | sheriff
   | familyAdvocate | designatedSocialWorker | ecsp | stationCommander
   | directorGeneralJustice | directorGeneralCommunications
@@ -218,7 +218,7 @@ def wholeActRules : List ActRule :=
   ⟨.court,.entitlement,.jurisdictionAndNationalEnforcement,"complainant or respondent residence, study, business or employment, or cause of action within area","court has jurisdiction; no minimum residence period; order enforceable throughout Republic","s 12"⟩,
   ⟨.clerk,.duty,.serviceAndFeeAssistance,"document requires service","serve immediately by clerk, sheriff or peace officer at prescribed address; personal hand service in specified shared-residence cases; court may authorise alternative method","s 13(1)"⟩,
   ⟨.minister,.duty,.serviceAndFeeAssistance,"party lacks means to pay service fees","regulations must provide State financial assistance","s 13(2)"⟩,
-  ⟨.anyPerson,.entitlement,.legalRepresentation,"party to proceedings","any party may be represented by a legal representative","s 14"⟩,
+  ⟨.partyToProceedings,.entitlement,.legalRepresentation,"party to proceedings","any party may be represented by a legal representative","s 14"⟩,
   ⟨.court,.power,.costs,"frivolous, vexatious or unreasonable conduct","may award costs against party","s 15(1)"⟩,
   ⟨.court,.duty,.costs,"final protection order issued","must award specified service, provider-information and removal costs against respondent","s 15(2)"⟩,
   ⟨.court,.entitlement,.appealAndReview,"proceedings under Act","appeal and review rules of Magistrates' Courts Act and Superior Courts Act apply","s 16"⟩,
