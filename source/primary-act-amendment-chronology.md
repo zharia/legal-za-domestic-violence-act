@@ -50,7 +50,22 @@ The chronology now records the exact amending provision, affected DVA provision 
 | Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, item 1(b) | DVA s 18(5)(c)–(d) | Replaces the reporting recipient in the Secretariat’s six-monthly report and updates the National Commissioner’s report to include steps taken in response to Secretariat recommendations. | 1 April 2012 |
 | Judicial Matters Amendment Act 15 of 2023, s 19 | DVA s 17(1)(d) | Substitutes the false-statement offence wording to include the specified s 8(4)(a) affidavit OR a declaration relating to any application contemplated in the Act, with wilfulness and material falsity. | 3 April 2024 |
 
-The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. The list is count-checked and each link has an exact-target/effective-date theorem; corresponding Verification examples are independent regression projections.
+The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. Each link now carries an effective-from date, an optional exclusive end date and an optional superseding amendment. The six-entry list is count-checked; historical intervals and exact targets have Lean assertions and corresponding Verification regressions.
+
+
+### Historical text intervals and supersession (19 December 2026)
+
+The 2021 Amendment Act itself identifies earlier amendment lineage in its headings. Section 9 expressly substitutes DVA s 5 “as amended by section 19 of Act 55 of 2003”; this means the 2003 version of s 5(1A) is historical, not the operative wording after 14 April 2023. The 2021 replacement keeps the discretionary Family Advocate route but changes its conditions and scope, and adds the designated-social-worker alternative. It is not accurate to carry the 2003 text forward as if it remained current.
+
+Similarly, Act 14 of 2021 s 2 substitutes DVA s 1 “as amended by section 10 of Act 31 of 2008”, so the 2008 “court” definition is a historical text version ending when the 2021 substitution commenced. The operative definition is stated in the 2021 replacement.
+
+Act 14 of 2021 s 23(b) amends only DVA s 18(4)(a) in the 2011-derived text, updating the Civilian Secretariat for Police Service statutory reference and “forthwith” to “immediately”. The separate s 18(4)(b) disciplinary-proceedings rule and s 18(5)(c)–(d) reporting paragraphs are not replaced by that subsection of the 2021 amendment and are retained as separate continuing crosswalk entries.
+
+These boundaries are encoded as half-open effective intervals: `effectiveDate` is inclusive and `effectiveUntilExclusive` is the commencement date of the substituting amendment. A missing end date means only that no later substitution is asserted by this limited crosswalk; it is not a global certification that no later amendment exists.
+
+Primary evidence:
+- Act 14 of 2021 s 2 (s 1 substitution), s 9 (s 5 substitution), and s 23(b) (s 18(4)(a) amendment): https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- General commencement of the relevant amendments: 14 April 2023, Proclamation R117, GG 48419: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 
 ### Primary-source evidence for the crosswalk
 
