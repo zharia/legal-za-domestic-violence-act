@@ -143,7 +143,7 @@ structure OrderDistribution where
   chosenStationForwardedCopy : Prop
   repositoryCaptureCompleted : Prop
 
-/-- Variation/set-aside merits are defined authoritatively in ProceedingsAndCosts.lean; this module does not maintain a parallel Boolean rule. -/
+/- Variation/set-aside merits are defined authoritatively in ProceedingsAndCosts.lean; this module does not maintain a parallel Boolean rule. -/
 
 /-- An appeal does not itself suspend execution of a final protection order. -/
 structure AppealState where
