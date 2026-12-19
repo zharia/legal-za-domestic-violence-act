@@ -1537,24 +1537,6 @@ def NISafetyMonitoringReturnCompliant
        f.nonServiceReturnFiledWithin12HoursOfInability) ∧
      f.expiryReportFiledWithin48Hours)
 
-/-- Topic 16 record-keeping extends beyond the initial SAPS 508(a) incident
-report to the prescribed register and process/file-control records. -/
-structure NIIncidentRecordControls where
-  incidentOccurred : Prop
-  SAPS508aCompleted : Prop
-  SAPS508bRequired : Prop
-  SAPS508bCompleted : Prop
-  domesticViolenceRegisterUpdated : Prop
-  docketAndProcessFileControlMaintained : Prop
-
-def NIIncidentRecordControlsCompliant (f : NIIncidentRecordControls) : Prop :=
-  f.incidentOccurred →
-    (f.SAPS508aCompleted ∧
-     (f.SAPS508bRequired → f.SAPS508bCompleted) ∧
-     f.domesticViolenceRegisterUpdated ∧
-     f.docketAndProcessFileControlMaintained)
-
-
 /-! ## Topic 16 — incident registers, municipal transfer and file control -/
 
 /-- Topic 16(1), (8): every reported incident creates a SAPS 508(b) entry
