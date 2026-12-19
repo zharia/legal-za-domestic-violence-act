@@ -331,3 +331,10 @@ The model distinguishes witness and production subpoenas, form/content requireme
 | R.3289 regs 15–22 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
 
 The ECSP procedural chain is formalised from Form 16 direction through Forms 18–28, including provider affidavit, extension/cancellation, additional evidence, outcome, urgent removal, conditional 14-day challenge and good-cause variation, provider-list changes and conditional State refund. Optional events are modelled conditionally.
+
+
+### R.3289 regulations 23–31 and 33–37 — 19 December 2026
+
+| R.3289 regs 23–31, 33–37 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+The model covers final-order variants, service, interim extension/discharge notices, warrants, breach affidavits, written appearance notice, final-order notifications, variation/set-aside, appeal/review register, discretionary service-cost assistance, legal-aid cross-reference, repeal/transitional rule and commencement date. Regulation 32 remains outstanding and is a shared dependency.
