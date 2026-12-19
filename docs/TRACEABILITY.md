@@ -407,6 +407,10 @@ All Annexure Forms 1–42 now have content/field inventory coverage. Form 6A rem
 The model distinguishes affixing/appending, ordinary initials/name intended as signature, and ECTA advanced electronic signature. It does not infer identity or authenticity.
 
 
+### Form 6 — R.5966 current-version field locators
+
+R.5966, GG 52228 (7 March 2025), Form 6, printed pp. 25–31. `DomesticViolence/Form6CurrentVersion.lean` maps every detailed `Form6CurrentField` group to one of twelve prescribed sections and the exact printed page or page span. Compile-time regressions require every inventory field to have a non-empty page locator within pp. 25–31 and a valid section locator. The source qualifiers are separately preserved: representative-applicant fields are conditional on an application being made on behalf of the complainant; respondent particulars are qualified by availability; requested prohibitions/additional conditions are requests rather than findings/orders. Exact coordinates, all field validation and complete privacy/service flows remain open under D2/D4/D5.
+
 ### Form 6A — R.5966 of 2025 — 19 December 2026
 
 | R.5966, Form 6A, pp. 31–34 | Regulations.lean | source/form6a-2025-field-schema-audit.md | Verification.lean |
