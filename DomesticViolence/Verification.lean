@@ -1111,6 +1111,8 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-! ## Section 18A / R.3282 directive regressions -/
 
 /-- R.3282 is not treated as effective merely because it was gazetted:
@@ -1169,3 +1171,5 @@ example (f : R3282DisciplinaryFacts)
     f.misconductConstituted ∧
       f.publicServiceRegulationsAndResolution2Applied :=
   h hFailure
+
+end DomesticViolenceAct
