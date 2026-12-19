@@ -448,3 +448,12 @@ Refined the existing section 19A model in `DomesticViolence/Sanctions.lean`. It 
 Added regression projections for office counts, the 28 February 2023 reporting boundary, initial failure reporting, Parliament-determined subsequent intervals and the Ministerial scope condition. Added `source/section-19a-reporting-status-2026-12-19.md`, which records the enacted source, dates, responsible offices and evidence classification.
 
 The 27 March 2026 National Assembly Question Paper 11/2026 contains questions 1875 and 1876 to the Ministers of Communications and Digital Technologies and Health asking about section 18B directives and section 19A failure reports. The question paper is not an answer and does not establish compliance or breach. Searches did not locate the underlying reports or official answers. **C6 remains OPEN** pending primary parliamentary records. CI for this increment is pending.
+
+
+## Section 18(2) prosecution policy instrument evidence — 19 December 2026
+
+The official Justice Ministerial oral replies and National Assembly Hansard for 3 December 2025 provide an important source update: the Minister stated that she had tabled the National Policy Directives on Domestic Violence for prosecutors during 2025. This is positive ministerial confirmation of tabling, not merely an unanswered question. The exact parliamentary paper/ATC reference, tabling date, complete Part 28 text, NDPP issue record and consultation records were not located in targeted official-source searches.
+
+Added `Section18PolicyInstrumentEvidence` to `DomesticViolence/Prosecution.lean` so complete verification requires the NDPP issue, both consultation stages, full directive text, official parliamentary tabling record/date and current-version/amendment check. Added source register `source/section-18-prosecution-policy-directives-status-2026-12-19.md` and regression projections preventing the ministerial statement from being mistaken for possession of the full instrument.
+
+The statutory first-submission deadline under s 18(5)(a) was 14 October 2023. The Minister's statement places tabling in 2025, but without an exact date and record the precise delay and compliance implications are not yet established. **C7 remains OPEN** pending the primary instrument and tabling/issue records.
