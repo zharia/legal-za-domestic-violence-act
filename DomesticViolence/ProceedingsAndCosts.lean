@@ -234,20 +234,22 @@ def Section15MandatoryCostsDuty
       (f.section5B_7ReferencedCostsIncurred →
         f.section5B_7ReferencedCostsIncluded))
 
-/-- Section 16: appeals/reviews use the Magistrates' Courts Act and
-Superior Courts Act procedures; this is an explicit external-law boundary. -/
+/-- Section 16: the appeal/review provisions contemplated in both the
+Magistrates' Courts Act and Superior Courts Act apply to proceedings under
+the DVA. This records statutory applicability, not that an appeal has
+already been instituted or that both procedural routes are used
+simultaneously in one case. The external enactments remain bounded
+dependencies. -/
 structure Section16AppealReviewFacts where
-  appealOrReviewProceeding : Prop
-  magistratesCourtsActProcedureApplied : Prop
-  proceedingBeforeSuperiorCourt : Prop
-  superiorCourtsActProcedureApplied : Prop
+  proceedingUnderDomesticViolenceAct : Prop
+  magistratesCourtsActAppealReviewProvisionsApply : Prop
+  superiorCourtsActAppealReviewProvisionsApply : Prop
 
 def Section16ExternalProcedureInterface
     (f : Section16AppealReviewFacts) : Prop :=
-  f.appealOrReviewProceeding →
-    (f.magistratesCourtsActProcedureApplied ∧
-      (f.proceedingBeforeSuperiorCourt →
-        f.superiorCourtsActProcedureApplied))
+  f.proceedingUnderDomesticViolenceAct →
+    (f.magistratesCourtsActAppealReviewProvisionsApply ∧
+      f.superiorCourtsActAppealReviewProvisionsApply)
 
 
 /-- Section 13(2): the regulations made under section 19 must provide

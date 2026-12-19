@@ -415,3 +415,6 @@ The audit `source/sections-4-to-6-historical-text-lineage-audit.md` now records 
 ### Latest source increment — sections 2–3 page-image verification
 
 The audit `source/sections-2-and-3-historical-text-lineage-audit.md` now records visual inspection of original Act 116/1998 GG 19537 folio 6 and Act 14/2021 GG 45824 folios 18, 20 and 22. This confirms the original s 2–3 structure, the limited s 2(c) substitution, the whole-s 3 substitution and the s 3A insertion. It is targeted page-image verification, not a complete token-level redline; A1/A2 remain open. No Lean code or tests changed.
+
+
+Section 16's appeal/review incorporation is represented as applying the provisions contemplated in both the Magistrates' Courts Act 1944 and Superior Courts Act 2013 to proceedings under the DVA. The external procedural content remains a bounded dependency; see the B8 checklist and progress ledger.

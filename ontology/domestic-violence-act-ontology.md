@@ -486,7 +486,7 @@ The Act does not make the provider's information automatically conclusive: it is
 
 - **Ex parte initiation:** application may be brought without prior notice to respondent.
 - **Notice and opportunity to respond:** service and return-date process provides respondent opportunity to show cause and oppose.
-- **Legal representation:** any party may be represented.
+- **Legal representation:** any party may be represented. **Appeal/review:** the appeal and review provisions contemplated in both the Magistrates' Courts Act 1944 and Superior Courts Act 2013 apply to proceedings under the DVA; this is a bounded incorporation, not a formalisation of either external Act.
 - **Witness support:** court may subpoena; non-compliance is criminalised.
 - **Attendance restrictions:** proceedings are limited to specified participants and support persons, subject to court discretion and interests of justice.
 - **Publication prohibition:** no person may publish information that might directly or indirectly reveal a party's identity; court may prohibit publication of other information, subject to the bona fide anonymised law-report exception.

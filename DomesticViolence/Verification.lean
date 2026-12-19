@@ -1367,15 +1367,41 @@ example :
         section5B_7ReferencedCostsIncluded := False } := by
   simp [Section15MandatoryCostsDuty]
 
-/-- Section 16: appeal/review remains an explicit external statutory
-procedure interface. -/
+/-- Section 16: both incorporated appeal/review regimes apply to any
+proceeding under the Act; an appeal need not already have been instituted. -/
 example (f : Section16AppealReviewFacts)
-    (hAppeal : f.appealOrReviewProceeding)
+    (hProceeding : f.proceedingUnderDomesticViolenceAct)
     (h : Section16ExternalProcedureInterface f) :
-    f.magistratesCourtsActProcedureApplied ∧
-      (f.proceedingBeforeSuperiorCourt →
-        f.superiorCourtsActProcedureApplied) :=
-  h hAppeal
+    f.magistratesCourtsActAppealReviewProvisionsApply ∧
+      f.superiorCourtsActAppealReviewProvisionsApply :=
+  h hProceeding
+
+/-- Section 16: a DVA proceeding cannot omit the Magistrates' Courts Act
+appeal/review provisions from the statutory interface. -/
+example :
+    ¬ Section16ExternalProcedureInterface
+      { proceedingUnderDomesticViolenceAct := True
+        magistratesCourtsActAppealReviewProvisionsApply := False
+        superiorCourtsActAppealReviewProvisionsApply := True } := by
+  simp [Section16ExternalProcedureInterface]
+
+/-- Section 16: a DVA proceeding cannot omit the Superior Courts Act
+appeal/review provisions from the statutory interface. -/
+example :
+    ¬ Section16ExternalProcedureInterface
+      { proceedingUnderDomesticViolenceAct := True
+        magistratesCourtsActAppealReviewProvisionsApply := True
+        superiorCourtsActAppealReviewProvisionsApply := False } := by
+  simp [Section16ExternalProcedureInterface]
+
+/-- Section 16 does not impose this DVA-specific incorporation predicate
+on proceedings that are not proceedings under the Act. -/
+example :
+    Section16ExternalProcedureInterface
+      { proceedingUnderDomesticViolenceAct := False
+        magistratesCourtsActAppealReviewProvisionsApply := False
+        superiorCourtsActAppealReviewProvisionsApply := False } := by
+  simp [Section16ExternalProcedureInterface]
 
 
 /-- Section 17(1)(d): either the specified affidavit or a declaration

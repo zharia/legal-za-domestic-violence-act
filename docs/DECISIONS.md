@@ -43,3 +43,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-026 | For DVA s 15(2), final-order issue always triggers a respondent costs order, but each of the four enumerated cost heads is included where costs under that head were incurred. | The statute mandates an order in respect of the listed heads; the model must not imply that all four kinds of expense necessarily arise in every case. This separates the mandatory order from the existence/amount of each expense. | `DomesticViolence/ProceedingsAndCosts.lean`; `Section15MandatoryCostsDuty`; regressions in `Verification.lean` (20 December 2026) |
+
+
+| DEC-027 | DVA s 16 incorporates the appeal and review provisions contemplated in both the Magistrates' Courts Act 1944 and Superior Courts Act 2013 for proceedings under the DVA; the trigger is a DVA proceeding, not an already-instituted appeal. | The substituted text applies those appeal/review provisions to any DVA proceedings. Keep the incorporated procedural content external and do not add a forum condition absent from the DVA wording. | `DomesticViolence/ProceedingsAndCosts.lean`; `Section16ExternalProcedureInterface`; regressions in `Verification.lean` (20 December 2026) |

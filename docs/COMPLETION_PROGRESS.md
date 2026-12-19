@@ -1893,3 +1893,16 @@ The first full-workflow attempts after strengthening `Section13ServiceCompliant`
 - Updated B8 status detail, source-to-Lean traceability, ontology and decision log. B8 remains partial; this does not formalise costs quantum, taxation, proof of expenditure or all service/fee interfaces.
 - Source: DVA s 15(2), as substituted by Act 14/2021 s 20, GG 45824, printed folio 54; commencement 14 April 2023 under Proclamation R.117/2023. The consolidated source and provision audit are retained in `source/domestic-violence-act-116-of-1998.md` and `source/act14-2021-sections-19-to-28-amendment-audit.md`.
 - Verification: new Lean regressions added; exact-head build and CI result to be recorded after the workflow completes. No claim of proof or CI success is made before that result.
+
+
+## Section 16 incorporation refinement — 20 December 2026
+
+**Checklist:** B8. **DVA anchor:** s 16, substituted by Act 14 of 2021 s 21, effective 14 April 2023. **Acceptance target:** accurately model the statutory scope of incorporated appeal/review provisions without importing the external enactments.
+
+- Audited the consolidated DVA s 16 text and Act 14 of 2021 s 21 amendment note. The operative text applies the appeal and review provisions contemplated in both the Magistrates' Courts Act 1944 and Superior Courts Act 2013 to any proceedings under the DVA.
+- Corrected the prior predicate, which was triggered only once an appeal/review proceeding existed and treated Superior Courts Act applicability as conditional on a proceeding before a superior court.
+- The revised predicate is triggered by a DVA proceeding and requires both incorporated appeal/review provision sets to be applicable. It models statutory incorporation only; it does not assert that an appeal has been instituted, determine forum allocation, or formalise either external Act.
+- Added positive projection and negative regressions for omission of either incorporated statute, plus a boundary case for proceedings outside the DVA.
+- Updated B8, traceability, ontology, decision log and README navigation/status summary. B8 remains partial.
+- Source: `source/domestic-violence-act-116-of-1998.md`, s 16; `source/act14-2021-sections-19-to-28-amendment-audit.md`, Act 14 s 21. Commencement: 14 April 2023 under Proclamation R.117/2023.
+- Verification: exact-commit CI to follow. No claim of proof or full legal completeness is made.
