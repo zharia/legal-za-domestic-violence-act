@@ -3520,7 +3520,8 @@ example :
           harmOrEventLikely := True }
         courtAuthorisesAlternativeService := True
         courtOrderCorrespondsSubstantiallyWithForm42 := True } := by
-  simp [Regulation32NonServiceCompliant]
+  simp [Regulation32NonServiceCompliant,
+    LikelihoodAssessment.ApplicantDetermined]
 
 
 /-- Regulation 32(15) requires the person seeking alternative service to
