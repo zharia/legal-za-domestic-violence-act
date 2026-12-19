@@ -529,6 +529,12 @@ example (f : Section4AApplicationFacts)
     f.complainantAndRespondentShareJointResidence :=
   section4a_application_requires_joint_residence f h
 
+/-- Section 4A(1): the selected timing window must satisfy its distinct
+statutory condition. -/
+example (f : Section4AApplicationFacts)
+    (h : Section4AApplicationPermitted f) :
+    Section4AWindowPermitted f := h.2.1
+
 /-- Section 4A(6): both sworn residence and personal-safety grounds are
 necessary before the court's discretionary notice-issuing power arises. -/
 example (f : Section4ANoticeIssuanceFacts)
@@ -545,6 +551,14 @@ example (f : Section4AMonitoringTerms)
     f.entryToSeeAndCommunicatePrivately ∧
       f.forceReasonablyRequiredToOvercomeResistance :=
   section4a_entry_and_force_are_conditioned_on_prevention f hPrevented h
+
+/-- Section 4A(7)(c): force actually used to overcome resistance must stay
+within what is reasonably necessary; force is not modelled as mandatory. -/
+example (f : Section4AMonitoringTerms)
+    (hForceUsed : f.forceUsedToOvercomeResistance)
+    (h : Section4AMonitoringTermsCompliant f) :
+    f.forceWithinReasonableNecessity :=
+  section4a_force_must_be_reasonably_necessary f hForceUsed h
 
 /-- Section 4A(8): the confidential annexure is not served on the respondent. -/
 example (f : Section4ANoticeServiceFacts)
