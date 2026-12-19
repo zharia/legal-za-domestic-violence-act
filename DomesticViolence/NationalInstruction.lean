@@ -1114,6 +1114,70 @@ def NIIncidentFileControlCompliant
   f.recordInspectionsPerformedUnderApplicablePrescripts ∧
   (f.filesDisposed → f.disposalAuthorisedByApprovedSchedule)
 
+/-- Topic 16(5): certified protection orders and warrants issued under
+the Act are sent by the clerk to the complainant's chosen CSC. -/
+structure NIClerkCertifiedCopyDistributionFacts where
+  certifiedProtectionOrderIssued : Prop
+  certifiedWarrantOfArrestIssued : Prop
+  complainantChoiceOfCommunityServiceCentreKnown : Prop
+  certifiedCopiesForwardedToChosenCommunityServiceCentre : Prop
+
+def NIClerkCertifiedCopyDistributionCompliant
+    (f : NIClerkCertifiedCopyDistributionFacts) : Prop :=
+  (f.certifiedProtectionOrderIssued ∨ f.certifiedWarrantOfArrestIssued) →
+    (f.complainantChoiceOfCommunityServiceCentreKnown ∧
+      f.certifiedCopiesForwardedToChosenCommunityServiceCentre)
+
+/-- Topic 16(9): record inspections are distinct levels with their own
+prescripts. The source references are registered explicitly; this does
+not pretend to formalise the contents of those external instruments. -/
+structure NIIncidentRecordInspectionFacts where
+  domesticViolenceRecordsExist : Prop
+  firstLevelInspectionConducted : Prop
+  StandingOrderGeneral301Followed : Prop
+  StandingOrderGeneral256Followed : Prop
+  secondLevelInspectionConducted : Prop
+  NationalInstruction2Of2015Followed : Prop
+  NationalInstruction13Of2016Followed : Prop
+  provincialInspectionConducted : Prop
+  StandingOrderGeneral225Followed : Prop
+
+def NIIncidentRecordInspectionCompliant
+    (f : NIIncidentRecordInspectionFacts) : Prop :=
+  f.domesticViolenceRecordsExist →
+    (f.firstLevelInspectionConducted ∧
+      f.StandingOrderGeneral301Followed ∧
+      f.StandingOrderGeneral256Followed ∧
+      f.secondLevelInspectionConducted ∧
+      f.NationalInstruction2Of2015Followed ∧
+      f.NationalInstruction13Of2016Followed ∧
+      f.provincialInspectionConducted ∧
+      f.StandingOrderGeneral225Followed)
+
+theorem ni_topic16_inspection_prescripts_are_distinct :
+    (∀ f : NIIncidentRecordInspectionFacts,
+      NIIncidentRecordInspectionCompliant f →
+      f.domesticViolenceRecordsExist →
+      f.StandingOrderGeneral301Followed ∧
+      f.StandingOrderGeneral256Followed) ∧
+    (∀ f : NIIncidentRecordInspectionFacts,
+      NIIncidentRecordInspectionCompliant f →
+      f.domesticViolenceRecordsExist →
+      f.NationalInstruction2Of2015Followed ∧
+      f.NationalInstruction13Of2016Followed) ∧
+    (∀ f : NIIncidentRecordInspectionFacts,
+      NIIncidentRecordInspectionCompliant f →
+      f.domesticViolenceRecordsExist →
+      f.StandingOrderGeneral225Followed) := by
+  constructor
+  · intro f h hRecords
+    exact ⟨(h hRecords).2.1.1, (h hRecords).2.1.2.1⟩
+  constructor
+  · intro f h hRecords
+    exact ⟨(h hRecords).2.2.1.1.1, (h hRecords).2.2.1.1.2⟩
+  · intro f h hRecords
+    exact (h hRecords).2.2.2.2.2.2.2
+
 /-- Topic 19: monthly incident reports are distinct from the misconduct
 returns in topics 17–18. -/
 structure NIIncidentMonthlyReportingFacts where
