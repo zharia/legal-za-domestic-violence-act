@@ -1610,3 +1610,15 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 
 
 **Exact-head verification boundary:** the documentation increment was committed on `main` at `0f92666539da3ad51dbaa1a1ee368d7c7eb65271`. The push-event workflow query returned no Actions run for that exact SHA. The increment changes five Markdown files only; no Lean source, test or workflow file changed. The five files were re-fetched from `main` and checked for the new audit and s 18 version-boundary entries. No new Lean-build result is claimed.
+
+
+## Act 14 of 2021 — DVA s 20 and Schedule source increment (20 December 2026)
+
+- Created `source/act14-2021-s20-schedule-audit.md` for checklist A1/A2, anchored to DVA s 20 and the Schedule.
+- Checked Act 14 of 2021, GG 45824, ss 27–28 and Schedule, printed folios 64 and 66. Identified all four Schedule targets and the precise DVA dependency for each, without expanding into formalisation of the Criminal Procedure Act, Firearms Control Act, Protection from Harassment Act or Superior Courts Act.
+- Verified the commencement split: s 19A commenced on publication, 28 January 2022; s 20 and the Schedule commenced on 14 April 2023 under Proclamation R.117/2023; s 6A is excepted from that general commencement.
+- Inspected the Gazette page image. It confirms that the Criminal Procedure Act amendment targets paragraph 40(1)(q); the extracted “(g)” is an OCR error. The current working Schedule transcription correctly says (q).
+- Recorded the interpretive distinction that “stalking” is removed as a standalone DVA definition/list item but retained in the DVA harassment definition; the Schedule's PHA cross-reference deletions do not erase that conduct category.
+- Updated the source chronology, checklist and traceability. No Lean code, tests or workflow files changed.
+
+**Status:** bounded Schedule-source inspection and transcription comparison complete. A1/A2 remain open for the complete Act-wide redline, amendment intervals, transitional/savings reconciliation and legal review. This is a documentation/source increment only; no Lean build is claimed.
