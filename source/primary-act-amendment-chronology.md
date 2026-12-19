@@ -144,3 +144,9 @@ The Act 14 of 2021 s 2 Gazette markup was rechecked against its express conventi
 The new `source/section-1-definition-identity-crosswalk.md` records the original Act's 24 roman-numbered s 1 definitions by identity against the complete Act 14 of 2021 s 2 replacement. It identifies 3 deleted identities, 21 continuing identities (including materially revised definitions), and 31 new defined-term identities. The resulting 52-term count corrects the previous coverage matrix, which omitted “capture” despite the existing `IsDvaCapture` Lean predicate.
 
 The crosswalk separately records the 2008 court-definition substitution and its 9 August 2010 commencement boundary. It expressly avoids ordinal matching and does not infer a DVA-specific transitional consequence from the general transitional/savings provisions of Act 31 of 2008. Exact text collation, Gazette visual verification, full cross-section mapping and Act-wide amendment reconstruction remain outstanding.
+
+## Section 1 paragraph-level collation — 20 December 2026
+
+`source/section-1-statutory-text-collation.md` now records the paragraph-level disposition of all original s 1 definition identities, all 31 new identities and the newly substituted s 1(2)(a)–(c). The latter creates an express Protection from Harassment Act 17 of 2011 interface, simultaneous application route and respondent attribution rule for third-party actors.
+
+The Gazette comparison also identifies discrepancies in the Justice Department's 14 April 2023 consolidation rendering, most materially the omission of “stalking” from harassment para (a)(i), although Act 14 of 2021 s 2 expressly retains it there. The working statutory transcription follows the enacted Gazette pending official correction evidence. The discrepancy is tracked as U-053; no inference is made that the consolidation overrides the enacted amendment.
