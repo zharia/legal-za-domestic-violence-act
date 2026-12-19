@@ -3731,10 +3731,12 @@ example :
   constructor
   · simp [NIStationDocumentAvailabilityCompliant]
   constructor
-  · constructor
-    · simp [NIStationOrdersCompliant]
-    · simp [NIStationOrdersCompliant]
-  constructor <;> simp [NIRadioControlDirectoryDistributionCompliant]
+  · simp [NIStationOrdersCompliant]
+  constructor
+  · simp [NIStationOrdersCompliant]
+  constructor
+  · simp [NIRadioControlDirectoryDistributionCompliant]
+  · simp [NIRadioControlDirectoryDistributionCompliant]
 
 /-- Third-party intake requires sufficient information, dispatch without
 unreasonable delay and crew briefing; an in-person complainant at the CSC
