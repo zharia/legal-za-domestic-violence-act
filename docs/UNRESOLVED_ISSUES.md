@@ -57,3 +57,18 @@ The section 3/3A exact-code workflow [50411152816](https://github.com/zharia/leg
 **Evidence:** `DomesticViolence/Application.lean`, `DomesticViolence/Verification.lean`, and `source/section-4-application.md`.
 
 Section 4(1), (2), (5), (6) and (7) now have typed predicates and regression examples; section 4(3) and (4) are represented by existing representative and child application predicates in `Model.lean`. Outstanding matters include jurisdictional determination, precise prescribed form/manner schemas and validation, complete operational SAPS national instructions, scenario coverage, and a semantic review of the new model. Section 4A(1)–(12) now has principal typed predicates for eligibility/timing, filing, evidence, processing, issue gateway, monitoring, conditional entry/force, service/confidentiality, clerk administration, expiry reporting and national instructions. This is not independent legal sign-off and no B5 completeness claim is made.
+
+
+## Additional unresolved issues — 19 December 2026
+
+| ID | Priority | Issue | Current evidence | Required closure |
+|---|---|---|---|---|
+| U-028 | High | Sections 5B–5C completeness | Principal provider disclosure/removal, deadlines, notification, provider-list and costs predicates plus reciprocal-order rules now exist in `ElectronicCommunications.lean`. | Validate every subparagraph and prescribed Form 16–28, provider list, affidavit fields, service proof, costs/refund and counterexamples. |
+| U-029 | High | Sections 7–16 procedural coverage | Principal order terms, warrant/breach, weapon seizure, variation, attendance/publication, service, representation, costs and appeal interfaces now exist in dedicated modules. | Complete external Firearms Control Act, Magistrates' Courts Act, Superior Courts Act and Criminal Procedure Act interfaces; test every exception and deadline. |
+| U-030 | Critical | Section 6A commencement and operational evidence | Conditional repository governance model exists; section 6A remains awaiting proclamation in the current source record. | Obtain actual appointment, final directives/regulations, parliamentary submission and commencement proclamation; run complete Gazette search. |
+| U-031 | High | National Instruction 7/1999 | Selected operational clusters for topics 6–21 now have typed predicates and regressions. | Formalise every paragraph/subparagraph of all 57 pages, including full CSC, shelter/medical, firearms, record and disciplinary workflows and cross-referenced instructions. |
+| U-032 | High | Prescribed form field schemas | Major content inventories exist for Forms 1–4, 6, 11, 18 and 19; Form 6A has 53 field entries. | Complete field types, required/optional/conditional flags, cardinality, validation, actor/recipient, procedural stage and exact page locators for all actual forms. |
+| U-033 | High | 2024 section 17(1)(d) amendment | Judicial Matters Amendment Act 15 of 2023 s 19 is recorded and modelled, including declaration relating to any Act application. | Complete the full Act/Gazette amendment chronology and ensure no other post-2023 changes are omitted. |
+| U-034 | Critical | Actual section 18B and Part 28 instruments/reports | Statutory frameworks and consultation duties are modelled; ministerial statements and annual-report draft references are not the final instruments. | Obtain five final departmental directives, full prosecutorial Part 28, issue/approval/consultation/tabling evidence and actual s 18(5)/19A reports. |
+
+These issues are tracked in the controlling checklist. Passing Lean CI closes compilation and inventory verification only, not these legal/source dependencies.
