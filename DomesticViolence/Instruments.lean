@@ -191,6 +191,7 @@ inductive NITopicCoverage
   | frontMatterAndDefinitionCrosswalk
   | sourceIndexOnly
   | selectedOperationalClusters
+  | expandedOperationalClusters
   deriving DecidableEq, Repr
 
 structure NationalInstructionTopicEntry where
@@ -210,8 +211,8 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨6,"Responsibilities of station commander",15,16,.selectedOperationalClusters⟩
   , ⟨7,"Receiving complaints of domestic violence: Community Service Centre commander",17,18,.selectedOperationalClusters⟩
   , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.selectedOperationalClusters⟩
-  , ⟨9,"Responsibility of a member",21,21,.selectedOperationalClusters⟩
-  , ⟨10,"Securing a scene of domestic violence",22,26,.selectedOperationalClusters⟩
+  , ⟨9,"Responsibility of a member",21,21,.expandedOperationalClusters⟩
+  , ⟨10,"Securing a scene of domestic violence",22,26,.expandedOperationalClusters⟩
   , ⟨11,"Duty to render general assistance to the complainant",26,26,.selectedOperationalClusters⟩
   , ⟨12,"Duty to assist the complainant to find suitable shelter",27,28,.selectedOperationalClusters⟩
   , ⟨13,"Duty to assist the complainant to obtain medical treatment",29,29,.selectedOperationalClusters⟩
@@ -239,6 +240,11 @@ theorem national_instruction_topic_numbers_contiguous :
 theorem national_instruction_topics_one_to_five_front_matter_covered :
     (nationalInstruction7TopicEntries.take 5).all
       (fun topic => topic.coverage = .frontMatterAndDefinitionCrosswalk) = true := by decide
+
+theorem national_instruction_topics_nine_and_ten_expanded :
+    (nationalInstruction7TopicEntries.filter
+      (fun topic => topic.number = 9 ∨ topic.number = 10)).all
+      (fun topic => topic.coverage = .expandedOperationalClusters) = true := by decide
 
 theorem national_instruction_topic_pages_within_source :
     nationalInstruction7TopicEntries.all
