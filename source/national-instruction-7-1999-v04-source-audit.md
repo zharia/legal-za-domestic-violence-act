@@ -1,7 +1,7 @@
 # SAPS National Instruction 7/1999 — V04.00 source and discrepancy audit
 
 **Review date:** 19 December 2026  
-**Status:** official 57-page source verified; existing operational models remain partial; two material textual discrepancies require legal resolution.
+**Status:** official 57-page source verified; existing operational models remain partial; three material textual discrepancies require legal resolution.
 
 ## 1. Controlling source and version
 
