@@ -240,6 +240,25 @@ example (s : RegulatorySignature)
   intro h
   exact hNoAffixing h.1
 
+/-- Every Form 6A field is classified as office-use-only and not for
+service on the respondent. -/
+example :
+    form6AFields.all (fun f =>
+      decide (f.privacy = .officeUseOnlyNotForRespondentService)) = true := by
+  decide
+
+example : Form6AField.representativeSurname.applicability =
+    .representativeApplication := rfl
+
+example : Form6AField.writtenConsentAttached.applicability =
+    .writtenConsentObtained := rfl
+
+example : Form6AField.consentExceptionUnconscious.applicability =
+    .consentExceptionApplies := rfl
+
+example : Form6AField.witnessNameAndContactDetails.applicability =
+    .witnessesAvailable := rfl
+
 /-- Form 6A's current field inventory is explicit and finite. -/
 example : form6AFields.length = 53 := form6a_field_inventory_count
 
