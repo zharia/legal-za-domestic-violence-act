@@ -1493,6 +1493,14 @@ example :
 
 example :
     ∃ event ∈ dvaEnactmentChronology,
+      event.gazette = "GG 31579" ∧
+      event.publicationDate = ⟨2008,11,5⟩ ∧
+      event.commencementDate = some ⟨2010,8,9⟩ ∧
+      event.targets = [.section1CourtDefinition] :=
+  regional_courts_act_2008_publication_and_commencement
+
+example :
+    ∃ event ∈ dvaEnactmentChronology,
       event.commencementDate = some ⟨2023,4,14⟩ ∧
       event.targets = [.remaining2021AmendmentsExcept6AAnd19A] :=
   dva_amendment_general_commencement_excludes_s19a
