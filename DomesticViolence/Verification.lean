@@ -1628,6 +1628,45 @@ example (f : FunctionaryQualification)
   · exact False.elim (no_other_routes.2.2.2.2.2.2 hm2)
 
 
+
+/-! ## R.5966 current Form 6 field-level traceability regressions -/
+
+/-- Every detailed Form 6 field group maps to a Gazette page and one of the
+twelve prescribed sections. -/
+example :
+    form6CurrentFieldInventory.all
+      (fun f => f.printedPages ≠ [] ∧
+        f.printedPages.all (fun p => 25 ≤ p ∧ p ≤ 31)) ∧
+    form6CurrentFieldInventory.all
+      (fun f => form6CurrentSections.contains f.section) :=
+  ⟨form6_every_field_has_a_source_page,
+    form6_every_field_has_a_section_locator⟩
+
+/-- Form 6's "if applicable" representative block is not made mandatory
+for a complainant applying personally. -/
+example :
+    form6RepresentativeConditionalFields.length = 4 ∧
+    form6RepresentativeConditionalFields.all
+      (fun f => f.section = .applicantOnBehalf) :=
+  form6_representative_fields_are_conditional
+
+/-- Respondent particulars remain qualified by availability; the model
+does not invent a duty to supply unknown details. -/
+example :
+    form6RespondentAvailabilityQualifiedFields.length = 11 ∧
+    form6RespondentAvailabilityQualifiedFields.all
+      (fun f => f.section = .respondent) :=
+  form6_respondent_particulars_availability_qualified
+
+/-- Applicant-selected relief is not treated as a factual finding or
+as an order already made by the court. -/
+example :
+    form6RequestedReliefFields.length = 18 ∧
+    form6RequestedReliefFields.all
+      (fun f => f.section = .requestedProtectionTerms ∨
+        f.section = .additionalConditions) :=
+  form6_requested_relief_not_findings
+
 end DomesticViolenceAct
 
 
