@@ -177,3 +177,6 @@ R.5966 (GG 52228, 7 March 2025) is mapped to regulation 7(1A), substitution of F
 ### 2026 section 19A/18B parliamentary questions
 
 Source notes record NA Question Paper 10/2026 questions 1500–1501 and Paper 11/2026 questions 1875–1876. These are questions to four departmental Ministers, not proof of answers, tabling or failure. No inference is made about the fifth s 18B department or s 18A.
+
+
+The R.3289 typed regulation and form registers have been checked against the official PDF's exact arrangement headings; selected exact-string assertions now compile in `Verification.lean`. Commencement chronology represents s 6A with `none` and s 19A separately from the 2023 general-commencement event.
