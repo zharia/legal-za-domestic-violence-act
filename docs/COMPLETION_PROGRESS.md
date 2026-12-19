@@ -457,3 +457,12 @@ The official Justice Ministerial oral replies and National Assembly Hansard for 
 Added `Section18PolicyInstrumentEvidence` to `DomesticViolence/Prosecution.lean` so complete verification requires the NDPP issue, both consultation stages, full directive text, official parliamentary tabling record/date and current-version/amendment check. Added source register `source/section-18-prosecution-policy-directives-status-2026-12-19.md` and regression projections preventing the ministerial statement from being mistaken for possession of the full instrument.
 
 The statutory first-submission deadline under s 18(5)(a) was 14 October 2023. The Minister's statement places tabling in 2025, but without an exact date and record the precise delay and compliance implications are not yet established. **C7 remains OPEN** pending the primary instrument and tabling/issue records.
+
+
+## National Instruction 7/1999 V04.00 source audit — 19 December 2026
+
+Verified the official SAPS 57-page V04.00 PDF, amended by Consolidation Notice 06 of 2023 and effective 24 April 2023, together with R.3364 in Government Gazette 48517 (4 May 2023). Added source/national-instruction-7-1999-v04-source-audit.md with the complete 21-topic/page map, high-value operative clusters and explicit closure criteria.
+
+Added DomesticViolence/NationalInstructionAudit.lean, integrated into the aggregate library. It records two material conflicts rather than silently importing the National Instruction as controlling law: paragraph 8(5)(b) states a five-year sentence for failure to report under s 2B, while DVA s 17(4) provides a three-month maximum; paragraph 10(3)(c) describes mandatory arrest using “reasonably suspects”, while DVA s 3(2) uses reasonable-grounds belief. Paragraph 10(2)'s entry threshold wording is also separately represented against s 3A's physical-violence formulation. Regression examples preserve the distinction.
+
+**C8 remains OPEN.** The existing NationalInstruction.lean remains a selected-cluster model, not a paragraph-by-paragraph formalisation of all 57 pages. Every numbered/lettered paragraph, form, role, deadline, exception and cross-referenced instruction still requires coverage and scenario tests; the discrepancies require authoritative legal/SAPS resolution. No interpretation has been silently chosen.
