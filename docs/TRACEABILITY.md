@@ -303,3 +303,10 @@ Health-care personnel require both NHA s 1 status and DG Health designation. Pub
 | R.3289 regs 2–8 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
 
 The module models notice correspondence, explanation and delivery conditions, functionary/adult reporting, Form 4/5 distribution, Form 6 filing/affidavit/representative-consent details and Form 8 pre-application clerk information/confirmation. It keeps reasonable-possibility and portal-only conditions conditional. Reg 7's literal material-interest affidavit requirement versus s 4(3)'s separate functionary route is flagged for legal review. Regs 9–37 remain open.
+
+
+### R.3289 regulations 9–10 — 19 December 2026
+
+| R.3289 regs 9–10 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+Regulation 9 has a closed 19-document type, a completeness theorem, and capture metadata/format/reference/timing requirements. Regulation 10 models Form 9/10 and actor-specific timing, preserving successful-service and non-service as alternatives rather than requiring both returns. Repository operational status and s 6A commencement are not inferred. Regulations 11–37 remain open.
