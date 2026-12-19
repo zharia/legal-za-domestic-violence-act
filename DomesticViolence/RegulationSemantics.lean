@@ -695,7 +695,8 @@ def Regulation24Compliant (n : Regulation24ExtendedDateNotice) : Prop :=
     (n.form40NonServiceReturnCompleted ∧
      n.form41AlternativeServiceRequestCompleted ∧
      n.clerkApproachesCourtForAlternativeService)) ∧
-  n.forms40And41CapturedOnICMSAndRepositoryAfterService
+  (n.clerkUnableToServeOneOrBothParties →
+    n.forms40And41CapturedOnICMSAndRepositoryAfterService)
 
 /-- Regulation 25: Form 33 warrant and same-day ICMS/repository capture and
 delivery to the police station selected by the complainant. -/
@@ -832,12 +833,14 @@ and available where a party lacks means to pay service costs at the relevant tim
 structure Regulation34FinancialAssistance where
   courtConsidersProofItRequires : Prop
   partyLacksMeansAtTimeServiceRequired : Prop
+  financialAssistanceOrderMade : Prop
   courtOrdersStateToPayServiceCosts : Prop
   witnessAssistanceGovernedByMagistratesCourtsAct : Prop
 
 def Regulation34Compliant (a : Regulation34FinancialAssistance) : Prop :=
-  (a.partyLacksMeansAtTimeServiceRequired →
-    (a.courtConsidersProofItRequires →
+  (a.financialAssistanceOrderMade →
+    (a.partyLacksMeansAtTimeServiceRequired ∧
+     a.courtConsidersProofItRequires ∧
      a.courtOrdersStateToPayServiceCosts)) ∧
   a.witnessAssistanceGovernedByMagistratesCourtsAct
 
@@ -849,7 +852,7 @@ structure Regulation35LegalAidScope where
   personWithDisabilityCovered : Prop
   olderPersonCovered : Prop
   childCovered : Prop
-  2017LegalAidRegulationsApplyInsofarRelevant : Prop
+  legalAidRegulations2017ApplyInsofarRelevant : Prop
 
 def Regulation35Compliant (a : Regulation35LegalAidScope) : Prop :=
   a.2017LegalAidRegulationsApplyInsofarRelevant ∧
