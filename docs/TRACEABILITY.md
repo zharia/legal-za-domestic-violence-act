@@ -230,3 +230,6 @@ Source audit `source/section-6a-commencement-audit-2026-12-19.md` reconciles Act
 ### Section 1 close relationship
 
 Official Justice consolidation s 1(1), “close relationship” paras (a)–(e), lines 122–134; “domestic relationship” para (f), lines 168–178. Lean: `CloseRelationshipEvidence`, `CloseRelationshipJudicialAssessment`, `CloseRelationshipDomesticRoute` in `DomesticViolence/Model.lean`; positive/negative-boundary regressions in `DomesticViolence/Verification.lean`. The court's evaluative conclusion is an input, not automated fact-finding. See `source/section-1-close-relationship-definition-audit.md`.
+
+
+The s 1(1)(f) route also binds the assessment to the complainant/respondent pair in the DomesticRelationship record. Positive matching-party and negative mismatched-respondent tests are in Verification.lean.
