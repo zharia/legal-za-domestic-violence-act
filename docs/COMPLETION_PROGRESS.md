@@ -1142,3 +1142,10 @@ Added `Form6AInformationDestination` and `Form6AInformationBundle` in `DomesticV
 Updated the Form 6A source audit, traceability, D4 checklist and README. This closes the formal policy boundary, not runtime integration: the actual respondent service-bundle assembler must still be connected to and tested against the invariant.
 
 **Code commits:** `1d9d45bb69914c088ac1c0918410505364b8029a`, `b76f936f803d9b661ad2b090af0b4b126996dbfe`. Exact-head CI pending.
+
+
+## C8 — National Instruction topics 1–5: care-giver and educator definition predicates (19 December 2026)
+
+Refined `DomesticViolence/NationalInstructionFrontMatter.lean`: topic 5(a) now models the care-giver definition as a person strictly older than 18 who either takes responsibility for meeting the daily needs of, or is in substantial contact with, a child, person with a disability or older person. Added a negative regression at exactly age 18. Topic 5(j) now enumerates all eight educational institution categories and preserves teaching/educating/training and professional educational services as alternative qualifying activities. These NI-specific definitions remain distinct from the DVA's own defined terms.
+
+Updated the NI source audit, traceability, C8 checklist and README. Official SAPS source: V04.00 printed pp. 4 and 12–13. Code commits `3d0fc885825d8a0915842e2c942921edb5f4e47b` and `d5ba6b5108a4f8bf4ad85cd9d24d1942c0b9ad0e`; exact-head CI is running.
