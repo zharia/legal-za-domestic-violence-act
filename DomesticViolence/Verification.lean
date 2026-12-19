@@ -1799,6 +1799,163 @@ example :
       (fun topic => topic.coverage = .frontMatterAndDefinitionCrosswalk) = true :=
   national_instruction_topics_one_to_five_front_matter_covered
 
+
+/-! ## National Instruction topics 9–10 scene safety and arrest regressions -/
+
+/-- Topic 9's Form 1 step is conditional on reasonable possibility; the
+remaining scene attendance and assistance duties are preserved. -/
+example :
+    NIMemberSceneAttendanceCompliant
+      { memberAttendsScene := True
+        dangerAssessmentMade := True
+        reasonableStepsToSecureScene := True
+        reasonableStepsToProtectComplainant := True
+        sceneSecured := True
+        reasonableAssistanceRendered := True
+        form1ReasonablyPossible := False
+        form1HandedAndExplained := False
+        shelterAssistanceOrArrangements := True
+        medicalTreatmentAssistanceOrArrangements := True
+        incidentInvestigated := True
+        allAvailableEvidenceForAnyOffenceGathered := True } := by
+  simp [NIMemberSceneAttendanceCompliant]
+
+/-- Topic 10(1)(a)'s "should not go alone" language is a qualified
+recommendation, not an unconditional requirement. -/
+example :
+    NIShouldNotAttendAloneWhenReasonablyPossible
+      { reasonablyPossibleToHaveSecondMember := False
+        anotherMemberAttends := False } := by
+  simp [NIShouldNotAttendAloneWhenReasonablyPossible]
+
+/-- Topic 10(1)(c): an outside-building danger assessment branches between
+the paragraph 9(2) steps and necessary safety action. -/
+example :
+    NISceneSafetyAssessmentCompliant
+      { memberArrivedAtScene := True
+        complainantLocationSearchAttempted := True
+        dangerAssessmentMade := True
+        complainantOutsideBuilding := True
+        outsideComplainantInterviewed := True
+        immediateDangerOutside := True
+        paragraph9_2StepsFollowedWhereNoImmediateDanger := False
+        necessarySafetyStepsTakenWhereDanger := True
+        complainantInsideBuilding := False
+        insideOffenceSuspicionAssessmentCompleted := False
+        insideAssessmentDecisionMaker := .sapsMember
+        reasonableGroundsToSuspectOffenceFound := False
+        complainantOrWitnessStatementObtained := False
+        docketOpened := False
+        paragraph10_3ActionTaken := False } := by
+  simp [NISceneSafetyAssessmentCompliant]
+
+/-- Topic 10(2)(c): if no person is believed to be in danger after entry,
+the member withdraws and records reasons in SAPS 206. -/
+example :
+    NIPrivatePremisesEntryRecordCompliant
+      { entryOccurred := True
+        observationsAndInjuriesRecorded := True
+        informationConveyedToMemberRecorded := True
+        PersonsInterrogatedParticularsRecorded := True
+        noReasonableGroundsToBelieveAnyoneInDanger := True
+        memberWithdraws := True
+        reasonsForWithdrawalRecorded := True
+        anyPersonInDanger := False
+        paragraph10_3ActionTaken := False } := by
+  simp [NIPrivatePremisesEntryRecordCompliant]
+
+/-- Topic 10(3)(c): where the instruction's SAPS-member suspicion threshold
+is met for multiple respondents, all must be arrested. -/
+example :
+    NIArrestAtSceneCompliant
+      { personIsOrWasInDomesticRelationship := False
+        offenceAgainstComplainant := False
+        respondentAtScene := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        offenceContainsElementOfViolence := True
+        moreThanOneRespondentSuspected := True
+        respondentArrestedWithoutWarrant := True
+        allSuspectedRespondentsArrested := True
+        sceneSecured := True
+        complainantAndRespondentSeparatedWhereNecessary := True } := by
+  simp [NIArrestAtSceneCompliant, NIParagraph10_3cMandatoryArrestRequired,
+    NIParagraph10_3bDiscretionaryArrestAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- A mandatory multiple-respondent case is not compliant if one of the
+suspected respondents is left unarrested. -/
+example :
+    ¬ NIArrestAtSceneCompliant
+      { personIsOrWasInDomesticRelationship := False
+        offenceAgainstComplainant := False
+        respondentAtScene := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        offenceContainsElementOfViolence := True
+        moreThanOneRespondentSuspected := True
+        respondentArrestedWithoutWarrant := True
+        allSuspectedRespondentsArrested := False
+        sceneSecured := True
+        complainantAndRespondentSeparatedWhereNecessary := True } := by
+  simp [NIArrestAtSceneCompliant, NIParagraph10_3cMandatoryArrestRequired,
+    NIParagraph10_3bDiscretionaryArrestAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- Topic 10(4): seizure without a warrant requires a SAPS-member reason
+to believe and one of the two prescribed grounds. -/
+example :
+    NIIncidentWeaponSeizureCompliant
+      { decisionMaker := .sapsMember
+        memberHasReasonToBelieve := True
+        threatOrIntentionToKillOrInjureWithWeapon := True
+        personPossessesFirearm := False
+        possessionNotInPersonOrOthersInterest := False
+        physicalOrMentalCondition := False
+        inclinationToViolence := False
+        dependenceOnIntoxicatingLiquorOrNarcoticDrug := False
+        searchOrSeizureWithoutWarrant := True
+        seizureForFirearmsControlAct102Purposes := True
+        armOrAmmunitionSeized := True
+        firearmSeized := False
+        firearmLicenceChecked := False
+        firearmUnlicensed := False
+        relevantChargeRecorded := False } := by
+  simp [NIIncidentWeaponSeizureCompliant, NIWeaponSeizurePowerAvailable]
+
+/-- An unlicensed firearm seized under the topic 10(4) power must lead to
+the relevant charge being recorded in the docket. -/
+example :
+    ¬ NIIncidentWeaponSeizureCompliant
+      { decisionMaker := .sapsMember
+        memberHasReasonToBelieve := True
+        threatOrIntentionToKillOrInjureWithWeapon := True
+        personPossessesFirearm := True
+        possessionNotInPersonOrOthersInterest := True
+        physicalOrMentalCondition := True
+        inclinationToViolence := False
+        dependenceOnIntoxicatingLiquorOrNarcoticDrug := False
+        searchOrSeizureWithoutWarrant := True
+        seizureForFirearmsControlAct102Purposes := True
+        armOrAmmunitionSeized := True
+        firearmSeized := True
+        firearmLicenceChecked := True
+        firearmUnlicensed := True
+        relevantChargeRecorded := False } := by
+  simp [NIIncidentWeaponSeizureCompliant, NIWeaponSeizurePowerAvailable]
+
 end DomesticViolenceAct
 
 
