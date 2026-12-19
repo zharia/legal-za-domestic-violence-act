@@ -149,7 +149,7 @@ theorem section3a_entry_requires_information_holder_suspicion
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     (f.reasonableSuspicionAssessment.Determined ∧
       f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 theorem section3a_entry_requires_audible_demand_and_notice
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
