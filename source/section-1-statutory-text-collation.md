@@ -138,3 +138,15 @@ Do **not** “correct” the enacted “education psychological services” to t
 - Justice Department consolidation, updated to GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/acts/1998-116.pdf
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Act 15 of 2023, s 19, GG 50430, 3 April 2024 (DVA s 17(1)(d), not s 1).
+
+## Section 1(2) — current Lean disposition
+
+The existing formalisation covers only part of the new subsection:
+
+| Paragraph | Statutory operation | Existing model disposition |
+|---|---|---|
+| (a) | Preserves a complainant's separate Protection from Harassment Act remedy against a qualifying third-party actor | The Protection from Harassment Act appears in the external-law inventory, but no distinct executable eligibility/relief predicate for this paragraph was identified. |
+| (b) | Allows the paragraph (a) application to be brought simultaneously with a DVA s 4 application | No distinct executable concurrency/application-state predicate was identified. |
+| (c) | Attributes to a respondent, personally, domestic violence committed through a third-party actor | Partially represented by `ThirdPartyAttribution`, `RespondentDefinitionAssessment` and the existing verification cases. The source/model note is `source/section-1-complainant-respondent-third-party-definitions.md`. |
+
+Paragraphs (a) and (b) are therefore explicit A5 formalisation gaps. Their implementation depends on defining the minimum Protection from Harassment Act interface and the meaning/state of a simultaneous application without importing that Act wholesale. This work is not started while the A1/A2 source-reconstruction gate remains open.
