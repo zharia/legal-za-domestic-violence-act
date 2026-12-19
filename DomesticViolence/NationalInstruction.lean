@@ -817,4 +817,237 @@ def NIProvincialImplementationCompliant
   f.stationAndMemberImplementationConfirmed
 
 
+
+/-! ## Topics 17–18 — member non-compliance, discipline and reporting
+
+These duties are modelled separately from topic 19 incident statistics.
+A misconduct allegation, its investigation, an exemption request, a
+disciplinary outcome and the recurring returns are distinct events. -/
+
+/-- Topic 17(1)–(3): non-compliance is misconduct; allegations are to be
+investigated/finalised as soon as possible and the member's commander
+institutes disciplinary proceedings. -/
+structure NIMisconductDisciplineFacts where
+  memberFailedActOrInstructionObligation : Prop
+  misconductAllegationMade : Prop
+  allegationInvestigatedAndFinalisedAsSoonAsPossible : Prop
+  memberCommanderInstitutedDisciplinaryProceedings : Prop
+
+def NIMisconductDisciplineCompliant (f : NIMisconductDisciplineFacts) : Prop :=
+  (f.memberFailedActOrInstructionObligation →
+    f.memberCommanderInstitutedDisciplinaryProceedings) ∧
+  (f.misconductAllegationMade →
+    f.allegationInvestigatedAndFinalisedAsSoonAsPossible)
+
+/-- Topic 17(4)–(8): a commander seeking not to institute proceedings must
+apply for exemption, with a reasoned report and applicable supporting
+documents. The 30-day and 14-day periods belong to successive, distinct
+office-holders; provincial submission follows immediately on agreement. -/
+structure NIExemptionApplicationFacts where
+  commanderOfDefaultingMember : Prop
+  commanderConsidersNoDisciplineShouldBeInstituted : Prop
+  exemptionApplicationSentToCivilianSecretariat : Prop
+  fullReportWithReasonsAttached : Prop
+  occurrenceBookEntryAttachedWhereApplicable : Prop
+  pocketBookEntryAttachedWhereApplicable : Prop
+  arrestWarrantAttachedWhereApplicable : Prop
+  investigatingOfficerStatementAttachedWhereDocketOpened : Prop
+  complainantStatementAttached : Prop
+  applicationForwardedToDistrictWithin30DaysOfComplaint : Prop
+  districtCommissionerAgreesNoDiscipline : Prop
+  districtSubmissionToProvincialCommissionerWithin14Days : Prop
+  provincialCommissionerAgreesNoDiscipline : Prop
+  provincialCommissionerImmediatelySubmitsToProvincialSecretariat : Prop
+  noSecretariatResponseWithin30Days : Prop
+  provincialSecretariatStatusFollowUpMade : Prop
+
+def NIExemptionApplicationCompliant
+    (f : NIExemptionApplicationFacts) : Prop :=
+  (f.commanderOfDefaultingMember ∧
+    f.commanderConsidersNoDisciplineShouldBeInstituted →
+      (f.exemptionApplicationSentToCivilianSecretariat ∧
+       f.fullReportWithReasonsAttached ∧
+       f.occurrenceBookEntryAttachedWhereApplicable ∧
+       f.pocketBookEntryAttachedWhereApplicable ∧
+       f.arrestWarrantAttachedWhereApplicable ∧
+       f.investigatingOfficerStatementAttachedWhereDocketOpened ∧
+       f.complainantStatementAttached ∧
+       f.applicationForwardedToDistrictWithin30DaysOfComplaint)) ∧
+  (f.districtCommissionerAgreesNoDiscipline →
+    f.districtSubmissionToProvincialCommissionerWithin14Days) ∧
+  (f.provincialCommissionerAgreesNoDiscipline →
+    f.provincialCommissionerImmediatelySubmitsToProvincialSecretariat) ∧
+  (f.noSecretariatResponseWithin30Days →
+    f.provincialSecretariatStatusFollowUpMade)
+
+/-- Topic 17(9)–(11): monthly progress reports, implementation reports
+and Provincial Compliance Forum representation are distinct controls. -/
+structure NIProvincialDisciplineOversightFacts where
+  disciplinaryProceedingsUnderActSection18_4 : Prop
+  monthlyProgressReportToDistrictByStationOrUnitCommander : Prop
+  monthlyProvincialCommissionerImplementationReport : Prop
+  provincialCommissionerDesignatedForumMembers : Prop
+
+def NIProvincialDisciplineOversightCompliant
+    (f : NIProvincialDisciplineOversightFacts) : Prop :=
+  (f.disciplinaryProceedingsUnderActSection18_4 →
+    f.monthlyProgressReportToDistrictByStationOrUnitCommander) ∧
+  f.monthlyProvincialCommissionerImplementationReport ∧
+  f.provincialCommissionerDesignatedForumMembers
+
+inductive NIMisconductReturnForm
+  | SAPS508e
+  | SAPS508f
+  deriving DecidableEq, Repr
+
+inductive NIMisconductReturnRecipient
+  | provincialHeadVisiblePolicing
+  | provincialHeadDisciplineManagement
+  | relevantDistrictCommissioner
+  | provincialSecretariat
+  | divisionalCommissionerVisiblePolicingAndOperations
+  deriving DecidableEq, Repr
+
+def NIMisconductReturnRecipients : List NIMisconductReturnRecipient :=
+  [ .provincialHeadVisiblePolicing, .provincialHeadDisciplineManagement,
+    .relevantDistrictCommissioner ]
+
+/-- Topic 18(2)–(3): every allegation is reported by the relevant member's
+commander on SAPS 508(e), within 48 hours of awareness, to all three
+prescribed provincial/district offices. -/
+structure NI508eInitialReportFacts where
+  commanderAwareOfMisconductAllegation : Prop
+  SAPS508eCompleted : Prop
+  completedWithin48HoursOfAwareness : Prop
+  sentToProvincialHeadVisiblePolicing : Prop
+  sentToProvincialHeadDisciplineManagement : Prop
+  sentToRelevantDistrictCommissioner : Prop
+
+def NI508eInitialReportCompliant (f : NI508eInitialReportFacts) : Prop :=
+  f.commanderAwareOfMisconductAllegation →
+    (f.SAPS508eCompleted ∧ f.completedWithin48HoursOfAwareness ∧
+      f.sentToProvincialHeadVisiblePolicing ∧
+      f.sentToProvincialHeadDisciplineManagement ∧
+      f.sentToRelevantDistrictCommissioner)
+
+/-- Topic 18(4): station-level record of complaints, proceedings/decisions
+and implementation of Civilian Secretariat recommendations. -/
+structure NIStationMisconductRegisterFacts where
+  complaintReceivedAgainstMember : Prop
+  complaintNumberAndParticularsRecorded : Prop
+  disciplinaryProceedingsInstituted : Prop
+  disciplinaryDecisionsRecorded : Prop
+  secretariatRecommendationReceived : Prop
+  stepsOnSecretariatRecommendationRecorded : Prop
+
+def NIStationMisconductRegisterCompliant
+    (f : NIStationMisconductRegisterFacts) : Prop :=
+  f.complaintReceivedAgainstMember →
+    (f.complaintNumberAndParticularsRecorded ∧
+      (f.disciplinaryProceedingsInstituted →
+        f.disciplinaryDecisionsRecorded) ∧
+      (f.secretariatRecommendationReceived →
+        f.stepsOnSecretariatRecommendationRecorded))
+
+/-- Topic 18(5)–(6): monthly SAPS 508 returns move through three distinct
+deadlines and reporting levels. -/
+structure NI508MonthlyReturnFacts where
+  previousMonthMisconductAllegations : Prop
+  stationReturnWithSupportingDocumentsBeforeThirdWorkingDay : Prop
+  submittedToDistrictCommissioner : Prop
+  districtConsolidatedReturnBeforeSeventhWorkingDay : Prop
+  districtReturnSubmittedToProvincialCommissioner : Prop
+  provincialConsolidatedReturnBeforeTenthWorkingDay : Prop
+  provincialReturnSubmittedToProvincialSecretariat : Prop
+  provincialReturnSubmittedToDivisionalCommissionerForParliament : Prop
+
+def NI508MonthlyReturnCompliant (f : NI508MonthlyReturnFacts) : Prop :=
+  f.previousMonthMisconductAllegations →
+    (f.stationReturnWithSupportingDocumentsBeforeThirdWorkingDay ∧
+      f.submittedToDistrictCommissioner ∧
+      f.districtConsolidatedReturnBeforeSeventhWorkingDay ∧
+      f.districtReturnSubmittedToProvincialCommissioner ∧
+      f.provincialConsolidatedReturnBeforeTenthWorkingDay ∧
+      f.provincialReturnSubmittedToProvincialSecretariat ∧
+      f.provincialReturnSubmittedToDivisionalCommissionerForParliament)
+
+/-- Topic 18(7): disciplinary outcome reporting uses SAPS 508(f), a
+separate 48-hour clock beginning when the commander becomes aware of the
+outcome. -/
+structure NI508fOutcomeReportFacts where
+  commanderAwareOfDisciplinaryOutcome : Prop
+  SAPS508fCompleted : Prop
+  completedWithin48HoursOfAwareness : Prop
+  sentToProvincialHeadVisiblePolicing : Prop
+  sentToProvincialHeadDisciplineManagement : Prop
+  sentToRelevantDistrictCommissioner : Prop
+
+def NI508fOutcomeReportCompliant (f : NI508fOutcomeReportFacts) : Prop :=
+  f.commanderAwareOfDisciplinaryOutcome →
+    (f.SAPS508fCompleted ∧ f.completedWithin48HoursOfAwareness ∧
+      f.sentToProvincialHeadVisiblePolicing ∧
+      f.sentToProvincialHeadDisciplineManagement ∧
+      f.sentToRelevantDistrictCommissioner)
+
+/-- Topic 18(8): an unresolved complaint is carried forward with its
+original monthly serial, not renumbered as a new complaint. -/
+structure NIContinuingMisconductCaseFacts where
+  disciplinaryProceedingsStillIncomplete : Prop
+  includedInFollowingMonthReturn : Prop
+  originalMonthlySerialRetained : Prop
+
+def NIContinuingMisconductCaseCompliant
+    (f : NIContinuingMisconductCaseFacts) : Prop :=
+  f.disciplinaryProceedingsStillIncomplete →
+    (f.includedInFollowingMonthReturn ∧ f.originalMonthlySerialRetained)
+
+inductive NIMisconductOutcomeCode
+  | correctiveCounsellingAfterInitialInterview
+  | verbalWarningAfterInitialInterview
+  | writtenWarning
+  | finalWrittenWarning
+  | departmentalInvestigationOngoing
+  | departmentalInvestigationGuilty
+  | departmentalInvestigationNotGuilty
+  deriving DecidableEq, Repr
+
+def NIMisconductOutcomeCodes : List NIMisconductOutcomeCode :=
+  [ .correctiveCounsellingAfterInitialInterview,
+    .verbalWarningAfterInitialInterview, .writtenWarning,
+    .finalWrittenWarning, .departmentalInvestigationOngoing,
+    .departmentalInvestigationGuilty, .departmentalInvestigationNotGuilty ]
+
+def NIMisconductTopicPage :
+    Nat → List Nat
+  | 17 => [48,49,50]
+  | 18 => [50,51,52]
+  | _ => []
+
+theorem ni_topics_17_18_page_locators :
+    (NIMisconductTopicPage 17).all (fun p => 48 ≤ p ∧ p ≤ 50) = true ∧
+    (NIMisconductTopicPage 18).all (fun p => 50 ≤ p ∧ p ≤ 52) = true := by decide
+
+theorem ni_misconduct_return_form_recipients_count :
+    NIMisconductReturnRecipients.length = 3 := by decide
+
+theorem ni_misconduct_outcome_code_count :
+    NIMisconductOutcomeCodes.length = 7 := by decide
+
+theorem ni_508e_requires_all_three_recipients
+    (f : NI508eInitialReportFacts)
+    (h : NI508eInitialReportCompliant f) :
+    f.SAPS508eCompleted ∧ f.completedWithin48HoursOfAwareness ∧
+      f.sentToProvincialHeadVisiblePolicing ∧
+      f.sentToProvincialHeadDisciplineManagement ∧
+      f.sentToRelevantDistrictCommissioner := h
+
+theorem ni_508f_requires_all_three_recipients
+    (f : NI508fOutcomeReportFacts)
+    (h : NI508fOutcomeReportCompliant f) :
+    f.SAPS508fCompleted ∧ f.completedWithin48HoursOfAwareness ∧
+      f.sentToProvincialHeadVisiblePolicing ∧
+      f.sentToProvincialHeadDisciplineManagement ∧
+      f.sentToRelevantDistrictCommissioner := h
+
+
 end DomesticViolenceAct
