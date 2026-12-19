@@ -2239,6 +2239,152 @@ example :
         sameProcedureAppliedToRepresentative := True } := by
   simp [NIForm1AcknowledgementCompliant]
 
+
+/-! ## National Instruction topics 12–13 shelter and medical assistance regressions -/
+
+/-- Topic 12: baseline shelter assistance and local provider particulars
+are required; requested contact/transport and police-vehicle constraints
+remain conditional. -/
+example :
+    NIShelterAssistanceCompliant
+      { shelterAssistanceRenderedOrArranged := True
+        suitableShelterProviderParticularsGiven := True
+        complainantRequestedOrganisationContact := False
+        reasonablyPossibleToContactOrganisation := False
+        organisationContactedOnComplainantBehalf := False
+        complainantRequestedTransportAssistance := False
+        transportArrangementsAssistanceProvided := False
+        policeVehicleUsedForShelterTransport := False
+        policeVehicleAvailable := False
+        noOtherMeansOfTransport := False
+        policeVehicleUsedOnlyAsLastResort := False
+        complainantInformedOfOwnRisk := False } := by
+  simp [NIShelterAssistanceCompliant]
+
+/-- Topic 12: police-vehicle shelter transport is valid only as a last
+resort, where the vehicle is available and no other transport exists,
+with the complainant informed of the risk. -/
+example :
+    NIShelterAssistanceCompliant
+      { shelterAssistanceRenderedOrArranged := True
+        suitableShelterProviderParticularsGiven := True
+        complainantRequestedOrganisationContact := True
+        reasonablyPossibleToContactOrganisation := True
+        organisationContactedOnComplainantBehalf := True
+        complainantRequestedTransportAssistance := True
+        transportArrangementsAssistanceProvided := True
+        policeVehicleUsedForShelterTransport := True
+        policeVehicleAvailable := True
+        noOtherMeansOfTransport := True
+        policeVehicleUsedOnlyAsLastResort := True
+        complainantInformedOfOwnRisk := True } := by
+  simp [NIShelterAssistanceCompliant]
+
+/-- Topic 12 negative: using a police vehicle when other transport exists
+does not satisfy the last-resort condition. -/
+example :
+    ¬ NIShelterAssistanceCompliant
+      { shelterAssistanceRenderedOrArranged := True
+        suitableShelterProviderParticularsGiven := True
+        complainantRequestedOrganisationContact := False
+        reasonablyPossibleToContactOrganisation := False
+        organisationContactedOnComplainantBehalf := False
+        complainantRequestedTransportAssistance := True
+        transportArrangementsAssistanceProvided := True
+        policeVehicleUsedForShelterTransport := True
+        policeVehicleAvailable := True
+        noOtherMeansOfTransport := False
+        policeVehicleUsedOnlyAsLastResort := False
+        complainantInformedOfOwnRisk := False } := by
+  simp [NIShelterAssistanceCompliant]
+
+/-- Topic 13: the member asks about treatment; if none is required and
+no criminal charge is laid, the conditional medical/form duties do not fire. -/
+example :
+    NIMedicalTreatmentAssistanceCompliant
+      { memberAskedWhetherTreatmentRequired := True
+        medicalTreatmentRequired := False
+        treatmentAssistanceOrArrangementsProvided := False
+        criminalChargeLaid := False
+        J88IssuedForRegisteredPractitionerCompletion := False
+        SAPS308IssuedForRegisteredPractitionerCompletion := False
+        transportToRegisteredPractitionerPossible := False
+        transportAvailable := False
+        transportArranged := False
+        policeVehicleUsedForMedicalTransport := False
+        noOtherMeansOfTransport := False
+        policeVehicleUsedOnlyAsLastResort := False
+        complainantInformedOfOwnRisk := False } := by
+  simp [NIMedicalTreatmentAssistanceCompliant]
+
+/-- Topic 13: charge laid triggers both J88 and SAPS 308; available and
+possible transport to a registered practitioner must be arranged. -/
+example :
+    NIMedicalTreatmentAssistanceCompliant
+      { memberAskedWhetherTreatmentRequired := True
+        medicalTreatmentRequired := True
+        treatmentAssistanceOrArrangementsProvided := True
+        criminalChargeLaid := True
+        J88IssuedForRegisteredPractitionerCompletion := True
+        SAPS308IssuedForRegisteredPractitionerCompletion := True
+        transportToRegisteredPractitionerPossible := True
+        transportAvailable := True
+        transportArranged := True
+        policeVehicleUsedForMedicalTransport := False
+        noOtherMeansOfTransport := False
+        policeVehicleUsedOnlyAsLastResort := False
+        complainantInformedOfOwnRisk := False } := by
+  simp [NIMedicalTreatmentAssistanceCompliant]
+
+/-- Topic 13 negative: police-vehicle medical transport is not compliant
+where other transport is available. -/
+example :
+    ¬ NIMedicalTreatmentAssistanceCompliant
+      { memberAskedWhetherTreatmentRequired := True
+        medicalTreatmentRequired := True
+        treatmentAssistanceOrArrangementsProvided := True
+        criminalChargeLaid := False
+        J88IssuedForRegisteredPractitionerCompletion := False
+        SAPS308IssuedForRegisteredPractitionerCompletion := False
+        transportToRegisteredPractitionerPossible := False
+        transportAvailable := True
+        transportArranged := False
+        policeVehicleUsedForMedicalTransport := True
+        noOtherMeansOfTransport := False
+        policeVehicleUsedOnlyAsLastResort := False
+        complainantInformedOfOwnRisk := False } := by
+  simp [NIMedicalTreatmentAssistanceCompliant]
+
+/-- Topics 11–13: at a CSC, the Occurrence Book record includes a CAS number
+when a case docket is opened and medical-assistance entries describe injuries. -/
+example :
+    NIAssistanceRecordingCompliant
+      { place := .communityServiceCentre
+        caseDocketOpened := True
+        assistanceRendered := True
+        medicalAssistanceRecord := True
+        occurrenceBookEntryMade := True
+        occurrenceBookIncludesCASNumber := True
+        occurrenceBookIncludesObservedInjuries := True
+        pocketBookEntryMade := False
+        pocketBookIncludesObservedInjuries := False } := by
+  simp [NIAssistanceRecordingCompliant]
+
+/-- Topics 11–13: outside the CSC, medical-assistance entries belong in
+the member's Pocket Book and include observed injuries. -/
+example :
+    NIAssistanceRecordingCompliant
+      { place := .otherLocation
+        caseDocketOpened := False
+        assistanceRendered := True
+        medicalAssistanceRecord := True
+        occurrenceBookEntryMade := False
+        occurrenceBookIncludesCASNumber := False
+        occurrenceBookIncludesObservedInjuries := False
+        pocketBookEntryMade := True
+        pocketBookIncludesObservedInjuries := True } := by
+  simp [NIAssistanceRecordingCompliant]
+
 end DomesticViolenceAct
 
 
