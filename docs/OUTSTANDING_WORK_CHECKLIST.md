@@ -128,3 +128,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **Latest full-graph CI:** code commit `c1b4687c4b9d05edf2f1f55d2ea3f540bb15323c` passed [run 50483268226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483268226), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the disability-definition category/severity model and regressions.
+
+
+**Latest full-graph CI:** code commit `9c089bbc4eb2eb21bee0b886e812652b29701d93` passed [run 50483417819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483417819), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the older-person external-definition thresholds and unaddressed-category handling.
