@@ -65,3 +65,15 @@ A targeted search was also run against the official domains for Health, Social D
 An older 2020 Domestic Violence Amendment Bill text surfaced in search results. Its proposed section 18B wording and subject list differ materially from the enacted section 18B inserted by Act 14 of 2021. It is legislative-history material only and is expressly excluded as an authority for the current statutory requirements or as a substitute for the final directives.
 
 The current enacted text expressly requires adult services, scene assistance for complainants and affected children, public education including complaint institutions, accredited-shelter designation and minimum standards, risk-assessment methodology, discipline, Gazette publication and prior parliamentary submission. The model follows the enacted text, not the earlier Bill draft.
+
+
+### 2.4 Parliamentary scrutiny in 2026
+
+Two National Assembly question papers ask four of the five issuing departments about section 18B directive tabling and section 19A failure reports:
+
+- **Question Paper No. 10**, 20 March 2026: question 1500 (NW1688E) to Basic Education; question 1501 (NW1689E) to Higher Education. Official PDF, printed p. 499 / PDF p. 22:  
+  https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2a6d36pv4rux5gj3tkjgzfvztqc.pdf
+- **Question Paper No. 11**, 27 March 2026: question 1875 (NW2083E) to Communications and Digital Technologies; question 1876 (NW2084E) to Health. Official PDF, printed p. 623 / PDF p. 31:  
+  https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf
+
+The questions establish that these matters were put to the Ministers. They are not answers, reports, proof of non-compliance or proof that final directives do not exist. No conclusion is drawn for Social Development, which is not included in these four questions. The actual ministerial answers and any reports attached or tabled remain outstanding.
