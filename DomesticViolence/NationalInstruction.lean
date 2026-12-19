@@ -1649,7 +1649,6 @@ structure NIIncidentFileControlFacts where
   SAPS264ProcessRegisterEntryMadeBeforeFiling : Prop
   SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService : Prop
   serviceStepsRecordedAndInspected : Prop
-  recordInspectionsPerformedUnderApplicablePrescripts : Prop
   filesDisposed : Prop
   disposalAuthorisedByApprovedSchedule : Prop
 
@@ -1672,7 +1671,6 @@ def NIIncidentFileControlCompliant
   (f.protectionOrderReceivedForService →
     (f.SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService ∧
       f.serviceStepsRecordedAndInspected)) ∧
-  f.recordInspectionsPerformedUnderApplicablePrescripts ∧
   (f.filesDisposed → f.disposalAuthorisedByApprovedSchedule)
 
 /-- Topic 16(5): certified protection orders and warrants issued under
