@@ -3153,8 +3153,8 @@ example :
         municipalPoliceReferrals := some 0
         membersTrainedInDomesticViolenceHandling := some 0
         docketsOpenedAndRegisteredOnCAS := some 0
-        armsAndDangerousWeaponsSeized := some 0
-        section102FitnessInquiriesLodged := some 0
+        armsAndDangerousWeaponsSeizedAndKeptInSAPS13Store := some 0
+        section102FitnessInquiriesAndStatus := some { inquiryCount := 0, inquiryStatuses := [] }
         section103UnfitDeclarations := some 0
         finalProtectionOrdersServed := some 0
         interimProtectionOrdersServed := some 0
@@ -3167,7 +3167,7 @@ example :
         supportingDocumentsIncluded := True
         districtReturnConsolidatesAllStations := True
         districtReturnSubmittedBeforeSeventhWorkingDay := True
-        provincialReturnConsolidatesAllDistricts := True
+        provincialReturnConsolidatesAllAreas := True
         provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
   simp [NIIncidentMonthlyReturnCompliant,
     NIIncidentMonthlyReturnHasAllCategories]
@@ -3180,8 +3180,8 @@ example :
         municipalPoliceReferrals := some 0
         membersTrainedInDomesticViolenceHandling := some 0
         docketsOpenedAndRegisteredOnCAS := some 0
-        armsAndDangerousWeaponsSeized := some 0
-        section102FitnessInquiriesLodged := some 0
+        armsAndDangerousWeaponsSeizedAndKeptInSAPS13Store := some 0
+        section102FitnessInquiriesAndStatus := some { inquiryCount := 0, inquiryStatuses := [] }
         section103UnfitDeclarations := some 0
         finalProtectionOrdersServed := some 0
         interimProtectionOrdersServed := some 0
@@ -3194,7 +3194,7 @@ example :
         supportingDocumentsIncluded := True
         districtReturnConsolidatesAllStations := True
         districtReturnSubmittedBeforeSeventhWorkingDay := True
-        provincialReturnConsolidatesAllDistricts := True
+        provincialReturnConsolidatesAllAreas := True
         provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
   simp [NIIncidentMonthlyReturnCompliant,
     NIIncidentMonthlyReturnHasAllCategories]
@@ -3207,8 +3207,8 @@ example :
         municipalPoliceReferrals := some 0
         membersTrainedInDomesticViolenceHandling := some 1
         docketsOpenedAndRegisteredOnCAS := some 1
-        armsAndDangerousWeaponsSeized := some 0
-        section102FitnessInquiriesLodged := some 0
+        armsAndDangerousWeaponsSeizedAndKeptInSAPS13Store := some 0
+        section102FitnessInquiriesAndStatus := some { inquiryCount := 0, inquiryStatuses := [] }
         section103UnfitDeclarations := some 0
         finalProtectionOrdersServed := some 1
         interimProtectionOrdersServed := some 1
@@ -3221,7 +3221,7 @@ example :
         supportingDocumentsIncluded := True
         districtReturnConsolidatesAllStations := True
         districtReturnSubmittedBeforeSeventhWorkingDay := False
-        provincialReturnConsolidatesAllDistricts := True
+        provincialReturnConsolidatesAllAreas := True
         provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
   simp [NIIncidentMonthlyReturnCompliant,
     NIIncidentMonthlyReturnHasAllCategories]
