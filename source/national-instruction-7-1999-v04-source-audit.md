@@ -249,7 +249,7 @@ Topic 15(5) is printed pp. 43–44. `NIPropertyCollectionAssistanceFacts` now mo
 
 ## 14. Topic 16 — incident register, municipal-police transfer and file control
 
-Topic 16 is printed pp. 44–47. Lean structures `NIIncidentRegisterEntryFacts`, `NIMunicipalPoliceIncidentTransferFacts` and `NIIncidentFileControlFacts` cover:
+Topic 16 is printed pp. 45–47. Lean structures `NIIncidentRegisterEntryFacts`, `NIMunicipalPoliceIncidentTransferFacts` and `NIIncidentFileControlFacts` cover:
 - SAPS 508(b) entries for every reported incident, station-commander accuracy oversight, and fresh fully completed entries for each attended complainant, protection-order receipt and reported breach, regardless of prior entries;
 - SAPS 508(a) completion for every attended complainant regardless of whether an offence was committed;
 - municipal-police first-report transfer: request the SAPS 508(a) copy, contact the municipal office if unavailable, red-ink entry, municipal monthly serial in column 6 and CAS docket registration;
@@ -326,3 +326,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **Topic 16 model reconciliation:** the first implementation pass encountered duplicate type declarations because the repository already contained richer canonical topic 16 predicates. Those duplicates were removed and the new regressions were redirected to the existing NIIncidentRegisterEntryFacts, NIMunicipalPoliceIncidentTransferFacts, NIIncidentFileControlFacts, NIClerkCertifiedCopyDistributionFacts and NIIncidentRecordInspectionFacts models. The reconciled test commit 05de95063f0996efd0f9daf413a4db082e071efe passed full CI, including executable inventory, in run 50513779425. A subsequent audit found an unconditional inspection conjunct in the combined file-control predicate, despite the separate inspection model correctly gating inspection on records existing. That unconditional requirement has been removed; the new correction is pending exact-code CI.
+
+
+**Topic 16 trigger and legacy-predicate correction:** full CI for the conditional inspection change in code commit ead6545d1115028c3242d8978eea543566cc7c38 passed in run 50513883686. A further audit removed the unused NIIncidentRecordControls predicate, whose single incidentOccurred trigger incorrectly bundled SAPS 508(a), register and process-file duties despite their distinct statutory triggers. The replacement operational models preserve separate attendance, station-report, order-receipt and contravention triggers. Removal commit 7025460abc6e7b03681a6df0b86c5c5972cbbc53 is undergoing exact-code CI.
