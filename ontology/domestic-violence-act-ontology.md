@@ -900,3 +900,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Adult reporter confidentiality:** default confidentiality is subject to the Domestic Violence Act s 2B(3)(b) exception where the interests of justice require disclosure. The National Instruction's confidentiality direction is not modelled as removing the statutory exception.
+
+
+- **Reasonably required assistance:** the attending member must render assistance to the extent reasonably required by the circumstances; the model does not demand a positive assistance act where no assistance is reasonably required.
