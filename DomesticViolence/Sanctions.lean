@@ -189,4 +189,122 @@ theorem forfeiture_requires_one_statutory_ground
     d.noReturnOrderedWithinTwelveMonths ∨
     d.forfeitureNecessaryForSafety := h
 
+
+/-!
+## Section 19A — responsible offices and continuing failure reports
+
+This refinement identifies each issuing office separately, makes the initial
+failure report conditional on missing the twelve-month deadline, and models
+later reports only at intervals Parliament has determined. It does not invent
+the content or frequency of any missing parliamentary record.
+-/
+
+inductive Section19AReportingOffice
+  | directorGeneralJustice18A
+  | directorGeneralHealth18B
+  | directorGeneralSocialDevelopment18B
+  | directorGeneralBasicEducation18B
+  | directorGeneralHigherEducation18B
+  | directorGeneralCommunications18B
+  | ministerResponsibleForJusticeRegulations
+  deriving DecidableEq, Repr
+
+def section19ADirectiveReportingOffices : List Section19AReportingOffice :=
+  [ .directorGeneralJustice18A
+  , .directorGeneralHealth18B
+  , .directorGeneralSocialDevelopment18B
+  , .directorGeneralBasicEducation18B
+  , .directorGeneralHigherEducation18B
+  , .directorGeneralCommunications18B ]
+
+def section19AReportingOffices : List Section19AReportingOffice :=
+  section19ADirectiveReportingOffices ++
+    [.ministerResponsibleForJusticeRegulations]
+
+theorem section19a_six_directive_reporting_offices :
+    section19ADirectiveReportingOffices.length = 6 := by decide
+
+theorem section19a_seven_reporting_offices_including_minister :
+    section19AReportingOffices.length = 7 := by decide
+
+structure Section19AFailureReportFacts where
+  office : Section19AReportingOffice
+  failedToSubmitWithinTwelveMonths : Prop
+  reportOfFailureAndReasonsSubmittedBy28February2023 : Prop
+  laterReportIntervalsDeterminedByParliament : Prop
+  reportsAtEachParliamentDeterminedIntervalSubmitted : Prop
+  instrumentLaterSubmitted : Prop
+  instrumentThereafterIssuedOrMade : Prop
+
+def Section19AInitialFailureReportCompliant
+    (f : Section19AFailureReportFacts) : Prop :=
+  f.failedToSubmitWithinTwelveMonths →
+    f.reportOfFailureAndReasonsSubmittedBy28February2023
+
+def Section19AContinuingReportsCompliant
+    (f : Section19AFailureReportFacts) : Prop :=
+  f.failedToSubmitWithinTwelveMonths →
+    (f.laterReportIntervalsDeterminedByParliament →
+      f.reportsAtEachParliamentDeterminedIntervalSubmitted)
+
+def Section19ALateInstrumentValidityPreserved
+    (f : Section19AFailureReportFacts) : Prop :=
+  f.instrumentLaterSubmitted ∧ f.instrumentThereafterIssuedOrMade
+
+theorem section19a_failure_triggers_initial_report
+    (f : Section19AFailureReportFacts)
+    (h : Section19AInitialFailureReportCompliant f)
+    (missed : f.failedToSubmitWithinTwelveMonths) :
+    f.reportOfFailureAndReasonsSubmittedBy28February2023 :=
+  h missed
+
+theorem section19a_continuing_reports_follow_parliament_intervals
+    (f : Section19AFailureReportFacts)
+    (h : Section19AContinuingReportsCompliant f)
+    (missed : f.failedToSubmitWithinTwelveMonths)
+    (intervals : f.laterReportIntervalsDeterminedByParliament) :
+    f.reportsAtEachParliamentDeterminedIntervalSubmitted :=
+  h missed intervals
+
+theorem section19a_late_issuance_does_not_cure_initial_reporting_failure
+    (f : Section19AFailureReportFacts)
+    (h : Section19AInitialFailureReportCompliant f)
+    (missed : f.failedToSubmitWithinTwelveMonths)
+    (late : f.instrumentLaterSubmitted) :
+    f.reportOfFailureAndReasonsSubmittedBy28February2023 ∧
+      f.instrumentLaterSubmitted :=
+  ⟨h missed, late⟩
+
+theorem section19a_reporting_dates_are_28_february_2023 :
+    section19AFailureReportDeadline = ⟨2023,2,28⟩ := by decide
+
+/-- Section 19A(2) applies to regulations necessary or required for proper
+implementation and administration; the model does not assume every power
+to make regulations necessarily had to be exercised. -/
+structure Section19ARegulationScopeFacts where
+  regulationNecessaryOrRequiredForImplementation : Prop
+  submittedToParliamentWithinTwelveMonths : Prop
+  failureAndReasonsReportedByDeadline : Prop
+  laterSubmittedToParliament : Prop
+  thereafterMade : Prop
+
+def Section19ARegulationDutySatisfied
+    (f : Section19ARegulationScopeFacts) : Prop :=
+  f.regulationNecessaryOrRequiredForImplementation →
+    (f.submittedToParliamentWithinTwelveMonths ∨
+      f.failureAndReasonsReportedByDeadline)
+
+theorem section19a_regulation_reporting_is_scope_conditioned
+    (f : Section19ARegulationScopeFacts)
+    (h : Section19ARegulationDutySatisfied f)
+    (scope : f.regulationNecessaryOrRequiredForImplementation) :
+    f.submittedToParliamentWithinTwelveMonths ∨
+      f.failureAndReasonsReportedByDeadline :=
+  h scope
+
+theorem section19a_late_regulations_may_be_made_after_submission
+    (f : Section19ARegulationScopeFacts)
+    (h : f.laterSubmittedToParliament ∧ f.thereafterMade) :
+    f.laterSubmittedToParliament ∧ f.thereafterMade := h
+
 end DomesticViolenceAct
