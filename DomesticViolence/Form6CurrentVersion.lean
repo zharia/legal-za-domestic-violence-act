@@ -367,4 +367,82 @@ theorem form6_requested_relief_not_findings :
         f.section = .additionalConditions) := by decide
 
 
+
+/-- Explicit qualifiers used by the prescribed Form 6 text. A field with
+.noExpressQualifier is not thereby declared legally mandatory or optional;
+the form alone does not settle that question. -/
+inductive Form6FieldCompletionQualifier
+  | noExpressQualifier
+  | ifApplicable
+  | ifKnownOrAvailable
+  | urgencyContext
+  | applicantSelectionWhereNecessary
+  | fixedAnnexureIndex
+  | repeatableContent
+  | deleteInapplicableOptions
+  deriving DecidableEq, Repr
+
+def Form6CurrentField.completionQualifier :
+    Form6CurrentField → Form6FieldCompletionQualifier
+  | .applicantSurname | .applicantFullNames |
+    .applicantCapacityOrRelationship |
+    .applicantFunctionaryOrRelationshipCategory => .ifApplicable
+  | .respondentSurname | .respondentFullNamesOrKnownName |
+    .respondentIdentityBirthDateOrEstimatedAge | .respondentHomeAddress |
+    .respondentHomeWorkOrOtherTelephone | .respondentCellNumber |
+    .respondentEmail | .respondentSocialMediaPlatforms |
+    .respondentSocialMediaHandles | .respondentWorkSchoolOrStudyAddress |
+    .respondentOccupation => .ifKnownOrAvailable
+  | .urgencyReasonsAndRiskOfDelay |
+    .otherReasonsForProtectionOrderToday => .urgencyContext
+  | .requestedProhibitionsAndDomesticViolenceCategories |
+    .prohibitionOnGettingAnotherPersonToCommitAbuse |
+    .exclusionFromSharedResidence |
+    .exclusionFromSpecifiedPartOfSharedResidence |
+    .exclusionFromComplainantResidence |
+    .exclusionFromWorkplaceOrPlaceOfStudy |
+    .prohibitionOnPreventingComplainantOrChildAccess |
+    .restrictionOnElectronicCommunicationDisclosure |
+    .otherRequestedProhibition |
+    .peaceOfficerPropertyCollectionAssistance |
+    .requestedWeaponSeizure | .interimRentOrMortgage |
+    .interimMaintenance | .interimEmergencyMonetaryRelief |
+    .refusalOfRespondentContactWithChild |
+    .permittedRespondentContactWithChild |
+    .nonDisclosureOfComplainantAddress |
+    .otherAdditionalConditions => .applicantSelectionWhereNecessary
+  | .annexureIndexAtoE => .fixedAnnexureIndex
+  | .recentIncidentDetailsGroup |
+    .personalPropertyDescriptionGroundsAndLocation => .repeatableContent
+  | .deleteInapplicableOathOptions => .deleteInapplicableOptions
+  | _ => .noExpressQualifier
+
+def form6UrgencyContextFields : List Form6CurrentField :=
+  [ .urgencyReasonsAndRiskOfDelay, .otherReasonsForProtectionOrderToday ]
+
+theorem form6_representative_qualifier_is_explicit :
+    form6RepresentativeConditionalFields.all
+      (fun f => f.completionQualifier = .ifApplicable) := by decide
+
+theorem form6_respondent_qualifier_is_explicit :
+    form6RespondentAvailabilityQualifiedFields.all
+      (fun f => f.completionQualifier = .ifKnownOrAvailable) := by decide
+
+theorem form6_urgency_is_context_not_general_requiredness :
+    form6UrgencyContextFields.length = 2 ∧
+    form6UrgencyContextFields.all
+      (fun f => f.completionQualifier = .urgencyContext) := by decide
+
+theorem form6_requested_relief_is_applicant_selection :
+    form6RequestedReliefFields.all
+      (fun f => f.completionQualifier = .applicantSelectionWhereNecessary) := by decide
+
+theorem form6_annexure_and_repeatability_qualifiers :
+    Form6CurrentField.annexureIndexAtoE.completionQualifier =
+      .fixedAnnexureIndex ∧
+    Form6CurrentField.recentIncidentDetailsGroup.completionQualifier =
+      .repeatableContent ∧
+    Form6CurrentField.personalPropertyDescriptionGroundsAndLocation.completionQualifier =
+      .repeatableContent := by decide
+
 end DomesticViolenceAct
