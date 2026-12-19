@@ -7,7 +7,7 @@ The Lean application is arranged as four layers. The layers import in dependency
 | Module | Model responsibility |
 |---|---|
 | `Model` | Core domain: parties, proceeding roles, relationship bases, violence taxonomy, harm basis, allegation/finding distinction, evidence thresholds, orders, warrants, service, safety monitoring, reporting, arrest, weapons, ECSP evidence/removal, repository records, offences, institutions and privacy. |
-| `Definitions` | Defined classes and detailed concepts: child, caregiver, older person, disability, functionary, domestic-relationship routes, communications, disclosure, network/service, residence, property interests, weapons, and qualifying fact patterns for statutory abuse categories. |
+| `Definitions` | Defined classes and detailed concepts: child, caregiver, older person, disability, functionary (including NHA/DG Health designation gates), domestic-relationship routes, educator and incorporated institutional roles, electronic communication/disclosure/network/service/provider, emergency monetary relief, repository/capture, residence, property interests, weapons, and qualifying fact patterns for statutory abuse categories. |
 | `Procedure` | Case stages and transitions; final-order routes; return-date and notice constraints; service-based effectiveness; variation/set-aside; appeal; costs; separation of protection-order and criminal-complaint processes. |
 | `Institutions` | Institutional actors and actions; normative-rule catalogue with modal force, trigger description and section anchor; coverage map for principal and inserted sections. |
 | `WholeAct` | Whole-Act register for all 35 components (Preamble, sections 1–22, eleven inserted sections and Schedule); subsection register; 92 actor/force/effect rules; Schedule amendments; amendment history; external statutory dependencies; and additional executable models for reporting, evidence entry, provider deadlines, weapons, attendance, jurisdiction and commencement. |
@@ -44,7 +44,7 @@ The source consolidation's own amendment metadata is authoritative only as a des
 
 ## What remains an explicit input
 
-The model does not pretend to mechanise judicial or professional judgment where the statute uses open-textured standards. The following remain explicit propositions or external determinations:
+The model does not pretend to mechanise judicial or professional judgment where the statute uses open-textured standards. The following remain explicit propositions or external determinations; their presence as proposition-valued inputs does not mean the model has established the underlying fact or supplied its evidential provenance:
 
 - reasonable belief, reasonable suspicion, likely harm and immediate necessity;
 - whether a relationship is close, assessed by the court using statutory factors;
