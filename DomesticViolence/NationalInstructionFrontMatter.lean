@@ -357,31 +357,26 @@ theorem ni_educator_requires_a_listed_qualifying_activity
         (a.providesProfessionalTherapy ∨
           a.providesEducationalPsychologicalServices)) := h
 
-theorem ni_educator_therapy_is_school_limited
+theorem ni_educator_special_service_route_is_school_limited
     (a : NIEducatorDefinitionAssessment)
     (h : NIEducatorDefinitionQualifies a)
-    (notTeachingOrProfessionalService :
+    (notGeneralRoute :
       ¬ (a.teachesEducatesOrTrains ∨
-        a.providesProfessionalEducationalServices))
-    (therapyOnly : a.providesProfessionalTherapy)
-    (noEducationalPsychology : ¬ a.providesEducationalPsychologicalServices) :
+        a.providesProfessionalEducationalServices)) :
     a.institution.isSchool = true := by
   rcases h with h | h | ⟨hSchool, hSpecial⟩
-  · exact False.elim (notTeachingOrProfessionalService (Or.inl h))
-  · exact False.elim (notTeachingOrProfessionalService (Or.inr h))
+  · exact False.elim (notGeneralRoute (Or.inl h))
+  · exact False.elim (notGeneralRoute (Or.inr h))
   · exact hSchool
 
-theorem ni_educator_non_school_therapy_alone_does_not_qualify
+theorem ni_educator_special_service_only_outside_school_does_not_qualify
     (a : NIEducatorDefinitionAssessment)
     (notSchool : a.institution.isSchool = false)
-    (notTeachingOrProfessionalService :
+    (notGeneralRoute :
       ¬ (a.teachesEducatesOrTrains ∨
-        a.providesProfessionalEducationalServices))
-    (therapyOnly : a.providesProfessionalTherapy)
-    (noEducationalPsychology : ¬ a.providesEducationalPsychologicalServices) :
+        a.providesProfessionalEducationalServices)) :
     ¬ NIEducatorDefinitionQualifies a := by
-  simp [NIEducatorDefinitionQualifies, notSchool,
-    notTeachingOrProfessionalService, noEducationalPsychology]
+  simp [NIEducatorDefinitionQualifies, notSchool, notGeneralRoute]
 
 theorem ni_educator_institution_inventory_complete :
     [NIEducationalInstitution.publicSchool,
