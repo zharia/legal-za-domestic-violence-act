@@ -85,6 +85,27 @@ def Section7SubstanceAbuseReferralPermitted
       f.probablyPersonContemplatedBySection33_1 ∧
       f.specifiedDateAndTime)
 
+/-- Section 7(4A)(b)-(c): if a person ordered to appear for a substance
+abuse enquiry fails to appear, the court issues a warrant on prosecutor
+request; if executed, the person is brought before court and section 35
+of the Prevention and Treatment of Substance Abuse Act applies. -/
+structure Section7SubstanceAbuseWarrantFacts where
+  appearanceOrderIssued : Prop
+  personFailsToAppear : Prop
+  prosecutorRequestsWarrant : Prop
+  courtIssuesWarrant : Prop
+  warrantExecuted : Prop
+  personBroughtBeforeCourt : Prop
+  SubstanceAbuseActSection35Applied : Prop
+
+def Section7SubstanceAbuseWarrantDuty
+    (f : Section7SubstanceAbuseWarrantFacts) : Prop :=
+  (f.appearanceOrderIssued ∧ f.personFailsToAppear ∧
+    f.prosecutorRequestsWarrant → f.courtIssuesWarrant) ∧
+  (f.warrantExecuted →
+    (f.personBroughtBeforeCourt ∧
+      f.SubstanceAbuseActSection35Applied))
+
 /-- Section 7(5): complainant/related-person address and contact details
 are omitted unless the nature of the order necessitates inclusion; child
 addresses have the stronger bar pending a children's court inquiry. -/
