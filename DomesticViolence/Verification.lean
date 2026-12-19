@@ -3136,8 +3136,8 @@ example (e : RelatedPersonDefinitionEvidence)
 
 example :
     IsRelatedPersonByStatutoryDefinition
-      { complainant := Person.mk 1
-        person := Person.mk 2
+      { complainant := 1
+        person := 2
         familyMemberOfComplainant := False
         memberOfComplainantHousehold := False
         closeRelationshipAssessment := some
@@ -3158,8 +3158,8 @@ example :
 
 example :
     ¬ IsRelatedPersonByStatutoryDefinition
-      { complainant := Person.mk 1
-        person := Person.mk 2
+      { complainant := 1
+        person := 2
         familyMemberOfComplainant := False
         memberOfComplainantHousehold := False
         closeRelationshipAssessment := none } := by
@@ -3167,8 +3167,8 @@ example :
 
 example :
     ¬ IsRelatedPersonByStatutoryDefinition
-      { complainant := Person.mk 1
-        person := Person.mk 2
+      { complainant := 1
+        person := 2
         familyMemberOfComplainant := False
         memberOfComplainantHousehold := False
         closeRelationshipAssessment := some
