@@ -889,3 +889,10 @@ The full SAPS V04.00 text (R.3364/GG 48517) assigns paragraph 10(2) private-entr
 
 
 **Verification passed:** exact code commit `5252797f55a8622026145e51acd6ce5a73ab75ab` passed pinned Lean CI [run 50502374788](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502374788), including full build, executable model inventory, whitespace and proof-hole checks. The instruction and Act thresholds remain separate; the run verifies actor attribution, not the legal merits of the discrepancies.
+
+
+## Good-cause assessment — section 10(2) and R.3289 regulation 20(6) (19 December 2026)
+
+Added `GoodCauseAssessment` with a court-only determination predicate and a separate evidence-provenance validity check. Section 10(2) variation/set-aside now requires the court-attributed good-cause determination alongside material change, proper service and the free/voluntary complainant-application condition. Regulation 20(6) uses the same court-attributed trigger for the Form 27 variation/set-aside order and subsequent provider service. Regressions reject an applicant's assertion as a substitute for the court's determination and exercise the regulation 20 conditional order branch. Updated section 10 and R.3289 source records, B10 audit, traceability, checklist and U-029.
+
+**Code commit:** `c032448e455e1ba9554c62b0a6bd4a475736fe35`. Exact-head CI [run 50502577654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502577654) is queued; no pass is claimed.
