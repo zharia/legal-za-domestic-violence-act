@@ -44,22 +44,22 @@ the Act and preserves the statutory purpose, audible demand and necessity
 limits. -/
 structure NIPrivatePremisesEntryFacts where
   informationOfViolentOffenceAgainstComplainant : Prop
-  reasonableSuspicionInformationHolderInPrivateResidence : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
   entryForInterrogationAndStatementOnly : Prop
   audibleDemandForAdmission : Prop
   purposeOfEntryAnnounced : Prop
   occupierRefusesAdmission : Prop
   forceUsed : Prop
-  forceReasonablyNecessaryToOvercomeResistance : Prop
+  forceNecessityAssessment : NecessityAssessment
 
 def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
   (f.informationOfViolentOffenceAgainstComplainant ∧
-    f.reasonableSuspicionInformationHolderInPrivateResidence →
+    f.reasonableSuspicionAssessment.Determined →
       (f.entryForInterrogationAndStatementOnly ∧
         f.audibleDemandForAdmission ∧ f.purposeOfEntryAnnounced)) ∧
   (f.forceUsed →
     (f.occupierRefusesAdmission ∧
-      f.forceReasonablyNecessaryToOvercomeResistance))
+      f.forceNecessityAssessment.Determined))
 
 /-- Topics 11–14: assistance includes docket registration where a charge is
 laid, shelter and medical assistance/arrangements, and Form 1 provision and
