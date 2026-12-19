@@ -1,0 +1,217 @@
+import DomesticViolence.Repository
+
+namespace DomesticViolenceAct
+
+/-- National Instruction 7/1999 V04.00, topic 6: station-commanders must
+coordinate local support organisations and maintain an actionable directory. -/
+structure NIStationCommanderSupportDirectory where
+  liaisesWithSocialDevelopmentAndCommunityPoliceForum : Prop
+  identifiesRelevantLocalSupportOrganisations : Prop
+  servicesAndAfterHoursAvailabilityRecorded : Prop
+  feeStatusAndContactParticularsRecorded : Prop
+  directoryCompiledAndKeptAvailableAtStation : Prop
+
+def NIStationCommanderSupportDirectoryCompliant
+    (f : NIStationCommanderSupportDirectory) : Prop :=
+  f.liaisesWithSocialDevelopmentAndCommunityPoliceForum ∧
+    f.identifiesRelevantLocalSupportOrganisations ∧
+    f.servicesAndAfterHoursAvailabilityRecorded ∧
+    f.feeStatusAndContactParticularsRecorded ∧
+    f.directoryCompiledAndKeptAvailableAtStation
+
+/-- Topics 7–9: complaints must be treated seriously, received and acted
+upon; members may not turn a complainant away or divert a criminal charge
+to counselling/conciliation instead of registering a docket. -/
+structure NIComplaintReceptionFacts where
+  reportReceivedByCSCOrMember : Prop
+  reportTreatedSeriously : Prop
+  sufficientIncidentInformationObtainedWhereThirdPartyReport : Prop
+  noComplainantTurnedAway : Prop
+  actionTakenUnderInstruction : Prop
+  criminalChargeLaid : Prop
+  docketOpenedAndRegisteredForInvestigation : Prop
+  complainantNotDivertedFromCriminalProcess : Prop
+
+def NIComplaintReceptionCompliant (f : NIComplaintReceptionFacts) : Prop :=
+  f.reportReceivedByCSCOrMember ∧ f.reportTreatedSeriously ∧
+    f.noComplainantTurnedAway ∧ f.actionTakenUnderInstruction ∧
+    (f.criminalChargeLaid →
+      (f.docketOpenedAndRegisteredForInvestigation ∧
+        f.complainantNotDivertedFromCriminalProcess))
+
+/-- Topic 10: the instruction's private-premises entry procedure supplements
+the Act and preserves the statutory purpose, audible demand and necessity
+limits. -/
+structure NIPrivatePremisesEntryFacts where
+  informationOfViolentOffenceAgainstComplainant : Prop
+  reasonableSuspicionInformationHolderInPrivateResidence : Prop
+  entryForInterrogationAndStatementOnly : Prop
+  audibleDemandForAdmission : Prop
+  purposeOfEntryAnnounced : Prop
+  occupierRefusesAdmission : Prop
+  forceUsed : Prop
+  forceReasonablyNecessaryToOvercomeResistance : Prop
+
+def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
+  (f.informationOfViolentOffenceAgainstComplainant ∧
+    f.reasonableSuspicionInformationHolderInPrivateResidence →
+      (f.entryForInterrogationAndStatementOnly ∧
+        f.audibleDemandForAdmission ∧ f.purposeOfEntryAnnounced)) ∧
+  (f.forceUsed →
+    (f.occupierRefusesAdmission ∧
+      f.forceReasonablyNecessaryToOvercomeResistance))
+
+/-- Topics 11–14: assistance includes docket registration where a charge is
+laid, shelter and medical assistance/arrangements, and Form 1 provision and
+explanation in the complainant's chosen language where reasonably possible. -/
+structure NIAssistanceFacts where
+  shelterAssistanceOrArrangements : Prop
+  medicalTreatmentAssistanceOrArrangements : Prop
+  complainantAskedAboutMedicalTreatment : Prop
+  form1Provided : Prop
+  form1ExplainedInChosenLanguageWhereReasonablyPossible : Prop
+  interpretationOrReasonableLanguageStepsTaken : Prop
+
+def NIAssistanceCompliant (f : NIAssistanceFacts) : Prop :=
+  f.shelterAssistanceOrArrangements ∧
+    f.complainantAskedAboutMedicalTreatment ∧
+    f.medicalTreatmentAssistanceOrArrangements ∧
+    f.form1Provided ∧
+    f.form1ExplainedInChosenLanguageWhereReasonablyPossible ∧
+    f.interpretationOrReasonableLanguageStepsTaken
+
+/-- Topic 15(1): safety-monitoring notices are served within 24 hours; after
+service the complainant is contacted, observations are recorded, and the
+expiry report is submitted within 48 hours. -/
+structure NISafetyMonitoringExecutionFacts where
+  noticeReceivedForService : Prop
+  noticeServedWithin24Hours : Prop
+  complainantContactedImmediatelyAfterRespondentService : Prop
+  visitsOrContactsConductedAsDirected : Prop
+  observationsAndConversationsRecorded : Prop
+  expiryReportCompleted : Prop
+  expiryReportSubmittedWithin48Hours : Prop
+
+def NISafetyMonitoringExecutionCompliant
+    (f : NISafetyMonitoringExecutionFacts) : Prop :=
+  f.noticeReceivedForService →
+    (f.noticeServedWithin24Hours ∧
+      f.complainantContactedImmediatelyAfterRespondentService ∧
+      f.visitsOrContactsConductedAsDirected ∧
+      f.observationsAndConversationsRecorded ∧
+      f.expiryReportCompleted ∧ f.expiryReportSubmittedWithin48Hours)
+
+/-- Topic 15(2): where a firearm is seized under the Firearms Control Act
+power, the member checks its licence and records the relevant charge if
+unlicensed. -/
+structure NISeizedFirearmFacts where
+  firearmSeized : Prop
+  licenceChecked : Prop
+  firearmUnlicensed : Prop
+  relevantChargeRecorded : Prop
+
+def NISeizedFirearmCompliant (f : NISeizedFirearmFacts) : Prop :=
+  f.firearmSeized →
+    (f.licenceChecked ∧
+      (f.firearmUnlicensed → f.relevantChargeRecorded))
+
+/-- Topic 15(3): the breach response uses the four statutory factors. If
+the respondent is so intoxicated that a notice cannot be handed over, the
+instruction requires arrest rather than the notice fallback. -/
+structure NIBreachResponseFacts where
+  riskToSafetyHealthWellbeingOrPropertyConsidered : Prop
+  seriousnessOfAllegedBreachConsidered : Prop
+  timeSinceAllegedBreachConsidered : Prop
+  priorHarmInDomesticRelationshipConsidered : Prop
+  respondentTooIntoxicatedToReceiveNotice : Prop
+  respondentArrested : Prop
+  noticeFallbackUsed : Prop
+
+def NIBreachResponseCompliant (f : NIBreachResponseFacts) : Prop :=
+  f.riskToSafetyHealthWellbeingOrPropertyConsidered ∧
+    f.seriousnessOfAllegedBreachConsidered ∧
+    f.timeSinceAllegedBreachConsidered ∧
+    f.priorHarmInDomesticRelationshipConsidered ∧
+    (f.respondentTooIntoxicatedToReceiveNotice →
+      (f.respondentArrested ∧ ¬ f.noticeFallbackUsed))
+
+/-- Topic 15(4): electronic service requires delivery evidence attached to
+the return of service; inability to effect personal service after reasonable
+steps requires a return of non-service and Pocket Book record. -/
+structure NIDocumentServiceFacts where
+  electronicServiceUsed : Prop
+  deliveryReportOrScreenshotObtained : Prop
+  proofAttachedToReturnOfService : Prop
+  proofFiledWithReturnOfService : Prop
+  unableToServeAfterReasonableSteps : Prop
+  returnOfNonServiceFiledWithClerk : Prop
+  locatingStepsRecordedInPocketBook : Prop
+
+def NIDocumentServiceCompliant (f : NIDocumentServiceFacts) : Prop :=
+  (f.electronicServiceUsed →
+    (f.deliveryReportOrScreenshotObtained ∧
+      f.proofAttachedToReturnOfService ∧ f.proofFiledWithReturnOfService)) ∧
+  (f.unableToServeAfterReasonableSteps →
+    (f.returnOfNonServiceFiledWithClerk ∧
+      f.locatingStepsRecordedInPocketBook))
+
+/-- Topic 16: all incidents are documented on SAPS 508(a), irrespective
+of whether a criminal offence has been committed. -/
+structure NIIncidentRecordFacts where
+  domesticViolenceIncidentOccurred : Prop
+  incidentRecordedOnSAPS508a : Prop
+  recordedRegardlessOfCriminalOffence : Prop
+  domesticViolenceRegisterUpdatedWhereRequired : Prop
+
+def NIIncidentRecordCompliant (f : NIIncidentRecordFacts) : Prop :=
+  f.domesticViolenceIncidentOccurred →
+    (f.incidentRecordedOnSAPS508a ∧
+      f.recordedRegardlessOfCriminalOffence ∧
+      f.domesticViolenceRegisterUpdatedWhereRequired)
+
+/-- Topics 17–18: monthly misconduct returns follow the instruction's
+third/seventh/tenth working-day chain; disciplinary outcomes are reported
+within 48 hours after the commander becomes aware. -/
+structure NIMisconductReportingFacts where
+  monthlyStationReturnSubmittedByThirdWorkingDay : Prop
+  districtConsolidatedReturnBySeventhWorkingDay : Prop
+  provincialConsolidatedReturnByTenthWorkingDay : Prop
+  disciplinaryOutcomeReportedWithin48HoursOfAwareness : Prop
+
+def NIMisconductReportingCompliant (f : NIMisconductReportingFacts) : Prop :=
+  f.monthlyStationReturnSubmittedByThirdWorkingDay ∧
+    f.districtConsolidatedReturnBySeventhWorkingDay ∧
+    f.provincialConsolidatedReturnByTenthWorkingDay ∧
+    f.disciplinaryOutcomeReportedWithin48HoursOfAwareness
+
+/-- Topic 20: a member involved in an incident, whether complainant or
+respondent, is treated as any other member of the public; an involved
+respondent is recorded and reported to the member's commander. -/
+structure NIMemberInvolvedIncidentFacts where
+  memberIsPartyToIncident : Prop
+  treatedAsAnyOtherMemberOfPublic : Prop
+  memberAllegedRespondent : Prop
+  pocketBookEntryMade : Prop
+  reportedToCommander : Prop
+
+def NIMemberInvolvedIncidentCompliant
+    (f : NIMemberInvolvedIncidentFacts) : Prop :=
+  f.memberIsPartyToIncident →
+    (f.treatedAsAnyOtherMemberOfPublic ∧
+      (f.memberAllegedRespondent →
+        (f.pocketBookEntryMade ∧ f.reportedToCommander)))
+
+/-- Topic 21: implementation requires station-level dissemination and
+member capability/training; these are operational conditions, not Act
+commencement conditions. -/
+structure NIImplementationFacts where
+  instructionMadeAvailableToMembers : Prop
+  stationCommanderEnsuresImplementation : Prop
+  membersInformedOfResponsibilities : Prop
+
+def NIImplementationCompliant (f : NIImplementationFacts) : Prop :=
+  f.instructionMadeAvailableToMembers ∧
+    f.stationCommanderEnsuresImplementation ∧
+    f.membersInformedOfResponsibilities
+
+end DomesticViolenceAct
