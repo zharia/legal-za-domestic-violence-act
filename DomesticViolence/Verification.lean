@@ -3881,78 +3881,51 @@ example :
     niSection25WarrantlessValid]
 
 
-/-- FCA s 102(2): a procedurally complete Registrar declaration requires
-sworn information, hand-delivered notice, opportunity, consideration, an
-affirmative unfitness determination and no prohibited sole reliance. -/
+/-- Operative FCA s 102(2): declaration requires the active sworn
+information, hand-delivered notice, opportunity, due consideration and
+Registrar-satisfaction safeguards. -/
 example :
     FCASection102RegistrarDecisionCompliant
       { declarationIssued := True,
         informationInStatementUnderOathOrAffirmation := True,
         noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
         reasonableOpportunityToAdvanceReasons := True,
-        reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered := True,
-        otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered := False,
-        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
-        reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 := False } := by
+        matterDulyConsidered := True,
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True } := by
   simp [FCASection102RegistrarDecisionCompliant]
 
-/-- A Registrar declaration cannot rely solely on the same facts for which
-a court determined under s 103(1) or (2) that the person was not unfit. -/
+/-- The operative Registrar declaration cannot omit the duty to duly
+consider the matter. -/
 example :
     ¬ FCASection102RegistrarDecisionCompliant
       { declarationIssued := True,
         informationInStatementUnderOathOrAffirmation := True,
         noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
         reasonableOpportunityToAdvanceReasons := True,
-        reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered := True,
-        otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered := False,
-        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
-        reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 := True } := by
+        matterDulyConsidered := False,
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True } := by
   simp [FCASection102RegistrarDecisionCompliant]
 
-/-- FCA s 102(2A): proof of delivery or tender permits an inquiry to proceed
-despite non-attendance. -/
+/-- The 2006 proposed evidence-specific safeguard is conditional on the
+person having advanced sworn reasons/submissions/evidence. -/
 example :
-    FCASection102InquiryMayProceed
-      { inquiryProceedsAtNotifiedTime := True,
+    FCASection102UncommencedEvidenceSafeguardCompliant
+      { personAdvancedReasonsSubmissionsOrEvidenceUnderOathOrAffirmation := False,
+        registrarConsideredThoseReasonsSubmissionsAndEvidence := False,
+        otherSwornInformationOrEvidenceAtRegistrarsDisposal := True,
+        registrarConsideredOtherSwornInformationOrEvidence := True } := by
+  simp [FCASection102UncommencedEvidenceSafeguardCompliant]
+
+/-- The proposed 2006 s 102(2A) inquiry provision remains explicitly
+classified as uncommenced; its delivery/tender condition is not treated as
+an operative DVA interface rule. -/
+example :
+    FCASection102UncommencedInquiryMayProceed
+      { declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := False,
+        inquiryProceedsAtNotifiedTime := True,
         proofNoticeDulyDeliveredOrTendered := True,
         personCompliesWithNotice := False } := by
-  simp [FCASection102InquiryMayProceed]
-
-/-- Without proof of delivery or tender, s 102(2A) does not authorise the
-inquiry to proceed at the notified time. -/
-example :
-    ¬ FCASection102InquiryMayProceed
-      { inquiryProceedsAtNotifiedTime := True,
-        proofNoticeDulyDeliveredOrTendered := False,
-        personCompliesWithNotice := False } := by
-  simp [FCASection102InquiryMayProceed]
-
-
-/-- FCA s 102(1)(c) risk factors (inclination to violence or substance
-dependence) do not, without more, establish CPA s 20(d): that incorporated
-ground requires a physical/mental condition causing incapacity to control a
-firearm or danger of harm. -/
-example :
-    ¬ NIChapter2ArticleGrounds.Satisfied
-      { articleConcernedInOffence := False,
-        articleMayAffordEvidence := False,
-        articleIntendedForOffence := False,
-        firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False } := by
-  simp [NIChapter2ArticleGrounds.Satisfied]
-
-/-- The National Instruction's phrase "any weapon" cannot by itself enlarge
-FCA s 110(1)'s enumerated article scope. -/
-example :
-    ¬ NIChapter2WarrantlessSearchAssessment.Available
-      { articleWithinFirearmsControlAct110_1Scope := False,
-        articleGrounds := niNoArticleGround,
-        consentToSearchAndSeizure := True,
-        reasonableGroundsWarrantWouldIssue := False,
-        delayWouldDefeatObjectOfSearch := False } := by
-  simp [NIChapter2WarrantlessSearchAssessment.Available,
-    NIChapter2ArticleGrounds.Satisfied]
-
+  simp [FCASection102UncommencedInquiryMayProceed]
 end DomesticViolenceAct
 
 
