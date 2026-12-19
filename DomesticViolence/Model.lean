@@ -609,4 +609,73 @@ def orderTerms : List OrderTerm :=
 
 theorem orderTerms_count : orderTerms.length = 15 := by decide
 
+
+/-! ## Section 1(1)(f): close-relationship judicial assessment
+
+The definition is evaluative. The listed criteria guide the court's
+determination; they are not five cumulative factual elements that must all
+be proved. The separate shared-residence requirement appears in the
+domestic-relationship limb in s 1(1)(f). -/
+
+/-- Evidence concerning each statutory close-relationship criterion. A lack
+of evidence on one factor is not encoded as an automatic failure. -/
+structure CloseRelationshipEvidence where
+  trustEvidence : Prop
+  dependenceOrCommitmentEvidence : Prop
+  durationEvidence : Prop
+  contactFrequencyEvidence : Prop
+  intimacyEvidence : Prop
+
+/-- The court's consideration of each statutory factor and its evaluative
+conclusion are recorded separately from the evidence itself. -/
+structure CloseRelationshipJudicialAssessment where
+  evidence : CloseRelationshipEvidence
+  trustCriterionConsidered : Prop
+  dependenceAndCommitmentCriterionConsidered : Prop
+  durationCriterionConsidered : Prop
+  contactFrequencyCriterionConsidered : Prop
+  intimacyCriterionConsidered : Prop
+  courtDeterminesRelationshipClose : Prop
+
+def CloseRelationshipJudicialAssessment.Valid
+    (a : CloseRelationshipJudicialAssessment) : Prop :=
+  a.trustCriterionConsidered ∧
+  a.dependenceAndCommitmentCriterionConsidered ∧
+  a.durationCriterionConsidered ∧
+  a.contactFrequencyCriterionConsidered ∧
+  a.intimacyCriterionConsidered ∧
+  a.courtDeterminesRelationshipClose
+
+/-- The close-relationship limb of domestic relationship also requires
+current or former shared residence. -/
+structure CloseRelationshipDomesticRoute where
+  assessment : CloseRelationshipJudicialAssessment
+  sharedOrFormerSharedResidence : Prop
+
+def CloseRelationshipDomesticRoute.Qualifies
+    (r : CloseRelationshipDomesticRoute) : Prop :=
+  r.assessment.Valid ∧ r.sharedOrFormerSharedResidence
+
+theorem close_relationship_route_requires_judicial_evaluation
+    (r : CloseRelationshipDomesticRoute)
+    (h : r.Qualifies) :
+    r.assessment.courtDeterminesRelationshipClose := h.1.2.2.2.2.2
+
+theorem close_relationship_route_requires_shared_residence
+    (r : CloseRelationshipDomesticRoute)
+    (h : r.Qualifies) :
+    r.sharedOrFormerSharedResidence := h.2
+
+theorem close_relationship_does_not_require_all_factors_proved
+    (a : CloseRelationshipJudicialAssessment)
+    (hTrustConsidered : a.trustCriterionConsidered)
+    (hDependenceConsidered : a.dependenceAndCommitmentCriterionConsidered)
+    (hDurationConsidered : a.durationCriterionConsidered)
+    (hContactConsidered : a.contactFrequencyCriterionConsidered)
+    (hIntimacyConsidered : a.intimacyCriterionConsidered)
+    (hCourt : a.courtDeterminesRelationshipClose) :
+    a.Valid := by
+  exact ⟨hTrustConsidered, hDependenceConsidered, hDurationConsidered,
+    hContactConsidered, hIntimacyConsidered, hCourt⟩
+
 end DomesticViolenceAct
