@@ -3627,7 +3627,7 @@ example :
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
-  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+  simp_all [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantAssessment.Available,
     NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
@@ -3637,7 +3637,8 @@ example :
     ReasonableSuspicionAssessment.Valid,
     ReasonableSuspicionAssessment.Determined,
     niSection25WarrantValid, niSection25ExecutionValid,
-    niSection25ArticleGroundOffence]
+    OpenTexturedEvidenceBasis.Supported,
+    niSection25ArticleGroundOffence, niSection25SupportedEvidenceBasis]
 
 /-- Section 25(1)(a)'s separate State-security/law-and-order meeting
 ground is retained alongside the offence/preparation ground in paragraph (b). -/
@@ -3687,7 +3688,7 @@ example :
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
-  simp [NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable,
+  simp_all [NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantlessEntryAssessment.Available,
     NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
@@ -3711,7 +3712,7 @@ example :
           basis := niSection25SupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := False },
         execution := niSection25ExecutionValid } := by
-  simp [NIChapter2Section25WarrantlessEntryAssessment.Available,
+  simp_all [NIChapter2Section25WarrantlessEntryAssessment.Available,
     NIChapter2Section25Execution.PurposeCompliant,
     ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined,
@@ -3733,7 +3734,7 @@ example :
             reasonableBeliefFound := True },
         delayWouldDefeatObjectAssessment := niSection25BeliefValid,
         execution := niSection25ExecutionValid } := by
-  simp [NIChapter2Section25WarrantlessEntryAssessment.Available,
+  simp_all [NIChapter2Section25WarrantlessEntryAssessment.Available,
     NIChapter2Section25Execution.PurposeCompliant,
     ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined,
@@ -3744,7 +3745,8 @@ example :
     ReasonableBeliefAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported,
     niSection25ExecutionValid, niSection25ArticleGroundOffence,
-    niSection25UnsupportedSourceEvidenceBasis]
+    niSection25UnsupportedSourceEvidenceBasis,
+    niSection25SupportedEvidenceBasis]
 
 /-- An attempted entry cannot rely on s 25(1)-(3) if its execution does
 not meet the statutory search-purpose/article-ground conditions. -/
@@ -3765,7 +3767,7 @@ example :
             articleFoundByAuthorisedSearch := False,
             seizureOfArticleFound := True },
         warrantlessAssessment := niSection25WarrantlessValid } := by
-  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+  simp_all [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantAssessment.Available,
     NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
@@ -3788,7 +3790,7 @@ example :
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
-  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+  simp_all [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantAssessment.Available,
     NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
@@ -3811,7 +3813,7 @@ example :
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
-  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+  simp_all [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     niSection25WarrantValid, niSection25ExecutionValid,
     niSection25WarrantlessValid]
