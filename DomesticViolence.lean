@@ -14,6 +14,7 @@ import DomesticViolence.InterimOrders
 import DomesticViolence.FinalOrders
 import DomesticViolence.ProtectionOrders
 import DomesticViolence.ProceedingsAndCosts
+import DomesticViolence.Offences
 import DomesticViolence.ProtectionOrders
 import DomesticViolence.FinalOrders
 
