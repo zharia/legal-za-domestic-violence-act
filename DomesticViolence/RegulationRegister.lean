@@ -1,0 +1,69 @@
+import DomesticViolence.Regulations
+
+namespace DomesticViolenceAct
+
+/-!
+# R.3289 regulation inventory
+
+This inventory records the full 37 regulation headings as published in
+GG 48428. It is a coverage register, not a claim that all subregulations
+have been semantically formalised.
+-/
+
+structure RegulationRegisterEntry where
+  number : Nat
+  title : String
+  deriving Repr
+
+def r3289RegulationRegister : List RegulationRegisterEntry :=
+  [ ⟨1,"Definitions and interpretation"⟩
+  , ⟨2,"Notice containing information"⟩
+  , ⟨3,"Explanation of notice"⟩
+  , ⟨4,"Submission of report and risk assessment by functionary"⟩
+  , ⟨5,"Reporting of knowledge, belief or suspicion of acts of domestic violence"⟩
+  , ⟨6,"List of particulars and notice"⟩
+  , ⟨7,"Manner of applying for protection order"⟩
+  , ⟨8,"Manner in which clerk of court must inform complainant or person not represented by legal practitioner"⟩
+  , ⟨9,"Documents and information to be captured in integrated electronic repository"⟩
+  , ⟨10,"Domestic violence safety monitoring notice"⟩
+  , ⟨11,"Issuing of interim protection order and manner of service"⟩
+  , ⟨12,"Notice to show cause and manner of service of notice, application and supporting affidavits"⟩
+  , ⟨13,"Manner of service of interim protection order and warrant of arrest on complainant"⟩
+  , ⟨14,"Subpoena of person as witness or to provide book, document or object"⟩
+  , ⟨15,"Form of direction to electronic communications service provider and manner of service"⟩
+  , ⟨16,"Manner ECSP must furnish information and form of affidavit"⟩
+  , ⟨17,"ECSP application for extension or cancellation and affidavit"⟩
+  , ⟨18,"Request for additional evidence and ECSP affidavit"⟩
+  , ⟨19,"Form and manner of informing ECSP of outcome of application"⟩
+  , ⟨20,"Order to remove or disable access, affidavit and court order for variation"⟩
+  , ⟨21,"ECSP changes of particulars and provider list"⟩
+  , ⟨22,"Refund of tariff paid to ECSP by State"⟩
+  , ⟨23,"Issuing of final protection order"⟩
+  , ⟨24,"Form and manner of notifying parties of extended date of hearing"⟩
+  , ⟨25,"Issuing of warrant of arrest"⟩
+  , ⟨26,"Affidavit for second or further warrant of arrest"⟩
+  , ⟨27,"Affidavit regarding contravention of protection order"⟩
+  , ⟨28,"Written notice to respondent to appear before court"⟩
+  , ⟨29,"Information to station commander and National Commissioner of SAPS of final protection order"⟩
+  , ⟨30,"Application for variation or setting aside of protection order"⟩
+  , ⟨31,"Notice of variation or setting aside of protection order"⟩
+  , ⟨32,"Service and filing of documents"⟩
+  , ⟨33,"Appeals and reviews"⟩
+  , ⟨34,"Financial assistance"⟩
+  , ⟨35,"Granting of legal aid"⟩
+  , ⟨36,"Repeal and transitional provisions"⟩
+  , ⟨37,"Short title and commencement"⟩
+  ]
+
+theorem r3289_has_37_regulations : r3289RegulationRegister.length = 37 := by decide
+
+theorem r3289_regulation_numbers_are_contiguous :
+    r3289RegulationRegister.map RegulationRegisterEntry.number =
+      (List.range 37).map (fun n => n + 1) := by decide
+
+theorem r3289_special_finance_and_legal_aid_consultation_regulations :
+    (r3289RegulationRegister[21]?).map RegulationRegisterEntry.number = some 22 ∧
+    (r3289RegulationRegister[31]?).map RegulationRegisterEntry.number = some 32 ∧
+    (r3289RegulationRegister[34]?).map RegulationRegisterEntry.number = some 35 := by decide
+
+end DomesticViolenceAct
