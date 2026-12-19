@@ -1,0 +1,48 @@
+# Section 18B departmental directives — source and evidence register
+
+**Review date:** 19 December 2026  
+**Statutory basis:** Domestic Violence Act 116 of 1998, s 18B, inserted by s 24 of Act 14 of 2021.  
+**Status:** statutory requirements modelled; final delegated instrument text and lifecycle evidence not verified.
+
+## 1. Primary statutory source
+
+The official Justice consolidation reproduces section 18B(1)–(4):  
+https://justice.gov.za/legislation/acts/1998-116.pdf
+
+The amending Act is Government Gazette 45824, 28 January 2022, Act 14 of 2021, s 24:  
+https://www.justice.gov.za/legislation/acts/2021-014.pdf  
+https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+
+Section 18B(1) requires the Directors-General of Health, Social Development, Basic Education, Higher Education and Training, and Communications and Digital Technologies to publish directives in the Gazette. The Cabinet consultation set is broader than the five issuing departments: Health, Social Development, Basic Education, Higher Education, Science and Innovation, Police, and Communications and Digital Technologies. Separate consultation is required with the Director-General: Justice and Constitutional Development, the NDPP and the National Commissioner of SAPS.
+
+Section 18B(2)(a)–(h) requires directives to address: services for children, persons with disabilities and older persons; protective handling of those complainants; adult complainant services; SAPS/peace-officer scene assistance; public education and complaint channels; designation of accredited shelters; shelter service standards/minimum conditions; and risk assessment to provide or refer complainants for further services. Section 18B(3) requires adequate disciplinary steps. Section 18B(4) requires submission to Parliament before the directives take effect. The twelve-month submission/reporting regime in s 19A must also be considered.
+
+## 2. Evidence found and what it proves
+
+### 2.1 Draft-stage evidence
+
+The Department of Basic Education Annual Report 2024/25 records that its Director-General approved draft departmental directives required by section 18B. This is evidence of draft approval within that department only. It does not establish joint issuance by all five Directors-General, completed consultations, final text, Gazette publication, prior parliamentary submission, effective date or amendment/withdrawal history.
+
+https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75foweprxouo3zdjwopaw5vvq77f.pdf
+
+### 2.2 Public consultation material
+
+The Department of Justice public notice dated 22 June 2022 invited comment on draft regulations, clerk directives and ECSP tariffs. The notice identifies clerk directives as section 18A material. It is not evidence of the section 18B five-department directive text:
+
+https://www.gov.za/news/media-statements/justice-and-constitutional-development-invites-public-comments-domestic
+
+### 2.3 Targeted search result
+
+Targeted searches of official Justice, Government and Parliament indexed material did not locate a final five-department section 18B Gazette instrument or parliamentary submission record. This is a bounded search result, not proof that no such instrument exists.
+
+## 3. Formal model
+
+DomesticViolence/Instruments.lean models the statutory issuance gates, five issuing Directors-General, seven Cabinet portfolios, three additional institutional consultations, Gazette publication, prior parliamentary submission, eight mandatory content subjects and discipline. DomesticViolence/DepartmentalDirectives.lean adds explicit operational acceptance criteria for vulnerable-person and adult services, scene assistance, public education, shelter governance, risk assessment and disciplinary process.
+
+These are statutory requirements translated into explicit model fields, not assertions that an extant instrument contains them. The model does not invent departmental service levels, clinical protocols, accreditation thresholds, risk scores, shelter capacity, time limits or sanctions absent from a verified instrument.
+
+## 4. Lifecycle and closure evidence
+
+C5 cannot be closed until the source corpus contains the final text and paragraph/page locators; proof of issuance by all five Directors-General; all seven Cabinet portfolio consultations; consultation evidence from the Justice Director-General, NDPP and SAPS National Commissioner; Gazette number/date/full text; parliamentary paper and submission date tested against ss 18B(4) and 19A; effective date; subsequent amendments, withdrawal or supersession; and paragraph-level source-to-Lean traceability with positive, negative and boundary tests.
+
+A draft, annual-report milestone, public statement, Gazette publication or tabling record cannot substitute for the other distinct legal/evidentiary requirements.
