@@ -19,6 +19,7 @@ import DomesticViolence.ElectronicCommunications
 import DomesticViolence.Repository
 import DomesticViolence.NationalInstruction
 import DomesticViolence.NationalInstructionAudit
+import DomesticViolence.DelegatedInstrumentRegister
 import DomesticViolence.ClerkDirectives
 import DomesticViolence.FormSchemas
 import DomesticViolence.Schedule
