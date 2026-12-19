@@ -18,6 +18,8 @@ The repository is not legally or semantically complete. Recent changes add dedic
 
 ## Verified completed changes
 
+| R.7372 (2026) regulation 1 “sign” definition | Official Gazette text captured; initial/name intention and ECTA advanced-signature routes remain distinct; negative regression rejects an unintended mark. Source/model limits are documented. | `source/regulation-7372-2026-signature-definition.md`; `DomesticViolence/Regulations.lean`; exact-code CI pending at time of update |
+
 | Work item | Result | Evidence |
 |---|---|---|
 | Child application without parental consent | Implemented for an applicant under 18 or a person applying on behalf of a complainant under 18; age and representation facts are explicit inputs. | DomesticViolence/Model.lean; positive proofs and regression examples |
