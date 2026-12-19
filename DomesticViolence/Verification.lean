@@ -2958,4 +2958,121 @@ example :
 example : Regulation37CommencementDate = "2023-04-14" := rfl
 
 
+
+/-! ## R.3289 regulation 32: service, returns, electronic proof and substituted service -/
+
+example :
+    Regulation32AuthorityCompliant
+      { serviceMode := .inPerson
+        specialHandServiceDocument := True
+        actor := .sheriff
+        actorIsClerkSheriffOrPeaceOfficer := True
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := False
+        certifiedCopyHandedToPersonServed := True
+        documentForwardedRatherThanServed := False
+        forwardedElectronicallyOrCertifiedCopyByHand := False
+        resistanceEncounteredOrReasonablyAnticipated := True
+        serverIsNotSapsMember := True
+        policeAssistanceRequested := True
+        partyRequiringServiceBearsServiceCosts := True } := by
+  simp [Regulation32AuthorityCompliant]
+
+example :
+    Regulation32AuthorityCompliant
+      { serviceMode := .electronic
+        specialHandServiceDocument := False
+        actor := .clerkOfCourt
+        actorIsClerkSheriffOrPeaceOfficer := False
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+        certifiedCopyHandedToPersonServed := False
+        documentForwardedRatherThanServed := True
+        forwardedElectronicallyOrCertifiedCopyByHand := True
+        resistanceEncounteredOrReasonablyAnticipated := False
+        serverIsNotSapsMember := False
+        policeAssistanceRequested := False
+        partyRequiringServiceBearsServiceCosts := True } := by
+  simp [Regulation32AuthorityCompliant]
+
+example :
+    Regulation32ReturnCompliant
+      { serviceOccurred := True
+        returnOfServiceFiledByHandOrElectronically := True
+        serviceDateAndTimeRecorded := True
+        emailPhysicalAddressOrSocialMediaDestinationRecorded := True
+        serviceWasByHand := True
+        fullNamesAndAgeOfPersonServedRecorded := True
+        personServedWasNotIntendedRecipient := True
+        relationshipToIntendedRecipientRecorded := True
+        nonServiceOccurred := False
+        returnOfNonServiceStatesReason := False
+        returnOfNonServiceStatesAttemptsMade := False
+        returnFiledAsSoonAsPossible := True
+        returnFiledWithin24HoursOfServiceOrAttempt := True } := by
+  simp [Regulation32ReturnCompliant]
+
+example :
+    Regulation32ReturnCompliant
+      { serviceOccurred := False
+        returnOfServiceFiledByHandOrElectronically := True
+        serviceDateAndTimeRecorded := False
+        emailPhysicalAddressOrSocialMediaDestinationRecorded := False
+        serviceWasByHand := False
+        fullNamesAndAgeOfPersonServedRecorded := False
+        personServedWasNotIntendedRecipient := False
+        relationshipToIntendedRecipientRecorded := False
+        nonServiceOccurred := True
+        returnOfNonServiceStatesReason := True
+        returnOfNonServiceStatesAttemptsMade := True
+        returnFiledAsSoonAsPossible := True
+        returnFiledWithin24HoursOfServiceOrAttempt := True } := by
+  simp [Regulation32ReturnCompliant]
+
+example :
+    Regulation32ElectronicCompliant
+      { electronicTransmissionUsed := True
+        transmissionPermittedSubjectToSection13_1b := True
+        faxOrOtherElectronicMediumUsed := True
+        transmittedDocumentHasSameForceAsOriginal := True
+        deliveryReportScreenshotOrFaxReportObtained := True
+        returnOfServiceCompleted := True
+        proofOfDeliveryAttachedToReturn := True
+        electronicFilingUsed := True
+        proofOfFilingKept := True
+        deliveryReportAndReturnKeptAsProof := True
+        documentServedElectronically := True
+        electronicDocumentRegardedAsOriginalWithoutCertification := True } := by
+  simp [Regulation32ElectronicCompliant]
+
+example :
+    Regulation32NonServiceCompliant
+      { handServiceRequired := True
+        respondentCannotBeLocatedOrMovedToOtherServiceArea := True
+        returnOfNonServiceStatesCannotLocateOrMoved := True
+        clerkContactsPersonRequiringServiceForNewDetails := True
+        newDetailsObtained := True
+        clerkAmendsAddressOrDetails := True
+        clerkSignsNextToAmendment := True
+        clerkSendsDocumentToCorrectPoliceOrSheriffArea := True
+        personCannotBeServedByAnyPermittedMeans := False
+        clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService := False
+        alternativeServiceRequested := True
+        requestCorrespondsSubstantiallyWithForm41 := True
+        reasonsShowProposedMethodLikelyToSucceed := True
+        courtAuthorisesAlternativeService := True
+        courtOrderCorrespondsSubstantiallyWithForm42 := True } := by
+  simp [Regulation32NonServiceCompliant]
+
+example :
+    Regulation32AmendedDocumentCompliant
+      { amendedDocumentExists := True
+        amendedDocumentListedInRegulation9 := True
+        listedDocumentCapturedInIntegratedRepository := True
+        amendedDocumentCaptured := True
+        icmsInformationUpdated := True
+        repositoryInformationUpdated := True } := by
+  simp [Regulation32AmendedDocumentCompliant]
+
+
 end DomesticViolenceAct
