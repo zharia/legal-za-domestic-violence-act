@@ -1,0 +1,196 @@
+import DomesticViolence.Procedure
+
+namespace DomesticViolenceAct
+
+/-- Section 5(1): the court must consider a section 4(1)(b) application
+as soon as reasonably possible. Additional evidence is discretionary, but
+evidence received for that purpose forms part of the record. -/
+structure Section5ConsiderationFacts where
+  section4ApplicationSubmitted : Prop
+  consideredAsSoonAsReasonablyPossible : Prop
+  additionalEvidenceReceived : Prop
+  additionalEvidenceFormsPartOfRecord : Prop
+
+def Section5ConsiderationCompliant (f : Section5ConsiderationFacts) : Prop :=
+  f.section4ApplicationSubmitted →
+    (f.consideredAsSoonAsReasonablyPossible ∧
+      (f.additionalEvidenceReceived → f.additionalEvidenceFormsPartOfRecord))
+
+/-- Section 5(2): the court must issue an interim order if all three
+substantive findings are satisfied. Notice to the respondent is not a
+precondition to that interim order. -/
+structure Section5InterimThresholdFacts where
+  primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence : Prop
+  complainantSuffersOrMaySufferHarmAsResult : Prop
+  orderImmediatelyNecessaryToProtectAgainstHarm : Prop
+
+def Section5InterimOrderMustIssue (f : Section5InterimThresholdFacts) : Prop :=
+  f.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence ∧
+    f.complainantSuffersOrMaySufferHarmAsResult ∧
+    f.orderImmediatelyNecessaryToProtectAgainstHarm
+
+theorem section5_interim_order_requires_all_three_findings
+    (f : Section5InterimThresholdFacts)
+    (h : Section5InterimOrderMustIssue f) :
+    f.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence ∧
+      f.complainantSuffersOrMaySufferHarmAsResult ∧
+      f.orderImmediatelyNecessaryToProtectAgainstHarm := h
+
+/-- Section 5(3)(a): the interim-order service packet is cumulative. -/
+structure Section5InterimServicePacket where
+  certifiedApplicationAndSupportingAffidavits : Prop
+  recordOfEvidenceTakenByCourt : Prop
+  originalInterimProtectionOrder : Prop
+  servedOnRespondent : Prop
+  servedByClerkSheriffOrIdentifiedPeaceOfficer : Prop
+
+def Section5InterimServiceCompliant (f : Section5InterimServicePacket) : Prop :=
+  f.certifiedApplicationAndSupportingAffidavits ∧
+    f.recordOfEvidenceTakenByCourt ∧ f.originalInterimProtectionOrder ∧
+    f.servedOnRespondent ∧ f.servedByClerkSheriffOrIdentifiedPeaceOfficer
+
+/-- Section 5(3)(b): an interim order calls on the respondent to show cause
+on its specified return date why it should not be made final. -/
+structure Section5ShowCauseFacts where
+  returnDateSpecified : Prop
+  respondentCalledToShowCause : Prop
+
+def Section5ShowCauseCompliant (f : Section5ShowCauseFacts) : Prop :=
+  f.returnDateSpecified ∧ f.respondentCalledToShowCause
+
+/-- Section 5(3)(c): issue triggers immediate complainant notification and
+repository capture of the interim order. -/
+structure Section5IssueAdministration where
+  interimOrderIssued : Prop
+  complainantNotifiedImmediately : Prop
+  orderCapturedInRepository : Prop
+
+def Section5IssueAdministrationCompliant
+    (f : Section5IssueAdministration) : Prop :=
+  f.interimOrderIssued →
+    (f.complainantNotifiedImmediately ∧ f.orderCapturedInRepository)
+
+/-- Section 5(4): if no interim order issues, the application and supporting
+affidavits plus prescribed show-cause notice must be served; complainant
+notification and service-return capture are distinct duties. -/
+structure Section5NoInterimRoute where
+  noInterimOrderIssued : Prop
+  certifiedApplicationAndAffidavitsServed : Prop
+  prescribedShowCauseNoticeServed : Prop
+  respondentServed : Prop
+  complainantNotifiedNoInterimAndReturnDate : Prop
+  returnOfServiceCaptured : Prop
+
+def Section5NoInterimRouteCompliant (f : Section5NoInterimRoute) : Prop :=
+  f.noInterimOrderIssued →
+    (f.certifiedApplicationAndAffidavitsServed ∧
+      f.prescribedShowCauseNoticeServed ∧ f.respondentServed ∧
+      f.complainantNotifiedNoInterimAndReturnDate ∧
+      f.returnOfServiceCaptured)
+
+/-- Section 5(5): an ordinary return date is at least ten days after service.
+An anticipated date requires the respondent's written notice of at least
+24 hours to both complainant and court. -/
+structure Section5ReturnDateFacts where
+  daysAfterService : Nat
+  respondentAnticipatesDate : Prop
+  writtenNoticeHours : Nat
+  noticeGivenToComplainant : Prop
+  noticeGivenToCourt : Prop
+
+def Section5ReturnDateCompliant (f : Section5ReturnDateFacts) : Prop :=
+  if f.respondentAnticipatesDate then
+    24 ≤ f.writtenNoticeHours ∧ f.noticeGivenToComplainant ∧
+      f.noticeGivenToCourt
+  else
+    10 ≤ f.daysAfterService
+
+theorem section5_ordinary_return_date_minimum
+    (f : Section5ReturnDateFacts)
+    (hNotAnticipated : ¬ f.respondentAnticipatesDate)
+    (h : Section5ReturnDateCompliant f) :
+    10 ≤ f.daysAfterService := by
+  simp [Section5ReturnDateCompliant, hNotAnticipated] at h
+  exact h
+
+theorem section5_anticipated_return_date_requires_notice
+    (f : Section5ReturnDateFacts)
+    (hAnticipated : f.respondentAnticipatesDate)
+    (h : Section5ReturnDateCompliant f) :
+    24 ≤ f.writtenNoticeHours ∧ f.noticeGivenToComplainant ∧
+      f.noticeGivenToCourt := by
+  simp [Section5ReturnDateCompliant, hAnticipated] at h
+  exact h
+
+/-- Section 5(6): the interim order takes effect only when its existence
+and content have been served on the respondent. -/
+structure Section5EffectivenessFacts where
+  interimOrderIssued : Prop
+  existenceAndContentServedOnRespondent : Prop
+
+def Section5InterimOrderEffective (f : Section5EffectivenessFacts) : Prop :=
+  f.interimOrderIssued ∧ f.existenceAndContentServedOnRespondent
+
+/-- Section 5(7): after service/return, clerk captures the return, notifies
+the complainant and serves the certified order and original warrant on them. -/
+structure Section5PostRespondentService where
+  respondentServiceCompletedOrReturnReceived : Prop
+  returnOfServiceCaptured : Prop
+  complainantNotified : Prop
+  certifiedInterimOrderServedOnComplainant : Prop
+  originalArrestWarrantServedOnComplainant : Prop
+
+def Section5PostRespondentServiceCompliant
+    (f : Section5PostRespondentService) : Prop :=
+  f.respondentServiceCompletedOrReturnReceived →
+    (f.returnOfServiceCaptured ∧ f.complainantNotified ∧
+      f.certifiedInterimOrderServedOnComplainant ∧
+      f.originalArrestWarrantServedOnComplainant)
+
+/-- Section 5(8): after complainant service, the clerk captures its return
+and forwards certified order/warrant copies to the police station chosen
+by the complainant. -/
+structure Section5PoliceForwarding where
+  complainantServiceCompletedOrReturnReceived : Prop
+  complainantServiceReturnCaptured : Prop
+  certifiedOrderForwardedToChosenStation : Prop
+  warrantForwardedToChosenStation : Prop
+
+def Section5PoliceForwardingCompliant (f : Section5PoliceForwarding) : Prop :=
+  f.complainantServiceCompletedOrReturnReceived →
+    (f.complainantServiceReturnCaptured ∧
+      f.certifiedOrderForwardedToChosenStation ∧
+      f.warrantForwardedToChosenStation)
+
+/-- Section 5(9): an interim order remains in force unless and until a
+competent court sets it aside. -/
+structure Section5ContinuingForce where
+  interimOrderIssuedUnderSection5 : Prop
+  setAsideByCompetentCourt : Prop
+
+def Section5OrderRemainsInForce (f : Section5ContinuingForce) : Prop :=
+  f.interimOrderIssuedUnderSection5 ∧ ¬ f.setAsideByCompetentCourt
+
+/-- Section 5A(1): subpoena power is discretionary and depends on the court
+considering the person or material essential to a just decision. -/
+structure Section5ASubpoenaFacts where
+  personOrMaterialEvidence : Prop
+  appearsEssentialToJustDecision : Prop
+  courtIssuesSubpoena : Prop
+
+def Section5ASubpoenaPermitted (f : Section5ASubpoenaFacts) : Prop :=
+  f.personOrMaterialEvidence ∧ f.appearsEssentialToJustDecision ∧
+    f.courtIssuesSubpoena
+
+/-- Sections 5A(2)-(3): attendance/continued attendance and production
+duties attach to subpoena or judicial warning; failure of a specified duty
+is the statutory offence predicate. -/
+structure Section5AWitnessDutyFacts where
+  subpoenaedOrWarnedToRemain : Prop
+  failsToAttendOrRemainOrProduceAsRequired : Prop
+
+def Section5AWitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
+  f.subpoenaedOrWarnedToRemain ∧
+    f.failsToAttendOrRemainOrProduceAsRequired
+
+end DomesticViolenceAct
