@@ -219,12 +219,22 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨14,"Provide complainant with Form J471 (Form 1) and explain its content",30,33,.expandedOperationalClusters⟩
   , ⟨15,"Specific powers and duties of members in terms of the Act",33,44,.selectedOperationalClusters⟩
   , ⟨16,"Keeping of records relating to incidents of domestic violence",45,47,.selectedOperationalClusters⟩
-  , ⟨17,"Complaints regarding non-compliance by members and notification to the Civilian Secretariat",48,49,.selectedOperationalClusters⟩
-  , ⟨18,"Record and reporting of complaints against members for failure to comply",50,51,.selectedOperationalClusters⟩
+  , ⟨17,"Complaints regarding non-compliance by members and notification to the Civilian Secretariat",48,50,.expandedOperationalClusters⟩
+  , ⟨18,"Record and reporting of complaints against members for failure to comply",50,52,.expandedOperationalClusters⟩
   , ⟨19,"Reporting on incidents of domestic violence",52,53,.selectedOperationalClusters⟩
   , ⟨20,"Incidents of domestic violence where a member is involved",54,56,.selectedOperationalClusters⟩
   , ⟨21,"Implementation",57,57,.selectedOperationalClusters⟩
   ]
+
+theorem national_instruction_topics_17_18_are_expanded :
+    (nationalInstruction7TopicEntries[16]!).coverage =
+      .expandedOperationalClusters ∧
+    (nationalInstruction7TopicEntries[16]!).firstPage = 48 ∧
+    (nationalInstruction7TopicEntries[16]!).lastPage = 50 ∧
+    (nationalInstruction7TopicEntries[17]!).coverage =
+      .expandedOperationalClusters ∧
+    (nationalInstruction7TopicEntries[17]!).firstPage = 50 ∧
+    (nationalInstruction7TopicEntries[17]!).lastPage = 52 := by decide
 
 theorem national_instruction_topic_entries_count :
     nationalInstruction7TopicEntries.length = 21 := by decide
