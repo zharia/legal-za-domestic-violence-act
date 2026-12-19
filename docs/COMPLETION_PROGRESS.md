@@ -1591,3 +1591,6 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 **Status:** targeted source-verification increment complete; A1/A2 remain open. No Lean code changed. This is documentation/source work, not a complete Act redline or legal opinion.
 
 **CI boundary:** no Lean code changed. The latest known successful Lean workflow remains run [50546322977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50546322977) on commit `4e66bf3f22f622171d9f1d84650b2106a7440b9e`; it predates this documentation increment and is not claimed as verification of the current documentation head. Exact-head workflow status must be checked after the final commit.
+
+
+**Exact-head verification for this documentation increment:** after the source, checklist, chronology, traceability and issue-register updates, `main` was at `496afcfa65ea2b5f3a09b88d9d8d433b0a4d9b3f`. The GitHub Actions push-run query returned no workflow run for that SHA. The change set from the prior recorded head `749cb141c40724ecf67ce55d5c57f7c2662b40e1` contains only six Markdown files; no Lean source, tests or workflow files changed. Accordingly no new Lean build is claimed. Repository file re-fetch and commit comparison confirmed the expected six-file change set and U-054/source-audit entries.
