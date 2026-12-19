@@ -163,3 +163,14 @@ Proclamation R.41 expressly fixes 9 August 2010. A provenance discrepancy was id
 Act 31 of 2008 ss 9–10 transitional/savings text concerns legacy Divorce Courts, their conversion, office-holders, jurisdictional areas, rules and specified ministerial powers. No DVA-specific transition for protection-order proceedings or preservation of the deleted family-court alternative is expressly stated. The audit does not infer one.
 
 No Lean code changed. A1/A2 remain open; only the primary-source increment for this historical DVA definition and its commencement evidence is complete.
+
+
+## Act 55 of 2003 and Act 1 of 2011 — DVA amendment source audit (20 December 2026)
+
+Created `source/act55-2003-and-act1-2011-dva-amendment-audit.md` after inspecting the relevant Gazette page images and commencement records.
+
+- **Act 55 of 2003 s 19**, GG 26206, printed folio 16, inserts DVA s 5(1A). The provision is discretionary and conditional: circumstances must permit, a Family Advocate must be available, prescribed circumstances under the Mediation in Certain Divorce Matters Act 1987 must obtain, and the investigation concerns an affected minor/dependent child's welfare. It commenced 31 March 2005 under Proclamation R.13; s 19 is not among the excluded sections.
+- **Act 1 of 2011 Schedule 1 item 1**, GG 34298, printed folios 36–38, replaces DVA s 18(4) in full and s 18(5)(c) and (d). The replacement of s 18(4) contains both the Secretariat notification rule and the default SAPS disciplinary-proceedings duty subject to a specific contrary direction. The replacement of s 18(5)(d) is of that paragraph as a whole; do not infer survival of earlier wording not reproduced in the replacement. It commenced 1 April 2012 under Proclamation R.3.
+- **Act 14 of 2021 s 23** later replaces s 18(4)(a) only, updating the Secretariat Act year and changing “forthwith” to “immediately”. It does not replace s 18(4)(b) or s 18(5)(c)–(d). Act 14 s 9 replaces the whole of s 5, superseding the historical s 5(1A) wording from 14 April 2023.
+
+The amendment audit is a source-level clarification, not a full redline or legal review of the referenced external Acts. No Lean code changed; A1/A2 remain open.
