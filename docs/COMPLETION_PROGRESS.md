@@ -1108,3 +1108,10 @@ Added positive/negative regressions for omitted recipients, statutory disqualifi
 Official source: [National Instruction V04.00, topic 20](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
 
 **Code commits:** `f28b55c6864ff0be9dd902f163c831b15229a4ef`, `2f91ebe5bd0f0ae74e210cecd91b2736b01cc9d0`, `495fc195b61935c231c841cebc9f487513df30ef`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topic 21 implementation oversight (19 December 2026)
+
+Added `NIProvincialImplementationOversightFacts` and `NIDivisionalCommissionerImplementationAuthorityFacts`. Topic 21(1) now requires provincial compliance monitoring and, when a member contravenes the Act/Instruction, disciplinary steps and criminal charges where applicable. Topic 21(2)'s "may" is preserved as permissive authority: no SOP or monitoring/evaluation measure is required in every case, but any such action must be attributable to the Divisional Commissioner and within scope. Added positive/negative regressions, marked topic 21 expanded, and updated source audit, checklist, traceability and README.
+
+**Code commits:** `b81f67f3073d473e0fece06a41bb816ab24c3d25`, `dc4769f186a1e38cf4bbed9ce3ee4f03a3bf1e4a`, `474ace7dcd7183f822e4f7a77b059c1830a707ca`, `be6a32e2895faf910116a7234ac5b7f3e0136fec`. Exact-head CI pending.
