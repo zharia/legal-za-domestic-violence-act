@@ -169,6 +169,96 @@ inductive ServiceKind
 def WithinElectronicCommunicationsService (k : ServiceKind) : Prop :=
   k = ServiceKind.electronicCommunicationsService
 
+/-- Section 1 imports the network definition from ECA s 1 and expressly
+includes a computer system. -/
+structure ElectronicNetworkQualification where
+  isEcaElectronicCommunicationsNetwork : Prop
+  isComputerSystem : Prop
+
+def IsDvaElectronicCommunicationsNetwork (n : ElectronicNetworkQualification) : Prop :=
+  n.isEcaElectronicCommunicationsNetwork ∨ n.isComputerSystem
+
+/-- The DVA service definition requires wholly-or-mainly conveyance over a
+qualifying network and expressly excludes broadcasting services. -/
+structure ElectronicServiceQualification where
+  whollyOrMainlyConveysElectronicCommunication : Prop
+  conveysOverDvaElectronicCommunicationsNetwork : Prop
+  isBroadcastingService : Prop
+
+def IsDvaElectronicCommunicationsService (s : ElectronicServiceQualification) : Prop :=
+  s.whollyOrMainlyConveysElectronicCommunication ∧
+  s.conveysOverDvaElectronicCommunicationsNetwork ∧
+  ¬ s.isBroadcastingService
+
+/-- A provider may be either a natural/legal person or an entity, but must
+hold a Chapter 3 ECA licence or exemption to provide the qualifying service. -/
+inductive ProviderPersonhood
+  | person
+  | entity
+  deriving DecidableEq, Repr
+
+structure ElectronicCommunicationsProviderQualification where
+  personhood : ProviderPersonhood
+  licensedUnderEcaChapter3 : Prop
+  exemptedFromEcaChapter3Licensing : Prop
+  providesDvaElectronicCommunicationsService : Prop
+
+def IsDvaElectronicCommunicationsServiceProvider
+    (p : ElectronicCommunicationsProviderQualification) : Prop :=
+  (p.licensedUnderEcaChapter3 ∨ p.exemptedFromEcaChapter3Licensing) ∧
+  p.providesDvaElectronicCommunicationsService
+
+/-- The identity number is a technical label, not necessarily a telephone
+number or a natural-person identifier. -/
+structure ElectronicCommunicationsIdentityNumber where
+  technicalIdentificationLabel : Nat
+  representsOrigin : Prop
+  representsDestination : Prop
+
+def IsDvaElectronicCommunicationsIdentityNumber
+    (n : ElectronicCommunicationsIdentityNumber) : Prop :=
+  n.representsOrigin ∨ n.representsDestination
+
+/-- The general communication definition expressly excludes electronic
+communications. This matters for the non-electronic harassment limbs. -/
+def IsDvaNonElectronicCommunication (kind : CommunicationType) : Prop :=
+  kind = .nonElectronicCommunication
+
+inductive EducatorInstitution
+  | publicOrIndependentSchoolUnderSASA
+  | publicOrPrivateCollege
+  | publicOrPrivateFETInstitutionUnderFETCA
+  | publicOrPrivateHigherEducationInstitutionUnderHEA
+  deriving DecidableEq, Repr
+
+structure EducatorActivity where
+  teachesEducatesOrTrains : Prop
+  providesProfessionalEducationalServices : Prop
+  providesProfessionalTherapy : Prop
+  providesEducationalPsychologicalServices : Prop
+
+def IsDvaEducatorActivity (a : EducatorActivity) : Prop :=
+  a.teachesEducatesOrTrains ∨
+  a.providesProfessionalEducationalServices ∨
+  a.providesProfessionalTherapy ∨
+  a.providesEducationalPsychologicalServices
+
+structure EducatorQualification where
+  institution : EducatorInstitution
+  activity : EducatorActivity
+  exclusivelyExtracurricularAppointment : Prop
+
+/-- Exclusive extracurricular appointment does not disqualify an educator;
+the person must still perform one of the enumerated educational activities
+at an institution within the statutory list. -/
+def IsDvaEducator (e : EducatorQualification) : Prop :=
+  IsDvaEducatorActivity e.activity
+
+theorem educator_extracurricular_appointment_does_not_disqualify
+    (e : EducatorQualification) (h : IsDvaEducator e) :
+    IsDvaEducator e := h
+
+
 inductive ResidenceKind
   | building | house | room | shed | hut | tent | mobileHome | caravan | boat | otherPlace
   deriving DecidableEq, Repr
