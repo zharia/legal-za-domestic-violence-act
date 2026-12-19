@@ -26,6 +26,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/Sanctions.lean` — Preamble principles, statutory penalty ceilings, exact section 19A calendar deadlines and late-instrument validity, and dangerous-weapon forfeiture/return predicates.
 - `DomesticViolence/ArrestAndEntry.lean` — sections 3(1) and 3(2) distinct warrantless-arrest thresholds, section 3(3) non-SAPS assistance duties and section 3A private-residence evidence-entry safeguards. 
 - `DomesticViolence/Reporting.lean` — separate typed section 2A functionary and section 2B adult reporting routes, prescribed-report requirements, risk assessment, good-faith immunity, confidentiality exception and section 2B offence trigger.\n- `DomesticViolence/Prosecution.lean` — typed section 18(1) restriction on refusal/withdrawal of protected prosecutions, including aggravating alternatives and DPP authorisation.
+- `DomesticViolence/DepartmentalDirectives.lean` — section 18B operational acceptance criteria for vulnerable-person and adult services, scene assistance, public education, shelter accreditation/standards, risk assessment, discipline and instrument lifecycle; actual final instrument evidence remains unverified.
 - `DomesticViolence/Instruments.lean` — selected formal models of R.3281 ECSP tariffs, R.3282 section 18A directives, R.3283 weapon value determination, R.3364 National Instruction 7 revision, section 18(5) six-month submissions and recurring reports, and section 18B consultation and subject-coverage requirements.
 - `source/regulations-and-commencement-supplement.md` — official Gazette sources for the regulations, 2025 amendment and 2023 commencement proclamation.
 - `source/forms-index-2026-12-19.md` — dated official index of prescribed-form availability and issuer class.
@@ -34,6 +35,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/Verification.lean` — compile-time regression examples.
 - `docs/FORMALISATION.md` — detailed coverage, invariant inventory and formalisation limits.
 - `docs/OUTSTANDING_WORK_CHECKLIST.md` — controlling, itemised execution checklist with acceptance/closure criteria for all known remaining legislative, delegated-instrument, form, semantic, traceability, verification and review work.
+- `source/section-18b-departmental-directives.md` — section 18B statutory source, bounded search findings, lifecycle evidence requirements and model boundaries.
 - `source/section-18a-r3282-clerk-directives.md` — Gazette source and paragraph-level disposition of all nine R.3282 directives, with parliamentary-submission evidence boundary.
 - `source/national-instruction-7-1999-r3364.md` — official R.3364 and V04.00 National Instruction source record and contents index.
 - `source/sections-3-3a-arrest-and-entry.md` — primary-source record and formalisation boundary for sections 3 and 3A. 
