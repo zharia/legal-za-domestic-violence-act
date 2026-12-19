@@ -680,7 +680,8 @@ example (f : Section7ProhibitionFacts)
     (hShared : f.prohibition = .enteringSharedResidence)
     (h : Section7ProhibitionPermitted f) :
     f.bestInterestsOfComplainant :=
-  section7_sharedResidenceExclusionRequiresBestInterests f hShared h
+  section7_sharedResidenceExclusionRequiresBestInterests f
+    (Or.inl hShared) h
 
 /-- Section 7(5): child address disclosure is prohibited pending a
 children's court inquiry. -/
