@@ -149,7 +149,7 @@ structure Section5BRemovalChallengeFacts where
   courtRequestsAdditionalAffidavit : Prop
   additionalAffidavitReceived : Prop
   additionalAffidavitFormsPartOfRecord : Prop
-  goodCauseShown : Prop
+  goodCauseAssessment : GoodCauseAssessment
   courtVariesOrSetsAside : Prop
   providerInformedOfOutcome : Prop
 
@@ -164,7 +164,7 @@ def Section5BRemovalChallengeCompliant (f : Section5BRemovalChallengeFacts) : Pr
       (f.additionalAffidavitReceived →
         f.additionalAffidavitFormsPartOfRecord) ∧
       (f.courtVariesOrSetsAside →
-        (f.goodCauseShown ∧ f.providerInformedOfOutcome)))
+        (f.goodCauseAssessment.CourtDetermined ∧ f.providerInformedOfOutcome)))
 
 /-- Section 5B(7): provider must electronically notify respondent within
 48 hours of furnishing the information, including the information,
