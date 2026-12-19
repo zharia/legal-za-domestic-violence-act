@@ -361,3 +361,8 @@ The official text separates (i) every incident reported to SAPS being viewed ser
 
 
 **Topic 7(2) / 8(8) terminology precision:** the source says the receiver must "endeavour to obtain sufficient information". The model field was renamed from `reasonableEndeavour...` to `endeavourMade...` so it does not introduce an additional express reasonableness qualifier absent from the Instruction. The field remains a duty to make an endeavour, not a guarantee that all information will be obtained. The conditional dispatch and crew briefing duties remain separately required.
+
+
+### Topic 8(5)(c) — confidentiality subject to the Act's justice exception (19 December 2026)
+
+The Instruction says the adult reporter's identity should be kept confidential. The canonical Act section 2B(3)(b), however, expressly entitles the reporter to confidentiality **unless the interests of justice require otherwise**. The prior Instruction-level predicate required confidentiality in every case and therefore omitted the statutory exception. It now permits disclosure only on the express interests-of-justice branch, while retaining confidentiality as the default. The Form 3 implementation and standalone reporter-confidentiality models share that boundary. Regressions cover default confidentiality, prohibited disclosure absent the exception, and disclosure where the statutory exception applies. Primary sources: SAPS V04.00 topic 8(5)(c), printed p. 20, https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf; Domestic Violence Act 116 of 1998, s 2B(3)(b), official Justice-hosted consolidated Act https://www.justice.gov.za/legislation/acts/1998-116.pdf.
