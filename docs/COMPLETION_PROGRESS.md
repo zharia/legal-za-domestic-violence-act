@@ -1836,3 +1836,15 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Added `source/sections-7-to-9-gazette-transcription-audit.md`; updated the ss 7–12 lineage audit, original-Gazette reconciliation, checklist and traceability. No Lean declarations, ontology entries or tests changed.
 
 **Verification boundary:** page-image-backed targeted corrections only, not a complete character-level redline of ss 7–12. No exact-head CI result is claimed for these source/documentation changes. A1/A2 remain open.
+
+
+## A1 — Sections 10–12 focused Gazette cross-check (20 December 2026)
+
+**Checklist:** A1. **DVA anchors:** ss 10(1)–(3), 11(1)–(2), 12(1)–(3). **Acceptance advanced:** compare amended and retained wording against the official Act 14 Gazette pages.
+
+- Rechecked the working transcription against Act 14/2021 GG 45824 printed p. 52 (s 10(1)–(2), s 11(2)) and p. 54 (s 12(1)–(2)).
+- Confirmed the 10-day opposition route and variation conditions in s 10; s 11(2)'s publication restriction and bona fide law-report exception; and s 12's expanded connections and no-minimum-period provision.
+- Confirmed that s 11(1) and s 12(3) were not among the subsections substituted by Act 14 s 17 and s 18 respectively.
+- No additional transcription defect was identified in this targeted comparison. Recorded the result in `source/sections-7-to-12-historical-text-lineage-audit.md`. No Lean/model/test changes.
+
+**Verification boundary:** targeted page-image cross-check, not a complete retained-text redline. No exact-head CI result is claimed. A1/A2 remain open.
