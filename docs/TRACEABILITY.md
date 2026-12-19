@@ -310,3 +310,10 @@ The module models notice correspondence, explanation and delivery conditions, fu
 | R.3289 regs 9–10 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
 
 Regulation 9 has a closed 19-document type, a completeness theorem, and capture metadata/format/reference/timing requirements. Regulation 10 models Form 9/10 and actor-specific timing, preserving successful-service and non-service as alternatives rather than requiring both returns. Repository operational status and s 6A commencement are not inferred. Regulations 11–37 remain open.
+
+
+### R.3289 regulations 11–13 — 19 December 2026
+
+| R.3289 regs 11–13 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+The interim-order and show-cause forms, respondent/complainant service, 24-hour in-person limit, immediate complainant notice and original-warrant delivery are separately represented. Regulation 32 remains a referenced service dependency; its detailed rules remain outstanding.
