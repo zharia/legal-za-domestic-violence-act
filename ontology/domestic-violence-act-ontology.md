@@ -942,3 +942,10 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 5. DVA s 3A does not enlarge firearm search/seizure authority, and FCA s 110 does not enlarge DVA s 3A.
 
 **Resolved issue:** FCA s 110(1) contains no “without warrant” wording. The Instruction uses that phrase; lawful no-warrant action must be grounded in the relevant incorporated CPA Chapter 2 route or another independently applicable law. This is a statutory-text conclusion, not a finding that every fact pattern satisfies a route.
+
+
+## Sections 13(2) and 14 — service-fee assistance and representation
+
+- **Section 13(2) regulatory assistance scheme:** the Ministerial regulation-making framework must provide for State financial assistance to either a complainant or respondent who lacks means to pay fees for any service under the Act. The statutory object is a required regulatory provision covering both party classes. It is not modelled as an automatic, individually quantified payment or as proof that a particular applicant qualifies.
+- **Section 14 representation entitlement:** every party to DVA proceedings may be represented by a legal representative. The entitlement belongs to the class `partyToProceedings`; it is not confined to the complainant and does not impose an obligation to retain a representative.
+- Lean anchors: `Section13FinancialAssistanceProvisionRequired`, `Section14RepresentationEntitlement`, and `ActActor.partyToProceedings`.
