@@ -136,7 +136,7 @@ example :
         decisionMaker := .adultReporter
         beliefOnReasonableGrounds := True
         suspicionOnReasonableGrounds := False } := by
-  simp [ReasonableGroundsAssessment.Determined]
+  simp [ReasonableGroundsAssessment.FunctionaryDetermined]
 
 /-- Section 2B belief/suspicion thresholds must be attributed to the adult
 reporter; a functionary's assessment cannot satisfy the residual route. -/
@@ -166,7 +166,7 @@ example :
 /-- Either belief or suspicion on reasonable grounds can independently
 satisfy the reporter-attributed threshold. -/
 example :
-    ReasonableGroundsAssessment.Determined
+    ReasonableGroundsAssessment.FunctionaryDetermined
       { basis := {
           evidenceSourceIdentified := False
           factsAvailableAtDecision := False
@@ -175,7 +175,7 @@ example :
         decisionMaker := .functionary
         beliefOnReasonableGrounds := False
         suspicionOnReasonableGrounds := True } := by
-  simp [ReasonableGroundsAssessment.Determined]
+  simp [ReasonableGroundsAssessment.FunctionaryDetermined]
 
 
 /-- The residual adult route accepts a belief or suspicion only when the
