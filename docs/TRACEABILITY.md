@@ -653,3 +653,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 | Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
 |---|---|---|---|---|---|
 | Topic 8(5)(c) | SAPS V04.00 p. 20; DVA s 2B(3)(b) | Reporter identity confidentiality; interests-of-justice disclosure exception | `NIAdultReporterConfidentialityFacts`; `NISection2BForm3ImplementationFacts`; `ReportingIdentityConfidentialityCompliant` | Confidential by default; disclosure without exception fails; interests-of-justice disclosure passes | Targeted correction |
+
+
+**CI verification:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` passed all workflow steps, including executable model inventory, in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). Earlier failures were stale regression-proof structure/fixture fields after the model refinements; corrected in source and verified. The run does not cover later documentation-only commits.
