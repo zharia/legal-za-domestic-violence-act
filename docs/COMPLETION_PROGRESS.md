@@ -708,3 +708,14 @@ The ontology, traceability register, checklist, completion specification and for
 **Code verification:** commit 123030bd8e6994abd028534b4345808fa7de4de3 passed pinned Lean CI run [50486063524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50486063524), including the aggregate build and executable model inventory. This checkpoint covers the National Health Act designation tests and all preceding A5 definition regressions in that code tree. Later documentation commits do not change Lean source.
 
 **Status:** A5 remains PARTIAL. This batch does not close every statutory definition, external-enactment currency, all section 18B directive evidence, or full paragraph-level traceability. It does not close B1–B10, C1–C11, D1–D6, E1–E4 or F1–F9.
+
+
+## Domestic Violence Regulations — all 37 regulations now have typed model coverage (19 December 2026)
+
+Added and integrated DomesticViolence/RegulationSemantics.lean. The module models substantive procedures for regulations 2–37; regulation 1's defined terms, document-original categories and electronic oath/affirmation rule remain in Regulations.lean. The new module covers Forms 1–42 where used by the regulation text, including reporting, notices, application/consent, ICMS/repository capture, safety monitoring, interim/final orders, subpoenas, ECSP directions/evidence/removal, warrants, breach, service, alternative service, appeals/reviews, financial assistance, legal aid, repeal/transitional savings and commencement.
+
+The model deliberately preserves conditional branches: reasonable-possibility duties, consent exceptions, service/non-service alternatives, optional ECSP challenges/additional evidence/tariff orders, financial-assistance discretion, conditional Form 41/42 alternative service, and the distinction between service attempts and successful service. Regulation 32 is represented by separate authority, returns, electronic proof, non-service/alternative service and amended-document structures. Regulation 7's literal material-interest affidavit wording versus the Act's functionary route remains flagged for qualified legal review. Regulation 32's section 13(1)(b) interface remains an external condition.
+
+Source map: source/r3289-regulations-full-formalisation.md. Checklist and traceability register now record model coverage for regulations 1–37. C1 remains PARTIAL: the typed model is not a substitute for paragraph-by-paragraph reconciliation against the Gazette, full field-level form schemas, external section 13(1)(b) analysis, and independent South African legal review.
+
+**Code verification:** commit 350478a22dc2490c1f1af47f1976deacb5bd414b passed pinned Lean CI run [50487459148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50487459148), including aggregate build and executable model inventory. Later commits in this batch are source/documentation-only.
