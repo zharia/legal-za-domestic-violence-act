@@ -281,14 +281,22 @@ to True. -/
 structure RegulationAmendment where
   noticeNumber : String
   gazetteNumber : String
-  date : String
+  publicationDate : String
+  effectiveDate : String
   affectedRegulation : Nat
   replacedForm : String
   addedForm : String
   deriving Repr
 
 def amendment2025 : RegulationAmendment :=
-  ⟨"R.5966","52228","7 March 2025",7,"Form 6 Part 1","Form 6A"⟩
+  ⟨"R.5966","52228","7 March 2025","7 March 2025",7,"Form 6 Part 1","Form 6A"⟩
+
+theorem r5966_amends_regulation7_and_form6 :
+    amendment2025.noticeNumber = "R.5966" ∧
+    amendment2025.affectedRegulation = 7 ∧
+    amendment2025.replacedForm = "Form 6 Part 1" ∧
+    amendment2025.addedForm = "Form 6A" ∧
+    amendment2025.effectiveDate = "7 March 2025" := by decide
 
 /-- R.7372 of 2026, GG 54519, inserts the definition of "sign" in
 regulation 1(1). -/
