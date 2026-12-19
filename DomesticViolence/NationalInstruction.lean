@@ -387,6 +387,48 @@ def FCASection102UncommencedInquiryMayProceed
   f.inquiryProceedsAtNotifiedTime →
     f.proofNoticeDulyDeliveredOrTendered
 
+/-- Operative FCA s 102(3): a person appearing under the Registrar's
+notice has distinct rights to representation, to request that a statement
+maker be called, and to examine a person called under subsection (1) or
+(3)(b). The model records exercise and observance of each right separately. -/
+structure FCASection102AppearanceRightsFacts where
+  personAppearsPursuantToNotice : Prop
+  personElectsLegalRepresentation : Prop
+  legalRepresentationPermitted : Prop
+  personRequestsRegistrarToCallStatementMaker : Prop
+  requestToCallWitnessPermitted : Prop
+  witnessCalledUnderSection102_1_or_3b : Prop
+  personElectsToExamineCalledPerson : Prop
+  examinationOrExaminationByLegalRepresentativePermitted : Prop
+
+def FCASection102AppearanceRightsCompliant
+    (f : FCASection102AppearanceRightsFacts) : Prop :=
+  f.personAppearsPursuantToNotice →
+    ((f.personElectsLegalRepresentation →
+        f.legalRepresentationPermitted) ∧
+      (f.personRequestsRegistrarToCallStatementMaker →
+        f.requestToCallWitnessPermitted) ∧
+      (f.witnessCalledUnderSection102_1_or_3b ∧
+        f.personElectsToExamineCalledPerson →
+          f.examinationOrExaminationByLegalRepresentativePermitted))
+
+/-- Operative FCA s 102(4): CPA s 183 applies with necessary changes to
+persons called under s 102(2)(a), including witnesses; CPA s 181 applies
+with necessary changes to a witness whose appearance was requested under
+s 102(3)(b). The underlying CPA procedures remain an external dependency. -/
+structure FCASection102WitnessProcedureFacts where
+  personCalledUnderSection102_2a : Prop
+  CPASection183AppliedWithNecessaryChanges : Prop
+  witnessAppearanceRequestedUnderSection102_3b : Prop
+  CPASection181AppliedWithNecessaryChanges : Prop
+
+def FCASection102WitnessProcedureCompliant
+    (f : FCASection102WitnessProcedureFacts) : Prop :=
+  (f.personCalledUnderSection102_2a →
+    f.CPASection183AppliedWithNecessaryChanges) ∧
+  (f.witnessAppearanceRequestedUnderSection102_3b →
+    f.CPASection181AppliedWithNecessaryChanges)
+
 /- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
 for this FCA s 110 / CPA Chapter 2 route, and this route does not enlarge
