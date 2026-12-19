@@ -132,3 +132,10 @@ The Justice-hosted principal Act consolidation still identifies its update date 
 The model now covers the principal electronic communications service-provider disclosure/removal process, response/challenge deadlines, notification and cost duties, together with existing-order inquiry, consolidation of reciprocal applications and limited-period urgent relief. See [the source/model note](source/sections-5b-5c-electronic-communications.md).
 
 The implementation remains partial pending live provider records, complete prescribed forms, detailed evidentiary provenance, exhaustive scenarios and legal review.
+
+
+## Section 6A — integrated electronic repository
+
+The statutory governance model now covers the Director-General, fit-and-proper administrator, accountability, Information Regulator consultation and ten directive subject areas. Its duties are activated only when section 6A is proclaimed into force. The current model status remains awaiting proclamation. See [the section 6A source and status note](source/section-6a-repository-governance.md).
+
+The final appointment, directives, regulations, parliamentary submission and commencement evidence remain outstanding; the repository must not be described as operational on the strength of the model alone.
