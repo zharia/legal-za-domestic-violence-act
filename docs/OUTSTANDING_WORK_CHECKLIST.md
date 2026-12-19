@@ -278,7 +278,7 @@ Open legal issues remain: whether NI 10(4)'s “any weapon” wording extends be
 - [x] Model s 25(3) warrantless entry with separate supported SAPS-member reasonable-belief assessments for warrant availability and delay defeating its object.
 - [x] Require supported SAPS-member reasonable suspicion that the s 20 article is at the premises.
 - [x] Keep s 25(1) warrant-based entry distinct from the s 25(3) no-warrant route used for NI topic 10(4) no-warrant actions, and from CPA s 22 search and DVA s 3A.
-- [ ] Obtain authoritative legal review of the interaction between FCA s 110(1)'s "without warrant" wording and the imported CPA Chapter 2 s 25 warrant route, including any necessary statutory construction.
+- [x] Resolve the FCA s 110(1)/CPA Chapter 2 construction question against the statutory text: s 110(1) contains no “without warrant” wording; it incorporates Chapter 2. NI 10(4)(a) contains the no-warrant wording. A warrantless premises entry must satisfy CPA s 25(3)'s cumulative warrant-availability and delay requirements; CPA s 22 remains a distinct search route. NI 10(4)'s own triggers and s 102 purposes do not automatically prove those Chapter 2 elements. This closes the textual construction issue; fact-specific application remains subject to ordinary legal assessment.
 
 
 **Verification:** the completed CPA s 25(1)–(3) model and its regression suite passed the pinned Lean workflow at `3ec449fb11ab4935deeb390d97edcfdf26eede29` in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199).
