@@ -329,14 +329,14 @@ example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
     section18b_valid_issuance_includes_saps_commissioner_consultation f h⟩
 
 
-example : section18CommencementDate = ⟨2023, 4, 14⟩ ∧
-    section18FirstSubmissionDeadline = ⟨2023, 10, 14⟩ :=
+example : section18CommencementDate = ⟨1999, 12, 15⟩ ∧
+    section18FirstSubmissionDeadline = ⟨2000, 6, 15⟩ :=
   section18_first_submission_dates
 
 example (f : Section18ReportingFacts)
     (h : Section18FirstSubmissionsCompliant f) :
-    f.ndppPolicySubmittedBySixMonths ∧
-      f.sapsInstructionsSubmittedBySixMonths :=
+    f.initialNdppPolicyAndDirectivesSubmittedBy15June2000 ∧
+      f.initialSapsInstructionsSubmittedBy15June2000 :=
   section18_first_submissions_require_both_policy_and_saps_instructions f h
 
 example (f : Section18ReportingFacts)
