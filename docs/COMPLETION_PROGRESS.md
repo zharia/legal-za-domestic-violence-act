@@ -1280,3 +1280,8 @@ The topic 6(3)–(4) model no longer makes directory compilation, medical-resour
 
 
 **Topic 6(1) outcome correction:** distinguish the commander's mandatory liaison/identification exercise from the contingent outcome of finding an organisation willing and able to provide services. The model now makes only the former mandatory and triggers per-organisation details only on a positive identification result. The directory/medical-resource list and six-month review remain unconditional. Model commit `4470cb5b8d0426e59473884f28cac7b9c91a6112`; verification commit `c96709f5c9b1a73d120b4e10ad77f3c7ab67c859`. CI pending.
+
+
+### C8 — Topic 8 reception/dispatch trigger correction (19 December 2026)
+
+Corrected over-broad modelling of topic 8(6)–(10): the no-turn-away rule applies to every incident reported to SAPS; professional treatment/reassurance applies when a person reports to a member; dispatch and crew briefing apply only to the specified telephone and third-party in-person report modes. The complainant's own in-person CSC report follows the distinct paragraph 8(10) / paragraph 9(2)(a)–(d) route. The generic reception predicate no longer demands paragraph 8 dispatch for every report. Added positive, negative and boundary cases. Model commit `2f464511e526c67e22975dd12650effde132967c`; verification/fix commits `acdac620b0d6262ab20b8d11063f66cb6328fc6b`, `d9b40beb67ae71dc59415aa3641b5250c692e718`, `79067a46ff5c9d916193ab526ccdd4582b205d3e`. CI run [50517459505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517459505) queued. C8 remains open.
