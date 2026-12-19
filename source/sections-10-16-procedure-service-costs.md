@@ -11,11 +11,11 @@
 - **s 12:** jurisdictional bases (complainant residence/study/business/employment, respondent equivalents, or cause of action) and Republic-wide enforceability remain in the existing model.
 - **s 13:** immediate prescribed service by clerk, sheriff or peace officer at residence/business/employment/study; special personal hand-service rules where parties share residence; court-authorised alternative service where prescribed service cannot be effected.
 - **s 14:** party entitlement to legal representation is modelled as an entitlement, not a mandatory obligation to retain counsel.
-- **s 15:** discretionary costs for frivolous/vexatious/unreasonable conduct; mandatory respondent costs categories when a final protection order issues.
+- **s 15:** discretionary costs for frivolous/vexatious/unreasonable conduct; the three alternative conclusions are now represented by a court-attributed `Section15ConductAssessment`, separate from evidence provenance. Mandatory respondent costs categories remain a distinct duty when a final protection order issues.
 - **s 16:** appeal/review is an explicit external interface to the Magistrates' Courts Act and, where proceedings are before a superior court, the Superior Courts Act.
 
 ## Limitations
 
 The external Magistrates' Courts Act and Superior Courts Act procedures are not independently formalised here. Service form schemas, substituted-service procedural details, detailed closed-hearing administration, costs quantification and the full section 10 hearing process remain open. The section 15 categories follow the literal cross-references in the current consolidated text and are deliberately named by reference rather than reinterpreted.
 
-Regression examples are in `DomesticViolence/Verification.lean`. Exact-code CI is pending.
+Regression examples are in `DomesticViolence/Verification.lean`. Section 15 now has positive tests for each independent conduct category, a wrong-decision-maker negative case and a test ensuring evidence-record sufficiency is not added as a statutory element. Exact-code CI is pending.
