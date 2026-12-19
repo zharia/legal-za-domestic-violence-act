@@ -563,3 +563,10 @@ Expanded `Section18InitialSubmissionEvidence` to require the first NDPP policy/d
 ## Verification checkpoint — 19 December 2026 (Section 18(5) report model)
 
 Code commit `7efea0de4e7247f32d8ff88b7dbbda49971e493a` passed GitHub Actions [run 50480094533](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50480094533). The run passed pinned Lean toolchain, whitespace, proof-hole scan, full aggregate build including all Verification examples, and executable inventory. It includes the separate historical first-submission evidence gates and six-monthly Secretariat/National Commissioner report content model. Subsequent commits are documentation/source-evidence updates only.
+
+
+## R.7372 parliamentary record and section 19A(2) timing — 19 December 2026
+
+Located and formalised the corrected parliamentary record for R.7372. ATC No. 44–2026 (12 March 2026, p. 4) originally listed amended NPA Policy Directives. ATC No. 68–2026 (21 April 2026, p. 4) expressly replaces that entry with “Amended Domestic Violence Regulations 2026”. ATC No. 79–2026 (8 May 2026, p. 3) refers R.7372 to the Justice Portfolio Committee. The corrected record supports a 12 March 2026 tabling event before Gazette publication on 17 April 2026, but the underlying Ministerial submission paper/receipt remains outstanding. The original 12 March ATC entry must not be used as evidence that the NPA directives were tabled on that date.
+
+R.7372's 12 March 2026 submission is after the 25 January 2023 section 19A(2)(a) deadline. Section 19A(2)(c) preserves validity of late-submitted regulations made thereafter; the Minister's failure report and reasons due before the end of February 2023, and any later reports at Parliament-determined intervals, remain unlocated. The exact scope of section 19A(2) as applied to later amendments in the regulations suite is preserved for legal review; the record does not substitute for the missing failure-report evidence. A typed R.7372 date/sequence register and evidence gate are in DelegatedInstrumentRegister.lean.
