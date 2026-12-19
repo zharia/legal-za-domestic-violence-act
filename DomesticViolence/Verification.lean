@@ -1123,7 +1123,8 @@ example (f : FunctionaryQualification)
         f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∧
       ¬ f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
       ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
-    f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B :=
+    f.healthCarePersonnelUnderNationalHealthAct ∧
+      f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B :=
   functionary_health_care_personnel_requires_both_conditions f h health no_other_routes
 
 /-- A public-health-establishment employee is not enough: their category
@@ -1138,14 +1139,15 @@ example (f : FunctionaryQualification)
         f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B) ∧
       ¬ f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
       ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
-    f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := by
+    f.employedByPublicHealthEstablishment ∧
+      f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := by
   rcases h with hp | hs | he | hc | hh | ho | hm | hm2
   · exact False.elim (no_other_routes.1 hp)
   · exact False.elim (no_other_routes.2.1 hs)
   · exact False.elim (no_other_routes.2.2.1 he)
   · exact False.elim (no_other_routes.2.2.2.1 hc)
   · exact False.elim (no_other_routes.2.2.2.2.1 ⟨hh.1, hh.2⟩)
-  · exact ho.2
+  · exact ⟨employed, ho.2⟩
   · exact False.elim (no_other_routes.2.2.2.2.2.1 hm)
   · exact False.elim (no_other_routes.2.2.2.2.2.2 hm2)
 
@@ -2054,7 +2056,9 @@ example (p : ElectronicCommunicationsProviderQualification)
       ¬ p.exemptedFromEcaChapter3Licensing) :
     ¬ IsDvaElectronicCommunicationsServiceProvider p := by
   intro h
-  exact hNoLicenceOrExemption h.1
+  rcases h.1 with hLicensed | hExempted
+  · exact hNoLicenceOrExemption.1 hLicensed
+  · exact hNoLicenceOrExemption.2 hExempted
 
 example :
     IsDvaNonElectronicCommunication .nonElectronicCommunication := by
@@ -2062,7 +2066,7 @@ example :
 
 example :
     ¬ IsDvaNonElectronicCommunication .electronicCommunication := by
-  decide
+  simp [IsDvaNonElectronicCommunication]
 
 
 
