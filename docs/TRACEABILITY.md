@@ -385,3 +385,10 @@ The model distinguishes affixing/appending, ordinary initials/name intended as s
 ### Form 6A typed data classes — 19 December 2026
 
 53 fields now have a total data-type mapping in Regulations.lean, alongside group, applicability, multiplicity and privacy metadata. Regression tests cover representative types; exhaustive Lean pattern matching checks the full constructor set. Exact choice values, requiredness, validation and end-to-end isolation remain open.
+
+
+### National Instruction 7/1999 V04.00 — expanded topic 6–21 models — 19 December 2026
+
+| SAPS NI V04.00 topics 6–21 selected paragraphs | NationalInstruction.lean | source/national-instruction-7-1999-v04-source-audit.md | Verification.lean |
+
+Additional station controls, third-party report dispatch, Forms 2/3, shelter/medical documentation, service and return deadlines, incident records, monthly incident reports and provincial oversight are now typed. Full paragraph formalisation and discrepancy resolution remain open.
