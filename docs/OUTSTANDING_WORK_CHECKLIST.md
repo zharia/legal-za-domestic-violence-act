@@ -1,6 +1,6 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
-**Review date:** 19 December 2026  
+**Review date:** 20 December 2026  
 **Branch:** `main`  
 **Status:** OPEN — this checklist is the controlling execution register. No item may be marked complete merely because a catalogue entry exists, a source is mentioned, or Lean compiles.
 
