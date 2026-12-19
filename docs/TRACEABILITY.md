@@ -857,3 +857,17 @@ Detailed source note: `source/act55-2003-and-act1-2011-dva-amendment-audit.md`. 
 | s 20 and Schedule, row 4 | Act 14 of 2021 s 27; Superior Courts Act s 47(1) | From 14 Apr 2023 | Adds an express exception for DVA applications to the specified restriction on civil proceedings/subpoenas involving Superior Court judges. | Gazette text and page image checked; no general Superior Courts Act model. |
 
 The commencement boundary is Act 14 s 28(1) read with Proclamation R.117/2023, GG 48419, 14 April 2023. The separate publication commencement of s 19A under s 28(2) is not applicable to s 20 or the Schedule. Detailed source and interpretation limits: `source/act14-2021-s20-schedule-audit.md`. No Lean declarations or tests were changed.
+
+
+## Act 14 of 2021 — DVA ss 2–4A traceability tranche (20 December 2026)
+
+| DVA anchor | Amending source | Effective interval | Source-to-model consequence | Status |
+|---|---|---|---|---|
+| s 2(c) | Act 14 of 2021 s 3 | From 14 Apr 2023 | Explain notice content, remedies under the Act and applicable criminal-complaint right where reasonably possible. | Gazette source/page image checked; model reconciliation open. |
+| ss 2A–2B | Act 14 of 2021 s 4 | From 14 Apr 2023 | Separate functionary reporting/risk-assessment regime from residual adult reporting duty; retain distinct triggers, destinations, timing, immunity, confidentiality and offence. | Gazette source/page image checked; model reconciliation open. |
+| s 3 | Act 14 of 2021 s 5 | From 14 Apr 2023 | Preserve discretionary any-law arrest threshold separately from mandatory violence-element offence threshold; non-SAPS assistance duties have their own condition. | Gazette source/page image checked; model reconciliation open. |
+| s 3A | Act 14 of 2021 s 6 | From 14 Apr 2023 | Narrow warrantless entry power for SAPS evidence gathering, conditional on reported physical-violence offence, reasonable suspicion of information-holder in residence, demand/notice and reasonable-force limits. | Gazette source/page image checked; model reconciliation open. |
+| s 4 | Act 14 of 2021 s 7 | From 14 Apr 2023 | Electronic and urgent application routes; representative standing/material interest; restricted consent exceptions; independent child route; harm threshold; repository capture and immediate court submission. | Gazette source/page image checked; model reconciliation open. |
+| s 4A | Act 14 of 2021 s 8 | From 14 Apr 2023 | Joint-residence safety-monitoring notice; dual reasonable-grounds threshold; conditional police contact/visit/entry; annexure confidentiality; service, capture and expiry reporting. | Gazette source/page image checked; model reconciliation open. |
+
+Detailed source audit: `source/act14-2021-sections-3-to-8-amendment-audit.md`. The corresponding Gazette page images (printed folios 18, 20, 22, 24 and 26) were inspected. This is source-to-provision traceability only; it does not assert that any existing Lean type/predicate is semantically complete. No code or regression mapping was changed.
