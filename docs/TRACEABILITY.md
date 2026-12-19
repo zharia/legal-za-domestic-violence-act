@@ -289,3 +289,10 @@ The three disclosure routes remain distinct; view/copy/download accessibility is
 | s 1 electronic communication; general communication; medical practitioner | Definitions.lean | source/section-1-electronic-disclosure-emergency-relief-audit.md | Verification.lean |
 
 The electronic payload definition remains non-exhaustive and requires disclosure by means of a qualifying service. The general communication term is expressly non-electronic; medical practitioner status is tied to Health Professions Act registration. This targeted mapping does not close the incorporated ECA/HPA source currency work.
+
+
+### Section 1 functionary — incorporated National Health Act qualification gates — 19 December 2026
+
+| s 1 “health care personnel” and “official in the employ of a public health establishment”; s 18B designation condition | Definitions.lean | source/section-1-functionary-definition.md | Verification.lean |
+
+Health-care personnel require both NHA s 1 status and DG Health designation. Public-health officials require employment by a qualifying NHA public health establishment plus DG Health designation. These conditions are separate from the content of the actual directives, which remains C5 evidence work.
