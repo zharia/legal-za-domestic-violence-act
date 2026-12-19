@@ -16,6 +16,12 @@
 | 7 | Form 6 application channels, mandatory affidavit contents, representative affidavit particulars, written-consent/Form 7 condition subject to s 4(3)(b) exceptions, and optional supporting affidavits. | Regulation7Application / Regulation7Compliant |
 | 8 | Pre-application information notice (Form 8) to unrepresented applicants; language, reading assistance, understanding/further-information checks, requested explanation, written confirmation, ICMS capture and court-file retention; multilingual portal copy and portal confirmation; extension to s 4(3) applicants. | Regulation8ClerkInformation / Regulation8Compliant |
 
+## Regulation 32(15) and Form 41 — applicant-stated likelihood
+
+The Gazette's regulation 32(15) requires a person seeking alternative service to provide reasons why the proposed method will result in successful service. Form 41 makes the attribution explicit: the declarant states, "I believe" the proposed method will result in successful service and supplies reasons. This is the requesting person's belief, not a judicial finding; the court's authorisation is a separate subsequent event under regulation 32(16), recorded on Form 42.
+
+The Lean model now uses `LikelihoodAssessment.ApplicantDetermined` for the Form 41 assertion, preserving the applicant/requester as decision-maker and the positive likelihood conclusion as a separate proposition. Regressions reject a court-attributed conclusion and an applicant assessment that does not conclude likely success. The model does not require the evidence-basis audit fields as additional statutory elements.
+
 ## Regulations 4–5 — actor-attributed reporting triggers
 
 The Gazette's regulation 4(1) (printed p. 270) assigns the reasonable-grounds belief/suspicion to the functionary who must prepare Form 2; regulation 5(1) (same page) assigns the knowledge/belief/suspicion trigger to the adult reporter who must submit the Form 3 affidavit. Regulation 4(2) requires the signed Form 2 report to be submitted by hand or electronically to a social worker or SAPS member; regulation 5(2) applies the same submission channels to the adult's signed affidavit.
