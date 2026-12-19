@@ -344,12 +344,12 @@ def Section18InitialSubmissionsFullyVerified
 theorem section18_initial_submission_verification_requires_ndpp_record
     (e : Section18InitialSubmissionEvidence)
     (h : Section18InitialSubmissionsFullyVerified e) :
-    e.ndppFirstParliamentarySubmissionRecordObtained := h.2.2.1
+    e.ndppFirstParliamentarySubmissionRecordObtained := h.2.2.2.2.1
 
 theorem section18_initial_submission_verification_requires_saps_record
     (e : Section18InitialSubmissionEvidence)
     (h : Section18InitialSubmissionsFullyVerified e) :
-    e.sapsFirstParliamentarySubmissionRecordObtained := h.2.2.2.2.2.2.1
+    e.sapsFirstParliamentarySubmissionRecordObtained := h.2.2.2.2.2.2.2.2.1
 
 inductive Section18ReportingAuthority
   | secretariat
