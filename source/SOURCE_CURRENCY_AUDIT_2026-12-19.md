@@ -1,113 +1,106 @@
-# Source currency audit — 19 December 2026
+# Source currency and amendment audit — 19 December 2026
 
 **Review date:** 19 December 2026 (South African time)  
-**Review scope:** targeted official-source refresh for commencement, ministerial responsibility, regulations and prescribed forms.  
-**Result:** new source evidence recorded; this is not a complete Gazette-currency certificate.
+**Scope:** targeted official-source refresh for the principal Act's amendment chronology, commencement, ministerial responsibility, regulations, prescribed forms and operational instruments.  
+**Result:** source/model increments recorded below. This is **not** a complete Gazette-currency certificate or independent legal opinion.
 
-## Findings
+## 1. Principal Act — amendment and commencement chronology
 
-### 1. Proclamation 199 of 2024 — transfer of ministerial responsibility
+The Domestic Violence Act 116 of 1998 was assented to on 20 November 1998, published in Government Gazette 19537 on 2 December 1998 and commenced on 15 December 1999 under Proclamation R97, GG 20469.
 
-Government Gazette 51368 of 11 October 2024, Proclamation 199 of 2024, made under section 97 of the Constitution, transfers the administration and powers/functions for the Domestic Violence Act 116 of 1998 from the Minister of Justice and Correctional Services to the Minister of Justice and Constitutional Development.
+The amendment chronology reflected in the consolidated Act is:
 
-Official source: https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf (the Domestic Violence Act entry appears in the schedule at Gazette page 242).
+| Amending instrument | Operative change to DVA | Commencement |
+|---|---|---|
+| Judicial Matters Second Amendment Act 55 of 2003, s 19 | Inserted DVA s 5(1A), permitting a Family Advocate investigation in the specified circumstances. | 31 March 2005, Proc R13, GG 27406. |
+| Jurisdiction of Regional Courts Amendment Act 31 of 2008, s 10(2) | Substituted the DVA definition of “court”. | 9 August 2010, Proc R41, GG 33448. |
+| Independent Police Investigative Directorate Act 1 of 2011, s 36(1) | Substituted DVA s 18(4) and amended s 18(5)(c)–(d). | 1 April 2012, Proc R3, GG 35018. |
+| Domestic Violence Amendment Act 14 of 2021 | Extensive substantive and procedural amendments, including definitions, protection-order process, service, offences, prosecution/SAPS duties, s 18A, s 18B and s 19A. | Section 26 (inserting s 19A): 28 January 2022. Most remaining provisions: 14 April 2023, Proc R117, GG 48419. Section 12 (s 6A) remains to be proclaimed. |
+| Judicial Matters Amendment Act 15 of 2023, s 19 | Substituted DVA s 17(1)(d), extending the false-statement offence to a declaration relating to any application under the Act, in addition to the s 8(4)(a) affidavit. | 3 April 2024, on publication in GG 50430. |
 
-**Legal treatment:** this is a transfer of administration and statutory powers/functions, not an amendment to the substantive text of the Domestic Violence Act. It affects the responsible-minister metadata and interpretation of later references to the minister responsible for administering the Act. It does not transfer the statutory functions assigned to the NDPP, SAPS National Commissioner, five section 18B Directors-General, or Director-General: Justice.
+The repository's consolidated Act text is dated 3 April 2024. The Justice Department's hosted principal Act page and the separate amendment instruments must be read together; do not describe a 2023-only consolidation as current. The s 17(1)(d) amendment is modelled in `DomesticViolence/Offences.lean` with regression coverage. Historical statutory dates were corrected: the s 19A 12-month submission date is 25 January 2023 (assent date 25 January 2022), and the first s 18(5) six-month report deadline measured from the principal Act's commencement was 15 June 2000, not a deadline reset by the 2021 Amendment Act.
 
-**Model impact:** the existing generic `minister` actor and `ministerResponsibleForJustice` office descriptions should be versioned to distinguish the pre-transfer and post-transfer office-holder. No historical source text should be silently rewritten. A follow-on typed office/portfolio model and regression tests remain open.
+Official sources:
+- Principal Act: https://www.gov.za/documents/domestic-violence-act
+- Judicial Matters Second Amendment Act 55 of 2003: https://www.justice.gov.za/legislation/acts/2003-055-Judicial-Matters-Second-Amendment-Act.pdf
+- Jurisdiction of Regional Courts Amendment Act 31 of 2008: https://www.gov.za/documents/jurisdiction-regional-courts-amendment-act
+- Independent Police Investigative Directorate Act 1 of 2011: https://www.gov.za/documents/independent-police-investigative-directorate-act
+- Domestic Violence Amendment Act 14 of 2021: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Judicial Matters Amendment Act 15 of 2023: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
 
-### 2. Current Justice Department prescribed-forms index
+## 2. Section 6A commencement
 
-The Department of Justice domestic-violence forms page was checked on 19 December 2026:
+Proclamation 117 of 2023 brought the 2021 Amendment Act into force on 14 April 2023 except section 6A. A bounded search of the official Justice constitutional-amendments index and Gazette sources through 19 December 2026 located no later proclamation expressly commencing section 6A. The model retains `awaitingProclamation`.
 
-https://www.justice.gov.za/forms/form_dva.htm
-
-It identifies Forms 1–6 as public-facing forms and marks Form 6 as updated 7 March 2025. It then separately labels a set of forms as issued by court officials only, including Forms 10, 12–17, 20, 22–23, 25, 27–33, 36–37, 39–40 and 42.
-
-The official page does not display every numerical form from 1 through 42 as an available downloadable form. Consequently, a field-level schema programme must be based on the actual extant prescribed forms and their intended issuers, not assume that every integer in the range is a separate applicant-completed form. The official regulations and Gazette Annexure remain the authoritative form source; the departmental index is current administrative status evidence.
-
-### 3. Section 6A commencement
-
-The official commencement evidence located remains Proclamation 117 of 2023, which expressly brought the 2021 Amendment Act into force except section 6A. No later official proclamation expressly commencing section 6A was located in this targeted review.
+This is a dated, bounded search result, not proof that no later instrument exists outside the sources searched. A complete Gazette-by-Gazette search remains open.
 
 Official source: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 
-**Model treatment:** retain `awaitingProclamation`. Absence from this targeted search is not proof that no later proclamation exists. A complete Gazette index review remains open.
+## 3. Ministerial responsibility — Proclamation 199 of 2024
 
-### 4. Regulations and amendments located
+Government Gazette 51368 of 11 October 2024, Proclamation 199 of 2024, transfers the administration and powers/functions for the DVA from the Minister of Justice and Correctional Services to the Minister of Justice and Constitutional Development. The transfer took effect immediately before the President assumed office on 19 June 2024; Gazette publication is not the effective date.
 
-The targeted source refresh located the original Domestic Violence Regulations, 2022 (R.3289, 14 April 2023), amendment R.5966 (7 March 2025), and amendment R.7372 (17 April 2026). The Justice Department form page continues to point to the 2022 Regulations and identifies Form 6 as updated on 7 March 2025. No later DVA regulations amendment was located in this targeted review.
+The transfer is modelled as an effective-dated ministerial-responsibility interval in `DomesticViolence/Institutions.lean`, with boundary regressions. It does not transfer statutory functions assigned to the NDPP, SAPS National Commissioner, the five section 18B Directors-General or the Director-General: Justice. A bounded search of the official Justice constitutional-amendments index did not identify a later section 97 transfer of this portfolio through 19 December 2026; this is not proof of absence outside the searched index.
 
-Sources:
+Official sources:
+- Proclamation 199: https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf
+- Justice constitutional amendments index: https://www.justice.gov.za/legislation/constitution/amendments.html
+
+## 4. Domestic Violence Regulations, 2022 and amendments
+
+The 37 regulations in R.3289 (GG 48428, 14 April 2023) now have typed model coverage: regulation 1 definitions/original-document/sign rules in `DomesticViolence/Regulations.lean`; substantive predicates for regulations 2–37 in `DomesticViolence/RegulationSemantics.lean`. The model includes the Form 16–42 sequence and the reporting, service, return, alternative-service, ECSP, warrant, breach, appeal/review, assistance and transitional branches.
+
+R.5966 (GG 52228, 7 March 2025) amended regulation 7 and prescribed the separate Form 6A office-use document. The model contains 53 Form 6A semantic fields with group, datatype, applicability, office-use-only privacy and fixed row-count metadata (four affected-person rows and two witness rows). The non-service-on-respondent invariant is enforced.
+
+R.7372 (GG 54519, 17 April 2026) inserted the regulation 1(1) definition of “sign”: affixing/appending a signature, including an electronic signature comprising the signer's initial or name in any font/style/size intended to serve as a signature, and an advanced electronic signature under ECTA 25 of 2002. The model requires affixing/appending plus one of the two statutory routes; detached marks are rejected by regression.
+
+All 37 regulations have typed model coverage, but C1 remains **PARTIAL** pending paragraph-by-paragraph legal reconciliation, form crosswalk validation, the section 13(1)(b) interface, current overlays and independent South African legal review. Typed predicates do not prove that every statutory nuance has been captured.
+
+Official sources:
 - R.3289: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf
 - R.5966: https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf
 - R.7372: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
 
-The R.7372 amendment inserts the regulation 1 definition of “sign”; it does not itself commence section 6A.
+## 5. Prescribed forms
 
-## Explicit limitations
+The Justice Department forms index was refreshed on 19 December 2026. It identifies 19 public-facing forms and 23 forms issued by court officials; Form 6 is marked updated 7 March 2025. Form 6A is separately treated as an office-use-only attachment and not an ordinary public-facing form.
 
-This audit did not establish:
-- publication and commencement of all five departments' section 18B directives;
-- completion of section 19A reports or subsequent reporting intervals;
-- all six-monthly section 18(5) reports;
-- a complete official Gazette search across every relevant department and every Gazette issue through 19 December 2026;
-- page-by-page reconciliation of the principal Act and Schedule;
-- paragraph-level formalisation of all instruments or forms; or
-- independent legal review.
-
-## Required follow-up
-
-1. Add a typed, effective-dated ministerial responsibility record for Proclamation 199 of 2024 and verify any later transfer.
-2. Obtain the actual section 18B directive set and parliamentary/Gazette evidence.
-3. Obtain section 19A and section 18(5) reports and record each reporting interval separately.
-4. Build form schemas from the actual official PDF forms, with issuer/recipient and service classification.
-5. Complete the Gazette-by-Gazette amendment and commencement audit.
-
-
-### 5. Current prescribed-form availability index
-
-The Department of Justice forms index was refreshed on 19 December 2026. It lists 19 public-facing forms and 23 forms issued by court officials. Form 6A is separately treated as an office-use-only attachment and is not listed as an ordinary public-facing form. The classification and source hierarchy are preserved in [forms-index-2026-12-19.md](forms-index-2026-12-19.md), and all 43 repository form entries are assigned one of the three classes in the Lean model. This does not yet model recipients, procedural stages, service paths or fields for the remaining forms.
-
-
-### 5. Current official source refresh — forms and National Instruction
-
-The live Justice Department page was checked again on 19 December 2026. It lists 19 public-facing forms (Forms 1–9, 11, 18, 19, 21, 24, 26, 34, 35, 38 and 41), then expressly labels 23 further forms as issued by court officials only. Form 6 is marked updated 7 March 2025. The page says the forms are currently plain PDFs taken from the 2022 Regulations. This confirms the distribution classification already encoded; it does not supply field-level schemas.
-
-The official Government-hosted R.3364 notice (GG 48517, 4 May 2023) and complete National Instruction confirm V04.00, effective 24 April 2023, amended by Consolidation Notice 06 of 2023, 57 pages. The source record is [national-instruction-7-1999-r3364.md](national-instruction-7-1999-r3364.md). Paragraph-level formalisation remains outstanding.
+The repository now has structured content/field inventories for all Annexure Forms 1–42. Form 6A has a separate 53-field typed model. These are inventories, not complete executable schemas: exact field types/choice values, requiredness, conditional visibility, validation, page coordinates, privacy routing and end-to-end form scenarios remain outstanding.
 
 Sources:
-- https://justice.gov.za/forms/form_dva.htm
-- https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
-- https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
+- Justice forms index: https://www.justice.gov.za/forms/form_dva.htm
+- Form 6A/R.5966: https://justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf
 
+## 6. Reporting, directives and parliamentary evidence
 
-### 6. Judicial Matters Amendment Act 15 of 2023 — missed operative change identified
+- **Section 18(5):** the first six-month report deadline is 15 June 2000, measured from the principal Act's commencement. Later six-month periods must be tracked separately.
+- **Section 18A/R.3282:** the nine section 18A directives have a source record and typed model. Section 18A(2) requires prior submission to Parliament before the directives take effect. The parliamentary evidence/date for that pre-effect submission remains unresolved; Gazette publication alone is not treated as proof of legal effect.
+- **Section 18B:** no complete final set of the five departmental directives was located in the bounded official-source search. Drafts, consultation documents, questions/answers and announcements are not treated as final published directives. The functionary qualification model preserves the DG Health designation conditions and the separate Ministerial Gazette designation route.
+- **Section 19A:** the statutory 12-month submission deadline is 25 January 2023; the first failure report was due before the end of February 2023. The required reports and later reporting records remain outstanding in the official-source corpus.
+- **Section 18(5)(c)–(d):** six-monthly Secretariat and SAPS National Commissioner reports remain to be acquired and mapped.
 
-A fresh amendment review located section 19 of the Judicial Matters Amendment Act 15 of 2023 (GG 50430, 3 April 2024). It substituted section 17(1)(d) of the Domestic Violence Act to add a **declaration relating to any application contemplated in the Act** to the existing section 8(4)(a) affidavit route. The false statement must be wilful and material. The Act commenced on publication, 3 April 2024.
+## 7. SAPS National Instruction 7/1999
 
-This amendment is not reflected in the Justice-hosted principal Act consolidation, which still labels itself updated to GG 48419 (14 April 2023). The repository model has been corrected in `DomesticViolence/Offences.lean`, with a regression example and source record `source/judicial-matters-amendment-act-15-2023-domestic-violence.md`.
+The official Government-hosted R.3364 notice (GG 48517, 4 May 2023) and the complete National Instruction confirm V04.00, effective 24 April 2023, amended by Consolidation Notice 06 of 2023, 57 pages. Selected operational clusters are modelled, including station support, third-party dispatch, Forms 2/3, shelter/medical assistance, safety-monitoring returns, incident records, monthly reporting and provincial oversight. Three material textual discrepancies are recorded in `DomesticViolence/NationalInstructionAudit.lean` and the source audit; they remain unresolved by authoritative SAPS/legal clarification. Paragraph-level coverage remains partial.
 
 Official sources:
-- https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
-- https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm
+- R.3364: https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
+- National Instruction: https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
 
-**Currency consequence:** the previous description of the 2023 Justice consolidation as the current operative text was incomplete. The amendment chronology must include Act 15 of 2023 and the principal Act must be reconstructed from the base consolidation plus subsequent amendment Acts/Gazettes. This is a targeted amendment finding, not a complete Gazette-currency certificate.
+## 8. Other delegated instruments
 
+R.3281 (ECSP tariff determination), R.3283 (weapon-value determination) and R.3364 (National Instruction) are registered. R.3282 has a nine-directive model, but its pre-effect parliamentary-submission evidence remains unresolved. R.3281/R.3283 effective-date and later-amendment currency checks and R.3364 paragraph-level modelling remain open. The delegated-instrument register records the current evidence and limitations.
 
-### 7. Ministerial transfer cross-check and bounded subsequent-instrument search
+## 9. Explicit limitations and required follow-up
 
-The official Proclamation 199 of 2024 PDF was checked directly. Its operative clause transfers the administration and statutory powers/functions listed in the schedule from the former Cabinet member immediately before the President assumed office on 19 June 2024 to the successor Cabinet member. The Domestic Violence Act entry is on Gazette page 242 and names the Minister of Justice and Correctional Services as transferor and the Minister of Justice and Constitutional Development as transferee. The Gazette publication date (11 October 2024) is therefore not the effective date used by the model.
+This audit did not establish:
+- complete Gazette-by-Gazette currency for every relevant department and every Gazette issue through 19 December 2026;
+- publication and legal effect of all five departments' section 18B directives;
+- completion of section 19A reports or subsequent reporting intervals;
+- all six-monthly section 18(5) reports;
+- full paragraph-by-paragraph legal reconciliation of the principal Act, Schedule and all regulations;
+- complete field-level executable schemas for Forms 1–42 and Form 6A;
+- complete external-enactment provision interfaces/effective intervals; or
+- independent South African legal review.
 
-The official Justice constitutional amendments index was also checked for subsequent section 97 transfer instruments. It lists the relevant 2024 transfer proclamations but the bounded search did not identify a later transfer of the Domestic Violence Act portfolio through 19 December 2026. This is a dated search result, not proof that no later instrument exists outside the searched index. The model retains the 19 June 2024 effective date and the repository-wide Gazette currency audit remains open.
-
-Official evidence:
-- Proclamation 199 of 2024, GG 51368, schedule p. 242: https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf
-- Justice constitutional amendments index: https://www.justice.gov.za/legislation/constitution/amendments.html
-
-
-### 8. Domestic Violence Regulations amendment — R.7372 of 2026
-
-Government Notice R.7372, GG 54519, 17 April 2026, inserted a definition of “sign” into regulation 1(1). It covers affixing/appending a signature, including an electronic signature comprising the signer's initial or name in any font/style/size intended as a signature, and an advanced electronic signature under ECTA 25 of 2002. Regulations.lean now models the affixing/appending condition separately from intention and ECTA qualification, with a regression that rejects a detached mark. The full Gazette amendment is recorded in source/r3289-regulations-full-formalisation.md.
-
-Official source: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
+The controlling task map is `docs/OUTSTANDING_WORK_CHECKLIST.md`; progress and exact-code CI evidence are recorded in `docs/COMPLETION_PROGRESS.md`.
