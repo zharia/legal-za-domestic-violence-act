@@ -1811,3 +1811,15 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - No new transcription discrepancy was identified. No Lean declarations, ontology entries or tests changed. The amendment and commencement conclusions remain unchanged.
 
 **Verification boundary:** targeted visual page-image inspection, not a complete character-level redline. Exact parent-head CI run [50554175309](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50554175309) passed for parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; this documentation-only increment requires its own exact-head CI run. A1/A2 remain open.
+
+
+## A1 — Section 3 Gazette transcription corrections (20 December 2026)
+
+**DVA anchors:** s 3(2), s 3(3)(b)(iii) and (c). **Acceptance advanced:** correct verified text/paragraph-structure defects against the amending Gazette page image and record their provenance.
+
+- Corrected s 3(2) from “who they” to the Gazette wording “whom they”.
+- Restored s 3(3)(c) as a separate paragraph; s 3(3)(b)(iii) now ends “if applicable; and”, followed by the separate further-assistance duty in paragraph (c).
+- Source: Act 14/2021, GG 45824, printed p. 20, PDF page 10. The corrections are recorded in `source/sections-2-and-3-historical-text-lineage-audit.md` and `source/original-act-gazette-reconciliation.md`.
+- No Lean, ontology or test changes were made. The changes correct transcription/structure only and do not alter the model's legal propositions.
+
+**Verification boundary:** visually checked against the official Gazette page image; no full token-level redline or exact-head CI success is claimed. A1/A2 remain open.
