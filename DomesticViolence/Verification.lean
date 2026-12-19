@@ -1472,7 +1472,7 @@ example : dvaEnactmentChronology.length = 8 :=
 
 example :
     ∃ event ∈ dvaEnactmentChronology,
-      event.commencementDate = ⟨2022,1,28⟩ ∧
+      event.commencementDate = some ⟨2022,1,28⟩ ∧
       event.targets = [.section19A] :=
   dva_amendment_2021_s19a_commenced_on_assent
 
@@ -1484,7 +1484,7 @@ example :
 
 example :
     ∃ event ∈ dvaEnactmentChronology,
-      event.commencementDate = ⟨2024,4,3⟩ ∧
+      event.commencementDate = some ⟨2024,4,3⟩ ∧
       event.targets = [.section17_1_d] :=
   judicial_matters_2024_amends_false_declaration_offence
 
@@ -1499,22 +1499,22 @@ example :
     ∃ form ∈ prescribedForms1To42,
       form.number = 13 ∧
       form.title =
-        "Notice to respondent to show cause (submit reasons) why protection order should not be issued" := by
-  decide
+        "Notice to respondent to show cause (submit reasons) why protection order should not be issued" :=
+  prescribed_form_13_exact_title
 
 example :
     ∃ form ∈ prescribedForms1To42,
       form.number = 25 ∧
       form.title =
-        "Request for additional evidence from electronic communications service provider regarding application to set aside or amend court order" := by
-  decide
+        "Request for additional evidence from electronic communications service provider regarding application to set aside or amend court order" :=
+  prescribed_form_25_exact_title
 
 example :
     ∃ form ∈ prescribedForms1To42,
       form.number = 37 ∧
       form.title =
-        "Information to station commander and National Commissioner of South African Police Service of final protection order" := by
-  decide
+        "Information to station commander and National Commissioner of South African Police Service of final protection order" :=
+  prescribed_form_37_exact_title
 
 example :
     ∃ entry ∈ r3289RegulationRegister,
