@@ -39,3 +39,6 @@ Official Justice consolidation, section 1, lines 122–134 and 168–178:
 https://justice.gov.za/legislation/acts/1998-116.pdf
 
 The consolidated Act's section 1 definition is source text; the model records a legal determination as an input and does not decide whether the evidence justifies that conclusion in an actual case.
+
+
+The route object is also bound to the complainant and respondent identities in the underlying DomesticRelationship value. The Verification suite accepts a matching-party route and rejects a route whose respondent identity differs from the relationship record. This prevents a close-relationship finding for one pair from being reused to establish the statutory relationship for another pair.
