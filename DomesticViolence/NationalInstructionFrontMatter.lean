@@ -280,8 +280,8 @@ theorem national_instruction_definition_count :
     nationalInstructionDefinitionTerms.length = 23 := by decide
 
 theorem national_instruction_definition_anchor_count :
-    nationalInstructionDefinitionTerms.map
-      NationalInstructionDefinitionTerm.semanticAnchor |>.length = 23 := by decide
+    (nationalInstructionDefinitionTerms.map
+      NationalInstructionDefinitionTerm.semanticAnchor).length = 23 := by decide
 
 theorem national_instruction_topic_1_to_5_page_map :
     NationalInstructionFrontMatterTopic.background.printedPages = [2] ∧
