@@ -936,3 +936,6 @@ Extended `DomesticViolence/Form6CurrentVersion.lean` with a total mapping from e
 Updated the Form 6 source audit, D2 checklist, traceability and README. This is a material D2 increment, not closure: exact PDF coordinates, complete required/optional/conditional status, field datatypes, validation, actors/stages and end-to-end Form 6/Form 6A information-flow scenarios remain outstanding.
 
 **Code commits:** `a78b92d9633ba5fe0bb9587d53df6836ee09494b` and `95878272f4ca058680ef3b13fc28835c0571ab80`. Exact-head CI is pending; no pass is claimed.
+
+
+**Verification passed:** code commit `95878272f4ca058680ef3b13fc28835c0571ab80` passed exact-head pinned Lean CI [run 50503871082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503871082). The full aggregate build, executable model inventory, whitespace gate and proof-hole scan passed. This verifies the new Form 6 section/page locators and source-qualification regressions. Documentation-only synchronisation commits followed; the final documentation head has its own CI run.
