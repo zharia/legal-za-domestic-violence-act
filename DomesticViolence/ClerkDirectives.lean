@@ -228,7 +228,6 @@ def R3282DisciplinaryConsequence (f : R3282DisciplinaryFacts) : Prop :=
 
 theorem r3282_failure_by_clerk_is_misconduct
     (f : R3282DisciplinaryFacts)
-    (hrole : f.role = R3282ResponsibleRole.clerkOfCourt)
     (hfailure : f.failedToComplyWithDirective)
     (h : R3282DisciplinaryConsequence f) :
     f.misconductConstituted := (h hfailure).1
