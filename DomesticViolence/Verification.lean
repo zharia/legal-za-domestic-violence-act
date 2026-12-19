@@ -3139,7 +3139,7 @@ example :
     NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        reasonableEndeavourToObtainSufficientIncidentInformation := True,
+        endeavourMadeToObtainSufficientIncidentInformation := True,
         vehicleDispatchedWithoutUnreasonableDelay := True,
         appropriateRadioControlUnitOrStationUsed := True,
         crewInformedOfViolenceOrThreat := True,
@@ -3155,7 +3155,7 @@ example :
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        reasonableEndeavourToObtainSufficientIncidentInformation := True,
+        endeavourMadeToObtainSufficientIncidentInformation := True,
         vehicleDispatchedWithoutUnreasonableDelay := True,
         appropriateRadioControlUnitOrStationUsed := True,
         crewInformedOfViolenceOrThreat := True,
@@ -3177,7 +3177,7 @@ example :
     NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := False,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        reasonableEndeavourToObtainSufficientIncidentInformation := False,
+        endeavourMadeToObtainSufficientIncidentInformation := False,
         vehicleDispatchedWithoutUnreasonableDelay := False,
         appropriateRadioControlUnitOrStationUsed := False,
         crewInformedOfViolenceOrThreat := False,
@@ -3196,7 +3196,7 @@ example :
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := False,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        reasonableEndeavourToObtainSufficientIncidentInformation := False,
+        endeavourMadeToObtainSufficientIncidentInformation := False,
         vehicleDispatchedWithoutUnreasonableDelay := False,
         appropriateRadioControlUnitOrStationUsed := False,
         crewInformedOfViolenceOrThreat := False,
@@ -3218,7 +3218,7 @@ example :
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := False,
         inPersonReportByOtherThanComplainantAtCSC := False,
-        reasonableEndeavourToObtainSufficientIncidentInformation := False,
+        endeavourMadeToObtainSufficientIncidentInformation := False,
         vehicleDispatchedWithoutUnreasonableDelay := False,
         appropriateRadioControlUnitOrStationUsed := False,
         crewInformedOfViolenceOrThreat := False,
@@ -6075,7 +6075,7 @@ example :
     NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True
         inPersonReportByOtherThanComplainantAtCSC := False
-        reasonableEndeavourToObtainSufficientIncidentInformation := True
+        endeavourMadeToObtainSufficientIncidentInformation := True
         vehicleDispatchedWithoutUnreasonableDelay := True
         appropriateRadioControlUnitOrStationUsed := True
         crewInformedOfViolenceOrThreat := True
@@ -6097,7 +6097,7 @@ example :
     ¬ NIComplaintIntakeDispatchCompliant
       { telephoneReportByComplainantOrOtherPerson := True
         inPersonReportByOtherThanComplainantAtCSC := False
-        reasonableEndeavourToObtainSufficientIncidentInformation := False
+        endeavourMadeToObtainSufficientIncidentInformation := False
         vehicleDispatchedWithoutUnreasonableDelay := True
         appropriateRadioControlUnitOrStationUsed := True
         crewInformedOfViolenceOrThreat := True
