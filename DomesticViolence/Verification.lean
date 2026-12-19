@@ -558,7 +558,9 @@ within what is reasonably necessary; force is not modelled as mandatory. -/
 example (f : Section4AMonitoringTerms)
     (hForceUsed : f.forceUsedToOvercomeResistance)
     (h : Section4AMonitoringTermsCompliant f) :
-    f.forceWithinReasonableNecessity :=
+    f.entryActionIncludedInNotice ∧
+      f.memberPreventedFromSeeingComplainant ∧
+      f.forceWithinReasonableNecessity :=
   section4a_force_must_be_reasonably_necessary f hForceUsed h
 
 /-- Section 4A(8): the confidential annexure is not served on the respondent. -/
