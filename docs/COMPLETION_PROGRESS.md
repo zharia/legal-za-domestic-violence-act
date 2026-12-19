@@ -1037,3 +1037,14 @@ Added `NIParagraph15_2WeaponCategory` and `NICourtOrderedWeaponSeizureFacts`. Th
 The available official-PDF text rendering says "initiation firearm" in topic 15(2)(b), whereas topic 5(w) and the FCA category use "imitation firearm". The formalisation preserves the topic 15(2) wording as `initiationFirearmAsPrinted` rather than silently correcting it; added unresolved issue U-051 for authoritative page-image/erratum or SAPS clarification. Updated source audit, traceability, checklist and README.
 
 **Code commits:** `c97486cebd2d5bb1ce98639c225fbe570091660c`, `6880328e7f90ad1461acac1173a419cf5f6a2a57`. Exact-head CI pending.
+
+
+## C8 — National Instruction topic 15(5) property collection (19 December 2026)
+
+Formalised topic 15(5), printed pp. 43–44. The new model limits accompaniment to the place and property specified in the protection order; makes complainant safety, not ownership adjudication, the member's purpose; requires audible demand and notice of purpose before entry into a private dwelling; requires reasonable alternative scheduling where the member cannot attend immediately and no other peace officer is available; and models the contempt consequence and conditional force/arrest powers after refusal. Force actually used must be reasonably necessary to overcome resistance. Added positive/negative regressions.
+
+Updated the topic 15 source audit, traceability, C8 checklist and README. Topic 15 remains an expanded cluster rather than a claim of complete paragraph-level closure: topic 15(3) warrant/affidavit and Form 36 paths and topic 15(4) full service-route/deadline and recordkeeping details remain open.
+
+Official source: [National Instruction V04.00, topic 15(5)](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
+
+**Code commits:** `98e0dd994d2afc2a6b29fb4acb6c4c0a3974bb89`, `4ca5aac63199a26113cdd85b4d309438ca0db154`, `7911ca04c0ed0e103bc8f40c525a00fd6d6bb44a`, `b8c204e23eeefb1e0e718a8e9e766c9d50505f4a`. Exact-head CI pending.
