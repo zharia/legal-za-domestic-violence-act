@@ -470,7 +470,6 @@ inductive Form6AFieldDataType
   | emailAddress
   | contactDetails
   | socialMediaHandle
-  | yesNoChoice
   | attachment
   | personAgeRelationshipRow
   | witnessContactRow
@@ -627,6 +626,13 @@ theorem form6a_every_field_has_a_source_page :
 theorem form6a_all_field_locators_remain_office_only :
     form6AFields.all
       (fun f => f.privacy = .officeUseOnlyNotForRespondentService) := by decide
+
+theorem form6a_controlled_choice_inventory_is_limited_to_consent_exceptions :
+    [Form6AField.consentExceptionChildCannotBringApplication,
+      .consentExceptionPersonWithMentalDisability,
+      .consentExceptionUnconscious].all
+        (fun f => f.dataType = .controlledChoice) = true ∧
+    form6AFields.all (fun f => f.dataType ≠ .yesNoChoice) = true := by decide
 
 theorem form6a_field_inventory_count : form6AFields.length = 53 := by decide
 
