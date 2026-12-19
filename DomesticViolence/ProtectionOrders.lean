@@ -217,7 +217,8 @@ structure Section8BreachAssessmentFacts where
 
 def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :=
   f.warrantAndPrescribedBreachAffidavitPresented →
-    (f.riskToSafetyHealthWellbeingOrPropertyConsidered ∧
+    (f.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
+      f.riskToSafetyHealthWellbeingOrPropertyConsidered ∧
       f.seriousnessOfAllegedBreachConsidered ∧
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered ∧
