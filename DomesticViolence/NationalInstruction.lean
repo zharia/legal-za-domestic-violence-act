@@ -1395,6 +1395,7 @@ structure NIPropertyCollectionAssistanceFacts where
   propertySpecifiedInProtectionOrder : Prop
   memberAccompaniesComplainant : Prop
   reasonableSafetyStepsTakenDuringCollection : Prop
+  memberInvolvedInOwnershipDispute : Prop
   privateDwellingToBeEntered : Prop
   audibleDemandForAdmissionMade : Prop
   occupantInformedOfPurposeOfEntry : Prop
@@ -1410,7 +1411,8 @@ def NIPropertyCollectionAssistanceCompliant
       (f.collectionPlaceSpecifiedInProtectionOrder ∧
        f.propertySpecifiedInProtectionOrder ∧
        f.memberAccompaniesComplainant ∧
-       f.reasonableSafetyStepsTakenDuringCollection)) ∧
+       f.reasonableSafetyStepsTakenDuringCollection ∧
+       ¬ f.memberInvolvedInOwnershipDispute)) ∧
   (f.memberAccompaniesComplainant ∧ f.privateDwellingToBeEntered →
     (f.audibleDemandForAdmissionMade ∧
       f.occupantInformedOfPurposeOfEntry)) ∧
