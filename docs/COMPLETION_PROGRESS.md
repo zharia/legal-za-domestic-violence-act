@@ -456,7 +456,7 @@ The official Justice Ministerial oral replies and National Assembly Hansard for 
 
 Added `Section18PolicyInstrumentEvidence` to `DomesticViolence/Prosecution.lean` so complete verification requires the NDPP issue, both consultation stages, full directive text, official parliamentary tabling record/date and current-version/amendment check. Added source register `source/section-18-prosecution-policy-directives-status-2026-12-19.md` and regression projections preventing the ministerial statement from being mistaken for possession of the full instrument.
 
-The statutory first-submission deadline under s 18(5)(a) was 14 October 2023. The Minister's statement places tabling in 2025, but without an exact date and record the precise delay and compliance implications are not yet established. **C7 remains OPEN** pending the primary instrument and tabling/issue records.
+**Correction (19 December 2026):** the statutory first-submission deadline under s 18(5)(a) was 15 June 2000, six months after the principal Act commenced on 15 December 1999. Act 14 of 2021 did not amend the commencement wording or reset that deadline. The Minister's statement places a later tabling event in 2025, but does not establish whether those were the first policy/directives contemplated by s 18(5)(a). **C7 remains OPEN** pending the primary instrument and tabling/issue records.
 
 
 ## National Instruction 7/1999 V04.00 source audit — 19 December 2026
