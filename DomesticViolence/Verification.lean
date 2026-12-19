@@ -3238,9 +3238,15 @@ independent station-level obligation. -/
 example :
     NIAdultReporterConfidentialityCompliant
       { adultReportMade := True,
+        interestsOfJusticeRequireDisclosure := False,
         reporterIdentityKeptConfidential := True } ∧
     ¬ NIAdultReporterConfidentialityCompliant
       { adultReportMade := True,
+        interestsOfJusticeRequireDisclosure := False,
+        reporterIdentityKeptConfidential := False } ∧
+    NIAdultReporterConfidentialityCompliant
+      { adultReportMade := True,
+        interestsOfJusticeRequireDisclosure := True,
         reporterIdentityKeptConfidential := False } ∧
     NIStationDomesticViolenceTrainingCompliant
       { membersUndergoRegularDomesticViolenceTraining := True } := by
@@ -3337,6 +3343,7 @@ example :
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
         submissionRoute := NIReportingSubmissionRoute.handToPoliceOfficial
+        reporterIdentityDisclosureRequiredByInterestsOfJustice := False
         adultReporterIdentityKeptConfidential := True } := by
   simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger,
@@ -3367,12 +3374,44 @@ example :
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
         submissionRoute := NIReportingSubmissionRoute.electronicallyToSocialWorker
+        reporterIdentityDisclosureRequiredByInterestsOfJustice := False
         adultReporterIdentityKeptConfidential := False } := by
   simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger,
     ReasonableGroundsAssessment.AdultReporterDetermined]
 
 
+/-- The Act's section 2B(3)(b) interests-of-justice exception remains
+available: disclosure does not breach the confidentiality safeguard
+where the statutory exception applies. -/
+example :
+    NISection2BForm3ImplementationCompliant
+      { statutoryReport := {
+          notSection2AFunctionaryCircumstances := True
+          reporterIsAdult := True
+          protectedClass := .olderPerson
+          knows := True
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .adultReporter
+            beliefOnReasonableGrounds := False
+            suspicionOnReasonableGrounds := False }
+          reportMadeAsSoonAsPossible := True
+          prescribedFormUsed := True
+          reasonsRecorded := True
+          recipient := .sapsMember
+          submittedInPrescribedManner := True }
+        Form3AffidavitCompleted := True
+        submissionRoute := NIReportingSubmissionRoute.handToPoliceOfficial
+        reporterIdentityDisclosureRequiredByInterestsOfJustice := True
+        adultReporterIdentityKeptConfidential := False } := by
+  simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
 /-! ## Form 6A respondent-service information-flow boundary regressions -/
 
 /-- A compliant Form 6A office-use record may contain the prescribed field
