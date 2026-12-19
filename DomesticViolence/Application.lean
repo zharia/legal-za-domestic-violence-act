@@ -192,19 +192,19 @@ on oath or affirmation in the application and any additional evidence.
 Issuance remains discretionary ("may"). -/
 structure Section4ANoticeIssuanceFacts where
   informationOnOathOrAffirmation : Prop
-  reasonableGroundsJointResidence : Prop
-  reasonableGroundsToSuspectPersonalSafetyThreat : Prop
+  reasonableGroundsJointResidence : ReasonableBeliefAssessment
+  reasonableGroundsToSuspectPersonalSafetyThreat : ReasonableSuspicionAssessment
 
 def Section4ANoticeIssuanceGateway (f : Section4ANoticeIssuanceFacts) : Prop :=
   f.informationOnOathOrAffirmation ∧
-    f.reasonableGroundsJointResidence ∧
-    f.reasonableGroundsToSuspectPersonalSafetyThreat
+    f.reasonableGroundsJointResidence.CourtDetermined ∧
+    f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined
 
 theorem section4a_notice_requires_both_safety_and_residence_grounds
     (f : Section4ANoticeIssuanceFacts)
     (h : Section4ANoticeIssuanceGateway f) :
-    f.reasonableGroundsJointResidence ∧
-      f.reasonableGroundsToSuspectPersonalSafetyThreat := ⟨h.2.1, h.2.2⟩
+    f.reasonableGroundsJointResidence.CourtDetermined ∧
+      f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined := ⟨h.2.1, h.2.2⟩
 
 /-- Section 4A(7): the court may direct the station commander to deploy a
 subordinate member for a specified period and subject to specified conditions.
