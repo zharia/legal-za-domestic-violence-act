@@ -208,6 +208,126 @@ example (f : RepresentativeApplicationFacts)
       ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid :=
   representative_application_requires_consent_or_statutory_exception f h
 
+/-! ## Evidence-backed open-textured standards -/
+
+example :
+    RepresentativeApplicationPermitted
+      { applicantIsFunctionary := False
+        applicantMaterialInterestAssessment := some
+          { basis :=
+              { evidenceSourceIdentified := True
+                factsAvailableAtDecision := True
+                relevantFactorsConsidered := True
+                reasonsRecorded := True }
+            assessedBy := .applicant
+            interestRelatesToComplainantWellbeing := True
+            assessmentConcludesMaterialInterest := True }
+        writtenConsentOfComplainant := True
+        complainantIsChild := False
+        childBestInterestsAssessment := none
+        inabilityToConsentJudicialOpinion := none } := by
+  simp [RepresentativeApplicationPermitted, MaterialInterestAssessment.Valid,
+    OpenTexturedEvidenceBasis.Supported]
+
+example :
+    RepresentativeApplicationPermitted
+      { applicantIsFunctionary := True
+        applicantMaterialInterestAssessment := none
+        writtenConsentOfComplainant := False
+        complainantIsChild := True
+        childBestInterestsAssessment := some
+          { basis :=
+              { evidenceSourceIdentified := True
+                factsAvailableAtDecision := True
+                relevantFactorsConsidered := True
+                reasonsRecorded := False }
+            decisionMaker := .court
+            courtDeterminesBestInterests := True }
+        inabilityToConsentJudicialOpinion := none } := by
+  simp [RepresentativeApplicationPermitted, BestInterestsAssessment.Valid,
+    OpenTexturedEvidenceBasis.Supported]
+
+example :
+    RepresentativeApplicationPermitted
+      { applicantIsFunctionary := True
+        applicantMaterialInterestAssessment := none
+        writtenConsentOfComplainant := False
+        complainantIsChild := False
+        childBestInterestsAssessment := none
+        inabilityToConsentJudicialOpinion := some
+          { basis :=
+              { evidenceSourceIdentified := True
+                factsAvailableAtDecision := True
+                relevantFactorsConsidered := True
+                reasonsRecorded := True }
+            decisionMaker := .court
+            courtIsOfOpinionUnableToConsent := True } } := by
+  simp [RepresentativeApplicationPermitted, JudicialOpinionAssessment.Valid,
+    OpenTexturedEvidenceBasis.Supported]
+
+example :
+    ¬ RepresentativeApplicationPermitted
+      { applicantIsFunctionary := False
+        applicantMaterialInterestAssessment := some
+          { basis :=
+              { evidenceSourceIdentified := False
+                factsAvailableAtDecision := True
+                relevantFactorsConsidered := True
+                reasonsRecorded := False }
+            assessedBy := .applicant
+            interestRelatesToComplainantWellbeing := True
+            assessmentConcludesMaterialInterest := True }
+        writtenConsentOfComplainant := True
+        complainantIsChild := False
+        childBestInterestsAssessment := none
+        inabilityToConsentJudicialOpinion := none } := by
+  simp [RepresentativeApplicationPermitted, MaterialInterestAssessment.Valid,
+    OpenTexturedEvidenceBasis.Supported]
+
+example :
+    ¬ BestInterestsAssessment.Valid
+      { basis :=
+          { evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+        decisionMaker := .applicant
+        courtDeterminesBestInterests := True } := by
+  simp [BestInterestsAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+
+example :
+    ¬ JudicialOpinionAssessment.Valid
+      { basis :=
+          { evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+        decisionMaker := .applicant
+        courtIsOfOpinionUnableToConsent := True } := by
+  simp [JudicialOpinionAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+
+example :
+    ¬ ReasonablenessAssessment.Valid
+      { basis :=
+          { evidenceSourceIdentified := False
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := False }
+        decisionMaker := .sapsMember
+        reasonablyPossible := False } := by
+  simp [ReasonablenessAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+
+example :
+    ¬ JustAndEquitableAssessment.Valid
+      { basis :=
+          { evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+        decisionMaker := .peaceOfficer
+        courtDeterminesJustAndEquitable := True } := by
+  simp [JustAndEquitableAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+
 /-- A close relationship must be assessed by the court and share a residence. -/
 example (e : DomesticRelationshipEvidence)
     (h : DomesticRelationshipEstablished e)
