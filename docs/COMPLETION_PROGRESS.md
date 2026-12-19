@@ -428,7 +428,7 @@ Added `DomesticViolence/DepartmentalDirectives.lean` and integrated it into the 
 
 Added regression projections for the five-department inventory, each issuing office, the prior-submission condition, protected-class service distinctions, public education/complaint channels, and discipline. The model is limited to enacted statutory minima and does not assume one joint Gazette notice or add an unlegislated adult-service catalogue. Added `source/section-18b-departmental-directives.md` with primary-source links, the DBE draft-approval evidence boundary and exact closure evidence.
 
-**C5 remains OPEN.** Public-source review located statutory text and DBE draft-approval evidence, but not final section 18B instrument(s) demonstrating issuance by all five offices or parliamentary submission record. No final directive contents or commencement date are inferred. CI verification for this increment is pending.
+**C5 remains OPEN.** Public-source review located statutory text and DBE draft-approval evidence, but not final section 18B instrument(s) demonstrating issuance by all five offices or parliamentary submission record. No final directive contents or commencement date are inferred. Exact-code CI for the statutory model and operational-content regressions passed in run [50476137861](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50476137861); subsequent documentation changes are covered by the current docs-triggered workflow.
 
 
 ## Section 18B — evidence review update (19 December 2026)
