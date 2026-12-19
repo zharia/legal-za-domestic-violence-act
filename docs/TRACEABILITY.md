@@ -715,5 +715,10 @@ The formalisation remains distinct from the Act s 3A entry model. The source wor
 
 CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the complete premises-entry analysis.
 
+| FCA s 110(1); CPA Chapter 2 | FCA s 110(1) incorporates Chapter 2; it is not itself a warrantless power. NI 10(4)'s no-warrant wording must be grounded in the relevant CPA route | NIChapter2WarrantlessSearchAssessment.Available; NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable | Rejects s 110-only authority; separates s 22 search from s 25(3) entry; s 20(d) alone does not prove s 25(3) premises nexus |
+| FCA s 110(2); CPA s 20(d); CPA s 25(3) | Added article ground and premises-entry gateway remain cumulative, independent requirements | NIChapter2ArticleGrounds.Satisfied; NIChapter2Section25WarrantlessEntryAssessment.Available | Condition/danger article ground does not by itself establish s 25(1)(a)/(b) warrant grounds or delay |
+| FCA s 110(4); CPA s 19; DVA s 3A | Savings clauses preserve independent legal powers without expanding their scope | NIPrivatePremisesEntryFacts; NIChapter2PremisesEntryAssessment | No cross-authorisation between DVA s 3A and firearm search/seizure routes |
+
+
 
 **CPA s 25 implementation verification:** model commit `aa518823bcfed4ed4f16362e60404af8b14783a3` and complete regression commit `3ec449fb11ab4935deeb390d97edcfdf26eede29` passed all pinned Lean workflow steps in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199), including proof-hole scan, Lake resolution, full build and executable model inventory.
