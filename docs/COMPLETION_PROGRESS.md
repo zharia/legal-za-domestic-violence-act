@@ -1798,3 +1798,16 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - No additional transcription defect was identified. Updated the dedicated source audit, checklist, traceability, README and original-Gazette reconciliation. No Lean code, ontology or tests changed.
 
 **Verification boundary:** targeted primary-source/page-image and documentation work only. The images are not a full token-level redline; inserted ss 2A–2B are not fully page-image audited by this increment. CI run 1985 passed at parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; no exact-head CI result is claimed for this new documentation commit. A1/A2 remain open.
+
+
+## A1/A2 — Sections 2–3 primary page-image verification (20 December 2026)
+
+**DVA anchors:** s 2(a)–(c), s 3(1)–(3), inserted s 3A. **Acceptance advanced:** visually verify the original enacted page and the amendment pages for the specific amendment operations.
+
+- Inspected original Act 116/1998, GG 19537, printed folio 6 (PDF page 4). The image confirms the original s 2 assistance/notice/explanation duties and the original single discretionary s 3 warrantless-arrest rule.
+- Inspected Act 14/2021, GG 45824, printed p. 18 (PDF page 9), confirming s 3's substitution of DVA s 2(c), including the retained reasonable-possibility qualification and pronoun change; ss 2A–2B insertion heading also visually confirmed.
+- Inspected Act 14/2021 printed p. 20 (PDF page 10), confirming s 5's whole-section replacement of DVA s 3 and its separate discretionary, mandatory and non-SAPS assistance routes.
+- Inspected Act 14/2021 printed p. 22 (PDF page 11), confirming s 6 inserts DVA s 3A after s 3 and the entry safeguards printed in that provision.
+- No new transcription discrepancy was identified. No Lean declarations, ontology entries or tests changed. The amendment and commencement conclusions remain unchanged.
+
+**Verification boundary:** targeted visual page-image inspection, not a complete character-level redline. Exact parent-head CI run [50554175309](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50554175309) passed for parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; this documentation-only increment requires its own exact-head CI run. A1/A2 remain open.
