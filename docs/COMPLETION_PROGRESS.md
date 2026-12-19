@@ -1259,3 +1259,8 @@ Reconciled topic 21(1) directly against the official V04.00 PDF, printed p. 57. 
 ### C8 / U-051 — topic 15(2)(b) source-image verification (19 December 2026)
 
 Inspected the official Government-hosted V04.00 PDF page image, printed p. 38. The image itself visibly says "initiation firearm"; the discrepancy is not merely an OCR/text-extraction artefact. Topic 5(w) and the Firearms Control Act use "imitation firearm". Updated the source audit and U-051 to distinguish the now-verified printed wording from the still-unresolved question whether SAPS intended an erratum. The Lean model continues to preserve the exact printed term and does not silently substitute the FCA category. U-051 remains open pending official SAPS clarification or erratum.
+
+
+### C8 — Topic 6(8) conditional radio-control duty correction (19 December 2026)
+
+Corrected NIStationCommanderOperationalControlsCompliant: radio-control contact details are now required only when a multi-station radio-control area exists. This reconciles the generic operational-controls predicate with the dedicated NIRadioControlDirectoryDistributionCompliant model, which already gates distribution on that condition. Added positive, negative and boundary regressions: no multi-station area with no contact distribution is compliant; an area with contact distribution is compliant; an area without the required contact details is non-compliant. Code commits: model 23b5b82f5a06500b74c189dfef357a758424fee3; regressions fea9001eb8b8094f7ca963a3a58eb818a1dd137a. Exact-head CI verification is pending. C8 remains open.
