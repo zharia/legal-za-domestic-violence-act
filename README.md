@@ -272,7 +272,7 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 ## Current Form 6 schema
 
-`DomesticViolence/Form6CurrentVersion.lean` adds a detailed section/field-group schema for the 7 March 2025 Form 6 replacement, with explicit repeatability, annexure handling and compiled section/printed-page locators for every field group. It distinguishes source-explicit representative-application conditionality, respondent-particular availability qualifiers and applicant-selected relief. See `source/form6-current-field-schema-r5966.md`. Exact PDF coordinates, full field validation and end-to-end information-flow tests remain tracked separately.
+`DomesticViolence/Form6CurrentVersion.lean` adds a detailed section/field-group schema for the 7 March 2025 Form 6 replacement, with explicit repeatability, annexure handling and compiled section/printed-page locators for every field group. It distinguishes source-explicit representative-application conditionality, respondent-particular availability qualifiers, urgency context, applicant-selected relief, repeatable content, fixed annexure slots and oath-option deletion instructions without inventing requiredness. See `source/form6-current-field-schema-r5966.md`. Exact PDF coordinates, full field validation and end-to-end information-flow tests remain tracked separately.
 
 
 **Section 18(5) timing:** The first policy/directive and SAPS instruction submission deadline is modelled as 15 June 2000, six months after commencement of the principal Act, not six months after the 2021 amendment's 2023 general commencement. See source/section18-reporting-obligations.md.
