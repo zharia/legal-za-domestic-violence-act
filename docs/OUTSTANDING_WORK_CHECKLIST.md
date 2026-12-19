@@ -209,6 +209,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 8 reception/dispatch correction:** universal no-turn-away and member-facing professional treatment are now separate from the conditional dispatch duty. The latter applies only to telephone reports to the CSC/radio control unit or in-person CSC reports by someone other than the complainant; the complainant's own in-person CSC route remains the separate paragraph 8(10) / paragraph 9(2)(a)–(d) path. Generic reception no longer requires paragraph 8 dispatch for every report. Model commit `2f464511e526c67e22975dd12650effde132967c`; verification/fix commits `acdac620b0d6262ab20b8d11063f66cb6328fc6b`, `d9b40beb67ae71dc59415aa3641b5250c692e718`, `79067a46ff5c9d916193ab526ccdd4582b205d3e`. CI run 50517459505 is queued. C8 remains open.
 
+
+
+**Topic 7(2) / 8(8) wording refinement:** renamed the intake fact from `reasonableEndeavourToObtainSufficientIncidentInformation` to `endeavourMadeToObtainSufficientIncidentInformation` to match the source's "must endeavour" language without adding an express reasonableness qualifier. The endeavour remains distinct from the success of obtaining all useful facts. Model commit `e6fda73732aa7833064eca40686eb1361d14126a`; verification commit `7b5f5e65dd5aee1893122e09219c9ecb67f2527e`. CI pending.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
