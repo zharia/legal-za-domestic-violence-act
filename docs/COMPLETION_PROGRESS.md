@@ -1644,3 +1644,15 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 - No Lean code, tests, ontology or workflow files changed. This is a documentation/source increment; no Lean build is claimed.
 
 **Status:** targeted primary-source and page-image review complete for Act 14 ss 9–18. A1/A2 remain open for full Act-wide redline, all historical intervals and transitional/savings effects, provision-to-model reconciliation and independent legal review.
+
+
+## A1/A2 — Act 14 of 2021 sections 19–26 source audit (20 December 2026)
+
+**DVA anchors:** ss 13, 15, 16, 17, 18, 18A, 18B, 19 and 19A. **Acceptance criterion:** identify each operative DVA delta in Act 14 ss 19–26, distinguish the applicable commencement event, and reconcile later amendments that supersede or preserve the text.
+
+- Created `source/act14-2021-sections-19-to-26-amendment-audit.md` from Act 14 of 2021, GG 45824, printed folios 54–64. It records immediate service and special personal-service routes; discretionary and mandatory costs; appeal/review cross-reference; four DVA offence bases and penalty bands; prosecution restrictions/policy; separate s 18A and s 18B directive authorities; expanded regulation subjects and conditions; and the two s 19A parliamentary-submission/reporting regimes.
+- Distinguished commencement: s 19A commenced on publication, 28 January 2022; ss 19–25 commenced 14 April 2023 under Proclamation R.117/2023. The s 19A 12-month period runs from assent (25 January 2022), not publication, and expired 25 January 2023.
+- Cross-referenced Act 1/2011's s 18(4)(b) and s 18(5)(c)–(d) replacements, Act 14/2021 s 23's limited replacement of s 18(4)(a), and Act 15/2023 s 19's later amendment of s 17(1)(d).
+- No Lean code, tests or ontology changed. This is a targeted source audit; page-image verification for printed folios 54–62, complete whole-Act redline, effective-interval model, transitional/savings review and subsection-level model reconciliation remain outstanding. A1/A2 remain open.
+
+**Verification boundary:** source/documentation-only increment. The audit was committed on `efdb0978910ca9712087a95e27959060b831b619`; exact-head CI status is to be checked after documentation synchronisation. No Lean build is claimed.
