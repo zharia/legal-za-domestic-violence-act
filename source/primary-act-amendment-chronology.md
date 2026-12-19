@@ -47,3 +47,15 @@ South African Government Act page: https://www.gov.za/documents/domestic-violenc
 A2 remains open for a complete provision-by-provision comparison against every amending instrument, the exact historical text for each affected provision, all commencement proclamations and savings/transitional clauses, and a historical interval model. The table is a verified high-level chronology, not the complete redline.
 
 A1 remains open for a complete reconstructed current Act text and paragraph-level disposition. The current official consolidation is not a current consolidation through 2026: it is expressly updated only to 14 April 2023. The 2024 amendment overlay is therefore mandatory; no claim is made that the official consolidation is complete.
+
+
+### Section 6A — post-proclamation status check
+
+Proclamation R.117 of 2023 expressly excluded section 6A from commencement. The Minister of Justice stated in the National Assembly on 3 December 2025 that the Domestic Violence Amendment Act was in operation except for section 6A, describing it as the repository provision. The Department of Justice 2023/24 Annual Report likewise records that section 6A had not been finalised. A targeted official-source search in this review did not locate a later proclamation bringing section 6A into force.
+
+Sources:
+- Proclamation R.117, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Ministerial statement, 3 December 2025: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+- Justice Annual Report 2023/24: https://justice.gov.za/reportfiles/Annual-Report-2023-24-DOJCD.pdf
+
+This evidence supports retaining the uncommenced status as at this review, subject to the ordinary need to recheck the Gazette before any future release. The Lean chronology therefore represents section 6A with `commencementDate = none`, not with the date of the proclamation that excluded it.
