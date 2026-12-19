@@ -58,7 +58,7 @@ example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
 a prompt prescribed report, reasons, submission and risk assessment. -/
 example (f : Section2AReportFacts) (h : Section2ACompliant f) :
     f.reporterIsFunctionary ∧ f.informationEvaluated ∧
-    f.reasonableGroundsBeliefOrSuspicion.Determined ∧ f.reportCompletedWithoutDelay ∧
+    f.reasonableGroundsBeliefOrSuspicion.FunctionaryDetermined ∧ f.reportCompletedWithoutDelay ∧
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧
     f.submittedInPrescribedManner ∧ f.riskAssessmentConducted := by
   exact ⟨h.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,
@@ -107,8 +107,15 @@ example :
         reporterIsAdult := True
         protectedClass := .olderPerson
         knows := False
-        believesOnReasonableGrounds := False
-        suspectsOnReasonableGrounds := False
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
         reportMadeAsSoonAsPossible := False
         prescribedFormUsed := False
         reasonsRecorded := False
@@ -120,7 +127,7 @@ example :
 /-- Section 2A reasonable grounds must be assessed by the functionary,
 not supplied by an unrelated actor. -/
 example :
-    ¬ ReasonableGroundsAssessment.Determined
+    ¬ ReasonableGroundsAssessment.FunctionaryDetermined
       { basis := {
           evidenceSourceIdentified := True
           factsAvailableAtDecision := True
@@ -154,7 +161,7 @@ example :
         recipient := .socialWorker
         submittedInPrescribedManner := False } := by
   simp [Section2BReportingEpistemicTrigger,
-    ReasonableGroundsAssessment.Determined]
+    ReasonableGroundsAssessment.AdultReporterDetermined]
 
 /-- Either belief or suspicion on reasonable grounds can independently
 satisfy the reporter-attributed threshold. -/
@@ -169,6 +176,21 @@ example :
         beliefOnReasonableGrounds := False
         suspicionOnReasonableGrounds := True } := by
   simp [ReasonableGroundsAssessment.Determined]
+
+
+/-- The residual adult route accepts a belief or suspicion only when the
+adult reporter is the decision-maker. -/
+example :
+    ReasonableGroundsAssessment.AdultReporterDetermined
+      { basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .adultReporter
+        beliefOnReasonableGrounds := True
+        suspicionOnReasonableGrounds := False } := by
+  simp [ReasonableGroundsAssessment.AdultReporterDetermined]
 
 /-- The section 2B offence is confined to failure to report when the statutory
 adult-reporting trigger applies; a criminal finding is not inferred. -/
