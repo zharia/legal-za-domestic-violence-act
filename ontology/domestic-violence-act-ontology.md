@@ -867,3 +867,12 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Record inspection and disposal:** inspection follows the applicable SAPS prescripts; disposal follows approved disposal authorisation.
 
 - **Disciplinary exemption:** the exceptional route under National Instruction 7/1999 topic 17(4)–(8) by which the Civilian Secretariat may grant an exemption from institution of disciplinary proceedings. A commander's opinion or pending application does not itself displace the default disciplinary duty; the prescribed commander, district and provincial escalation chain must be followed.
+
+
+## National Instruction 7/1999 — topic 21 implementation governance
+
+- **Provincial Commissioner compliance monitoring:** a mandatory oversight duty under topic 21(1).
+- **Instruction-contravention trigger:** the topic 21(1) escalation trigger is a member's contravention of the National Instruction; it must not be broadened to every contravention of the Domestic Violence Act merely because the Instruction elsewhere addresses Act duties.
+- **Provincial-to-commander ensuring duty:** once the trigger is met, the Provincial Commissioner must ensure that the member's commander institutes disciplinary steps and, where applicable, criminal charges. The Provincial Commissioner's ensuring action and the commander's implementation are distinct actor-attributed events.
+- **Conditional criminal-charge branch:** criminal-charge action is required only where applicable; the model does not impose it in every disciplinary case.
+- **Divisional Commissioner implementation authority:** topic 21(2) confers permissive powers to issue SOPs and develop/implement monitoring and evaluation measures. Non-exercise is not itself a breach; any exercise must be attributable to the Divisional Commissioner and remain within the Instruction's subject matter.
