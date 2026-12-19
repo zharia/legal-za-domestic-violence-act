@@ -1913,11 +1913,12 @@ example :
         forceUsed := True
         forceNecessityAssessment := {
           basis := {
-            circumstancesConsidered := True
-            lessIntrusiveAlternativesConsidered := True
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
             reasonsRecorded := True }
           decisionMaker := .sapsMember
-          necessary := True } } := by
+          necessityDetermined := True } } := by
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined,
     NecessityAssessment.Determined]
@@ -1944,11 +1945,12 @@ example :
         forceUsed := False
         forceNecessityAssessment := {
           basis := {
-            circumstancesConsidered := False
-            lessIntrusiveAlternativesConsidered := False
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
             reasonsRecorded := False }
           decisionMaker := .sapsMember
-          necessary := False } } := by
+          necessityDetermined := False } } := by
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined,
     NecessityAssessment.Determined]
@@ -1975,11 +1977,12 @@ example :
         forceUsed := False
         forceNecessityAssessment := {
           basis := {
-            circumstancesConsidered := False
-            lessIntrusiveAlternativesConsidered := False
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
             reasonsRecorded := False }
           decisionMaker := .sapsMember
-          necessary := False } } := by
+          necessityDetermined := False } } := by
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined,
     NecessityAssessment.Determined]
@@ -2006,11 +2009,12 @@ example :
         forceUsed := True
         forceNecessityAssessment := {
           basis := {
-            circumstancesConsidered := True
-            lessIntrusiveAlternativesConsidered := True
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
             reasonsRecorded := True }
           decisionMaker := .sapsMember
-          necessary := False } } := by
+          necessityDetermined := False } } := by
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined,
     NecessityAssessment.Determined]
