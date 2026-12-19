@@ -2418,6 +2418,7 @@ example :
       { complainantNotRepresented := True
         beforeApplication := True
         noticeCorrespondsSubstantiallyWithForm8 := True
+        writtenNoticeHandedToComplainant := True
         noticeInChosenOfficialLanguage := True
         complainantUnableToRead := False
         noticeReadIfUnableToRead := False
