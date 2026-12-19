@@ -1846,3 +1846,42 @@ example (a : ThirdPartyActorDefinitionAssessment)
   exact h.1 hDomestic
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1(2)(c): third-party attribution alternatives -/
+
+example :
+    let attribution : ThirdPartyAttribution :=
+      { respondent := 1
+        actor := 3
+        actorIsOrWasInDomesticRelationshipWithComplainant := False
+        conspiredWithRespondent := False
+        procuredByRespondent := True
+        usedByRespondent := False
+        committedOrAllegedlyCommitted := True
+        aidedOrAllegedlyAided := False }
+    RespondentAttributed attribution := by
+  simp [RespondentAttributed]
+
+example :
+    let attribution : ThirdPartyAttribution :=
+      { respondent := 1
+        actor := 3
+        actorIsOrWasInDomesticRelationshipWithComplainant := False
+        conspiredWithRespondent := True
+        procuredByRespondent := False
+        usedByRespondent := False
+        committedOrAllegedlyCommitted := False
+        aidedOrAllegedlyAided := True }
+    RespondentAttributed attribution := by
+  simp [RespondentAttributed]
+
+example (a : ThirdPartyAttribution)
+    (hDomestic : a.actorIsOrWasInDomesticRelationshipWithComplainant) :
+    ¬ RespondentAttributed a := by
+  intro h
+  exact h.1 hDomestic
+
+end DomesticViolenceAct
