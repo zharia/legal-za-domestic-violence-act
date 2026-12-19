@@ -237,3 +237,6 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 
 **Section 18(5) evidence and reporting:** The model now requires evidence for the first NDPP and SAPS submissions, including consultation/publication and parliamentary records, and distinguishes six-monthly Secretariat and National Commissioner report contents. See `source/section18-reporting-obligations.md`.
+
+
+**R.7372 parliamentary status:** The corrected 21 April 2026 ATC entry identifies the 12 March tabling as amended Domestic Violence Regulations, and the 8 May ATC refers R.7372 to the Justice Committee. The underlying submission paper and s 19A(2) failure-report evidence remain outstanding. The 12 March ATC's original description as NPA directives was replaced and is not treated as NPA tabling proof.
