@@ -352,3 +352,10 @@ Common service actor/method, service returns, non-service returns, 24-hour filin
 | Forms 5, 7–10, 12–15 | FormSchemas.lean | source/forms-5-15-field-schema-audit.md | Verification.lean |
 
 Field/content inventories and count assertions now cover these forms; Form 8 includes a separate receipt confirmation, Form 10 distinguishes the non-service annexure, and Forms 14/15 distinguish witness and production subpoenas. Full typed field metadata and form scenarios remain open.
+
+
+### Forms 16–17 and 20–28 — 19 December 2026
+
+| Forms 16–17, 20–28 | FormSchemas.lean | source/forms-16-28-field-schema-audit.md | Verification.lean |
+
+Structured field/content inventories and count assertions now cover the ECSP provider forms. Together with prior forms, Forms 1–28 are inventoried. Exact field datatypes, optionality, conditional visibility, validation, coordinates and scenarios remain open.
