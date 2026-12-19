@@ -365,8 +365,13 @@ structure LikelihoodAssessment where
 def LikelihoodAssessment.Determined
     (a : LikelihoodAssessment) : Prop :=
   (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer ∨
-    a.decisionMaker = .functionary ∨ a.decisionMaker = .adultReporter) ∧
+    a.decisionMaker = .functionary ∨ a.decisionMaker = .adultReporter ∨
+    a.decisionMaker = .applicant) ∧
   a.harmOrEventLikely
+
+def LikelihoodAssessment.ApplicantDetermined
+    (a : LikelihoodAssessment) : Prop :=
+  a.decisionMaker = .applicant ∧ a.harmOrEventLikely
 
 def LikelihoodAssessment.Valid
     (a : LikelihoodAssessment) : Prop :=
