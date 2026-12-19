@@ -227,14 +227,13 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   ]
 
 theorem national_instruction_topics_17_18_are_expanded :
-    (nationalInstruction7TopicEntries[16]!).coverage =
-      .expandedOperationalClusters ∧
-    (nationalInstruction7TopicEntries[16]!).firstPage = 48 ∧
-    (nationalInstruction7TopicEntries[16]!).lastPage = 50 ∧
-    (nationalInstruction7TopicEntries[17]!).coverage =
-      .expandedOperationalClusters ∧
-    (nationalInstruction7TopicEntries[17]!).firstPage = 50 ∧
-    (nationalInstruction7TopicEntries[17]!).lastPage = 52 := by decide
+    nationalInstruction7TopicEntries.map
+      (fun entry => (entry.firstPage, entry.lastPage, entry.coverage)) |>.drop 16 =
+      [(48,50,.expandedOperationalClusters),
+       (50,52,.expandedOperationalClusters),
+       (52,53,.selectedOperationalClusters),
+       (54,56,.selectedOperationalClusters),
+       (57,57,.selectedOperationalClusters)] := by decide
 
 theorem national_instruction_topic_entries_count :
     nationalInstruction7TopicEntries.length = 21 := by decide
