@@ -888,3 +888,19 @@ Detailed source audit: `source/act14-2021-sections-3-to-8-amendment-audit.md`. T
 | s 12(1)–(2) | Act 14 of 2021 s 18 | From 14 Apr 2023 | Establishes jurisdictional connections and expressly removes a specific minimum-period requirement for the listed connections. | Gazette text/page images checked; model reconciliation open. |
 
 Detailed source audit: source/act14-2021-sections-9-to-18-amendment-audit.md. The corresponding official Gazette page images for printed folios 28, 40, 42, 44, 46, 48, 50, 52 and 54 were inspected. No Lean declaration, test or ontology mapping was changed. This table records source-to-provision traceability only and does not certify existing model coverage.
+
+
+### Act 14 of 2021 ss 19–26 — DVA ss 13, 15–19A
+
+| DVA provision | Primary amendment source | Source-level delta recorded | Model status |
+|---|---|---|---|
+| s 13(1) | Act 14/2021 s 19, GG 45824, folio 54 | Immediate service; specified personal hand-service where parties share residence; court-directed alternative only where prescribed service cannot be effected. | Source audit only; subsection-level model reconciliation open. |
+| s 15 | Act 14/2021 s 20, folio 54 | Discretionary misconduct-based costs and mandatory respondent costs on final order for enumerated service/ECSP expenses. | Source audit only; differentiated costs semantics open. |
+| s 16 | Act 14/2021 s 21, folio 56 | Magistrates' Courts Act and Superior Courts Act appeal/review framework. | Narrow external references; no external-Act formalisation. |
+| s 17 | Act 14/2021 s 22, folios 56–58; Act 15/2023 s 19 | Four offence bases and differentiated penalty bands; paragraph (1)(d) later amended in 2024. | Source audit only; exact current paragraph and offence model reconciliation open. |
+| s 18(1)–(2), (4)(a) | Act 14/2021 s 23, folio 58; Act 1/2011 Schedule 1 item 1 | Prosecutorial restrictions/policy; s 18(4)(a) updated only, with earlier 2011 replacements to other paragraphs preserved. | Source audit only; cross-amendment version reconciliation open. |
+| ss 18A–18B | Act 14/2021 s 24, folios 58–60 | Separate clerk-directive and cross-departmental directive authorities, consultations, subjects, discipline and parliamentary submission. | Source audit only; directive actor/workflow reconciliation open. |
+| s 19 | Act 14/2021 s 25, folios 60–62 | Regulation subjects include financial assistance/legal aid; prior-parliamentary-submission and finance consultation conditions. | Source audit only; regulation model reconciliation open. |
+| s 19A | Act 14/2021 s 26, folios 62–64 | Separate 12-month directive and regulation submission/reporting duties measured from assent; late submission does not invalidate subsequent instruments. | Source audit only; deadline and consequence semantics open. |
+
+Detailed source audit: `source/act14-2021-sections-19-to-26-amendment-audit.md`. No Lean declaration or regression is asserted by this table.
