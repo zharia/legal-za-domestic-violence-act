@@ -1956,6 +1956,15 @@ example :
         relevantChargeRecorded := False } := by
   simp [NIIncidentWeaponSeizureCompliant, NIWeaponSeizurePowerAvailable]
 
+
+/-- Topics 9–10 are now marked as expanded operational clusters in the
+21-topic register; they are still not represented as fully closed topics. -/
+example :
+    (nationalInstruction7TopicEntries.filter
+      (fun topic => topic.number = 9 ∨ topic.number = 10)).all
+      (fun topic => topic.coverage = .expandedOperationalClusters) = true :=
+  national_instruction_topics_nine_and_ten_expanded
+
 end DomesticViolenceAct
 
 
