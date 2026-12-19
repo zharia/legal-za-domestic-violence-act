@@ -279,7 +279,10 @@ structure EvidenceEntryAssessment where
 
 def EvidenceEntryCompliant (e : EvidenceEntryAssessment) : Prop :=
   e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionAssessment.Determined ∧
-  e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceNecessityAssessment.Determined
+  e.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
+  e.audibleDemandMade ∧ e.purposeAnnounced ∧
+  e.forceNecessityAssessment.Determined ∧
+  e.forceNecessityAssessment.decisionMaker = .sapsMember
 
 /-- Section 2A and 2B have different reporters and trigger pathways. -/
 structure FunctionaryReportAssessment where
