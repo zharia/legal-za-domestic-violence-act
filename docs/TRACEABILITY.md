@@ -815,3 +815,11 @@ The detailed term-by-term register is `source/section-1-definition-identity-cros
 | Act 14 of 2021 s 2, harassment para (a)(i) | Enacted Gazette retains “stalking”; Justice 2023 consolidation rendering omits it | From 14 Apr 2023 | Working Act text retains stalking in harassment; do not delete on basis of consolidation rendering | U-053 open; official correction search bounded |
 
 The collation audit also records textual differences between the enacted Gazette and the 2023 consolidation in “educator”, “electronic communications identity number”, “residence” and “health care personnel”. The enacted Gazette is treated as the controlling source for the substituted text pending any official erratum.
+
+### Section 1(2) paragraph-level model coverage
+
+- **s 1(2)(a):** DVA-preserved Protection from Harassment Act remedy against a qualifying third-party actor. The external Act is listed as a dependency, but no distinct executable remedy/eligibility predicate is identified. A5 gap.
+- **s 1(2)(b):** simultaneous application with a DVA s 4 application. No distinct executable concurrency predicate is identified. A5 gap.
+- **s 1(2)(c):** personal attribution to a respondent who uses a third-party actor. Partially represented by `ThirdPartyAttribution` and `RespondentDefinitionAssessment`, with verification cases. See `source/section-1-complainant-respondent-third-party-definitions.md`.
+
+Do not infer full s 1(2) coverage from the paragraph (c) model. The minimum (a)/(b) interface is deferred until A1/A2 source reconstruction is complete; no general Protection from Harassment Act formalisation is authorised.
