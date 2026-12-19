@@ -1145,6 +1145,24 @@ def NIComplaintDispatchCompliant (f : NIComplaintDispatchFacts) : Prop :=
   (f.criminalOffenceDisclosed → f.investigationDocketOpened)
 
 
+/-- Topic 8(4)–(5)(a): the instruction permits reports to be delivered
+by hand or electronically to either a social worker or a police official.
+The closed sum type makes an unpermitted destination/channel combination
+unrepresentable in the NI implementation layer. -/
+inductive NIReportingSubmissionRoute
+  | handToSocialWorker
+  | handToPoliceOfficial
+  | electronicallyToSocialWorker
+  | electronicallyToPoliceOfficial
+  deriving DecidableEq, Repr
+
+def NIReportingSubmissionRoutes : List NIReportingSubmissionRoute :=
+  [ .handToSocialWorker, .handToPoliceOfficial,
+    .electronicallyToSocialWorker, .electronicallyToPoliceOfficial ]
+
+theorem ni_reporting_submission_routes_complete :
+    NIReportingSubmissionRoutes.length = 4 := by decide
+
 /-- Topic 8(4): the National Instruction's Form 2 functionary route is
 cross-linked to the Act's section 2A model. The statutory trigger and
 submission requirements remain defined once in Reporting.lean; this wrapper
