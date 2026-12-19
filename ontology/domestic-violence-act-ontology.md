@@ -879,3 +879,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Conditional radio-control distribution:** station-level contact-detail and document-distribution duties are triggered by the existence of a multi-station radio-control area. They are not universal requirements for every station; updates follow changes to the directory or station orders.
+
+
+- **Station orders — mandatory and discretionary content:** topic 6(7)(a)–(b) require service-information and requested-assistance procedures in station orders. Topic 6(7)(c) covers additional station-area treatment matters (including special needs) only where the station commander deems them necessary. The additional content must not be treated as universally mandatory.
