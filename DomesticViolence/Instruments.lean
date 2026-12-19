@@ -319,6 +319,8 @@ instrument is not a substitute for these original submission records. -/
 structure Section18InitialSubmissionEvidence where
   firstNdppPolicyAndDirectivesTextObtained : Prop
   ndppIssueDateVerified : Prop
+  ndppMinisterConsultationRecordObtained : Prop
+  ndppDppConsultationRecordsObtained : Prop
   ndppFirstParliamentarySubmissionRecordObtained : Prop
   ndppFirstSubmissionDateVerified : Prop
   firstSapsNationalInstructionTextObtained : Prop
@@ -330,6 +332,8 @@ def Section18InitialSubmissionsFullyVerified
     (e : Section18InitialSubmissionEvidence) : Prop :=
   e.firstNdppPolicyAndDirectivesTextObtained ∧
   e.ndppIssueDateVerified ∧
+  e.ndppMinisterConsultationRecordObtained ∧
+  e.ndppDppConsultationRecordsObtained ∧
   e.ndppFirstParliamentarySubmissionRecordObtained ∧
   e.ndppFirstSubmissionDateVerified ∧
   e.firstSapsNationalInstructionTextObtained ∧
@@ -346,6 +350,65 @@ theorem section18_initial_submission_verification_requires_saps_record
     (e : Section18InitialSubmissionEvidence)
     (h : Section18InitialSubmissionsFullyVerified e) :
     e.sapsFirstParliamentarySubmissionRecordObtained := h.2.2.2.2.2.2.1
+
+inductive Section18ReportingAuthority
+  | secretariat
+  | nationalCommissioner
+  deriving DecidableEq, Repr
+
+structure Section18PeriodicReportContent where
+  matterCountsAndParticulars : Prop
+  recommendationsOnMatters : Prop
+  complaintsAgainstMembersCountsAndParticulars : Prop
+  disciplinaryProceedingsAndDecisions : Prop
+  stepsOnSecretariatRecommendations : Prop
+
+structure Section18PeriodicReportFacts where
+  authority : Section18ReportingAuthority
+  reportingIntervalIsSixMonths : Prop
+  submittedToParliament : Prop
+  content : Section18PeriodicReportContent
+
+def Section18PeriodicReportCompliant
+    (f : Section18PeriodicReportFacts) : Prop :=
+  f.reportingIntervalIsSixMonths ∧
+  f.submittedToParliament ∧
+  match f.authority with
+  | .secretariat =>
+      f.content.matterCountsAndParticulars ∧
+      f.content.recommendationsOnMatters
+  | .nationalCommissioner =>
+      f.content.complaintsAgainstMembersCountsAndParticulars ∧
+      f.content.disciplinaryProceedingsAndDecisions ∧
+      f.content.stepsOnSecretariatRecommendations
+
+theorem section18_secretariat_periodic_report_content
+    (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f)
+    (ha : f.authority = .secretariat) :
+    f.content.matterCountsAndParticulars ∧
+      f.content.recommendationsOnMatters := by
+  simpa [Section18PeriodicReportCompliant, ha] using h.2.2
+
+theorem section18_national_commissioner_periodic_report_content
+    (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f)
+    (ha : f.authority = .nationalCommissioner) :
+    f.content.complaintsAgainstMembersCountsAndParticulars ∧
+      f.content.disciplinaryProceedingsAndDecisions ∧
+      f.content.stepsOnSecretariatRecommendations := by
+  simpa [Section18PeriodicReportCompliant, ha] using h.2.2
+
+theorem section18_periodic_report_requires_six_month_interval
+    (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f) :
+    f.reportingIntervalIsSixMonths := h.1
+
+theorem section18_periodic_report_requires_parliamentary_submission
+    (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f) :
+    f.submittedToParliament := h.2.1
+
 
 
 /-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
