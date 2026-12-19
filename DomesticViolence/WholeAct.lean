@@ -116,6 +116,7 @@ inductive LegalEffect
   | providerRemovalDirection
   | consolidationOfProceedings
   | finalOrder
+  | repositoryEstablishmentAndGovernance
   | protectionOrderCondition
   | warrantAndBreachResponse
   | weaponSeizureAndCustody
@@ -198,8 +199,8 @@ def wholeActRules : List ActRule :=
   ⟨.court,.duty,.finalOrder,"non-appearance combinations on return date","apply distinct extension, notification, new-date or discharge routes","s 6(2A)-(2B)"⟩,
   ⟨.clerk,.duty,.finalOrder,"final order issued","serve original on respondent within 48 hours or as soon as reasonably possible; serve certified copy and warrant on complainant; forward and capture records","s 6(5)-(6)"⟩,
   ⟨.court,.duty,.finalOrder,"final order issued","order effective on service of existence and content; remains until set aside; appeal does not itself stay execution","s 6(7)"⟩,
-  ⟨.directorGeneralJustice,.duty,.referralAndRiskAssessment,"s 6A commenced and applicable","establish and maintain integrated electronic repository","s 6A(1)"⟩,
-  ⟨.directorGeneralJustice,.duty,.referralAndRiskAssessment,"repository governance required","appoint fit and proper administrator; issue technical, access, security, retention and capture directives with required consultation","s 6A(2)-(3)"⟩,
+  ⟨.directorGeneralJustice,.duty,.repositoryEstablishmentAndGovernance,"s 6A commenced and applicable","establish and maintain integrated electronic repository","s 6A(1)"⟩,
+  ⟨.directorGeneralJustice,.duty,.repositoryEstablishmentAndGovernance,"repository governance required","appoint fit and proper administrator; issue technical, access, security, retention and capture directives with required consultation","s 6A(2)-(3)"⟩,
   ⟨.court,.power,.protectionOrderCondition,"protection-order proceeding","prohibit specified conduct, entry, third-party enlistment and disclosure; impose reasonably necessary safety conditions","s 7(1)-(2)"⟩,
   ⟨.court,.power,.protectionOrderCondition,"shared-residence exclusion or monetary conditions considered","consider best interests and financial needs/resources; may order rent, mortgage and emergency monetary relief","s 7(1)(c),(3)-(4)"⟩,
   ⟨.court,.power,.protectionOrderCondition,"evidence supports substance-abuse statutory threshold","may direct appearance for statutory enquiry and related process","s 7(4A)"⟩,
