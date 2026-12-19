@@ -65,6 +65,44 @@ This is a formal model of the repository's source text, not a legal opinion or a
 
 A Lean theorem proves only the proposition encoded in the formal model. It does not prove that the model is a correct interpretation of South African law. Every rule should retain its statutory anchor and be reviewed against authoritative legislation and commencement notices before operational use.
 
+## Outstanding work — execution register
+
+**Overall status: INCOMPLETE.** The repository is not a complete legal formalisation. This section is the public-facing task map; the linked [controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md) contains the detailed acceptance criteria, evidence boundaries, partial implementation notes and closure record. Work must be completed against that checklist, not by treating an index entry, a source citation, a descriptive catalogue row or a successful build as substantive completion.
+
+### Remaining work by workstream
+
+| ID | Workstream | Outstanding deliverable |
+|---|---|---|
+| A1–A3 | Primary Act and commencement | Reconstruct the authoritative consolidated Act from Gazette texts; produce provision-level amendment redlines and transitional/savings analysis; finish commencement evidence and section 6A status verification. |
+| A5 | Definitions | Complete every statutory definition, incorporated definition and cross-reference; add source-linked semantics and boundary tests. |
+| B1–B2 | Whole-Act semantics | Classify every operative paragraph in sections 1–22 and the Schedule; replace all descriptive-only ActRule rows with typed semantics or a reasoned non-mechanisable disposition. |
+| B3–B10 | Operative provisions | Complete the remaining semantics, exceptions, external interfaces, open-textured standards and adversarial cases across sections 2–22; current section models are partial and must be audited against every paragraph. |
+| C1 | Regulations | Formalise every operative subregulation of R.3289, including branches, actors, deadlines, exceptions and current amendment overlays. |
+| C4–C8 | Directives and operational instruments | Verify legal effect and current versions of R.3282 / s 18A; obtain and reconcile all five s 18B departmental directives; obtain s 19A reports and parliamentary records; obtain and formalise prosecutorial directives; complete the paragraph-level SAPS National Instruction model and resolve conflicts with the Act through authoritative review. |
+| C11 | Other delegated instruments | Complete the Gazette, designation, notice and parliamentary-instrument search; acquire and map each located instrument. |
+| D1–D6 | Forms and information flows | Complete form-by-form page and field schemas, including Forms 1–5 and 7–42, Form 6 and Form 6A; formalise privacy, records, electronic procedure and failure/alternative routes. |
+| E1–E4 | External enactments | Validate all 25 dependencies, define provision-level interfaces and effective intervals, complete Schedule amendment interactions and formalise the relevant ECTA signature rules. |
+| F1–F9 | Verification and release governance | Build bidirectional source traceability; audit vacuity and assumptions; complete adversarial/scenario and cross-section tests; strengthen CI gates; reconcile all documentation; obtain independent South African legal review; and make a release decision only after acceptance criteria are met. |
+
+### Execution order and control
+
+1. **Source authority first:** finish A1–A3 and A5. No downstream model is closed while its source text, amendment history or commencement is unresolved.
+2. **Semantic coverage second:** complete B1–B10 provision by provision. Every source paragraph receives a disposition; every modelled rule has a source anchor.
+3. **Delegated law and forms third:** complete C1–C11 and D1–D6 against the exact operative instrument/form versions. Drafts, questions, announcements and search absences are not proof of final publication, tabling or legal effect.
+4. **External interfaces fourth:** complete E1–E4, including effective dates and later amendments.
+5. **Verification and release last:** complete F1–F9, including independent legal review. A green CI run proves only that the encoded code passed those checks; it does not establish legal completeness or correctness.
+
+### Item status convention
+
+- **Closed** means the stated increment has met its evidence and implementation acceptance criteria and has a recorded reviewer/date and exact-code CI evidence where code changed.
+- **Partial** means some substantive work exists but at least one acceptance criterion remains unmet. Partial items stay open.
+- **Blocked** means a required primary source, official record or qualified legal determination has not been obtained. The blocker and bounded search must be recorded; do not invent the missing content.
+- **Open** means work remains to be done. No item is closed merely because it appears in a register.
+
+The detailed checklist is the single source of truth for item-level status. Update it and the [completion progress ledger](docs/COMPLETION_PROGRESS.md) whenever a task changes state. Keep the [unresolved issues register](docs/UNRESOLVED_ISSUES.md), [traceability register](docs/TRACEABILITY.md), [formalisation guide](docs/FORMALISATION.md), [ontology](ontology/domestic-violence-act-ontology.md) and source notes synchronised. Record the exact commit and CI run for every verified code increment.
+
+---
+
 ## Project governance and audit records
 
 - [Completion specification](docs/COMPLETION_SPECIFICATION.md)
