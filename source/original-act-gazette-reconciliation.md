@@ -108,3 +108,8 @@ The earlier text-layer-only limitation for the ss 4–6 source tranche has been 
 ## Sections 2 and 3 — primary page-image verification (20 December 2026)
 
 The original Act 116 of 1998, GG 19537, printed folio 6 (PDF page 4), and Act 14 of 2021, GG 45824, printed pp. 18, 20 and 22 (PDF pages 9–11), have now been visually inspected for the relevant s 2/s 3 amendment lineage. The original page image confirms s 2(a)–(c) and the single original s 3 arrest power; the amendment images confirm the s 2(c) substitution, whole-section s 3 substitution and insertion of s 3A. The page-image pass found no new transcription discrepancy. The detailed record is `source/sections-2-and-3-historical-text-lineage-audit.md`. This remains a targeted visual check, not a complete character-level redline.
+
+
+## Section 3 transcription corrections — 20 December 2026
+
+Visual comparison of Act 14 of 2021, GG 45824, printed p. 20 (PDF page 10), identified two defects in the working s 3 transcription: s 3(2) reads “whom they”, not “who they”; and s 3(3)(c) is a separate paragraph following s 3(3)(b)(iii), whose ending is “if applicable; and”. Both have been corrected in `source/domestic-violence-act-116-of-1998.md` and recorded in `source/sections-2-and-3-historical-text-lineage-audit.md`. The corrections are transcription/structure only. This targeted pass does not complete the retained-text redline.
