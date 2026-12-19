@@ -42,8 +42,8 @@ example : externalStatuteDependencies.length > 20 := by decide
 
 /-- Section 3A safeguards are conjunctive. -/
 example (e : EvidenceEntryAssessment) (h : EvidenceEntryCompliant e) :
-    e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionInformationHolderInside ∧
-    e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceReasonablyNecessary := h
+    e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionAssessment.Determined ∧
+    e.audibleDemandMade ∧ e.purposeAnnounced ∧ e.forceNecessityAssessment.Determined := h
 
 /-- Section 2A functionary and section 2B adult reports have separate triggers. -/
 example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
@@ -139,7 +139,7 @@ example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
 reasonable suspicion of an information-holder in a private residence. -/
 example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement ∧
-    f.reasonablySuspectsInformantInPrivateResidence :=
+    f.reasonableSuspicionAssessment.Determined :=
   ⟨h.2.1,h.2.2.1,h.2.2.2.2.1⟩
 
 /-- Section 3A requires an audible demand and notice of purpose. -/
@@ -149,7 +149,7 @@ example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
 /-- Force following refusal is constrained by reasonable necessity. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
     (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
-    f.forceReasonablyNecessaryToOvercomeResistance :=
+    f.forceNecessityAssessment.Determined :=
   section3a_force_is_limited_by_necessity f h refused used
 
 /-- Jurisdiction uses any one of the three statutory connecting factors. -/
@@ -666,7 +666,7 @@ in the application supporting the statutory reasonable belief. -/
 example (f : Section4UrgentConsiderationFacts)
     (h : Section4UrgentConsiderationGateway f) :
     f.informationContainedInApplication ∧
-      f.reasonableBeliefOfHarmIfNotImmediate :=
+      f.reasonableBeliefOfHarmIfNotImmediate.Determined :=
   section4_urgent_consideration_requires_application_information f h
 
 /-- Section 4(6): supporting affidavits are permitted, not a universal
@@ -1237,7 +1237,8 @@ example : form19Fields.length = 6 := form19_field_inventory_count
 domestic-violence arrest ground are cumulative. -/
 example (f : ScheduleCPASection40Facts)
     (h : ScheduleCPASection40Ground f) :
-    f.reasonableSuspicionPersonCommittedDomesticViolenceAct ∧
+    f.reasonableSuspicionAssessment.Determined ∧
+      f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
       f.actContemplatedInSection1OfDomesticViolenceAct ∧
       f.actConstitutesOffenceUnderAnyLaw :=
   schedule_cpa40_requires_all_three_elements f h
