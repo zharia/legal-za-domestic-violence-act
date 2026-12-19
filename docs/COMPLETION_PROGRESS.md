@@ -838,3 +838,6 @@ The official R.3289 Gazette (GG 48428, 14 April 2023), printed p. 270, assigns r
 
 
 **Regulation theorem caller correction:** the first exact-code run [50501201463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501201463) passed `lake build` but the executable inventory identified two downstream theorem signatures still using the former Boolean fields. Both now consume `Regulation4ReportingTrigger` / `Regulation5ReportingTrigger` directly. Latest code commit `6a72b6a179edc9cb4259174aa96034d97748d09b`; exact-head CI [run 50501299120](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501299120) is queued. The earlier failure is retained as evidence; no green status is claimed yet.
+
+
+**Regulation 5 regression proof correction:** run [50501299120](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501299120) passed the full library build and reached the executable inventory, where the negative regulation 5 case required the new trigger predicate to be unfolded explicitly. The regression proof now unfolds `Regulation5ReportingTrigger` and its actor-specific assessment. Latest code commit `2a301d447dc0a75cb5ff31433900dc34a58cbb9e`; exact-head CI [run 50501392457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501392457) is queued. No passing result is claimed.
