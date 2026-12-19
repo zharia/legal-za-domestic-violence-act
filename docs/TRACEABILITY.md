@@ -949,3 +949,8 @@ The original 1998 s 1 printed folios 2, 4 and 6 have been visually inspected. Th
 ## Sections 2 and 3 source-version traceability — 20 December 2026
 
 The source lineage for DVA s 2(a)–(c), s 3(1)–(3) and inserted s 3A is recorded in source/sections-2-and-3-historical-text-lineage-audit.md. Original s 2(a)–(b) continue in the checked amendment record; s 2(c) is replaced by Act 14/2021 s 3. Original s 3 is wholly replaced by Act 14/2021 s 5, and s 3A is inserted by s 6. These changes commenced 14 April 2023. This is a source-version crosswalk only: it does not assert complete Lean declaration/test traceability or close B3/B4.
+
+
+## Sections 4–6 source-version traceability — 20 December 2026
+
+The original-to-current source lineage for DVA ss 4–6 is recorded in source/sections-4-to-6-historical-text-lineage-audit.md. Section 4 was wholly substituted by Act 14/2021 s 7; s 4A was inserted by s 8. Section 5 was amended by Act 55/2003 s 19 (former subsection (1A)) and wholly substituted by Act 14/2021 s 9; ss 5A–5C were inserted by s 10. Section 6 was wholly substituted by s 11. These 2021 operations commenced 14 April 2023. This is source-version traceability only; no complete Lean declaration/test mapping is asserted and no B item is closed by this record.
