@@ -373,3 +373,10 @@ All Annexure Forms 1–42 now have content/field inventory coverage. Form 6A rem
 | R.7372, GG 54519, 17 April 2026 | Regulations.lean | source/r3289-regulations-full-formalisation.md | Verification.lean |
 
 The model distinguishes affixing/appending, ordinary initials/name intended as signature, and ECTA advanced electronic signature. It does not infer identity or authenticity.
+
+
+### Form 6A — R.5966 of 2025 — 19 December 2026
+
+| R.5966, Form 6A, pp. 31–34 | Regulations.lean | source/form6a-2025-field-schema-audit.md | Verification.lean |
+
+53 semantic fields are grouped, applicability-classified and office-use-only; affected-person rows are fixed at four and witness rows at two. The no-service-on-respondent rule is enforced. Exact datatypes, field-level validation and end-to-end service-bundle isolation remain open.
