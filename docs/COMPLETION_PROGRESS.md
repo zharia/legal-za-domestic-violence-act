@@ -548,3 +548,8 @@ The prosecutorial-directive source audit now records two earlier sources: the Ju
 ## National Instruction topic/page register — 19 December 2026
 
 Added a typed 21-entry page-located register for SAPS National Instruction 7/1999 V04.00 to `DomesticViolence/Instruments.lean`. Each topic now has its exact contents title, first/last PDF page and a conservative coverage classification. Compile-time proofs check the 21 count, exact title equality with the existing contents index, contiguous numbering and all page bounds within the 57-page source. Topics 1–5 are marked source-index-only; topics 6–21 are marked selected operational clusters, explicitly not complete topic formalisation. The two statutory conflicts in the separate audit module remain unresolved pending authoritative correction/legal review.
+
+
+## Verification checkpoint — 19 December 2026 (National Instruction and historical reporting corrections)
+
+Code commit `fe2b948425879463ffbde19a2bf75a76c3dc3a2b` passed GitHub Actions [run 50479952092](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50479952092): pinned Lean toolchain, whitespace, proof-hole scan, full aggregate build/Verification and executable inventory. The tested code includes the section 18(5) historical deadline correction, section 19A's actual assent date (25 January 2022) distinct from publication/commencement (28 January 2022), the 25 January 2023 12-month deadline, the 21-topic National Instruction page register and non-equivalence regression for paragraph 10(2) versus DVA s 3A. Subsequent changes are documentation/source-evidence updates only.
