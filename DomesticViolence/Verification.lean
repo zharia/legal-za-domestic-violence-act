@@ -197,15 +197,15 @@ consent or one of the exact statutory exceptions. -/
 example (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
     f.applicantIsFunctionary ∨
-      ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Valid :=
+      ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Determined :=
   representative_application_requires_eligible_applicant f h
 
 example (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
     f.writtenConsentOfComplainant ∨
       (f.complainantIsChild ∧
-        ∃ a, f.childBestInterestsAssessment = some a ∧ a.Valid) ∨
-      ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid :=
+        ∃ a, f.childBestInterestsAssessment = some a ∧ a.Determined) ∨
+      ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Determined :=
   representative_application_requires_consent_or_statutory_exception f h
 
 /-! ## Evidence-backed open-textured standards -/
