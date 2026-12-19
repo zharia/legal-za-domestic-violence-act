@@ -911,3 +911,6 @@ Replaced `goodCauseShown` in `Section5BRemovalChallengeFacts` with `GoodCauseAss
 Also removed the unused parallel Boolean `VariationApplication` model from `Procedure.lean`; section 10 variation merits now have one authoritative implementation in `ProceedingsAndCosts.lean`, using the court-attributed good-cause assessment.
 
 **Code commits:** `1a0678e852da8f278de1529c981259f63b8dbcef`, `387afc5bdfb438c8681277314fd1e42731939657`, and `5697ee71f02c488f94de180cdd5dfab879a903d6`. Exact-head CI is pending; no pass is claimed.
+
+
+**Procedure duplicate-removal syntax correction:** run [50502839011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50502839011) passed the library build but rejected two adjacent Lean documentation comments left after removing the obsolete variation model. Converted the explanatory note to an ordinary block comment. Latest code commit `4a5ee01a44c1cdeb00f6d2f1ee9977ba12f7df6a`; exact-head CI [run 50503013546](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503013546) is queued.
