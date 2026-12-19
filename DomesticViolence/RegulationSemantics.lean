@@ -195,6 +195,135 @@ def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
   f.form8AvailableOnPortalInAllOfficialLanguages ∧
   (f.onlinePortalUsed → f.portalUserConfirmsNoticeReadAndUnderstood)
 
+
+/-- Regulation 9(1)(a)–(s): the closed set of document classes the clerk
+must capture in the integrated electronic repository. -/
+inductive Regulation9DocumentKind
+  | applicationAndSupportingAffidavit
+  | safetyMonitoringApplication
+  | safetyMonitoringNotice
+  | safetyMonitoringReturnOnRespondent
+  | safetyMonitoringReturnOnStationCommander
+  | interimProtectionOrder
+  | interimOrderReturnOnRespondent
+  | noticeToShowCause
+  | showCauseReturnOnRespondent
+  | noticeAnticipatingReturnDate
+  | applicationAffidavitsEvidenceAndInterimOrderReturn
+  | interimOrderAndWarrantReturnOnComplainant
+  | finalProtectionOrder
+  | warrantOfArrest
+  | finalOrderReturnOnRespondent
+  | finalOrderAndWarrantReturnOnComplainant
+  | variationOrSetAsideNotice
+  | variationNoticeReturnOnRespondent
+  | variationNoticeReturnOnComplainant
+  deriving DecidableEq, Repr
+
+def regulation9DocumentKinds : List Regulation9DocumentKind :=
+  [.applicationAndSupportingAffidavit,
+   .safetyMonitoringApplication,
+   .safetyMonitoringNotice,
+   .safetyMonitoringReturnOnRespondent,
+   .safetyMonitoringReturnOnStationCommander,
+   .interimProtectionOrder,
+   .interimOrderReturnOnRespondent,
+   .noticeToShowCause,
+   .showCauseReturnOnRespondent,
+   .noticeAnticipatingReturnDate,
+   .applicationAffidavitsEvidenceAndInterimOrderReturn,
+   .interimOrderAndWarrantReturnOnComplainant,
+   .finalProtectionOrder,
+   .warrantOfArrest,
+   .finalOrderReturnOnRespondent,
+   .finalOrderAndWarrantReturnOnComplainant,
+   .variationOrSetAsideNotice,
+   .variationNoticeReturnOnRespondent,
+   .variationNoticeReturnOnComplainant]
+
+theorem regulation9_document_kind_count :
+    regulation9DocumentKinds.length = 19 := by decide
+
+structure Regulation9Capture where
+  documentKind : Regulation9DocumentKind
+  scannedOrConvertedToRepositoryCompatibleFormat : Prop
+  uploadedUnderCaseOrUniqueReference : Prop
+  partyNamesCaptured : Prop
+  partyIdentityNumbersCaptured : Prop
+  partyDatesOfBirthCaptured : Prop
+  legalPractitionerParticularsCaptured : Prop
+  returnDateCapturedWhenApplicable : Prop
+  uploadedAsSoonAsPossibleAfterSubmissionOrFiling : Prop
+
+def Regulation9Compliant (c : Regulation9Capture) : Prop :=
+  c.scannedOrConvertedToRepositoryCompatibleFormat ∧
+  c.uploadedUnderCaseOrUniqueReference ∧
+  c.partyNamesCaptured ∧
+  c.partyIdentityNumbersCaptured ∧
+  c.partyDatesOfBirthCaptured ∧
+  c.legalPractitionerParticularsCaptured ∧
+  c.returnDateCapturedWhenApplicable ∧
+  c.uploadedAsSoonAsPossibleAfterSubmissionOrFiling
+
+/-- Regulation 10's notice workflow preserves distinct actors and deadlines:
+clerk (two hours / immediately), station commander (immediately), assigned
+member (24 hours / immediate contact / 12-hour return), then clerk again. -/
+structure Regulation10SafetyMonitoringWorkflow where
+  applicationCorrespondsSubstantiallyWithForm9 : Prop
+  issuedNoticeCorrespondsSubstantiallyWithForm10 : Prop
+  clerkNotifiesComplainantWithinTwoHoursAfterDecision : Prop
+  clerkServesStationCommanderImmediately : Prop
+  stationCommanderAssignsSapsMemberImmediately : Prop
+  assignedMemberServesRespondentWithin24Hours : Prop
+  respondentCopyExcludesAnnexure : Prop
+  memberContactsComplainantImmediatelyAfterService : Prop
+  memberContactsComplainantForRespondentWhereaboutsIfUnserved : Prop
+  returnOfServiceSubmittedAsSoonAsReasonablyPossible : Prop
+  returnOfServiceSubmittedWithin12HoursAfterService : Prop
+  returnOfNonServiceFiledWithin12HoursOfInability : Prop
+  returnOfNonServiceStatesReason : Prop
+  clerkNotifiesComplainantImmediatelyOfServiceOrNonService : Prop
+  clerkUploadsNoticeAndReturnInformationToRepository : Prop
+  reportCorrespondsSubstantiallyWithForm11 : Prop
+  reportRecordsContactTimeAndMethod : Prop
+  reportRecordsInjuryOrThreat : Prop
+  reportRecordsPropertyDamageOrThreat : Prop
+  reportRecordsAnimalHarmOrThreat : Prop
+  reportRecordsMedicalAndShelterReferrals : Prop
+
+def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
+  w.applicationCorrespondsSubstantiallyWithForm9 ∧
+  w.issuedNoticeCorrespondsSubstantiallyWithForm10 ∧
+  w.clerkNotifiesComplainantWithinTwoHoursAfterDecision ∧
+  w.clerkServesStationCommanderImmediately ∧
+  w.stationCommanderAssignsSapsMemberImmediately ∧
+  w.assignedMemberServesRespondentWithin24Hours ∧
+  w.respondentCopyExcludesAnnexure ∧
+  w.memberContactsComplainantImmediatelyAfterService ∧
+  w.memberContactsComplainantForRespondentWhereaboutsIfUnserved ∧
+  w.returnOfServiceSubmittedAsSoonAsReasonablyPossible ∧
+  w.returnOfServiceSubmittedWithin12HoursAfterService ∧
+  w.returnOfNonServiceFiledWithin12HoursOfInability ∧
+  w.returnOfNonServiceStatesReason ∧
+  w.clerkNotifiesComplainantImmediatelyOfServiceOrNonService ∧
+  w.clerkUploadsNoticeAndReturnInformationToRepository ∧
+  w.reportCorrespondsSubstantiallyWithForm11 ∧
+  w.reportRecordsContactTimeAndMethod ∧
+  w.reportRecordsInjuryOrThreat ∧
+  w.reportRecordsPropertyDamageOrThreat ∧
+  w.reportRecordsAnimalHarmOrThreat ∧
+  w.reportRecordsMedicalAndShelterReferrals
+
+theorem regulation9_requires_case_or_unique_reference
+    (c : Regulation9Capture)
+    (h : Regulation9Compliant c) :
+    c.uploadedUnderCaseOrUniqueReference := h.2.1
+
+theorem regulation10_requires_24_hour_service
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w) :
+    w.assignedMemberServesRespondentWithin24Hours := h.2.2.2.2.2.2
+
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
     (hTrigger : r.reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant)
