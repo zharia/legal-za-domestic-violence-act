@@ -329,7 +329,7 @@ example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
     section18b_valid_issuance_includes_saps_commissioner_consultation f h⟩
 
 
-example : section18CommencementDate = ⟨1999, 12, 15⟩ ∧
+example : section18PrincipalActCommencementDate = ⟨1999, 12, 15⟩ ∧
     section18FirstSubmissionDeadline = ⟨2000, 6, 15⟩ :=
   section18_first_submission_dates
 
