@@ -202,3 +202,8 @@ DomesticViolence/DelegatedInstrumentRegister.lean records the status of identifi
 ## Prescribed forms
 
 DomesticViolence/PrescribedFormRegister.lean inventories Forms 1–42 and separate Form 6A, with the R.5966 replacement/version boundary. Source crosswalk and current Justice forms page reconciliation are documented in source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md. Field-level form schemas remain a separate outstanding workstream.
+
+
+## Domestic Violence Regulations R.3289
+
+DomesticViolence/RegulationRegister.lean inventories all 37 regulation headings. The official Gazette source and special Finance/Legal Aid consultation conditions are recorded in source/r3289-regulation-heading-inventory.md. Full operative subregulation formalisation remains in progress.
