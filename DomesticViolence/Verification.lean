@@ -3579,6 +3579,7 @@ private def niSection25ExecutionValid : NIChapter2Section25Execution :=
 
 private def niSection25WarrantValid : NIChapter2Section25WarrantAssessment :=
   { informationOnOath := True,
+    reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
     reasonableGroundsOffenceOrPreparationAtPremises := True,
     withinIssuingAuthorityArea := True,
     section21_1AListedOffence := False }
@@ -3619,6 +3620,7 @@ the sworn-information or reasonable-grounds requirements. -/
 example :
     NIChapter2Section25WarrantAssessment.Available
       { informationOnOath := True,
+        reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
         reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := False,
         section21_1AListedOffence := True } := by
@@ -3629,6 +3631,7 @@ example :
 example :
     ¬ NIChapter2Section25WarrantAssessment.Available
       { informationOnOath := True,
+        reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting := False,
         reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := False,
         section21_1AListedOffence := False } := by
