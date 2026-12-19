@@ -1,5 +1,6 @@
 import DomesticViolence
 import DomesticViolence.ClerkDirectives
+import DomesticViolence.Section18BStatus
 
 namespace DomesticViolenceAct
 
@@ -1107,6 +1108,24 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
       f.proceedingIsDomesticViolenceActApplication) ∧
     (f.subpoenaInCivilProceedingsServedOnJudge →
       f.requiredHeadOfCourtOrChiefJusticeConsentObtained) := h
+
+/-- Section 18B names exactly five issuing Directors-General. -/
+example : section18BDepartments.length = 5 := section18b_five_issuing_departments
+
+/-- The Department of Basic Education's annual-report entry is classified as
+draft approval, not a final Gazette instrument. -/
+example : basicEducationEvidenceStage = .draftApproved := rfl
+
+/-- The Health Department's 2025 presentation is development evidence, not
+proof of final publication or parliamentary submission. -/
+example : healthEvidenceStage = .developmentMention := rfl
+
+/-- A verified section 18B instrument must have prior parliamentary
+submission evidence, separately from Gazette publication. -/
+example (e : Section18BInstrumentEvidence)
+    (h : Section18BInstrumentFullyVerified e) :
+    e.priorParliamentarySubmissionVerified :=
+  verified_section18b_instrument_has_prior_parliamentary_submission e h
 
 end DomesticViolenceAct
 
