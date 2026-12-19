@@ -2655,6 +2655,70 @@ example :
   simp [NIGeneralAssistanceCompliant]
 
 
+/-- NI 2/2012 is incorporated for a member who attends to the complainant;
+it is not imposed by paragraph 11(5) on a member who has not attended. -/
+example :
+    NIGeneralAssistanceCompliant
+      { assistanceReasonablyRequired := False
+        assistanceRendered := False
+        assistanceRequiredByStationOrders := False
+        stationOrderAssistanceRendered := False
+        criminalChargeLaidByComplainant := False
+        docketOpenedAndRegisteredForInvestigation := False
+        complainantDivertedToCounsellingOrConciliationInsteadOfDocket := False
+        familyOrFriendContactedForSupport := False
+        familyOrFriendContactReasonable := False
+        memberAttendedToComplainant := False
+        nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := False } := by
+  simp [NIGeneralAssistanceCompliant]
+
+/-- Station-order assistance is a distinct mandatory route; a member cannot
+omit it merely because no additional general assistance was assessed. -/
+example :
+    ¬ NIGeneralAssistanceCompliant
+      { assistanceReasonablyRequired := False
+        assistanceRendered := False
+        assistanceRequiredByStationOrders := True
+        stationOrderAssistanceRendered := False
+        criminalChargeLaidByComplainant := False
+        docketOpenedAndRegisteredForInvestigation := False
+        complainantDivertedToCounsellingOrConciliationInsteadOfDocket := False
+        familyOrFriendContactedForSupport := False
+        familyOrFriendContactReasonable := False
+        memberAttendedToComplainant := True
+        nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
+  simp [NIGeneralAssistanceCompliant]
+
+/-- Topic 11(4): a CSC assistance record must carry the CAS number when a
+docket has been opened. -/
+example :
+    ¬ NIAssistanceRecordingCompliant
+      { place := .communityServiceCentre
+        caseDocketOpened := True
+        assistanceRendered := True
+        medicalAssistanceRecord := False
+        occurrenceBookEntryMade := True
+        occurrenceBookIncludesCASNumber := False
+        occurrenceBookIncludesObservedInjuries := False
+        pocketBookEntryMade := False
+        pocketBookIncludesObservedInjuries := False } := by
+  simp [NIAssistanceRecordingCompliant]
+
+/-- Topic 13(3): observed injuries must be recorded with the medical
+assistance entry, irrespective of whether it is made at the CSC or elsewhere. -/
+example :
+    ¬ NIAssistanceRecordingCompliant
+      { place := .otherLocation
+        caseDocketOpened := False
+        assistanceRendered := True
+        medicalAssistanceRecord := True
+        occurrenceBookEntryMade := False
+        occurrenceBookIncludesCASNumber := False
+        occurrenceBookIncludesObservedInjuries := False
+        pocketBookEntryMade := True
+        pocketBookIncludesObservedInjuries := False } := by
+  simp [NIAssistanceRecordingCompliant]
+
 /-! ## National Instruction topics 17–18 misconduct and reporting regressions -/
 
 example :
