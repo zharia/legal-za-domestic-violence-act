@@ -72,11 +72,11 @@ A domestic relationship is a relationship between complainant and respondent ari
 
 ### 4.3 Other defined professional and institutional roles
 
-- **Functionary:** a medical practitioner, health care personnel, social worker, public-health-establishment official, educator or care giver, plus any other person designated under section 2A(1).
+- **Functionary:** a medical practitioner, social worker, educator or care giver; health-care personnel whose category/class is designated by the Director-General: Health under section 18B; an official employed by a public health establishment whose category/class is so designated; or another person designated by the Minister by Gazette notice under section 2A(1). The two section 18B categories are conditional, not automatic.
 - **Medical practitioner:** a person registered under the Health Professions Act 1974.
 - **Health care personnel:** personnel under the National Health Act 2003 who belong to a category or class designated as functionaries by a section 18B directive.
 - **Official in the employ of a public health establishment:** an employee of such an establishment who belongs to a category or class designated by the Director-General: Health under section 18B.
-- **Educator:** includes persons teaching, educating, training or providing professional educational services at the public and independent schools, colleges, further-education institutions and higher-education institutions described in the definition.
+- **Educator:** a person who teaches, educates or trains others, or provides professional educational services (including professional therapy and educational psychological services) at the statutory classes of public/independent schools, public/private colleges, qualifying further-education institutions or public/private higher-education institutions. A person appointed exclusively to perform extracurricular duties is expressly included.
 - **Social worker:** a person registered under section 17 of the Social Service Professions Act 1978.
 - **Member of the South African Police Service (SAPS):** a member as defined in the South African Police Service Act 1995.
 - **Peace officer:** a peace officer as defined in the Criminal Procedure Act 1977.
@@ -84,7 +84,7 @@ A domestic relationship is a relationship between complainant and respondent ari
 - **Sheriff:** a sheriff or acting sheriff appointed under the Sheriffs Act 1986.
 - **Director-General:** Director-General: Justice and Constitutional Development.
 - **Minister:** the Cabinet member responsible for administration of justice.
-- **Electronic communications service provider (ECSP):** an entity or person licensed or exempted from licensing under Chapter 3 of the Electronic Communications Act 2005 to provide an electronic communications service.
+- **Electronic communications service provider (ECSP):** a person or entity licensed or exempted under Chapter 3 of the Electronic Communications Act 2005 to provide a qualifying DVA electronic communications service. The service must consist wholly or mainly of conveyance over an electronic communications network; broadcasting services are excluded. The DVA expressly includes a computer system in the network concept.
 - **Administrator of the integrated electronic repository:** a fit and proper person appointed or designated by the Director-General, with the expertise, experience, conscientiousness and integrity specified in section 6A; accountable to the Director-General.
 
 ## 5. Domestic violence: conduct taxonomy
