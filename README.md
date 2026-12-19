@@ -83,3 +83,10 @@ A targeted official-source audit identified Proclamation 199 of 2024 (GG 51368, 
 The Lean formalisation now includes a dedicated section 4 module covering ex parte applications, prescribed filing, ordinary and urgent filing channels, the clerk's information duties to unrepresented applicants, the urgent out-of-hours consideration gateway, supporting affidavits, repository capture and immediate submission to court. The pre-existing representative-consent and child-application predicates are reused. See [the section 4 source and model note](source/section-4-application.md).
 
 This is a partial section 4/4A increment, not completion of the full application lifecycle. Detailed prescribed-form validation, complete SAPS operational instructions, jurisdictional adjudication, semantic coverage and other outstanding checklist items remain open. A successful Lean build verifies the encoded propositions compile; it does not certify statutory completeness or legal correctness.
+
+
+## Sections 5 and 5A — interim orders and witnesses
+
+A dedicated Lean module now formalises key section 5 interim-protection-order thresholds, service and administrative consequences, return-date rules and service-based effectiveness, together with section 5A subpoena essentiality and witness non-compliance offence trigger. See [the source and model note](source/sections-5-5a-interim-orders.md).
+
+This increment does not complete section 6, sections 5B/5C, all service protocols, prescribed-form schemas or the wider procedural lifecycle. The controlling outstanding-work checklist remains authoritative.
