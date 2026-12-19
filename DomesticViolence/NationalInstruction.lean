@@ -1062,6 +1062,48 @@ def NIImplementationCompliant (f : NIImplementationFacts) : Prop :=
     f.membersInformedOfResponsibilities
 
 
+
+/-! ## Topic 21 — provincial implementation oversight and Divisional Commissioner powers -/
+
+/-- Topic 21(1): the Provincial Commissioner monitors compliance and,
+where a member contravenes the Act or Instruction, ensures disciplinary
+steps and criminal charges where applicable. -/
+structure NIProvincialImplementationOversightFacts where
+  provincialCommissionerMonitorsCompliance : Prop
+  memberContraventionIdentified : Prop
+  commanderInstitutedDisciplinarySteps : Prop
+  criminalChargeApplicable : Prop
+  criminalChargeInstituted : Prop
+
+def NIProvincialImplementationOversightCompliant
+    (f : NIProvincialImplementationOversightFacts) : Prop :=
+  f.provincialCommissionerMonitorsCompliance ∧
+    (f.memberContraventionIdentified →
+      (f.commanderInstitutedDisciplinarySteps ∧
+        (f.criminalChargeApplicable → f.criminalChargeInstituted)))
+
+/-- Topic 21(2) confers permissive powers, not a duty to issue an SOP or
+create a measure in every case. Any such SOP/monitoring/evaluation measure
+must be an act of the Divisional Commissioner. -/
+structure NIDivisionalCommissionerImplementationAuthorityFacts where
+  SOPIssued : Prop
+  SOPIssuedByDivisionalCommissioner : Prop
+  SOPRelatesToAnAspectOfInstruction : Prop
+  monitoringMeasuresDeveloped : Prop
+  monitoringMeasuresDevelopedByDivisionalCommissioner : Prop
+  evaluationMeasuresImplemented : Prop
+  evaluationMeasuresImplementedByDivisionalCommissioner : Prop
+
+def NIDivisionalCommissionerImplementationActionWithinAuthority
+    (f : NIDivisionalCommissionerImplementationAuthorityFacts) : Prop :=
+  (f.SOPIssued →
+    (f.SOPIssuedByDivisionalCommissioner ∧
+      f.SOPRelatesToAnAspectOfInstruction)) ∧
+  (f.monitoringMeasuresDeveloped →
+    f.monitoringMeasuresDevelopedByDivisionalCommissioner) ∧
+  (f.evaluationMeasuresImplemented →
+    f.evaluationMeasuresImplementedByDivisionalCommissioner)
+
 /-- Topic 6 additional station-command implementation controls: periodic
 directory maintenance, operational availability and member capability. -/
 structure NIStationCommanderOperationalControls where
