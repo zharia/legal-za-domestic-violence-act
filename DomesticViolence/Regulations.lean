@@ -619,6 +619,49 @@ def form6AFields : List Form6AField :=
     .commissionerSignature, .commissionerFullNames, .commissionerDesignation,
     .commissionerAreaForWhichAppointed, .commissionerWorkAddress ]
 
+/-- Form 6A is an office-use-only information component. This destination
+type makes the respondent-facing service bundle a distinct boundary rather
+than relying only on a free-standing Boolean handling assertion. -/
+inductive Form6AInformationDestination
+  | officeUseRecord
+  | respondentServiceBundle
+  deriving DecidableEq, Repr
+
+structure Form6AInformationBundle where
+  destination : Form6AInformationDestination
+  fields : List Form6AField
+
+def Form6AInformationBundle.Compliant
+    (bundle : Form6AInformationBundle) : Prop :=
+  match bundle.destination with
+  | .officeUseRecord => True
+  | .respondentServiceBundle => bundle.fields = []
+
+theorem compliant_respondent_bundle_contains_no_form6a_fields
+    (bundle : Form6AInformationBundle)
+    (h : Form6AInformationBundle.Compliant bundle)
+    (destination : bundle.destination = .respondentServiceBundle) :
+    bundle.fields = [] := by
+  cases bundle.destination with
+  | officeUseRecord => cases destination
+  | respondentServiceBundle => exact h
+
+theorem form6a_fields_permitted_in_office_use_record :
+    Form6AInformationBundle.Compliant
+      { destination := .officeUseRecord, fields := form6AFields } := by
+  simp [Form6AInformationBundle.Compliant]
+
+theorem empty_form6a_respondent_bundle_is_compliant :
+    Form6AInformationBundle.Compliant
+      { destination := .respondentServiceBundle, fields := [] } := by
+  rfl
+
+theorem nonempty_form6a_respondent_bundle_is_noncompliant
+    (field : Form6AField) :
+    ¬ Form6AInformationBundle.Compliant
+      { destination := .respondentServiceBundle, fields := [field] } := by
+  simp [Form6AInformationBundle.Compliant]
+
 theorem form6a_every_field_has_a_source_page :
     form6AFields.all
       (fun f => f.printedPages ≠ [] ∧
