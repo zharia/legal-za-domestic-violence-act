@@ -95,7 +95,8 @@ structure Section5BProviderApplicationDecision where
   providerApplicationReceived : Prop
   courtConsidersApplication : Prop
   courtRequestsAdditionalAffidavitEvidence : Prop
-  additionalEvidenceSupplied : Prop
+  additionalEvidenceReceived : Prop
+  additionalEvidenceFormsPartOfRecord : Prop
   courtDecidesApplication : Prop
   providerInformedOfOutcomeInPrescribedForm : Prop
 
@@ -104,8 +105,8 @@ def Section5BProviderApplicationDecisionCompliant
   f.providerApplicationReceived →
     (f.courtConsidersApplication ∧ f.courtDecidesApplication ∧
       f.providerInformedOfOutcomeInPrescribedForm ∧
-      (f.courtRequestsAdditionalAffidavitEvidence →
-        f.additionalEvidenceSupplied))
+      (f.additionalEvidenceReceived →
+        f.additionalEvidenceFormsPartOfRecord))
 
 /-- Section 5B(5): information furnished under the direction becomes
 evidence under section 5(1); after affidavit receipt, court may consider
@@ -143,6 +144,7 @@ structure Section5BRemovalChallengeFacts where
   prescribedAffidavitFiled : Prop
   courtConsidersAsSoonAsReasonablyPossible : Prop
   courtRequestsAdditionalAffidavit : Prop
+  additionalAffidavitReceived : Prop
   additionalAffidavitFormsPartOfRecord : Prop
   goodCauseShown : Prop
   courtVariesOrSetsAside : Prop
@@ -156,7 +158,7 @@ def Section5BRemovalChallengeInTime (f : Section5BRemovalChallengeFacts) : Prop 
 def Section5BRemovalChallengeCompliant (f : Section5BRemovalChallengeFacts) : Prop :=
   f.providerAppliesToVaryOrSetAside →
     (f.courtConsidersAsSoonAsReasonablyPossible ∧
-      (f.courtRequestsAdditionalAffidavit →
+      (f.additionalAffidavitReceived →
         f.additionalAffidavitFormsPartOfRecord) ∧
       (f.courtVariesOrSetsAside →
         (f.goodCauseShown ∧ f.providerInformedOfOutcome)))
@@ -220,7 +222,7 @@ def Section5BCostsCompliant (f : Section5BCostsFacts) : Prop :=
     (f.courtHoldsMeansInquiry →
       (f.meansAndOtherCircumstancesConsidered ∧
         (f.statePaymentOrderedWithinAvailableResources →
-          f.refundPersonDirected))
+          f.refundPersonDirected)))
 
 /-- Section 5B(12): statutory meaning of "host". -/
 structure Section5BHostFacts where
