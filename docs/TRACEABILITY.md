@@ -114,3 +114,8 @@ These are provision/form-level navigation records. They do not yet carry immutab
 ### Schedule amendment crosswalk — 19 December 2026
 
 The four target enactments in section 20/Schedule are now mapped to `DomesticViolence/Schedule.lean` and `source/schedule-consequential-amendments.md`: CPA s 40(1)(q); Firearms Control Act Schedule 2 item 7(e); PHA ss 1(2) and 10(5)(a); Superior Courts Act s 47(1). The model covers the DVA interface only; external Act currency, amendment history and full semantic interfaces remain open.
+
+
+## Section 18A / R.3282 source-to-model increment — 19 December 2026
+
+`source/section-18a-r3282-clerk-directives.md` records Gazette 48419, Regulation Gazette 11571, 14 April 2023, pages 6–9. All nine numbered directives are mapped in `DomesticViolence/ClerkDirectives.lean`: directive 1 definitions; directive 2 compliance, training and resources; directive 3 after-hours rosters; directive 4 Form 1 notice; directive 5 Form 6/online application assistance; directive 6 platform and off-platform electronic receipt; directive 7 confidentiality; directive 8 service/forwarding; and directive 9 misconduct. The section 18A(2) parliamentary-submission condition is explicit in `R3282InstrumentStatus`; no effective date is inferred without proof of submission before effect. This is a source-to-module increment, not completion of the repository-wide bidirectional traceability requirement.
