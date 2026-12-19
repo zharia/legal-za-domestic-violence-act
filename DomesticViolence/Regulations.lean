@@ -502,8 +502,7 @@ def Form6AField.dataType : Form6AField → Form6AFieldDataType
   | .complainantEmail | .representativeEmail => .emailAddress
   | .complainantAudioVisualLinkContact => .contactDetails
   | .complainantOtherSocialMediaContact => .socialMediaHandle
-  | .complainantAudioVisualHearingPreference |
-    .writtenConsentObtained | .consentExceptionChildCannotBringApplication |
+  | .consentExceptionChildCannotBringApplication |
     .consentExceptionPersonWithMentalDisability |
     .consentExceptionUnconscious => .controlledChoice
   | .writtenConsentObtained => .consentPathChoice
