@@ -1,0 +1,240 @@
+import DomesticViolence.Repository
+
+namespace DomesticViolenceAct
+
+/-!
+# Section 18A directives: R.3282 of 2023
+
+Source: Government Gazette 48419, Regulation Gazette 11571, 14 April 2023,
+pp. 6–9, Notice R.3282. The model captures directives 1–9. The separate
+section 18A(2) pre-effect parliamentary-submission condition is not inferred
+from Gazette publication and remains an evidence input.
+-/
+
+/-- The instrument's issuing authority and publication facts are kept distinct
+from the condition that it may take effect under section 18A(2). -/
+structure R3282InstrumentStatus where
+  issuedByDirectorGeneralJustice : Prop
+  publishedInGazette48419 : Prop
+  publicationDateIs14April2023 : Prop
+  submittedToParliamentBeforeEffect : Prop
+
+def R3282MayTakeEffect (s : R3282InstrumentStatus) : Prop :=
+  s.issuedByDirectorGeneralJustice ∧ s.publishedInGazette48419 ∧
+    s.submittedToParliamentBeforeEffect
+
+theorem r3282_effect_requires_prior_parliamentary_submission
+    (s : R3282InstrumentStatus) (h : R3282MayTakeEffect s) :
+    s.submittedToParliamentBeforeEffect := h.2.2
+
+theorem gazette_publication_alone_does_not_establish_effect
+    (s : R3282InstrumentStatus)
+    (h : ¬ s.submittedToParliamentBeforeEffect) :
+    ¬ R3282MayTakeEffect s := by
+  intro he
+  exact h he.2.2
+
+/-- Directive 1: defined expressions are inherited from the Act/Regulations;
+the additional instrument-specific terms are represented explicitly. -/
+inductive R3282DefinedTerm
+  | afterHours
+  | codeOfConduct
+  | directorGeneral
+  | eJusticeSystem
+  | act
+  | regulations
+  deriving DecidableEq, Repr
+
+/-- Directive 2(1)–(2): managers ensure current instruments and working
+knowledge; managers, office managers, supervisors and clerks comply and
+attend annual training. -/
+structure R3282TrainingAndCompliance where
+  updatedActRegulationsCodeAndDirectivesProvided : Prop
+  workingKnowledgeAndAbilityToApplyEnsured : Prop
+  courtManagersComply : Prop
+  officeManagersComply : Prop
+  supervisorsComply : Prop
+  clerksComply : Prop
+  annualTrainingAttendedByAllFourRoles : Prop
+
+def R3282TrainingAndComplianceSatisfied (f : R3282TrainingAndCompliance) : Prop :=
+  f.updatedActRegulationsCodeAndDirectivesProvided ∧
+    f.workingKnowledgeAndAbilityToApplyEnsured ∧
+    f.courtManagersComply ∧ f.officeManagersComply ∧
+    f.supervisorsComply ∧ f.clerksComply ∧
+    f.annualTrainingAttendedByAllFourRoles
+
+/-- Directive 2(3): court-manager resource, accessibility and accommodation
+obligations. Interpreter and intermediary duties have separate triggers. -/
+structure R3282CourtResources where
+  noticesAndFormsAccessibleToStaff : Prop
+  copiesAvailableToComplainantsAndRepresentatives : Prop
+  equipmentForOnlineVirtualAndAfterHoursWork : Prop
+  equipmentInWorkingOrder : Prop
+  interpreterArrangedWhenNeeded : Prop
+  intermediaryArrangedWhenNeededAtHearing : Prop
+
+def R3282CourtResourcesSatisfied (f : R3282CourtResources) : Prop :=
+  f.noticesAndFormsAccessibleToStaff ∧
+    f.copiesAvailableToComplainantsAndRepresentatives ∧
+    f.equipmentForOnlineVirtualAndAfterHoursWork ∧
+    f.equipmentInWorkingOrder ∧
+    f.interpreterArrangedWhenNeeded ∧
+    f.intermediaryArrangedWhenNeededAtHearing
+
+/-- Directive 3: monthly roster, distribution/publication, required content,
+contact channels, equipment and availability, plus escalation to a designated
+magistrate for urgent after-hours applications. -/
+structure R3282AfterHoursRoster where
+  monthlyRosterCompiled : Prop
+  supervisorsAndClerksFollowRoster : Prop
+  updatedRosterSentToLocalStationCommanders : Prop
+  rosterDisplayedAtCourt : Prop
+  rosterPublishedOnDepartmentWebsite : Prop
+  allocatedStaffAndShiftTimesListed : Prop
+  supervisorAndClerkNamesAndContactsListed : Prop
+  emergencyCourtAndOfficeManagerContactsListed : Prop
+  onlinePortalInformationListed : Prop
+  afterHoursTelephoneAndEmailContactsProvided : Prop
+  afterHoursClerkHasNecessaryEquipment : Prop
+  designatedSupervisorAndClerkContactableAtAllocatedTimes : Prop
+  supervisorOrCourtManagerContactsDesignatedMagistrateForUrgentApplication : Prop
+
+def R3282AfterHoursRosterSatisfied (f : R3282AfterHoursRoster) : Prop :=
+  f.monthlyRosterCompiled ∧ f.supervisorsAndClerksFollowRoster ∧
+    f.updatedRosterSentToLocalStationCommanders ∧ f.rosterDisplayedAtCourt ∧
+    f.rosterPublishedOnDepartmentWebsite ∧ f.allocatedStaffAndShiftTimesListed ∧
+    f.supervisorAndClerkNamesAndContactsListed ∧
+    f.emergencyCourtAndOfficeManagerContactsListed ∧
+    f.onlinePortalInformationListed ∧ f.afterHoursTelephoneAndEmailContactsProvided ∧
+    f.afterHoursClerkHasNecessaryEquipment ∧
+    f.designatedSupervisorAndClerkContactableAtAllocatedTimes ∧
+    f.supervisorOrCourtManagerContactsDesignatedMagistrateForUrgentApplication
+
+/-- Directive 4: Form 1 information notice for an unrepresented applicant,
+in the complainant's/representative's chosen official language if available,
+or a language they understand. -/
+structure R3282InformationNotice where
+  applicantNotLegallyRepresented : Prop
+  noticeHandedToComplainantOrRepresentative : Prop
+  chosenOfficialLanguageAvailableOrLanguageUnderstood : Prop
+
+def R3282InformationNoticeSatisfied (f : R3282InformationNotice) : Prop :=
+  f.applicantNotLegallyRepresented →
+    (f.noticeHandedToComplainantOrRepresentative ∧
+      f.chosenOfficialLanguageAvailableOrLanguageUnderstood)
+
+/-- Directive 5: completion assistance where a person cannot read/write or
+otherwise complete Form 6; online assistance; read-back, acknowledgement and
+commissioning; and advice on supporting affidavits, evidence and safety
+monitoring. -/
+structure R3282ApplicationAssistance where
+  unableToCompleteForm6 : Prop
+  clerkCompletesForm6ForApplicant : Prop
+  onlineApplicationAssistanceProvided : Prop
+  clerkCompletedFormReadOut : Prop
+  applicantAcknowledgesCorrectness : Prop
+  applicationCommissioned : Prop
+  informedOfSupportingAffidavits : Prop
+  informedOfEvidenceSubmission : Prop
+  sharedResidenceWithRespondent : Prop
+  informedOfSafetyMonitoringApplicationWindow : Prop
+  safetyMonitoringPurposeAndOperationExplained : Prop
+
+def R3282ApplicationAssistanceSatisfied (f : R3282ApplicationAssistance) : Prop :=
+  (f.unableToCompleteForm6 → f.clerkCompletesForm6ForApplicant) ∧
+    f.onlineApplicationAssistanceProvided ∧
+    (f.clerkCompletesForm6ForApplicant →
+      (f.clerkCompletedFormReadOut ∧ f.applicantAcknowledgesCorrectness ∧
+        f.applicationCommissioned)) ∧
+    f.informedOfSupportingAffidavits ∧ f.informedOfEvidenceSubmission ∧
+    (f.sharedResidenceWithRespondent →
+      (f.informedOfSafetyMonitoringApplicationWindow ∧
+        f.safetyMonitoringPurposeAndOperationExplained))
+
+/-- Directive 6(1): separate processing paths for platform and non-platform
+electronic lodgement. -/
+structure R3282ElectronicReceipt where
+  lodgedOnElectronicPlatform : Prop
+  lodgedElectronicallyOffPlatform : Prop
+  platformFileNumberAllocated : Prop
+  platformApplicationAndAttachmentsSubmittedToMagistrate : Prop
+  offPlatformFileOpenedAndNumberAllocated : Prop
+  offPlatformReceiptAcknowledged : Prop
+  offPlatformApplicantNotifiedElectronicallyOfFileNumber : Prop
+  offPlatformFileHandedToMagistrate : Prop
+
+def R3282ElectronicReceiptSatisfied (f : R3282ElectronicReceipt) : Prop :=
+  (f.lodgedOnElectronicPlatform →
+    (f.platformFileNumberAllocated ∧
+      f.platformApplicationAndAttachmentsSubmittedToMagistrate)) ∧
+    (f.lodgedElectronicallyOffPlatform →
+      (f.offPlatformFileOpenedAndNumberAllocated ∧
+        f.offPlatformReceiptAcknowledged ∧
+        f.offPlatformApplicantNotifiedElectronicallyOfFileNumber ∧
+        f.offPlatformFileHandedToMagistrate))
+
+/-- Directive 7: confidentiality applies to all documents and evidence
+relating to proceedings under the Act and Regulations. -/
+structure R3282Confidentiality where
+  documentsAndEvidenceKeptConfidential : Prop
+
+def R3282ConfidentialitySatisfied (f : R3282Confidentiality) : Prop :=
+  f.documentsAndEvidenceKeptConfidential
+
+/-- Directive 8: statutory time limits prevail; otherwise service/forwarding
+is without delay; foreseeable uncontrollable delay is referred to magistrate;
+permitted channels are hand, electronic or court-specified service. -/
+structure R3282ServiceAndForwarding where
+  specificActOrRegulationTimeLimitApplies : Prop
+  compliesWithSpecificTimeLimit : Prop
+  noSpecificTimeLimit : Prop
+  servedOrForwardedWithoutDelay : Prop
+  foreseeableUncontrollableDelay : Prop
+  magistrateDirectionsSought : Prop
+  requiredServiceOrForwarding : Prop
+  handOrElectronicOrCourtSpecifiedMethodUsed : Prop
+
+def R3282ServiceAndForwardingSatisfied
+    (f : R3282ServiceAndForwarding) : Prop :=
+  (f.specificActOrRegulationTimeLimitApplies →
+    f.compliesWithSpecificTimeLimit) ∧
+    (f.noSpecificTimeLimit → f.servedOrForwardedWithoutDelay) ∧
+    (f.foreseeableUncontrollableDelay → f.magistrateDirectionsSought) ∧
+    (f.requiredServiceOrForwarding →
+      f.handOrElectronicOrCourtSpecifiedMethodUsed)
+
+/-- Directive 9: non-compliance by any of the four specified court roles is
+misconduct, subject to the Public Service Regulations 2001 and Resolution 2
+of 1999 disciplinary code/procedures. -/
+inductive R3282ResponsibleRole
+  | courtManager
+  | officeManager
+  | supervisor
+  | clerkOfCourt
+  deriving DecidableEq, Repr
+
+structure R3282DisciplinaryFacts where
+  role : R3282ResponsibleRole
+  failedToComplyWithDirective : Prop
+  misconductConstituted : Prop
+  publicServiceRegulationsAndResolution2Applied : Prop
+
+def R3282DisciplinaryConsequence (f : R3282DisciplinaryFacts) : Prop :=
+  f.failedToComplyWithDirective →
+    (f.misconductConstituted ∧ f.publicServiceRegulationsAndResolution2Applied)
+
+theorem r3282_failure_by_clerk_is_misconduct
+    (f : R3282DisciplinaryFacts)
+    (hrole : f.role = R3282ResponsibleRole.clerkOfCourt)
+    (hfailure : f.failedToComplyWithDirective)
+    (h : R3282DisciplinaryConsequence f) :
+    f.misconductConstituted := (h hfailure).1
+
+theorem r3282_no_specific_time_limit_requires_no_delay
+    (f : R3282ServiceAndForwarding)
+    (h : R3282ServiceAndForwardingSatisfied f)
+    (hno : f.noSpecificTimeLimit) :
+    f.servedOrForwardedWithoutDelay := (h.2.1 hno)
+
+end DomesticViolenceAct
