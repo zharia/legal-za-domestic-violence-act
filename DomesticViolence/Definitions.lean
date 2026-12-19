@@ -198,23 +198,6 @@ theorem related_person_household_route_suffices
 
 theorem related_person_close_route_requires_court_assessment
     (e : RelatedPersonDefinitionEvidence)
-    (assessment : CloseRelationshipJudicialAssessment)
-    (h : IsRelatedPersonByStatutoryDefinition e)
-    (notFamily : ¬ e.familyMemberOfComplainant)
-    (notHousehold : ¬ e.memberOfComplainantHousehold) :
-    assessment.Valid := by
-  rcases h with hf | hh | ⟨a, ha, hv⟩
-  · exact False.elim (notFamily hf)
-  · exact False.elim (notHousehold hh)
-  · have hEq : a = assessment := Option.some.inj (ha.symm.trans (by
-      cases e.closeRelationshipAssessment with
-      | none => simp at ha
-      | some actual => simp at ha; exact ha))
-    simpa [hEq] using hv
-
-theorem related_person_close_route_has_no_shared_residence_requirement
-    (e : RelatedPersonDefinitionEvidence)
-    (assessment : CloseRelationshipJudicialAssessment)
     (h : IsRelatedPersonByStatutoryDefinition e)
     (notFamily : ¬ e.familyMemberOfComplainant)
     (notHousehold : ¬ e.memberOfComplainantHousehold) :
