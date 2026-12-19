@@ -590,15 +590,6 @@ def Form6AField.printedPages : Form6AField → List Nat
   | .commissionerAreaForWhichAppointed => [33, 34]
   | .commissionerWorkAddress => [33, 34]
 
-theorem form6a_every_field_has_a_source_page :
-    form6AFields.all
-      (fun f => f.printedPages ≠ [] ∧
-        f.printedPages.all (fun p => 31 ≤ p ∧ p ≤ 34)) := by decide
-
-theorem form6a_all_field_locators_remain_office_only :
-    form6AFields.all
-      (fun f => f.privacy = .officeUseOnlyNotForRespondentService) := by decide
-
 def form6AFields : List Form6AField :=
   [ .complainantSurname, .complainantFullNames,
     .complainantIdentityNumberOrDateOfBirth, .complainantGender,
@@ -625,6 +616,15 @@ def form6AFields : List Form6AField :=
     .oathOrAffirmationDate, .deponentSignatureThumbprintOrMarkWitnessed,
     .commissionerSignature, .commissionerFullNames, .commissionerDesignation,
     .commissionerAreaForWhichAppointed, .commissionerWorkAddress ]
+
+theorem form6a_every_field_has_a_source_page :
+    form6AFields.all
+      (fun f => f.printedPages ≠ [] ∧
+        f.printedPages.all (fun p => 31 ≤ p ∧ p ≤ 34)) := by decide
+
+theorem form6a_all_field_locators_remain_office_only :
+    form6AFields.all
+      (fun f => f.privacy = .officeUseOnlyNotForRespondentService) := by decide
 
 theorem form6a_field_inventory_count : form6AFields.length = 53 := by decide
 
