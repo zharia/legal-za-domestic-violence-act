@@ -3210,6 +3210,29 @@ example :
         personReassuredReportTakenSeriouslyAndInvestigated := False,
         personTurnedAway := True } := by
   simp [NIComplaintIntakeDispatchCompliant]
+
+/-- A complainant's own in-person CSC report is also a Service report
+for the no-turn-away rule, even though it does not trigger third-party
+dispatch under paragraph 8(8)–(9). -/
+example :
+    ¬ NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := False,
+        inPersonReportByOtherThanComplainantAtCSC := False,
+        reasonableEndeavourToObtainSufficientIncidentInformation := False,
+        vehicleDispatchedWithoutUnreasonableDelay := False,
+        appropriateRadioControlUnitOrStationUsed := False,
+        crewInformedOfViolenceOrThreat := False,
+        crewInformedOfComplainantIdentity := False,
+        crewInformedWhetherRespondentHasFirearm := False,
+        complainantReportsInPersonAtCSC := True,
+        paragraph9_2_a_to_dStepsTaken := True,
+        incidentReportedToService := False,
+        reportMadeToMember := True,
+        personTreatedProfessionally := True,
+        personReassuredReportTakenSeriouslyAndInvestigated := True,
+        personTurnedAway := True } := by
+  simp [NIComplaintIntakeDispatchCompliant]
+
 /-- Adult reporter identity is protected; member training remains an
 independent station-level obligation. -/
 example :
