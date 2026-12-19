@@ -629,3 +629,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 | Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
 |---|---|---|---|---|---|
 | Topics 6(3)–(4) | SAPS V04.00, printed pp. 15–16 | Directory compilation, medical-resource inclusion, original retention and six-monthly update | `NIStationSupportDirectoryFacts`; `NIStationSupportDirectoryCompliant` | Empty support-organisation result still requires medical-resource directory; missing medical resources is non-compliant | Targeted correction; full topic 6 reconciliation remains open |
+
+
+**Topic 6(1) actor/outcome boundary:** `NIStationSupportDirectoryCompliant` requires liaison with the prescribed local representatives, not the existence of an organisation willing and able to provide services. The actual identification result is a conditional trigger for paragraph 6(2) data collection. This prevents the model from making the station commander strictly liable for the absence of a willing local provider.
