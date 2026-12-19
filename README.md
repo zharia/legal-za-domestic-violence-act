@@ -192,3 +192,8 @@ The official V04.00 source audit, 21-topic page map and known textual conflicts 
 ## R.3281 and R.3283 delegated instruments
 
 The R.3281 tariff schedule and cost-allocation rules, and the dated R.3283 R200 weapon-value determination, are formally represented in DomesticViolence/Instruments.lean and DomesticViolence/Sanctions.lean. Official source and currency audits: source/r3281-ecsp-tariff-source-audit.md and source/r3283-weapon-value-source-audit.md.
+
+
+## Delegated instrument register
+
+DomesticViolence/DelegatedInstrumentRegister.lean records the status of identified Domestic Violence Act notices, directives, regulations, commencement instruments and source gaps. The corresponding official-source/evidence register is source/delegated-instrument-register-2026-12-19.md. It is a discovery index, not a claim that all subordinate instruments have been found or fully formalised.
