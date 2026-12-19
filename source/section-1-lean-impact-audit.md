@@ -64,3 +64,9 @@ This is a targeted impact register, not an exhaustive delta table. It deliberate
 ## CI and code status
 
 No Lean source was changed in this audit increment. The previously checked workflow run 50544680411 completed successfully for commit `670bfec325542b272c70785d8d2e34265ae3e046`; it is not a new run for this documentation increment and must not be represented as verification of a later code tree.
+
+## Identity crosswalk result — 20 December 2026
+
+The original-to-replacement identity pass is now recorded in `source/section-1-definition-identity-crosswalk.md`. It reconciles all 24 original defined-term identities: arm, dangerous weapon and standalone stalking are deleted; 21 identities continue, although several are materially revised; 30 defined-term identities are new in the 2021 replacement. The count (21 + 30 = 51) matches the existing 51-term coverage matrix.
+
+This count check is not a token-level redline and does not qualify every Lean declaration. The next A1/A2/A5 increment is exact phrase/paragraph collation for each identity, followed by the source-version/interval and operative-use mapping. No historical selector or Lean change is authorised by the identity pass.
