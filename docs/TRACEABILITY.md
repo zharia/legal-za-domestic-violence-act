@@ -542,3 +542,8 @@ SAPS V04.00 printed p. 2 is mapped to `NIBackgroundFacts` / `NIBackgroundStateme
 ## National Instruction topic 7(2)–(3) — endeavour/dispatch separation
 
 Official SAPS V04.00 topic 7(2)–(3), printed p. 18, requires an endeavour to obtain sufficient information, not guaranteed successful acquisition. The ensuing dispatch duty is separately triggered by receipt through either specified reporting route and requires dispatch without unreasonable delay plus the three prescribed crew particulars (alleged violence/threat, complainant identity, respondent firearm possession). NIComplaintIntakeDispatchCompliant now models the endeavour predicate independently; Verification includes a positive case where the endeavour is made despite incomplete information and a negative case omitting the endeavour. This prevents an impossible-success condition from becoming an invented dispatch precondition.
+
+
+## Topic 8(4)–(5) — prescribed submission routes
+
+SAPS V04.00, printed pp. 19–20, permits Form 2 and Form 3 reports to be submitted by hand or electronically to a social worker or police official. NIReportingSubmissionRoute represents the four channel/destination combinations as a closed sum type, used by both NISection2AForm2ImplementationFacts and NISection2BForm3ImplementationFacts. The underlying statutory triggers remain in Reporting.lean; the NI layer separately adds the prescribed form/affidavit and adult-report confidentiality. The paragraph 8(5)(b) five-year statement remains expressly discrepant from Act s 17(4)'s three-month maximum and is not treated as amending the Act.
