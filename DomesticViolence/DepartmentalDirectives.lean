@@ -16,11 +16,11 @@ inductive Section18BDepartment
   | higherEducationAndTraining | communicationsAndDigitalTechnologies
   deriving DecidableEq, Repr
 
-def section18BDepartments : List Section18BDepartment :=
+def section18BJointIssuingDepartments : List Section18BDepartment :=
   [.health, .socialDevelopment, .basicEducation,
    .higherEducationAndTraining, .communicationsAndDigitalTechnologies]
 
-theorem section18b_five_departments : section18BDepartments.length = 5 := by decide
+theorem section18b_five_departments : section18BJointIssuingDepartments.length = 5 := by decide
 
 structure Section18BInstrumentEvidence where
   allFiveDirectorsGeneralIssuedJointSet : Prop
