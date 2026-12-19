@@ -550,6 +550,12 @@ def externalDependencyInterfaces : List ExternalDependencyInterface :=
 theorem external_dependency_interface_count :
     externalDependencyInterfaces.length = 25 := by decide
 
+def externalDependencyInterfaceKeys : List ExternalStatuteKey :=
+  externalDependencyInterfaces.map (fun e => e.statute)
+
+theorem external_dependency_interface_keys_are_unique :
+    externalDependencyInterfaceKeys.eraseDups.length = 25 := by decide
+
 theorem external_dependency_historical_predecessor_count :
     (externalDependencyInterfaces.filter
       (fun e => e.versionStatus = .historicalPredecessorOnly)).length = 1 := by decide
