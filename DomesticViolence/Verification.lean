@@ -2792,4 +2792,170 @@ example :
   simp [Regulation22Compliant]
 
 
+
+/-! ## R.3289 regulations 23–31 and 33–37 -/
+
+example :
+    Regulation23Compliant
+      { interimOrderWasIssued := True
+        issuedUnderCriminalProcedureActSection60_12 := False
+        finalOrderForm29CorrespondsSubstantially := True
+        finalOrderForm30CorrespondsSubstantially := False
+        criminalCourtRecordSubmittedToProtectionOrderClerk := False
+        originalFinalOrderServedOnRespondent := True
+        certifiedFinalOrderCopyServedOnComplainant := True
+        originalWarrantServedOnComplainant := True } := by
+  simp [Regulation23Compliant]
+
+example :
+    Regulation23Compliant
+      { interimOrderWasIssued := False
+        issuedUnderCriminalProcedureActSection60_12 := True
+        finalOrderForm29CorrespondsSubstantially := False
+        finalOrderForm30CorrespondsSubstantially := True
+        criminalCourtRecordSubmittedToProtectionOrderClerk := True
+        originalFinalOrderServedOnRespondent := True
+        certifiedFinalOrderCopyServedOnComplainant := True
+        originalWarrantServedOnComplainant := True } := by
+  simp [Regulation23Compliant]
+
+example :
+    Regulation24Compliant
+      { interimOrderExtendedOrDischarged := True
+        orderOrDischargeCorrespondsSubstantiallyWithForm31 := True
+        interimOrderExtended := True
+        extendedDateNoticeCorrespondsSubstantiallyWithForm32 := True
+        formsServedOnComplainantAndRespondentByHandOrElectronically := True
+        clerkUnableToServeOneOrBothParties := False
+        form40NonServiceReturnCompleted := False
+        form41AlternativeServiceRequestCompleted := False
+        clerkApproachesCourtForAlternativeService := False
+        forms40And41CapturedOnICMSAndRepositoryAfterService := False } := by
+  simp [Regulation24Compliant]
+
+example :
+    Regulation25Compliant
+      { warrantCorrespondsSubstantiallyWithForm33 := True
+        capturedOnICMSOnDayOfIssue := True
+        uploadedToRepositoryWithRelevantInformation := True
+        certifiedWarrantAndProtectionOrderSentToChosenPoliceStation := True } := by
+  simp [Regulation25Compliant]
+
+example :
+    Regulation26Compliant
+      { affidavitCorrespondsSubstantiallyWithForm34 := True
+        affidavitStatesWarrantRequiredForComplainantProtection := True
+        affidavitStatesExistingWarrantExecutedCancelledLostOrDestroyed := True
+        affidavitSubmittedByHandOrElectronically := True
+        warrantCapturedOnDayOfIssue := True
+        warrantAndRelevantInformationUploadedToRepository := True
+        certifiedWarrantAndProtectionOrderSentToChosenPoliceStation := True
+        complainantNotifiedElectronicallyOfSubmission := True } := by
+  simp [Regulation26Compliant]
+
+example :
+    Regulation27Compliant
+      { affidavitCorrespondsSubstantiallyWithForm35 := True
+        identifiesContravenedProhibitionConditionObligationOrOrder := True
+        statesMannerOrExtentOfContravention := True
+        affidavitHandedToPoliceWithOrderAndOriginalWarrant := True
+        orderAndWarrantAreElectronic := True
+        electronicCopiesNeedNotBeCertified := True } := by
+  simp [Regulation27Compliant]
+
+example :
+    Regulation28Compliant
+      { noticeCorrespondsSubstantiallyWithForm36 := True
+        noticeCapturedOnICMS := True
+        sapsMemberFilesCopyInDocketForProsecutorByHearingDate := True
+        sapsMemberSendsCopyToProtectionOrderClerk := True
+        respondentFailsToAppearOrRemain := False
+        failureConstitutesOffence := False
+        courtSatisfiedDuplicateNoticeProvesFailure := False
+        courtIssuesWarrantForArrest := False } := by
+  simp [Regulation28Compliant]
+
+example :
+    Regulation28Compliant
+      { noticeCorrespondsSubstantiallyWithForm36 := True
+        noticeCapturedOnICMS := True
+        sapsMemberFilesCopyInDocketForProsecutorByHearingDate := True
+        sapsMemberSendsCopyToProtectionOrderClerk := True
+        respondentFailsToAppearOrRemain := True
+        failureConstitutesOffence := True
+        courtSatisfiedDuplicateNoticeProvesFailure := True
+        courtIssuesWarrantForArrest := True } := by
+  simp [Regulation28Compliant]
+
+example :
+    Regulation29Compliant
+      { form37CorrespondsSubstantially := True
+        stationCommanderAreaMatchesRespondentResidenceStudyBusinessOrEmployment := True
+        nationalCommissionerNotified := True
+        notificationWithin24HoursOfIssue := True
+        servedInRegulation32Manner := True
+        formAndReturnCapturedOnICMS := True } := by
+  simp [Regulation29Compliant]
+
+example :
+    Regulation30Compliant
+      { applicationCorrespondsSubstantiallyWithForm38 := True
+        submittedToClerkByHandOrElectronically := True } := by
+  simp [Regulation30Compliant]
+
+example :
+    Regulation31Compliant
+      { noticeCorrespondsSubstantiallyWithForm39 := True
+        clerkForwardsToComplainantByHandOrElectronically := True
+        clerkForwardsToRespondentByHandOrElectronically := True } := by
+  simp [Regulation31Compliant]
+
+example :
+    Regulation33Compliant
+      { registerMaintainedByClerk := True
+        allAppealAndReviewNoticesRecorded := True
+        allOutcomesRecorded := True
+        allRelatedCourtOrdersRecorded := True
+        noticesAndOutcomesCapturedOnICMS := True
+        noticesAndOutcomesUploadedToRepository := True } := by
+  simp [Regulation33Compliant]
+
+example :
+    Regulation34Compliant
+      { courtConsidersProofItRequires := False
+        partyLacksMeansAtTimeServiceRequired := False
+        financialAssistanceOrderMade := False
+        courtOrdersStateToPayServiceCosts := False
+        witnessAssistanceGovernedByMagistratesCourtsAct := True } := by
+  simp [Regulation34Compliant]
+
+example :
+    Regulation34Compliant
+      { courtConsidersProofItRequires := True
+        partyLacksMeansAtTimeServiceRequired := True
+        financialAssistanceOrderMade := True
+        courtOrdersStateToPayServiceCosts := True
+        witnessAssistanceGovernedByMagistratesCourtsAct := True } := by
+  simp [Regulation34Compliant]
+
+example :
+    Regulation35Compliant
+      { complainantCovered := True
+        respondentCovered := True
+        personWithDisabilityCovered := True
+        olderPersonCovered := True
+        childCovered := True
+        legalAidRegulations2017ApplyInsofarRelevant := True } := by
+  simp [Regulation35Compliant]
+
+example :
+    Regulation36Compliant
+      { priorRegulationsR1311Repealed := True
+        priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := True
+        priorActTreatedAsDoneUnderNewProvision := True } := by
+  simp [Regulation36Compliant]
+
+example : Regulation37CommencementDate = "2023-04-14" := rfl
+
+
 end DomesticViolenceAct
