@@ -207,7 +207,7 @@ def SAPSIncidentResponse.Compliant (r : SAPSIncidentResponse) : Prop :=
 SAPS national instructions to be submitted within six months of commencement.
 The amended Act commenced on 14 April 2023 (except section 6A), making the
 first-submission date 14 October 2023. -/
-def section18CommencementDate : StatutoryCalendarDate :=
+def section18PrincipalActCommencementDate : StatutoryCalendarDate :=
   ⟨2023, 4, 14⟩
 
 def section18FirstSubmissionDeadline : StatutoryCalendarDate :=
