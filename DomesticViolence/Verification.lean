@@ -1472,9 +1472,11 @@ example : dvaEnactmentChronology.length = 8 :=
 
 example :
     ∃ event ∈ dvaEnactmentChronology,
+      event.assentDate = some ⟨2022,1,25⟩ ∧
+      event.publicationDate = ⟨2022,1,28⟩ ∧
       event.commencementDate = some ⟨2022,1,28⟩ ∧
       event.targets = [.section19A] :=
-  dva_amendment_2021_s19a_commenced_on_assent
+  dva_amendment_2021_s19a_commenced_on_publication
 
 example :
     ∃ event ∈ dvaEnactmentChronology,
