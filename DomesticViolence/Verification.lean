@@ -1914,3 +1914,28 @@ example (a : CareGiverDefinitionAssessment)
   omega
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 disability definition: enumerated impairments and limitation -/
+
+example : dvaDisabilityImpairmentKinds.length = 6 :=
+  dva_disability_impairment_kind_count
+
+example :
+    let assessment : DisabilityDefinitionAssessment :=
+      { impairment := .sensory
+        limitationSeverity := .moderate
+        limitationOfFunctioningOrDailyActivities := True
+        limitationResultsFromImpairment := True }
+    assessment.Qualifies := by
+  simp [DisabilityDefinitionAssessment.Qualifies]
+
+example (a : DisabilityDefinitionAssessment)
+    (hNoDailyLimitation : ¬ a.limitationOfFunctioningOrDailyActivities) :
+    ¬ a.Qualifies := by
+  intro h
+  exact hNoDailyLimitation h.1
+
+end DomesticViolenceAct
