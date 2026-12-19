@@ -153,3 +153,10 @@ This is not yet a complete paragraph-level model of the 57-page instruction. The
 Typed content/field inventories now cover Forms 1–4, 6, 11, 18 and 19. Form 6 is kept separate from the office-use-only Form 6A attachment, whose 53-entry inventory remains in the regulations module. See [the official-PDF form inventory note](source/prescribed-form-field-schemas-2026-12-19.md).
 
 These are partial field inventories, not fully validated schemas. The remaining forms and field types, conditionality, repeatability, recipients, privacy classes and procedural stages remain outstanding.
+
+
+## Schedule — consequential amendments
+
+The four target enactments in the Schedule are now represented in a dedicated Lean module: Criminal Procedure Act, Firearms Control Act, Protection from Harassment Act and Superior Courts Act. See [the Schedule source/model note](source/schedule-consequential-amendments.md).
+
+The external Acts' complete current semantics and later amendments are not yet imported or audited.
