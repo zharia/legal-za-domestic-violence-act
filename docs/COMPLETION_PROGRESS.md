@@ -857,3 +857,6 @@ The official Gazette, GG 48428 (14 April 2023), regulation 32(15) and Form 41, r
 
 
 **Role precision refinement:** Form 41 permits the complainant, a person acting on the complainant's behalf, the respondent or the clerk of the court to make the request. The role is therefore not necessarily the protection-order applicant. Replaced the overly narrow `applicant` attribution with an explicit `serviceRequester` decision-maker and `LikelihoodAssessment.ServiceRequesterDetermined`; updated all Form 41 regressions and source/traceability descriptions. Latest code commit `b583ab96b0fcb42455e6fb2f52c87c682e462e5f`; exact-head CI will verify the role refinement.
+
+
+**Verification passed:** exact code commit `b583ab96b0fcb42455e6fb2f52c87c682e462e5f` passed pinned Lean CI [run 50501762424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501762424), including `lake build`, `lake exe dvaFormalisation`, whitespace and proof-hole checks. This verifies the regulation 4/5 and 32(15) changes together with the preceding s 2A/2B and s 3 work. A subsequent wording-only test-comment correction is commit `24e9a0664008ffcdc4d742256bff0669800386d9`; it does not alter the verified proof.
