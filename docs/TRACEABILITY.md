@@ -622,3 +622,10 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 | Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
 |---|---|---|---|---|---|
 | Topic 6(7)(c) | SAPS V04.00, printed pp. 16–17 | Station commander necessity determination; conditional additional station order | `NIStationOrdersFacts`; `NIStationOrdersCompliant` | No additional matter required; required matter included; required matter omitted; mandatory baseline order issuance retained | Targeted correction; full topic 6 reconciliation remains open |
+
+
+## National Instruction topics 6(3)–(4) — unconditional medical-resource directory
+
+| Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
+|---|---|---|---|---|---|
+| Topics 6(3)–(4) | SAPS V04.00, printed pp. 15–16 | Directory compilation, medical-resource inclusion, original retention and six-monthly update | `NIStationSupportDirectoryFacts`; `NIStationSupportDirectoryCompliant` | Empty support-organisation result still requires medical-resource directory; missing medical resources is non-compliant | Targeted correction; full topic 6 reconciliation remains open |
