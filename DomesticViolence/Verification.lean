@@ -1712,6 +1712,24 @@ example :
     form6_requested_relief_is_applicant_selection,
     form6_annexure_and_repeatability_qualifiers⟩
 
+
+/-- The visual Form 6A layout uses open-entry cells for gender, race,
+marital status, AV preference and oath answers. The consent route is a
+separate choice, not a generic yes/no field. -/
+example :
+    Form6AField.complainantGender.dataType = .freeText ∧
+    Form6AField.complainantRace.dataType = .freeText ∧
+    Form6AField.complainantMaritalStatus.dataType = .freeText ∧
+    Form6AField.representativeGender.dataType = .freeText ∧
+    Form6AField.representativeRace.dataType = .freeText ∧
+    Form6AField.representativeMaritalStatus.dataType = .freeText ∧
+    Form6AField.complainantAudioVisualHearingPreference.dataType = .freeText ∧
+    Form6AField.deponentUnderstandsDeclarationAnswer.dataType = .freeText ∧
+    Form6AField.deponentObjectionToOathAnswer.dataType = .freeText ∧
+    Form6AField.deponentOathBindingOnConscienceAnswer.dataType = .freeText ∧
+    Form6AField.writtenConsentObtained.dataType = .consentPathChoice :=
+  form6a_open_entry_fields_are_not_controlled_choices
+
 end DomesticViolenceAct
 
 
