@@ -845,3 +845,15 @@ Source audit: `source/act31-2008-dva-court-definition-audit.md`. No separate DVA
 | s 18(5)(c)–(d) | Act 1 of 2011 Sch 1 item 1(b) | From 1 Apr 2012; not replaced by Act 14 of 2021 s 23 | Six-monthly Secretariat and National Commissioner reporting. Paragraph (d) is substituted as a whole; use the exact replacement, not an assumed carry-over. | Primary wording/commencement verified; paragraph-level semantic audit open. |
 
 Detailed source note: `source/act55-2003-and-act1-2011-dva-amendment-audit.md`. These links do not authorise general formalisation of the Mediation in Certain Divorce Matters Act, the Civilian Secretariat for Police Service Act or the IPID Act.
+
+
+## Act 14 of 2021 — DVA section 20 and Schedule traceability (20 December 2026)
+
+| DVA anchor | Amending source / target | Effective interval | Source-to-model consequence | Status |
+|---|---|---|---|---|
+| s 20 and Schedule, row 1 | Act 14 of 2021 s 27; Criminal Procedure Act s 40(1)(q) | From 14 Apr 2023 | DVA s 1 supplies the domestic-violence concept for the amended arrest ground; the Schedule removes the “violence is an element” limitation in the quoted offence qualification. No general CPA model is authorised. | Gazette text and page image checked; external provision remains an interface only. |
+| s 20 and Schedule, row 2 | Act 14 of 2021 s 27; Firearms Control Act Schedule 2 item 7(e) | From 14 Apr 2023 | Replaces the specified DVA s 18(1)(a) reference with a reference to the DVA generally and adds the PHA. | Gazette text and page image checked; firearms-law consequences not formalised. |
+| s 20 and Schedule, row 3 | Act 14 of 2021 s 27; Protection from Harassment Act ss 1(2), 10(5)(a) | From 14 Apr 2023 | Removes “or stalking” from the PHA's DVA cross-references; DVA s 1(1) still expressly includes stalking within harassment, and DVA s 1(2)(a)–(b) creates a distinct third-party remedy/concurrency route. | Gazette text and page image checked; PHA not formalised generally. |
+| s 20 and Schedule, row 4 | Act 14 of 2021 s 27; Superior Courts Act s 47(1) | From 14 Apr 2023 | Adds an express exception for DVA applications to the specified restriction on civil proceedings/subpoenas involving Superior Court judges. | Gazette text and page image checked; no general Superior Courts Act model. |
+
+The commencement boundary is Act 14 s 28(1) read with Proclamation R.117/2023, GG 48419, 14 April 2023. The separate publication commencement of s 19A under s 28(2) is not applicable to s 20 or the Schedule. Detailed source and interpretation limits: `source/act14-2021-s20-schedule-audit.md`. No Lean declarations or tests were changed.
