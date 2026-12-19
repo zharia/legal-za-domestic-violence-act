@@ -4034,6 +4034,33 @@ example :
         appointedExclusivelyForExtracurricularDuties := True } :=
   Or.inr (Or.inr ⟨rfl, Or.inl True.intro⟩)
 
+
+/-- Regression: topic 1 background is recorded as context, not a member-duty predicate. -/
+example (f : NIBackgroundFacts) :
+    NIBackgroundStatementsRecorded f ↔
+      (f.domesticViolenceIsSeriousSocialEvil ∧
+       f.highIncidenceWithinSouthAfricanSociety ∧
+       f.victimsAmongMostVulnerableMembers ∧
+       f.multipleFormsOfDomesticViolence ∧
+       f.actsOccurAcrossWideRangeOfDomesticRelationships ∧
+       f.ActAffordsMaximumProtectionFromAbuse ∧
+       f.ActMeasuresEnsureOrgansOfStateGiveFullEffect ∧
+       f.ActConfersPowersOnReceivingMember ∧
+       f.ActImposesObligationsOnReceivingMember) := Iff.rfl
+
+/-- Regression: topic 2 purpose requires both clear response direction and
+an Act-compliance objective when a member responds to a complaint. -/
+example (f : NIPurposeAssessment)
+    (h : NIPurposeConsistent f)
+    (responds : f.memberRespondsToComplaintOfDomesticViolence) :
+    f.clearDirectionProvidedOnResponse ∧
+      f.responseDirectionAimsAtComplianceWithActObligations :=
+  ni_purpose_requires_direction_and_act_compliance f h responds
+
+/-- Regression: the 15 topic-4 references contain no duplicate entries. -/
+example : nationalInstructionFrameworkReferences.Nodup :=
+  ni_framework_references_are_unique
+
 end DomesticViolenceAct
 
 
