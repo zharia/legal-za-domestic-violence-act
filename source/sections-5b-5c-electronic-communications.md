@@ -1,0 +1,23 @@
+# Sections 5B and 5C — electronic communications and reciprocal orders
+
+**Primary source:** Domestic Violence Act 116 of 1998, sections 5B and 5C, inserted by section 10 of Domestic Violence Amendment Act 14 of 2021, effective 14 April 2023.  
+**Official consolidated text:** https://justice.gov.za/legislation/acts/1998-116.pdf  
+**Amending Act:** https://justice.gov.za/legislation/acts/2021-014.pdf
+
+## Section 5B — electronic communications service providers
+
+The model covers the statutory provider-disclosure direction gateway, the six categories of particulars, prescribed affidavit/service, five ordinary court-day response, one further five-day extension on affidavit and inability to provide timeously, and cancellation grounds. It represents the court's duty to consider/decide provider applications and communicate outcomes, while keeping requests for additional affidavit evidence discretionary and treating evidence actually received as part of the record.
+
+The model also covers the relationship between provider affidavit information and section 5(1) evidence; the mandatory simultaneous removal/disabling order when a protection order issues against the hosting/disclosing provider; the provider's 14-day challenge route and good-cause threshold for variation/set-aside; the 48-hour electronic respondent notification and required contents; DG provider-list compilation/maintenance, required particulars and updates; the three tariff events; complainant cost liability and means inquiry/State-payment/refund discretion; and the statutory definition of "host".
+
+Section 5B(11) offence branches are represented in `DomesticViolence/Offences.lean` with separate predicates for each of the four failure classes.
+
+## Section 5C — existing and reciprocal orders
+
+The model requires the court to establish whether relevant prior orders exist before interim/final issue. Pending applications between the same parties must be dealt with together, adjourned for a section 6 hearing, and accompanied by party-notification/document-service directions. Existing orders must be recorded and non-contradiction preserved; urgent relief notwithstanding another order is represented as a limited-period exception that affords the complainant an opportunity to seek amendment, variation or setting aside.
+
+## Limitations
+
+The actual ECSP list, provider operational records, complete prescribed affidavit/forms, proof of service, data provenance and detailed costs inquiry are not populated from live provider records. The existing R.3281 tariffs are represented in `Instruments.lean` but require ongoing currency verification. The model does not establish that any provider can furnish a particular requested item or remove/disable a specific communication. Sections 5B/5C remain partial pending scenario and source-to-Lean audits.
+
+Regression examples are in `DomesticViolence/Verification.lean`; exact-code CI is pending.
