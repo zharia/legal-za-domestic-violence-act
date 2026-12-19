@@ -2436,4 +2436,78 @@ example :
   simp [Regulation8Compliant]
 
 
+
+/-! ## R.3289 regulations 9–10: repository document classes and service branches -/
+
+example : regulation9DocumentKinds.length = 19 := by
+  decide
+
+example (kind : Regulation9DocumentKind) :
+    kind ∈ regulation9DocumentKinds :=
+  every_regulation9_document_kind_is_registered kind
+
+example :
+    Regulation9Compliant
+      { documentKind := .applicationAndSupportingAffidavit
+        scannedOrConvertedToRepositoryCompatibleFormat := True
+        uploadedUnderCaseOrUniqueReference := True
+        partyNamesCaptured := True
+        partyIdentityNumbersCaptured := True
+        partyDatesOfBirthCaptured := True
+        legalPractitionerParticularsCaptured := True
+        returnDateCapturedWhenApplicable := True
+        uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True } := by
+  simp [Regulation9Compliant]
+
+example :
+    Regulation10Compliant
+      { applicationCorrespondsSubstantiallyWithForm9 := True
+        issuedNoticeCorrespondsSubstantiallyWithForm10 := True
+        clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
+        clerkServesStationCommanderImmediately := True
+        stationCommanderAssignsSapsMemberImmediately := True
+        memberAttemptsServiceWithin24Hours := True
+        respondentWasServed := True
+        memberContactsComplainantImmediatelyAfterService := True
+        memberContactsComplainantForRespondentWhereaboutsIfUnserved := False
+        returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
+        returnOfServiceSubmittedWithin12HoursAfterService := True
+        returnOfNonServiceFiledWithin12HoursOfInability := False
+        returnOfNonServiceStatesReason := False
+        clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
+        clerkUploadsNoticeAndReturnInformationToRepository := True
+        reportCorrespondsSubstantiallyWithForm11 := True
+        reportRecordsContactTimeAndMethod := True
+        reportRecordsInjuryOrThreat := True
+        reportRecordsPropertyDamageOrThreat := True
+        reportRecordsAnimalHarmOrThreat := True
+        reportRecordsMedicalAndShelterReferrals := True } := by
+  simp [Regulation10Compliant]
+
+example :
+    Regulation10Compliant
+      { applicationCorrespondsSubstantiallyWithForm9 := True
+        issuedNoticeCorrespondsSubstantiallyWithForm10 := True
+        clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
+        clerkServesStationCommanderImmediately := True
+        stationCommanderAssignsSapsMemberImmediately := True
+        memberAttemptsServiceWithin24Hours := True
+        respondentWasServed := False
+        memberContactsComplainantImmediatelyAfterService := False
+        memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
+        returnOfServiceSubmittedAsSoonAsReasonablyPossible := False
+        returnOfServiceSubmittedWithin12HoursAfterService := False
+        returnOfNonServiceFiledWithin12HoursOfInability := True
+        returnOfNonServiceStatesReason := True
+        clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
+        clerkUploadsNoticeAndReturnInformationToRepository := True
+        reportCorrespondsSubstantiallyWithForm11 := True
+        reportRecordsContactTimeAndMethod := True
+        reportRecordsInjuryOrThreat := True
+        reportRecordsPropertyDamageOrThreat := True
+        reportRecordsAnimalHarmOrThreat := True
+        reportRecordsMedicalAndShelterReferrals := True } := by
+  simp [Regulation10Compliant]
+
+
 end DomesticViolenceAct
