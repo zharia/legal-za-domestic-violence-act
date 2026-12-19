@@ -107,3 +107,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-046 | High | Form 6 detailed field schema | R.5966 Form 6 has a 12-section, 60+ field-group typed inventory; incident and property repeatability and A–E annexure slots are distinguished. | Map each field to exact page/table coordinate; classify required/optional/conditional, actor, stage, signatures, validations and privacy/service flow; add malformed and boundary cases. |
+
+
+| U-047 | High | National Instruction topic/page coverage | All 21 numbered V04.00 topics now have typed page ranges and conservative coverage statuses; titles, numbering and 57-page bounds are compile-time checked. | Complete each paragraph/subparagraph mapping and scenario model; resolve apparent penalty/arrest-threshold conflicts through authoritative SAPS correction or independent legal review. |
