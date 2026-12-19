@@ -546,10 +546,12 @@ example (f : Section4ANoticeIssuanceFacts)
 /-- Section 4A(7)(c): where the member is prevented from seeing the
 complainant, entry to communicate privately is required. -/
 example (f : Section4AMonitoringTerms)
+    (hEntryOrdered : f.entryActionIncludedInNotice)
     (hPrevented : f.memberPreventedFromSeeingComplainant)
     (h : Section4AMonitoringTermsCompliant f) :
     f.entryToSeeAndCommunicatePrivately :=
-  section4a_entry_and_force_are_conditioned_on_prevention f hPrevented h
+  section4a_entry_and_force_are_conditioned_on_prevention
+    f hEntryOrdered hPrevented h
 
 /-- Section 4A(7)(c): force actually used to overcome resistance must stay
 within what is reasonably necessary; force is not modelled as mandatory. -/
