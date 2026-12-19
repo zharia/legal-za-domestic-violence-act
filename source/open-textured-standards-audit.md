@@ -1,0 +1,32 @@
+# Open-textured statutory standards — evidence and determination model
+
+**Audit date:** 19 December 2026.  
+**Scope:** B10 increment; this is a framework and selected integration, not a completed migration of every standard occurrence.
+
+## Model design
+
+DomesticViolence/Model.lean now defines:
+
+- OpenTexturedEvidenceBasis: identifies the evidence source, whether the facts were available at the time, whether relevant factors were considered, and whether reasons were recorded.
+- MaterialInterestAssessment: records the connection to the complainant's wellbeing, the assessor and the conclusion that the interest is material.
+- BestInterestsAssessment: records the court as decision-maker and its best-interests determination.
+- JudicialOpinionAssessment: records the court's opinion on inability to consent.
+- ReasonablenessAssessment: records the SAPS member's assessment of reasonable possibility.
+- LikelihoodAssessment, NecessityAssessment and JustAndEquitableAssessment: explicit evidence-backed determination types for later integration into the relevant operative modules.
+
+Each assessment separates two propositions:
+
+1. **Determined:** the statutorily competent decision-maker has reached the relevant conclusion. This is the substantive legal input used by the operative rule.
+2. **Valid/evidence-backed:** the decision is accompanied by an identified source, facts available at the time and consideration of relevant factors. This is an audit/provenance property, not an extra statutory element unless the Act or instrument expressly requires it.
+
+This distinction prevents the formalisation from silently turning a desirable record-keeping practice into an additional legal condition.
+
+## Integrated provisions
+
+- DVA s 4(3): representative eligibility now uses a MaterialInterestAssessment rather than a bare Boolean; the child best-interests exception and inability-to-consent exception use separate court assessment records.
+- DVA s 2: notice and explanation “reasonably possible” qualifiers now use ReasonablenessAssessment objects. Section2AssistanceAssessment.Compliant uses the member's determination; EvidenceBacked separately checks source/factor provenance.
+- Regressions cover positive material-interest, best-interests and judicial-opinion routes; rejection of assessments by the wrong decision-maker; and rejection of unsupported evidence records without converting evidence-record quality into an extra statutory compliance element.
+
+## Remaining B10 work
+
+The assessment types for likelihood, necessity and just-and-equitable standards are defined but not yet integrated into every use. Remaining bare proposition fields must be migrated in ArrestAndEntry.lean, Application.lean, ProtectionOrders.lean, ProceedingsAndCosts.lean, Reporting.lean, NationalInstruction.lean, RegulationSemantics.lean and the Schedule. Each use must identify the statutory decision-maker and distinguish the substantive conclusion from evidence sufficiency. No numeric probability threshold or invented checklist is introduced.
