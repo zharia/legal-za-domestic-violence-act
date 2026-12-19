@@ -585,7 +585,7 @@ def FCASection104DisposalCompliant (f : FCASection104DisposalFacts) : Prop :=
     (f.disposedWithinApplicable60Days ∨ f.registrarExtendedPeriodOnGoodCause)) ∧
   (f.firearmSurrendered ∧ f.noAppealLodged ∧ f.registrarWrittenNoticeReceived →
     (f.disposedWithinApplicable60Days ∨ f.registrarExtendedPeriodOnGoodCause)) ∧
-  (f.60DayPeriodExpiredWithoutDisposal → f.firearmAndAmmunitionForfeitedToState)
+  (f.sixtyDayPeriodExpiredWithoutDisposal → f.firearmAndAmmunitionForfeitedToState)
 
 /-- FCA s 104(4) additional-licence lapse rule and s 104(5)–(6) relief:
 an additional licence lapses if no replacement application is made within
