@@ -418,6 +418,10 @@ R.5966, GG 52228 (7 March 2025), Form 6, printed pp. 25–31. `DomesticViolence/
 53 semantic fields are grouped, applicability-classified and office-use-only; affected-person rows are fixed at four and witness rows at two. The no-service-on-respondent rule is enforced. Exact datatypes, field-level validation and end-to-end service-bundle isolation remain open.
 
 
+### Form 6A field-to-page and privacy traceability — R.5966
+
+R.5966, GG 52228 (7 March 2025), Form 6A, printed pp. 31–34. `DomesticViolence/Regulations.lean` maps all 53 `Form6AField` constructors to the printed page or page span. Compile-time regressions require non-empty in-range page locators and preserve the office-use-only/not-for-respondent-service privacy class for every field. This does not yet prove the information-flow property of an actual assembled respondent service bundle; that remains D4/D5 work.
+
 ### Form 6A typed data classes — 19 December 2026
 
 53 fields now have a total data-type mapping in Regulations.lean, alongside group, applicability, multiplicity and privacy metadata. Regression tests cover representative types; exhaustive Lean pattern matching checks the full constructor set. Exact choice values, requiredness, validation and end-to-end isolation remain open.
