@@ -49,6 +49,10 @@ V04.00 paragraph 8(5)(b), PDF page 20, states that an adult who fails to comply 
 
 The current Act's section 17(4), as inserted by Act 14 of 2021, provides a maximum of three months' imprisonment or a fine or both for the section 2B(4) offence. The National Instruction cannot amend the Act's penalty. The five-year statement is therefore not encoded as the penalty; it is recorded as an apparent instrument error requiring formal correction/clarification by SAPS.
 
+### 3.2A Paragraph 10(3)(c): respondent and complainant nexus
+
+The mandatory-arrest instruction applies to a respondent at the scene whom the member reasonably suspects committed an offence containing an element of violence against a complainant. The model now makes the defined respondent relationship and the offence-against-the-complainant nexus explicit in addition to scene presence, violence element and member-attributed reasonable suspicion. This prevents a violent offence against an unrelated person from satisfying the instruction's mandatory domestic-violence arrest rule. The separate paragraph 10(3)(b) discretionary route remains available for any suspected offence against the complainant by a person who is or has been in the domestic relationship. The distinct Act s 3(2) reasonable-grounds-belief standard remains separately modelled; this correction does not resolve the epistemic-threshold discrepancy.
+
 ### 3.2 Paragraph 10(3)(c): mandatory arrest epistemic threshold
 
 V04.00 paragraph 10(3)(c), PDF page 25, describes the mandatory section 3(2) arrest threshold using “reasonably suspects”. Act section 3(2) states that the peace officer must arrest where they have reasonable-grounds belief that the respondent committed an offence containing an element of violence against a complainant.
