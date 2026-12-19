@@ -1,0 +1,64 @@
+# DVA sections 2 and 3 — original text and amendment lineage
+
+**Review date:** 20 December 2026  
+**Checklist anchors:** A1, A2  
+**DVA anchors:** ss 2(a)–(c), 3(1)–(3), and inserted s 3A  
+**Primary instruments:** DVA 116 of 1998, GG 19537, printed folio 6; Domestic Violence Amendment Act 14 of 2021, GG 45824, ss 3, 5 and 6, printed pp. 18–22; Proclamation R.117 of 2023, GG 48419.  
+**Status:** historical baseline and amendment operations reconciled for these provisions; this is not an Act-wide redline or model closure.
+
+## Original 1998 text
+
+The original Gazette, printed folio 6, contains:
+- **s 2:** a duty imposed on any SAPS member, at the incident scene, as soon thereafter as reasonably possible, or when the incident is reported. Paragraph (a) requires assistance as circumstances require, including shelter and medical treatment arrangements. Paragraphs (b) and (c) condition notice handover and explanation on reasonable possibility. The explanation includes remedies under the Act and the right to lodge a criminal complaint where applicable.
+- **s 3:** a single discretionary warrantless-arrest power. A peace officer may arrest a respondent at the scene where the officer reasonably suspects the respondent committed an offence containing an element of violence against a complainant.
+
+The original text is visually confirmed against the official South African Government Gazette facsimile, printed folio 6. The original Act commenced on 15 December 1999 under Proclamation R.97.
+
+## Amendment and effective-version sequence
+
+| DVA provision | Enacted operation | Effective interval / disposition |
+|---|---|---|
+| s 2(a) | No amendment identified in Act 14/2021 or the five-Act amendment register | Original wording continues from 15 Dec 1999, subject to the incomplete whole-Act currency gate |
+| s 2(b) | No amendment identified in Act 14/2021 or the five-Act amendment register | Original wording continues from 15 Dec 1999, subject to the incomplete whole-Act currency gate |
+| s 2(c) | Act 14/2021 s 3 substitutes the paragraph. It retains the reasonable-possibility condition and the prescribed explanation, replaces “his or her” with “their”, and expressly refers to remedies at the complainant's disposal | Replacement effective 14 Apr 2023 under Proclamation R.117/2023; prior wording is historical |
+| s 3 | Act 14/2021 s 5 substitutes the whole section | Replacement effective 14 Apr 2023; original single arrest power is historical |
+| s 3A | Act 14/2021 s 6 inserts a new provision after s 3 | Inserted provision effective 14 Apr 2023; it is not within the s 6A commencement exception |
+
+## Material s 3 changes
+
+The substituted s 3 separates two arrest routes that must not be collapsed:
+
+1. **s 3(1), discretionary:** a peace officer who attends the scene may arrest without warrant where the officer reasonably suspects that the respondent committed an act of domestic violence constituting an offence under any law. The former “offence containing an element of violence against a complainant” wording is removed from this discretionary route.
+2. **s 3(2), mandatory:** a peace officer must arrest without warrant at the scene where the officer has reasonable grounds to believe that the respondent committed an act of domestic violence constituting an offence containing an element of violence against a complainant.
+3. **s 3(3), non-SAPS assistance:** a peace officer under subsection (1) or (2) who is not a SAPS member and responds to the incident must arrange medical attention where necessary, provide the prescribed shelter/public-health-establishment list in the stated no-order/no-pending-application circumstances, conditionally hand over and explain the prescribed notice, and provide further s 18B assistance.
+
+This is a substantive restructuring, not a mere wording update. The old s 3 rule must not be treated as though it were the current s 3(1) or s 3(2) in isolation.
+
+## Commencement and transitional disposition
+
+Act 14 of 2021 was assented to on 25 January 2022 and published on 28 January 2022. Its ss 3, 5 and 6 commenced on 14 April 2023 under Proclamation R.117/2023. The proclamation excepts Act s 12, which inserts DVA s 6A; it does not except the amendments to DVA ss 2 or 3, nor the insertion of s 3A.
+
+No section-specific savings or transitional rule for the s 2 or s 3 amendment was identified in the reviewed provisions. This is a limited provision-specific finding; the Act-wide transitional/savings audit remains open.
+
+## Current transcription check
+
+The current repository transcription preserves the unamended s 2(a) and (b) assistance/notice text, the 2021 s 2(c) pronoun replacement, the substituted three-part s 3, and the inserted s 3A. The separate Act 14 source audit records the enacted amendment details and page-image review. This lineage note does not certify every character of the consolidated transcription or the downstream Lean semantics.
+
+## Source locators
+
+- Original DVA 116 of 1998, GG 19537, 2 December 1998, printed folio 6 (s 2 and s 3): https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Act 14 of 2021, GG 45824, 28 January 2022:
+  - s 3, amendment of DVA s 2, printed p. 18;
+  - s 5, substitution of DVA s 3, printed p. 20;
+  - s 6, insertion of DVA s 3A, printed p. 22.
+  https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+## Remaining work
+
+- Reconcile every paragraph of the principal Act against its original and amending Gazette pages.
+- Complete effective-version intervals for all affected provisions and all transitional/savings clauses.
+- Reconcile the s 2 and s 3 legal propositions with every relevant Lean declaration and regression only after the full A1/A2 source gate is met.
+- Obtain independent South African legal review. No such review is claimed here.
+
+**Verification boundary:** source/documentation-only. No Lean code, ontology or tests changed; no build or CI result is claimed.
