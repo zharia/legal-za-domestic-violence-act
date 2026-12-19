@@ -104,3 +104,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-045 | Medium | Exact instrument heading fidelity and commencement chronology | The R.3289 regulation/form title registers have been corrected against the official Gazette arrangement; selected exact-string regressions are added. AmendmentChronology uses optional commencement dates and separates s 19A from the 2023 general commencement. | Continue complete source-to-model comparison of all regulation/form titles and paragraph text; obtain individual form page boundaries; validate all chronology dates against Gazette proclamations and savings provisions. |
+
+
+| U-046 | High | Form 6 detailed field schema | R.5966 Form 6 has a 12-section, 60+ field-group typed inventory; incident and property repeatability and A–E annexure slots are distinguished. | Map each field to exact page/table coordinate; classify required/optional/conditional, actor, stage, signatures, validations and privacy/service flow; add malformed and boundary cases. |
