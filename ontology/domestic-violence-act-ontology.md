@@ -4,7 +4,7 @@
 
 This ontology models the concepts, actors, relationships, conduct, legal instruments, procedures, powers, duties, evidence, information systems and institutional accountability expressed in the **Domestic Violence Act 116 of 1998 (South Africa)** as represented by this repository's consolidated Markdown source.
 
-It is a structured representation of that document, not an independent statement of South African law. The source file records that its consolidation is updated to **3 April 2024** and was last checked on **19 September 2025**. Section 6A is marked in the source as having a commencement date **to be proclaimed**. The source conversion itself warns that statutory wording has not been independently legally verified and that apparent source-text errors have been retained. Those qualifications apply equally to this ontology.
+It is a structured representation of that document, not an independent statement of South African law. The source file records that its consolidation is updated to **3 April 2024** and was last checked on **19 December 2026**. Section 6A is marked in the source as having a commencement date **to be proclaimed**. The source conversion itself warns that statutory wording has not been independently legally verified and that apparent source-text errors have been retained. Those qualifications apply equally to this ontology.
 
 **Primary source:** [Domestic Violence Act 116 of 1998](../source/domestic-violence-act-116-of-1998.md).
 
@@ -692,3 +692,62 @@ The section 3 arrest powers are not a single threshold:
 Section 3A is a separate SAPS evidence-gathering power. It requires a report of an alleged offence containing an element of physical violence during a domestic-violence incident, reasonable suspicion that a potential information-holder is in a private residence, and entry for interrogation and statement-taking. Audible demand and notification of purpose are mandatory; force after non-admission is constrained by reasonable necessity.
 
 **Formal source record:** [Sections 3 and 3A](../source/sections-3-3a-arrest-and-entry.md). **Lean model:** `DomesticViolence/ArrestAndEntry.lean`. This model is not a general warrantless-search authority and does not replace the Criminal Procedure Act, constitutional arrest safeguards or operational SAPS instructions.
+
+
+## 15. Application, monitoring and adjudication workflow
+
+### 15.1 Application and safety-monitoring concepts
+
+- **Protection application:** a prescribed ex parte application by a complainant to a court with jurisdiction; may be lodged with the clerk or electronically, with a separate urgent direct-to-court route subject to court direction.
+- **Representative applicant:** a functionary or materially interested person subject to the statutory consent/exception rules; child applications have separate no-parental-consent routes.
+- **Interim protection order:** urgent provisional protection issued where prima facie evidence of domestic violence, actual/possible harm and immediate necessity are all established. It becomes effective on service of its existence and content.
+- **Final protection order:** order issued after the statutory return-date/hearing route and applicable evidentiary threshold.
+- **Domestic violence safety-monitoring notice:** a separate notice available where complainant and respondent share a joint residence, with three distinct filing windows and a prescribed monitoring period/conditions.
+- **Safety-monitoring member:** SAPS member assigned by the station commander to contact/visit the complainant, preserve confidentiality of the electronic-contact annexure, record observations and report to court.
+- **Return date:** ordinary return date at least ten days after service, subject to the statutory anticipated-date procedure with at least 24 hours' written notice to complainant and court.
+
+### 15.2 Procedural transitions
+
+The statutory process is not a single linear state machine: interim and no-interim routes differ, and section 4A safety monitoring may be concurrent with or subsequent to the protection application.
+
+1. A complainant or eligible representative lodges a prescribed application.
+2. Court/clerk processing and evidence submission occur as soon as reasonably possible.
+3. Court may issue interim protection, or may proceed by notice to show cause without interim protection.
+4. If interim order issues, respondent service activates it; the clerk then notifies complainant and serves the certified order and original warrant on complainant, before forwarding copies to the complainant's chosen police station.
+5. At return date, non-appearance and opposed-hearing routes have different consequences, including mandatory extension in specified complainant-absence cases.
+6. Final order service activates the final order; variation/set-aside, appeal/review and breach enforcement remain separate legal transitions.
+
+## 16. Electronic communications provider process
+
+- **Electronic communications service provider (ECSP):** provider potentially able to furnish particulars relevant to identifying whether/how the respondent disclosed an electronic communication used in domestic violence.
+- **Disclosure direction:** court direction for specified information, furnished by prescribed affidavit; default response within five ordinary court days, with one further five-day extension on affidavit and statutory grounds.
+- **Removal/disabling order:** order issued simultaneously with the protection order to the hosting/disclosing provider; provider has a 14-day challenge route on prescribed affidavit and good cause.
+- **Respondent notification:** provider electronically informs respondent within 48 hours after furnishing information, including information, direction reference number and issuing court address.
+- **Host:** person storing an electronic communication on a service network where it can be viewed, copied or downloaded.
+- **Provider list:** Director-General-maintained list with provider name, physical/postal addresses, electronic contact details and responsible persons; providers notify changes without undue delay.
+
+## 17. Protection terms, warrants and weapons
+
+Section 7 protection terms include enumerated prohibitions and ancillary conditions, subject to best-interests and reasonable-necessity constraints. Shared-residence exclusion requires the complainant's best interests. Address/contact details are protected; child physical home/work addresses have a distinct prohibition pending children's court inquiry.
+
+Section 8 warrant authorisation is simultaneous with interim/final order issue and execution is suspended subject to compliance. Breach response requires consideration of four risk factors and separates immediate arrest from written-notice fallback.
+
+Section 9 weapon seizure has two alternative statutory evidentiary grounds. Firearms/arms and other weapons follow different custody regimes. Forfeiture of other weapons is discretionary and requires one of the enumerated grounds; it is not an automatic consequence of seizure.
+
+## 18. Institutional and delegated instruments
+
+- **Section 6A repository governance:** DG establishes and maintains the integrated repository; administrator must be fit and proper and accountable to DG; directives require consultation with administrator and Information Regulator. These duties remain conditional on section 6A commencement.
+- **National Instruction 7/1999 V04.00:** SAPS operational instrument, effective 24 April 2023, amended by Consolidation Notice 06 of 2023. It operationalises scene response, complaint reception, assistance, safety monitoring, service, records and misconduct reporting. It does not amend the Act.
+- **Section 18A directives:** clerk/court-administration duties in R.3282.
+- **Section 18B directives:** joint departmental service standards; final published instrument set and parliamentary evidence remain unverified.
+- **Section 18(2) policy directives:** NDPP prosecutorial policy/directives; full Part 28 text and approval/issue evidence remain outstanding in the source corpus.
+
+## 19. Source currency and amendment lineage
+
+The Justice-hosted principal Act consolidation identifies its update date as 14 April 2023. Section 19 of the Judicial Matters Amendment Act 15 of 2023, effective 3 April 2024, substituted section 17(1)(d) to include a declaration relating to any application under the Act, in addition to the specified affidavit. The repository's amendment/source register records this later change. The 2023 consolidation must not be treated as a complete current text.
+
+R.7372 (17 April 2026) amended the Regulations definition of "sign". Proclamation 199 of 2024 transferred ministerial administration/powers to the Minister of Justice and Constitutional Development. Section 6A remains modelled as awaiting a commencement proclamation; absence of a later proclamation from a targeted search is not proof of non-existence.
+
+## 20. Formalisation coverage and limits
+
+The ontology now links to the new Lean modules for sections 4–17, 19 and 21, section 6A governance, National Instruction operational clusters and core prescribed-form field inventories. This is not proof of full semantic coverage. The 92 ActRule catalogue rows remain partly descriptive; full 37-regulation semantics, all form schemas, the 57-page National Instruction paragraph crosswalk, actual section 18B/Part 28 instruments, reports, complete source-to-Lean hashes and independent legal review remain open.
