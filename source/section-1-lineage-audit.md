@@ -60,3 +60,9 @@ This list is an orientation to visible legislative changes, not an exhaustive re
 - Domestic Violence Amendment Act 14 of 2021, GG 45824 (28 January 2022), especially s 2 and printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023, GG 48419 (14 April 2023): https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - SAFLII consolidated comparison text, updated 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/
+
+## Definition identity crosswalk increment — 20 December 2026
+
+The original 24 roman-numbered definitions have now been reconciled by defined-term identity against the 2021 whole-section replacement in `source/section-1-definition-identity-crosswalk.md`. The crosswalk records 3 deleted defined-term identities (arm, dangerous weapon, stalking), 21 continuing identities (including terms whose wording was substantively revised), and 30 newly defined identities. The 2008 Act's sole DVA s 1 change—substitution of “court”—is recorded as a separate historical event, effective 9 August 2010.
+
+The arithmetic reconciles the current replacement to 51 defined terms (21 continuing + 30 new). This is an identity/count reconciliation only. It does not establish word-for-word fidelity, exact semantic equivalence, complete Gazette visual verification or cross-section use coverage. A1/A2/A5 remain open; no Lean source was changed.
