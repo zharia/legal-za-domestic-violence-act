@@ -3879,6 +3879,7 @@ example :
           recipient := .sapsMember
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
+        submissionRoute := .handToPoliceOfficial
         adultReporterIdentityKeptConfidential := True } := by
   simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger,
@@ -3908,6 +3909,7 @@ example :
           recipient := .socialWorker
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
+        submissionRoute := .electronicallyToSocialWorker
         adultReporterIdentityKeptConfidential := False } := by
   simp [NISection2BForm3ImplementationCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger,
@@ -6652,4 +6654,5 @@ example :
         .electronicallyToSocialWorker, .electronicallyToPoliceOfficial ] ∧
     NIReportingSubmissionRoutes.length = 4 := by
   constructor <;> rfl
-\nend DomesticViolenceAct
+
+end DomesticViolenceAct
