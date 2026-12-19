@@ -71,3 +71,13 @@ Official Justice annual-report record:
 https://www.justice.gov.za/reportfiles/1999reports/courtefficiency/1999_courtsefficiency2.htm
 
 Neither source, alone or together, proves that the first policy/directives were submitted to Parliament by 15 June 2000. They also do not establish whether the 2003 “National Directive” is identical to, or a later iteration of, the Part 28 directives tabled in 2025. The full text and submission record remain necessary.
+
+
+### 2.4 First-year implementation research report (2001)
+
+Parenzee, Artz and Moult, *Monitoring the Implementation of the Domestic Violence Act: First Research Report 2000–2001* (Institute of Criminology, University of Cape Town, 2001), printed page 15, expressly describes “National Prosecution Policy Directives on Domestic Violence” and summarises their expected victim-support functions for prosecutors. The research was conducted from March 2000 to February 2001.
+
+Source:
+https://www.academia.edu/32663888/MONITORING_THE_IMPLEMENTATION_OF_THE_DOMESTIC_VIOLENCE_ACT_First_Research_Report_2000_2001
+
+This is stronger historical evidence than the 2003 Hansard reference that a Domestic Violence prosecutorial directive existed during the Act's first implementation years. It does not supply the full directive, its date of issue, proof that it was the first set under s 18(2), or a parliamentary submission record. It therefore does not close the 15 June 2000 s 18(5)(a) deadline question.
