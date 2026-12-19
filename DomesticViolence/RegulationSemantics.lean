@@ -484,14 +484,14 @@ def Regulation14Compliant (s : Regulation14Subpoena) : Prop :=
 theorem regulation14_subpoena_requires_ten_days_notice
     (s : Regulation14Subpoena)
     (h : Regulation14Compliant s) :
-    s.servedAtLeast10DaysBeforeHearing := h.2.2.2.2.2.2.2.2.2.2.2
+    s.servedAtLeast10DaysBeforeHearing := h.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem regulation14_production_requires_pre_hearing_deadline
     (s : Regulation14Subpoena)
     (h : Regulation14Compliant s)
     (hProduction : s.purpose = .produceBookDocumentOrObject) :
     s.producedBeforeNoonDayBeforeHearing :=
-  (h.2.2.2.2.2.2.2.2.2.2.2.2 hProduction).1
+  ((h.2.2.2.2.2.2.2.2.2.2.2.2).1 hProduction).1
 
 
 /-! ## Regulations 15–22: electronic communications service provider procedure -/
