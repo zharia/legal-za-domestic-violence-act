@@ -805,3 +805,10 @@ Added `ReasonableGroundsAssessment` to `DomesticViolence/Model.lean`, preserving
 Updated the B10 checklist, source audit, section 2A/2B primary-source note, traceability, ontology and U-025 issue description. This is a targeted partial increment; it does not close B10, B3, U-025 or the full form/directive work.
 
 **Code commit:** `7a1437b799aaa09d20a0bc36c790877523e0edb7`. **Exact-commit CI:** [run 50500469018](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50500469018), queued when recorded; no pass is claimed.
+
+
+## Sections 3(1)–(2) — peace-officer-attributed arrest thresholds (19 December 2026)
+
+Replaced the bare reasonable-suspicion and reasonable-grounds-belief propositions in `Section3ArrestFacts` with typed assessment records. Section 3(1) now requires the reasonable-suspicion determination to be made by the attending peace officer; section 3(2) requires the reasonable-grounds belief to be made by that peace officer. The separate discretionary/mandatory thresholds, respondent-at-scene distinction and offence-element distinction are preserved. Added negative regressions showing that an adult reporter's suspicion or belief cannot satisfy either arrest power. Updated the B10 checklist, source audit, README, traceability and ontology.
+
+**Code commits:** reporting assessment `20d3b5278be57191ebaca2b63d3fe97713e59743`; section 3 actor attribution `968699da4596b888467836000a8c22fbaa487a05`; theorem projection repair `a317a535391e24d3a495dfbafa73ee6d0883b464`; final regression projection `f5cececc83b3e04762896fa82aedd3ab641a7ddb`. Exact-commit CI [run 50500690248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50500690248) was queued at the time of this entry. Earlier reporting CI [run 50500469018](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50500469018) failed in `Reporting.lean` because the s 2A projection still returned the assessment structure rather than its `Determined` proposition; that was corrected in commit `20d3b5278be57191ebaca2b63d3fe97713e59743`. No passing result is claimed pending the final run.
