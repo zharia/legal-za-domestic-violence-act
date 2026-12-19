@@ -369,3 +369,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **Topic 16 verification correction:** the regression suite now uses canonical repository predicates rather than duplicate definitions. The topic 16 test commit passed full CI (run 50513779425). A subsequent correction removed an overbroad unconditional inspection requirement; exact-code CI for that correction is pending.
+
+
+**Topic 16 final trigger refinement:** removed the obsolete generic incident-record predicate in favour of the event-specific register, attendance, transfer and file-control models. The preceding conditional-inspection correction passed full CI (run 50513883686); exact-code CI for the legacy predicate removal is pending.
