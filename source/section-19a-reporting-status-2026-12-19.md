@@ -1,0 +1,91 @@
+# Section 19A — parliamentary submission and failure-report status
+
+**Review date:** 19 December 2026  
+**Status:** statutory timing model refined; actual report/return corpus not located and C6 remains open.
+
+## 1. Controlling enacted source
+
+Section 19A was inserted by section 26 of the Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022. The section commenced on publication of that Amendment Act, 28 January 2022.
+
+Primary source:  
+https://www.justice.gov.za/legislation/acts/2021-014.pdf (section 26; Gazette printed page 62)  
+Official consolidated Act: https://justice.gov.za/legislation/acts/1998-116.pdf (section 19A).
+
+The Act provides two separate reporting regimes:
+
+- **Section 19A(1): directives.** The directives under ss 18A and 18B were to be submitted to Parliament within 12 months of assent. A responsible Director-General who failed to submit within that period had to report the failure and reasons before the end of the month following the month in which the 12-month period expired, and thereafter at intervals Parliament determined. Late submission does not invalidate directives that are later submitted and thereafter issued.
+- **Section 19A(2): regulations.** The Minister had to submit regulations necessary or required for proper implementation and administration within the same 12-month period. If that obligation was not met, the Minister had to report the failure and reasons by the same reporting deadline and thereafter at intervals Parliament determined. Late submission does not invalidate regulations later submitted and made.
+
+## 2. Statutory calendar
+
+- Assent/publication: 28 January 2022.
+- Twelve-month submission period expires: 28 January 2023.
+- Initial failure report deadline: before the end of February 2023 (represented as 28 February 2023 in the calendar model).
+
+The exact statutory expression is “before the end of the month”; the Lean date is a calendar boundary representation, not an assertion that a report delivered at any time on 28 February necessarily satisfies the literal wording. Operational compliance must be tested as *no later than the instant before 1 March 2023*. This qualification is retained in this source record.
+
+## 3. Responsible offices
+
+For directives, the relevant issuing offices are:
+
+1. Director-General: Justice and Constitutional Development (s 18A);
+2. Director-General: Health (s 18B);
+3. Director-General: Social Development (s 18B);
+4. Director-General: Basic Education (s 18B);
+5. Director-General: Higher Education and Training (s 18B); and
+6. Director-General: Communications and Digital Technologies (s 18B).
+
+For regulations within the statutory scope in s 19A(2), the responsible office is the Minister responsible for Justice and Constitutional Development.
+
+The statute's reporting trigger is failure by the relevant office to submit the instrument within the twelve-month period. The reporting obligation is not modelled as an unconditional admission that every office failed. For s 19A(2), the scope question—whether regulations were necessary or required for proper implementation and administration—must also be established.
+
+## 4. Evidence search and classification
+
+### 4.1 Parliamentary questions
+
+National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, contains questions 1875 and 1876 addressed respectively to the Ministers of Communications and Digital Technologies and Health. The questions ask whether those departments tabled s 18B directives and s 19A failure reports, and request reasons/plans if not.
+
+Source:  
+https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf (printed page 623; PDF page 31).
+
+**What this proves:** the questions were placed on the National Assembly question paper.  
+**What it does not prove:** the Ministers' answers, whether reports were tabled, whether the relevant DGs failed to submit by the deadline, or the contents and dates of any reports.
+
+Targeted searches for the question identifiers NW2083E and NW2084E and for the statutory phrase “19A(1)(b)” did not locate an official answer or the underlying report. This is a bounded indexed search, not proof that no answer/report exists.
+
+### 4.2 Other material excluded as proof
+
+- A departmental annual report or presentation referring to draft/developed directives does not establish a section 19A failure report.
+- A parliamentary question is not a ministerial answer.
+- A later Gazette instrument does not prove that it was submitted to Parliament within the twelve-month period or that an initial failure report was made.
+- A general GBVF progress report is not a section 19A report unless it is shown to be the required report by the responsible office and contains the failure and reasons required by the Act.
+
+### 4.3 Search outcome
+
+The review located the enacted statutory text and the 2026 questions, but did not locate primary evidence of the initial failure reports, subsequent reports at intervals determined by Parliament, or the ministerial answers to questions 1875/1876. The absence of a located record is not evidence that no report exists.
+
+## 5. Formal model
+
+The existing compact deadline and late-instrument validity model is in `DomesticViolence/Sanctions.lean`. It is refined there with:
+
+- six separately identified directive-reporting offices (the s 18A Director-General and the five s 18B Directors-General);
+- a distinct Ministerial reporting office for regulations;
+- conditional initial failure-report duties;
+- continuing reports only at intervals Parliament has determined, without inventing a frequency;
+- a scope condition for regulations necessary or required for proper implementation and administration; and
+- separation of late submission/issue validity from the earlier failure-report obligation.
+
+Regression tests are added in `DomesticViolence/Verification.lean`. The model does not assert that any particular office did or did not comply; that is a matter for the missing primary records.
+
+## 6. Closure evidence required
+
+C6 remains open until the source corpus includes, for each relevant office:
+
+1. the instrument submission record or reliable evidence of non-submission by 28 January 2023;
+2. if the deadline was missed, the failure report and reasons, with parliamentary receipt/tabling date before the end of February 2023;
+3. any determination by Parliament of subsequent reporting intervals;
+4. each report due at those determined intervals;
+5. any late submission/issue or making record, separately from the failure reports; and
+6. the Minister's answers to questions 1875 and 1876, or a documented parliamentary search establishing that no answer is published in the accessible record.
+
+Do not infer breach by a particular DG or Minister solely from the question paper or from failure to locate a report.
