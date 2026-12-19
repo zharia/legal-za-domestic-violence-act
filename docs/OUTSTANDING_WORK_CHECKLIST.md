@@ -221,6 +221,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 9(2)(a) refinement:** scene attendance now distinguishes whether assistance is reasonably required by the circumstances. The duty to render assistance is conditional on that trigger; the model no longer treats a positive assistance act as mandatory in a case where none is reasonably required. Positive, negative and boundary regressions added. Model commit `20878885e0ed7ce0599bae62e3f5ffe6032d8f5b`; verification commit `48bde599500adbb6c1619f932192e368b05263bd`. CI pending.
 
+
+
+**Topic 11–14 model hygiene:** removed the unused aggregate assistance predicate that required shelter, medical, Form 1 and language actions unconditionally. The detailed paragraph-specific models remain and preserve their own statutory triggers and reasonable-possibility conditions. Code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0`; CI pending.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
