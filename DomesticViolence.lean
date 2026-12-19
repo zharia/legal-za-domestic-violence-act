@@ -10,5 +10,6 @@ import DomesticViolence.Prosecution
 import DomesticViolence.Reporting
 import DomesticViolence.ArrestAndEntry
 import DomesticViolence.Application
+import DomesticViolence.InterimOrders
 
 -- The aggregate includes reporting, arrest and evidence-entry provisions, with regression suite imported by Main.
