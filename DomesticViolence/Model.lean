@@ -649,6 +649,8 @@ def CloseRelationshipJudicialAssessment.Valid
 /-- The close-relationship limb of domestic relationship also requires
 current or former shared residence. -/
 structure CloseRelationshipDomesticRoute where
+  complainant : Person
+  respondent : Person
   assessment : CloseRelationshipJudicialAssessment
   sharedOrFormerSharedResidence : Prop
 
@@ -677,5 +679,31 @@ theorem close_relationship_does_not_require_all_factors_proved
     a.Valid := by
   exact ⟨hTrustConsidered, hDependenceConsidered, hDurationConsidered,
     hContactConsidered, hIntimacyConsidered, hCourt⟩
+
+
+/-- The close-relationship assessment must concern the same parties and
+must satisfy the specific s 1(1)(f) domestic-relationship limb. Other
+domestic-relationship categories remain independently available. -/
+def DomesticRelationshipCloseBasisSupported
+    (relationship : DomesticRelationship)
+    (route : CloseRelationshipDomesticRoute) : Prop :=
+  relationship.basis = .closeRelationshipAndSharedResidence ∧
+  route.complainant = relationship.complainant ∧
+  route.respondent = relationship.respondent ∧
+  route.Qualifies
+
+theorem close_basis_support_requires_matching_parties
+    (relationship : DomesticRelationship)
+    (route : CloseRelationshipDomesticRoute)
+    (h : DomesticRelationshipCloseBasisSupported relationship route) :
+    route.complainant = relationship.complainant ∧
+      route.respondent = relationship.respondent :=
+  ⟨h.2.1, h.2.2.1⟩
+
+theorem close_basis_support_requires_s1f_category
+    (relationship : DomesticRelationship)
+    (route : CloseRelationshipDomesticRoute)
+    (h : DomesticRelationshipCloseBasisSupported relationship route) :
+    relationship.basis = .closeRelationshipAndSharedResidence := h.1
 
 end DomesticViolenceAct
