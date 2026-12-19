@@ -3821,7 +3821,8 @@ example :
           recipient := .socialWorker
           submittedInPrescribedManner := True
           riskAssessmentConducted := True }
-        Form2Completed := True\n        submissionRoute := .handToSocialWorker } := by
+        Form2Completed := True
+        submissionRoute := .handToSocialWorker } := by
   simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
@@ -3849,7 +3850,8 @@ example :
           recipient := .sapsMember
           submittedInPrescribedManner := True
           riskAssessmentConducted := True }
-        Form2Completed := False\n        submissionRoute := .electronicallyToPoliceOfficial } := by
+        Form2Completed := False
+        submissionRoute := .electronicallyToPoliceOfficial } := by
   simp [NISection2AForm2ImplementationCompliant, Section2ACompliant,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
