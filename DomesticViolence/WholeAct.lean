@@ -1,4 +1,5 @@
 import DomesticViolence.Institutions
+import DomesticViolence.Reporting
 
 /-!
 # Whole-Act formalisation and provision register
@@ -284,30 +285,14 @@ def EvidenceEntryCompliant (e : EvidenceEntryAssessment) : Prop :=
   e.forceNecessityAssessment.Determined ∧
   e.forceNecessityAssessment.decisionMaker = .sapsMember
 
-/-- Section 2A and 2B have different reporters and trigger pathways. -/
-structure FunctionaryReportAssessment where
-  obtainedInCourseOfDuties : Prop
-  evaluatedInformation : Prop
-  reasonableGroundsBeliefOrSuspicion : Prop
-  reportWithoutDelay : Prop
-  prescribedFormAndSubmission : Prop
+/-- Whole-Act aliases retain the public coverage vocabulary while
+reusing the operative section 2A/2B reporting semantics. No parallel Boolean
+reporting model is maintained here. -/
+abbrev FunctionaryReportAssessment := Section2AReportFacts
+abbrev FunctionaryReportCompliant := Section2ACompliant
 
-def FunctionaryReportCompliant (r : FunctionaryReportAssessment) : Prop :=
-  r.obtainedInCourseOfDuties ∧ r.evaluatedInformation ∧
-  r.reasonableGroundsBeliefOrSuspicion ∧ r.reportWithoutDelay ∧
-  r.prescribedFormAndSubmission
-
-structure AdultReportAssessment where
-  outsideFunctionaryRoute : Prop
-  adultPerson : Prop
-  knowledgeBeliefOrReasonableSuspicion : Prop
-  reportAsSoonAsPossible : Prop
-  prescribedFormAndSubmission : Prop
-
-def AdultReportCompliant (r : AdultReportAssessment) : Prop :=
-  r.outsideFunctionaryRoute ∧ r.adultPerson ∧
-  r.knowledgeBeliefOrReasonableSuspicion ∧ r.reportAsSoonAsPossible ∧
-  r.prescribedFormAndSubmission
+abbrev AdultReportAssessment := Section2BReportFacts
+abbrev AdultReportCompliant := Section2BCompliant
 
 /-- Section 5B deadline is five ordinary court days, not five elapsed days.
 The optional extension is a further five ordinary court days. -/
