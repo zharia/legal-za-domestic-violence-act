@@ -1064,3 +1064,10 @@ Extended topic 16 beyond the SAPS 508(a)/(b), municipal-transfer, SAPS 264, file
 Updated the source audit, traceability, C8 checklist and README. The external SO/NI procedures are referenced but not represented as fully formalised; topic 16 remains an expanded selected cluster.
 
 **Code commits:** `4a97e179269cdbf4b8a2356e728c91b5bedaafbd`, `9e4343e4995c11d754b31b5d8d90f553c925c809`, `01bbf99ca10589529a7999d4b2f2f26f2fa8dd1a`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topic 19 monthly incident reporting return (19 December 2026)
+
+Added `NIIncidentMonthlyReturnFacts` and `NIIncidentMonthlyReturnHasAllCategories`. All fourteen prescribed return categories are represented as `Option Nat`, distinguishing an explicit zero from an omitted category. The compliance predicate requires all fourteen categories, supporting documents, station submission before the third working day, district consolidation of all stations before the seventh working day and provincial consolidation of all districts before the tenth working day. Added positive/negative regressions for complete zero counts, omitted categories and missed deadlines; corrected topic 19's page range to pp. 51–53; marked it expanded; and updated source audit, checklist, traceability and README.
+
+**Code commits:** `e54aa65f7405742ab28f46f0f25182124c3f0dfc`, `3833fd72e2ce1aca2dacd43f2f627111b1aacd32`, `a5b5a3408e433a9cec8e5c843f099ed20770f65a`, `edfee7a2be67cb6763ef2c6814853f3b10486d97`. Exact-head CI pending.
