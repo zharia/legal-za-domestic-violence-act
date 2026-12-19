@@ -244,75 +244,96 @@ structure MaterialInterestAssessment where
   interestRelatesToComplainantWellbeing : Prop
   assessmentConcludesMaterialInterest : Prop
 
-def MaterialInterestAssessment.Valid
+def MaterialInterestAssessment.Determined
     (a : MaterialInterestAssessment) : Prop :=
-  a.basis.Supported ∧
   (a.assessedBy = .applicant ∨ a.assessedBy = .court) ∧
   a.interestRelatesToComplainantWellbeing ∧
   a.assessmentConcludesMaterialInterest
+
+def MaterialInterestAssessment.Valid
+    (a : MaterialInterestAssessment) : Prop :=
+  a.Determined ∧ a.basis.Supported
 
 structure BestInterestsAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
   courtDeterminesBestInterests : Prop
 
+def BestInterestsAssessment.Determined
+    (a : BestInterestsAssessment) : Prop :=
+  a.decisionMaker = .court ∧ a.courtDeterminesBestInterests
+
 def BestInterestsAssessment.Valid
     (a : BestInterestsAssessment) : Prop :=
-  a.basis.Supported ∧
-  a.decisionMaker = .court ∧
-  a.courtDeterminesBestInterests
+  a.Determined ∧ a.basis.Supported
 
 structure JudicialOpinionAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
   courtIsOfOpinionUnableToConsent : Prop
 
+def JudicialOpinionAssessment.Determined
+    (a : JudicialOpinionAssessment) : Prop :=
+  a.decisionMaker = .court ∧ a.courtIsOfOpinionUnableToConsent
+
 def JudicialOpinionAssessment.Valid
     (a : JudicialOpinionAssessment) : Prop :=
-  a.basis.Supported ∧
-  a.decisionMaker = .court ∧
-  a.courtIsOfOpinionUnableToConsent
+  a.Determined ∧ a.basis.Supported
 
 structure ReasonablenessAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
   reasonablyPossible : Prop
 
+def ReasonablenessAssessment.Determined
+    (a : ReasonablenessAssessment) : Prop :=
+  a.decisionMaker = .sapsMember
+
 def ReasonablenessAssessment.Valid
     (a : ReasonablenessAssessment) : Prop :=
-  a.basis.Supported ∧ a.decisionMaker = .sapsMember
+  a.Determined ∧ a.basis.Supported
 
 structure LikelihoodAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
   harmOrEventLikely : Prop
 
+def LikelihoodAssessment.Determined
+    (a : LikelihoodAssessment) : Prop :=
+  (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer) ∧
+  a.harmOrEventLikely
+
 def LikelihoodAssessment.Valid
     (a : LikelihoodAssessment) : Prop :=
-  a.basis.Supported ∧
-  (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer)
+  a.Determined ∧ a.basis.Supported
 
 structure NecessityAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
   necessityDetermined : Prop
 
+def NecessityAssessment.Determined
+    (a : NecessityAssessment) : Prop :=
+  (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer ∨
+    a.decisionMaker = .sapsMember) ∧
+  a.necessityDetermined
+
 def NecessityAssessment.Valid
     (a : NecessityAssessment) : Prop :=
-  a.basis.Supported ∧
-  (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer ∨
-    a.decisionMaker = .sapsMember)
+  a.Determined ∧ a.basis.Supported
 
 structure JustAndEquitableAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
   courtDeterminesJustAndEquitable : Prop
 
+def JustAndEquitableAssessment.Determined
+    (a : JustAndEquitableAssessment) : Prop :=
+  a.decisionMaker = .court ∧ a.courtDeterminesJustAndEquitable
+
 def JustAndEquitableAssessment.Valid
     (a : JustAndEquitableAssessment) : Prop :=
-  a.basis.Supported ∧
-  a.decisionMaker = .court ∧
-  a.courtDeterminesJustAndEquitable
+  a.Determined ∧ a.basis.Supported
 
 /-- Section 4(3): representative applications require a functionary or
 another person with a material interest in the complainant's wellbeing.
@@ -330,11 +351,11 @@ structure RepresentativeApplicationFacts where
 def RepresentativeApplicationPermitted
     (f : RepresentativeApplicationFacts) : Prop :=
   (f.applicantIsFunctionary ∨
-    ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Valid) ∧
+    ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Determined) ∧
   (f.writtenConsentOfComplainant ∨
     (f.complainantIsChild ∧
-      ∃ a, f.childBestInterestsAssessment = some a ∧ a.Valid) ∨
-    ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid)
+      ∃ a, f.childBestInterestsAssessment = some a ∧ a.Determined) ∨
+    ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Determined)
 
 theorem representative_application_requires_eligible_applicant
     (f : RepresentativeApplicationFacts)
@@ -858,8 +879,8 @@ def Section2AssistanceAssessment.Compliant
   a.assistanceRequiredByCircumstancesRendered ∧
   a.shelterArrangedIfRequired ∧
   a.medicalTreatmentArrangedIfRequired ∧
-  a.noticeReasonablenessAssessment.Valid ∧
-  a.explanationReasonablenessAssessment.Valid ∧
+  a.noticeReasonablenessAssessment.Determined ∧
+  a.explanationReasonablenessAssessment.Determined ∧
   (a.noticeReasonablenessAssessment.reasonablyPossible →
     (a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage)) ∧
   (a.explanationReasonablenessAssessment.reasonablyPossible →
