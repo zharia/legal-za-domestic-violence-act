@@ -16,6 +16,7 @@ def main : IO Unit := do
   IO.println "Sections 4/4A application and safety-monitoring procedures: partially formalised"
   IO.println "Sections 5/5A interim-order and witness-attendance rules: separately formalised"
   IO.println "Section 6 final-order routes, hearings, service and effectiveness: separately formalised"
+  IO.println "Sections 7 to 9 protection terms, warrants and weapons: separately formalised"
   IO.println s!"Section 6A source status: {repositoryStatus}"
   IO.println s!"Act components indexed: {allActComponents.length}"
   IO.println s!"Subsection registers: {subsectionCoverage.length}"
