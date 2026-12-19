@@ -974,3 +974,8 @@ For DVA ss 4–6 and the intermediate former s 5(1A), the source audit `source/s
 ## Sections 2–3 page-image source verification — 20 December 2026
 
 For DVA ss 2(a)–(c), 3(1)–(3) and inserted s 3A, the source audit `source/sections-2-and-3-historical-text-lineage-audit.md` now records visual inspection of original Act 116/1998 GG 19537 printed folio 6 and Act 14/2021 GG 45824 printed folios 18, 20 and 22. The images corroborate the original s 2 and s 3 structures, the limited substitution of s 2(c), the whole-section substitution of s 3 and the insertion of s 3A. This is source-level traceability only; no complete Lean declaration/test mapping is asserted and no B item is closed.
+
+
+## Sections 2–3 primary Gazette page-image verification — 20 December 2026
+
+The original DVA s 2 and s 3 page on GG 19537, printed folio 6, and Act 14/2021 amendment pages printed pp. 18, 20 and 22 have been visually inspected. The images confirm the original s 2(a)–(c) and single discretionary s 3 rule, Act 14 s 3's limited substitution of s 2(c), s 5's whole-section substitution of s 3, and s 6's insertion of s 3A. No new transcription defect was identified. This is a targeted visual verification, not a full word-for-word redline or A1/A2 closure.
