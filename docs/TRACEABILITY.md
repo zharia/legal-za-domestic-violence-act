@@ -833,3 +833,15 @@ Do not infer full s 1(2) coverage from the paragraph (c) model. The minimum (a)/
 | s 1, definition of “court” — commencement | Proclamation R.41 of 2010, GG 33448, folio 3 | Effective 9 Aug 2010 | Chronology boundary is explicit in the proclamation. Gazette publication-date metadata conflict (2 Aug facsimile vs 6 Aug landing page) is U-054. | Effective date verified; publication metadata clarification outstanding. |
 
 Source audit: `source/act31-2008-dva-court-definition-audit.md`. No separate DVA protection-order transitional rule is identified in Act 31 ss 9–10; those provisions address legacy Divorce Courts and institutional conversion. Do not infer a DVA-specific savings effect without legal authority.
+
+
+## Act 55 of 2003 / Act 1 of 2011 — DVA amendment source-to-model traceability (20 December 2026)
+
+| DVA anchor | Amending provision | Effective interval / boundary | Source-to-model consequence | Status |
+|---|---|---|---|---|
+| s 5(1A) | Act 55 of 2003 s 19, GG 26206, printed folio 16 | 31 Mar 2005 to 14 Apr 2023; whole s 5 substituted by Act 14 of 2021 s 9 | Conditional discretionary Family Advocate investigation for welfare of affected minor/dependent child; preserve as historical version only. | Primary wording and commencement verified; full semantic/code audit open. |
+| s 18(4)(a) | Act 1 of 2011 Sch 1 item 1(a), GG 34298, printed folios 36–38 | 1 Apr 2012 to 14 Apr 2023; amended by Act 14 of 2021 s 23(b) | Secretariat notified of reported SAPS non-compliance; 2021 amendment updates enabling Act year and “forthwith” to “immediately”. | Primary wording/commencement verified; model reconciliation open. |
+| s 18(4)(b) | Act 1 of 2011 Sch 1 item 1(a) | From 1 Apr 2012; not replaced by Act 14 of 2021 s 23(b) | SAPS must institute disciplinary proceedings unless Secretariat directs otherwise in a specific case. | Primary wording/commencement verified; surviving current paragraph identified. |
+| s 18(5)(c)–(d) | Act 1 of 2011 Sch 1 item 1(b) | From 1 Apr 2012; not replaced by Act 14 of 2021 s 23 | Six-monthly Secretariat and National Commissioner reporting. Paragraph (d) is substituted as a whole; use the exact replacement, not an assumed carry-over. | Primary wording/commencement verified; paragraph-level semantic audit open. |
+
+Detailed source note: `source/act55-2003-and-act1-2011-dva-amendment-audit.md`. These links do not authorise general formalisation of the Mediation in Certain Divorce Matters Act, the Civilian Secretariat for Police Service Act or the IPID Act.
