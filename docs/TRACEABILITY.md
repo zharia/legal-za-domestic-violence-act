@@ -324,3 +324,10 @@ The interim-order and show-cause forms, respondent/complainant service, 24-hour 
 | R.3289 reg 14 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
 
 The model distinguishes witness and production subpoenas, form/content requirements, service, 10-day notice, production and objection deadlines, and conditional audio-visual procedure. Regulations 15–37 remain open.
+
+
+### R.3289 regulations 15–22 — 19 December 2026
+
+| R.3289 regs 15–22 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+The ECSP procedural chain is formalised from Form 16 direction through Forms 18–28, including provider affidavit, extension/cancellation, additional evidence, outcome, urgent removal, conditional 14-day challenge and good-cause variation, provider-list changes and conditional State refund. Optional events are modelled conditionally.
