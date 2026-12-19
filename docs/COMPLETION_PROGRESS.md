@@ -390,3 +390,14 @@ Added regression examples, Main inventory output and `source/schedule-consequent
 The expanded implementation (sections 4–17, section 6A governance, section 19/21, Schedule amendments, National Instruction operational clusters and core prescribed-form inventories) passed the pinned Lean full build and executable inventory on exact code commit [76aa072558b588dc0ccc441b4d767a3deca00995](https://github.com/zharia/legal-za-domestic-violence-act/commit/76aa072558b588dc0ccc441b4d767a3deca00995), workflow [50472136927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50472136927).
 
 The workflow compiled the aggregate library and regression suite, then executed the inventory. This closes the build/inventory check for that code commit only. It does not close source completeness, legal correctness, the full semantic-vacuity audit, missing delegated instruments/reports, remaining form/regulation schemas or independent review. Subsequent documentation-only commits have their own CI runs pending at the time of this entry.
+
+
+## Legal precision corrections — 19 December 2026
+
+A further review against the official consolidated statutory text identified and corrected three modelling omissions:
+
+1. Section 4A(9): the clerk's certified-copy duty on issue is separate from the later complainant notification triggered by service/return. The model no longer conditions the certified copy on respondent service.
+2. Section 5(1A): added separate discretionary Family Advocate and designated social-worker investigation gateways, including the child-welfare/child-protection thresholds and external Mediation/Children's Act interfaces.
+3. Section 7(4A)(b)–(c): added the warrant-on-prosecutor-request route after failure to appear for a substance-abuse enquiry and the bring-before-court/section 35 consequences on execution.
+
+Section 4A's monitoring action model was also tightened so an entry action must be included in the notice and a member must be prevented from seeing the complainant before entry is required; force is constrained only if used, and then only within reasonable necessity. Section 7's best-interests condition now applies to both whole shared-residence and specified-part entry exclusions. Exact-code CI is pending for these corrections.
