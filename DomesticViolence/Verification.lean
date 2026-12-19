@@ -1009,4 +1009,24 @@ example (f : NIMemberInvolvedIncidentFacts)
     f.treatedAsAnyOtherMemberOfPublic :=
   (h hParty).1
 
+
+/-- Forms 1, 2, 3, 4 and 6 have separate structured field inventories
+derived from their current official PDFs. -/
+example : form1ContentInventory.length = 10 := form1_content_inventory_count
+example : form2Fields.length = 12 := form2_field_inventory_count
+example : form3Fields.length = 11 := form3_field_inventory_count
+example : form4Fields.length = 12 := form4_field_inventory_count
+example : form6Fields.length = 23 := form6_field_inventory_count
+
+/-- Form 6A remains a separately classified office-use-only attachment,
+not part of the respondent-service Form 6 body. -/
+example : Form6AAttachmentIsSeparateOfficeUseOnly :=
+  ⟨form6a_field_inventory_count, form6a_is_office_use_only_attachment⟩
+
+/-- Forms 11, 18 and 19 have independent typed field inventories for
+SAPS safety-monitoring reports and ECSP disclosure/extension workflows. -/
+example : form11Fields.length = 7 := form11_field_inventory_count
+example : form18Fields.length = 7 := form18_field_inventory_count
+example : form19Fields.length = 6 := form19_field_inventory_count
+
 end DomesticViolenceAct
