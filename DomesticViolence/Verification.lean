@@ -671,8 +671,9 @@ in the application supporting the statutory reasonable belief. -/
 example (f : Section4UrgentConsiderationFacts)
     (h : Section4UrgentConsiderationGateway f) :
     f.informationContainedInApplication ∧
-      f.reasonableBeliefOfHarmIfNotImmediate.Determined :=
-  section4_urgent_consideration_requires_application_information f h
+      f.reasonableBeliefOfHarmIfNotImmediate.Determined ∧
+      f.reasonableBeliefOfHarmIfNotImmediate.decisionMaker = .court := by
+  exact section4_urgent_consideration_requires_application_information f h
 
 /-- Section 4(6): supporting affidavits are permitted, not a universal
 mandatory precondition to lodging an application. -/
@@ -913,8 +914,8 @@ example (f : Section8BreachAssessmentFacts)
       f.seriousnessOfAllegedBreachConsidered ∧
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered :=
-  ⟨(h hPresented).1, (h hPresented).2.1,
-    (h hPresented).2.2.1, (h hPresented).2.2.2.1⟩
+  ⟨(h hPresented).2.1, (h hPresented).2.2.1,
+    (h hPresented).2.2.2.1, (h hPresented).2.2.2.2.1⟩
 
 /-- Section 9(1): either statutory seizure ground, with evidence before
 the court, triggers the mandatory SAPS seizure order. -/
