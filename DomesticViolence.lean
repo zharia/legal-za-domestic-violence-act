@@ -15,6 +15,7 @@ import DomesticViolence.FinalOrders
 import DomesticViolence.ProtectionOrders
 import DomesticViolence.ProceedingsAndCosts
 import DomesticViolence.Offences
+import DomesticViolence.ElectronicCommunications
 import DomesticViolence.ProtectionOrders
 import DomesticViolence.FinalOrders
 
