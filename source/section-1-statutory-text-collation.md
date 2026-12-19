@@ -150,3 +150,10 @@ The existing formalisation covers only part of the new subsection:
 | (c) | Attributes to a respondent, personally, domestic violence committed through a third-party actor | Partially represented by `ThirdPartyAttribution`, `RespondentDefinitionAssessment` and the existing verification cases. The source/model note is `source/section-1-complainant-respondent-third-party-definitions.md`. |
 
 Paragraphs (a) and (b) are therefore explicit A5 formalisation gaps. Their implementation depends on defining the minimum Protection from Harassment Act interface and the meaning/state of a simultaneous application without importing that Act wholesale. This work is not started while the A1/A2 source-reconstruction gate remains open.
+
+
+## Gazette citation and transcription fidelity correction — 20 December 2026
+
+A further comparison of the current s 1 transcription against the original Act 116 of 1998 Gazette and Act 14 of 2021 s 2 identified a systematic omission of “No.” from statutory citations, plus three local transcription artefacts. The working text now restores “Act No. [number] of [year]” in all 19 statutory citations in s 1; corrects “judgement” to “judgment”; corrects “Director—General” to “Director-General”; and removes an extraction space in the capture cross-reference, `section 6A(3)(i)`. The two editorial amendment annotations remain in their established style and are excluded from the 19 statutory citations. Full correction register: `source/section-1-gazette-transcription-corrections.md`.
+
+This is a bounded transcription-fidelity increment. It does not complete the 52-term word-for-word redline, visual inspection of every Gazette page, historical interval reconstruction or A5 semantic validation. No Lean code or tests changed.
