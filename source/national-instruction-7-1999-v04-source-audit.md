@@ -358,3 +358,6 @@ The official text separates (i) every incident reported to SAPS being viewed ser
 
 
 **Topic 8 no-turn-away trigger refinement:** the model now also treats the complainant's own in-person report at the CSC as a Service report for the no-turn-away rule, while leaving the distinct dispatch trigger unchanged. Thus an in-person complainant cannot be turned away merely because the telephone/third-party dispatch trigger is absent. The broad reception predicate no longer duplicates or mandates the specialised dispatch action; that action remains in the mode-specific intake predicate. The generic predicate's stale tests were updated to the corrected three-fact reception model.
+
+
+**Topic 7(2) / 8(8) terminology precision:** the source says the receiver must "endeavour to obtain sufficient information". The model field was renamed from `reasonableEndeavour...` to `endeavourMade...` so it does not introduce an additional express reasonableness qualifier absent from the Instruction. The field remains a duty to make an endeavour, not a guarantee that all information will be obtained. The conditional dispatch and crew briefing duties remain separately required.
