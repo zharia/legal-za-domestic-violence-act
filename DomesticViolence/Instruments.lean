@@ -188,6 +188,7 @@ theorem national_instruction_7_metadata_matches_topic_index :
 57-page V04.00 National Instruction. “Selected clusters” never means that
 the entire topic has been formalised. -/
 inductive NITopicCoverage
+  | frontMatterAndDefinitionCrosswalk
   | sourceIndexOnly
   | selectedOperationalClusters
   deriving DecidableEq, Repr
@@ -201,11 +202,11 @@ structure NationalInstructionTopicEntry where
   deriving Repr
 
 def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
-  [ ⟨1,"Background",2,2,.sourceIndexOnly⟩
-  , ⟨2,"Purpose",2,2,.sourceIndexOnly⟩
-  , ⟨3,"Scope",3,3,.sourceIndexOnly⟩
-  , ⟨4,"Regulatory framework",3,3,.sourceIndexOnly⟩
-  , ⟨5,"Definitions",4,14,.sourceIndexOnly⟩
+  [ ⟨1,"Background",2,2,.frontMatterAndDefinitionCrosswalk⟩
+  , ⟨2,"Purpose",2,2,.frontMatterAndDefinitionCrosswalk⟩
+  , ⟨3,"Scope",3,3,.frontMatterAndDefinitionCrosswalk⟩
+  , ⟨4,"Regulatory framework",3,3,.frontMatterAndDefinitionCrosswalk⟩
+  , ⟨5,"Definitions",4,14,.frontMatterAndDefinitionCrosswalk⟩
   , ⟨6,"Responsibilities of station commander",15,16,.selectedOperationalClusters⟩
   , ⟨7,"Receiving complaints of domestic violence: Community Service Centre commander",17,18,.selectedOperationalClusters⟩
   , ⟨8,"Receiving a report of an incident of domestic violence at a police station",19,20,.selectedOperationalClusters⟩
