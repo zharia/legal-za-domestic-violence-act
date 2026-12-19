@@ -317,7 +317,7 @@ example : Form6AField.deponentObjectionToOathAnswer.group =
     .executionAndCommissioning := rfl
 
 example : Form6AField.witnessNameAndContactDetails.multiplicity =
-    .repeatable := rfl
+    .fixedRowsTwo := rfl
 
 
 example : form6AFields.all (fun f =>
