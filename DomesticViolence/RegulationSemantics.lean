@@ -1,0 +1,221 @@
+import DomesticViolence.Regulations
+
+/-!
+# Domestic Violence Regulations 2022 — substantive rules for regulations 2–8
+
+This module models regulatory procedure separately from the Act's enabling
+duties. It preserves the Gazette's “corresponds substantially” standard and
+does not treat form presence as proof that statutory facts are true.
+-/
+
+namespace DomesticViolenceAct
+
+inductive RegulationRecipient
+  | socialWorker
+  | sapsMember
+  deriving DecidableEq, Repr
+
+inductive RegulationSubmissionChannel
+  | byHand
+  | electronically
+  | onlinePortal
+  deriving DecidableEq, Repr
+
+/-- Regulation 2: the section 2(b) notice must correspond substantially
+with Form 1. -/
+structure Regulation2Notice where
+  correspondsSubstantiallyWithForm1 : Prop
+
+def Regulation2Compliant (n : Regulation2Notice) : Prop :=
+  n.correspondsSubstantiallyWithForm1
+
+/-- Regulation 3 expands the content and delivery steps for the section 2(c)
+explanation. Request-dependent explanations remain conditional. -/
+structure Regulation3Explanation where
+  reasonablyPossibleToPerformRegulation3 : Prop
+  explainsShelterAndMedicalAssistance : Prop
+  explainsProtectionOrderRightEvenWithoutCriminalComplaint : Prop
+  explainsSafetyMonitoringNoticeOption : Prop
+  explainsCriminalComplaintRight : Prop
+  explainsPurposeOfNotice : Prop
+  handsNoticeToComplainant : Prop
+  readsNoticeToComplainant : Prop
+  directsComplainantToWebsiteForNotice : Prop
+  asksWhetherContentsUnderstood : Prop
+  asksWhetherFurtherInformationRequired : Prop
+  complainantRequestsFurtherExplanation : Prop
+  explainsUnunderstoodNoticePartOnRequest : Prop
+  explainsRemediesAndComplaintRightOnRequest : Prop
+  informsClerkCanAnswerRemainingQuestions : Prop
+  informsOfOnlineApplicationOptionAndAccess : Prop
+
+def Regulation3Compliant (e : Regulation3Explanation) : Prop :=
+  e.reasonablyPossibleToPerformRegulation3 →
+    (e.explainsShelterAndMedicalAssistance ∧
+     e.explainsProtectionOrderRightEvenWithoutCriminalComplaint ∧
+     e.explainsSafetyMonitoringNoticeOption ∧
+     e.explainsCriminalComplaintRight ∧
+     e.explainsPurposeOfNotice ∧
+     e.handsNoticeToComplainant ∧
+     e.readsNoticeToComplainant ∧
+     e.directsComplainantToWebsiteForNotice ∧
+     e.asksWhetherContentsUnderstood ∧
+     e.asksWhetherFurtherInformationRequired ∧
+     (e.complainantRequestsFurtherExplanation →
+       e.explainsUnunderstoodNoticePartOnRequest ∧
+       e.explainsRemediesAndComplaintRightOnRequest) ∧
+     e.informsClerkCanAnswerRemainingQuestions ∧
+     e.informsOfOnlineApplicationOptionAndAccess)
+
+/-- Regulation 4: Form 2 is prepared, signed and submitted by hand or
+electronically to one of the two statutory recipients. -/
+structure Regulation4FunctionaryReport where
+  reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant : Prop
+  reportPrepared : Prop
+  reportCorrespondsSubstantiallyWithForm2 : Prop
+  reportSignedByFunctionary : Prop
+  recipient : RegulationRecipient
+  channel : RegulationSubmissionChannel
+
+def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
+  r.reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant →
+    (r.reportPrepared ∧ r.reportCorrespondsSubstantiallyWithForm2 ∧
+     r.reportSignedByFunctionary ∧ r.channel ≠ .onlinePortal)
+
+/-- Regulation 5: the adult report is an affidavit substantially corresponding
+with Form 3 and is submitted as soon as possible. -/
+structure Regulation5AdultReport where
+  reporterIsAdult : Prop
+  knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson : Prop
+  submittedAsSoonAsPossible : Prop
+  affidavitPrepared : Prop
+  affidavitCorrespondsSubstantiallyWithForm3 : Prop
+  affidavitSignedByAdultReporter : Prop
+  recipient : RegulationRecipient
+  channel : RegulationSubmissionChannel
+
+def Regulation5Compliant (r : Regulation5AdultReport) : Prop :=
+  (r.reporterIsAdult ∧
+   r.knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson) →
+    (r.submittedAsSoonAsPossible ∧ r.affidavitPrepared ∧
+     r.affidavitCorrespondsSubstantiallyWithForm3 ∧
+     r.affidavitSignedByAdultReporter ∧ r.channel ≠ .onlinePortal)
+
+/-- Regulation 6 distinguishes the shelter/health-establishment list (Form 4)
+from the peace-officer notice (Form 5), including publication and language. -/
+structure Regulation6ListAndNotice where
+  listCorrespondsSubstantiallyWithForm4 : Prop
+  listPublishedOnHealthJusticeAndSocialDevelopmentWebsites : Prop
+  listGivenByHandOrElectronically : Prop
+  recipientOrRepresentativeDirectedToAccessLocation : Prop
+  reasonablyPossibleToProvideChosenOfficialLanguage : Prop
+  listProvidedInChosenOfficialLanguage : Prop
+  noticeCorrespondsSubstantiallyWithForm5 : Prop
+  listAndNoticeAccessibleOnJusticeWebsite : Prop
+  relevantDepartmentWebsiteAddressIncluded : Prop
+
+def Regulation6Compliant (f : Regulation6ListAndNotice) : Prop :=
+  f.listCorrespondsSubstantiallyWithForm4 ∧
+  f.listPublishedOnHealthJusticeAndSocialDevelopmentWebsites ∧
+  f.listGivenByHandOrElectronically ∧
+  f.recipientOrRepresentativeDirectedToAccessLocation ∧
+  (f.reasonablyPossibleToProvideChosenOfficialLanguage →
+    f.listProvidedInChosenOfficialLanguage) ∧
+  f.noticeCorrespondsSubstantiallyWithForm5 ∧
+  f.listAndNoticeAccessibleOnJusticeWebsite ∧
+  f.relevantDepartmentWebsiteAddressIncluded
+
+/-- Regulation 7 prescribes the application channel, affidavit content and
+additional evidence for representative applications. -/
+structure Regulation7Application where
+  formCorrespondsSubstantiallyWithForm6 : Prop
+  channel : RegulationSubmissionChannel
+  affidavitStatesUnderlyingFacts : Prop
+  affidavitStatesNatureOfOrder : Prop
+  affidavitStatesPoliceStationForLikelyBreachReport : Prop
+  affidavitStatesPreferredOrAttendableCourt : Prop
+  madeByRepresentative : Prop
+  representativeStatesMaterialInterestGrounds : Prop
+  representativeStatesOccupationAndCapacity : Prop
+  statutoryConsentExceptionApplies : Prop
+  proofOfWrittenConsentIncluded : Prop
+  consentFormCorrespondsSubstantiallyWithForm7 : Prop
+  supportingAffidavitSubmitted : Prop
+
+def Regulation7Compliant (a : Regulation7Application) : Prop :=
+  a.formCorrespondsSubstantiallyWithForm6 ∧
+  (a.channel = .byHand ∨ a.channel = .electronically ∨
+    a.channel = .onlinePortal) ∧
+  a.affidavitStatesUnderlyingFacts ∧
+  a.affidavitStatesNatureOfOrder ∧
+  a.affidavitStatesPoliceStationForLikelyBreachReport ∧
+  a.affidavitStatesPreferredOrAttendableCourt ∧
+  (a.madeByRepresentative →
+    (a.representativeStatesMaterialInterestGrounds ∧
+     a.representativeStatesOccupationAndCapacity ∧
+     (a.statutoryConsentExceptionApplies ∨
+       a.proofOfWrittenConsentIncluded) ∧
+     a.consentFormCorrespondsSubstantiallyWithForm7))
+
+/-- Regulation 8 adds an auditable information/confirmation workflow for
+unrepresented applicants and applies with necessary changes to s 4(3) persons. -/
+structure Regulation8ClerkInformation where
+  complainantNotRepresented : Prop
+  beforeApplication : Prop
+  noticeCorrespondsSubstantiallyWithForm8 : Prop
+  noticeInChosenOfficialLanguage : Prop
+  complainantUnableToRead : Prop
+  noticeReadIfUnableToRead : Prop
+  asksWhetherNoticeUnderstood : Prop
+  asksWhetherFurtherInformationRequired : Prop
+  furtherExplanationRequested : Prop
+  furtherExplanationProvided : Prop
+  informsWrittenConfirmationRequired : Prop
+  confirmationScannedAndCapturedOnICMS : Prop
+  confirmationFiledInCourtFile : Prop
+  form8AvailableOnPortalInAllOfficialLanguages : Prop
+  portalUserConfirmsNoticeReadAndUnderstood : Prop
+  applicantIsSection4_3Representative : Prop
+
+def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
+  (f.complainantNotRepresented ∧ f.beforeApplication) →
+    (f.noticeCorrespondsSubstantiallyWithForm8 ∧
+     f.noticeInChosenOfficialLanguage ∧
+     (f.complainantUnableToRead → f.noticeReadIfUnableToRead) ∧
+     f.asksWhetherNoticeUnderstood ∧
+     f.asksWhetherFurtherInformationRequired ∧
+     (f.furtherExplanationRequested → f.furtherExplanationProvided) ∧
+     f.informsWrittenConfirmationRequired ∧
+     f.confirmationScannedAndCapturedOnICMS ∧
+     f.confirmationFiledInCourtFile) ∧
+  (f.form8AvailableOnPortalInAllOfficialLanguages ∧
+   f.portalUserConfirmsNoticeReadAndUnderstood) ∧
+  (f.applicantIsSection4_3Representative →
+    f.noticeCorrespondsSubstantiallyWithForm8)
+
+theorem regulation4_rejects_portal_submission
+    (r : Regulation4FunctionaryReport)
+    (hTrigger : r.reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant)
+    (hCompliant : Regulation4Compliant r)
+    (hPortal : r.channel = .onlinePortal) : False := by
+  have hNotPortal := hCompliant hTrigger |>.2.2.2
+  exact hNotPortal hPortal
+
+theorem regulation5_requires_prompt_affidavit
+    (r : Regulation5AdultReport)
+    (hTrigger : r.reporterIsAdult ∧
+      r.knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson)
+    (hCompliant : Regulation5Compliant r) :
+    r.submittedAsSoonAsPossible ∧ r.affidavitPrepared ∧
+      r.affidavitCorrespondsSubstantiallyWithForm3 ∧
+      r.affidavitSignedByAdultReporter := hCompliant hTrigger
+
+theorem regulation7_representative_requires_material_interest_and_capacity
+    (a : Regulation7Application)
+    (h : Regulation7Compliant a)
+    (hRepresentative : a.madeByRepresentative) :
+    a.representativeStatesMaterialInterestGrounds ∧
+      a.representativeStatesOccupationAndCapacity :=
+  (h.2.2.2.2.2.2.2 hRepresentative).1
+
+end DomesticViolenceAct
