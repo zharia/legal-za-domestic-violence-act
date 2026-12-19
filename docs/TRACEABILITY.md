@@ -615,3 +615,10 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 | Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
 |---|---|---|---|---|---|
 | Topic 6(8) | SAPS V04.00, printed pp. 15–16 | Conditional multi-station radio-control area | `NIStationCommanderOperationalControlsCompliant`; `NIRadioControlDirectoryDistributionCompliant` | No-area non-trigger; area positive; area missing-contact negative | Partial; topic 6 paragraph audit remains open |
+
+
+## National Instruction topic 6(7)(c) — discretionary station-order content
+
+| Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
+|---|---|---|---|---|---|
+| Topic 6(7)(c) | SAPS V04.00, printed pp. 16–17 | Station commander necessity determination; conditional additional station order | `NIStationOrdersFacts`; `NIStationOrdersCompliant` | No additional matter required; required matter included; required matter omitted; mandatory baseline order issuance retained | Targeted correction; full topic 6 reconciliation remains open |
