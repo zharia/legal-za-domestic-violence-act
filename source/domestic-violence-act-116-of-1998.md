@@ -1,9 +1,9 @@
 # Domestic Violence Act 116 of 1998 (South Africa)
 
-> **Base source:** supplied consolidated Act PDF `dva1998178.pdf` (58 pages).
-> **Base consolidation date:** 3 April 2024.
-> **Repository source review:** 18 December 2026.
-> **Editorial note:** This Markdown is a text conversion of the base consolidation. Later primary-source amendments are reconciled separately in the instrument register and in the relevant provisions below. This is not a certified Government Printer consolidation or legal opinion; layout and table formatting have been adapted for Markdown.
+> **Comparison text:** SAFLII consolidated Act, `dva1998178.pdf` (58 pages), updated to 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/ . This is a secondary consolidation, not the original promulgated Act.
+> **Primary enactment:** Domestic Violence Act 116 of 1998, Government Gazette 19537, 2 December 1998; official South African Government PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf . Parliament also hosts a copy of the Gazette: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf .
+> **Repository source review:** 19 December 2026.
+> **Editorial note:** This Markdown is a text conversion of the SAFLII consolidation used as a comparison baseline. It is not itself an authoritative promulgated text or a certified consolidation. The operative Act must be reconstructed from the original Gazette, each amending Act, and commencement/transitional instruments. Later amendments are overlaid only as separately source-verified; layout and table formatting have been adapted for Markdown.
 
 ---
 
