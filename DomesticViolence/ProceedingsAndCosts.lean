@@ -119,11 +119,17 @@ inductive Section13ServicePlace
 structure Section13ServiceFacts where
   actor : Section13ServiceActor
   place : Section13ServicePlace
+  documentServedOnPersonAffected : Prop
   serviceImmediate : Prop
   prescribedManner : Prop
 
+/-- Section 13(1)(a): service must be effected immediately, on the person
+affected, at one of the four statutorily listed places, by one of the three
+listed service actors, and in the prescribed manner. The actor and place
+types make the closed statutory lists explicit rather than accepting an
+unrestricted person or location. -/
 def Section13ServiceCompliant (f : Section13ServiceFacts) : Prop :=
-  f.serviceImmediate ∧ f.prescribedManner
+  f.documentServedOnPersonAffected ∧ f.serviceImmediate ∧ f.prescribedManner
 
 /-- Section 13(1)(b): when parties share a residence, specified respondent
 and complainant document sets must be served personally by hand. -/
@@ -146,14 +152,18 @@ def Section13SharedResidenceServiceCompliant
 /-- Section 13(1)(c): if prescribed service cannot be effected, the court
 may authorise an alternative form or manner by order. -/
 structure Section13AlternativeServiceFacts where
-  prescribedServiceCannotBeEffected : Prop
+  courtSatisfiedPrescribedServiceCannotBeEffected : Prop
   courtOrdersAlternativeService : Prop
   alternativeFormOrMannerSpecified : Prop
 
+/-- Section 13(1)(c): alternative service is a judicial permission, not an
+administrative substitution. The court must be satisfied that prescribed
+service cannot be effected and must specify the alternative form or manner
+in its order. -/
 def Section13AlternativeServicePermitted
     (f : Section13AlternativeServiceFacts) : Prop :=
   f.courtOrdersAlternativeService →
-    (f.prescribedServiceCannotBeEffected ∧
+    (f.courtSatisfiedPrescribedServiceCannotBeEffected ∧
       f.alternativeFormOrMannerSpecified)
 
 /-- Section 14: any party may be represented by a legal representative. -/
