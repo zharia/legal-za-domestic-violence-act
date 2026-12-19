@@ -3553,7 +3553,7 @@ example :
   simp [Regulation32NonServiceCompliant,
     LikelihoodAssessment.ServiceRequesterDetermined]
 
-/-- The applicant's conclusion alone must still be positive; actor identity
+/-- The service requester's conclusion alone must still be positive; actor identity
 cannot substitute for the statutory likelihood assertion. -/
 example :
     ¬ Regulation32NonServiceCompliant
