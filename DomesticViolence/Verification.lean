@@ -3683,7 +3683,7 @@ example :
         warrantAssessment := niSection25WarrantValid,
         execution := niSection25ExecutionValid,
         warrantlessAssessment := niSection25WarrantlessValid } := by
-  simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
+  simp [NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantlessEntryAssessment.Available,
     NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
@@ -6738,7 +6738,7 @@ theorem ni_topic10_4_warrantless_action_requires_chapter2_route
     (h : NIIncidentWeaponSeizureCompliant f)
     (hAction : f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) :
     f.chapter2WarrantlessSearchAssessment.Available ∨
-      f.chapter2PremisesEntryAssessment.AuthorityAvailable :=
+      f.chapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable :=
   (h.1 hAction).2.2
 
 /-- Any force used in a topic 10(4) search must meet the imported CPA s 27
