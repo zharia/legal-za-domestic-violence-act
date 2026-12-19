@@ -643,3 +643,8 @@ The core ThirdPartyAttribution predicate was also corrected to preserve the exac
 ## Verification checkpoint — 19 December 2026 (section 1 third-party attribution)
 
 Code commit `a3bf9def555fbbe4a91852e9c4058a14acbf90e0` passed GitHub Actions [run 50482807809](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482807809). Pinned Lean setup, whitespace, proof-hole scan, aggregate build and executable inventory all passed. This includes the corrected outsider condition, respondent-link alternatives, commission/aiding alternatives, and the positive/negative attribution regressions.
+
+
+## Section 1 child and care-giver definitions — 19 December 2026
+
+Added explicit age and relationship predicates: a child is under 18; a care-giver is strictly older than 18 and, in relation to a child, person with disability or older person, either takes responsibility for daily needs or is in substantial contact. The two care-giver relationship limbs are alternatives. Regressions cover 17/18 child age boundaries, 19-year-old substantial contact without daily-care responsibility, and exclusion at age 18. Source mapping: source/section-1-child-and-caregiver-definitions.md.
