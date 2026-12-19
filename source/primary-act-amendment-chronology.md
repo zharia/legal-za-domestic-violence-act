@@ -239,3 +239,8 @@ Created `source/act14-2021-sections-19-to-28-amendment-audit.md` after checking 
 - The s 19A 12-month clock is measured from assent, 25 January 2022. It creates distinct parliamentary-submission and failure-reporting duties for ss 18A/18B directives and implementation/administration regulations, and expressly provides that lateness alone does not invalidate instruments later submitted and issued/made.
 
 Act 14 ss 19–28 do not amend DVA s 14 or s 18(4)(b), s 18(5)(c)–(d). No Lean code changed; subsection-level model reconciliation and complete Act redline remain open.
+
+
+## Principal Act amendment-currency check — 20 December 2026
+
+The official South African Government Act landing page continues to list five amending Acts: Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023. A bounded review identified GN R.7372, GG 54519 (17 April 2026), but that notice amends the Domestic Violence Regulations, 2022 under DVA s 19(1), inserting “sign” into regulation 1(1); it does not amend the principal Act. It is therefore excluded from the Act amendment chronology and retained for the C/D regulations workstream. No later principal-Act amendment was identified in this bounded review. Full evidence and limitations: `source/primary-act-currency-review-2026-12-20.md`.
