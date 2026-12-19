@@ -1241,11 +1241,11 @@ def NIStationSupportDirectoryCompliant
     (f.servicesRenderedByEachOrganisationRecorded ∧
      f.afterHoursWeekendHolidayAvailabilityRecorded ∧
      f.freeOrFeeBasisRecorded ∧
-     f.organisationContactParticularsRecorded ∧
-     f.hospitalsAmbulanceServicesAndMedicalPractitionersIncluded ∧
-     f.directoryCompiled ∧
-     f.originalDirectoryKeptByStationCommander ∧
-     f.directoryUpdatedAtLeastEverySixMonths))
+     f.organisationContactParticularsRecorded)) ∧
+  f.hospitalsAmbulanceServicesAndMedicalPractitionersIncluded ∧
+  f.directoryCompiled ∧
+  f.originalDirectoryKeptByStationCommander ∧
+  f.directoryUpdatedAtLeastEverySixMonths
 
 /-- Topic 6(5)–(6): station copies are an always-available CSC control;
 the list, Form 1 and SAPS 508(a) are also available in every vehicle used
