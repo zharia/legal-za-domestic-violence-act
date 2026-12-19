@@ -835,3 +835,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Necessary entry force:** force that may be used only where an occupier does not provide admission and only to the extent reasonably necessary to overcome resistance; refusal alone does not compel force.
 - **SAPS 206 entry record:** record of observations, information conveyed and persons interrogated, with reasons for withdrawal where no person is reasonably believed to be in danger.
 - **Distinct statutory entry threshold:** the Instruction's “element of violence” language is not silently equated with the Act s 3A “element of physical violence” formulation.
+
+- **Incident weapon-search power:** a permissive SAPS-member power under National Instruction 7/1999 paragraph 10(4) to search a place or person without a warrant on either of the specified reason-to-believe grounds, for Firearms Control Act s 102(1)(a)–(e) purposes.
+- **Incident weapon seizure:** a distinct exercise of that power to seize arms or ammunition; a search alone does not establish that a weapon was found or seized. A seized firearm triggers a licence check and, if unlicensed, recording of the relevant charge.
