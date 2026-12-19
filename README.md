@@ -10,6 +10,12 @@ Execution is dependency-ordered: **(A) reconstruct the authoritative, effective-
 
 The next task must be selected from the [controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md) in that order. No adjacent statute or instrument may become a parallel project merely because it is referenced in the repository. External-law work is in scope only where its exact dependency on a Domestic Violence Act provision is identified and necessary to complete that provision. Existing code and prior work do not authorise scope expansion. See the mandatory [agent scope lock](AGENTS.md#scope-lock--mandatory-not-optional).
 
+
+
+## Active milestone gate — 19 December 2026
+
+The current execution gate is **A: authoritative reconstruction of the principal Act**. A1/A2 remain open: the existing amendment chronology and provision crosswalk are partial, not a complete consolidated-text reconstruction or historical version model. New implementation work is therefore restricted to A1–A3/A5 until the Act source baseline is reconciled. Downstream B–E work already in the repository is retained as partial implementation and is not treated as source-complete. See the [milestone plan audit and active gate](docs/OUTSTANDING_WORK_CHECKLIST.md#milestone-plan-audit-and-active-gate--19-december-2026).
+
 ## Build and run
 
 Requirements: Lean 4 and Lake, pinned by `lean-toolchain`.
