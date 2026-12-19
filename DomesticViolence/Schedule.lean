@@ -80,7 +80,8 @@ def ScheduleSuperiorCourtsActProceedingPermitted
 theorem schedule_cpa40_requires_all_three_elements
     (f : ScheduleCPASection40Facts)
     (h : ScheduleCPASection40Ground f) :
-    f.reasonableSuspicionPersonCommittedDomesticViolenceAct ∧
+    f.reasonableSuspicionAssessment.Determined ∧
+      f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
       f.actContemplatedInSection1OfDomesticViolenceAct ∧
       f.actConstitutesOffenceUnderAnyLaw := h
 
