@@ -1758,3 +1758,18 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Added `source/sections-7-to-12-historical-text-lineage-audit.md` and updated the original-Gazette reconciliation register, checklist and traceability.
 
 **Verification boundary:** primary-source and documentation increment with targeted visual page-image inspection. No Lean, ontology or tests changed. No build/test or exact-head CI success is claimed. This is not a complete character-level redline; retained text and the full Act's transitional/savings effects remain open under A1/A2.
+
+
+## Sections 13–22 original-text lineage and transcription correction — 20 December 2026
+
+**Checklist:** A1/A2. **DVA anchors:** ss 13–22. **Acceptance advanced:** reconcile original section text and the known amendment sequence; inspect original Gazette page images; correct verified transcription/lineage defects.
+
+- Inspected original Act 116/1998 Gazette GG 19537, printed folios 16, 18 and 20, covering ss 13–22.
+- Mapped s 13(1) replacement; unchanged s 13(2); unchanged s 14; whole-section replacements of ss 15, 16, 17, 19 and 20; the 2011/2021 staged amendments to s 18; insertion of ss 18A and 18B and s 19A; and the bounded no-amendment findings for ss 21–22.
+- Preserved the historical distinction between original DVA s 20 (a consequential amendment to CPA s 40(1)) and the substituted current DVA s 20 referring to the Schedule.
+- Preserved the section 18 sequence: Act 1/2011 replaced s 18(4) and s 18(5)(c)–(d), effective 1 April 2012; Act 14/2021 later replaced s 18(1)–(2) and only s 18(4)(a), effective 14 April 2023. The 2011 s 18(4)(b) and s 18(5)(c)–(d) text remains in the current source.
+- Preserved the section 17 sequence: Act 14/2021 whole-section substitution from 14 April 2023; Act 15/2023 s 19 replacement of s 17(1)(d) from 3 April 2024.
+- Corrected the missing space in s 18(4)(a) against Act 14/2021 s 23(b), and corrected the s 18(5)(d) editorial annotation from “amended” to “substituted”.
+- Added `source/sections-13-to-22-historical-text-lineage-audit.md`; updated the original-Gazette reconciliation, checklist and traceability.
+
+**Verification boundary:** source/documentation increment; original Gazette page images for folios 16, 18 and 20 inspected, and prior amendment audits relied upon for the relevant amendment Gazette images and commencement evidence. No Lean, ontology or tests changed. No build/CI result is claimed. This is not a full token-level redline or closure of A1/A2.
