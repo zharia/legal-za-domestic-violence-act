@@ -3129,6 +3129,8 @@ example :
   constructor
   · simp [NIStationOrdersCompliant]
   constructor
+  · simp [NIStationOrdersCompliant]
+  constructor
   · simp [NIRadioControlDirectoryDistributionCompliant]
   · simp [NIRadioControlDirectoryDistributionCompliant]
 
