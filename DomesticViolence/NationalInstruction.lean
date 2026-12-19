@@ -341,6 +341,89 @@ def NISection102PurposeGrounds.Satisfied
     g.failureToTakePrescribedFirearmSafekeepingSteps ∨
     g.falseOrMisleadingInformationProvidedUnderFirearmsControlAct
 
+/-- Criminal Procedure Act s 25(1) warrant gateway. The ordinary route
+requires sworn information and reasonable grounds for an offence or its
+preparation in/on the premises, within the issuing magistrate/justice's
+area. Section 25(1A) supplies the defined cross-jurisdiction exception for
+the offences listed in CPA s 21(1A)(a)-(d). -/
+structure NIChapter2Section25WarrantAssessment where
+  informationOnOath : Prop
+  reasonableGroundsOffenceOrPreparationAtPremises : Prop
+  withinIssuingAuthorityArea : Prop
+  section21_1AListedOffence : Prop
+
+def NIChapter2Section25WarrantAssessment.Available
+    (a : NIChapter2Section25WarrantAssessment) : Prop :=
+  a.informationOnOath ∧
+    a.reasonableGroundsOffenceOrPreparationAtPremises ∧
+    (a.withinIssuingAuthorityArea ∨ a.section21_1AListedOffence)
+
+/-- CPA s 25(1)(i)-(iii) limits execution to a reasonable time and the
+specified investigation/prevention, section 20 search and consequential
+seizure purposes. Search requires reasonable grounds to suspect the
+section 20 article is at the premises; seizure is confined to an article
+found through that authorised search. -/
+structure NIChapter2Section25Execution where
+  entryAtReasonableTime : Prop
+  investigationOrPreventionPurpose : Prop
+  searchForSection20Article : Prop
+  section20ArticleGrounds : NIChapter2ArticleGrounds
+  reasonableGroundsArticleAtPremises : Prop
+  articleFoundByAuthorisedSearch : Prop
+  seizureOfArticleFound : Prop
+
+def NIChapter2Section25Execution.PurposeCompliant
+    (a : NIChapter2Section25Execution) : Prop :=
+  a.investigationOrPreventionPurpose ∨
+    (a.searchForSection20Article ∧
+      a.section20ArticleGrounds.Satisfied ∧
+      a.reasonableGroundsArticleAtPremises) ∨
+    (a.seizureOfArticleFound ∧ a.articleFoundByAuthorisedSearch)
+
+/-- CPA s 25(3) permits warrantless action under s 25(1)(i)-(iii) only
+where the police official reasonably believes both that a warrant would
+issue on application and that delay would defeat its object. The belief is
+evidence-supported and attributed to the SAPS member in this model. -/
+structure NIChapter2Section25WarrantlessEntryAssessment where
+  entryWithoutWarrant : Prop
+  warrantWouldIssueAssessment : ReasonableBeliefAssessment
+  delayWouldDefeatObject : Prop
+  execution : NIChapter2Section25Execution
+
+def NIChapter2Section25WarrantlessEntryAssessment.Available
+    (a : NIChapter2Section25WarrantlessEntryAssessment) : Prop :=
+  a.entryWithoutWarrant ∧
+    a.warrantWouldIssueAssessment.Valid ∧
+    a.warrantWouldIssueAssessment.decisionMaker = .sapsMember ∧
+    a.warrantWouldIssueAssessment.reasonableBeliefFound ∧
+    a.delayWouldDefeatObject ∧
+    a.execution.entryAtReasonableTime ∧
+    a.execution.PurposeCompliant
+
+/-- CPA s 25(1)-(3): execution under warrant requires a valid s 25(1)
+warrant and compliance with its statutory time/purpose limits; warrantless
+execution must independently satisfy the cumulative s 25(3) conditions. -/
+structure NIChapter2PremisesEntryAssessment where
+  entryAttempted : Prop
+  warrantIssued : Prop
+  warrantAssessment : NIChapter2Section25WarrantAssessment
+  execution : NIChapter2Section25Execution
+  warrantlessAssessment : NIChapter2Section25WarrantlessEntryAssessment
+
+def NIChapter2PremisesEntryAssessment.Compliant
+    (a : NIChapter2PremisesEntryAssessment) : Prop :=
+  a.entryAttempted →
+    ((a.warrantIssued ∧ a.warrantAssessment.Available ∧
+        a.execution.entryAtReasonableTime ∧
+        a.execution.PurposeCompliant) ∨
+      a.warrantlessAssessment.Available)
+
+/-- The warrantless s 25 route is an alternative Chapter 2 basis for the
+entry/search/seizure route; it does not displace the separate s 22 route. -/
+def NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable
+    (a : NIChapter2PremisesEntryAssessment) : Prop :=
+  a.warrantlessAssessment.Available
+
 /-- Topic 10(4): the Instruction's Firearms Control Act s 110(1) seizure
 power is conditional on one of its two stated reason-to-believe grounds.
 The separate CPA Chapter 2 warrantless-search and force constraints also
@@ -357,6 +440,7 @@ structure NIIncidentWeaponSeizureFacts where
   searchWithoutWarrant : Prop
   seizureWithoutWarrant : Prop
   chapter2WarrantlessSearchAssessment : NIChapter2WarrantlessSearchAssessment
+  chapter2PremisesEntryAssessment : NIChapter2PremisesEntryAssessment
   chapter2ForceAssessment : NIChapter2ForceAssessment
   section102PurposeGrounds : NISection102PurposeGrounds
   armOrAmmunitionSeized : Prop
@@ -381,7 +465,9 @@ def NIIncidentWeaponSeizureCompliant
   ((f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) →
     (NIWeaponSeizurePowerAvailable f ∧
       f.section102PurposeGrounds.Satisfied ∧
-      f.chapter2WarrantlessSearchAssessment.Available)) ∧
+      (f.chapter2WarrantlessSearchAssessment.Available ∨
+        f.chapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable))) ∧
+  f.chapter2PremisesEntryAssessment.Compliant ∧
   (f.chapter2ForceAssessment.Compliant) ∧
   (f.seizureWithoutWarrant → f.armOrAmmunitionSeized) ∧
   (f.firearmSeized →
