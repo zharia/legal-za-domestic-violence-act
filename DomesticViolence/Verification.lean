@@ -3592,7 +3592,9 @@ private def niSection25ExecutionValid : NIChapter2Section25Execution :=
     investigationOrPreventionPurpose := False,
     searchForSection20Article := True,
     section20ArticleGrounds := niSection25ArticleGroundOffence,
-    reasonableGroundsArticleAtPremises := True,
+    articleAtPremisesSuspicionAssessment := {
+      basis := niSection25SupportedEvidenceBasis,
+      decisionMaker := .sapsMember, reasonableSuspicionFound := True },
     articleFoundByAuthorisedSearch := True,
     seizureOfArticleFound := True }
 
@@ -3612,7 +3614,7 @@ private def niSection25WarrantlessValid :
     NIChapter2Section25WarrantlessEntryAssessment :=
   { entryWithoutWarrant := True,
     warrantWouldIssueAssessment := niSection25BeliefValid,
-    delayWouldDefeatObject := True,
+    delayWouldDefeatObjectAssessment := niSection25BeliefValid,
     execution := niSection25ExecutionValid }
 
 /-- A properly supported s 25(1) warrant, within the issuing authority's
@@ -3632,6 +3634,12 @@ example :
     NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
     niSection25WarrantValid, niSection25ExecutionValid,
     niSection25ArticleGroundOffence]
 
@@ -3690,6 +3698,12 @@ example :
     NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
     ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported,
@@ -3701,11 +3715,21 @@ example :
     ¬ NIChapter2Section25WarrantlessEntryAssessment.Available
       { entryWithoutWarrant := True,
         warrantWouldIssueAssessment := niSection25BeliefValid,
-        delayWouldDefeatObject := False,
+        delayWouldDefeatObjectAssessment := {
+          basis := niSection25SupportedEvidenceBasis,
+          decisionMaker := .sapsMember, reasonableBeliefFound := False },
         execution := niSection25ExecutionValid } := by
   simp [NIChapter2Section25WarrantlessEntryAssessment.Available,
     NIChapter2Section25Execution.PurposeCompliant,
+    ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined,
     NIChapter2ArticleGrounds.Satisfied,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
     ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported,
@@ -3723,7 +3747,15 @@ example :
         execution := niSection25ExecutionValid } := by
   simp [NIChapter2Section25WarrantlessEntryAssessment.Available,
     NIChapter2Section25Execution.PurposeCompliant,
+    ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined,
     NIChapter2ArticleGrounds.Satisfied,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
     ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported,
@@ -3743,7 +3775,9 @@ example :
             investigationOrPreventionPurpose := False,
             searchForSection20Article := True,
             section20ArticleGrounds := niSection25NoArticleGround,
-            reasonableGroundsArticleAtPremises := True,
+            articleAtPremisesSuspicionAssessment := {
+              basis := niSection25SupportedEvidenceBasis,
+              decisionMaker := .sapsMember, reasonableSuspicionFound := True },
             articleFoundByAuthorisedSearch := False,
             seizureOfArticleFound := True },
         warrantlessAssessment := niSection25WarrantlessValid } := by
@@ -3754,6 +3788,12 @@ example :
     NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
     niSection25WarrantValid, niSection25WarrantlessValid,
     niSection25ExecutionValid, niSection25ArticleGroundOffence,
     niSection25NoArticleGround]
@@ -3775,6 +3815,12 @@ example :
     NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
     niSection25WarrantValid, niSection25ExecutionValid,
     niSection25WarrantlessValid, niSection25ArticleGroundOffence,
     niSection25NoArticleGround]
