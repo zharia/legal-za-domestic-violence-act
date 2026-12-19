@@ -1634,7 +1634,6 @@ example :
         SAPS264ProcessRegisterEntryMadeBeforeFiling := True
         SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService := True
         serviceStepsRecordedAndInspected := True
-        recordInspectionsPerformedUnderApplicablePrescripts := True
         filesDisposed := True
         disposalAuthorisedByApprovedSchedule := True } := by
   simp [NIIncidentFileControlCompliant]
@@ -2276,7 +2275,6 @@ example :
         SAPS264ProcessRegisterEntryMadeBeforeFiling := True
         SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService := True
         serviceStepsRecordedAndInspected := True
-        recordInspectionsPerformedUnderApplicablePrescripts := True
         filesDisposed := False
         disposalAuthorisedByApprovedSchedule := False } := by
   simp [NIIncidentFileControlCompliant]
@@ -2303,7 +2301,6 @@ example :
         SAPS264ProcessRegisterEntryMadeBeforeFiling := False
         SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService := False
         serviceStepsRecordedAndInspected := False
-        recordInspectionsPerformedUnderApplicablePrescripts := True
         filesDisposed := True
         disposalAuthorisedByApprovedSchedule := False } := by
   simp [NIIncidentFileControlCompliant]
