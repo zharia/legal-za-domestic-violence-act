@@ -470,6 +470,7 @@ inductive Form6AFieldDataType
   | emailAddress
   | contactDetails
   | socialMediaHandle
+  | yesNoChoice
   | attachment
   | personAgeRelationshipRow
   | witnessContactRow
