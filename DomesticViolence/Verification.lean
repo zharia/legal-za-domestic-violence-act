@@ -2512,4 +2512,72 @@ example :
   simp [Regulation10Compliant]
 
 
+
+/-! ## R.3289 regulations 11–13: interim order and notice service -/
+
+example :
+    Regulation11Compliant
+      { orderCorrespondsSubstantiallyWithForm12 := True
+        serviceMode := .inPerson
+        certifiedOrderApplicationAndSupportingAffidavitServed := True
+        serviceAsSoonAsPossible := True
+        servedWithin24HoursIfInPerson := True
+        serviceCompliesWithRegulation32 := True
+        complainantNotifiedImmediatelyOfIssue := True
+        complainantNoticeChannel := .telephonic } := by
+  simp [Regulation11Compliant]
+
+example (s : Regulation11InterimOrderService)
+    (h : Regulation11Compliant s)
+    (hInPerson : s.serviceMode = .inPerson) :
+    s.servedWithin24HoursIfInPerson :=
+  regulation11_personal_service_has_24_hour_limit s h hInPerson
+
+example :
+    Regulation11Compliant
+      { orderCorrespondsSubstantiallyWithForm12 := True
+        serviceMode := .electronic
+        certifiedOrderApplicationAndSupportingAffidavitServed := True
+        serviceAsSoonAsPossible := True
+        servedWithin24HoursIfInPerson := False
+        serviceCompliesWithRegulation32 := True
+        complainantNotifiedImmediatelyOfIssue := True
+        complainantNoticeChannel := .electronic } := by
+  simp [Regulation11Compliant]
+
+example :
+    Regulation12Compliant
+      { noticeCorrespondsSubstantiallyWithForm13 := True
+        noticeApplicationAndSupportingAffidavitsServed := True
+        serviceCompliesWithRegulation32 := True
+        interimProtectionOrderWasNotIssued := True
+        complainantNotifiedNoInterimOrder := True
+        complainantNotifiedNoticeToShowCauseIssued := True
+        complainantNotifiedHearingDate := True
+        complainantNoticeChannel := .written } := by
+  simp [Regulation12Compliant]
+
+example (n : Regulation12ShowCauseNotice)
+    (h : Regulation12Compliant n)
+    (hNoInterim : n.interimProtectionOrderWasNotIssued) :
+    n.complainantNotifiedNoInterimOrder ∧
+      n.complainantNotifiedNoticeToShowCauseIssued ∧
+      n.complainantNotifiedHearingDate :=
+  regulation12_no_interim_order_requires_three_notices n h hNoInterim
+
+example :
+    Regulation13Compliant
+      { certifiedInterimOrderCopyServed := True
+        originalWarrantServed := True
+        serviceCompliesWithRegulation32 := True } := by
+  simp [Regulation13Compliant]
+
+example :
+    ¬ Regulation13Compliant
+      { certifiedInterimOrderCopyServed := True
+        originalWarrantServed := False
+        serviceCompliesWithRegulation32 := True } := by
+  simp [Regulation13Compliant]
+
+
 end DomesticViolenceAct
