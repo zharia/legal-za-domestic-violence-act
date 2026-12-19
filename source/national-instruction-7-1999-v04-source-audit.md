@@ -372,3 +372,8 @@ The Instruction says the adult reporter's identity should be kept confidential. 
 
 
 **Final CI confirmation:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` completed successfully in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). All steps passed, including the executable model inventory. The later changes to source audit, ontology, traceability, checklist and progress ledger are documentation-only and are not represented as exact-head CI-tested.
+
+
+### Topic 9(2)(a) — assistance only to the extent reasonably required (19 December 2026)
+
+The source requires the attending member to render assistance "as may reasonably be required in the circumstances" once the scene is secured. The previous scene-attendance predicate required `reasonableAssistanceRendered` unconditionally. It now distinguishes whether assistance is reasonably required and imposes the rendering duty only on that trigger. Positive, negative and boundary regressions cover no-assistance-needed, required-and-rendered, and required-but-not-rendered cases. The other post-security duties (Form 1 where reasonably possible, shelter/medical assistance, investigation and evidence gathering) remain separately represented. Primary source: SAPS V04.00 topic 9(2)(a), printed p. 21, official PDF https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf.
