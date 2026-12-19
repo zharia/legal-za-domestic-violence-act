@@ -64,6 +64,10 @@ The typed refusal/withdrawal gate is implemented in `DomesticViolence/Prosecutio
 
 DVA s 5B(6) permits the court to vary/set aside the provider removal order on good cause shown. `Section5BRemovalChallengeFacts.goodCauseAssessment` now uses `GoodCauseAssessment.CourtDetermined`; the provider's application or affidavit is not itself treated as the judicial finding. Positive and wrong-actor negative regressions cover the court's variation and outcome-notification branch.
 
+## Section 4A(6) joint-residence and personal-safety grounds — 19 December 2026
+
+Section 4A(6) makes the notice-issuing gateway depend on sworn/affirmed information supporting both reasonable grounds to believe the parties share a joint residence and reasonable grounds to suspect a threat to personal safety. The two grounds are now distinct court-attributed assessments: `ReasonableBeliefAssessment.CourtDetermined` and `ReasonableSuspicionAssessment.CourtDetermined`. Regressions reject an applicant's belief and a peace officer's suspicion as substitutes for the court's findings.
+
 ## Good-cause determination traceability — 19 December 2026
 
 DVA s 10(2) makes good cause one of the court's conditions for variation/set-aside. R.3289 reg 20(6)(a) requires the court to be satisfied that good cause has been shown before issuing the Form 27 variation/set-aside order. Both now use `GoodCauseAssessment.CourtDetermined`. Evidence provenance is separate under `GoodCauseAssessment.Valid` and is not imposed as an additional statutory element. Regressions reject an applicant-attributed assertion and test the regulation 20 conditional order path.
