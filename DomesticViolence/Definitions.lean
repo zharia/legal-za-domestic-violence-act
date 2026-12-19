@@ -21,6 +21,29 @@ structure DisabilityStatus where
   moderatelyToSeverelyLimited : Prop
   impairmentDomain : DisabilityDomain
 
+/-- The DVA imports the National Health Act definition of health-care
+personnel, then adds a separate DG Health designation gate under s 18B. -/
+structure HealthCarePersonnelQualification where
+  qualifiesUnderNationalHealthActSection1 : Prop
+  categoryDesignatedByDGHealthUnder18B : Prop
+
+def IsDvaHealthCarePersonnel (h : HealthCarePersonnelQualification) : Prop :=
+  h.qualifiesUnderNationalHealthActSection1 ∧
+  h.categoryDesignatedByDGHealthUnder18B
+
+/-- A public-health-establishment official must be employed by an entity
+that meets the National Health Act definition and belong to a category/class
+designated by the DG Health under s 18B. -/
+structure PublicHealthOfficialQualification where
+  employedByPublicHealthEstablishment : Prop
+  employerQualifiesAsPublicHealthEstablishmentUnderNationalHealthActSection1 : Prop
+  categoryDesignatedByDGHealthUnder18B : Prop
+
+def IsDvaPublicHealthOfficial (p : PublicHealthOfficialQualification) : Prop :=
+  p.employedByPublicHealthEstablishment ∧
+  p.employerQualifiesAsPublicHealthEstablishmentUnderNationalHealthActSection1 ∧
+  p.categoryDesignatedByDGHealthUnder18B
+
 /-- The functionary definition has five directly enumerated routes and
 two routes that require a separate section 18B designation. The section
 2A(1) Ministerial designation is an additional, Gazette-based route. -/
