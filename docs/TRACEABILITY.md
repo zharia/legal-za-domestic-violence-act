@@ -745,3 +745,20 @@ CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the
 | FCA s 102(4)(a); CPA s 183(1) | CPA s 183 applies with necessary changes to the person called under s 102(2)(a) and every witness called under s 102; an adapted written-advice trigger activates the address-updating duty until final disposal or official release | FCASection102WitnessProcedureFacts; FCASection102CPA183AddressDutySatisfied | Person/witness scope; address duty; terminal-event boundary |
 | CPA s 183(2), via FCA s 102(4)(a) | Failure to keep the required address current is a separate offence trigger; historical penalty text is not treated as a current penalty value | FCASection102CPA183OffenceTriggered | Positive offence-trigger regression while requirement remains active |
 | FCA s 102(4)(c); CPA s 181 | Necessary travel and sojourn expenses are payable on demand at service only where the requested witness is subpoenaed outside the relevant magisterial district and must travel | FCASection102CPA181ExpensesDue; FCASection102WitnessProcedureCompliant | Positive demanded-expense payment; negative no-duty boundary; non-payment regression |
+
+
+## Primary Act amendment crosswalk — 19 December 2026
+
+The provision-level amendment register in `DomesticViolence/AmendmentChronology.lean` now links the following primary-source amendments to their exact DVA targets and effective dates:
+
+| Amending provision | DVA target | Effective |
+|---|---|---|
+| Act 55 of 2003, s 19 | s 5(1A) | 31 March 2005 |
+| Act 31 of 2008, Schedule 1 item 1 | s 1, “court” definition | 9 August 2010 |
+| Act 1 of 2011, Schedule 1 item 1(a) | s 18(4)(a)–(b) | 1 April 2012 |
+| Act 1 of 2011, Schedule 1 item 1(b) | s 18(5)(c)–(d) | 1 April 2012 |
+| Act 15 of 2023, s 19 | s 17(1)(d) | 3 April 2024 |
+
+Each entry carries the official instrument URL. The chronology contains a five-entry count assertion and target/effective-date theorems; Verification.lean repeats those projections as regressions. Source descriptions and exact Gazette references are in [the primary Act amendment chronology](../source/primary-act-amendment-chronology.md).
+
+This is amendment-lineage traceability, not full paragraph-level source-to-model coverage. A1/A2 remain open for complete historical wording, all paragraph redlines, savings/transitional provisions and effective intervals.
