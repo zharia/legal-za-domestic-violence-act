@@ -3173,6 +3173,47 @@ example :
         actionTakenUnderParagraph8 := True } := by
   constructor <;> simp [NIComplaintIntakeDispatchCompliant]
 
+
+/-- The no-turn-away rule applies to every report to the Service, but
+does not itself force the specialised telephone/third-party dispatch
+route where that route's trigger is absent. -/
+example :
+    NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := False,
+        inPersonReportByOtherThanComplainantAtCSC := False,
+        reasonableEndeavourToObtainSufficientIncidentInformation := False,
+        vehicleDispatchedWithoutUnreasonableDelay := False,
+        appropriateRadioControlUnitOrStationUsed := False,
+        crewInformedOfViolenceOrThreat := False,
+        crewInformedOfComplainantIdentity := False,
+        crewInformedWhetherRespondentHasFirearm := False,
+        complainantReportsInPersonAtCSC := False,
+        paragraph9_2_a_to_dStepsTaken := False,
+        incidentReportedToService := True,
+        reportMadeToMember := False,
+        personTreatedProfessionally := False,
+        personReassuredReportTakenSeriouslyAndInvestigated := False,
+        personTurnedAway := False } := by
+  simp [NIComplaintIntakeDispatchCompliant]
+
+example :
+    ¬ NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := False,
+        inPersonReportByOtherThanComplainantAtCSC := False,
+        reasonableEndeavourToObtainSufficientIncidentInformation := False,
+        vehicleDispatchedWithoutUnreasonableDelay := False,
+        appropriateRadioControlUnitOrStationUsed := False,
+        crewInformedOfViolenceOrThreat := False,
+        crewInformedOfComplainantIdentity := False,
+        crewInformedWhetherRespondentHasFirearm := False,
+        complainantReportsInPersonAtCSC := False,
+        paragraph9_2_a_to_dStepsTaken := False,
+        incidentReportedToService := True,
+        reportMadeToMember := False,
+        personTreatedProfessionally := False,
+        personReassuredReportTakenSeriouslyAndInvestigated := False,
+        personTurnedAway := True } := by
+  simp [NIComplaintIntakeDispatchCompliant]
 /-- Adult reporter identity is protected; member training remains an
 independent station-level obligation. -/
 example :
