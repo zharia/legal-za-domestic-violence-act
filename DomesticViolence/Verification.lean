@@ -728,4 +728,66 @@ example (f : Section9ForfeitureFacts)
         f.forfeitureInInterestOfSafety) :=
   h hOrder
 
+
+/-- Section 10(1): an opposition notice must be within ten days and set
+out its grounds and facts. -/
+example (f : Section10OppositionFacts)
+    (hOpposes : f.opposingPartyOpposes)
+    (h : Section10OppositionCompliant f) :
+    f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
+      f.writtenNoticeOfOpposition ∧ f.groundsAndFactsSetOut :=
+  h hOpposes
+
+/-- Section 10(2): a complainant's variation application must be free and
+voluntary before the court may grant it. -/
+example (f : Section10MeritsFacts)
+    (hGrant : f.courtGrantsVariationOrSetAside)
+    (h : Section10OrderPermitted f) :
+    f.materialChangeSinceOriginalOrder ∧ f.goodCause ∧
+      f.properServiceOnRespondent ∧
+      (f.applicantIsComplainant →
+        f.complainantApplicationFreeAndVoluntary) :=
+  h hGrant
+
+/-- Section 11(2): publication that may identify a party is prohibited. -/
+example (f : Section11PublicationFacts)
+    (hIdentity : f.publicationMayIdentifyParty)
+    (hPublished : f.publicationOccurs) :
+    Section11PublicationProhibited f :=
+  Or.inl ⟨hIdentity, hPublished⟩
+
+/-- Section 13: service is by an authorised actor, immediately and in the
+prescribed manner; service place is enumerated in the service record. -/
+example (f : Section13ServiceFacts)
+    (h : Section13ServiceCompliant f) :
+    f.serviceImmediate ∧ f.prescribedManner := h
+
+/-- Section 14: any party has an entitlement to legal representation; the
+model does not turn that entitlement into a duty to retain counsel. -/
+example (f : Section14RepresentationFacts)
+    (hParty : f.partyToProceedings) :
+    Section14RepresentationEntitlement f := hParty
+
+/-- Section 15(2): final-order issuance triggers the mandatory respondent
+costs order across each statutory cost category. -/
+example (f : Section15MandatoryFinalOrderCosts)
+    (hFinal : f.finalProtectionOrderIssued)
+    (h : Section15MandatoryCostsDuty f) :
+    f.costsOrderAgainstRespondent ∧
+      f.processAndDocumentServiceCostsIncluded ∧
+      f.section5B_1_bInformationCostsIncluded ∧
+      f.section5B_6ReferencedCostsIncluded ∧
+      f.section5B_7ReferencedCostsIncluded :=
+  h hFinal
+
+/-- Section 16: appeal/review remains an explicit external statutory
+procedure interface. -/
+example (f : Section16AppealReviewFacts)
+    (hAppeal : f.appealOrReviewProceeding)
+    (h : Section16ExternalProcedureInterface f) :
+    f.magistratesCourtsActProcedureApplied ∧
+      (f.proceedingBeforeSuperiorCourt →
+        f.superiorCourtsActProcedureApplied) :=
+  h hAppeal
+
 end DomesticViolenceAct
