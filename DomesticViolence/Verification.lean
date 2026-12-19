@@ -1697,9 +1697,17 @@ example :
 /-- Urgency fields, selected relief, repeatable content and the fixed
 annexure index retain distinct completion semantics. -/
 example :
-    form6_urgency_is_context_not_general_requiredness ∧
-    form6_requested_relief_is_applicant_selection ∧
-    form6_annexure_and_repeatability_qualifiers :=
+    (form6UrgencyContextFields.length = 2 ∧
+      form6UrgencyContextFields.all
+        (fun f => f.completionQualifier = .urgencyContext) = true) ∧
+    form6RequestedReliefFields.all
+      (fun f => f.completionQualifier = .applicantSelectionWhereNecessary) = true ∧
+    (Form6CurrentField.annexureIndexAtoE.completionQualifier =
+        .fixedAnnexureIndex ∧
+      Form6CurrentField.recentIncidentDetailsGroup.completionQualifier =
+        .repeatableContent ∧
+      Form6CurrentField.personalPropertyDescriptionGroundsAndLocation.completionQualifier =
+        .repeatableContent) :=
   ⟨form6_urgency_is_context_not_general_requiredness,
     form6_requested_relief_is_applicant_selection,
     form6_annexure_and_repeatability_qualifiers⟩
