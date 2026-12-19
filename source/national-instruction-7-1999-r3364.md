@@ -42,3 +42,8 @@ The instruction has detailed subparagraphs and operational provisions beyond thi
 ## Repository treatment and outstanding qualification
 
 `DomesticViolence/Instruments.lean` records the instrument metadata and selected incident-response duties. It does **not** yet formalise every numbered paragraph, actor, trigger, mandatory/discretionary action, exception, record, service route or disciplinary consequence. The full paragraph-level model remains an open checklist item. No closure is claimed from the contents index alone.
+
+
+## Operational formalisation status
+
+Selected duties from topics 6–21 are now represented in `DomesticViolence/NationalInstruction.lean`. The scope and limits are documented in [the operational formalisation note](national-instruction-7-1999-formalisation.md). The 21-topic contents index must not be mistaken for paragraph-by-paragraph completion of the 57-page instruction.
