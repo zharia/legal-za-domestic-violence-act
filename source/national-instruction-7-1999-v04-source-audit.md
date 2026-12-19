@@ -21,7 +21,7 @@ R.3364 states that the revised National Instruction issued under DVA s 18(3) is 
 | 2 | Purpose | 2 |
 | 3 | Scope | 3 |
 | 4 | Regulatory framework | 3 |
-| 5 | Definitions | 4–14 |
+| 5 | Definitions | 4–15 |
 | 6 | Responsibilities of station commander | 15–16 |
 | 7 | CSC commander: receiving complaints | 17–18 |
 | 8 | Receiving a report at a police station | 19–20 |
