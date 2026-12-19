@@ -1133,3 +1133,12 @@ Added positive/negative regressions for incomplete directory fields, missing sta
 Official source: [National Instruction V04.00, topics 6–8](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
 
 **Code commits:** `72b3854a678bc30137314d80115f843dd71b39b8`, `7ac033e235ac69a19990d9ab092971beefd36f6a`, `a8ac5db1cd3854062beb7735073f6b5a4ca1df9a`, `e2097ccb63ac5bbde2a4fc81fe07670bc89fca2a`, `c6120f090582882347d967f6e5890524c8bcb477`. Exact-head pinned Lean CI, including executable model inventory, passed for code commit `fb529ba8d160632ffe3a58325a8d352ae6d2ff6f` in [run 50508707213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50508707213). The subsequent topic 15(3) consistency refinement is separately queued; this pass validates the topic 6–8 milestone at its exact code head.
+
+
+## D4 — Form 6A respondent-service bundle boundary (19 December 2026)
+
+Added `Form6AInformationDestination` and `Form6AInformationBundle` in `DomesticViolence/Regulations.lean`. A compliant office-use record may contain the 53 prescribed Form 6A fields; a compliant respondent-facing service bundle must have an empty Form 6A field list. Added a general theorem proving that every compliant respondent bundle is empty, plus positive and negative Verification regressions, including rejection of any single Form 6A field in a respondent bundle.
+
+Updated the Form 6A source audit, traceability, D4 checklist and README. This closes the formal policy boundary, not runtime integration: the actual respondent service-bundle assembler must still be connected to and tested against the invariant.
+
+**Code commits:** `1d9d45bb69914c088ac1c0918410505364b8029a`, `b76f936f803d9b661ad2b090af0b4b126996dbfe`. Exact-head CI pending.
