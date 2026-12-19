@@ -722,3 +722,15 @@ CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the
 
 
 **CPA s 25 implementation verification:** model commit `aa518823bcfed4ed4f16362e60404af8b14783a3` and complete regression commit `3ec449fb11ab4935deeb390d97edcfdf26eede29` passed all pinned Lean workflow steps in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199), including proof-hole scan, Lake resolution, full build and executable model inventory.
+
+## FCA s 102 Registrar procedure — DVA s 9 external interface
+
+| Source provision | Rule / boundary | Lean representation | Verification |
+|---|---|---|---|
+| FCA s 102(2), opening words | Declaration must rest on information in a statement under oath or affirmation | FCASection102RegistrarDecisionFacts.informationInStatementUnderOathOrAffirmation | Positive declaration case; sworn-information field is explicit |
+| FCA s 102(2)(a)–(b) | Hand-delivered notice to appear at specified time/place and reasonable opportunity to advance reasons | noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace; reasonableOpportunityToAdvanceReasons | Required in positive and negative declaration cases |
+| FCA s 102(2)(c)(i)–(ii) | Due consideration of person's sworn reasons/submissions/evidence or other sworn information/evidence | reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered; otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered | Disjunctive evidence routes |
+| FCA s 102(2)(d)–(e) | Registrar satisfied of unfitness on a s 102(1) ground; no sole reliance on same facts after court found person not unfit under s 103(1)/(2) | registrarSatisfiedPersonIsUnfitOnSection102_1Ground; reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 | Positive case and prohibited-sole-reliance negative case |
+| FCA s 102(2A) | Inquiry may proceed at notified time on proof of delivery or tender, whether or not person complies | FCASection102InquiryMayProceed | Non-attendance positive case; missing-notice negative case |
+
+**Version boundary:** National Instruction topic 10(4)'s s 102(1)(a)–(e) reference remains the operative scope of that Instruction model. FCA s 102(1)(aA) and (f) are not silently imported into that reference. See `source/fca-section-102-registrar-process.md`.
