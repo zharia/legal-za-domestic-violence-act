@@ -3156,6 +3156,37 @@ example :
   simp [IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid]
 
+example :
+    ¬ IsRelatedPersonByStatutoryDefinition
+      { complainant := Person.mk 1
+        person := Person.mk 2
+        familyMemberOfComplainant := False
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none } := by
+  simp [IsRelatedPersonByStatutoryDefinition]
+
+example :
+    ¬ IsRelatedPersonByStatutoryDefinition
+      { complainant := Person.mk 1
+        person := Person.mk 2
+        familyMemberOfComplainant := False
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := some
+          { evidence :=
+              { trustEvidence := False
+                dependenceOrCommitmentEvidence := False
+                durationEvidence := False
+                contactFrequencyEvidence := False
+                intimacyEvidence := False }
+            trustCriterionConsidered := False
+            dependenceAndCommitmentCriterionConsidered := True
+            durationCriterionConsidered := True
+            contactFrequencyCriterionConsidered := True
+            intimacyCriterionConsidered := True
+            courtDeterminesRelationshipClose := True } } := by
+  simp [IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
+
 example (e : RelatedPersonDefinitionEvidence)
     (h : IsRelatedPersonByStatutoryDefinition e)
     (notFamily : ¬ e.familyMemberOfComplainant)
