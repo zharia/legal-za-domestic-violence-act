@@ -367,6 +367,192 @@ def form15Fields : List Form15Field :=
 
 theorem form15_field_inventory_count : form15Fields.length = 10 := by decide
 
+
+/-- Forms 16–17 and 20–28: electronic-service-provider directions,
+affidavits, outcomes, removal orders and tariff orders. -/
+inductive Form16Field
+  | courtCaseAndDirectionNumbers
+  | complainantAndRespondentIdentity
+  | electronicCommunicationsServiceProviderIdentityAndContact
+  | complainantAddressIdentityAndContact
+  | providerAndServiceTypeToComplainant
+  | complainantIdentityNumbersAndReceivedCommunicationDateTimeDuration
+  | originatingIdentityNumberAndAssignedProvider
+  | providerRequestedIdentificationAndRemovalInformation
+  | fiveOrdinaryCourtDayDeadlineAndOffenceWarning
+  | confidentialAffidavitAndClerkServiceDetails
+  deriving DecidableEq, Repr
+
+def form16Fields : List Form16Field :=
+  [ .courtCaseAndDirectionNumbers, .complainantAndRespondentIdentity,
+    .electronicCommunicationsServiceProviderIdentityAndContact,
+    .complainantAddressIdentityAndContact, .providerAndServiceTypeToComplainant,
+    .complainantIdentityNumbersAndReceivedCommunicationDateTimeDuration,
+    .originatingIdentityNumberAndAssignedProvider,
+    .providerRequestedIdentificationAndRemovalInformation,
+    .fiveOrdinaryCourtDayDeadlineAndOffenceWarning,
+    .confidentialAffidavitAndClerkServiceDetails ]
+
+theorem form16_field_inventory_count : form16Fields.length = 10 := by decide
+
+inductive Form17Field
+  | courtCaseAndPartyIdentity
+  | inquiryDateAndComplainantAbilityToPay
+  | payerSelectionComplainantOrState
+  | providerCostsAmount
+  | orderDateAndMagistrateSignature
+  deriving DecidableEq, Repr
+
+def form17Fields : List Form17Field :=
+  [ .courtCaseAndPartyIdentity, .inquiryDateAndComplainantAbilityToPay,
+    .payerSelectionComplainantOrState, .providerCostsAmount,
+    .orderDateAndMagistrateSignature ]
+
+theorem form17_field_inventory_count : form17Fields.length = 5 := by decide
+
+inductive Form20Field
+  | applicationAndDirectionNumbers
+  | providerAndCourtContactParticulars
+  | extensionOrCancellationGroundSelection
+  | additionalEvidenceRequestedByCourt
+  | submissionDeadlineAndConfidentiality
+  | clerkServiceAndContactDetails
+  deriving DecidableEq, Repr
+
+def form20Fields : List Form20Field :=
+  [ .applicationAndDirectionNumbers, .providerAndCourtContactParticulars,
+    .extensionOrCancellationGroundSelection, .additionalEvidenceRequestedByCourt,
+    .submissionDeadlineAndConfidentiality, .clerkServiceAndContactDetails ]
+
+theorem form20_field_inventory_count : form20Fields.length = 6 := by decide
+
+inductive Form21Field
+  | applicationDirectionAndClerkIdentity
+  | providerAndDesignatedDeponentIdentity
+  | responseToRequestedEvidence
+  | providerRecordSearchAndAvailableInformation
+  | otherIdentificationAndHostingProviderInformation
+  | removalOrDisablingCapabilityAssessment
+  | respondentNotificationWithin48Hours
+  | additionalPartBInformation
+  | authorisationDeclarationAndOath
+  deriving DecidableEq, Repr
+
+def form21Fields : List Form21Field :=
+  [ .applicationDirectionAndClerkIdentity, .providerAndDesignatedDeponentIdentity,
+    .responseToRequestedEvidence, .providerRecordSearchAndAvailableInformation,
+    .otherIdentificationAndHostingProviderInformation,
+    .removalOrDisablingCapabilityAssessment, .respondentNotificationWithin48Hours,
+    .additionalPartBInformation, .authorisationDeclarationAndOath ]
+
+theorem form21_field_inventory_count : form21Fields.length = 9 := by decide
+
+inductive Form22Field
+  | applicationDirectionAndProviderIdentity
+  | extensionOrCancellationGrounds
+  | successfulOrUnsuccessfulOutcome
+  | reasonsForUnsuccessfulOutcome
+  | clerkServiceInstructionAndContactDetails
+  | magistrateSignatureAndDate
+  deriving DecidableEq, Repr
+
+def form22Fields : List Form22Field :=
+  [ .applicationDirectionAndProviderIdentity, .extensionOrCancellationGrounds,
+    .successfulOrUnsuccessfulOutcome, .reasonsForUnsuccessfulOutcome,
+    .clerkServiceInstructionAndContactDetails, .magistrateSignatureAndDate ]
+
+theorem form22_field_inventory_count : form22Fields.length = 6 := by decide
+
+inductive Form23Field
+  | applicationDirectionAndProviderContact
+  | communicationOrLinkIdentification
+  | removalOrDisableAccessInstruction
+  | requiredActionAndComplianceTime
+  | magistrateOrderAndDate
+  deriving DecidableEq, Repr
+
+def form23Fields : List Form23Field :=
+  [ .applicationDirectionAndProviderContact, .communicationOrLinkIdentification,
+    .removalOrDisableAccessInstruction, .requiredActionAndComplianceTime,
+    .magistrateOrderAndDate ]
+
+theorem form23_field_inventory_count : form23Fields.length = 5 := by decide
+
+inductive Form24Field
+  | applicationDirectionAndProviderIdentity
+  | originalRemovalOrderAndServiceDate
+  | setAsideOrAmendmentElection
+  | factualAndLegalGroundsForChallenge
+  | supportingAffidavitAndProviderAuthorisation
+  | deponentDeclarationAndOath
+  deriving DecidableEq, Repr
+
+def form24Fields : List Form24Field :=
+  [ .applicationDirectionAndProviderIdentity, .originalRemovalOrderAndServiceDate,
+    .setAsideOrAmendmentElection, .factualAndLegalGroundsForChallenge,
+    .supportingAffidavitAndProviderAuthorisation, .deponentDeclarationAndOath ]
+
+theorem form24_field_inventory_count : form24Fields.length = 6 := by decide
+
+inductive Form25Field
+  | applicationDirectionAndProviderIdentity
+  | additionalEvidenceRequired
+  | reasonsEvidenceRequired
+  | submissionDeadlineAndClerkServiceDetails
+  deriving DecidableEq, Repr
+
+def form25Fields : List Form25Field :=
+  [ .applicationDirectionAndProviderIdentity, .additionalEvidenceRequired,
+    .reasonsEvidenceRequired, .submissionDeadlineAndClerkServiceDetails ]
+
+theorem form25_field_inventory_count : form25Fields.length = 4 := by decide
+
+inductive Form26Field
+  | applicationDirectionAndProviderIdentity
+  | designatedDeponentAndAuthority
+  | evidenceRequestedAndProvided
+  | recordSearchAndUnavailabilityExplanation
+  | supportingDocumentsAndOtherInformation
+  | declarationAndOath
+  deriving DecidableEq, Repr
+
+def form26Fields : List Form26Field :=
+  [ .applicationDirectionAndProviderIdentity, .designatedDeponentAndAuthority,
+    .evidenceRequestedAndProvided, .recordSearchAndUnavailabilityExplanation,
+    .supportingDocumentsAndOtherInformation, .declarationAndOath ]
+
+theorem form26_field_inventory_count : form26Fields.length = 6 := by decide
+
+inductive Form27Field
+  | applicationDirectionAndProviderIdentity
+  | originalOrderAndReliefSought
+  | goodCauseFinding
+  | variationOrSetAsideTerms
+  | clerkServiceInstructionAndDate
+  deriving DecidableEq, Repr
+
+def form27Fields : List Form27Field :=
+  [ .applicationDirectionAndProviderIdentity, .originalOrderAndReliefSought,
+    .goodCauseFinding, .variationOrSetAsideTerms,
+    .clerkServiceInstructionAndDate ]
+
+theorem form27_field_inventory_count : form27Fields.length = 5 := by decide
+
+inductive Form28Field
+  | courtCaseAndPartyIdentity
+  | inquiryDateAndComplainantMeansAssessment
+  | stateOrComplainantPayerSelection
+  | providerTariffRefundAmount
+  | magistrateOrderDateAndSignature
+  deriving DecidableEq, Repr
+
+def form28Fields : List Form28Field :=
+  [ .courtCaseAndPartyIdentity, .inquiryDateAndComplainantMeansAssessment,
+    .stateOrComplainantPayerSelection, .providerTariffRefundAmount,
+    .magistrateOrderDateAndSignature ]
+
+theorem form28_field_inventory_count : form28Fields.length = 5 := by decide
+
 /-- Form 6 (J480): main protection-order application, excluding its
 separately classified office-use-only Form 6A attachment. -/
 inductive Form6Field
