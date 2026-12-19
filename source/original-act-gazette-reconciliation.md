@@ -54,7 +54,7 @@ The locators below refer to the printed Gazette folios shown in the PDF text. Wh
 | Segment | Source locator established | Comparison against converted consolidation | Status |
 |---|---|---|---|
 | Long title, Preamble, ss 1–3 | Gazette 19537, printed folios 2–6; PDF OCR lines 58–184 | Original s 1 printed folios 2, 4 and 6 visually inspected; original s 2–3 printed folio 6 visually inspected; Act 14/2021 folios 18, 20 and 22 visually inspected for s 2(c), s 3 substitution and s 3A insertion | Partial; no exhaustive token-level redline of ss 2–3, full visual audit of inserted ss 2A–2B, or definition-by-definition collation |
-| ss 4–9 | Gazette 19537, printed folios 8–16; PDF OCR lines 190–357 | Original ss 7–9 page images visually inspected; ss 4–6 have a separate historical-lineage audit | Partial; ss 4–6 original page-image verification and full retained-text redline remain open |
+| ss 4–9 | Gazette 19537, printed folios 8–16; PDF OCR lines 190–357 | Original ss 4–6 page images on folios 8 and 10 visually inspected; original ss 7–9 page images on folios 10–16 visually inspected | Partial; targeted page-image checks are recorded, but full retained-text redline remains open |
 | ss 10–19 | Gazette 19537, printed folios 16–20; PDF OCR lines 358–477 | Original folios 16, 18 and 20 visually inspected; source-version audit added for ss 10–19 | Partial; full character-level redline and retained-text verification remain open |
 | ss 20–22 | Gazette 19537, printed folio 20; PDF OCR lines 478–491 | Original folio 20 visually inspected; original CPA amendment, savings and commencement lineage recorded | Partial; full character-level redline and all transitional effects remain open |
 
@@ -103,3 +103,8 @@ Original DVA ss 13–22 appear at GG 19537, printed folios 16–20. The original
 ## Sections 4–6 page-image verification — 20 December 2026
 
 The earlier text-layer-only limitation for the ss 4–6 source tranche has been partly resolved. Original GG 19537 printed folios 8 and 10 were visually inspected; Act 55/2003 GG 26206 printed folio 16 was inspected for s 19; and selected Act 14/2021 GG 45824 printed folios 22, 24, 28, 30, 32, 40 and 42 were inspected for ss 7–11. See `source/sections-4-to-6-historical-text-lineage-audit.md` for the provision-by-provision findings and explicit coverage qualification. No new transcription defect was identified. This does not complete the whole-Act visual redline or A1/A2.
+
+
+## Sections 2 and 3 — primary page-image verification (20 December 2026)
+
+The original Act 116 of 1998, GG 19537, printed folio 6 (PDF page 4), and Act 14 of 2021, GG 45824, printed pp. 18, 20 and 22 (PDF pages 9–11), have now been visually inspected for the relevant s 2/s 3 amendment lineage. The original page image confirms s 2(a)–(c) and the single original s 3 arrest power; the amendment images confirm the s 2(c) substitution, whole-section s 3 substitution and insertion of s 3A. The page-image pass found no new transcription discrepancy. The detailed record is `source/sections-2-and-3-historical-text-lineage-audit.md`. This remains a targeted visual check, not a complete character-level redline.
