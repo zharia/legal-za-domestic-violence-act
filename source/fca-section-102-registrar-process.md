@@ -5,6 +5,7 @@
 
 ## Primary sources and commencement evidence
 
+- Original FCA 60 of 2000, Government Gazette 22214 (10 April 2001), operative s 102(1)–(4): https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf
 - Government FCA 60 of 2000 page, which identifies the 2006, 2011 and other amendment Acts and lists their published commencement dates: https://www.gov.za/documents/firearms-control-act
 - Government Firearms Control Amendment Act 28 of 2006 page and commencement schedule: https://www.gov.za/st/documents/firearms-control-amendment-act-0
 - SAPS-hosted Juta consolidation, legislation updated to 22 February 2013, especially printed text at lines 1920–1955 of the PDF: https://www.saps.gov.za/resource_centre/acts/downloads/juta/2013_act60of2000.pdf
@@ -29,16 +30,24 @@ The operative pre-amendment s 102(2) requires:
 
 The operative s 102(2)(c) wording is the general duty to “duly consider the matter”. The more detailed formula requiring consideration of the person's sworn reasons/submissions/evidence or other sworn information/evidence is the proposed replacement in Act 28 of 2006 s 30(f), and is not imported into the operative rule while commencement remains unproven.
 
-Likewise, the proposed s 102(2)(e) bar against sole reliance on the same conviction facts after a favourable s 103(1)/(2) determination, and proposed s 102(2A) authority to proceed with an inquiry despite non-attendance after delivery/tender, are recorded as enacted-but-uncommenced amendments. They are not current operative safeguards/powers on the evidence reviewed.
+The original s 102(2)(e) already bars sole reliance on the same firearm-conviction facts after a favourable s 103(1)/(2) determination. Act 28 of 2006 s 30(g) proposes extending that existing bar to muzzle-loading firearms; that extension is marked uncommenced. The proposed s 102(2A) authority to proceed with an inquiry despite non-attendance after delivery/tender is also marked uncommenced.
 
 ## Formalisation
 
 `DomesticViolence/NationalInstruction.lean` now separates:
 - `FCASection102RegistrarDecisionFacts` / `FCASection102RegistrarDecisionCompliant`: operative pre-amendment s 102(2) safeguards;
 - `FCASection102UncommencedEvidenceSafeguardFacts` / `FCASection102UncommencedEvidenceSafeguardCompliant`: proposed s 102(2)(c) detail;
-- `FCASection102UncommencedAmendmentFacts`, `FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard` and `FCASection102UncommencedInquiryMayProceed`: proposed extension of s 102(2)(e) to muzzle-loading firearms and proposed s 102(2A), explicitly not current law.
+- `FCASection102UncommencedAmendmentFacts`, `FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard` and `FCASection102UncommencedInquiryMayProceed`: proposed extension of s 102(2)(e) to muzzle-loading firearms and proposed s 102(2A), explicitly not current law;
+- `FCASection102AppearanceRightsFacts` / `FCASection102AppearanceRightsCompliant`: operative s 102(3) rights to legal representation, request a statement-maker's attendance and examine a person called;
+- `FCASection102WitnessProcedureFacts` / `FCASection102WitnessProcedureCompliant`: operative s 102(4) incorporation of CPA ss 183 and 181, with their underlying detail retained as an external dependency.
 
 Regression examples in `DomesticViolence/Verification.lean` test operative safeguards and the separate proposed amendment paths. The NI topic 10(4) purpose inventory remains restricted to the instruction's s 102(1)(a)–(e) reference.
+
+## Appearance rights and witness procedure — ss 102(3)–(4)
+
+A person appearing under the s 102(2)(a) notice is entitled to legal representation, to request the Registrar to call a person who made a statement under s 102(1), and to examine a person called under s 102(1) or on that request (personally or through the legal representative). These are procedural rights, not additional grounds for a declaration.
+
+Section 102(4) applies CPA s 183, with necessary changes, to persons called under s 102(2)(a), including witnesses. CPA s 181 applies, with necessary changes, to a witness whose appearance was requested under s 102(3)(b). The Lean interface records these incorporation duties while leaving the detailed CPA witness procedure as an external dependency.
 
 ## Separate CPA s 20(d) ground and FCA s 102(1)(c) risk factors
 
