@@ -1524,6 +1524,13 @@ example :
   prescribed_form_37_exact_title
 
 example :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 31 ∧
+      form.title =
+        "Court order for the extension or discharge of interim protection order" :=
+  prescribed_form_31_exact_title
+
+example :
     ∃ entry ∈ r3289RegulationRegister,
       entry.number = 19 ∧
       entry.title =
