@@ -825,3 +825,13 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **Route closure refinement:** exact code commit `9981cc85b4feb8888e35c2e04972e464cd6251b0` passed the full pinned Lean workflow, including executable model inventory, in [CI run 50511600913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50511600913). Added constructive theorems proving that every Form 2 and Form 3 record's route belongs to the four permitted route set, with Verification projections, in commits `a25c7c25e78d09071cb47347475be94c515b1324` and `5fc473a98da9ea12a8a9e02ae3d91e34620d99de`. The additional route-membership proofs passed the full workflow, including executable inventory, in [run 50511724762](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50511724762). Latest main head `850eeb5561ac2979b2f065994215b9f19b9bb1f0` contains only documentation changes after verified code commit `5fc473a98da9ea12a8a9e02ae3d91e34620d99de`; no workflow run is associated with that exact README head.
+
+## 10. SAPS scene-response and private-residence entry concepts
+
+- **Scene attendance:** an attending SAPS member's safety assessment, reasonable scene-security steps and protection of the complainant; post-security assistance, Form 1, shelter/medical arrangements and evidence gathering are subsequent conditional duties.
+- **Information-holder in private residence:** a person whom a SAPS member reasonably suspects may furnish information about an alleged offence containing an element of violence against the complainant and who is believed to be in a private residence.
+- **Instruction-level entry power:** a permissive, no-warrant route under National Instruction 7/1999 paragraph 10(2), conditioned on both the violent-offence information and the member-attributed information-holder suspicion. It is limited to interrogation and obtaining a statement.
+- **Entry demand and purpose notice:** the audible demand for admission and notification of purpose required before exercising the paragraph 10(2) route.
+- **Necessary entry force:** force that may be used only where an occupier does not provide admission and only to the extent reasonably necessary to overcome resistance; refusal alone does not compel force.
+- **SAPS 206 entry record:** record of observations, information conveyed and persons interrogated, with reasons for withdrawal where no person is reasonably believed to be in danger.
+- **Distinct statutory entry threshold:** the Instruction's “element of violence” language is not silently equated with the Act s 3A “element of physical violence” formulation.
