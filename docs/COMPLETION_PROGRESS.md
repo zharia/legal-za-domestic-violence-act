@@ -770,3 +770,10 @@ Expanded AmendmentChronology.lean from a broad “remaining amendments” bucket
 **National Instruction timing verification:** commit 4006f311e1b598d9a1df8a6af0e1dbc8ff7131f5 passed pinned Lean CI run [50489636712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50489636712). The model now distinguishes initial contact as soon as possible, service by the 24-hour deadline, whereabouts assistance if not served, immediate complainant contact after service, service/non-service returns within 12 hours, and the 48-hour expiry report. Negative regressions reject missing assistance and missing immediate post-service contact.
 
 **2021 amendment map verification:** commit 7accff1b9b44f34a7898bac6b1a5aea2cb736d2f passed pinned Lean CI run [50489895375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50489895375), including assertions for 25 amendment Act sections, 29 principal-Act targets and the grouped s 5A–5C and s 18A–18B insertions.
+
+
+## External dependency interface register — 25 enactments (19 December 2026)
+
+WholeAct.lean now has 25 unique typed external-statute keys, dependency-basis classifications, candidate DVA provision/context anchors and explicit version-status flags. The Prevention of Family Violence Act 133 of 1993 is correctly marked historical predecessor/repeal only; the other 24 current/potentially current enactments are explicitly marked as lacking a verified current-version/effective interval. Empty anchors are deliberate crosswalk gaps, not assertions of irrelevance. Source map: source/external-dependency-interface-register.md. E1 is PARTIAL (typed register/count complete; completeness of the set and missing instruments still require audit); E2 remains open pending authenticated relied-on provisions, full version intervals and semantic interfaces.
+
+**Code verification:** commit 697a09a1be00cf47e7df7c8b12c367d9119ff03e passed pinned Lean CI run [50490238149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50490238149), including aggregate build, model inventory and unique-key assertions.
