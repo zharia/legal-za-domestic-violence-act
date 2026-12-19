@@ -2214,4 +2214,37 @@ example (f : EmergencyMaintenanceFacts)
   exact hNoDuty h.2.1
 
 
+
+/-! ## Section 1: electronic communication, non-electronic communication and medical practitioner -/
+
+example :
+    IsDvaElectronicCommunication
+      { payload := .simulatedOrManipulatedImage
+        disclosedByMeansOfDvaElectronicCommunicationsService := True } :=
+  True.intro
+
+example :
+    IsDvaCommunication
+      { content := .audioRecording
+        usedToImpartInformationOrIdeas := True
+        isElectronicCommunication := False } := by
+  simp [IsDvaCommunication]
+
+example (c : CommunicationQualification)
+    (hElectronic : c.isElectronicCommunication) :
+    ¬ IsDvaCommunication c := by
+  intro h
+  exact h.2 hElectronic
+
+example :
+    IsDvaMedicalPractitioner
+      { registeredUnderHealthProfessionsAct := True } :=
+  True.intro
+
+example (m : MedicalPractitionerQualification)
+    (hNotRegistered : ¬ m.registeredUnderHealthProfessionsAct) :
+    ¬ IsDvaMedicalPractitioner m :=
+  hNotRegistered
+
+
 end DomesticViolenceAct
