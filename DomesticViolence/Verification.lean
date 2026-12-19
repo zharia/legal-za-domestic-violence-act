@@ -3099,4 +3099,20 @@ example :
   simp [Form8ReceiptComplete]
 
 
+
+/-! ## Form field inventories: ECSP Forms 16, 17 and 20–28 -/
+
+example : form16Fields.length = 10 := by decide
+example : form17Fields.length = 5 := by decide
+example : form20Fields.length = 6 := by decide
+example : form21Fields.length = 9 := by decide
+example : form22Fields.length = 6 := by decide
+example : form23Fields.length = 5 := by decide
+example : form24Fields.length = 6 := by decide
+example : form25Fields.length = 4 := by decide
+example : form26Fields.length = 6 := by decide
+example : form27Fields.length = 5 := by decide
+example : form28Fields.length = 5 := by decide
+
+
 end DomesticViolenceAct
