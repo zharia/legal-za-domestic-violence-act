@@ -266,22 +266,16 @@ example :
     OpenTexturedEvidenceBasis.Supported]
 
 example :
-    ¬ RepresentativeApplicationPermitted
-      { applicantIsFunctionary := False
-        applicantMaterialInterestAssessment := some
-          { basis :=
-              { evidenceSourceIdentified := False
-                factsAvailableAtDecision := True
-                relevantFactorsConsidered := True
-                reasonsRecorded := False }
-            assessedBy := .applicant
-            interestRelatesToComplainantWellbeing := True
-            assessmentConcludesMaterialInterest := True }
-        writtenConsentOfComplainant := True
-        complainantIsChild := False
-        childBestInterestsAssessment := none
-        inabilityToConsentJudicialOpinion := none } := by
-  simp [RepresentativeApplicationPermitted, MaterialInterestAssessment.Valid,
+    ¬ MaterialInterestAssessment.Valid
+      { basis :=
+          { evidenceSourceIdentified := False
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := False }
+        assessedBy := .applicant
+        interestRelatesToComplainantWellbeing := True
+        assessmentConcludesMaterialInterest := True } := by
+  simp [MaterialInterestAssessment.Valid, MaterialInterestAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported]
 
 example :
@@ -2013,6 +2007,36 @@ example :
         criminalComplaintRightExplained := False }
     assessment.Compliant := by
   simp [Section2AssistanceAssessment.Compliant]
+
+example :
+    (Section2AssistanceAssessment.EvidenceBacked
+      { responseTimingSatisfied := True
+        assistanceRequiredByCircumstancesRendered := True
+        shelterArrangedIfRequired := True
+        medicalTreatmentArrangedIfRequired := True
+        noticeReasonablenessAssessment :=
+          { basis :=
+              { evidenceSourceIdentified := False
+                factsAvailableAtDecision := True
+                relevantFactorsConsidered := False
+                reasonsRecorded := False }
+            decisionMaker := .sapsMember
+            reasonablyPossible := False }
+        noticeHandedToComplainant := False
+        noticeInChosenOfficialLanguage := False
+        explanationReasonablenessAssessment :=
+          { basis :=
+              { evidenceSourceIdentified := False
+                factsAvailableAtDecision := True
+                relevantFactorsConsidered := False
+                reasonsRecorded := False }
+            decisionMaker := .sapsMember
+            reasonablyPossible := False }
+        noticeContentExplained := False
+        remediesExplained := False
+        criminalComplaintRightApplicable := True
+        criminalComplaintRightExplained := False }) = False := by
+  rfl
 
 example (a : Section2AssistanceAssessment)
     (hPossible : a.noticeReasonablenessAssessment.reasonablyPossible)
