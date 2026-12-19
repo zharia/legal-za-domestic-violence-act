@@ -914,4 +914,37 @@ example (f : Section5CExistingOrdersFacts)
   have hCompliant := h hExisting
   exact (hCompliant.2.2 hNewOrder).1 hOverride
 
+
+/-- Section 6A is separately uncommenced; repository implementation duties
+are not treated as operative before a commencement proclamation. -/
+example (f : Section6AImplementationFacts) :
+    Section6AImplementationCompliant
+      .awaitingPresidentialProclamation f :=
+  section6a_not_commenced_does_not_activate_implementation_duties f
+
+/-- Section 6A(1): once commenced, repository development, establishment
+and maintenance are all required. -/
+example (f : Section6AImplementationFacts)
+    (h : Section6AImplementationCompliant .commenced f) :
+    Section6ARepositoryDutySatisfied f.repositoryDuty :=
+  section6a_commenced_requires_repository_establishment f h
+
+/-- Section 6A(2): an administrator appointment/designation must meet the
+fit-and-proper standard and all four statutory assessment criteria. -/
+example (f : Section6AAdministratorAppointmentFacts)
+    (hAppointed : f.appointedOrDesignated)
+    (h : Section6AAdministratorAppointmentCompliant f) :
+    f.fitAndProper ∧ f.relevantExpertiseConsidered ∧
+      f.experienceConsidered ∧ f.conscientiousnessConsidered ∧
+      f.integrityConsidered :=
+  h hAppointed
+
+/-- Section 6A(3): directives require consultation with both the repository
+administrator and Information Regulator and coverage of all ten subjects. -/
+example (f : Section6ADirectiveIssuanceFacts)
+    (h : Section6ADirectivesCompliant f) :
+    f.directorGeneralConsultedAdministrator ∧
+      f.directorGeneralConsultedInformationRegulator ∧
+      f.directivesIssued ∧ Section6ADirectiveCoverageComplete f := h
+
 end DomesticViolenceAct
