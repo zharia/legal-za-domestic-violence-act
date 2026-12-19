@@ -205,6 +205,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 6(3)–(4) refinement:** per-organisation service details remain conditional on organisations being identified, but compilation of the directory, inclusion of medical resources, retention of the original and six-monthly updating are now unconditional. Added an empty-organisation positive case and missing-medical-resource negative case. Model commit `1c55c28359c1d966aa84025056c55d41036b4ef0`; verification commit `2807db3ed63a0873878eb0ef7aa597eeb2413d54`. The preceding station-order test run exposed a regression-proof tactic issue (the Lean build passed); the proof was corrected before this integrated increment. CI pending.
 
+
+
+**Topic 8 reception/dispatch correction:** universal no-turn-away and member-facing professional treatment are now separate from the conditional dispatch duty. The latter applies only to telephone reports to the CSC/radio control unit or in-person CSC reports by someone other than the complainant; the complainant's own in-person CSC route remains the separate paragraph 8(10) / paragraph 9(2)(a)–(d) path. Generic reception no longer requires paragraph 8 dispatch for every report. Model commit `2f464511e526c67e22975dd12650effde132967c`; verification/fix commits `acdac620b0d6262ab20b8d11063f66cb6328fc6b`, `d9b40beb67ae71dc59415aa3641b5250c692e718`, `79067a46ff5c9d916193ab526ccdd4582b205d3e`. CI run 50517459505 is queued. C8 remains open.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
