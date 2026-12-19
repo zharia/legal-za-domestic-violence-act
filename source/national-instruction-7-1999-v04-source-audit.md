@@ -203,3 +203,8 @@ Topic 16 is printed pp. 44–47. Lean structures `NIIncidentRegisterEntryFacts`,
 - inspection under applicable prescripts and disposal only under approved authorisation.
 
 The new positive/negative regressions test repeat entries, municipal transfer alternatives, file and register controls, and conditional disposal. The topic 16(5) clerk-copy route now requires certified copies of protection orders/warrants to be forwarded to the complainant's chosen CSC. Topic 16(9) now distinguishes first-level inspection under SO (G) 301 and 256, second-level inspection under NI 2 of 2015 and 13 of 2016, and provincial inspection under SO (G) 225. These are registered as external prescripts, not falsely treated as fully formalised here. Topic 16 is marked an expanded selected cluster, not complete; the external process-control and inspection instruments remain versioned dependencies.
+
+
+## 15. Topic 19 — complete monthly incident reporting return
+
+Topic 19 is printed pp. 51–53. `NIIncidentMonthlyReturnFacts` records the fourteen prescribed categories as `Option Nat`, so an explicit zero is distinguishable from an omitted category. The model requires all categories, supporting documents, station submission before the third working day, district consolidation of all station returns before the seventh working day, and provincial consolidation of all district returns before the tenth working day. Regressions prove a complete all-zero return is valid, an omitted category is invalid, and a missed district deadline is invalid. The earlier high-level monthly reporting model remains for compatibility; this is the detailed source-level return model.
