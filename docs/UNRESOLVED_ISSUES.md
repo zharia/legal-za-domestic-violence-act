@@ -94,3 +94,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-041 | High | R.3289 full operative semantics | All 37 official regulation headings and Gazette source are now indexed; special consultation conditions for regs 22/32 and 35 are recorded. | Formalise each subregulation and amendment overlay at operative level, with actors, conditions, exceptions, dates, forms and regression scenarios. |
+
+
+| U-042 | Medium | Detailed Form 6 / Form 6A page and field validation | R.5966 source and amendment overlay are represented; Form 6A has a 53-field grouped inventory and non-service rule. | Complete Form 6 field-by-field schema, exact Form 6/6A page locators, repeatability/conditionality and validation against the full official PDF. Tracked under D2/D4. |
