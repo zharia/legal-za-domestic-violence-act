@@ -125,4 +125,41 @@ theorem section6a_commenced_requires_repository_establishment
     (h : Section6AImplementationCompliant .commenced f) :
     Section6ARepositoryDutySatisfied f.repositoryDuty := h.1
 
+
+/-- Evidence object required before the commencement status can be changed.
+A ministerial statement, project announcement or operational pilot is not a
+Presidential proclamation and cannot populate this record. -/
+structure Section6AProclamationEvidence where
+  proclamationNoticeNumber : String
+  governmentGazetteNumber : String
+  gazettePublicationDate : String
+  expressSection6ACommencementDate : String
+  officialGazetteSource : String
+  deriving Repr
+
+/-- A commencement status is derived from the existence of the specific
+presidential proclamation evidence, not from repository readiness or a
+general statement that the 2021 Amendment Act is operational. -/
+def section6AStatusFromEvidence
+    (evidence : Option Section6AProclamationEvidence) :
+    Section6ACommencementStatus :=
+  match evidence with
+  | none => .awaitingPresidentialProclamation
+  | some _ => .commenced
+
+theorem section6a_no_proclamation_evidence_means_not_commenced :
+    section6AStatusFromEvidence none =
+      .awaitingPresidentialProclamation := rfl
+
+theorem section6a_proclamation_evidence_changes_status
+    (evidence : Section6AProclamationEvidence) :
+    section6AStatusFromEvidence (some evidence) = .commenced := rfl
+
+/-- The existing current-state constant is an explicit evidence snapshot:
+no section 6A proclamation was verified in the official-source audit dated
+19 December 2026. It is not a claim that a future proclamation is impossible. -/
+theorem current_section6a_status_matches_no_verified_proclamation :
+    currentSection6ACommencementStatus =
+      section6AStatusFromEvidence none := rfl
+
 end DomesticViolenceAct
