@@ -60,6 +60,10 @@ The 2026-12-19 Justice Department index classification is recorded in [source/fo
 The typed refusal/withdrawal gate is implemented in `DomesticViolence/Prosecution.lean` and regression-covered in `DomesticViolence/Verification.lean`. Its statutory source and interpretation boundary are documented in [the section 18/18B source-status review](../source/prosecutorial-directives-and-18b-status-2026-12-19.md). The model separates the section 17(1)(a) limb from the aggravated other-offence limb, and requires DPP authority or a written DPP designation for a senior member before refusal/withdrawal. Section 18(2)'s NDPP policy-determination and directive-issuance duty, including consultation with the Minister and Directors of Public Prosecutions, is now also modelled in that module. The complete Part 28 directive is not yet available in the source corpus. This is a provision-level traceability increment, not completion of the 92-rule bidirectional crosswalk or independent legal review.
 
 
+## Whole-Act reporting alias reconciliation — 19 December 2026
+
+`WholeAct.FunctionaryReportAssessment` and `WholeAct.AdultReportAssessment` are now aliases to `Reporting.Section2AReportFacts` and `Reporting.Section2BReportFacts`; their compliance predicates alias the operative `Section2ACompliant` and `Section2BCompliant` rules. The parallel Boolean-only whole-Act route has been removed. The regression uses the full section 2A compliance theorem, including the role-specific reasonable-grounds assessment.
+
 ## Section 15(1) discretionary costs traceability — 19 December 2026
 
 The Act's section 15(1) costs power is conditioned on the court being satisfied that a party acted frivolously, vexatiously or unreasonably. Model `Section15ConductAssessment` requires the decision-maker to be `.court` and preserves the three statutory alternatives independently. `Section15ConductAssessment.Valid` separately checks the evidence basis; `Section15DiscretionaryCostsPermitted` does not impose evidence-record sufficiency as an additional statutory element. Regression cases cover each alternative and reject a non-court decision-maker.
