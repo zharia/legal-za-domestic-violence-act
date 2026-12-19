@@ -197,3 +197,14 @@ Connected the default disciplinary-proceeding duty to the exceptional Secretaria
 ### C8 — Topic 20 SAPS 508(c) notification trigger (19 December 2026)
 
 The attending-member report to the commander is now explicitly tied to the commander-informed event that starts the separate SAPS 508(c) 48-hour clock. This prevents a record from satisfying the attending-member duty while suppressing the downstream form/reporting branch. Added a negative regression for an alleged member-respondent where the commander is not treated as informed. Code commit fec49d37da130c8640e6ad282c8817298bea74ae passed full pinned Lean CI, including executable model inventory, in [run 50514405795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50514405795). C8 remains open.
+
+
+### CI issue resolution record — 19 December 2026
+
+No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
+- Topic 16 duplicate declarations were removed in favour of the repository's canonical predicates; the reconciled test commit 05de95063f0996efd0f9daf413a4db082e071efe passed run 50513779425.
+- The subsequent inspection-trigger refinement passed run 50513883686. Removing the obsolete generic record predicate exposed one stale Verification fixture; that fixture was removed and the resulting code commit 8f2f3abdff495bc960daa0fa37a64140a1cafda7 passed run 50514184852.
+- The topic 17 exemption relation required a conjunction correction and removal of the same stale topic 16 fixture. The final integrated code commit 8f2f3abdff495bc960daa0fa37a64140a1cafda7 passed run 50514184852.
+- Topic 20 commander-notification/SAPS 508(c) trigger commits 71e72b8a622c4cb446336097627135e1a76ed958 and fec49d37da130c8640e6ad282c8817298bea74ae passed runs 50514380504 and 50514405795 respectively.
+
+The latest code milestone is green. Documentation-only changes after it are being checked separately; no claim is made that the latest README commit has already completed CI.
