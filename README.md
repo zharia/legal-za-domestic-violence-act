@@ -197,3 +197,8 @@ The R.3281 tariff schedule and cost-allocation rules, and the dated R.3283 R200 
 ## Delegated instrument register
 
 DomesticViolence/DelegatedInstrumentRegister.lean records the status of identified Domestic Violence Act notices, directives, regulations, commencement instruments and source gaps. The corresponding official-source/evidence register is source/delegated-instrument-register-2026-12-19.md. It is a discovery index, not a claim that all subordinate instruments have been found or fully formalised.
+
+
+## Prescribed forms
+
+DomesticViolence/PrescribedFormRegister.lean inventories Forms 1–42 and separate Form 6A, with the R.5966 replacement/version boundary. Source crosswalk and current Justice forms page reconciliation are documented in source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md. Field-level form schemas remain a separate outstanding workstream.
