@@ -375,3 +375,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **National Instruction topic 17 (19 December 2026):** linked the default disciplinary duty to the exceptional Civilian Secretariat exemption. Only an actually granted exemption can displace disciplinary proceedings; the required commander/district/provincial chain is modelled and regression-tested. Code commit 8f2f3abdff495bc960daa0fa37a64140a1cafda7 passed full pinned Lean CI, including executable model inventory, in run 50514184852.
+
+
+**National Instruction topic 20:** tightened the SAPS 508(c) reporting trigger so the attending-member report must result in commander notification before the 48-hour form clock is treated as active. Added a negative regression; exact-code CI pending.
