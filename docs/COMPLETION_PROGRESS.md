@@ -1487,3 +1487,14 @@ Code commits: `c6984787fcc6b771069badefb898cedca248f9c0` (effective intervals/su
 **Corrections:** added an explicit active A-gate, ordered next-task queue and gate-exit criteria to the checklist and completion specification; updated the specification baseline to the audited main head; corrected the progress ledger's last CI-verified code SHA and run. Downstream partial work is preserved, not certified or discarded. No new B–E scope is authorised by this audit.
 
 **Verification:** latest code commit `85ba702f7d2c50e60c0aebecc80157fbafa434a1` passed all workflow jobs in [run 50543271981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50543271981), including full Lean build and executable inventory. The audit changes are documentation-only; they do not alter Lean code or claim a legal milestone closed.
+
+
+## A1 — original promulgated Act source and consolidation hierarchy (19 December 2026)
+
+**DVA anchor:** whole principal Act, Act 116 of 1998, including Preamble, ss 1–22 and Schedule. **Acceptance criterion:** A1 primary-source corpus and provenance; distinguish promulgated text from consolidated comparison copies.
+
+Located the original Act as Government Gazette 19537, 2 December 1998, through the South African Government's official PDF (`a116-980.pdf`) and a Parliament-hosted copy of the same Gazette. Reclassified the SAFLII consolidation updated 3 April 2024 as a secondary comparison text. Kept the Justice Department consolidation updated to 14 April 2023 separate and recorded its known omission of the later Act 15 of 2023 s 19 amendment to DVA s 17(1)(d). Updated the source text's front matter and primary amendment chronology with source classes and links.
+
+**Result:** source hierarchy corrected; primary original Act acquisition path established. **Not closed:** no complete page/paragraph comparison or discrepancy disposition has yet been performed; amendment-by-amendment historical reconstruction remains open.
+
+**Sources:** https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf ; https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf ; https://www.saflii.org/za/legis/consol_act/dva1998178/ ; https://www.justice.gov.za/legislation/acts/1998-116.pdf .
