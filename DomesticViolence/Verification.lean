@@ -2110,9 +2110,32 @@ example :
         physicalOrMentalCondition := False
         inclinationToViolence := False
         dependenceOnIntoxicatingLiquorOrNarcoticDrug := False
-        searchOrSeizureWithoutWarrant := True
+        searchWithoutWarrant := False
+        seizureWithoutWarrant := True
         seizureForFirearmsControlAct102Purposes := True
         armOrAmmunitionSeized := True
+        firearmSeized := False
+        firearmLicenceChecked := False
+        firearmUnlicensed := False
+        relevantChargeRecorded := False } := by
+  simp [NIIncidentWeaponSeizureCompliant, NIWeaponSeizurePowerAvailable]
+
+/-- A warrantless search may be undertaken under the power without
+inventing a duty to seize a weapon where none is seized. -/
+example :
+    NIIncidentWeaponSeizureCompliant
+      { decisionMaker := .sapsMember
+        memberHasReasonToBelieve := True
+        threatOrIntentionToKillOrInjureWithWeapon := True
+        personPossessesFirearm := False
+        possessionNotInPersonOrOthersInterest := False
+        physicalOrMentalCondition := False
+        inclinationToViolence := False
+        dependenceOnIntoxicatingLiquorOrNarcoticDrug := False
+        searchWithoutWarrant := True
+        seizureWithoutWarrant := False
+        seizureForFirearmsControlAct102Purposes := True
+        armOrAmmunitionSeized := False
         firearmSeized := False
         firearmLicenceChecked := False
         firearmUnlicensed := False
@@ -2131,7 +2154,8 @@ example :
         physicalOrMentalCondition := True
         inclinationToViolence := False
         dependenceOnIntoxicatingLiquorOrNarcoticDrug := False
-        searchOrSeizureWithoutWarrant := True
+        searchWithoutWarrant := False
+        seizureWithoutWarrant := True
         seizureForFirearmsControlAct102Purposes := True
         armOrAmmunitionSeized := True
         firearmSeized := True
