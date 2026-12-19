@@ -1669,3 +1669,16 @@ The audit records the substituted DVA s 13(1) service rules; s 15 costs; s 16 ap
 **Temporal result:** DVA s 19A commenced 28 January 2022 under Act 14 s 28(2). Act 14 ss 19–25 and 27 and the Schedule commenced 14 April 2023 under Proclamation R.117/2023. Act 14 s 6A remains excepted and without a verified commencement date (U-055). The 12-month s 19A submission period runs from assent on 25 January 2022, not publication or general commencement.
 
 **Verification boundary:** source/documentation-only increment. No Lean source, ontology or tests changed; no build is claimed. The Gazette page-image check covered printed folios 54–66. The Act-wide redline, full effective-version history, transitional/savings review, source discrepancy resolution and subsection-level model reconciliation remain open. The new audit is not a legal opinion or a review of all instruments issued under ss 18A–19A.
+
+
+## A1/A2 — Act 14/2021 and Act 15/2023 s 17(1)(d) version and commencement reconciliation (20 December 2026)
+
+**DVA anchor:** s 17(1)(d). **Checklist:** A1/A2. **Primary sources:** Act 14 of 2021 s 22, GG 45824; Act 15 of 2023 s 19, GG 50430, printed p. 22; Act 14 s 28(2) and the general commencement proclamation.
+
+Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2023, Act 14/2021 s 22 supplied the affidavit-only document route in s 17(1)(d). Act 15/2023 s 19 substituted that paragraph from 3 April 2024, retaining the s 8(4)(a) affidavit and adding a declaration relating to any application contemplated in the Act. Wilfulness and material falsity remain cumulative elements; the two document routes are alternatives. The existing Offences.lean predicate already expresses this structure, and Verification.lean already contains independent positive tests for each route and negative tests for an unrelated declaration, lack of wilfulness and lack of materiality. No code change was necessary.
+
+**Commencement correction:** corrected two contradictory documentary statements concerning DVA s 19A. Act 14 s 28(2) commenced s 19A **on publication**, 28 January 2022. Assent on 25 January 2022 is the distinct statutory anchor for the 12-month submission deadline (25 January 2023). Corrected the Act 14 provision map and A2 checklist wording; the Lean chronology already encoded the correct .onPublication/28 January 2022 event.
+
+**Files:** source/act14-2021-sections-19-to-28-amendment-audit.md; source/act14-2021-provision-amendment-map.md; source/judicial-matters-amendment-act-15-2023-domestic-violence.md; docs/OUTSTANDING_WORK_CHECKLIST.md; this progress ledger.
+
+**Verification boundary:** documentation/source correction only; no Lean code or tests changed. Existing regression declarations were inspected in DomesticViolence/Offences.lean and DomesticViolence/Verification.lean. The full Act redline and historical offence-law selector remain open; no legal review is claimed.
