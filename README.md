@@ -392,3 +392,11 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **National Instruction topic 20:** tightened the SAPS 508(c) reporting trigger so the attending-member report must result in commander notification before the 48-hour form clock is treated as active. Added a negative regression; exact-code CI pending.
+
+## Act 14 of 2021 — sections 9–18 source tranche (20 December 2026)
+
+The primary-source audit source/act14-2021-sections-9-to-18-amendment-audit.md now covers Act 14 ss 9–18 and DVA ss 5–12, including inserted ss 5A–5C and 6A. The enacted Gazette text and page images were checked for printed folios 28, 40, 42, 44, 46, 48, 50, 52 and 54. The audit records the revised interim/final order procedures, ECSP and witness processes, reciprocal-order coordination, protection-order conditions, breach-arrest rules, weapon seizure, variation, publication and jurisdiction amendments.
+
+**Commencement qualification:** Act 14 s 12 inserts DVA s 6A, but Proclamation R.117/2023 expressly excepts Act s 6A from the 14 April 2023 commencement. Its commencement remains unverified and is tracked as U-055; do not represent DVA s 6A as operative from that date. This does not suspend repository-capture duties in other commenced DVA sections.
+
+This is a bounded source tranche, not a complete Act redline or model-coverage certification. No Lean code or tests changed; A1/A2 remain open.
