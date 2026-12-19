@@ -1960,7 +1960,7 @@ any instructions so issued must be published in the Gazette.
 imposed in terms of this Act or the national instructions referred to in subsection (3),  
 constitutes misconduct as contemplated in the South African Police Service Act, 1995, and  
 the Secretariat, established in terms of section 4(1) of the Civilian Secretariat for Police  
-Service Act, 2011 (Act 2 of 2011),must be informed immediately of any such failure  
+Service Act, 2011 (Act 2 of 2011), must be informed immediately of any such failure  
 reported to the South African Police Service.  
 > [S 18(4) substituted by s 23(b) of Act 14 of 2021 with effect from 14 April 2023.]
 
@@ -1995,7 +1995,7 @@ of any failure contemplated in subsection (4)(a);
 emanated from such proceedings; and  
 
 (iii)     steps taken as a result of recommendations made by the Secretariat.  
-> [S 18(5)(d) amended by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]
+> [S 18(5)(d) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]
 
 ## 18A. Directives for clerks of court
 
