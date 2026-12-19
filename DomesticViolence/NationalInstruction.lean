@@ -270,12 +270,12 @@ theorem ni_topic10_3c_multiple_respondents_all_arrested
     f.allSuspectedRespondentsArrested :=
   h.2.2.2 hMandatory |>.2 hMultiple
 
-theorem ni_topic10_4_seizure_requires_reason_to_believe
+theorem ni_topic10_4_search_or_seizure_requires_reason_to_believe
     (f : NIIncidentWeaponSeizureFacts)
     (h : NIIncidentWeaponSeizureCompliant f)
-    (hSearch : f.searchOrSeizureWithoutWarrant) :
+    (hSearchOrSeizure : f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) :
     NIWeaponSeizurePowerAvailable f :=
-  (h.1 hSearch).1
+  (h.1 hSearchOrSeizure).1
 
 /-- Topics 11–14: assistance includes docket registration where a charge is
 laid, shelter and medical assistance/arrangements, and Form 1 provision and
