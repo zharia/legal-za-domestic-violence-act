@@ -63,6 +63,14 @@ def ActSection3AEntryThreshold
   f.reportedOffenceContainsElementOfPhysicalViolence ∧
     f.reasonableSuspicionInformationHolderInside
 
+theorem ni_entry_threshold_can_be_satisfied_without_act_threshold
+    (f : NIEntryThresholdFacts)
+    (ni : NIParagraph10_2EntryThreshold f)
+    (notAct : ¬ ActSection3AEntryThreshold f) :
+    NIParagraph10_2EntryThreshold f ∧ ¬ ActSection3AEntryThreshold f :=
+  ⟨ni,notAct⟩
+
+
 /-- Source/version inventory for the revised instruction. -/
 structure NationalInstructionSourceVersion where
   notice : String
