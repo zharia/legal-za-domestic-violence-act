@@ -88,3 +88,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-039 | High | Exhaustive delegated-instrument discovery | A 12-entry source/evidence register now covers identified commencement, tariff, clerk-directive, weapon-value, regulations, National Instruction, amendment, prosecutorial-policy and departmental-directive materials, plus s 2A designation and s 6A commencement gaps. | Search every delegated power in ss 2A, 2B, 4A, 5A–5C, 6A, 18, 18A, 18B and 19 across official Gazette and parliamentary records; add every located notice and full paragraph mapping. A bounded not-located result is not proof of non-existence. |
+
+
+| U-040 | Medium | Prescribed form inventory metadata and field schemas | Forms 1–42 and separate Form 6A are inventoried with source version metadata; Form 6A non-service and office-use status is preserved. The current Justice public page lists only a subset of forms. | Complete per-form Gazette page locators, reconcile actual Justice downloads and administrative public/court-only classification, then complete field-level schemas for Forms 1–42 and Form 6A. |
