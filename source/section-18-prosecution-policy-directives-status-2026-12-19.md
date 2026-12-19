@@ -7,7 +7,7 @@
 
 Section 18(2) of the Domestic Violence Act 116 of 1998, as substituted by section 23(a) of the Domestic Violence Amendment Act 14 of 2021, requires the National Director of Public Prosecutions (NDPP), in consultation with the Minister and after consultation with the Directors of Public Prosecutions, to determine prosecution policy and issue policy directives regarding any offence arising from an incident of domestic violence.
 
-The NDPP's duty is not interchangeable with the separate section 18(1) authorisation gate for refusal or withdrawal of specified prosecutions, or with section 18(3) SAPS National Instructions. Section 18(5)(a) separately requires the NDPP to submit the policy/directives to Parliament; the first policy/directives were due within six months of commencement. The amended Act commenced on 14 April 2023, so the first-submission deadline was 14 October 2023.
+The NDPP's duty is not interchangeable with the separate section 18(1) authorisation gate for refusal or withdrawal of specified prosecutions, or with section 18(3) SAPS National Instructions. Section 18(5)(a) separately requires the NDPP to submit the policy/directives to Parliament; the first policy/directives were due within six months of commencement. The phrase “commencement of this Act” refers to the principal Domestic Violence Act 116 of 1998, which commenced on 15 December 1999. The first-submission deadline was therefore 15 June 2000. Act 14 of 2021 substituted section 18(2) but did not amend the six-month commencement wording in section 18(5)(a). The 2021 substitution did not reset that historical deadline. This does not establish whether the first directives were submitted by 15 June 2000, nor whether the 2025 Part 28 instrument was the first policy/directives contemplated by the subsection.
 
 Primary source: official Justice consolidated Act, section 18(2) and (5):  
 https://justice.gov.za/legislation/acts/1998-116.pdf  
@@ -51,3 +51,8 @@ C7 remains open until the source corpus contains:
 7. paragraph-level Lean formalisation, positive/negative/boundary tests and traceability.
 
 The Minister's 3 December 2025 statement is recorded as a confirmed tabling assertion, not as a substitute for the instrument or the parliamentary record.
+
+
+## 5. Section 18(5) deadline correction
+
+The controlling date is the principal Act's commencement, 15 December 1999, not the general commencement of Act 14 of 2021 on 14 April 2023. The corrected six-month first-submission deadline is 15 June 2000. The six-monthly Secretariat and National Commissioner reporting obligations remain separate recurring duties. See source/section18-reporting-obligations.md for the complete statutory interpretation, model correction and remaining historical evidence requirements.
