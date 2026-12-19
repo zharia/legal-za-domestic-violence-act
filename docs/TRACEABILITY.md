@@ -904,3 +904,21 @@ Detailed source audit: source/act14-2021-sections-9-to-18-amendment-audit.md. Th
 | s 19A | Act 14/2021 s 26, folios 62–64 | Separate 12-month directive and regulation submission/reporting duties measured from assent; late submission does not invalidate subsequent instruments. | Source audit only; deadline and consequence semantics open. |
 
 Detailed source audit: `source/act14-2021-sections-19-to-26-amendment-audit.md`. No Lean declaration or regression is asserted by this table.
+
+
+### Act 14 of 2021 — DVA sections 13, 15–20 and commencement (20 December 2026)
+
+| DVA provision | Amending source | Operative delta / effective interval | Model status |
+|---|---|---|---|
+| s 13(1) | Act 14 of 2021 s 19, GG 45824, folio 54 | Immediate service; shared-residence personal service split by recipient/document; court-authorised alternative form where prescribed service cannot be effected; from 14 Apr 2023. | Source mapped; subsection-level model audit open. |
+| s 15 | Act 14 of 2021 s 20, folio 54 | Discretionary conduct-based costs and mandatory respondent costs on final order for listed service/ECSP costs; from 14 Apr 2023. | Source mapped; model audit open. |
+| s 16 | Act 14 of 2021 s 21, folio 54 | Appeal/review incorporates Magistrates’ Courts Act 1944 and Superior Courts Act 2013; from 14 Apr 2023. | External interfaces remain bounded; model audit open. |
+| s 17 | Act 14 of 2021 s 22, folios 56–58 | Four principal offence routes plus distinct s 5A, s 5B and s 2B penalties; from 14 Apr 2023, later amended at s 17(1)(d) by Act 15 of 2023 from 3 Apr 2024. | Existing offence model requires full subsection reconciliation. |
+| s 18(1)–(2) | Act 14 of 2021 s 23(a), folio 58 | Prosecutorial constraints and NDPP policy/directive duty; from 14 Apr 2023. | External NPA interface bounded; model audit open. |
+| s 18(4)(a) | Act 14 of 2021 s 23(b), folio 58 | Secretariat Act reference updated to 2011 and notification timing to “immediately”; from 14 Apr 2023. | Reconcile with Act 1 of 2011 history. |
+| ss 18A–18B | Act 14 of 2021 s 24, folios 58–60 | Separate clerk and cross-departmental directive regimes, including consultation, Gazette publication, discipline and parliamentary submission; from 14 Apr 2023. | Directive source/model audit open. |
+| s 19 | Act 14 of 2021 s 25, folios 60–62 | Replaced regulation-making subjects, parliamentary submission and finance consultation; from 14 Apr 2023. | Delegated-instrument work remains downstream of A gate. |
+| s 19A | Act 14 of 2021 s 26, folio 62 | 12-month submission/reporting duties for ss 18A–18B directives and necessary/required regulations; late submission does not invalidate; commenced 28 Jan 2022. | Deadline/evidence model audit open; distinguish assent-based clock from commencement. |
+| s 20 | Act 14 of 2021 s 27, folio 64 and Schedule folio 66 | Schedule cross-reference; Schedule's four external-law amendments commence 14 Apr 2023. | Narrow DVA dependency register in separate Schedule audit; no external statute formalisation. |
+
+Act 14 s 28 supplies the temporal rule: s 19A commenced on publication (28 Jan 2022); the general commencement is 14 Apr 2023 except s 6A. Act 14 ss 19–28 do not amend DVA s 14 or s 18(4)(b), s 18(5)(c)–(d); the latter retain their Act 1 of 2011 history. Full source note: `source/act14-2021-sections-19-to-28-amendment-audit.md`. No Lean declarations or tests were changed in this increment.
