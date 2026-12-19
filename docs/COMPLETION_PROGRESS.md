@@ -18,6 +18,8 @@ The repository is not legally or semantically complete. Recent changes add dedic
 
 ## Verified completed changes
 
+| R.3282 section 18A directive formalisation | All nine numbered directives transcribed and mapped to typed duty/condition structures. Issuer and Gazette publication are separate from the unverified prior parliamentary-submission condition required before effect. | `DomesticViolence/ClerkDirectives.lean`; `source/section-18a-r3282-clerk-directives.md`; exact-code CI pending |
+
 | R.7372 (2026) regulation 1 “sign” definition | Official Gazette text captured; initial/name intention and ECTA advanced-signature routes remain distinct; negative regression rejects an unintended mark. Source/model limits are documented. | `source/regulation-7372-2026-signature-definition.md`; `DomesticViolence/Regulations.lean`; exact-code CI passed in run [50473979406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50473979406) |
 
 | Work item | Result | Evidence |
