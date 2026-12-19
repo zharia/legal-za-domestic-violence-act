@@ -97,3 +97,10 @@ This increment does not complete section 6, sections 5B/5C, all service protocol
 A dedicated module now distinguishes the final-order routes after non-appearance with and without an interim order, contested hearings, adjournment and extension, separate complainant non-appearance rules, the final evidentiary threshold, service and repository consequences, effectiveness and appeal/stay treatment. See [the section 6 source and model note](source/section-6-final-protection-order.md).
 
 The model is a partial statutory formalisation. It does not complete the wider sections 7–22, detailed court-service workflows, all external procedural interfaces or independent legal review.
+
+
+## Sections 7–9 — order terms, warrants and weapons
+
+The formalisation now includes principal section 7 protection-order prohibitions and ancillary relief, section 8 arrest-warrant and breach-response safeguards, and section 9 weapon seizure, custody, forfeiture and firearm-review duties. See [the source/model note](source/sections-7-9-protection-orders-warrants-weapons.md).
+
+This is partial coverage. External statutory interfaces, full prescribed-form and operational detail, sections 10–16 and independent legal review remain outstanding.
