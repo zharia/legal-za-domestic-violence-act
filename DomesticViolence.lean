@@ -3,6 +3,7 @@ import DomesticViolence.Definitions
 import DomesticViolence.Procedure
 import DomesticViolence.Institutions
 import DomesticViolence.WholeAct
+import DomesticViolence.AmendmentChronology
 import DomesticViolence.Regulations
 import DomesticViolence.Sanctions
 import DomesticViolence.Instruments
