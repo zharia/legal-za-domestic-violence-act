@@ -88,3 +88,8 @@ A focused comparison of the working transcription with the Act 14/2021 Gazette p
 - s 9(1)(b): restored “or a related person” to the best-interests assessment.
 
 The amendments in Act 14 ss 13–15 commenced 14 April 2023. Gazette image locators: printed p. 46 (s 7), p. 48 (s 8), and pp. 50–52 (s 9). This is a targeted correction pass, not the complete s 7–12 retained-text redline. No Lean/model/test changes.
+
+
+## Sections 10–12 focused retained-text cross-check — 20 December 2026
+
+The working transcription for DVA ss 10–12 was rechecked against the Act 14/2021 Gazette images: printed p. 52 (s 10(1)–(2) and s 11(2)) and printed p. 54 (s 12(1)–(2)). The substituted 10-day opposition period, cumulative material-change/good-cause/proper-service conditions, complainant free-and-voluntary proviso, publication prohibition/discretion and bona fide law-report exception, expanded jurisdictional connections, and no-minimum-period rule are present in the working text. No additional transcription defect was identified in this targeted comparison. Original s 11(1) and s 12(3) remain unchanged in the checked amendment operation. This is not a complete character-level redline of all retained text; A1/A2 remain open.
