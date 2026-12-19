@@ -144,7 +144,7 @@ example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement ∧
     (f.reasonableSuspicionAssessment.Determined ∧
       f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) :=
-  ⟨h.2.1,h.2.2.1,⟨h.2.2.2.2.1,h.2.2.2.2.2⟩⟩
+  ⟨h.2.1,h.2.2.1,⟨h.2.2.2.2.1,h.2.2.2.2.2.1⟩⟩
 
 /-- Section 3A requires an audible demand and notice of purpose. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
