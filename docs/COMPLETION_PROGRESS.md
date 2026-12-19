@@ -668,3 +668,8 @@ Code commit `c1b4687c4b9d05edf2f1f55d2ea3f540bb15323c` passed GitHub Actions [ru
 ## Older-person external definition and pending amendment — 19 December 2026
 
 The DVA's “older person” references now have an explicit external statute interface to Older Persons Act 13 of 2006 s 1. The operative threshold remains male 65+ and female 60+. Older Persons Amendment Act 1 of 2025 (assented 3 Nov 2025; GG 53641, 6 Nov 2025) would substitute a gender-neutral 60+ threshold, but the official gov.za status page still lists it as “To be proclaimed”. The model therefore preserves the existing definition until commencement evidence is found. A non-specified category returns none/undetermined rather than an invented rule. Boundary tests and the source audit are in source/older-person-definition-external-statute-audit-2026-12-19.md.
+
+
+## Verification checkpoint — 19 December 2026 (older-person external definition)
+
+Code commit `9c089bbc4eb2eb21bee0b886e812652b29701d93` passed GitHub Actions [run 50483417819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483417819): pinned Lean setup, whitespace, proof-hole scan, aggregate build and executable inventory. The current Older Persons Act age thresholds and explicit unknown result for categories not specified by the operative definition compile and pass the regression suite.
