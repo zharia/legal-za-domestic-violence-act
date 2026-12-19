@@ -91,3 +91,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-040 | Medium | Prescribed form inventory metadata and field schemas | Forms 1–42 and separate Form 6A are inventoried with source version metadata; Form 6A non-service and office-use status is preserved. The current Justice public page lists only a subset of forms. | Complete per-form Gazette page locators, reconcile actual Justice downloads and administrative public/court-only classification, then complete field-level schemas for Forms 1–42 and Form 6A. |
+
+
+| U-041 | High | R.3289 full operative semantics | All 37 official regulation headings and Gazette source are now indexed; special consultation conditions for regs 22/32 and 35 are recorded. | Formalise each subregulation and amendment overlay at operative level, with actors, conditions, exceptions, dates, forms and regression scenarios. |
