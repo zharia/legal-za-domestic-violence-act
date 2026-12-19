@@ -81,7 +81,7 @@ Regression tests are added in `DomesticViolence/Verification.lean`. The model do
 
 C6 remains open until the source corpus includes, for each relevant office:
 
-1. the instrument submission record or reliable evidence of non-submission by 28 January 2023;
+1. the instrument submission record or reliable evidence of non-submission by 25 January 2023;
 2. if the deadline was missed, the failure report and reasons, with parliamentary receipt/tabling date before the end of February 2023;
 3. any determination by Parliament of subsequent reporting intervals;
 4. each report due at those determined intervals;
