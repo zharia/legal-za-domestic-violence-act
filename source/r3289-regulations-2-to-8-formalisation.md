@@ -69,3 +69,22 @@ The model now formalises the provider-facing sequence:
 - **Reg 22:** a State tariff-refund order, if made, must correspond substantially with Form 28.
 
 Conditionality is preserved: the model does not require a tariff order, provider challenge, additional-evidence request, good-cause variation, or State refund where that procedural event has not occurred. It does not infer the underlying section 5B merits or tariff quantum.
+
+
+## Regulations 23–31 and 33–37 — final orders, warrants, breach, appeals and administration
+
+- **Reg 23:** Form 29 where an interim order issued (except the s 60(12) criminal-court route); Form 30 where no interim order issued or the order is under s 60(12); criminal-court record transfer; original final order to respondent; certified final order copy and original warrant to complainant.
+- **Reg 24:** Form 31 for extension/discharge, Form 32 for an extended return date, hand/electronic service on both parties, and conditional Form 40/41 non-service/alternative-service route with court approach and capture.
+- **Reg 25:** Form 33 warrant, same-day ICMS capture, repository upload and certified warrant/order to complainant's chosen police station.
+- **Reg 26:** Form 34 affidavit for a second/further warrant, including complainant-protection purpose and status of existing warrant; same-day capture, police-station delivery and electronic complainant notice.
+- **Reg 27:** Form 35 breach affidavit identifies the precise term and manner/extent of breach; order/warrant delivered to police, with no certification required where both are electronic.
+- **Reg 28:** Form 36 written notice, ICMS capture, SAPS docket/prosecutor and protection-order-clerk copies, offence consequence for failure to appear/remain, and conditional warrant issue on court satisfaction from duplicate notice.
+- **Reg 29:** Form 37 notice to area station commander and National Commissioner within 24 hours of final order; regulation 32 service and ICMS capture.
+- **Regs 30–31:** Form 38 variation/set-aside application by hand/electronic filing; Form 39 notice forwarded by clerk to both parties by hand/electronic means.
+- **Reg 33:** appeals/reviews register, notices/outcomes/orders, ICMS and repository capture.
+- **Reg 34:** discretionary State service-cost assistance after proof where a party lacks means at the relevant time; witness assistance follows the Magistrates' Courts Act.
+- **Reg 35:** 2017 legal-aid regulations apply insofar as relevant to complainant, respondent, person with disability, older person or child.
+- **Reg 36:** repeal of R.1311/1999 and continuity of prior acts under corresponding new provisions.
+- **Reg 37:** regulations commenced on Gazette publication, 14 April 2023.
+
+Regulation 32 (service and filing of documents) is the remaining major unmodelled regulation. It contains the common service actor/method rules, service returns, 24-hour filing deadline, electronic proof, non-service, address correction, substituted/alternative service, and electronic-original rule. It must be modelled before the service references in regs 11–31 can be regarded as closed.
