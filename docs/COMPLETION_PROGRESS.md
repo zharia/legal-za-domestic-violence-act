@@ -330,3 +330,12 @@ Added regressions, Main inventory output and `source/sections-10-16-procedure-se
 Added `DomesticViolence/Offences.lean` to the aggregate. It separates the four section 17(1) offence classes and preserves the wilful/material false-affidavit elements; links the section 5A, 5B and 2B offence predicates; represents first/subsequent conviction maxima and fine/imprisonment alternatives; models the section 19(2) prior-parliamentary-submission and conditional finance-consultation requirements; requires an express regulation offence provision for section 19(2)(c) criminality; and represents section 21(2) continuation of legacy applications, proceedings and interdicts.
 
 Added regression examples, Main inventory output and `source/sections-17-19-21-offences-regulations-savings.md`. B9 remains partial: fault/defence and sentencing law, full Schedule semantics, section 22 commencement chronology and current-source reconciliation remain open. Exact-code CI is pending.
+
+
+## 19 December 2026 — amendment reconciliation correction: Judicial Matters Amendment Act 15 of 2023
+
+A targeted review of amendments after the Justice-hosted 14 April 2023 consolidation identified a material omitted change. Section 19 of the Judicial Matters Amendment Act 15 of 2023 (GG 50430, 3 April 2024) substituted section 17(1)(d) of the Domestic Violence Act. The offence now covers a wilfully false material statement in either (i) an affidavit under section 8(4)(a), or (ii) a declaration relating to any application contemplated in the Act.
+
+Corrected `DomesticViolence/Offences.lean` and its regression test to include both document routes. Added `source/judicial-matters-amendment-act-15-2023-domestic-violence.md` and updated `source/SOURCE_CURRENCY_AUDIT_2026-12-19.md` and checklist A1/A2. Official sources: the Amendment Act PDF and Justice Department factsheet.
+
+**Important correction:** the principal Act consolidation hosted by Justice identifies its currency only to 14 April 2023 and does not include this 2024 amendment. The repository must not treat that consolidation as a complete current text. The Act-by-Act/Gazette reconciliation remains open; this is one identified correction, not a completed currency audit.
