@@ -885,6 +885,9 @@ inductive Regulation32ServiceActor
   | otherActorAuthorisedByActOrRegulations
   deriving DecidableEq, Repr
 
+def IsRegulation32HandServiceActor (actor : Regulation32ServiceActor) : Prop :=
+  actor = .clerkOfCourt ∨ actor = .sheriff ∨ actor = .peaceOfficer
+
 inductive Regulation32FilingChannel
   | handDelivery
   | emailOrFacsimile
@@ -895,7 +898,6 @@ structure Regulation32ServiceAuthority where
   serviceMode : RegulationServiceMode
   specialHandServiceDocument : Prop
   actor : Regulation32ServiceActor
-  actorIsClerkSheriffOrPeaceOfficer : Prop
   otherwiseSpecifiedByActOrRegulations : Prop
   clerkServesByCertifiedCopyOrElectronicService : Prop
   certifiedCopyHandedToPersonServed : Prop
@@ -908,7 +910,7 @@ structure Regulation32ServiceAuthority where
 
 def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
   (a.specialHandServiceDocument ∧ a.serviceMode = .inPerson →
-    a.actorIsClerkSheriffOrPeaceOfficer) ∧
+    IsRegulation32HandServiceActor a.actor) ∧
   (¬ (a.specialHandServiceDocument ∧ a.serviceMode = .inPerson) ∧
     ¬ a.otherwiseSpecifiedByActOrRegulations →
       a.actor = .clerkOfCourt) ∧
@@ -918,9 +920,9 @@ def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
     a.clerkServesByCertifiedCopyOrElectronicService) ∧
   (a.documentForwardedRatherThanServed →
     a.forwardedElectronicallyOrCertifiedCopyByHand) ∧
-  (a.resistanceEncounteredOrReasonablyAnticipated ∧
-    a.serverIsNotSapsMember ∧ a.policeAssistanceRequested →
-      a.actorIsClerkSheriffOrPeaceOfficer) ∧
+  (a.policeAssistanceRequested →
+    (a.resistanceEncounteredOrReasonablyAnticipated ∧
+     a.serverIsNotSapsMember)) ∧
   a.partyRequiringServiceBearsServiceCosts
 
 structure Regulation32ServiceReturn where
