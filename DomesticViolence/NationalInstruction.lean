@@ -472,7 +472,146 @@ def FCASection102WitnessProcedureCompliant
   (FCASection102CPA181ExpensesDue f →
     f.necessaryTravelAndSojournExpensesPaidAtService)
 
-/- The Domestic Violence Act s 3A private-residence entry power is
+/-- FCA s 133(1): categories of adverse administrative decisions
+carrying a statutory appeal to the Appeal Board. -/
+structure FCASection133AppealEligibilityFacts where
+  applicationRefused : Prop
+  instrumentCancelled : Prop
+  instrumentIssuedSubjectToCondition : Prop
+  adverseAdministrativeDecisionNoticeReceived : Prop
+
+def FCASection133AppealEligible (f : FCASection133AppealEligibilityFacts) : Prop :=
+  f.applicationRefused ∨ f.instrumentCancelled ∨
+    f.instrumentIssuedSubjectToCondition ∨ f.adverseAdministrativeDecisionNoticeReceived
+
+/-- FCA s 133(3): fresh evidence is admissible only with a reasonable
+explanation for not presenting it to the Registrar timeously and sufficient
+opportunity for the Registrar to verify and answer it. -/
+structure FCASection133FreshEvidenceFacts where
+  evidenceNotBeforeRegistrar : Prop
+  reasonableExplanationForLatePresentation : Prop
+  registrarGivenSufficientOpportunityToVerifyAndRespond : Prop
+
+def FCASection133FreshEvidenceAdmissible (f : FCASection133FreshEvidenceFacts) : Prop :=
+  f.evidenceNotBeforeRegistrar →
+    (f.reasonableExplanationForLatePresentation ∧
+      f.registrarGivenSufficientOpportunityToVerifyAndRespond)
+
+/-- Firearms Control Regulations reg 91: filing, response and decision
+clocks are represented separately. Late filing requires condonation on
+good cause; the appeal is not treated as an automatic stay. -/
+structure FCARegulation91AppealFacts where
+  appealLodged : Prop
+  appealWithin90DaysOfRegistrarDecision : Prop
+  lateAppealCondonedOnGoodCause : Prop
+  appealNoticeInAnnexureAForm : Prop
+  decisionAndDateIdentified : Prop
+  groundsOfAppealIdentified : Prop
+  writtenSubmissionsAttached : Prop
+  regulation89cNotificationAttached : Prop
+  receiptAcknowledgedInWriting : Prop
+  decisionMakingOfficialNotifiedAndDocumentsSupplied : Prop
+  officialResponseWithin21Days : Prop
+  appealFinalisedWithin45DaysAfter21DayPeriod : Prop
+  outcomeNotifiedWithin14DaysOfDecision : Prop
+  boardRequestedOralSubmissions : Prop
+  bothPartiesGivenOpportunityForOralSubmissions : Prop
+
+def FCARegulation91AppealCompliant (f : FCARegulation91AppealFacts) : Prop :=
+  f.appealLodged →
+    ((f.appealWithin90DaysOfRegistrarDecision ∨ f.lateAppealCondonedOnGoodCause) ∧
+      f.appealNoticeInAnnexureAForm ∧ f.decisionAndDateIdentified ∧
+      f.groundsOfAppealIdentified ∧ f.writtenSubmissionsAttached ∧
+      f.regulation89cNotificationAttached ∧ f.receiptAcknowledgedInWriting ∧
+      f.decisionMakingOfficialNotifiedAndDocumentsSupplied ∧
+      f.officialResponseWithin21Days ∧
+      f.appealFinalisedWithin45DaysAfter21DayPeriod ∧
+      f.outcomeNotifiedWithin14DaysOfDecision ∧
+      (f.boardRequestedOralSubmissions →
+        f.bothPartiesGivenOpportunityForOralSubmissions))
+
+/-- FCA s 133(4): an appeal pending before the Board does not, by itself,
+excuse compliance with the Act. -/
+def FCASection133PendingAppealNoSuspension
+    (appealPending : Prop) (statutoryObligationContinues : Prop) : Prop :=
+  appealPending → statutoryObligationContinues
+
+/-- FCA s 104(1): on a s 102 declaration, the person's competency
+certificates, licences, authorisations and permits cease to be valid from
+the declaration date. An appeal does not suspend unfitness. The 2006
+muzzle-loading extensions remain outside this operative firearm-only model. -/
+structure FCASection104StatusFacts where
+  personDeclaredUnfitUnderSection102 : Prop
+  instrumentsCeaseToBeValidFromDeclarationDate : Prop
+  appealNoted : Prop
+  unfitnessRemainsPendingAppeal : Prop
+
+def FCASection104StatusCompliant (f : FCASection104StatusFacts) : Prop :=
+  f.personDeclaredUnfitUnderSection102 →
+    (f.instrumentsCeaseToBeValidFromDeclarationDate ∧
+      (f.appealNoted → f.unfitnessRemainsPendingAppeal))
+
+/-- FCA s 104(2): instruments, firearms and ammunition must be surrendered
+to the nearest police station within 24 hours of unfitness. -/
+structure FCASection104SurrenderFacts where
+  personDeclaredUnfitUnderSection102 : Prop
+  instrumentsSurrenderedWithin24Hours : Prop
+  firearmsSurrenderedWithin24Hours : Prop
+  ammunitionSurrenderedWithin24Hours : Prop
+
+def FCASection104SurrenderCompliant (f : FCASection104SurrenderFacts) : Prop :=
+  f.personDeclaredUnfitUnderSection102 →
+    (f.instrumentsSurrenderedWithin24Hours ∧
+      f.firearmsSurrenderedWithin24Hours ∧ f.ammunitionSurrenderedWithin24Hours)
+
+/-- FCA s 104(3), operative firearm-only text: following an unsuccessful
+appeal disposal is due within 60 days of finalisation; with no appeal the
+clock runs from receipt of the Registrar's written notice. Good-cause
+extension is modelled separately from timely disposal. -/
+structure FCASection104DisposalFacts where
+  firearmSurrendered : Prop
+  appealLodged : Prop
+  appealUnsuccessful : Prop
+  appealFinalised : Prop
+  noAppealLodged : Prop
+  registrarWrittenNoticeReceived : Prop
+  disposedWithinApplicable60Days : Prop
+  registrarExtendedPeriodOnGoodCause : Prop
+  60DayPeriodExpiredWithoutDisposal : Prop
+  firearmAndAmmunitionForfeitedToState : Prop
+
+def FCASection104DisposalCompliant (f : FCASection104DisposalFacts) : Prop :=
+  (f.firearmSurrendered ∧ f.appealLodged ∧ f.appealUnsuccessful ∧ f.appealFinalised →
+    (f.disposedWithinApplicable60Days ∨ f.registrarExtendedPeriodOnGoodCause)) ∧
+  (f.firearmSurrendered ∧ f.noAppealLodged ∧ f.registrarWrittenNoticeReceived →
+    (f.disposedWithinApplicable60Days ∨ f.registrarExtendedPeriodOnGoodCause)) ∧
+  (f.60DayPeriodExpiredWithoutDisposal → f.firearmAndAmmunitionForfeitedToState)
+
+/-- FCA s 104(4) additional-licence lapse rule and s 104(5)–(6) relief:
+an additional licence lapses if no replacement application is made within
+30 days of the relevant appeal milestone; set-aside decisions require
+return of items; after five years a fresh application may be made subject
+to s 9(3)(b) and the Act. -/
+structure FCASection104ReliefFacts where
+  holderOfAdditionalLicence : Prop
+  appealTimeElapsedWithoutAppeal : Prop
+  appealFinalisedWithoutAffectingUnfitness : Prop
+  newLicenceApplicationWithin30Days : Prop
+  additionalLicenceLapses : Prop
+  unfitnessDecisionSetAside : Prop
+  seizedOrSurrenderedItemsReturned : Prop
+  fiveYearsElapsedFromUnfitnessDecision : Prop
+  newApplicationMadeInAccordanceWithAct : Prop
+
+def FCASection104ReliefCompliant (f : FCASection104ReliefFacts) : Prop :=
+  (f.holderOfAdditionalLicence ∧
+      (f.appealTimeElapsedWithoutAppeal ∨ f.appealFinalisedWithoutAffectingUnfitness) ∧
+      ¬ f.newLicenceApplicationWithin30Days → f.additionalLicenceLapses) ∧
+  (f.unfitnessDecisionSetAside → f.seizedOrSurrenderedItemsReturned) ∧
+  (f.fiveYearsElapsedFromUnfitnessDecision →
+    f.newApplicationMadeInAccordanceWithAct)
+
+/- The Domestic Violence Act s 3A private-residence entry power is/- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
 for this FCA s 110 / CPA Chapter 2 route, and this route does not enlarge
 the limited interrogation-and-statement purpose of DVA s 3A. -/
