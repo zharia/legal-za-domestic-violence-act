@@ -94,3 +94,13 @@ The original Act and the relevant 2021 amending provisions for DVA ss 2–3 have
 
 - Original Act 116 of 1998, GG 19537, printed folio 6: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf (PDF page 4).
 - Act 14 of 2021, GG 45824, printed pp. 18, 20 and 22: https://www.justice.gov.za/legislation/acts/2021-014.pdf (PDF pages 9–11).
+
+
+## Gazette-verified transcription corrections — 20 December 2026
+
+The targeted page-image comparison identified and corrected two defects in `source/domestic-violence-act-116-of-1998.md`:
+
+1. **s 3(2):** the enacted Act 14/2021 text on GG 45824, printed p. 20, reads “whom they on reasonable grounds believe of having committed”. The working transcription incorrectly read “who they”. The transcription now reads “whom they”.
+2. **s 3(3)(b)(iii) and (c):** the Gazette sets the final words of paragraph (b)(iii) as “if applicable; and” and begins a separate paragraph (c), “provide such further assistance as contemplated in section 18B”. The working transcription had run “(c)” into the end of paragraph (b)(iii). The paragraph break and separate (c) label are now restored.
+
+These are transcription and paragraph-structure corrections only. They do not alter the existing interpretation of the discretionary/mandatory arrest distinction or the non-SAPS assistance duty. Source: Act 14 of 2021, GG 45824, printed p. 20, PDF page 10, https://www.justice.gov.za/legislation/acts/2021-014.pdf. The full s 2–3 redline remains open.
