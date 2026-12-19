@@ -611,6 +611,33 @@ def NIAssistanceDocumentationCompliant
   f.complainantInformedOfMedicalAndShelterOptions
 
 
+
+/-! ## Topic 11 — general assistance, criminal docket and referral -/
+
+/-- Topic 11(1)–(5): a member receiving a criminal charge must open and
+register a docket for investigation and may not divert the complainant to
+counselling/conciliation instead. Reasonably required assistance is
+rendered, the external NI 2/2012 victim-empowerment procedure is followed,
+and any family/friend support contact is limited to reasonable cases. -/
+structure NIGeneralAssistanceFacts where
+  assistanceReasonablyRequired : Prop
+  assistanceRendered : Prop
+  criminalChargeLaid : Prop
+  docketOpenedAndRegisteredForInvestigation : Prop
+  complainantDivertedToCounsellingOrConciliationInsteadOfDocket : Prop
+  familyOrFriendContactedForSupport : Prop
+  familyOrFriendContactReasonable : Prop
+  nationalInstruction2Of2012VictimEmpowermentProcedureFollowed : Prop
+
+def NIGeneralAssistanceCompliant (f : NIGeneralAssistanceFacts) : Prop :=
+  (f.assistanceReasonablyRequired → f.assistanceRendered) ∧
+    (f.criminalChargeLaid →
+      (f.docketOpenedAndRegisteredForInvestigation ∧
+        ¬ f.complainantDivertedToCounsellingOrConciliationInsteadOfDocket)) ∧
+    (f.familyOrFriendContactedForSupport →
+      f.familyOrFriendContactReasonable) ∧
+    f.nationalInstruction2Of2012VictimEmpowermentProcedureFollowed
+
 /-! ## Topics 12–13 — shelter, medical treatment and assistance records -/
 
 /-- Topic 12(2): shelter support includes supplying local provider particulars,
