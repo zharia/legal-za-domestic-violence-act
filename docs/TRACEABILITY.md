@@ -212,3 +212,6 @@ The 2026 parliamentary questions' phrase “directives of section 19A and sectio
 
 
 The Act 31 of 2008 chronology locator has been corrected against the official Gazette: GG 31579, 5 November 2008 (assent 1 November 2008; commencement 9 August 2010). The earlier GG 31642 / 24 November 2008 citation was erroneous and is superseded in the typed chronology and source register.
+
+
+The delegated-instrument register also proves the R.3289 Gazette publication date (14 April 2023) falls after the s 19A(2) twelve-month date (25 January 2023). It does not infer the prior parliamentary submission date from publication; the Ministerial submission/receipt record and any s 19A(2)(b) report remain outstanding.
