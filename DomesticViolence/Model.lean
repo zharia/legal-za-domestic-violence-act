@@ -888,6 +888,14 @@ def Section2AssistanceAssessment.Compliant
       (a.criminalComplaintRightApplicable →
         a.criminalComplaintRightExplained)))
 
+/-- Evidence quality is tracked separately from statutory compliance:
+the Act's reasonableness qualifier does not itself impose a freestanding
+written-reasons or source-register duty. -/
+def Section2AssistanceAssessment.EvidenceBacked
+    (a : Section2AssistanceAssessment) : Prop :=
+  a.noticeReasonablenessAssessment.Valid ∧
+  a.explanationReasonablenessAssessment.Valid
+
 theorem section2_assistance_duty_is_not_excused_by_notice_impossibility
     (a : Section2AssistanceAssessment)
     (h : a.Compliant) :
