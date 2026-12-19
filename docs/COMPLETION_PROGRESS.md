@@ -779,9 +779,9 @@ WholeAct.lean now has 25 unique typed external-statute keys, dependency-basis cl
 **Code verification:** commit 697a09a1be00cf47e7df7c8b12c367d9119ff03e passed pinned Lean CI run [50490238149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50490238149), including aggregate build, model inventory and unique-key assertions.
 
 
-## Section 1 definition coverage — all 51 terms (19 December 2026)
+## Section 1 definition coverage — all 52 terms (19 December 2026)
 
-The working consolidated section 1 text's 51 defined terms are now mapped to a Lean declaration, type or predicate in source/section-1-definitions-coverage-matrix.md. The related-person definition was newly formalised as three separate alternatives: family membership, household membership, or court-assessed close relationship. The latter does not inherit the shared-residence condition from the separate domestic-relationship route. Positive/negative regressions cover each route and reject absent/incomplete judicial assessment.
+The working consolidated section 1 text's 52 defined terms are now mapped to a Lean declaration, type or predicate in source/section-1-definitions-coverage-matrix.md. The former matrix omitted “capture”; its existing Lean predicate `IsDvaCapture` is now included. The related-person definition was newly formalised as three separate alternatives: family membership, household membership, or court-assessed close relationship. The latter does not inherit the shared-residence condition from the separate domestic-relationship route. Positive/negative regressions cover each route and reject absent/incomplete judicial assessment.
 
 **Code verification:** commit 2d69e442f5d7f44749a9816e4a1bec0b198366ac passed pinned Lean CI run [50490805302](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50490805302), including aggregate build and model inventory. A5 is now PARTIAL (term-level coverage complete against the working consolidation); incorporated external enactment versions/effective intervals and cross-section use remain open under E2 and B1–B10.
 
@@ -1548,7 +1548,7 @@ Created `source/section-1-lineage-audit.md` and updated the original Gazette rec
 
 - Created `source/section-1-definition-identity-crosswalk.md` using the official original Act Gazette and the official 2021 Amendment Act Gazette.
 - Accounted for all 24 original identities: 3 deleted (arm, dangerous weapon, standalone stalking) and 21 continuing identities. “Continuing” does not mean textually unchanged; the crosswalk classifies the material revisions.
-- Identified 30 new defined-term identities in the 2021 replacement. The resulting 51-term count matches the existing section 1 coverage matrix.
+- Identified 31 new defined-term identities in the 2021 replacement. The resulting 52-term count is now reflected in the corrected section 1 coverage matrix.
 - Recorded the 2008 “court” definition substitution as a distinct historical event effective 9 August 2010; did not infer a DVA-specific transitional effect from general Act 31 provisions.
 - No Lean source changed. The increment is identity/count reconciliation, not a complete word-level redline, legal review or source-fidelity certification.
 
