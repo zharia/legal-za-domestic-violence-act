@@ -355,6 +355,15 @@ theorem section18_initial_submission_verification_requires_saps_record
     (h : Section18InitialSubmissionsFullyVerified e) :
     e.sapsFirstParliamentarySubmissionRecordObtained := h.2.2.2.2.2.2.2.2.1
 
+theorem section18_initial_submissions_met_historical_deadline
+    (e : Section18InitialSubmissionEvidence)
+    (h : Section18InitialSubmissionsFullyVerified e) :
+    e.ndppFirstSubmissionBy15June2000Verified ∧
+      e.sapsFirstSubmissionBy15June2000Verified := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hNdpp,hSaps⟩
+  exact ⟨hNdpp,hSaps⟩
+
+
 inductive Section18ReportingAuthority
   | secretariat
   | nationalCommissioner
