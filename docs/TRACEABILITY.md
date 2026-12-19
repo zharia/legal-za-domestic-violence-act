@@ -774,3 +774,15 @@ Act 14 of 2021 s 9 expressly substitutes s 5 as amended by Act 55 of 2003; s 2 s
 | s 18 | Original Independent Complaints Directorate and statutory reporting text | Original Gazette; compare Act 1 of 2011 and Act 14 of 2021 | Historical/current distinction recorded |
 | ss 20–22 | Consequential CPA amendment; repeal/savings; commencement | Original Gazette, printed folio 20 | Structure indexed; full legal effect and later transitional interaction remain open |
 
+
+
+
+## DVA s 1 amendment lineage — A1/A2 (19 December 2026)
+
+| DVA anchor | Amending provision | Effective interval | Evidence / model boundary | Status |
+|---|---|---|---|---|
+| s 1, complete text | Act 14 of 2021 s 2 | 14 April 2023 onward | Whole-section substitution expressly of s 1 as amended by Act 31 of 2008; official GG 45824, printed pp. 4–18; see `source/section-1-lineage-audit.md` | Lineage established; full definition-level redline open |
+| s 1, “court” | Act 31 of 2008, Schedule 1 item 1 | 9 August 2010 to 14 April 2023 | Substitution removing the former family-court alternative; then superseded by the whole-section 2021 replacement | Historical version identified; full text collation open |
+| s 1, original definition sequence | Act 116 of 1998, s 1 | 15 December 1999 to the 2008 amendment commencement boundary only for the affected definition; other original wording persists until 2021 substitution | Original Gazette s 1, printed folios 2–6; original definitions (i)–(xxiv) | Original source indexed; exhaustive redline open |
+
+**Boundary note:** Act 14 of 2021 s 2 is a complete replacement, not a set of additive definition patches. Examples of its visible deletions/revisions/additions are documented in the source audit but are not represented as exhaustive. The s 6A commencement exception does not defer s 1's 14 April 2023 commencement.
