@@ -1120,6 +1120,95 @@ example (f : Section14RepresentationFacts)
     (hParty : f.partyToProceedings) :
     Section14RepresentationEntitlement f := hParty
 
+
+/-- Section 15(1): a court's finding of frivolous conduct independently
+supports the discretionary costs gateway. -/
+example :
+    Section15DiscretionaryCostsPermitted
+      { costsOrderedAgainstParty := True
+        conductAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          frivolousConductDetermined := True
+          vexatiousConductDetermined := False
+          unreasonableConductDetermined := False } } := by
+  simp [Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined]
+
+/-- Section 15(1): vexatious conduct is an independent alternative. -/
+example :
+    Section15DiscretionaryCostsPermitted
+      { costsOrderedAgainstParty := True
+        conductAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          frivolousConductDetermined := False
+          vexatiousConductDetermined := True
+          unreasonableConductDetermined := False } } := by
+  simp [Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined]
+
+/-- Section 15(1): unreasonable conduct is an independent alternative. -/
+example :
+    Section15DiscretionaryCostsPermitted
+      { costsOrderedAgainstParty := True
+        conductAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          frivolousConductDetermined := False
+          vexatiousConductDetermined := False
+          unreasonableConductDetermined := True } } := by
+  simp [Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined]
+
+/-- Section 15(1): the conduct conclusion must be judicial; a party's
+own characterisation cannot satisfy the court's statutory satisfaction. -/
+example :
+    ¬ Section15DiscretionaryCostsPermitted
+      { costsOrderedAgainstParty := True
+        conductAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .applicant
+          frivolousConductDetermined := True
+          vexatiousConductDetermined := False
+          unreasonableConductDetermined := False } } := by
+  simp [Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined]
+
+/-- Evidence-record sufficiency is audited separately and is not silently
+added to section 15(1)'s statutory permission condition. -/
+example :
+    Section15DiscretionaryCostsPermitted
+      { costsOrderedAgainstParty := True
+        conductAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          frivolousConductDetermined := True
+          vexatiousConductDetermined := False
+          unreasonableConductDetermined := False } } := by
+  simp [Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined]
+
 /-- Section 15(2): final-order issuance triggers the mandatory respondent
 costs order across each statutory cost category. -/
 example (f : Section15MandatoryFinalOrderCosts)
