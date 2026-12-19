@@ -744,3 +744,8 @@ Compile-time counts and targeted assertions cover the new Forms 5, 7–10, 12–
 R.7372's regulation 1(1) “sign” amendment is now sourced and modelled with a distinct affixing/appending condition, and the ontology and source supplement are reconciled. Regression rejects a detached mark. Form 6A now has explicit applicability classes, office-use-only privacy metadata, and fixed multiplicity: four affected-person rows and two witness rows. Forms 1–42 have field/content inventories; Form 6A remains a separate 53-field schema. Exact field datatypes, requiredness, validation and end-to-end non-service data-flow proof remain open.
 
 **Code verification:** commit b4bf75f43108e327b9156a96eeae25431201d46f passed pinned Lean CI run [50488387767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488387767), including aggregate build and executable inventory. Subsequent changes in this batch are documentation/ontology-only.
+
+
+## Form 6A typed field schema — 19 December 2026
+
+Form6AField now has a total data-type mapping for all 53 semantic fields, in addition to group, applicability, office-use-only privacy and fixed-row multiplicity. Data classes distinguish names, identity/date, controlled choices, free text, addresses, telephone/email/contact/social-media, yes/no, attachment, person/witness rows, signature/mark, date and oath place. Regression examples cover representative field types. Exact controlled-choice values, requiredness, validation and end-to-end proof that no field enters respondent service remain open.
