@@ -1890,6 +1890,131 @@ example :
         paragraph10_3ActionTaken := False } := by
   simp [NIPrivatePremisesEntryRecordCompliant]
 
+/-- Topic 10(2)(a)–(b): the no-warrant entry route requires both the
+reported violent-offence information and a SAPS-member suspicion that an
+information-holder is in the private residence. -/
+example :
+    NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        personWhoMayFurnishInformationInPrivateResidence := True
+        entryWithoutWarrantUnderParagraph10_2 := True
+        entryForInterrogationAndStatementOnly := True
+        audibleDemandForAdmission := True
+        purposeOfEntryAnnounced := True
+        occupierRefusesAdmission := True
+        forceUsed := True
+        forceNecessityAssessment := {
+          basis := {
+            circumstancesConsidered := True
+            lessIntrusiveAlternativesConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          necessary := True } } := by
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    NecessityAssessment.Determined]
+
+/-- The paragraph 10(2) power is permissive: a qualifying assessment does
+not itself compel entry. -/
+example :
+    NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        personWhoMayFurnishInformationInPrivateResidence := True
+        entryWithoutWarrantUnderParagraph10_2 := False
+        entryForInterrogationAndStatementOnly := False
+        audibleDemandForAdmission := False
+        purposeOfEntryAnnounced := False
+        occupierRefusesAdmission := False
+        forceUsed := False
+        forceNecessityAssessment := {
+          basis := {
+            circumstancesConsidered := False
+            lessIntrusiveAlternativesConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          necessary := False } } := by
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    NecessityAssessment.Determined]
+
+/-- A suspicion attributed to a non-SAPS actor cannot support this
+Instruction's paragraph 10(2) entry route. -/
+example :
+    ¬ NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .adultReporter
+          reasonableSuspicionFound := True }
+        personWhoMayFurnishInformationInPrivateResidence := True
+        entryWithoutWarrantUnderParagraph10_2 := True
+        entryForInterrogationAndStatementOnly := True
+        audibleDemandForAdmission := True
+        purposeOfEntryAnnounced := True
+        occupierRefusesAdmission := False
+        forceUsed := False
+        forceNecessityAssessment := {
+          basis := {
+            circumstancesConsidered := False
+            lessIntrusiveAlternativesConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          necessary := False } } := by
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    NecessityAssessment.Determined]
+
+/-- Force is not authorised merely because entry is refused: the force
+assessment must be determined by the SAPS member and find necessity. -/
+example :
+    ¬ NIPrivatePremisesEntryCompliant
+      { informationOfViolentOffenceAgainstComplainant := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        personWhoMayFurnishInformationInPrivateResidence := True
+        entryWithoutWarrantUnderParagraph10_2 := True
+        entryForInterrogationAndStatementOnly := True
+        audibleDemandForAdmission := True
+        purposeOfEntryAnnounced := True
+        occupierRefusesAdmission := True
+        forceUsed := True
+        forceNecessityAssessment := {
+          basis := {
+            circumstancesConsidered := True
+            lessIntrusiveAlternativesConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          necessary := False } } := by
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    NecessityAssessment.Determined]
+
 /-- Topic 10(3)(c): where the instruction's SAPS-member suspicion threshold
 is met for multiple respondents, all must be arrested. -/
 example :
