@@ -144,3 +144,8 @@ Section 18(2) is modelled in `DomesticViolence/Prosecution.lean`; the new eviden
 ### National Instruction 7/1999 V04.00 source audit
 
 The official SAPS V04.00 PDF (57 pages, 21 numbered topics; effective 24 April 2023) and R.3364/GG 48517 are mapped in source/national-instruction-7-1999-v04-source-audit.md. Existing typed models in DomesticViolence/NationalInstruction.lean cover selected operational clusters only. DomesticViolence/NationalInstructionAudit.lean explicitly records the paragraph 8(5)(b) penalty conflict with DVA s 17(4), and the paragraph 10(3)(c) arrest-threshold wording against DVA s 3(2); paragraph 10(2) entry wording is also distinguished from s 3A. Full paragraph-level forward/reverse traceability is not yet achieved; C8 remains open.
+
+
+### R.3281 and R.3283 instrument traceability
+
+R.3281 is mapped in source/r3281-ecsp-tariff-source-audit.md to three tariff events and s 5B(9)–(10); DomesticViolence/Instruments.lean models event, enabling paragraph, amount, VAT, effective date, initial payer and separate judicial cost-allocation/refund logic. R.3283 is mapped in source/r3283-weapon-value-source-audit.md to s 9(3); the dated R200 determination is modelled in Instruments.lean and the threshold/other forfeiture grounds in Sanctions.lean. Official Justice index searches found no later instrument through 19 December 2026; this is a bounded search, with future Gazette currency checks retained.
