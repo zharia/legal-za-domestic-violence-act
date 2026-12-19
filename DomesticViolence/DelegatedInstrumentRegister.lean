@@ -135,30 +135,32 @@ theorem r7372_submission_is_after_section19a_deadline :
 /-- This record keeps the underlying submission document and the separate
 Ministerial failure-report obligation open even though the corrected ATC
 provides evidence of a late parliamentary tabling event. -/
-structure R7372Section19AEvidence where
+structure Section19ARegulationsReportingEvidence where
   correctedAtcEntryIdentifiesR7372 : Prop
-  underlyingSubmissionPaperAndReceiptObtained : Prop
+  underlyingR7372SubmissionPaperAndReceiptObtained : Prop
+  initialNecessaryRegulationsSubmissionDateVerified : Prop
   ministerFailureReportBy28February2023Obtained : Prop
   ministerFailureReportReasonsVerified : Prop
   subsequentReportsAtParliamentDeterminedIntervalsObtained : Prop
 
-def R7372Section19AReportingEvidenceComplete
-    (e : R7372Section19AEvidence) : Prop :=
+def Section19ARegulationsReportingEvidenceComplete
+    (e : Section19ARegulationsReportingEvidence) : Prop :=
   e.correctedAtcEntryIdentifiesR7372 ∧
-  e.underlyingSubmissionPaperAndReceiptObtained ∧
+  e.underlyingR7372SubmissionPaperAndReceiptObtained ∧
+  e.initialNecessaryRegulationsSubmissionDateVerified ∧
   e.ministerFailureReportBy28February2023Obtained ∧
   e.ministerFailureReportReasonsVerified ∧
   e.subsequentReportsAtParliamentDeterminedIntervalsObtained
 
 theorem r7372_corrected_atc_record_is_required
-    (e : R7372Section19AEvidence)
-    (h : R7372Section19AReportingEvidenceComplete e) :
+    (e : Section19ARegulationsReportingEvidence)
+    (h : Section19ARegulationsReportingEvidenceComplete e) :
     e.correctedAtcEntryIdentifiesR7372 := h.1
 
 theorem r7372_section19a_failure_report_is_separate
-    (e : R7372Section19AEvidence)
-    (h : R7372Section19AReportingEvidenceComplete e) :
-    e.ministerFailureReportBy28February2023Obtained := h.2.2.1
+    (e : Section19ARegulationsReportingEvidence)
+    (h : Section19ARegulationsReportingEvidenceComplete e) :
+    e.ministerFailureReportBy28February2023Obtained := h.2.2.2.1
 
 theorem dva_delegated_register_has_twelve_entries :
     dvaDelegatedInstrumentRegister.length = 12 := by decide
