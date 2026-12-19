@@ -338,6 +338,7 @@ structure FCASection102RegistrarDecisionFacts where
   reasonableOpportunityToAdvanceReasons : Prop
   matterDulyConsidered : Prop
   registrarSatisfiedPersonIsUnfitOnSection102_1Ground : Prop
+  firearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 : Prop
 
 def FCASection102RegistrarDecisionCompliant
     (f : FCASection102RegistrarDecisionFacts) : Prop :=
@@ -346,7 +347,8 @@ def FCASection102RegistrarDecisionCompliant
       f.noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace ∧
       f.reasonableOpportunityToAdvanceReasons ∧
       f.matterDulyConsidered ∧
-      f.registrarSatisfiedPersonIsUnfitOnSection102_1Ground)
+      f.registrarSatisfiedPersonIsUnfitOnSection102_1Ground ∧
+      ¬ f.firearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2)
 
 /-- Act 28 of 2006 s 30(f) proposed replacement of FCA s 102(2)(c).
 SAFLII/Juta identify this text as subject to proclamation. Keep its
@@ -370,15 +372,15 @@ s 102(2)(e) and the s 102(2A) non-attendance inquiry power are recorded as
 enacted-but-uncommenced provisions, not current operative law. -/
 structure FCASection102UncommencedAmendmentFacts where
   declarationIssued : Prop
-  declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 : Prop
+  muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 : Prop
   inquiryProceedsAtNotifiedTime : Prop
   proofNoticeDulyDeliveredOrTendered : Prop
   personCompliesWithNotice : Prop
 
-def FCASection102UncommencedPriorCourtSafeguard
+def FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard
     (f : FCASection102UncommencedAmendmentFacts) : Prop :=
   f.declarationIssued →
-    ¬ f.declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2
+    ¬ f.muzzleLoadingFirearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2
 
 def FCASection102UncommencedInquiryMayProceed
     (f : FCASection102UncommencedAmendmentFacts) : Prop :=
