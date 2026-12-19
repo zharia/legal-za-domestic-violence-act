@@ -993,6 +993,120 @@ def NIIncidentRecordControlsCompliant (f : NIIncidentRecordControls) : Prop :=
      f.domesticViolenceRegisterUpdated ∧
      f.docketAndProcessFileControlMaintained)
 
+
+/-! ## Topic 16 — incident registers, municipal transfer and file control -/
+
+/-- Topic 16(1), (8): every reported incident creates a SAPS 508(b) entry
+under station-commander accuracy oversight. Every attended complainant
+also requires a completed SAPS 508(a) and a new, fully completed 508(b)
+entry even where a previous entry exists. Protection-order receipt and
+reported breach each create a new fully completed register entry. -/
+structure NIIncidentRegisterEntryFacts where
+  incidentReportedToPoliceStation : Prop
+  stationCommanderEnsuresRegisterAccuracy : Prop
+  SAPS508bEntryMade : Prop
+  complainantAttendedTo : Prop
+  SAPS508aCompleted : Prop
+  priorEntryExists : Prop
+  newSAPS508bEntryMadeForAttendance : Prop
+  allColumnsCompletedForAttendance : Prop
+  protectionOrderReceived : Prop
+  newSAPS508bEntryMadeForProtectionOrder : Prop
+  allColumnsCompletedForProtectionOrder : Prop
+  breachReported : Prop
+  newSAPS508bEntryMadeForBreach : Prop
+  allColumnsCompletedForBreach : Prop
+  safetyMonitoringNoticeReceived : Prop
+  SAPS264ProcessRegisterEntryMadeBeforeFiling : Prop
+  StandingOrderGeneral307ProcedureFollowed : Prop
+
+def NIIncidentRegisterEntryCompliant
+    (f : NIIncidentRegisterEntryFacts) : Prop :=
+  (f.incidentReportedToPoliceStation →
+    (f.SAPS508bEntryMade ∧ f.stationCommanderEnsuresRegisterAccuracy)) ∧
+  (f.complainantAttendedTo →
+    (f.SAPS508aCompleted ∧ f.newSAPS508bEntryMadeForAttendance ∧
+      f.allColumnsCompletedForAttendance)) ∧
+  (f.protectionOrderReceived →
+    (f.newSAPS508bEntryMadeForProtectionOrder ∧
+      f.allColumnsCompletedForProtectionOrder)) ∧
+  (f.breachReported →
+    (f.newSAPS508bEntryMadeForBreach ∧
+      f.allColumnsCompletedForBreach)) ∧
+  (f.safetyMonitoringNoticeReceived →
+    (f.SAPS264ProcessRegisterEntryMadeBeforeFiling ∧
+      f.StandingOrderGeneral307ProcedureFollowed))
+
+/-- Topic 16(2): a municipal-police first report is transferred into the
+SAPS register in red ink, with the municipal monthly serial in column 6,
+and a docket registered on CAS. If the complainant has no SAPS 508(a) copy,
+the member contacts the municipal office for one. -/
+structure NIMunicipalPoliceIncidentTransferFacts where
+  complainantLaysChargeAfterMunicipalPoliceReport : Prop
+  copyRequestedFromComplainant : Prop
+  municipalSAPS508aCopyAvailable : Prop
+  copyObtained : Prop
+  municipalOfficeContactedForCopy : Prop
+  incidentEnteredInRedInk : Prop
+  municipalMonthlySerialRecordedInColumn6 : Prop
+  docketOpenedAndRegisteredOnCAS : Prop
+
+def NIMunicipalPoliceIncidentTransferCompliant
+    (f : NIMunicipalPoliceIncidentTransferFacts) : Prop :=
+  f.complainantLaysChargeAfterMunicipalPoliceReport →
+    (f.copyRequestedFromComplainant ∧
+      (f.municipalSAPS508aCopyAvailable →
+        f.copyObtained) ∧
+      (¬ f.municipalSAPS508aCopyAvailable →
+        f.municipalOfficeContactedForCopy) ∧
+      f.incidentEnteredInRedInk ∧
+      f.municipalMonthlySerialRecordedInColumn6 ∧
+      f.docketOpenedAndRegisteredOnCAS)
+
+/-- Topic 16(3)–(7), (9)–(10): monthly 39/4/2/3 incident files, reasons
+where no charge/arrest follows attendance, protection-order/notice/warrant
+files under 39/4/3/1, SAPS 264 registration, after-hours accessibility,
+inspection and approved disposal. -/
+structure NIIncidentFileControlFacts where
+  incidentDocumentedOnSAPS508a : Prop
+  monthlyIncidentFileOpened : Prop
+  monthlyIncidentFileReferenceCorrect : Prop
+  monthRecordedInFileReference : Prop
+  allMonthlySAPS508aFormsFiled : Prop
+  noChargeOrArrestAfterSceneAttendance : Prop
+  reasonsRecordedInPocketBook : Prop
+  reasonsRecordedInOccurrenceBook : Prop
+  protectionOrderOrNoticeOrWarrantReceived : Prop
+  separateProtectionOrderFileOpened : Prop
+  protectionOrderFileReferenceCorrect : Prop
+  caseNumberAllocatedToProtectionOrderFile : Prop
+  protectionOrderFileAccessibleAfterHours : Prop
+  SAPS264ProcessRegisterEntryMadeBeforeFiling : Prop
+  SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService : Prop
+  serviceStepsRecordedAndInspected : Prop
+  recordInspectionsPerformedUnderApplicablePrescripts : Prop
+  disposalAuthorisedByApprovedSchedule : Prop
+
+def NIIncidentFileControlCompliant
+    (f : NIIncidentFileControlFacts) : Prop :=
+  (f.incidentDocumentedOnSAPS508a →
+    (f.monthlyIncidentFileOpened ∧
+      f.monthlyIncidentFileReferenceCorrect ∧
+      f.monthRecordedInFileReference ∧
+      f.allMonthlySAPS508aFormsFiled)) ∧
+  (f.noChargeOrArrestAfterSceneAttendance →
+    (f.reasonsRecordedInPocketBook ∧ f.reasonsRecordedInOccurrenceBook)) ∧
+  (f.protectionOrderOrNoticeOrWarrantReceived →
+    (f.separateProtectionOrderFileOpened ∧
+      f.protectionOrderFileReferenceCorrect ∧
+      f.caseNumberAllocatedToProtectionOrderFile ∧
+      f.protectionOrderFileAccessibleAfterHours ∧
+      f.SAPS264ProcessRegisterEntryMadeBeforeFiling)) ∧
+  (f.SAPS5DiaryCopyAttachedToProtectionOrdersReceivedForService →
+    f.serviceStepsRecordedAndInspected) ∧
+  f.recordInspectionsPerformedUnderApplicablePrescripts ∧
+  (f.disposalAuthorisedByApprovedSchedule)
+
 /-- Topic 19: monthly incident reports are distinct from the misconduct
 returns in topics 17–18. -/
 structure NIIncidentMonthlyReportingFacts where
