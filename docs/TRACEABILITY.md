@@ -527,3 +527,8 @@ All 51 terms in the working consolidated text have a corresponding Lean declarat
 | DVA ss 2 and 4(3), plus standard families | Model.lean: evidence-backed assessments | source/open-textured-standards-audit.md | Verification.lean |
 
 The operative s 2, s 3A, s 4(3), s 4(5), s 8 breach, Schedule CPA s 40 and selected National Instruction/whole-Act entry paths use explicit actor-attributed assessments. The framework distinguishes substantive determination from evidence-record quality. Remaining modules still contain bare proposition fields and require migration.
+
+
+### National Instruction V04.00 topic 21 — implementation oversight and delegated authority
+
+Official printed p. 57. Lean: `NIProvincialImplementationOversightFacts` and `NIDivisionalCommissionerImplementationAuthorityFacts` in `DomesticViolence/NationalInstruction.lean`. The Provincial Commissioner monitors compliance and ensures disciplinary steps for identified member contraventions, with criminal charges where applicable. The Divisional Commissioner's SOP, monitoring and evaluation powers remain permissive; when exercised, the actor and scope must match the Instruction. Regressions distinguish conditional discipline/criminal response from discretionary SOP/monitoring action. Topic 21 is expanded, not a substitute for formalising cross-referenced instruments.
