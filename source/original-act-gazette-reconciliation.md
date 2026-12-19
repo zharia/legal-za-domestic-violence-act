@@ -88,3 +88,8 @@ The original s 2 and s 3 wording on GG 19537, printed folio 6, has been compared
 ## Sections 4–6 historical lineage — 20 December 2026
 
 Original DVA ss 4, 5 and 6 are located at GG 19537, printed folios 8–10. Section 5 was later amended by Act 55/2003 s 19 (inserting former s 5(1A), effective 31 March 2005) before Act 14/2021 s 9 substituted the whole section from 14 April 2023. Act 14/2021 s 7 substituted s 4 and s 11 substituted s 6; ss 4A and 5A–5C were inserted as new provisions. The detailed source-version and procedural delta record is source/sections-4-to-6-historical-text-lineage-audit.md. This tranche was compared against Gazette text layers; no claim of page-image inspection is made.
+
+
+## Sections 7–12 historical lineage — 20 December 2026
+
+Original DVA ss 7–12 are located in GG 19537, printed folios 10–16. Their operative version history is mapped against Act 14/2021 ss 13–18: s 7 is partially amended with new s 7(4A); s 8 is partially amended; s 9 is wholly substituted; s 10(1)–(2), s 11(2), and s 12(1)–(2) are substituted while their other subsections remain. These changes commenced on 14 April 2023. The original Gazette folios 10, 12, 14 and 16 were visually inspected, as were Act 14 folios 44, 46, 48, 50, 52 and 54. Two verified transcription defects were corrected in the working consolidated text: the s 9 heading is “Seizure of weapons”; s 7(4A)(a) says “specified magistrate’s court”. Full subsection deltas and verification limits: `source/sections-7-to-12-historical-text-lineage-audit.md`. This is a targeted source-lineage increment, not a complete token-level redline or closure of A1/A2.
