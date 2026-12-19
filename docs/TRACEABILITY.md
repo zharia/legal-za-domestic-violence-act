@@ -922,3 +922,10 @@ Detailed source audit: `source/act14-2021-sections-19-to-26-amendment-audit.md`.
 | s 20 | Act 14 of 2021 s 27, folio 64 and Schedule folio 66 | Schedule cross-reference; Schedule's four external-law amendments commence 14 Apr 2023. | Narrow DVA dependency register in separate Schedule audit; no external statute formalisation. |
 
 Act 14 s 28 supplies the temporal rule: s 19A commenced on publication (28 Jan 2022); the general commencement is 14 Apr 2023 except s 6A. Act 14 ss 19–28 do not amend DVA s 14 or s 18(4)(b), s 18(5)(c)–(d); the latter retain their Act 1 of 2011 history. Full source note: `source/act14-2021-sections-19-to-28-amendment-audit.md`. No Lean declarations or tests were changed in this increment.
+
+
+## Section 14 legal-representation continuity — 20 December 2026
+
+DVA s 14 (Act 116 of 1998, GG 19537) provides that any party to proceedings under the Act may be represented by a legal representative. The source audit `source/section-14-version-continuity-audit.md` checks the provision against the DVA amendment targets recorded for Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023; none targets s 14. The resulting 15 December 1999–present version interval is a bounded source finding, not certification of the complete amendment corpus.
+
+The existing `Section14RepresentationEntitlement` in `DomesticViolence/ProceedingsAndCosts.lean` maps the party condition to the entitlement, and `DomesticViolence/Verification.lean` contains a positive regression. The model does not impose a duty to retain counsel. A negative non-party regression and independent legal review remain outstanding.
