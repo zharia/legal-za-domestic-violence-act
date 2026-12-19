@@ -202,10 +202,10 @@ theorem related_person_close_route_requires_court_assessment
     (notFamily : ¬ e.familyMemberOfComplainant)
     (notHousehold : ¬ e.memberOfComplainantHousehold) :
     ∃ a, e.closeRelationshipAssessment = some a ∧ a.Valid := by
-  rcases h with hf | hh | hClose
+  rcases h with hf | hh | ⟨assessment, hAssessment, hValid⟩
   · exact False.elim (notFamily hf)
   · exact False.elim (notHousehold hh)
-  · exact ⟨hClose.1, hClose.2.1, hClose.2.2⟩
+  · exact ⟨assessment, hAssessment, hValid⟩
 
 inductive CommunicationType
   | nonElectronicCommunication
