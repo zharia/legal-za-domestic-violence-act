@@ -27,11 +27,10 @@ structure NIComplaintReceptionFacts where
   reportReceivedByCSCOrMember : Prop
   reportTreatedSeriously : Prop
   noComplainantTurnedAway : Prop
-  actionTakenUnderParagraph8 : Prop
 
 def NIComplaintReceptionCompliant (f : NIComplaintReceptionFacts) : Prop :=
   f.reportReceivedByCSCOrMember ∧ f.reportTreatedSeriously ∧
-    f.noComplainantTurnedAway ∧ f.actionTakenUnderParagraph8
+    f.noComplainantTurnedAway
 
 /-- Topic 10(2)(a)–(b): the no-warrant private-residence entry power
 has two cumulative gateways: information that an offence containing an
