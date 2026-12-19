@@ -2127,6 +2127,59 @@ example :
         communicatorFound := False } := by
   simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
 
+
+/-- Non-official-language route: where no communicator is initially
+available, reasonable steps that find one trigger the same conveyance route. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
+        route := .nonOfficialLanguageCommunicatorFoundAfterSearch
+        officialLanguageTranslationUsed := False
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := True
+        communicatorConveyedContents := True
+        reasonableStepsToFindCommunicator := True
+        communicatorFound := True } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- Non-official-language route: where no communicator is found, the
+member must nevertheless take all reasonable steps to locate one. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
+        route := .nonOfficialLanguageNoCommunicatorFound
+        officialLanguageTranslationUsed := False
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := True
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
 /-- Topic 14(4)(c)–(6): a CSC language-search record carries the CAS number
 where a docket is opened; refusal to sign invokes the witness certification. -/
 example :
