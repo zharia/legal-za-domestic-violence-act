@@ -275,3 +275,10 @@ The model distinguishes statutory activity and institution classes for educator 
 | s 1 court, clerk, sheriff, social worker, peace officer, SAPS member, capture, repository, prescribed, protection-order context | Definitions.lean | source/section-1-institutional-repository-definitions.md | Verification.lean |
 
 The model represents each imported office/qualification as an external evidence predicate and preserves the statutory appointment/registration provisions. Capture requires repository establishment, directive-prescribed manner and format, and actual storage. The section 6-specific exclusion of interim protection orders is explicit. This is a targeted mapping; external enactment currency and complete bidirectional traceability remain open.
+
+
+### Section 1 electronic disclosure and emergency monetary relief — 19 December 2026
+
+| s 1 electronic disclosure and emergency monetary relief | Definitions.lean | source/section-1-electronic-disclosure-emergency-relief-audit.md | Verification.lean |
+
+The three disclosure routes remain distinct; view/copy/download accessibility is required only for network storage and link disclosure. Emergency relief is modelled as alternative compensation and maintenance branches with their own statutory conditions. The source note documents all enumerated compensation heads and the maintenance beneficiary/duty/pending-proceedings conditions. The model does not determine quantum or grant discretion.
