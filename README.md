@@ -104,3 +104,10 @@ The model is a partial statutory formalisation. It does not complete the wider s
 The formalisation now includes principal section 7 protection-order prohibitions and ancillary relief, section 8 arrest-warrant and breach-response safeguards, and section 9 weapon seizure, custody, forfeiture and firearm-review duties. See [the source/model note](source/sections-7-9-protection-orders-warrants-weapons.md).
 
 This is partial coverage. External statutory interfaces, full prescribed-form and operational detail, sections 10–16 and independent legal review remain outstanding.
+
+
+## Sections 10–16 — procedure, service, costs and review
+
+A dedicated module models the principal variation/set-aside gates, hearing attendance and publication restrictions, service rules, legal-representation entitlement, costs and external appeal/review interfaces. The existing jurisdiction model is reused. See [the source/model note](source/sections-10-16-procedure-service-costs.md).
+
+These provisions remain partial pending detailed forms, external statutory procedure, complete scenarios and independent review.
