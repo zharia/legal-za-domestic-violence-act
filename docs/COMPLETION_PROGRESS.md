@@ -463,7 +463,7 @@ Added `Section18PolicyInstrumentEvidence` to `DomesticViolence/Prosecution.lean`
 
 Verified the official SAPS 57-page V04.00 PDF, amended by Consolidation Notice 06 of 2023 and effective 24 April 2023, together with R.3364 in Government Gazette 48517 (4 May 2023). Added source/national-instruction-7-1999-v04-source-audit.md with the complete 21-topic/page map, high-value operative clusters and explicit closure criteria.
 
-Added DomesticViolence/NationalInstructionAudit.lean, integrated into the aggregate library. It records two material conflicts rather than silently importing the National Instruction as controlling law: paragraph 8(5)(b) states a five-year sentence for failure to report under s 2B, while DVA s 17(4) provides a three-month maximum; paragraph 10(3)(c) describes mandatory arrest using “reasonably suspects”, while DVA s 3(2) uses reasonable-grounds belief. Paragraph 10(2)'s entry threshold wording is also separately represented against s 3A's physical-violence formulation. Regression examples preserve the distinction.
+Added DomesticViolence/NationalInstructionAudit.lean, integrated into the aggregate library. It records three material conflicts rather than silently importing the National Instruction as controlling law: paragraph 8(5)(b) states a five-year sentence for failure to report under s 2B, while DVA s 17(4) provides a three-month maximum; paragraph 10(3)(c) describes mandatory arrest using “reasonably suspects”, while DVA s 3(2) uses reasonable-grounds belief. Paragraph 10(2)'s entry threshold wording is also separately represented against s 3A's physical-violence formulation. Regression examples preserve the distinction.
 
 **C8 remains OPEN.** The existing NationalInstruction.lean remains a selected-cluster model, not a paragraph-by-paragraph formalisation of all 57 pages. Every numbered/lettered paragraph, form, role, deadline, exception and cross-referenced instruction still requires coverage and scenario tests; the discrepancies require authoritative legal/SAPS resolution. No interpretation has been silently chosen.
 
@@ -752,3 +752,8 @@ Form6AField now has a total data-type mapping for all 53 semantic fields, in add
 
 
 **Form 6A schema verification:** commit da44cc8d42037b61d4e2135f3b1b52fd4706e9eb passed pinned Lean CI run [50488628265](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488628265), including the exhaustive field mapping, fixed-row multiplicity, privacy and applicability regressions. The remaining D4 work is source-level requiredness/choice validation and end-to-end service-bundle isolation, not missing constructor coverage.
+
+
+## National Instruction V04.00 additional operational model batch — 19 December 2026
+
+Added typed predicates and regressions for station support-directory maintenance and member training; third-party telephone/in-person report dispatch and Form 2/Form 3 use; shelter/transport and medical/J88/SAPS 308 assistance; separate successful-service/non-service branches with 24-hour service attempt, 12-hour return and 48-hour expiry-report periods; SAPS 508(a)/(b), register and file controls; monthly incident reporting; and provincial monitoring/escalation. Conditionality was tightened so unsuccessful service does not require a successful-service return, and J88/SAPS 308 are required only where relevant. Source map: source/national-instruction-7-1999-v04-source-audit.md. C8 remains PARTIAL: all 57 pages still need paragraph-level dispositions and models, and three source discrepancies require authoritative resolution.
