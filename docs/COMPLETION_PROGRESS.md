@@ -1745,3 +1745,16 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Added source/sections-4-to-6-historical-text-lineage-audit.md and cross-referenced the A1 checklist.
 
 **Verification boundary:** source/documentation-only. Text-layer source comparison; no Gazette page images independently inspected for this tranche. No Lean, ontology or tests changed; no build/CI result is claimed. A1/A2 remain open for full page-image and paragraph redline, complete effective-version model, transitional/savings reconciliation and independent legal review.
+
+
+## Sections 7–12 historical text lineage and transcription correction — 20 December 2026
+
+**Checklist:** A1 and A2. **DVA anchors:** ss 7–12. **Acceptance advanced:** compare original provisions and effective amendment operations against the authoritative Gazette; preserve partial versus whole-section operations and correct verified transcription defects.
+
+- Reconciled original ss 7–12 in GG 19537, printed folios 10–16, with Act 14/2021 ss 13–18 in GG 45824, printed folios 44–54.
+- Recorded the exact operation for each provision: s 7 partial substitutions plus inserted s 7(4A); s 8 partial substitutions; s 9 whole-section substitution; s 10 subsections (1)–(2) only; s 11 subsection (2) only; and s 12 subsections (1)–(2) only. Preserved the continuing original subsections and the 14 April 2023 effective boundary.
+- Visually inspected original Gazette folios 10, 12, 14 and 16 and Act 14 Gazette folios 44, 46, 48, 50, 52 and 54.
+- Corrected two transcription defects in `source/domestic-violence-act-116-of-1998.md`: the s 9 heading now reflects the substituted “Seizure of weapons”; s 7(4A)(a) now reads “specified magistrate’s court”, matching Act 14 s 13(b).
+- Added `source/sections-7-to-12-historical-text-lineage-audit.md` and updated the original-Gazette reconciliation register, checklist and traceability.
+
+**Verification boundary:** primary-source and documentation increment with targeted visual page-image inspection. No Lean, ontology or tests changed. No build/test or exact-head CI success is claimed. This is not a complete character-level redline; retained text and the full Act's transitional/savings effects remain open under A1/A2.
