@@ -434,6 +434,147 @@ def NISafetyMonitoringExecutionCompliant
       f.observationsAndConversationsRecorded ∧
       f.expiryReportCompleted ∧ f.expiryReportSubmittedWithin48Hours)
 
+
+/-- Topic 15(1)(a)–(d): court-directed monitoring assignment, initial
+danger contact, respondent service/explanation, failure-to-serve assistance,
+timed returns and action records. The court's selected contact/visit modes
+remain conditional rather than being imposed as universal visits. -/
+structure NISafetyMonitoringAssignmentFacts where
+  noticeReceivedByStationCommander : Prop
+  memberAssignedImmediately : Prop
+  monitoringPeriodSpecified : Prop
+  regularElectronicContactOrdered : Prop
+  contactIntervalsFollowed : Prop
+  regularJointResidenceVisitsOrdered : Prop
+  visitsAndPrivateCommunicationFollowed : Prop
+  memberContactsComplainantAsSoonAsPossible : Prop
+  initialContactDetailsRecorded : Prop
+  complainantIndicatesDanger : Prop
+  memberRespondsOrDispatchesImmediately : Prop
+  anyPersonInDangerAtScene : Prop
+  paragraph10_3ActionTaken : Prop
+  respondentServed : Prop
+  respondentServedWithin24Hours : Prop
+  respondentCopyExcludesAnnexure : Prop
+  serviceByHandOrElectronically : Prop
+  explanationModeAppropriate : Prop
+  respondentInformedOfContactAndVisitAuthority : Prop
+  respondentInformedOfEntryAndMinimumForceAuthority : Prop
+  respondentInformedOfRecordingAndActionDuties : Prop
+  respondentInformedOfCourtReportingDuty : Prop
+  complainantContactedImmediatelyAfterService : Prop
+  unableToServeWithin24Hours : Prop
+  complainantContactedForWhereaboutsAssistance : Prop
+  whereaboutsResponseRecordedInPocketBook : Prop
+  complainantContactedInPersonForWhereabouts : Prop
+  complainantAskedToSignWhereaboutsEntry : Prop
+  unableDespiteComplainantAssistance : Prop
+  nonServiceReturnFiledWithin12HoursOfInability : Prop
+  nonServiceReasonsRecorded : Prop
+  locatingStepsAndOutcomeRecorded : Prop
+  serviceReturnFiledWithin12Hours : Prop
+  actionsRecordedInPocketBookOrOccurrenceBook : Prop
+  complainantPresentDuringAssistance : Prop
+  complainantAskedToSignActionEntry : Prop
+
+def NISafetyMonitoringAssignmentCompliant
+    (f : NISafetyMonitoringAssignmentFacts) : Prop :=
+  f.noticeReceivedByStationCommander →
+    (f.memberAssignedImmediately ∧
+      f.monitoringPeriodSpecified ∧
+      (f.regularElectronicContactOrdered → f.contactIntervalsFollowed) ∧
+      (f.regularJointResidenceVisitsOrdered →
+        f.visitsAndPrivateCommunicationFollowed) ∧
+      f.memberContactsComplainantAsSoonAsPossible ∧
+      f.initialContactDetailsRecorded ∧
+      (f.complainantIndicatesDanger →
+        (f.memberRespondsOrDispatchesImmediately ∧
+          (f.anyPersonInDangerAtScene → f.paragraph10_3ActionTaken))) ∧
+      (f.respondentServed →
+        (f.respondentServedWithin24Hours ∧
+          f.respondentCopyExcludesAnnexure ∧
+          f.serviceByHandOrElectronically ∧
+          f.explanationModeAppropriate ∧
+          f.respondentInformedOfContactAndVisitAuthority ∧
+          f.respondentInformedOfEntryAndMinimumForceAuthority ∧
+          f.respondentInformedOfRecordingAndActionDuties ∧
+          f.respondentInformedOfCourtReportingDuty ∧
+          f.complainantContactedImmediatelyAfterService ∧
+          f.serviceReturnFiledWithin12Hours)) ∧
+      (f.unableToServeWithin24Hours →
+        (f.complainantContactedForWhereaboutsAssistance ∧
+          f.whereaboutsResponseRecordedInPocketBook ∧
+          (f.complainantContactedInPersonForWhereabouts →
+            f.complainantAskedToSignWhereaboutsEntry))) ∧
+      (f.unableDespiteComplainantAssistance →
+        (f.nonServiceReturnFiledWithin12HoursOfInability ∧
+          f.nonServiceReasonsRecorded ∧
+          f.locatingStepsAndOutcomeRecorded)) ∧
+      (f.actionsRecordedInPocketBookOrOccurrenceBook ∧
+        (f.complainantPresentDuringAssistance →
+          f.complainantAskedToSignActionEntry)))
+
+/-- Topic 15(1)(f)–(h): every interaction asks about harm to the complainant
+or related person, property damage and affected animals; responses and
+date/time are recorded. Required medical/shelter/charge referrals follow
+the relevant topic. Email contacts are entered in the Occurrence Book;
+visits are entered in SAPS 206 and the complainant is asked to sign. -/
+structure NISafetyMonitoringInteractionFacts where
+  interactionOccurred : Prop
+  harmOrThreatToComplainantOrRelatedPersonEnquired : Prop
+  propertyDamageOrThreatEnquired : Prop
+  animalHarmOrThreatEnquired : Prop
+  responsesRecorded : Prop
+  interactionDateAndTimeRecorded : Prop
+  medicalAssistanceRequired : Prop
+  paragraph13MedicalProcedureFollowed : Prop
+  shelterReferralRequired : Prop
+  paragraph12ShelterProcedureFollowed : Prop
+  respondentConductConstitutesOffence : Prop
+  complainantAdvisedOfRightToCriminalComplaint : Prop
+  contactByEmail : Prop
+  occurrenceBookEntryMade : Prop
+  visitToJointResidence : Prop
+  pocketBookEntryMade : Prop
+  observationsAndComplainantCommunicationRecorded : Prop
+  complainantAskedToSignAfterVisit : Prop
+
+def NISafetyMonitoringInteractionCompliant
+    (f : NISafetyMonitoringInteractionFacts) : Prop :=
+  f.interactionOccurred →
+    (f.harmOrThreatToComplainantOrRelatedPersonEnquired ∧
+      f.propertyDamageOrThreatEnquired ∧
+      f.animalHarmOrThreatEnquired ∧
+      f.responsesRecorded ∧ f.interactionDateAndTimeRecorded ∧
+      (f.medicalAssistanceRequired → f.paragraph13MedicalProcedureFollowed) ∧
+      (f.shelterReferralRequired → f.paragraph12ShelterProcedureFollowed) ∧
+      (f.respondentConductConstitutesOffence →
+        f.complainantAdvisedOfRightToCriminalComplaint) ∧
+      (f.contactByEmail → f.occurrenceBookEntryMade) ∧
+      (f.visitToJointResidence →
+        (f.pocketBookEntryMade ∧
+          f.observationsAndComplainantCommunicationRecorded ∧
+          f.complainantAskedToSignAfterVisit)))
+
+/-- Topic 15(1)(i)–(j): the single Form 11 expiry report is submitted within
+48 hours; a separate monthly file under reference 39/4/2/3 holds all notices
+received during that month and proof that the clerk received the report. -/
+structure NISafetyMonitoringFileControlFacts where
+  monitoringPeriodExpired : Prop
+  singleForm11Completed : Prop
+  form11SubmittedWithin48Hours : Prop
+  monthlySeparateFileOpened : Prop
+  monthlyFileReferenceCorrect : Prop
+  allMonthlyNoticesFiled : Prop
+  proofOfClerkReceiptFiled : Prop
+
+def NISafetyMonitoringFileControlCompliant
+    (f : NISafetyMonitoringFileControlFacts) : Prop :=
+  f.monitoringPeriodExpired →
+    (f.singleForm11Completed ∧ f.form11SubmittedWithin48Hours ∧
+      f.monthlySeparateFileOpened ∧ f.monthlyFileReferenceCorrect ∧
+      f.allMonthlyNoticesFiled ∧ f.proofOfClerkReceiptFiled)
+
 /-- Topic 15(2): where a firearm is seized under the Firearms Control Act
 power, the member checks its licence and records the relevant charge if
 unlicensed. -/
