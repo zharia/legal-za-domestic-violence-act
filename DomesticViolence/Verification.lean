@@ -3977,6 +3977,20 @@ example (a : NIEducatorDefinitionAssessment)
   ni_educator_non_school_therapy_alone_does_not_qualify a notSchool
     noTeachingOrProfessionalService therapyOnly noEducationalPsychology
 
+
+/-- NI topic 5(a) is extensionally identical to the Act's canonical
+care-giver predicate, while topic 5(f) reuses the Act disability domain. -/
+example (a : NICareGiverDefinitionAssessment) :
+    NICareGiverDefinitionQualifies a ↔
+      IsCareGiver a.ageInYears a.responsibleForDailyNeeds
+        a.inSubstantialContact :=
+  ni_care_giver_definition_matches_act_predicate a
+
+example :
+    [DisabilityDomain.physical, .sensory, .communication,
+      .intellectual, .mental, .psychological].length = 6 :=
+  ni_disability_domain_inventory_has_six_categories
+
 end DomesticViolenceAct
 
 
