@@ -163,3 +163,8 @@ R.3289 Annexure (printed pp. 22–96) is mapped to Forms 1–42 in DomesticViole
 ### R.3289 regulation headings
 
 The official Gazette Arrangement of Regulations (GG 48428, printed pp. 265–267) is inventoried as regulations 1–37 in DomesticViolence/RegulationRegister.lean; source/r3289-regulation-heading-inventory.md records the exact titles and the special consultation conditions for regs 22/32 (Finance) and 35 (Legal Aid SA). This heading index is not operative paragraph traceability; full subregulation modelling remains outstanding.
+
+
+### R.5966 amendment overlay
+
+R.5966 (GG 52228, 7 March 2025) is mapped to regulation 7(1A), substitution of Form 6 Part 1 and substitution of Form 6 Part 2 with Form 6A. DomesticViolence/Regulations.lean now records publication/effective date and affected form identities; Form6InformationHandling models office-only personal particulars and non-service to respondent; Form6A field inventory is in Regulations.lean. D2/D4 retain full field-level and exact-page reconciliation.
