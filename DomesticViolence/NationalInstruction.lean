@@ -322,7 +322,7 @@ def NIChapter2ForceAssessment.Compliant
       (a.audibleDemandAndPurposeNotice ∨
         a.reasonableGroundsArticleMayBeDestroyedOrDisposed))
 
-/-- The Domestic Violence Act s 3A private-residence entry power is
+/- The Domestic Violence Act s 3A private-residence entry power is
 modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
 for this FCA s 110 / CPA Chapter 2 route, and this route does not enlarge
 the limited interrogation-and-statement purpose of DVA s 3A. -/
