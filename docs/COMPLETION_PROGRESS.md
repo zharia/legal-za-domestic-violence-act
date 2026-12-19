@@ -1048,3 +1048,10 @@ Updated the topic 15 source audit, traceability, C8 checklist and README. Topic 
 Official source: [National Instruction V04.00, topic 15(5)](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
 
 **Code commits:** `98e0dd994d2afc2a6b29fb4acb6c4c0a3974bb89`, `4ca5aac63199a26113cdd85b4d309438ca0db154`, `7911ca04c0ed0e103bc8f40c525a00fd6d6bb44a`, `b8c204e23eeefb1e0e718a8e9e766c9d50505f4a`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topic 16 incident registers and file control (19 December 2026)
+
+Added `NIIncidentRegisterEntryFacts`, `NIMunicipalPoliceIncidentTransferFacts` and `NIIncidentFileControlFacts`. Topic 16 now covers SAPS 508(a)/(b) completion and fresh entries regardless of prior records; station-commander accuracy; municipal-police report transfer (copy request/contact, red-ink entry, municipal serial in column 6 and CAS docket); monthly 39/4/2/3 files; Pocket Book and Occurrence Book reasons when no charge/arrest follows; SAPS 264 process-register entry under SO(G)307; separate 39/4/3/1 protection-order/notice/warrant files; SAPS 5 service records; inspection and approved disposal. Added positive/negative regressions, corrected topic 16 page range to pp. 44–47, marked it expanded, and updated source audit, C8 checklist, traceability and README.
+
+**Code commits:** `f3eba53e8fff6d18011e7ab2f51379a3f13392d8`, `d3501151512e4bdf3a02b9deb5fab0f1b3b85ce8`, `abfb2b928adf5c7e7c094a4385720c5dcf06fdf6`, `fb3fe965e0e93da290d155e5cced47f3f75a450f`, `44c95b3e156004b4d1668d598bf22d0171ecba9f`. Exact-head CI pending.
