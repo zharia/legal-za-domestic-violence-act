@@ -1377,3 +1377,10 @@ Added a typed external-procedure boundary for Firearms Control Act s 102(2) and 
 Added four positive/negative regressions in `DomesticViolence/Verification.lean` and the source/version boundary note `source/fca-section-102-registrar-process.md`. The National Instruction's s 102(1)(a)–(e) range remains distinct from the separate (aA) and (f) grounds in the consolidated FCA text; the model does not silently enlarge the Instruction's stated range.
 
 **Status:** implementation committed; exact-head CI has not yet been checked. This is a partial external interface, not completion of E2 or C8. The Registrar's unfitness conclusion remains an external decision input. FCA currency beyond the 14 April 2023 consolidated source, appeal/review, licence consequences and the full administrative process remain open.
+
+
+### 19 December 2026 — FCA s 110 / CPA s 20(d) scope regressions
+
+Added two negative regressions to `DomesticViolence/Verification.lean`. First, FCA s 102(1)(c)'s inclination-to-violence or substance-dependence risk factors, without an independent CPA s 20(a)–(c) ground or the specific physical/mental-condition incapacity/danger test in s 20(d), do not establish an article-seizure ground. Second, an article outside FCA s 110(1)'s enumerated firearms-control scope is rejected even where consent to search is asserted. The source record now explains why the FCA s 102(1)(c) unfitness criteria do not expand CPA s 20(d), and why NI 10(4)'s “any weapon” wording is not treated as enlarging FCA s 110(1).
+
+This closes the two specific model-construction questions at the text/interface level. It does not resolve whether SAPS intended a wider operational scope in NI 10(4); that remains for authoritative clarification or independent legal review. Exact-head CI pending.
