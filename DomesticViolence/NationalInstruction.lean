@@ -1085,22 +1085,30 @@ def NIImplementationCompliant (f : NIImplementationFacts) : Prop :=
 
 /-! ## Topic 21 — provincial implementation oversight and Divisional Commissioner powers -/
 
-/-- Topic 21(1): the Provincial Commissioner monitors compliance and,
-where a member contravenes the Act or Instruction, ensures disciplinary
-steps and criminal charges where applicable. -/
+/-- Topic 21(1): the Provincial Commissioner monitors compliance.
+Where a member contravenes the National Instruction, the Provincial
+Commissioner must ensure that the member's commander institutes disciplinary
+steps and criminal charges where applicable. The trigger is not widened to
+every breach of the Act: the paragraph expressly says "the National
+Instruction". -/
 structure NIProvincialImplementationOversightFacts where
   provincialCommissionerMonitorsCompliance : Prop
-  memberContraventionIdentified : Prop
+  memberContraventionOfInstructionIdentified : Prop
+  provincialCommissionerEnsuresCommanderInstitutesDisciplinarySteps : Prop
   commanderInstitutedDisciplinarySteps : Prop
   criminalChargeApplicable : Prop
-  criminalChargeInstituted : Prop
+  provincialCommissionerEnsuresCommanderInstitutesCriminalCharge : Prop
+  commanderInstitutedCriminalCharge : Prop
 
 def NIProvincialImplementationOversightCompliant
     (f : NIProvincialImplementationOversightFacts) : Prop :=
   f.provincialCommissionerMonitorsCompliance ∧
-    (f.memberContraventionIdentified →
-      (f.commanderInstitutedDisciplinarySteps ∧
-        (f.criminalChargeApplicable → f.criminalChargeInstituted)))
+    (f.memberContraventionOfInstructionIdentified →
+      (f.provincialCommissionerEnsuresCommanderInstitutesDisciplinarySteps ∧
+        f.commanderInstitutedDisciplinarySteps ∧
+        (f.criminalChargeApplicable →
+          (f.provincialCommissionerEnsuresCommanderInstitutesCriminalCharge ∧
+            f.commanderInstitutedCriminalCharge))))
 
 /-- Topic 21(2) confers permissive powers, not a duty to issue an SOP or
 create a measure in every case. Any such SOP/monitoring/evaluation measure
