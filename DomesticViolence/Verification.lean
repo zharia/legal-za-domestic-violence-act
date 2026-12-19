@@ -6174,4 +6174,58 @@ example :
     NIReportingSubmissionRoutes.length = 4 := by
   constructor <;> rfl
 
+/-! ## National Instruction topic 9(2)(a) assistance trigger regression -/
+
+/-- The member must render assistance reasonably required by the circumstances;
+where none is reasonably required, the absence of additional assistance is
+not itself non-compliance. -/
+example :
+    NIMemberSceneAttendanceCompliant
+      { memberAttendsScene := True,
+        dangerAssessmentMade := True,
+        reasonableStepsToSecureScene := True,
+        reasonableStepsToProtectComplainant := True,
+        sceneSecured := True,
+        assistanceReasonablyRequired := False,
+        reasonableAssistanceRendered := False,
+        form1ReasonablyPossible := False,
+        form1HandedAndExplained := False,
+        shelterAssistanceOrArrangements := True,
+        medicalTreatmentAssistanceOrArrangements := True,
+        incidentInvestigated := True,
+        allAvailableEvidenceForAnyOffenceGathered := True } ∧
+    NIMemberSceneAttendanceCompliant
+      { memberAttendsScene := True,
+        dangerAssessmentMade := True,
+        reasonableStepsToSecureScene := True,
+        reasonableStepsToProtectComplainant := True,
+        sceneSecured := True,
+        assistanceReasonablyRequired := True,
+        reasonableAssistanceRendered := True,
+        form1ReasonablyPossible := True,
+        form1HandedAndExplained := True,
+        shelterAssistanceOrArrangements := True,
+        medicalTreatmentAssistanceOrArrangements := True,
+        incidentInvestigated := True,
+        allAvailableEvidenceForAnyOffenceGathered := True } ∧
+    ¬ NIMemberSceneAttendanceCompliant
+      { memberAttendsScene := True,
+        dangerAssessmentMade := True,
+        reasonableStepsToSecureScene := True,
+        reasonableStepsToProtectComplainant := True,
+        sceneSecured := True,
+        assistanceReasonablyRequired := True,
+        reasonableAssistanceRendered := False,
+        form1ReasonablyPossible := False,
+        form1HandedAndExplained := False,
+        shelterAssistanceOrArrangements := True,
+        medicalTreatmentAssistanceOrArrangements := True,
+        incidentInvestigated := True,
+        allAvailableEvidenceForAnyOffenceGathered := True } := by
+  constructor
+  · simp [NIMemberSceneAttendanceCompliant]
+  constructor
+  · simp [NIMemberSceneAttendanceCompliant]
+  · simp [NIMemberSceneAttendanceCompliant]
+
 end DomesticViolenceAct
