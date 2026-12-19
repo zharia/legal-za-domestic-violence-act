@@ -369,6 +369,7 @@ def FCASection102UncommencedEvidenceSafeguardCompliant
 s 102(2)(e) and the s 102(2A) non-attendance inquiry power are recorded as
 enacted-but-uncommenced provisions, not current operative law. -/
 structure FCASection102UncommencedAmendmentFacts where
+  declarationIssued : Prop
   declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 : Prop
   inquiryProceedsAtNotifiedTime : Prop
   proofNoticeDulyDeliveredOrTendered : Prop
@@ -376,8 +377,8 @@ structure FCASection102UncommencedAmendmentFacts where
 
 def FCASection102UncommencedPriorCourtSafeguard
     (f : FCASection102UncommencedAmendmentFacts) : Prop :=
-  f.inquiryProceedsAtNotifiedTime →
-    f.proofNoticeDulyDeliveredOrTendered
+  f.declarationIssued →
+    ¬ f.declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2
 
 def FCASection102UncommencedInquiryMayProceed
     (f : FCASection102UncommencedAmendmentFacts) : Prop :=
