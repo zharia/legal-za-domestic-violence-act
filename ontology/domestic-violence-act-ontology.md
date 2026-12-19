@@ -922,3 +922,23 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **Topic 10(4) Chapter 2 verification:** model commit `aa518823bcfed4ed4f16362e60404af8b14783a3` and regression commit `3ec449fb11ab4935deeb390d97edcfdf26eede29` passed the pinned Lean workflow, including executable model inventory, in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199).
+
+## FCA s 110 / CPA Chapter 2: incorporation, not freestanding warrantless authority
+
+**Statutory interpretation constraint.** FCA s 110(1) incorporates CPA Chapter 2, with necessary changes, for entry, search and seizure of the specified firearm-control articles. The phrase “without a warrant” is in NI 7/1999 topic 10(4)(a), not FCA s 110(1). The Instruction's citation does not displace the incorporated Chapter's safeguards.
+
+**Distinct authority predicates**
+- `FCASection110Chapter2Application`: the article and operation fall within FCA s 110(1)'s subject matter; this selects the applicable Chapter 2 framework but does not itself authorize warrantless action.
+- `CPASection22WarrantlessSearchAuthority`: consent satisfying s 22(a), or reasonable grounds for both a s 21(1)(a) warrant and delay defeating the search under s 22(b). Search authority is not a general forced-premises-entry authority.
+- `CPASection25WarrantAuthority`: s 25(1) sworn-information, substantive-ground and territorial requirements, plus s 25(2) warrant-in-force status.
+- `CPASection25WarrantlessEntryAuthority`: s 25(3)'s cumulative reasonable-grounds beliefs that a warrant would issue under s 25(1)(a) or (b) and that delay would defeat its object, together with the s 25(1)(i)–(iii) operation constraints.
+- `DVASection3AEntryAuthority`: independent DVA entry power, limited to its specified violent-offence/information-gathering trigger and interrogation/statement purpose.
+
+**Non-implication rules**
+1. `FCASection110Chapter2Application` does not imply `CPASection22WarrantlessSearchAuthority` or `CPASection25WarrantlessEntryAuthority`.
+2. NI 10(4)'s reason-to-believe conditions and FCA s 102(1)(a)–(e) purposes do not, without additional facts, imply CPA s 25(3)'s warrant-availability and urgency elements.
+3. FCA s 110(2)'s added CPA s 20(d) firearm article ground does not itself prove the premises offence/meeting nexus required by s 25(1)(a)/(b).
+4. A CPA s 22 search basis is not interchangeable with CPA s 25(3) warrantless premises entry.
+5. DVA s 3A does not enlarge firearm search/seizure authority, and FCA s 110 does not enlarge DVA s 3A.
+
+**Resolved issue:** FCA s 110(1) contains no “without warrant” wording. The Instruction uses that phrase; lawful no-warrant action must be grounded in the relevant incorporated CPA Chapter 2 route or another independently applicable law. This is a statutory-text conclusion, not a finding that every fact pattern satisfies a route.
