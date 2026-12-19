@@ -1967,6 +1967,156 @@ example :
       (fun topic => topic.coverage = .expandedOperationalClusters) = true :=
   national_instruction_topics_nine_and_ten_expanded
 
+
+/-! ## National Instruction topic 14 Form 1 language and acknowledgement regressions -/
+
+/-- Official-language route: where the member can speak the language, the
+translated Form 1 is handed over and explained. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        route := .officialLanguageMemberSpeaks
+        officialLanguageTranslationUsed := True
+        form1HandedInChosenOfficialLanguage := True
+        contentsExplainedByMember := True
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- Official-language route: when the member cannot speak the language,
+a person found after reasonable steps is requested to explain the notice. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        route := .officialLanguageInterpreterFoundAfterSearch
+        officialLanguageTranslationUsed := True
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := True
+        interpreterExplainedContents := True
+        reasonableStepsToFindInterpreter := True
+        interpreterFound := True
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- Where no official-language interpreter is found, the route is still
+compliant only after all reasonable steps to find one. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        route := .officialLanguageNoInterpreterFound
+        officialLanguageTranslationUsed := True
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := True
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- A non-official language can be handled by direct communication without
+inventing an official-language translation requirement. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        route := .nonOfficialLanguageMemberCommunicates
+        officialLanguageTranslationUsed := False
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := True
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- Topic 14(4)(c)–(6): a CSC language-search record carries the CAS number
+where a docket is opened; refusal to sign invokes the witness certification. -/
+example :
+    NIForm1AcknowledgementCompliant
+      { recordingPlace := .communityServiceCentre
+        caseDocketOpened := True
+        languageSearchStepsTaken := True
+        recordedInOccurrenceBook := True
+        occurrenceBookIncludesCASNumber := True
+        recordedInPocketBook := False
+        complainantAskedToSign := True
+        complainantSigned := False
+        complainantRefusedOrUnableToSign := True
+        thirdPersonWitnessedExplanation := True
+        thirdPersonAskedToSign := True
+        thirdPersonSigned := True
+        personActingOnBehalf := False
+        sameProcedureAppliedToRepresentative := False } := by
+  simp [NIForm1AcknowledgementCompliant]
+
+/-- A third person who did not witness the explanation cannot certify the
+complainant's refusal or inability to sign. -/
+example :
+    ¬ NIForm1AcknowledgementCompliant
+      { recordingPlace := .otherLocation
+        caseDocketOpened := False
+        languageSearchStepsTaken := True
+        recordedInOccurrenceBook := False
+        occurrenceBookIncludesCASNumber := False
+        recordedInPocketBook := True
+        complainantAskedToSign := True
+        complainantSigned := False
+        complainantRefusedOrUnableToSign := True
+        thirdPersonWitnessedExplanation := False
+        thirdPersonAskedToSign := True
+        thirdPersonSigned := True
+        personActingOnBehalf := False
+        sameProcedureAppliedToRepresentative := False } := by
+  simp [NIForm1AcknowledgementCompliant]
+
+/-- A person acting for the complainant receives the same Form 1 procedure. -/
+example :
+    NIForm1AcknowledgementCompliant
+      { recordingPlace := .otherLocation
+        caseDocketOpened := False
+        languageSearchStepsTaken := False
+        recordedInOccurrenceBook := False
+        occurrenceBookIncludesCASNumber := False
+        recordedInPocketBook := False
+        complainantAskedToSign := False
+        complainantSigned := False
+        complainantRefusedOrUnableToSign := False
+        thirdPersonWitnessedExplanation := False
+        thirdPersonAskedToSign := False
+        thirdPersonSigned := False
+        personActingOnBehalf := True
+        sameProcedureAppliedToRepresentative := True } := by
+  simp [NIForm1AcknowledgementCompliant]
+
 end DomesticViolenceAct
 
 
