@@ -440,7 +440,8 @@ def NIChapter2PremisesEntryAssessment.Compliant
         a.warrantAssessment.Available ∧
         a.execution.entryAtReasonableTime ∧
         a.execution.PurposeCompliant) ∨
-      (a.warrantAssessment.SubstantiveGrounds ∧
+      (¬ a.warrantIssued ∧
+        a.warrantAssessment.SubstantiveGrounds ∧
         a.warrantAssessment.TerritorialCompetence ∧
         a.warrantlessAssessment.Available))
 
