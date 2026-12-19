@@ -251,3 +251,8 @@ The existing ThirdPartyAttribution structure in Model.lean now independently enc
 ### Section 1 child and care-giver definitions
 
 Official Justice consolidation s 1(1), care-giver lines 117–118 and child lines 119–120. Lean: IsChildByAge and CareGiverDefinitionAssessment in DomesticViolence/Model.lean; age and alternative-limb regressions in DomesticViolence/Verification.lean. Source: source/section-1-child-and-caregiver-definitions.md.
+
+
+### Section 1 disability definition
+
+Official Justice consolidation s 1(1), “disability”, lines 165–167. Lean: DVAImpairment, DVALimitationSeverity and DisabilityDefinitionAssessment in DomesticViolence/Model.lean; positive/negative boundary regressions in DomesticViolence/Verification.lean. Source note: source/section-1-disability-definition-audit.md.
