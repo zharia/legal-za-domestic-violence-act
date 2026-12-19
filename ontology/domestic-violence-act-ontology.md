@@ -906,3 +906,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Assistance modelling:** avoid an aggregate predicate that treats shelter, medical care, Form 1 and language handling as unconditional conjuncts. Use the paragraph-specific models with their own need, request, charge and reasonable-possibility triggers.
+
+
+- **Private-premises entry (topic 10(2)):** the no-warrant power is permissive and requires both statutory gateways plus a supported reasonable-suspicion assessment attributed to the SAPS member. Force after refusal requires a supported necessity assessment by that member. A subjective conclusion without an evidence basis is not sufficient. The topic 10(2) / Act s 3A formulation difference remains unresolved and must not be silently harmonised.
