@@ -18,6 +18,18 @@
 | s 4(7)(a) | Clerk must capture applications, supporting affidavits and other prescribed information in the integrated repository. | `Section4RepositoryCaptureComplete`. |
 | s 4(7)(b) | Clerk must immediately submit the ordinary-route application and supporting affidavits to court. | `Section4ImmediateSubmissionCompliant`. |
 
+## Section 4A safety-monitoring notice
+
+The same implementation file also contains a separate section 4A model:
+
+- The complainant and respondent must share a joint residence. The three statutory timing windows are distinct: simultaneous with the section 4 application; before final order/discharge where no interim order has issued; or while an interim/final order is in force.
+- Filing is with the clerk or electronically to the court. Supporting affidavits from knowledgeable persons may accompany the application but are not made universally mandatory.
+- The clerk submits and the court considers the application as soon as reasonably possible. Additional evidence may be received and forms part of the record.
+- The discretionary notice-issuing gateway requires sworn/affirmed information supporting both reasonable grounds to believe the parties share a joint residence and reasonable grounds to suspect a threat to personal safety.
+- Monitoring terms preserve a specified period and conditions, distinguish electronic contacts and residence visits, and require private access if the member is prevented from seeing the complainant. Force is not treated as mandatory: if force is used to overcome resistance, it must be reasonably necessary.
+- The notice is served on the station commander and respondent, while the electronic-contact annexure is withheld from the respondent.
+- Clerk notification, certified-copy delivery and repository records are separately represented. At expiry, the station commander or delegate must file the prescribed report. The National Commissioner consultation/issuance duty is also represented.
+
 ## Important boundaries
 
 - “May” in sections 4(1), 4(5) and 4(6) is not converted into an unconditional duty.
@@ -25,7 +37,7 @@
 - The section 4(5) reasonable belief is an explicit evidentiary input, not an automated finding by the model.
 - Supporting affidavits are permitted; section 4(6) does not make them a universal condition of a valid application.
 - The model does not determine which court has jurisdiction, whether a prescribed form is substantively complete, or whether the factual belief of harm is objectively justified. Those are external legal/factual determinations.
-- Section 4A safety-monitoring notices are a separate statutory procedure and are not claimed to be completed by this section 4 increment.
+- The section 4A model covers its principal statutory gateways and administration but does not yet validate all prescribed form fields, implement detailed SAPS national instructions, or decide whether the factual standards are satisfied.
 
 ## Verification
 
