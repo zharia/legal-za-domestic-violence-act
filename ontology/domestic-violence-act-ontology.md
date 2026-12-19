@@ -804,3 +804,8 @@ Topics 1–2 of SAPS National Instruction 7/1999 V04.00 distinguish contextual s
 ### National Instruction topic 7 — report, endeavour and dispatch
 
 The intake ontology distinguishes (1) a report arriving through a prescribed channel, (2) the receiving official's duty to endeavour to obtain sufficient incident information, and (3) the separate dispatch/crew-briefing duty. InformationObtained is not equivalent to ReasonableEndeavourToObtainInformation: the source requires the latter, not guaranteed success. Dispatch is triggered by the prescribed report route and is not conditioned on complete information being obtained. Crew briefing has three distinct data obligations: alleged violence/threat, complainant identity, and respondent firearm possession. The executable relation is NIComplaintIntakeDispatchCompliant in DomesticViolence/NationalInstruction.lean.
+
+
+### National Instruction topic 8 — typed reporting routes
+
+NIReportingSubmissionRoute is a closed four-case ontology for the two expressly authorised submission channels (hand/electronic) and two recipients (social worker/police official). Form 2 and Form 3 implementation records each carry one route. This route is not a new statutory reporting threshold; it refines the operational transmission layer while reusing the Act's section 2A/2B semantics. The adult Form 3 confidentiality safeguard remains a distinct concept. The five-year NI penalty statement and three-month Act maximum are conflicting source assertions, not values to be merged.
