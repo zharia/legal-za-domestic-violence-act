@@ -152,8 +152,8 @@ theorem form6_field_inventory_count : form6Fields.length = 23 := by decide
 /-- Form 6A remains a separate office-use-only attachment. It is not served
 on the respondent; the existing 53-entry field inventory is in Regulations. -/
 def Form6AAttachmentIsSeparateOfficeUseOnly : Prop :=
-  form6AFieldEntries.length = 53 ∧
-    form6AClassification = .officeUseOnly
+  form6AFields.length = 53 ∧
+    formPublicationClass "Form 6A" = some .officeUseOnlyAttachment
 
 /-- Form 11 (J968): SAPS member report to court following a safety-monitoring
 notice, including actions and observations. -/
