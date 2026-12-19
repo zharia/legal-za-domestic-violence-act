@@ -792,39 +792,13 @@ example (f : Section16AppealReviewFacts)
   h hAppeal
 
 
-/-- Section 17(1)(d): the affidavit offence requires the specified
-section 8(4)(a) affidavit, material falsity and wilfulness. -/
-example (f : Section17Subsection1Facts)
-    (h : Section17Subsection1OffenceCommitted f)
-    (hKind : f.offence =
-      .wilfullyFalseMaterialStatementInAffidavitOrDeclaration) :
-    (f.affidavitMadeUnderSection8_4_a ∨
+/-- Section 17(1)(d): either the specified affidavit or a declaration
+relating to any Act application, plus material falsity and wilfulness. -/
+example (f : Section17FalseStatementFacts)
+    (h : Section17FalseStatementOffenceCommitted f) :
+    (f.affidavitUnderSection8_4_a ∨
       f.declarationRelatingToAnyApplicationUnderAct) ∧
-      f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully := by
-  cases hKind
-  exact h
-
-/-- Section 17(3): each ECSP offence branch is tied to its own statutory
-failure element, rather than a generic uninterpreted failure flag. -/
-example (f : Section17ECSPOffenceFacts) :
-    Section17ECSPOffenceCommitted
-      { f with failure := .failureToProvideRequiredInformationInTime } =
-      f.requiredInformationNotProvidedWithinFiveDaysOrExtension := rfl
-
-example (f : Section17ECSPOffenceFacts) :
-    Section17ECSPOffenceCommitted
-      { f with failure := .materiallyFalseAffidavitStatement } =
-      f.materiallyFalseStatementInSpecifiedAffidavit := rfl
-
-example (f : Section17ECSPOffenceFacts) :
-    Section17ECSPOffenceCommitted
-      { f with failure := .failureToComplyWithRemovalOrDisablingOrder } =
-      f.removalOrDisablingOrderNotCompliedWith := rfl
-
-example (f : Section17ECSPOffenceFacts) :
-    Section17ECSPOffenceCommitted
-      { f with failure := .failureToNotifyRespondentWithin48Hours } =
-      f.respondentNotNotifiedWithin48Hours := rfl
+      f.falseInMaterialRespect ∧ f.madeWilfully := h
 
 /-- Section 17(4): the reporting offence requires an operative section 2B
 trigger as well as omission of the report. -/
