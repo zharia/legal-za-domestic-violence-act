@@ -1029,4 +1029,42 @@ example : form11Fields.length = 7 := form11_field_inventory_count
 example : form18Fields.length = 7 := form18_field_inventory_count
 example : form19Fields.length = 6 := form19_field_inventory_count
 
+
+/-- Schedule/CPA s 40(1)(q): all three elements of the substituted
+domestic-violence arrest ground are cumulative. -/
+example (f : ScheduleCPASection40Facts)
+    (h : ScheduleCPASection40Ground f) :
+    f.reasonableSuspicionPersonCommittedDomesticViolenceAct ∧
+      f.actContemplatedInSection1OfDomesticViolenceAct ∧
+      f.actConstitutesOffenceUnderAnyLaw :=
+  schedule_cpa40_requires_all_three_elements f h
+
+/-- Schedule/PHA s 1(2): a DVA harassment applicant is not prevented from
+also seeking PHA relief. -/
+example (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (h : SchedulePHAConcurrentApplicationPermitted f) :
+    f.mayApplyForReliefUnderPHA :=
+  schedule_pha_concurrent_application_is_permitted f hDVA h
+
+/-- Schedule/PHA s 10(5)(a): other available remedies alone cannot justify
+refusal where the statutory non-possession/non-application condition holds. -/
+example (f : SchedulePHASection10Facts)
+    (hCondition :
+      f.notInPossessionOfDVAHarassmentOrder ∨
+        f.notInProcessOfApplyingForDVAHarassmentOrder)
+    (hOther : f.otherLegalRemedyAvailable)
+    (h : SchedulePHARefusalProhibited f) :
+    ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
+  h ⟨hCondition, hOther⟩
+
+/-- Schedule/Superior Courts Act s 47(1): a DVA application is excepted
+from the summons/notice restriction, while subpoena consent remains distinct. -/
+example (f : ScheduleSuperiorCourtsActSection47Facts)
+    (h : ScheduleSuperiorCourtsActProceedingPermitted f) :
+    (f.civilSummonsOrNoticeOfMotionAgainstJudge →
+      f.proceedingIsDomesticViolenceActApplication) ∧
+    (f.subpoenaInCivilProceedingsServedOnJudge →
+      f.requiredHeadOfCourtOrChiefJusticeConsentObtained) := h
+
 end DomesticViolenceAct
