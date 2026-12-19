@@ -138,3 +138,9 @@ Primary text: Act 14 of 2021 s 2, GG 45824, printed pp. 4–18: https://www.just
 ### Section 1 markup correction — 20 December 2026
 
 The Act 14 of 2021 s 2 Gazette markup was rechecked against its express convention (bold square-bracketed words are omissions; underlined words are insertions). In DVA s 1(1), domestic relationship paragraph (f), the text is `share or [recently] shared the same residence`: “recently” is deleted, not inserted. The working consolidated transcription's `share or shared` wording is consistent on this point. The corrected model-impact assessment is in `source/section-1-lean-impact-audit.md`. The earlier lineage summary was corrected; no Lean change is required for this item.
+
+## Section 1 definition identity crosswalk — 20 December 2026
+
+The new `source/section-1-definition-identity-crosswalk.md` records the original Act's 24 roman-numbered s 1 definitions by identity against the complete Act 14 of 2021 s 2 replacement. It identifies 3 deleted identities, 21 continuing identities (including materially revised definitions), and 30 new defined-term identities. The resulting 51-term count agrees with the existing consolidated-text coverage matrix.
+
+The crosswalk separately records the 2008 court-definition substitution and its 9 August 2010 commencement boundary. It expressly avoids ordinal matching and does not infer a DVA-specific transitional consequence from the general transitional/savings provisions of Act 31 of 2008. Exact text collation, Gazette visual verification, full cross-section mapping and Act-wide amendment reconstruction remain outstanding.
