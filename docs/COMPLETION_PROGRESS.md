@@ -475,3 +475,9 @@ R.3281 is now represented as three distinct R150 tariff entries: information fur
 R.3283 is represented as a dated R200 determination under s 9(3), effective 14 April 2023. Existing forfeiture semantics preserve strict “below” comparison and independent 12-month/no-return and safety grounds; forfeiture remains discretionary. The official Gazette instrument and bounded currency search are recorded in source/r3283-weapon-value-source-audit.md.
 
 Added regression projections for all three tariff rows, VAT, initial payer, State-refund direction, and the R200 threshold/effective date. C9 and C10 are closed for source capture and statutory model increment, subject to future currency checks and the global independent legal review.
+
+## Delegated instrument register — 19 December 2026
+
+Created DomesticViolence/DelegatedInstrumentRegister.lean and source/delegated-instrument-register-2026-12-19.md. The register distinguishes eight Gazette instruments/material revisions (P.117, R.3281, R.3282, R.3283, R.3289, R.3364, R.5966, R.7372), the s 18(2) prosecution policy directives (ministerial tabling confirmation only), s 18B departmental directives (draft/development evidence only), s 2A(1) designation (not located in targeted official search), and s 6A directives/commencement (awaiting proclamation). It expressly prevents Gazette publication, ministerial confirmation, draft approval and statutory enactment from being collapsed into a single evidence status.
+
+C11 remains open for an exhaustive search across every delegated power and instrument incorporated by ss 2A, 2B, 4A, 5A–5C, 6A, 18, 18A, 18B and 19, including exact current texts and paragraph-level Lean mapping.
