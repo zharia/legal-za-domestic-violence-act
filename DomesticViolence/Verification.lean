@@ -2707,7 +2707,16 @@ example :
 example :
     ¬ Regulation5Compliant
       { reporterIsAdult := True
-        knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson := True
+        knows := True
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
         submittedAsSoonAsPossible := False
         affidavitPrepared := True
         affidavitCorrespondsSubstantiallyWithForm3 := True
