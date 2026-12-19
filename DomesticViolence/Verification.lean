@@ -2714,6 +2714,131 @@ example :
   constructor <;> simp [NIProvincialDisciplineOversightCompliant]
 
 
+
+/-! ## National Instruction topic 15(2) court-ordered weapon seizure regressions -/
+
+/-- Topic 15(2): a court-ordered weapon seizure is handed into station
+custody, tagged, retained for the court's period and handled under the
+cross-referenced exhibit procedures; the final-order fitness inquiry is
+separately completed. -/
+example :
+    NICourtOrderedWeaponSeizureCompliant
+      { courtOrdersSeizure := True
+        weaponInRespondentPossessionOrControl := True
+        weaponSeized := True
+        weaponCategory := .initiationFirearmAsPrinted
+        handedInAtPoliceStation := True
+        SAPS13TagAttached := True
+        retainedForCourtDeterminedPeriod := True
+        FCASection102Or103ProcedureFollowed := True
+        NationalInstruction8Of2017ProcedureFollowed := True
+        StandingOrderGeneral336Followed := True
+        weaponDisposedOf := True
+        disposalAuthorisedByCourtOrder := True
+        weaponReturned := True
+        courtOrderAuthorisesReturn := True
+        respondentIsWeaponOwner := False
+        returnedToRespondent := False
+        returnedToOwner := True
+        returnConditionsSetByCourt := True
+        finalProtectionOrderIssued := True
+        clerkNotifiedStationCommanderAndDivisionalCommissioner := True
+        stationCommanderDeterminedFirearmAuthorisations := True
+        stationCommanderInstitutedSection102FitnessInquiry := True
+        fitnessDecisionCommunicatedToDivisionalCommissioner := True } := by
+  simp [NICourtOrderedWeaponSeizureCompliant,
+    NIParagraph15_2RequiresFCA102or103]
+
+/-- Topic 15(2) negative: every seized weapon must receive a SAPS 13 tag
+and remain in custody for the court-determined period. -/
+example :
+    ¬ NICourtOrderedWeaponSeizureCompliant
+      { courtOrdersSeizure := True
+        weaponInRespondentPossessionOrControl := True
+        weaponSeized := True
+        weaponCategory := .otherWeapon
+        handedInAtPoliceStation := True
+        SAPS13TagAttached := False
+        retainedForCourtDeterminedPeriod := True
+        FCASection102Or103ProcedureFollowed := False
+        NationalInstruction8Of2017ProcedureFollowed := True
+        StandingOrderGeneral336Followed := True
+        weaponDisposedOf := False
+        disposalAuthorisedByCourtOrder := False
+        weaponReturned := False
+        courtOrderAuthorisesReturn := False
+        respondentIsWeaponOwner := True
+        returnedToRespondent := False
+        returnedToOwner := False
+        returnConditionsSetByCourt := False
+        finalProtectionOrderIssued := False
+        clerkNotifiedStationCommanderAndDivisionalCommissioner := False
+        stationCommanderDeterminedFirearmAuthorisations := False
+        stationCommanderInstitutedSection102FitnessInquiry := False
+        fitnessDecisionCommunicatedToDivisionalCommissioner := False } := by
+  simp [NICourtOrderedWeaponSeizureCompliant,
+    NIParagraph15_2RequiresFCA102or103]
+
+/-- Topic 15(2) negative: a listed FCA weapon category triggers the s 102
+or s 103 process; an unimplemented category route is not accepted. -/
+example :
+    ¬ NICourtOrderedWeaponSeizureCompliant
+      { courtOrdersSeizure := True
+        weaponInRespondentPossessionOrControl := True
+        weaponSeized := True
+        weaponCategory := .initiationFirearmAsPrinted
+        handedInAtPoliceStation := True
+        SAPS13TagAttached := True
+        retainedForCourtDeterminedPeriod := True
+        FCASection102Or103ProcedureFollowed := False
+        NationalInstruction8Of2017ProcedureFollowed := True
+        StandingOrderGeneral336Followed := True
+        weaponDisposedOf := False
+        disposalAuthorisedByCourtOrder := False
+        weaponReturned := False
+        courtOrderAuthorisesReturn := False
+        respondentIsWeaponOwner := True
+        returnedToRespondent := False
+        returnedToOwner := False
+        returnConditionsSetByCourt := False
+        finalProtectionOrderIssued := False
+        clerkNotifiedStationCommanderAndDivisionalCommissioner := False
+        stationCommanderDeterminedFirearmAuthorisations := False
+        stationCommanderInstitutedSection102FitnessInquiry := False
+        fitnessDecisionCommunicatedToDivisionalCommissioner := False } := by
+  simp [NICourtOrderedWeaponSeizureCompliant,
+    NIParagraph15_2RequiresFCA102or103]
+
+/-- Topic 15(2): when the respondent is not the owner, return must be to
+the owner and only under a court order and court-set conditions. -/
+example :
+    ¬ NICourtOrderedWeaponSeizureCompliant
+      { courtOrdersSeizure := False
+        weaponInRespondentPossessionOrControl := False
+        weaponSeized := False
+        weaponCategory := .otherWeapon
+        handedInAtPoliceStation := False
+        SAPS13TagAttached := False
+        retainedForCourtDeterminedPeriod := False
+        FCASection102Or103ProcedureFollowed := False
+        NationalInstruction8Of2017ProcedureFollowed := False
+        StandingOrderGeneral336Followed := False
+        weaponDisposedOf := False
+        disposalAuthorisedByCourtOrder := False
+        weaponReturned := True
+        courtOrderAuthorisesReturn := True
+        respondentIsWeaponOwner := False
+        returnedToRespondent := True
+        returnedToOwner := False
+        returnConditionsSetByCourt := True
+        finalProtectionOrderIssued := False
+        clerkNotifiedStationCommanderAndDivisionalCommissioner := False
+        stationCommanderDeterminedFirearmAuthorisations := False
+        stationCommanderInstitutedSection102FitnessInquiry := False
+        fitnessDecisionCommunicatedToDivisionalCommissioner := False } := by
+  simp [NICourtOrderedWeaponSeizureCompliant,
+    NIParagraph15_2RequiresFCA102or103]
+
 end DomesticViolenceAct
 
 
