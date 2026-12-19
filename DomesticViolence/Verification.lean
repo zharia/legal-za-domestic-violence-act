@@ -232,6 +232,14 @@ example (s : RegulatorySignature)
   advanced_signature_requires_ecta_definition s h hk
 
 
+/-- R.7372 requires a signature to be affixed or appended; a detached
+mark alone does not satisfy the regulatory definition. -/
+example (s : RegulatorySignature)
+    (hNoAffixing : ¬ s.affixedOrAppended) :
+    ¬ QualifiesAsSignUnderRegulation1 s := by
+  intro h
+  exact hNoAffixing h.1
+
 /-- Form 6A's current field inventory is explicit and finite. -/
 example : form6AFields.length = 53 := form6a_field_inventory_count
 
