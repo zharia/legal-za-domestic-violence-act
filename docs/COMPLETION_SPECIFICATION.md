@@ -594,7 +594,7 @@ The following items must be entered into the living ledger at commencement. The 
 | ACT-002 | Critical | Audit every subsection/paragraph, proviso and exception | Provision-level disposition ledger |
 | ACT-003 | High | Audit and implement all Schedule amendment groups | Paragraph-level traceability and external-effect assessment |
 | ACT-004 | Critical | Complete paragraph-level amendment redlines and transitional/savings analysis for Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 | The 2021 Act now has a 25-section/29-target map in AmendmentChronology.lean and source/act14-2021-provision-amendment-map.md; full deleted/inserted text redlines and savings analysis for all five Acts remain open |
-| EXT-001 | High | Audit the existing 25 external statutory dependencies | **PARTIAL** — register count corrected to 25; provision-level currency and typed interfaces remain open |
+| EXT-001 | High | Audit the existing 25 external statutory dependencies | **PARTIAL** — 25 unique typed dependency identities, bases, candidate anchors and version-status flags now exist; 24 current/potentially current enactments still lack verified effective intervals and complete provision-level semantics |
 | ONT-001 | High | Audit ontology completeness and fidelity | Updated concept map and provision crosswalk |
 | PROC-001 | High | Verify every procedure, remedy, threshold, deadline and legal consequence | Transition model and adversarial tests |
 | SAN-001 | High | Recheck penalty profiles and dangerous-weapon consequences against current law | Source-cited schedule of penalties and tests |
