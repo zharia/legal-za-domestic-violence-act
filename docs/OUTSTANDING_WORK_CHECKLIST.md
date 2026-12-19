@@ -89,3 +89,6 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 ## Execution ledger
 
 Update each checkbox in this file only when its closure evidence is committed. Add a dated entry to `docs/COMPLETION_PROGRESS.md`, update `docs/UNRESOLVED_ISSUES.md`, and link relevant source/Lean/test evidence. Do not delete closed items; retain their closure commit and evidence.
+
+
+**Latest full-graph verification:** code commit `160d9115a31e709317cf3eef3d1477cf3f2f74c4` passed run [50479194076](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50479194076): pinned Lean toolchain, whitespace, proof-hole scan, aggregate build (including Verification), and executable inventory. This includes the corrected section 18(5) historical deadline (15 June 2000), detailed current Form 6 schema, exact Gazette heading registers and the primary Act amendment chronology. Later commits in this tranche are documentation/source-register updates only.
