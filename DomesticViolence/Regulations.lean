@@ -193,14 +193,16 @@ inductive RegulatorySignatureKind
 
 structure RegulatorySignature where
   kind : RegulatorySignatureKind
+  affixedOrAppended : Prop
   intendedAsSignature : Bool
   advancedSignatureMeetsECTADefinition : Prop
 
 def QualifiesAsSignUnderRegulation1 (s : RegulatorySignature) : Prop :=
-  match s.kind with
-  | .initialOrNameIntendedAsSignature => s.intendedAsSignature = true
-  | .advancedElectronicSignatureUnderECTA =>
-      s.advancedSignatureMeetsECTADefinition
+  s.affixedOrAppended ∧
+    (match s.kind with
+     | .initialOrNameIntendedAsSignature => s.intendedAsSignature = true
+     | .advancedElectronicSignatureUnderECTA =>
+         s.advancedSignatureMeetsECTADefinition)
 
 theorem ordinary_mark_requires_signature_intention
     (s : RegulatorySignature)
@@ -208,7 +210,7 @@ theorem ordinary_mark_requires_signature_intention
     (hk : s.kind = .initialOrNameIntendedAsSignature) :
     s.intendedAsSignature = true := by
   simp [QualifiesAsSignUnderRegulation1, hk] at h
-  exact h
+  exact h.2
 
 theorem advanced_signature_requires_ecta_definition
     (s : RegulatorySignature)
@@ -216,7 +218,7 @@ theorem advanced_signature_requires_ecta_definition
     (hk : s.kind = .advancedElectronicSignatureUnderECTA) :
     s.advancedSignatureMeetsECTADefinition := by
   simp [QualifiesAsSignUnderRegulation1, hk] at h
-  exact h
+  exact h.2
 
 /-- A mark that is not intended to function as a signature does not qualify
 under the initial/name limb, even if it visually resembles a signature. -/
