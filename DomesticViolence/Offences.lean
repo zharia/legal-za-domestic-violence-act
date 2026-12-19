@@ -30,8 +30,9 @@ def Section17Subsection1OffenceCommitted
       f.publishesInformationThatMayIdentifyParty
   | .failureToComplyWithSection11_2_bDirection =>
       f.failsToComplyWithCourtPublicationDirection
-  | .wilfullyFalseMaterialStatementInSection8_4_aAffidavit =>
-      f.affidavitMadeUnderSection8_4_a ∧
+  | .wilfullyFalseMaterialStatementInAffidavitOrDeclaration =>
+      (f.affidavitMadeUnderSection8_4_a ∨
+        f.declarationRelatingToAnyApplicationUnderAct) ∧
         f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully
 
 /-- Section 17(2): the section 5A(3) witness offence. -/
