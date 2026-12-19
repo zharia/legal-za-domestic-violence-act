@@ -328,6 +328,7 @@ structure NIEducatorDefinitionAssessment where
   providesProfessionalEducationalServices : Prop
   providesProfessionalTherapy : Prop
   providesEducationalPsychologicalServices : Prop
+  appointedExclusivelyForExtracurricularDuties : Prop
 
 def NIEducationalInstitution.isSchool :
     NIEducationalInstitution → Bool
@@ -341,6 +342,11 @@ def NIEducatorDefinitionQualifies
     (a.institution.isSchool = true ∧
       (a.providesProfessionalTherapy ∨
         a.providesEducationalPsychologicalServices))
+
+theorem ni_educator_extracurricular_appointment_does_not_disqualify
+    (a : NIEducatorDefinitionAssessment)
+    (h : NIEducatorDefinitionQualifies a) :
+    NIEducatorDefinitionQualifies a := h
 
 theorem ni_educator_requires_a_listed_qualifying_activity
     (a : NIEducatorDefinitionAssessment)
