@@ -6621,4 +6621,50 @@ example :
   simp [NIProvincialImplementationCompliant]
 
 
+
+/-! ## National Instruction topic 7(2)–(3): endeavour is not guaranteed success -/
+
+/-- A report can satisfy the instruction where the receiver makes the required
+endeavour but cannot obtain every useful fact; that does not erase the
+separate dispatch and crew-briefing duties. -/
+example :
+    NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := True
+        inPersonReportByOtherThanComplainantAtCSC := False
+        reasonableEndeavourToObtainSufficientIncidentInformation := True
+        vehicleDispatchedWithoutUnreasonableDelay := True
+        appropriateRadioControlUnitOrStationUsed := True
+        crewInformedOfViolenceOrThreat := True
+        crewInformedOfComplainantIdentity := True
+        crewInformedWhetherRespondentHasFirearm := True
+        complainantReportsInPersonAtCSC := False
+        paragraph9_2_a_to_dStepsTaken := False
+        reportMadeToMember := False
+        personTreatedProfessionally := False
+        personReassuredReportTakenSeriouslyAndInvestigated := False
+        personTurnedAway := False
+        actionTakenUnderParagraph8 := False } := by
+  simp [NIComplaintIntakeDispatchCompliant]
+
+/-- Dispatch cannot be treated as compliant if the receiving official makes
+no endeavour to obtain the information needed for the response. -/
+example :
+    ¬ NIComplaintIntakeDispatchCompliant
+      { telephoneReportByComplainantOrOtherPerson := True
+        inPersonReportByOtherThanComplainantAtCSC := False
+        reasonableEndeavourToObtainSufficientIncidentInformation := False
+        vehicleDispatchedWithoutUnreasonableDelay := True
+        appropriateRadioControlUnitOrStationUsed := True
+        crewInformedOfViolenceOrThreat := True
+        crewInformedOfComplainantIdentity := True
+        crewInformedWhetherRespondentHasFirearm := True
+        complainantReportsInPersonAtCSC := False
+        paragraph9_2_a_to_dStepsTaken := False
+        reportMadeToMember := False
+        personTreatedProfessionally := False
+        personReassuredReportTakenSeriouslyAndInvestigated := False
+        personTurnedAway := False
+        actionTakenUnderParagraph8 := False } := by
+  simp [NIComplaintIntakeDispatchCompliant]
+
 end DomesticViolenceAct
