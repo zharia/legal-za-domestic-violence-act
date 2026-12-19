@@ -12,7 +12,7 @@ DomesticViolence/Model.lean now defines:
 - BestInterestsAssessment: records the court as decision-maker and its best-interests determination.
 - JudicialOpinionAssessment: records the court's opinion on inability to consent.
 - ReasonablenessAssessment: records the competent functionary, peace officer or SAPS member's assessment of reasonable possibility.
-- LikelihoodAssessment and NecessityAssessment: explicit evidence-backed determination types, now integrated into regulation 32(15)/Form 41 and s 3A/related entry paths respectively.
+- LikelihoodAssessment, NecessityAssessment and GoodCauseAssessment: explicit evidence-backed determination types, integrated into regulation 32(15)/Form 41, s 3A/related entry paths, s 10(2) and R.3289 reg 20(6) respectively.
 - ReasonableGroundsAssessment: a belief or suspicion on reasonable grounds attributed specifically to a functionary or adult reporter; role-specific `FunctionaryDetermined` and `AdultReporterDetermined` predicates prevent one actor's assessment from satisfying the other's duty. Belief and suspicion remain alternatives and evidence provenance remains separate. Likelihood assessments recognise adult reporters, functionaries, peace officers and courts as possible decision-makers where the relevant statutory provision assigns the assessment.
 
 Each assessment separates two propositions:
@@ -30,7 +30,7 @@ This distinction prevents the formalisation from silently turning a desirable re
 - DVA s 4(5): urgent out-of-hours consideration uses a court-attributed ReasonableBeliefAssessment.
 - DVA ss 2A and 2B, and R.3289 regs 4 and 5: reasonable-grounds belief/suspicion is represented by ReasonableGroundsAssessment, attributed respectively to the functionary and adult reporter. Section 2B/regulation 5 knowledge alternatives remain independent.
 - R.3289 reg 32(15) / Form 41: proposed alternative-service success is represented by LikelihoodAssessment and attributed to the service requester; the court's separate authorisation is not conflated with the requester's belief.
-- DVA s 15(1): frivolous, vexatious and unreasonable conduct are separate alternatives in a court-attributed Section15ConductAssessment; the statutory conclusion is separated from evidence-record sufficiency.
+- DVA ss 10(2), 15(1) and R.3289 reg 20(6): good cause is a court-attributed GoodCauseAssessment; frivolous, vexatious and unreasonable conduct are separate alternatives in a court-attributed Section15ConductAssessment. Both separate the statutory conclusion from evidence-record sufficiency.
 - DVA s 8 breach response: reasonable suspicion is a member-attributed assessment.
 - Schedule CPA s 40, the whole-Act s 3A rule and National Instruction private-premises entry use actor-attributed suspicion/necessity assessments.
 - Regressions cover positive material-interest, best-interests and judicial-opinion routes; rejection of assessments by the wrong decision-maker; and rejection of unsupported evidence records without converting evidence-record quality into an extra statutory compliance element.
