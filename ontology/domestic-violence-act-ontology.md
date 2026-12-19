@@ -855,3 +855,13 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Official-language explanation route:** use the prescribed translation; a member who can speak/understand the language explains it directly, otherwise an available interpreter is requested or reasonable steps are taken to find one.
 - **Non-official-language explanation route:** the member conveys the contents directly if able, otherwise uses an available communicator or reasonable search.
 - **Form 1 language-search acknowledgement:** search steps are recorded in the appropriate Occurrence Book or Pocket Book; the complainant is asked to sign, with witness certification if the complainant refuses or cannot sign. The same procedure applies to a person acting for the complainant.
+
+## 12. Incident records and register control
+
+- **SAPS 508(a) response record:** documents a member's response to each attended domestic-violence incident regardless of whether a criminal offence was committed.
+- **SAPS 508(b) incident register:** records incidents reported to a police station and requires station-commander accuracy oversight; a complainant attended to, protection-order receipt and reported contravention each trigger the specified complete/new-entry treatment.
+- **Municipal-police incident transfer:** where a complainant arrives to lay a domestic-violence charge first reported to a municipal police service, the member obtains the municipal SAPS 508(a), records a red-ink entry and municipal monthly serial in SAPS 508(b) Column 6, and opens/registers a CAS docket.
+- **No-charge/no-arrest reasons record:** where a member attends a scene but neither lays a charge nor makes an arrest, reasons are recorded in both the Pocket Book and Occurrence Book.
+- **SAPS 264 process register:** records received protection orders or safety-monitoring notices before filing, following Standing Order (General) 307.
+- **Protection-order records file:** received protection orders, safety-monitoring notices and warrants are held together in a separate 39/4/3/1 file with case number and after-hours accessibility, following the Registration and Record Control Procedure.
+- **Record inspection and disposal:** inspection follows the applicable SAPS prescripts; disposal follows approved disposal authorisation.
