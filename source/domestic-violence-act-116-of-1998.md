@@ -693,7 +693,7 @@ arrest any respondent who such peace officer reasonably suspects of having commi
 of domestic violence which constitutes an offence in terms of any law.  
 
 (2)   A peace officer must, without a warrant, arrest any respondent at the scene of an incident of  
-domestic violence who they on reasonable grounds believe of having committed an act of  
+domestic violence whom they on reasonable grounds believe of having committed an act of  
 domestic violence which constitutes an offence containing an element of violence against a  
 complainant.  
 
@@ -713,7 +713,9 @@ prescribed to the complainant in the official language of the complainant’s ch
 
 (iii)      if it is reasonably possible to do so, explain to the complainant the content of such  
 notice, including the remedies at the complainant’s disposal in terms of this Act and  
-the right to lodge a criminal complaint, if applicable; and (c) provide such further  
+the right to lodge a criminal complaint, if applicable; and  
+
+(c)   provide such further  
 assistance as contemplated in section 18B.  
 > [S 3 substituted by s 5 of Act 14 of 2021 with effect from 14 April 2023.]
 
