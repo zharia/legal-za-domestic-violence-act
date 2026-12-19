@@ -214,3 +214,6 @@ No proof holes or CI checks were bypassed. Intermediate failures were resolved a
 - Topic 20 commander-notification/SAPS 508(c) trigger commits 71e72b8a622c4cb446336097627135e1a76ed958 and fec49d37da130c8640e6ad282c8817298bea74ae passed runs 50514380504 and 50514405795 respectively.
 
 The latest code milestone is green. Documentation-only changes after it are being checked separately; no claim is made that the latest README commit has already completed CI.
+
+
+**Topic 6(1) refinement:** the model no longer treats the existence of a willing/able support organisation as a required outcome. It requires the station commander's liaison with the prescribed representatives and applies paragraph 6(2) detail-gathering only if an organisation is actually identified. Directory compilation, medical-resource inclusion, retention and six-monthly updating remain mandatory. Integrated model commit `4470cb5b8d0426e59473884f28cac7b9c91a6112`; verification commit `c96709f5c9b1a73d120b4e10ad77f3c7ab67c859`. CI pending.
