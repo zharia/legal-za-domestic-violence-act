@@ -666,3 +666,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 | Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
 |---|---|---|---|---|---|
 | Topic 9(2)(a) | SAPS V04.00, printed p. 21 | Circumstance-dependent assistance duty | `NIMemberSceneAttendanceFacts`; `NIMemberSceneAttendanceCompliant` | No assistance reasonably required; assistance required and rendered; assistance required but omitted | Targeted correction; broader topic 9–10 audit remains open |
+
+
+**CI confirmation:** code commit `48bde599500adbb6c1619f932192e368b05263bd` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518176606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518176606). Later documentation-only commits are not claimed as exact-head CI-tested.
