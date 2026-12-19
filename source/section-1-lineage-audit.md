@@ -1,0 +1,60 @@
+# Section 1 source lineage — definitions and interpretation
+
+**Review date:** 19 December 2026  
+**Gold-path anchors:** A1/A2; DVA s 1(1)  
+**Status:** targeted source-lineage increment; not a complete definition-by-definition semantic audit.
+
+## Controlling source sequence
+
+| Version | Instrument and exact provision | Operative interval | Legal/textual effect |
+|---|---|---|---|
+| Original | Domestic Violence Act 116 of 1998, s 1, GG 19537, 2 December 1998, printed folios 2–6 | 15 December 1999 to the commencement of the 2008 amendment | Original s 1 structure and definitions, numbered (i)–(xxiv). This is the baseline, not the current numbering or vocabulary. |
+| First amended court definition | Jurisdiction of Regional Courts Amendment Act 31 of 2008, Schedule 1 item 1 (DVA s 1) | 9 August 2010 to 14 April 2023 | Substituted the DVA definition of “court”. The DVA definition was a magistrate’s court for a district contemplated in the Magistrates’ Courts Act; the former alternative family-court wording was removed. |
+| Full replacement | Domestic Violence Amendment Act 14 of 2021, s 2 | 14 April 2023 onward, subject to any later amendment and the s 6A commencement qualification below | Expressly substitutes the whole of DVA s 1 “as amended by section 10 of Act 31 of 2008”. This is not a series of isolated insertions: it establishes a new complete s 1 text and carries forward selected prior wording while revising, adding and deleting definitions and subparagraphs. |
+| Later amendment to s 1 | No later DVA s 1 amendment identified in the source set through the 3 April 2024 SAFLII comparison text | Not asserted beyond the checked source horizon | The current text must still be checked against any later amending instrument before A1/A2 closure. The s 6A commencement uncertainty does not defer the general commencement of the substituted s 1. |
+
+**Commencement:** Act 14 of 2021 was assented to on 25 January 2022 and published in GG 45824 on 28 January 2022. Proclamation R.117 of 2023 brought the relevant general provisions into operation on 14 April 2023, except DVA s 6A. The substituted s 1 is not s 6A and is treated as operative from 14 April 2023.
+
+## What the 2021 substitution proves
+
+Act 14 of 2021 s 2 is the controlling amendment instruction. Its heading expressly identifies the preceding state of s 1 as amended by Act 31 of 2008; subsection 2 then says the new section is substituted for s 1 of the principal Act. The correct historical model is therefore:
+
+1. original s 1 wording until the 2008 court-definition substitution;
+2. the 2008 version of s 1 until 14 April 2023; and
+3. the complete replacement enacted by Act 14 of 2021 from 14 April 2023.
+
+The amending Act's square-bracket and underline conventions are substantive editorial evidence: bracketed bold text denotes omissions and underlining denotes insertions. The 2021 text shows, among other changes:
+
+- deletion of the former “arm” and “dangerous weapon” definitions from s 1;
+- deletion of the standalone “stalking” definition and removal of “stalking” as a separate item in the domestic-violence list, while stalking conduct remains expressly included in the revised harassment definition;
+- insertion of “recently” in the shared-residence limb of “domestic relationship”;
+- insertion of definitions including “coercive behaviour”, “controlling behaviour”, “related person”, “related person abuse”, “sexual harassment”, “spiritual abuse”, “third party actor”, “residence” and “weapon”;
+- substantial revision of the definitions of “domestic violence”, “economic abuse”, “emotional, verbal or psychological abuse”, “harassment”, “intimidation” and “physical abuse”; and
+- amendments to the “court” definition's statutory citation, without restoring the former family-court alternative removed in 2008.
+
+This list is an orientation to visible legislative changes, not an exhaustive redline of every word in s 1. The full replacement includes further definitions and detailed paragraph-level changes. A complete definition-by-definition redline remains required before A1/A5 can close.
+
+## Important interpretation boundaries
+
+- **Whole-section substitution:** do not model Act 14 of 2021 s 2 as though it merely added new definitions to the original s 1. The whole provision is replaced.
+- **Historical numbering:** the original Gazette's roman-numbered definitions cannot be aligned to current alphabetic entries by ordinal position. Use defined-term identity and exact source wording.
+- **Court definition:** the 2008 definition is a genuine historical version, but ends when the 2021 replacement commences. The operative 2021 wording does not revive the family-court alternative.
+- **Stalking:** deletion of the separate definition and list item is not a conclusion that stalking behaviour falls outside the Act. The 2021 harassment definition expressly includes following, watching, stalking, pursuing or accosting.
+- **Weapon terminology:** removal of “dangerous weapon” from s 1 and insertion of “weapon” must be modelled from the actual replacement text; do not carry the former definition forward by inertia.
+- **s 6A:** the uncommenced status of the repository provision does not suspend the substituted s 1. Cross-references to s 6A may require separate commencement-aware treatment where their operation depends on that provision.
+
+## Acceptance work still outstanding
+
+1. Collate every original s 1 definition against the 2008 Schedule 1 item and the complete Act 14 of 2021 s 2 replacement.
+2. Produce a per-definition delta table with exact paragraph/subparagraph locators, additions, deletions, substitutions and unchanged text.
+3. Compare the 2021 replacement against the 3 April 2024 consolidated comparison text and check for any later amending Act.
+4. Visually verify the Gazette typography/underlining and square-bracket omissions where OCR loses legislative markup.
+5. Link each operative definition version to the ontology/Lean model and add missing historical-version and boundary regressions only after the text collation is complete.
+
+## Primary sources
+
+- Original DVA, GG 19537 (2 December 1998), official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Jurisdiction of Regional Courts Amendment Act 31 of 2008, official Justice PDF: https://www.justice.gov.za/legislation/acts/2008-031.pdf
+- Domestic Violence Amendment Act 14 of 2021, GG 45824 (28 January 2022), especially s 2 and printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation R.117 of 2023, GG 48419 (14 April 2023): https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- SAFLII consolidated comparison text, updated 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/
