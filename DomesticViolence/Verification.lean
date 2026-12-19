@@ -1347,3 +1347,35 @@ example : nationalInstructionV04Source.pageCount = 57 := by decide
 example : nationalInstructionV04Source.numberedTopics = 21 := by decide
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## R.3281 and R.3283 source/version regressions -/
+
+example : ecspTariffSchedule.length = 3 :=
+  r3281_schedule_has_three_distinct_events
+
+example :
+    ecspTariffSchedule.all
+      (fun entry => entry.amountRand == 150 && entry.includesVAT) = true :=
+  r3281_all_entries_are_150_rand_including_vat
+
+example :
+    ecspTariffSchedule.all
+      (fun entry => entry.initialPayer == .complainantInitially) = true :=
+  r3281_all_entries_initially_charge_complainant
+
+example (f : ECSPCostAllocationFacts)
+    (h : ECSPStateCostAllocationValid f)
+    (inquiry : f.complainantMeansAndCircumstancesInquiredInto)
+    (statePayment : f.courtOrdersStatePaymentWithinAvailableResources) :
+    f.courtDirectsWhoMustRefundStatePaidCosts :=
+  ecsp_state_refund_direction_follows_state_payment f h inquiry statePayment
+
+example :
+    r3283WeaponValueDetermination.amountRand = 200 ∧
+      r3283WeaponValueDetermination.effectiveFrom = ⟨2023,4,14⟩ :=
+  r3283_determination_value_and_effective_date
+
+end DomesticViolenceAct
