@@ -53,7 +53,7 @@ def prescribedForms1To42 : List PrescribedFormRegisterEntry :=
   , ⟨28,"Court order for refund of costs paid to electronic communications service provider by State",.regulationsR3289Annexure⟩
   , ⟨29,"Final protection order where interim protection order was issued",.regulationsR3289Annexure⟩
   , ⟨30,"Final protection order where interim protection order was not issued",.regulationsR3289Annexure⟩
-  , ⟨31,"Court order for extension or discharge of interim protection order",.regulationsR3289Annexure⟩
+  , ⟨31,"Court order for the extension or discharge of interim protection order",.regulationsR3289Annexure⟩
   , ⟨32,"Notification of next date of hearing",.regulationsR3289Annexure⟩
   , ⟨33,"Warrant of arrest",.regulationsR3289Annexure⟩
   , ⟨34,"Affidavit for purposes of second or further warrant of arrest",.regulationsR3289Annexure⟩
