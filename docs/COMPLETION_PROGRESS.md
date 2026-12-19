@@ -1576,3 +1576,18 @@ Created `source/section-1-lineage-audit.md` and updated the original Gazette rec
 A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` and `Verification.lean` confirmed that the existing third-party attribution model covers the core of s 1(2)(c), including the actor-outside-relationship, respondent-link and commission/aiding alternatives. No distinct executable predicate was identified for s 1(2)(a)'s preserved Protection from Harassment Act remedy or s 1(2)(b)'s simultaneous-application route. The Act's inclusion in the external-law inventory does not close those gaps. Added the explicit disposition to the statutory collation, source/model note and checklist. No Lean code changed; implementation is deferred pending A1/A2 gate completion and must remain limited to the DVA's necessary external-law interface.
 
 **CI verification boundary (20 December 2026):** workflow run [50546322977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50546322977) completed successfully on commit `4e66bf3f22f622171d9f1d84650b2106a7440b9e`. The build, proof-hole scan, Lake workspace resolution, Lean formalisation build and executable model inventory all passed. Subsequent commits `7158afb` through `a246ceb` add only Markdown source/traceability/checklist/progress records; they do not change Lean code. No push-triggered run is associated with the latest documentation head at the time of this note, so the successful run is not represented as a test of those later documentation-only commits.
+
+
+## A1/A2 — Act 31 of 2008 court-definition source audit (20 December 2026)
+
+**DVA anchor:** s 1 definition of “court”; Act 31 of 2008 Schedule 1 item 1; ss 9–11; Proclamation R.41 of 2010. **Acceptance criterion:** verify the historical substitution and commencement against the promulgated Gazette and distinguish relevant transitional text from any DVA-specific rule.
+
+- Created `source/act31-2008-dva-court-definition-audit.md` from the official Government Gazette 31579 and the official Government Gazette facsimile for Proclamation R.41.
+- Verified the exact operation: Act 31 Schedule 1 item 1 removes the DVA s 1 alternative for “any family court established in terms of an Act of Parliament”. The operative definition was limited to a magistrate’s court for a district contemplated in the Magistrates’ Courts Act.
+- Verified the proclamation fixes 9 August 2010. The historical interval ends when Act 14 of 2021 s 2 replaced the whole of s 1 on 14 April 2023.
+- Reviewed Act 31 ss 9–10. These provisions concern proceedings and institutional arrangements for former Divorce Courts; no DVA-specific transitional rule for protection-order proceedings or express preservation of the deleted family-court alternative is identified. The audit does not infer one.
+- Identified U-054: the Proclamation R.41 facsimile header reads 2 August 2010, whereas the gov.za Act landing page cites Gazette 33448 as 6 August 2010. The operative commencement date is not disputed; the publication-date provenance conflict remains open.
+
+**Status:** targeted source-verification increment complete; A1/A2 remain open. No Lean code changed. This is documentation/source work, not a complete Act redline or legal opinion.
+
+**CI boundary:** no Lean code changed. The latest known successful Lean workflow remains run [50546322977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50546322977) on commit `4e66bf3f22f622171d9f1d84650b2106a7440b9e`; it predates this documentation increment and is not claimed as verification of the current documentation head. Exact-head workflow status must be checked after the final commit.
