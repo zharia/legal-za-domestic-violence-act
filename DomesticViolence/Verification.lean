@@ -181,16 +181,74 @@ example (f : Section2BReportFacts) (h : Section2BFailureOffence f) :
 /-- Section 3(1): discretionary arrest requires attendance at the incident
 scene, reasonable suspicion, and an offence under any law. -/
 example (f : Section3ArrestFacts) (h : Section3MayArrest f) :
-    f.attendsSceneOfDomesticViolence ∧ f.reasonablySuspectsDomesticViolenceAct ∧
-    f.offenceUnderAnyLaw :=
-  ⟨h.2.1,h.2.2.1,h.2.2.2⟩
+    f.attendsSceneOfDomesticViolence ∧
+      f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+      f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
+      f.offenceUnderAnyLaw := by
+  exact ⟨h.2.1,h.2.2.1.1,h.2.2.1.2,h.2.2.2.2⟩
 
 /-- Section 3(2): mandatory arrest has the distinct reasonable-belief and
 violence-element threshold. -/
 example (f : Section3ArrestFacts) (h : Section3MustArrest f) :
-    f.reasonableGroundsBeliefDomesticViolenceAct ∧
-    f.offenceContainsElementOfViolenceAgainstComplainant :=
+    f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
+      f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
+      f.offenceContainsElementOfViolenceAgainstComplainant :=
   section3_mandatory_arrest_requires_violence_offence f h
+
+
+/-- Section 3(1): reasonable suspicion is the attending peace officer's
+assessment, not a reporter's or another actor's conclusion. -/
+example :
+    ¬ Section3MayArrest
+      { peaceOfficer := True
+        attendsSceneOfDomesticViolence := True
+        respondentAtScene := False
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .adultReporter
+          reasonableSuspicionFound := True }
+        reasonableGroundsBeliefAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableBeliefFound := False }
+        offenceUnderAnyLaw := True
+        offenceContainsElementOfViolenceAgainstComplainant := False } := by
+  simp [Section3MayArrest]
+
+/-- Section 3(2): the mandatory reasonable-belief assessment must also be
+made by the attending peace officer. -/
+example :
+    ¬ Section3MustArrest
+      { peaceOfficer := True
+        attendsSceneOfDomesticViolence := True
+        respondentAtScene := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableSuspicionFound := False }
+        reasonableGroundsBeliefAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .adultReporter
+          reasonableBeliefFound := True }
+        offenceUnderAnyLaw := True
+        offenceContainsElementOfViolenceAgainstComplainant := True } := by
+  simp [Section3MustArrest]
 
 /-- A non-SAPS peace officer's section 3(3) medical-arrangement duty is
 triggered by necessity, not made unconditional. -/
