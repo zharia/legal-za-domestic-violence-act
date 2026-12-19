@@ -34,10 +34,10 @@ def r3289RegulationRegister : List RegulationRegisterEntry :=
   , ⟨16,"Manner in which electronic communications service provider must furnish information to court and form of affidavit to furnish particulars to court"⟩
   , ⟨17,"Application by electronic communications service provider for extension of period within which information must be provided to court or cancellation of direction and form of affidavit"⟩
   , ⟨18,"Manner of requesting additional evidence from electronic communications service provider and form of affidavit by electronic communications service provider"⟩
-  , ⟨19,"Form and manner of informing electronic communications service provider of outcome of application of application"⟩
+  , ⟨19,"Form and manner of informing electronic communications service provider of outcome of application"⟩
   , ⟨20,"Order to remove or disable access to electronic communication, affidavit and court order for variation"⟩
   , ⟨21,"Manner in which electronic communications service providers must bring change of particulars to the attention of Director-General: Communication and Digital Technologies and list of electronic communications service providers"⟩
-  , ⟨22,"Refund of tariff paid to ECSP by State"⟩
+  , ⟨22,"Refund of tariff paid to electronic communications service provider by State"⟩
   , ⟨23,"Issuing of final protection order"⟩
   , ⟨24,"Form and manner of notifying parties of extended date of hearing"⟩
   , ⟨25,"Issuing of warrant of arrest"⟩
