@@ -828,3 +828,10 @@ The previous exact-commit runs failed successively on stale s 2A theorem project
 
 
 **Verification passed:** exact code commit `f1f0a91186a5565b3211dbbf493fbaee94a5d7b8` passed pinned Lean CI [run 50501026834](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501026834). Both `lake build` and `lake exe dvaFormalisation` completed successfully; whitespace and proof-hole checks also passed. This verifies the code head only. Subsequent documentation-only README and issue-ledger commits do not alter that Lean source.
+
+
+## Regulations 4–5 — reporting-trigger alignment with the Act (19 December 2026)
+
+The official R.3289 Gazette (GG 48428, 14 April 2023), printed p. 270, assigns regulation 4's reasonable-grounds belief/suspicion to the functionary and regulation 5's knowledge/belief/suspicion to the adult reporter. `Regulation4ReportingTrigger` now requires `FunctionaryDetermined`; `Regulation5ReportingTrigger` preserves knowledge as an independent alternative and otherwise requires `AdultReporterDetermined`. The reporting procedure remains signed Form 2/Form 3 with hand or electronic submission to the named recipient classes. Regressions reject the wrong actor, retain the knowledge route and test the reporting duties. Source audit, traceability and B10 checklist updated.
+
+**Code head:** `e1f701ffd717a716dfd6111403d55ab4f4d4d36b`. Exact-commit CI has not yet been observed; no pass is claimed. The earlier reporting/arrest assessment code head `f1f0a91186a5565b3211dbbf493fbaee94a5d7b8` passed run [50501026834](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501026834).
