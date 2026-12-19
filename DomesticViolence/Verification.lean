@@ -1461,3 +1461,29 @@ example (f : Form6InformationHandling)
   form6a_must_not_be_served f h
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Primary Act amendment chronology regressions -/
+
+example : dvaEnactmentChronology.length = 8 :=
+  dva_amendment_chronology_has_eight_events
+
+example :
+    (dvaEnactmentChronology[4]!).commencementDate = ⟨2022,1,28⟩ ∧
+    (dvaEnactmentChronology[4]!).targets = [.section19A] :=
+  dva_amendment_2021_s19a_commenced_on_assent
+
+example :
+    (dvaEnactmentChronology[6]!).commencementMode =
+      .proclamationOutstanding ∧
+    (dvaEnactmentChronology[6]!).targets = [.section6A] :=
+  dva_amendment_2021_s6a_remains_proclamation_gated
+
+example :
+    (dvaEnactmentChronology[7]!).commencementDate = ⟨2024,4,3⟩ ∧
+    (dvaEnactmentChronology[7]!).targets = [.section17_1_d] :=
+  judicial_matters_2024_amends_false_declaration_offence
+
+end DomesticViolenceAct
