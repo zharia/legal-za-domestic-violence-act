@@ -642,7 +642,7 @@ def NIShelterAssistanceCompliant (f : NIShelterAssistanceFacts) : Prop :=
         f.transportArrangementsAssistanceProvided) ∧
       (f.policeVehicleUsedForShelterTransport →
         (f.policeVehicleAvailable ∧ f.noOtherMeansOfTransport ∧
-          f.policeVehicleUsedOnlyAsLastResort ∧ f.complainantInformedOfOwnRisk)))
+          f.policeVehicleUsedOnlyAsLastResort ∧ f.complainantInformedOfOwnRisk))
 
 /-- Topic 13(2): the member asks whether treatment is required; if so,
 assists or arranges it. A criminal charge triggers J88 and SAPS 308 for
