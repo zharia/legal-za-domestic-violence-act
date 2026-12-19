@@ -1322,3 +1322,8 @@ Removed unused `NIAssistanceFacts` / `NIAssistanceCompliant`, which combined dis
 
 
 **CI confirmation:** code commit `c903b2a0ca3e360fa0f9b01a176a6fac6f10d6b0` passed all pinned Lean workflow steps, including executable model inventory, in [run 50518353768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518353768). The cleanup is verified; later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+### C8 — Topic 10(2) private-premises entry evidence thresholds (19 December 2026)
+
+Strengthened topic 10(2)(a): the no-warrant entry gateway now requires both the SAPS member's attribution and a supported reasonable-suspicion assessment, not merely a boolean assertion. Strengthened topic 10(2)(b): force following refusal of admission requires a supported necessity assessment by the SAPS member. The power remains permissive and its two entry gateways remain cumulative. Added four regressions: non-exercise, supported entry/force, unsupported suspicion and unsupported force necessity. The separate topic 10(2) / Act s 3A wording issue remains unresolved; no statutory harmonisation is implied. Model commit `562d2a0af78b6a9572f071480a81fb08b0df3251`; verification commit `f220a9c1030c8c613b7ba5b7222dacc1851dafed`. CI run 50518750549 queued at documentation time. C8 remains open.
