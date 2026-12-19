@@ -132,6 +132,15 @@ theorem r7372_submission_is_after_section19a_deadline :
   unfold dvaLegalDateBefore
   decide
 
+def r3289GazettePublicationDate : LegalDate := ⟨2023,4,14⟩
+
+theorem r3289_gazette_publication_follows_section19a_twelve_month_date :
+    dvaLegalDateBefore r7372Section19ADeadlineAsLegalDate
+      r3289GazettePublicationDate := by
+  unfold dvaLegalDateBefore
+  decide
+
+
 /-- This record keeps the underlying submission document and the separate
 Ministerial failure-report obligation open even though the corrected ATC
 provides evidence of a late parliamentary tabling event. -/
