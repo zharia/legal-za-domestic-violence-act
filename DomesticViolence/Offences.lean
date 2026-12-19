@@ -35,6 +35,20 @@ def Section17Subsection1OffenceCommitted
         f.declarationRelatingToAnyApplicationUnderAct) ∧
         f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully
 
+/-- The false-statement document route and fault/materiality elements,
+separated as a reusable proof surface for the amended s 17(1)(d). -/
+structure Section17FalseStatementFacts where
+  affidavitUnderSection8_4_a : Prop
+  declarationRelatingToAnyApplicationUnderAct : Prop
+  falseInMaterialRespect : Prop
+  madeWilfully : Prop
+
+def Section17FalseStatementOffenceCommitted
+    (f : Section17FalseStatementFacts) : Prop :=
+  (f.affidavitUnderSection8_4_a ∨
+    f.declarationRelatingToAnyApplicationUnderAct) ∧
+    f.falseInMaterialRespect ∧ f.madeWilfully
+
 /-- Section 17(2): the section 5A(3) witness offence. -/
 def Section17WitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   Section5AWitnessOffence f
