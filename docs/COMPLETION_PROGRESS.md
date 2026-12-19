@@ -1210,3 +1210,7 @@ Corrected NIParagraph10_3cMandatoryArrestRequired to require the defined respond
 ### C8 — Paragraph 10(4) search/seizure refinement (19 December 2026)
 
 Separated warrantless search from warrantless seizure. Both require a SAPS-member reason-to-believe ground and Firearms Control Act s 102(1)(a)–(e) purpose; search alone no longer forces a seizure. Actual seizure requires an arm/ammunition seizure, and firearm seizure requires a licence check plus a docket charge where unlicensed. Added a search-only regression. Exact-code CI pending.
+### C8 — Topics 11–13 assistance correction (19 December 2026)
+
+Corrected the topic 11–13 models against official SAPS V04.00 printed pp. 26–29. The docket obligation now specifically follows a criminal charge laid by the complainant; station-order assistance is a separate mandatory branch; and National Instruction 2 of 2012 referral is conditional on the member attending to the complainant rather than unconditional. Shelter and medical assistance now explicitly require compliance with applicable station orders. Added regressions for the referral boundary, omitted station-order assistance, missing CSC CAS number and missing observed-injury record. The existing shelter/medical request conditions, J88/SAPS 308 issue, practitioner transport and police-vehicle last-resort limits remain. External NI 2/2012 content is not invented. Code commit 0fc01e8260c39958e2071b5ae614f8142844a5b3; exact-code CI run 50513295319 is in progress (build succeeded; executable inventory pending). C8 remains open.
+
