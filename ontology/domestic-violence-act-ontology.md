@@ -799,3 +799,8 @@ A regulatory “sign” is an act of affixing or appending a signature. It inclu
 ### National Instruction front matter — source distinctions
 
 Topics 1–2 of SAPS National Instruction 7/1999 V04.00 distinguish contextual statements about domestic violence and the Act from the Instruction's interpretive purpose of directing members' complaint responses towards compliance with Act obligations. Topic 3 defines the Instruction's personnel scope (all SAPS members, including reservists). Topic 4 identifies fifteen instruments by which the Instruction is *inter alia* informed; this is a reference relationship and does not itself establish currentness, incorporation or precedence of each external instrument. Formal predicates and source locators are maintained in `DomesticViolence/NationalInstructionFrontMatter.lean`.
+
+
+### National Instruction topic 7 — report, endeavour and dispatch
+
+The intake ontology distinguishes (1) a report arriving through a prescribed channel, (2) the receiving official's duty to endeavour to obtain sufficient incident information, and (3) the separate dispatch/crew-briefing duty. InformationObtained is not equivalent to ReasonableEndeavourToObtainInformation: the source requires the latter, not guaranteed success. Dispatch is triggered by the prescribed report route and is not conditioned on complete information being obtained. Crew briefing has three distinct data obligations: alleged violence/threat, complainant identity, and respondent firearm possession. The executable relation is NIComplaintIntakeDispatchCompliant in DomesticViolence/NationalInstruction.lean.
