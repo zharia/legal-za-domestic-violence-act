@@ -110,14 +110,14 @@ structure Section3AEntryFacts where
   reportReceived : Prop
   allegedOffenceContainsPhysicalViolenceElement : Prop
   domesticViolenceIncident : Prop
-  reasonablySuspectsInformantInPrivateResidence : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
   warrantlessEntry : Prop
   purposeIsInterrogationAndStatement : Prop
   audibleDemandForAdmission : Prop
   purposeOfEntryNotified : Prop
   occupierRefusedAdmission : Prop
   forceUsed : Prop
-  forceReasonablyNecessaryToOvercomeResistance : Prop
+  forceNecessityAssessment : NecessityAssessment
 
 /-- Section 3A(1): the warrantless entry power is limited to an SAPS member,
 a report of the specified alleged offence, reasonable suspicion that a
@@ -127,7 +127,7 @@ def Section3AMayEnter (f : Section3AEntryFacts) : Prop :=
   f.sapsMember ∧ f.reportReceived ∧
   f.allegedOffenceContainsPhysicalViolenceElement ∧
   f.domesticViolenceIncident ∧
-  f.reasonablySuspectsInformantInPrivateResidence ∧
+  f.reasonableSuspicionAssessment.Determined ∧
   f.warrantlessEntry ∧ f.purposeIsInterrogationAndStatement
 
 /-- Entry procedure: audible demand and notification of purpose are mandatory
@@ -135,7 +135,7 @@ for every member exercising the section 3A power. -/
 def Section3AEntryProcedureCompliant (f : Section3AEntryFacts) : Prop :=
   f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified ∧
   (f.occupierRefusedAdmission →
-    (f.forceUsed → f.forceReasonablyNecessaryToOvercomeResistance))
+    (f.forceUsed → f.forceNecessityAssessment.Determined))
 
 theorem section3a_entry_requires_report_and_physical_violence_offence
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
@@ -144,7 +144,7 @@ theorem section3a_entry_requires_report_and_physical_violence_offence
 
 theorem section3a_entry_requires_information_holder_suspicion
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
-    f.reasonablySuspectsInformantInPrivateResidence := h.2.2.2.2.1
+    f.reasonableSuspicionAssessment.Determined := h.2.2.2.2.1
 
 theorem section3a_entry_requires_audible_demand_and_notice
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
