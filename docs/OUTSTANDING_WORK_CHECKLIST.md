@@ -16,6 +16,25 @@ For every task, the work record must name (i) its checklist ID, (ii) the exact D
 
 For each item, record (1) authoritative source and version, (2) paragraph-level locator, (3) ontology/Lean implementation or a reasoned non-mechanisable disposition, (4) positive, negative and boundary tests where applicable, (5) reviewer and review date, and (6) linked CI run. Preserve unresolved legal questions as explicit assumptions or parameters. Never invent the contents of unavailable directives or reports. A missing source after a targeted search is a documented blocker, not a completed task.
 
+
+
+## Milestone plan audit and active gate — 19 December 2026
+
+**Audit result:** The A–F milestone structure is sound, but execution was not consistently dependency-ordered: substantial B/C/D/E work was added while A1–A3 remained open. That downstream work is retained as partial implementation; it does not satisfy or supersede the source-authority gate. The checklist remains controlling and the programme is not complete.
+
+**Active gate: A — principal Act source authority and currency.** New work must be selected from A1, A2, A3 and A5 in that order, with A1/A2 treated as a single source-reconstruction dependency. Freeze new B–E implementation, including further National Instruction, form, regulation and external-statute expansion, until the principal Act text and amendment history are reconciled. Exception: a narrowly scoped dependency may be investigated only where it is indispensable to resolve a named DVA source provision, and the reason must be recorded before implementation.
+
+**Next concrete tasks:**
+
+1. A1: create a complete primary-source manifest for the original Act and every amending Act; reconcile each Act provision and Schedule item against the official instrument texts; record every discrepancy and its disposition.
+2. A2: extend the chronology from event-level and selected provision links to a complete provision/paragraph delta map with effective intervals and transitional/savings treatment.
+3. A3: maintain the s 6A status as “awaiting verified commencement evidence” and update only when new authoritative evidence is found; retain the bounded-search date and sources.
+4. A5: reconcile every section 1 definition and cross-reference only after its operative wording is fixed by A1/A2.
+
+**Gate exit criteria:** no unresolved unclassified amendment to the principal Act; every operative provision has an authoritative source locator and version boundary or an explicit evidence blocker; assent/publication/commencement are distinct; transitional/savings effects are dispositioned; and the consolidated text has a discrepancy log. A1/A2 are not closed by the existing chronology index or six-link crosswalk alone.
+
+**Downstream queue preserved, not cancelled:** B1–B10; C1–C11; D1–D6; E1–E4; F1–F9 remain in their existing order and retain their recorded partial work. Do not mark them complete or delete their evidence. Resume them only when their dependencies are met.
+
 ## A. Primary legislation, currency and commencement
 
 - [ ] **A1 — Complete authoritative Act consolidation.** Reconcile every section, subsection, paragraph, proviso, definition, Schedule and amendment against official Gazette texts. Base official consolidation identifies itself as updated to 14 April 2023 and omits the 3 April 2024 Judicial Matters Amendment Act 15 of 2023 change to s 17(1)(d). That amendment adds a declaration relating to any Act application to the existing affidavit offence route. A typed chronology now records all five identified amending Acts and the original Act in `DomesticViolence/AmendmentChronology.lean`, with source locators in `source/primary-act-amendment-chronology.md`. The 2024 s 17(1)(d) correction is also recorded in `Offences.lean`. **New targeted increment (19 Dec 2026):** Act 15 of 2023 s 19 / DVA s 17(1)(d) is now decomposed into its two alternative document routes (s 8(4)(a) affidavit OR declaration relating to any DVA application), cumulative material falsity and wilfulness, and the 3 April 2024 commencement boundary. Independent positive/negative regressions and an updated source note/traceability row are recorded. This does not close A1: complete Act reconstruction, provision-level redline, all Gazette reconciliations and historical temporal selector remain open. **New primary-source crosswalk increment (19 Dec 2026):** the chronology now links Act 55/2003 s 19 to DVA s 5(1A); Act 31/2008 Schedule 1 item 1 to the DVA s 1 “court” definition; Act 1/2011 Schedule 1 items 1(a) and 1(b) separately to DVA ss 18(4)(a)–(b) and 18(5)(c)–(d); and Act 15/2023 s 19 to DVA s 17(1)(d). Exact effective dates and source locators are recorded and compile-time regression checks added. A1 remains open for the complete text reconstruction, paragraph-level redline and historical intervals.
