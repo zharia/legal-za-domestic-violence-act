@@ -329,6 +329,24 @@ def ReasonableBeliefAssessment.Valid
     (a : ReasonableBeliefAssessment) : Prop :=
   a.Determined ∧ a.basis.Supported
 
+/-- Sections 2A and 2B: a belief or suspicion on reasonable grounds is
+attributed to the functionary or adult reporter who bears the statutory
+reporting trigger. Knowledge under s 2B remains a separate alternative. -/
+structure ReasonableGroundsAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  beliefOnReasonableGrounds : Prop
+  suspicionOnReasonableGrounds : Prop
+
+def ReasonableGroundsAssessment.Determined
+    (a : ReasonableGroundsAssessment) : Prop :=
+  (a.decisionMaker = .functionary ∨ a.decisionMaker = .adultReporter) ∧
+    (a.beliefOnReasonableGrounds ∨ a.suspicionOnReasonableGrounds)
+
+def ReasonableGroundsAssessment.Valid
+    (a : ReasonableGroundsAssessment) : Prop :=
+  a.Determined ∧ a.basis.Supported
+
 structure LikelihoodAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
