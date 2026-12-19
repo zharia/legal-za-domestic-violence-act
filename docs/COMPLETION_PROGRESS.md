@@ -521,3 +521,10 @@ The s 19A and s 18B evidence records now include National Assembly Question Pape
 Cross-checked the R.3289 Arrangement of Regulations (printed pp. 266–267) and Arrangement of Forms (printed pp. 267–268) against the full official 96-page PDF. Corrected transcription errors and shortened headings in the typed 37-regulation and 42-form registers; added exact-title regression proofs for selected edge cases. The arrangement pages are not misrepresented as page locators for every individual form template.
 
 Refined `AmendmentChronology.lean`: commencement is now `Option LegalDate`, so uncommenced s 6A has no commencement date rather than an invented date. The 14 April 2023 general-commencement event expressly excludes s 19A, which commenced on assent on 28 January 2022. This prevents duplicate/misleading effective-date representation.
+
+
+## Current Form 6 detailed schema — 19 December 2026
+
+Added `DomesticViolence/Form6CurrentVersion.lean` and `source/form6-current-field-schema-r5966.md`, based on R.5966, GG 52228, printed pages 25–31. The module records twelve sections and more than sixty detailed field groups, including respondent identity/contact/social-media data, incident narratives, urgency and safety indicators, requested order terms, additional conditions, personal-property entries, police-station/court routing, annexures and the oath/commissioner certificate. It distinguishes repeatable incident/property groups from the fixed A–E annexure index. Regression checks cover section count, field inventory threshold, repeatability, and the five annexure slots.
+
+D2 remains open for exact field coordinates, required/optional/conditional status, actor/stage, complete validation, privacy/service routes and adversarial scenarios. Form checkboxes are requests for judicial relief, not proof of facts or granted orders.
