@@ -196,14 +196,16 @@ example : weaponForfeitureValueThresholdRand = 200 :=
 consent or one of the exact statutory exceptions. -/
 example (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
-    f.applicantIsFunctionary ∨ f.applicantHasMaterialInterest :=
+    f.applicantIsFunctionary ∨
+      ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Valid :=
   representative_application_requires_eligible_applicant f h
 
 example (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
     f.writtenConsentOfComplainant ∨
-      (f.complainantIsChild ∧ f.courtConsidersApplicationInChildBestInterests) ∨
-      f.courtConsidersComplainantUnableToConsent :=
+      (f.complainantIsChild ∧
+        ∃ a, f.childBestInterestsAssessment = some a ∧ a.Valid) ∨
+      ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid :=
   representative_application_requires_consent_or_statutory_exception f h
 
 /-- A close relationship must be assessed by the court and share a residence. -/
@@ -1869,10 +1871,22 @@ example :
         assistanceRequiredByCircumstancesRendered := True
         shelterArrangedIfRequired := True
         medicalTreatmentArrangedIfRequired := True
-        noticeReasonablyPossible := False
+        noticeReasonablenessAssessment :=
+          { basis := { evidenceSourceIdentified := True
+                       factsAvailableAtDecision := True
+                       relevantFactorsConsidered := True
+                       reasonsRecorded := False }
+            decisionMaker := .sapsMember
+            reasonablyPossible := False }
         noticeHandedToComplainant := False
         noticeInChosenOfficialLanguage := False
-        explanationReasonablyPossible := False
+        explanationReasonablenessAssessment :=
+          { basis := { evidenceSourceIdentified := True
+                       factsAvailableAtDecision := True
+                       relevantFactorsConsidered := True
+                       reasonsRecorded := False }
+            decisionMaker := .sapsMember
+            reasonablyPossible := False }
         noticeContentExplained := False
         remediesExplained := False
         criminalComplaintRightApplicable := True
@@ -1881,7 +1895,7 @@ example :
   simp [Section2AssistanceAssessment.Compliant]
 
 example (a : Section2AssistanceAssessment)
-    (hPossible : a.noticeReasonablyPossible)
+    (hPossible : a.noticeReasonablenessAssessment.reasonablyPossible)
     (hNotHanded : ¬ a.noticeHandedToComplainant) :
     ¬ a.Compliant := by
   intro h
@@ -1889,7 +1903,7 @@ example (a : Section2AssistanceAssessment)
     (section2_notice_conditionally_requires_preferred_language a h hPossible).1
 
 example (a : Section2AssistanceAssessment)
-    (hPossible : a.explanationReasonablyPossible)
+    (hPossible : a.explanationReasonablenessAssessment.reasonablyPossible)
     (hNotExplained : ¬ a.remediesExplained) :
     ¬ a.Compliant := by
   intro h
