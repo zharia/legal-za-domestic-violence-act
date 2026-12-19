@@ -371,3 +371,8 @@ Added regression examples, Main inventory output and `source/national-instructio
 Added `DomesticViolence/FormSchemas.lean` with typed content/field inventories for Forms 1, 2, 3, 4, 6, 11, 18 and 19. Form 6's 23 major content fields exclude the separate Form 6A attachment; Form 6A remains the existing 53-entry office-use-only inventory in `Regulations.lean`. The forms cover rights notice, section 2A/2B reports, shelter/health directory, protection-order application, SAPS monitoring report and ECSP information/extension workflows.
 
 Added compile-time inventory checks, Main output and `source/prescribed-form-field-schemas-2026-12-19.md` with the official PDF source links. This is partial D2/D3 progress: full types, cardinality, required/optional/conditional flags, page/field locators, privacy/recipient/service-stage metadata and Forms 5, 7–10, 12–17, 20–42 remain open.
+
+
+## Static proof-hole scan — 19 December 2026
+
+Scanned all 25 Lean files in the repository for `sorry`, `admit`, `axiom`, `by trivial` and `by assumption`; no occurrences were found. The remaining `:= True` occurrences are confined to the explicit uncommenced section 6A branch and regression fixtures supplying proposition-valued facts. Removed a vacuous `Section3ArrestWithoutWarrant := True` constant that added no legal constraint. This is only a static proof-hole/token scan, not the semantic-vacuity audit: tautological implications, unused fields, unconstrained premises and incorrect legal abstractions still require theorem-by-theorem review and adversarial counterexamples. F2 remains open.
