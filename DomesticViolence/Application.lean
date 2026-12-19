@@ -233,6 +233,13 @@ theorem section4a_entry_and_force_are_conditioned_on_prevention
     f.entryToSeeAndCommunicatePrivately := by
   exact h.2.2.2.2.1 hPrevented
 
+theorem section4a_force_must_be_reasonably_necessary
+    (f : Section4AMonitoringTerms)
+    (hForceUsed : f.forceUsedToOvercomeResistance)
+    (h : Section4AMonitoringTermsCompliant f) :
+    f.forceWithinReasonableNecessity :=
+  h.2.2.2.2.2 hForceUsed
+
 /-- Section 4A(8): notice service is owed to both station commander and
 respondent, but the electronic-contact annexure must not be disclosed to
 the respondent. -/
