@@ -227,8 +227,9 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   ]
 
 theorem national_instruction_topics_17_18_are_expanded :
-    nationalInstruction7TopicEntries.map
-      (fun entry => (entry.firstPage, entry.lastPage, entry.coverage)) |>.drop 16 =
+    List.drop 16
+      (nationalInstruction7TopicEntries.map
+        (fun entry => (entry.firstPage, entry.lastPage, entry.coverage))) =
       [(48,50,.expandedOperationalClusters),
        (50,52,.expandedOperationalClusters),
        (52,53,.selectedOperationalClusters),
