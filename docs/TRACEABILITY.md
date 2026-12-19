@@ -158,3 +158,8 @@ DomesticViolence/DelegatedInstrumentRegister.lean is the typed discovery/evidenc
 ### Prescribed forms inventory
 
 R.3289 Annexure (printed pp. 22–96) is mapped to Forms 1–42 in DomesticViolence/PrescribedFormRegister.lean. R.5966 is mapped to the replacement Form 6 and separate Form 6A. The current Justice forms page is cross-referenced in source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md; because it publishes only a subset, it is not used as the exclusive inventory authority. Field-level and per-form page traceability remains incomplete under D2–D4.
+
+
+### R.3289 regulation headings
+
+The official Gazette Arrangement of Regulations (GG 48428, printed pp. 265–267) is inventoried as regulations 1–37 in DomesticViolence/RegulationRegister.lean; source/r3289-regulation-heading-inventory.md records the exact titles and the special consultation conditions for regs 22/32 (Finance) and 35 (Legal Aid SA). This heading index is not operative paragraph traceability; full subregulation modelling remains outstanding.
