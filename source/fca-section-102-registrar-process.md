@@ -36,3 +36,12 @@ The existing NISection102PurposeGrounds remains deliberately limited to the five
 ## Limits
 
 This is a typed procedural interface, not a model of the Registrar's full administrative process, appeal/review under the FCA, licence consequences, or every s 102(1) ground. The proposition that a person is unfit remains a Registrar-supplied determination, not a fact inferred by Lean. The official source version and all post-14-April-2023 amendments/commencements still require a complete currency audit before this dependency can be marked complete.
+
+
+## Separate CPA s 20(d) ground and FCA s 102(1)(c) risk factors
+
+FCA s 102(1)(c) includes mental condition, inclination to violence and dependence on an intoxicating/narcotic substance as grounds on which the Registrar may determine firearm possession not to be in the person's or another person's interests. That does not rewrite CPA s 20(d), as inserted for FCA s 110(2). The latter is narrower: a firearm or ammunition must be reasonably believed to be possessed/controlled by a person whose physical or mental condition makes the person incapable of proper control or presents a danger of harm. Inclination to violence or substance dependence alone is not the s 20(d) condition. A search/seizure may still be available on an independent CPA s 20(a)–(c) article ground, but not merely because an s 102(1)(c) risk factor exists.
+
+The NI 10(4) phrase “any weapon” is also not treated as enlarging FCA s 110(1)'s listed articles. The topic 10(4) no-warrant search model requires the article to fall within that list and to satisfy a CPA s 20 article ground plus a distinct CPA s 22 or s 25(3) warrantless gateway, as applicable.
+
+Two negative regressions were added: an s 102(1)(c) risk factor without a qualifying CPA s 20(a)–(d) article ground does not suffice; and an article outside the FCA s 110(1) scope is rejected even where consent is asserted. This resolves those model-construction questions, not the outstanding need for authoritative SAPS/legal review of the Instruction's wording.
