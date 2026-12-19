@@ -112,8 +112,16 @@ theorem r7372_committee_referral_follows_gazette :
     dvaLegalDateBefore r7372GazettePublicationDate
       r7372CommitteeReferralDate := by decide
 
+def r7372Section19ADeadlineAsLegalDate : LegalDate :=
+  ⟨section19ASubmissionDeadline.year,
+    section19ASubmissionDeadline.month,
+    section19ASubmissionDeadline.day⟩
+
+theorem r7372_section19a_deadline_is_25_january_2023 :
+    r7372Section19ADeadlineAsLegalDate = ⟨2023,1,25⟩ := by decide
+
 theorem r7372_submission_is_after_section19a_deadline :
-    dvaLegalDateBefore section19ASubmissionDeadline
+    dvaLegalDateBefore r7372Section19ADeadlineAsLegalDate
       r7372ParliamentarySubmissionDate := by decide
 
 /-- This record keeps the underlying submission document and the separate
