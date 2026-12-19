@@ -2839,6 +2839,63 @@ example :
   simp [NICourtOrderedWeaponSeizureCompliant,
     NIParagraph15_2RequiresFCA102or103]
 
+
+/-! ## National Instruction topic 15(5) property-collection regressions -/
+
+/-- Accompaniment is restricted to the place and property in the order,
+requires safety measures, and a reasonable alternative time where no other
+peace officer is available for immediate attendance. -/
+example :
+    NIPropertyCollectionAssistanceCompliant
+      { courtOrderDirectsPeaceOfficerAccompaniment := True,
+        memberApproachedForAccompaniment := True,
+        collectionPlaceSpecifiedInProtectionOrder := True,
+        propertySpecifiedInProtectionOrder := True,
+        memberAccompaniesComplainant := True,
+        reasonableSafetyStepsTakenDuringCollection := True,
+        privateDwellingToBeEntered := True,
+        audibleDemandForAdmissionMade := True,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := False,
+        memberCannotAccompanyImmediately := True,
+        noOtherPeaceOfficerAvailable := True,
+        reasonableAlternativeTimeArranged := True } ∧
+    ¬ NIPropertyCollectionAssistanceCompliant
+      { courtOrderDirectsPeaceOfficerAccompaniment := True,
+        memberApproachedForAccompaniment := True,
+        collectionPlaceSpecifiedInProtectionOrder := True,
+        propertySpecifiedInProtectionOrder := True,
+        memberAccompaniesComplainant := True,
+        reasonableSafetyStepsTakenDuringCollection := True,
+        privateDwellingToBeEntered := True,
+        audibleDemandForAdmissionMade := True,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := False,
+        memberCannotAccompanyImmediately := True,
+        noOtherPeaceOfficerAvailable := True,
+        reasonableAlternativeTimeArranged := False } := by
+  constructor <;> simp [NIPropertyCollectionAssistanceCompliant]
+
+/-- The force provision is conditional: no forced entry power without
+audible demand, notice of purpose and refusal; force used must be necessary. -/
+example :
+    NIPropertyCollectionForceAuthorised
+      { audibleDemandForAdmissionMade := True,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := True,
+        memberElectsToUseForce := True,
+        forceReasonablyNecessaryToOvercomeResistance := True,
+        doorOrWindowBrokenOnlyIfReasonablyNecessary := True } ∧
+    ¬ NIPropertyCollectionForceAuthorised
+      { audibleDemandForAdmissionMade := False,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := True,
+        memberElectsToUseForce := True,
+        forceReasonablyNecessaryToOvercomeResistance := True,
+        doorOrWindowBrokenOnlyIfReasonablyNecessary := True } := by
+  constructor <;> simp [NIPropertyCollectionForceAuthorised]
+
+
 end DomesticViolenceAct
 
 
