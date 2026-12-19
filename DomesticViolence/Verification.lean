@@ -2883,14 +2883,18 @@ example :
       { audibleDemandForAdmissionMade := True,
         occupantInformedOfPurposeOfEntry := True,
         respondentRefusesConsentAfterDemand := True,
+        refusalConstitutesContemptOfCourt := True,
         memberElectsToUseForce := True,
+        memberElectsToArrestRespondent := True,
         forceReasonablyNecessaryToOvercomeResistance := True,
         doorOrWindowBrokenOnlyIfReasonablyNecessary := True } ∧
     ¬ NIPropertyCollectionForceAuthorised
       { audibleDemandForAdmissionMade := False,
         occupantInformedOfPurposeOfEntry := True,
         respondentRefusesConsentAfterDemand := True,
+        refusalConstitutesContemptOfCourt := True,
         memberElectsToUseForce := True,
+        memberElectsToArrestRespondent := True,
         forceReasonablyNecessaryToOvercomeResistance := True,
         doorOrWindowBrokenOnlyIfReasonablyNecessary := True } := by
   constructor <;> simp [NIPropertyCollectionForceAuthorised]
