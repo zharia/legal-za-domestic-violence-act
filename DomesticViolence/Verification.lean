@@ -3914,20 +3914,123 @@ and CPA s 181 to a witness whose appearance is requested under s 102(3)(b). -/
 example :
     FCASection102WitnessProcedureCompliant
       { personCalledUnderSection102_2a := True,
+        witnessCalledUnderSection102 := True,
         CPASection183AppliedWithNecessaryChanges := True,
+        writtenAdviceUnderAdaptedSection183 := True,
+        addressKeptCurrentUntilReleaseOrFinalDisposal := True,
+        inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired := False,
         witnessAppearanceRequestedUnderSection102_3b := True,
-        CPASection181AppliedWithNecessaryChanges := True } := by
-  simp [FCASection102WitnessProcedureCompliant]
+        CPASection181AppliedWithNecessaryChanges := True,
+        subpoenaServed := True,
+        subpoenaServedOutsideRelevantMagisterialDistrict := True,
+        witnessRequiredToTravelToInquiry := True,
+        necessaryExpensesDemanded := True,
+        necessaryTravelAndSojournExpensesPaidAtService := True } := by
+  simp [FCASection102WitnessProcedureCompliant,
+    FCASection102CPA183AddressDutySatisfied,
+    FCASection102CPA181ExpensesDue]
 
 /-- Omitting the incorporated CPA s 183 procedure for a person called
 under s 102(2)(a) is non-compliant. -/
 example :
     ¬ FCASection102WitnessProcedureCompliant
       { personCalledUnderSection102_2a := True,
+        witnessCalledUnderSection102 := False,
         CPASection183AppliedWithNecessaryChanges := False,
+        writtenAdviceUnderAdaptedSection183 := False,
+        addressKeptCurrentUntilReleaseOrFinalDisposal := False,
+        inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired := False,
         witnessAppearanceRequestedUnderSection102_3b := False,
-        CPASection181AppliedWithNecessaryChanges := False } := by
-  simp [FCASection102WitnessProcedureCompliant]
+        CPASection181AppliedWithNecessaryChanges := False,
+        subpoenaServed := False,
+        subpoenaServedOutsideRelevantMagisterialDistrict := False,
+        witnessRequiredToTravelToInquiry := False,
+        necessaryExpensesDemanded := False,
+        necessaryTravelAndSojournExpensesPaidAtService := False } := by
+  simp [FCASection102WitnessProcedureCompliant,
+    FCASection102CPA183AddressDutySatisfied,
+    FCASection102CPA181ExpensesDue]
+
+/-- The s 183 whereabouts obligation lasts until final disposal or formal
+notice that the witness is no longer required. -/
+example :
+    FCASection102CPA183AddressDutySatisfied
+      { personCalledUnderSection102_2a := True,
+        witnessCalledUnderSection102 := False,
+        CPASection183AppliedWithNecessaryChanges := True,
+        writtenAdviceUnderAdaptedSection183 := True,
+        addressKeptCurrentUntilReleaseOrFinalDisposal := False,
+        inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired := True,
+        witnessAppearanceRequestedUnderSection102_3b := False,
+        CPASection181AppliedWithNecessaryChanges := False,
+        subpoenaServed := False,
+        subpoenaServedOutsideRelevantMagisterialDistrict := False,
+        witnessRequiredToTravelToInquiry := False,
+        necessaryExpensesDemanded := False,
+        necessaryTravelAndSojournExpensesPaidAtService := False } := by
+  simp [FCASection102CPA183AddressDutySatisfied]
+
+/-- Failure to keep the adapted address duty is the separate s 183(2)
+offence trigger while the witness is still required. -/
+example :
+    FCASection102CPA183OffenceTriggered
+      { personCalledUnderSection102_2a := False,
+        witnessCalledUnderSection102 := True,
+        CPASection183AppliedWithNecessaryChanges := True,
+        writtenAdviceUnderAdaptedSection183 := True,
+        addressKeptCurrentUntilReleaseOrFinalDisposal := False,
+        inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired := False,
+        witnessAppearanceRequestedUnderSection102_3b := False,
+        CPASection181AppliedWithNecessaryChanges := False,
+        subpoenaServed := False,
+        subpoenaServedOutsideRelevantMagisterialDistrict := False,
+        witnessRequiredToTravelToInquiry := False,
+        necessaryExpensesDemanded := False,
+        necessaryTravelAndSojournExpensesPaidAtService := False } := by
+  simp [FCASection102CPA183OffenceTriggered]
+
+/-- CPA s 181 expenses are not due merely because a witness is requested:
+the subpoena must be served outside the relevant district, travel required,
+and expenses demanded. -/
+example :
+    FCASection102WitnessProcedureCompliant
+      { personCalledUnderSection102_2a := False,
+        witnessCalledUnderSection102 := False,
+        CPASection183AppliedWithNecessaryChanges := False,
+        writtenAdviceUnderAdaptedSection183 := False,
+        addressKeptCurrentUntilReleaseOrFinalDisposal := False,
+        inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired := False,
+        witnessAppearanceRequestedUnderSection102_3b := True,
+        CPASection181AppliedWithNecessaryChanges := True,
+        subpoenaServed := True,
+        subpoenaServedOutsideRelevantMagisterialDistrict := False,
+        witnessRequiredToTravelToInquiry := True,
+        necessaryExpensesDemanded := True,
+        necessaryTravelAndSojournExpensesPaidAtService := False } := by
+  simp [FCASection102WitnessProcedureCompliant,
+    FCASection102CPA183AddressDutySatisfied,
+    FCASection102CPA181ExpensesDue]
+
+/-- When the s 181 outside-district, travel and demand conditions are all
+met, failure to pay at service is non-compliant. -/
+example :
+    ¬ FCASection102WitnessProcedureCompliant
+      { personCalledUnderSection102_2a := False,
+        witnessCalledUnderSection102 := False,
+        CPASection183AppliedWithNecessaryChanges := False,
+        writtenAdviceUnderAdaptedSection183 := False,
+        addressKeptCurrentUntilReleaseOrFinalDisposal := False,
+        inquiryFinallyDisposedOrOfficiallyAdvisedNoLongerRequired := False,
+        witnessAppearanceRequestedUnderSection102_3b := True,
+        CPASection181AppliedWithNecessaryChanges := True,
+        subpoenaServed := True,
+        subpoenaServedOutsideRelevantMagisterialDistrict := True,
+        witnessRequiredToTravelToInquiry := True,
+        necessaryExpensesDemanded := True,
+        necessaryTravelAndSojournExpensesPaidAtService := False } := by
+  simp [FCASection102WitnessProcedureCompliant,
+    FCASection102CPA183AddressDutySatisfied,
+    FCASection102CPA181ExpensesDue]
 
 /-- Operative FCA s 102(2): declaration requires the active sworn
 information, hand-delivered notice, opportunity, due consideration and
