@@ -985,3 +985,10 @@ Expanded `NationalInstruction.lean` with the topic 9 member scene-attendance dut
 
 
 **C8 topic 9–10 verification checkpoint:** code commit `714054781ea43edb2f4683e6bba9414b3dcecae3` passed pinned Lean CI [run 50505432022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50505432022), including full build and executable inventory. A subsequent refinement makes separation conditional on necessity rather than treating it as unconditional; its exact-head CI remains pending.
+
+
+## C8 — National Instruction V04.00 topic 14 Form 1 language and acknowledgement (19 December 2026)
+
+Added `NIForm1LanguageFacts` and `NIForm1LanguageRouteCompliant` to model the distinct official-language and non-official-language branches, including direct member explanation/communication, available interpreter/communicator, reasonable search with a person found, and reasonable search with no person found. Official-language routes preserve the use of translated Form 1. Added `NIForm1AcknowledgementFacts` to model Occurrence Book/SAPS 206 recording, CAS number when a docket is opened, complainant signature request, third-person witness certification if the complainant refuses/cannot sign, and the same procedure for a person acting on the complainant's behalf. Added positive/negative regressions, corrected topic 14's source page range to pp. 30–33, and marked it as an expanded selected cluster. Updated the source audit, C8 checklist, traceability and README.
+
+**Code commits:** `443fa228e76aeef43616eb34b8e0aa20ecb4b3e8`, `e5125fb1da2a55873744d4179c627215d498d15f`, `913e08d6d231ced41a72e9006f82d349d7da5c78`, `2645247d1cd78e7a3ec282e7552ed336b6646e3e`. Exact-head CI pending.
