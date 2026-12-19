@@ -1316,6 +1316,55 @@ example (f : Section17FalseStatementFacts)
       f.declarationRelatingToAnyApplicationUnderAct) ∧
       f.falseInMaterialRespect ∧ f.madeWilfully := h
 
+/-- Current s 17(1)(d): the section 8(4)(a) affidavit route independently
+satisfies the document limb when material falsity and wilfulness are present. -/
+example :
+    Section17FalseStatementOffenceCommitted
+      { affidavitUnderSection8_4_a := True
+        declarationRelatingToAnyApplicationUnderAct := False
+        falseInMaterialRespect := True
+        madeWilfully := True } := by
+  simp [Section17FalseStatementOffenceCommitted]
+
+/-- Current s 17(1)(d): a declaration relating to any application under the
+Act is an independent alternative to the specified affidavit. -/
+example :
+    Section17FalseStatementOffenceCommitted
+      { affidavitUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := True
+        falseInMaterialRespect := True
+        madeWilfully := True } := by
+  simp [Section17FalseStatementOffenceCommitted]
+
+/-- A declaration outside an application under the Act does not satisfy the
+document limb merely because it is false and wilful. -/
+example :
+    ¬ Section17FalseStatementOffenceCommitted
+      { affidavitUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        falseInMaterialRespect := True
+        madeWilfully := True } := by
+  simp [Section17FalseStatementOffenceCommitted]
+
+/-- Material falsity without wilfulness does not satisfy s 17(1)(d). -/
+example :
+    ¬ Section17FalseStatementOffenceCommitted
+      { affidavitUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := True
+        falseInMaterialRespect := True
+        madeWilfully := False } := by
+  simp [Section17FalseStatementOffenceCommitted]
+
+/-- Wilfulness does not dispense with the requirement that the statement
+be false in a material respect. -/
+example :
+    ¬ Section17FalseStatementOffenceCommitted
+      { affidavitUnderSection8_4_a := True
+        declarationRelatingToAnyApplicationUnderAct := False
+        falseInMaterialRespect := False
+        madeWilfully := True } := by
+  simp [Section17FalseStatementOffenceCommitted]
+
 /-- Section 17(4): the reporting offence requires an operative section 2B
 trigger as well as omission of the report. -/
 example (f : Section17AdultReportingOffenceFacts)
