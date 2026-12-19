@@ -912,7 +912,8 @@ example (f : Section5CExistingOrdersFacts)
     f.urgentReliefNecessary ∧ f.limitedPeriodDeterminedByCourt ∧
       f.opportunityToApplyToAmendVaryOrSetAsideOtherOrder := by
   have hCompliant := h hExisting
-  exact (hCompliant.2.2 hNewOrder).1 hOverride
+  have hForNewOrder := hCompliant.2 hNewOrder
+  exact hForNewOrder.1 hOverride
 
 
 /-- Section 6A is separately uncommenced; repository implementation duties
