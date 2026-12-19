@@ -567,9 +567,12 @@ theorem interim_threshold_requires_all_three (t : InterimThreshold)
 theorem final_threshold_is_balance_of_probabilities (t : FinalThreshold)
     (h : t.Satisfied) : t.balanceOfProbabilitiesFinding := h
 
-theorem third_party_attribution_requires_both_conditions
+theorem third_party_attribution_preserves_statutory_alternatives
     (a : ThirdPartyAttribution) (h : RespondentAttributed a) :
-    a.conspiredOrProcuredOrUsed ∧ a.committedOrAided := h
+    ¬ a.actorIsOrWasInDomesticRelationshipWithComplainant ∧
+      (a.conspiredWithRespondent ∨ a.procuredByRespondent ∨
+        a.usedByRespondent) ∧
+      (a.committedOrAllegedlyCommitted ∨ a.aidedOrAllegedlyAided) := h
 
 theorem breach_arrest_requires_warrant_and_risk
     (a : BreachAssessment) (h : MandatoryBreachArrest a) :
@@ -836,7 +839,6 @@ def ThirdPartyActorDefinitionAssessment.Qualifies
 
 theorem complainant_definition_includes_child_in_care
     (a : ComplainantDefinitionAssessment)
-    (h : a.Qualifies)
     (hChild : a.personIsChildInCareOfPrincipal) :
     a.person = a.principalComplainant ∨
       a.personIsChildInCareOfPrincipal := Or.inr hChild
