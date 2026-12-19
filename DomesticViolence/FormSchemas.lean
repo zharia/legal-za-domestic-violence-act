@@ -621,7 +621,7 @@ inductive Form32Field
 
 def form32Fields : List Form32Field :=
   [ .courtCaseAndPartyIdentity, .nextHearingDateAndTime,
-    .extensionOrDischargeStatus, .24HourEarlierDateNotice,
+    .extensionOrDischargeStatus, .earlierDateWith24HourNotice,
     .clerkServiceAndDate ]
 
 theorem form32_field_inventory_count : form32Fields.length = 5 := by decide
