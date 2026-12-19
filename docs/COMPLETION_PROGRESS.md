@@ -375,7 +375,7 @@ Added compile-time inventory checks, Main output and `source/prescribed-form-fie
 
 ## Static proof-hole scan — 19 December 2026
 
-Scanned all 25 Lean files in the repository for `sorry`, `admit`, `axiom`, `by trivial` and `by assumption`; no occurrences were found. The remaining `:= True` occurrences are confined to the explicit uncommenced section 6A branch and regression fixtures supplying proposition-valued facts. Removed a vacuous `Section3ArrestWithoutWarrant := True` constant that added no legal constraint. This is only a static proof-hole/token scan, not the semantic-vacuity audit: tautological implications, unused fields, unconstrained premises and incorrect legal abstractions still require theorem-by-theorem review and adversarial counterexamples. F2 remains open.
+Scanned all 26 Lean files in the repository for `sorry`, `admit`, `axiom`, `by trivial` and `by assumption`; no occurrences were found. The remaining `:= True` occurrences are confined to the explicit uncommenced section 6A branch and regression fixtures supplying proposition-valued facts. Removed a vacuous `Section3ArrestWithoutWarrant := True` constant that added no legal constraint. This is only a static proof-hole/token scan, not the semantic-vacuity audit: tautological implications, unused fields, unconstrained premises and incorrect legal abstractions still require theorem-by-theorem review and adversarial counterexamples. F2 remains open.
 
 
 ## 19 December 2026 — Schedule consequential amendments
