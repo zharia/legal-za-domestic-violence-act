@@ -493,6 +493,144 @@ theorem regulation14_production_requires_pre_hearing_deadline
     s.producedBeforeNoonDayBeforeHearing :=
   (h.2.2.2.2.2.2.2.2.2.2.2.2.2 hProduction).1
 
+
+/-! ## Regulations 15–22: electronic communications service provider procedure -/
+
+/-- Regulation 15: Form 16 direction service/capture and Form 17 tariff order. -/
+structure Regulation15ProviderDirection where
+  directionCorrespondsSubstantiallyWithForm16 : Prop
+  directionServedOnProviderByHandOrElectronically : Prop
+  directionAndReturnCapturedOnICMS : Prop
+  tariffOrderCorrespondsSubstantiallyWithForm17 : Prop
+  tariffOrderServedOnPersonLiableToPay : Prop
+
+def Regulation15Compliant (d : Regulation15ProviderDirection) : Prop :=
+  d.directionCorrespondsSubstantiallyWithForm16 ∧
+  d.directionServedOnProviderByHandOrElectronically ∧
+  d.directionAndReturnCapturedOnICMS ∧
+  d.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
+  d.tariffOrderServedOnPersonLiableToPay
+
+/-- Regulation 16: provider Form 18 affidavit and clerk submission workflow. -/
+structure Regulation16ProviderAffidavit where
+  affidavitCorrespondsSubstantiallyWithForm18 : Prop
+  affidavitSentToClerkByHandOrElectronically : Prop
+  clerkUploadsAndCapturesAffidavitOnICMS : Prop
+  clerkSubmitsAffidavitToCourt : Prop
+
+def Regulation16Compliant (a : Regulation16ProviderAffidavit) : Prop :=
+  a.affidavitCorrespondsSubstantiallyWithForm18 ∧
+  a.affidavitSentToClerkByHandOrElectronically ∧
+  a.clerkUploadsAndCapturesAffidavitOnICMS ∧
+  a.clerkSubmitsAffidavitToCourt
+
+/-- Regulation 17: Form 19 application by provider for extension/cancellation. -/
+structure Regulation17ProviderApplication where
+  affidavitCorrespondsSubstantiallyWithForm19 : Prop
+  applicationFiledWithClerkByHandOrElectronically : Prop
+  clerkCapturesApplicationOnICMS : Prop
+  clerkSubmitsApplicationToCourt : Prop
+
+def Regulation17Compliant (a : Regulation17ProviderApplication) : Prop :=
+  a.affidavitCorrespondsSubstantiallyWithForm19 ∧
+  a.applicationFiledWithClerkByHandOrElectronically ∧
+  a.clerkCapturesApplicationOnICMS ∧
+  a.clerkSubmitsApplicationToCourt
+
+/-- Regulation 18: Form 20 court request, service/capture, and Form 21
+provider affidavit with court submission. -/
+structure Regulation18AdditionalEvidence where
+  requestCorrespondsSubstantiallyWithForm20 : Prop
+  requestServedOnProviderByHandOrElectronically : Prop
+  requestAndReturnCapturedOnICMSAndRepository : Prop
+  providerAffidavitCorrespondsSubstantiallyWithForm21 : Prop
+  providerAffidavitSubmittedToClerkByHandOrElectronically : Prop
+  clerkCapturesAdditionalEvidenceOnICMS : Prop
+  clerkSubmitsAdditionalEvidenceToCourt : Prop
+
+def Regulation18Compliant (e : Regulation18AdditionalEvidence) : Prop :=
+  e.requestCorrespondsSubstantiallyWithForm20 ∧
+  e.requestServedOnProviderByHandOrElectronically ∧
+  e.requestAndReturnCapturedOnICMSAndRepository ∧
+  e.providerAffidavitCorrespondsSubstantiallyWithForm21 ∧
+  e.providerAffidavitSubmittedToClerkByHandOrElectronically ∧
+  e.clerkCapturesAdditionalEvidenceOnICMS ∧
+  e.clerkSubmitsAdditionalEvidenceToCourt
+
+/-- Regulation 19: Form 22 outcome service and capture. -/
+structure Regulation19ProviderOutcome where
+  outcomeCorrespondsSubstantiallyWithForm22 : Prop
+  outcomeServedOnProviderByHandOrElectronically : Prop
+  outcomeAndReturnCapturedOnICMSAndRepository : Prop
+
+def Regulation19Compliant (o : Regulation19ProviderOutcome) : Prop :=
+  o.outcomeCorrespondsSubstantiallyWithForm22 ∧
+  o.outcomeServedOnProviderByHandOrElectronically ∧
+  o.outcomeAndReturnCapturedOnICMSAndRepository
+
+/-- Regulation 20: urgent removal order, provider challenge, additional
+evidence and good-cause variation/set-aside order. -/
+structure Regulation20RemovalAndChallenge where
+  removalOrderCorrespondsSubstantiallyWithForm23 : Prop
+  clerkServesProviderElectronically : Prop
+  serviceImmediate : Prop
+  serviceNoLaterThanOneHourAfterOrder : Prop
+  providerChallengeAffidavitCorrespondsWithForm24 : Prop
+  providerChallengeWithin14DaysAfterService : Prop
+  providerChallengeServedOnClerkByHandOrElectronically : Prop
+  additionalEvidenceRequestCorrespondsWithForm25 : Prop
+  additionalEvidenceRequestServedOnProviderByHandOrElectronically : Prop
+  providerAdditionalEvidenceAffidavitCorrespondsWithForm26 : Prop
+  providerAdditionalEvidenceSubmittedByHandOrElectronically : Prop
+  courtSatisfiedGoodCauseForVariationOrSetAside : Prop
+  variationOrSetAsideOrderCorrespondsWithForm27 : Prop
+  clerkServesVariationOrSetAsideOrderOnProvider : Prop
+
+def Regulation20Compliant (r : Regulation20RemovalAndChallenge) : Prop :=
+  r.removalOrderCorrespondsSubstantiallyWithForm23 ∧
+  r.clerkServesProviderElectronically ∧
+  r.serviceImmediate ∧
+  r.serviceNoLaterThanOneHourAfterOrder ∧
+  r.providerChallengeAffidavitCorrespondsWithForm24 ∧
+  r.providerChallengeWithin14DaysAfterService ∧
+  r.providerChallengeServedOnClerkByHandOrElectronically ∧
+  r.additionalEvidenceRequestCorrespondsWithForm25 ∧
+  r.additionalEvidenceRequestServedOnProviderByHandOrElectronically ∧
+  r.providerAdditionalEvidenceAffidavitCorrespondsWithForm26 ∧
+  r.providerAdditionalEvidenceSubmittedByHandOrElectronically ∧
+  (r.courtSatisfiedGoodCauseForVariationOrSetAside →
+    (r.variationOrSetAsideOrderCorrespondsWithForm27 ∧
+     r.clerkServesVariationOrSetAsideOrderOnProvider))
+
+/-- Regulation 21: written provider particulars update and two-way list
+publication/distribution between the communications and justice DGs. -/
+structure Regulation21ProviderList where
+  providerNotifiesCommunicationsDGInWritingOfChangedParticulars : Prop
+  providerListAvailableOnCommunicationsDepartmentInternalWebsite : Prop
+  communicationsDGEmailsOrHandDeliversListToJusticeDG : Prop
+
+def Regulation21Compliant (l : Regulation21ProviderList) : Prop :=
+  l.providerNotifiesCommunicationsDGInWritingOfChangedParticulars ∧
+  l.providerListAvailableOnCommunicationsDepartmentInternalWebsite ∧
+  l.communicationsDGEmailsOrHandDeliversListToJusticeDG
+
+/-- Regulation 22: State tariff refund order uses Form 28. -/
+structure Regulation22StateTariffRefund where
+  refundOrderCorrespondsSubstantiallyWithForm28 : Prop
+
+def Regulation22Compliant (r : Regulation22StateTariffRefund) : Prop :=
+  r.refundOrderCorrespondsSubstantiallyWithForm28
+
+theorem regulation20_requires_one_hour_provider_service
+    (r : Regulation20RemovalAndChallenge)
+    (h : Regulation20Compliant r) :
+    r.serviceNoLaterThanOneHourAfterOrder := h.2.2.2.1
+
+theorem regulation20_challenge_has_14_day_limit
+    (r : Regulation20RemovalAndChallenge)
+    (h : Regulation20Compliant r) :
+    r.providerChallengeWithin14DaysAfterService := h.2.2.2.2.2.1
+
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
