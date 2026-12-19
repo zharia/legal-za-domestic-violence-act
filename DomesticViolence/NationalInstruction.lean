@@ -1171,12 +1171,18 @@ theorem ni_topic16_inspection_prescripts_are_distinct :
       f.StandingOrderGeneral225Followed) := by
   constructor
   · intro f h hRecords
-    exact ⟨(h hRecords).2.1.1, (h hRecords).2.1.2.1⟩
+    rcases h hRecords with
+      ⟨_first, so301, so256, _second, _ni2, _ni13, _provincial, _so225⟩
+    exact ⟨so301, so256⟩
   constructor
   · intro f h hRecords
-    exact ⟨(h hRecords).2.2.1.1.1, (h hRecords).2.2.1.1.2⟩
+    rcases h hRecords with
+      ⟨_first, _so301, _so256, _second, ni2, ni13, _provincial, _so225⟩
+    exact ⟨ni2, ni13⟩
   · intro f h hRecords
-    exact (h hRecords).2.2.2.2.2.2.2
+    rcases h hRecords with
+      ⟨_first, _so301, _so256, _second, _ni2, _ni13, _provincial, so225⟩
+    exact so225
 
 /-- Topic 19: monthly incident reports are distinct from the misconduct
 returns in topics 17–18. -/
