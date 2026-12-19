@@ -1212,12 +1212,12 @@ structure NIStationOrdersFacts where
   stationSpecificSpecialNeedsInstructionsIncluded : Prop
 
 def NIStationOrdersCompliant (f : NIStationOrdersFacts) : Prop :=
-  f.stationOrdersIssued →
-    (f.complainantMustBeInformedOfListedServices ∧
-      f.methodOfInformingComplainantSpecified ∧
-      f.assistanceStepsOnRequestSpecified ∧
-      f.medicalTreatmentAccessStepsSpecified ∧
-      f.stationSpecificSpecialNeedsInstructionsIncluded)
+  f.stationOrdersIssued ∧
+    f.complainantMustBeInformedOfListedServices ∧
+    f.methodOfInformingComplainantSpecified ∧
+    f.assistanceStepsOnRequestSpecified ∧
+    f.medicalTreatmentAccessStepsSpecified ∧
+    f.stationSpecificSpecialNeedsInstructionsIncluded
 
 /-- Topic 6(8): in a multi-station radio-control area, the commander sends
 the current directory and station orders, and sends each updated version. -/
