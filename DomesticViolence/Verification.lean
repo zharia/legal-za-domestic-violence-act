@@ -3911,6 +3911,34 @@ example :
     Section2BReportingEpistemicTrigger,
     ReasonableGroundsAssessment.AdultReporterDetermined]
 
+
+/-! ## Form 6A respondent-service information-flow boundary regressions -/
+
+/-- A compliant Form 6A office-use record may contain the prescribed field
+inventory, but a respondent-facing bundle may contain no Form 6A fields. -/
+example :
+    Form6AInformationBundle.Compliant
+      { destination := .officeUseRecord, fields := form6AFields } ∧
+    Form6AInformationBundle.Compliant
+      { destination := .respondentServiceBundle, fields := [] } :=
+  ⟨form6a_fields_permitted_in_office_use_record,
+    empty_form6a_respondent_bundle_is_compliant⟩
+
+/-- Any compliant bundle explicitly destined for respondent service has
+an empty Form 6A field list. -/
+example (bundle : Form6AInformationBundle)
+    (h : Form6AInformationBundle.Compliant bundle)
+    (destination : bundle.destination = .respondentServiceBundle) :
+    bundle.fields = [] :=
+  compliant_respondent_bundle_contains_no_form6a_fields bundle h destination
+
+/-- A single Form 6A field in the respondent-facing bundle is invalid. -/
+example (field : Form6AField) :
+    ¬ Form6AInformationBundle.Compliant
+      { destination := .respondentServiceBundle, fields := [field] } :=
+  nonempty_form6a_respondent_bundle_is_noncompliant field
+
+
 end DomesticViolenceAct
 
 
