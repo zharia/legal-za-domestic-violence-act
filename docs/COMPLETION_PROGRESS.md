@@ -628,3 +628,10 @@ Formalised s 2(a)–(c) in Section2AssistanceAssessment. The model distinguishes
 ## Verification checkpoint — 19 December 2026 (section 2 assistance model)
 
 Code commit `2cca7917a6c9cd5aa97264022980e31937e42433` passed GitHub Actions [run 50482420305](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482420305). Pinned Lean setup, whitespace, proof-hole scan, aggregate build and executable inventory all passed. The verified code includes the section 2 assistance/notice predicate and positive/negative boundary regressions. The close-relationship model separately passed full-graph run [50482282171](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482282171) for code commit `aeb3e95d5d42fcfcededf68ab448a8ef0cce3209`.
+
+
+## Section 1 complainant/respondent attribution — 19 December 2026
+
+Added typed definition models for the complainant child-in-care extension, respondent's personal-commission or third-party-use attribution routes, and the third-party actor's non-domestic-relationship condition, respondent link and commission/aiding conduct. Positive regressions show a child in the care of a qualifying complainant is included without a separate requirement that the child personally suffered domestic violence, and that respondent status can arise through third-party use. A negative regression rejects a purported third-party actor who is or has been in a domestic relationship with the complainant. Paragraph-level source mapping is in source/section-1-complainant-respondent-third-party-definitions.md.
+
+Verification: code commit `6373833edf66140332bae2423f56616879509bc9` passed [CI run 50482566669](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482566669), including the full aggregate build and executable inventory.
