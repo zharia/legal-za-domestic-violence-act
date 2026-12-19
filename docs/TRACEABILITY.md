@@ -723,17 +723,19 @@ CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the
 
 **CPA s 25 implementation verification:** model commit `aa518823bcfed4ed4f16362e60404af8b14783a3` and complete regression commit `3ec449fb11ab4935deeb390d97edcfdf26eede29` passed all pinned Lean workflow steps in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199), including proof-hole scan, Lake resolution, full build and executable model inventory.
 
-## FCA s 102 Registrar procedure — DVA s 9 external interface
+## FCA s 102 Registrar procedure — operative and uncommenced variants
 
-| Source provision | Rule / boundary | Lean representation | Verification |
+| Source provision | Rule / commencement status | Lean representation | Verification |
 |---|---|---|---|
-| FCA s 102(2), opening words | Declaration must rest on information in a statement under oath or affirmation | FCASection102RegistrarDecisionFacts.informationInStatementUnderOathOrAffirmation | Positive declaration case; sworn-information field is explicit |
-| FCA s 102(2)(a)–(b) | Hand-delivered notice to appear at specified time/place and reasonable opportunity to advance reasons | noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace; reasonableOpportunityToAdvanceReasons | Required in positive and negative declaration cases |
-| FCA s 102(2)(c)(i)–(ii) | Due consideration of person's sworn reasons/submissions/evidence or other sworn information/evidence | reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered; otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered | Disjunctive evidence routes |
-| FCA s 102(2)(d)–(e) | Registrar satisfied of unfitness on a s 102(1) ground; no sole reliance on same facts after court found person not unfit under s 103(1)/(2) | registrarSatisfiedPersonIsUnfitOnSection102_1Ground; reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 | Positive case and prohibited-sole-reliance negative case |
-| FCA s 102(2A) | Inquiry may proceed at notified time on proof of delivery or tender, whether or not person complies | FCASection102InquiryMayProceed | Non-attendance positive case; missing-notice negative case |
+| FCA s 102(1), opening words | Information in a statement under oath or affirmation; operative text refers to firearm | FCASection102RegistrarDecisionFacts.informationInStatementUnderOathOrAffirmation | Positive and negative declaration cases |
+| FCA s 102(2)(a)–(b) | Hand-delivered notice to appear at specified time/place and reasonable opportunity to advance reasons; operative | noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace; reasonableOpportunityToAdvanceReasons | Required by active predicate |
+| FCA s 102(2)(c) | Operative wording: Registrar has duly considered the matter | matterDulyConsidered | Positive and negative due-consideration cases |
+| FCA s 102(2)(d) | Registrar satisfied person is unfit on an operative s 102(1) ground | registrarSatisfiedPersonIsUnfitOnSection102_1Ground | Required by active predicate |
+| FCA s 102(2)(e) | Operative original bar: no sole reliance on same firearm-conviction facts where court found person not unfit under s 103(1)/(2) | firearmDeclarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 | Negative active regression |
+| Act 28 of 2006 s 30(f) | Proposed evidence-specific replacement of s 102(2)(c); marked awaiting proclamation | FCASection102UncommencedEvidenceSafeguardCompliant | Conditional positive evidence-route regression |
+| Act 28 of 2006 s 30(g) | Proposed extension of s 102(2)(e) prior-court safeguard to muzzle-loading firearms; marked awaiting proclamation | FCASection102UncommencedMuzzleLoadingPriorCourtSafeguard | Negative proposed-amendment regression |
+| Act 28 of 2006 s 30(h) | Proposed s 102(2A) inquiry despite non-attendance after proof of delivery/tender; marked awaiting proclamation | FCASection102UncommencedInquiryMayProceed | Positive proposed-amendment regression |
 
-**Version boundary:** National Instruction topic 10(4)'s s 102(1)(a)–(e) reference remains the operative scope of that Instruction model. FCA s 102(1)(aA) and (f) are not silently imported into that reference. See `source/fca-section-102-registrar-process.md`.
-
+**Version boundary:** the original 2001 Act text is the baseline for operative s 102. The SAPS-hosted Juta consolidation expressly marks the relevant Act 28 of 2006 s 30 amendments as awaiting proclamation. The s 102(1)(aA) insertion by Protection from Harassment Act 17 of 2011 and s 102(1)(f) insertion by Act 28 of 2006 are also marked as awaiting proclamation in the source set. NI topic 10(4)'s s 102(1)(a)–(e) reference is retained as an instruction scope; it does not make uncommenced amendments operative. See `source/fca-section-102-registrar-process.md`.
 
 | FCA s 102(1)(c); FCA s 110(1)–(2); CPA s 20(a)–(d); NI 10(4) | FCA s 102(1)(c) risk factors are not interchangeable with CPA s 20(d); the latter requires condition-caused incapacity/danger. NI “any weapon” does not enlarge the FCA s 110(1) article list. | NIChapter2ArticleGrounds.Satisfied; NIChapter2WarrantlessSearchAssessment.Available | Negative tests: risk factor without an article ground rejected; out-of-scope article rejected despite consent |
