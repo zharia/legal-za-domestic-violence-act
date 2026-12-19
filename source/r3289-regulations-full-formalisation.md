@@ -16,6 +16,12 @@
 | 7 | Form 6 application channels, mandatory affidavit contents, representative affidavit particulars, written-consent/Form 7 condition subject to s 4(3)(b) exceptions, and optional supporting affidavits. | Regulation7Application / Regulation7Compliant |
 | 8 | Pre-application information notice (Form 8) to unrepresented applicants; language, reading assistance, understanding/further-information checks, requested explanation, written confirmation, ICMS capture and court-file retention; multilingual portal copy and portal confirmation; extension to s 4(3) applicants. | Regulation8ClerkInformation / Regulation8Compliant |
 
+## Regulations 4–5 — actor-attributed reporting triggers
+
+The Gazette's regulation 4(1) (printed p. 270) assigns the reasonable-grounds belief/suspicion to the functionary who must prepare Form 2; regulation 5(1) (same page) assigns the knowledge/belief/suspicion trigger to the adult reporter who must submit the Form 3 affidavit. Regulation 4(2) requires the signed Form 2 report to be submitted by hand or electronically to a social worker or SAPS member; regulation 5(2) applies the same submission channels to the adult's signed affidavit.
+
+The Lean rules now use the shared `ReasonableGroundsAssessment` with role-specific gates: `FunctionaryDetermined` for regulation 4 and `AdultReporterDetermined` for regulation 5. Regulation 5 preserves knowledge as a separate alternative without a reasonable-grounds assessment. Regressions reject the wrong actor and missing belief/suspicion determination, and retain the independent knowledge route. Evidence provenance is not made an additional statutory trigger.
+
 ## Formalisation boundaries and interpretation flags
 
 - “Corresponds substantially” is preserved as an evidential/validation input. The model does not claim that a form's title or existence proves substantial correspondence.
