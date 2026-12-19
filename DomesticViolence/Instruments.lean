@@ -234,7 +234,7 @@ theorem national_instruction_topics_17_18_and_20_coverage :
        (50,52,.expandedOperationalClusters),
        (52,53,.expandedOperationalClusters),
        (54,56,.expandedOperationalClusters),
-       (57,57,.selectedOperationalClusters)] := by decide
+       (57,57,.expandedOperationalClusters)] := by decide
 
 theorem national_instruction_topic_entries_count :
     nationalInstruction7TopicEntries.length = 21 := by decide
