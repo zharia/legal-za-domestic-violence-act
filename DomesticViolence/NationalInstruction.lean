@@ -307,7 +307,7 @@ The separate CPA Chapter 2 warrantless-search and force constraints also
 apply; firearm-licence and charge-recording duties remain distinct. -/
 structure NIIncidentWeaponSeizureFacts where
   decisionMaker : OpenTexturedDecisionMaker
-  memberHasReasonToBelieve : Prop
+  reasonToBelieveAssessment : ReasonableBeliefAssessment
   threatOrIntentionToKillOrInjureWithWeapon : Prop
   personPossessesFirearm : Prop
   possessionNotInPersonOrOthersInterest : Prop
@@ -327,7 +327,9 @@ structure NIIncidentWeaponSeizureFacts where
 
 def NIWeaponSeizurePowerAvailable
     (f : NIIncidentWeaponSeizureFacts) : Prop :=
-  f.decisionMaker = .sapsMember ∧ f.memberHasReasonToBelieve ∧
+  f.decisionMaker = .sapsMember ∧
+    (f.reasonToBelieveAssessment.Valid ∧
+      f.reasonToBelieveAssessment.decisionMaker = .sapsMember) ∧
     (f.threatOrIntentionToKillOrInjureWithWeapon ∨
       (f.personPossessesFirearm ∧
         f.possessionNotInPersonOrOthersInterest ∧
