@@ -968,7 +968,8 @@ def NI508cMemberRespondentReportingCompliant
     (f : NI508cMemberRespondentReportingFacts) : Prop :=
   (f.anotherMemberAllegedRespondent →
     (f.attendingMemberPocketBookEntryMade ∧
-      f.attendingMemberReportedToCommander)) ∧
+      f.attendingMemberReportedToCommander ∧
+      f.attendingMemberCommanderInformed)) ∧
   (f.attendingMemberCommanderInformed →
     (f.SAPS508cCompleted ∧
       f.SAPS508cForwardedToRespondentMemberCommander ∧
