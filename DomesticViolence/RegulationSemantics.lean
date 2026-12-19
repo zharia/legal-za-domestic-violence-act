@@ -637,8 +637,10 @@ theorem regulation20_requires_one_hour_provider_service
 
 theorem regulation20_challenge_has_14_day_limit
     (r : Regulation20RemovalAndChallenge)
-    (h : Regulation20Compliant r) :
-    r.providerChallengeWithin14DaysAfterService := h.2.2.2.2.2.1
+    (h : Regulation20Compliant r)
+    (hChallenge : r.providerChallengeMade) :
+    r.providerChallengeWithin14DaysAfterService :=
+  ((h.2.2.2.2.1 hChallenge).2.1)
 
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
