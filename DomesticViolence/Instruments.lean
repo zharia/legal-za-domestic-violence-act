@@ -203,15 +203,17 @@ def SAPSIncidentResponse.Compliant (r : SAPSIncidentResponse) : Prop :=
   r.medicalTreatmentAssistanceOrArrangementsMade ∧
   r.availableEvidenceInvestigated
 
-/-- Section 18(5) requires the first prosecution policy/directives and
-SAPS national instructions to be submitted within six months of commencement.
-The amended Act commenced on 14 April 2023 (except section 6A), making the
-first-submission date 14 October 2023. -/
+/-- Section 18(5)(a) and (b) were not amended by Act 14 of 2021.
+"Commencement of this Act" therefore refers to the principal Act 116 of
+1998, which commenced on 15 December 1999, not the later commencement of
+the 2021 amending Act. The first-submission deadline was 15 June 2000.
+The 2021 substitution of section 18(2) did not reset that historical
+six-month deadline. -/
 def section18PrincipalActCommencementDate : StatutoryCalendarDate :=
-  ⟨2023, 4, 14⟩
+  ⟨1999, 12, 15⟩
 
 def section18FirstSubmissionDeadline : StatutoryCalendarDate :=
-  ⟨2023, 10, 14⟩
+  ⟨2000, 6, 15⟩
 
 structure Section18ReportingFacts where
   initialNdppPolicyAndDirectivesSubmittedBy15June2000 : Prop
