@@ -899,4 +899,48 @@ theorem caregiver_definition_allows_substantial_contact_without_daily_care
     (hNoDailyCare : ¬ a.takesResponsibilityForDailyNeeds) :
     a.inSubstantialContactWithRecipient := h.2.2.resolve_left hNoDailyCare
 
+
+/-! ## Section 1(1): disability definition -/
+
+inductive DVAImpairment
+  | physical
+  | sensory
+  | communication
+  | intellectual
+  | mental
+  | psychological
+  deriving DecidableEq, Repr
+
+inductive DVALimitationSeverity
+  | moderate
+  | severe
+  deriving DecidableEq, Repr
+
+def dvaDisabilityImpairmentKinds : List DVAImpairment :=
+  [.physical, .sensory, .communication, .intellectual, .mental, .psychological]
+
+theorem dva_disability_impairment_kind_count :
+    dvaDisabilityImpairmentKinds.length = 6 := by decide
+
+structure DisabilityDefinitionAssessment where
+  impairment : DVAImpairment
+  limitationSeverity : DVALimitationSeverity
+  limitationOfFunctioningOrDailyActivities : Prop
+  limitationResultsFromImpairment : Prop
+
+def DisabilityDefinitionAssessment.Qualifies
+    (a : DisabilityDefinitionAssessment) : Prop :=
+  a.limitationOfFunctioningOrDailyActivities ∧
+  a.limitationResultsFromImpairment
+
+theorem disability_definition_requires_functioning_or_daily_activity_limitation
+    (a : DisabilityDefinitionAssessment)
+    (h : a.Qualifies) :
+    a.limitationOfFunctioningOrDailyActivities := h.1
+
+theorem disability_definition_requires_causal_impairment_link
+    (a : DisabilityDefinitionAssessment)
+    (h : a.Qualifies) :
+    a.limitationResultsFromImpairment := h.2
+
 end DomesticViolenceAct
