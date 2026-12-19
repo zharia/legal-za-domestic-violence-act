@@ -1633,3 +1633,14 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 - No Lean code, tests or workflow files changed. The model-to-source semantic audit remains outstanding; no build is claimed.
 
 **Status:** targeted primary-source collation and Gazette image check complete for Act 14 ss 3–8. A1/A2 remain open for full Act-wide redline, all historical intervals, transition/savings reconciliation and independent legal review.
+
+## Act 14 of 2021 — DVA sections 5–12 primary-source tranche (20 December 2026)
+
+- Created source/act14-2021-sections-9-to-18-amendment-audit.md for checklist A1/A2, covering Act 14 ss 9–18 and DVA ss 5–12, including inserted ss 5A–5C and 6A.
+- Compared the enacted text with the working consolidated transcription and inspected official Gazette page images for printed folios 28, 40, 42, 44, 46, 48, 50, 52 and 54.
+- Recorded the revised interim-order conjunctive threshold and service paths; the two child-welfare investigation routes; witness attendance, ECSP particulars/removal and existing/reciprocal-order provisions; the distinct final-order pathways; changes to protection-order terms and address protections; the breach-arrest threshold and mandatory risk factors; weapon seizure grounds/custody categories; variation/set-aside procedure; publication restriction; and territorial jurisdiction.
+- Identified the critical commencement boundary: Act 14 s 12 inserts DVA s 6A, but Act s 6A is excepted from Proclamation R.117/2023. The consolidated annotation says commencement is “to be proclaimed”; no later official proclamation was located in this bounded search. U-055 records the unresolved commencement status.
+- Updated the amendment chronology, checklist, traceability, unresolved-issues register and README.
+- No Lean code, tests, ontology or workflow files changed. This is a documentation/source increment; no Lean build is claimed.
+
+**Status:** targeted primary-source and page-image review complete for Act 14 ss 9–18. A1/A2 remain open for full Act-wide redline, all historical intervals and transitional/savings effects, provision-to-model reconciliation and independent legal review.
