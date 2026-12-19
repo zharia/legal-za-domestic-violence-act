@@ -1525,14 +1525,125 @@ example (f : NIBreachResponseFacts)
     f.respondentArrested ∧ ¬ f.noticeFallbackUsed :=
   h.2.2.2.2 hIntoxicated
 
-/-- National Instruction topic 16: all incidents are recorded even if no
-criminal offence is committed. -/
+/-- National Instruction topic 16(3): every attended complainant
+response is documented on SAPS 508(a), regardless of criminal offence. -/
 example (f : NIIncidentRecordFacts)
-    (hIncident : f.domesticViolenceIncidentOccurred)
+    (hAttended : f.memberAttendedToIncident)
     (h : NIIncidentRecordCompliant f) :
     f.incidentRecordedOnSAPS508a ∧
       f.recordedRegardlessOfCriminalOffence :=
-  ⟨(h hIncident).1, (h hIncident).2.1⟩
+  (h.1 hAttended)
+
+/-! ## National Instruction topic 16 register and transfer regressions -/
+
+/-- An incident not reported to a police station and not attended by a member
+does not trigger either the register or SAPS 508(a) duty. -/
+example :
+    NIDomesticViolenceRegisterCompliant
+      { incidentReportedToPoliceStation := False
+        stationCommanderEnsuresAccurateRegister := False
+        reportedIncidentEnteredInSAPS508b := False
+        complainantAttendedTo := False
+        SAPS508aCompleted := False
+        attendedIncidentEnteredInSAPS508b := False
+        attendedEntryAllColumnsCompleted := False
+        protectionOrderReceivedAtStation := False
+        newEntryForProtectionOrder := False
+        protectionOrderEntryAllColumnsCompleted := False
+        contraventionReported := False
+        newEntryForContravention := False
+        contraventionEntryAllColumnsCompleted := False } := by
+  simp [NIDomesticViolenceRegisterCompliant]
+
+/-- A reported incident requires a SAPS 508(b) entry and station-commander
+accuracy control; a complainant attended to also requires a complete fresh
+entry and SAPS 508(a). -/
+example :
+    NIDomesticViolenceRegisterCompliant
+      { incidentReportedToPoliceStation := True
+        stationCommanderEnsuresAccurateRegister := True
+        reportedIncidentEnteredInSAPS508b := True
+        complainantAttendedTo := True
+        SAPS508aCompleted := True
+        attendedIncidentEnteredInSAPS508b := True
+        attendedEntryAllColumnsCompleted := True
+        protectionOrderReceivedAtStation := True
+        newEntryForProtectionOrder := True
+        protectionOrderEntryAllColumnsCompleted := True
+        contraventionReported := True
+        newEntryForContravention := True
+        contraventionEntryAllColumnsCompleted := True } := by
+  simp [NIDomesticViolenceRegisterCompliant]
+
+/-- A contravention or protection-order receipt creates a new complete
+register entry even where a prior entry already exists. -/
+example :
+    ¬ NIDomesticViolenceRegisterCompliant
+      { incidentReportedToPoliceStation := False
+        stationCommanderEnsuresAccurateRegister := False
+        reportedIncidentEnteredInSAPS508b := False
+        complainantAttendedTo := False
+        SAPS508aCompleted := False
+        attendedIncidentEnteredInSAPS508b := False
+        attendedEntryAllColumnsCompleted := False
+        protectionOrderReceivedAtStation := True
+        newEntryForProtectionOrder := False
+        protectionOrderEntryAllColumnsCompleted := False
+        contraventionReported := True
+        newEntryForContravention := False
+        contraventionEntryAllColumnsCompleted := False } := by
+  simp [NIDomesticViolenceRegisterCompliant]
+
+/-- Municipal-police first reporting requires the member to obtain the
+municipal SAPS 508(a), enter the source serial in Column 6 in red, and open
+a CAS docket when the complainant arrives to lay the related charge. -/
+example :
+    NIMunicipalPoliceIncidentTransferCompliant
+      { complainantArrivesToLayCharge := True
+        chargeResultsFromDomesticViolenceIncident := True
+        incidentFirstReportedToMunicipalPoliceService := True
+        complainantHasMunicipalSAPS508aCopy := False
+        memberRequestsCopyFromComplainant := True
+        memberContactsMunicipalOfficeForCopy := True
+        municipalSAPS508aCopyObtained := True
+        redInkRegisterEntryMade := True
+        municipalRegisterMonthlySerialRecordedInColumn6 := True
+        docketOpenedAndRegisteredOnCAS := True } := by
+  simp [NIMunicipalPoliceIncidentTransferCompliant]
+
+/-- Missing the municipal-office retrieval step when the complainant has no
+copy defeats the transfer procedure. -/
+example :
+    ¬ NIMunicipalPoliceIncidentTransferCompliant
+      { complainantArrivesToLayCharge := True
+        chargeResultsFromDomesticViolenceIncident := True
+        incidentFirstReportedToMunicipalPoliceService := True
+        complainantHasMunicipalSAPS508aCopy := False
+        memberRequestsCopyFromComplainant := True
+        memberContactsMunicipalOfficeForCopy := False
+        municipalSAPS508aCopyObtained := False
+        redInkRegisterEntryMade := True
+        municipalRegisterMonthlySerialRecordedInColumn6 := True
+        docketOpenedAndRegisteredOnCAS := True } := by
+  simp [NIMunicipalPoliceIncidentTransferCompliant]
+
+/-- The court-document route requires forwarding to the complainant's
+chosen CSC, process-register entry before filing, and the separate accessible
+file with case number. -/
+example :
+    NIProtectionOrderRecordControlCompliant
+      { certifiedProtectionOrderAndWarrantReceivedByClerk := True
+        forwardedToCSCOfComplainantChoice := True
+        protectionOrderOrMonitoringNoticeReceivedAtStation := True
+        SAPS264ProcessRegisterEntryMade := True
+        entryMadeBeforeFiling := True
+        StandingOrderGeneral307ProcedureFollowed := True
+        protectionOrderMonitoringNoticeAndWarrantCopyReceived := True
+        separateFile39_4_3_1Opened := True
+        fileCaseNumberAllocated := True
+        fileAccessibleAfterHours := True
+        RegistrationAndRecordControlProcedureFollowed := True } := by
+  simp [NIProtectionOrderRecordControlCompliant]
 
 /-- National Instruction topics 17–18: the reporting chain preserves its
 third, seventh and tenth working-day deadlines. -/
