@@ -59,6 +59,16 @@ The instruction's wording is not silently treated as equivalent to the enacted A
 
 V04.00 paragraph 10(2), PDF pages 23–24, refers to an offence containing an element of violence, including common assault. Act section 3A refers to an offence containing an element of physical violence. These formulations are separately recorded; no blanket equivalence is assumed. The precise scope of the instruction's operational guidance must be assessed against the Act and the facts of any contemplated entry.
 
+### 3.3A Paragraph 10(2)(a)–(c): private-residence entry route
+
+V04.00 paragraph 10(2)(a), printed pp. 23–24, creates a permissive no-warrant entry route only where both (i) the member receives information that an offence containing an element of violence (including common assault) has been committed against the complainant, and (ii) the member reasonably suspects that a person who may furnish information about that offence is in a private residence. The examples (cries for help, visible injuries/weapons, signs of a struggle, or a witness account) are illustrative indicators, not a closed list or additional cumulative elements.
+
+The power is to enter that residence to interrogate the information-holder and obtain a statement. Paragraph 10(2)(b) requires an audible demand for admission and notification of the purpose. If an occupier does not provide admission, the member may use only force reasonably necessary to overcome resistance; refusal does not itself compel force. Paragraph 10(2)(c) requires a SAPS 206 record of observations (including injuries, threats and property damage), information conveyed and persons interrogated. If no person is reasonably believed to be in danger, the member must withdraw and record the reasons; if a person is in danger, the paragraph 10(3) response follows.
+
+The NIPrivatePremisesEntryFacts model now distinguishes power availability from its exercise: it requires both source gateways, attributes the suspicion to the SAPS member, limits the purpose, makes the audible demand/purpose notice conditions of exercising the route, and makes force conditional on refusal plus a member-determined necessity assessment. Positive, permissive-non-exercise, wrong-actor and unnecessary-force regressions are added. The separate paragraph 10(2)(c) recording/withdrawal model remains in place.
+
+This instruction-level entry wording remains distinct from Act section 3A's physical-violence formulation. The model does not treat paragraph 10(2) as amending or enlarging the Act. The substantive interaction and lawful scope of this instruction-level power require independent South African legal review and SAPS clarification.
+
 ## 4. Other high-value operative clusters verified
 
 The source confirms, among other matters:
