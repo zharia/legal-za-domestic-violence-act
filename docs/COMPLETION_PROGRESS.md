@@ -1330,3 +1330,16 @@ Strengthened topic 10(2)(a): the no-warrant entry gateway now requires both the 
 
 
 **CI verification:** model commit `562d2a0af78b6a9572f071480a81fb08b0df3251` and regression commit `f220a9c1030c8c613b7ba5b7222dacc1851dafed` passed the full pinned Lean workflow in [run 50518750549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518750549). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all completed successfully. No check was bypassed. Later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+### C8 — topic 10(3)–(4) statutory reconciliation (19 December 2026)
+
+- [x] Separate NI 10(3)(b) wording from DVA s 3(1) statutory gateway.
+- [x] Separate NI 10(3)(c) suspicion trigger from DVA s 3(2) reasonable-grounds-belief threshold; expose divergence rather than equating standards.
+- [x] Preserve mandatory arrest of all suspected respondents once the statutory s 3(2) threshold is met.
+- [x] Apply FCA s 110(1) article scope and CPA s 20 article grounds, including FCA s 110(2)/CPA s 20(d).
+- [x] Apply CPA s 22 warrantless search requirements and s 27 force controls.
+- [x] Enumerate FCA s 102(1)(a)–(e) purposes.
+- [ ] Obtain authoritative legal/SAPS clarification on the NI 10(3)(c) suspicion/belief discrepancy.
+- [ ] Obtain legal review of NI 10(4) “any weapon” scope versus FCA s 110(1), and the relationship between the risk grounds and CPA s 20.
+- [ ] Formalise FCA s 102 Registrar sworn-information/inquiry process if the project scope requires it.
