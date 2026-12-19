@@ -1712,3 +1712,26 @@ example (e : Section6AProclamationEvidence) :
   section6a_proclamation_evidence_changes_status e
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1(1)(f): close relationship is evaluative, not cumulative -/
+
+example :
+    let assessment : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := True
+        dependenceAndCommitmentCriterionConsidered := True
+        durationCriterionConsidered := True
+        contactFrequencyCriterionConsidered := True
+        intimacyCriterionConsidered := True
+        courtDeterminesRelationshipClose := True }
+    assessment.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid]
+
+example (r : CloseRelationshipDomesticRoute) (h : r.Qualifies) :
+    r.sharedOrFormerSharedResidence :=
+  close_relationship_route_requires_shared_residence r h
+
+end DomesticViolenceAct
