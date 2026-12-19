@@ -1005,7 +1005,7 @@ structure Regulation32NonServiceAndAlternative where
   clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService : Prop
   alternativeServiceRequested : Prop
   requestCorrespondsSubstantiallyWithForm41 : Prop
-  reasonsShowProposedMethodLikelyToSucceed : Prop
+  proposedServiceLikelihoodAssessment : LikelihoodAssessment
   courtAuthorisesAlternativeService : Prop
   courtOrderCorrespondsSubstantiallyWithForm42 : Prop
 
@@ -1022,7 +1022,7 @@ def Regulation32NonServiceCompliant (n : Regulation32NonServiceAndAlternative) :
     n.clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService) ∧
   (n.alternativeServiceRequested →
     (n.requestCorrespondsSubstantiallyWithForm41 ∧
-     n.reasonsShowProposedMethodLikelyToSucceed)) ∧
+     n.proposedServiceLikelihoodAssessment.ApplicantDetermined)) ∧
   (n.courtAuthorisesAlternativeService →
     n.courtOrderCorrespondsSubstantiallyWithForm42)
 
