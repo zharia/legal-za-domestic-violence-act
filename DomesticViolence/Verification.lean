@@ -3766,6 +3766,50 @@ example :
     niSection25UnsupportedSourceEvidenceBasis,
     niSection25SupportedEvidenceBasis]
 
+/-- The delay limb of s 25(3) is not satisfied by an unsupported
+assertion even if the member says delay would defeat the warrant's object. -/
+example :
+    ¬ NIChapter2Section25WarrantlessEntryAssessment.Available
+      { entryWithoutWarrant := True,
+        warrantWouldIssueAssessment := niSection25BeliefValid,
+        delayWouldDefeatObjectAssessment := {
+          basis := niSection25UnsupportedSourceEvidenceBasis,
+          decisionMaker := .sapsMember, reasonableBeliefFound := True },
+        execution := niSection25ExecutionValid } := by
+  simp_all [NIChapter2Section25WarrantlessEntryAssessment.Available,
+    NIChapter2Section25Execution.PurposeCompliant,
+    ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    NIChapter2ArticleGrounds.Satisfied,
+    OpenTexturedEvidenceBasis.Supported,
+    niSection25BeliefValid, niSection25ExecutionValid,
+    niSection25ArticleGroundOffence,
+    niSection25UnsupportedSourceEvidenceBasis,
+    niSection25SupportedEvidenceBasis]
+
+/-- A bare assertion that a section 20 article is at the premises does not
+satisfy the supported reasonable-suspicion requirement for the s 25 search. -/
+example :
+    ¬ NIChapter2Section25Execution.PurposeCompliant
+      { entryAtReasonableTime := True,
+        investigationOrPreventionPurpose := False,
+        searchForSection20Article := True,
+        section20ArticleGrounds := niSection25ArticleGroundOffence,
+        articleAtPremisesSuspicionAssessment := {
+          basis := niSection25UnsupportedSourceEvidenceBasis,
+          decisionMaker := .sapsMember, reasonableSuspicionFound := True },
+        articleFoundByAuthorisedSearch := True,
+        seizureOfArticleFound := True } := by
+  simp_all [NIChapter2Section25Execution.PurposeCompliant,
+    ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined,
+    NIChapter2ArticleGrounds.Satisfied,
+    OpenTexturedEvidenceBasis.Supported,
+    niSection25ArticleGroundOffence,
+    niSection25UnsupportedSourceEvidenceBasis]
+
 /-- An attempted entry cannot rely on s 25(1)-(3) if its execution does
 not meet the statutory search-purpose/article-ground conditions. -/
 example :
