@@ -939,3 +939,12 @@ Updated the Form 6 source audit, D2 checklist, traceability and README. This is 
 
 
 **Verification passed:** code commit `95878272f4ca058680ef3b13fc28835c0571ab80` passed exact-head pinned Lean CI [run 50503871082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50503871082). The full aggregate build, executable model inventory, whitespace gate and proof-hole scan passed. This verifies the new Form 6 section/page locators and source-qualification regressions. Documentation-only synchronisation commits followed; the final documentation head has its own CI run.
+
+
+## D4 — R.5966 Form 6A field-to-source locator increment (19 December 2026)
+
+Added `Form6AField.printedPages` for all 53 prescribed fields in `DomesticViolence/Regulations.lean`, mapping each to its printed Gazette page or page span (pp. 31–34). Added compile-time regressions requiring every field to have a non-empty in-range page locator and retaining the office-use-only/not-for-respondent-service classification for every field. Added an executable aggregate regression in Verification.lean.
+
+Updated the Form 6A source audit, D4 checklist, traceability and README. D4 remains partial: exact coordinates/visual PDF reconciliation, controlled-choice values, requiredness, conditional visibility, validation and end-to-end proof that no Form 6A field enters a respondent-facing service bundle remain open.
+
+**Code commits:** `7cefbb278ce74b5f5d5dec8d4464d41876585102` and `64cbcd236cdb9344e7dbd7b411555419f3e1da52`. Exact-head CI is pending; no pass is claimed.
