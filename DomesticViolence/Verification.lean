@@ -6240,6 +6240,24 @@ private def niUnsupportedSourceEvidenceBasis : OpenTexturedEvidenceBasis :=
   { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
     relevantFactorsConsidered := True, reasonsRecorded := True }
 
+private def niArticleGroundOffence : NIChapter2ArticleGrounds :=
+  { articleConcernedInOffence := True, articleMayAffordEvidence := False,
+    articleIntendedForOffence := False,
+    firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False }
+
+private def niArticleGroundCondition : NIChapter2ArticleGrounds :=
+  { articleConcernedInOffence := False, articleMayAffordEvidence := False,
+    articleIntendedForOffence := False,
+    firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := True }
+
+private def niNoArticleGround : NIChapter2ArticleGrounds :=
+  { articleConcernedInOffence := False, articleMayAffordEvidence := False,
+    articleIntendedForOffence := False,
+    firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False }
+
+private def niForceBasisUnsupported : OpenTexturedEvidenceBasis :=
+  niUnsupportedEvidenceBasis
+
 /-! ## National Instruction topic 10(2): private-premises entry and force boundaries -/
 
 /-- The paragraph 10(2) power is permissive: its availability does not
@@ -6256,8 +6274,7 @@ example :
         audibleDemandForAdmission := False, purposeOfEntryAnnounced := False,
         occupierRefusesAdmission := False, forceUsed := False,
         forceNecessityAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
-            relevantFactorsConsidered := False, reasonsRecorded := False },
+          basis := niUnsupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := False } } := by
   simp [NIPrivatePremisesEntryCompliant]
 
@@ -6277,8 +6294,7 @@ example :
         audibleDemandForAdmission := True, purposeOfEntryAnnounced := True,
         occupierRefusesAdmission := True, forceUsed := True,
         forceNecessityAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
@@ -6299,8 +6315,7 @@ example :
         audibleDemandForAdmission := False, purposeOfEntryAnnounced := False,
         occupierRefusesAdmission := False, forceUsed := False,
         forceNecessityAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
   simp [NIParagraph10_2EntryPowerAvailable, ReasonableSuspicionAssessment.Valid,
     ReasonableSuspicionAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
@@ -6311,8 +6326,7 @@ example :
     ¬ NIPrivatePremisesEntryCompliant
       { informationOfViolentOffenceAgainstComplainant := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         personWhoMayFurnishInformationInPrivateResidence := True,
         entryWithoutWarrantUnderParagraph10_2 := True,
@@ -6320,8 +6334,7 @@ example :
         audibleDemandForAdmission := True, purposeOfEntryAnnounced := True,
         occupierRefusesAdmission := True, forceUsed := True,
         forceNecessityAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niUnsupportedSourceEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
   simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
     ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
@@ -6342,12 +6355,10 @@ example :
         offenceAgainstComplainant := True,
         respondentAtScene := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         statutoryReasonableBeliefAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niUnsupportedSourceEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := True },
         offenceContainsElementOfViolence := True,
         moreThanOneRespondentSuspected := False,
@@ -6370,12 +6381,10 @@ example :
         offenceAgainstComplainant := True,
         respondentAtScene := False,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         statutoryReasonableBeliefAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := True },
         offenceContainsElementOfViolence := False,
         moreThanOneRespondentSuspected := False,
@@ -6391,12 +6400,10 @@ example :
         offenceAgainstComplainant := True,
         respondentAtScene := False,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         statutoryReasonableBeliefAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := True },
         offenceContainsElementOfViolence := False,
         moreThanOneRespondentSuspected := False,
@@ -6423,12 +6430,10 @@ example :
         offenceAgainstComplainant := True,
         respondentAtScene := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         statutoryReasonableBeliefAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := True },
         offenceContainsElementOfViolence := True,
         moreThanOneRespondentSuspected := True,
@@ -6446,9 +6451,7 @@ s 22: absent consent, warrant grounds and urgency must both be present. -/
 example :
     ¬ NIChapter2WarrantlessSearchAssessment.Available
       { articleWithinFirearmsControlAct110_1Scope := True,
-        articleGrounds := { articleConcernedInOffence := True,
-          articleMayAffordEvidence := False, articleIntendedForOffence := False,
-          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False },
+        articleGrounds := niArticleGroundOffence,
         consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := False } := by
@@ -6457,9 +6460,7 @@ example :
 example :
     NIChapter2WarrantlessSearchAssessment.Available
       { articleWithinFirearmsControlAct110_1Scope := True,
-        articleGrounds := { articleConcernedInOffence := True,
-          articleMayAffordEvidence := False, articleIntendedForOffence := False,
-          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False },
+        articleGrounds := niArticleGroundOffence,
         consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := True } := by
@@ -6468,9 +6469,7 @@ example :
 example :
     NIChapter2WarrantlessSearchAssessment.Available
       { articleWithinFirearmsControlAct110_1Scope := True,
-        articleGrounds := { articleConcernedInOffence := False,
-          articleMayAffordEvidence := False, articleIntendedForOffence := False,
-          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := True },
+        articleGrounds := niArticleGroundCondition,
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
@@ -6524,9 +6523,7 @@ the Firearms Control Act s 110(1) list and satisfy a CPA s 20 ground. -/
 example :
     ¬ NIChapter2WarrantlessSearchAssessment.Available
       { articleWithinFirearmsControlAct110_1Scope := False,
-        articleGrounds := { articleConcernedInOffence := False,
-          articleMayAffordEvidence := False, articleIntendedForOffence := False,
-          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := False },
+        articleGrounds := niNoArticleGround,
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
@@ -6539,9 +6536,7 @@ condition causes incapacity or danger. -/
 example :
     NIChapter2WarrantlessSearchAssessment.Available
       { articleWithinFirearmsControlAct110_1Scope := True,
-        articleGrounds := { articleConcernedInOffence := False,
-          articleMayAffordEvidence := False, articleIntendedForOffence := False,
-          firearmOrAmmunitionWithPersonWhoseConditionCausesIncapacityOrDanger := True },
+        articleGrounds := niArticleGroundCondition,
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
@@ -6560,12 +6555,10 @@ example :
         offenceAgainstComplainant := True,
         respondentAtScene := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := True },
         statutoryReasonableBeliefAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niUnsupportedSourceEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := True },
         offenceContainsElementOfViolence := True,
         moreThanOneRespondentSuspected := False,
@@ -6591,12 +6584,10 @@ example :
         offenceAgainstComplainant := True,
         respondentAtScene := True,
         reasonableSuspicionAssessment := {
-          basis := { evidenceSourceIdentified := False, factsAvailableAtDecision := False,
-            relevantFactorsConsidered := False, reasonsRecorded := False },
+          basis := niUnsupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableSuspicionFound := False },
         statutoryReasonableBeliefAssessment := {
-          basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-            relevantFactorsConsidered := True, reasonsRecorded := True },
+          basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, reasonableBeliefFound := True },
         offenceContainsElementOfViolence := True,
         moreThanOneRespondentSuspected := False,
