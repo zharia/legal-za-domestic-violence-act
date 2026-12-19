@@ -1,4 +1,6 @@
 import DomesticViolence.Instruments
+import DomesticViolence.Sanctions
+import DomesticViolence.AmendmentChronology
 import DomesticViolence.Prosecution
 import DomesticViolence.DepartmentalDirectives
 import DomesticViolence.ClerkDirectives
@@ -31,6 +33,7 @@ inductive DVAInstrument
 
 inductive DVAInstrumentEvidenceStatus
   | officialGazetteTextVerified
+  | officialGazetteAndParliamentaryRecordVerified
   | ministerialTablingConfirmationOnly
   | draftOrDevelopmentEvidenceOnly
   | notLocatedInTargetedOfficialSearch
@@ -66,9 +69,9 @@ def dvaDelegatedInstrumentRegister : List DVAInstrumentRegisterEntry :=
   , ⟨.noticeR5966RegulationAndForm6Amendment,.officialGazetteTextVerified,
       "https://www.gov.za/documents/notices",
       "Regulation 7 and Form 6 amendment; field-level reconciliation open."⟩
-  , ⟨.noticeR7372SignatureDefinition,.officialGazetteTextVerified,
-      "source/regulation-7372-2026-signature-definition.md",
-      "Definition of sign amendment modelled."⟩
+  , ⟨.noticeR7372SignatureDefinition,.officialGazetteAndParliamentaryRecordVerified,
+      "source/r7372-parliamentary-submission-and-section19a-status.md",
+      "R.7372 Gazette text verified; corrected ATC identifies the 12 March 2026 tabling entry, Gazette publication 17 April 2026, and 8 May committee referral. Underlying submission paper and s 19A(2)(b) failure report remain unverified."⟩
   , ⟨.section18ProsecutionPolicyDirectives,.ministerialTablingConfirmationOnly,
       "source/section-18-prosecution-policy-directives-status-2026-12-19.md",
       "Minister confirmed tabling during 2025; complete Part 28 text and official tabling record not located."⟩
@@ -82,6 +85,64 @@ def dvaDelegatedInstrumentRegister : List DVAInstrumentRegisterEntry :=
       "source/delegated-instrument-register-2026-12-19.md",
       "Section 6A remains uncommenced; no s 6A(3) directives treated as operative."⟩
   ]
+
+
+/-- Parliamentary/Gazette chronology for R.7372. The 21 April ATC entry
+expressly replaces the Minister's 12 March tabling entry; the 8 May ATC
+refers the Gazette notice to the Justice Committee. -/
+def r7372ParliamentarySubmissionDate : LegalDate := ⟨2026,3,12⟩
+def r7372AtcCorrectionDate : LegalDate := ⟨2026,4,21⟩
+def r7372GazettePublicationDate : LegalDate := ⟨2026,4,17⟩
+def r7372CommitteeReferralDate : LegalDate := ⟨2026,5,8⟩
+
+def dvaLegalDateBefore (a b : LegalDate) : Prop :=
+  a.year < b.year ∨
+  (a.year = b.year ∧ a.month < b.month) ∨
+  (a.year = b.year ∧ a.month = b.month ∧ a.day < b.day)
+
+theorem r7372_parliamentary_submission_precedes_gazette_publication :
+    dvaLegalDateBefore r7372ParliamentarySubmissionDate
+      r7372GazettePublicationDate := by decide
+
+theorem r7372_atc_correction_follows_original_entry :
+    dvaLegalDateBefore r7372ParliamentarySubmissionDate
+      r7372AtcCorrectionDate := by decide
+
+theorem r7372_committee_referral_follows_gazette :
+    dvaLegalDateBefore r7372GazettePublicationDate
+      r7372CommitteeReferralDate := by decide
+
+theorem r7372_submission_is_after_section19a_deadline :
+    dvaLegalDateBefore section19ASubmissionDeadline
+      r7372ParliamentarySubmissionDate := by decide
+
+/-- This record keeps the underlying submission document and the separate
+Ministerial failure-report obligation open even though the corrected ATC
+provides evidence of a late parliamentary tabling event. -/
+structure R7372Section19AEvidence where
+  correctedAtcEntryIdentifiesR7372 : Prop
+  underlyingSubmissionPaperAndReceiptObtained : Prop
+  ministerFailureReportBy28February2023Obtained : Prop
+  ministerFailureReportReasonsVerified : Prop
+  subsequentReportsAtParliamentDeterminedIntervalsObtained : Prop
+
+def R7372Section19AReportingEvidenceComplete
+    (e : R7372Section19AEvidence) : Prop :=
+  e.correctedAtcEntryIdentifiesR7372 ∧
+  e.underlyingSubmissionPaperAndReceiptObtained ∧
+  e.ministerFailureReportBy28February2023Obtained ∧
+  e.ministerFailureReportReasonsVerified ∧
+  e.subsequentReportsAtParliamentDeterminedIntervalsObtained
+
+theorem r7372_corrected_atc_record_is_required
+    (e : R7372Section19AEvidence)
+    (h : R7372Section19AReportingEvidenceComplete e) :
+    e.correctedAtcEntryIdentifiesR7372 := h.1
+
+theorem r7372_section19a_failure_report_is_separate
+    (e : R7372Section19AEvidence)
+    (h : R7372Section19AReportingEvidenceComplete e) :
+    e.ministerFailureReportBy28February2023Obtained := h.2.2.1
 
 theorem dva_delegated_register_has_twelve_entries :
     dvaDelegatedInstrumentRegister.length = 12 := by decide
