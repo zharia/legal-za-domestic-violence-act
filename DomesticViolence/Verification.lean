@@ -1998,4 +1998,71 @@ example :
     olderPersonAgeDetermination .notSpecifiedByCurrentDefinition 70 = none :=
   older_person_unaddressed_category_remains_undetermined
 
+
+/-! ## Section 1: educator and electronic communications definitions -/
+
+example :
+    IsDvaEducatorActivity
+      { teachesEducatesOrTrains := False
+        providesProfessionalEducationalServices := False
+        providesProfessionalTherapy := True
+        providesEducationalPsychologicalServices := False } :=
+  Or.inr (Or.inr (Or.inl True.intro))
+
+example :
+    let educator : EducatorQualification :=
+      { institution := .publicOrPrivateHigherEducationInstitutionUnderHEA
+        activity :=
+          { teachesEducatesOrTrains := False
+            providesProfessionalEducationalServices := False
+            providesProfessionalTherapy := False
+            providesEducationalPsychologicalServices := True }
+        exclusivelyExtracurricularAppointment := True }
+    IsDvaEducator educator := by
+  simp [IsDvaEducator, IsDvaEducatorActivity]
+
+example :
+    IsDvaElectronicCommunicationsNetwork
+      { isEcaElectronicCommunicationsNetwork := False
+        isComputerSystem := True } :=
+  Or.inr True.intro
+
+example :
+    IsDvaElectronicCommunicationsService
+      { whollyOrMainlyConveysElectronicCommunication := True
+        conveysOverDvaElectronicCommunicationsNetwork := True
+        isBroadcastingService := False } := by
+  simp [IsDvaElectronicCommunicationsService]
+
+example (s : ElectronicServiceQualification)
+    (hBroadcast : s.isBroadcastingService) :
+    ¬ IsDvaElectronicCommunicationsService s := by
+  intro h
+  exact h.2.2 hBroadcast
+
+example :
+    IsDvaElectronicCommunicationsServiceProvider
+      { personhood := .person
+        licensedUnderEcaChapter3 := False
+        exemptedFromEcaChapter3Licensing := True
+        providesDvaElectronicCommunicationsService := True } := by
+  simp [IsDvaElectronicCommunicationsServiceProvider]
+
+example (p : ElectronicCommunicationsProviderQualification)
+    (hNoLicenceOrExemption :
+      ¬ p.licensedUnderEcaChapter3 ∧
+      ¬ p.exemptedFromEcaChapter3Licensing) :
+    ¬ IsDvaElectronicCommunicationsServiceProvider p := by
+  intro h
+  exact hNoLicenceOrExemption h.1
+
+example :
+    IsDvaNonElectronicCommunication .nonElectronicCommunication := by
+  rfl
+
+example :
+    ¬ IsDvaNonElectronicCommunication .electronicCommunication := by
+  decide
+
+
 end DomesticViolenceAct
