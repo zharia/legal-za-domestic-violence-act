@@ -322,6 +322,10 @@ def NIChapter2ForceAssessment.Compliant
       (a.audibleDemandAndPurposeNotice ∨
         a.reasonableGroundsArticleMayBeDestroyedOrDisposed))
 
+/-- The Domestic Violence Act s 3A private-residence entry power is
+modelled separately in NIPrivatePremisesEntryFacts. It is not a substitute
+for this FCA s 110 / CPA Chapter 2 route, and this route does not enlarge
+the limited interrogation-and-statement purpose of DVA s 3A. -/
 /-- The Instruction directs use of the Firearms Control Act s 102(1)(a)-(e)
 purposes. These five referenced grounds are represented explicitly; the
 separately inserted s 102(1)(aA) Protection from Harassment Act ground is
@@ -377,8 +381,8 @@ def NIChapter2Section25Execution.PurposeCompliant
   a.investigationOrPreventionPurpose ∨
     (a.searchForSection20Article ∧
       a.section20ArticleGrounds.Satisfied ∧
-      a.reasonableGroundsArticleAtPremises) ∨
-    (a.seizureOfArticleFound ∧ a.articleFoundByAuthorisedSearch)
+      a.reasonableGroundsArticleAtPremises ∧
+      (a.seizureOfArticleFound → a.articleFoundByAuthorisedSearch))
 
 /-- CPA s 25(3) permits warrantless action under s 25(1)(i)-(iii) only
 where the police official reasonably believes both that a warrant would
@@ -418,11 +422,13 @@ def NIChapter2PremisesEntryAssessment.Compliant
         a.execution.PurposeCompliant) ∨
       a.warrantlessAssessment.Available)
 
-/-- The warrantless s 25 route is an alternative Chapter 2 basis for the
-entry/search/seizure route; it does not displace the separate s 22 route. -/
-def NIChapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable
+/-- Section 25 authority is relevant only where premises entry is
+actually attempted. It includes both a valid s 25(1) warrant route and the
+separate cumulative s 25(3) warrantless route. A non-entry search cannot
+borrow s 25 as its authority. -/
+def NIChapter2PremisesEntryAssessment.AuthorityAvailable
     (a : NIChapter2PremisesEntryAssessment) : Prop :=
-  a.warrantlessAssessment.Available
+  a.entryAttempted ∧ a.Compliant
 
 /-- Topic 10(4): the Instruction's Firearms Control Act s 110(1) seizure
 power is conditional on one of its two stated reason-to-believe grounds.
@@ -466,7 +472,7 @@ def NIIncidentWeaponSeizureCompliant
     (NIWeaponSeizurePowerAvailable f ∧
       f.section102PurposeGrounds.Satisfied ∧
       (f.chapter2WarrantlessSearchAssessment.Available ∨
-        f.chapter2PremisesEntryAssessment.WarrantlessAuthorityAvailable))) ∧
+        f.chapter2PremisesEntryAssessment.AuthorityAvailable))) ∧
   f.chapter2PremisesEntryAssessment.Compliant ∧
   (f.chapter2ForceAssessment.Compliant) ∧
   (f.seizureWithoutWarrant → f.armOrAmmunitionSeized) ∧
