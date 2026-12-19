@@ -44,3 +44,12 @@ Regulation 11 requires the interim order to correspond substantially with Form 1
 Regulation 12 requires Form 13 and service of the notice, application and supporting affidavits under regulation 32. Where no interim order was issued, the clerk must notify the complainant of that fact, the notice to show cause and the hearing date. Regulation 13 separately requires the certified interim-order copy and original warrant to be served on the complainant under regulation 32.
 
 The model keeps regulation 32's service mechanics as a referenced condition; regulations 32 and related alternative-service procedures remain to be formalised. The 24-hour in-person rule is not incorrectly imposed as an unconditional electronic-service deadline.
+
+
+## Regulation 14 — subpoenas and witness/document production
+
+Regulation 14 distinguishes a witness subpoena (Form 14) from a subpoena to produce a book, document or object (Form 15). It requires the appearance date/time, physical court address and courtroom, non-compliance consequences, and audio-visual contact particulars where that option is suitable. Service may be by hand or electronically; a copy is given on hand service, and the person serving explains the purpose and consequences. A production subpoena additionally requires explanation of the right to object. Return of service and duplicate subpoena go to the clerk and are captured on ICMS/repository; service must be at least 10 days before hearing.
+
+For production, the material is due before noon on the day before hearing, by hand, electronically if practical or portal if practical. Objections must be written before that deadline, notify the clerk in person/electronically with grounds, and be raised by attendance at the hearing. Audio-visual testimony has a conditional branch: the link is sent before hearing; if the witness fails to attend, proof of link and any response is submitted; if unable to connect, the witness reports the inability to the clerk for assistance.
+
+The Lean model preserves witness and production routes, conditional hand-copy and audio-visual requirements, the 10-day minimum, pre-hearing production and objection deadlines, and the audio-visual failure/assistance branches.
