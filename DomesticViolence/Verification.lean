@@ -3055,14 +3055,32 @@ example :
         methodOfInformingComplainantSpecified := True,
         assistanceStepsOnRequestSpecified := True,
         medicalTreatmentAccessStepsSpecified := True,
-        stationSpecificSpecialNeedsInstructionsIncluded := True } ∧
+        additionalStationSpecificTreatmentMatterDeemedNecessary := False,
+        correspondingAdditionalStationOrderIncluded := False } ∧
+    NIStationOrdersCompliant
+      { stationOrdersIssued := True,
+        complainantMustBeInformedOfListedServices := True,
+        methodOfInformingComplainantSpecified := True,
+        assistanceStepsOnRequestSpecified := True,
+        medicalTreatmentAccessStepsSpecified := True,
+        additionalStationSpecificTreatmentMatterDeemedNecessary := True,
+        correspondingAdditionalStationOrderIncluded := True } ∧
+    ¬ NIStationOrdersCompliant
+      { stationOrdersIssued := True,
+        complainantMustBeInformedOfListedServices := True,
+        methodOfInformingComplainantSpecified := True,
+        assistanceStepsOnRequestSpecified := True,
+        medicalTreatmentAccessStepsSpecified := True,
+        additionalStationSpecificTreatmentMatterDeemedNecessary := True,
+        correspondingAdditionalStationOrderIncluded := False } ∧
     ¬ NIStationOrdersCompliant
       { stationOrdersIssued := False,
         complainantMustBeInformedOfListedServices := True,
         methodOfInformingComplainantSpecified := True,
         assistanceStepsOnRequestSpecified := True,
         medicalTreatmentAccessStepsSpecified := True,
-        stationSpecificSpecialNeedsInstructionsIncluded := True } ∧
+        additionalStationSpecificTreatmentMatterDeemedNecessary := False,
+        correspondingAdditionalStationOrderIncluded := False } ∧
     NIRadioControlDirectoryDistributionCompliant
       { multiStationRadioControlAreaExists := False,
         originalDirectorySentToRadioControlCommander := False,
