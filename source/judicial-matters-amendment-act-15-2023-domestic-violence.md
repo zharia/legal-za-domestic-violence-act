@@ -17,7 +17,7 @@ The amendment therefore adds a second document route. It does not remove the aff
 - an affidavit under section 8(4)(a); or
 - a declaration relating to any application contemplated in the Act,
 
-together with the cumulative materiality and wilfulness requirements. A regression example exercises the amended disjunction.
+together with the cumulative materiality and wilfulness requirements. Independent regression examples now exercise each document route, and reject an unrelated declaration, non-wilful conduct and a statement not false in a material respect.
 
 ## Source hierarchy
 
@@ -26,3 +26,16 @@ together with the cumulative materiality and wilfulness requirements. A regressi
 - Government Act entry: https://www.gov.za/documents/acts/judicial-matters-amendment-act-15-2023-english-afrikaans-03-apr-2024
 
 The Justice Department factsheet expressly identifies the new false-declaration offence and states the Act's commencement date. The complete principal Act consolidation hosted by Justice still identifies its own update date as 14 April 2023; it must not be treated as incorporating this 2024 amendment.
+
+
+## Temporal boundary and exact rule decomposition
+
+The amended paragraph has three logically distinct elements:
+
+1. **Qualifying document/application route:** an affidavit referred to in s 8(4)(a), OR a declaration relating to any application contemplated in the Act.
+2. **Material falsity:** the statement is false in a material respect.
+3. **Fault:** the person makes the statement wilfully.
+
+The first element is disjunctive; the second and third are cumulative. A declaration unrelated to an application under the Act does not qualify. Neither material falsity without wilfulness nor wilfulness without material falsity completes this paragraph's offence definition.
+
+Act 15 of 2023 was assented to on 26 March 2024 and published in GG 50430 on 3 April 2024. The Department's commencement factsheet states that the Act commenced on publication except for s 9, which does not concern this amendment. The substituted paragraph therefore applies from 3 April 2024. The current predicate must not be used as the temporal rule for conduct before that date; historical offence-law selection remains part of A1/A2.
