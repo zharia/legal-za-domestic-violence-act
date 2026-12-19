@@ -436,3 +436,19 @@ Created source/act14-2021-sections-9-to-18-amendment-audit.md. The tranche cover
 
 
 **Act 14/2021 ss 19–26 source increment (20 Dec 2026):** Added `source/act14-2021-sections-19-to-26-amendment-audit.md`. The audit maps Act ss 19–26 to DVA ss 13, 15, 16, 17, 18, 18A, 18B, 19 and 19A, distinguishes the service/costs/offence/directive/regulation rules, and records the separate commencement of s 19A (28 Jan 2022) from ss 19–25 (14 Apr 2023). Act 15/2023's later s 17(1)(d) amendment and Act 1/2011's surviving s 18(4)(b), s 18(5)(c)–(d) wording are expressly cross-referenced. This is a targeted source audit, not a full redline. Gazette image verification for printed folios 54–62, complete historical intervals, savings analysis and source-to-model reconciliation remain open. A1/A2 stay open; no B–E implementation authorised by this increment.
+
+
+### A1/A2 — Act 14 of 2021 sections 19–28 source tranche (20 December 2026)
+
+**DVA anchors:** ss 13, 15–20, 18A–18B, 19A; Act commencement under s 28. **Source:** Act 14 of 2021, GG 45824, printed folios 54–66; Proclamation R.117 of 2023, GG 48419. **Acceptance increment:** targeted provision-level delta and page-image check for Act ss 19–28, including exact commencement partition.
+
+Created `source/act14-2021-sections-19-to-28-amendment-audit.md`. The audit records:
+- s 13(1) service immediacy, shared-residence personal service and court-authorised alternative service;
+- s 15's distinct discretionary and mandatory costs orders; s 16 appeal/review cross-reference; s 17 offence elements and differentiated penalties;
+- s 18(1)–(2) prosecution constraints/policy and the limited substitution of s 18(4)(a), preserving the 2011 text in s 18(4)(b) and s 18(5)(c)–(d);
+- inserted ss 18A–18B directive regimes and their distinct issuers, consultation, publication and parliamentary-submission requirements;
+- substituted s 19 regulation-making powers; inserted s 19A deadlines, failure reports and late-submission non-invalidity clauses; substituted s 20 and the s 28 commencement rule.
+
+The date partition is explicit: s 19A commenced on publication, 28 January 2022; Act ss 19–25 and 27 and the Schedule commenced 14 April 2023; s 6A remains excluded from that proclamation and without a verified commencement date (U-055). Act 14 does not amend DVA s 14 or s 18(4)(b), s 18(5)(c)–(d).
+
+**Status remains Partial:** this tranche does not complete the Act-wide redline, all historical intervals, transitional/savings analysis, discrepancy closure or subsection-level Lean reconciliation. No Lean code, ontology or tests changed. No external statute was formalised.
