@@ -3991,6 +3991,16 @@ example :
       .intellectual, .mental, .psychological].length = 6 :=
   ni_disability_domain_inventory_has_six_categories
 
+
+/-- The National Instruction topic 5 definition inventory contains each
+term exactly once, and no two terms collapse onto the same semantic anchor. -/
+example :
+    nationalInstructionDefinitionTerms.Nodup ∧
+    (nationalInstructionDefinitionTerms.map
+      NationalInstructionDefinitionTerm.semanticAnchor).Nodup :=
+  ⟨national_instruction_definition_terms_are_unique,
+    national_instruction_definition_semantic_anchors_are_unique⟩
+
 end DomesticViolenceAct
 
 
