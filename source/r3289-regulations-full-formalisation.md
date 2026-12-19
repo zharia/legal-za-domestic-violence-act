@@ -76,7 +76,7 @@ The model now formalises the provider-facing sequence:
 - **Reg 17:** provider extension/cancellation application on Form 19 affidavit, filed by hand/electronically; clerk captures and submits.
 - **Reg 18:** Form 20 additional-evidence request, provider service and capture of request/return; Form 21 provider affidavit; clerk capture and submission to court.
 - **Reg 19:** Form 22 outcome served on provider; clerk captures form and return on ICMS/repository.
-- **Reg 20:** Form 23 removal order and immediate electronic service no later than one hour after order; conditional provider Form 24 challenge within 14 days after service; conditional Form 25/26 additional-evidence request/affidavit; and Form 27 variation/set-aside order only where court is satisfied of good cause.
+- **Reg 20:** Form 23 removal order and immediate electronic service no later than one hour after order; conditional provider Form 24 challenge within 14 days after service; conditional Form 25/26 additional-evidence request/affidavit; and Form 27 variation/set-aside order only where the court is satisfied of good cause. The model now represents that satisfaction through `GoodCauseAssessment.CourtDetermined`, separately from evidence provenance.
 - **Reg 21:** provider changes of particulars are notified to the communications DG in writing; the provider list is available on the department's internal website and transmitted by the communications DG to the Justice DG by email or hand delivery.
 - **Reg 22:** a State tariff-refund order, if made, must correspond substantially with Form 28.
 
