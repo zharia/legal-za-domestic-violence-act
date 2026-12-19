@@ -6659,13 +6659,16 @@ example :
         reasonableGroundsArticleMayBeDestroyedOrDisposed := False } := by
   simp [NIChapter2ForceAssessment.Compliant]
 
-/-- Every no-warrant search/seizure route through the topic 10(4) model
-carries the CPA s 22 warrantless-search gateway as well as the NI grounds. -/
-theorem ni_topic10_4_warrantless_action_requires_cpa_section22
+/-- A no-warrant topic 10(4) action must have a valid CPA s 22
+warrantless-search basis or a valid CPA s 25 premises-entry basis. The
+two gateways remain distinct and the latter applies only where entry is
+actually attempted. -/
+theorem ni_topic10_4_warrantless_action_requires_chapter2_route
     (f : NIIncidentWeaponSeizureFacts)
     (h : NIIncidentWeaponSeizureCompliant f)
     (hAction : f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) :
-    f.chapter2WarrantlessSearchAssessment.Available :=
+    f.chapter2WarrantlessSearchAssessment.Available ∨
+      f.chapter2PremisesEntryAssessment.AuthorityAvailable :=
   (h.1 hAction).2.2
 
 /-- Any force used in a topic 10(4) search must meet the imported CPA s 27
