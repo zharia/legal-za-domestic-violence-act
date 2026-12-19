@@ -948,4 +948,65 @@ example (f : Section6ADirectiveIssuanceFacts)
       f.directorGeneralConsultedInformationRegulator ∧
       f.directivesIssued ∧ Section6ADirectiveCoverageComplete f := h
 
+
+/-- National Instruction topic 6: station-commanders maintain a support
+directory with service, availability, fee and contact information. -/
+example (f : NIStationCommanderSupportDirectory)
+    (h : NIStationCommanderSupportDirectoryCompliant f) :
+    f.liaisesWithSocialDevelopmentAndCommunityPoliceForum ∧
+      f.identifiesRelevantLocalSupportOrganisations ∧
+      f.servicesAndAfterHoursAvailabilityRecorded ∧
+      f.feeStatusAndContactParticularsRecorded ∧
+      f.directoryCompiledAndKeptAvailableAtStation := h
+
+/-- National Instruction topics 7–9: complaints are taken seriously and
+complainants are not turned away. -/
+example (f : NIComplaintReceptionFacts)
+    (h : NIComplaintReceptionCompliant f) :
+    f.reportTreatedSeriously ∧ f.noComplainantTurnedAway := by
+  exact ⟨h.2.1, h.2.2.1⟩
+
+/-- National Instruction topic 15(1): service and reporting of safety
+monitoring notices preserve the 24-hour and 48-hour periods. -/
+example (f : NISafetyMonitoringExecutionFacts)
+    (h : NISafetyMonitoringExecutionCompliant f)
+    (hNotice : f.noticeReceivedForService) :
+    f.noticeServedWithin24Hours ∧
+      f.expiryReportSubmittedWithin48Hours :=
+  ⟨(h hNotice).1, (h hNotice).2.2.2.2.2⟩
+
+/-- National Instruction topic 15(3): an intoxicated respondent who cannot
+receive a notice must be arrested, not given the notice fallback. -/
+example (f : NIBreachResponseFacts)
+    (h : NIBreachResponseCompliant f)
+    (hIntoxicated : f.respondentTooIntoxicatedToReceiveNotice) :
+    f.respondentArrested ∧ ¬ f.noticeFallbackUsed :=
+  h.2.2.2.2 hIntoxicated
+
+/-- National Instruction topic 16: all incidents are recorded even if no
+criminal offence is committed. -/
+example (f : NIIncidentRecordFacts)
+    (hIncident : f.domesticViolenceIncidentOccurred)
+    (h : NIIncidentRecordCompliant f) :
+    f.incidentRecordedOnSAPS508a ∧
+      f.recordedRegardlessOfCriminalOffence :=
+  ⟨(h hIncident).1, (h hIncident).2.1⟩
+
+/-- National Instruction topics 17–18: the reporting chain preserves its
+third, seventh and tenth working-day deadlines. -/
+example (f : NIMisconductReportingFacts)
+    (h : NIMisconductReportingCompliant f) :
+    f.monthlyStationReturnSubmittedByThirdWorkingDay ∧
+      f.districtConsolidatedReturnBySeventhWorkingDay ∧
+      f.provincialConsolidatedReturnByTenthWorkingDay :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- National Instruction topic 20: member-involved incidents retain the
+same treatment as incidents involving members of the public. -/
+example (f : NIMemberInvolvedIncidentFacts)
+    (hParty : f.memberIsPartyToIncident)
+    (h : NIMemberInvolvedIncidentCompliant f) :
+    f.treatedAsAnyOtherMemberOfPublic :=
+  (h hParty).1
+
 end DomesticViolenceAct
