@@ -844,3 +844,10 @@ The official R.3289 Gazette (GG 48428, 14 April 2023), printed p. 270, assigns r
 
 
 **Final regulation 5 negative-case correction:** run [50501392457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501392457) again identified that the second (negative) regulation 5 compliance example retained the old simplifier invocation; the positive example had already been corrected. The negative example now unfolds the trigger and actor-specific assessment as well. Latest code commit `4d1889652565ceee1aabef0582a73b91ef455923`; exact-head CI [run 50501487543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501487543) is queued. The library build passed in the preceding run; only the negative verification proof remained.
+
+
+## Regulation 32(15) — applicant-attributed likelihood of alternative service (19 December 2026)
+
+The official Gazette, GG 48428 (14 April 2023), regulation 32(15) and Form 41, require the person seeking alternative service to give reasons why the proposed method will result in successful service. Form 41 makes the actor attribution explicit: the declarant states their belief. This is not a court finding; the court's authorisation under regulation 32(16) and Form 42 is a distinct later act. Integrated `LikelihoodAssessment.ApplicantDetermined` into `Regulation32NonServiceAndAlternative`; added regressions rejecting a court-attributed conclusion and a non-positive applicant conclusion. Updated source audit, Gazette source record, traceability and B10 checklist.
+
+**Code commit:** `4ce6131de411b3334d5bdd1dfcd586dca756ab9a`. Exact-head CI [run 50501607114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501607114) is queued. The preceding run [50501487543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501487543) exposed one remaining negative regulation 5 simplification; commit `4d1889652565ceee1aabef0582a73b91ef455923` fixes it, and the new run verifies both that correction and the regulation 32 increment.
