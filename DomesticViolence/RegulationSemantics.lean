@@ -70,7 +70,7 @@ def Regulation3Compliant (e : Regulation3Explanation) : Prop :=
 /-- Regulation 4: Form 2 is prepared, signed and submitted by hand or
 electronically to one of the two statutory recipients. -/
 structure Regulation4FunctionaryReport where
-  reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant : Prop
+  reasonableGroundsAssessment : ReasonableGroundsAssessment
   reportPrepared : Prop
   reportCorrespondsSubstantiallyWithForm2 : Prop
   reportSignedByFunctionary : Prop
@@ -78,7 +78,7 @@ structure Regulation4FunctionaryReport where
   channel : RegulationSubmissionChannel
 
 def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
-  r.reasonableGroundsToBelieveOrSuspectVulnerablePersonMayBeComplainant →
+  r.reasonableGroundsAssessment.FunctionaryDetermined →
     (r.reportPrepared ∧ r.reportCorrespondsSubstantiallyWithForm2 ∧
      r.reportSignedByFunctionary ∧ r.channel ≠ .onlinePortal)
 
@@ -86,7 +86,8 @@ def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
 with Form 3 and is submitted as soon as possible. -/
 structure Regulation5AdultReport where
   reporterIsAdult : Prop
-  knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson : Prop
+  knows : Prop
+  reasonableGroundsAssessment : ReasonableGroundsAssessment
   submittedAsSoonAsPossible : Prop
   affidavitPrepared : Prop
   affidavitCorrespondsSubstantiallyWithForm3 : Prop
@@ -96,7 +97,7 @@ structure Regulation5AdultReport where
 
 def Regulation5Compliant (r : Regulation5AdultReport) : Prop :=
   (r.reporterIsAdult ∧
-   r.knowsBelievesOrReasonablySuspectsDomesticViolenceAgainstVulnerablePerson) →
+   (r.knows ∨ r.reasonableGroundsAssessment.AdultReporterDetermined)) →
     (r.submittedAsSoonAsPossible ∧ r.affidavitPrepared ∧
      r.affidavitCorrespondsSubstantiallyWithForm3 ∧
      r.affidavitSignedByAdultReporter ∧ r.channel ≠ .onlinePortal)
