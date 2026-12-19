@@ -1594,3 +1594,16 @@ A targeted code search against `DomesticViolence/Model.lean`, `WholeAct.lean` an
 
 
 **Exact-head verification for this documentation increment:** after the source, checklist, chronology, traceability and issue-register updates, `main` was at `496afcfa65ea2b5f3a09b88d9d8d433b0a4d9b3f`. The GitHub Actions push-run query returned no workflow run for that SHA. The change set from the prior recorded head `749cb141c40724ecf67ce55d5c57f7c2662b40e1` contains only six Markdown files; no Lean source, tests or workflow files changed. Accordingly no new Lean build is claimed. Repository file re-fetch and commit comparison confirmed the expected six-file change set and U-054/source-audit entries.
+
+
+## A1/A2 — Act 55 of 2003 and Act 1 of 2011 primary amendment audit (20 December 2026)
+
+**DVA anchors:** s 5(1A); s 18(4)(a)–(b); s 18(5)(c)–(d). **Acceptance criterion:** compare the enacted amendment text against the DVA targets, verify commencement, and delimit later substitutions.
+
+- Created `source/act55-2003-and-act1-2011-dva-amendment-audit.md`.
+- Visually inspected the relevant Gazette page image for Act 55 of 2003 s 19 (GG 26206, printed folio 16). It inserts s 5(1A), a conditional, discretionary Family Advocate investigation concerning an affected minor/dependent child's welfare. Proclamation R.13 fixes commencement on 31 March 2005; s 19 is not excluded.
+- Inspected Act 1 of 2011 Schedule 1 item 1 (GG 34298, printed folios 36–38). It replaces s 18(4) in full and s 18(5)(c) and (d). The audit distinguishes the Secretariat notification duty from the default disciplinary-proceedings duty. It treats the replacement of paragraph (d) as a complete paragraph substitution, not as a local amendment to item (iii).
+- Reconciled the subsequent Act 14 of 2021 s 23(b): only s 18(4)(a) is substituted, with the Secretariat Act year updated and “forthwith” changed to “immediately”. Paragraph (b) of subsection (4) and paragraphs (c) and (d) of subsection (5) are not replaced by that provision. Act 14 s 9 substitutes the whole of s 5, ending the historical s 5(1A) version from 14 April 2023.
+- Updated the primary amendment chronology, controlling checklist and traceability register. No Lean code changed and no general external-Act formalisation was undertaken.
+
+**Status:** source-audit increment complete; A1/A2 remain open. The provision-to-model semantic audit and full Act redline remain outstanding.
