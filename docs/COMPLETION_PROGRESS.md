@@ -1161,3 +1161,6 @@ Updated the NI source audit, traceability, C8 checklist and README. Official SAP
 
 
 **Positive witness coverage:** added concrete executable examples for a 19-year-old care-giver satisfying the daily-needs limb and a professional therapist at an independent school satisfying the educator definition without relying on the teaching/training limb. The existing negative cases reject exactly age 18 and therapy-only activity outside the listed school classes.
+
+
+**Topic 5(j) extracurricular inclusion:** added the express field for appointment exclusively to perform extracurricular duties and a positive witness proving that this status does not disqualify an otherwise qualifying educator. The special school-only therapy/educational-psychology route remains separate.
