@@ -1516,3 +1516,15 @@ Reviewed the original Government Gazette 19537 text and created `source/original
 **DVA anchor:** Act 14 of 2021 s 12 / inserted DVA s 6A; commencement controlled by Act 14 of 2021 s 28(1) and Proclamation R.117 of 2023. Checked the Justice Department's live Gazette notices index, which labels its 2026 archive “As on 07 Dec 2026”; visible latest entries extend to 4 December 2026 (GG 55824). No s 6A commencement proclamation appears in the visible indexed entries. Updated the existing s 6A source audit with the date, exact scope and limitation of this check. This remains a bounded negative result, not proof of non-existence; the only located commencement instrument still expressly excludes s 6A. No code or commencement date changed.
 
 Source: https://www.justice.gov.za/legislation/notices/notice_list.html .
+
+
+
+## 19 December 2026 — DVA section 1 amendment lineage
+
+**Gold-path task:** A1/A2 — establish the exact historical version sequence for DVA s 1, the definitions and interpretation provision.
+
+Verified Act 14 of 2021 s 2 against the official Gazette text. It expressly substitutes the whole of s 1 “as amended by section 10 of Act 31 of 2008”. The version chain is now documented as original 1998 s 1, the 2008 Schedule 1 item 1 “court” definition substitution (effective 9 August 2010), and the complete 2021 replacement (effective 14 April 2023). The audit records representative deletions, additions and revisions, including the treatment of stalking within harassment and the “recently shared” residence wording. It expressly avoids claiming an exhaustive redline.
+
+Created `source/section-1-lineage-audit.md` and updated the original Gazette reconciliation register, primary amendment chronology, checklist and traceability matrix.
+
+**Remaining:** complete the per-definition delta table; visually verify Gazette amendment markup; compare the complete replacement with the 2024 comparison text and later instruments; then map each operative definition to existing formal models and add historical/boundary regressions where needed. A1/A2/A5 remain open. No Lean code was changed in this increment.
