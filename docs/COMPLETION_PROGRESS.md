@@ -615,3 +615,6 @@ Code commit `02b3f08cea8f40d3dc4243931d3100dd4dc68492` passed GitHub Actions [ru
 ## Section 1 close-relationship semantics — 19 December 2026
 
 Added a typed judicial-assessment model for the five s 1(1) close-relationship criteria (trust; dependence/commitment; duration; contact frequency; intimacy). The model distinguishes evidence about each criterion from the court's consideration of it and its evaluative conclusion. The separate s 1(1)(f) domestic-relationship route requires current or former shared residence. A regression with no positive evidence on any one of the five factors confirms that the model does not turn the factors into cumulative factual elements; a second regression preserves the shared-residence condition. Source mapping and interpretation are recorded in `source/section-1-close-relationship-definition-audit.md`. This is one definition-level increment; the full definition/cross-reference audit remains open.
+
+
+The close-relationship route is additionally bound to the same complainant and respondent identifiers held by the DomesticRelationship record. Verification accepts a matching pair and rejects a mismatched respondent, preventing reuse of a judicial finding across different parties.
