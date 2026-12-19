@@ -76,3 +76,21 @@ The original Act and the relevant 2021 amending provisions for DVA ss 2–3 have
 **Coverage qualification:** the images verify the original s 2–3 text and the cited amendment operations/structures. The page 18 inspection is not a complete visual audit of all the separately inserted s 2A–2B text, and the page 22 inspection is directed to the s 3A insertion heading and text, not a whole-Act redline. No character-by-character retained-text comparison is claimed.
 
 **Verification boundary:** source/documentation-only. No Lean declarations, ontology entries or tests changed. The exact-head CI run 1985 passed at parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; this new documentation commit requires its own exact-head CI. A1/A2 remain open.
+
+
+## Primary Gazette page-image verification — 20 December 2026
+
+**Checklist:** A1/A2. **DVA anchors:** s 2(a)–(c), s 3(1)–(3), and inserted s 3A. **Acceptance advanced:** visually inspect the original enactment page and the amending Act pages that make the relevant amendment operations.
+
+- Inspected original Act 116 of 1998, GG 19537, printed folio 6 (PDF page 4). The page image confirms the closing portion of the original definition sequence, all three paragraphs of s 2, and the original s 3 heading and single discretionary warrantless-arrest rule. The page image is the primary visual check; OCR was used only for navigation.
+- Inspected Act 14 of 2021, GG 45824, printed p. 18 (PDF page 9). The image confirms s 3's substitution of DVA s 2(c), including the retained reasonable-possibility condition and the replacement of “his or her” with “their”; the image also confirms the separate insertion heading for ss 2A and 2B. The latter insertions are noted for context, not treated as a new task in this tranche.
+- Inspected Act 14 of 2021, printed p. 20 (PDF page 10). The image confirms s 5's whole-section substitution of DVA s 3, the new title, the discretionary s 3(1) wording, the mandatory s 3(2) wording and the non-SAPS assistance duties in s 3(3).
+- Inspected Act 14 of 2021, printed p. 22 (PDF page 11). The image confirms s 6 inserts new DVA s 3A after s 3, with its report/physical-violence and information-holder conditions, audible demand/purpose notice, and reasonably-necessary-force limitation.
+- The visual comparison did not identify a new transcription discrepancy. The previously recorded amendment and commencement conclusions remain unchanged: Act 14 ss 3, 5 and 6 commenced on 14 April 2023; the s 6A exception does not defer them.
+
+**Verification boundary:** targeted visual verification of the specified original and amendment pages, not a complete character-level redline of ss 2–3 or the entire Act. No Lean, ontology or tests changed. No new build is claimed. The previous exact-head CI run 1985 passed for parent commit 65104907c06c5de86be1511f0929b7dad662cbec; it does not verify this documentation-only increment. A1/A2 remain open.
+
+## Source locators and inspected images
+
+- Original Act 116 of 1998, GG 19537, printed folio 6: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf (PDF page 4).
+- Act 14 of 2021, GG 45824, printed pp. 18, 20 and 22: https://www.justice.gov.za/legislation/acts/2021-014.pdf (PDF pages 9–11).
