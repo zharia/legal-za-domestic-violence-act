@@ -72,3 +72,5 @@ Section 4(1), (2), (5), (6) and (7) now have typed predicates and regression exa
 | U-034 | Critical | Actual section 18B and Part 28 instruments/reports | Statutory frameworks and consultation duties are modelled; ministerial statements and annual-report draft references are not the final instruments. | Obtain five final departmental directives, full prosecutorial Part 28, issue/approval/consultation/tabling evidence and actual s 18(5)/19A reports. |
 
 These issues are tracked in the controlling checklist. Passing Lean CI closes compilation and inventory verification only, not these legal/source dependencies.
+
+| U-015 | High | R.3282 section 18A legal-effect and instrument currency | All nine directives in Gazette 48419 pp. 6–9 are now modelled. The Gazette establishes issuer and publication, but not the date/fact of prior parliamentary submission required by Act s 18A(2); later amendment/withdrawal and current Code of Conduct text are also unverified. | Obtain the Minister's pre-effect parliamentary submission and tabling record; verify effective date, subsequent amendment/withdrawal and current Code; independent legal review. |
