@@ -61,7 +61,7 @@ def NIParagraph10_2EntryThreshold
 def ActSection3AEntryThreshold
     (f : NIEntryThresholdFacts) : Prop :=
   f.reportedOffenceContainsElementOfPhysicalViolence ∧
-    f.reasonableSuspicionInformationHolderInside
+    f.informationHolderSuspicionAssessment.SAPSMemberDetermined
 
 theorem ni_entry_threshold_can_be_satisfied_without_act_threshold
     (f : NIEntryThresholdFacts)
