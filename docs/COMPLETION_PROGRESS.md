@@ -860,3 +860,10 @@ The official Gazette, GG 48428 (14 April 2023), regulation 32(15) and Form 41, r
 
 
 **Verification passed:** exact code commit `b583ab96b0fcb42455e6fb2f52c87c682e462e5f` passed pinned Lean CI [run 50501762424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501762424), including `lake build`, `lake exe dvaFormalisation`, whitespace and proof-hole checks. This verifies the regulation 4/5 and 32(15) changes together with the preceding s 2A/2B and s 3 work. A subsequent wording-only test-comment correction is commit `24e9a0664008ffcdc4d742256bff0669800386d9`; it does not alter the verified proof.
+
+
+## Section 15(1) — court-attributed conduct assessment for discretionary costs (19 December 2026)
+
+Replaced the three bare conduct propositions in `Section15DiscretionaryCostsFacts` with `Section15ConductAssessment`. The assessment records a judicial decision-maker and preserves frivolous, vexatious and unreasonable conduct as independent alternatives. The statutory permission uses the court's conclusion; `Valid` separately records evidence provenance. Regressions test each alternative, reject an applicant-attributed conclusion and ensure evidence-record sufficiency is not silently imposed as an extra statutory element. Updated the section 10–16 source note, B10 audit, traceability, checklist and U-029.
+
+**Code commit:** `1827a8b5bca0583fac406d28facfe14804ab1b01`. Exact-head CI is pending; no pass is claimed.
