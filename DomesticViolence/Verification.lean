@@ -4205,7 +4205,7 @@ example :
         registrarWrittenNoticeReceived := False,
         disposedWithinApplicable60Days := False,
         registrarExtendedPeriodOnGoodCause := True,
-        60DayPeriodExpiredWithoutDisposal := False,
+        sixtyDayPeriodExpiredWithoutDisposal := False,
         firearmAndAmmunitionForfeitedToState := False } := by
   simp [FCASection104DisposalCompliant]
 
@@ -4219,7 +4219,7 @@ example :
         registrarWrittenNoticeReceived := True,
         disposedWithinApplicable60Days := False,
         registrarExtendedPeriodOnGoodCause := False,
-        60DayPeriodExpiredWithoutDisposal := True,
+        sixtyDayPeriodExpiredWithoutDisposal := True,
         firearmAndAmmunitionForfeitedToState := False } := by
   simp [FCASection104DisposalCompliant]
 
