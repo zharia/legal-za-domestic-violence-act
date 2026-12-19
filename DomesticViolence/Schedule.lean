@@ -1,0 +1,92 @@
+import DomesticViolence.WholeAct
+
+namespace DomesticViolenceAct
+
+/-- Schedule amendment to Criminal Procedure Act s 40(1)(q): warrantless
+arrest power applies where a person is reasonably suspected of a DVA act
+that constitutes an offence under any law. This remains distinct from the
+DVA's own s 3 arrest routes. -/
+structure ScheduleCPASection40Facts where
+  reasonableSuspicionPersonCommittedDomesticViolenceAct : Prop
+  actContemplatedInSection1OfDomesticViolenceAct : Prop
+  actConstitutesOffenceUnderAnyLaw : Prop
+
+def ScheduleCPASection40Ground (f : ScheduleCPASection40Facts) : Prop :=
+  f.reasonableSuspicionPersonCommittedDomesticViolenceAct ∧
+    f.actContemplatedInSection1OfDomesticViolenceAct ∧
+    f.actConstitutesOffenceUnderAnyLaw
+
+/-- Schedule amendment to Firearms Control Act Schedule 2 item 7(e):
+the relevant disqualification category includes orders under either the
+Domestic Violence Act or Protection from Harassment Act. -/
+inductive ScheduleFirearmsOrderBasis
+  | domesticViolenceAct
+  | protectionFromHarassmentAct
+  deriving DecidableEq, Repr
+
+structure ScheduleFirearmsDisqualificationFacts where
+  orderBasis : ScheduleFirearmsOrderBasis
+  orderIssuedAgainstPerson : Prop
+
+def ScheduleFirearmsDisqualificationGround
+    (f : ScheduleFirearmsDisqualificationFacts) : Prop :=
+  f.orderIssuedAgainstPerson
+
+/-- Schedule amendment to Protection from Harassment Act s 1(2): a person
+who may apply for harassment relief under the DVA is not barred from also
+applying for relief under the PHA. -/
+structure SchedulePHASection1Facts where
+  mayApplyForHarassmentReliefUnderDVA : Prop
+  mayApplyForReliefUnderPHA : Prop
+
+def SchedulePHAConcurrentApplicationPermitted
+    (f : SchedulePHASection1Facts) : Prop :=
+  f.mayApplyForHarassmentReliefUnderDVA →
+    f.mayApplyForReliefUnderPHA
+
+/-- Schedule amendment to PHA s 10(5)(a): where the complainant is not in
+possession of, or not in the process of applying for, a DVA harassment
+protection order, other available remedies alone cannot justify refusing
+PHA relief. -/
+structure SchedulePHASection10Facts where
+  notInPossessionOfDVAHarassmentOrder : Prop
+  notInProcessOfApplyingForDVAHarassmentOrder : Prop
+  otherLegalRemedyAvailable : Prop
+  reliefRefusedSolelyBecauseOtherRemedy : Prop
+
+def SchedulePHARefusalProhibited (f : SchedulePHASection10Facts) : Prop :=
+  (f.notInPossessionOfDVAHarassmentOrder ∨
+    f.notInProcessOfApplyingForDVAHarassmentOrder) ∧
+    f.otherLegalRemedyAvailable →
+      ¬ f.reliefRefusedSolelyBecauseOtherRemedy
+
+/-- Schedule amendment to Superior Courts Act s 47(1): a DVA application
+is excepted from the general summons/notice-of-motion restriction against
+a judge. The separate subpoena-consent requirement is preserved. -/
+structure ScheduleSuperiorCourtsActSection47Facts where
+  proceedingIsDomesticViolenceActApplication : Prop
+  civilSummonsOrNoticeOfMotionAgainstJudge : Prop
+  subpoenaInCivilProceedingsServedOnJudge : Prop
+  requiredHeadOfCourtOrChiefJusticeConsentObtained : Prop
+
+def ScheduleSuperiorCourtsActProceedingPermitted
+    (f : ScheduleSuperiorCourtsActSection47Facts) : Prop :=
+  (f.civilSummonsOrNoticeOfMotionAgainstJudge →
+    f.proceedingIsDomesticViolenceActApplication) ∧
+  (f.subpoenaInCivilProceedingsServedOnJudge →
+    f.requiredHeadOfCourtOrChiefJusticeConsentObtained)
+
+theorem schedule_cpa40_requires_all_three_elements
+    (f : ScheduleCPASection40Facts)
+    (h : ScheduleCPASection40Ground f) :
+    f.reasonableSuspicionPersonCommittedDomesticViolenceAct ∧
+      f.actContemplatedInSection1OfDomesticViolenceAct ∧
+      f.actConstitutesOffenceUnderAnyLaw := h
+
+theorem schedule_pha_concurrent_application_is_permitted
+    (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (h : SchedulePHAConcurrentApplicationPermitted f) :
+    f.mayApplyForReliefUnderPHA := h hDVA
+
+end DomesticViolenceAct
