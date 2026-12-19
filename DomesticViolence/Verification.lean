@@ -2853,6 +2853,7 @@ example :
         propertySpecifiedInProtectionOrder := True,
         memberAccompaniesComplainant := True,
         reasonableSafetyStepsTakenDuringCollection := True,
+        memberInvolvedInOwnershipDispute := False,
         privateDwellingToBeEntered := True,
         audibleDemandForAdmissionMade := True,
         occupantInformedOfPurposeOfEntry := True,
@@ -2898,6 +2899,51 @@ example :
         forceReasonablyNecessaryToOvercomeResistance := True,
         doorOrWindowBrokenOnlyIfReasonablyNecessary := True } := by
   constructor <;> simp [NIPropertyCollectionForceAuthorised]
+
+
+
+/-- A member must not become an arbiter of ownership in the collection
+process; safety assistance and ownership adjudication are distinct. -/
+example :
+    ¬ NIPropertyCollectionAssistanceCompliant
+      { courtOrderDirectsPeaceOfficerAccompaniment := True,
+        memberApproachedForAccompaniment := True,
+        collectionPlaceSpecifiedInProtectionOrder := True,
+        propertySpecifiedInProtectionOrder := True,
+        memberAccompaniesComplainant := True,
+        reasonableSafetyStepsTakenDuringCollection := True,
+        memberInvolvedInOwnershipDispute := True,
+        privateDwellingToBeEntered := False,
+        audibleDemandForAdmissionMade := False,
+        occupantInformedOfPurposeOfEntry := False,
+        respondentRefusesConsentAfterDemand := False,
+        memberCannotAccompanyImmediately := False,
+        noOtherPeaceOfficerAvailable := False,
+        reasonableAlternativeTimeArranged := False } := by
+  simp [NIPropertyCollectionAssistanceCompliant]
+
+/-- The arrest power requires the refusal/contempt branch; it is not
+triggered merely by a request for accompaniment. -/
+example :
+    NIPropertyCollectionArrestAuthorised
+      { audibleDemandForAdmissionMade := True,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := True,
+        refusalConstitutesContemptOfCourt := True,
+        memberElectsToUseForce := False,
+        memberElectsToArrestRespondent := True,
+        forceReasonablyNecessaryToOvercomeResistance := False,
+        doorOrWindowBrokenOnlyIfReasonablyNecessary := False } ∧
+    ¬ NIPropertyCollectionArrestAuthorised
+      { audibleDemandForAdmissionMade := True,
+        occupantInformedOfPurposeOfEntry := True,
+        respondentRefusesConsentAfterDemand := False,
+        refusalConstitutesContemptOfCourt := False,
+        memberElectsToUseForce := False,
+        memberElectsToArrestRespondent := True,
+        forceReasonablyNecessaryToOvercomeResistance := False,
+        doorOrWindowBrokenOnlyIfReasonablyNecessary := False } := by
+  constructor <;> simp [NIPropertyCollectionArrestAuthorised]
 
 
 end DomesticViolenceAct
