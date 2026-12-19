@@ -1,0 +1,41 @@
+# Section 1 definition audit — close relationship and domestic relationship
+
+**Source version:** Justice consolidated Domestic Violence Act 116 of 1998, updated to GG 48419 of 14 April 2023, read with Act 14 of 2021.  
+**Audit date:** 19 December 2026.
+
+## Close relationship — s 1(1)
+
+The definition states that the court, with regard to five criteria, may consider a relationship between the complainant and another person to be a close relationship:
+
+| Criterion | Source locator |
+|---|---|
+| Degree of trust | s 1(1), definition “close relationship”, para (a) |
+| Each person's dependence on and commitment to the other | para (b) |
+| Length of time the relationship has existed | para (c) |
+| Frequency of contact | para (d) |
+| Degree of intimacy | para (e) |
+
+These are evaluative criteria for a court, not five cumulative factual elements. A model which required evidence proving every criterion as a positive fact would impermissibly convert a multi-factor judicial evaluation into an all-elements threshold. The formalisation therefore separates (1) evidence relating to each factor, (2) whether each factor was considered, and (3) the court's evaluative determination.
+
+## Domestic relationship — s 1(1)(f)
+
+The close-relationship route to a “domestic relationship” separately requires that the persons share or shared the same residence. The model therefore does not treat a judicial close-relationship determination, without shared or former shared residence, as sufficient under this particular limb.
+
+The other domestic-relationship categories in s 1(1)(a)–(e) remain separate and are not made subject to the shared-residence requirement that applies to the close-relationship category in para (f).
+
+## Lean implementation
+
+DomesticViolence/Model.lean adds:
+- CloseRelationshipEvidence for evidence relating to each criterion;
+- CloseRelationshipJudicialAssessment for consideration of all five factors and the court's conclusion;
+- CloseRelationshipDomesticRoute for the additional shared/former-shared-residence condition;
+- projections proving the judicial conclusion and shared-residence condition are necessary.
+
+DomesticViolence/Verification.lean includes a negative-boundary regression: no positive factor evidence is supplied, but all five criteria are considered and the court determines the relationship is close. The model accepts that judicial determination; it does not require every factor to be affirmatively proved. A second regression confirms the shared-residence condition.
+
+## Source
+
+Official Justice consolidation, section 1, lines 122–134 and 168–178:
+https://justice.gov.za/legislation/acts/1998-116.pdf
+
+The consolidated Act's section 1 definition is source text; the model records a legal determination as an input and does not decide whether the evidence justifies that conclusion in an actual case.
