@@ -246,3 +246,8 @@ Official Justice consolidation s 1(1), complainant lines 138–139; respondent l
 
 
 The existing ThirdPartyAttribution structure in Model.lean now independently encodes the outsider requirement, respondent conspiracy/procurement/use alternatives, and commission/alleged commission versus aiding/alleged aiding alternatives. Verification includes positive cases for commission and aiding and a negative case for an actor within the domestic relationship. This replaces the earlier overcompressed conjunction.
+
+
+### Section 1 child and care-giver definitions
+
+Official Justice consolidation s 1(1), care-giver lines 117–118 and child lines 119–120. Lean: IsChildByAge and CareGiverDefinitionAssessment in DomesticViolence/Model.lean; age and alternative-limb regressions in DomesticViolence/Verification.lean. Source: source/section-1-child-and-caregiver-definitions.md.
