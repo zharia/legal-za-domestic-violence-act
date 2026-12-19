@@ -148,7 +148,8 @@ theorem section3a_entry_requires_report_and_physical_violence_offence
 theorem section3a_entry_requires_information_holder_suspicion
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     (f.reasonableSuspicionAssessment.Determined ∧
-      f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) := h.2.2.2.2.1
+      f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 theorem section3a_entry_requires_audible_demand_and_notice
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
@@ -157,6 +158,7 @@ theorem section3a_entry_requires_audible_demand_and_notice
 theorem section3a_force_is_limited_by_necessity
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
     (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
-    f.forceNecessityAssessment.Determined := h.2.2 refused used
+    (f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember) := h.2.2 refused used
 
 end DomesticViolenceAct
