@@ -3179,4 +3179,102 @@ example : form41Fields.length = 7 := by decide
 example : form42Fields.length = 5 := by decide
 
 
+
+/-! ## National Instruction V04.00 additional topic 6–21 operational controls -/
+
+example :
+    NIStationCommanderOperationalControlsCompliant
+      { supportDirectoryReviewedAtLeastEverySixMonths := True
+        directoryCopiesAvailableInCSCAndPatrolVehicles := True
+        localStationOrdersIssued := True
+        radioControlRoomGivenRelevantContactDetails := True
+        membersReceiveRegularDomesticViolenceTraining := True } := by
+  simp [NIStationCommanderOperationalControlsCompliant]
+
+example :
+    NIComplaintDispatchCompliant
+      { thirdPartyReportReceivedByTelephoneOrInPerson := True
+        memberDispatchedWithoutDelay := True
+        reporterDetailsAndIncidentFactsRecorded := True
+        functionaryReportReceived := True
+        form2FunctionaryReportCompleted := True
+        adultReportReceived := True
+        form3AdultReportCompleted := True
+        criminalOffenceDisclosed := True
+        investigationDocketOpened := True } := by
+  simp [NIComplaintDispatchCompliant]
+
+example :
+    NIComplaintDispatchCompliant
+      { thirdPartyReportReceivedByTelephoneOrInPerson := False
+        memberDispatchedWithoutDelay := False
+        reporterDetailsAndIncidentFactsRecorded := False
+        functionaryReportReceived := False
+        form2FunctionaryReportCompleted := False
+        adultReportReceived := False
+        form3AdultReportCompleted := False
+        criminalOffenceDisclosed := False
+        investigationDocketOpened := False } := by
+  simp [NIComplaintDispatchCompliant]
+
+example :
+    NIAssistanceDocumentationCompliant
+      { shelterOrTransportNeeded := True
+        suitableShelterIdentified := True
+        transportToShelterArranged := True
+        medicalTreatmentNeeded := True
+        medicalFacilityContactedOrReferralMade := True
+        J88RequestedWhereRelevant := True
+        SAPS308CompletedWhereRelevant := True
+        complainantInformedOfMedicalAndShelterOptions := True } := by
+  simp [NIAssistanceDocumentationCompliant]
+
+example :
+    NISafetyMonitoringReturnCompliant
+      { noticeReceivedForService := True
+        noticeServedWithin24Hours := True
+        complainantContactedImmediatelyAfterService := True
+        serviceReturnFiledWithin12Hours := True
+        unableToServeRespondent := False
+        nonServiceReturnFiledWithin12Hours := False
+        expiryReportFiledWithin48Hours := True } := by
+  simp [NISafetyMonitoringReturnCompliant]
+
+example :
+    NISafetyMonitoringReturnCompliant
+      { noticeReceivedForService := True
+        noticeServedWithin24Hours := True
+        complainantContactedImmediatelyAfterService := False
+        serviceReturnFiledWithin12Hours := False
+        unableToServeRespondent := True
+        nonServiceReturnFiledWithin12Hours := True
+        expiryReportFiledWithin48Hours := True } := by
+  simp [NISafetyMonitoringReturnCompliant]
+
+example :
+    NIIncidentRecordControlsCompliant
+      { incidentOccurred := True
+        SAPS508aCompleted := True
+        SAPS508bCompletedWhereRequired := True
+        domesticViolenceRegisterUpdated := True
+        docketAndProcessFileControlMaintained := True } := by
+  simp [NIIncidentRecordControlsCompliant]
+
+example :
+    NIIncidentMonthlyReportingCompliant
+      { monthlyIncidentReturnSubmitted := True
+        stationCountsAndParticularsIncluded := True
+        districtConsolidationSubmitted := True
+        provincialConsolidationSubmitted := True } := by
+  simp [NIIncidentMonthlyReportingCompliant]
+
+example :
+    NIProvincialImplementationCompliant
+      { provincialMonitoringConducted := True
+        implementationProblemsEscalated := True
+        nonComplianceAddressedThroughDisciplineOrCriminalProcessWhereApplicable := True
+        stationAndMemberImplementationConfirmed := True } := by
+  simp [NIProvincialImplementationCompliant]
+
+
 end DomesticViolenceAct
