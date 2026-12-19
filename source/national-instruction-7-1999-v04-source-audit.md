@@ -30,7 +30,7 @@ R.3364 states that the revised National Instruction issued under DVA s 18(3) is 
 | 11 | General assistance | 26 |
 | 12 | Shelter assistance | 27–28 |
 | 13 | Medical treatment | 29 |
-| 14 | Form 1 and explanation | 30–32 |
+| 14 | Form 1 and explanation | 30–33 |
 | 15 | Specific statutory powers/duties | 33–44 |
 | 16 | Incident records | 45–47 |
 | 17 | Non-compliance and Secretariat notification | 48–49 |
@@ -136,3 +136,10 @@ The source text for topic 9 is printed pp. 21–22; topic 10 is printed pp. 22�
 - Topic 10(4): the two Firearms Control Act s 110(1) grounds are separated; warrantless search/seizure is conditional on the member's reason to believe and the stated purpose, followed by firearm-licence checking and charge recording if unlicensed.
 
 Positive, negative and conditional-branch regressions cover the principal paths. The 21-topic register marks topics 9–10 as expanded operational clusters, not complete topics; paragraph-level details and cross-referenced instrument review remain open.
+
+
+## 9. Topic 14 — Form 1 language routes and acknowledgement
+
+Topic 14 runs from printed pp. 30–33 (the final representative-application paragraph continues onto p. 33). `NationalInstruction.lean` now separates the official-language and non-official-language routes. Official-language routes require use of the prescribed translation and distinguish a member who can explain the notice, an available interpreter, an interpreter found after reasonable search, and no interpreter found after reasonable search. Non-official-language routes distinguish direct communication, an available communicator, a communicator found after reasonable search, and no communicator found after reasonable search.
+
+The acknowledgement model records the location-specific Occurrence Book/SAPS 206 route, CAS number where a docket is opened, the request that the complainant sign, witness certification where the complainant refuses or cannot sign, and application of the same procedure to a person acting on the complainant's behalf. Positive, negative and route-specific regressions cover the principal branches. Topic 14 is marked an expanded selected cluster, not a complete topic; exact paragraph-level source reconciliation and cross-referenced NI 2/2012 remain open.
