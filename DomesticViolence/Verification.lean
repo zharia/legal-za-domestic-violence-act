@@ -3235,24 +3235,30 @@ example :
 example :
     NISafetyMonitoringReturnCompliant
       { noticeReceivedForService := True
-        serviceAttemptedWithin24Hours := True
-        respondentSuccessfullyServed := True
+        complainantContactedAsSoonAsPossibleAfterAssignment := True
+        respondentServed := True
+        respondentServedWithin24Hours := True
+        unableToServeWithin24Hours := False
+        complainantContactedForWhereaboutsAssistance := False
+        unableDespiteComplainantAssistance := False
         complainantContactedImmediatelyAfterService := True
-        complainantContactedForWhereaboutsAssistanceIfUnserved := False
         serviceReturnFiledWithin12Hours := True
-        nonServiceReturnFiledWithin12Hours := False
+        nonServiceReturnFiledWithin12HoursOfInability := False
         expiryReportFiledWithin48Hours := True } := by
   simp [NISafetyMonitoringReturnCompliant]
 
 example :
     NISafetyMonitoringReturnCompliant
       { noticeReceivedForService := True
-        serviceAttemptedWithin24Hours := True
-        respondentSuccessfullyServed := False
+        complainantContactedAsSoonAsPossibleAfterAssignment := True
+        respondentServed := False
+        respondentServedWithin24Hours := False
+        unableToServeWithin24Hours := True
+        complainantContactedForWhereaboutsAssistance := True
+        unableDespiteComplainantAssistance := True
         complainantContactedImmediatelyAfterService := False
-        complainantContactedForWhereaboutsAssistanceIfUnserved := True
         serviceReturnFiledWithin12Hours := False
-        nonServiceReturnFiledWithin12Hours := True
+        nonServiceReturnFiledWithin12HoursOfInability := True
         expiryReportFiledWithin48Hours := True } := by
   simp [NISafetyMonitoringReturnCompliant]
 
