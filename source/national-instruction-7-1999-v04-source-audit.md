@@ -89,3 +89,18 @@ The existing `NationalInstruction.lean` selected models are retained. No unsuppo
 ## 6. Closure requirements
 
 C8 remains open until every numbered and lettered paragraph in topics 1–21 has a source locator, disposition and model or reasoned non-mechanisable classification; every operative rule has positive, negative, boundary and exception tests; all forms and cross-referenced National Instructions are mapped; the two discrepancies above are resolved by authoritative correction or reasoned legal interpretation; and an independent South African legal review is recorded.
+
+
+## Additional typed operational clusters — 19 December 2026
+
+`DomesticViolence/NationalInstruction.lean` now adds explicit predicates for:
+
+- Topic 6: six-monthly support-directory review, copies in CSC/patrol vehicles, local station orders, radio-control contact details and member training.
+- Topics 7–8: third-party telephone/in-person dispatch without delay, reporter/incident particulars, Form 2 functionary reports, Form 3 adult reports and criminal docket opening when an offence is disclosed.
+- Topics 11–13: shelter/transport, medical referral, J88 and SAPS 308 assistance documentation where relevant.
+- Topic 15(1): distinct 24-hour service, immediate complainant contact, 12-hour service/non-service return alternatives and 48-hour expiry report.
+- Topic 16: SAPS 508(a), SAPS 508(b), domestic-violence register and docket/process-file controls.
+- Topic 19: monthly incident return and district/provincial consolidation, kept separate from misconduct returns.
+- Topic 21: provincial monitoring, escalation, applicable discipline/criminal process and station/member implementation.
+
+Positive examples cover the principal branches; non-service is not forced to satisfy the successful-service return. These are additional clusters, not a complete paragraph-by-paragraph model of V04.00. Topics 1–5 still need reasoned dispositions/crosswalk, and all topics 6–21 retain unmodelled subparagraphs, details and exceptions. The three material discrepancies in section 3 remain unresolved by authoritative SAPS/legal clarification.
