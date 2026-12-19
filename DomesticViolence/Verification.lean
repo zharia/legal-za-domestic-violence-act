@@ -1607,3 +1607,38 @@ example (f : NIEntryThresholdFacts)
   ni_entry_threshold_can_be_satisfied_without_act_threshold f ni notAct
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 18(5) periodic report content and historical evidence gates -/
+
+example (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f)
+    (ha : f.authority = .secretariat) :
+    f.content.matterCountsAndParticulars ∧
+      f.content.recommendationsOnMatters :=
+  section18_secretariat_periodic_report_content f h ha
+
+example (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f)
+    (ha : f.authority = .nationalCommissioner) :
+    f.content.complaintsAgainstMembersCountsAndParticulars ∧
+      f.content.disciplinaryProceedingsAndDecisions ∧
+      f.content.stepsOnSecretariatRecommendations :=
+  section18_national_commissioner_periodic_report_content f h ha
+
+example (f : Section18PeriodicReportFacts)
+    (h : Section18PeriodicReportCompliant f) :
+    f.reportingIntervalIsSixMonths ∧ f.submittedToParliament :=
+  ⟨section18_periodic_report_requires_six_month_interval f h,
+    section18_periodic_report_requires_parliamentary_submission f h⟩
+
+example (e : Section18InitialSubmissionEvidence)
+    (h : Section18InitialSubmissionsFullyVerified e) :
+    e.ndppFirstParliamentarySubmissionRecordObtained ∧
+      e.sapsFirstParliamentarySubmissionRecordObtained :=
+  ⟨section18_initial_submission_verification_requires_ndpp_record e h,
+    section18_initial_submission_verification_requires_saps_record e h⟩
+
+end DomesticViolenceAct
