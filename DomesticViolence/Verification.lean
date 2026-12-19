@@ -1910,6 +1910,7 @@ example (a : CareGiverDefinitionAssessment)
     (hAge : a.ageInYears = 18) :
     ¬ a.Qualifies := by
   intro h
+  have hStrict : 18 < a.ageInYears := h.1
   omega
 
 end DomesticViolenceAct
