@@ -228,4 +228,25 @@ def Section16ExternalProcedureInterface
       (f.proceedingBeforeSuperiorCourt →
         f.superiorCourtsActProcedureApplied))
 
+
+/-- Section 13(2): the regulations made under section 19 must provide
+State financial assistance for the fees of any service under the Act to
+both classes identified by the subsection: a complainant and a respondent
+who lack the means to pay those fees. This models the required scope of the
+regulatory scheme, not an adjudicated individual payment entitlement. -/
+structure Section13FinancialAssistanceScheme where
+  complainantWithoutMeansCoveredForAnyActService : Prop
+  respondentWithoutMeansCoveredForAnyActService : Prop
+
+def Section13FinancialAssistanceProvisionRequired
+    (f : Section13FinancialAssistanceScheme) : Prop :=
+  f.complainantWithoutMeansCoveredForAnyActService ∧
+    f.respondentWithoutMeansCoveredForAnyActService
+
+theorem section13_financial_assistance_requires_both_party_classes
+    (f : Section13FinancialAssistanceScheme)
+    (h : Section13FinancialAssistanceProvisionRequired f) :
+    f.complainantWithoutMeansCoveredForAnyActService ∧
+      f.respondentWithoutMeansCoveredForAnyActService := h
+
 end DomesticViolenceAct
