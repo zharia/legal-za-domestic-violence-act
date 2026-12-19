@@ -3294,7 +3294,7 @@ example :
         complainantInformedOfRightToLaySimultaneousCharge := True,
         complainantToldHowToLayCharge := True,
         simultaneousChargeApplicable := True } := by
-  constructor <;> simp [NIWarrantBreachExecutionCompliant,
+  constructor <;> simp [NIWarrantBreachExecutionCompliant, NIBreachResponseCompliant,
     ReasonableSuspicionAssessment.SAPSMemberDetermined]
 
 /-- Where the member considers arrest grounds insufficient, the Form 36
