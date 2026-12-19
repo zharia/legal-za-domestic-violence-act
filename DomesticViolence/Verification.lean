@@ -705,7 +705,8 @@ example (f : Section8BreachAssessmentFacts)
       f.seriousnessOfAllegedBreachConsidered ∧
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered :=
-  (h hPresented).1
+  ⟨(h hPresented).1, (h hPresented).2.1,
+    (h hPresented).2.2.1, (h hPresented).2.2.2.1⟩
 
 /-- Section 9(1): either statutory seizure ground, with evidence before
 the court, triggers the mandatory SAPS seizure order. -/
