@@ -1410,3 +1410,12 @@ The operative s 102(2)(e) firearm prior-court safeguard and the uncommenced muzz
 
 
 **Correction to earlier FCA entry:** this commencement audit supersedes the earlier provisional s 102(2A) treatment and the earlier description of the prior-court bar as solely an amendment. The original 2001 Act already contains the firearm-only s 102(2)(e) bar; only its extension to muzzle-loading firearms is in the uncommenced 2006 amendment. The current model and traceability table now reflect that distinction.
+
+
+## 19 December 2026 — FCA s 102(4) CPA witness procedure detail
+
+Expanded the previously skeletal incorporation interface for CPA ss 181 and 183. For s 183, the model now applies the incorporated procedure to both the person called under FCA s 102(2)(a) and every witness called under s 102; it records the adapted written-advice trigger, the continuing duty to keep a full residential or convenient address current, the terminal events (final disposal or official advice that the person is no longer required), and the separate s 183(2) offence trigger. The model deliberately leaves the necessary-change interpretation explicit: it does not silently assume that the CPA's literal police-official/criminal-proceedings wording transfers unchanged to a Registrar inquiry, and it does not import the old R300/three-month penalty as a current penalty amount.
+
+For s 181, necessary travel and sojourn expenses are now due on demand at service only where a witness requested under s 102(3)(b) is subpoenaed outside the relevant magisterial district and is required to travel. Added positive and negative regressions for the active address duty, terminal-event boundary, offence trigger, outside-district expense conditions, demand, and non-payment at service. The source audit cites the official Justice-hosted CPA consolidation; the traceability table and unresolved-issues register now reflect the expanded model. Remaining legal review concerns how the CPA provisions are adapted to the Registrar inquiry; commencement currency, appeal/review and licence consequences also remain open.
+
+Code commit: `76733141cac57a1c03732ee5e74ee633eac3ad58`. Regression commit: `b396267e26eafa626bcaee72bee1729a2b120aa9`. CI run [50541851274](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50541851274) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution and the full aggregate build; executable model inventory was still running when this entry was written. No check was bypassed.
