@@ -1127,6 +1127,36 @@ example (e : Section18BInstrumentEvidence)
     e.priorParliamentarySubmissionVerified :=
   verified_section18b_instrument_has_prior_parliamentary_submission e h
 
+ 
+/-- Section 18B names exactly five joint issuing Directors-General. -/
+example : section18BDepartments.length = 5 := section18b_five_departments
+
+/-- Section 18B instrument lifecycle cannot be certified from Gazette publication
+alone: prior parliamentary submission is an independent necessary condition. -/
+example (e : Section18BInstrumentEvidence)
+    (h : ¬ e.submittedToParliamentBeforeTakingEffect) :
+    ¬ Section18BInstrumentLifecycleEstablished e :=
+  section18b_gazette_alone_does_not_establish_lifecycle e h
+
+/-- Section 18B operational acceptance criteria keep vulnerable-person services
+distinct from adult services and preserve the discipline requirement. -/
+example (f : Section18BOperationalContent)
+    (h : Section18BOperationalContentComplete f) :
+    Section18BDisciplineComplete f.discipline :=
+  complete_section18b_operational_content_covers_discipline f h
+
+example (f : Section18BVulnerablePersonServices)
+    (h : Section18BVulnerableServicesComplete f) :
+    f.childServicesSpecified ∧ f.disabilityAccessibleServicesSpecified ∧
+      f.olderPersonServicesSpecified :=
+  ⟨h.1,h.2.1,h.2.2.1⟩
+
+example (f : Section18BShelterGovernance)
+    (h : Section18BShelterGovernanceComplete f) :
+    f.designationAuthorityAndProcessSpecified ∧
+      f.minimumSafetyAndAccommodationConditionsSpecified :=
+  ⟨h.1.1,h.2.2.2.2.1⟩
+
 end DomesticViolenceAct
 
 
