@@ -422,6 +422,7 @@ execution must independently satisfy the cumulative s 25(3) conditions. -/
 structure NIChapter2PremisesEntryAssessment where
   entryAttempted : Prop
   warrantIssued : Prop
+  warrantInForce : Prop
   warrantAssessment : NIChapter2Section25WarrantAssessment
   execution : NIChapter2Section25Execution
   warrantlessAssessment : NIChapter2Section25WarrantlessEntryAssessment
@@ -429,7 +430,8 @@ structure NIChapter2PremisesEntryAssessment where
 def NIChapter2PremisesEntryAssessment.Compliant
     (a : NIChapter2PremisesEntryAssessment) : Prop :=
   a.entryAttempted →
-    ((a.warrantIssued ∧ a.warrantAssessment.Available ∧
+    ((a.warrantIssued ∧ a.warrantInForce ∧
+        a.warrantAssessment.Available ∧
         a.execution.entryAtReasonableTime ∧
         a.execution.PurposeCompliant) ∨
       (a.warrantAssessment.SubstantiveGrounds ∧
