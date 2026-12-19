@@ -1376,21 +1376,26 @@ and any family/friend support contact is limited to reasonable cases. -/
 structure NIGeneralAssistanceFacts where
   assistanceReasonablyRequired : Prop
   assistanceRendered : Prop
-  criminalChargeLaid : Prop
+  assistanceRequiredByStationOrders : Prop
+  stationOrderAssistanceRendered : Prop
+  criminalChargeLaidByComplainant : Prop
   docketOpenedAndRegisteredForInvestigation : Prop
   complainantDivertedToCounsellingOrConciliationInsteadOfDocket : Prop
   familyOrFriendContactedForSupport : Prop
   familyOrFriendContactReasonable : Prop
+  memberAttendedToComplainant : Prop
   nationalInstruction2Of2012VictimEmpowermentProcedureFollowed : Prop
 
 def NIGeneralAssistanceCompliant (f : NIGeneralAssistanceFacts) : Prop :=
   (f.assistanceReasonablyRequired → f.assistanceRendered) ∧
-    (f.criminalChargeLaid →
+    (f.assistanceRequiredByStationOrders → f.stationOrderAssistanceRendered) ∧
+    (f.criminalChargeLaidByComplainant →
       (f.docketOpenedAndRegisteredForInvestigation ∧
         ¬ f.complainantDivertedToCounsellingOrConciliationInsteadOfDocket)) ∧
     (f.familyOrFriendContactedForSupport →
       f.familyOrFriendContactReasonable) ∧
-    f.nationalInstruction2Of2012VictimEmpowermentProcedureFollowed
+    (f.memberAttendedToComplainant →
+      f.nationalInstruction2Of2012VictimEmpowermentProcedureFollowed)
 
 /-! ## Topics 12–13 — shelter, medical treatment and assistance records -/
 
@@ -1400,6 +1405,7 @@ assisting with transport on request. Police-vehicle transport is last resort
 only, where a vehicle is available and no other transport exists, with the
 complainant informed of the risk. -/
 structure NIShelterAssistanceFacts where
+  stationOrdersCompliedWith : Prop
   shelterAssistanceRenderedOrArranged : Prop
   suitableShelterProviderParticularsGiven : Prop
   complainantRequestedOrganisationContact : Prop
@@ -1414,7 +1420,7 @@ structure NIShelterAssistanceFacts where
   complainantInformedOfOwnRisk : Prop
 
 def NIShelterAssistanceCompliant (f : NIShelterAssistanceFacts) : Prop :=
-  f.shelterAssistanceRenderedOrArranged ∧
+  f.stationOrdersCompliedWith ∧ f.shelterAssistanceRenderedOrArranged ∧
     f.suitableShelterProviderParticularsGiven ∧
       (f.complainantRequestedOrganisationContact ∧
         f.reasonablyPossibleToContactOrganisation →
@@ -1430,6 +1436,7 @@ assists or arranges it. A criminal charge triggers J88 and SAPS 308 for
 completion by a registered practitioner. Police transport is constrained
 to the stated last-resort conditions and own-risk warning. -/
 structure NIMedicalTreatmentAssistanceFacts where
+  stationOrdersCompliedWith : Prop
   memberAskedWhetherTreatmentRequired : Prop
   medicalTreatmentRequired : Prop
   treatmentAssistanceOrArrangementsProvided : Prop
@@ -1446,7 +1453,8 @@ structure NIMedicalTreatmentAssistanceFacts where
 
 def NIMedicalTreatmentAssistanceCompliant
     (f : NIMedicalTreatmentAssistanceFacts) : Prop :=
-  f.memberAskedWhetherTreatmentRequired ∧
+  f.stationOrdersCompliedWith ∧
+    f.memberAskedWhetherTreatmentRequired ∧
     (f.medicalTreatmentRequired →
       f.treatmentAssistanceOrArrangementsProvided) ∧
     (f.criminalChargeLaid →
