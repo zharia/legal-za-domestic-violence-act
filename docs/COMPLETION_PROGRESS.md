@@ -1553,3 +1553,5 @@ Created `source/section-1-lineage-audit.md` and updated the original Gazette rec
 - No Lean source changed. The increment is identity/count reconciliation, not a complete word-level redline, legal review or source-fidelity certification.
 
 **Status:** this defined-term identity task is complete; A1, A2 and A5 remain open. Next: complete phrase/paragraph collation, visually verify Gazette markup, then reconcile each operative definition with its DVA uses and Lean semantics.
+
+**Verification note:** The previous exact-head Lean workflow, run [50545206824](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50545206824), completed successfully before this documentation-only increment. No push-triggered workflow run is associated with the new documentation head `4152e66bddecc4e7cb8fce376e5d77448eff3336`; this increment changes Markdown records only and does not claim a new Lean build. The changed files were fetched again from `main` and their expected crosswalk/progress/checklist/traceability entries were verified.
