@@ -848,13 +848,12 @@ theorem complainant_definition_requires_principal_allegation
     (h : a.Qualifies) :
     a.principalSubjectedOrAllegedlySubjected := h.2.2
 
-theorem respondent_definition_includes_third_party_use
+theorem respondent_definition_allows_third_party_route_when_no_personal_act
     (a : RespondentDefinitionAssessment)
     (h : a.Qualifies)
-    (hThirdParty : a.usedOrAllegedlyUsedThirdPartyActor) :
-    a.person = a.relationship.respondent ∧
-      a.usedOrAllegedlyUsedThirdPartyActor :=
-  ⟨h.1, hThirdParty⟩
+    (hNoPersonalAct : ¬ a.committedOrAllegedlyCommittedAct) :
+    a.usedOrAllegedlyUsedThirdPartyActor :=
+  h.2.resolve_left hNoPersonalAct
 
 theorem third_party_actor_must_be_outside_domestic_relationship
     (a : ThirdPartyActorDefinitionAssessment)
