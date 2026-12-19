@@ -31,7 +31,7 @@ This correction does **not** establish whether the first policy/directives or fi
 DomesticViolence/Instruments.lean now records:
 - principal Act commencement: 15 December 1999;
 - first-submission deadline: 15 June 2000;
-- distinct NDPP and SAPS initial submission facts, with separate evidence gates for the first texts, issue/publication, Minister/DPP consultation and parliamentary submission records/dates;
+- distinct NDPP and SAPS initial submission facts, with separate evidence gates for the first texts, issue/publication, Minister/DPP consultation, parliamentary submission records/dates, and express proof that each first submission met the 15 June 2000 deadline;
 - separate six-monthly Secretariat and National Commissioner report records; and
 - authority-specific content requirements: Secretariat matter counts/particulars and recommendations; National Commissioner complaints, disciplinary proceedings/decisions and steps taken on Secretariat recommendations.
 
