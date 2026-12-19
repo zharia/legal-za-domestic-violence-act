@@ -3034,8 +3034,38 @@ example :
         hospitalsAmbulanceServicesAndMedicalPractitionersIncluded := True,
         directoryCompiled := True,
         originalDirectoryKeptByStationCommander := True,
+        directoryUpdatedAtLeastEverySixMonths := True } ∧
+    NIStationSupportDirectoryCompliant
+      { liaisedWithDepartmentOfSocialDevelopment := True,
+        liaisedWithCommunityPoliceForum := True,
+        liaisedWithOtherRelevantLocalInstitutions := True,
+        willingAndAbleSupportOrganisationsIdentified := False,
+        servicesRenderedByEachOrganisationRecorded := False,
+        afterHoursWeekendHolidayAvailabilityRecorded := False,
+        freeOrFeeBasisRecorded := False,
+        organisationContactParticularsRecorded := False,
+        hospitalsAmbulanceServicesAndMedicalPractitionersIncluded := True,
+        directoryCompiled := True,
+        originalDirectoryKeptByStationCommander := True,
+        directoryUpdatedAtLeastEverySixMonths := True } ∧
+    ¬ NIStationSupportDirectoryCompliant
+      { liaisedWithDepartmentOfSocialDevelopment := True,
+        liaisedWithCommunityPoliceForum := True,
+        liaisedWithOtherRelevantLocalInstitutions := True,
+        willingAndAbleSupportOrganisationsIdentified := False,
+        servicesRenderedByEachOrganisationRecorded := False,
+        afterHoursWeekendHolidayAvailabilityRecorded := False,
+        freeOrFeeBasisRecorded := False,
+        organisationContactParticularsRecorded := False,
+        hospitalsAmbulanceServicesAndMedicalPractitionersIncluded := False,
+        directoryCompiled := True,
+        originalDirectoryKeptByStationCommander := True,
         directoryUpdatedAtLeastEverySixMonths := True } := by
-  constructor <;> simp [NIStationSupportDirectoryCompliant]
+  constructor
+  · simp [NIStationSupportDirectoryCompliant]
+  constructor
+  · simp [NIStationSupportDirectoryCompliant]
+  · simp [NIStationSupportDirectoryCompliant]
 
 /-- Station orders, CSC copies and attending-vehicle forms are independent
 readiness controls; radio distribution is conditional on a shared unit. -/
