@@ -21,6 +21,7 @@ import DomesticViolence.NationalInstruction
 import DomesticViolence.NationalInstructionAudit
 import DomesticViolence.DelegatedInstrumentRegister
 import DomesticViolence.PrescribedFormRegister
+import DomesticViolence.RegulationRegister
 import DomesticViolence.ClerkDirectives
 import DomesticViolence.FormSchemas
 import DomesticViolence.Schedule
