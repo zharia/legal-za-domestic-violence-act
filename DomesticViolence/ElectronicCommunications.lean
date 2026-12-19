@@ -278,9 +278,10 @@ def Section5CExistingOrdersCompliant (f : Section5CExistingOrdersFacts) : Prop :
   f.existingOrdersInPlace →
     (f.existingOrdersRecordedOnCourtFile ∧
       (f.newProtectionOrderOrSection7ConditionIssued →
-        f.newOrderDoesNotContradictExistingOrders) ∧
-      (f.urgentReliefNecessary ∧ f.reliefIssuedNotwithstandingOtherOrder →
-        (f.limitedPeriodDeterminedByCourt ∧
-          f.opportunityToApplyToAmendVaryOrSetAsideOtherOrder)))
+        ((f.reliefIssuedNotwithstandingOtherOrder →
+            (f.urgentReliefNecessary ∧ f.limitedPeriodDeterminedByCourt ∧
+              f.opportunityToApplyToAmendVaryOrSetAsideOtherOrder)) ∧
+          (¬ f.reliefIssuedNotwithstandingOtherOrder →
+            f.newOrderDoesNotContradictExistingOrders))))
 
 end DomesticViolenceAct
