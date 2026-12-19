@@ -173,3 +173,10 @@ Topic 15(1) spans printed pp. 33–38. The expanded Lean model adds three distin
 - `NISafetyMonitoringFileControlFacts`: single Form 11 expiry report within 48 hours; separate monthly file reference 39/4/2/3; all notices received that month and proof of clerk receipt filed.
 
 The earlier service-return model remains as a focused 12-hour/48-hour timing invariant. Positive and negative regressions cover assignment, service, danger, non-service, interaction, and filing. Topic 15(2)–(4) remain partially modelled; the register therefore marks topic 15 as expanded, not complete.
+
+
+## 13. Topic 15(2) — court-ordered weapon seizure and custody
+
+Topic 15(2) is printed pp. 38–39. `NICourtOrderedWeaponSeizureFacts` models the court order and respondent possession/control trigger; seizure and hand-in at the station; SAPS 13 tagging; retention for the court-determined period; FCA ss 102/103 process for the listed categories; NI 8/2017 and Standing Order (General) 336 exhibit procedures; court-only disposal and return; and the final-order station-commander's licence/permit/competency check, s 102 fitness inquiry and report to the Divisional Commissioner.
+
+**Textual anomaly preserved:** the available official-PDF text rendering of topic 15(2)(b) reads "initiation firearm"; the topic 5(w) weapon definition and the FCA category use "imitation firearm". The Lean category is therefore `initiationFirearmAsPrinted`; it is not silently normalised. This is tracked as U-051 pending authoritative page-image/erratum or SAPS clarification.
