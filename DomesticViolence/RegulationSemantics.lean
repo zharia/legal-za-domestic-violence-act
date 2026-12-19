@@ -77,8 +77,11 @@ structure Regulation4FunctionaryReport where
   recipient : RegulationRecipient
   channel : RegulationSubmissionChannel
 
+def Regulation4ReportingTrigger (r : Regulation4FunctionaryReport) : Prop :=
+  r.reasonableGroundsAssessment.FunctionaryDetermined
+
 def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
-  r.reasonableGroundsAssessment.FunctionaryDetermined →
+  Regulation4ReportingTrigger r →
     (r.reportPrepared ∧ r.reportCorrespondsSubstantiallyWithForm2 ∧
      r.reportSignedByFunctionary ∧ r.channel ≠ .onlinePortal)
 
@@ -95,9 +98,12 @@ structure Regulation5AdultReport where
   recipient : RegulationRecipient
   channel : RegulationSubmissionChannel
 
+def Regulation5ReportingTrigger (r : Regulation5AdultReport) : Prop :=
+  r.reporterIsAdult ∧
+    (r.knows ∨ r.reasonableGroundsAssessment.AdultReporterDetermined)
+
 def Regulation5Compliant (r : Regulation5AdultReport) : Prop :=
-  (r.reporterIsAdult ∧
-   (r.knows ∨ r.reasonableGroundsAssessment.AdultReporterDetermined)) →
+  Regulation5ReportingTrigger r →
     (r.submittedAsSoonAsPossible ∧ r.affidavitPrepared ∧
      r.affidavitCorrespondsSubstantiallyWithForm3 ∧
      r.affidavitSignedByAdultReporter ∧ r.channel ≠ .onlinePortal)
