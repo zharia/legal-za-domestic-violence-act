@@ -378,7 +378,7 @@ The complainant's and related person's physical, home, study and work addresses/
 ## 11. Arrest, weapons and enforcement
 
 ### 11.1 Arrest at incident
-- Section 3(1): peace officer **may** arrest without warrant on reasonable suspicion of respondent committing domestic violence constituting an offence.
+- Section 3(1): peace officer **may** arrest without warrant on reasonable suspicion, assessed by that attending peace officer, of respondent committing domestic violence constituting an offence.
 - Section 3(2): peace officer **must** arrest without warrant where, at the scene, reasonable grounds support belief respondent committed domestic violence constituting an offence containing an element of violence against complainant.
 - These are distinct thresholds and must not be conflated.
 
