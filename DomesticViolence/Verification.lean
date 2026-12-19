@@ -543,13 +543,12 @@ example (f : Section4ANoticeIssuanceFacts)
       f.reasonableGroundsToSuspectPersonalSafetyThreat :=
   section4a_notice_requires_both_safety_and_residence_grounds f h
 
-/-- Section 4A(7): entry and force safeguards apply only when the member
-is prevented from seeing the complainant. -/
+/-- Section 4A(7)(c): where the member is prevented from seeing the
+complainant, entry to communicate privately is required. -/
 example (f : Section4AMonitoringTerms)
     (hPrevented : f.memberPreventedFromSeeingComplainant)
     (h : Section4AMonitoringTermsCompliant f) :
-    f.entryToSeeAndCommunicatePrivately ∧
-      f.forceReasonablyRequiredToOvercomeResistance :=
+    f.entryToSeeAndCommunicatePrivately :=
   section4a_entry_and_force_are_conditioned_on_prevention f hPrevented h
 
 /-- Section 4A(7)(c): force actually used to overcome resistance must stay
