@@ -20,7 +20,7 @@
 
 The Gazette's regulation 32(15) requires a person seeking alternative service to provide reasons why the proposed method will result in successful service. Form 41 makes the attribution explicit: the declarant states, "I believe" the proposed method will result in successful service and supplies reasons. This is the requesting person's belief, not a judicial finding; the court's authorisation is a separate subsequent event under regulation 32(16), recorded on Form 42.
 
-The Lean model now uses `LikelihoodAssessment.ApplicantDetermined` for the Form 41 assertion, preserving the applicant/requester as decision-maker and the positive likelihood conclusion as a separate proposition. Regressions reject a court-attributed conclusion and an applicant assessment that does not conclude likely success. The model does not require the evidence-basis audit fields as additional statutory elements.
+The Lean model now uses `LikelihoodAssessment.ServiceRequesterDetermined` for the Form 41 assertion, preserving the person requesting service as decision-maker and the positive likelihood conclusion as a separate proposition. Regressions reject a court-attributed conclusion and an applicant assessment that does not conclude likely success. The model does not require the evidence-basis audit fields as additional statutory elements.
 
 ## Regulations 4–5 — actor-attributed reporting triggers
 
