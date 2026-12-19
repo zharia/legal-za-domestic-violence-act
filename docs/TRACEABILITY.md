@@ -491,7 +491,7 @@ Official SAPS V04.00 printed pp. 21–26. Lean: `DomesticViolence/NationalInstru
 
 | SAPS NI V04.00 topics 6–21 selected paragraphs | NationalInstruction.lean | source/national-instruction-7-1999-v04-source-audit.md | Verification.lean |
 
-Additional station controls, third-party report dispatch, Forms 2/3, shelter/medical documentation, service and return deadlines, incident records, monthly incident reports and provincial oversight are now typed. Full paragraph formalisation and discrepancy resolution remain open.
+Topics 6–8 now separately type the station support-directory consultation/content/update requirements, CSC and attending-vehicle document availability, mandatory station-order content, conditional radio-control distribution, regular training, third-party intake and dispatch, crew briefing, in-person CSC response, professional/no-turn-away treatment, Form 2/Form 3 routes and adult-reporter confidentiality. Topics 9–21 additionally cover shelter/medical documentation, service and return deadlines, incident records, monthly incident reports, member-involved incidents, misconduct and provincial oversight. These remain expanded selected clusters; full paragraph formalisation and discrepancy resolution remain open.
 
 
 ### Domestic Violence Amendment Act 14 of 2021 — 25 amendment sections / 29 principal-Act targets
