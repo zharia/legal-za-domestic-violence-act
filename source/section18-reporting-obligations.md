@@ -49,3 +49,6 @@ The repository still requires:
 
 The Minister's 3 December 2025 statement that the National Policy Directives on Domestic Violence for prosecutors were tabled during 2025 is evidence of a later tabling event. It is not proof of the historical first submission, does not identify the exact date, and does not establish the complete contents or current version of the Part 28 instrument:
 https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+
+
+The initial necessary-regulations submission date under s 19A(2)(a) must be evidenced independently of later amendment tablings. The corrected 12 March 2026 ATC entry concerns the 2026 amended regulations (R.7372); it does not establish when the original R.3289 regulations were submitted or whether the Minister filed the required 2023 failure report.
