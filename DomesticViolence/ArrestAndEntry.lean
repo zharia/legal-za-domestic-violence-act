@@ -148,8 +148,9 @@ theorem section3a_entry_requires_report_and_physical_violence_offence
 theorem section3a_entry_requires_information_holder_suspicion
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     (f.reasonableSuspicionAssessment.Determined ∧
-      f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+      f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) := by
+  rcases h with ⟨_, _, _, _, suspicionDetermined, decisionMaker, _, _⟩
+  exact ⟨suspicionDetermined, decisionMaker⟩
 
 theorem section3a_entry_requires_audible_demand_and_notice
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
