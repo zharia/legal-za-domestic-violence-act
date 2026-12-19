@@ -180,3 +180,8 @@ Source notes record NA Question Paper 10/2026 questions 1500–1501 and Paper 11
 
 
 The R.3289 typed regulation and form registers have been checked against the official PDF's exact arrangement headings; selected exact-string assertions now compile in `Verification.lean`. Commencement chronology represents s 6A with `none` and s 19A separately from the 2023 general-commencement event.
+
+
+### Current Form 6 field structure
+
+R.5966 Form 6 (printed pp. 25–31) is mapped at section/field-group level in `DomesticViolence/Form6CurrentVersion.lean`; `source/form6-current-field-schema-r5966.md` records the source mapping. It supplements the earlier 23-field high-level inventory with more than 60 detailed field groups and explicit repeatable incident/property structures. Exact coordinate/conditionality/validation mapping remains outstanding.
