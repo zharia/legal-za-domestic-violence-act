@@ -643,3 +643,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 
 
 **Topic 8 no-turn-away boundary:** the no-turn-away implication includes the general Service-report fact and all explicit report-mode flags, including complainant in-person CSC reports. This is deliberately distinct from the dispatch implication, which remains limited to telephone reports to the CSC/radio control unit and third-party in-person CSC reports. The legacy reception abstraction has been reduced to receipt, serious treatment and no-turn-away only; it no longer imposes the paragraph 8(8)–(9) dispatch action universally.
+
+
+**Topics 7(2) / 8(8) language:** the source uses "must endeavour". The formalisation names the fact `endeavourMadeToObtainSufficientIncidentInformation`, avoiding an imported "reasonable" qualifier. The successful outcome remains distinct from making the required endeavour.
