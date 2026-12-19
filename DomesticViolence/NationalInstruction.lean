@@ -781,28 +781,29 @@ structure NIProtectionOrderServiceFacts where
 def NIProtectionOrderServiceCompliant
     (f : NIProtectionOrderServiceFacts) : Prop :=
   (f.courtOrderedMemberToServe →
-    (if f.complainantAndRespondentShareResidence then
+    ((f.complainantAndRespondentShareResidence →
       ((f.interimProtectionOrderToServe →
         (f.servedPersonallyOnRespondent ∧
          f.interimApplicationAffidavitAndEvidenceIncluded ∧
          f.serviceAsSoonAsPossible ∧ f.interimServedWithin24Hours)) ∧
        (f.finalProtectionOrderToServe →
         (f.servedPersonallyOnRespondent ∧
-         f.serviceAsSoonAsReasonablyPossible ∧ f.finalServedWithin48Hours)))
-     else
+         f.serviceAsSoonAsReasonablyPossible ∧ f.finalServedWithin48Hours)))) ∧
+     ((¬ f.complainantAndRespondentShareResidence) →
       ((f.interimProtectionOrderToServe →
         (f.servedByHandOrElectronicallyOnRespondent ∧
          f.interimApplicationAffidavitAndEvidenceIncluded ∧
          f.serviceAsSoonAsPossible ∧ f.interimServedWithin24Hours)) ∧
        (f.finalProtectionOrderToServe →
         (f.servedByHandOrElectronicallyOnRespondent ∧
-         f.serviceAsSoonAsReasonablyPossible ∧ f.finalServedWithin48Hours))))) ∧
+         f.serviceAsSoonAsReasonablyPossible ∧ f.finalServedWithin48Hours)))))) ∧
   (f.serviceOrAttemptOccurred →
     (f.form40ReturnCompleted ∧ f.form40FiledWithClerkWithin24Hours)) ∧
   (f.complainantCopyAndOriginalWarrantRequired →
-    (if f.complainantAndRespondentShareResidence then
-      f.complainantCopyAndWarrantServedByHand
-     else f.complainantCopyAndWarrantServedByHandOrElectronically)) ∧
+    ((f.complainantAndRespondentShareResidence →
+        f.complainantCopyAndWarrantServedByHand) ∧
+      (¬ f.complainantAndRespondentShareResidence →
+        f.complainantCopyAndWarrantServedByHandOrElectronically))) ∧
   (f.electronicServiceUsed →
     (f.deliveryReportOrScreenshotObtained ∧
       f.electronicProofAttachedToReturn ∧ f.electronicProofFiledWithReturn)) ∧
