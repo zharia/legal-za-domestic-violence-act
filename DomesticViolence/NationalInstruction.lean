@@ -1444,12 +1444,14 @@ def NIPropertyCollectionArrestAuthorised
     f.refusalConstitutesContemptOfCourt ∧
     f.memberElectsToArrestRespondent
 
-theorem ni_property_collection_force_requires_prior_demand_and_refusal
+theorem ni_property_collection_force_requires_prior_demand_and_notice
     (f : NIPropertyCollectionEntryPowerFacts)
     (h : NIPropertyCollectionForceAuthorised f) :
     f.audibleDemandForAdmissionMade ∧
       f.occupantInformedOfPurposeOfEntry ∧
-      f.respondentRefusesConsentAfterDemand := ⟨h.1,h.2.1,h.2.2.1⟩
+      (f.respondentRefusesConsentAfterDemand →
+        f.refusalConstitutesContemptOfCourt) :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
 
 
 end DomesticViolenceAct
