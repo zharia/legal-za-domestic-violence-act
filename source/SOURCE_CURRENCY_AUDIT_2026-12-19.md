@@ -80,3 +80,16 @@ Sources:
 - https://justice.gov.za/forms/form_dva.htm
 - https://www.gov.za/sites/default/files/gcis_document/202305/48517gon3364.pdf
 - https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf
+
+
+### 6. Judicial Matters Amendment Act 15 of 2023 — missed operative change identified
+
+A fresh amendment review located section 19 of the Judicial Matters Amendment Act 15 of 2023 (GG 50430, 3 April 2024). It substituted section 17(1)(d) of the Domestic Violence Act to add a **declaration relating to any application contemplated in the Act** to the existing section 8(4)(a) affidavit route. The false statement must be wilful and material. The Act commenced on publication, 3 April 2024.
+
+This amendment is not reflected in the Justice-hosted principal Act consolidation, which still labels itself updated to GG 48419 (14 April 2023). The repository model has been corrected in `DomesticViolence/Offences.lean`, with a regression example and source record `source/judicial-matters-amendment-act-15-2023-domestic-violence.md`.
+
+Official sources:
+- https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+- https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm
+
+**Currency consequence:** the previous description of the 2023 Justice consolidation as the current operative text was incomplete. The amendment chronology must include Act 15 of 2023 and the principal Act must be reconstructed from the base consolidation plus subsequent amendment Acts/Gazettes. This is a targeted amendment finding, not a complete Gazette-currency certificate.
