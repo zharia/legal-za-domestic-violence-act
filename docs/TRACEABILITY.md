@@ -225,3 +225,8 @@ The 2025 Parliamentary Guide to Tabling of Papers (printed p. 19) still refers t
 ### Section 6A commencement
 
 Source audit `source/section-6a-commencement-audit-2026-12-19.md` reconciles Act 14/2021 s 12, Proclamation 117/2023 and the 3 December 2025 Ministerial reply. No later express proclamation was located in the bounded official-source search dated 19 December 2026. `Repository.lean` makes commencement evidence-gated; repository development or general statements about commencement do not suffice.
+
+
+### Section 1 close relationship
+
+Official Justice consolidation s 1(1), “close relationship” paras (a)–(e), lines 122–134; “domestic relationship” para (f), lines 168–178. Lean: `CloseRelationshipEvidence`, `CloseRelationshipJudicialAssessment`, `CloseRelationshipDomesticRoute` in `DomesticViolence/Model.lean`; positive/negative-boundary regressions in `DomesticViolence/Verification.lean`. The court's evaluative conclusion is an input, not automated fact-finding. See `source/section-1-close-relationship-definition-audit.md`.
