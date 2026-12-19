@@ -885,3 +885,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 - **Support directory:** identifying willing/able support organisations triggers per-organisation details (services, availability, fees and contacts). Compilation of the directory, inclusion of hospitals/ambulance/medical-practitioner resources, retention of the original and six-monthly updating remain separate station-commander duties, even where no support organisation is identified.
+
+
+- **Identification outcome vs duty:** the station commander must undertake the prescribed liaison/identification exercise; a positive result (an organisation actually willing and able) is not itself a condition of compliance. Per-organisation data collection is triggered only when such organisations are identified.
