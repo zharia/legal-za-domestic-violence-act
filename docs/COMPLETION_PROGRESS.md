@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last CI-verified code commit:** 956a9ed97c9076770a1ef0cb9135be7f84f3d54e (Lean build and executable successful; run 50409059704).
+**Last CI-verified code commit:** `9a1178063ade50492759ef05c51511c7ec432564` (full Lean build and executable inventory successful; run [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816)).
 
 
 **PARTIALLY COMPLETE**
@@ -260,9 +260,16 @@ Added `DomesticViolence/ArrestAndEntry.lean`, imported by the aggregate library,
 
 Section 3(1) and section 3(2) are separate predicates. The first encodes the peace officer's attendance at the domestic-violence scene, reasonable suspicion and an offence under any law; it deliberately does **not** add a requirement that the respondent be at the scene. The second encodes the mandatory arrest duty, including the express respondent-at-scene requirement, reasonable grounds to believe and the violence-element offence threshold. Section 3(3) encodes the additional assistance duties for responding non-SAPS peace officers, preserving the medical-necessity and reasonable-possibility qualifications and the no-order/no-pending-application condition. Section 3A encodes the SAPS report, alleged physical-violence offence, domestic-incident and information-holder-in-private-residence thresholds, investigative purpose, audible demand, purpose notification and reasonable-necessity limit on force after refusal.
 
-Source interpretation and limitations are recorded in `source/sections-3-3a-arrest-and-entry.md`; README, checklist and traceability have been updated. This is partial closure of B4, not closure of arrest law as a whole. Criminal Procedure Act interfaces, arrest execution/custody/release, general use-of-force and evidentiary law, National Instruction 7/1999 and detailed section 18B service protocols remain open. Exact-code CI is being run for the new Lean module and regression examples.
+Source interpretation and limitations are recorded in `source/sections-3-3a-arrest-and-entry.md`; README, checklist and traceability have been updated. This is partial closure of B4, not closure of arrest law as a whole. Criminal Procedure Act interfaces, arrest execution/custody/release, general use-of-force and evidentiary law, National Instruction 7/1999 and detailed section 18B service protocols remain open. Exact-code CI run [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816) completed successfully for commit `9a1178063ade50492759ef05c51511c7ec432564` (full Lean build and executable inventory). This verifies compilation and smoke execution only; B4 remains partial.
 
 
 ### CI correction record — section 3A proof projections
 
 The first exact-code run, [50410847560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50410847560), exposed two incorrect proof projections in the section 3A entry-procedure theorems. The formalisation was corrected: the audible-demand/purpose theorem now constructs both required conjuncts, and the force theorem applies the conditional necessity proof only after both refusal and force-use premises. The section 3(1) regression projection was also corrected after removing the inapplicable respondent-at-scene condition from that subsection. The next run [50411030276](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411030276) compiled `ArrestAndEntry.lean` but exposed one remaining stale projection in the matching regression example in `Verification.lean`. That regression was corrected in commit `30630c16117d8a7f7becd3f8493d74a526ceb002`. Fresh full-graph run [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816) is queued against aggregate commit `9a1178063ade50492759ef05c51511c7ec432564`. No pass is claimed until it completes.
+
+
+### Exact-code CI confirmation — sections 3 and 3A — 19 December 2026
+
+The formerly pending run [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816) completed with conclusion **success** for exact code commit `9a1178063ade50492759ef05c51511c7ec432564`. The full Lean formalisation build and executable inventory passed. This is the latest verified code commit at the time of this update. The result closes the compile/inventory verification for the current implementation; it does not close the outstanding statutory, delegated-instrument, form-schema, traceability, semantic-vacuity or independent-review work.
+
+**Current completion decision:** the project remains **PARTIALLY COMPLETE / NOT RELEASE-READY**. No outstanding statutory item is being closed by this CI result. The controlling checklist remains authoritative. Several required primary instruments and actual reporting records have not been authenticated in the repository, and no independent South African legal reviewer has signed off.
