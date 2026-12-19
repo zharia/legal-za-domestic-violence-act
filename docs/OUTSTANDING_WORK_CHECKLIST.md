@@ -279,3 +279,6 @@ Open legal issues remain: whether NI 10(4)'s “any weapon” wording extends be
 - [x] Require supported SAPS-member reasonable suspicion that the s 20 article is at the premises.
 - [x] Keep s 25(1) warrant-based entry distinct from the s 25(3) no-warrant route used for NI topic 10(4) no-warrant actions, and from CPA s 22 search and DVA s 3A.
 - [ ] Obtain authoritative legal review of the interaction between FCA s 110(1)'s "without warrant" wording and the imported CPA Chapter 2 s 25 warrant route, including any necessary statutory construction.
+
+
+**Verification:** the completed CPA s 25(1)–(3) model and its regression suite passed the pinned Lean workflow at `3ec449fb11ab4935deeb390d97edcfdf26eede29` in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199).
