@@ -130,6 +130,11 @@ Act 14 of 2021 s 2 is now explicitly recorded as a whole-section substitution of
 - Act 31 of 2008, Schedule 1 item 1, substituting the “court” definition with effect from 9 August 2010.
 - Act 14 of 2021 s 2, replacing the whole of s 1 with effect from 14 April 2023.
 
-The 2021 substitution's legislative markup confirms both deletions and insertions. Examples include removal of the standalone “stalking” definition/list item (while stalking remains expressly within harassment), insertion of “recently” in the shared-residence limb, removal of former weapon-related definitions, addition of “weapon”, and extensive revision/addition of domestic-violence definitions. These are not an exhaustive word-level delta list. See `source/section-1-lineage-audit.md` for the source-limited findings, interpretation boundaries and remaining acceptance work.
+The 2021 substitution's legislative markup confirms both deletions and insertions. Examples include removal of the standalone “stalking” definition/list item (while stalking remains expressly within harassment), deletion of “recently” from the shared-residence limb, removal of former weapon-related definitions, addition of “weapon”, and extensive revision/addition of domestic-violence definitions. These are not an exhaustive word-level delta list. See `source/section-1-lineage-audit.md` for the source-limited findings, interpretation boundaries and remaining acceptance work.
 
 Primary text: Act 14 of 2021 s 2, GG 45824, printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf . General commencement: 14 April 2023 under Proclamation R.117/2023, except s 6A. The substituted s 1 is not the excepted s 6A provision.
+
+
+### Section 1 markup correction — 20 December 2026
+
+The Act 14 of 2021 s 2 Gazette markup was rechecked against its express convention (bold square-bracketed words are omissions; underlined words are insertions). In DVA s 1(1), domestic relationship paragraph (f), the text is `share or [recently] shared the same residence`: “recently” is deleted, not inserted. The working consolidated transcription's `share or shared` wording is consistent on this point. The corrected model-impact assessment is in `source/section-1-lean-impact-audit.md`. The earlier lineage summary was corrected; no Lean change is required for this item.
