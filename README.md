@@ -366,3 +366,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 
 
 **National Instruction topic 16 (19 December 2026):** expanded incident-record formalisation to distinguish SAPS 508(a)/(b), municipal-police transfers, no-charge/no-arrest reasons, SAPS 264, protection-order files, inspections and disposal. Added positive/negative regressions. External prescripts remain identified dependencies; C8 remains open.
+
+
+**Topic 16 verification correction:** the regression suite now uses canonical repository predicates rather than duplicate definitions. The topic 16 test commit passed full CI (run 50513779425). A subsequent correction removed an overbroad unconditional inspection requirement; exact-code CI for that correction is pending.
