@@ -1346,3 +1346,6 @@ Strengthened topic 10(2)(a): the no-warrant entry gateway now requires both the 
 
 
 **CI verification:** the complete topic 10(3)–(4) code and regression set at code commit `951b267f5cc3fa83db91336a010410c81aab96c9` passed the pinned Lean workflow in [run 50519880451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50519880451). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. Earlier runs in this increment exposed stale predicate references, fixture elaboration and proof-unfolding errors; these were corrected in source and the final run passed without bypassing any check. Documentation-only commits following the verified code commit are not represented as exact-head CI-tested.
+
+
+**Scope boundary:** the completed topic 10(4) increment models CPA ss 20, 22 and 27. CPA s 25(1)–(3) premises-entry authority/warrantless-entry conditions remain explicitly open because FCA s 110(1) applies Chapter 2 to entry as well as search and seizure. The s 22 model is not represented as a complete premises-entry analysis.
