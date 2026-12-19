@@ -1,0 +1,212 @@
+import DomesticViolence.ProtectionOrders
+
+namespace DomesticViolenceAct
+
+/-- Section 10(1): either party may seek variation or setting aside of a
+final protection order by prescribed application and written notice to the
+other party and court. -/
+inductive Section10Applicant
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+structure Section10ApplicationFacts where
+  applicant : Section10Applicant
+  prescribedManner : Prop
+  writtenNoticeToOtherParty : Prop
+  writtenNoticeToCourt : Prop
+
+def Section10ApplicationCompliant (f : Section10ApplicationFacts) : Prop :=
+  f.prescribedManner ∧ f.writtenNoticeToOtherParty ∧ f.writtenNoticeToCourt
+
+/-- Section 10(1)(b): opposition must be served within ten days and state
+the grounds and facts relied upon. -/
+structure Section10OppositionFacts where
+  applicationNoticeServed : Prop
+  opposingPartyOpposes : Prop
+  daysFromService : Nat
+  writtenNoticeOfOpposition : Prop
+  groundsAndFactsSetOut : Prop
+
+def Section10OppositionCompliant (f : Section10OppositionFacts) : Prop :=
+  f.opposingPartyOpposes →
+    (f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
+      f.writtenNoticeOfOpposition ∧ f.groundsAndFactsSetOut)
+
+/-- Section 10(2): the court may vary/set aside only with material change,
+good cause and proper service; a complainant's application must be free
+and voluntary. -/
+structure Section10MeritsFacts where
+  materialChangeSinceOriginalOrder : Prop
+  goodCause : Prop
+  properServiceOnRespondent : Prop
+  applicantIsComplainant : Prop
+  complainantApplicationFreeAndVoluntary : Prop
+  courtGrantsVariationOrSetAside : Prop
+
+def Section10OrderPermitted (f : Section10MeritsFacts) : Prop :=
+  f.courtGrantsVariationOrSetAside →
+    (f.materialChangeSinceOriginalOrder ∧ f.goodCause ∧
+      f.properServiceOnRespondent ∧
+      (f.applicantIsComplainant →
+        f.complainantApplicationFreeAndVoluntary))
+
+/-- Section 10(3): on variation or setting aside, clerk forwards prescribed
+notice to both complainant and respondent. -/
+structure Section10OutcomeAdministration where
+  orderVariedOrSetAside : Prop
+  prescribedNoticeForwardedToComplainant : Prop
+  prescribedNoticeForwardedToRespondent : Prop
+
+def Section10OutcomeAdministrationDuty
+    (f : Section10OutcomeAdministration) : Prop :=
+  f.orderVariedOrSetAside →
+    (f.prescribedNoticeForwardedToComplainant ∧
+      f.prescribedNoticeForwardedToRespondent)
+
+/-- Section 11(1): only the listed participants, up to three support
+persons per party, and persons permitted by the court may attend, subject
+to the court's interests-of-justice exclusion power. -/
+structure Section11AttendanceFacts where
+  attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness : Prop
+  complainantSupportPersons : Nat
+  respondentSupportPersons : Nat
+  supportPersonsWithinLimit : Prop
+  otherAttendeePermittedByCourt : Prop
+  attendeeExcludedByCourtInInterestsOfJustice : Prop
+
+def Section11AttendancePermitted (f : Section11AttendanceFacts) : Prop :=
+  ¬ f.attendeeExcludedByCourtInInterestsOfJustice ∧
+    (f.attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness ∨
+      (f.supportPersonsWithinLimit ∧
+        f.complainantSupportPersons ≤ 3 ∧
+        f.respondentSupportPersons ≤ 3) ∨
+      f.otherAttendeePermittedByCourt)
+
+/-- Section 11(2): publication that may directly or indirectly identify a
+party is prohibited. A court may prohibit other information in the
+interests of justice, but that direction cannot prohibit a bona fide,
+non-identifying law report. -/
+structure Section11PublicationFacts where
+  publicationMayIdentifyParty : Prop
+  publicationOccurs : Prop
+  courtDirectionProhibitsOtherInformation : Prop
+  interestsOfJustice : Prop
+  bonaFideLawReport : Prop
+  lawReportIdentifiesPartyOrWitness : Prop
+
+def Section11PublicationProhibited (f : Section11PublicationFacts) : Prop :=
+  (f.publicationMayIdentifyParty ∧ f.publicationOccurs) ∨
+    (f.courtDirectionProhibitsOtherInformation ∧ f.interestsOfJustice ∧
+      f.publicationOccurs ∧
+      ¬ (f.bonaFideLawReport ∧ ¬ f.lawReportIdentifiesPartyOrWitness))
+
+/-- Section 13(1)(a): service is immediate, at a listed place, in prescribed
+manner, by an authorised service actor. -/
+inductive Section13ServiceActor
+  | clerkOfCourt
+  | sheriff
+  | peaceOfficer
+  deriving DecidableEq, Repr
+
+inductive Section13ServicePlace
+  | residence
+  | placeOfBusiness
+  | placeOfEmployment
+  | placeOfStudy
+  deriving DecidableEq, Repr
+
+structure Section13ServiceFacts where
+  actor : Section13ServiceActor
+  place : Section13ServicePlace
+  serviceImmediate : Prop
+  prescribedManner : Prop
+
+def Section13ServiceCompliant (f : Section13ServiceFacts) : Prop :=
+  f.serviceImmediate ∧ f.prescribedManner
+
+/-- Section 13(1)(b): when parties share a residence, specified respondent
+and complainant document sets must be served personally by hand. -/
+structure Section13SharedResidenceService where
+  partiesShareResidence : Prop
+  documentSetForRespondentUnderSections5_3a_5_4_6_5a : Prop
+  documentSetForComplainantUnderSections5_7c_6_5b : Prop
+  respondentServedPersonallyByHand : Prop
+  complainantServedPersonallyByHand : Prop
+
+def Section13SharedResidenceServiceCompliant
+    (f : Section13SharedResidenceService) : Prop :=
+  (f.partiesShareResidence ∧
+    f.documentSetForRespondentUnderSections5_3a_5_4_6_5a →
+      f.respondentServedPersonallyByHand) ∧
+  (f.partiesShareResidence ∧
+    f.documentSetForComplainantUnderSections5_7c_6_5b →
+      f.complainantServedPersonallyByHand)
+
+/-- Section 13(1)(c): if prescribed service cannot be effected, the court
+may authorise an alternative form or manner by order. -/
+structure Section13AlternativeServiceFacts where
+  prescribedServiceCannotBeEffected : Prop
+  courtOrdersAlternativeService : Prop
+  alternativeFormOrMannerSpecified : Prop
+
+def Section13AlternativeServicePermitted
+    (f : Section13AlternativeServiceFacts) : Prop :=
+  f.courtOrdersAlternativeService →
+    (f.prescribedServiceCannotBeEffected ∧
+      f.alternativeFormOrMannerSpecified)
+
+/-- Section 14: any party may be represented by a legal representative. -/
+structure Section14RepresentationFacts where
+  partyToProceedings : Prop
+  representedByLegalRepresentative : Prop
+
+def Section14RepresentationPermitted (f : Section14RepresentationFacts) : Prop :=
+  f.partyToProceedings → True
+
+/-- Section 15(1): discretionary costs against a party require frivolous,
+vexatious or unreasonable conduct. -/
+structure Section15DiscretionaryCostsFacts where
+  costsOrderedAgainstParty : Prop
+  frivolousConduct : Prop
+  vexatiousConduct : Prop
+  unreasonableConduct : Prop
+
+def Section15DiscretionaryCostsPermitted
+    (f : Section15DiscretionaryCostsFacts) : Prop :=
+  f.costsOrderedAgainstParty →
+    (f.frivolousConduct ∨ f.vexatiousConduct ∨ f.unreasonableConduct)
+
+/-- Section 15(2): final-order issuance requires a costs order against the
+respondent for the enumerated service and section 5B cost categories. -/
+structure Section15MandatoryFinalOrderCosts where
+  finalProtectionOrderIssued : Prop
+  costsOrderAgainstRespondent : Prop
+  processAndDocumentServiceCostsIncluded : Prop
+  section5B_1_bInformationCostsIncluded : Prop
+  section5B_6RespondentInformationCostsIncluded : Prop
+  section5B_7RemovalOrDisablingCostsIncluded : Prop
+
+def Section15MandatoryCostsDuty
+    (f : Section15MandatoryFinalOrderCosts) : Prop :=
+  f.finalProtectionOrderIssued →
+    (f.costsOrderAgainstRespondent ∧
+      f.processAndDocumentServiceCostsIncluded ∧
+      f.section5B_1_bInformationCostsIncluded ∧
+      f.section5B_6RespondentInformationCostsIncluded ∧
+      f.section5B_7RemovalOrDisablingCostsIncluded)
+
+/-- Section 16: appeals/reviews use the Magistrates' Courts Act and
+Superior Courts Act procedures; this is an explicit external-law boundary. -/
+structure Section16AppealReviewFacts where
+  appealOrReviewProceeding : Prop
+  magistratesCourtsActProcedureApplied : Prop
+  superiorCourtsActProcedureAppliedWhereApplicable : Prop
+
+def Section16ExternalProcedureInterface
+    (f : Section16AppealReviewFacts) : Prop :=
+  f.appealOrReviewProceeding →
+    (f.magistratesCourtsActProcedureApplied ∧
+      f.superiorCourtsActProcedureAppliedWhereApplicable)
+
+end DomesticViolenceAct
