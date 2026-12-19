@@ -572,4 +572,53 @@ example (f : Section4ANationalInstructionFacts)
     f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued :=
   section4a_national_instruction_requires_consultation_and_issuance f h
 
+
+/-- Section 5(2): interim relief requires all three statutory findings. -/
+example (f : Section5InterimThresholdFacts)
+    (h : Section5InterimOrderMustIssue f) :
+    f.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence ∧
+      f.complainantSuffersOrMaySufferHarmAsResult ∧
+      f.orderImmediatelyNecessaryToProtectAgainstHarm :=
+  section5_interim_order_requires_all_three_findings f h
+
+/-- Section 5(5): the ordinary return date cannot be less than ten days
+after service. -/
+example (f : Section5ReturnDateFacts)
+    (h : ¬ f.respondentAnticipatesDate)
+    (hc : Section5ReturnDateCompliant f) :
+    10 ≤ f.daysAfterService :=
+  section5_ordinary_return_date_minimum f h hc
+
+/-- Section 5(5): anticipation requires at least 24 hours' written notice
+to both the complainant and the court. -/
+example (f : Section5ReturnDateFacts)
+    (h : f.respondentAnticipatesDate)
+    (hc : Section5ReturnDateCompliant f) :
+    24 ≤ f.writtenNoticeHours ∧ f.noticeGivenToComplainant ∧
+      f.noticeGivenToCourt :=
+  section5_anticipated_return_date_requires_notice f h hc
+
+/-- Section 5(6): issuance alone does not make the interim order effective. -/
+example (f : Section5EffectivenessFacts)
+    (h : Section5InterimOrderEffective f) :
+    f.interimOrderIssued ∧ f.existenceAndContentServedOnRespondent := h
+
+/-- Section 5(9): an interim order remains in force unless set aside by a
+competent court. -/
+example (f : Section5ContinuingForce)
+    (h : Section5OrderRemainsInForce f) :
+    f.interimOrderIssuedUnderSection5 ∧ ¬ f.setAsideByCompetentCourt := h
+
+/-- Section 5A: the subpoena route requires essentiality to a just decision. -/
+example (f : Section5ASubpoenaFacts)
+    (h : Section5ASubpoenaPermitted f) :
+    f.appearsEssentialToJustDecision := h.2.1
+
+/-- Section 5A: the offence predicate requires a subpoena/warning and a
+failure to comply with the specified attendance/production duty. -/
+example (f : Section5AWitnessDutyFacts)
+    (h : Section5AWitnessOffence f) :
+    f.subpoenaedOrWarnedToRemain ∧
+      f.failsToAttendOrRemainOrProduceAsRequired := h
+
 end DomesticViolenceAct
