@@ -163,3 +163,13 @@ Verification contains positive and negative regressions for recipient omissions,
 ## 11. Topic 11 — general assistance and criminal-charge registration
 
 Topic 11 is printed pp. 26–27. `NIGeneralAssistanceFacts` now formalises the duty to render assistance reasonably required, the requirement to open and register a docket for investigation when a criminal charge is laid, and the prohibition on substituting counselling/conciliation for that docket. It preserves family/friend support contact as a qualified "may" power where reasonable, rather than making it mandatory. The model also records the external requirement to follow National Instruction 2 of 2012 (Victim Empowerment) without pretending to formalise that separate instruction's contents. Positive and negative regressions cover docket registration, impermissible diversion and the reasonableness condition on optional support contact.
+
+
+## 12. Topic 15(1) — safety-monitoring notice execution and records
+
+Topic 15(1) spans printed pp. 33–38. The expanded Lean model adds three distinct layers:
+- `NISafetyMonitoringAssignmentFacts`: immediate station-commander assignment; court-directed contact/visit intervals; initial complainant contact and danger response; service of the respondent's copy without the Annexure within 24 hours; mode-appropriate explanation of the member's authority and duties; immediate post-service complainant contact; whereabouts assistance and Pocket Book record when service is not achieved; 12-hour service/non-service returns; and action/complainant-signature records.
+- `NISafetyMonitoringInteractionFacts`: required enquiries about harm to the complainant/related person, property and animals; recording responses and date/time; conditional medical/shelter/criminal-charge referrals; Occurrence Book entries for email contacts; Pocket Book observations and complainant signature after visits.
+- `NISafetyMonitoringFileControlFacts`: single Form 11 expiry report within 48 hours; separate monthly file reference 39/4/2/3; all notices received that month and proof of clerk receipt filed.
+
+The earlier service-return model remains as a focused 12-hour/48-hour timing invariant. Positive and negative regressions cover assignment, service, danger, non-service, interaction, and filing. Topic 15(2)–(4) remain partially modelled; the register therefore marks topic 15 as expanded, not complete.
