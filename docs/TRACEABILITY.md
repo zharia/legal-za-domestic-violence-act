@@ -944,3 +944,8 @@ All eight pages containing Act 14 of 2021 s 2 (printed pp. 4, 6, 8, 10, 12, 14, 
 ## Section 1 primary Gazette page-image coverage — 20 December 2026
 
 The original 1998 s 1 printed folios 2, 4 and 6 have been visually inspected. The Act 14 of 2021 s 2 replacement pages (printed pp. 4, 6, 8, 10, 12, 14, 16 and 18) have also been visually inspected. This closes the page-image inspection subtask for those two s 1 source segments only; the exact 52-term redline, complete intermediate 2008 collation and Act-wide page-image verification remain open.
+
+
+## Sections 2 and 3 source-version traceability — 20 December 2026
+
+The source lineage for DVA s 2(a)–(c), s 3(1)–(3) and inserted s 3A is recorded in source/sections-2-and-3-historical-text-lineage-audit.md. Original s 2(a)–(b) continue in the checked amendment record; s 2(c) is replaced by Act 14/2021 s 3. Original s 3 is wholly replaced by Act 14/2021 s 5, and s 3A is inserted by s 6. These changes commenced 14 April 2023. This is a source-version crosswalk only: it does not assert complete Lean declaration/test traceability or close B3/B4.
