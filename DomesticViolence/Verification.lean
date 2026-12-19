@@ -2065,4 +2065,88 @@ example :
   decide
 
 
+
+/-! ## Section 1: incorporated institutional and repository definitions -/
+
+example :
+    IsDvaCourt
+      { isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True } := by
+  simp [IsDvaCourt]
+
+example (c : CourtQualification)
+    (hNotDistrict : ¬ c.isForDistrict) : ¬ IsDvaCourt c := by
+  intro h
+  exact h.2.1 hNotDistrict
+
+example :
+    IsDvaClerkOfCourt
+      { appointedUnderMagistratesCourtsActSection13 := False
+        isAssistantClerkSoAppointed := True } :=
+  Or.inr True.intro
+
+example :
+    IsDvaSheriff
+      { appointedUnderSheriffsActSection2 := False
+        actingSheriffAppointedUnderSection5 := True } :=
+  Or.inr True.intro
+
+example :
+    IsDvaSocialWorker
+      { registeredUnderSocialServiceProfessionsActSection17 := True } :=
+  True.intro
+
+example :
+    IsDvaPeaceOfficer
+      { qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True } :=
+  True.intro
+
+example :
+    IsDvaSAPSMember
+      { qualifiesAsMemberUnderSAPSActSection1 := True } :=
+  True.intro
+
+example :
+    IsDvaCapture
+      { document := 42
+        integratedRepositoryEstablishedUnder6A := True
+        prescribedMannerUnder6A3i := True
+        prescribedFormatUnder6A3i := True
+        documentStoredInRepository := True } := by
+  simp [IsDvaCapture]
+
+example (c : CaptureQualification)
+    (hNoFormat : ¬ c.prescribedFormatUnder6A3i) :
+    ¬ IsDvaCapture c := by
+  intro h
+  exact h.2.2.1 hNoFormat
+
+example :
+    IsDvaIntegratedElectronicRepository
+      { establishedUnderSection6A := True
+        forDomesticViolenceProtectionOrders := True } := by
+  simp [IsDvaIntegratedElectronicRepository]
+
+example :
+    IsDvaPrescribed { providedForBySection19Regulation := True } :=
+  True.intro
+
+example :
+    IsDvaProtectionOrder
+      { issuedUnderSection5 := True
+        issuedUnderSection6 := False
+        interimProtectionOrder := True
+        termUsedInSection6 := False } := by
+  simp [IsDvaProtectionOrder]
+
+example :
+    ¬ IsDvaProtectionOrder
+      { issuedUnderSection5 := True
+        issuedUnderSection6 := False
+        interimProtectionOrder := True
+        termUsedInSection6 := True } := by
+  simp [IsDvaProtectionOrder]
+
+
 end DomesticViolenceAct
