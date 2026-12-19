@@ -21,7 +21,6 @@ import DomesticViolence.NationalInstruction
 import DomesticViolence.ClerkDirectives
 import DomesticViolence.FormSchemas
 import DomesticViolence.Schedule
-import DomesticViolence.Section18BStatus
 import DomesticViolence.DepartmentalDirectives
 
 -- The aggregate includes reporting, arrest and evidence-entry provisions, with regression suite imported by Main.
