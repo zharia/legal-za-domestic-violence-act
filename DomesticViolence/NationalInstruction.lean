@@ -1145,6 +1145,13 @@ structure NISection2AForm2ImplementationFacts where
   Form2Completed : Prop
   submissionRoute : NIReportingSubmissionRoute
 
+/-- Every Form 2 implementation record is constrained to one of the
+four hand/electronic and social-worker/police-official routes. -/
+theorem ni_form2_route_is_permitted
+    (f : NISection2AForm2ImplementationFacts) :
+    f.submissionRoute ∈ NIReportingSubmissionRoutes := by
+  cases f.submissionRoute <;> simp [NIReportingSubmissionRoutes]
+
 def NISection2AForm2ImplementationCompliant
     (f : NISection2AForm2ImplementationFacts) : Prop :=
   Section2ACompliant f.statutoryReport ∧ f.Form2Completed
@@ -1156,6 +1163,13 @@ structure NISection2BForm3ImplementationFacts where
   Form3AffidavitCompleted : Prop
   submissionRoute : NIReportingSubmissionRoute
   adultReporterIdentityKeptConfidential : Prop
+
+/-- The Form 3 affidavit uses the same four permitted transmission
+routes; no alternative destination or channel is representable. -/
+theorem ni_form3_route_is_permitted
+    (f : NISection2BForm3ImplementationFacts) :
+    f.submissionRoute ∈ NIReportingSubmissionRoutes := by
+  cases f.submissionRoute <;> simp [NIReportingSubmissionRoutes]
 
 def NISection2BForm3ImplementationCompliant
     (f : NISection2BForm3ImplementationFacts) : Prop :=
