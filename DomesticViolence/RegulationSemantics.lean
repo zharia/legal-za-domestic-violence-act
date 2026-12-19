@@ -322,6 +322,89 @@ def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.reportRecordsAnimalHarmOrThreat ∧
   w.reportRecordsMedicalAndShelterReferrals
 
+
+inductive RegulationServiceMode
+  | inPerson
+  | electronic
+  deriving DecidableEq, Repr
+
+inductive RegulationComplainantNoticeChannel
+  | telephonic
+  | written
+  | byHand
+  | electronic
+  deriving DecidableEq, Repr
+
+/-- Regulation 11: Form 12 interim order service to the respondent and
+immediate complainant notification are separate duties. -/
+structure Regulation11InterimOrderService where
+  orderCorrespondsSubstantiallyWithForm12 : Prop
+  serviceMode : RegulationServiceMode
+  certifiedOrderApplicationAndSupportingAffidavitServed : Prop
+  serviceAsSoonAsPossible : Prop
+  servedWithin24HoursIfInPerson : Prop
+  serviceCompliesWithRegulation32 : Prop
+  complainantNotifiedImmediatelyOfIssue : Prop
+  complainantNoticeChannel : RegulationComplainantNoticeChannel
+
+def Regulation11Compliant (s : Regulation11InterimOrderService) : Prop :=
+  s.orderCorrespondsSubstantiallyWithForm12 ∧
+  s.certifiedOrderApplicationAndSupportingAffidavitServed ∧
+  s.serviceAsSoonAsPossible ∧
+  (s.serviceMode = .inPerson → s.servedWithin24HoursIfInPerson) ∧
+  s.serviceCompliesWithRegulation32 ∧
+  s.complainantNotifiedImmediatelyOfIssue
+
+/-- Regulation 12: Form 13 and service of the notice, application and
+supporting affidavits are mandatory; complainant notification is triggered
+only where no interim protection order was issued. -/
+structure Regulation12ShowCauseNotice where
+  noticeCorrespondsSubstantiallyWithForm13 : Prop
+  noticeApplicationAndSupportingAffidavitsServed : Prop
+  serviceCompliesWithRegulation32 : Prop
+  interimProtectionOrderWasNotIssued : Prop
+  complainantNotifiedNoInterimOrder : Prop
+  complainantNotifiedNoticeToShowCauseIssued : Prop
+  complainantNotifiedHearingDate : Prop
+  complainantNoticeChannel : RegulationComplainantNoticeChannel
+
+def Regulation12Compliant (n : Regulation12ShowCauseNotice) : Prop :=
+  n.noticeCorrespondsSubstantiallyWithForm13 ∧
+  n.noticeApplicationAndSupportingAffidavitsServed ∧
+  n.serviceCompliesWithRegulation32 ∧
+  (n.interimProtectionOrderWasNotIssued →
+    (n.complainantNotifiedNoInterimOrder ∧
+     n.complainantNotifiedNoticeToShowCauseIssued ∧
+     n.complainantNotifiedHearingDate))
+
+/-- Regulation 13 requires certified copies of the interim order and the
+original warrant to be served on the complainant under regulation 32. -/
+structure Regulation13ComplainantService where
+  certifiedInterimOrderCopyServed : Prop
+  originalWarrantServed : Prop
+  serviceCompliesWithRegulation32 : Prop
+
+def Regulation13Compliant (s : Regulation13ComplainantService) : Prop :=
+  s.certifiedInterimOrderCopyServed ∧
+  s.originalWarrantServed ∧
+  s.serviceCompliesWithRegulation32
+
+theorem regulation11_personal_service_has_24_hour_limit
+    (s : Regulation11InterimOrderService)
+    (h : Regulation11Compliant s)
+    (hInPerson : s.serviceMode = .inPerson) :
+    s.servedWithin24HoursIfInPerson :=
+  (h.2.2.2.1 hInPerson)
+
+theorem regulation12_no_interim_order_requires_three_notices
+    (n : Regulation12ShowCauseNotice)
+    (h : Regulation12Compliant n)
+    (hNoInterim : n.interimProtectionOrderWasNotIssued) :
+    n.complainantNotifiedNoInterimOrder ∧
+      n.complainantNotifiedNoticeToShowCauseIssued ∧
+      n.complainantNotifiedHearingDate :=
+  h.2.2.2 hNoInterim
+
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
