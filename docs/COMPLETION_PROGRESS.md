@@ -481,3 +481,10 @@ Added regression projections for all three tariff rows, VAT, initial payer, Stat
 Created DomesticViolence/DelegatedInstrumentRegister.lean and source/delegated-instrument-register-2026-12-19.md. The register distinguishes eight Gazette instruments/material revisions (P.117, R.3281, R.3282, R.3283, R.3289, R.3364, R.5966, R.7372), the s 18(2) prosecution policy directives (ministerial tabling confirmation only), s 18B departmental directives (draft/development evidence only), s 2A(1) designation (not located in targeted official search), and s 6A directives/commencement (awaiting proclamation). It expressly prevents Gazette publication, ministerial confirmation, draft approval and statutory enactment from being collapsed into a single evidence status.
 
 C11 remains open for an exhaustive search across every delegated power and instrument incorporated by ss 2A, 2B, 4A, 5A–5C, 6A, 18, 18A, 18B and 19, including exact current texts and paragraph-level Lean mapping.
+
+
+## Prescribed forms inventory — 19 December 2026
+
+Added DomesticViolence/PrescribedFormRegister.lean with all Forms 1–42 and current source version metadata, plus a separate Form 6A record. The model identifies Form 6 as replaced by R.5966 and Form 6A as office-use-only and not served on the respondent. Added source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md, mapping the R.3289 Annexure pages 22–96, the 2025 amendment and the current Justice Department public forms page. The Justice page lists only a subset of the Annexure; no omission is treated as repeal.
+
+D1 remains partially open for exact per-form page boundaries, live-page file reconciliation and verification of the administrative 19 public-facing/23 court-official classification. D2–D4 remain open for complete field-level schemas, repeatability, conditionality, actors, recipients, signatures and privacy/service rules.
