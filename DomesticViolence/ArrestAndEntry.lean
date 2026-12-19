@@ -51,9 +51,6 @@ theorem section3_mandatory_arrest_requires_violence_offence
     f.offenceContainsElementOfViolenceAgainstComplainant :=
   ⟨h.2.2.2.1,h.2.2.2.2⟩
 
-/-- Section 3(1) and (2) are warrantless statutory powers/duties. -/
-def Section3ArrestWithoutWarrant : Prop := True
-
 structure Section3AssistanceFacts where
   peaceOfficer : Prop
   respondsToDomesticViolenceIncident : Prop
