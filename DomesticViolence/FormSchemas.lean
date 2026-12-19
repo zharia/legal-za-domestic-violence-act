@@ -104,6 +104,269 @@ def form4Fields : List Form4Field :=
 
 theorem form4_field_inventory_count : form4Fields.length = 12 := by decide
 
+
+/-- Form 5: peace-officer notice, including rights, application routes,
+interim/final process, relief and warning content. -/
+inductive Form5Content
+  | assistanceShelterAndMedicalTreatment
+  | criminalComplaintRightAndPoliceStation
+  | protectionOrderAndJurisdictionRoutes
+  | safetyMonitoringNoticeAndSharedResidence
+  | interimOrderAndNoInterimOrderProcess
+  | serviceActorsAndServiceEffectiveness
+  | availableProhibitionsAndAdditionalConditions
+  | contactInformationConfidentiality
+  | emergencyMonetaryReliefAndMaintenance
+  | animalAndWeaponProtection
+  | personalPropertyCollection
+  | falseStatementAndCostsWarnings
+  deriving DecidableEq, Repr
+
+def form5ContentInventory : List Form5Content :=
+  [ .assistanceShelterAndMedicalTreatment, .criminalComplaintRightAndPoliceStation,
+    .protectionOrderAndJurisdictionRoutes, .safetyMonitoringNoticeAndSharedResidence,
+    .interimOrderAndNoInterimOrderProcess, .serviceActorsAndServiceEffectiveness,
+    .availableProhibitionsAndAdditionalConditions, .contactInformationConfidentiality,
+    .emergencyMonetaryReliefAndMaintenance, .animalAndWeaponProtection,
+    .personalPropertyCollection, .falseStatementAndCostsWarnings ]
+
+theorem form5_content_inventory_count : form5ContentInventory.length = 12 := by decide
+
+/-- Form 7: complainant's written consent for a representative application,
+with limited-purpose personal-information disclosure consent. -/
+inductive Form7Field
+  | courtDistrictAndSeat
+  | applicationNumber
+  | applicantAndRespondentIdentity
+  | victimIdentityAndConsentToNamedRepresentative
+  | reasonsMedicalAccessSafetyOrOther
+  | otherReasonDetails
+  | limitedDisclosureOfRelevantPersonalInformation
+  | placeDateAndVictimSignatureOrMark
+  deriving DecidableEq, Repr
+
+def form7Fields : List Form7Field :=
+  [ .courtDistrictAndSeat, .applicationNumber, .applicantAndRespondentIdentity,
+    .victimIdentityAndConsentToNamedRepresentative,
+    .reasonsMedicalAccessSafetyOrOther, .otherReasonDetails,
+    .limitedDisclosureOfRelevantPersonalInformation, .placeDateAndVictimSignatureOrMark ]
+
+theorem form7_field_inventory_count : form7Fields.length = 8 := by decide
+
+/-- Form 8: the 17 numbered information sections plus the separate receipt
+confirmation placed on the court file. -/
+inductive Form8Section
+  | availableReliefAndCriminalComplaintRight
+  | confirmationOfClerkDuties
+  | applicationTimeAndJurisdiction
+  | domesticRelationshipGrounds
+  | legalRepresentationAndLegalAid
+  | applicationFormAndNoCriminalChargeRequirement
+  | domesticViolenceConductCategories
+  | representativeApplicationAndConsent
+  | childApplication
+  | interimAndFinalOrderProcess
+  | availableProhibitions
+  | additionalSafetyConditions
+  | complainantAddressConfidentiality
+  | warrantAndBreachProcedure
+  | safetyMonitoringNotice
+  | criminalComplaintRightAndProcedure
+  | falseStatementAndCostsWarnings
+  deriving DecidableEq, Repr
+
+def form8Sections : List Form8Section :=
+  [ .availableReliefAndCriminalComplaintRight, .confirmationOfClerkDuties,
+    .applicationTimeAndJurisdiction, .domesticRelationshipGrounds,
+    .legalRepresentationAndLegalAid, .applicationFormAndNoCriminalChargeRequirement,
+    .domesticViolenceConductCategories, .representativeApplicationAndConsent,
+    .childApplication, .interimAndFinalOrderProcess, .availableProhibitions,
+    .additionalSafetyConditions, .complainantAddressConfidentiality,
+    .warrantAndBreachProcedure, .safetyMonitoringNotice,
+    .criminalComplaintRightAndProcedure, .falseStatementAndCostsWarnings ]
+
+theorem form8_section_inventory_count : form8Sections.length = 17 := by decide
+
+structure Form8ReceiptConfirmation where
+  applicationNumberAndDate : Prop
+  complainantOrRepresentativeIdentity : Prop
+  noticeGivenInChosenOfficialLanguage : Prop
+  noticeReadByOrToRecipient : Prop
+  understandingChecked : Prop
+  unclearPartsExplained : Prop
+  recipientSignatureThumbprintOrMark : Prop
+  clerkIdentitySignatureAndStamp : Prop
+
+def Form8ReceiptComplete (r : Form8ReceiptConfirmation) : Prop :=
+  r.applicationNumberAndDate ∧ r.complainantOrRepresentativeIdentity ∧
+  r.noticeGivenInChosenOfficialLanguage ∧ r.noticeReadByOrToRecipient ∧
+  r.understandingChecked ∧ r.unclearPartsExplained ∧
+  r.recipientSignatureThumbprintOrMark ∧ r.clerkIdentitySignatureAndStamp
+
+/-- Form 9: safety-monitoring application, distinct from the underlying
+protection-order application and including the shared-residence trigger. -/
+inductive Form9Field
+  | courtDistrictSeatAndApplicationNumber
+  | complainantOrRepresentativeIdentity
+  | respondentIdentityAndContactParticulars
+  | respondentSocialMediaAccountsAndHandles
+  | respondentResidenceWorkStudyAndOccupation
+  | existingOrSimultaneousProtectionOrderStatus
+  | sharedResidenceWithRespondent
+  | reasonsForSafetyMonitoring
+  | breachArrestBailThreatAndDetails
+  | furtherReasonsAndParticulars
+  | optionalSupportingAffidavitAndAnnexureIndex
+  | applicantSignatureOrMark
+  | oathOrAffirmationCertificate
+  deriving DecidableEq, Repr
+
+def form9Fields : List Form9Field :=
+  [ .courtDistrictSeatAndApplicationNumber, .complainantOrRepresentativeIdentity,
+    .respondentIdentityAndContactParticulars, .respondentSocialMediaAccountsAndHandles,
+    .respondentResidenceWorkStudyAndOccupation,
+    .existingOrSimultaneousProtectionOrderStatus, .sharedResidenceWithRespondent,
+    .reasonsForSafetyMonitoring, .breachArrestBailAndThreatDetails,
+    .furtherReasonsAndParticulars, .optionalSupportingAffidavitAndAnnexureIndex,
+    .applicantSignatureOrMark, .oathOrAffirmationCertificate ]
+
+theorem form9_field_inventory_count : form9Fields.length = 13 := by decide
+
+/-- Form 10: safety-monitoring order with operational directions and a
+non-service annexure that must not be served on the respondent. -/
+inductive Form10Field
+  | courtDistrictSeatAndApplicationNumber
+  | complainantAndRespondentIdentity
+  | priorProtectionOrderDateAndCourt
+  | sharedResidenceAndApplicationFinding
+  | reasonableGroundsRespondentThreatFinding
+  | safetyMonitoringNoticeAndStationCommanderDirection
+  | memberAssignmentAnd24HourRespondentService
+  | immediateComplainantContactAndPrivateVisit
+  | entryAndReasonableForceIfPrevented
+  | whereaboutsAssistanceIfUnserved
+  | returnOfServiceOrNonServiceWithinSixHours
+  | additionalConditionsAndValidityPeriod
+  | stationCommanderReportWithin48HoursAfterExpiry
+  | nonServiceAnnexureContactDetails
+  deriving DecidableEq, Repr
+
+def form10Fields : List Form10Field :=
+  [ .courtDistrictSeatAndApplicationNumber, .complainantAndRespondentIdentity,
+    .priorProtectionOrderDateAndCourt, .sharedResidenceAndApplicationFinding,
+    .reasonableGroundsRespondentThreatFinding,
+    .safetyMonitoringNoticeAndStationCommanderDirection,
+    .memberAssignmentAnd24HourRespondentService,
+    .immediateComplainantContactAndPrivateVisit,
+    .entryAndReasonableForceIfPrevented, .whereaboutsAssistanceIfUnserved,
+    .returnOfServiceOrNonServiceWithinSixHours, .additionalConditionsAndValidityPeriod,
+    .stationCommanderReportWithin48HoursAfterExpiry, .nonServiceAnnexureContactDetails ]
+
+theorem form10_field_inventory_count : form10Fields.length = 14 := by decide
+
+/-- Form 12: interim order, prohibited conduct, additional remedies, warrant,
+service directions and return-date notice. -/
+inductive Form12Field
+  | courtAndCaseAndPartyIdentity
+  | respondentHomeWorkAndOccupation
+  | applicationAndOralEvidenceReference
+  | prohibitedDomesticViolenceConduct
+  | enlistmentAndResidenceWorkStudyRestrictions
+  | complainantAndChildSharedResidenceRights
+  | otherSpecifiedProhibitions
+  | interimMaintenanceAndRentMortgagePayments
+  | propertyReturnAndWeaponSurrender
+  | peaceOfficerPropertyCollectionAndSAPSWeaponSeizure
+  | addressNonDisclosureAndChildContactDirections
+  | suspendedWarrantOfArrest
+  | respondentServiceAndSupportingDocuments
+  | policeStationAndComplainantWarrantDelivery
+  | returnDateAndEarlierHearingNotice
+  | failureToAppearAndConfirmationWarning
+  deriving DecidableEq, Repr
+
+def form12Fields : List Form12Field :=
+  [ .courtAndCaseAndPartyIdentity, .respondentHomeWorkAndOccupation,
+    .applicationAndOralEvidenceReference, .prohibitedDomesticViolenceConduct,
+    .enlistmentAndResidenceWorkStudyRestrictions,
+    .complainantAndChildSharedResidenceRights, .otherSpecifiedProhibitions,
+    .interimMaintenanceAndRentMortgagePayments, .propertyReturnAndWeaponSurrender,
+    .peaceOfficerPropertyCollectionAndSAPSWeaponSeizure,
+    .addressNonDisclosureAndChildContactDirections, .suspendedWarrantOfArrest,
+    .respondentServiceAndSupportingDocuments, .policeStationAndComplainantWarrantDelivery,
+    .returnDateAndEarlierHearingNotice, .failureToAppearAndConfirmationWarning ]
+
+theorem form12_field_inventory_count : form12Fields.length = 16 := by decide
+
+/-- Form 13: notice where no interim order was issued, with respondent
+particulars, hearing date, earlier hearing option and audio-visual contact. -/
+inductive Form13Field
+  | courtCaseAndPartyIdentity
+  | respondentContactAndAddress
+  | applicationDateAndNoInterimOrderStatus
+  | hearingDateTimeAndReasonsToShowCause
+  | earlierHearingWith24HourWrittenNotice
+  | failureToAppearConsequence
+  | optionalAudiovisualHearingContact
+  deriving DecidableEq, Repr
+
+def form13Fields : List Form13Field :=
+  [ .courtCaseAndPartyIdentity, .respondentContactAndAddress,
+    .applicationDateAndNoInterimOrderStatus, .hearingDateTimeAndReasonsToShowCause,
+    .earlierHearingWith24HourWrittenNotice, .failureToAppearConsequence,
+    .optionalAudiovisualHearingContact ]
+
+theorem form13_field_inventory_count : form13Fields.length = 7 := by decide
+
+/-- Forms 14 and 15 share subpoena identity, service, hearing and production
+fields; Form 14 permits witness-only or witness-plus-production, Form 15 is
+production-only. -/
+inductive Form14Field
+  | courtCaseAndAddress
+  | identifiedServerAndPersonSubpoenaed
+  | personIdentityAndContactParticulars
+  | hearingCourtroomDateAndTime
+  | witnessEvidenceOrWitnessAndProductionPurpose
+  | productionListAndDescription
+  | productionBeforeNoonPreviousDayAndPermittedChannels
+  | audiovisualTestimonyContactIfAuthorised
+  | duplicateAndProofOfServiceReturn
+  | nonComplianceOffenceAndObjectionWarning
+  deriving DecidableEq, Repr
+
+def form14Fields : List Form14Field :=
+  [ .courtCaseAndAddress, .identifiedServerAndPersonSubpoenaed,
+    .personIdentityAndContactParticulars, .hearingCourtroomDateAndTime,
+    .witnessEvidenceOrWitnessAndProductionPurpose, .productionListAndDescription,
+    .productionBeforeNoonPreviousDayAndPermittedChannels,
+    .audiovisualTestimonyContactIfAuthorised, .duplicateAndProofOfServiceReturn,
+    .nonComplianceOffenceAndObjectionWarning ]
+
+theorem form14_field_inventory_count : form14Fields.length = 10 := by decide
+
+inductive Form15Field
+  | courtCaseAndAddress
+  | identifiedServerAndPersonSubpoenaed
+  | personIdentityAndContactParticulars
+  | hearingCourtroomDateAndTime
+  | specifiedBookDocumentVideoPhotoAudioOrObject
+  | productionBeforeNoonPreviousDayAndPermittedChannels
+  | duplicateAndProofOfServiceReturn
+  | nonProductionOffenceWarning
+  | writtenObjectionBeforeNoonAndGrounds
+  | attendanceToRaiseObjection
+  deriving DecidableEq, Repr
+
+def form15Fields : List Form15Field :=
+  [ .courtCaseAndAddress, .identifiedServerAndPersonSubpoenaed,
+    .personIdentityAndContactParticulars, .hearingCourtroomDateAndTime,
+    .specifiedBookDocumentVideoPhotoAudioOrObject,
+    .productionBeforeNoonPreviousDayAndPermittedChannels,
+    .duplicateAndProofOfServiceReturn, .nonProductionOffenceWarning,
+    .writtenObjectionBeforeNoonAndGrounds, .attendanceToRaiseObjection ]
+
+theorem form15_field_inventory_count : form15Fields.length = 10 := by decide
+
 /-- Form 6 (J480): main protection-order application, excluding its
 separately classified office-use-only Form 6A attachment. -/
 inductive Form6Field
