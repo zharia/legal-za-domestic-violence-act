@@ -71,8 +71,8 @@ This remains partial traceability: the prescribed form schemas, operational risk
 
 ## Sections 3 and 3A traceability increment — 19 December 2026
 
-- **Section 3(1):** official Justice consolidation, section 3(1); model `Section3MayArrest`; tests in `DomesticViolence/Verification.lean`. Conditions: peace officer; attendance at domestic-violence scene; reasonable suspicion of respondent's domestic-violence act; act constitutes an offence under any law. The respondent-at-scene condition is intentionally absent from this limb.
-- **Section 3(2):** official Justice consolidation, section 3(2); model `Section3MustArrest`. Conditions: peace officer; attendance at scene; respondent at scene; reasonable grounds to believe; offence contains an element of violence against complainant.
+- **Section 3(1):** official Justice consolidation, section 3(1); model `Section3MayArrest`; tests in `DomesticViolence/Verification.lean`. Conditions: peace officer; attendance at domestic-violence scene; a reasonable-suspicion assessment made by that peace officer; act constitutes an offence under any law. The respondent-at-scene condition is intentionally absent from this limb.
+- **Section 3(2):** official Justice consolidation, section 3(2); model `Section3MustArrest`. Conditions: peace officer; attendance at scene; respondent at scene; reasonable-grounds belief assessed by that peace officer; offence contains an element of violence against complainant.
 - **Section 3(3):** model `Section3AssistanceCompliant`; models non-SAPS responding peace officer, medical necessity, no-order/no-pending-application branch, prescribed list, qualified notice/explanation duties and further section 18B assistance.
 - **Section 3A(1)-(2):** model `Section3AMayEnter` and `Section3AEntryProcedureCompliant`; models SAPS membership, report, alleged physical-violence offence, domestic incident, information-holder suspicion in private residence, purpose-limited warrantless entry, audible demand, purpose notification and reasonable-necessity limit on force.
 
