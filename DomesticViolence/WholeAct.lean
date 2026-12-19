@@ -515,14 +515,14 @@ inductive ExternalDependencyVersionStatus
 structure ExternalDependencyInterface where
   statute : ExternalStatuteKey
   basis : ExternalDependencyBasis
-  dvaProvisionAnchors : List String
+  dvaProvisionOrContextAnchors : List String
   versionStatus : ExternalDependencyVersionStatus
   deriving Repr
 
 def externalDependencyInterfaces : List ExternalDependencyInterface :=
-  [ ⟨.constitution,.constitutionalFramework,["constitutional framework for the Act"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  [ ⟨.constitution,.constitutionalFramework,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.magistratesCourtsAct,.courtDefinitionOrJurisdiction,["s 1","s 4","s 12"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
-  , ⟨.criminalProcedureAct,.criminalProcedureAndOffence,["ss 3, 5, 6, 8, 17","s 60(12) in Form 12"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.criminalProcedureAct,.criminalProcedureAndOffence,["s 6(1)(a): CPA s 60(12) bail interface"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.preventionFamilyViolenceAct,.historicalPredecessorOrRepeal,["s 22 repeal/history"],.historicalPredecessorOnly⟩
   , ⟨.firearmsControlAct,.weaponsAndSchedule,["s 9","Schedule"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.protectionFromHarassmentAct,.reciprocalProtectionOrders,["ss 5C, 6","Schedule"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
@@ -534,15 +534,15 @@ def externalDependencyInterfaces : List ExternalDependencyInterface :=
   , ⟨.mediationInCertainDivorceMattersAct,.possibleMediationInterfaceNeedsCrosswalk,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.maintenanceAct,.maintenanceRelief,["s 7"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.sexualOffencesAct,.sexualOffenceDefinitionOrOffence,["ss 1, 3, 17"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
-  , ⟨.substanceAbuseAct,.treatmentAndReferral,["s 7"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.substanceAbuseAct,.treatmentAndReferral,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.sapsAct,.policeMemberAndOversight,["ss 1, 3, 18, 18A, 18B"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.civilianSecretariatAct,.civilianOversight,["s 18(5)","s 18B"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.npaAct,.prosecutionAuthority,["s 18B"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.popia,.personalInformationProcessing,["ss 2A, 2B, 11","Form 6A","Regulation 32"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.superiorCourtsAct,.superiorCourtAndSchedule,["s 12","Schedule"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
-  , ⟨.southAfricanSchoolsAct,.educatorOrSchoolDefinition,["s 1 definition crosswalk"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
-  , ⟨.fetCollegesAct,.educatorOrCollegeDefinition,["s 1 definition crosswalk"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
-  , ⟨.higherEducationAct,.educatorOrHigherEducationDefinition,["s 1 definition crosswalk"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.southAfricanSchoolsAct,.educatorOrSchoolDefinition,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.fetCollegesAct,.educatorOrCollegeDefinition,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
+  , ⟨.higherEducationAct,.educatorOrHigherEducationDefinition,[],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.socialServiceProfessionsAct,.socialWorkerDefinition,["s 1"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   , ⟨.sheriffsAct,.sheriffAndService,["s 13","Regulation 32"],.currentVersionAndEffectiveIntervalNotYetVerified⟩
   ]
