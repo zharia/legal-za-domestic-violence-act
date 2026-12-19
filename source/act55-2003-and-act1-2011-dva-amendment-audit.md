@@ -55,7 +55,7 @@ The Schedule substitutes paragraphs (c) and (d), respectively:
 - **s 18(5)(c):** the Secretariat must every six months report to Parliament the number and particulars of matters reported under s 18(4)(a), and the recommendations made in respect of those matters.
 - **s 18(5)(d):** the National Commissioner of SAPS must every six months report to Parliament. The amendment expressly replaces subparagraph (iii), concerning steps taken as a result of recommendations made by the Secretariat. The other subparagraphs of paragraph (d) are not textually replaced by this item and must not be reconstructed from this amendment alone.
 
-The Schedule's introductory words are important: paragraph (b) substitutes paragraphs (c) and (d) of s 18(5); it does not substitute all of subsection (5).
+The Schedule's introductory words are important: paragraph (b) substitutes paragraphs (c) and (d) of s 18(5); it does not substitute all of subsection (5). The replacement is of paragraph (d) as a whole, not merely a local edit to subparagraph (iii).
 
 ### 2.3 Later amendment and surviving text
 
