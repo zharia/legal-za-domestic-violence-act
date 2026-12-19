@@ -281,24 +281,29 @@ def NIAssistanceDocumentationCompliant
 the return is filed within 12 hours; the expiry report within 48 hours. -/
 structure NISafetyMonitoringReturnFacts where
   noticeReceivedForService : Prop
-  serviceAttemptedWithin24Hours : Prop
-  respondentSuccessfullyServed : Prop
+  complainantContactedAsSoonAsPossibleAfterAssignment : Prop
+  respondentServed : Prop
+  respondentServedWithin24Hours : Prop
+  unableToServeWithin24Hours : Prop
+  complainantContactedForWhereaboutsAssistance : Prop
+  unableDespiteComplainantAssistance : Prop
   complainantContactedImmediatelyAfterService : Prop
-  complainantContactedForWhereaboutsAssistanceIfUnserved : Prop
   serviceReturnFiledWithin12Hours : Prop
-  nonServiceReturnFiledWithin12Hours : Prop
+  nonServiceReturnFiledWithin12HoursOfInability : Prop
   expiryReportFiledWithin48Hours : Prop
 
 def NISafetyMonitoringReturnCompliant
     (f : NISafetyMonitoringReturnFacts) : Prop :=
   f.noticeReceivedForService →
-    (f.serviceAttemptedWithin24Hours ∧
-     (f.respondentSuccessfullyServed →
+    (f.complainantContactedAsSoonAsPossibleAfterAssignment ∧
+     (f.respondentServedWithin24Hours → f.respondentServed) ∧
+     (f.unableToServeWithin24Hours →
+       f.complainantContactedForWhereaboutsAssistance) ∧
+     (f.respondentServed →
        (f.complainantContactedImmediatelyAfterService ∧
         f.serviceReturnFiledWithin12Hours)) ∧
-     (¬ f.respondentSuccessfullyServed →
-       (f.complainantContactedForWhereaboutsAssistanceIfUnserved ∧
-        f.nonServiceReturnFiledWithin12Hours)) ∧
+     (f.unableDespiteComplainantAssistance →
+       f.nonServiceReturnFiledWithin12HoursOfInability) ∧
      f.expiryReportFiledWithin48Hours)
 
 /-- Topic 16 record-keeping extends beyond the initial SAPS 508(a) incident
