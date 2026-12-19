@@ -268,3 +268,10 @@ DVA s 1(1) relies on Older Persons Act 13 of 2006 s 1 for the current age defini
 | s 1 educator; electronic network/service/provider; identity number; communication distinction | `Definitions.lean` | `source/section-1-educator-electronic-communications-audit.md` | `Verification.lean` |
 
 The model distinguishes statutory activity and institution classes for educator status, including the extracurricular appointment clause. Electronic communications predicates preserve the DVA's ECA incorporation, computer-system inclusion, broadcast exclusion and licensing/exemption requirement. The source note records the precise statutory scope and evidence limits. This is a targeted mapping, not full A5 or E1–E2 closure.
+
+
+### Section 1 institutional and repository definitions — 19 December 2026
+
+| s 1 court, clerk, sheriff, social worker, peace officer, SAPS member, capture, repository, prescribed, protection-order context | Definitions.lean | source/section-1-institutional-repository-definitions.md | Verification.lean |
+
+The model represents each imported office/qualification as an external evidence predicate and preserves the statutory appointment/registration provisions. Capture requires repository establishment, directive-prescribed manner and format, and actual storage. The section 6-specific exclusion of interim protection orders is explicit. This is a targeted mapping; external enactment currency and complete bidirectional traceability remain open.
