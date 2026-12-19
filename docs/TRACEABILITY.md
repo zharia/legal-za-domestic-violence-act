@@ -149,3 +149,7 @@ The official SAPS V04.00 PDF (57 pages, 21 numbered topics; effective 24 April 2
 ### R.3281 and R.3283 instrument traceability
 
 R.3281 is mapped in source/r3281-ecsp-tariff-source-audit.md to three tariff events and s 5B(9)–(10); DomesticViolence/Instruments.lean models event, enabling paragraph, amount, VAT, effective date, initial payer and separate judicial cost-allocation/refund logic. R.3283 is mapped in source/r3283-weapon-value-source-audit.md to s 9(3); the dated R200 determination is modelled in Instruments.lean and the threshold/other forfeiture grounds in Sanctions.lean. Official Justice index searches found no later instrument through 19 December 2026; this is a bounded search, with future Gazette currency checks retained.
+
+### Delegated instrument register
+
+DomesticViolence/DelegatedInstrumentRegister.lean is the typed discovery/evidence index; source/delegated-instrument-register-2026-12-19.md provides the official source index and unresolved searches. Each instrument status is distinct (Gazette text, ministerial tabling confirmation, draft evidence, bounded not-located search, or commencement awaiting proclamation). This register does not replace paragraph-level source-to-Lean traceability. C11 remains open pending exhaustive instrument discovery and full mapping.
