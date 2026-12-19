@@ -19,6 +19,10 @@ The Lean model contains 53 semantic field constructors grouped into six areas:
 
 The 53 constructors are enumerated in Regulations.lean. Each is assigned a group, applicability class, data type and office-use-only privacy class. Data types distinguish names, identity/date, controlled choices, free text, postal addresses, telephone/email/contact/social-media values, yes/no choices, attachments, repeated person/witness rows, signature/mark, dates and oath place. Repeated fields are not treated as unbounded: affected-person fields are fixed at four printed rows and witness particulars at two printed rows. Form 6A is not merged into the served Form 6, and the respondent-service prohibition is enforced by the Form6HandlingCompliant predicate.
 
+## Field-to-page reconciliation increment
+
+`DomesticViolence/Regulations.lean` now maps each of the 53 `Form6AField` constructors to the printed Gazette page or page span on which it appears (pp. 31–34). A compile-time regression requires every field to have a non-empty locator within that range. A second regression checks that every field retains the prescribed office-use-only/not-for-respondent-service classification. The page map is a field-group locator; it does not claim exact coordinates within the PDF page.
+
 ## Remaining schema work
 
 The field inventory is now more precise, but D4 remains partial until every field is reconciled against the PDF image, exact field datatype and choice list are typed, required/optional status is established from the instrument (not guessed), conditional visibility and validation are formalised, and end-to-end capture/storage/service tests verify that no Form 6A field enters the respondent service bundle. The form's sensitive contents do not justify inferring additional legal restrictions beyond the prescribed non-service rule without authority.
