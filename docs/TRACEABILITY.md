@@ -256,3 +256,8 @@ Official Justice consolidation s 1(1), care-giver lines 117–118 and child line
 ### Section 1 disability definition
 
 Official Justice consolidation s 1(1), “disability”, lines 165–167. Lean: DVAImpairment, DVALimitationSeverity and DisabilityDefinitionAssessment in DomesticViolence/Model.lean; positive/negative boundary regressions in DomesticViolence/Verification.lean. Source note: source/section-1-disability-definition-audit.md.
+
+
+### “Older person” external definition
+
+DVA s 1(1) relies on Older Persons Act 13 of 2006 s 1 for the current age definition: male 65+, female 60+. Older Persons Amendment Act 1 of 2025 would replace this with 60+ but is listed by gov.za as awaiting proclamation. Lean: OlderPersonStatutoryCategory and olderPersonAgeDetermination in Model.lean; threshold regressions in Verification.lean. Source audit: source/older-person-definition-external-statute-audit-2026-12-19.md.
