@@ -876,3 +876,6 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Provincial-to-commander ensuring duty:** once the trigger is met, the Provincial Commissioner must ensure that the member's commander institutes disciplinary steps and, where applicable, criminal charges. The Provincial Commissioner's ensuring action and the commander's implementation are distinct actor-attributed events.
 - **Conditional criminal-charge branch:** criminal-charge action is required only where applicable; the model does not impose it in every disciplinary case.
 - **Divisional Commissioner implementation authority:** topic 21(2) confers permissive powers to issue SOPs and develop/implement monitoring and evaluation measures. Non-exercise is not itself a breach; any exercise must be attributable to the Divisional Commissioner and remain within the Instruction's subject matter.
+
+
+- **Conditional radio-control distribution:** station-level contact-detail and document-distribution duties are triggered by the existence of a multi-station radio-control area. They are not universal requirements for every station; updates follow changes to the directory or station orders.
