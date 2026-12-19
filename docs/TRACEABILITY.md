@@ -317,3 +317,10 @@ Regulation 9 has a closed 19-document type, a completeness theorem, and capture 
 | R.3289 regs 11–13 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
 
 The interim-order and show-cause forms, respondent/complainant service, 24-hour in-person limit, immediate complainant notice and original-warrant delivery are separately represented. Regulation 32 remains a referenced service dependency; its detailed rules remain outstanding.
+
+
+### R.3289 regulation 14 — 19 December 2026
+
+| R.3289 reg 14 | RegulationSemantics.lean | source/r3289-regulations-2-to-8-formalisation.md | Verification.lean |
+
+The model distinguishes witness and production subpoenas, form/content requirements, service, 10-day notice, production and objection deadlines, and conditional audio-visual procedure. Regulations 15–37 remain open.
