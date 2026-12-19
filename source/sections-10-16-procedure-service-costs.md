@@ -1,0 +1,21 @@
+# Sections 10–16 — variation, proceedings, service, costs and review
+
+**Primary source:** Domestic Violence Act 116 of 1998, sections 10–16, as amended by Domestic Violence Amendment Act 14 of 2021, effective 14 April 2023.  
+**Official consolidated text:** https://justice.gov.za/legislation/acts/1998-116.pdf  
+**Amending Act:** https://justice.gov.za/legislation/acts/2021-014.pdf
+
+## Section-by-section disposition
+
+- **s 10:** either party's written-notice application to vary/set aside; opposition within ten days with grounds/facts; material change, good cause, proper service and free/voluntary complainant application; clerk notification after variation/set-aside. This supplements the earlier generic variation model.
+- **s 11:** attendance restricted to statutory participant classes, support-person cap of three per party and court-permitted attendees, subject to interests-of-justice exclusion; identity-publication prohibition; discretionary publication restrictions subject to the bona fide non-identifying law-report exception.
+- **s 12:** jurisdictional bases (complainant residence/study/business/employment, respondent equivalents, or cause of action) and Republic-wide enforceability remain in the existing model.
+- **s 13:** immediate prescribed service by clerk, sheriff or peace officer at residence/business/employment/study; special personal hand-service rules where parties share residence; court-authorised alternative service where prescribed service cannot be effected.
+- **s 14:** party entitlement to legal representation is modelled as an entitlement, not a mandatory obligation to retain counsel.
+- **s 15:** discretionary costs for frivolous/vexatious/unreasonable conduct; mandatory respondent costs categories when a final protection order issues.
+- **s 16:** appeal/review is an explicit external interface to the Magistrates' Courts Act and, where proceedings are before a superior court, the Superior Courts Act.
+
+## Limitations
+
+The external Magistrates' Courts Act and Superior Courts Act procedures are not independently formalised here. Service form schemas, substituted-service procedural details, detailed closed-hearing administration, costs quantification and the full section 10 hearing process remain open. The section 15 categories follow the literal cross-references in the current consolidated text and are deliberately named by reference rather than reinterpreted.
+
+Regression examples are in `DomesticViolence/Verification.lean`. Exact-code CI is pending.
