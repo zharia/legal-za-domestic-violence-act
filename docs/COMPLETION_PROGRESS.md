@@ -1272,3 +1272,8 @@ Corrected NIStationCommanderOperationalControlsCompliant: radio-control contact 
 ### C8 — Topic 6(7)(c) station-order discretion (19 December 2026)
 
 Corrected an overstatement in `NIStationOrdersCompliant`. Topic 6(7)(a)–(b) remain mandatory station-order content, but paragraph (c)'s additional station-area treatment matters (including special-needs instructions) are required only when the station commander deems them necessary. The model now records that determination and conditionally requires the corresponding instruction. Added no-trigger, positive and negative regressions, while retaining the negative test for failure to issue station orders. Model commit 437545c602a775357cb499ec833b3ce6a6aa6dea; verification commit 8b814d67b7e34f6d05c01a89c93b06ea5dac30ac. CI result to be recorded after completion. C8 remains open.
+
+
+### C8 — Topic 6 directory duty trigger correction (19 December 2026)
+
+The topic 6(3)–(4) model no longer makes directory compilation, medical-resource inclusion, retention of the original or six-monthly updating conditional on identifying support organisations. Only per-organisation details under 6(2) remain conditional. Added tests for no organisations identified but directory/medical resources maintained, and failure to include medical resources. Model commit `1c55c28359c1d966aa84025056c55d41036b4ef0`; verification commit `2807db3ed63a0873878eb0ef7aa597eeb2413d54`. The immediately preceding topic 6(7)(c) run failed only in the executable regression proof: the aggregate Lean build passed, and the conjunction proof was corrected in `c36a394e975f69fb34cc44efa7908cb5c2f9aeb2`. The integrated code increment will be verified by CI. C8 remains open.
