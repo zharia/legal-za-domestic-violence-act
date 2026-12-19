@@ -165,18 +165,34 @@ def Section14RepresentationEntitlement
     (f : Section14RepresentationFacts) : Prop :=
   f.partyToProceedings
 
-/-- Section 15(1): discretionary costs against a party require frivolous,
-vexatious or unreasonable conduct. -/
+/-- Section 15(1): the court's satisfaction that conduct is frivolous,
+vexatious or unreasonable is a judicial determination, not a bare factual
+Boolean. Evidence provenance is recorded separately from that conclusion. -/
+structure Section15ConductAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  frivolousConductDetermined : Prop
+  vexatiousConductDetermined : Prop
+  unreasonableConductDetermined : Prop
+
+def Section15ConductAssessment.Determined
+    (a : Section15ConductAssessment) : Prop :=
+  a.decisionMaker = .court ∧
+    (a.frivolousConductDetermined ∨
+     a.vexatiousConductDetermined ∨
+     a.unreasonableConductDetermined)
+
+def Section15ConductAssessment.Valid
+    (a : Section15ConductAssessment) : Prop :=
+  a.Determined ∧ a.basis.Supported
+
 structure Section15DiscretionaryCostsFacts where
   costsOrderedAgainstParty : Prop
-  frivolousConduct : Prop
-  vexatiousConduct : Prop
-  unreasonableConduct : Prop
+  conductAssessment : Section15ConductAssessment
 
 def Section15DiscretionaryCostsPermitted
     (f : Section15DiscretionaryCostsFacts) : Prop :=
-  f.costsOrderedAgainstParty →
-    (f.frivolousConduct ∨ f.vexatiousConduct ∨ f.unreasonableConduct)
+  f.costsOrderedAgainstParty → f.conductAssessment.Determined
 
 /-- Section 15(2): final-order issuance requires a costs order against the
 respondent for the enumerated service and section 5B cost categories. -/
