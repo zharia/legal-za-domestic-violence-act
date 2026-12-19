@@ -199,6 +199,14 @@ Connected the default disciplinary-proceeding duty to the exceptional Secretaria
 The attending-member report to the commander is now explicitly tied to the commander-informed event that starts the separate SAPS 508(c) 48-hour clock. This prevents a record from satisfying the attending-member duty while suppressing the downstream form/reporting branch. Added a negative regression for an alleged member-respondent where the commander is not treated as informed. Code commit fec49d37da130c8640e6ad282c8817298bea74ae passed full pinned Lean CI, including executable model inventory, in [run 50514405795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50514405795). C8 remains open.
 
 
+
+
+## National Instruction topic 6(7)(c) — discretionary station-order content
+
+| Provision | Primary source | Ontology / legal concept | Lean model | Regression evidence | Status |
+|---|---|---|---|---|---|
+| Topic 6(7)(c) | SAPS V04.00, printed pp. 16–17 | Station commander necessity determination; conditional additional station order | `NIStationOrdersFacts`; `NIStationOrdersCompliant` | No additional matter required; required matter included; required matter omitted; mandatory baseline order issuance retained | Targeted correction; full topic 6 reconciliation remains open |
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
