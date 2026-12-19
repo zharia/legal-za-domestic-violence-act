@@ -1673,6 +1673,11 @@ example :
   r7372_submission_is_after_section19a_deadline
 
 example :
+    dvaLegalDateBefore r7372Section19ADeadlineAsLegalDate
+      r3289GazettePublicationDate :=
+  r3289_gazette_publication_follows_section19a_twelve_month_date
+
+example :
     r7372Section19ADeadlineAsLegalDate = ⟨2023,1,25⟩ :=
   r7372_section19a_deadline_is_25_january_2023
 
