@@ -1735,3 +1735,37 @@ example (r : CloseRelationshipDomesticRoute) (h : r.Qualifies) :
   close_relationship_route_requires_shared_residence r h
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+example :
+    let relationship : DomesticRelationship :=
+      { complainant := 1
+        respondent := 2
+        basis := .closeRelationshipAndSharedResidence }
+    let route : CloseRelationshipDomesticRoute :=
+      { complainant := 1
+        respondent := 2
+        assessment :=
+          { evidence := ⟨False, False, False, False, False⟩
+            trustCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := True
+            durationCriterionConsidered := True
+            contactFrequencyCriterionConsidered := True
+            intimacyCriterionConsidered := True
+            courtDeterminesRelationshipClose := True }
+        sharedOrFormerSharedResidence := True }
+    DomesticRelationshipCloseBasisSupported relationship route := by
+  simp [DomesticRelationshipCloseBasisSupported,
+    CloseRelationshipDomesticRoute.Qualifies,
+    CloseRelationshipJudicialAssessment.Valid]
+
+example (relationship : DomesticRelationship)
+    (route : CloseRelationshipDomesticRoute)
+    (hDifferentRespondent : route.respondent ≠ relationship.respondent) :
+    ¬ DomesticRelationshipCloseBasisSupported relationship route := by
+  intro h
+  exact hDifferentRespondent h.2.2.1
+
+end DomesticViolenceAct
