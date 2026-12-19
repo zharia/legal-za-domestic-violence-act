@@ -217,6 +217,10 @@ The attending-member report to the commander is now explicitly tied to the comma
 
 **Topic 8(5)(c) confidentiality refinement:** harmonised the Instruction's confidentiality direction with the Act s 2B(3)(b) exception. Reporter identity remains confidential by default, but disclosure is permitted where the interests of justice require otherwise. The standalone confidentiality predicate and Form 3 implementation now model the exception; positive, negative and boundary regressions added. Model commit `17b3964e355af75a4a429f5893f0aab80d5ba570`; verification commits `a10227166de0df481cacc2a4c1a796d17f79d48c`, `a8891512bab3ef371d69cc960064d7e2e20f4055`. CI pending.
 
+
+
+**Topic 9(2)(a) refinement:** scene attendance now distinguishes whether assistance is reasonably required by the circumstances. The duty to render assistance is conditional on that trigger; the model no longer treats a positive assistance act as mandatory in a case where none is reasonably required. Positive, negative and boundary regressions added. Model commit `20878885e0ed7ce0599bae62e3f5ffe6032d8f5b`; verification commit `48bde599500adbb6c1619f932192e368b05263bd`. CI pending.
+
 ### CI issue resolution record — 19 December 2026
 
 No proof holes or CI checks were bypassed. Intermediate failures were resolved at source:
