@@ -1097,3 +1097,14 @@ The following exact-code milestones have passed the repository's pinned Lean CI,
 - National Instruction topics 15(1)–(2) monitoring execution/filing and court-ordered weapon custody, together with topic 16 register/file-control models: [run 50507166727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50507166727).
 
 Topic 19's fourteen-category return model and its tests have been added, but its exact-head CI is not yet green because the subsequently integrated topic 15(3)–(4) warrant/service changes have current non-decidable proposition-conditional build failures. Those are being corrected in the same mainline workstream; no pass is claimed for topic 19 until the complete head passes.
+
+
+## C8 — National Instruction topic 20 member-involved incidents (19 December 2026)
+
+Expanded topic 20, printed pp. 54–56. Added separate member-respondent and member-complainant models. The respondent route covers Pocket Book/reporting, SAPS 508(c) and its two 48-hour clocks/four recipients, commander placement and official-firearm review, NI 4/2016 and NI 3/2019, the statutory disqualification bar and precautionary removal of official/private firearms pending FCA s 102 inquiry. The complainant route covers SAPS 508(d), forwarding to the three offices, available support services and confidentiality of 508(c)/(d).
+
+Added positive/negative regressions for omitted recipients, statutory disqualification, precautionary dispossession, member-complainant reporting and confidentiality. Updated the 21-topic register to mark topic 20 expanded, plus the source audit, traceability, checklist and README. Topic 20 remains an expanded selected cluster; the referenced NI 4/2016, NI 3/2019 and FCA procedures remain external dependencies.
+
+Official source: [National Instruction V04.00, topic 20](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
+
+**Code commits:** `f28b55c6864ff0be9dd902f163c831b15229a4ef`, `2f91ebe5bd0f0ae74e210cecd91b2736b01cc9d0`, `495fc195b61935c231c841cebc9f487513df30ef`. Exact-head CI pending.
