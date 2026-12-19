@@ -236,6 +236,10 @@ theorem national_instruction_topic_numbers_contiguous :
     nationalInstruction7TopicEntries.map NationalInstructionTopicEntry.number =
       (List.range 21).map (fun n => n + 1) := by decide
 
+theorem national_instruction_topics_one_to_five_front_matter_covered :
+    (nationalInstruction7TopicEntries.take 5).all
+      (fun topic => topic.coverage = .frontMatterAndDefinitionCrosswalk) = true := by decide
+
 theorem national_instruction_topic_pages_within_source :
     nationalInstruction7TopicEntries.all
       (fun topic => decide (topic.firstPage ≤ topic.lastPage ∧
