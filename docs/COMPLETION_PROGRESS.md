@@ -854,3 +854,6 @@ The official Gazette, GG 48428 (14 April 2023), regulation 32(15) and Form 41, r
 
 
 **Regulation 32 positive-case proof correction:** run [50501607114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501607114) passed the full library build and failed only because the positive Form 41 example did not unfold `LikelihoodAssessment.ApplicantDetermined`. The example now unfolds that predicate. Latest code commit `2ed96ae3b2378242e7556047a531540932390499`; exact-head CI [run 50501695875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501695875) is queued. No pass is claimed yet.
+
+
+**Role precision refinement:** Form 41 permits the complainant, a person acting on the complainant's behalf, the respondent or the clerk of the court to make the request. The role is therefore not necessarily the protection-order applicant. Replaced the overly narrow `applicant` attribution with an explicit `serviceRequester` decision-maker and `LikelihoodAssessment.ServiceRequesterDetermined`; updated all Form 41 regressions and source/traceability descriptions. Latest code commit `b583ab96b0fcb42455e6fb2f52c87c682e462e5f`; exact-head CI will verify the role refinement.
