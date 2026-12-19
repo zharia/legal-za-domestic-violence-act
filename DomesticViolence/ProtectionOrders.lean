@@ -203,7 +203,7 @@ assessed with all four statutory factors; otherwise a prescribed written
 notice and duplicate-original forwarding path applies. -/
 structure Section8BreachAssessmentFacts where
   warrantAndPrescribedBreachAffidavitPresented : Prop
-  reasonableSuspicionOfHarmFromAllegedBreach : Prop
+  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
   riskToSafetyHealthWellbeingOrPropertyConsidered : Prop
   seriousnessOfAllegedBreachConsidered : Prop
   timeSinceAllegedBreachConsidered : Prop
@@ -221,7 +221,7 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
       f.seriousnessOfAllegedBreachConsidered ∧
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered ∧
-      ((f.reasonableSuspicionOfHarmFromAllegedBreach →
+      ((f.reasonableSuspicionAssessment.Determined →
           f.memberImmediatelyArrestsRespondent) ∧
         (f.insufficientGroundsForArrest →
           (f.prescribedWrittenNoticeHandedToRespondent ∧
