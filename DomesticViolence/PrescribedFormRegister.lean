@@ -93,4 +93,26 @@ theorem form6a_is_distinct_office_use_and_not_served :
     prescribedForm6A.officeUseOnly = true ∧
     prescribedForm6A.mustNotBeServedOnRespondent = true := by decide
 
+
+theorem prescribed_form_13_exact_title :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 13 ∧
+      form.title =
+        "Notice to respondent to show cause (submit reasons) why protection order should not be issued" := by
+  simp [prescribedForms1To42]
+
+theorem prescribed_form_25_exact_title :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 25 ∧
+      form.title =
+        "Request for additional evidence from electronic communications service provider regarding application to set aside or amend court order" := by
+  simp [prescribedForms1To42]
+
+theorem prescribed_form_37_exact_title :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 37 ∧
+      form.title =
+        "Information to station commander and National Commissioner of South African Police Service of final protection order" := by
+  simp [prescribedForms1To42]
+
 end DomesticViolenceAct
