@@ -645,7 +645,7 @@ example (f : Section6OpposedHearing)
     (hDispute : f.disputeOfFactExists)
     (hApplication : f.partyAppliesForAdjournment) :
     f.proceedingsAdjourned ∧ f.interimOrderExtended :=
-  h hOpposes |>.2.2.1 ⟨hDispute, hApplication⟩
+  (h hOpposes).2.2 ⟨hDispute, hApplication⟩
 
 /-- Section 6(4): after hearing, a balance-of-probabilities finding is
 required for the mandatory final-order route. -/
