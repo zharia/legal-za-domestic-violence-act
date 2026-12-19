@@ -642,9 +642,13 @@ theorem compliant_respondent_bundle_contains_no_form6a_fields
     (h : Form6AInformationBundle.Compliant bundle)
     (destination : bundle.destination = .respondentServiceBundle) :
     bundle.fields = [] := by
-  cases bundle.destination with
-  | officeUseRecord => cases destination
-  | respondentServiceBundle => exact h
+  cases bundle with
+  | mk dest fields =>
+    cases dest with
+    | officeUseRecord => cases destination
+    | respondentServiceBundle =>
+      change fields = []
+      exact h
 
 theorem form6a_fields_permitted_in_office_use_record :
     Form6AInformationBundle.Compliant
