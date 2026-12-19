@@ -865,3 +865,5 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **SAPS 264 process register:** records received protection orders or safety-monitoring notices before filing, following Standing Order (General) 307.
 - **Protection-order records file:** received protection orders, safety-monitoring notices and warrants are held together in a separate 39/4/3/1 file with case number and after-hours accessibility, following the Registration and Record Control Procedure.
 - **Record inspection and disposal:** inspection follows the applicable SAPS prescripts; disposal follows approved disposal authorisation.
+
+- **Disciplinary exemption:** the exceptional route under National Instruction 7/1999 topic 17(4)–(8) by which the Civilian Secretariat may grant an exemption from institution of disciplinary proceedings. A commander's opinion or pending application does not itself displace the default disciplinary duty; the prescribed commander, district and provincial escalation chain must be followed.
