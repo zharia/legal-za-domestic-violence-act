@@ -1267,3 +1267,8 @@ Corrected NIStationCommanderOperationalControlsCompliant: radio-control contact 
 
 
 **Verification update:** exact code commit `fea9001eb8b8094f7ca963a3a58eb818a1dd137a` passed the complete pinned Lean workflow, including whitespace check, proof-hole scan, Lake resolution, aggregate build and executable model inventory, in [CI run 50516763998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50516763998). Documentation commits followed the verified code commit; no exact-head CI run is claimed for those documentation-only commits.
+
+
+### C8 — Topic 6(7)(c) station-order discretion (19 December 2026)
+
+Corrected an overstatement in `NIStationOrdersCompliant`. Topic 6(7)(a)–(b) remain mandatory station-order content, but paragraph (c)'s additional station-area treatment matters (including special-needs instructions) are required only when the station commander deems them necessary. The model now records that determination and conditionally requires the corresponding instruction. Added no-trigger, positive and negative regressions, while retaining the negative test for failure to issue station orders. Model commit 437545c602a775357cb499ec833b3ce6a6aa6dea; verification commit 8b814d67b7e34f6d05c01a89c93b06ea5dac30ac. CI result to be recorded after completion. C8 remains open.
