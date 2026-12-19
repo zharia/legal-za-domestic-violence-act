@@ -488,3 +488,10 @@ C11 remains open for an exhaustive search across every delegated power and instr
 Added DomesticViolence/PrescribedFormRegister.lean with all Forms 1–42 and current source version metadata, plus a separate Form 6A record. The model identifies Form 6 as replaced by R.5966 and Form 6A as office-use-only and not served on the respondent. Added source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md, mapping the R.3289 Annexure pages 22–96, the 2025 amendment and the current Justice Department public forms page. The Justice page lists only a subset of the Annexure; no omission is treated as repeal.
 
 D1 remains partially open for exact per-form page boundaries, live-page file reconciliation and verification of the administrative 19 public-facing/23 court-official classification. D2–D4 remain open for complete field-level schemas, repeatability, conditionality, actors, recipients, signatures and privacy/service rules.
+
+
+## R.3289 regulation inventory — 19 December 2026
+
+Added DomesticViolence/RegulationRegister.lean with all 37 regulation headings, contiguous-number proof and targeted checks for regulations 22, 32 and 35. Added source/r3289-regulation-heading-inventory.md from the official R.3289 Gazette PDF. The Gazette preamble expressly records consultation with the Minister of Finance for regulations 22 and 32 and Legal Aid South Africa for regulation 35; these authority facts are preserved separately. R.5966 and R.7372 remain amendment overlays, not silently merged into the 2023 baseline.
+
+This closes the full-heading source inventory only. C1 remains open for all operative subregulations, actor/trigger/exception semantics, exact page locators, versioned amendments and scenario tests.
