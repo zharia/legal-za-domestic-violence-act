@@ -209,3 +209,6 @@ R.7372 is now linked to the corrected ATC chronology: No. 44–2026 (12 March) o
 
 
 The 2026 parliamentary questions' phrase “directives of section 19A and section 18B” is not adopted as legal terminology: s 19A governs submission/reporting of directives issued under ss 18A/18B; it does not itself confer a directive-issuing power. See the s 19A and s 18B source status notes.
+
+
+The Act 31 of 2008 chronology locator has been corrected against the official Gazette: GG 31579, 5 November 2008 (assent 1 November 2008; commencement 9 August 2010). The earlier GG 31642 / 24 November 2008 citation was erroneous and is superseded in the typed chronology and source register.
