@@ -104,3 +104,10 @@ The official Justice constitutional amendments index was also checked for subseq
 Official evidence:
 - Proclamation 199 of 2024, GG 51368, schedule p. 242: https://www.gov.za/sites/default/files/gcis_document/202410/51368pr199.pdf
 - Justice constitutional amendments index: https://www.justice.gov.za/legislation/constitution/amendments.html
+
+
+### 8. Domestic Violence Regulations amendment — R.7372 of 2026
+
+Government Notice R.7372, GG 54519, 17 April 2026, inserted a definition of “sign” into regulation 1(1). It covers affixing/appending a signature, including an electronic signature comprising the signer's initial or name in any font/style/size intended as a signature, and an advanced electronic signature under ECTA 25 of 2002. Regulations.lean now models the affixing/appending condition separately from intention and ECTA qualification, with a regression that rejects a detached mark. The full Gazette amendment is recorded in source/r3289-regulations-full-formalisation.md.
+
+Official source: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
