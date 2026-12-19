@@ -93,7 +93,13 @@ theorem dva_amendment_2021_s19a_commenced_on_assent :
 theorem dva_amendment_2021_s6a_remains_proclamation_gated :
     ∃ event ∈ dvaEnactmentChronology,
       event.commencementMode = .proclamationOutstanding ∧
+      event.commencementDate = none ∧
       event.targets = [.section6A] := by decide
+
+theorem dva_amendment_general_commencement_excludes_s19a :
+    ∃ event ∈ dvaEnactmentChronology,
+      event.commencementDate = some ⟨2023,4,14⟩ ∧
+      event.targets = [.remaining2021AmendmentsExcept6AAnd19A] := by decide
 
 theorem judicial_matters_2024_amends_false_declaration_offence :
     ∃ event ∈ dvaEnactmentChronology,
