@@ -532,3 +532,8 @@ The operative s 2, s 3A, s 4(3), s 4(5), s 8 breach, Schedule CPA s 40 and selec
 ### National Instruction V04.00 topic 21 — implementation oversight and delegated authority
 
 Official printed p. 57. Lean: `NIProvincialImplementationOversightFacts` and `NIDivisionalCommissionerImplementationAuthorityFacts` in `DomesticViolence/NationalInstruction.lean`. The Provincial Commissioner monitors compliance and ensures disciplinary steps for identified member contraventions, with criminal charges where applicable. The Divisional Commissioner's SOP, monitoring and evaluation powers remain permissive; when exercised, the actor and scope must match the Instruction. Regressions distinguish conditional discipline/criminal response from discretionary SOP/monitoring action. Topic 21 is expanded, not a substitute for formalising cross-referenced instruments.
+
+
+## National Instruction topics 1(1)–(3) and 2 traceability — 19 December 2026
+
+SAPS V04.00 printed p. 2 is mapped to `NIBackgroundFacts` / `NIBackgroundStatementsRecorded` and `NIPurposeAssessment` / `NIPurposeConsistent` in `DomesticViolence/NationalInstructionFrontMatter.lean`. Topic 1's descriptive context is not represented as an independent duty. Topic 2's purpose relation is tested for both clear direction and the Act-compliance objective when a member responds to a complaint. Verification regressions are in `DomesticViolence/Verification.lean`. The topic 4 reference inventory is additionally proved duplicate-free; external instrument currency and legal effect remain unresolved dependencies.
