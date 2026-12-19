@@ -939,3 +939,8 @@ The working statutory text at `source/domestic-violence-act-116-of-1998.md`, s 1
 ## Section 1 Gazette page-image verification — 20 December 2026
 
 All eight pages containing Act 14 of 2021 s 2 (printed pp. 4, 6, 8, 10, 12, 14, 16 and 18) have now been visually inspected against the working transcription. The pass confirmed the principal amendment markup and resolved an OCR false positive: the enacted spelling in the physical-abuse definition is “judgement”, not “judgment”. The source transcription retains “judgement”. The complete word-for-word redline and original 1998 Gazette page-image pass remain open.
+
+
+## Section 1 primary Gazette page-image coverage — 20 December 2026
+
+The original 1998 s 1 printed folios 2, 4 and 6 have been visually inspected. The Act 14 of 2021 s 2 replacement pages (printed pp. 4, 6, 8, 10, 12, 14, 16 and 18) have also been visually inspected. This closes the page-image inspection subtask for those two s 1 source segments only; the exact 52-term redline, complete intermediate 2008 collation and Act-wide page-image verification remain open.
