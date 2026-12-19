@@ -3,7 +3,7 @@
 **Status:** Authoritative work specification; implementation not yet complete  
 **Scope:** Review, audit, correct, complete and document the repository's statutory source corpus, ontology and Lean 4 formalisation  
 **Target:** South African Domestic Violence Act 116 of 1998, as amended, together with regulations and instruments that form part of, or are necessary to understand, its operation  
-**Repository baseline audited:** main at 2cb0d81e035a567a40ccb6fe9116dc968514acfc (18 December 2026)  
+**Repository baseline audited:** main at 25b1c8d38193cabd557ded7a1305af917abaede4 (19 December 2026)  
 **Governing principle:** Legal coverage is not established by an inventory entry, a descriptive rule catalogue, a successful build, or a theorem that merely proves a placeholder. Completion requires traceable, source-grounded semantics and an explicit account of what remains outside the model.
 
 ---
@@ -21,6 +21,23 @@ The required gold path is:
 5. **F — Verification and release:** complete bidirectional traceability, regression/semantic audits, documentation and independent South African legal review.
 
 A checklist item may not be displaced by a more convenient or interesting task. If blocked, record the exact missing source/evidence and proceed only to a dependency-independent item in the same ordered path. Every implementation task must identify its checklist ID and DVA provision anchor (or a cross-cutting F control). Material expansion beyond this scope requires the user's express instruction. Prior repository content is not authority to expand scope.
+
+
+
+## Milestone gate audit — 19 December 2026
+
+The A–F workstreams are sequential release gates, not six parallel delivery tracks. The checklist is the sole item-level authority. The repository history shows substantial B/C/D/E implementation while A1–A3 remain open; this is existing work, not evidence that the source-first dependency has been satisfied. From this audit onward, **new implementation is restricted to A1–A3/A5 until the principal Act source baseline is reconstructed and reconciled**. Do not add further National Instruction, form, regulation, external-statute or adjacent workflow coverage during this gate unless a specific primary-Act source ambiguity cannot otherwise be resolved.
+
+**Immediate execution queue:**
+
+1. **A1:** establish the complete authoritative text corpus and a provision-by-provision reconciliation register against the original Act and each amending Act. Preserve the existing consolidated Markdown as a comparison artefact, not as the source of truth. Record exact source locators and unresolved transcription differences.
+2. **A2:** complete the amendment chronology from the primary instruments, including assent, publication, commencement, transitional/savings effects and provision-level text deltas. The current six-entry provision crosswalk and Act 14/2021 map are partial evidence, not a complete historical version model.
+3. **A3:** retain the verified s 6A commencement boundary and continue only a dated, targeted primary-source currency check; do not treat a bounded negative search as proof of non-existence.
+4. **A5:** finish the remaining principal-Act definitions and cross-references from the verified text. Do not expand external enactments beyond the exact incorporated provision needed to interpret a DVA term.
+
+**Gate exit:** A1–A3 must have complete source-backed dispositions (or precisely documented blockers) before B is resumed as an implementation priority. A5 definition work may proceed only against the verified Act text. Existing downstream models remain in place but must not be described as source-complete; their later audit is scheduled after the Act baseline is stable. F controls remain cross-cutting for documentation and verification, not a reason to displace A work.
+
+**Plan audit finding:** the prior programme's execution order was stated correctly, but the recorded activity had drifted into downstream C8 and adjacent external-law detail while A1 remained open. This gate corrects the execution policy; it does not retroactively certify or erase existing downstream work.
 
 ## 1. Purpose and required outcome
 
