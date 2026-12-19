@@ -282,6 +282,21 @@ def JudicialOpinionAssessment.Valid
     (a : JudicialOpinionAssessment) : Prop :=
   a.Determined ∧ a.basis.Supported
 
+/-- Good-cause findings are attributed to the court where the Act or
+regulations make the court's satisfaction the operative condition. -/
+structure GoodCauseAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  goodCauseFound : Prop
+
+def GoodCauseAssessment.CourtDetermined
+    (a : GoodCauseAssessment) : Prop :=
+  a.decisionMaker = .court ∧ a.goodCauseFound
+
+def GoodCauseAssessment.Valid
+    (a : GoodCauseAssessment) : Prop :=
+  a.CourtDetermined ∧ a.basis.Supported
+
 structure ReasonablenessAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
