@@ -421,3 +421,15 @@ The source audit `source/act14-2021-sections-3-to-8-amendment-audit.md` records 
 The Gazette images for printed folios 18, 20, 22, 24 and 26 were inspected. The working consolidated transcription contains the corresponding provisions and amendment annotations. This closes the targeted source collation/image check for this tranche only. It is not a line-by-line redline of the whole amending Act and does not establish that existing Lean predicates fully represent these rules.
 
 **Disposition:** A1/A2 remain open. The provision-to-model audit, full Act-wide redline, historical version intervals and independent legal review remain outstanding. No Lean code or tests changed.
+
+## A1/A2 — Act 14 of 2021 sections 9–18 primary-source tranche (20 December 2026)
+
+**DVA anchors:** ss 5, 5A, 5B, 5C, 6, 6A, 7, 8, 9, 10, 11 and 12.  
+**Amending source:** Act 14 of 2021 ss 9–18, GG 45824, printed folios 28–54.  
+**Acceptance performed:** verify the enacted replacement/inserted text, preserve statutory thresholds and procedural branches, inspect Gazette page images, record commencement and supersession, and compare the target provisions with the working consolidated transcription.
+
+Created source/act14-2021-sections-9-to-18-amendment-audit.md. The tranche covers the complete replacement of s 5; insertion of ss 5A–5C; replacement of s 6; insertion of s 6A; amendments to ss 7–12. Distinctions recorded include the conjunctive interim-order threshold; the two child-investigation routes; witness, ECSP and reciprocal-order procedures; differentiated final-order/non-appearance paths; revised protection-order conditions and address safeguards; breach-arrest harm threshold and assessment factors; the two weapon categories and their different custody outcomes; variation/set-aside requirements; publication controls; and jurisdiction without a minimum-period requirement.
+
+**Commencement exception:** Act 14 s 12 inserts DVA s 6A, but Act s 6A is expressly excepted from Proclamation R.117/2023's 14 April 2023 commencement. The consolidated-source annotation states “to be proclaimed”; no later official commencement proclamation was located in the bounded search. Record U-055 and do not treat DVA s 6A as operative from 14 April 2023. This does not defer repository-capture duties under other commenced DVA provisions.
+
+**Status:** targeted source tranche complete; A1/A2 remain open. No Lean code, tests or ontology changed. Remaining acceptance work includes full Act-wide paragraph redline, effective-date/transitional reconciliation, model coverage audit, and independent legal review.
