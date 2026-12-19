@@ -658,3 +658,8 @@ Code commit `c7fcdff8fc43468d69169398c25f98c5e2c90930` passed GitHub Actions [ru
 ## Section 1 disability definition — 19 December 2026
 
 Added a typed disability assessment preserving the six statutory impairment categories (physical, sensory, communication, intellectual, mental and psychological), the moderate/severe limitation threshold, and the required causal link between impairment and limitation of functioning or daily activities. A positive sensory/moderate case and a negative no-limitation case are compiled in Verification.lean. Severity and causal/functional facts remain evidence inputs, not automated findings. Source map: source/section-1-disability-definition-audit.md.
+
+
+## Verification checkpoint — 19 December 2026 (section 1 disability definition)
+
+Code commit `c1b4687c4b9d05edf2f1f55d2ea3f540bb15323c` passed GitHub Actions [run 50483268226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50483268226): pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. The new disability definition assessment and its positive/negative regressions are included in the successful full graph.
