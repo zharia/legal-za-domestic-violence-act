@@ -163,6 +163,67 @@ theorem close_relationship_route_requires_court_assessment_and_shared_residence
   exact h
 
 
+
+/-- Section 1(1) "related person" has three alternative routes:
+family membership, household membership, or a close relationship assessed
+by the court. Unlike the domestic-relationship s 1(1)(f) route, the
+related-person close-relationship route does not add a shared-residence
+condition. -/
+structure RelatedPersonDefinitionEvidence where
+  complainant : Person
+  person : Person
+  familyMemberOfComplainant : Prop
+  memberOfComplainantHousehold : Prop
+  closeRelationshipAssessment : Option CloseRelationshipJudicialAssessment
+
+def IsRelatedPersonByStatutoryDefinition
+    (e : RelatedPersonDefinitionEvidence) : Prop :=
+  e.familyMemberOfComplainant ∨
+  e.memberOfComplainantHousehold ∨
+  ∃ assessment,
+    e.closeRelationshipAssessment = some assessment ∧
+    assessment.Valid
+
+theorem related_person_family_route_suffices
+    (e : RelatedPersonDefinitionEvidence)
+    (h : e.familyMemberOfComplainant) :
+    IsRelatedPersonByStatutoryDefinition e :=
+  Or.inl h
+
+theorem related_person_household_route_suffices
+    (e : RelatedPersonDefinitionEvidence)
+    (h : e.memberOfComplainantHousehold) :
+    IsRelatedPersonByStatutoryDefinition e :=
+  Or.inr (Or.inl h)
+
+theorem related_person_close_route_requires_court_assessment
+    (e : RelatedPersonDefinitionEvidence)
+    (assessment : CloseRelationshipJudicialAssessment)
+    (h : IsRelatedPersonByStatutoryDefinition e)
+    (notFamily : ¬ e.familyMemberOfComplainant)
+    (notHousehold : ¬ e.memberOfComplainantHousehold) :
+    assessment.Valid := by
+  rcases h with hf | hh | ⟨a, ha, hv⟩
+  · exact False.elim (notFamily hf)
+  · exact False.elim (notHousehold hh)
+  · have hEq : a = assessment := Option.some.inj (ha.symm.trans (by
+      cases e.closeRelationshipAssessment with
+      | none => simp at ha
+      | some actual => simp at ha; exact ha))
+    simpa [hEq] using hv
+
+theorem related_person_close_route_has_no_shared_residence_requirement
+    (e : RelatedPersonDefinitionEvidence)
+    (assessment : CloseRelationshipJudicialAssessment)
+    (h : IsRelatedPersonByStatutoryDefinition e)
+    (notFamily : ¬ e.familyMemberOfComplainant)
+    (notHousehold : ¬ e.memberOfComplainantHousehold) :
+    ∃ a, e.closeRelationshipAssessment = some a ∧ a.Valid := by
+  rcases h with hf | hh | hClose
+  · exact False.elim (notFamily hf)
+  · exact False.elim (notHousehold hh)
+  · exact ⟨hClose.1, hClose.2.1, hClose.2.2⟩
+
 inductive CommunicationType
   | nonElectronicCommunication
   | electronicCommunication
