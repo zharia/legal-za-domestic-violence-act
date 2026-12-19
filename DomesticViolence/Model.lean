@@ -361,15 +361,15 @@ theorem representative_application_requires_eligible_applicant
     (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
     f.applicantIsFunctionary ∨
-      ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Valid := h.1
+      ∃ a, f.applicantMaterialInterestAssessment = some a ∧ a.Determined := h.1
 
-theorem representative_application_requires_consent_or_evidence_backed_exception
+theorem representative_application_requires_consent_or_statutory_exception
     (f : RepresentativeApplicationFacts)
     (h : RepresentativeApplicationPermitted f) :
     f.writtenConsentOfComplainant ∨
       (f.complainantIsChild ∧
-        ∃ a, f.childBestInterestsAssessment = some a ∧ a.Valid) ∨
-      ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Valid := h.2
+        ∃ a, f.childBestInterestsAssessment = some a ∧ a.Determined) ∨
+      ∃ a, f.inabilityToConsentJudicialOpinion = some a ∧ a.Determined := h.2
 
 /-- Section 4(4): a child may apply personally, and any person may apply
 on behalf of a child, without parental consent or assistance. Ages are
