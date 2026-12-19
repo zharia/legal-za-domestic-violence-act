@@ -762,3 +762,15 @@ The provision-level amendment register in `DomesticViolence/AmendmentChronology.
 Each entry carries the official instrument URL. The chronology contains six entries, with exclusive end dates and superseding amendment references where a later substitution is identified. Lean assertions cover the historical intervals; Verification.lean repeats the projections as regressions. Source descriptions and exact Gazette references are in [the primary Act amendment chronology](../source/primary-act-amendment-chronology.md).
 
 Act 14 of 2021 s 9 expressly substitutes s 5 as amended by Act 55 of 2003; s 2 substitutes s 1 as amended by Act 31 of 2008; and s 23(b) further amends only s 18(4)(a) from the 2011 changes. The crosswalk therefore ends those earlier text versions at 14 April 2023 and keeps s 18(4)(b) separate. A missing exclusive end date means no later substitution is asserted in this limited crosswalk, not that global currency has been certified.\n\nThis is amendment-lineage traceability, not full paragraph-level source-to-model coverage. A1/A2 remain open for complete historical wording, all paragraph redlines, savings/transitional provisions and effective intervals.
+
+
+## Original Act source baseline — A1 (19 December 2026)
+
+| DVA anchor | Original instrument locator | Evidence | Status |
+|---|---|---|---|
+| Long title, Preamble, ss 1–22 | Act 116 of 1998, GG 19537, 2 Dec 1998, printed folios 2–20; section-specific index | Official South African Government Gazette PDF and Parliament-hosted copy; see `source/original-act-gazette-reconciliation.md` | Original structure indexed; exhaustive redline outstanding |
+| s 1 | Original s 1(iv), (vii), (viii) and definitions (i)–(xxiv) | Original Gazette; historical differences noted in reconciliation register | Historical version identified; every amendment paragraph still to reconcile |
+| s 17(d) | Original affidavit-only false-statement offence | Original Gazette; compare Act 15 of 2023 s 19 | Historical/current distinction recorded |
+| s 18 | Original Independent Complaints Directorate and statutory reporting text | Original Gazette; compare Act 1 of 2011 and Act 14 of 2021 | Historical/current distinction recorded |
+| ss 20–22 | Consequential CPA amendment; repeal/savings; commencement | Original Gazette, printed folio 20 | Structure indexed; full legal effect and later transitional interaction remain open |
+
