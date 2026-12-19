@@ -2386,6 +2386,51 @@ example :
         pocketBookIncludesObservedInjuries := True } := by
   simp [NIAssistanceRecordingCompliant]
 
+
+/-! ## National Instruction topic 11 general assistance regressions -/
+
+/-- Topic 11: a laid criminal charge requires a docket registered for
+investigation; counselling/conciliation cannot replace that step. -/
+example :
+    NIGeneralAssistanceCompliant
+      { assistanceReasonablyRequired := True
+        assistanceRendered := True
+        criminalChargeLaid := True
+        docketOpenedAndRegisteredForInvestigation := True
+        complainantDivertedToCounsellingOrConciliationInsteadOfDocket := False
+        familyOrFriendContactedForSupport := False
+        familyOrFriendContactReasonable := False
+        nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
+  simp [NIGeneralAssistanceCompliant]
+
+/-- Topic 11 negative: directing the complainant to counselling instead of
+opening a docket after a charge is laid is non-compliant. -/
+example :
+    ¬ NIGeneralAssistanceCompliant
+      { assistanceReasonablyRequired := True
+        assistanceRendered := True
+        criminalChargeLaid := True
+        docketOpenedAndRegisteredForInvestigation := False
+        complainantDivertedToCounsellingOrConciliationInsteadOfDocket := True
+        familyOrFriendContactedForSupport := False
+        familyOrFriendContactReasonable := False
+        nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
+  simp [NIGeneralAssistanceCompliant]
+
+/-- Topic 11: family/friend support contact is optional, but when used the
+Instruction's reasonableness qualification is preserved. -/
+example :
+    ¬ NIGeneralAssistanceCompliant
+      { assistanceReasonablyRequired := False
+        assistanceRendered := False
+        criminalChargeLaid := False
+        docketOpenedAndRegisteredForInvestigation := False
+        complainantDivertedToCounsellingOrConciliationInsteadOfDocket := False
+        familyOrFriendContactedForSupport := True
+        familyOrFriendContactReasonable := False
+        nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
+  simp [NIGeneralAssistanceCompliant]
+
 end DomesticViolenceAct
 
 
