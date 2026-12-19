@@ -257,7 +257,7 @@ theorem ni_topic10_3c_multiple_respondents_all_arrested
     (hMandatory : NIParagraph10_3cMandatoryArrestRequired f)
     (hMultiple : f.moreThanOneRespondentSuspected) :
     f.allSuspectedRespondentsArrested :=
-  h.2.2 hMandatory |>.2 hMultiple
+  h.2.2.2 hMandatory |>.2 hMultiple
 
 theorem ni_topic10_4_seizure_requires_reason_to_believe
     (f : NIIncidentWeaponSeizureFacts)
