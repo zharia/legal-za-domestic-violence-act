@@ -796,3 +796,12 @@ Updated `README.md` with links to `AGENTS.md`, the controlling A–F milestone g
 
 
 **Section 3A verification repair (19 December 2026):** fixed the actor-qualified reasonable-suspicion projection in `DomesticViolence/ArrestAndEntry.lean`. The prior theorem's positional conjunction projection selected the remainder of the entry predicate instead of the SAPS-member decision-maker equality; the revised proof destructures the complete `Section3AMayEnter` conjunction and returns the two intended facts explicitly. Commit: `fea18fcee1a2baa900a34941d8e7dcb18caae575`. Exact-code CI run [50500104134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50500104134) was queued when this entry was prepared; compilation and executable inventory remain unverified until that run completes. This repairs a verification regression only; it does not close the section 3A legal-source or semantic audit.
+
+
+## Sections 2A and 2B — actor-attributed reasonable-grounds assessments (19 December 2026)
+
+Added `ReasonableGroundsAssessment` to `DomesticViolence/Model.lean`, preserving belief and suspicion as alternatives and recording the decision-maker separately from evidence provenance. Updated `Reporting.lean`: s 2A now requires a functionary-attributed determination; s 2B accepts either the independent knowledge limb or an adult-reporter-attributed reasonable-grounds determination. The statutory knowledge alternative remains unqualified. Added regression cases for the functionary/adult reporter actor boundary, rejection of the wrong actor, absence of a belief/suspicion determination and the independent suspicion alternative.
+
+Updated the B10 checklist, source audit, section 2A/2B primary-source note, traceability, ontology and U-025 issue description. This is a targeted partial increment; it does not close B10, B3, U-025 or the full form/directive work.
+
+**Code commit:** `7a1437b799aaa09d20a0bc36c790877523e0edb7`. **Exact-commit CI:** [run 50500469018](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50500469018), queued when recorded; no pass is claimed.
