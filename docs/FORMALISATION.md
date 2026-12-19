@@ -11,7 +11,7 @@ The Lean application is arranged as four layers. The layers import in dependency
 | `Procedure` | Case stages and transitions; final-order routes; return-date and notice constraints; service-based effectiveness; variation/set-aside; appeal; costs; separation of protection-order and criminal-complaint processes. |
 | `Institutions` | Institutional actors and actions; normative-rule catalogue with modal force, trigger description and section anchor; coverage map for principal and inserted sections. |
 | `WholeAct` | Whole-Act register for all 35 components (Preamble, sections 1–22, eleven inserted sections and Schedule); subsection register; 92 actor/force/effect rules; Schedule amendments; amendment history; external statutory dependencies; and additional executable models for reporting, evidence entry, provider deadlines, weapons, attendance, jurisdiction and commencement. |
-| `Regulations` / `RegulationSemantics` | All 37 regulation headings; substantive rules for R.3289 regs 2–31 and 33–37; Regulations 1–37 now have typed model coverage; C1 remains open pending paragraph-level legal reconciliation. Forms 1–42 plus the separate Form 6A introduced in 2025; regulatory age and electronic-service rules; electronic-document/oath rules; and the Form 6A non-service privacy invariant. Regulations 9–37 remain partial or inventory-only. |
+| `Regulations` / `RegulationSemantics` | Regulation 1 definitions and R.7372 sign rule; typed predicates for regulations 2–37; R.5966 Form 6A separation; section 6A commencement boundary; Forms 1–42 content/field inventories; Form 6A's 53 typed fields, applicability, fixed rows and office-use privacy. All 37 regulations have model coverage, but paragraph-level legal reconciliation remains open. |
 | `Sanctions` | Preamble principles; all nine penalty-ceiling profiles in sections 17 and 19; section 19A calendar-month deadline; and separate judicial discretion for dangerous-object forfeiture and return. |
 | `Verification` | Compile-time regression examples over core invariants and ontology inventories. |
 
@@ -79,15 +79,15 @@ When extending the model:
 6. Keep statutory interpretation, formal abstraction and implementation choices visibly separate.
 
 
-## Outstanding completion status (18 December 2026)
+## Outstanding completion status (19 December 2026)
 
 The project is **partially complete**. The following material gaps remain and must not be hidden by inventory counts:
 
 - The Act text still carries a 3 April 2024 consolidation date and has not been fully compared against primary Gazette sources.
 - R.7372 (2026) is represented for the regulation 1 definition of “sign”; full consolidated regulation source verification and complete ECT Act interface analysis remain required.
-- R.3281 (three R150 tariffs), R.3282 (selected section 18A duty clusters), R.3283 (R200 weapon threshold) and R.3364 (National Instruction metadata and selected duties) now have partial Lean models. Full paragraph-level modelling and a later-instrument currency search remain outstanding.
-- Form 6A privacy is represented as a handling invariant, but only Form 6A now has a field-level inventory; the remaining prescribed forms do not yet have complete field-level schemas.
-- The whole-Act rule catalogue remains partly descriptive. Each provision still requires an explicit semantic disposition and traceability to formal declarations and tests.
+- R.3281 (three R150 tariffs), R.3282 (nine section 18A directives), R.3283 (R200 weapon threshold) and R.3364 (National Instruction metadata and selected duties) have source records and partial models. R.3282's pre-effect parliamentary-submission evidence remains unresolved; R.3364 paragraph-level modelling and later-instrument currency remain open.
+- Forms 1–42 now have structured field/content inventories, but none is yet a complete executable schema with every exact datatype, requiredness, conditionality, validation, privacy routing and end-to-end scenario. Form 6A has a separate 53-field typed data/applicability/privacy/fixed-row model; end-to-end service-bundle isolation remains to be proved.
+- The whole-Act rule catalogue remains partly descriptive. Each provision still requires an explicit semantic disposition and bidirectional traceability to formal declarations and tests.
 - The external dependency register now includes the ECT Act 25 of 2002 (25 entries total), but the dependencies and Schedule amendments remain registers/interfaces, not complete formal models.
-- Section 6A remains marked as awaiting proclamation based on Proclamation 117 of 2023 and official Department material through December 2025; a complete search for any 2026 commencement proclamation remains outstanding.
+- Section 6A remains marked as awaiting proclamation. A bounded official Justice constitutional-amendments index and Gazette search through 19 December 2026 located no later commencement proclamation; this is not proof that no instrument exists outside the searched sources.
 - Legal review of interpretive choices has not been recorded as complete.
