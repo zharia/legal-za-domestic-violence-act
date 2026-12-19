@@ -507,3 +507,10 @@ C2 is closed for primary amendment capture and operative version boundary. The r
 ## Verification checkpoint — 19 December 2026
 
 The combined code tranche covering the section 19A reporting refinement, section 18(2) evidence gates, National Instruction V04.00 discrepancy audit, R.3281/R.3283 schedules, delegated instrument register, Forms 1–42/Form 6A inventory, R.3289 37-heading register and R.5966 version metadata passed the exact-code CI gates in run [50477803337](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50477803337) for code commit `6a5b46812724fb13f68593529b45fbbc5af8dee7`. Pinned Lean build, proof-hole scan, aggregate/regression compilation and executable inventory all passed. Later commits in this tranche are documentation-only. This verifies compilation and inventory execution, not legal completeness or independent review.
+
+
+## Primary Act amendment chronology and parliamentary evidence — 19 December 2026
+
+Added `DomesticViolence/AmendmentChronology.lean` and `source/primary-act-amendment-chronology.md`. The typed register distinguishes assent, publication and commencement for the original Act and Acts 55 of 2003, 31 of 2008, 1 of 2011, 14 of 2021 and 15 of 2023. It preserves the separate 28 January 2022 commencement of s 19A, the 14 April 2023 general commencement, the still-proclamation-gated s 6A and the 3 April 2024 s 17(1)(d) amendment. Regression proofs were added to Verification.lean.
+
+The s 19A and s 18B evidence records now include National Assembly Question Paper No. 10 of 2026 (questions 1500/1501, Basic Education and Higher Education) and No. 11 of 2026 (questions 1875/1876, Communications and Digital Technologies and Health). These establish parliamentary questions only, not ministerial answers, report contents or non-compliance. Social Development and the s 18A Justice DG are not covered by these four questions. The exact answers and underlying reports remain unverified.
