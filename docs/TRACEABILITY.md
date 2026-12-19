@@ -994,3 +994,11 @@ Act 14/2021 GG 45824 printed pp. 46, 48 and 50–52 are the primary source for t
 ## Sections 10–12 Gazette cross-check — 20 December 2026
 
 The working text for DVA ss 10(1)–(3), 11(1)–(2) and 12(1)–(3) was checked against Act 14/2021 GG 45824 printed pp. 52 and 54. The amended provisions and the retained s 11(1)/s 12(3) boundaries match the targeted page-image review; no new transcription discrepancy was found. Source audit: `source/sections-7-to-12-historical-text-lineage-audit.md`. This is not a complete provision-to-Lean/test trace.
+
+
+## DVA sections 13(2) and 14 — regulatory assistance and representation
+
+| DVA anchor | Source | Ontology / Lean semantics | Regression coverage | Status |
+|---|---|---|---|---|
+| s 13(2) | `source/domestic-violence-act-116-of-1998.md`, s 13(2); Act 14/2021 does not replace s 13(2) | `Section13FinancialAssistanceScheme` and `Section13FinancialAssistanceProvisionRequired` in `DomesticViolence/ProceedingsAndCosts.lean`; required scheme covers complainants and respondents without means for fees of any service under the Act. | Projection theorem plus negative case where only complainants are covered. | Partial; regulatory scheme scope modelled, actual regulations/form implementation and individual eligibility/administration remain separate. |
+| s 14 | `source/domestic-violence-act-116-of-1998.md`, s 14; no later amendment identified in the checked amendment register | `Section14RepresentationEntitlement` in `DomesticViolence/ProceedingsAndCosts.lean`; `ActActor.partyToProceedings` in `WholeAct.lean`. | Positive party case and negative non-party case. | Partial; statutory entitlement represented; procedural/legal-aid interfaces are not imported. |
