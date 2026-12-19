@@ -855,7 +855,7 @@ structure Regulation35LegalAidScope where
   legalAidRegulations2017ApplyInsofarRelevant : Prop
 
 def Regulation35Compliant (a : Regulation35LegalAidScope) : Prop :=
-  a.2017LegalAidRegulationsApplyInsofarRelevant ∧
+  a.legalAidRegulations2017ApplyInsofarRelevant ∧
   a.complainantCovered ∧ a.respondentCovered ∧
   a.personWithDisabilityCovered ∧ a.olderPersonCovered ∧ a.childCovered
 
@@ -946,7 +946,7 @@ def Regulation32ReturnCompliant (r : Regulation32ServiceReturn) : Prop :=
      (r.serviceWasByHand →
        (r.fullNamesAndAgeOfPersonServedRecorded ∧
         (r.personServedWasNotIntendedRecipient →
-          r.relationshipToIntendedRecipientRecorded)))) ∧
+          r.relationshipToIntendedRecipientRecorded))))) ∧
   (r.nonServiceOccurred →
     (r.returnOfServiceFiledByHandOrElectronically ∧
      r.returnOfNonServiceStatesReason ∧
