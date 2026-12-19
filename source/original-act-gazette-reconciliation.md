@@ -113,3 +113,8 @@ The original Act 116 of 1998, GG 19537, printed folio 6 (PDF page 4), and Act 14
 ## Section 3 transcription corrections — 20 December 2026
 
 Visual comparison of Act 14 of 2021, GG 45824, printed p. 20 (PDF page 10), identified two defects in the working s 3 transcription: s 3(2) reads “whom they”, not “who they”; and s 3(3)(c) is a separate paragraph following s 3(3)(b)(iii), whose ending is “if applicable; and”. Both have been corrected in `source/domestic-violence-act-116-of-1998.md` and recorded in `source/sections-2-and-3-historical-text-lineage-audit.md`. The corrections are transcription/structure only. This targeted pass does not complete the retained-text redline.
+
+
+## Sections 7–9 further Gazette transcription reconciliation — 20 December 2026
+
+A targeted comparison of the working text with Act 14/2021 GG 45824 page images (printed pp. 46, 48 and 50–52) identified additional transcription defects in the amended text: s 8(4)(c) omitted “in the prescribed form”; s 9(1)(a) had incorrect coordination and punctuation around the domestic-relationship/related-person categories; and s 9(1)(b) omitted “or a related person”. Minor s 7 cross-reference/punctuation defects were also corrected. See `source/sections-7-to-9-gazette-transcription-audit.md` for exact before/after text and page locators. This strengthens the existing s 7–12 lineage record but does not complete its retained-text redline or close A1/A2.
