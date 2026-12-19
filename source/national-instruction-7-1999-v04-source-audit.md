@@ -103,9 +103,23 @@ C8 remains open until every numbered and lettered paragraph in topics 1–21 has
 - Topic 19: monthly incident return and district/provincial consolidation, kept separate from misconduct returns.
 - Topic 21: provincial monitoring, escalation, applicable discipline/criminal process and station/member implementation.
 
-Positive examples cover the principal branches; non-service is not forced to satisfy the successful-service return. These are additional clusters, not a complete paragraph-by-paragraph model of V04.00. Topics 1–5 still need reasoned dispositions/crosswalk, and all topics 6–21 retain unmodelled subparagraphs, details and exceptions. The three material discrepancies in section 3 remain unresolved by authoritative SAPS/legal clarification.
+Positive examples cover the principal branches; non-service is not forced to satisfy the successful-service return. These are additional clusters, not a complete paragraph-by-paragraph model of V04.00. Topics 1–5 now have reasoned front-matter dispositions and a definition crosswalk in `NationalInstructionFrontMatter.lean`; topic 5 external enactment versions remain to be verified. Topics 6–21 retain unmodelled subparagraphs, details and exceptions. The three material discrepancies in section 3 remain unresolved by authoritative SAPS/legal clarification.
 
 
 ## Actor attribution for paragraph 10 thresholds
 
 The full instruction text assigns paragraph 10(2) private-residence entry and paragraph 10(3)(c) mandatory arrest suspicion to the SAPS member ("the member"). The Act's s 3(2) threshold is separately expressed as reasonable-grounds belief by a peace officer. `NationalInstructionAudit.lean` now models the Instruction's suspicion as a `ReasonableSuspicionAssessment.SAPSMemberDetermined` and the Act threshold as a `ReasonableBeliefAssessment.PeaceOfficerDetermined`. The paragraph 10(2) entry suspicion is likewise SAPS-member-attributed. The different standards and actors remain separate; no equivalence or implied amendment is assumed. Primary source: [National Instruction V04.00, paras 10(2)–(3), pp. 23–25](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
+
+
+## 7. Topics 1–5 — front matter and definition crosswalk
+
+The 2023 V04.00 source places topics 1–2 (Background and Purpose) on printed p. 2, topic 3 (Scope) on p. 3, topic 4 (Regulatory framework) on p. 3, and topic 5 (Definitions) on pp. 4–15.
+
+`DomesticViolence/NationalInstructionFrontMatter.lean` now gives each topic an explicit disposition:
+- Topic 1 is contextual background, not a freestanding operational duty.
+- Topic 2 is the instruction's interpretive purpose (direction to members responding to complaints to comply with the Act), not a separate power or offence.
+- Topic 3 is an operative scope condition applying to all SAPS members, expressly including reservists.
+- Topic 4 is a cross-instrument reference register of all 15 instruments listed by the Instruction. "Informed by" is preserved as a reference relationship, not treated as proof that every external instrument is current or fully incorporated.
+- Topic 5 enumerates all 23 defined terms and gives each its exact printed page or page span. Concepts already formalised in the Act model reuse aliases to those canonical types/predicates; external CPA/FCA references remain versioned dependencies. The instruction-specific Community Service Centre Commander definition has its own two-route predicate. The weapon definition reuses the canonical `WeaponClass` and adds the residual-object condition that the object be likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault.
+
+Regression coverage checks the five topic dispositions, the 15 framework references, all 23 definition locators, the member/reservist scope, the two CSC commander routes and the residual-object weapon conditions. This closes the former source-index-only treatment of topics 1–5 at the front-matter/definition-crosswalk level. It does not close C8: topic 5 still depends on external enactment version verification, and topics 6–21 remain selected operational clusters rather than paragraph-complete models.
