@@ -867,3 +867,6 @@ The official Gazette, GG 48428 (14 April 2023), regulation 32(15) and Form 41, r
 Replaced the three bare conduct propositions in `Section15DiscretionaryCostsFacts` with `Section15ConductAssessment`. The assessment records a judicial decision-maker and preserves frivolous, vexatious and unreasonable conduct as independent alternatives. The statutory permission uses the court's conclusion; `Valid` separately records evidence provenance. Regressions test each alternative, reject an applicant-attributed conclusion and ensure evidence-record sufficiency is not silently imposed as an extra statutory element. Updated the section 10–16 source note, B10 audit, traceability, checklist and U-029.
 
 **Code commit:** `1827a8b5bca0583fac406d28facfe14804ab1b01`. Exact-head CI is pending; no pass is claimed.
+
+
+**Verification passed:** exact code commit `1827a8b5bca0583fac406d28facfe14804ab1b01` passed pinned Lean CI [run 50501915359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501915359). The aggregate library build, executable model inventory, whitespace check and proof-hole check all passed.
