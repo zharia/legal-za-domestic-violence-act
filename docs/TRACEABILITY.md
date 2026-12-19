@@ -139,3 +139,8 @@ The enacted s 19A text is reproduced in Act 14 of 2021, s 26 (GG 45824, 28 Janua
 ### Section 18(2) prosecution policy instrument — evidence update
 
 Section 18(2) is modelled in `DomesticViolence/Prosecution.lean`; the new evidence predicate requires NDPP issue, Minister consultation, consultation with the Directors of Public Prosecutions, the complete directive text, official parliamentary tabling record/date and amendment currency review. The 3 December 2025 Ministerial oral replies and Hansard state that the Minister tabled the National Policy Directives during 2025. This statement supports the fact of tabling but not the exact date or the directive's paragraph content. The statutory first submission deadline under s 18(5)(a) was 14 October 2023. See `source/section-18-prosecution-policy-directives-status-2026-12-19.md`; paragraph-level traceability awaits the actual Part 28 instrument.
+
+
+### National Instruction 7/1999 V04.00 source audit
+
+The official SAPS V04.00 PDF (57 pages, 21 numbered topics; effective 24 April 2023) and R.3364/GG 48517 are mapped in source/national-instruction-7-1999-v04-source-audit.md. Existing typed models in DomesticViolence/NationalInstruction.lean cover selected operational clusters only. DomesticViolence/NationalInstructionAudit.lean explicitly records the paragraph 8(5)(b) penalty conflict with DVA s 17(4), and the paragraph 10(3)(c) arrest-threshold wording against DVA s 3(2); paragraph 10(2) entry wording is also distinguished from s 3A. Full paragraph-level forward/reverse traceability is not yet achieved; C8 remains open.
