@@ -80,6 +80,7 @@ structure NIMemberSceneAttendanceFacts where
   reasonableStepsToSecureScene : Prop
   reasonableStepsToProtectComplainant : Prop
   sceneSecured : Prop
+  assistanceReasonablyRequired : Prop
   reasonableAssistanceRendered : Prop
   form1ReasonablyPossible : Prop
   form1HandedAndExplained : Prop
@@ -95,7 +96,7 @@ def NIMemberSceneAttendanceCompliant
       f.reasonableStepsToSecureScene ∧
       f.reasonableStepsToProtectComplainant ∧
       (f.sceneSecured →
-        (f.reasonableAssistanceRendered ∧
+        ((f.assistanceReasonablyRequired → f.reasonableAssistanceRendered) ∧
           (f.form1ReasonablyPossible → f.form1HandedAndExplained) ∧
           f.shelterAssistanceOrArrangements ∧
           f.medicalTreatmentAssistanceOrArrangements ∧
