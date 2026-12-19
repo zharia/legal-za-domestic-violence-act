@@ -88,3 +88,16 @@ Conditionality is preserved: the model does not require a tariff order, provider
 - **Reg 37:** regulations commenced on Gazette publication, 14 April 2023.
 
 Regulation 32 (service and filing of documents) is the remaining major unmodelled regulation. It contains the common service actor/method rules, service returns, 24-hour filing deadline, electronic proof, non-service, address correction, substituted/alternative service, and electronic-original rule. It must be modelled before the service references in regs 11–31 can be regarded as closed.
+
+
+## Regulation 32 — common service and filing rules
+
+Regulation 32 is now represented as five coordinated models:
+
+1. **Service authority and method:** the special hand-service documents (interim order/show-cause with supporting documents, and final order where respondent was absent) are limited to clerk, sheriff or peace officer; otherwise the clerk serves unless the Act/Regulations specify another actor. Hand service requires a certified copy; forwarded documents are sent electronically or as certified hand copies. A non-SAPS authorised server may request SAPS assistance where resistance is encountered or reasonably anticipated. The party requiring service bears the service cost.
+2. **Returns:** a return of service records date/time, destination address/email/social-media details and, for hand service, the recipient's full names and age and (if not the intended person) their relationship to the intended recipient. A non-service return states the reason and attempts made. Returns are filed as soon as possible and within 24 hours of service/attempt.
+3. **Electronic transmission and proof:** electronic transmission is subject to s 13(1)(b), uses fax or another electronic medium, has the force of the original, and requires delivery proof, return of service and attachment/retention. Electronic filing proof is retained. A document served electronically is treated as an original and need not be certified.
+4. **Non-service and alternative service:** where hand service fails because the respondent cannot be located or moved service area, a return records the fact; the clerk requests new details, amends and signs the address/details, and forwards to the correct area. If no permitted method can serve the person, the clerk immediately notifies the person requiring service so substituted service may be pursued. Form 41 and reasons are required for an alternative-service request; if authorised, the court issues Form 42.
+5. **Amended documents:** the clerk captures amended documents, updates ICMS and repository information, and captures amended documents in the regulation 9 list in the integrated repository.
+
+The Lean model keeps service actor/method, return content, deadlines, electronic proof, non-service, alternative service and amended-document capture as separate structures. The model does not assume a successful service event: successful service and non-service are alternative branches. The cross-reference to section 13(1)(b) remains an explicit external legal condition.
