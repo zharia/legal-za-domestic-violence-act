@@ -336,3 +336,6 @@ The [Outstanding Work Checklist](docs/OUTSTANDING_WORK_CHECKLIST.md) is the cont
 
 
 **Topic 8(4)–(5) refinement:** Form 2 and Form 3 implementation models now distinguish all four permitted submission routes: hand or electronic delivery to a social worker or police official. The statutory s 2A/s 2B trigger models remain canonical. The five-year penalty statement in NI paragraph 8(5)(b) remains explicitly in conflict with Act s 17(4)'s three-month maximum; it is not treated as an amendment to the Act. Exact-head CI for the new code commits is pending.
+
+
+**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. Exact-head CI is pending.
