@@ -6087,7 +6087,6 @@ example :
         personTreatedProfessionally := False
         personReassuredReportTakenSeriouslyAndInvestigated := False
         incidentReportedToService := True
-        personTurnedAway := False
         personTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
@@ -6109,7 +6108,6 @@ example :
         personTreatedProfessionally := False
         personReassuredReportTakenSeriouslyAndInvestigated := False
         incidentReportedToService := True
-        personTurnedAway := False
         personTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
