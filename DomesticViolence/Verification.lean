@@ -6607,4 +6607,26 @@ example :
   simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
     ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported]
 
+
+/-- Each express Firearms Control Act s 102(1)(a)-(e) category is retained
+as an independent purpose ground; the instruction's range is not silently
+expanded to the separate paragraph (aA). -/
+example :
+    NISection102PurposeGrounds.Satisfied
+      { finalDomesticViolenceProtectionOrder := False,
+        intentionToKillOrInjureByFirearmOrDangerousWeapon := False,
+        possessionNotInInterestsDueToConditionViolenceOrSubstance := False,
+        failureToTakePrescribedFirearmSafekeepingSteps := True,
+        falseOrMisleadingInformationProvidedUnderFirearmsControlAct := False } := by
+  simp [NISection102PurposeGrounds.Satisfied]
+
+example :
+    ¬ NISection102PurposeGrounds.Satisfied
+      { finalDomesticViolenceProtectionOrder := False,
+        intentionToKillOrInjureByFirearmOrDangerousWeapon := False,
+        possessionNotInInterestsDueToConditionViolenceOrSubstance := False,
+        failureToTakePrescribedFirearmSafekeepingSteps := False,
+        falseOrMisleadingInformationProvidedUnderFirearmsControlAct := False } := by
+  simp [NISection102PurposeGrounds.Satisfied]
+
 end DomesticViolenceAct
