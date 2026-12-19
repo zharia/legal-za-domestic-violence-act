@@ -850,3 +850,8 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Medical-treatment assistance:** ask whether treatment is required; if required, assist or arrange it. A criminal charge triggers J88 and SAPS 308 for registered-practitioner completion.
 - **Last-resort police transport:** police-vehicle transport for shelter or medical treatment is permitted only as a last resort, where a vehicle is available and no other transport exists, with the complainant informed of own-risk transport.
 - **Observed-injury record:** where medical assistance is recorded, observed injuries are included in the relevant Occurrence Book or Pocket Book entry.
+
+- **Form 1 rights-notice handover:** the member's duty to provide and explain the prescribed rights notice is conditional on reasonable possibility and requires ascertaining the language understood by the complainant.
+- **Official-language explanation route:** use the prescribed translation; a member who can speak/understand the language explains it directly, otherwise an available interpreter is requested or reasonable steps are taken to find one.
+- **Non-official-language explanation route:** the member conveys the contents directly if able, otherwise uses an available communicator or reasonable search.
+- **Form 1 language-search acknowledgement:** search steps are recorded in the appropriate Occurrence Book or Pocket Book; the complainant is asked to sign, with witness certification if the complainant refuses or cannot sign. The same procedure applies to a person acting for the complainant.
