@@ -6088,7 +6088,7 @@ example :
         personReassuredReportTakenSeriouslyAndInvestigated := False
         incidentReportedToService := True
         personTurnedAway := False
-        noComplainantTurnedAway := False } := by
+        personTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
 /-- Dispatch cannot be treated as compliant if the receiving official makes
@@ -6110,7 +6110,7 @@ example :
         personReassuredReportTakenSeriouslyAndInvestigated := False
         incidentReportedToService := True
         personTurnedAway := False
-        noComplainantTurnedAway := False } := by
+        personTurnedAway := False } := by
   simp [NIComplaintIntakeDispatchCompliant]
 
 
