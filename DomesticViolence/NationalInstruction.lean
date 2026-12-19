@@ -1328,11 +1328,11 @@ structure NIComplaintIntakeDispatchFacts where
   crewInformedWhetherRespondentHasFirearm : Prop
   complainantReportsInPersonAtCSC : Prop
   paragraph9_2_a_to_dStepsTaken : Prop
+  incidentReportedToService : Prop
   reportMadeToMember : Prop
   personTreatedProfessionally : Prop
   personReassuredReportTakenSeriouslyAndInvestigated : Prop
   personTurnedAway : Prop
-  actionTakenUnderParagraph8 : Prop
 
 def NIComplaintIntakeDispatchCompliant
     (f : NIComplaintIntakeDispatchFacts) : Prop :=
@@ -1346,10 +1346,10 @@ def NIComplaintIntakeDispatchCompliant
        f.crewInformedWhetherRespondentHasFirearm)) ∧
   (f.complainantReportsInPersonAtCSC →
     f.paragraph9_2_a_to_dStepsTaken) ∧
+  (f.incidentReportedToService → ¬ f.personTurnedAway) ∧
   (f.reportMadeToMember →
     (f.personTreatedProfessionally ∧
-      f.personReassuredReportTakenSeriouslyAndInvestigated ∧
-      ¬ f.personTurnedAway ∧ f.actionTakenUnderParagraph8))
+      f.personReassuredReportTakenSeriouslyAndInvestigated))
 
 /-- Topic 8(5)(c): the identity of an adult reporter is confidential. -/
 structure NIAdultReporterConfidentialityFacts where
