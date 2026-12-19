@@ -1,6 +1,6 @@
 # Section 1 statutory-definition coverage matrix
 
-**Primary source:** Domestic Violence Act 116 of 1998, s 1(1)–(2), in `source/domestic-violence-act-116-of-1998.md`. Audit date: 19 December 2026.
+**Primary source:** Domestic Violence Act 116 of 1998, s 1(1)–(2), in `source/domestic-violence-act-116-of-1998.md`. Audit date: 20 December 2026.
 
 All 52 defined terms in the repository's consolidated section 1 text now have a corresponding Lean semantic declaration, type, predicate or explicit cross-reference. The prior matrix omitted “capture”; its existing Lean anchor is `IsDvaCapture`. The matrix records the implementation location; it does not claim that every incorporated external definition is current or that every cross-section use has been reconciled.
 
