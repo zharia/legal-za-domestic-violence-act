@@ -28,7 +28,7 @@ The same implementation file also contains a separate section 4A model:
 - The discretionary notice-issuing gateway requires sworn/affirmed information supporting both reasonable grounds to believe the parties share a joint residence and reasonable grounds to suspect a threat to personal safety.
 - Monitoring terms preserve a specified period and conditions, distinguish electronic contacts and residence visits, and require private access if the member is prevented from seeing the complainant. Force is not treated as mandatory: if force is used to overcome resistance, it must be reasonably necessary.
 - The notice is served on the station commander and respondent, while the electronic-contact annexure is withheld from the respondent.
-- Clerk notification, certified-copy delivery and repository records are separately represented. At expiry, the station commander or delegate must file the prescribed report. The National Commissioner consultation/issuance duty is also represented.
+- Clerk notification of the outcome, certified-copy delivery on issue, separate notification after service/return, and repository records are separately represented. The certified-copy duty is not incorrectly conditioned on respondent service. At expiry, the station commander or delegate must file the prescribed report. The National Commissioner consultation/issuance duty is also represented.
 
 ## Important boundaries
 
