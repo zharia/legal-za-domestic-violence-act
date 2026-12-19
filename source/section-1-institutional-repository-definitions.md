@@ -1,0 +1,35 @@
+# Section 1 — institutional, prescribed-matter and repository definitions
+
+**Audit date:** 19 December 2026  
+**Primary source:** Domestic Violence Act 116 of 1998, s 1(1), official Justice consolidation updated to GG 48419 (14 April 2023), especially the definitions of “capture”, “clerk of the court”, “court”, “Director-General”, “integrated electronic repository”, “Minister”, “peace officer”, “prescribed”, “protection order”, “sheriff” and “social worker”.
+
+## Formalised imported definitions
+
+| DVA term | Exact statutory qualification represented |
+|---|---|
+| Court | Magistrates' court for a district contemplated by the Magistrates' Courts Act 1944. |
+| Clerk of the court | Clerk appointed under s 13 of the Magistrates' Courts Act, including an assistant clerk so appointed. |
+| Sheriff | Sheriff appointed under s 2(1) of the Sheriffs Act 1986, or acting sheriff appointed under s 5(1). |
+| Social worker | Person registered under s 17 of the Social Service Professions Act 1978. |
+| Peace officer | Person who qualifies as a peace officer under s 1 of the Criminal Procedure Act 1977. |
+| SAPS member | Member within s 1 of the South African Police Service Act 1995. |
+| Director-General | Director-General: Justice and Constitutional Development. |
+| Minister | Cabinet member responsible for administration of justice. |
+
+The model does not duplicate or reinterpret the external Acts' substantive qualification rules. It treats them as externally evidenced predicates and keeps each incorporation tied to its specific statutory provision.
+
+## Repository and defined legal terms
+
+“Capture” is represented as storing a document in the integrated electronic repository using both the manner and format provided for in directives under s 6A(3)(i). It is not modelled as an arbitrary upload. The integrated repository predicate is tied to its statutory purpose: domestic-violence protection orders. This is a definition-level model; it does not deem s 6A commenced. The separate commencement gate remains controlling.
+
+“Prescribed” is represented as a matter provided for by a regulation made under s 19. “This Act” includes regulations.
+
+“Protection order” is context-sensitive: it covers an order issued under s 5 or s 6, but when the term is used in s 6 an interim protection order is excluded. The model preserves that contextual qualification rather than treating every interim order as a final order.
+
+## Verification
+
+DomesticViolence/Definitions.lean adds the corresponding qualification structures and predicates. DomesticViolence/Verification.lean includes positive/negative tests for district-court scope, assistant-clerk and acting-sheriff routes, external registration/office predicates, capture's manner/format/storage conditions, repository purpose and the section 6 contextual exclusion for interim orders.
+
+## Boundaries
+
+The incorporated external legal tests remain evidence inputs: the Magistrates' Courts Act, Sheriffs Act, Social Service Professions Act, Criminal Procedure Act and SAPS Act each require current-version and provision-level analysis under E1–E2. The identity and appointment of the current Director-General and Minister remain effective-dated office-holder matters; A4 addresses the ministerial portfolio transfer, not every office-holder succession. Section 6A's not-yet-verified commencement status remains separate from this definitional model.
