@@ -825,3 +825,6 @@ The previous exact-commit runs failed successively on stale s 2A theorem project
 
 
 **Final actor-gate regression adjustment:** run [50500923102](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50500923102) exposed one remaining simplification gap in the section 2B no-knowledge negative case after the new role-specific predicate was introduced. The regression now unfolds `AdultReporterDetermined` explicitly. Latest code commit: `e643d9f16decabad0f24dd1fc57df82ac2e06c07`; exact-head CI [run 50501026834](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501026834) is queued. The preceding build succeeded; the executable inventory reached the verification module and failed only at that remaining regression proof.
+
+
+**Verification passed:** exact code commit `f1f0a91186a5565b3211dbbf493fbaee94a5d7b8` passed pinned Lean CI [run 50501026834](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501026834). Both `lake build` and `lake exe dvaFormalisation` completed successfully; whitespace and proof-hole checks also passed. This verifies the code head only. Subsequent documentation-only README and issue-ledger commits do not alter that Lean source.
