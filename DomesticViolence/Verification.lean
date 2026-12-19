@@ -1977,6 +1977,10 @@ example :
       { form1ReasonablyPossibleToProvide := True
         form1HandedToComplainant := True
         complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := True
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
         route := .officialLanguageMemberSpeaks
         officialLanguageTranslationUsed := True
         form1HandedInChosenOfficialLanguage := True
@@ -1999,6 +2003,10 @@ example :
       { form1ReasonablyPossibleToProvide := True
         form1HandedToComplainant := True
         complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
         route := .officialLanguageInterpreterFoundAfterSearch
         officialLanguageTranslationUsed := True
         form1HandedInChosenOfficialLanguage := False
@@ -2021,6 +2029,10 @@ example :
       { form1ReasonablyPossibleToProvide := True
         form1HandedToComplainant := True
         complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
         route := .officialLanguageNoInterpreterFound
         officialLanguageTranslationUsed := True
         form1HandedInChosenOfficialLanguage := False
@@ -2043,6 +2055,10 @@ example :
       { form1ReasonablyPossibleToProvide := True
         form1HandedToComplainant := True
         complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := True
+        communicatorAvailable := False
         route := .nonOfficialLanguageMemberCommunicates
         officialLanguageTranslationUsed := False
         form1HandedInChosenOfficialLanguage := False
@@ -2054,6 +2070,59 @@ example :
         contentsConveyedByMemberInNonOfficialLanguage := True
         communicatorRequestedToConvey := False
         communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+
+/-- If an official-language interpreter is already available and the
+member cannot explain the notice, the interpreter is requested to do so. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := True
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := False
+        route := .officialLanguageInterpreterAvailable
+        officialLanguageTranslationUsed := True
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := True
+        interpreterExplainedContents := True
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := False
+        communicatorConveyedContents := False
+        reasonableStepsToFindCommunicator := False
+        communicatorFound := False } := by
+  simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
+
+/-- A non-official-language communicator is requested when available and
+the member cannot communicate directly in that language. -/
+example :
+    NIForm1LanguageCompliant
+      { form1ReasonablyPossibleToProvide := True
+        form1HandedToComplainant := True
+        complainantLanguageAscertained := True
+        memberCanExplainOfficialLanguage := False
+        interpreterAvailable := False
+        memberCanCommunicateNonOfficialLanguage := False
+        communicatorAvailable := True
+        route := .nonOfficialLanguageCommunicatorAvailable
+        officialLanguageTranslationUsed := False
+        form1HandedInChosenOfficialLanguage := False
+        contentsExplainedByMember := False
+        interpreterRequestedToExplain := False
+        interpreterExplainedContents := False
+        reasonableStepsToFindInterpreter := False
+        interpreterFound := False
+        contentsConveyedByMemberInNonOfficialLanguage := False
+        communicatorRequestedToConvey := True
+        communicatorConveyedContents := True
         reasonableStepsToFindCommunicator := False
         communicatorFound := False } := by
   simp [NIForm1LanguageCompliant, NIForm1LanguageRouteCompliant]
