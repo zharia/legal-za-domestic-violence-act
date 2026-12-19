@@ -975,3 +975,10 @@ Added `DomesticViolence/NationalInstructionFrontMatter.lean`. Topics 1–2 now h
 C8 remains partial: topics 6–21 still need paragraph-level completion; topic 5's external enactment references need version verification and independent legal review; the three recorded instruction/Act discrepancies remain unresolved.
 
 **Code commits:** `44ca7babbd0fa107492c963528657ca7c5ab80d6`, `564eb2b77695a13e70623f9d2d4631624b33d439`, `e3e6028dc60a7fd8672aa470376e1f7c3f605460`, `e1b3c6bf8af0672e237851a9d0b7b57ba74d49db`, `3bf6c7477c9f5069b60822ae9cb59871387a2acd`, `ff93be2fd78db3db4b4ec4780d1cf93e062f0048`, `22b7516086998899e743c63ad3e1d070b8b44c44`, `c96a0b7319b88d6826b269448d1e9a76a53f2b17`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topics 9–10 expanded (19 December 2026)
+
+Expanded `NationalInstruction.lean` with the topic 9 member scene-attendance duties and topic 10 scene-safety branches. The model now preserves the qualified "should not go alone" recommendation; outside/inside-building interview and danger branches; post-entry SAPS 206 recording and withdrawal/reasons; separate discretionary and mandatory arrest thresholds, attributed to the SAPS member; the all-suspected-respondents rule; and both topic 10(4) weapon-seizure grounds, statutory purpose, licence checking and unlicensed-firearm charge recording. Added positive, negative and conditional-path regressions. The topic register marks 9–10 as expanded operational clusters, not completed topics. Updated the source audit, C8 checklist, traceability and README.
+
+**Code commits:** `eb3733674735e3472809cb0cdc183d92f0a09043`, `4058a3c92d567d09cbead4556348840001ebd482`, `17140e7d4f5c3647284a11fa6df9cb11a29df87d`, `7aad4553eac080f1465d232c31d0a30f069ca1fd`, `3d514ecba5a8b62d4c7b631605762251433572bf`. Exact-head CI pending.
