@@ -56,3 +56,18 @@ The Minister's 3 December 2025 statement is recorded as a confirmed tabling asse
 ## 5. Section 18(5) deadline correction
 
 The controlling date is the principal Act's commencement, 15 December 1999, not the general commencement of Act 14 of 2021 on 14 April 2023. The corrected six-month first-submission deadline is 15 June 2000. The six-monthly Secretariat and National Commissioner reporting obligations remain separate recurring duties. See source/section18-reporting-obligations.md for the complete statutory interpretation, model correction and remaining historical evidence requirements.
+
+
+### 2.3 Earlier evidence of a Domestic Violence prosecutorial directive
+
+A 2003 National Assembly debate (18 March 2003) refers to a “National Directive on Domestic Violence” and describes its purpose as extending the prosecutorial role to assisting victims and advising them on relief under the Act. This is affirmative historical evidence that a Domestic Violence prosecutorial directive was known by 2003, before the later 2025 tabling statement.
+
+Official/parliamentary debate record:
+https://www.hansards.org.za/parliamentary/2003/national-assembly/parliamentary-debates-NA-2003-03-18
+
+The Department of Justice 1999 annual report on court efficiency records “National Prosecution Policy and Directives” as a workstream receiving urgent attention before implementation of the Act. This supports contemporaneous development activity but does not prove the final text, NDPP issue date, tabling date or completion of the section 18(5)(a) duty.
+
+Official Justice annual-report record:
+https://www.justice.gov.za/reportfiles/1999reports/courtefficiency/1999_courtsefficiency2.htm
+
+Neither source, alone or together, proves that the first policy/directives were submitted to Parliament by 15 June 2000. They also do not establish whether the 2003 “National Directive” is identical to, or a later iteration of, the Part 28 directives tabled in 2025. The full text and submission record remain necessary.
