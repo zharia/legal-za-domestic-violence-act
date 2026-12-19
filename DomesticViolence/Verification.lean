@@ -2023,8 +2023,8 @@ example :
 is met for multiple respondents, all must be arrested. -/
 example :
     NIArrestAtSceneCompliant
-      { personIsOrWasInDomesticRelationship := False
-        offenceAgainstComplainant := False
+      { personIsOrWasInDomesticRelationship := True
+        offenceAgainstComplainant := True
         respondentAtScene := True
         reasonableSuspicionAssessment := {
           basis := {
@@ -2049,8 +2049,8 @@ example :
 suspected respondents is left unarrested. -/
 example :
     ¬ NIArrestAtSceneCompliant
-      { personIsOrWasInDomesticRelationship := False
-        offenceAgainstComplainant := False
+      { personIsOrWasInDomesticRelationship := True
+        offenceAgainstComplainant := True
         respondentAtScene := True
         reasonableSuspicionAssessment := {
           basis := {
@@ -2067,6 +2067,33 @@ example :
         sceneSecured := True
         separationNecessary := True
         complainantAndRespondentSeparated := True } := by
+  simp [NIArrestAtSceneCompliant, NIParagraph10_3cMandatoryArrestRequired,
+    NIParagraph10_3bDiscretionaryArrestAvailable,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- The mandatory-arrest route cannot be triggered by violence
+unconnected to the complainant; respondent status and the offence-against-
+complainant condition are cumulative gateways. -/
+example :
+    ¬ NIArrestAtSceneCompliant
+      { personIsOrWasInDomesticRelationship := True
+        offenceAgainstComplainant := False
+        respondentAtScene := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        offenceContainsElementOfViolence := True
+        moreThanOneRespondentSuspected := False
+        respondentArrestedWithoutWarrant := True
+        allSuspectedRespondentsArrested := False
+        sceneSecured := True
+        separationNecessary := False
+        complainantAndRespondentSeparated := False } := by
   simp [NIArrestAtSceneCompliant, NIParagraph10_3cMandatoryArrestRequired,
     NIParagraph10_3bDiscretionaryArrestAvailable,
     ReasonableSuspicionAssessment.SAPSMemberDetermined]
