@@ -352,15 +352,23 @@ area. Section 25(1A) supplies the defined cross-jurisdiction exception for
 the offences listed in CPA s 21(1A)(a)-(d). -/
 structure NIChapter2Section25WarrantAssessment where
   informationOnOath : Prop
+  reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting : Prop
   reasonableGroundsOffenceOrPreparationAtPremises : Prop
   withinIssuingAuthorityArea : Prop
   section21_1AListedOffence : Prop
 
+def NIChapter2Section25WarrantAssessment.SubstantiveGrounds
+    (a : NIChapter2Section25WarrantAssessment) : Prop :=
+  a.reasonableGroundsStateSecurityOrLawAndOrderThreatenedByMeeting ∨
+    a.reasonableGroundsOffenceOrPreparationAtPremises
+
+def NIChapter2Section25WarrantAssessment.TerritorialCompetence
+    (a : NIChapter2Section25WarrantAssessment) : Prop :=
+  a.withinIssuingAuthorityArea ∨ a.section21_1AListedOffence
+
 def NIChapter2Section25WarrantAssessment.Available
     (a : NIChapter2Section25WarrantAssessment) : Prop :=
-  a.informationOnOath ∧
-    a.reasonableGroundsOffenceOrPreparationAtPremises ∧
-    (a.withinIssuingAuthorityArea ∨ a.section21_1AListedOffence)
+  a.informationOnOath ∧ a.SubstantiveGrounds ∧ a.TerritorialCompetence
 
 /-- CPA s 25(1)(i)-(iii) limits execution to a reasonable time and the
 specified investigation/prevention, section 20 search and consequential
@@ -378,11 +386,15 @@ structure NIChapter2Section25Execution where
 
 def NIChapter2Section25Execution.PurposeCompliant
     (a : NIChapter2Section25Execution) : Prop :=
-  a.investigationOrPreventionPurpose ∨
+  (a.investigationOrPreventionPurpose ∨
     (a.searchForSection20Article ∧
       a.section20ArticleGrounds.Satisfied ∧
-      a.reasonableGroundsArticleAtPremises ∧
-      (a.seizureOfArticleFound → a.articleFoundByAuthorisedSearch))
+      a.reasonableGroundsArticleAtPremises)) ∧
+    (a.seizureOfArticleFound →
+      (a.searchForSection20Article ∧
+        a.section20ArticleGrounds.Satisfied ∧
+        a.reasonableGroundsArticleAtPremises ∧
+        a.articleFoundByAuthorisedSearch))
 
 /-- CPA s 25(3) permits warrantless action under s 25(1)(i)-(iii) only
 where the police official reasonably believes both that a warrant would
@@ -420,7 +432,9 @@ def NIChapter2PremisesEntryAssessment.Compliant
     ((a.warrantIssued ∧ a.warrantAssessment.Available ∧
         a.execution.entryAtReasonableTime ∧
         a.execution.PurposeCompliant) ∨
-      a.warrantlessAssessment.Available)
+      (a.warrantAssessment.SubstantiveGrounds ∧
+        a.warrantAssessment.TerritorialCompetence ∧
+        a.warrantlessAssessment.Available))
 
 /-- Section 25 authority is relevant only where premises entry is
 actually attempted. It includes both a valid s 25(1) warrant route and the
