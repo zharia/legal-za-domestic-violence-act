@@ -223,7 +223,7 @@ def nationalInstruction7TopicEntries : List NationalInstructionTopicEntry :=
   , ⟨18,"Record and reporting of complaints against members for failure to comply",50,52,.expandedOperationalClusters⟩
   , ⟨19,"Reporting on incidents of domestic violence",52,53,.expandedOperationalClusters⟩
   , ⟨20,"Incidents of domestic violence where a member is involved",54,56,.expandedOperationalClusters⟩
-  , ⟨21,"Implementation",57,57,.selectedOperationalClusters⟩
+  , ⟨21,"Implementation",57,57,.expandedOperationalClusters⟩
   ]
 
 theorem national_instruction_topics_17_18_and_20_coverage :
@@ -251,12 +251,12 @@ theorem national_instruction_topics_one_to_five_front_matter_covered :
     (nationalInstruction7TopicEntries.take 5).all
       (fun topic => topic.coverage = .frontMatterAndDefinitionCrosswalk) = true := by decide
 
-theorem national_instruction_topics_nine_through_sixteen_and_nineteen_expanded :
+theorem national_instruction_topics_nine_through_sixteen_nineteen_and_twentyone_expanded :
     (nationalInstruction7TopicEntries.filter
       (fun topic => topic.number = 9 ∨ topic.number = 10 ∨
         topic.number = 11 ∨ topic.number = 12 ∨ topic.number = 13 ∨
         topic.number = 14 ∨ topic.number = 15 ∨ topic.number = 16 ∨
-        topic.number = 19)).all
+        topic.number = 19 ∨ topic.number = 21)).all
       (fun topic => topic.coverage = .expandedOperationalClusters) = true := by decide
 
 theorem national_instruction_topic_pages_within_source :
