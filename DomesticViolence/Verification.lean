@@ -1810,3 +1810,39 @@ example (a : Section2AssistanceAssessment)
       a h hPossible).2.1
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 complainant, respondent and third-party actor boundaries -/
+
+example :
+    let relationship : DomesticRelationship :=
+      { complainant := 1, respondent := 2, basis := .marriage }
+    let childAssessment : ComplainantDefinitionAssessment :=
+      { person := 3
+        principalComplainant := 1
+        principalRelationship := relationship
+        principalSubjectedOrAllegedlySubjected := True
+        personIsChildInCareOfPrincipal := True }
+    childAssessment.Qualifies := by
+  simp [ComplainantDefinitionAssessment.Qualifies]
+
+example :
+    let relationship : DomesticRelationship :=
+      { complainant := 1, respondent := 2, basis := .marriage }
+    let respondentAssessment : RespondentDefinitionAssessment :=
+      { person := 2
+        relationship := relationship
+        committedOrAllegedlyCommittedAct := False
+        usedOrAllegedlyUsedThirdPartyActor := True }
+    respondentAssessment.Qualifies := by
+  simp [RespondentDefinitionAssessment.Qualifies]
+
+example (a : ThirdPartyActorDefinitionAssessment)
+    (hDomestic : a.isOrWasInDomesticRelationshipWithComplainant) :
+    ¬ a.Qualifies := by
+  intro h
+  exact h.1 hDomestic
+
+end DomesticViolenceAct
