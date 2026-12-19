@@ -18,15 +18,15 @@ inductive Section7Prohibition
 
 structure Section7ProhibitionFacts where
   prohibition : Section7Prohibition
-  sharedResidenceEntryProhibition : Prop
   bestInterestsOfComplainant : Prop
 
 def Section7ProhibitionPermitted (f : Section7ProhibitionFacts) : Prop :=
-  f.sharedResidenceEntryProhibition → f.bestInterestsOfComplainant
+  (f.prohibition = .enteringSharedResidence) →
+    f.bestInterestsOfComplainant
 
 theorem section7_sharedResidenceExclusionRequiresBestInterests
     (f : Section7ProhibitionFacts)
-    (hShared : f.sharedResidenceEntryProhibition)
+    (hShared : f.prohibition = .enteringSharedResidence)
     (h : Section7ProhibitionPermitted f) :
     f.bestInterestsOfComplainant := h hShared
 
@@ -60,9 +60,12 @@ judgment of a magistrates' court. -/
 structure Section7EmergencyReliefFacts where
   reliefOrdered : Prop
   financialNeedsAndResourcesOfBothConsidered : Prop
+  hasEffectAsCivilJudgmentOfMagistratesCourt : Prop
 
 def Section7EmergencyReliefPermitted (f : Section7EmergencyReliefFacts) : Prop :=
-  f.reliefOrdered → f.financialNeedsAndResourcesOfBothConsidered
+  f.reliefOrdered →
+    (f.financialNeedsAndResourcesOfBothConsidered ∧
+      f.hasEffectAsCivilJudgmentOfMagistratesCourt)
 
 /-- Section 7(4A): substance-abuse enquiry referral is available only on
 evidence at a section 6 hearing supporting the statutory probability
@@ -75,9 +78,9 @@ structure Section7SubstanceAbuseReferralFacts where
 
 def Section7SubstanceAbuseReferralPermitted
     (f : Section7SubstanceAbuseReferralFacts) : Prop :=
-  f.evidenceAdducedAtSection6Hearing ∧
-    f.probablyPersonContemplatedBySection33_1 ∧
-    (f.courtOrdersAppearanceBeforeSpecifiedMagistratesCourt →
+  f.courtOrdersAppearanceBeforeSpecifiedMagistratesCourt →
+    (f.evidenceAdducedAtSection6Hearing ∧
+      f.probablyPersonContemplatedBySection33_1 ∧
       f.specifiedDateAndTime)
 
 /-- Section 7(5): complainant/related-person address and contact details
@@ -86,6 +89,7 @@ addresses have the stronger bar pending a children's court inquiry. -/
 structure Section7AddressProtectionFacts where
   natureOfOrderNecessitatesDisclosure : Prop
   addressOrContactDetailsIncluded : Prop
+  safetyDirectionsNeeded : Prop
   safetyDirectionIssuedWhereNeeded : Prop
   complainantOrRelatedPersonIsChild : Prop
   childrensCourtInquiryHeld : Prop
@@ -95,6 +99,7 @@ def Section7AddressProtectionCompliant
     (f : Section7AddressProtectionFacts) : Prop :=
   (f.addressOrContactDetailsIncluded →
     f.natureOfOrderNecessitatesDisclosure) ∧
+  (f.safetyDirectionsNeeded → f.safetyDirectionIssuedWhereNeeded) ∧
   (f.complainantOrRelatedPersonIsChild →
     (f.childrensCourtInquiryHeld ∨
       ¬ f.childPhysicalHomeOrWorkAddressDisclosed))
@@ -270,11 +275,11 @@ structure Section9ForfeitureFacts where
   forfeitureInInterestOfSafety : Prop
   courtOrdersForfeitureToState : Prop
 
-def Section9ForfeiturePermitted (f : Section9ForfeitureFacts) : Prop :=
-  f.weaponIsOtherWeapon ∧
-    (f.valueBelowGazettedThreshold ∨ f.noReturnOrderWithin12Months ∨
-      f.forfeitureInInterestOfSafety) →
-      f.courtOrdersForfeitureToState
+def Section9ForfeitureOrderLawful (f : Section9ForfeitureFacts) : Prop :=
+  f.courtOrdersForfeitureToState →
+    (f.weaponIsOtherWeapon ∧
+      (f.valueBelowGazettedThreshold ∨ f.noReturnOrderWithin12Months ∨
+        f.forfeitureInInterestOfSafety))
 
 /-- Section 9(4): on a final order, the clerk informs the station commander
 and National Commissioner; the station commander checks firearm authority,
