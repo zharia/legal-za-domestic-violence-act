@@ -99,3 +99,30 @@ Source:
 https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2a6d36pv4rux5gj3tkjgzfvztqc.pdf (printed page 499; PDF page 22).
 
 Together with Question Paper No. 11 (questions 1875 and 1876 to Communications and Digital Technologies and Health), these questions cover four of the five section 18B departments. They are evidence of parliamentary scrutiny and unresolved questions, not answers, admissions or proof that any named DG failed to comply. No corresponding official answers or underlying section 19A reports were located in the targeted search.
+
+
+### 4.3 Additional parliamentary questions — National Assembly Question Paper No. 10 of 2026
+
+Question Paper No. 10, dated 20 March 2026, contains:
+- Question 1500 (NW1688E), to the Minister of Basic Education; and
+- Question 1501 (NW1689E), to the Minister of Higher Education.
+
+Both ask whether the relevant department tabled the section 18B directives within the twelve-month period and whether a formal section 19A non-compliance report was tabled.
+
+Official source (printed p. 499; PDF page 22):
+https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2a6d36pv4rux5gj3tkjgzfvztqc.pdf
+
+### 4.4 Combined scope of 2026 parliamentary scrutiny
+
+Question Paper No. 10 (20 March 2026) asks Basic Education and Higher Education (questions 1500–1501). Question Paper No. 11 (27 March 2026) asks Communications and Digital Technologies and Health (questions 1875–1876). These four questions establish parliamentary scrutiny of four of the five s 18B issuing departments. They do not establish whether any department complied or failed, nor whether the relevant DGs filed reports.
+
+The Social Development DG and the s 18A Justice DG are not addressed by these four questions. No conclusion is drawn about their compliance or reporting status.
+
+### 4.5 Ministerial statement on prosecutorial directives is a separate instrument
+
+On 3 December 2025, the Minister stated in the National Assembly that she had tabled the National Policy Directives on Domestic Violence for prosecutors during 2025. That statement concerns the section 18(2) prosecutorial directives, not the six section 18A/18B DGs' section 19A(1) submission/reporting regime, and not the Minister's separate section 19A(2) regulations regime.
+
+Official source:
+https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+
+This statement is not treated as a substitute for the exact parliamentary paper, tabling date, full Part 28 text or any section 19A failure report.
