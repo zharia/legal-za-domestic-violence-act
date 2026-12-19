@@ -186,10 +186,14 @@ relationship, and mandatory arrest for its stated violence-element
 threshold. These are SAPS-member suspicion predicates, kept distinct from
 the Act's separately modelled peace-officer reasonable-grounds belief. -/
 structure NIArrestAtSceneFacts where
+  memberAttendsScene : Prop
   personIsOrWasInDomesticRelationship : Prop
+  actOfDomesticViolence : Prop
+  offenceConstitutesOffenceInLaw : Prop
   offenceAgainstComplainant : Prop
   respondentAtScene : Prop
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
+  statutoryReasonableBeliefAssessment : ReasonableBeliefAssessment
   offenceContainsElementOfViolence : Prop
   moreThanOneRespondentSuspected : Prop
   respondentArrestedWithoutWarrant : Prop
@@ -198,19 +202,60 @@ structure NIArrestAtSceneFacts where
   separationNecessary : Prop
   complainantAndRespondentSeparated : Prop
 
-def NIParagraph10_3bDiscretionaryArrestAvailable
+/-- The Instruction's paragraph 10(3)(b) formulation: member suspicion
+about any offence against a person in or formerly in a domestic relationship. -/
+def NIParagraph10_3bInstructionThreshold
     (f : NIArrestAtSceneFacts) : Prop :=
   f.personIsOrWasInDomesticRelationship ∧
     f.offenceAgainstComplainant ∧
-    f.reasonableSuspicionAssessment.SAPSMemberDetermined
+    f.reasonableSuspicionAssessment.Valid ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember
 
-def NIParagraph10_3cMandatoryArrestRequired
+/-- Domestic Violence Act s 3(1), as substituted with effect from 14 April
+2023: the peace officer attends the incident scene and reasonably suspects
+an act of domestic violence which constitutes an offence in law. -/
+def DVASection3_1ArrestPowerAvailable
+    (f : NIArrestAtSceneFacts) : Prop :=
+  f.memberAttendsScene ∧ f.actOfDomesticViolence ∧
+    f.offenceConstitutesOffenceInLaw ∧
+    f.reasonableSuspicionAssessment.Valid ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember
+
+/-- The discretionary Instruction route is retained, but cannot be treated
+as a statutory arrest power unless the distinct s 3(1) conditions also hold. -/
+def NIParagraph10_3bDiscretionaryArrestAvailable
+    (f : NIArrestAtSceneFacts) : Prop :=
+  NIParagraph10_3bInstructionThreshold f ∧
+    DVASection3_1ArrestPowerAvailable f
+
+/-- The Instruction's paragraph 10(3)(c) wording is a suspicion threshold.
+It is deliberately not equated with the Act's reasonable-grounds-belief test. -/
+def NIParagraph10_3cInstructionThreshold
     (f : NIArrestAtSceneFacts) : Prop :=
   f.personIsOrWasInDomesticRelationship ∧
     f.offenceAgainstComplainant ∧
     f.respondentAtScene ∧
     f.offenceContainsElementOfViolence ∧
-    f.reasonableSuspicionAssessment.SAPSMemberDetermined
+    f.reasonableSuspicionAssessment.Valid ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember
+
+/-- Domestic Violence Act s 3(2) requires a peace officer's reasonable
+grounds belief, not merely the Instruction's reasonable-suspicion wording. -/
+def DVASection3_2ArrestRequired
+    (f : NIArrestAtSceneFacts) : Prop :=
+  f.memberAttendsScene ∧ f.respondentAtScene ∧
+    f.actOfDomesticViolence ∧
+    f.offenceContainsElementOfViolence ∧
+    f.statutoryReasonableBeliefAssessment.Valid ∧
+    f.statutoryReasonableBeliefAssessment.decisionMaker = .sapsMember
+
+/-- Mandatory arrest compliance requires both the Instruction's stated
+suspicion condition and the Act's separate reasonable-grounds-belief
+condition. The different legal standards remain separately inspectable. -/
+def NIParagraph10_3cMandatoryArrestRequired
+    (f : NIArrestAtSceneFacts) : Prop :=
+  NIParagraph10_3cInstructionThreshold f ∧
+    DVASection3_2ArrestRequired f
 
 def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
   f.sceneSecured ∧
@@ -223,9 +268,43 @@ def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
         (f.moreThanOneRespondentSuspected →
           f.allSuspectedRespondentsArrested)))
 
+/-- Firearms Control Act s 110(1) applies Chapter 2 of the Criminal
+Procedure Act to entry, search and seizure. Section 22 therefore supplies
+the separate warrantless-search gateways: consent, or reasonable grounds
+that a warrant would issue and delay would defeat the search. -/
+structure NIChapter2WarrantlessSearchAssessment where
+  consentToSearchAndSeizure : Prop
+  reasonableGroundsWarrantWouldIssue : Prop
+  delayWouldDefeatObjectOfSearch : Prop
+
+def NIChapter2WarrantlessSearchAssessment.Available
+    (a : NIChapter2WarrantlessSearchAssessment) : Prop :=
+  a.consentToSearchAndSeizure ∨
+    (a.reasonableGroundsWarrantWouldIssue ∧
+      a.delayWouldDefeatObjectOfSearch)
+
+/-- Criminal Procedure Act s 27 governs force against resistance during a
+lawful search/entry: force must be reasonably necessary and ordinarily
+follows audible demand and notice of purpose. Section 27(2) disapplies that
+proviso where there are reasonable grounds to think the article may be
+destroyed or disposed of if the demand is made. -/
+structure NIChapter2ForceAssessment where
+  forceUsedAgainstResistance : Prop
+  forceReasonablyNecessary : Prop
+  audibleDemandAndPurposeNotice : Prop
+  reasonableGroundsArticleMayBeDestroyedOrDisposed : Prop
+
+def NIChapter2ForceAssessment.Compliant
+    (a : NIChapter2ForceAssessment) : Prop :=
+  a.forceUsedAgainstResistance →
+    (a.forceReasonablyNecessary ∧
+      (a.audibleDemandAndPurposeNotice ∨
+        a.reasonableGroundsArticleMayBeDestroyedOrDisposed))
+
 /-- Topic 10(4): the Instruction's Firearms Control Act s 110(1) seizure
 power is conditional on one of its two stated reason-to-believe grounds.
-The subsequent firearm-licence and charge-recording duties are separate. -/
+The separate CPA Chapter 2 warrantless-search and force constraints also
+apply; firearm-licence and charge-recording duties remain distinct. -/
 structure NIIncidentWeaponSeizureFacts where
   decisionMaker : OpenTexturedDecisionMaker
   memberHasReasonToBelieve : Prop
@@ -237,6 +316,8 @@ structure NIIncidentWeaponSeizureFacts where
   dependenceOnIntoxicatingLiquorOrNarcoticDrug : Prop
   searchWithoutWarrant : Prop
   seizureWithoutWarrant : Prop
+  chapter2WarrantlessSearchAssessment : NIChapter2WarrantlessSearchAssessment
+  chapter2ForceAssessment : NIChapter2ForceAssessment
   seizureForFirearmsControlAct102Purposes : Prop
   armOrAmmunitionSeized : Prop
   firearmSeized : Prop
@@ -257,7 +338,9 @@ def NIIncidentWeaponSeizureCompliant
     (f : NIIncidentWeaponSeizureFacts) : Prop :=
   ((f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) →
     (NIWeaponSeizurePowerAvailable f ∧
-      f.seizureForFirearmsControlAct102Purposes)) ∧
+      f.seizureForFirearmsControlAct102Purposes ∧
+      f.chapter2WarrantlessSearchAssessment.Available)) ∧
+  (f.chapter2ForceAssessment.Compliant) ∧
   (f.seizureWithoutWarrant → f.armOrAmmunitionSeized) ∧
   (f.firearmSeized →
     (f.armOrAmmunitionSeized ∧ f.firearmLicenceChecked ∧
