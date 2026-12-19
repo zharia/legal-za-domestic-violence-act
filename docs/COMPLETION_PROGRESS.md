@@ -1306,3 +1306,8 @@ Corrected the absolute confidentiality predicate to preserve the Domestic Violen
 
 
 **Final CI confirmation:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` completed successfully in [run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263). All steps passed, including the executable model inventory. The later changes to source audit, ontology, traceability, checklist and progress ledger are documentation-only and are not represented as exact-head CI-tested.
+
+
+### C8 — Topic 9(2)(a) assistance necessity trigger (19 December 2026)
+
+Corrected `NIMemberSceneAttendanceCompliant`: assistance is now required only where the circumstances reasonably require it. The source's "as may reasonably be required in the circumstances" standard is represented as an explicit trigger rather than an unconditional action. Added no-need, required-and-rendered, and required-but-omitted regressions. Model commit `20878885e0ed7ce0599bae62e3f5ffe6032d8f5b`; verification commit `48bde599500adbb6c1619f932192e368b05263bd`. CI pending. C8 remains open.
