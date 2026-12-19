@@ -101,3 +101,10 @@ Regulation 32 is now represented as five coordinated models:
 5. **Amended documents:** the clerk captures amended documents, updates ICMS and repository information, and captures amended documents in the regulation 9 list in the integrated repository.
 
 The Lean model keeps service actor/method, return content, deadlines, electronic proof, non-service, alternative service and amended-document capture as separate structures. The model does not assume a successful service event: successful service and non-service are alternative branches. The cross-reference to section 13(1)(b) remains an explicit external legal condition.
+
+
+## Regulation 1 — definitions, originals and electronic oath/affirmation
+
+Regulation 1 imports Act-defined terms and adds the following meanings: “electronically” includes fax, email, SMS, MMS and other social media; ICMS is the integrated case management system; material interest includes economic, financial, physical, psychological, medical or emotional wellbeing; official language is the 11-language statutory list; older person follows the sex-specific age thresholds in the Older Persons Act (male 65+, female 60+); online portal is the web-based entryway for applications and related information/documents; social media includes internet-based websites/applications and social-networking or micro-blogging tools; “the Act” is the DVA.
+
+A document is regarded as original if scanned from an original, created electronically, or uploaded to/downloaded from the integrated repository or online portal. Where a document requiring oath/affirmation is submitted electronically or through the portal, the clerk may administer the oath/affirmation by audio-visual communication, provided the document is signed before the oath/affirmation is administered. Original status does not by itself establish authenticity, signature authority, admissibility or truth.
