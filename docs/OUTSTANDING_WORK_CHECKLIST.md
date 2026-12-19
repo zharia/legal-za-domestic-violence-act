@@ -141,3 +141,6 @@ Topic 7(2)–(3) has been refined: successful acquisition of sufficient incident
 ### C8 — National Instruction topic 8(4)–(5) route refinement (19 December 2026)
 
 Added the four typed Form 2/Form 3 submission routes (hand/electronic × social worker/police official) from V04.00 printed pp. 19–20, with regressions enumerating all four. The statutory s 2A/s 2B trigger models remain canonical and distinct from the NI form/transmission layer. The five-year NI paragraph 8(5)(b) statement remains in conflict with Act s 17(4)'s three-month maximum; no attempted harmonisation. Topic 8(6)–(8), field-level form schemas, privacy/retention controls and the full paragraph crosswalk remain open.
+
+
+**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. Exact-head CI is pending.
