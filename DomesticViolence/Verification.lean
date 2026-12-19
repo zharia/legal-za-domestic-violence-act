@@ -2432,6 +2432,91 @@ example :
         nationalInstruction2Of2012VictimEmpowermentProcedureFollowed := True } := by
   simp [NIGeneralAssistanceCompliant]
 
+
+/-! ## National Instruction topics 17–18 misconduct and reporting regressions -/
+
+example :
+    (NIMisconductTopicPage 17 = [48,49,50]) ∧
+    (NIMisconductTopicPage 18 = [50,51,52]) ∧
+    NIMisconductReturnRecipients.length = 3 ∧
+    NIMisconductOutcomeCodes.length = 7 := by decide
+
+/-- Initial allegation and outcome reports use separate forms and separate
+48-hour awareness clocks, but the same three prescribed recipients. -/
+example :
+    NI508eInitialReportCompliant
+      { commanderAwareOfMisconductAllegation := True,
+        SAPS508eCompleted := True,
+        completedWithin48HoursOfAwareness := True,
+        sentToProvincialHeadVisiblePolicing := True,
+        sentToProvincialHeadDisciplineManagement := True,
+        sentToRelevantDistrictCommissioner := True } ∧
+    NI508fOutcomeReportCompliant
+      { commanderAwareOfDisciplinaryOutcome := True,
+        SAPS508fCompleted := True,
+        completedWithin48HoursOfAwareness := True,
+        sentToProvincialHeadVisiblePolicing := True,
+        sentToProvincialHeadDisciplineManagement := True,
+        sentToRelevantDistrictCommissioner := True } := by
+  exact ⟨by simp [NI508eInitialReportCompliant],
+    by simp [NI508fOutcomeReportCompliant]⟩
+
+/-- Missing any prescribed recipient defeats the corresponding report
+obligation; completing the initial report does not satisfy the outcome
+report requirement. -/
+example :
+    ¬ NI508eInitialReportCompliant
+      { commanderAwareOfMisconductAllegation := True,
+        SAPS508eCompleted := True,
+        completedWithin48HoursOfAwareness := True,
+        sentToProvincialHeadVisiblePolicing := True,
+        sentToProvincialHeadDisciplineManagement := True,
+        sentToRelevantDistrictCommissioner := False } ∧
+    ¬ NI508fOutcomeReportCompliant
+      { commanderAwareOfDisciplinaryOutcome := True,
+        SAPS508fCompleted := True,
+        completedWithin48HoursOfAwareness := True,
+        sentToProvincialHeadVisiblePolicing := True,
+        sentToProvincialHeadDisciplineManagement := False,
+        sentToRelevantDistrictCommissioner := True } := by
+  constructor <;> simp [NI508eInitialReportCompliant, NI508fOutcomeReportCompliant]
+
+/-- A continuing disciplinary matter retains its original monthly serial. -/
+example :
+    NIContinuingMisconductCaseCompliant
+      { disciplinaryProceedingsStillIncomplete := True,
+        includedInFollowingMonthReturn := True,
+        originalMonthlySerialRetained := True } ∧
+    ¬ NIContinuingMisconductCaseCompliant
+      { disciplinaryProceedingsStillIncomplete := True,
+        includedInFollowingMonthReturn := True,
+        originalMonthlySerialRetained := False } := by
+  constructor <;> simp [NIContinuingMisconductCaseCompliant]
+
+/-- The three-stage monthly return preserves the third/seventh/tenth
+working-day deadlines and both provincial reporting destinations. -/
+example :
+    NI508MonthlyReturnCompliant
+      { previousMonthMisconductAllegations := True,
+        stationReturnWithSupportingDocumentsBeforeThirdWorkingDay := True,
+        submittedToDistrictCommissioner := True,
+        districtConsolidatedReturnBeforeSeventhWorkingDay := True,
+        districtReturnSubmittedToProvincialCommissioner := True,
+        provincialConsolidatedReturnBeforeTenthWorkingDay := True,
+        provincialReturnSubmittedToProvincialSecretariat := True,
+        provincialReturnSubmittedToDivisionalCommissionerForParliament := True } ∧
+    ¬ NI508MonthlyReturnCompliant
+      { previousMonthMisconductAllegations := True,
+        stationReturnWithSupportingDocumentsBeforeThirdWorkingDay := True,
+        submittedToDistrictCommissioner := True,
+        districtConsolidatedReturnBeforeSeventhWorkingDay := True,
+        districtReturnSubmittedToProvincialCommissioner := True,
+        provincialConsolidatedReturnBeforeTenthWorkingDay := True,
+        provincialReturnSubmittedToProvincialSecretariat := True,
+        provincialReturnSubmittedToDivisionalCommissionerForParliament := False } := by
+  constructor <;> simp [NI508MonthlyReturnCompliant]
+
+
 end DomesticViolenceAct
 
 
