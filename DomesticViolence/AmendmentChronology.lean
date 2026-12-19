@@ -30,11 +30,98 @@ inductive DVAAmendmentTarget
   | section5_1A
   | section1CourtDefinition
   | section18SecretariatAndReporting
-  | remaining2021AmendmentsExcept6AAnd19A
+  | provisionLevel2021AmendmentTargets
   | section19A
   | section6A
   | section17_1_d
   deriving DecidableEq, Repr
+
+
+/-- Exact principal-Act provisions amended or inserted by sections 2–26 of
+the Domestic Violence Amendment Act 14 of 2021. The Act's section 1 is its
+arrangement-of-sections clause and is not a separate principal-Act target. -/
+inductive DVA2021AffectedProvision
+  | section1Definitions
+  | section2Duties
+  | section2AFunctionaryDuties
+  | section2BMandatoryReporting
+  | section3ArrestAndAssistance
+  | section3AEntryForEvidence
+  | section4ProtectionOrderApplication
+  | section4ASafetyMonitoringNotice
+  | section5InterimProtectionOrder
+  | section5AWitnessSubpoenas
+  | section5BECSPInformationAndRemoval
+  | section5CExistingAndReciprocalOrders
+  | section6FinalProtectionOrder
+  | section6AIntegratedRepository
+  | section7ProhibitionsAndConditions
+  | section8WarrantOfArrest
+  | section9Weapons
+  | section10VariationAndSetAside
+  | section11PublicationAndConfidentiality
+  | section12Jurisdiction
+  | section13Service
+  | section15Costs
+  | section16Regulations
+  | section17Offences
+  | section18Reporting
+  | section18ADirectivesForClerks
+  | section18BDepartmentalDirectives
+  | section19RegulationsAndPrescribedMatters
+  | section19AParliamentarySubmissionAndFailureReports
+  deriving DecidableEq, Repr
+
+structure DVA2021AmendmentMapEntry where
+  amendmentActSection : Nat
+  principalActTargets : List DVA2021AffectedProvision
+  deriving DecidableEq, Repr
+
+def dva2021AmendmentMap : List DVA2021AmendmentMapEntry :=
+  [ ⟨2,[.section1Definitions]⟩
+  , ⟨3,[.section2Duties]⟩
+  , ⟨4,[.section2AFunctionaryDuties,.section2BMandatoryReporting]⟩
+  , ⟨5,[.section3ArrestAndAssistance]⟩
+  , ⟨6,[.section3AEntryForEvidence]⟩
+  , ⟨7,[.section4ProtectionOrderApplication]⟩
+  , ⟨8,[.section4ASafetyMonitoringNotice]⟩
+  , ⟨9,[.section5InterimProtectionOrder]⟩
+  , ⟨10,[.section5AWitnessSubpoenas,.section5BECSPInformationAndRemoval,
+        .section5CExistingAndReciprocalOrders]⟩
+  , ⟨11,[.section6FinalProtectionOrder]⟩
+  , ⟨12,[.section6AIntegratedRepository]⟩
+  , ⟨13,[.section7ProhibitionsAndConditions]⟩
+  , ⟨14,[.section8WarrantOfArrest]⟩
+  , ⟨15,[.section9Weapons]⟩
+  , ⟨16,[.section10VariationAndSetAside]⟩
+  , ⟨17,[.section11PublicationAndConfidentiality]⟩
+  , ⟨18,[.section12Jurisdiction]⟩
+  , ⟨19,[.section13Service]⟩
+  , ⟨20,[.section15Costs]⟩
+  , ⟨21,[.section16Regulations]⟩
+  , ⟨22,[.section17Offences]⟩
+  , ⟨23,[.section18Reporting]⟩
+  , ⟨24,[.section18ADirectivesForClerks,.section18BDepartmentalDirectives]⟩
+  , ⟨25,[.section19RegulationsAndPrescribedMatters]⟩
+  , ⟨26,[.section19AParliamentarySubmissionAndFailureReports]⟩
+  ]
+
+theorem dva2021_amendment_map_has_25_amending_sections :
+    dva2021AmendmentMap.length = 25 := by decide
+
+theorem dva2021_amendment_map_covers_29_principal_act_targets :
+    (dva2021AmendmentMap.flatMap (fun e => e.principalActTargets)).length = 29 := by decide
+
+theorem dva2021_section10_inserts_5a_5b_5c :
+    (dva2021AmendmentMap.find? (fun e => e.amendmentActSection = 10)).map
+      (fun e => e.principalActTargets) =
+        some [.section5AWitnessSubpoenas,.section5BECSPInformationAndRemoval,
+          .section5CExistingAndReciprocalOrders] := by decide
+
+theorem dva2021_section24_inserts_18a_18b :
+    (dva2021AmendmentMap.find? (fun e => e.amendmentActSection = 24)).map
+      (fun e => e.principalActTargets) =
+        some [.section18ADirectivesForClerks,.section18BDepartmentalDirectives] := by decide
 
 structure DVAEnactmentEvent where
   instrument : String
@@ -70,7 +157,7 @@ def dvaEnactmentChronology : List DVAEnactmentEvent :=
       "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
   , ⟨"Domestic Violence Amendment Act 14 of 2021 (general commencement)","GG 48419",
       ⟨2023,4,14⟩,some ⟨2022,1,25⟩,some ⟨2023,4,14⟩,
-      .splitCommencement,[.remaining2021AmendmentsExcept6AAnd19A],
+      .splitCommencement,[.provisionLevel2021AmendmentTargets],
       "https://www.justice.gov.za/legislation/notices/notice2023.html"⟩
   , ⟨"Domestic Violence Amendment Act 14 of 2021 (uncommenced repository provisions)","GG 45824",
       ⟨2022,1,28⟩,some ⟨2022,1,25⟩,none,
@@ -98,10 +185,10 @@ theorem dva_amendment_2021_s6a_remains_proclamation_gated :
       event.commencementDate = none ∧
       event.targets = [.section6A] := by decide
 
-theorem dva_amendment_general_commencement_excludes_s19a :
+theorem dva_amendment_general_commencement_targets_are_mapped :
     ∃ event ∈ dvaEnactmentChronology,
       event.commencementDate = some ⟨2023,4,14⟩ ∧
-      event.targets = [.remaining2021AmendmentsExcept6AAnd19A] := by decide
+      event.targets = [.provisionLevel2021AmendmentTargets] := by decide
 
 theorem judicial_matters_2024_amends_false_declaration_offence :
     ∃ event ∈ dvaEnactmentChronology,
