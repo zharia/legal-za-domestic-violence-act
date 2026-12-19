@@ -1407,3 +1407,6 @@ The operative s 102(2)(e) firearm prior-court safeguard and the uncommenced muzz
 
 
 **CI verification:** code commit `15a0a07aeb5ea065b3d07c0c531ece337f126b68` passed the complete pinned Lean workflow in [run 50540337257](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50540337257). Pinned Lean installation, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. The preceding inventory failure was a missing `declarationIssued` field in the proposed s 102(2A) test fixture; the fixture was corrected, not bypassed. Subsequent documentation-only commits are not claimed as exact-head CI-tested until their own run completes.
+
+
+**Correction to earlier FCA entry:** this commencement audit supersedes the earlier provisional s 102(2A) treatment and the earlier description of the prior-court bar as solely an amendment. The original 2001 Act already contains the firearm-only s 102(2)(e) bar; only its extension to muzzle-loading firearms is in the uncommenced 2006 amendment. The current model and traceability table now reflect that distinction.
