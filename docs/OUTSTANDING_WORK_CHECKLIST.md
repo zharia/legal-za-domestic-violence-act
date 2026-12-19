@@ -259,3 +259,12 @@ The latest code milestone is green. Documentation-only changes after it are bein
 
 
 **CI verification:** model commit `562d2a0af78b6a9572f071480a81fb08b0df3251` and regression commit `f220a9c1030c8c613b7ba5b7222dacc1851dafed` passed the full pinned Lean workflow in [run 50518750549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50518750549). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all completed successfully. No check was bypassed. Later documentation-only commits are not claimed as exact-head CI-tested.
+
+
+### C8 — National Instruction topic 10(3)–(4): statutory arrest and firearm seizure cross-references
+
+Completed a targeted statutory reconciliation. Arrest predicates now distinguish the Instruction's suspicion formulations from amended Domestic Violence Act s 3(1) and s 3(2). In particular, the Act's mandatory s 3(2) threshold is a reasonable-grounds belief; the Instruction's “reasonably suspects” paraphrase is separately modelled and any gap is surfaced as NIParagraph10_3cInstructionStatutoryConflict. The model no longer treats the Instruction's wording as an independent statutory mandatory-arrest power. All suspected respondents remain required to be arrested once the statutory s 3(2) threshold is met.
+
+For topic 10(4), FCA s 110(1) is now treated as incorporating CPA Chapter 2, not as a free-standing warrantless search power. The model adds CPA s 20 article grounds (including the FCA s 110(2) insertion), s 22 consent/urgency gateways, and s 27 force necessity/demand/exception controls. It constrains the s 110 route to the listed FCA article scope. FCA s 102(1)(a)–(e) purpose categories are separately enumerated. The member's reason-to-believe assessment now requires a supported evidential basis and SAPS-member attribution. Added regressions for the statutory arrest-standard divergence, section 20 article basis/scope, section 22 consent and urgency, section 27 force controls, and section 102 purpose grounds.
+
+Open legal issues remain: whether NI 10(4)'s “any weapon” wording extends beyond FCA s 110(1)'s listed articles; whether inclination-to-violence or substance-dependence grounds alone satisfy CPA s 20 without the specific FCA s 110(2)/s 20(d) condition; and the Registrar's sworn-information/inquiry process under FCA s 102. These are not silently resolved by the model. Source record: SAPS NI V04.00 printed pp. 24–26; DVA s 3; CPA ss 20–22, 27; FCA ss 102, 110.
