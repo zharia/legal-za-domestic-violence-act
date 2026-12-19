@@ -3951,7 +3951,7 @@ example :
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
   simp [NIChapter2WarrantlessSearchAssessment.Available,
-    NIChapter2ArticleGrounds.Satisfied, niNoArticleGround]
+    NIChapter2ArticleGrounds.Satisfied]
 
 end DomesticViolenceAct
 
