@@ -20,6 +20,8 @@
 | s 5(8) | After complainant service/return, clerk captures that return and forwards certified order and warrant copies to the police station chosen by complainant. |
 | s 5(9) | Interim order remains in force until set aside by a competent court. |
 
+Section 5(1A) is also represented by separate Family Advocate and designated social-worker investigation gateways, preserving the circumstances-permit and child-welfare/child-protection thresholds and the external Mediation/Children's Act interfaces.
+
 The earlier generic procedure model remains in place; `DomesticViolence/InterimOrders.lean` adds the section-specific evidentiary threshold, service/administration paths, date rules and effectiveness condition.
 
 ## Section 5A — attendance of witnesses
