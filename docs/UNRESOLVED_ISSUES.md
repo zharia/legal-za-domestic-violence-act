@@ -82,3 +82,6 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 
 
 | U-037 | Critical | National Instruction 7/1999 V04.00 conflicts with enacted Act | Official 57-page SAPS V04.00 source verified. Paragraph 8(5)(b) says five years for s 2B reporting failure; DVA s 17(4) sets a three-month maximum. Paragraph 10(3)(c) says “reasonably suspects” for mandatory arrest; DVA s 3(2) uses reasonable-grounds belief. Paragraph 10(2) entry wording also differs in formulation from s 3A. Conflicts are recorded, not silently reconciled, in DomesticViolence/NationalInstructionAudit.lean. | Obtain authoritative SAPS correction/clarification or independent legal interpretation; preserve statutory supremacy; complete all 57-page paragraph mapping and tests. |
+
+
+| U-038 | Medium | Future currency checks for R.3281 and R.3283 | Official R.3281 and R.3283 source texts and statutory semantics are captured; bounded official-index searches through 19 December 2026 found no later tariff or weapon-threshold determination. | Recheck official Gazette indexes on each future legal currency audit; no present source gap identified in the located official records. |
