@@ -934,3 +934,8 @@ The existing `Section14RepresentationEntitlement` in `DomesticViolence/Proceedin
 ## Section 1 Gazette transcription corrections — 20 December 2026
 
 The working statutory text at `source/domestic-violence-act-116-of-1998.md`, s 1, was corrected against the original Act 116 of 1998 Gazette and Act 14 of 2021 s 2: 19 statutory citations now use the enacted “Act No.” form; “judgment”, “Director-General” and `section 6A(3)(i)` are corrected. The correction register is `source/section-1-gazette-transcription-corrections.md`. These edits concern transcription fidelity and do not assert a change in legal effect. The full 52-term redline and A5 semantic reconciliation remain open.
+
+
+## Section 1 Gazette page-image verification — 20 December 2026
+
+All eight pages containing Act 14 of 2021 s 2 (printed pp. 4, 6, 8, 10, 12, 14, 16 and 18) have now been visually inspected against the working transcription. The pass confirmed the principal amendment markup and resolved an OCR false positive: the enacted spelling in the physical-abuse definition is “judgement”, not “judgment”. The source transcription retains “judgement”. The complete word-for-word redline and original 1998 Gazette page-image pass remain open.
