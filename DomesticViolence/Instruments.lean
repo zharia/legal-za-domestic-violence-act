@@ -256,6 +256,41 @@ theorem section18_reporting_requires_six_monthly_secretariat_and_saps_reports
     f.secretariatReportsSubmittedEverySixMonths ∧
       f.sapsReportsSubmittedEverySixMonths := ⟨h.1,h.2.1⟩
 
+/-- Historical first-submission evidence for the unreset obligations in
+section 18(5)(a) and (b). A later ministerial statement about a 2025
+instrument is not a substitute for these original submission records. -/
+structure Section18InitialSubmissionEvidence where
+  firstNdppPolicyAndDirectivesTextObtained : Prop
+  ndppIssueDateVerified : Prop
+  ndppFirstParliamentarySubmissionRecordObtained : Prop
+  ndppFirstSubmissionDateVerified : Prop
+  firstSapsNationalInstructionTextObtained : Prop
+  sapsGazettePublicationVerified : Prop
+  sapsFirstParliamentarySubmissionRecordObtained : Prop
+  sapsFirstSubmissionDateVerified : Prop
+
+def Section18InitialSubmissionsFullyVerified
+    (e : Section18InitialSubmissionEvidence) : Prop :=
+  e.firstNdppPolicyAndDirectivesTextObtained ∧
+  e.ndppIssueDateVerified ∧
+  e.ndppFirstParliamentarySubmissionRecordObtained ∧
+  e.ndppFirstSubmissionDateVerified ∧
+  e.firstSapsNationalInstructionTextObtained ∧
+  e.sapsGazettePublicationVerified ∧
+  e.sapsFirstParliamentarySubmissionRecordObtained ∧
+  e.sapsFirstSubmissionDateVerified
+
+theorem section18_initial_submission_verification_requires_ndpp_record
+    (e : Section18InitialSubmissionEvidence)
+    (h : Section18InitialSubmissionsFullyVerified e) :
+    e.ndppFirstParliamentarySubmissionRecordObtained := h.2.2.1
+
+theorem section18_initial_submission_verification_requires_saps_record
+    (e : Section18InitialSubmissionEvidence)
+    (h : Section18InitialSubmissionsFullyVerified e) :
+    e.sapsFirstParliamentarySubmissionRecordObtained := h.2.2.2.2.2.2.1
+
+
 /-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
 inductive Section18BCabinetPortfolio
   | health
