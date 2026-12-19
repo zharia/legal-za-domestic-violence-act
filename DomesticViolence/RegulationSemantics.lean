@@ -163,6 +163,7 @@ structure Regulation8ClerkInformation where
   complainantNotRepresented : Prop
   beforeApplication : Prop
   noticeCorrespondsSubstantiallyWithForm8 : Prop
+  writtenNoticeHandedToComplainant : Prop
   noticeInChosenOfficialLanguage : Prop
   complainantUnableToRead : Prop
   noticeReadIfUnableToRead : Prop
@@ -182,6 +183,7 @@ def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
   (((f.complainantNotRepresented ∨ f.applicantIsSection4_3Representative) ∧
     f.beforeApplication) →
     (f.noticeCorrespondsSubstantiallyWithForm8 ∧
+     f.writtenNoticeHandedToComplainant ∧
      f.noticeInChosenOfficialLanguage ∧
      (f.complainantUnableToRead → f.noticeReadIfUnableToRead) ∧
      f.asksWhetherNoticeUnderstood ∧
