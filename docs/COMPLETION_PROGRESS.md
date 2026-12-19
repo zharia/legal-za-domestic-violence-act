@@ -948,3 +948,6 @@ Added `Form6AField.printedPages` for all 53 prescribed fields in `DomesticViolen
 Updated the Form 6A source audit, D4 checklist, traceability and README. D4 remains partial: exact coordinates/visual PDF reconciliation, controlled-choice values, requiredness, conditional visibility, validation and end-to-end proof that no Form 6A field enters a respondent-facing service bundle remain open.
 
 **Code commits:** `7cefbb278ce74b5f5d5dec8d4464d41876585102` and `64cbcd236cdb9344e7dbd7b411555419f3e1da52`. Exact-head CI is pending; no pass is claimed.
+
+
+**D2 qualifier refinement:** added `Form6FieldCompletionQualifier` and a total qualifier function distinguishing the expressly conditional representative block, respondent information qualified by availability, urgency-context fields, applicant-selected relief, repeatable content, fixed annexure index and oath-option deletion instruction. Fields with no express qualifier are deliberately not classified as mandatory or optional by inference. Added regressions and synchronised the Form 6 source note, checklist, traceability and README. Code commits: `89b1b4abc3f751e7c4a8f961845b8fd825b3c02a` and `b6a30cbd46a9af049a64a362a7a52405b2f8df59`; exact-head CI pending.
