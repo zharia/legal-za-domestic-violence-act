@@ -1,0 +1,292 @@
+import DomesticViolence.FinalOrders
+
+namespace DomesticViolenceAct
+
+/-- Section 7(1): the enumerated classes of prohibition that may be
+included in a protection order. -/
+inductive Section7Prohibition
+  | committingOrAttemptingDomesticViolence
+  | enlistingAnotherPerson
+  | enteringSharedResidence
+  | enteringSpecifiedPartOfSharedResidence
+  | enteringComplainantResidence
+  | enteringWorkplaceOrStudyPlace
+  | preventingComplainantFromEnteringOrRemaining
+  | disclosingSpecifiedCommunication
+  | otherSpecifiedAct
+  deriving DecidableEq, Repr
+
+structure Section7ProhibitionFacts where
+  prohibition : Section7Prohibition
+  sharedResidenceEntryProhibition : Prop
+  bestInterestsOfComplainant : Prop
+
+def Section7ProhibitionPermitted (f : Section7ProhibitionFacts) : Prop :=
+  f.sharedResidenceEntryProhibition → f.bestInterestsOfComplainant
+
+theorem section7_sharedResidenceExclusionRequiresBestInterests
+    (f : Section7ProhibitionFacts)
+    (hShared : f.sharedResidenceEntryProhibition)
+    (h : Section7ProhibitionPermitted f) :
+    f.bestInterestsOfComplainant := h hShared
+
+/-- Section 7(2): additional conditions are discretionary and must be
+reasonably necessary for the complainant's safety, health or wellbeing. -/
+structure Section7AdditionalConditionFacts where
+  courtImposesAdditionalCondition : Prop
+  reasonablyNecessaryForSafetyHealthOrWellbeing : Prop
+
+def Section7AdditionalConditionPermitted
+    (f : Section7AdditionalConditionFacts) : Prop :=
+  f.courtImposesAdditionalCondition →
+    f.reasonablyNecessaryForSafetyHealthOrWellbeing
+
+/-- Section 7(3): rent/mortgage obligations are available only with the
+shared-residence prohibition and regard to both parties' financial needs
+and resources. -/
+structure Section7HousingPaymentFacts where
+  sharedResidenceEntryProhibitionOrdered : Prop
+  financialNeedsAndResourcesOfBothConsidered : Prop
+  rentOrMortgageObligationImposed : Prop
+
+def Section7HousingPaymentPermitted (f : Section7HousingPaymentFacts) : Prop :=
+  f.rentOrMortgageObligationImposed →
+    (f.sharedResidenceEntryProhibitionOrdered ∧
+      f.financialNeedsAndResourcesOfBothConsidered)
+
+/-- Section 7(4): emergency monetary relief is discretionary, considers
+both parties' financial needs/resources, and has the effect of a civil
+judgment of a magistrates' court. -/
+structure Section7EmergencyReliefFacts where
+  reliefOrdered : Prop
+  financialNeedsAndResourcesOfBothConsidered : Prop
+
+def Section7EmergencyReliefPermitted (f : Section7EmergencyReliefFacts) : Prop :=
+  f.reliefOrdered → f.financialNeedsAndResourcesOfBothConsidered
+
+/-- Section 7(4A): substance-abuse enquiry referral is available only on
+evidence at a section 6 hearing supporting the statutory probability
+assessment. -/
+structure Section7SubstanceAbuseReferralFacts where
+  evidenceAdducedAtSection6Hearing : Prop
+  probablyPersonContemplatedBySection33_1 : Prop
+  courtOrdersAppearanceBeforeSpecifiedMagistratesCourt : Prop
+  specifiedDateAndTime : Prop
+
+def Section7SubstanceAbuseReferralPermitted
+    (f : Section7SubstanceAbuseReferralFacts) : Prop :=
+  f.evidenceAdducedAtSection6Hearing ∧
+    f.probablyPersonContemplatedBySection33_1 ∧
+    (f.courtOrdersAppearanceBeforeSpecifiedMagistratesCourt →
+      f.specifiedDateAndTime)
+
+/-- Section 7(5): complainant/related-person address and contact details
+are omitted unless the nature of the order necessitates inclusion; child
+addresses have the stronger bar pending a children's court inquiry. -/
+structure Section7AddressProtectionFacts where
+  natureOfOrderNecessitatesDisclosure : Prop
+  addressOrContactDetailsIncluded : Prop
+  safetyDirectionIssuedWhereNeeded : Prop
+  complainantOrRelatedPersonIsChild : Prop
+  childrensCourtInquiryHeld : Prop
+  childPhysicalHomeOrWorkAddressDisclosed : Prop
+
+def Section7AddressProtectionCompliant
+    (f : Section7AddressProtectionFacts) : Prop :=
+  (f.addressOrContactDetailsIncluded →
+    f.natureOfOrderNecessitatesDisclosure) ∧
+  (f.complainantOrRelatedPersonIsChild →
+    (f.childrensCourtInquiryHeld ∨
+      ¬ f.childPhysicalHomeOrWorkAddressDisclosed))
+
+/-- Section 7(6): child-contact decisions are conditioned on the court's
+best-interests finding. -/
+structure Section7ChildContactFacts where
+  courtOrdersOrRefusesContact : Prop
+  bestInterestsOfChildSatisfied : Prop
+
+def Section7ChildContactPermitted (f : Section7ChildContactFacts) : Prop :=
+  f.courtOrdersOrRefusesContact → f.bestInterestsOfChildSatisfied
+
+/-- Section 7(7)(a): availability of another legal remedy alone is not a
+lawful ground to refuse protection-order relief. -/
+structure Section7OtherRemedyFacts where
+  otherLegalRemedyAvailable : Prop
+  reliefRefusedSolelyForThatReason : Prop
+
+def Section7RefusalSolelyBecauseOtherRemedy
+    (f : Section7OtherRemedyFacts) : Prop :=
+  f.otherLegalRemedyAvailable ∧ f.reliefRefusedSolelyForThatReason
+
+/-- Section 7(7)(b): where a provision should in the interests of justice
+be pursued under another law, it is limited to the period the court
+determines to allow the party to seek that relief. -/
+structure Section7LimitedPeriodFacts where
+  courtConsidersFurtherReliefUnderOtherLawInInterestsOfJustice : Prop
+  provisionLimitedToCourtDeterminedPeriod : Prop
+  opportunityToSeekReliefUnderOtherLaw : Prop
+
+def Section7LimitedPeriodDuty (f : Section7LimitedPeriodFacts) : Prop :=
+  f.courtConsidersFurtherReliefUnderOtherLawInInterestsOfJustice →
+    (f.provisionLimitedToCourtDeterminedPeriod ∧
+      f.opportunityToSeekReliefUnderOtherLaw)
+
+/-- Section 8(1): whenever an interim or final protection order issues,
+the court must authorise a prescribed arrest warrant and suspend its
+execution subject to compliance with the order. -/
+structure Section8WarrantIssueFacts where
+  section5_2OrSection6ProtectionOrderIssued : Prop
+  warrantIssueAuthorisedInPrescribedForm : Prop
+  executionSuspendedSubjectToCompliance : Prop
+
+def Section8WarrantIssueDuty (f : Section8WarrantIssueFacts) : Prop :=
+  f.section5_2OrSection6ProtectionOrderIssued →
+    (f.warrantIssueAuthorisedInPrescribedForm ∧
+      f.executionSuspendedSubjectToCompliance)
+
+/-- Section 8(2): warrant duration ends when the protection order is set
+aside or the warrant is cancelled after execution. -/
+structure Section8WarrantStatus where
+  protectionOrderSetAside : Prop
+  warrantCancelledAfterExecution : Prop
+
+def Section8WarrantRemainsInForce (f : Section8WarrantStatus) : Prop :=
+  ¬ f.protectionOrderSetAside ∧ ¬ f.warrantCancelledAfterExecution
+
+/-- Section 8(3): a replacement warrant requires the prescribed affidavit,
+a stated protective need, and execution/cancellation or loss/destruction
+of the existing warrant. -/
+structure Section8ReplacementWarrantFacts where
+  prescribedAffidavitFiled : Prop
+  statesWarrantRequiredForProtection : Prop
+  existingWarrantExecutedAndCancelled : Prop
+  existingWarrantLostOrDestroyed : Prop
+  clerkIssuesFurtherWarrant : Prop
+
+def Section8ReplacementWarrantDuty
+    (f : Section8ReplacementWarrantFacts) : Prop :=
+  f.prescribedAffidavitFiled ∧ f.statesWarrantRequiredForProtection ∧
+    (f.existingWarrantExecutedAndCancelled ∨ f.existingWarrantLostOrDestroyed) →
+      f.clerkIssuesFurtherWarrant
+
+/-- Section 8(4)-(5): the SAPS response to an alleged breach has two
+exclusive paths. The arrest path requires reasonable suspicion of harm,
+assessed with all four statutory factors; otherwise a prescribed written
+notice and duplicate-original forwarding path applies. -/
+structure Section8BreachAssessmentFacts where
+  warrantAndPrescribedBreachAffidavitPresented : Prop
+  reasonableSuspicionOfHarmFromAllegedBreach : Prop
+  riskToSafetyHealthWellbeingOrPropertyConsidered : Prop
+  seriousnessOfAllegedBreachConsidered : Prop
+  timeSinceAllegedBreachConsidered : Prop
+  priorHarmInDomesticRelationshipConsidered : Prop
+  memberImmediatelyArrestsRespondent : Prop
+  insufficientGroundsForArrest : Prop
+  prescribedWrittenNoticeHandedToRespondent : Prop
+  respondentIdentityAndAppearanceParticularsIncluded : Prop
+  noticeImportExplainedAndCertified : Prop
+  duplicateOriginalImmediatelyForwardedToClerk : Prop
+
+def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :=
+  f.warrantAndPrescribedBreachAffidavitPresented →
+    (f.riskToSafetyHealthWellbeingOrPropertyConsidered ∧
+      f.seriousnessOfAllegedBreachConsidered ∧
+      f.timeSinceAllegedBreachConsidered ∧
+      f.priorHarmInDomesticRelationshipConsidered ∧
+      ((f.reasonableSuspicionOfHarmFromAllegedBreach →
+          f.memberImmediatelyArrestsRespondent) ∧
+        (f.insufficientGroundsForArrest →
+          (f.prescribedWrittenNoticeHandedToRespondent ∧
+            f.respondentIdentityAndAppearanceParticularsIncluded ∧
+            f.noticeImportExplainedAndCertified ∧
+            f.duplicateOriginalImmediatelyForwardedToClerk))))
+
+/-- Section 8(6): when the warrant is handed to a member under s 8(4),
+the complainant must be told of the right to lay a simultaneous criminal
+charge, if applicable, and how to do so. -/
+structure Section8ComplainantInformationFacts where
+  warrantHandedToSAPSMember : Prop
+  rightToLayCriminalChargeExplainedIfApplicable : Prop
+  methodOfLayingChargeExplained : Prop
+
+def Section8ComplainantInformationDuty
+    (f : Section8ComplainantInformationFacts) : Prop :=
+  f.warrantHandedToSAPSMember →
+    (f.rightToLayCriminalChargeExplainedIfApplicable ∧
+      f.methodOfLayingChargeExplained)
+
+/-- Section 9(1): weapon seizure is mandatory when either statutory
+evidentiary ground is satisfied. -/
+structure Section9SeizureGrounds where
+  evidenceBeforeCourt : Prop
+  respondentThreatenedOrExpressedIntentToKillOrInjure : Prop
+  possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants : Prop
+  courtOrdersSAPSSeizure : Prop
+
+def Section9SeizureDuty (f : Section9SeizureGrounds) : Prop :=
+  f.evidenceBeforeCourt ∧
+    (f.respondentThreatenedOrExpressedIntentToKillOrInjure ∨
+      f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants) →
+      f.courtOrdersSAPSSeizure
+
+/-- The post-seizure custody rules differ for firearms/arms and other
+weapons. -/
+inductive Section9WeaponClass
+  | firearmOrArmUnderFirearmsControlAct
+  | otherWeapon
+  deriving DecidableEq, Repr
+
+structure Section9CustodyFacts where
+  weaponClass : Section9WeaponClass
+  retainedBySAPS : Prop
+  evidenceRecordSentToStationCommanderForSection102 : Prop
+  evidenceRecordSentToNationalCommissioner : Prop
+  distinctiveIdentificationMarkApplied : Prop
+  custodyPeriodDeterminedByCourt : Prop
+  returnOnlyByCourtOrder : Prop
+
+def Section9CustodyCompliant (f : Section9CustodyFacts) : Prop :=
+  match f.weaponClass with
+  | .firearmOrArmUnderFirearmsControlAct =>
+      f.retainedBySAPS ∧
+      f.evidenceRecordSentToStationCommanderForSection102 ∧
+      f.evidenceRecordSentToNationalCommissioner
+  | .otherWeapon =>
+      f.distinctiveIdentificationMarkApplied ∧
+      f.custodyPeriodDeterminedByCourt ∧ f.returnOnlyByCourtOrder
+
+/-- Section 9(3): forfeiture of a non-firearm weapon is discretionary on
+any of the three independent statutory grounds. -/
+structure Section9ForfeitureFacts where
+  weaponIsOtherWeapon : Prop
+  valueBelowGazettedThreshold : Prop
+  noReturnOrderWithin12Months : Prop
+  forfeitureInInterestOfSafety : Prop
+  courtOrdersForfeitureToState : Prop
+
+def Section9ForfeiturePermitted (f : Section9ForfeitureFacts) : Prop :=
+  f.weaponIsOtherWeapon ∧
+    (f.valueBelowGazettedThreshold ∨ f.noReturnOrderWithin12Months ∨
+      f.forfeitureInInterestOfSafety) →
+      f.courtOrdersForfeitureToState
+
+/-- Section 9(4): on a final order, the clerk informs the station commander
+and National Commissioner; the station commander checks firearm authority,
+determines fitness under Firearms Control Act s 102, and reports the
+decision to the National Commissioner. -/
+structure Section9FinalOrderFirearmReview where
+  finalProtectionOrderIssued : Prop
+  clerkInformsStationCommanderAndNationalCommissioner : Prop
+  stationCommanderDeterminesFirearmAuthorisation : Prop
+  stationCommanderDeterminesFitnessUnderSection102 : Prop
+  decisionSentToNationalCommissioner : Prop
+
+def Section9FinalOrderFirearmReviewDuty
+    (f : Section9FinalOrderFirearmReview) : Prop :=
+  f.finalProtectionOrderIssued →
+    (f.clerkInformsStationCommanderAndNationalCommissioner ∧
+      f.stationCommanderDeterminesFirearmAuthorisation ∧
+      f.stationCommanderDeterminesFitnessUnderSection102 ∧
+      f.decisionSentToNationalCommissioner)
+
+end DomesticViolenceAct
