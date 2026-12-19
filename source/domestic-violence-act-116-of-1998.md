@@ -1512,7 +1512,7 @@ station to investigate the matter with the view to institute a criminal prosecut
 respondent.  
 > [S 7(2) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]
 
-(3)    In ordering a prohibition contemplated in subsection 1(c), the court may impose on the  
+(3)    In ordering a prohibition contemplated in subsection (1)(c), the court may impose on the  
 respondent obligations as to the discharge of rent or mortgage payments having regard to the  
 financial needs and resources of the complainant and the respondent.  
 
@@ -1552,7 +1552,7 @@ record may, subject to subsection (5) and any direction of the court referred to
 (a), be produced at the said enquiry as evidence.  
 > [S 7(4A) inserted by s 13(b) of Act 14 of 2021 with effect from 14 April 2023.]
 (5)  
-(a)   The physical , home, study and work address and contact details of the complainant or  
+(a)   The physical, home, study and work address and contact details of the complainant or  
 related person to whom the protection order relates must be omitted from the protection  
 order, unless the nature of the terms of the order necessitates the inclusion of such  
 particulars.  
@@ -1564,7 +1564,7 @@ person.
 
 (c)   Where the complainant or related person is a child, the physical, home and work addresses  
 of the complainant or related person shall not be disclosed until a children’s court inquiry  
-into the matter has been held .  
+into the matter has been held.  
 > [S 7(5) substituted by s 13(c) of Act 14 of 2021 with effect from 14 April 2023.]
 
 (6)   If the court is satisfied that it is in the best interests of any child it may—  
@@ -1625,8 +1625,7 @@ alleged breach of the protection order by the respondent, the member must immedi
 arrest the respondent for allegedly committing the offence referred to in section 17(1)(a).  
 
 (c)   If the member concerned is of the opinion that there are insufficient grounds for arresting  
-the respondent in terms of paragraph (b), the member must immediately hand a written  
-notice to the respondent which—  
+the respondent in terms of paragraph (b), the member must immediately hand a written notice, in the prescribed form, to the respondent which—  
 
 (i)     specifies the name, the residential and work address and the occupation or status  
 of the respondent;  
@@ -1673,12 +1672,12 @@ requirements of the respondent’s employment to possess such weapon, if the cou
 on the evidence placed before it, including any affidavits supporting an application referred to in  
 section 4(1), that—  
 
-(a)   the respondent has threatened or expressed the intention to kill or injure themselves, or  
-any person in the domestic relationship, a related person, or any other person, whether or  
-not by means of such weapon; or  
+(a)   the respondent has threatened or expressed the intention to kill or injure themselves, any  
+person in the domestic relationship or a related person, or any other person, whether or not  
+by means of such weapon; or  
 
 (b)   the possession of such weapon is not in the best interests of the respondent or any other  
-person in a domestic relationship, as a result of the respondent’s—  
+person in a domestic relationship or a related person, as a result of the respondent’s—  
 
 (i)     state of mind or mental condition;  
 
