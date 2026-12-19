@@ -47,7 +47,7 @@ Source: [Department of Health KnowledgeHub presentation, 15 October 2025](https:
 
 **What this establishes:** a Department of Health presentation represented that Health directives had been developed and described their intended subject at a high level.
 
-**What it does not establish:** the final directive text; whether this was the joint section 18B instrument or a Health-only operational document; participation/approval by all five Directors-General; statutory consultations; Gazette publication; prior parliamentary submission; effective date; or amendment/withdrawal history. The slides reproduce the Domestic Violence Amendment Act notice, not a Gazette notice publishing the departmental directives.
+**What it does not establish:** the final directive text; whether this material forms part of a section 18B directive issued by the five named DGs or is separate Health-only operational material; participation/approval by all five Directors-General; statutory consultations; Gazette publication; prior parliamentary submission; effective date; or amendment/withdrawal history. The slides reproduce the Domestic Violence Amendment Act notice, not a Gazette notice publishing the departmental directives.
 
 ### 2.3 Parliamentary questions concerning Health and Communications and Digital Technologies
 
@@ -71,7 +71,7 @@ The targeted public-source review did not obtain the final directive text or qua
 | Higher Education and Training | No qualifying final instrument source obtained in this review | Unverified; existence not disproved |
 | Communications and Digital Technologies | 27 March 2026 parliamentary question asks whether directives were tabled; no answer obtained in this review | Parliamentary inquiry only; compliance unresolved |
 
-No final joint directive text has been added to the source corpus. No section 18B Gazette number, publication date, prior parliamentary submission date or commencement date is asserted.
+No final directive text demonstrating issuance by all five named DGs has been added to the source corpus. No section 18B Gazette number, publication date, prior parliamentary submission date or commencement date is asserted.
 
 ## 4. Formalisation
 
@@ -98,7 +98,7 @@ The evidence-stage values are not claims that a final instrument exists. The mod
 C5 may close only after obtaining and verifying:
 
 1. The complete final directive text or texts, including all schedules/annexures, version and signatories.
-2. Evidence that all five named Directors-General jointly participated in the required issuing process.
+2. Evidence that each of the five named Directors-General issued directives under section 18B.
 3. Consultation records for each of the seven Cabinet portfolios.
 4. Consultation records for the Justice Director-General, NDPP and SAPS National Commissioner.
 5. The Gazette notice(s), Gazette number, publication date and full published instrument.
