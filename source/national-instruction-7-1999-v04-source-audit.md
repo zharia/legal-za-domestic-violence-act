@@ -73,6 +73,14 @@ The NIPrivatePremisesEntryFacts model now distinguishes power availability from 
 
 This instruction-level entry wording remains distinct from Act section 3A's physical-violence formulation. The model does not treat paragraph 10(2) as amending or enlarging the Act. The substantive interaction and lawful scope of this instruction-level power require independent South African legal review and SAPS clarification.
 
+### 3.3B Paragraph 10(4)(a)–(b): incident weapon search and seizure
+
+V04.00 paragraph 10(4)(a), printed p. 26, gives a member a discretionary no-warrant power to enter and search a place or search a person, and to seize arms or ammunition, for the purposes in Firearms Control Act s 102(1)(a)–(e), where the member has reason to believe either (i) a person has threatened or expressed an intention to kill or injure themselves or another person by means of a firearm or other weapon, or (ii) a person possesses a firearm whose possession is not in that person's or another person's interest because of physical/mental condition, inclination to violence (whether or not an arm was used), or dependence on intoxicating liquor or a narcotic-effect drug.
+
+The search and seizure are distinct exercises of the permissive power. A search does not itself establish that an arm or ammunition was found or seized; the model must not turn the power into a mandatory seizure duty. If a firearm is seized under this paragraph, paragraph 10(4)(b) requires the member to ascertain whether it is licensed and, if not, record the relevant charge in the docket.
+
+NIIncidentWeaponSeizureFacts now distinguishes warrantless search from warrantless seizure. Both exercises require the member-attributed reason-to-believe gateway and the s 102 purpose; seizure requires an arm/ammunition seizure, while a search-only route does not. A firearm seizure requires the licensing check and, if unlicensed, the docket charge. Positive and negative regressions preserve the discretionary search-only route and the post-seizure duties.
+
 ## 4. Other high-value operative clusters verified
 
 The source confirms, among other matters:
