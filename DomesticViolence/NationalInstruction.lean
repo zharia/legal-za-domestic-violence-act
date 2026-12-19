@@ -263,7 +263,7 @@ def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
     (f.separationNecessary → f.complainantAndRespondentSeparated) ∧
     (f.respondentArrestedWithoutWarrant →
       NIParagraph10_3bDiscretionaryArrestAvailable f ∨
-        NIParagraph10_3cMandatoryArrestRequired f) ∧
+        DVASection3_2ArrestRequired f) ∧
     (DVASection3_2ArrestRequired f →
       (f.respondentArrestedWithoutWarrant ∧
         (f.moreThanOneRespondentSuspected →
