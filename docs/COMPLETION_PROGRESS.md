@@ -870,3 +870,12 @@ Replaced the three bare conduct propositions in `Section15DiscretionaryCostsFact
 
 
 **Verification passed:** exact code commit `1827a8b5bca0583fac406d28facfe14804ab1b01` passed pinned Lean CI [run 50501915359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50501915359). The aggregate library build, executable model inventory, whitespace check and proof-hole check all passed.
+
+
+## B10 scope correction and Whole-Act reporting reconciliation (19 December 2026)
+
+A source-text audit found no "just and equitable" phrase in the current consolidated Domestic Violence Act. The unused generic `JustAndEquitableAssessment` placeholder and its non-statutory test were removed; the repository no longer counts a standard without a provision-level legal hook. `LikelihoodAssessment` is now integrated into R.3289 regulation 32(15)/Form 41, and `NecessityAssessment` remains integrated into s 3A and related entry models.
+
+Also removed the parallel Boolean reporting abstraction in `WholeAct.lean`: `FunctionaryReportAssessment` / `AdultReportAssessment` are now aliases to the operative `Section2AReportFacts` / `Section2BReportFacts` models in `Reporting.lean`. The Whole-Act regression now projects the full s 2A compliance theorem, including the functionary-attributed assessment, prescribed form, reasons, submission and risk-assessment duties. This closes a source of semantic drift between the whole-act inventory and operative reporting module.
+
+**Code commits:** `b0c9a22fdaf999c66a1921ee44fe68115cc10ad4`, `11d868503739659954895e1dd4bcb4556b47e720`, `fcbd490f3f851982d890e9f323414f66b526e78a`, `7dacd45f8aec2d543121e565b39fdb72745779b4`. Exact-head CI is pending; no pass is claimed.
