@@ -36,7 +36,7 @@ The machine-readable mapping is `dva2021AmendmentMap` in `DomesticViolence/Amend
 
 ## Commencement overlay
 
-- Amendment Act s 26 (inserting DVA s 19A) commenced on assent/publication: 28 January 2022.
+- Amendment Act s 26 (inserting DVA s 19A) commenced **on publication** under Act s 28(2): 28 January 2022. This is distinct from assent on 25 January 2022, which is the trigger for the separate 12-month submission period in s 19A.
 - Amendment Act s 12 (inserting DVA s 6A) remains subject to a separate proclamation and is represented as uncommenced pending that instrument.
 - The remaining operative amendments commenced on 14 April 2023 under Proclamation R117, GG 48419.
 
