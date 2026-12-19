@@ -3880,6 +3880,54 @@ example :
     niSection25WarrantValid, niSection25ExecutionValid,
     niSection25WarrantlessValid]
 
+
+/-- FCA s 102(2): a procedurally complete Registrar declaration requires
+sworn information, hand-delivered notice, opportunity, consideration, an
+affirmative unfitness determination and no prohibited sole reliance. -/
+example :
+    FCASection102RegistrarDecisionCompliant
+      { declarationIssued := True,
+        informationInStatementUnderOathOrAffirmation := True,
+        noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
+        reasonableOpportunityToAdvanceReasons := True,
+        reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered := True,
+        otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered := False,
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
+        reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 := False } := by
+  simp [FCASection102RegistrarDecisionCompliant]
+
+/-- A Registrar declaration cannot rely solely on the same facts for which
+a court determined under s 103(1) or (2) that the person was not unfit. -/
+example :
+    ¬ FCASection102RegistrarDecisionCompliant
+      { declarationIssued := True,
+        informationInStatementUnderOathOrAffirmation := True,
+        noticeDeliveredByHandCallingPersonToAppearAtSpecifiedTimeAndPlace := True,
+        reasonableOpportunityToAdvanceReasons := True,
+        reasonsSubmissionsAndEvidenceAdvancedUnderOathOrAffirmationConsidered := True,
+        otherSwornInformationOrEvidenceAtRegistrarsDisposalConsidered := False,
+        registrarSatisfiedPersonIsUnfitOnSection102_1Ground := True,
+        reliesSolelyOnSameFactsForWhichCourtFoundPersonNotUnfitUnderSection103_1_or_2 := True } := by
+  simp [FCASection102RegistrarDecisionCompliant]
+
+/-- FCA s 102(2A): proof of delivery or tender permits an inquiry to proceed
+despite non-attendance. -/
+example :
+    FCASection102InquiryMayProceed
+      { inquiryProceedsAtNotifiedTime := True,
+        proofNoticeDulyDeliveredOrTendered := True,
+        personCompliesWithNotice := False } := by
+  simp [FCASection102InquiryMayProceed]
+
+/-- Without proof of delivery or tender, s 102(2A) does not authorise the
+inquiry to proceed at the notified time. -/
+example :
+    ¬ FCASection102InquiryMayProceed
+      { inquiryProceedsAtNotifiedTime := True,
+        proofNoticeDulyDeliveredOrTendered := False,
+        personCompliesWithNotice := False } := by
+  simp [FCASection102InquiryMayProceed]
+
 end DomesticViolenceAct
 
 
