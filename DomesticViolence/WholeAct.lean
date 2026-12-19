@@ -3,12 +3,7 @@ import DomesticViolence.Institutions
 /-!
 # Whole-Act formalisation and provision register
 
-This module closes the gap between the earlier domain model and the complete
-statutory architecture in the repository's supplied consolidation. It gives
-every section, inserted section, subsection and Schedule a stable formal
-reference; models the principal legal operations in each part; and records
-cross-section dependencies. Open-textured statutory standards remain explicit
-inputs. The model does not silently decide facts or import external Acts.
+This module provides a structured coverage register for the statutory architecture in the repository's supplied consolidation. It identifies sections, inserted sections, subsections and the Schedule, and records principal rule families and cross-section dependencies. The catalogue is not proof that every operative paragraph has substantive semantics; descriptive ActRule entries remain open until formally modelled or given a reasoned non-mechanisable disposition. Open-textured standards remain explicit inputs, and external Acts are not silently imported.
 -/
 
 namespace DomesticViolenceAct
