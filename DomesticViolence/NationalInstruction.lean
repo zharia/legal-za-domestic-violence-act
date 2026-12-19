@@ -269,10 +269,12 @@ def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
         (f.moreThanOneRespondentSuspected →
           f.allSuspectedRespondentsArrested)))
 
-/-- Firearms Control Act s 110(1) applies Chapter 2 of the Criminal
-Procedure Act to the listed firearm-control articles. The article must
-still fall within CPA s 20, including the additional s 20(d) ground inserted
-by Firearms Control Act s 110(2). -/
+/-- Firearms Control Act s 110(1) applies CPA Chapter 2, with the
+necessary changes, to entry, search and seizure of its listed firearm-control
+articles. Section 110(1) is an incorporation provision, not a freestanding
+warrantless power: a no-warrant search or entry must independently satisfy
+the applicable CPA Chapter 2 gateway (including ss 22 or 25(3), as the facts
+and operation require). Section 110(2) adds the specified s 20(d) ground. -/
 structure NIChapter2ArticleGrounds where
   articleConcernedInOffence : Prop
   articleMayAffordEvidence : Prop
