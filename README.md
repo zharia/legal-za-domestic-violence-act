@@ -118,3 +118,10 @@ These provisions remain partial pending detailed forms, external statutory proce
 A dedicated module models principal offence classes and statutory penalty maxima, regulation-making process constraints and the savings treatment of legacy applications/proceedings/interdicts. See [the source/model note](source/sections-17-19-21-offences-regulations-savings.md).
 
 This is partial coverage; full fault/defence analysis, Schedule reconciliation, commencement chronology and independent review remain open.
+
+
+## 2024 amendment reconciliation
+
+The repository records the additional section 17(1)(d) false-declaration offence introduced by section 19 of the Judicial Matters Amendment Act 15 of 2023, effective 3 April 2024. The offence now covers a wilfully false material statement in either the specified affidavit or a declaration relating to any application under the Act. See [the amendment source note](source/judicial-matters-amendment-act-15-2023-domestic-violence.md).
+
+The Justice-hosted principal Act consolidation still identifies its update date as 14 April 2023 and omits this amendment. Full Act reconstruction and amendment-by-amendment reconciliation therefore remain outstanding.
