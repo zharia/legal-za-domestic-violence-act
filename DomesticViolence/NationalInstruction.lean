@@ -1123,46 +1123,6 @@ def NIStationCommanderOperationalControlsCompliant
   f.radioControlRoomGivenRelevantContactDetails ∧
   f.membersReceiveRegularDomesticViolenceTraining
 
-/-- Topics 7–8 additional intake route: a third-party report is dispatched
-to a member without delay and the correct statutory reporting form is used. -/
-structure NIComplaintDispatchFacts where
-  thirdPartyReportReceivedByTelephoneOrInPerson : Prop
-  memberDispatchedWithoutDelay : Prop
-  reporterDetailsAndIncidentFactsRecorded : Prop
-  functionaryReportReceived : Prop
-  form2FunctionaryReportCompleted : Prop
-  adultReportReceived : Prop
-  form3AdultReportCompleted : Prop
-  criminalOffenceDisclosed : Prop
-  investigationDocketOpened : Prop
-
-def NIComplaintDispatchCompliant (f : NIComplaintDispatchFacts) : Prop :=
-  (f.thirdPartyReportReceivedByTelephoneOrInPerson →
-    (f.memberDispatchedWithoutDelay ∧
-     f.reporterDetailsAndIncidentFactsRecorded)) ∧
-  (f.functionaryReportReceived → f.form2FunctionaryReportCompleted) ∧
-  (f.adultReportReceived → f.form3AdultReportCompleted) ∧
-  (f.criminalOffenceDisclosed → f.investigationDocketOpened)
-
-
-/-- Topic 8(4)–(5)(a): the instruction permits reports to be delivered
-by hand or electronically to either a social worker or a police official.
-The closed sum type makes an unpermitted destination/channel combination
-unrepresentable in the NI implementation layer. -/
-inductive NIReportingSubmissionRoute
-  | handToSocialWorker
-  | handToPoliceOfficial
-  | electronicallyToSocialWorker
-  | electronicallyToPoliceOfficial
-  deriving DecidableEq, Repr
-
-def NIReportingSubmissionRoutes : List NIReportingSubmissionRoute :=
-  [ .handToSocialWorker, .handToPoliceOfficial,
-    .electronicallyToSocialWorker, .electronicallyToPoliceOfficial ]
-
-theorem ni_reporting_submission_routes_complete :
-    NIReportingSubmissionRoutes.length = 4 := by decide
-
 /-- Topic 8(4): the National Instruction's Form 2 functionary route is
 cross-linked to the Act's section 2A model. The statutory trigger and
 submission requirements remain defined once in Reporting.lean; this wrapper
