@@ -745,3 +745,20 @@ CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the
 | FCA s 102(4)(a); CPA s 183(1) | CPA s 183 applies with necessary changes to the person called under s 102(2)(a) and every witness called under s 102; an adapted written-advice trigger activates the address-updating duty until final disposal or official release | FCASection102WitnessProcedureFacts; FCASection102CPA183AddressDutySatisfied | Person/witness scope; address duty; terminal-event boundary |
 | CPA s 183(2), via FCA s 102(4)(a) | Failure to keep the required address current is a separate offence trigger; historical penalty text is not treated as a current penalty value | FCASection102CPA183OffenceTriggered | Positive offence-trigger regression while requirement remains active |
 | FCA s 102(4)(c); CPA s 181 | Necessary travel and sojourn expenses are payable on demand at service only where the requested witness is subpoenaed outside the relevant magisterial district and must travel | FCASection102CPA181ExpensesDue; FCASection102WitnessProcedureCompliant | Positive demanded-expense payment; negative no-duty boundary; non-payment regression |
+
+
+## FCA s 133 appeal and s 104 consequences — operative firearm-only model
+
+| Source provision | Rule / commencement status | Lean representation | Verification |
+|---|---|---|---|
+| FCA s 133(1) | Appeal Board route for refusal, cancellation, conditional issue, or an adverse administrative decision notice | FCASection133AppealEligibilityFacts; FCASection133AppealEligible | Positive adverse-administrative-decision eligibility case |
+| FCA s 133(3) | New evidence not before Registrar requires reasonable explanation and sufficient Registrar opportunity to verify/respond | FCASection133FreshEvidenceFacts; FCASection133FreshEvidenceAdmissible | Positive case and negative missing-explanation case |
+| FCA s 133(4) | Pending appeal does not by itself excuse compliance with the Act | FCASection133PendingAppealNoSuspension | Kept distinct from appeal merits and outcome |
+| Firearms Control Regulations 2004 reg 91(1)–(4) | 90-day filing; Annexure A; decision/date, grounds, submissions and reg 89(c) notification; late filing may be condoned on good cause | FCARegulation91AppealFacts; FCARegulation91AppealCompliant | Positive timely appeal; negative late uncondoned appeal |
+| Reg 91(6)–(10) | Written acknowledgment; official response in 21 days; Board finalisation within 45 days thereafter; written outcome notice within 14 days; oral submissions if requested | FCARegulation91AppealFacts | All clocks and conditional oral opportunity represented separately |
+| FCA s 104(1)–(2) | Instruments cease to be valid from declaration date; unfitness continues during appeal; surrender instruments, firearms and ammunition within 24 hours | FCASection104StatusFacts; FCASection104SurrenderFacts | Positive surrender and pending-appeal case; negative suspension case |
+| FCA s 104(3) | Firearm/ammunition disposal within 60 days after unsuccessful appeal finalisation or written notice if no appeal; good-cause extension; forfeiture after expiry without disposal | FCASection104DisposalFacts; FCASection104DisposalCompliant | Extension case and negative forfeiture case |
+| FCA s 104(4)–(6) | Additional-licence 30-day application/lapse; return after set-aside; fresh application after five years subject to s 9(3)(b) | FCASection104ReliefFacts; FCASection104ReliefCompliant | Positive relief and lapse obligations |
+| Act 28 of 2006 s 41; s 133(5) | Proposed Appeal Board subpoena-like evidence notice is marked uncommenced; excluded from operative model | Not modelled as current law | Explicit version boundary |
+| Act 28 of 2006 s 32(a)–(d); s 104 | Muzzle-loading amendments to s 104(2), (3), (5) and (6) are marked uncommenced; model retains operative firearm-only wording | FCASection104* facts | Explicit version boundary |
+
