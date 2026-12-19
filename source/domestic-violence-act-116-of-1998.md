@@ -1522,7 +1522,7 @@ effect of a civil judgment of a magistrate’s court.
 (a)   If the court is satisfied, from evidence adduced at a hearing in terms of section 6, that the  
 respondent is probably a person contemplated in section 33(1) of the Prevention of and  
 Treatment for Substance Abuse Act, 2008 (Act 70 of 2008), the court may order the  
-respondent to appear before a specifies magistrate’s court having jurisdiction on a  
+respondent to appear before a specified magistrate’s court having jurisdiction on a  
 
 specified date and time in connection with an enquiry in terms of section 35 of the  
 Prevention of and Treatment for Substance Abuse Act, 2008.  
@@ -1663,7 +1663,7 @@ a criminal charge against the respondent, if applicable, and explain to the comp
 such a charge.  
 > [S 8(6) substituted by s 14(c) of Act 14 of 2021 with effect from 14 April 2023.]
 
-## 9. Seizure of arms and dangerous weapons
+## 9. Seizure of weapons
 
 (1)   The court must order a member of the South African Police Service to seize any weapon in the  
 possession or under the control of a respondent as specified in that order, regardless of the  
