@@ -3625,6 +3625,36 @@ example :
         evaluationMeasuresImplementedByDivisionalCommissioner := False } := by
   simp [NIDivisionalCommissionerImplementationActionWithinAuthority]
 
+
+/-- Topic 19 negative: the section 102 inquiry count and the listed
+individual inquiry statuses must agree; a count alone is insufficient. -/
+example :
+    ¬ NIIncidentMonthlyReturnCompliant
+      { domesticViolenceIncidentsReported := some 0
+        municipalPoliceReferrals := some 0
+        membersTrainedInDomesticViolenceHandling := some 0
+        docketsOpenedAndRegisteredOnCAS := some 0
+        armsAndDangerousWeaponsSeizedAndKeptInSAPS13Store := some 0
+        section102FitnessInquiriesAndStatus := some {
+          inquiryCount := 2
+          inquiryStatuses := ["pending"] }
+        section103UnfitDeclarations := some 0
+        finalProtectionOrdersServed := some 0
+        interimProtectionOrdersServed := some 0
+        membersAllegedAsPerpetrators := some 0
+        membersAllegedNonCompliance := some 0
+        incidentsWithMemberAsComplainant := some 0
+        membersKilledByDomesticRelationshipPartner := some 0
+        membersSuspectedOfKillingDomesticRelationshipPartner := some 0
+        stationReturnSubmittedBeforeThirdWorkingDay := True
+        supportingDocumentsIncluded := True
+        districtReturnConsolidatesAllStations := True
+        districtReturnSubmittedBeforeSeventhWorkingDay := True
+        provincialReturnConsolidatesAllAreas := True
+        provincialReturnSubmittedBeforeTenthWorkingDay := True } := by
+  simp [NIIncidentMonthlyReturnCompliant,
+    NIIncidentMonthlyReturnHasAllCategories]
+
 end DomesticViolenceAct
 
 
