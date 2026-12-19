@@ -322,6 +322,25 @@ def NIChapter2ForceAssessment.Compliant
       (a.audibleDemandAndPurposeNotice ∨
         a.reasonableGroundsArticleMayBeDestroyedOrDisposed))
 
+/-- The Instruction directs use of the Firearms Control Act s 102(1)(a)-(e)
+purposes. These five referenced grounds are represented explicitly; the
+separately inserted s 102(1)(aA) Protection from Harassment Act ground is
+not silently added to the Instruction's stated range. -/
+structure NISection102PurposeGrounds where
+  finalDomesticViolenceProtectionOrder : Prop
+  intentionToKillOrInjureByFirearmOrDangerousWeapon : Prop
+  possessionNotInInterestsDueToConditionViolenceOrSubstance : Prop
+  failureToTakePrescribedFirearmSafekeepingSteps : Prop
+  falseOrMisleadingInformationProvidedUnderFirearmsControlAct : Prop
+
+def NISection102PurposeGrounds.Satisfied
+    (g : NISection102PurposeGrounds) : Prop :=
+  g.finalDomesticViolenceProtectionOrder ∨
+    g.intentionToKillOrInjureByFirearmOrDangerousWeapon ∨
+    g.possessionNotInInterestsDueToConditionViolenceOrSubstance ∨
+    g.failureToTakePrescribedFirearmSafekeepingSteps ∨
+    g.falseOrMisleadingInformationProvidedUnderFirearmsControlAct
+
 /-- Topic 10(4): the Instruction's Firearms Control Act s 110(1) seizure
 power is conditional on one of its two stated reason-to-believe grounds.
 The separate CPA Chapter 2 warrantless-search and force constraints also
@@ -339,7 +358,7 @@ structure NIIncidentWeaponSeizureFacts where
   seizureWithoutWarrant : Prop
   chapter2WarrantlessSearchAssessment : NIChapter2WarrantlessSearchAssessment
   chapter2ForceAssessment : NIChapter2ForceAssessment
-  seizureForFirearmsControlAct102Purposes : Prop
+  section102PurposeGrounds : NISection102PurposeGrounds
   armOrAmmunitionSeized : Prop
   firearmSeized : Prop
   firearmLicenceChecked : Prop
@@ -361,7 +380,7 @@ def NIIncidentWeaponSeizureCompliant
     (f : NIIncidentWeaponSeizureFacts) : Prop :=
   ((f.searchWithoutWarrant ∨ f.seizureWithoutWarrant) →
     (NIWeaponSeizurePowerAvailable f ∧
-      f.seizureForFirearmsControlAct102Purposes ∧
+      f.section102PurposeGrounds.Satisfied ∧
       f.chapter2WarrantlessSearchAssessment.Available)) ∧
   (f.chapter2ForceAssessment.Compliant) ∧
   (f.seizureWithoutWarrant → f.armOrAmmunitionSeized) ∧
