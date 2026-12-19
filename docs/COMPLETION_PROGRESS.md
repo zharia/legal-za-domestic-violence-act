@@ -348,3 +348,12 @@ Added `DomesticViolence/ElectronicCommunications.lean`, imported into the aggreg
 Section 5C models prior-order inquiry, mandatory consolidation/adjournment/directions for same-party pending applications, recording existing orders and non-contradiction, and urgent relief notwithstanding an existing order for a limited period to allow an amendment/variation/set-aside application.
 
 Added regression examples, Main aggregate import and source note `source/sections-5b-5c-electronic-communications.md`; B7 is now partial rather than unmodelled. Provider list contents, actual provider records, prescribed forms, evidentiary provenance, complete scenarios and independent review remain open. Exact-code CI is pending.
+
+
+## 19 December 2026 — section 6A repository governance and commencement
+
+Added `DomesticViolence/Repository.lean`, imported into the aggregate. It models the Director-General's repository development/establishment/maintenance duty; fit-and-proper administrator appointment with all four statutory criteria; administrator's administration, management/control, directive-compliance and accountability duties; consultation with the administrator and Information Regulator; and all ten section 6A(3) directive subject areas.
+
+Crucially, the operative implementation predicate is conditional on section 6A being commenced. The current status remains `awaitingPresidentialProclamation`: Proclamation 117 of 2023 expressly excluded section 6A, the Justice 2023/24 Annual Report recorded it as not finalised, and the Minister's 3 December 2025 reply again stated it remained excluded. No later commencement proclamation was located in the targeted official-source search. This is not a complete Gazette search or proof that no later instrument exists.
+
+Added regression examples, Main inventory output and `source/section-6a-repository-governance.md`; checklist and currency records updated. Actual administrator appointment, final directives/regulations, parliamentary submission and commencement evidence remain outstanding.
