@@ -452,3 +452,14 @@ Created `source/act14-2021-sections-19-to-28-amendment-audit.md`. The audit reco
 The date partition is explicit: s 19A commenced on publication, 28 January 2022; Act ss 19–25 and 27 and the Schedule commenced 14 April 2023; s 6A remains excluded from that proclamation and without a verified commencement date (U-055). Act 14 does not amend DVA s 14 or s 18(4)(b), s 18(5)(c)–(d).
 
 **Status remains Partial:** this tranche does not complete the Act-wide redline, all historical intervals, transitional/savings analysis, discrepancy closure or subsection-level Lean reconciliation. No Lean code, ontology or tests changed. No external statute was formalised.
+
+
+## A1/A2 — DVA section 14 version-continuity audit (20 December 2026)
+
+**DVA anchor:** s 14, “Legal representation”. **Acceptance criterion:** establish the original operative text, commencement date, whether any identified amending Act changes it, and whether the existing Lean representation matches the statutory modality.
+
+Created `source/section-14-version-continuity-audit.md`. The original section 14 sentence in Act 116 of 1998 provides that any party to proceedings under the Act may be represented by a legal representative. The amendment targets recorded for Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 do not include s 14. The bounded version interval is therefore recorded from 15 December 1999 to the present review date, subject to the still-open Act-wide source-corpus gate.
+
+The existing `Section14RepresentationEntitlement` in `DomesticViolence/ProceedingsAndCosts.lean` correctly expresses the party condition without imposing a duty to retain counsel; `Verification.lean` contains a positive entitlement regression. No Lean code or tests changed. The absence of a non-party negative regression is recorded rather than concealed.
+
+**Status:** bounded section 14 source-lineage increment complete; A1/A2 remain open. This does not close the full Act redline, historical interval model, transitional/savings review, complete test suite or independent legal review.
