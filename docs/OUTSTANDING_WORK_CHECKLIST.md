@@ -110,3 +110,6 @@ Update each checkbox in this file only when its closure evidence is committed. A
 
 
 **B2 increment (19 December 2026):** corrected the two s 6A `ActRule` rows to use a dedicated `repositoryEstablishmentAndGovernance` legal-effect constructor instead of the unrelated `referralAndRiskAssessment` category. Added a regression that checks the s 6A(1) catalogue row and both branches of the proclamation-evidence status function. This is one targeted catalogue correction, not completion of the 92-row semantic audit.
+
+
+**Latest semantic-correction CI:** code commit `02b3f08cea8f40d3dc4243931d3100dd4dc68492` passed [run 50482001067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50482001067), including pinned Lean, whitespace, proof-hole scan, aggregate build and executable inventory. This includes the corrected s 6A legal-effect classification and commencement evidence regressions.
