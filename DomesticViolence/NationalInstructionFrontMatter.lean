@@ -221,25 +221,15 @@ def NIIsCommunityServiceCentreCommander
 /-- NI topic 5(w): statutory FCA weapon categories are imported as such;
 the residual-object limb additionally requires the instrument's assault-use
 qualification and likely grievous bodily harm or a dangerous wound. -/
-inductive NIWeaponDefinitionClass
-  | airgun
-  | ammunition
-  | imitationFirearm
-  | muzzleLoadingFirearm
-  | firearm
-  | handgun
-  | otherObject
-  deriving DecidableEq, Repr
-
 structure NIWeaponDefinitionAssessment where
-  weaponClass : NIWeaponDefinitionClass
+  weaponClass : WeaponClass
   isDefinedInFirearmsControlActWhereApplicable : Prop
   likelyToInflictGrievousBodilyHarmOrDangerousWound : Prop
   usedToCommitAssault : Prop
 
 def NIWeaponDefinitionQualifies (a : NIWeaponDefinitionAssessment) : Prop :=
   match a.weaponClass with
-  | .otherObject =>
+  | .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound =>
       a.likelyToInflictGrievousBodilyHarmOrDangerousWound ∧
         a.usedToCommitAssault
   | _ => a.isDefinedInFirearmsControlActWhereApplicable
@@ -247,7 +237,7 @@ def NIWeaponDefinitionQualifies (a : NIWeaponDefinitionAssessment) : Prop :=
 theorem NIWeaponDefinitionQualifies.residualObjectRequiresBothConditions
     (a : NIWeaponDefinitionAssessment)
     (h : NIWeaponDefinitionQualifies a)
-    (kind : a.weaponClass = .otherObject) :
+    (kind : a.weaponClass = .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound) :
     a.likelyToInflictGrievousBodilyHarmOrDangerousWound ∧
       a.usedToCommitAssault := by
   simp [NIWeaponDefinitionQualifies, kind] at h
