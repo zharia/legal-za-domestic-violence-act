@@ -1142,6 +1142,154 @@ def NIComplaintDispatchCompliant (f : NIComplaintDispatchFacts) : Prop :=
   (f.adultReportReceived → f.form3AdultReportCompleted) ∧
   (f.criminalOffenceDisclosed → f.investigationDocketOpened)
 
+/-! ## Topics 6–8 — station readiness and complaint intake -/
+
+/-- Topic 6(1)–(4): the station commander identifies willing/able local
+support organisations, liaises to establish the services, access times,
+fees and contacts, adds health/ambulance resources, and maintains the
+directory at least every six months. -/
+structure NIStationSupportDirectoryFacts where
+  liaisedWithDepartmentOfSocialDevelopment : Prop
+  liaisedWithCommunityPoliceForum : Prop
+  liaisedWithOtherRelevantLocalInstitutions : Prop
+  willingAndAbleSupportOrganisationsIdentified : Prop
+  servicesRenderedByEachOrganisationRecorded : Prop
+  afterHoursWeekendHolidayAvailabilityRecorded : Prop
+  freeOrFeeBasisRecorded : Prop
+  organisationContactParticularsRecorded : Prop
+  hospitalsAmbulanceServicesAndMedicalPractitionersIncluded : Prop
+  directoryCompiled : Prop
+  originalDirectoryKeptByStationCommander : Prop
+  directoryUpdatedAtLeastEverySixMonths : Prop
+
+def NIStationSupportDirectoryCompliant
+    (f : NIStationSupportDirectoryFacts) : Prop :=
+  (f.liaisedWithDepartmentOfSocialDevelopment ∧
+    f.liaisedWithCommunityPoliceForum ∧
+    f.liaisedWithOtherRelevantLocalInstitutions ∧
+    f.willingAndAbleSupportOrganisationsIdentified) ∧
+  (f.willingAndAbleSupportOrganisationsIdentified →
+    (f.servicesRenderedByEachOrganisationRecorded ∧
+     f.afterHoursWeekendHolidayAvailabilityRecorded ∧
+     f.freeOrFeeBasisRecorded ∧
+     f.organisationContactParticularsRecorded ∧
+     f.hospitalsAmbulanceServicesAndMedicalPractitionersIncluded ∧
+     f.directoryCompiled ∧
+     f.originalDirectoryKeptByStationCommander ∧
+     f.directoryUpdatedAtLeastEverySixMonths))
+
+/-- Topic 6(5)–(6): station copies are an always-available CSC control;
+the list, Form 1 and SAPS 508(a) are also available in every vehicle used
+to attend domestic-violence complaints. -/
+structure NIStationDocumentAvailabilityFacts where
+  ActAvailableInCSC : Prop
+  RegulationsAvailableInCSC : Prop
+  NationalInstructionAvailableInCSC : Prop
+  StationOrdersAvailableInCSC : Prop
+  SupportDirectoryAvailableInCSC : Prop
+  SupportDirectoryAvailableInEveryAttendingPoliceVehicle : Prop
+  Form1AvailableInEveryAttendingPoliceVehicle : Prop
+  SAPS508aAvailableInEveryAttendingPoliceVehicle : Prop
+
+def NIStationDocumentAvailabilityCompliant
+    (f : NIStationDocumentAvailabilityFacts) : Prop :=
+  f.ActAvailableInCSC ∧ f.RegulationsAvailableInCSC ∧
+    f.NationalInstructionAvailableInCSC ∧ f.StationOrdersAvailableInCSC ∧
+    f.SupportDirectoryAvailableInCSC ∧
+    f.SupportDirectoryAvailableInEveryAttendingPoliceVehicle ∧
+    f.Form1AvailableInEveryAttendingPoliceVehicle ∧
+    f.SAPS508aAvailableInEveryAttendingPoliceVehicle
+
+/-- Topic 6(7): station orders tell members how to inform complainants of
+available services and how to help them access services/treatment when
+requested, while allowing station-specific instructions for special needs. -/
+structure NIStationOrdersFacts where
+  stationOrdersIssued : Prop
+  complainantMustBeInformedOfListedServices : Prop
+  methodOfInformingComplainantSpecified : Prop
+  assistanceStepsOnRequestSpecified : Prop
+  medicalTreatmentAccessStepsSpecified : Prop
+  stationSpecificSpecialNeedsInstructionsIncluded : Prop
+
+def NIStationOrdersCompliant (f : NIStationOrdersFacts) : Prop :=
+  f.stationOrdersIssued →
+    (f.complainantMustBeInformedOfListedServices ∧
+      f.methodOfInformingComplainantSpecified ∧
+      f.assistanceStepsOnRequestSpecified ∧
+      f.medicalTreatmentAccessStepsSpecified ∧
+      f.stationSpecificSpecialNeedsInstructionsIncluded)
+
+/-- Topic 6(8): in a multi-station radio-control area, the commander sends
+the current directory and station orders, and sends each updated version. -/
+structure NIRadioControlDirectoryDistributionFacts where
+  multiStationRadioControlAreaExists : Prop
+  originalDirectorySentToRadioControlCommander : Prop
+  stationOrdersSentToRadioControlCommander : Prop
+  updatedDirectorySentWhenChanged : Prop
+  amendedStationOrdersSentWhenChanged : Prop
+
+def NIRadioControlDirectoryDistributionCompliant
+    (f : NIRadioControlDirectoryDistributionFacts) : Prop :=
+  f.multiStationRadioControlAreaExists →
+    (f.originalDirectorySentToRadioControlCommander ∧
+      f.stationOrdersSentToRadioControlCommander ∧
+      f.updatedDirectorySentWhenChanged ∧
+      f.amendedStationOrdersSentWhenChanged)
+
+/-- Topic 6(9): regular training is a station-commander duty. -/
+structure NIStationDomesticViolenceTrainingFacts where
+  membersUndergoRegularDomesticViolenceTraining : Prop
+
+def NIStationDomesticViolenceTrainingCompliant
+    (f : NIStationDomesticViolenceTrainingFacts) : Prop :=
+  f.membersUndergoRegularDomesticViolenceTraining
+
+/-- Topics 7(2)–(3) and 8(8)–(9): sufficient intake information and
+dispatch without unreasonable delay; the attending crew is told about
+violence/threat, complainant identity and respondent firearm possession. -/
+structure NIComplaintIntakeDispatchFacts where
+  telephoneReportByComplainantOrOtherPerson : Prop
+  inPersonReportByOtherThanComplainantAtCSC : Prop
+  sufficientIncidentInformationObtained : Prop
+  vehicleDispatchedWithoutUnreasonableDelay : Prop
+  appropriateRadioControlUnitOrStationUsed : Prop
+  crewInformedOfViolenceOrThreat : Prop
+  crewInformedOfComplainantIdentity : Prop
+  crewInformedWhetherRespondentHasFirearm : Prop
+  complainantReportsInPersonAtCSC : Prop
+  paragraph9_2_a_to_dStepsTaken : Prop
+  reportMadeToMember : Prop
+  personTreatedProfessionally : Prop
+  personReassuredReportTakenSeriouslyAndInvestigated : Prop
+  personTurnedAway : Prop
+  actionTakenUnderParagraph8 : Prop
+
+def NIComplaintIntakeDispatchCompliant
+    (f : NIComplaintIntakeDispatchFacts) : Prop :=
+  ((f.telephoneReportByComplainantOrOtherPerson ∨
+    f.inPersonReportByOtherThanComplainantAtCSC) →
+      (f.sufficientIncidentInformationObtained ∧
+       f.vehicleDispatchedWithoutUnreasonableDelay ∧
+       f.appropriateRadioControlUnitOrStationUsed ∧
+       f.crewInformedOfViolenceOrThreat ∧
+       f.crewInformedOfComplainantIdentity ∧
+       f.crewInformedWhetherRespondentHasFirearm)) ∧
+  (f.complainantReportsInPersonAtCSC →
+    f.paragraph9_2_a_to_dStepsTaken) ∧
+  (f.reportMadeToMember →
+    (f.personTreatedProfessionally ∧
+      f.personReassuredReportTakenSeriouslyAndInvestigated ∧
+      ¬ f.personTurnedAway ∧ f.actionTakenUnderParagraph8))
+
+/-- Topic 8(5)(c): the identity of an adult reporter is confidential. -/
+structure NIAdultReporterConfidentialityFacts where
+  adultReportMade : Prop
+  reporterIdentityKeptConfidential : Prop
+
+def NIAdultReporterConfidentialityCompliant
+    (f : NIAdultReporterConfidentialityFacts) : Prop :=
+  f.adultReportMade → f.reporterIdentityKeptConfidential
+
 /-- Topics 11–13 expanded assistance: transport/shelter and medical
 documentation are conditional on the complainant's identified needs. -/
 structure NIAssistanceDocumentationFacts where
