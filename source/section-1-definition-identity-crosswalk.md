@@ -1,0 +1,103 @@
+# Section 1 definition identity crosswalk — original Act to 2021 replacement
+
+**Review date:** 20 December 2026  
+**Checklist anchors:** A1 (authoritative text), A2 (amendment delta), A5 (definition inventory)  
+**DVA anchor:** s 1(1)  
+**Status:** identity-level crosswalk completed for the original 24 definitions; exact token-level redline and semantic validation remain open.
+
+## Method and version boundaries
+
+The original Gazette prints 24 roman-numbered definitions in DVA s 1. Act 31 of 2008, Schedule 1 item 1, changed only the definition of “court” in that section. The substitution took effect on 9 August 2010. Act 14 of 2021, s 2, then substituted the whole of s 1 as amended by Act 31 of 2008; the replacement commenced on 14 April 2023. The 2021 Act's own explanatory note says bold words in square brackets are omissions and solid underlining denotes insertions.
+
+This crosswalk matches terms by identity, not ordinal position. It records whether each original term survives in the 2021 replacement and the broad nature of the textual operation. “Retained” means the defined term remains; it does not certify word-for-word identity or semantic equivalence.
+
+## Original 24-term disposition
+
+| Original locator / term | 2021 replacement disposition | Delta classification |
+|---|---|---|
+| GG 19537, printed folio 2, s 1(i): arm | No current s 1 definition | Deleted |
+| Folio 2, s 1(ii): clerk of the court | Definition retained | Retained; wording to be collated |
+| Folio 2, s 1(iii): complainant | Definition retained | Retained; wording to be collated |
+| Folio 4, s 1(iv): court | Replaced in 2008; the 2021 text retains the magistrate's-court/district formulation and updates the statutory citation | Substituted in 2008; amended/re-enacted in 2021 |
+| Folio 4, s 1(v): damage to property | Definition retained with threats and possession/control expressly addressed | Substantively revised |
+| Folio 4, s 1(vi): dangerous weapon | No current s 1 definition; a distinct “weapon” definition is enacted | Deleted; not a synonym-preserving renaming |
+| Folios 4–6, s 1(vii): domestic relationship | Six relationship routes retained/reworked; paragraph (f) now requires a close relationship and shared/former shared residence; “recently” is omitted | Substantively revised |
+| Folio 6, s 1(viii): domestic violence | Taxonomy expanded and revised; sexual harassment, related person abuse, elder abuse, coercive behaviour, controlling behaviour and child exposure added; stalking is no longer a standalone item and spiritual abuse occupies the former list position | Substantively revised |
+| Folio 6, s 1(ix): economic abuse | Deprivation/disposal limbs revised; “unreasonable” omitted; unauthorised use of financial resources and coercion concerning assets/income or financial-management documents added | Substantively revised |
+| Folio 6, s 1(x): emergency monetary relief | Expanded to losses before or at issue, additional expense heads and interim maintenance for specified dependants | Substantively revised |
+| Folio 6, s 1(xi): emotional, verbal and psychological abuse | Pattern/repetition qualifiers omitted; harm-based formulation and additional conduct examples enacted; “and” changed to “or” | Substantively revised |
+| Folios 6–8, s 1(xii): harassment | Pattern/fear preface and repeated-conduct structure replaced; stalking remains within a harassment limb; electronic, property, tracking and communication conduct added | Substantively revised |
+| Folio 8, s 1(xiii): intimidation | Former general threat/fear definition replaced by four conduct limbs and an intent-to-compel condition | Substantively revised |
+| Folio 8, s 1(xiv): member of the South African Police Service | Definition retained | Retained; wording to be collated |
+| Folio 8, s 1(xv): peace officer | Definition retained | Retained; wording to be collated |
+| Folio 8, s 1(xvi): physical abuse | “Means any act or threatened act” replaced by “includes”; enumerated violence, liberty, substance-administration and medication-withholding limbs added | Substantively revised |
+| Folio 8, s 1(xvii): prescribed | Definition retained | Retained; wording to be collated |
+| Folio 8, s 1(xviii): protection order | Definition retained | Retained; wording to be collated |
+| Folio 8, s 1(xix): residence | Replaced by a detailed structure/place-of-residence definition | Substantively revised |
+| Folio 8, s 1(xx): respondent | Domestic-relationship gateway retained; use of a third-party actor added as an alternative attribution route | Substantively revised |
+| Folio 8, s 1(xxi): sexual abuse | Definition retained with an express clarification that the conduct need not constitute a sexual offence | Amended |
+| Folio 8, s 1(xxii): sheriff | Definition retained | Retained; wording to be collated |
+| Folio 8, s 1(xxiii): stalking | No standalone definition; stalking conduct is expressly retained within harassment | Deleted as a defined term; conduct subsumed |
+| Folio 8, s 1(xxiv): this Act | Definition retained; punctuation/closing syntax altered in the replacement | Retained; textual collation outstanding |
+
+**Count check:** 24 original defined terms comprise 3 deletions (arm, dangerous weapon, stalking) and 21 continuing defined-term identities. The 2021 replacement introduces 30 additional defined-term identities, yielding 51 terms in the replacement text. This reconciles to the existing 51-term coverage matrix; it is a count and identity check, not a semantic completeness assertion.
+
+## New defined-term identities in the 2021 replacement
+
+The following 30 defined terms do not appear as defined terms in the original 1998 s 1. Locators refer to Act 14 of 2021, s 2, printed Gazette pages:
+
+| New term | 2021 Gazette locator |
+|---|---|
+| capture | p. 4 |
+| care giver | p. 4 |
+| child | p. 4 |
+| close relationship | p. 4 |
+| coercive behaviour | p. 4 |
+| communication | p. 6 |
+| controlling behaviour | p. 6 |
+| disclose by means of an electronic communications service | p. 6 |
+| Director-General | p. 6 |
+| disability | p. 6 |
+| educator | p. 8 |
+| elder abuse | p. 8 |
+| electronic communication | p. 8 |
+| electronic communications identity number | p. 8 |
+| electronic communications network | p. 8 |
+| electronic communications service | p. 10 |
+| electronic communications service provider | p. 10 |
+| expose a child to domestic violence | p. 10 |
+| functionary | p. 10 |
+| integrated electronic repository | p. 12 |
+| medical practitioner | p. 14 |
+| Minister | p. 14 |
+| official in the employ of a public health establishment | p. 14 |
+| related person | p. 14 |
+| related person abuse | p. 14 |
+| sexual harassment | p. 16 |
+| social worker | p. 16 |
+| spiritual abuse | p. 16 |
+| third party actor | p. 16 |
+| weapon | pp. 16–18 |
+
+## Separate 2008 court-definition event
+
+Act 31 of 2008, Schedule 1 item 1, expressly substituted the DVA s 1 definition of “court” with “any magistrate's court for a district contemplated in the Magistrates' Courts Act, 1944”. The Act's commencement clause required proclamation; Proclamation R.41 brought the relevant amendment into operation on 9 August 2010. This event must be represented as a version boundary for “court”, not as a general replacement of s 1. Act 14 of 2021 s 2 later substituted the whole section and superseded that version from 14 April 2023.
+
+The 2008 Act also contains its own transitional provisions (s 9) and repeal/savings provision (s 10). Those provisions concern the 2008 Act's court-system changes generally. No direct DVA-specific transitional effect is inferred from them by this crosswalk; any claimed interaction must be separately sourced.
+
+## Known limits and next acceptance work
+
+1. This is an identity crosswalk and high-level delta classification. It is not a word-for-word redline.
+2. “Retained” entries still require exact collation, including punctuation and incorporated statutory references.
+3. The original-to-2021 rows do not by themselves reconstruct the 2008 intermediate text. The court definition is the identified DVA s 1 amendment in Act 31 of 2008.
+4. The 2021 replacement must still be checked against the complete working consolidated transcription and the later 2023/2024 amendment overlay. No post-2024 s 1 amendment is asserted merely because none is identified in the checked source set.
+5. Each definition must be reconciled to its operative DVA uses and the existing Lean declaration before A5 can close. No historical Lean selector is authorised by this inventory.
+6. A1/A2 remain open until the whole Act, all amending instruments, paragraph-level changes, commencement boundaries, savings/transitional effects and discrepancies are reconciled.
+
+## Primary sources
+
+- Original Act 116 of 1998, GG 19537, 2 December 1998, s 1, printed folios 2–8: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Jurisdiction of Regional Courts Amendment Act 31 of 2008, Schedule 1 item 1, s 11: https://www.justice.gov.za/legislation/acts/2008-031.pdf
+- Proclamation R.41, GG 33448, 9 August 2010 (commencement of relevant Act 31 of 2008 provisions).
+- Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, 28 January 2022, printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
