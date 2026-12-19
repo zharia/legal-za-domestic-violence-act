@@ -1248,3 +1248,47 @@ example (f : Section18BPublicEducation)
   h
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 19A reporting regressions -/
+
+example : section19ADirectiveReportingOffices.length = 6 :=
+  section19a_six_directive_reporting_offices
+
+example : section19AReportingOffices.length = 7 :=
+  section19a_seven_reporting_offices_including_minister
+
+example : section19AFailureReportDeadline = ⟨2023,2,28⟩ :=
+  section19a_reporting_dates_are_28_february_2023
+
+/-- A missed 12-month submission deadline triggers the initial report of
+failure and reasons; later issuance does not remove that duty. -/
+example (f : Section19AFailureReportFacts)
+    (h : Section19AInitialFailureReportCompliant f)
+    (missed : f.failedToSubmitWithinTwelveMonths)
+    (later : f.instrumentLaterSubmitted) :
+    f.reportOfFailureAndReasonsSubmittedBy28February2023 :=
+  section19a_late_issuance_does_not_cure_initial_reporting_failure f h missed later
+
+/-- Continuing reports are due only at intervals Parliament has determined;
+the model does not invent a quarterly or annual interval. -/
+example (f : Section19AFailureReportFacts)
+    (h : Section19AContinuingReportsCompliant f)
+    (missed : f.failedToSubmitWithinTwelveMonths)
+    (parliamentDeterminedInterval : f.laterReportIntervalsDeterminedByParliament) :
+    f.reportsAtEachParliamentDeterminedIntervalSubmitted :=
+  section19a_continuing_reports_follow_parliament_intervals
+    f h missed parliamentDeterminedInterval
+
+/-- The Ministerial regulation-reporting branch is conditional on the
+regulations being necessary or required for proper implementation. -/
+example (f : Section19ARegulationScopeFacts)
+    (h : Section19ARegulationDutySatisfied f)
+    (scope : f.regulationNecessaryOrRequiredForImplementation) :
+    f.submittedToParliamentWithinTwelveMonths ∨
+      f.failureAndReasonsReportedByDeadline :=
+  section19a_regulation_reporting_is_scope_conditioned f h scope
+
+end DomesticViolenceAct
