@@ -126,3 +126,8 @@ Official source:
 https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
 
 This statement is not treated as a substitute for the exact parliamentary paper, tabling date, full Part 28 text or any section 19A failure report.
+
+
+### 4.6 Statutory terminology correction in the 2026 question papers
+
+Question Papers 10 and 11 describe the matter as “directives of section 19A and section 18B”. That phrasing is not a precise statement of the Act. Section 19A does not confer a directive-issuing power; it regulates submission of the section 18A/18B directives and the Ministerial/DG failure-report duties. The substantive directives are issued under section 18A and section 18B; section 19A governs their parliamentary submission and the consequences/reporting of failure. The repository's formal model follows the Act's allocation of powers, not the question papers' shorthand.
