@@ -300,3 +300,10 @@ Added `DomesticViolence/InterimOrders.lean`, imported by the aggregate library a
 Section 5A models the court's discretionary subpoena power conditioned on essentiality to a just decision, and the offence trigger as a failure to comply with a subpoena/warning-linked attendance, continued-attendance or production duty. The module does not yet decompose every statutory failure subtype or procedural exception.
 
 Added regression examples, Main inventory output and `source/sections-5-5a-interim-orders.md`. Checklist B6 is partial for section 5; B7 is partial for section 5A only. Section 6, sections 5B/5C and all remaining checklist work remain open. Exact-code CI is pending; no success is claimed.
+
+
+## 19 December 2026 — section 6 final protection orders
+
+Added `DomesticViolence/FinalOrders.lean`, imported by the aggregate library. It separates the mandatory final-order route after non-appearance on an interim-order return date (proper service plus prima facie evidence) from the no-interim route (proper service, hearing, consideration of prior and further evidence, and a balance-of-probabilities finding). It also models opposed hearings and the mandatory interim-order extension when a factual dispute and a party's adjournment application coincide; distinct complainant non-appearance rules for the interim and no-interim routes; protected questioning in the specified circumstances; final finding; service/forwarding/repository duties; service-based effectiveness; limited-period qualifications under ss 5C(3)(c) and 7(7)(b); and the distinction between appeal and a separate stay order.
+
+Added regression examples, Main inventory output and `source/section-6-final-protection-order.md`. Checklist B6 remains partial. Detailed service and repository schemas, external Magistrates' Courts Act interfaces, exhaustive scenarios, sections 7 onward and independent legal review remain open. Exact-code CI is pending; no pass is claimed.
