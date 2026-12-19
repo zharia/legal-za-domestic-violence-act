@@ -1773,10 +1773,12 @@ structure NIMisconductDisciplineFacts where
   misconductAllegationMade : Prop
   allegationInvestigatedAndFinalisedAsSoonAsPossible : Prop
   memberCommanderInstitutedDisciplinaryProceedings : Prop
+  exemptionGrantedByCivilianSecretariat : Prop
 
 def NIMisconductDisciplineCompliant (f : NIMisconductDisciplineFacts) : Prop :=
   (f.memberFailedActOrInstructionObligation →
-    f.memberCommanderInstitutedDisciplinaryProceedings) ∧
+    (f.memberCommanderInstitutedDisciplinaryProceedings ∨
+      f.exemptionGrantedByCivilianSecretariat)) ∧
   (f.misconductAllegationMade →
     f.allegationInvestigatedAndFinalisedAsSoonAsPossible)
 
@@ -1801,6 +1803,7 @@ structure NIExemptionApplicationFacts where
   provincialCommissionerImmediatelySubmitsToProvincialSecretariat : Prop
   noSecretariatResponseWithin30Days : Prop
   provincialOfficeInformedCommissionerOfSecretariatStatus : Prop
+  exemptionGrantedByCivilianSecretariat : Prop
 
 def NIExemptionApplicationCompliant
     (f : NIExemptionApplicationFacts) : Prop :=
@@ -1820,6 +1823,30 @@ def NIExemptionApplicationCompliant
     f.provincialCommissionerImmediatelySubmitsToProvincialSecretariat) ∧
   (f.noSecretariatResponseWithin30Days →
     f.provincialOfficeInformedCommissionerOfSecretariatStatus)
+
+  (f.noSecretariatResponseWithin30Days →
+    f.provincialOfficeInformedCommissionerOfSecretariatStatus) ∧
+  (f.exemptionGrantedByCivilianSecretariat →
+    (f.commanderOfDefaultingMember ∧
+      f.commanderConsidersNoDisciplineShouldBeInstituted ∧
+      f.exemptionApplicationSentToCivilianSecretariat ∧
+      f.fullReportWithReasonsAttached ∧
+      f.applicationForwardedToDistrictWithin30DaysOfComplaint ∧
+      f.districtCommissionerAgreesNoDiscipline ∧
+      f.districtSubmissionToProvincialCommissionerWithin14Days ∧
+      f.provincialCommissionerAgreesNoDiscipline ∧
+      f.provincialCommissionerImmediatelySubmitsToProvincialSecretariat))
+
+/-- An exemption is the only route by which the default disciplinary
+proceeding duty can be displaced. A granted exemption requires the complete
+commander/district/provincial application chain. -/
+def NIMisconductResolutionCompliant
+    (discipline : NIMisconductDisciplineFacts)
+    (exemption : NIExemptionApplicationFacts) : Prop :=
+  NIMisconductDisciplineCompliant discipline ∧
+    (discipline.exemptionGrantedByCivilianSecretariat →
+      (exemption.exemptionGrantedByCivilianSecretariat ∧
+        NIExemptionApplicationCompliant exemption))
 
 /-- Topic 17(9)–(11): monthly progress reports, implementation reports
 and Provincial Compliance Forum representation are distinct controls. -/
