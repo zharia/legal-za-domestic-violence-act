@@ -485,7 +485,7 @@ C11 remains open for an exhaustive search across every delegated power and instr
 
 ## Prescribed forms inventory — 19 December 2026
 
-Added DomesticViolence/PrescribedFormRegister.lean with all Forms 1–42 and current source version metadata, plus a separate Form 6A record. The model identifies Form 6 as replaced by R.5966 and Form 6A as office-use-only and not served on the respondent. Added source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md, mapping the R.3289 Annexure pages 22–96, the 2025 amendment and the current Justice Department public forms page. The Justice page lists only a subset of the Annexure; no omission is treated as repeal.
+Added DomesticViolence/PrescribedFormRegister.lean with all Forms 1–42 and current source version metadata, plus a separate Form 6A record. The model identifies Form 6 as replaced by R.5966 and Form 6A as office-use-only and not served on the respondent. Added source/prescribed-forms-inventory-r3289-r5966-2026-12-19.md, mapping the R.3289 Arrangement of Forms on printed pages 267–268, with individual templates following, the 2025 amendment and the current Justice Department public forms page. The Justice page lists only a subset of the Annexure; no omission is treated as repeal.
 
 D1 remains partially open for exact per-form page boundaries, live-page file reconciliation and verification of the administrative 19 public-facing/23 court-official classification. D2–D4 remain open for complete field-level schemas, repeatability, conditionality, actors, recipients, signatures and privacy/service rules.
 
