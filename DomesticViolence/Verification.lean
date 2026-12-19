@@ -6672,6 +6672,16 @@ example :
   simp [NIComplaintIntakeDispatchCompliant]
 
 
+/-- The Form 2 and Form 3 record-level route guarantees are constructive,
+not merely a count of the route constructors. -/
+example (f : NISection2AForm2ImplementationFacts) :
+    f.submissionRoute ∈ NIReportingSubmissionRoutes :=
+  ni_form2_route_is_permitted f
+
+example (f : NISection2BForm3ImplementationFacts) :
+    f.submissionRoute ∈ NIReportingSubmissionRoutes :=
+  ni_form3_route_is_permitted f
+
 /-- Topic 8(4)–(5)(a): every allowed hand/electronic and social-worker/
 police-official route is represented as a distinct typed case. -/
 example :
