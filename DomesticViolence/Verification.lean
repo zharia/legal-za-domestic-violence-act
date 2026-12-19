@@ -2517,6 +2517,144 @@ example :
   constructor <;> simp [NI508MonthlyReturnCompliant]
 
 
+
+/-! ## National Instruction topic 15(1) monitoring assignment and interaction regressions -/
+
+/-- Topic 15(1): a court-directed monitoring assignment includes immediate
+member assignment, directed contact/visit intervals, danger response,
+respondent service without the Annexure, full authority explanation,
+complainant notification and the timed service return. -/
+example :
+    NISafetyMonitoringAssignmentCompliant
+      { noticeReceivedByStationCommander := True
+        memberAssignedImmediately := True
+        monitoringPeriodSpecified := True
+        regularElectronicContactOrdered := True
+        contactIntervalsFollowed := True
+        regularJointResidenceVisitsOrdered := True
+        visitsAndPrivateCommunicationFollowed := True
+        memberContactsComplainantAsSoonAsPossible := True
+        initialContactDetailsRecorded := True
+        complainantIndicatesDanger := True
+        memberRespondsOrDispatchesImmediately := True
+        anyPersonInDangerAtScene := True
+        paragraph10_3ActionTaken := True
+        respondentServed := True
+        respondentServedWithin24Hours := True
+        respondentCopyExcludesAnnexure := True
+        serviceByHandOrElectronically := True
+        explanationModeAppropriate := True
+        respondentInformedOfContactAndVisitAuthority := True
+        respondentInformedOfEntryAndMinimumForceAuthority := True
+        respondentInformedOfRecordingAndActionDuties := True
+        respondentInformedOfCourtReportingDuty := True
+        complainantContactedImmediatelyAfterService := True
+        unableToServeWithin24Hours := False
+        complainantContactedForWhereaboutsAssistance := False
+        whereaboutsResponseRecordedInPocketBook := False
+        complainantContactedInPersonForWhereabouts := False
+        complainantAskedToSignWhereaboutsEntry := False
+        unableDespiteComplainantAssistance := False
+        nonServiceReturnFiledWithin12HoursOfInability := False
+        nonServiceReasonsRecorded := False
+        locatingStepsAndOutcomeRecorded := False
+        serviceReturnFiledWithin12Hours := True
+        actionsRecordedInPocketBookOrOccurrenceBook := True
+        complainantPresentDuringAssistance := True
+        complainantAskedToSignActionEntry := True } := by
+  simp [NISafetyMonitoringAssignmentCompliant]
+
+/-- Topic 15(1): where service remains impossible despite the complainant's
+assistance, a non-service return and Pocket Book locating record are required. -/
+example :
+    NISafetyMonitoringAssignmentCompliant
+      { noticeReceivedByStationCommander := True
+        memberAssignedImmediately := True
+        monitoringPeriodSpecified := True
+        regularElectronicContactOrdered := False
+        contactIntervalsFollowed := False
+        regularJointResidenceVisitsOrdered := False
+        visitsAndPrivateCommunicationFollowed := False
+        memberContactsComplainantAsSoonAsPossible := True
+        initialContactDetailsRecorded := True
+        complainantIndicatesDanger := False
+        memberRespondsOrDispatchesImmediately := False
+        anyPersonInDangerAtScene := False
+        paragraph10_3ActionTaken := False
+        respondentServed := False
+        respondentServedWithin24Hours := False
+        respondentCopyExcludesAnnexure := False
+        serviceByHandOrElectronically := False
+        explanationModeAppropriate := False
+        respondentInformedOfContactAndVisitAuthority := False
+        respondentInformedOfEntryAndMinimumForceAuthority := False
+        respondentInformedOfRecordingAndActionDuties := False
+        respondentInformedOfCourtReportingDuty := False
+        complainantContactedImmediatelyAfterService := False
+        unableToServeWithin24Hours := True
+        complainantContactedForWhereaboutsAssistance := True
+        whereaboutsResponseRecordedInPocketBook := True
+        complainantContactedInPersonForWhereabouts := True
+        complainantAskedToSignWhereaboutsEntry := True
+        unableDespiteComplainantAssistance := True
+        nonServiceReturnFiledWithin12HoursOfInability := True
+        nonServiceReasonsRecorded := True
+        locatingStepsAndOutcomeRecorded := True
+        serviceReturnFiledWithin12Hours := False
+        actionsRecordedInPocketBookOrOccurrenceBook := True
+        complainantPresentDuringAssistance := True
+        complainantAskedToSignActionEntry := True } := by
+  simp [NISafetyMonitoringAssignmentCompliant]
+
+/-- Topic 15(1)(f)–(h): every interaction records the required enquiries,
+responses and time; email and visit records use their respective books. -/
+example :
+    NISafetyMonitoringInteractionCompliant
+      { interactionOccurred := True
+        harmOrThreatToComplainantOrRelatedPersonEnquired := True
+        propertyDamageOrThreatEnquired := True
+        animalHarmOrThreatEnquired := True
+        responsesRecorded := True
+        interactionDateAndTimeRecorded := True
+        medicalAssistanceRequired := True
+        paragraph13MedicalProcedureFollowed := True
+        shelterReferralRequired := True
+        paragraph12ShelterProcedureFollowed := True
+        respondentConductConstitutesOffence := True
+        complainantAdvisedOfRightToCriminalComplaint := True
+        contactByEmail := True
+        occurrenceBookEntryMade := True
+        visitToJointResidence := True
+        pocketBookEntryMade := True
+        observationsAndComplainantCommunicationRecorded := True
+        complainantAskedToSignAfterVisit := True } := by
+  simp [NISafetyMonitoringInteractionCompliant]
+
+/-- Topic 15(1): the expiry report is a single Form 11, filed within 48
+hours, with the monthly 39/4/2/3 file and proof of receipt. -/
+example :
+    NISafetyMonitoringFileControlCompliant
+      { monitoringPeriodExpired := True
+        singleForm11Completed := True
+        form11SubmittedWithin48Hours := True
+        monthlySeparateFileOpened := True
+        monthlyFileReferenceCorrect := True
+        allMonthlyNoticesFiled := True
+        proofOfClerkReceiptFiled := True } := by
+  simp [NISafetyMonitoringFileControlCompliant]
+
+/-- Topic 15(1) negative: expiry without a Form 11 report is non-compliant. -/
+example :
+    ¬ NISafetyMonitoringFileControlCompliant
+      { monitoringPeriodExpired := True
+        singleForm11Completed := False
+        form11SubmittedWithin48Hours := False
+        monthlySeparateFileOpened := True
+        monthlyFileReferenceCorrect := True
+        allMonthlyNoticesFiled := True
+        proofOfClerkReceiptFiled := True } := by
+  simp [NISafetyMonitoringFileControlCompliant]
+
 end DomesticViolenceAct
 
 
