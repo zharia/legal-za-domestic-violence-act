@@ -119,3 +119,17 @@ Sources:
 - Justice Annual Report 2023/24: https://justice.gov.za/reportfiles/Annual-Report-2023-24-DOJCD.pdf
 
 This evidence supports retaining the uncommenced status as at this review, subject to the ordinary need to recheck the Gazette before any future release. The Lean chronology therefore represents section 6A with `commencementDate = none`, not with the date of the proclamation that excluded it.
+
+
+
+## DVA s 1 — complete-substitution lineage (19 December 2026)
+
+Act 14 of 2021 s 2 is now explicitly recorded as a whole-section substitution of DVA s 1, with the heading identifying the prior text as amended by Act 31 of 2008. The historical sequence is:
+
+- Original DVA s 1, with definitions numbered (i)–(xxiv), from the principal Act's commencement on 15 December 1999.
+- Act 31 of 2008, Schedule 1 item 1, substituting the “court” definition with effect from 9 August 2010.
+- Act 14 of 2021 s 2, replacing the whole of s 1 with effect from 14 April 2023.
+
+The 2021 substitution's legislative markup confirms both deletions and insertions. Examples include removal of the standalone “stalking” definition/list item (while stalking remains expressly within harassment), insertion of “recently” in the shared-residence limb, removal of former weapon-related definitions, addition of “weapon”, and extensive revision/addition of domestic-violence definitions. These are not an exhaustive word-level delta list. See `source/section-1-lineage-audit.md` for the source-limited findings, interpretation boundaries and remaining acceptance work.
+
+Primary text: Act 14 of 2021 s 2, GG 45824, printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf . General commencement: 14 April 2023 under Proclamation R.117/2023, except s 6A. The substituted s 1 is not the excepted s 6A provision.
