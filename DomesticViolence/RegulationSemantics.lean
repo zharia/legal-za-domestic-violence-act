@@ -424,9 +424,10 @@ structure Regulation14Subpoena where
   form14Or15CorrespondsSubstantially : Prop
   appearanceDateAndTimeIncluded : Prop
   physicalCourtAddressAndCourtroomIncluded : Prop
+  audiovisualTestimonySuitable : Prop
   audiovisualContactIncludedWhenSuitable : Prop
   consequencesOfNonComplianceIncluded : Prop
-  servedByHandOrElectronically : Prop
+  serviceMode : RegulationServiceMode
   copyGivenIfServedByHand : Prop
   purposeExplainedToPersonServed : Prop
   consequencesExplainedToPersonServed : Prop
@@ -452,10 +453,9 @@ def Regulation14Compliant (s : Regulation14Subpoena) : Prop :=
   s.form14Or15CorrespondsSubstantially ∧
   s.appearanceDateAndTimeIncluded ∧
   s.physicalCourtAddressAndCourtroomIncluded ∧
-  s.audiovisualContactIncludedWhenSuitable ∧
+  (s.audiovisualTestimonySuitable → s.audiovisualContactIncludedWhenSuitable) ∧
   s.consequencesOfNonComplianceIncluded ∧
-  s.servedByHandOrElectronically ∧
-  s.copyGivenIfServedByHand ∧
+  (s.serviceMode = .inPerson → s.copyGivenIfServedByHand) ∧
   s.purposeExplainedToPersonServed ∧
   s.consequencesExplainedToPersonServed ∧
   (s.purpose = .produceBookDocumentOrObject →
