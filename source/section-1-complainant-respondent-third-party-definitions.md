@@ -53,3 +53,9 @@ The model does not determine whether an alleged act occurred or whether the rela
 ### Third-party attribution refinement
 
 The core ThirdPartyAttribution structure was also corrected. It now requires that the actor is not or has not been in a domestic relationship with the complainant; that the actor conspired with, was procured by, or was used by the respondent; and that the actor committed or allegedly committed an act, or aided or allegedly aided its commission. Commission and aiding are alternative limbs, not cumulative requirements. The regression suite tests a procured actor who commits the act, a conspirator who aids the act, and rejection where the actor is within the domestic relationship.
+
+## Subsection 1(2) scope boundary — 20 December 2026
+
+The whole-section substitution also enacted s 1(2)(a)–(c). The current model work in this note and `DomesticViolence/Model.lean` addresses the respondent/third-party attribution rule in paragraph (c): an external actor, respondent link and commission-or-aiding route are represented and tested.
+
+It does **not** yet model the separate Protection from Harassment Act remedy in paragraph (a) or the simultaneous application rule in paragraph (b). The Protection from Harassment Act's appearance in the external-law dependency inventory is not itself a formalisation of either rule. These are explicit A5 gaps; do not treat the paragraph (c) model as closing all of s 1(2). The minimum external-law interface and concurrency predicate should be designed only after the A1/A2 source gate is complete; do not formalise the Protection from Harassment Act generally.
