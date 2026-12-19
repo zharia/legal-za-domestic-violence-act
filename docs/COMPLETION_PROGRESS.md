@@ -1164,3 +1164,6 @@ Updated the NI source audit, traceability, C8 checklist and README. Official SAP
 
 
 **Topic 5(j) extracurricular inclusion:** added the express field for appointment exclusively to perform extracurricular duties and a positive witness proving that this status does not disqualify an otherwise qualifying educator. The special school-only therapy/educational-psychology route remains separate.
+
+
+**Exact-head verification and CI correction:** the first positive-witness attempt failed because Lean cannot synthesise decidable instances for propositions stored as fields; the failure was not concealed. Replaced `by decide` with explicit constructive proofs, removed unused theorem assumptions, and retained the express extracurricular inclusion. The corrected code head `4e10d5d6a7147772cc5038c42a0f621f4b603644` passed the full pinned Lean workflow [run 50510031110](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50510031110): whitespace check, proof-hole scan, aggregate build, Verification compilation and executable model inventory all succeeded. The executable inventory reports 35 Act components, 92 statutory rules, 43 prescribed forms including 53 Form 6A fields, and 21 National Instruction topics.
