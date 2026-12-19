@@ -41,7 +41,7 @@ The source wording is also classified without inventing mandatory completion rul
 - requested prohibitions and additional conditions are applicant selections, not factual findings or orders;
 - repeated incident/property groups remain distinct from the fixed A–E annexure index.
 
-This is a section/page locator and explicit source-qualifier overlay, not an exact coordinate map or a complete required/optional/conditional validation schema.
+This is a section/page locator and explicit source-qualifier overlay, not an exact coordinate map or a complete required/optional/conditional validation schema. The Lean model now distinguishes the representative block's 'if applicable' qualifier, respondent particulars' 'if known'/availability qualifier, urgency-context fields, applicant-selected relief ('mark appropriate box and complete where necessary'), repeatable content, the fixed annexure index and the oath-option deletion instruction. Unqualified fields remain unclassified as mandatory or optional; the absence of a qualifier is not converted into an invented legal requirement.
 
 ## Remaining Form 6 work
 
