@@ -81,7 +81,7 @@ A Lean theorem proves only the proposition encoded in the formal model. It does 
 | ID | Workstream | Outstanding deliverable |
 |---|---|---|
 | A1–A3 | Primary Act and commencement | Reconstruct the authoritative consolidated Act from Gazette texts; produce provision-level amendment redlines and transitional/savings analysis; finish commencement evidence and section 6A status verification. |
-| A5 | Definitions | Complete every statutory definition, incorporated definition and cross-reference; add source-linked semantics and boundary tests. |
+| A5 | Definitions | All 51 section 1 terms now have model anchors; verify incorporated enactment versions/effective intervals and reconcile every cross-section use. |
 | B1–B2 | Whole-Act semantics | Classify every operative paragraph in sections 1–22 and the Schedule; replace all descriptive-only ActRule rows with typed semantics or a reasoned non-mechanisable disposition. |
 | B3–B10 | Operative provisions | Complete the remaining semantics, exceptions, external interfaces, open-textured standards and adversarial cases across sections 2–22; current section models are partial and must be audited against every paragraph. |
 | C1 | Regulations | Formalise every operative subregulation of R.3289, including branches, actors, deadlines, exceptions and current amendment overlays. |
