@@ -27,17 +27,11 @@ structure NIComplaintReceptionFacts where
   reportReceivedByCSCOrMember : Prop
   reportTreatedSeriously : Prop
   noComplainantTurnedAway : Prop
-  actionTakenUnderInstruction : Prop
-  criminalChargeLaid : Prop
-  docketOpenedAndRegisteredForInvestigation : Prop
-  complainantNotDivertedFromCriminalProcess : Prop
+  actionTakenUnderParagraph8 : Prop
 
 def NIComplaintReceptionCompliant (f : NIComplaintReceptionFacts) : Prop :=
   f.reportReceivedByCSCOrMember ∧ f.reportTreatedSeriously ∧
-    f.noComplainantTurnedAway ∧ f.actionTakenUnderInstruction ∧
-    (f.criminalChargeLaid →
-      (f.docketOpenedAndRegisteredForInvestigation ∧
-        f.complainantNotDivertedFromCriminalProcess))
+    f.noComplainantTurnedAway ∧ f.actionTakenUnderParagraph8
 
 /-- Topic 10: the instruction's private-premises entry procedure supplements
 the Act and preserves the statutory purpose, audible demand and necessity
