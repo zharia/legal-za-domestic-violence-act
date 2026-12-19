@@ -48,7 +48,7 @@ The current Justice page lists a subset of forms for public download and states 
 | 28 | Court order for refund of costs paid to electronic communications service provider by State | R.3289 |
 | 29 | Final protection order where interim protection order was issued | R.3289 |
 | 30 | Final protection order where interim protection order was not issued | R.3289 |
-| 31 | Court order for extension or discharge of interim protection order | R.3289 |
+| 31 | Court order for the extension or discharge of interim protection order | R.3289 |
 | 32 | Notification of next date of hearing | R.3289 |
 | 33 | Warrant of arrest | R.3289 |
 | 34 | Affidavit for purposes of second or further warrant of arrest | R.3289 |
