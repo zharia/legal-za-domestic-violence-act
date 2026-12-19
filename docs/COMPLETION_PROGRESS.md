@@ -1006,3 +1006,18 @@ Added `NIShelterAssistanceFacts`, `NIMedicalTreatmentAssistanceFacts` and `NIAss
 Added `NIGeneralAssistanceFacts` for reasonably required assistance, docket opening and registration when a criminal charge is laid, the prohibition on diverting the complainant to counselling/conciliation instead of opening a docket, and optional family/friend support contact constrained by reasonableness. The requirement to follow National Instruction 2 of 2012 is represented as an external dependency, not an invented formalisation of that instrument. Added positive/negative regressions, corrected topic 11's page span to pp. 26–27, marked it as an expanded selected cluster and updated source audit, checklist, traceability and README.
 
 **Code commits:** `2bb35d58d304bca7cf321fec66f126ce4b46d354`, `4f7cfb0d7df8d166ff1dc544c918cd27ef1237f7`, `af7d842874a2ff64a3aec498c0b27dac38a12f79`, `f83e5a0c08be8b5b4c201c2606a71b13f23f8e06`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topics 17–18 expanded (19 December 2026)
+
+Formalised topic 17 (printed pp. 48–50) and topic 18 (pp. 50–52) in `DomesticViolence/NationalInstruction.lean`.
+
+Topic 17 now distinguishes misconduct from its allegation, prompt investigation/finalisation, commander-initiated disciplinary proceedings, the exemption application and supporting-document bundle, 30-day and 14-day escalation stages, immediate provincial submission on agreement, the 30-day no-response status follow-up, monthly disciplinary progress/implementation reporting and Provincial Compliance Forum representation.
+
+Topic 18 now distinguishes SAPS 508(e) allegation reporting and SAPS 508(f) outcome reporting, each on its own 48-hour clock and each to the three prescribed offices; station-level records; the monthly SAPS 508 chain due before the third, seventh and tenth working days; carry-forward of unresolved matters under the original monthly serial; and the seven prescribed outcome codes. Topic 19 incident statistics remain separate.
+
+Added executable positive/negative regressions for recipient omissions, report deadlines, monthly destinations and serial retention. Updated the typed 21-topic register to mark topics 17–18 expanded and correct their page spans to pp. 48–50 and 50–52. Updated source audit, traceability, checklist and README.
+
+Official source: [National Instruction 7/1999 V04.00, topics 17–18](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
+
+**Code commits:** `ad39418380c24183726433608e717fb4bcca55fd`, `838cc50d859f33947be7c26eacf601ac5c847df9`, `40540f693509fb79581755221875bea378147faa`. Exact-head CI pending.
