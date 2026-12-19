@@ -640,15 +640,18 @@ structure NICourtOrderedWeaponSeizureFacts where
 def NICourtOrderedWeaponSeizureCompliant
     (f : NICourtOrderedWeaponSeizureFacts) : Prop :=
   ((f.courtOrdersSeizure ∧ f.weaponInRespondentPossessionOrControl) →
-    (f.weaponSeized ∧ f.handedInAtPoliceStation ∧
-      f.SAPS13TagAttached ∧ f.retainedForCourtDeterminedPeriod ∧
+    f.weaponSeized) ∧
+  (f.weaponSeized →
+    (f.handedInAtPoliceStation ∧ f.SAPS13TagAttached ∧
+      f.retainedForCourtDeterminedPeriod ∧
       (NIParagraph15_2RequiresFCA102or103 f.weaponCategory →
         f.FCASection102Or103ProcedureFollowed) ∧
       f.NationalInstruction8Of2017ProcedureFollowed ∧
       f.StandingOrderGeneral336Followed ∧
       (f.weaponDisposedOf → f.disposalAuthorisedByCourtOrder))) ∧
   (f.weaponReturned →
-    (f.courtOrderAuthorisesReturn ∧ f.returnConditionsSetByCourt ∧
+    (f.weaponSeized ∧ f.courtOrderAuthorisesReturn ∧
+      f.returnConditionsSetByCourt ∧
       (f.respondentIsWeaponOwner → f.returnedToRespondent) ∧
       (¬ f.respondentIsWeaponOwner → f.returnedToOwner))) ∧
   (f.finalProtectionOrderIssued →
