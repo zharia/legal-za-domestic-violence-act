@@ -76,3 +76,15 @@ No Lean declarations, tests or ontology entries changed. Existing s 7–12 model
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 
 **Verification type:** primary-source/documentation and targeted transcription correction. No Lean build/test or exact-head CI result is claimed.
+
+
+## Further Gazette-verified transcription corrections — sections 7–9 (20 December 2026)
+
+A focused comparison of the working transcription with the Act 14/2021 Gazette page images identified additional defects not captured by the earlier two-item s 7 correction note. The corrections and exact wording are detailed in `source/sections-7-to-9-gazette-transcription-audit.md`:
+
+- s 7(1)(c): restored the parentheses in the cross-reference “subsection (1)(c)”; s 7(5)(a) and (c): removed stray spaces before punctuation.
+- s 8(4)(c): restored the omitted requirement that the written notice be “in the prescribed form”.
+- s 9(1)(a): corrected the coordination and distinct related-person wording to “themselves, any person in the domestic relationship or a related person, or any other person”.
+- s 9(1)(b): restored “or a related person” to the best-interests assessment.
+
+The amendments in Act 14 ss 13–15 commenced 14 April 2023. Gazette image locators: printed p. 46 (s 7), p. 48 (s 8), and pp. 50–52 (s 9). This is a targeted correction pass, not the complete s 7–12 retained-text redline. No Lean/model/test changes.
