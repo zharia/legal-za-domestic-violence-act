@@ -87,6 +87,12 @@ A domestic relationship is a relationship between complainant and respondent ari
 - **Electronic communications service provider (ECSP):** a person or entity licensed or exempted under Chapter 3 of the Electronic Communications Act 2005 to provide a qualifying DVA electronic communications service. The service must consist wholly or mainly of conveyance over an electronic communications network; broadcasting services are excluded. The DVA expressly includes a computer system in the network concept.
 - **Administrator of the integrated electronic repository:** a fit and proper person appointed or designated by the Director-General, with the expertise, experience, conscientiousness and integrity specified in section 6A; accountable to the Director-General.
 
+
+
+### 4.4 Emergency monetary relief
+
+The definition has two branches: (1) compensation for enumerated monetary losses suffered before or at the time of issue of a protection order as a result of domestic violence; and (2) maintenance for a child, person with a disability or older person in the complainant's care, where the respondent has a duty of care, pending finalisation of Maintenance Act proceedings. The compensation heads include earnings, medical/optical/dental and related expenses, relocation/accommodation, household necessities, education, transport, and psychosocial services/counselling. The formal model preserves the distinct predicates and does not determine quantum or the court's separate power to grant relief.
+
 ## 5. Domestic violence: conduct taxonomy
 
 The defined umbrella concept **domestic violence** includes the following categories where the statutory harm / reasonable-belief threshold in the definition is met: conduct harms, or inspires the reasonable belief that harm may be caused to, the complainant.
