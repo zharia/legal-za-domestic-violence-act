@@ -1,0 +1,50 @@
+# Section 18(5) submissions and six-monthly reports — commencement correction
+
+**Review date:** 19 December 2026  
+**Status:** Statutory deadline corrected in the Lean model; actual historical submissions and recurring reports remain unverified.
+
+## Primary source
+
+The current official Justice consolidation reproduces section 18(5)(a)–(d):
+https://www.justice.gov.za/legislation/acts/1998-116.pdf
+
+The relevant text appears in the section 18 passage on printed page 22 (PDF page 22), particularly the lines covering paragraphs (a)–(d). The consolidation records:
+- NDPP submission of prosecution policy and policy directives determined or issued under section 18(2);
+- National Commissioner submission of SAPS national instructions issued under section 18(3);
+- six-monthly Secretariat reports about the number and particulars of matters reported under section 18(4)(a), including recommendations; and
+- six-monthly National Commissioner reports about complaints, resulting disciplinary proceedings and outcomes, and steps taken in response to Secretariat recommendations.
+
+## Correct interpretation of the first-submission anchor
+
+Section 18(5)(a) and (b) say that the first policy/directives and first national instructions must be submitted within six months of “the commencement of this Act”.
+
+That expression refers to the principal Domestic Violence Act 116 of 1998, not to the commencement of the Domestic Violence Amendment Act 14 of 2021. The principal Act commenced on **15 December 1999**. Six months thereafter is **15 June 2000**.
+
+The 2021 Amendment Act substituted section 18(1) and (2), and amended section 18(4)(a), but did not amend the six-month commencement wording in section 18(5)(a) or (b). It separately inserted section 19A and expressly anchored its twelve-month deadlines to the date of assent of the 2021 Amendment Act. The legislature's express use of that separate anchor in section 19A is not a basis for silently rewriting the older section 18(5) wording.
+
+Accordingly, the former model's date of **14 October 2023** (six months after the 2021 Act's general commencement) was incorrect and has been removed. The corrected historical first-submission deadline is 15 June 2000.
+
+This correction does **not** establish whether the first policy/directives or first national instructions were in fact submitted by that historical date. It also does not mean that the 2025 Part 28 prosecutorial directives were necessarily the first policy/directives contemplated by section 18(5)(a). The existence and status of earlier instruments and the exact tabling record must be checked before drawing any conclusion about compliance.
+
+## Formal representation
+
+DomesticViolence/Instruments.lean now records:
+- principal Act commencement: 15 December 1999;
+- first-submission deadline: 15 June 2000;
+- distinct NDPP and SAPS initial submission facts; and
+- separate six-monthly Secretariat and National Commissioner reporting obligations and required report contents.
+
+Verification.lean asserts the corrected date and both initial submission duties.
+
+## Remaining evidence
+
+The repository still requires:
+1. the first prosecution policy/directives issued under section 18(2), and proof of submission to Parliament;
+2. the first SAPS national instructions under section 18(3), and proof of submission to Parliament;
+3. later revised or replacement policy/directives and national instructions, with their parliamentary submission records;
+4. each six-monthly Secretariat report, including matter counts, particulars and recommendations;
+5. each six-monthly National Commissioner report, including complaints, disciplinary proceedings/outcomes and implementation of Secretariat recommendations; and
+6. parliamentary receipt, tabling and publication records sufficient to establish each reporting period and whether a report was omitted or late.
+
+The Minister's 3 December 2025 statement that the National Policy Directives on Domestic Violence for prosecutors were tabled during 2025 is evidence of a later tabling event. It is not proof of the historical first submission, does not identify the exact date, and does not establish the complete contents or current version of the Part 28 instrument:
+https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
