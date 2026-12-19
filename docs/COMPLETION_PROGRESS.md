@@ -316,3 +316,10 @@ Added `DomesticViolence/ProtectionOrders.lean`, imported by the aggregate librar
 Section 8 covers warrant authorisation and conditional suspension, warrant duration, replacement warrants, the four-factor breach-risk assessment, the arrest versus written-notice response, duplicate-original forwarding, and complainant criminal-charge information. Section 9 covers the two alternative seizure grounds, the employment-possession qualification, distinct firearms/other-weapon custody, discretionary forfeiture on three alternative grounds, and post-final-order firearm-licensing/fitness review notifications.
 
 Added regression examples, Main inventory output and `source/sections-7-9-protection-orders-warrants-weapons.md`. This is partial B8: external Prevention of and Treatment for Substance Abuse Act and Firearms Control Act processes, complete operational/form schemas, semantic review and sections 10–16 remain open. Exact-code CI is pending; no pass is claimed.
+
+
+## 19 December 2026 — sections 10–16 procedure, service, costs and review
+
+Added `DomesticViolence/ProceedingsAndCosts.lean`, imported by the aggregate. It formalises section 10 written-notice applications, ten-day opposition particulars, material-change/good-cause/service/free-and-voluntary gates and post-order notice; section 11 attendance classes/support-person caps/exclusion and identity/publication restrictions; section 13 authorised immediate service, shared-residence personal service and court-directed alternative service; section 14 representation entitlement without imposing a duty to retain counsel; section 15 discretionary and mandatory costs; and section 16 appeal/review as an explicit external-law interface. Existing section 12 jurisdiction bases are reused.
+
+Added regressions, Main inventory output and `source/sections-10-16-procedure-service-costs.md`. This is partial B8: external procedural Acts, service and costs schemas, exhaustive scenario tests, and full source-to-Lean coverage remain open. Exact-code CI is pending.
