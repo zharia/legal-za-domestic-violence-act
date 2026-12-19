@@ -203,7 +203,7 @@ def NIParagraph10_3cMandatoryArrestRequired
     f.reasonableSuspicionAssessment.SAPSMemberDetermined
 
 def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
-  f.sceneSecured ∧
+  f.sceneSecured ∧ f.complainantAndRespondentSeparatedWhereNecessary ∧
     (f.respondentArrestedWithoutWarrant →
       NIParagraph10_3bDiscretionaryArrestAvailable f ∨
         NIParagraph10_3cMandatoryArrestRequired f) ∧
@@ -216,6 +216,7 @@ def NIArrestAtSceneCompliant (f : NIArrestAtSceneFacts) : Prop :=
 power is conditional on one of its two stated reason-to-believe grounds.
 The subsequent firearm-licence and charge-recording duties are separate. -/
 structure NIIncidentWeaponSeizureFacts where
+  decisionMaker : OpenTexturedDecisionMaker
   memberHasReasonToBelieve : Prop
   threatOrIntentionToKillOrInjureWithWeapon : Prop
   personPossessesFirearm : Prop
@@ -233,7 +234,7 @@ structure NIIncidentWeaponSeizureFacts where
 
 def NIWeaponSeizurePowerAvailable
     (f : NIIncidentWeaponSeizureFacts) : Prop :=
-  f.memberHasReasonToBelieve ∧
+  f.decisionMaker = .sapsMember ∧ f.memberHasReasonToBelieve ∧
     (f.threatOrIntentionToKillOrInjureWithWeapon ∨
       (f.personPossessesFirearm ∧
         f.possessionNotInPersonOrOthersInterest ∧
