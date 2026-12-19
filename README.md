@@ -234,3 +234,6 @@ The R.5966 publication/effective date, regulation 7 amendment, replacement Form 
 
 
 **National Instruction 7/1999 V04.00:** The 21 numbered topics now have a typed page-located index with compile-time title, numbering and page-range checks. Selected operational models remain partial; see `source/national-instruction-7-1999-v04-source-audit.md` for discrepancies and closure requirements.
+
+
+**Section 18(5) evidence and reporting:** The model now requires evidence for the first NDPP and SAPS submissions, including consultation/publication and parliamentary records, and distinguishes six-monthly Secretariat and National Commissioner report contents. See `source/section18-reporting-obligations.md`.
