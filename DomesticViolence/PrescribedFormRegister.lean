@@ -47,7 +47,7 @@ def prescribedForms1To42 : List PrescribedFormRegisterEntry :=
   , ⟨22,"Information to electronic communications service provider of outcome of application",.regulationsR3289Annexure⟩
   , ⟨23,"Court order to electronic communications service provider to remove or disable access to electronic communication",.regulationsR3289Annexure⟩
   , ⟨24,"Application by electronic communications service provider to set aside or amend court order",.regulationsR3289Annexure⟩
-  , ⟨25,"Request for additional evidence regarding application to set aside or amend court order",.regulationsR3289Annexure⟩
+  , ⟨25,"Request for additional evidence from electronic communications service provider regarding application to set aside or amend court order",.regulationsR3289Annexure⟩
   , ⟨26,"Affidavit by electronic communications service provider furnishing additional evidence to court regarding application to set aside or amend court order",.regulationsR3289Annexure⟩
   , ⟨27,"Court order setting aside or amending court order",.regulationsR3289Annexure⟩
   , ⟨28,"Court order for refund of costs paid to electronic communications service provider by State",.regulationsR3289Annexure⟩
