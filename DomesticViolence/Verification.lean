@@ -1594,6 +1594,50 @@ example :
         contraventionEntryAllColumnsCompleted := False } := by
   simp [NIDomesticViolenceRegisterCompliant]
 
+/-- Topic 16(4): where a member attends the scene but lays no charge and
+makes no arrest, the reasons are recorded in both official records. -/
+example :
+    NIIncidentRecordCompliant
+      { memberAttendedToIncident := True
+        incidentRecordedOnSAPS508a := True
+        recordedRegardlessOfCriminalOffence := True
+        memberAttendedScene := True
+        noChargesLaid := True
+        noArrestsMade := True
+        reasonsForNoChargeOrArrestRecordedInPocketBook := True
+        reasonsForNoChargeOrArrestRecordedInOccurrenceBook := True } := by
+  simp [NIIncidentRecordCompliant]
+
+/-- Topic 16(4) negative: recording reasons in only one book is insufficient. -/
+example :
+    ¬ NIIncidentRecordCompliant
+      { memberAttendedToIncident := True
+        incidentRecordedOnSAPS508a := True
+        recordedRegardlessOfCriminalOffence := True
+        memberAttendedScene := True
+        noChargesLaid := True
+        noArrestsMade := True
+        reasonsForNoChargeOrArrestRecordedInPocketBook := True
+        reasonsForNoChargeOrArrestRecordedInOccurrenceBook := False } := by
+  simp [NIIncidentRecordCompliant]
+
+/-- Topic 16(9)–(10): existing records are inspected under the applicable
+prescripts, and disposal follows the approved authorisation. -/
+example :
+    NIIncidentRecordGovernanceCompliant
+      { domesticViolenceRecordsExist := True
+        recordsInspected := True
+        inspectionPrescriptsFollowed := True
+        recordsDisposed := True
+        approvedDisposalAuthorisationFollowed := True } ∧
+    ¬ NIIncidentRecordGovernanceCompliant
+      { domesticViolenceRecordsExist := True
+        recordsInspected := True
+        inspectionPrescriptsFollowed := False
+        recordsDisposed := True
+        approvedDisposalAuthorisationFollowed := False } := by
+  constructor <;> simp [NIIncidentRecordGovernanceCompliant]
+
 /-- Municipal-police first reporting requires the member to obtain the
 municipal SAPS 508(a), enter the source serial in Column 6 in red, and open
 a CAS docket when the complainant arrives to lay the related charge. -/
