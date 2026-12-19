@@ -4,6 +4,14 @@
 **Branch:** `main`  
 **Status:** OPEN — this checklist is the controlling execution register. No item may be marked complete merely because a catalogue entry exists, a source is mentioned, or Lean compiles.
 
+## Scope and execution lock
+
+**Primary deliverable:** formalise the Domestic Violence Act 116 of 1998 as enacted and amended. This checklist must be executed as a dependency-ordered path, not treated as permission to pursue every adjacent legal or technical topic in parallel.
+
+**Mandatory order:** A (authoritative Act text, amendments and commencement) → B (operative DVA semantics) → C/D (only implementing delegated instruments and forms) → E (minimum external-law interfaces required by a named DVA provision) → F (verification, documentation and independent review).
+
+For every task, the work record must name (i) its checklist ID, (ii) the exact DVA provision it advances or the cross-cutting F control, (iii) the source and acceptance criterion, and (iv) why any delegated/external material is necessary. An external statute is not a separate project: model only the exact dependency needed by the DVA and stop at that boundary. Do not start adjacent work because it is already present in the repository, technically interesting, or generally useful. Existing code is not authority for scope expansion. A blocked item may be bypassed only for a genuinely dependency-independent item in the same ordered path, with the blocker documented. Any material scope expansion requires the user's express instruction.
+
 ## Closure rules
 
 For each item, record (1) authoritative source and version, (2) paragraph-level locator, (3) ontology/Lean implementation or a reasoned non-mechanisable disposition, (4) positive, negative and boundary tests where applicable, (5) reviewer and review date, and (6) linked CI run. Preserve unresolved legal questions as explicit assumptions or parameters. Never invent the contents of unavailable directives or reports. A missing source after a targeted search is a documented blocker, not a completed task.
