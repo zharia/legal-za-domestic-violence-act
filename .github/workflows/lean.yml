@@ -35,6 +35,12 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
       - name: Check patch whitespace
         run: git diff --check
+      - name: Reject admitted proofs and proof-hole shortcuts
+        run: |
+          if grep -R -nE '\\b(sorry|admit|axiom)\\b|by[[:space:]]+trivial|by[[:space:]]+assumption' --include='*.lean' DomesticViolence Main.lean; then
+            echo "Proof-hole token found in Lean source" >&2
+            exit 1
+          fi
       - name: Resolve Lake workspace
         run: lake update
       - name: Build formalisation
