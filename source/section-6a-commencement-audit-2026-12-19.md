@@ -43,3 +43,10 @@ The following are still not verified:
 4. The repository's formal commencement date and legally authorised access categories.
 
 The source audit and evidence gate do not certify the technical or privacy compliance of any repository implementation.
+
+
+## Further Gazette-index currency check — 19 December 2026
+
+The Department of Justice and Constitutional Development's live Government Gazette notices index identifies its 2026 listing as current **as at 7 December 2026**. The visible 2026 entries extend through 4 December 2026 (GG 55824); the listed entries contain no Domestic Violence Amendment Act s 6A commencement proclamation. This is a further official-index check after the 2025 Ministerial reply. It is still a bounded negative result: the index is not a certified statement that no proclamation exists, and the Gazette remains the controlling instrument. The only located commencement instrument remains Proclamation R.117 of 2023, which expressly excepts s 6A.
+
+Source: https://www.justice.gov.za/legislation/notices/notice_list.html (archive heading: “2026 [As on 07 Dec 2026]”; visible latest entry dated 4 December 2026). The model remains `awaitingPresidentialProclamation`; no commencement date is inferred.
