@@ -190,3 +190,6 @@ R.5966 Form 6 (printed pp. 25–31) is mapped at section/field-group level in `D
 ### Section 18(5) deadline anchor correction
 
 Section 18(5)(a)–(b) uses the commencement of the principal Act, not the commencement of the 2021 Amendment Act. The typed deadline is 15 June 2000. The 14 October 2023 date previously stated in some notes was erroneous and is superseded by source/section18-reporting-obligations.md and the corrected Instruments.lean regression.
+
+
+Historical evidence for section 18(5)(a) now includes the Justice Department 1999 annual report and a 2003 National Assembly debate referring to a “National Directive on Domestic Violence”. These are evidence of development/existence by 2003, not proof of the first submission to Parliament by 15 June 2000. The 2025 Ministerial statement remains a separate later tabling assertion. The historical evidence gate is formalised in `Section18InitialSubmissionEvidence`.
