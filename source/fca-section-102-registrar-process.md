@@ -1,47 +1,51 @@
-# Firearms Control Act s 102 — DVA interface and Registrar process
+# Firearms Control Act s 102 — DVA interface and commencement boundary
 
 **Review date:** 19 December 2026  
-**Scope:** the DVA s 9 firearm-seizure / Firearms Control Act (FCA) s 102 interface, and the narrower FCA s 102(1)(a)–(e) purposes referenced by SAPS National Instruction 7/1999 V04.00 topic 10(4).
+**Scope:** the DVA s 9 firearm-seizure/referral interface with FCA s 102 and the five s 102(1)(a)–(e) purposes expressly referenced by SAPS National Instruction 7/1999 V04.00 topic 10(4).
 
-## Primary sources and version boundary
+## Primary sources and commencement evidence
 
-- FCA 60 of 2000, official Government source page and published Act PDF: https://www.gov.za/documents/firearms-control-act
-- Current consolidated FCA (SAFLII; updated to 14 April 2023): https://www.saflii.org/za/legis/consol_act/fca2000192/
-- FCA s 102 current text: https://www.acts.co.za/Firearms/102__declaration_by_registrar_of_person_as_unfit_to_possess_firearm
-- DVA 116 of 1998, s 9; SAPS National Instruction 7/1999 V04.00, topic 10(4).
+- Government FCA 60 of 2000 page, which identifies the 2006, 2011 and other amendment Acts and lists their published commencement dates: https://www.gov.za/documents/firearms-control-act
+- Government Firearms Control Amendment Act 28 of 2006 page and commencement schedule: https://www.gov.za/st/documents/firearms-control-amendment-act-0
+- SAPS-hosted Juta consolidation, legislation updated to 22 February 2013, especially printed text at lines 1920–1955 of the PDF: https://www.saps.gov.za/resource_centre/acts/downloads/juta/2013_act60of2000.pdf
+- Proclamation/commencement notice 77 of 2010: https://source.acts.co.za/firearms-control-act-2000/n77_notice_no__77_of_2010.php
+- Proclamation commencing selected provisions on 1 March 2012 (Gazette 35047): https://www.polity.org.za/article/firearms-control-amendment-act-282006-commencement-gazette-no-35047-regulation-9-2012-02-17
+- SAFLII consolidated FCA, updated to 14 April 2023, with express annotations identifying amendments subject to proclamation: https://www.saflii.org/za/legis/consol_act/fca2000192/
 
-The Government's Act page identifies the FCA's commencement history and lists the Domestic Violence Amendment Act 14 of 2021 among the amendments. The consolidated text contains s 102(1)(a) (final DVA protection order), the separate s 102(1)(aA) Protection from Harassment Act ground, paragraphs (b)–(e), and paragraph (f). National Instruction topic 10(4)'s express reference to s 102(1)(a)–(e) is therefore not silently expanded to (aA) or (f). The model's five-purpose structure represents the cited range, not an exhaustive representation of every current s 102(1) ground.
+**Critical commencement finding:** Act 28 of 2006 s 24 amended FCA s 102, including the replacement wording in s 102(1)(b)–(c), the additions/changes to s 102(1), the replacement of s 102(2)(a), (c), and (e), and insertion of s 102(2A). The commencement notices listed by the Government for Act 28/2006 do not include s 24. More decisively, the SAPS-hosted Juta consolidation expressly marks the s 102 amendments in s 30 of Act 28/2006 as provisions “to be put into operation by proclamation”. The SAFLII consolidated text likewise labels the relevant replacement paragraphs and s 102(2A) as effective from a date to be proclaimed. No proclamation commencing s 24 was identified in this review.
 
-## Registrar decision safeguards — s 102(2)
+The Protection from Harassment Act 17 of 2011 s 21 insertion of s 102(1)(aA) is also expressly marked as awaiting proclamation in the SAPS-hosted Juta consolidation. Therefore a later consolidated display that prints (aA), (f), the amended (b)–(c), amended s 102(2)(a), (c), (e), or s 102(2A) must not be mistaken for proof that those provisions are operative.
 
-A declaration is not automatic upon firearm seizure, a DVA protection order, or a referral. The Registrar's power is subject to procedural safeguards:
-1. information contained in a statement under oath or affirmation;
-2. written notice delivered by hand, calling on the person to appear at a specified time and place to advance reasons;
+For the present model, the operative s 102 text remains the pre-2006 version, subject to confirmation against any later proclamation not located in this review. The NI's express reference to s 102(1)(a)–(e) is preserved as an Instruction cross-reference, not silently expanded to uncommenced amendments or additional grounds.
+
+## Operative Registrar procedure — s 102(2)
+
+The operative pre-amendment s 102(2) requires:
+1. information contained in a statement under oath or affirmation as the basis for the proposed declaration;
+2. written notice delivered by hand calling on the person to appear before the Registrar at the time and place stated, to advance reasons;
 3. a reasonable opportunity to advance reasons;
-4. due consideration of the person's sworn/affirmed reasons, submissions and evidence, or other sworn information/evidence available to the Registrar;
-5. the Registrar being satisfied that the person is unfit on a subsection (1) ground; and
-6. no reliance solely on the same conviction facts where a court has determined under s 103(1) or (2) that the person is not unfit.
+4. the Registrar to have duly considered the matter; and
+5. the Registrar to be satisfied that the person is unfit on a s 102(1) ground.
 
-Section 102(2A) separately permits the inquiry to proceed at the notified time upon proof that the notice was duly delivered or tendered, whether or not the person complies with it. This attendance rule does not remove the substantive decision safeguards in s 102(2).
+The operative s 102(2)(c) wording is the general duty to “duly consider the matter”. The more detailed formula requiring consideration of the person's sworn reasons/submissions/evidence or other sworn information/evidence is the proposed replacement in Act 28 of 2006 s 30(f), and is not imported into the operative rule while commencement remains unproven.
+
+Likewise, the proposed s 102(2)(e) bar against sole reliance on the same conviction facts after a favourable s 103(1)/(2) determination, and proposed s 102(2A) authority to proceed with an inquiry despite non-attendance after delivery/tender, are recorded as enacted-but-uncommenced amendments. They are not current operative safeguards/powers on the evidence reviewed.
 
 ## Formalisation
 
-DomesticViolence/NationalInstruction.lean now contains:
-- FCASection102RegistrarDecisionFacts and FCASection102RegistrarDecisionCompliant;
-- FCASection102InquiryAttendanceFacts and FCASection102InquiryMayProceed;
-- regression examples for notice, consideration, prior court determination, and non-attendance.
+`DomesticViolence/NationalInstruction.lean` now separates:
+- `FCASection102RegistrarDecisionFacts` / `FCASection102RegistrarDecisionCompliant`: operative pre-amendment s 102(2) safeguards;
+- `FCASection102UncommencedEvidenceSafeguardFacts` / `FCASection102UncommencedEvidenceSafeguardCompliant`: proposed s 102(2)(c) detail;
+- `FCASection102UncommencedAmendmentFacts`, `FCASection102UncommencedPriorCourtSafeguard` and `FCASection102UncommencedInquiryMayProceed`: proposed s 102(2)(e) and s 102(2A), explicitly not current law.
 
-The existing NISection102PurposeGrounds remains deliberately limited to the five categories in the Instruction's stated s 102(1)(a)–(e) range. The DVA s 9 referral/custody boundary remains distinct from the Registrar's later decision.
-
-## Limits
-
-This is a typed procedural interface, not a model of the Registrar's full administrative process, appeal/review under the FCA, licence consequences, or every s 102(1) ground. The proposition that a person is unfit remains a Registrar-supplied determination, not a fact inferred by Lean. The official source version and all post-14-April-2023 amendments/commencements still require a complete currency audit before this dependency can be marked complete.
-
+Regression examples in `DomesticViolence/Verification.lean` test operative safeguards and the separate proposed amendment paths. The NI topic 10(4) purpose inventory remains restricted to the instruction's s 102(1)(a)–(e) reference.
 
 ## Separate CPA s 20(d) ground and FCA s 102(1)(c) risk factors
 
-FCA s 102(1)(c) includes mental condition, inclination to violence and dependence on an intoxicating/narcotic substance as grounds on which the Registrar may determine firearm possession not to be in the person's or another person's interests. That does not rewrite CPA s 20(d), as inserted for FCA s 110(2). The latter is narrower: a firearm or ammunition must be reasonably believed to be possessed/controlled by a person whose physical or mental condition makes the person incapable of proper control or presents a danger of harm. Inclination to violence or substance dependence alone is not the s 20(d) condition. A search/seizure may still be available on an independent CPA s 20(a)–(c) article ground, but not merely because an s 102(1)(c) risk factor exists.
+FCA s 102(1)(c)'s operative wording concerns mental condition, inclination to violence or dependence on an intoxicating/narcotic substance, where firearm possession is not in the interests of the person or another. That does not rewrite CPA s 20(d), as inserted by FCA s 110(2). The latter is narrower: a firearm or ammunition must be reasonably believed to be possessed/controlled by a person whose physical or mental condition makes the person incapable of proper control or presents a danger of harm. Inclination to violence or substance dependence alone is not the s 20(d) condition. A search/seizure may still be available on an independent CPA s 20(a)–(c) article ground, but not merely because an s 102(1)(c) risk factor exists.
 
 The NI 10(4) phrase “any weapon” is also not treated as enlarging FCA s 110(1)'s listed articles. The topic 10(4) no-warrant search model requires the article to fall within that list and to satisfy a CPA s 20 article ground plus a distinct CPA s 22 or s 25(3) warrantless gateway, as applicable.
 
-Two negative regressions were added: an s 102(1)(c) risk factor without a qualifying CPA s 20(a)–(d) article ground does not suffice; and an article outside the FCA s 110(1) scope is rejected even where consent is asserted. This resolves those model-construction questions, not the outstanding need for authoritative SAPS/legal review of the Instruction's wording.
+## Limits and unresolved work
+
+This is a typed interface, not a model of the Registrar's full administrative process, appeal/review under the FCA, licence consequences, or every s 102(1) ground. The proposition that a person is unfit remains a Registrar-supplied determination, not a fact inferred by Lean. The commencement audit should be repeated against the latest Government Gazette/proclamation record before release. The exact commencement status of the 2006 s 102 amendments and 2011 s 102(1)(aA) insertion remains a source-currency item until an official proclamation search is conclusively documented.
