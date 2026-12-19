@@ -119,3 +119,8 @@ The four target enactments in section 20/Schedule are now mapped to `DomesticVio
 ## Section 18A / R.3282 source-to-model increment — 19 December 2026
 
 `source/section-18a-r3282-clerk-directives.md` records Gazette 48419, Regulation Gazette 11571, 14 April 2023, pages 6–9. All nine numbered directives are mapped in `DomesticViolence/ClerkDirectives.lean`: directive 1 definitions; directive 2 compliance, training and resources; directive 3 after-hours rosters; directive 4 Form 1 notice; directive 5 Form 6/online application assistance; directive 6 platform and off-platform electronic receipt; directive 7 confidentiality; directive 8 service/forwarding; and directive 9 misconduct. The section 18A(2) parliamentary-submission condition is explicit in `R3282InstrumentStatus`; no effective date is inferred without proof of submission before effect. This is a source-to-module increment, not completion of the repository-wide bidirectional traceability requirement.
+
+
+### Section 18B operational-content increment — 19 December 2026
+
+`source/section-18b-departmental-directives.md` maps s 18B(1)–(4) to the issuing-department, Cabinet/institutional consultation, Gazette, parliamentary-submission, eight-subject and discipline requirements. `DomesticViolence/DepartmentalDirectives.lean` adds typed operational acceptance fields for each statutory subject cluster. These are statutory minimum content requirements, not transcribed paragraphs of a final directive. Final instrument paragraph locators, DG signatures, consultation evidence, Gazette publication, parliamentary tabling and effective-date evidence remain absent; C5 and bidirectional traceability remain open.
