@@ -420,3 +420,10 @@ Family, household and close-relationship alternatives are separate. The related-
 | DVA s 1(1)–(2) | Definitions.lean and Model.lean | source/section-1-definitions-coverage-matrix.md | definition-specific regressions in Verification.lean |
 
 All 51 terms in the working consolidated text have a corresponding Lean declaration/type/predicate. Incorporated external versions and cross-section usage remain open.
+
+
+### Open-textured standards — B10 evidence provenance
+
+| DVA ss 2 and 4(3), plus standard families | Model.lean: evidence-backed assessments | source/open-textured-standards-audit.md | Verification.lean |
+
+The operative s 2 and s 4(3) paths use explicit assessments. The framework distinguishes substantive determination from evidence-record quality. Remaining modules still contain bare proposition fields and require migration.
