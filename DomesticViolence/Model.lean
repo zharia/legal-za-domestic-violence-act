@@ -747,14 +747,18 @@ theorem section2_assistance_duty_is_not_excused_by_notice_impossibility
     (h : a.Compliant) :
     a.assistanceRequiredByCircumstancesRendered ∧
       a.shelterArrangedIfRequired ∧ a.medicalTreatmentArrangedIfRequired :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+  by
+    rcases h with ⟨_, hAssistance, hShelter, hMedical, _, _⟩
+    exact ⟨hAssistance, hShelter, hMedical⟩
 
 theorem section2_notice_conditionally_requires_preferred_language
     (a : Section2AssistanceAssessment)
     (h : a.Compliant)
     (hPossible : a.noticeReasonablyPossible) :
     a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage :=
-  h.2.2.2.2.1 hPossible
+  by
+    rcases h with ⟨_, _, _, _, hNotice, _⟩
+    exact hNotice hPossible
 
 theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
     (a : Section2AssistanceAssessment)
@@ -763,6 +767,8 @@ theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
     a.noticeContentExplained ∧ a.remediesExplained ∧
       (a.criminalComplaintRightApplicable →
         a.criminalComplaintRightExplained) :=
-  h.2.2.2.2.2 hPossible
+  by
+    rcases h with ⟨_, _, _, _, _, hExplanation⟩
+    exact hExplanation hPossible
 
 end DomesticViolenceAct
