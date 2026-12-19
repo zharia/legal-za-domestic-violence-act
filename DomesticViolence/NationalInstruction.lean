@@ -54,7 +54,8 @@ structure NIPrivatePremisesEntryFacts where
 def NIParagraph10_2EntryPowerAvailable
     (f : NIPrivatePremisesEntryFacts) : Prop :=
   f.informationOfViolentOffenceAgainstComplainant ∧
-    f.reasonableSuspicionAssessment.SAPSMemberDetermined ∧
+    (f.reasonableSuspicionAssessment.Valid ∧
+      f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) ∧
     f.personWhoMayFurnishInformationInPrivateResidence
 
 def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
@@ -65,7 +66,7 @@ def NIPrivatePremisesEntryCompliant (f : NIPrivatePremisesEntryFacts) : Prop :=
   (f.forceUsed →
     (f.entryWithoutWarrantUnderParagraph10_2 ∧
       f.occupierRefusesAdmission ∧
-      f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.Valid ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember))
 
 
