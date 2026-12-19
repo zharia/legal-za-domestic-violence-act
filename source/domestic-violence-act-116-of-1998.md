@@ -294,7 +294,7 @@ computer system;
 
 “electronic communications service” means any service which consists wholly or mainly of the  
 conveyance by any means of electronic communication over an electronic communication network, but  
-excludes broadcasting services, as denned in section 1 of the Electronic Communications Act, 2005;  
+excludes broadcasting services, as defined in section 1 of the Electronic Communications Act, 2005;  
 
 “electronic communications service provider” means an entity or a person who is licensed or  
 exempted from being licensed in terms of Chapter 3 of the Electronic Communications Act, 2005, to  
@@ -321,7 +321,7 @@ issue of a protection order as a result of the domestic violence, including—
 
 (b)   maintenance of any child, person with a disability or older person in the care of the  
 complainant, to whom the respondent has a duty of care, pending finalisation  
-ofmaintenance proceedings in terms of the Maintenance Act, 1998 (Act 99 of 1998);  
+of maintenance proceedings in terms of the Maintenance Act, 1998 (Act 99 of 1998);  
 
 “emotional, verbal or psychological abuse” means degrading, manipulating, threatening, offensive,  
 intimidating or humiliating conduct towards a complainant that causes mental or psychological harm to  
@@ -468,12 +468,11 @@ in terms of a directive contemplated in section 18B, as a functionary;
 
 (c)      to administer, attempt to administer or threaten to administer—  
 
-(i)     any drug as defined in section 1(1) of the Drugs and Drug Trafficking Act, 1992m(Act  
-140 of 1992);  
+(i)     any drug as defined in section 1(1) of the Drugs and Drug Trafficking Act, 1992 (Act 140 of 1992);  
 
 (ii)    any Scheduled substance as defined in section 1(1) of the Medicines and Related  
 Substances Act, 1965 (Act 101 of 1965), that affects or may affect a complainant’s  
-judgement or decision—making abilities or is harmful to the health or wellbeing of  
+judgement or decision-making abilities or is harmful to the health or wellbeing of  
 the complainant; or  
 
 (iii)   any chemical or other substance that is harmful to the health or wellbeing of the  
@@ -508,8 +507,7 @@ person,
 where such actions can in the circumstances be regarded to cause harm to the complainant;  
 
 “residence” means any part of any structure, including a building, house, room, shed, hut, tent, mobile  
-home, caravan, boat or other place, that is used as a place of residence by a natural person, irrespective  
-whether or not other persons also occupy that structure;  
+home, caravan, boat or other place, that is used as a place of residence by a natural person, irrespective of whether or not other persons also occupy that structure;  
 
 “respondent” means any person who is or has been in a domestic relationship with a complainant and  
 who—  
