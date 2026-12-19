@@ -598,7 +598,7 @@ section 4, also apply for the relief referred to in paragraph (a) against a thir
 (c)   A respondent who uses a third party actor to commit an act of domestic violence against  
 a complainant, is for purposes of this Act regarded as having committed such act of  
 domestic violence, personally.  
-[S 1 amended by s 10(2) of Act No. 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act No. 14 of 2021 with effect from 14 April 2023.]  
+[S 1 amended by s 10(2) of Act 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act 14 of 2021 with effect from 14 April 2023.]  
 
 ## 2. Duty to assist and inform complainant of rights
 
