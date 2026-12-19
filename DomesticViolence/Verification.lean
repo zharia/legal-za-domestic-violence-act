@@ -1590,8 +1590,8 @@ example :
 example :
     ∃ event ∈ dvaEnactmentChronology,
       event.commencementDate = some ⟨2023,4,14⟩ ∧
-      event.targets = [.remaining2021AmendmentsExcept6AAnd19A] :=
-  dva_amendment_general_commencement_excludes_s19a
+      event.targets = [.provisionLevel2021AmendmentTargets] :=
+  dva_amendment_general_commencement_targets_are_mapped
 
 end DomesticViolenceAct
 
