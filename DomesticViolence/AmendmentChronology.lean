@@ -29,7 +29,8 @@ inductive DVAAmendmentTarget
   | originalCommencement
   | section5_1A
   | section1CourtDefinition
-  | section18SecretariatAndReporting
+  | section18_4DisciplinaryReferral
+  | section18_5_cdParliamentaryReporting
   | provisionLevel2021AmendmentTargets
   | section19A
   | section6A
@@ -123,6 +124,68 @@ theorem dva2021_section24_inserts_18a_18b :
       (fun e => e.principalActTargets) =
         some [.section18ADirectivesForClerks,.section18BDepartmentalDirectives] := by decide
 
+/-- Provision-level links for the pre-2021 amendments and the 2023 Act
+15 amendment. The source locator names the amending Act provision or
+Schedule item; the DVA locator names the exact affected provision. -/
+structure DVAPrimaryAmendmentLink where
+  amendingInstrument : String
+  amendingProvision : String
+  dvaProvision : String
+  effectiveDate : LegalDate
+  officialSource : String
+  deriving DecidableEq, Repr
+
+def dvaPrimaryAmendmentLinks : List DVAPrimaryAmendmentLink :=
+  [ ⟨"Judicial Matters Second Amendment Act 55 of 2003",
+      "s 19", "DVA s 5(1A)", ⟨2005,3,31⟩,
+      "https://www.justice.gov.za/legislation/acts/2003-055.pdf"⟩
+  , ⟨"Jurisdiction of Regional Courts Amendment Act 31 of 2008",
+      "Schedule 1, item 1", "DVA s 1, definition of court", ⟨2010,8,9⟩,
+      "https://www.justice.gov.za/legislation/acts/2008-031.pdf"⟩
+  , ⟨"Independent Police Investigative Directorate Act 1 of 2011",
+      "Schedule 1, item 1(a)", "DVA s 18(4)(a)–(b)", ⟨2012,4,1⟩,
+      "https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf"⟩
+  , ⟨"Independent Police Investigative Directorate Act 1 of 2011",
+      "Schedule 1, item 1(b)", "DVA s 18(5)(c)–(d)", ⟨2012,4,1⟩,
+      "https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf"⟩
+  , ⟨"Judicial Matters Amendment Act 15 of 2023",
+      "s 19", "DVA s 17(1)(d)", ⟨2024,4,3⟩,
+      "https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf"⟩
+  ]
+
+theorem dva_primary_amendment_link_count :
+    dvaPrimaryAmendmentLinks.length = 5 := by decide
+
+theorem dva_2003_amendment_links_family_advocate_investigation :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 19" ∧
+      link.dvaProvision = "DVA s 5(1A)" ∧
+      link.effectiveDate = ⟨2005,3,31⟩ := by decide
+
+theorem dva_2008_amendment_links_court_definition :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "Schedule 1, item 1" ∧
+      link.dvaProvision = "DVA s 1, definition of court" ∧
+      link.effectiveDate = ⟨2010,8,9⟩ := by decide
+
+theorem dva_2011_amendment_links_section18_4 :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "Schedule 1, item 1(a)" ∧
+      link.dvaProvision = "DVA s 18(4)(a)–(b)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ := by decide
+
+theorem dva_2011_amendment_links_section18_5 :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "Schedule 1, item 1(b)" ∧
+      link.dvaProvision = "DVA s 18(5)(c)–(d)" ∧
+      link.effectiveDate = ⟨2012,4,1⟩ := by decide
+
+theorem dva_2024_amendment_links_section17_false_statement :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 19" ∧
+      link.dvaProvision = "DVA s 17(1)(d)" ∧
+      link.effectiveDate = ⟨2024,4,3⟩ := by decide
+
 structure DVAEnactmentEvent where
   instrument : String
   gazette : String
@@ -149,7 +212,7 @@ def dvaEnactmentChronology : List DVAEnactmentEvent :=
       "https://www.justice.gov.za/legislation/acts/2008-031.pdf"⟩
   , ⟨"Independent Police Investigative Directorate Act 1 of 2011","GG 34298",
       ⟨2011,5,16⟩,some ⟨2011,5,12⟩,some ⟨2012,4,1⟩,
-      .fixedDate,[.section18SecretariatAndReporting],
+      .fixedDate,[.section18_4DisciplinaryReferral,.section18_5_cdParliamentaryReporting],
       "https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011"⟩
   , ⟨"Domestic Violence Amendment Act 14 of 2021","GG 45824",
       ⟨2022,1,28⟩,some ⟨2022,1,25⟩,some ⟨2022,1,28⟩,
