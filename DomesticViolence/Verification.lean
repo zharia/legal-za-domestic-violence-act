@@ -1489,3 +1489,45 @@ example :
   judicial_matters_2024_amends_false_declaration_offence
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Exact Gazette heading transcription regressions -/
+
+example :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 13 ∧
+      form.title =
+        "Notice to respondent to show cause (submit reasons) why protection order should not be issued" := by
+  decide
+
+example :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 25 ∧
+      form.title =
+        "Request for additional evidence from electronic communications service provider regarding application to set aside or amend court order" := by
+  decide
+
+example :
+    ∃ form ∈ prescribedForms1To42,
+      form.number = 37 ∧
+      form.title =
+        "Information to station commander and National Commissioner of South African Police Service of final protection order" := by
+  decide
+
+example :
+    ∃ entry ∈ r3289RegulationRegister,
+      entry.number = 19 ∧
+      entry.title =
+        "Form and manner of informing electronic communications service provider of outcome of application" := by
+  decide
+
+example :
+    ∃ entry ∈ r3289RegulationRegister,
+      entry.number = 22 ∧
+      entry.title =
+        "Refund of tariff paid to electronic communications service provider by State" := by
+  decide
+
+end DomesticViolenceAct
