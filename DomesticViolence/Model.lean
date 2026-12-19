@@ -220,6 +220,7 @@ open-textured. These records preserve provenance and the assessor's
 conclusion; they deliberately do not invent numerical thresholds. -/
 inductive OpenTexturedDecisionMaker
   | applicant
+  | serviceRequester
   | adultReporter
   | functionary
   | sapsMember
@@ -366,12 +367,16 @@ def LikelihoodAssessment.Determined
     (a : LikelihoodAssessment) : Prop :=
   (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer ∨
     a.decisionMaker = .functionary ∨ a.decisionMaker = .adultReporter ∨
-    a.decisionMaker = .applicant) ∧
+    a.decisionMaker = .applicant ∨ a.decisionMaker = .serviceRequester) ∧
   a.harmOrEventLikely
 
 def LikelihoodAssessment.ApplicantDetermined
     (a : LikelihoodAssessment) : Prop :=
   a.decisionMaker = .applicant ∧ a.harmOrEventLikely
+
+def LikelihoodAssessment.ServiceRequesterDetermined
+    (a : LikelihoodAssessment) : Prop :=
+  a.decisionMaker = .serviceRequester ∧ a.harmOrEventLikely
 
 def LikelihoodAssessment.Valid
     (a : LikelihoodAssessment) : Prop :=
