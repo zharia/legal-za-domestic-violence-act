@@ -176,7 +176,7 @@ Corrected the topic 11–13 models against official SAPS V04.00 printed pp. 26�
 
 ### C8 — Topic 14 Form 1 conditionality and acknowledgement regressions (19 December 2026)
 
-Added explicit positive/negative tests for the reasonable-possibility handover condition and the paragraph 14(4)(c) search-record trigger for signatures/witness certification. The existing model preserves official and non-official language routes, interpreter/communicator availability and search outcomes, correct recording location, CAS number, and representative handling. Code commit e65f0fb1e57d3ab2b787e477340d940f4c101ef8; exact-code CI pending. C8 remains open pending full paragraph-level and form-field reconciliation.
+Added explicit positive/negative tests for the reasonable-possibility handover condition and the paragraph 14(4)(c) search-record trigger for signatures/witness certification. The existing model preserves official and non-official language routes, interpreter/communicator availability and search outcomes, correct recording location, CAS number, and representative handling. Code commit e65f0fb1e57d3ab2b787e477340d940f4c101ef8; Code commit fec49d37da130c8640e6ad282c8817298bea74ae passed full pinned Lean CI, including executable model inventory, in [run 50514405795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50514405795). C8 remains open pending full paragraph-level and form-field reconciliation.
 
 ### C8 — Topic 16 register and record-control formalisation (19 December 2026)
 
@@ -196,4 +196,4 @@ Connected the default disciplinary-proceeding duty to the exceptional Secretaria
 
 ### C8 — Topic 20 SAPS 508(c) notification trigger (19 December 2026)
 
-The attending-member report to the commander is now explicitly tied to the commander-informed event that starts the separate SAPS 508(c) 48-hour clock. This prevents a record from satisfying the attending-member duty while suppressing the downstream form/reporting branch. Added a negative regression for an alleged member-respondent where the commander is not treated as informed. Code commit fec49d37da130c8640e6ad282c8817298bea74ae; exact-code CI pending. C8 remains open.
+The attending-member report to the commander is now explicitly tied to the commander-informed event that starts the separate SAPS 508(c) 48-hour clock. This prevents a record from satisfying the attending-member duty while suppressing the downstream form/reporting branch. Added a negative regression for an alleged member-respondent where the commander is not treated as informed. Code commit fec49d37da130c8640e6ad282c8817298bea74ae passed full pinned Lean CI, including executable model inventory, in [run 50514405795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50514405795). C8 remains open.
