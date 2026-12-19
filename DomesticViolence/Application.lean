@@ -63,19 +63,19 @@ that delay may expose the complainant to harm. -/
 structure Section4UrgentConsiderationFacts where
   courtOutsideOrdinaryHoursOrNonCourtDay : Prop
   informationContainedInApplication : Prop
-  reasonableBeliefOfHarmIfNotImmediate : Prop
+  reasonableBeliefOfHarmIfNotImmediate : ReasonableBeliefAssessment
 
 def Section4UrgentConsiderationGateway
     (f : Section4UrgentConsiderationFacts) : Prop :=
   f.courtOutsideOrdinaryHoursOrNonCourtDay ∧
     f.informationContainedInApplication ∧
-    f.reasonableBeliefOfHarmIfNotImmediate
+    f.reasonableBeliefOfHarmIfNotImmediate.Determined
 
 theorem section4_urgent_consideration_requires_application_information
     (f : Section4UrgentConsiderationFacts)
     (h : Section4UrgentConsiderationGateway f) :
     f.informationContainedInApplication ∧
-      f.reasonableBeliefOfHarmIfNotImmediate := ⟨h.2.1, h.2.2⟩
+      f.reasonableBeliefOfHarmIfNotImmediate.Determined := ⟨h.2.1, h.2.2⟩
 
 /-- Section 4(6) is permissive: knowledgeable persons' supporting affidavits
 may accompany the application; their absence is not made a filing bar here. -/
