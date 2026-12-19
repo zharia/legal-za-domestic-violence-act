@@ -640,3 +640,6 @@ Official SAPS National Instruction 7/1999 V04.00, topic 21(1), printed p. 57 (of
 |---|---|---|---|---|---|
 | Topic 8(6)–(7) | SAPS V04.00, printed p. 20 | Service reception; no-turn-away; professional treatment/reassurance | `NIComplaintReceptionFacts`; `NIComplaintIntakeDispatchFacts` | Universal Service-report no-turn-away; member-report professional-treatment trigger | Targeted correction |
 | Topic 8(8)–(10) | SAPS V04.00, printed pp. 20–21 | Third-party/telephone dispatch trigger; complainant in-person CSC route | `NIComplaintIntakeDispatchFacts` | No-trigger/no-turn-away; telephone dispatch and crew briefing; in-person CSC cross-reference | Partial; full topic 8 reconciliation remains open |
+
+
+**Topic 8 no-turn-away boundary:** the no-turn-away implication includes the general Service-report fact and all explicit report-mode flags, including complainant in-person CSC reports. This is deliberately distinct from the dispatch implication, which remains limited to telephone reports to the CSC/radio control unit and third-party in-person CSC reports. The legacy reception abstraction has been reduced to receipt, serious treatment and no-turn-away only; it no longer imposes the paragraph 8(8)–(9) dispatch action universally.
