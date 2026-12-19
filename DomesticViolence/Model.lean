@@ -247,6 +247,7 @@ structure MaterialInterestAssessment where
 def MaterialInterestAssessment.Valid
     (a : MaterialInterestAssessment) : Prop :=
   a.basis.Supported ∧
+  (a.assessedBy = .applicant ∨ a.assessedBy = .court) ∧
   a.interestRelatesToComplainantWellbeing ∧
   a.assessmentConcludesMaterialInterest
 
@@ -288,7 +289,8 @@ structure LikelihoodAssessment where
 
 def LikelihoodAssessment.Valid
     (a : LikelihoodAssessment) : Prop :=
-  a.basis.Supported
+  a.basis.Supported ∧
+  (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer)
 
 structure NecessityAssessment where
   basis : OpenTexturedEvidenceBasis
@@ -297,7 +299,9 @@ structure NecessityAssessment where
 
 def NecessityAssessment.Valid
     (a : NecessityAssessment) : Prop :=
-  a.basis.Supported
+  a.basis.Supported ∧
+  (a.decisionMaker = .court ∨ a.decisionMaker = .peaceOfficer ∨
+    a.decisionMaker = .sapsMember)
 
 structure JustAndEquitableAssessment where
   basis : OpenTexturedEvidenceBasis
