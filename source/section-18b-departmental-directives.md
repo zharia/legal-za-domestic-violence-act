@@ -56,3 +56,12 @@ A further targeted search identified two additional evidence leads:
 - National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, contains questions 1875 and 1876 to the Ministers of Communications and Digital Technologies and Health asking whether their departments tabled the s 18B directives and s 19A failure reports. A question is not the Minister's answer and proves neither compliance nor non-compliance. Source: https://www.parliament.gov.za/storage/app/media/Docs/quest_inte/01pv5mf2hsc7spbtgagfglenlinbupgqd2.pdf (printed p. 623).
 
 These leads do not change the evidence classification: Health development mention and DBE draft approval are not final joint directives. The final text, Gazette publication, prior parliamentary submission, effective date and amendment history remain unverified. The expanded source-by-source record is preserved in source/section-18b-five-department-directives-status-2026-12-19.md.
+
+
+## 5. Further search qualification
+
+A targeted search was also run against the official domains for Health, Social Development, Basic Education, Higher Education and Training, Communications and Digital Technologies, Justice, Government and Parliament. It returned the enacted section 18B text and general statutory material, but no final five-department directive instrument or parliamentary submission record. This remains a bounded indexed-search result, not proof of non-existence.
+
+An older 2020 Domestic Violence Amendment Bill text surfaced in search results. Its proposed section 18B wording and subject list differ materially from the enacted section 18B inserted by Act 14 of 2021. It is legislative-history material only and is expressly excluded as an authority for the current statutory requirements or as a substitute for the final directives.
+
+The current enacted text expressly requires adult services, scene assistance for complainants and affected children, public education including complaint institutions, accredited-shelter designation and minimum standards, risk-assessment methodology, discipline, Gazette publication and prior parliamentary submission. The model follows the enacted text, not the earlier Bill draft.
