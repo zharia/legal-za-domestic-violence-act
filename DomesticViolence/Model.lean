@@ -839,10 +839,10 @@ structure Section2AssistanceAssessment where
   assistanceRequiredByCircumstancesRendered : Prop
   shelterArrangedIfRequired : Prop
   medicalTreatmentArrangedIfRequired : Prop
-  noticeReasonablyPossible : Prop
+  noticeReasonablenessAssessment : ReasonablenessAssessment
   noticeHandedToComplainant : Prop
   noticeInChosenOfficialLanguage : Prop
-  explanationReasonablyPossible : Prop
+  explanationReasonablenessAssessment : ReasonablenessAssessment
   noticeContentExplained : Prop
   remediesExplained : Prop
   criminalComplaintRightApplicable : Prop
@@ -854,9 +854,11 @@ def Section2AssistanceAssessment.Compliant
   a.assistanceRequiredByCircumstancesRendered ∧
   a.shelterArrangedIfRequired ∧
   a.medicalTreatmentArrangedIfRequired ∧
-  (a.noticeReasonablyPossible →
+  a.noticeReasonablenessAssessment.Valid ∧
+  a.explanationReasonablenessAssessment.Valid ∧
+  (a.noticeReasonablenessAssessment.reasonablyPossible →
     (a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage)) ∧
-  (a.explanationReasonablyPossible →
+  (a.explanationReasonablenessAssessment.reasonablyPossible →
     (a.noticeContentExplained ∧ a.remediesExplained ∧
       (a.criminalComplaintRightApplicable →
         a.criminalComplaintRightExplained)))
@@ -873,7 +875,7 @@ theorem section2_assistance_duty_is_not_excused_by_notice_impossibility
 theorem section2_notice_conditionally_requires_preferred_language
     (a : Section2AssistanceAssessment)
     (h : a.Compliant)
-    (hPossible : a.noticeReasonablyPossible) :
+    (hPossible : a.noticeReasonablenessAssessment.reasonablyPossible) :
     a.noticeHandedToComplainant ∧ a.noticeInChosenOfficialLanguage :=
   by
     rcases h with ⟨_, _, _, _, hNotice, _⟩
@@ -882,7 +884,7 @@ theorem section2_notice_conditionally_requires_preferred_language
 theorem section2_explanation_conditionally_covers_remedies_and_complaint_right
     (a : Section2AssistanceAssessment)
     (h : a.Compliant)
-    (hPossible : a.explanationReasonablyPossible) :
+    (hPossible : a.explanationReasonablenessAssessment.reasonablyPossible) :
     a.noticeContentExplained ∧ a.remediesExplained ∧
       (a.criminalComplaintRightApplicable →
         a.criminalComplaintRightExplained) :=
