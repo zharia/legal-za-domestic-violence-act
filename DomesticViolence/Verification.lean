@@ -3607,6 +3607,8 @@ example :
   simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
     niSection25WarrantValid, niSection25ExecutionValid,
@@ -3620,7 +3622,9 @@ example :
         reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := False,
         section21_1AListedOffence := True } := by
-  simp [NIChapter2Section25WarrantAssessment.Available]
+  simp [NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence]
 
 example :
     ¬ NIChapter2Section25WarrantAssessment.Available
@@ -3628,7 +3632,9 @@ example :
         reasonableGroundsOffenceOrPreparationAtPremises := True,
         withinIssuingAuthorityArea := False,
         section21_1AListedOffence := False } := by
-  simp [NIChapter2Section25WarrantAssessment.Available]
+  simp [NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence]
 
 /-- Warrantless s 25(3) entry requires both a supported member-attributed
 belief that a warrant would issue and a belief that delay would defeat its
@@ -3643,6 +3649,8 @@ example :
   simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantlessEntryAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
     ReasonableBeliefAssessment.Valid,
@@ -3704,6 +3712,8 @@ example :
   simp [NIChapter2PremisesEntryAssessment.AuthorityAvailable,
     NIChapter2PremisesEntryAssessment.Compliant,
     NIChapter2Section25WarrantAssessment.Available,
+    NIChapter2Section25WarrantAssessment.SubstantiveGrounds,
+    NIChapter2Section25WarrantAssessment.TerritorialCompetence,
     NIChapter2Section25Execution.PurposeCompliant,
     NIChapter2ArticleGrounds.Satisfied,
     niSection25WarrantValid, niSection25WarrantlessValid,
