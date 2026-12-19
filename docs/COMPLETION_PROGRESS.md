@@ -1343,3 +1343,6 @@ Strengthened topic 10(2)(a): the no-warrant entry gateway now requires both the 
 - [ ] Obtain authoritative legal/SAPS clarification on the NI 10(3)(c) suspicion/belief discrepancy.
 - [ ] Obtain legal review of NI 10(4) “any weapon” scope versus FCA s 110(1), and the relationship between the risk grounds and CPA s 20.
 - [ ] Formalise FCA s 102 Registrar sworn-information/inquiry process if the project scope requires it.
+
+
+**CI verification:** the complete topic 10(3)–(4) code and regression set at code commit `951b267f5cc3fa83db91336a010410c81aab96c9` passed the pinned Lean workflow in [run 50519880451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50519880451). Whitespace, proof-hole scan, Lake resolution, full build and executable model inventory all passed. Earlier runs in this increment exposed stale predicate references, fixture elaboration and proof-unfolding errors; these were corrected in source and the final run passed without bypassing any check. Documentation-only commits following the verified code commit are not represented as exact-head CI-tested.
