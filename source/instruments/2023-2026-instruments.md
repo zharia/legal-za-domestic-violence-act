@@ -1,6 +1,6 @@
 # Delegated and operational instruments: verified source extracts
 
-**Verification date:** 18 December 2026  
+**Verification date:** 19 December 2026  
 **Scope:** Instruments identified as relevant to the Domestic Violence Act 116 of 1998. This file records primary-source provenance and selected operative terms. It is not a complete consolidation of all directives or a substitute for the Gazette.
 
 ## 1. R.3281 — ECSP tariffs
@@ -62,7 +62,7 @@
 - **Official notice:** https://www.gov.za/documents/notices/domestic-violence-act-domestic-violence-regulations-2022-amendment-17-apr-2026
 - **Official PDF:** https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
 - **Effect:** inserts the definition of “sign” in regulation 1(1). It includes affixing/appending a signature, including an electronic signature comprising the signer's initial or name in any font, style or size intended by that person to serve as a signature, and an advanced electronic signature as provided for in the Electronic Communications and Transactions Act 25 of 2002. “Signed” has a corresponding meaning.
-- **Model treatment:** signature form and intention are represented. This classification does not establish identity, authority, integrity, authenticity or compliance with every requirement of the ECT Act.
+- **Model treatment:** the signature must be affixed or appended and must be either an initial/name intended by the signer to serve as a signature (any font/style/size), or an advanced electronic signature meeting the ECTA definition. A detached mark is rejected. This classification does not establish identity, authority, integrity, authenticity or compliance with every requirement of the ECT Act.
 
 ## 6. Source limitations and follow-up
 
@@ -70,7 +70,7 @@
 2. R.3282 is represented at the selected duty-cluster level, not as a complete line-by-line directive model.
 3. R.3364's official notice and revised instruction are located, but all 57 pages have not yet been converted and formally modelled.
 4. R.7372 is represented in the Lean model, but the complete consolidated Regulations source file has not yet been regenerated from all amendment instruments.
-5. Section 6A commencement is not changed by any of these instruments. Its commencement status must be checked against subsequent proclamations independently.
+5. Section 6A commencement is not changed by these instruments. A bounded official Justice constitutional-amendments index and Gazette search through 19 December 2026 located no later commencement proclamation; this is not proof that no instrument exists outside the searched sources.
 
 
 ## 6. Section 18B departmental directives and section 19A reporting — unresolved current status
@@ -84,14 +84,14 @@ The section 18B directive requirement must be treated as a separate, critical wo
 - No complete set of operative section 18B Gazette directives or section 19A compliance reports has yet been verified in this repository. The five departments and each reporting obligation must be checked individually. Draft approval must not be treated as legal commencement.
 
 
-## 7. Form 6A (J480) — field-level schema source
+## 7. Form 6A (J480) — 53-field typed schema source
 
 - **Official current form:** https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf (Form 6A begins at PDF page 10; see the Department's domestic-violence forms page for current form status).
 - **Regulatory source:** R.5966, Government Gazette 52228, 7 March 2025, regulation 7(1A) and the substituted Annexure.
 - **Form title:** “Personal information for office use and not for service on respondent”.
-- **Model:** `DomesticViolence/Regulations.lean` enumerates 53 field groups/entries across complainant particulars, representative particulars, consent/capacity declaration, affected persons, witnesses and execution/commissioning. Affected-person and witness fields are explicitly marked repeatable. The separate consent-exception options and the full oath/affirmation certificate questions, deponent execution and commissioner particulars are represented. The inventory does not make every blank mandatory.
+- **Model:** `DomesticViolence/Regulations.lean` enumerates 53 semantic fields across complainant particulars, representative particulars, consent/capacity declaration, affected persons, witnesses and execution/commissioning. Every field has a data type, group, applicability class and office-use-only privacy class. Affected-person fields have four fixed rows; witness fields have two fixed rows. The separate consent-exception options and full oath/affirmation certificate questions, deponent execution and commissioner particulars are represented. The inventory does not infer that every blank is mandatory.
 - **Important distinction:** Form 6A's declaration about why written consent is said to be unnecessary is a form declaration, not a substitute for the statutory legal tests in section 4(3) and section 4(4). The current model keeps the form schema separate from those predicates.
-- **Remaining work:** validate every field against the complete official PDF and add equivalent field-level schemas for Forms 1–5 and 7–42. Confirm if the current Department form page has any later replacement.
+- **Remaining work:** reconcile every field and choice against the complete official PDF; establish required/optional status from the instrument; add exact validation, conditional visibility and end-to-end proof that no Form 6A field enters the respondent service bundle. Forms 1–42 now have structured content/field inventories, but not complete executable schemas.
 
 ## 5. Judicial Matters Amendment Act 15 of 2023 — section 17(1)(d)
 
@@ -125,4 +125,4 @@ Section 18(5) is distinct from the section 19A reporting regime. Its six-month f
 - **Domestic Violence Act entry:** Gazette page 242.
 - **Effect:** transfers administration and the powers/functions for Act 116 of 1998 from the Minister of Justice and Correctional Services to the Minister of Justice and Constitutional Development.
 - **Interpretive boundary:** this is a transfer of executive responsibility, not an amendment of the substantive Act. It does not reassign functions expressly vested in the NDPP, SAPS National Commissioner, the five section 18B Directors-General or the Director-General: Justice.
-- **Model impact:** ministerial responsibility must be versioned by effective date; the generic `minister` actor must not erase the historical distinction. The present Lean model has not yet encoded the transfer as a typed effective-dated office record.
+- **Model impact:** ministerial responsibility must be versioned by effective date; the generic `minister` actor must not erase the historical distinction. The transfer is encoded as an effective-dated ministerial-responsibility interval in DomesticViolence/Institutions.lean, with boundary tests distinguishing the pre- and post-transfer portfolios. The official index search for later section 97 transfers is bounded and is not proof that no later instrument exists outside the searched index.
