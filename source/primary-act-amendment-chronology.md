@@ -224,3 +224,18 @@ The source audit preserves the statutory modality and distinct procedural branch
 Created `source/act14-2021-sections-19-to-26-amendment-audit.md` for Act 14 ss 19–26, GG 45824, printed folios 54–64. The tranche amends DVA s 13(1) (service), substitutes s 15 (costs), s 16 (appeal/review) and s 17 (offences), amends s 18(1)–(2) and s 18(4)(a), inserts ss 18A–18B (directives), substitutes s 19 (regulations), and inserts s 19A (submission periods). The audit distinguishes discretionary from mandatory costs, offence bases and penalty bands, the two directive regimes, and the two parliamentary submission regimes. It also reconciles Act 1/2011's earlier s 18 replacements and Act 15/2023's later amendment to s 17(1)(d).
 
 Commencement is split: s 19A commenced on publication, 28 January 2022; ss 19–25 commenced 14 April 2023 under Proclamation R.117/2023. The s 19A 12-month period is measured from assent on 25 January 2022 and expired on 25 January 2023. Gazette page-image verification for folios 54–62, the full original-to-current redline and historical interval model remain outstanding. No Lean code changed; A1/A2 remain open.
+
+
+## Act 14 of 2021 — DVA sections 13, 15–20 and commencement tranche (20 December 2026)
+
+Created `source/act14-2021-sections-19-to-28-amendment-audit.md` after checking Act 14 ss 19–28, GG 45824, printed folios 54–66, against the official Gazette page images and text layer.
+
+- Act 14 s 19 amends DVA s 13(1): immediate service; special personal hand-service rules where the parties share a residence; and a court-authorised alternative where prescribed service cannot be effected.
+- Act 14 ss 20–22 replace DVA ss 15–17: discretionary and mandatory costs routes; appeal/review reference update; and distinct offences/penalty tiers.
+- Act 14 s 23 replaces DVA ss 18(1)–(2) and only s 18(4)(a). It does not displace the Act 1 of 2011 text in s 18(4)(b) or s 18(5)(c)–(d).
+- Act 14 s 24 inserts DVA ss 18A–18B, two distinct directive regimes with different issuers, consultations, publication, discipline and parliamentary-submission requirements.
+- Act 14 s 25 replaces DVA s 19; s 26 inserts DVA s 19A; s 27 replaces DVA s 20; and s 28 establishes the commencement rule.
+- DVA s 19A commenced on publication, 28 January 2022. Act 14 ss 19–25 and 27 and the Schedule commenced 14 April 2023 under Proclamation R.117/2023. Act s 6A remains expressly excepted and without a verified commencement date (U-055).
+- The s 19A 12-month clock is measured from assent, 25 January 2022. It creates distinct parliamentary-submission and failure-reporting duties for ss 18A/18B directives and implementation/administration regulations, and expressly provides that lateness alone does not invalidate instruments later submitted and issued/made.
+
+Act 14 ss 19–28 do not amend DVA s 14 or s 18(4)(b), s 18(5)(c)–(d). No Lean code changed; subsection-level model reconciliation and complete Act redline remain open.
