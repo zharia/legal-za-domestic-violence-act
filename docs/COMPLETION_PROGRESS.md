@@ -1395,3 +1395,12 @@ The operative s 102(2)(e) firearm rule is already present in the original 2001 A
 The Lean model now distinguishes the operative pre-amendment s 102(2) procedure from the uncommenced 2006 amendment variants. Active tests cover due consideration and the operative firearm prior-court safeguard; separate tests cover the proposed evidence-specific rule, muzzle-loader extension and s 102(2A) inquiry route. The source note records the commencement boundary and source links.
 
 **Verification status:** source and code changes are committed; exact-head pinned Lean CI must pass before this correction is considered verified. The commencement review did not identify a proclamation bringing Act 28 of 2006 s 24 into force; a release-grade currency audit remains open.
+
+
+## 19 December 2026 — FCA section 102(3)–(4) appearance rights
+
+Formalised the rights of a person appearing before the Registrar under s 102(2)(a): legal representation; requesting the Registrar to call a person who made a statement under s 102(1); and examining a person called under s 102(1) or on the request, personally or through the legal representative. The model conditions these rights on the person appearing and exercising the relevant right, rather than imposing a duty to request or examine in every inquiry.
+
+Added the s 102(4) cross-reference boundary: CPA s 183 applies with necessary changes to persons called under s 102(2)(a), including witnesses; CPA s 181 applies with necessary changes to a witness whose appearance was requested under s 102(3)(b). The detailed CPA witness procedures remain external dependencies. Added four regression examples, including denial of representation and omission of the s 183 procedure.
+
+The operative s 102(2)(e) firearm prior-court safeguard and the uncommenced muzzle-loading extension remain explicitly separated. Source record and statutory commencement evidence are in `source/fca-section-102-registrar-process.md`. Exact-head CI pending.
