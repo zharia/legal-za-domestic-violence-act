@@ -2179,7 +2179,7 @@ example (d : ElectronicDisclosureFacts)
     (hStore : d.act = .storeOnAccessibleNetwork) :
     ¬ IsDvaElectronicDisclosure d := by
   intro h
-  rw [hStore] at h
+  simp [IsDvaElectronicDisclosure, hStore] at h
   exact hUnavailable h.2.2.2
 
 example :
@@ -2195,7 +2195,7 @@ example (f : EmergencyCompensationFacts)
     (hNotCausedByDomesticViolence : ¬ f.lossResultedFromDomesticViolence) :
     ¬ QualifiesAsEmergencyCompensation f := by
   intro h
-  exact h.2 hNotCausedByDomesticViolence
+  exact hNotCausedByDomesticViolence h.2
 
 example :
     QualifiesAsEmergencyMonetaryRelief
@@ -2211,7 +2211,7 @@ example (f : EmergencyMaintenanceFacts)
     (hNoDuty : ¬ f.respondentHasDutyOfCare) :
     ¬ QualifiesAsEmergencyMaintenance f := by
   intro h
-  exact h.2.1 hNoDuty
+  exact hNoDuty h.2.1
 
 
 end DomesticViolenceAct
