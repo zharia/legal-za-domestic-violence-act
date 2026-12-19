@@ -286,9 +286,10 @@ structure Section4AClerkAdministrationFacts where
 def Section4AClerkAdministrationCompliant
     (f : Section4AClerkAdministrationFacts) : Prop :=
   f.applicationOutcomeNotified ∧
+    (f.noticeIssued →
+      f.certifiedNoticeCopyForwardedToComplainant) ∧
     (f.noticeIssued ∧ f.noticeServedOnRespondentOrReturnReceived →
-      (f.complainantNotifiedOfService ∧
-        f.certifiedNoticeCopyForwardedToComplainant)) ∧
+      f.complainantNotifiedOfService) ∧
     f.applicationCaptured ∧ f.noticeCaptured ∧ f.returnOfServiceCaptured ∧
     f.stationCommanderServiceCaptured ∧ f.otherPrescribedInformationCaptured
 
