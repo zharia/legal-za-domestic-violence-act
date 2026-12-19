@@ -954,3 +954,10 @@ Updated the Form 6A source audit, D4 checklist, traceability and README. D4 rema
 
 
 **D4 verification and correction:** initial run [50504041167](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50504041167) built the library but the executable inventory exposed a declaration-order error: the two Form 6A page-locator theorems appeared before `form6AFields` was defined. Moved the theorems after the inventory; exact corrected code commit `7eee9677bdae68d595924bc05ca4d15dcd038ae9` passed full pinned Lean CI [run 50504123956](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50504123956), including the executable inventory. The page-mapping and privacy tests are therefore verified. Subsequent commits extend Form 6 qualifiers; their exact-head CI is pending.
+
+
+## D4 — Form 6A visual field-type correction (19 December 2026)
+
+Inspection of the official R.5966 PDF page images (printed pp. 32–33) exposed an over-classification in the original field-type inventory. Gender, race and marital-status cells are blank open-entry boxes, not closed controlled-choice lists. The audio-visual preference and commissioner oath-answer fields are also open-entry responses. Reclassified those fields as `freeText`, introduced a distinct `consentPathChoice` for the consent declaration, and retained the three explicit consent-exception checkboxes as controlled choices. Added compile-time and executable regression coverage.
+
+Updated the Form 6A source audit, D4 checklist and traceability. This is a substantive correction based on the prescribed form image, not a stylistic change. Code commits: `5498507d30457ef8cdb49f7cddcaa23654fdef4e`, `8d90fa43fbc49563b7c2376ceec0d8a5e0a29081`, `89f842a13fccb8155a3e4dcf83eb14b4932e9fcc`. Exact-head CI pending.
