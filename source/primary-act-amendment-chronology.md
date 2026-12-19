@@ -38,6 +38,36 @@ South African Government Act page: https://www.gov.za/documents/domestic-violenc
    https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
    https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm
 
+## Provision-level amendment crosswalk (primary-source checked, 19 December 2026)
+
+The chronology now records the exact amending provision, affected DVA provision and operative date for the earlier amendments. The links below are intentionally limited to changes made to the principal Act; they do not model the surrounding external statutes.
+
+| Amending instrument provision | Exact DVA target | Legal effect captured | Effective date |
+|---|---|---|---|
+| Judicial Matters Second Amendment Act 55 of 2003, s 19 | DVA s 5(1A) | Inserts a discretionary Family Advocate investigation route when circumstances permit, a Family Advocate is available, the prescribed Mediation in Certain Divorce Matters Act circumstances apply, and the court is considering a s 5(1) application; investigation concerns welfare of a minor or dependent child affected by the proceedings. | 31 March 2005 |
+| Jurisdiction of Regional Courts Amendment Act 31 of 2008, Schedule 1, item 1 | DVA s 1, definition of “court” | Substitutes the definition by deleting the alternative reference to a family court established under an Act of Parliament; the remaining definition is a magistrate’s court for a district contemplated in the Magistrates’ Courts Act. | 9 August 2010 |
+| Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, item 1(a) | DVA s 18(4)(a)–(b) | Replaces the Independent Complaints Directorate references with the Civilian Secretariat for Police Service; preserves the misconduct notification rule and states the SAPS disciplinary-proceedings duty subject to a contrary direction by the Secretariat in a specific case. | 1 April 2012 |
+| Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, item 1(b) | DVA s 18(5)(c)–(d) | Replaces the reporting recipient in the Secretariat’s six-monthly report and updates the National Commissioner’s report to include steps taken in response to Secretariat recommendations. | 1 April 2012 |
+| Judicial Matters Amendment Act 15 of 2023, s 19 | DVA s 17(1)(d) | Substitutes the false-statement offence wording to include the specified s 8(4)(a) affidavit OR a declaration relating to any application contemplated in the Act, with wilfulness and material falsity. | 3 April 2024 |
+
+The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. The list is count-checked and each link has an exact-target/effective-date theorem; corresponding Verification examples are independent regression projections.
+
+### Primary-source evidence for the crosswalk
+
+- **Act 55 of 2003:** Government Gazette 26206, 31 March 2004, s 19, printed p. 16 (insertion of DVA s 5(1A)); the official DVA consolidation records the 31 March 2005 commencement.
+  - https://www.justice.gov.za/legislation/acts/2003-055.pdf
+  - https://www.justice.gov.za/legislation/acts/1998-116.pdf
+- **Act 31 of 2008:** Government Gazette 31579, 5 November 2008, Schedule 1, DVA row (substitution of the s 1 “court” definition); commencement 9 August 2010.
+  - https://www.justice.gov.za/legislation/acts/2008-031.pdf
+  - https://www.gov.za/documents/jurisdiction-regional-courts-amendment-act
+- **Act 1 of 2011:** Government Gazette 34298, 16 May 2011, Schedule 1, DVA row, item 1(a) and (b); commencement 1 April 2012.
+  - https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf
+  - https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
+- **Act 15 of 2023:** Government Gazette 50430, 3 April 2024, s 19.
+  - https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+
+**Interpretive boundary:** this crosswalk records what each amending instrument changed in the DVA and when that change became operative. It does not by itself establish every historical consolidated wording, savings effect, or downstream procedural consequence. Those remain part of A1/A2.
+
 ## Formal representation
 
 `DomesticViolence/AmendmentChronology.lean` gives each event separate assent, publication and commencement dates, a commencement mode, affected DVA target and official source locator. The regression suite checks the split commencement of Act 14 of 2021, the still-proclamation-gated s 6A (with no commencement date assigned), the exclusion of s 19A from the later general-commencement event, and the 2024 s 17(1)(d) amendment.
