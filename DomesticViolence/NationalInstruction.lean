@@ -610,6 +610,107 @@ def NIAssistanceDocumentationCompliant
   (f.SAPS308Relevant → f.SAPS308Completed) ∧
   f.complainantInformedOfMedicalAndShelterOptions
 
+
+/-! ## Topics 12–13 — shelter, medical treatment and assistance records -/
+
+/-- Topic 12(2): shelter support includes supplying local provider particulars,
+contacting an organisation on request where reasonably possible, and
+assisting with transport on request. Police-vehicle transport is last resort
+only, where a vehicle is available and no other transport exists, with the
+complainant informed of the risk. -/
+structure NIShelterAssistanceFacts where
+  shelterAssistanceRequired : Prop
+  suitableShelterProviderParticularsGiven : Prop
+  complainantRequestedOrganisationContact : Prop
+  reasonablyPossibleToContactOrganisation : Prop
+  organisationContactedOnComplainantBehalf : Prop
+  complainantRequestedTransportAssistance : Prop
+  transportArrangementsAssistanceProvided : Prop
+  policeVehicleUsedForShelterTransport : Prop
+  policeVehicleAvailable : Prop
+  noOtherMeansOfTransport : Prop
+  policeVehicleUsedOnlyAsLastResort : Prop
+  complainantInformedOfOwnRisk : Prop
+
+def NIShelterAssistanceCompliant (f : NIShelterAssistanceFacts) : Prop :=
+  f.shelterAssistanceRequired →
+    (f.suitableShelterProviderParticularsGiven ∧
+      (f.complainantRequestedOrganisationContact ∧
+        f.reasonablyPossibleToContactOrganisation →
+          f.organisationContactedOnComplainantBehalf) ∧
+      (f.complainantRequestedTransportAssistance →
+        f.transportArrangementsAssistanceProvided) ∧
+      (f.policeVehicleUsedForShelterTransport →
+        (f.policeVehicleAvailable ∧ f.noOtherMeansOfTransport ∧
+          f.policeVehicleUsedOnlyAsLastResort ∧ f.complainantInformedOfOwnRisk)))
+
+/-- Topic 13(2): the member asks whether treatment is required; if so,
+assists or arranges it. A criminal charge triggers J88 and SAPS 308 for
+completion by a registered practitioner. Police transport is constrained
+to the stated last-resort conditions and own-risk warning. -/
+structure NIMedicalTreatmentAssistanceFacts where
+  memberAskedWhetherTreatmentRequired : Prop
+  medicalTreatmentRequired : Prop
+  treatmentAssistanceOrArrangementsProvided : Prop
+  criminalChargeLaid : Prop
+  J88IssuedForRegisteredPractitionerCompletion : Prop
+  SAPS308IssuedForRegisteredPractitionerCompletion : Prop
+  transportToRegisteredPractitionerPossible : Prop
+  transportAvailable : Prop
+  transportArranged : Prop
+  policeVehicleUsedForMedicalTransport : Prop
+  noOtherMeansOfTransport : Prop
+  policeVehicleUsedOnlyAsLastResort : Prop
+  complainantInformedOfOwnRisk : Prop
+
+def NIMedicalTreatmentAssistanceCompliant
+    (f : NIMedicalTreatmentAssistanceFacts) : Prop :=
+  f.memberAskedWhetherTreatmentRequired ∧
+    (f.medicalTreatmentRequired →
+      f.treatmentAssistanceOrArrangementsProvided) ∧
+    (f.criminalChargeLaid →
+      (f.J88IssuedForRegisteredPractitionerCompletion ∧
+        f.SAPS308IssuedForRegisteredPractitionerCompletion)) ∧
+    (f.transportToRegisteredPractitionerPossible ∧ f.transportAvailable →
+      f.transportArranged) ∧
+    (f.policeVehicleUsedForMedicalTransport →
+      (f.transportAvailable ∧ f.noOtherMeansOfTransport ∧
+        f.policeVehicleUsedOnlyAsLastResort ∧ f.complainantInformedOfOwnRisk))
+
+inductive NIAssistanceRecordingPlace
+  | communityServiceCentre
+  | otherLocation
+  deriving DecidableEq, Repr
+
+/-- Topics 11(4), 12(3) and 13(3): assistance is recorded in the Occurrence
+Book at the CSC (with a CAS number if a docket is opened) or in the member's
+Pocket Book elsewhere. Medical-assistance records additionally describe
+injuries observed by the member. -/
+structure NIAssistanceRecordingFacts where
+  place : NIAssistanceRecordingPlace
+  caseDocketOpened : Prop
+  assistanceRendered : Prop
+  medicalAssistanceRecord : Prop
+  occurrenceBookEntryMade : Prop
+  occurrenceBookIncludesCASNumber : Prop
+  occurrenceBookIncludesObservedInjuries : Prop
+  pocketBookEntryMade : Prop
+  pocketBookIncludesObservedInjuries : Prop
+
+def NIAssistanceRecordingCompliant
+    (f : NIAssistanceRecordingFacts) : Prop :=
+  f.assistanceRendered →
+    (match f.place with
+      | .communityServiceCentre =>
+          (f.occurrenceBookEntryMade ∧
+            (f.caseDocketOpened → f.occurrenceBookIncludesCASNumber) ∧
+            (f.medicalAssistanceRecord →
+              f.occurrenceBookIncludesObservedInjuries))
+      | .otherLocation =>
+          (f.pocketBookEntryMade ∧
+            (f.medicalAssistanceRecord →
+              f.pocketBookIncludesObservedInjuries)))
+
 /-- Topic 15(1) separates the member's service return from the expiry report:
 the return is filed within 12 hours; the expiry report within 48 hours. -/
 structure NISafetyMonitoringReturnFacts where
