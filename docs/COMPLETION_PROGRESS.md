@@ -580,3 +580,8 @@ Code commit `c09e825307924372cba3de0ed132080127b49646` passed GitHub Actions [ru
 ### Amendment chronology source correction — Act 31 of 2008
 
 A primary-Gazette recheck corrected the Act 31 of 2008 publication locator from the erroneous GG 31642 / 24 November entry to **GG 31579 / 5 November 2008**. The assent date remains 1 November 2008 and commencement remains 9 August 2010. `AmendmentChronology.lean` and its regression now assert the correct Gazette number/date and commencement.
+
+
+### R.3289 publication / s 19A date boundary
+
+The delegated instrument register now records R.3289's Gazette publication date (14 April 2023) and proves that publication occurred after the 25 January 2023 s 19A(2) twelve-month date. This is deliberately only a publication-date fact: it does **not** prove when the Minister submitted the regulations to Parliament before publication under s 19(2)(a), nor establish the s 19A(2)(b) failure report obligation without the underlying submission date. The initial R.3289 submission record and Ministerial report remain open.
