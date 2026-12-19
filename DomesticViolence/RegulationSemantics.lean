@@ -501,6 +501,7 @@ structure Regulation15ProviderDirection where
   directionCorrespondsSubstantiallyWithForm16 : Prop
   directionServedOnProviderByHandOrElectronically : Prop
   directionAndReturnCapturedOnICMS : Prop
+  tariffOrderMade : Prop
   tariffOrderCorrespondsSubstantiallyWithForm17 : Prop
   tariffOrderServedOnPersonLiableToPay : Prop
 
@@ -508,8 +509,9 @@ def Regulation15Compliant (d : Regulation15ProviderDirection) : Prop :=
   d.directionCorrespondsSubstantiallyWithForm16 ∧
   d.directionServedOnProviderByHandOrElectronically ∧
   d.directionAndReturnCapturedOnICMS ∧
-  d.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
-  d.tariffOrderServedOnPersonLiableToPay
+  (d.tariffOrderMade →
+    (d.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
+     d.tariffOrderServedOnPersonLiableToPay))
 
 /-- Regulation 16: provider Form 18 affidavit and clerk submission workflow. -/
 structure Regulation16ProviderAffidavit where
@@ -575,9 +577,11 @@ structure Regulation20RemovalAndChallenge where
   clerkServesProviderElectronically : Prop
   serviceImmediate : Prop
   serviceNoLaterThanOneHourAfterOrder : Prop
+  providerChallengeMade : Prop
   providerChallengeAffidavitCorrespondsWithForm24 : Prop
   providerChallengeWithin14DaysAfterService : Prop
   providerChallengeServedOnClerkByHandOrElectronically : Prop
+  courtRequestsAdditionalEvidence : Prop
   additionalEvidenceRequestCorrespondsWithForm25 : Prop
   additionalEvidenceRequestServedOnProviderByHandOrElectronically : Prop
   providerAdditionalEvidenceAffidavitCorrespondsWithForm26 : Prop
@@ -591,13 +595,15 @@ def Regulation20Compliant (r : Regulation20RemovalAndChallenge) : Prop :=
   r.clerkServesProviderElectronically ∧
   r.serviceImmediate ∧
   r.serviceNoLaterThanOneHourAfterOrder ∧
-  r.providerChallengeAffidavitCorrespondsWithForm24 ∧
-  r.providerChallengeWithin14DaysAfterService ∧
-  r.providerChallengeServedOnClerkByHandOrElectronically ∧
-  r.additionalEvidenceRequestCorrespondsWithForm25 ∧
-  r.additionalEvidenceRequestServedOnProviderByHandOrElectronically ∧
-  r.providerAdditionalEvidenceAffidavitCorrespondsWithForm26 ∧
-  r.providerAdditionalEvidenceSubmittedByHandOrElectronically ∧
+  (r.providerChallengeMade →
+    (r.providerChallengeAffidavitCorrespondsWithForm24 ∧
+     r.providerChallengeWithin14DaysAfterService ∧
+     r.providerChallengeServedOnClerkByHandOrElectronically)) ∧
+  (r.courtRequestsAdditionalEvidence →
+    (r.additionalEvidenceRequestCorrespondsWithForm25 ∧
+     r.additionalEvidenceRequestServedOnProviderByHandOrElectronically ∧
+     r.providerAdditionalEvidenceAffidavitCorrespondsWithForm26 ∧
+     r.providerAdditionalEvidenceSubmittedByHandOrElectronically)) ∧
   (r.courtSatisfiedGoodCauseForVariationOrSetAside →
     (r.variationOrSetAsideOrderCorrespondsWithForm27 ∧
      r.clerkServesVariationOrSetAsideOrderOnProvider))
@@ -605,21 +611,24 @@ def Regulation20Compliant (r : Regulation20RemovalAndChallenge) : Prop :=
 /-- Regulation 21: written provider particulars update and two-way list
 publication/distribution between the communications and justice DGs. -/
 structure Regulation21ProviderList where
+  providerParticularsChanged : Prop
   providerNotifiesCommunicationsDGInWritingOfChangedParticulars : Prop
   providerListAvailableOnCommunicationsDepartmentInternalWebsite : Prop
   communicationsDGEmailsOrHandDeliversListToJusticeDG : Prop
 
 def Regulation21Compliant (l : Regulation21ProviderList) : Prop :=
-  l.providerNotifiesCommunicationsDGInWritingOfChangedParticulars ∧
+  (l.providerParticularsChanged →
+    l.providerNotifiesCommunicationsDGInWritingOfChangedParticulars) ∧
   l.providerListAvailableOnCommunicationsDepartmentInternalWebsite ∧
   l.communicationsDGEmailsOrHandDeliversListToJusticeDG
 
 /-- Regulation 22: State tariff refund order uses Form 28. -/
 structure Regulation22StateTariffRefund where
+  refundOrderMade : Prop
   refundOrderCorrespondsSubstantiallyWithForm28 : Prop
 
 def Regulation22Compliant (r : Regulation22StateTariffRefund) : Prop :=
-  r.refundOrderCorrespondsSubstantiallyWithForm28
+  r.refundOrderMade → r.refundOrderCorrespondsSubstantiallyWithForm28
 
 theorem regulation20_requires_one_hour_provider_service
     (r : Regulation20RemovalAndChallenge)
