@@ -1300,3 +1300,6 @@ The intake fact now uses source-exact "endeavour" terminology and no longer intr
 ### C8 — Topic 8(5)(c) reporter confidentiality and statutory exception (19 December 2026)
 
 Corrected the absolute confidentiality predicate to preserve the Domestic Violence Act s 2B(3)(b) exception: the adult reporter's identity is confidential unless the interests of justice require otherwise. Updated the Form 3 implementation model and standalone confidentiality predicate. Regressions cover the default rule, disclosure without the exception and disclosure where the exception applies. Model commit `17b3964e355af75a4a429f5893f0aab80d5ba570`; verification commits `a10227166de0df481cacc2a4c1a796d17f79d48c`, `a8891512bab3ef371d69cc960064d7e2e20f4055`. CI pending. C8 remains open.
+
+
+**Verification update:** integrated code commit `572ca2962a7ceed0f508a8d5b5b83d9634fe33f8` passed the full pinned Lean workflow in [CI run 50517950263](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50517950263): whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. Prior failures in this increment were stale/incomplete regression proof branches and fixtures; they were corrected, not bypassed. Documentation commits followed this verified code commit, so exact-head CI for the latest docs-only revision is not claimed.
