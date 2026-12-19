@@ -714,3 +714,6 @@ The formalisation remains distinct from the Act s 3A entry model. The source wor
 | DVA s 3A; FCA s 110(1); CPA Chapter 2 | DVA s 3A remains separate from FCA s 110 / CPA Chapter 2 premises-entry/search authority | NIPrivatePremisesEntryFacts; NIChapter2PremisesEntryAssessment | No cross-authorisation or purpose expansion |
 
 CPA s 22 remains a distinct warrantless-search gateway; it is not treated as the complete premises-entry analysis.
+
+
+**CPA s 25 implementation verification:** model commit `aa518823bcfed4ed4f16362e60404af8b14783a3` and complete regression commit `3ec449fb11ab4935deeb390d97edcfdf26eede29` passed all pinned Lean workflow steps in [run 50522033199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50522033199), including proof-hole scan, Lake resolution, full build and executable model inventory.
