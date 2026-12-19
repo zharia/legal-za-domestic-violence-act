@@ -3916,6 +3916,17 @@ example :
         registrarConsideredOtherSwornInformationOrEvidence := True } := by
   simp [FCASection102UncommencedEvidenceSafeguardCompliant]
 
+/-- The proposed 2006 s 102(2)(e) safeguard rejects sole reliance on
+the same conviction facts after a court found the person not unfit. -/
+example :
+    ¬ FCASection102UncommencedPriorCourtSafeguard
+      { declarationIssued := True,
+        declarationReliesSolelyOnSameConvictionFactsRejectedByCourtUnderSection103_1_or_2 := True,
+        inquiryProceedsAtNotifiedTime := False,
+        proofNoticeDulyDeliveredOrTendered := False,
+        personCompliesWithNotice := False } := by
+  simp [FCASection102UncommencedPriorCourtSafeguard]
+
 /-- The proposed 2006 s 102(2A) inquiry provision remains explicitly
 classified as uncommenced; its delivery/tender condition is not treated as
 an operative DVA interface rule. -/
