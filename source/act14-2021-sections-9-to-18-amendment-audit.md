@@ -1,0 +1,100 @@
+# Act 14 of 2021 — DVA sections 5–12 amendment audit
+
+**Review date:** 20 December 2026  
+**Checklist anchors:** A1, A2  
+**DVA anchors:** ss 5, 5A, 5B, 5C, 6, 6A, 7, 8, 9, 10, 11 and 12  
+**Amending provisions:** Domestic Violence Amendment Act 14 of 2021, ss 9–18  
+**Status:** targeted primary-Gazette text and page-image review complete for this tranche; complete Act redline and model reconciliation remain open.
+
+## Primary source and commencement
+
+Act 14 of 2021, GG 45824, 28 January 2022, printed folios 28–54 (Act pages 28–54), ss 9–18. Official Gazette facsimile: https://www.justice.gov.za/legislation/acts/2021-014.pdf .
+
+The Act was assented to on 25 January 2022 and published on 28 January 2022. Proclamation R.117 of 2023, GG 48419, 14 April 2023, commenced the Act on 14 April 2023 **except for Act s 6A**, which inserts DVA s 6A. Act s 19A separately commenced on publication under s 28(2). The s 6A exception is substantive: the proclamation expressly excludes it, and the consolidated-source annotation records its commencement as “to be proclaimed”. No later commencement proclamation for s 6A was located in this bounded review; that negative search is not proof none exists. Treat DVA s 6A's commencement as unresolved, not as 14 April 2023. This exception does not defer the distinct repository-capture duties found in other commenced DVA sections.
+
+The Gazette explanatory note says bold square-bracketed words are omissions and underlined words are insertions. The official page images for printed folios 28, 40, 42, 44, 46, 48, 50, 52 and 54 were inspected alongside the official PDF text layer. This is a targeted provision audit, not a character-by-character redline of every line in the Act.
+
+## Provision-by-provision amendment disposition
+
+### Act 14 s 9 — substitution of DVA s 5
+
+The whole of DVA s 5 is substituted, superseding the historical s 5(1A) inserted by Act 55 of 2003 from 14 April 2023. The new section requires the court, as soon as reasonably possible, to consider a s 4(1)(b) application and permits additional evidence, including oral or affidavit evidence, which must form part of the record.
+
+Where circumstances permit, the court may cause either (a) a Family Advocate in the court's area to investigate the welfare of a child affected by the proceedings, with the Mediation in Certain Divorce Matters Act 1987 applying with contextual changes; or (b) a designated social worker under Children’s Act 38 of 2005 s 47 to investigate where it appears that a child involved or affected is in need of care and protection.
+
+An interim order must issue where the court is satisfied of all three distinct matters: prima facie evidence that the respondent committed/is committing domestic violence; the complainant is suffering or may suffer harm as a result; and the order is immediately necessary to protect against that harm. It may issue without prior notice to the respondent. The section creates different service/notice paths depending on whether an interim order issues, with clerk notification, repository capture and return-of-service capture. Return dates may not be less than 10 days after service, but the respondent may anticipate the date on at least 24 hours’ written notice to the complainant and court. The interim order takes effect when its existence and content have been served on the respondent and remains in force until set aside.
+
+Do not collapse the conjunctive interim-order test into a generic prima facie case: harm and immediate necessity are separate statutory elements.
+
+### Act 14 s 10 — insertion of DVA ss 5A, 5B and 5C
+
+**Section 5A — attendance of witnesses.** The court may subpoena a person or require production of a book, document or object where the evidence appears essential to a just decision. A subpoenaed person must attend and remain until excused; a person already attending may be warned to remain. Specified failures to attend, remain or produce are offences.
+
+**Section 5B — electronic communications service provider particulars.** In a s 4 application, where necessary to determine whether an electronic communication used to commit domestic violence was disclosed by the respondent, the court may adjourn and direct a believed-capable service provider to furnish prescribed particulars by affidavit. These include the originating identity number, assigned subscriber particulars, transmission indicators, identifying information, hosting/disclosure-provider information and an assessment of removal/disablement capability. The direction is served in the prescribed manner, with court-directed alternative service where prescribed service cannot be effected. The provider ordinarily has five ordinary court days to respond; it may apply for one further five-day extension or cancellation on specified grounds. The court must decide that application and notify the provider. The information may form part of s 5 evidence and may inform consideration of an interim order. If a protection order issues, the court must simultaneously order the relevant provider to remove or disable access to the communication. A provider may apply within 14 days to vary or set aside that order. The provider must notify the respondent within 48 hours after supplying the s 5B(1)(b) information. The section also creates a provider list, Gazette tariff-making power, cost inquiry/allocation mechanism and provider/employee offences. The offence triggers and separate penalty treatment for providers and employees must not be flattened into one generic offence.
+
+**Section 5C — existing and reciprocal orders/applications.** Before issuing an interim or final order, the court must establish whether another order against either party may bear on the application. Where a pending application between the same parties is established, the court must direct the applications to be dealt with together, adjourn for a s 6 hearing and give notification/service directions. Existing orders must be recorded and a new order must ordinarily not contradict them. The court retains a narrowly framed power to grant urgent relief notwithstanding another order, for a limited period, to permit an application to amend, vary or set aside the other order.
+
+### Act 14 s 11 — substitution of DVA s 6
+
+The substituted final-order section separates non-appearance routes. If the respondent does not appear on a s 5(3) return date and proper service plus prima facie evidence are established, the court must issue a final order. If the respondent does not appear on a s 5(4) return date, the court must hear the matter and issue a final order only if, after considering prior and further evidence, it finds domestic violence on a balance of probabilities. Where the respondent appears to oppose, the court hears the matter, considers prior and further evidence, and must extend the interim order if a factual dispute requires an adjournment.
+
+Separate complainant non-appearance rules apply to s 5(3) and s 5(4) return dates: mandatory extension in the former pathway, and discretionary new oral-evidence date or discharge in the latter. In the circumstances specified, and where it is in the interests of justice, the court may prevent an unrepresented respondent from directly cross-examining the complainant or a witness in a domestic relationship; questions must instead be put through the court. After a final order, the court directs service, forwarding to the complainant's chosen police station and repository capture. The order takes effect on service of its existence and content on the respondent, remains until set aside and is not automatically suspended by noting an appeal.
+
+The evidential and procedural pathways in s 6(1), (1A) and (2) are not interchangeable.
+
+### Act 14 s 12 — insertion of DVA s 6A (commencement exception)
+
+Creates the Director-General's duty to develop, establish and maintain the integrated electronic repository; appoint/designate a fit and proper administrator; and, in consultation with that administrator and the Information Regulator, issue directives on functional/technical requirements, interfaces, authorised access, information security, operation, processing, secure retention/production and capture. The administrator's duties and accountability are specified.
+
+**Commencement:** Act 14 s 12 inserts DVA s 6A, but Proclamation R.117/2023 expressly excepts Act s 6A from the 14 April 2023 commencement. The consolidated-source annotation records commencement as “to be proclaimed”. A bounded search of the official-source set did not locate a later proclamation. The text is enacted, but its commencement is not established by the evidence reviewed. Do not treat DVA s 6A's duties as having commenced on 14 April 2023.
+
+### Act 14 s 13 — amendments to DVA s 7
+
+Substitutes s 7(1)–(2), inserts s 7(4A), and substitutes s 7(5) and (7). A protection order may prohibit committing/attempting domestic violence, enlisting another person, entry into shared or complainant residences/workplace/study, preventing a complainant from entering/remaining in a shared residence, disclosure of electronic communications and other specified acts. The shared-residence prohibition is conditioned on the complainant's best interests.
+
+Additional conditions may be imposed where reasonably necessary for safety, health or wellbeing, including weapon seizure under s 9, police accompaniment for property collection and a recommendation to approach police for criminal investigation. New s 7(4A) permits an order for appearance before a specified magistrate for an enquiry under Prevention of and Treatment for Substance Abuse Act 70 of 2008 where evidence at a s 6 hearing satisfies the court that the respondent is probably a person contemplated in that Act's s 33(1). It sets out the non-appearance warrant, prosecutor-report and contextual application route. This is a narrow DVA interface, not authority to formalise the external Act.
+
+Complainant/related-person address and contact details are generally omitted from the order unless the terms necessitate inclusion; the court may give protective non-disclosure directions, with a child-address non-disclosure rule pending a children's court inquiry. Other available legal remedies cannot alone justify refusing an order or condition. Where a provision should be pursued under another law, the court must keep it in force for a limited period to allow appropriate relief.
+
+### Act 14 s 14 — amendments to DVA s 8
+
+Replaces s 8(1), (4), (5) and (6). Whenever a court issues a protection order under s 5(2) or s 6, it must authorise a warrant for the respondent's arrest and suspend execution subject to compliance with s 7 terms.
+
+Where the complainant hands the warrant and prescribed affidavit alleging breach to SAPS, a member must arrest if there are reasonable grounds to suspect the complainant is suffering or may suffer harm as a result of the alleged breach, subject to subsection (5). If the member considers arrest grounds insufficient, the member must immediately issue the prescribed written appearance notice, explain it and immediately send a duplicate original to the clerk; production of the duplicate is prima facie proof of handover. The member must consider risk to safety, health or wellbeing or property; seriousness of the alleged breach; elapsed time since the breach; and the nature and extent of prior harm in the domestic relationship. The member must inform the complainant of the right to lay a simultaneous criminal charge, if applicable, and explain how.
+
+The revised threshold is “harm”, not the deleted “imminent harm”. Preserve the “reasonable grounds to suspect” attribution to the SAPS member and the listed factors.
+
+### Act 14 s 15 — substitution of DVA s 9
+
+The court must order SAPS seizure of a weapon in the respondent's possession/control where the court is satisfied on the evidence, including supporting affidavits, of either: (a) a threat/intention to kill or injure the respondent, a person in the domestic relationship, a related person or any other person, whether or not by means of the weapon; or (b) possession is not in the best interests of the respondent or another person in the domestic relationship/related person because of the respondent's state of mind/mental condition, inclination to violence, or use of/dependence on intoxicating liquor or drugs.
+
+The replacement distinguishes the two limbs of the DVA-defined “weapon”. The paragraph (a) weapon is kept by SAPS and the evidence record goes to the station commander for Firearms Control Act s 102 consideration, with a copy to the National Commissioner. The paragraph (b) weapon is marked and retained for a court-determined period and may be returned only by court order and conditions. Forfeiture to the State may be ordered on the specified low-value, 12-month non-return or safety grounds. The Minister's Gazette-determined amount replaces the former R200 figure. On a final order, the clerk informs the station commander and National Commissioner; the station commander must check firearm authorisation, determine fitness under Firearms Control Act s 102 and notify the National Commissioner.
+
+Do not conflate “weapon” with “firearm”, or the two statutory weapon categories and their different custody consequences.
+
+### Act 14 s 16 — amendments to DVA s 10
+
+Substitutes subsections (1) and (2). A complainant or respondent may, on written notice to the other party and court, apply in the prescribed manner to vary or set aside a final protection order under s 6. An opposing party must, within 10 days after service of the notice, give written notice setting out grounds and facts. The court may grant relief if circumstances have changed materially, good cause is shown and proper service has been effected on the respondent. A complainant's application may not be granted unless the court is satisfied it is made freely and voluntarily.
+
+### Act 14 s 17 — amendment to DVA s 11(2)
+
+Substitutes the publication restriction: no person may publish information that might directly or indirectly reveal the identity of any party. The court may, if satisfied it is in the interests of justice, direct that further information relating to proceedings may not be published. Such a direction does not apply to a bona fide law report that does not name or identify parties or witnesses. Read this provision with the separately substituted offence provision in DVA s 17; do not infer penalties solely from the conduct prohibition.
+
+### Act 14 s 18 — amendments to DVA s 12
+
+Substitutes jurisdiction subsections (1) and (2). Any court within the area where the complainant or respondent permanently or temporarily resides, studies, carries on business or is employed, or where the cause of action arose, has jurisdiction to grant a protection order. No specific minimum period is required for the residence/study/business/employment connections in paragraphs (a) or (b).
+
+## Cross-section effects and model boundary
+
+The new s 5 procedures depend on s 4 and create separate repository capture/service events. These duties must not be treated as proof that DVA s 6A itself commenced. Sections 5A–5C create distinct witness, electronic-evidence/provider and existing-order processes. Section 6's non-appearance and hearing routes affect final-order issuance, service, legal effect and appeal treatment. Section 7's s 7(4A) and s 9's Firearms Control Act s 102 references are narrow external interfaces. Sections 8 and 9 distinguish arrest-for-breach procedure from weapon seizure and subsequent firearm-fitness assessment. Section 11 publication offences depend on the exact substituted s 11(2) text and DVA s 17. Section 12 expressly removes any minimum-period requirement for the listed jurisdictional connections.
+
+The working consolidated text in source/domestic-violence-act-116-of-1998.md contains the corresponding s 5–12 provisions and amendment annotations. This audit is not a full character-by-character comparison of the principal Act or a certification that the consolidated file is error-free.
+
+No Lean declarations, tests or ontology entries changed. Existing application, interim/final order, repository, weapon, service, costs, jurisdiction, offence and hearing models require subsection-level reconciliation. In particular, ss 5A–5C and s 7(4A) need explicit coverage review, and DVA s 6A must remain commencement-qualified.
+
+## Sources
+
+- Act 14 of 2021, GG 45824, ss 9–18, printed folios 28–54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- South African Government Act landing page: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+- Consolidated-source annotation for DVA s 6A commencement: https://www1.saflii.org/za/legis/consol_act/dva1998178.pdf#page=35
