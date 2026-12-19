@@ -366,6 +366,75 @@ def IsDvaProtectionOrder (p : ProtectionOrderDefinitionAssessment) : Prop :=
 
 
 
+
+/-! ## Section 1: electronic disclosure and emergency monetary relief -/
+
+/-- The storage and link limbs require content on a network where it can
+actually be viewed, copied or downloaded. Sending is a separate route. -/
+structure ElectronicDisclosureFacts where
+  act : DisclosureAct
+  isElectronicCommunication : Prop
+  madeByMeansOfElectronicCommunicationsService : Prop
+  storedContentOnElectronicCommunicationsNetwork : Prop
+  storedContentCanBeViewedCopiedOrDownloaded : Prop
+
+def IsDvaElectronicDisclosure (d : ElectronicDisclosureFacts) : Prop :=
+  d.isElectronicCommunication ∧
+  d.madeByMeansOfElectronicCommunicationsService ∧
+  match d.act with
+  | .sendToIntendedRecipient => True
+  | .sendToOtherRecipient => True
+  | .storeOnAccessibleNetwork =>
+      d.storedContentOnElectronicCommunicationsNetwork ∧
+      d.storedContentCanBeViewedCopiedOrDownloaded
+  | .provideLinkToStoredContent =>
+      d.storedContentOnElectronicCommunicationsNetwork ∧
+      d.storedContentCanBeViewedCopiedOrDownloaded
+
+inductive EmergencyLossKind
+  | lossOfEarnings
+  | medicalOpticalDentalOrRelatedExpenses
+  | relocationOrAccommodationExpenses
+  | householdNecessities
+  | educationExpenses
+  | transportationCosts
+  | psychosocialServicesOrCounselling
+  deriving DecidableEq, Repr
+
+structure EmergencyCompensationFacts where
+  lossKind : EmergencyLossKind
+  lossSufferedBeforeOrAtProtectionOrderIssue : Prop
+  lossResultedFromDomesticViolence : Prop
+
+def QualifiesAsEmergencyCompensation (f : EmergencyCompensationFacts) : Prop :=
+  f.lossSufferedBeforeOrAtProtectionOrderIssue ∧
+  f.lossResultedFromDomesticViolence
+
+inductive EmergencyMaintenanceBeneficiary
+  | child
+  | personWithDisability
+  | olderPerson
+  deriving DecidableEq, Repr
+
+structure EmergencyMaintenanceFacts where
+  beneficiary : EmergencyMaintenanceBeneficiary
+  beneficiaryInComplainantCare : Prop
+  respondentHasDutyOfCare : Prop
+  maintenanceProceedingsUnderMaintenanceActPendingFinalisation : Prop
+
+def QualifiesAsEmergencyMaintenance (f : EmergencyMaintenanceFacts) : Prop :=
+  f.beneficiaryInComplainantCare ∧
+  f.respondentHasDutyOfCare ∧
+  f.maintenanceProceedingsUnderMaintenanceActPendingFinalisation
+
+inductive EmergencyMonetaryReliefKind
+  | compensation (facts : EmergencyCompensationFacts)
+  | maintenance (facts : EmergencyMaintenanceFacts)
+
+def QualifiesAsEmergencyMonetaryRelief : EmergencyMonetaryReliefKind → Prop
+  | .compensation facts => QualifiesAsEmergencyCompensation facts
+  | .maintenance facts => QualifiesAsEmergencyMaintenance facts
+
 inductive ResidenceKind
   | building | house | room | shed | hut | tent | mobileHome | caravan | boat | otherPlace
   deriving DecidableEq, Repr
