@@ -226,8 +226,7 @@ example :
         complainantIsChild := False
         childBestInterestsAssessment := none
         inabilityToConsentJudicialOpinion := none } := by
-  simp [RepresentativeApplicationPermitted, MaterialInterestAssessment.Valid,
-    OpenTexturedEvidenceBasis.Supported]
+  simp [RepresentativeApplicationPermitted, MaterialInterestAssessment.Determined]
 
 example :
     RepresentativeApplicationPermitted
@@ -244,8 +243,7 @@ example :
             decisionMaker := .court
             courtDeterminesBestInterests := True }
         inabilityToConsentJudicialOpinion := none } := by
-  simp [RepresentativeApplicationPermitted, BestInterestsAssessment.Valid,
-    OpenTexturedEvidenceBasis.Supported]
+  simp [RepresentativeApplicationPermitted, BestInterestsAssessment.Determined]
 
 example :
     RepresentativeApplicationPermitted
@@ -262,8 +260,7 @@ example :
                 reasonsRecorded := True }
             decisionMaker := .court
             courtIsOfOpinionUnableToConsent := True } } := by
-  simp [RepresentativeApplicationPermitted, JudicialOpinionAssessment.Valid,
-    OpenTexturedEvidenceBasis.Supported]
+  simp [RepresentativeApplicationPermitted, JudicialOpinionAssessment.Determined]
 
 example :
     ¬ MaterialInterestAssessment.Valid
@@ -287,7 +284,8 @@ example :
             reasonsRecorded := True }
         decisionMaker := .applicant
         courtDeterminesBestInterests := True } := by
-  simp [BestInterestsAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+  simp [BestInterestsAssessment.Valid, BestInterestsAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported]
 
 example :
     ¬ JudicialOpinionAssessment.Valid
@@ -298,7 +296,8 @@ example :
             reasonsRecorded := True }
         decisionMaker := .applicant
         courtIsOfOpinionUnableToConsent := True } := by
-  simp [JudicialOpinionAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+  simp [JudicialOpinionAssessment.Valid, JudicialOpinionAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported]
 
 example :
     ¬ ReasonablenessAssessment.Valid
@@ -309,7 +308,8 @@ example :
             reasonsRecorded := False }
         decisionMaker := .sapsMember
         reasonablyPossible := False } := by
-  simp [ReasonablenessAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+  simp [ReasonablenessAssessment.Valid, ReasonablenessAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported]
 
 example :
     ¬ JustAndEquitableAssessment.Valid
@@ -320,7 +320,8 @@ example :
             reasonsRecorded := True }
         decisionMaker := .peaceOfficer
         courtDeterminesJustAndEquitable := True } := by
-  simp [JustAndEquitableAssessment.Valid, OpenTexturedEvidenceBasis.Supported]
+  simp [JustAndEquitableAssessment.Valid, JustAndEquitableAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported]
 
 /-- A close relationship must be assessed by the court and share a residence. -/
 example (e : DomesticRelationshipEvidence)
@@ -2006,7 +2007,7 @@ example :
         criminalComplaintRightApplicable := True
         criminalComplaintRightExplained := False }
     assessment.Compliant := by
-  simp [Section2AssistanceAssessment.Compliant]
+  simp [Section2AssistanceAssessment.Compliant, ReasonablenessAssessment.Determined]
 
 example :
     ¬ (Section2AssistanceAssessment.EvidenceBacked
