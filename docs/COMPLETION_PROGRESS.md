@@ -1021,3 +1021,10 @@ Added executable positive/negative regressions for recipient omissions, report d
 Official source: [National Instruction 7/1999 V04.00, topics 17–18](https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf).
 
 **Code commits:** `ad39418380c24183726433608e717fb4bcca55fd`, `838cc50d859f33947be7c26eacf601ac5c847df9`, `40540f693509fb79581755221875bea378147faa`. Exact-head CI pending.
+
+
+## C8 — National Instruction V04.00 topic 15(1) safety-monitoring execution (19 December 2026)
+
+Expanded topic 15(1) with `NISafetyMonitoringAssignmentFacts`, `NISafetyMonitoringInteractionFacts` and `NISafetyMonitoringFileControlFacts`. Coverage includes immediate assignment, court-directed contact/visit intervals, danger response, respondent service within 24 hours without the Annexure, mode-appropriate explanation of member authority, immediate post-service complainant contact, whereabouts assistance and Pocket Book records, 12-hour service/non-service returns, interaction enquiries about complainant/related-person harm, property and animals, date/time and response records, conditional medical/shelter/charge referrals, Occurrence Book email and Pocket Book visit records/signatures, single Form 11 within 48 hours, monthly file 39/4/2/3 and proof of clerk receipt. Added positive/negative regressions and marked topic 15 expanded. Topics 15(2)–(4) remain partial. Updated source audit, C8 checklist, traceability and README.
+
+**Code commits:** `90d93b4e3c7a5079b2d5441f47552020478dc03d`, `dee7df29c3aa9f8c8a7c9d37de172a2865b4adf6`, `b881e57a5023ff41730ffc4a29f1de8a337cfcef`, `e0a013a61733d587cf83c3cf6da9e3204dafa8e8`. Exact-head CI pending.
