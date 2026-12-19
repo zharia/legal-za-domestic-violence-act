@@ -1648,3 +1648,31 @@ example (e : Section18InitialSubmissionEvidence)
   section18_initial_submissions_met_historical_deadline e h
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## R.7372 parliamentary tabling and section 19A evidence -/
+
+example :
+    dvaLegalDateBefore r7372ParliamentarySubmissionDate
+      r7372GazettePublicationDate :=
+  r7372_parliamentary_submission_precedes_gazette_publication
+
+example :
+    dvaLegalDateBefore r7372Section19ADeadlineAsLegalDate
+      r7372ParliamentarySubmissionDate :=
+  r7372_submission_is_after_section19a_deadline
+
+example :
+    r7372Section19ADeadlineAsLegalDate = ⟨2023,1,25⟩ :=
+  r7372_section19a_deadline_is_25_january_2023
+
+example (e : R7372Section19AEvidence)
+    (h : R7372Section19AReportingEvidenceComplete e) :
+    e.correctedAtcEntryIdentifiesR7372 ∧
+      e.ministerFailureReportBy28February2023Obtained :=
+  ⟨r7372_corrected_atc_record_is_required e h,
+    r7372_section19a_failure_report_is_separate e h⟩
+
+end DomesticViolenceAct
