@@ -749,3 +749,6 @@ R.7372's regulation 1(1) “sign” amendment is now sourced and modelled with a
 ## Form 6A typed field schema — 19 December 2026
 
 Form6AField now has a total data-type mapping for all 53 semantic fields, in addition to group, applicability, office-use-only privacy and fixed-row multiplicity. Data classes distinguish names, identity/date, controlled choices, free text, addresses, telephone/email/contact/social-media, yes/no, attachment, person/witness rows, signature/mark, date and oath place. Regression examples cover representative field types. Exact controlled-choice values, requiredness, validation and end-to-end proof that no field enters respondent service remain open.
+
+
+**Form 6A schema verification:** commit da44cc8d42037b61d4e2135f3b1b52fd4706e9eb passed pinned Lean CI run [50488628265](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50488628265), including the exhaustive field mapping, fixed-row multiplicity, privacy and applicability regressions. The remaining D4 work is source-level requiredness/choice validation and end-to-end service-bundle isolation, not missing constructor coverage.
