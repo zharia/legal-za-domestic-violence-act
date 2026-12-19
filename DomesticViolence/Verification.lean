@@ -1420,3 +1420,24 @@ example :
   form6a_is_distinct_office_use_and_not_served
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## R.3289 regulation inventory regressions -/
+
+example : r3289RegulationRegister.length = 37 :=
+  r3289_has_37_regulations
+
+example :
+    r3289RegulationRegister.map RegulationRegisterEntry.number =
+      (List.range 37).map (fun n => n + 1) :=
+  r3289_regulation_numbers_are_contiguous
+
+example :
+    (r3289RegulationRegister[21]?).map RegulationRegisterEntry.number = some 22 ∧
+    (r3289RegulationRegister[31]?).map RegulationRegisterEntry.number = some 32 ∧
+    (r3289RegulationRegister[34]?).map RegulationRegisterEntry.number = some 35 :=
+  r3289_special_finance_and_legal_aid_consultation_regulations
+
+end DomesticViolenceAct
