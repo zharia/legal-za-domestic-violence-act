@@ -275,6 +275,7 @@ Open legal issues remain: whether NI 10(4)'s “any weapon” wording extends be
 
 - [x] Model both alternative CPA s 25(1) warrant grounds (State-security/law-and-order meeting; offence/preparation), sworn information and s 25(1A) territorial exception.
 - [x] Model CPA s 25(2) warrant validity through execution/cancellation status.
-- [x] Model s 25(3) warrantless entry with supported SAPS-member belief that a warrant would issue on the substantive/territorial facts and delay would defeat its object.
-- [x] Keep s 25 execution purpose/article/seizure conditions distinct from the CPA s 22 warrantless-search route and DVA s 3A.
+- [x] Model s 25(3) warrantless entry with separate supported SAPS-member reasonable-belief assessments for warrant availability and delay defeating its object.
+- [x] Require supported SAPS-member reasonable suspicion that the s 20 article is at the premises.
+- [x] Keep s 25(1) warrant-based entry distinct from the s 25(3) no-warrant route used for NI topic 10(4) no-warrant actions, and from CPA s 22 search and DVA s 3A.
 - [ ] Obtain authoritative legal review of the interaction between FCA s 110(1)'s "without warrant" wording and the imported CPA Chapter 2 s 25 warrant route, including any necessary statutory construction.
