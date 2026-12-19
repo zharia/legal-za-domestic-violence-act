@@ -25,7 +25,7 @@ R.3364 states that the revised National Instruction issued under DVA s 18(3) is 
 | 6 | Responsibilities of station commander | 15–16 |
 | 7 | CSC commander: receiving complaints | 17–18 |
 | 8 | Receiving a report at a police station | 19–20 |
-| 9 | Responsibility of a member | 21 |
+| 9 | Responsibility of a member | 21–22 |
 | 10 | Securing a scene | 22–26 |
 | 11 | General assistance | 26 |
 | 12 | Shelter assistance | 27–28 |
@@ -143,3 +143,10 @@ Positive, negative and conditional-branch regressions cover the principal paths.
 Topic 14 runs from printed pp. 30–33 (the final representative-application paragraph continues onto p. 33). `NationalInstruction.lean` now separates the official-language and non-official-language routes. Official-language routes require use of the prescribed translation and distinguish a member who can explain the notice, an available interpreter, an interpreter found after reasonable search, and no interpreter found after reasonable search. Non-official-language routes distinguish direct communication, an available communicator, a communicator found after reasonable search, and no communicator found after reasonable search.
 
 The acknowledgement model records the location-specific Occurrence Book/SAPS 206 route, CAS number where a docket is opened, the request that the complainant sign, witness certification where the complainant refuses or cannot sign, and application of the same procedure to a person acting on the complainant's behalf. Positive, negative and route-specific regressions cover the principal branches. Topic 14 is marked an expanded selected cluster, not a complete topic; exact paragraph-level source reconciliation and cross-referenced NI 2/2012 remain open.
+
+
+## 10. Topics 12–13 — shelter, medical treatment and assistance recording
+
+Topic 12 is printed pp. 27–28; topic 13 pp. 29–30. `NationalInstruction.lean` now models the baseline shelter assistance and local provider particulars, organisation contact on request where reasonably possible, transport assistance on request, and the police-vehicle last-resort/availability/no-other-transport/own-risk conditions. Medical treatment requires the member to ask whether treatment is needed, assist or arrange treatment where needed, issue J88 and SAPS 308 for registered-practitioner completion when a criminal charge is laid, and arrange transport where possible and available. Police-vehicle medical transport carries the same last-resort and own-risk constraints.
+
+A shared assistance-record model covers topics 11(4), 12(3) and 13(3): Occurrence Book at the CSC with CAS number when a docket is opened, or SAPS 206 elsewhere; medical-assistance records additionally describe observed injuries. Positive and negative regressions exercise the conditional transport, treatment, form-issuance and recording branches. Topics 12–13 are marked expanded selected clusters, not complete topics; station-order, referral and external NI 2/2012 details remain open.
