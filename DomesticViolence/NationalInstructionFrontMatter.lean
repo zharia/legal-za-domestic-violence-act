@@ -218,6 +218,34 @@ def NIIsCommunityServiceCentreCommander
     (a : NICommunityServiceCentreCommanderAssessment) : Prop :=
   a.memberInCommandDuringShift ∨ a.performingCSCCommanderFunctions
 
+/-! ## Reuse of the Act's existing typed semantic anchors
+
+The following aliases deliberately avoid parallel National Instruction
+versions of definitions already formalised in the principal Act. External
+Act references remain versioned dependencies rather than silently imported
+current law. -/
+
+abbrev NIDefinedCareGiver := IsCareGiver
+abbrev NIDefinedChild := IsChild
+abbrev NIDefinedDisability := DisabilityStatus
+abbrev NIDefinedComplainant := ComplainantDefinitionAssessment
+abbrev NIDefinedDomesticRelationship := DomesticRelationshipEvidence
+abbrev NIDefinedDomesticViolenceForm := ViolenceForm
+abbrev NIDefinedEducator := EducatorQualification
+abbrev NIDefinedElectronicDisclosureAct := DisclosureAct
+abbrev NIDefinedElectronicServiceChannel := ElectronicServiceChannel
+abbrev NIDefinedElectronicCommunication := ElectronicCommunicationQualification
+abbrev NIDefinedElectronicCommunicationsIdentityNumber :=
+  ElectronicCommunicationsIdentityNumber
+abbrev NIDefinedElectronicNetwork := ElectronicNetworkQualification
+abbrev NIDefinedElectronicService := ElectronicServiceQualification
+abbrev NIDefinedRelatedPerson := RelatedPersonDefinitionEvidence
+abbrev NIDefinedResidence := Residence
+abbrev NIDefinedResidenceRelation := ResidenceRelation
+abbrev NIDefinedRespondent := RespondentDefinitionAssessment
+abbrev NIDefinedThirdPartyActor := ThirdPartyActorDefinitionAssessment
+abbrev NIDefinedWeaponClass := WeaponClass
+
 /-- NI topic 5(w): statutory FCA weapon categories are imported as such;
 the residual-object limb additionally requires the instrument's assault-use
 qualification and likely grievous bodily harm or a dangerous wound. -/
@@ -263,7 +291,7 @@ theorem national_instruction_topic_1_to_5_page_map :
 
 theorem ni_weapon_residual_object_cannot_qualify_without_assault_use
     (a : NIWeaponDefinitionAssessment)
-    (kind : a.weaponClass = .otherObject)
+    (kind : a.weaponClass = .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound)
     (notAssaultUse : ¬ a.usedToCommitAssault) :
     ¬ NIWeaponDefinitionQualifies a := by
   simp [NIWeaponDefinitionQualifies, kind, notAssaultUse]
