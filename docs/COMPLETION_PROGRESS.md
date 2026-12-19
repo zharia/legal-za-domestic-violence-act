@@ -376,3 +376,10 @@ Added compile-time inventory checks, Main output and `source/prescribed-form-fie
 ## Static proof-hole scan — 19 December 2026
 
 Scanned all 25 Lean files in the repository for `sorry`, `admit`, `axiom`, `by trivial` and `by assumption`; no occurrences were found. The remaining `:= True` occurrences are confined to the explicit uncommenced section 6A branch and regression fixtures supplying proposition-valued facts. Removed a vacuous `Section3ArrestWithoutWarrant := True` constant that added no legal constraint. This is only a static proof-hole/token scan, not the semantic-vacuity audit: tautological implications, unused fields, unconstrained premises and incorrect legal abstractions still require theorem-by-theorem review and adversarial counterexamples. F2 remains open.
+
+
+## 19 December 2026 — Schedule consequential amendments
+
+Added `DomesticViolence/Schedule.lean` with operative predicates for the four target enactments in the Schedule: Criminal Procedure Act s 40(1)(q); Firearms Control Act Schedule 2 item 7(e); Protection from Harassment Act ss 1(2) and 10(5)(a); and Superior Courts Act s 47(1). The CPA ground is kept distinct from the DVA's own section 3 arrest routes; the PHA concurrent application and other-remedies protections are separately represented; the Superior Courts Act DVA-application exception is separated from the subpoena-consent rule.
+
+Added regression examples, Main inventory output and `source/schedule-consequential-amendments.md`. Checklist E3 is partial, not closed: full external enactment currency and later amendment interactions remain open.
