@@ -1,3 +1,4 @@
+import DomesticViolence.Reporting
 import DomesticViolence.Repository
 
 namespace DomesticViolenceAct
@@ -1141,6 +1142,32 @@ def NIComplaintDispatchCompliant (f : NIComplaintDispatchFacts) : Prop :=
   (f.functionaryReportReceived → f.form2FunctionaryReportCompleted) ∧
   (f.adultReportReceived → f.form3AdultReportCompleted) ∧
   (f.criminalOffenceDisclosed → f.investigationDocketOpened)
+
+
+/-- Topic 8(4): the National Instruction's Form 2 functionary route is
+cross-linked to the Act's section 2A model. The statutory trigger and
+submission requirements remain defined once in Reporting.lean; this wrapper
+adds the Instruction's prescribed Form 2 requirement. -/
+structure NISection2AForm2ImplementationFacts where
+  statutoryReport : Section2AReportFacts
+  Form2Completed : Prop
+
+def NISection2AForm2ImplementationCompliant
+    (f : NISection2AForm2ImplementationFacts) : Prop :=
+  Section2ACompliant f.statutoryReport ∧ f.Form2Completed
+
+/-- Topic 8(5): the adult Form 3 route reuses the Act's section 2B model,
+adds the prescribed affidavit and keeps the reporter's identity confidential. -/
+structure NISection2BForm3ImplementationFacts where
+  statutoryReport : Section2BReportFacts
+  Form3AffidavitCompleted : Prop
+  adultReporterIdentityKeptConfidential : Prop
+
+def NISection2BForm3ImplementationCompliant
+    (f : NISection2BForm3ImplementationFacts) : Prop :=
+  Section2BCompliant f.statutoryReport ∧
+    f.Form3AffidavitCompleted ∧
+    f.adultReporterIdentityKeptConfidential
 
 /-! ## Topics 6–8 — station readiness and complaint intake -/
 
