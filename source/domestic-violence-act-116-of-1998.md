@@ -683,7 +683,7 @@ of personal information; and
 (b)   is entitled to have their identity kept confidential, unless the interests of justice require  
 otherwise.  
 
-(4)   A person who fails to comply with subsection (1), is guilty of an offence  
+(4)   A person who fails to comply with subsection (1), is guilty of an offence.  
 > [S 2B inserted by s 4 of Act 14 of 2021 with effect from 14 April 2023.]
 
 ## 3. Arrest by peace officer without warrant and assistance to complainant
