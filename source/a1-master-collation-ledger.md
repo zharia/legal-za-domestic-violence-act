@@ -49,6 +49,7 @@ The original Act's DVA provisions run from the long title/preamble through ss 1â
 | s 2 in full, including Act 14/2021 s 3 substitution of s 2(c) | `section-2-exact-gazette-collation.md` | Original section, exact replacement markup and current transcription compared; no discrepancy. |
 
 | s 3 in full, including Act 14/2021 s 5 whole-section substitution | `section-3-exact-gazette-collation.md` | Original and replacement wording, amendment markup, all subsections and current transcription compared; no discrepancy. |
+| s 3A insertion by Act 14/2021 s 6 | `section-3a-exact-gazette-collation.md` | New insertion; complete enacted wording, page 22 image, 14 April 2023 commencement and current transcription compared; no discrepancy. Narrow CPA s 26 cross-reference recorded without expanding external-statute scope. |
 
 | s 1(1), original identities (v), (ix): damage to property and economic abuse | `section-1-damage-to-property-economic-abuse-exact-collation.md` | Exact original and replacement wording, omission markup and current text compared; no discrepancy. |
 
