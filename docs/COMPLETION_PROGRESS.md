@@ -2100,3 +2100,16 @@ Verification adds a positive projection from linked compliance, a negative case 
 
 
 **Verification result (20 Dec 2026):** exact code-head workflow run [50562917896](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50562917896) completed successfully for commit `3ee0f3f9bc72b30c150c191f39e900e3b0edf24a`. Whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory all passed. The earlier code commit `ff53fd0b01b76aa0a78a643619532b3cf49483bc` also passed run [50562911906](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50562911906). Documentation commits follow the code head; exact latest documentation-head CI must be checked separately and is not inferred from the code-head result.
+
+
+## A5 clerk-definition cross-reference increment — 20 December 2026
+
+**Scope and anchors:** A5; DVA s 1(1) “clerk of the court”, ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3), 13(1)(a). The incorporated identity is a clerk appointed under s 13 of the Magistrates' Courts Act 1944, including an assistant clerk so appointed. The external appointment predicate remains an input; the external Act is not formalised.
+
+**Implementation:** added four linked structures and compliance predicates in `DomesticViolence/WholeAct.lean`: `Section4ClerkDefinitionLink`, `Section5ClerkDefinitionLink`, `Section10ClerkDefinitionLink`, and `Section13ClerkDefinitionLink`. They require the existing section 1 `IsDvaClerkOfCourt` qualification alongside the relevant duty predicate. The section 4 wrapper covers information, repository capture, immediate submission and optional s 4A processing; section 5 covers post-service capture/notification/complainant service and forwarding; section 10 covers prescribed notice forwarding; section 13 applies the qualification only where the clerk is selected as service actor. Sheriff and peace-officer routes remain unaffected.
+
+**Adversarial verification:** added projection examples for each duty family, a negative case for a person with neither clerk appointment nor assistant-clerk appointment, and a positive assistant-clerk case. The model does not treat a role label as proof of statutory qualification.
+
+**Code commits:** `f7cc43bcf445080443cd583832b6e0bcf4cd528f` (WholeAct); `a78528739263d9ed5adcad5e723242c986674b84` (Verification). CI runs [50563552858](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563552858) and [50563559426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563559426) must be checked to completion before claiming verification.
+
+**Documentation:** updated the institutional-definition source audit, zero-hit disposition, traceability, checklist and ontology. A5 remains **Partial**. The work closes only the identified clerk identity-to-actor gap; it does not certify every “clerk” occurrence or complete the 52-term cross-section reconciliation. Historical/versioned external appointment definitions, A1/A2 source gates and A3 commencement qualification remain open.
