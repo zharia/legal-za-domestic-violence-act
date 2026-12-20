@@ -171,3 +171,8 @@ Act 14/2021 s 22 substitutes DVA s 17 in full, effective 14 April 2023. Act 15/2
 ### A1 source-collation link — DVA s 18 (20 December 2026)
 
 Act 14/2021 s 23(a) substitutes DVA s 18(1) and (2), and s 23(b) substitutes s 18(4)(a), effective 14 April 2023 under Proclamation R.117 of 2023. The earlier Act 1/2011 Schedule 1 item 1 substituted s 18(4) and s 18(5)(c)–(d), effective 1 April 2012. The 2021 changes expand the prosecutor-authorisation restriction, revise the NDPP policy provision, and update the Secretariat reporting provision. Subsection 18(3), s 18(4)(b), and s 18(5) are not changed by Act 14 s 23; their earlier history must remain distinct. See `section-18-exact-gazette-collation.md`. This is a source-collation link and does not close the full retained-text redline or alter the A2 interval rows.
+
+
+### A1 source-collation link — DVA ss 18A and 18B (20 December 2026)
+
+Act 14/2021 s 24 inserted ss 18A and 18B after s 18, effective 14 April 2023 under Proclamation R.117 of 2023. The provisions establish clerk-of-court directives and multi-departmental directives, including consultation, Gazette publication, prescribed subject matter, disciplinary safeguards and parliamentary submission. Section 19A, inserted by s 26, commenced separately on 28 January 2022 under s 28(2) and imposed the 12-month parliamentary submission/reporting framework for directives and regulations. These commencement intervals must not be conflated. See `sections-18a-18b-exact-gazette-collation.md`. This source-collation note does not establish whether any particular department complied with the submission duties.
