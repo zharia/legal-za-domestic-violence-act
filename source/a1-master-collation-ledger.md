@@ -65,7 +65,7 @@ This table is deliberately scoped to the actual statutory units named in each no
 
 
 
-**Page-image evidence index:** `a1-gazette-page-image-coverage-register.md` now records only those printed pages for which existing audits expressly document image inspection. It identifies Act 14/2021 printed pp. 30, 32, 34, 36 and 38 as not yet evidenced by page-image inspection in the ss 9–18 tranche (p. 36 has a text-layer/page-locator correction only). It also separates page-image inspection from the still-unfinished token-level redline. This is a coverage register, not a completion claim.
+**Page-image evidence index:** `a1-gazette-page-image-coverage-register.md` records the inspected printed pages by instrument and expressly distinguishes image inspection from token-level collation. The Act 14/2021 ss 9–18 sequence, printed pp. 28–54, is now complete, including pp. 30, 32, 34, 36 and 38 visually inspected on 20 Dec 2026. This closes the identified-corpus page-image coverage subtask only; it does not close the word-for-word redline.
 
 ## 5. A1 closure blockers
 
@@ -80,7 +80,7 @@ This table is deliberately scoped to the actual statutory units named in each no
 
 A2's documentary deliverable is the provision-version interval register, `dva-provision-version-interval-register.md`, read with the amendment chronology and transitional/savings register. A2 is complete as a source chronology and provision-version index within the five identified amending Acts. The conditional legal questions in the transitional/savings register are intentionally reserved; they are not missing dates or unidentified amendment operations. They require case facts and qualified legal interpretation, not invented universal temporal rules.
 
-The page-image coverage subtask is closed within the five identified amending Acts. A1 remains open because the exhaustive word-for-word amendment/retained-text redline and full discrepancy disposition are not complete, and independent legal review has not been obtained. No A1/A2 combined gate exit is claimed.
+The page-image coverage subtask is closed within the five identified amending Acts. A1 remains open because the exhaustive word-for-word amendment/retained-text redline, complete discrepancy disposition and historical s 1 redline are not complete, and independent South African legal review has not been obtained. No A1/A2 combined gate exit is claimed.
 
 ## 7. Source authority
 
