@@ -2370,3 +2370,10 @@ The exact s 1 definition-level collation now covers fourteen of the 24 original 
 Reconciled the A1 control records after the direct Act 14/2021 page-image pass. The complete printed pp. 28–54 sequence for the ss 9–18 tranche is now recorded as visually inspected, including pp. 30, 32, 34, 36 and 38. Updated `source/a1-gazette-page-image-coverage-register.md` and corrected the stale page-image statement in `source/a1-master-collation-ledger.md`. The page-image coverage subtask is closed for the identified five-amending-Act corpus.
 
 A1 itself remains **OPEN**. Outstanding acceptance work is the exhaustive word-for-word redline of every amendment operation and retained operative fragment (including historical s 1 versions and the pre-2021 amendment clauses), complete discrepancy disposition, and independent South African legal review. The independent review cannot be self-certified by the source transcriber. The A1 checklist item remains unchecked. No Lean code or tests changed. The exact-head CI run for commit `ecbc56365e3a180c81d0a6fc21ac264d60e98b52` was queued at the time of this update; no result is claimed.
+
+
+## A1 exact section 4 Gazette collation — 20 December 2026
+
+Created `source/section-4-exact-gazette-collation.md`. Collated the complete original s 4, the complete Act 14/2021 s 7 replacement including its omission/insertion markup, and the current operative wording. Inspected the original Gazette page image (GG 19537 printed p. 8) and both amendment page images (GG 45824 printed pp. 22–24). The current transcription matches within s 4; no correction was required.
+
+The collation records the new ex parte/electronic filing route, revised applicant and consent rules, child terminology, revised out-of-hours harm test, repository capture and clerk submission duties, while identifying subsection (6) as retained. This closes s 4's text tranche only. Section 4A and the Act-wide A1 retained/amended text reconciliation remain outstanding. No Lean code or tests changed.
