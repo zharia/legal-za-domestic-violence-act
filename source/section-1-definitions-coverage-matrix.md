@@ -67,3 +67,8 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 4. **Source consolidation:** the working consolidated Act is dated 3 April 2024. Full paragraph redline against every amending Act remains open.
 
 A5 is therefore **PARTIAL**: term-level model coverage is now represented for all 52 defined terms in the consolidated section 1 text; external-law versioning and cross-section reconciliation remain open under E2, A1 and B1–B10.
+
+
+## Cross-reference discovery
+
+The 52-term candidate textual-use index is recorded in `source/section-1-defined-term-textual-use-inventory.md`. Its literal hits are discovery leads, not yet validated operative uses. The index therefore does not alter the partial status recorded above.
