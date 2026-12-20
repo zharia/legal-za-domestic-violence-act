@@ -438,6 +438,26 @@ theorem section5b_linked_direction_uses_defined_disclosure
   ⟨h.2.1, h.2.2⟩
 
 
+/-- Section 5B(1)(b) directs an electronic communications service provider.
+The same provider is represented by the qualification and the direction
+gateway; the statutory belief that it can furnish particulars remains a
+separate gateway condition. -/
+structure Section5BProviderDefinitionLink where
+  provider : ElectronicCommunicationsProviderQualification
+  directionGateway : Section5BDirectionGateway
+
+def Section5BProviderDefinitionLinkedDirectionPermitted
+    (link : Section5BProviderDefinitionLink) : Prop :=
+  IsDvaElectronicCommunicationsServiceProvider link.provider ∧
+  Section5BDirectionPermitted link.directionGateway
+
+theorem section5b_linked_direction_requires_defined_provider
+    (link : Section5BProviderDefinitionLink)
+    (h : Section5BProviderDefinitionLinkedDirectionPermitted link) :
+    IsDvaElectronicCommunicationsServiceProvider link.provider ∧
+    Section5BDirectionPermitted link.directionGateway := h
+
+
 /-- Section 5B deadline is five ordinary court days, not five elapsed days.
 The optional extension is a further five ordinary court days. -/
 structure ProviderInformationDeadline where
