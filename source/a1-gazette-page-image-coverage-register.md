@@ -119,3 +119,8 @@ Act 14/2021 s 24, printed folios 58–60, has a dedicated insertion collation in
 ## Sections 19–19A collation update — 20 December 2026
 
 Act 14/2021 ss 25–26, printed folios 60–62, have dedicated bounded collations in `sections-19-19a-exact-gazette-collation.md`. The working transcription matches the enacted section 19 replacement and section 19A insertion; no correction was required. This pass used Gazette text-layer locators and did not freshly inspect the printed page images. The page-image status for these folios is therefore not upgraded by this entry. The distinct commencement dates are recorded: s 19A on 28 January 2022 and s 19 on 14 April 2023. A1 remains open.
+
+
+## Section 20 and Schedule collation update — 20 December 2026
+
+Act 14/2021 s 27, printed folios 64–66, has a dedicated bounded collation in `section-20-schedule-exact-gazette-collation.md`. The current DVA transcription matches the enacted section 20 replacement and all five Schedule amendment units across four external statutes. No operative wording correction was required. The working transcription's Schedule table heading was structurally malformed (truncated and duplicated column labels) and is corrected to the three column headings in the enacted Schedule. This pass uses Gazette text-layer locators only; printed page images were not freshly inspected and no visual-verification claim is added. Section 27 and the Schedule commenced 14 April 2023. The external statutes' full current text and subsequent amendment history remain outside this DVA collation. A1 remains open.
