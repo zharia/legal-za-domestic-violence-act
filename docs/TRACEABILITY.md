@@ -1120,3 +1120,13 @@ The linked predicate requires both the statutory provider qualification and the 
 The provision/subsection lineage for DVA ss 13–22 is recorded in [the sections 13–22 historical text lineage audit](../source/sections-13-to-22-historical-text-lineage-audit.md). It maps original Act 116/1998 folios 16–20 to the identified Act 1/2011, Act 14/2021 and Act 15/2023 amendment operations, including effective-date boundaries and the staged s 18 sequence. The audit records visual inspection of the original Gazette folios and the identified Act 14 amendment pages, and documents the corrected s 18(4)(a) spacing and s 18(5)(c)–(d) amendment annotation.
 
 This source record is not yet a paragraph-level source-to-Lean crosswalk: it does not prove that every retained phrase has been redlined, nor that every semantic Lean declaration has a unique immutable source record. The bounded negative findings for ss 14, 21 and 22 are limited to the five identified amending Acts and remain subject to the Act-wide source-corpus gate. A1/A2 remain open.
+
+
+## Proclamation R.41 — Gazette publication metadata (U-054 resolved, 20 December 2026)
+
+| Source locator | Primary evidence | Disposition |
+|---|---|---|
+| Proclamation R.41, GG 33448, printed folio 3 | Official Gazette facsimile header: 2 August 2010; South African Government notices archive lists P 41 under 2 August 2010. | Publication date best-supported as 2 August 2010. |
+| Act 31 of 2008 s 11(1); Proclamation R.41 | Proclamation dated 1 August 2010 expressly fixes commencement at 9 August 2010. | Effective date verified and unaffected by the publication metadata discrepancy. |
+
+The 6 August date remains visible in the Government Act landing-page citation and Juta-rendered commencement tables, but is outweighed by the contemporaneous facsimile and the Government's dated notices index. U-054 is closed as an unresolved issue; the conflicting metadata is retained as a provenance note. Detailed evidence: `source/act31-2008-dva-court-definition-audit.md`.
