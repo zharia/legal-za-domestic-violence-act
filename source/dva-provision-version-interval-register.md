@@ -138,3 +138,7 @@ The Act 14/2021 s 14 amendment operations affecting DVA s 8 are now linked to `s
 ### A1 source-collation link — DVA s 9 (20 December 2026)
 
 Act 14/2021 s 15 substitutes the whole of DVA s 9. The former section's interval ends and the replacement interval begins on 14 April 2023 under Proclamation R.117 of 2023. The complete operative replacement was collated against the current transcription; no discrepancy was found. See `section-9-exact-gazette-collation.md`. This source collation does not change the interval index or certify the external Firearms Control Act s 102 interface.
+
+### A1 source-collation link — DVA s 10 (20 December 2026)
+
+Act 14/2021 s 16 substitutes DVA s 10(1) and (2), effective 14 April 2023 under Proclamation R.117 of 2023. Subsection (3) is retained. The substituted subsections were collated against the current transcription with no discrepancy identified; see `section-10-exact-gazette-collation.md`. This does not change the A2 chronology or certify retained subsection (3) as a full historical redline.
