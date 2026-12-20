@@ -72,7 +72,7 @@ The operative section differentiates the two limbs of the DVA definition of “w
 
 ## 4. Discrepancy disposition
 
-The current transcription in `source/domestic-violence-act-116-of-1998.md`, section 9, matches the operative replacement text checked against the official Gazette text layer. No correction was required in this tranche.
+The current transcription in `source/domestic-violence-act-116-of-1998.md`, section 9, matches the intended single-“be” wording but does not reproduce the duplicated “be” in the official Gazette text layer. Because the page image could not be inspected, the discrepancy is recorded as unresolved rather than silently corrected or certified as a text-layer artefact. No change to the consolidated statute is made pending image-level resolution.
 
 In particular:
 
