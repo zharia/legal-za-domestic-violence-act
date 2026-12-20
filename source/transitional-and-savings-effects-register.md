@@ -40,6 +40,14 @@ The selected 17-record amendment-link list is not a complete historical paragrap
 | Act 1/2011 s 35(6) and a DVA s 18 report | Establish whether the matter is an ICD investigation/prosecution or SAPS service complaint within s 35(6), rather than merely a DVA report. | Statutory categories remain distinct. |
 | Act 15/2023 s 19 temporal effect | Legal analysis of conduct and prosecutions spanning 3 Apr 2024. | Old/new text versions retained; no bespoke saving inferred. |
 
+## 5. A2 completion disposition — 20 December 2026
+
+The documentary A2 source-chronology and provision-version-index task is **complete within the bounded five-amending-Act corpus**. The controlling inventory is `source/dva-provision-version-interval-register.md`, with the primary-source instrument manifest and the present transition/savings table as supporting records. The interval register identifies original, inserted, substituted and retained DVA units; assigns effective intervals; and distinguishes assent, publication and commencement events. This transition register classifies the identified express savings, institutional handovers, commencement partitions and ongoing coordination rules.
+
+The four questions in section 3 are **reserved legal-application questions**, not unindexed amendment operations or missing commencement dates. Their resolution depends on case-specific facts and qualified South African legal interpretation. No universal temporal selector is invented. Their reservation does not reverse the documentary A2 completion status.
+
+A1 remains open under the separate acceptance standard in `source/a1-master-collation-ledger.md`. The A1/A2 combined source-authority gate therefore remains open until A1 is satisfied.
+
 ## 4. Primary sources
 
 - DVA 116 of 1998, GG 19537, 2 Dec 1998, s 21, printed folio 20: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
