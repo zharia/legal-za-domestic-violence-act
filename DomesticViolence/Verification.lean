@@ -1184,6 +1184,33 @@ example (f : Section11PublicationFacts)
     Section11PublicationProhibited f :=
   Or.inl ⟨hIdentity, hPublished⟩
 
+/-- Section 11(1)(b): subsection (1)(a) does not limit an independently
+existing power to hear proceedings in camera. -/
+example :
+    Section11OtherCourtPowerPreserved
+      { power := .hearInCamera
+        powerExistsApartFromSection11 := True
+        section11LimitsThatPower := False } := by
+  simp [Section11OtherCourtPowerPreserved]
+
+/-- Section 11(1)(b): the non-derogation also preserves an independent
+power to exclude any person. -/
+example :
+    Section11OtherCourtPowerPreserved
+      { power := .excludeAnyPerson
+        powerExistsApartFromSection11 := True
+        section11LimitsThatPower := False } := by
+  simp [Section11OtherCourtPowerPreserved]
+
+/-- Section 11(1)(b) negative: limiting an independently existing court
+power is inconsistent with the statutory preservation. -/
+example :
+    ¬ Section11OtherCourtPowerPreserved
+      { power := .excludeAnyPerson
+        powerExistsApartFromSection11 := True
+        section11LimitsThatPower := True } := by
+  simp [Section11OtherCourtPowerPreserved]
+
 /-- Section 13(1)(a): compliant service entails service on the person
 affected, immediately and in the prescribed manner; actor and place are
 restricted by their statutory inductive types. -/
