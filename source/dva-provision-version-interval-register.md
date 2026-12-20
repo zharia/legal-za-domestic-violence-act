@@ -146,3 +146,7 @@ Act 14/2021 s 16 substitutes DVA s 10(1) and (2), effective 14 April 2023 under 
 ### A1 source-collation link — DVA s 11(2) (20 December 2026)
 
 Act 14/2021 s 17 substitutes DVA s 11(2), effective 14 April 2023 under Proclamation R.117 of 2023. Subsection 11(1) remains in force without an amendment identified in this instrument. The substituted paragraphs were reconciled against the current transcription with no discrepancy requiring correction; see `section-11-exact-gazette-collation.md`. The existing interval rows remain unchanged. This does not certify a complete retained-text redline or resolve the separate offence provision's application.
+
+### A1 source-collation link — DVA s 12(1)–(2) (20 December 2026)
+
+Act 14/2021 s 18 substitutes DVA s 12(1) and (2), effective 14 April 2023 under Proclamation R.117 of 2023. Subsection 12(3), providing Republic-wide enforceability, remains in force without amendment by s 18. The replacement wording for the two substituted subsections matches the current transcription; see `section-12-exact-gazette-collation.md`. Existing interval rows remain unchanged. This does not certify a complete retained-text redline or independent legal interpretation of territorial jurisdiction.
