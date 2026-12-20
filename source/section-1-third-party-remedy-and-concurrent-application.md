@@ -18,7 +18,7 @@ These are two distinct routes: paragraph (a) preserves the external remedy subje
 `DomesticViolence/Model.lean` now defines:
 
 - `Section1ThirdPartyHarassmentRemedyFacts` and `Section1ThirdPartyHarassmentRemedyAvailable`, requiring (i) a qualifying third-party actor, (ii) conduct that would amount to domestic violence if committed by a respondent, and (iii) conduct constituting harassment under the PHA.
-- `Section1ConcurrentApplicationFacts` and `Section1ConcurrentApplicationRouteAvailable`, requiring a qualifying paragraph (a) application, a DVA s 4 application, and that the applications are made simultaneously by the complainant represented in the shared facts record.
+- `Section1ConcurrentApplicationFacts` and `Section1ConcurrentApplicationRouteAvailable`, requiring a paragraph (a) application that is both made and qualifies, a DVA s 4 application, and that the applications are made simultaneously by the complainant represented in the shared facts record.
 
 The PHA qualification is an explicit external-law input. This repository does not determine whether conduct meets the PHA's substantive definition, formalise PHA procedure or remedies generally, or infer the truth of factual allegations. The predicate expresses the DVA's gateway only.
 
