@@ -568,3 +568,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1/A2 — retained-text collation for DVA s 18 (20 Dec 2026):** created source/section-18-retained-text-collation.md. Compared s 18(3), s 18(5)(a) and (b) against original GG 19537 printed folio 20, and checked the limited amendment operations in Act 1/2011 Schedule 1 items 1(a)–(b) and Act 14/2021 s 23. No discrepancy was identified in these three retained units. The whole s 18 lineage, including substituted s 18(4) and s 18(5)(c)–(d), remains separately documented. This is a bounded collation; A1 remains open.
+
+
+**A1 — long-title and preamble retained-text collation (20 Dec 2026):** created `source/long-title-and-preamble-retained-text-collation.md`. Inspected the original Act Gazette page image (GG 19537, printed folio 2) and compared the long title, all three preamble recitals and enacting formula against the working transcription. No discrepancy was identified. The Gazette assent statement and markup legend were separately classified as source metadata. This closes only this front-matter tranche; the Act-wide retained-text redline and complete amendment-page verification remain open.
