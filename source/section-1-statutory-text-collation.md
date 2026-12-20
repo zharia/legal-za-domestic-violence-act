@@ -170,7 +170,7 @@ The full enacted s 2 page span, printed pp. 4–18 of GG 45824, has now been vis
 
 The images confirm the enacted bracket/underline operations and the source wording already recorded in this collation, including the retained word “stalking” within harassment despite deletion of the standalone definition, the singular “electronic communication” in the identity-number definition, “education psychological services”, “a directive” in the health-care definition, and all three paragraphs of s 1(2). No additional s 1 transcription defect was identified in this pass. This supersedes the earlier statement that only representative pages had been visually checked.
 
-**Boundary:** this closes the page-image inspection task for Act 14 s 2 and strengthens the section 1 source comparison. It does not by itself constitute a complete word-for-word redline of all 52 definitions and subsection 1(2), nor does it verify every retained definition against the original 1998 Gazette and the 2008 intermediate definition. The complete s 1 identity/version collation and the remaining Act-wide retained-text redline remain part of A1/A5. No Lean code or tests changed.
+**Boundary:** this closes the page-image inspection task for Act 14 s 2 and strengthens the section 1 source comparison. It does not by itself constitute a complete word-for-word redline of all 52 definitions and subsection 1(2), nor does it verify every retained definition against the original 1998 Gazette and the 2008 intermediate definition. The 24-original-identity historical collation is now complete. The full token-level comparison of all 52 current definitions and s 1(2), and the remaining Act-wide retained-text redline, remain part of A1. No Lean code or tests changed.
 
 
 ## Act 31 of 2008 Schedule 1 item 1 — page-image verification (20 December 2026)
@@ -179,7 +179,7 @@ Inspected the page image for the DVA row in Schedule 1 of Act 31 of 2008, GG 315
 
 The commencement proclamation, Proclamation R.41 of 2010, was checked: it fixes 9 August 2010 as the commencement date for Act 31 of 2008. The interval boundary used in the lineage record is therefore supported by the primary commencement instrument.
 
-**Boundary:** the 2008 DVA-targeting Schedule page-image task is complete. This does not complete the word-for-word historical redline of all 24 original definitions against the 2021 replacement, nor does it certify image inspection of every other DVA-targeting amendment page. The original 1998 s 1 folios and the 2021 replacement still require a systematic identity-by-identity exact-text comparison; the existing delta classification is not that redline. No Lean code or tests changed.
+**Boundary:** the 2008 DVA-targeting Schedule page-image task is complete. The word-for-word historical collation of all 24 original definitions against their 2021 dispositions is now complete. This does not complete the token-level comparison of all 52 current definitions and s 1(2), nor does it certify image inspection of every other DVA-targeting amendment page. No Lean code or tests changed.
 
 
 ## Historical original-definition identity ledger — 20 December 2026
