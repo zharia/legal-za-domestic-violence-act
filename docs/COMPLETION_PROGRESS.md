@@ -2179,3 +2179,14 @@ No Lean or ontology change was made: textual retention does not establish semant
 ## Section 6A commencement evidence refresh — 20 December 2026
 
 **A1/A2/A3 / U-055:** refreshed the commencement evidence against Proclamation R.117/2023, the Minister's 3 December 2025 National Assembly reply and the Department of Justice 2025/2026 Annual Report (progress as at June 2026). The annual report records IER Phase 2 development as finalised, while stating that the administrator still had to be hired. This is material implementation progress, but not a commencement proclamation. No later Gazette proclamation expressly commencing DVA s 6A was located in this targeted review. s 6A therefore remains enacted but not verified as commenced; no effective date or Lean temporal transition was added. The source audit distinguishes legal commencement from development, appointment and operational readiness: `source/section-6a-commencement-status-update-2026-12-20.md`. U-055 remains open.
+
+
+## Section 14 verification-record reconciliation — 20 December 2026
+
+**Checklist:** A1/A2 source-to-model alignment; F traceability/documentation. **DVA anchor:** s 14, legal-representation entitlement for any party to DVA proceedings.
+
+A cross-document consistency check found that the section 14 source audit and a traceability narrative still described the non-party negative regression as outstanding. That was stale: DomesticViolence/Verification.lean already contains (i) a positive projection from the entitlement to partyToProceedings and (ii) a negative example showing that a person with partyToProceedings := False does not satisfy Section14RepresentationEntitlement. The controlling checklist's B8 entry and its detailed traceability table already recorded both cases.
+
+**Correction:** updated source/section-14-version-continuity-audit.md and the section 14 narrative in docs/TRACEABILITY.md to reflect the existing positive/negative coverage. No duplicate Lean test or code change was warranted. The separate source-lineage limitation remains: the 15 December 1999–present interval is bounded by the five identified amending Acts and does not close A1/A2's complete source-corpus gate. Independent legal review remains outstanding.
+
+**Verification:** current main baseline 3b579583c130fb582643bfe2fed487ab4ce48bc8 has successful Lean workflow run [50569439709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50569439709). That run predates these documentation-only corrections; a workflow for the final documentation head must be checked separately.
