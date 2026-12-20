@@ -1077,3 +1077,12 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 | Source anchor | Defined-term group | Source record / Lean consumers | Regression / status |
 |---|---|---|---|
 | DVA s 1(1), read with s 1(2), s 2A, ss 5B and 7 | Defined terms with no exact literal hit outside s 1 | `source/section-1-zero-hit-definition-use-disposition.md`; mapped to `ViolenceForm`, `Definitions.lean` predicates, functionary routes, close-relationship dependencies and electronic-disclosure predicates | First-pass classification; `PhysicalAbuseQualifies`, `EconomicAbuseQualifies`, `HarassmentQualifies` and `SpiritualAbuseQualifies` encode the four previously category-only forms and passed exact-head CI in run 50561932983. `DomesticViolenceFormEvidence` / `DomesticViolenceDefinitionQualifies` now compose all sixteen form evidence constructors with the incident classification and umbrella harm threshold; composition and Verification passed exact-head CI in run 50562058487. The complainant-direction refinement passed exact-head CI in run 50562262392. U-057 is resolved for this four-predicate/composition tranche; complete 52-term cross-section reconciliation and functionary-route linkage remain open. Complete 52-term operative-use reconciliation and functionary-route linkage remain open. |
+
+
+## A5 cross-reference increment — functionary qualification and reporting
+
+| DVA anchor | Source-to-model link | Regression / boundary |
+|---|---|---|
+| s 1(1) “functionary”; s 2A(1)–(2) | `FunctionaryQualification` / `IsFunctionary` in `Definitions.lean`; `Section2AFunctionaryDefinitionLink`, coherence and linked-compliance predicates in `WholeAct.lean`; source audit `section-1-functionary-definition.md` | Linked compliance projects both statutory qualification and section 2A compliance; negative case rejects a reporter-status assertion unsupported by any statutory route; health-care route retains NHA and s 18B designation conjunction. |
+
+This closes the identified modelling gap between the section 1 occupational definition and the section 2A reporter-status input. It does not establish the existence/content of designation notices or complete the wider 52-term cross-section reconciliation. A5 remains partial.
