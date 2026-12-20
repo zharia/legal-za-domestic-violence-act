@@ -126,3 +126,7 @@ The page-image coverage subtask is closed within the five identified amending Ac
 
 
 | DVA s 4A in full; Act 14/2021 s 8 insertion | `section-4a-exact-gazette-collation.md` | Complete twelve-subsection insertion collated against GG 45824 printed pp. 24 and 26 and current transcription; both page images inspected; no textual discrepancy identified. No pre-insertion DVA s 4A version exists. |
+
+
+
+| DVA s 7 amendment operations; Act 14/2021 s 13 | `section-7-exact-gazette-collation.md` | The four operations (substitute ss (1)–(2), insert new s (4A), substitute s (5), substitute s (7)) were collated against GG 45824 printed pp. 44–48 and the current transcription; page images inspected; no discrepancy requiring correction. Retained ss (3), (4) and (6) are explicitly bounded, not thereby certified as fully redlined. |
