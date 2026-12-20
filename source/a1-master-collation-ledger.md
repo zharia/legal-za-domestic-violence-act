@@ -42,6 +42,8 @@ The original Act's DVA provisions run from the long title/preamble through ss 1�
 
 `section-1-court-definition-exact-gazette-collation.md` now records the complete enacted wording of the original, 2008 and 2021 versions of the “court” definition, including the exact amendment markup, word-level operations, commencement intervals, current-text comparison and discrepancy disposition. This closes the character-level source collation for one of the 24 original defined-term identities. It supplements, and does not replace, the three-version interval record in `section-1-court-definition-exact-lineage.md`.
 
+| s 1(1), original identities (xix), (xx), (xxi): residence, respondent, sexual abuse | `section-1-residence-respondent-sexual-abuse-exact-collation.md` | Exact original and 2021 replacement wording compared with the working transcription; no discrepancy in these three units. |
+
 ## 3. Retained-text blocks already collated
 
 The following source notes explicitly compare the identified unchanged units with the original Gazette and check the neighbouring amendment boundary:
