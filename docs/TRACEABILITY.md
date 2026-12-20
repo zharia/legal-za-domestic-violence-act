@@ -1071,3 +1071,9 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 | Source anchor | DVA connection | Source record / disposition | Lean / regression | Status |
 |---|---|---|---|---|
 | DVA s 21(1)–(2); Act 31/2008 s 9(1)–(5); Act 1/2011 s 35(6); Act 14/2021 s 5C and s 28; Act 15/2023 s 19 | DVA s 21, s 1 “court”, ss 5C, 17(1)(d), 18(4)–(5) | `source/transitional-and-savings-effects-register.md` distinguishes the express DVA saving, potentially relevant court transition, external institutional handover, existing-order/pending-application coordination, commencement partition and bounded absence of bespoke savings. | Source-only increment; no temporal selector or external-statute predicate added pending legal interpretation. | Partial; explicit clauses classified, but pending-case application and offence-version temporal questions require South African legal review. |
+
+### Section 1 defined-term use reconciliation — A5
+
+| Source anchor | Defined-term group | Source record / Lean consumers | Regression / status |
+|---|---|---|---|
+| DVA s 1(1), read with s 1(2), s 2A, ss 5B and 7 | Defined terms with no exact literal hit outside s 1 | `source/section-1-zero-hit-definition-use-disposition.md`; mapped to `ViolenceForm`, `Definitions.lean` predicates, functionary routes, close-relationship dependencies and electronic-disclosure predicates | First-pass classification only. Four gaps identified (physical abuse, economic abuse, harassment, spiritual abuse); complete 52-term operative-use reconciliation and adversarial regressions remain open. |
