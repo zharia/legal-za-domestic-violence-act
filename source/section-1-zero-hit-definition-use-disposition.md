@@ -74,3 +74,8 @@ The section 1 clerk identity is now linked to the statutory clerk roles in DVA s
 
 
 **Verification:** the clerk qualification link code passed exact-head CI in run [50563683601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563683601) for commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. This does not expand the scope of the bounded reconciliation above.
+
+
+### Electronic-disclosure definition linked to s 5B — 20 December 2026
+
+The section 1 disclosure predicate is now consumed explicitly by the s 5B(1) provider-direction model through `Section5BElectronicDisclosureDefinitionLink` in `WholeAct.lean`. This is limited to the s 5B gateway and does not imply all electronic-communication uses have been reconciled.
