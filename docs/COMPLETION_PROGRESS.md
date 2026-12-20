@@ -2119,3 +2119,17 @@ Verification adds a positive projection from linked compliance, a negative case 
 
 
 **Clerk-link verification closure (20 Dec 2026):** exact code-head CI run 50563683601 passed on commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`, including the executable model inventory. The two earlier failing attempts are attributable to missing imports in `WholeAct.lean`; the imports were added and the corrected exact-head run is green. The later documentation-head CI is tracked separately.
+
+
+## Section 5B consumption of the defined electronic-disclosure concept — 20 December 2026
+
+DVA s 1 defines disclosure by means of an electronic communications service through distinct sending, storage and link routes. The storage and link routes require the content to be stored on an electronic communications network and capable of being viewed, copied or downloaded; the sending routes do not inherit that accessibility condition. The predicate `IsDvaElectronicDisclosure` in `Definitions.lean` already preserves this distinction.
+
+The s 5B(1) direction gateway concerns an electronic communication used to commit domestic violence and whether the respondent disclosed that communication. Added `Section5BElectronicDisclosureDefinitionLink` and its coherence/linked-permission predicates in `WholeAct.lean`. The linked route requires the section 1 disclosure predicate as well as the existing s 5B application, necessity and provider-capability gateway. It connects the gateway's electronic-communication proposition to the definition's electronic-communication fact without changing the underlying s 5B discretion or treating the provider's information as a judicial finding.
+
+Verification adds a positive projection and negative boundaries for inaccessible stored content and a link to inaccessible stored content. The model deliberately leaves the s 5B necessity and provider-capability assessments as separate statutory inputs.
+
+This is a bounded s 1 → s 5B cross-reference, not an exhaustive audit of every electronic-communication use in the Act, and it does not formalise the Electronic Communications Act itself. A5 remains partial.
+
+
+**Code verification:** exact-head CI is pending for commits `5427cb0d6b0c49a3967721745bbd4b64bd66581d` and `ff9be56aa3a68c422e22368ecca80f487f4e636a`; the result must be checked before this increment is called verified.
