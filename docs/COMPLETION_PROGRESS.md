@@ -2214,3 +2214,14 @@ Added eight focused regressions to `DomesticViolence/Verification.lean`:
 - Superior Courts Act s 47(1): DVA-application exception to the civil process restriction and the separate consent condition for a subpoena served on a judge.
 
 The existing typed predicates in `DomesticViolence/Schedule.lean` were retained; no new external-law assumptions or changes to the operative predicates were introduced. This is verification coverage, not completion of B9: external statutory version interfaces, the full offence analysis and the remaining section 20/Schedule source-to-model audit remain open. Code commit: `e461ee0926544dae89620e6df81ceec7e17d4ff9`. Exact-head CI status was pending when this entry was written; no passing result is claimed.
+
+
+## Section 17(1)(b)–(c) publication-offence decomposition — 20 December 2026
+
+**Source anchor:** DVA ss 11(2)(a)–(b), 17(1)(b)–(c); Act 14 of 2021 s 22, effective 14 April 2023. The source note `source/section-17-publication-offence-elements.md` records the incorporated elements and the amendment boundary.
+
+**Model change:** `DomesticViolence/Offences.lean` now represents identity-revealing information and publication as distinct conditions for paragraph (b), and court-direction issuance and failure to comply as distinct conditions for paragraph (c). Paragraph (d)'s separate affidavit/declaration, materiality and wilfulness structure remains unchanged.
+
+**Verification:** added six focused examples: positive paragraph (b), negative non-publication and non-identifying cases; positive paragraph (c), negative no-direction and compliance cases. The positive paragraph (b) case deliberately has no wilfulness fact, reflecting the absence of an express wilfulness qualifier in that paragraph; this does not determine whether general common-law fault applies. Paragraph (a)'s s 7 contravention integration and the common-law mens rea/defences analysis remain open. Code commits: `b67d0fb3c3fe9588809c0cdf8b333765a10ffff3`, `9b2f4d6b8239d3cb1c7e50d4ea63dca4f7d3d64b`.
+
+**CI correction carried forward:** the earlier Schedule regression batch's executable inventory failed because `Verification.lean` did not import `DomesticViolence.Schedule`; the Lean build itself had completed, but the examples could not resolve the Schedule declarations. Added the missing import in `38f67a8262ecf8418afa7418061e74acc996e4e0`. Exact-head workflow [50572352485](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50572352485) was queued when recorded. No green CI claim is made.
