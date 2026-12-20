@@ -27,7 +27,7 @@ Act 31 of 2008 s 11(1) provides for commencement on a date fixed by presidential
 The official Government Gazette facsimile is No. 33448, printed folio 3, headed “Staatskoerant, 2 Augustus 2010”; the proclamation is dated 1 August 2010 and fixes 9 August 2010.  
 https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf
 
-The South African Government Act landing page, however, describes the commencement citation as “Gazette 33448 of 6 August 2010”. That conflicts with the date visibly printed on the official Gazette facsimile (2 August 2010). This is a publication-metadata discrepancy, not a conflict about the commencement date stated in the proclamation. Record the Gazette issue number and the facsimile's printed date as separate evidence; do not silently harmonise the two. The conflict is U-054.
+A further check of the South African Government's own notices archive located the entry “Jurisdiction of Regional Courts Amendment Act: Commencement G 33448 RG 9350” under Proclamation P 41 dated 2 August 2010. This independently corroborates the facsimile's printed header date. The 6 August date appears in the Government Act landing-page metadata and later Juta-rendered commencement tables, but is contradicted by both the official facsimile and the Government's dated notices index. The best-supported publication date is therefore 2 August 2010; the conflicting 6 August metadata is retained as a provenance annotation rather than an unresolved question about the proclamation. This does not affect the express commencement date of 9 August 2010.
 
 Government Act page:  
 https://www.gov.za/documents/jurisdiction-regional-courts-amendment-act
@@ -51,4 +51,4 @@ No provision in ss 9–10 expressly states a special transitional rule for DVA p
 
 ## Verification limits
 
-The official Government Gazette facsimile and Proclamation R.41 were visually inspected. The official gov.za landing page's 6 August metadata was compared with the facsimile's printed 2 August date. No attempt is made to infer a corrected Gazette publication date absent a corrected official record. The legal commencement date is explicit in the proclamation itself.
+The official Government Gazette facsimile, Proclamation R.41 and the South African Government notices archive entry were checked. The facsimile header and Government notices index both identify 2 August 2010; the 6 August date is confined to conflicting landing-page/Juta metadata. The proclamation itself expressly fixes commencement on 9 August 2010.
