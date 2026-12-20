@@ -2169,3 +2169,9 @@ The section 5B model and documentation commits immediately preceding this audit 
 ## Section 5B(10)(b) Gazette transcription correction — 20 December 2026
 
 A1/A2 source review found a line-wrap/OCR defect in the secondary comparison transcription: “taken int consideration” is corrected to “taken into consideration”. The enacted wording is verified against Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18), s 10 inserting DVA s 5B(10)(b). The correction is recorded in `source/section-5b-transcription-correction.md`; the working transcription is corrected. No legal meaning, Lean predicate or ontology term changed, so no model change was warranted. This closes one pinpoint transcription defect only; A1/A2 remain open and the comparison Markdown is not an authoritative consolidation.
+
+## Sections 10–14 retained-text collation — 20 December 2026
+
+A1/A2 increment: compared DVA s 10(3), s 11(1), s 12(3), s 13(2) and s 14 in the working transcription against the original Act 116 of 1998 Gazette facsimile, printed folios 16–18, and checked the precise scope of Act 14/2021 ss 16–19. No textual discrepancy was identified in these five retained blocks. The audit records why each block survives the later amendment operation: ss 10(1)–(2), s 11(2), ss 12(1)–(2), and s 13(1) were the amended units; s 14 was not amended in the checked five-Act corpus. See `source/sections-10-to-14-retained-text-collation.md`.
+
+No Lean or ontology change was made: textual retention does not establish semantic model coverage. This is a bounded collation, not a full character-level redline of ss 10–14 or the Act. A1/A2 remain open.
