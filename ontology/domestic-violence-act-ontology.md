@@ -962,3 +962,10 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 ## DVA section 11(1)(b) — preservation of other court powers
 
 The closed-attendance rule in s 11(1)(a) does not limit other powers of the court to hear proceedings in camera or exclude any person. `Section11OtherCourtPower` distinguishes those two preserved power classes; `Section11OtherCourtPowerPreserved` records the non-derogation boundary without creating a new power or importing the source of any other power. Regressions cover both preserved categories and reject a model state in which s 11 limits an independently existing power. Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(b). The other power's legal source and exercise conditions remain outside this DVA predicate.
+
+
+### Section 11 attendance and court-power boundaries
+
+- `Section11AttendancePermitted`: only the listed statutory attendee classes, a person permitted by the court, or an identified support person may attend, subject to an interests-of-justice exclusion. `Section11SupportAttendancePermitted` applies the maximum of three separately to the party whom the attendee supports; the complainant's count does not constrain the respondent's support-person branch, or vice versa.
+- `Section11OtherCourtPowerPreserved`: s 11(1)(b) preserves other powers to hear in camera or exclude any person. It does not create those powers or specify their independent source/conditions.
+- `Section11PublicationProhibited`: direct/indirect party-identification publication remains prohibited; a bona fide non-identifying law report is protected only against a discretionary information-publication direction, not against the separate identity prohibition.
