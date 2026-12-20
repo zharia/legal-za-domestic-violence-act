@@ -1036,3 +1036,12 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 |---|---|---|---|---|
 | s 11(1)(a) | `source/domestic-violence-act-116-of-1998.md`, s 11(1)(a)(f)–(g) | `Section11SupportPurposeParty` and `Section11SupportAttendancePermitted` attribute the three-person cap to the party receiving support. | Positive cases for each party with the other party's count above three; negative fourth-person and unclassified-support cases. | Partial; attendance class and separate caps represented. |
 | s 11(1)(b) | Same source, s 11(1)(b) | `Section11OtherCourtPowerPreserved` preserves independent in-camera and exclusion powers. | Positive cases for both power classes; negative limitation case. | Partial; non-derogation only; independent powers not formalised. |
+
+
+## DVA section 12 — jurisdiction and enforcement
+
+| DVA anchor | Source | Lean semantics | Regression coverage | Status |
+|---|---|---|---|---|
+| s 12(1) | `source/domestic-violence-act-116-of-1998.md`, s 12(1)(a)–(c); substituted by Act 14/2021 s 18, effective 14 April 2023 | `Section12JurisdictionConnection` enumerates all ten complainant/respondent residence, study, business and employment connections plus cause-of-action location; `CourtHasSection12Jurisdiction` requires a non-empty set. | Eleven positive cases, one for each connection; empty-set negative. | Partial; location/court-area fact is represented by the typed connection value; no fact-finding is automated. |
+| s 12(2) | Same source, s 12(2) | `Section12NoMinimumPeriodRequired` rejects a specific minimum-period requirement. | Positive no-minimum case and negative imposed-period case. | Partial; rule represented for party-based connectors. |
+| s 12(3) | Same source, s 12(3) | `Section12NationwideEnforceability` requires enforceability of an issued order at a location within the Republic. | Positive nationwide case and negative case where an issued order is not enforceable at an in-Republic location. | Partial; does not model execution procedure or cross-border recognition. |
