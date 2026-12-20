@@ -1,0 +1,90 @@
+# Section 1 exact collation tranche — residence, respondent and sexual abuse
+
+**Review date:** 20 December 2026  
+**A1/A2 anchors:** DVA s 1(1), original identities (xix), (xx) and (xxi); Act 14 of 2021 s 2.  
+**Status:** exact original/current definition wording collated for three additional identities. None was separately amended by Act 31 of 2008. The whole of s 1 was substituted by Act 14 of 2021, effective 14 April 2023.
+
+## Primary-source method
+
+Original text: Domestic Violence Act 116 of 1998, GG 19537, printed p. 6.  
+Replacement text: Domestic Violence Amendment Act 14 of 2021, GG 45824, s 2, printed pp. 16–18.  
+The original p. 6 and Act 14 s 2 page images are recorded as inspected in the A1 Gazette page-image register and s 1 source collation. The 2021 Act expressly substitutes the whole of s 1; the 2021 text below is therefore compared as the replacement enacted by s 2, not represented as three isolated amendment clauses.
+
+Primary sources:
+- https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Commencement: Proclamation R.117/2023, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
+
+## 1. “residence” — original ordinal (xix)
+
+**Original wording, GG 19537, printed p. 6:**
+
+> “residence” includes institutions for children, the elderly and the disabled;
+
+**Replacement wording, Act 14/2021 s 2, GG 45824, printed p. 16:**
+
+> ‘residence’ means any part of any structure, including a building, house, room, shed, hut, tent, mobile home, caravan, boat or other place, that is used as a place of residence by a natural person, irrespective of whether or not other persons also occupy that structure;
+
+**Exact textual disposition:**
+- The defined-term label “residence” is retained.
+- “includes” is replaced by “means”.
+- The original institutional examples (“institutions for children, the elderly and the disabled”) are not retained as the definition's subject.
+- The replacement identifies any part of any structure and gives a non-exhaustive list of examples: building, house, room, shed, hut, tent, mobile home, caravan, boat or other place.
+- The qualifying use is as a place of residence by a natural person.
+- The replacement expressly makes the definition independent of whether other persons also occupy the structure.
+
+**Current-text check:** the working transcription reproduces the replacement wording above. No discrepancy identified in this definition.
+
+## 2. “respondent” — original ordinal (xx)
+
+**Original wording, GG 19537, printed p. 6:**
+
+> “respondent” means any person who is or has been in a domestic relationship with a complainant and who has committed or allegedly committed an act of domestic violence against the complainant;
+
+**Replacement wording, Act 14/2021 s 2, GG 45824, printed p. 16:**
+
+> ‘respondent’ means any person who is or has been in a domestic relationship with a complainant and who—
+>
+> (a) has committed or allegedly committed; or
+>
+> (b) has used or allegedly used a third party actor to commit or allegedly to commit,
+>
+> an act of domestic violence against the complainant;
+
+**Exact textual disposition:**
+- The domestic-relationship gateway is retained verbatim.
+- The original single commission limb is reformatted into a lead-in and two alternatives.
+- Paragraph (a) preserves direct commission or alleged direct commission.
+- Paragraph (b) adds use or alleged use of a third party actor to commit or allegedly commit the act.
+- The concluding object “an act of domestic violence against the complainant” is retained.
+- The new paragraph (b) is not a rule that every third party actor is independently a respondent: the person who qualifies as respondent must still satisfy the domestic-relationship gateway and the use/alleged-use condition.
+
+**Current-text check:** the working transcription reproduces the replacement wording and paragraph structure above. No discrepancy identified in this definition.
+
+## 3. “sexual abuse” — original ordinal (xxi)
+
+**Original wording, GG 19537, printed p. 6:**
+
+> “sexual abuse” means any conduct that abuses, humiliates, degrades or otherwise violates the sexual integrity of the complainant;
+
+**Replacement wording, Act 14/2021 s 2, GG 45824, printed p. 16:**
+
+> ‘sexual abuse’ means any conduct that abuses, humiliates, degrades or otherwise violates the sexual integrity of the complainant, irrespective of whether or not such conduct constitutes a sexual offence as contemplated in the Criminal Law (Sexual Offences and Related Matters) Amendment Act, 2007 (Act No. 32 of 2007);
+
+**Exact textual disposition:**
+- The entire original operative phrase through “the complainant” is retained verbatim.
+- The replacement adds the concluding qualification beginning “irrespective of whether or not”.
+- The added text makes clear that conduct can meet the DVA definition whether or not it constitutes a sexual offence under the named 2007 Act.
+- No replacement of the original conduct descriptors is identified.
+
+**Current-text check:** the working transcription reproduces the replacement wording above. No discrepancy identified in this definition.
+
+## 4. Version and discrepancy disposition
+
+All three definitions retain their original identity but acquire their current wording through the whole-section substitution in Act 14 of 2021 s 2. Their current version interval begins 14 April 2023. No separate Act 31/2008 operation affects these definitions.
+
+The exact current text in `source/domestic-violence-act-116-of-1998.md` matches the enacted Act 14 replacement text for these three units. No working-transcription correction was required. This collation closes the textual discrepancy disposition for these three definitions only.
+
+Link to the provision-version chronology: `source/dva-provision-version-interval-register.md`. Link to the complete identity inventory: `source/section-1-historical-definition-identity-ledger.md`.
+
+**A1 consequence:** three further original s 1 identities now have exact original/current wording records. Combined with the seven unchanged-definition comparisons and the exact “court” three-version collation, eleven of the 24 original identities have explicit definition-level text comparisons. The other 13 original identities, all other operative retained/amended text, complete discrepancy disposition and independent South African legal review remain separate A1 requirements.
