@@ -1086,3 +1086,12 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 | s 1(1) “functionary”; s 2A(1)–(2) | `FunctionaryQualification` / `IsFunctionary` in `Definitions.lean`; `Section2AFunctionaryDefinitionLink`, coherence and linked-compliance predicates in `WholeAct.lean`; source audit `section-1-functionary-definition.md` | Linked compliance projects both statutory qualification and section 2A compliance; negative case rejects a reporter-status assertion unsupported by any statutory route; health-care route retains NHA and s 18B designation conjunction. |
 
 This closes the identified modelling gap between the section 1 occupational definition and the section 2A reporter-status input. Exact-head CI passed in run 50562917896 for code commit `3ee0f3f9bc72b30c150c191f39e900e3b0edf24a`. It does not establish the existence/content of designation notices or complete the wider 52-term cross-section reconciliation. A5 remains partial.
+
+
+## Section 1 clerk identity → operative clerk duties — 20 December 2026
+
+| DVA anchor | Source → ontology/model | Regression / boundary |
+|---|---|---|
+| s 1(1) “clerk of the court”; ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3), 13(1)(a) | Source audit: `source/section-1-institutional-repository-definitions.md`; qualification: `ClerkQualification` / `IsDvaClerkOfCourt` in `Definitions.lean`; duty wrappers: `Section4ClerkDefinitionLink`, `Section5ClerkDefinitionLink`, `Section10ClerkDefinitionLink`, `Section13ClerkDefinitionLink` in `WholeAct.lean`. | Positive qualification projections for each linked duty family; negative unappointed-person case; positive assistant-clerk inclusion; s 13 condition applies only when clerk is selected, leaving sheriff/peace-officer alternatives available. |
+
+The linked predicates preserve the existing provision-specific duty predicates and add the section 1 identity gate. They do not formalise the Magistrates' Courts Act itself or claim exhaustive reconciliation of every “clerk” occurrence in the Act/instruments.
