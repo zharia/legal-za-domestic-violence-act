@@ -248,7 +248,7 @@ The official South African Government Act landing page continues to list five am
 
 ### Act 14 of 2021 — commencement by amending provision (20 December 2026)
 
-The earlier event-level record distinguished the special commencement of DVA s 19A and the uncommenced s 6A, but did not attach a commencement state to each of the 25 operative amending sections. `DomesticViolence/AmendmentChronology.lean` now records one entry for each amending section 2–26 and proves that its section-number sequence aligns exactly with the 25-entry amendment-target map.
+The earlier event-level record distinguished the special commencement of DVA s 19A and the uncommenced s 6A, but did not attach a commencement state to each of the 26 operative amending sections. `DomesticViolence/AmendmentChronology.lean` now records one entry for each amending section 2–27 and proves that its section-number sequence aligns exactly with the 26-entry amendment-target map.
 
 | Act 14 provision | DVA target(s) | Commencement disposition |
 |---|---|---|
@@ -260,6 +260,6 @@ The earlier event-level record distinguished the special commencement of DVA s 1
 | s 26 | s 19A | 28 January 2022, on publication under Act 14 s 28(2) |
 | s 27 | s 20 and Schedule | 14 April 2023 |
 
-Compile-time assertions check the 25-entry count, alignment with the amendment map, the s 12 no-date/proclamation state, the s 26 publication date, and an ordinary 14 April 2023 provision. The 2021 Amendment Act's s 1 (arrangement of sections) is not a principal-Act amendment target; Act 14 ss 27–28 and the Schedule are tracked separately in the source audits.
+Compile-time assertions check the 26-entry count, alignment with the amendment map, the s 12 no-date/proclamation state, the s 26 publication date, and an ordinary 14 April 2023 provision. The 2021 Amendment Act's s 1 (arrangement of sections) is not a principal-Act amendment target; Act 14 ss 27–28 and the Schedule are tracked separately in the source audits.
 
 **Boundary:** this closes the missing provision-level commencement annotation for the 2021 amendment map. It does not establish all historical consolidated wording, paragraph-level effective intervals for every retained passage, or transitional/savings effects. A1/A2 remain open.
