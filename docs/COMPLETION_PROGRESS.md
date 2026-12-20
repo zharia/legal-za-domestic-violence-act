@@ -1917,3 +1917,15 @@ The first full-workflow attempts after strengthening `Section13ServiceCompliant`
 - Updated B8, the ontology and source-to-Lean traceability. B8 remains partial.
 - Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(b), read with s 11(1)(a). The current source record cross-checks retained s 11(1) wording against Act 14/2021 GG 45824 printed pp. 52 and 54; the non-derogation sentence itself is retained text.
 - Verification: new Lean regressions added. Exact-head CI result to be recorded after completion; no compilation or CI claim is made before that result.
+
+
+## Section 11 attendance-limit correction — 20 December 2026
+
+**Checklist:** B8. **DVA anchor:** s 11(1)(a)(f)–(g). **Acceptance target:** apply the maximum of three support persons to the relevant party's own support-person group, without making one party's attendance depend on the other party's count.
+
+- Review found the prior `Section11AttendancePermitted` predicate required both complainant and respondent support-person counts to be at most three for either support-person attendee. That was over-restrictive: the Act states separate limits for support to each party.
+- Replaced the unqualified support-person flag with `attendeeSupportFor`, a typed complainant/respondent distinction. `Section11SupportAttendancePermitted` now checks only the relevant party's count.
+- Added regressions showing (i) a complainant support person remains permitted when the respondent count is four, (ii) the converse respondent case, (iii) a fourth support person for the relevant party is not permitted, and (iv) an unclassified attendee cannot use the support-person exception.
+- Updated B8, ontology, traceability, README and decision log. B8 remains partial.
+- Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(a)(f)–(g). This is a correction to the statutory actor/class attribution, not a change to the statutory limit.
+- Verification: new Lean regressions added; exact-head CI pending.
