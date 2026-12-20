@@ -158,3 +158,7 @@ Act 14/2021 s 19 substitutes DVA s 13(1), effective 14 April 2023 under Proclama
 ### A1 source-collation link — DVA s 15 (20 December 2026)
 
 Act 14/2021 s 20 substitutes DVA s 15 in full, effective 14 April 2023 under Proclamation R.117 of 2023. The substituted heading and subsections (1)–(2), including the conduct-based costs threshold and mandatory costs categories following a final s 6 protection order, match the current transcription; see `section-15-exact-gazette-collation.md`. Existing interval rows remain unchanged. This does not certify a complete retained-text redline or determine costs on any particular facts.
+
+### A1 source-collation link — DVA s 16 (20 December 2026)
+
+Act 14/2021 s 21 substitutes DVA s 16 in full, effective 14 April 2023 under Proclamation R.117 of 2023. The replacement applies appeal and review provisions contemplated in the Magistrates’ Courts Act, 1944 (Act 32 of 1944) and Superior Courts Act, 2013 (Act No. 10 of 2013). The working transcription's citation omissions have been corrected; see `section-16-exact-gazette-collation.md`. The consolidated PDF omits the Magistrates’ Courts Act parenthetical found in the enacted amendment. Existing interval rows remain unchanged. This does not determine the availability or merits of any particular appeal or review.
