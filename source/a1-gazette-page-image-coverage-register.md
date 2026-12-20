@@ -104,3 +104,8 @@ Act 14/2021 s 21, printed p. 54, has received a dedicated whole-section collatio
 ## Section 17 whole-section substitution collation update — 20 December 2026
 
 Act 14/2021 s 22, printed p. 56, has received a dedicated whole-section collation in `section-17-exact-gazette-collation.md`. The existing register records printed p. 56 as visually inspected. The later Act 15/2023 s 19 paragraph amendment is separately recorded at printed p. 22, also previously image-inspected in the relevant Act 15 source audit. This pass relies on those existing records and does not claim fresh image inspection. The current transcription matches the Act 14 replacement with the later Act 15 s 17(1)(d) overlay. A1 remains open.
+
+
+## Section 18 amendment-operation collation update — 20 December 2026
+
+Act 14/2021 s 23, printed folios 56–58, has a dedicated bounded collation in `section-18-exact-gazette-collation.md`. Earlier Act 1/2011 Schedule 1 item 1, printed folios 34–36, is also recorded for the historical amendments to subsection (4) and subsection (5)(c)–(d). This pass relies on official Gazette text-layer locators and does not claim fresh page-image inspection. The bounded Act 14 replacements in subsections 18(1), (2) and (4)(a) match the working transcription. The retained subsections and their earlier version history remain part of the wider A1 reconciliation.
