@@ -68,6 +68,26 @@ The chronology now records the exact amending provision, affected DVA provision 
 The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. Each link now carries an effective-from date, an optional exclusive end date and an optional superseding amendment. The six-entry list is count-checked; historical intervals and exact targets have Lean assertions and corresponding Verification regressions.
 
 
+### Act 14 of 2021 — selected DVA version links (20 December 2026)
+
+The machine-readable crosswalk has been extended beyond the earlier 2003/2008/2011/2023 links. It now records the following exact 2021 amending provisions and effective versions:
+
+| Act 14 provision | DVA text affected | Effective from | End / qualification |
+|---|---|---|---|
+| s 19 | s 13(1) | 14 Apr 2023 | No later substitution identified in this bounded crosswalk |
+| s 20 | s 15 | 14 Apr 2023 | Same |
+| s 21 | s 16 | 14 Apr 2023 | Same |
+| s 22 | s 17(1)(a)–(c) | 14 Apr 2023 | Same |
+| s 22 | s 17(1)(d), affidavit-only wording | 14 Apr 2023 | Superseded 3 Apr 2024 by Act 15/2023 s 19 |
+| s 23(a) | s 18(1)–(2) | 14 Apr 2023 | No later substitution identified in this bounded crosswalk |
+| s 23(b) | s 18(4)(a) | 14 Apr 2023 | The separate 2011 version ends on this date |
+| s 24 | ss 18A–18B | 14 Apr 2023 | No later substitution identified in this bounded crosswalk |
+| s 25 | s 19 | 14 Apr 2023 | Same |
+| s 26 | s 19A | 28 Jan 2022 | Publication commencement under Act 14 s 28(2) |
+| s 27 | s 20 and Schedule | 14 Apr 2023 | Same |
+
+The Lean list now has 18 entries in total. The 2021 s 17(1)(d) version is deliberately separated from paragraphs (a)–(c): Act 15 of 2023 s 19 replaces paragraph (d) only, effective 3 April 2024. Section 19A is separately dated to publication in 2022. This improves temporal precision without implying that every retained paragraph or all earlier versions have been reconstructed.
+
 ### Historical text intervals and supersession (19 December 2026)
 
 The 2021 Amendment Act itself identifies earlier amendment lineage in its headings. Section 9 expressly substitutes DVA s 5 “as amended by section 19 of Act 55 of 2003”; this means the 2003 version of s 5(1A) is historical, not the operative wording after 14 April 2023. The 2021 replacement keeps the discretionary Family Advocate route but changes its conditions and scope, and adds the designated-social-worker alternative. It is not accurate to carry the 2003 text forward as if it remained current.
