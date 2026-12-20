@@ -2470,3 +2470,8 @@ Created `source/section-20-schedule-exact-gazette-collation.md` for Act 14/2021 
 ## A1 source-collation increment — final three original section 1 definitions (20 December 2026)
 
 Created source/section-1-harassment-intimidation-physical-abuse-exact-collation.md. Completed exact original-to-Act 14/2021 s 2 collation for the remaining “harassment”, “intimidation” and “physical abuse” identities, including amendment operations and current-transcription checks. No correction was required. Original Gazette printed pp. 4 and 6 and Act 14 printed pp. 10 and 14 images were inspected; Act 14 printed p. 12 was checked against the official text layer, and its inaccessible screenshot endpoint is not represented as a fresh image inspection. This completes the 24/24 historical original-definition identity collation. It does not close A1: Act-wide retained-text reconciliation and discrepancy disposition remain, as does independent South African legal review. No Lean source, ontology, executable code or tests changed.
+
+
+## A1 discrepancy resolution — section 9(2) Gazette text-layer duplication (20 December 2026)
+
+Inspected the official Act 14/2021 Gazette page image, GG 45824 printed p. 50 (PDF page index 24), for the previously unresolved s 9(2) phrase. The printed image reads “must be kept by the South African Police Service” with a single “be”. The PDF text layer's “must be be kept” is an extraction artefact. The current working transcription is correct; no statute-text edit was required. Updated source/section-9-exact-gazette-collation.md, the A1 master ledger and page-image register. This closes the specific s 9(2) discrepancy only. The Act-wide discrepancy and retained-text gates remain open. No Lean source or tests changed.
