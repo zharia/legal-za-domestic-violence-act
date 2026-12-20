@@ -175,3 +175,8 @@ Created `source/sections-18a-18b-exact-gazette-collation.md` for Act 14/2021 s 2
 
 
 | DVA ss 19 and 19A; Act 14/2021 ss 25–26 | `sections-19-19a-exact-gazette-collation.md` | Section 19 whole-section substitution and section 19A insertion collated against GG 45824 printed folios 60–62 and current transcription. No correction required. Commencement is split: s 19A on publication, 28 January 2022; s 19 on 14 April 2023. Text-layer locators only; no fresh page-image inspection claimed. A1 remains open. |
+
+
+### A1 exact collation increment — DVA s 20 and Schedule (20 December 2026)
+
+Created `source/section-20-schedule-exact-gazette-collation.md` for Act 14/2021 s 27 and the inserted Schedule. Collated the s 20 whole-section substitution and all five Schedule amendment units across four external Acts: Criminal Procedure Act s 40(1)(q); Firearms Control Act Schedule 2 Item 7(e); Protection from Harassment Act ss 1(2) and 10(5)(a); and Superior Courts Act s 47(1). The current transcription matches the enacted substantive wording in all five units; no operative-wording correction was required. Identified and corrected a truncated/duplicated Schedule column heading in the working transcription. Commencement is 14 April 2023 under Proclamation R.117. Gazette folios 64–66 are text locators; no fresh page-image inspection is claimed. The external Acts' full current text and subsequent histories are explicitly outside this bounded DVA collation. A1 and independent South African legal review remain open.
