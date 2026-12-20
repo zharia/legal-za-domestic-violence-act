@@ -45,6 +45,54 @@ Act 14 s 2 substitutes the entire section 1. Its square-bracket/underline markup
 - Adds paragraphs (d)–(i): unauthorised access to communications; non-consensual monitoring/tracking (including technology); unauthorised entry into exclusively used parts of a joint residence or other property; unreasonable interference with exclusively used or possessed property; specified abusive/degrading/offensive/humiliating or sexually violating communications sent to the complainant; and specified private, sexually violating or abusive communications made available to another person concerning the complainant.
 - The new s 1 definition of “communication” expressly excludes an “electronic communication”. The amended harassment definition nevertheless uses both terms in distinct limbs; this distinction is preserved in the transcription.
 
+### Resulting operative wording
+
+The substituted definition, as reflected in the current transcription, reads:
+
+> “harassment” means—
+>
+> (a) the unreasonable—
+>
+> (i) following, watching, stalking, pursuing or accosting of the complainant or a related person; or
+>
+> (ii) loitering outside of or near the building or place where the complainant or a related person resides, works, carries on business, studies or happens to be,
+>
+> which inspires the belief in the complainant that they or a related person may be harmed or their property may be damaged;
+>
+> (b) to repeatedly contact the complainant by means of an electronic communications service, irrespective whether or not—
+>
+> (i) a conversation ensues; or
+>
+> (ii) any information is conveyed to the complainant;
+>
+> (c) the repeated sending or delivering of packages, communications or other objects to the complainant, or leaving them where they may be found by, given to, or brought to the attention of, the complainant;
+>
+> (d) the unauthorised access to a complainant’s communication or electronic communication;
+>
+> (e) the monitoring or tracking of the complainant’s movements, activities or interpersonal associations without the complainant’s consent, including, for example, by using technology;
+>
+> (f) to enter any part of the joint residence that is exclusively used by the complainant or other property of the complainant, without the complainant’s permission;
+>
+> (g) to unreasonably interfere with any property that is exclusively used by or is in the possession of the complainant;
+>
+> (h) to disclose an electronic communication to the complainant, or cause the complainant to receive a communication, which—
+>
+> (i) is abusive, degrading, offensive or humiliating;
+>
+> (ii) violates or offends the sexual integrity or dignity of a complainant; or
+>
+> (iii) inspires the belief in the complainant that they or a related person may be harmed or their property may be damaged; or
+>
+> (i) to disclose an electronic communication, or to make a communication available, to another person concerning a complainant, which—
+>
+> (i) contains information of a private nature;
+>
+> (ii) violates or offends the sexual integrity or dignity of a complainant;
+>
+> (iii) is abusive, degrading, offensive or humiliating; or
+>
+> (iv) inspires the belief in the complainant that they or a related person may be harmed or their property may be damaged;
+
 ### Current working transcription check
 
 The current transcription reproduces substituted paragraphs (a)–(i), including related-person scope, both belief formulations, repeated-contact alternatives, the communications/object limb, and all access, tracking, property and disclosure limbs. No operative-wording discrepancy was identified and no correction was required.
