@@ -1240,6 +1240,10 @@ Seven original s 1 definitions now have explicit full-definition retained-text c
 Act 14/2021 printed pp. 30, 32, 34, 36 and 38 have a dedicated page-image-to-working-text collation in `source/section-5a-5c-gazette-page-image-collation.md`. The current transcription of the s 5 continuation and inserted ss 5A–5C matches the inspected text and paragraph structure in this tranche. This is textual source verification, not a semantic source-to-Lean review.
 
 
+## A1 s 1 concluding definition and interpretation collation — 20 December 2026
+
+The final s 1 definition (“this Act”) and new s 1(2)(a)–(c) have exact source records in `source/section-1-this-act-and-subsection-2-exact-collation.md`, including the 2021 punctuation markup and comparison with the current working transcription.
+
 ## A1 exact s 1 definition collation — residence, respondent and sexual abuse — 20 December 2026
 
 The original and substituted wording for the s 1 definitions “residence”, “respondent” and “sexual abuse” is collated against GG 19537 and Act 14/2021 s 2 in `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. The source record gives the Gazette folios, exact text, version boundary and current transcription disposition. This is a bounded definition tranche only.
