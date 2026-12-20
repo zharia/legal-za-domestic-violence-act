@@ -8455,7 +8455,7 @@ example (f : ScheduleCPASection40Facts)
     (hNoOffence : ¬ f.actConstitutesOffenceUnderAnyLaw) :
     ¬ ScheduleCPASection40Ground f := by
   intro h
-  exact h.2.2.2 hNoOffence
+  exact hNoOffence h.2.2.2
 
 /-- FCA Schedule 2 item 7(e): either statutory order basis is represented,
 but an order against the person remains necessary. -/
@@ -8477,7 +8477,7 @@ example (f : SchedulePHASection10Facts)
     (hNoDVAOrder : f.notInPossessionOfDVAHarassmentOrder)
     (hOtherRemedy : f.otherLegalRemedyAvailable) :
     ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
-  h (Or.inl hNoDVAOrder) hOtherRemedy
+  h ⟨Or.inl hNoDVAOrder, hOtherRemedy⟩
 
 /-- PHA s 10(5)(a): the independent non-application route is also covered. -/
 example (f : SchedulePHASection10Facts)
@@ -8485,7 +8485,7 @@ example (f : SchedulePHASection10Facts)
     (hNotApplying : f.notInProcessOfApplyingForDVAHarassmentOrder)
     (hOtherRemedy : f.otherLegalRemedyAvailable) :
     ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
-  h (Or.inr hNotApplying) hOtherRemedy
+  h ⟨Or.inr hNotApplying, hOtherRemedy⟩
 
 /-- Superior Courts Act s 47(1): a civil summons or notice of motion against
 a judge is permitted only on the DVA-application exception. -/
