@@ -2064,5 +2064,17 @@ A further audit of the primary amendment sequence found that the earlier machine
 - Added `SpiritualAbuseFacts` / `SpiritualAbuseQualifies`. The hatred-advocacy route requires both the religious/spiritual-belief nexus and incitement to cause harm; prevention of constitutional freedom/external manifestation and manipulation to justify/rationalise abuse remain independent alternatives.
 - Added Verification examples for the positive and negative conditions, including related-person following, repeated-contact target restriction, property interference reasonableness, the distinct disclosure-effect lists, and each spiritual-abuse route.
 - Updated the zero-hit source disposition, textual-use inventory and A5 checklist. The four initially identified category-only gaps now all have dedicated predicates. Full 52-term cross-section reconciliation, functionary route linkage and complete composition of each ViolenceForm into the statutory domestic-violence umbrella remain open.
-- Code commits: `3fac1b3` and `dab03ae`. Exact-head CI for the regression commit was queued as run 50561932983 at the time of this entry; no success is claimed until that run completes.
+- Code commits: `3fac1b3` and `dab03ae`. Exact-head CI for the regression commit passed all steps in [run 50561932983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50561932983): whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory.
 - A5 remains partial. No B8 or adjacent-statute work was added.
+
+## Section 1 violence-form umbrella composition — 20 December 2026
+
+**Checklist:** A5. **DVA anchor:** s 1(1), definition of “domestic violence”. **Acceptance:** each of the sixteen enumerated forms must map to its matching model constructor, carry its own qualification evidence, and satisfy the separate umbrella harm/reasonable-belief condition.
+
+- Added `DomesticViolenceFormEvidence` with sixteen constructors, one for each s 1(1) constituent form. Each constructor carries the corresponding dedicated facts structure.
+- Added `DomesticViolenceFormEvidence.form` to map each evidence constructor to its exact `ViolenceForm` constructor, and `DomesticViolenceFormEvidence.qualifies` to delegate to the corresponding definition predicate.
+- Added `DomesticViolenceDefinitionFacts` / `DomesticViolenceDefinitionQualifies`. It requires the incident classification's form to match the evidence form, the selected form predicate to qualify, and the separate statutory harm/reasonable-belief condition.
+- Added an exhaustive membership theorem showing every typed evidence constructor maps to one of the sixteen entries in `violenceForms`, plus Verification examples for a valid composition, form mismatch, missing umbrella harm condition and exhaustive form-list membership.
+- The four category-only gaps (physical abuse, economic abuse, harassment and spiritual abuse) now have typed qualification predicates and adversarial regressions. Their exact-head CI passed in [run 50561932983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50561932983).
+- Composition code commit: `a6b8cf2`; Verification commit: `f3cdd86`. Exact-head CI run 50562058487 was queued at the time of this entry; do not claim the composition verified until it completes.
+- Remaining A5 work includes complete 52-term cross-section reconciliation, functionary-route linkage, incorporated-definition version intervals, historical definitions and the remaining source discrepancies. A5 remains partial.
