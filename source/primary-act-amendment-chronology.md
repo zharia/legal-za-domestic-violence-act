@@ -86,7 +86,7 @@ The machine-readable crosswalk has been extended beyond the earlier 2003/2008/20
 | s 26 | s 19A | 28 Jan 2022 | Publication commencement under Act 14 s 28(2) |
 | s 27 | s 20 and Schedule | 14 Apr 2023 | Same |
 
-The Lean list now has 18 entries in total. The 2021 s 17(1)(d) version is deliberately separated from paragraphs (a)–(c): Act 15 of 2023 s 19 replaces paragraph (d) only, effective 3 April 2024. Section 19A is separately dated to publication in 2022. This improves temporal precision without implying that every retained paragraph or all earlier versions have been reconstructed.
+The Lean list now has 17 entries in total. The 2021 s 17(1)(d) version is deliberately separated from paragraphs (a)–(c): Act 15 of 2023 s 19 replaces paragraph (d) only, effective 3 April 2024. Section 19A is separately dated to publication in 2022. This improves temporal precision without implying that every retained paragraph or all earlier versions have been reconstructed.
 
 ### Historical text intervals and supersession (19 December 2026)
 
