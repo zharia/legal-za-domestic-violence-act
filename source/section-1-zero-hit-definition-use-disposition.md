@@ -79,3 +79,6 @@ The section 1 clerk identity is now linked to the statutory clerk roles in DVA s
 ### Electronic-disclosure definition linked to s 5B — 20 December 2026
 
 The section 1 disclosure predicate is now consumed explicitly by the s 5B(1) provider-direction model through `Section5BElectronicDisclosureDefinitionLink` in `WholeAct.lean`. This is limited to the s 5B gateway and does not imply all electronic-communication uses have been reconciled.
+
+
+**Verification:** the electronic-disclosure → s 5B cross-reference passed exact verification-head CI in run [50563883891](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563883891), commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`.
