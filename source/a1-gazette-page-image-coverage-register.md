@@ -42,3 +42,8 @@ The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and
 ## A1 status
 
 **Open.** The page-image gap for Act 14/2021 ss 9–18 is closed, as is the page-image coverage subtask for the identified five-amending-Act corpus. Remaining blockers are the exhaustive word-for-word redline of amendment and retained text, full discrepancy disposition, historical s 1 version collation, and independent South African legal review. No Lean code or test changed in this register.
+
+
+## Section 4 provision-level collation update — 20 December 2026
+
+The original Act 116/1998 s 4 page image (GG 19537 printed p. 8) and Act 14/2021 s 7 page images (GG 45824 printed pp. 22–24) have now been used in a dedicated complete s 4 source collation: `section-4-exact-gazette-collation.md`. The original wording, enacted omission/insertion markup and current working transcription were reconciled; no discrepancy was identified. This upgrades the recorded work from page-image coverage to a bounded provision-level text collation for s 4 only. It does not close the remaining text on those pages or adjacent s 4A.
