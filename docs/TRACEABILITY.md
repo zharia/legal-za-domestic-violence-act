@@ -1152,3 +1152,8 @@ The focused audit `source/sections-21-to-22-retained-text-collation.md` checks D
 ## DVA section 20 Schedule — regression coverage (B9)
 
 The existing typed interface predicates in `DomesticViolence/Schedule.lean` now have focused Verification examples for all Schedule effects: CPA s 40(1)(q) with an offence-under-any-law negative boundary; FCA Schedule 2 item 7(e)'s order-against-person condition; PHA s 1(2) concurrent application; both PHA s 10(5)(a) non-possession/non-application routes; and the Superior Courts Act s 47(1) DVA-application exception plus its independent subpoena-consent safeguard. The tests exercise only the DVA-facing Schedule changes and do not formalise the external Acts. Code commit: `e461ee0926544dae89620e6df81ceec7e17d4ff9`; CI pending at documentation time.
+
+
+## Section 17(1)(b)–(c) incorporated publication elements — 20 December 2026
+
+The source-to-model boundary for the two s 11 publication offences is now explicit in `source/section-17-publication-offence-elements.md`. `Section17Subsection1Facts` separates (i) information capable of identifying a party from the publication event, and (ii) issuance of a court direction under s 11(2)(b) from failure to comply. Verification rejects non-publication, non-identifying publication, breach without an issued direction and compliance with an issued direction. A positive paragraph (b) case confirms that paragraph (d)'s express wilfulness field is not imported as an additional enacted element. The model does not decide the general common-law mens rea/defence question; that remains open for authoritative legal analysis. See code commits `b67d0fb3c3fe9588809c0cdf8b333765a10ffff3` and `9b2f4d6b8239d3cb1c7e50d4ea63dca4f7d3d64b`.
