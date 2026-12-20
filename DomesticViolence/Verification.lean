@@ -309,67 +309,67 @@ establishes jurisdiction. -/
 example :
     CourtHasSection12Jurisdiction
       { connections := [.complainantPermanentResidence]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.complainantTemporaryResidence]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.complainantStudy]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.complainantBusiness]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.complainantEmployment]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.respondentPermanentResidence]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.respondentTemporaryResidence]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.respondentStudy]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.respondentBusiness]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.respondentEmployment]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 example :
     CourtHasSection12Jurisdiction
       { connections := [.causeOfAction]
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 /-- Section 12(1) negative: a court with none of the statutory area
@@ -377,23 +377,23 @@ connections has no jurisdiction under this section. -/
 example :
     ¬ CourtHasSection12Jurisdiction
       { connections := []
-        specificMinimumPeriodRequired := False } := by
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
   simp [CourtHasSection12Jurisdiction]
 
 /-- Section 12(2): a specific minimum period is not required. -/
 example :
-    Section12NoMinimumPeriodRequired
+    Section12PartyConnectionNoMinimumPeriodRequired
       { connections := [.complainantTemporaryResidence]
-        specificMinimumPeriodRequired := False } := by
-  simp [Section12NoMinimumPeriodRequired]
+        specificMinimumPeriodRequiredForPartyConnection := False } := by
+  simp [Section12PartyConnectionNoMinimumPeriodRequired]
 
 /-- Section 12(2) negative: a model that imposes a specific minimum period
 does not satisfy the statutory rule. -/
 example :
-    ¬ Section12NoMinimumPeriodRequired
+    ¬ Section12PartyConnectionNoMinimumPeriodRequired
       { connections := [.respondentStudy]
-        specificMinimumPeriodRequired := True } := by
-  simp [Section12NoMinimumPeriodRequired]
+        specificMinimumPeriodRequiredForPartyConnection := True } := by
+  simp [Section12PartyConnectionNoMinimumPeriodRequired]
 
 /-- Section 12(3): an issued order is enforceable at an enforcement
 location anywhere within the Republic. -/
