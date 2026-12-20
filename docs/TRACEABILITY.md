@@ -1191,3 +1191,11 @@ Original GG 19537 folio 20 was collated for these three retained units. Act 1/20
 | Statutory unit | Primary source | Working transcription | Collation record | Result |
 |---|---|---|---|---|
 | Long title; preamble recitals 1–3; enacting formula | Act 116 of 1998, GG 19537, printed folio 2 (page image inspected) | `source/domestic-violence-act-116-of-1998.md` | `source/long-title-and-preamble-retained-text-collation.md` | No discrepancy identified in this tranche; no claim of Act-wide A1 closure. |
+
+
+## A1/A2 source lineage — DVA s 18(4) paragraph-specific versions (20 December 2026)
+
+| DVA unit | Primary operation | Effective interval | Working text / evidence | Disposition |
+|---|---|---|---|---|
+| s 18(4)(a) | Act 1/2011 s 36(1) replacement, then Act 14/2021 s 23(b) substitution of paragraph (a) only | 1 Apr 2012–14 Apr 2023; 14 Apr 2023–current | `source/domestic-violence-act-116-of-1998.md`; `source/section-18-4b-version-collation.md` | Annotation narrowed to exact paragraph. |
+| s 18(4)(b) | Act 1/2011 s 36(1) replacement; not amended by Act 14/2021 s 23(b) | 1 Apr 2012–current | `source/section-18-4b-version-collation.md` | Wording checked; annotation narrowed to exact paragraph. |
