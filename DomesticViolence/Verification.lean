@@ -1642,6 +1642,106 @@ example :
         madeWilfully := True } := by
   simp [Section17FalseStatementOffenceCommitted]
 
+/-! ## Section 17(1)(b)-(c): incorporated publication offence elements -/
+
+/-- Section 17(1)(b): publication must both occur and be capable of
+identifying a party; identity-revealing content without publication is
+insufficient. -/
+example :
+    ¬ Section17Subsection1OffenceCommitted
+      { offence := .identityRevealingPublicationUnderSection11_2_a
+        contravenesSection7ProhibitionConditionObligationOrOrder := False
+        publicationMayIdentifyParty := True
+        publicationOccurs := False
+        courtDirectionUnderSection11_2_bIssued := False
+        failsToComplyWithCourtPublicationDirection := False
+        affidavitMadeUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } := by
+  simp [Section17Subsection1OffenceCommitted]
+
+/-- Section 17(1)(b): a publication that cannot identify a party does not
+satisfy the identity-publication offence. -/
+example :
+    ¬ Section17Subsection1OffenceCommitted
+      { offence := .identityRevealingPublicationUnderSection11_2_a
+        contravenesSection7ProhibitionConditionObligationOrOrder := False
+        publicationMayIdentifyParty := False
+        publicationOccurs := True
+        courtDirectionUnderSection11_2_bIssued := False
+        failsToComplyWithCourtPublicationDirection := False
+        affidavitMadeUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } := by
+  simp [Section17Subsection1OffenceCommitted]
+
+/-- Section 17(1)(b): the offence is established when identity-revealing
+publication occurs; no additional wilfulness field is imported into the
+enacted paragraph's express elements. -/
+example :
+    Section17Subsection1OffenceCommitted
+      { offence := .identityRevealingPublicationUnderSection11_2_a
+        contravenesSection7ProhibitionConditionObligationOrOrder := False
+        publicationMayIdentifyParty := True
+        publicationOccurs := True
+        courtDirectionUnderSection11_2_bIssued := False
+        failsToComplyWithCourtPublicationDirection := False
+        affidavitMadeUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } := by
+  simp [Section17Subsection1OffenceCommitted]
+
+/-- Section 17(1)(c): non-compliance is not an offence under this paragraph
+unless a court direction under s 11(2)(b) was issued. -/
+example :
+    ¬ Section17Subsection1OffenceCommitted
+      { offence := .failureToComplyWithSection11_2_bDirection
+        contravenesSection7ProhibitionConditionObligationOrOrder := False
+        publicationMayIdentifyParty := False
+        publicationOccurs := False
+        courtDirectionUnderSection11_2_bIssued := False
+        failsToComplyWithCourtPublicationDirection := True
+        affidavitMadeUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } := by
+  simp [Section17Subsection1OffenceCommitted]
+
+/-- Section 17(1)(c): an issued direction that is complied with does not
+satisfy the failure-to-comply offence. -/
+example :
+    ¬ Section17Subsection1OffenceCommitted
+      { offence := .failureToComplyWithSection11_2_bDirection
+        contravenesSection7ProhibitionConditionObligationOrOrder := False
+        publicationMayIdentifyParty := False
+        publicationOccurs := False
+        courtDirectionUnderSection11_2_bIssued := True
+        failsToComplyWithCourtPublicationDirection := False
+        affidavitMadeUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } := by
+  simp [Section17Subsection1OffenceCommitted]
+
+/-- Section 17(1)(c): the offence requires both an issued s 11(2)(b)
+direction and failure to comply with it. -/
+example :
+    Section17Subsection1OffenceCommitted
+      { offence := .failureToComplyWithSection11_2_bDirection
+        contravenesSection7ProhibitionConditionObligationOrOrder := False
+        publicationMayIdentifyParty := False
+        publicationOccurs := False
+        courtDirectionUnderSection11_2_bIssued := True
+        failsToComplyWithCourtPublicationDirection := True
+        affidavitMadeUnderSection8_4_a := False
+        declarationRelatingToAnyApplicationUnderAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } := by
+  simp [Section17Subsection1OffenceCommitted]
+
 /-- Section 17(4): the reporting offence requires an operative section 2B
 trigger as well as omission of the report. -/
 example (f : Section17AdultReportingOffenceFacts)
