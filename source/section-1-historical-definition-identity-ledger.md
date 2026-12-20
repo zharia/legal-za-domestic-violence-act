@@ -51,6 +51,10 @@ The original and Act 14/2021 replacement wording for “residence”, “respond
 
 The original “this Act” definition and its Act 14/2021 punctuation change are collated verbatim, together with all three enacted s 1(2) interpretation paragraphs, in `section-1-this-act-and-subsection-2-exact-collation.md`. The semicolon replacing the original terminal full stop is recorded as an express omission/insertion-markup operation. The working text matches the Gazette replacement.
 
+## Exact text collation — damage to property and economic abuse
+
+The original and Act 14/2021 replacement wording for “damage to property” and “economic abuse” is collated verbatim in `section-1-damage-to-property-economic-abuse-exact-collation.md`, including bracketed omission markup, new limbs, retained wording and current transcription checks. No discrepancy was identified in this tranche.
+
 ## Version intervals and identity counts
 
 | Interval | Applicable s 1 version | Defined-term identity count |
