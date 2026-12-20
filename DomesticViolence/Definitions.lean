@@ -865,6 +865,91 @@ def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
   f.unwelcomeAttentionOrConductOrCommunication ∧
   f.respondentKnowsOrOughtToKnowUnwelcome
 
+/-! ## Section 1: composition of defined violence forms into the umbrella definition -/
+
+/-- Source-grounded evidence for each of the sixteen constituent forms in
+the section 1(1) definition of domestic violence. Each constructor carries
+the dedicated facts used to qualify that form. -/
+inductive DomesticViolenceFormEvidence
+  | physicalAbuse (facts : PhysicalAbuseFacts)
+  | sexualAbuse (facts : SexualAbuseFacts)
+  | emotionalAbuse (facts : EmotionalAbuseFacts)
+  | economicAbuse (facts : EconomicAbuseFacts)
+  | intimidation (facts : IntimidationFacts)
+  | harassment (facts : HarassmentFacts)
+  | sexualHarassment (facts : SexualHarassmentFacts)
+  | relatedPersonAbuse (facts : RelatedPersonAbuseFacts)
+  | spiritualAbuse (facts : SpiritualAbuseFacts)
+  | damageToProperty (facts : PropertyDamageFacts)
+  | elderAbuse (facts : ElderAbuseFacts)
+  | coerciveBehaviour (facts : CoerciveBehaviourFacts)
+  | controllingBehaviour (facts : ControllingBehaviourFacts)
+  | exposeChild (facts : ChildExposureFacts)
+  | unauthorisedEntry (facts : UnauthorisedEntryFacts)
+  | residualConduct (facts : ResidualConductFacts)
+
+def DomesticViolenceFormEvidence.form : DomesticViolenceFormEvidence → ViolenceForm
+  | .physicalAbuse _ => .physicalAbuse
+  | .sexualAbuse _ => .sexualAbuse
+  | .emotionalAbuse _ => .emotionalVerbalPsychologicalAbuse
+  | .economicAbuse _ => .economicAbuse
+  | .intimidation _ => .intimidation
+  | .harassment _ => .harassment
+  | .sexualHarassment _ => .sexualHarassment
+  | .relatedPersonAbuse _ => .relatedPersonAbuse
+  | .spiritualAbuse _ => .spiritualAbuse
+  | .damageToProperty _ => .damageToProperty
+  | .elderAbuse _ => .elderAbuse
+  | .coerciveBehaviour _ => .coerciveBehaviour
+  | .controllingBehaviour _ => .controllingBehaviour
+  | .exposeChild _ => .exposingChildToDomesticViolence
+  | .unauthorisedEntry _ => .unauthorisedEntry
+  | .residualConduct _ => .residualConduct
+
+def DomesticViolenceFormEvidence.qualifies : DomesticViolenceFormEvidence → Prop
+  | .physicalAbuse facts => PhysicalAbuseQualifies facts
+  | .sexualAbuse facts => SexualAbuseQualifies facts
+  | .emotionalAbuse facts => EmotionalAbuseQualifies facts
+  | .economicAbuse facts => EconomicAbuseQualifies facts
+  | .intimidation facts => IntimidationQualifies facts
+  | .harassment facts => HarassmentQualifies facts
+  | .sexualHarassment facts => SexualHarassmentQualifies facts
+  | .relatedPersonAbuse facts => RelatedPersonAbuseQualifies facts
+  | .spiritualAbuse facts => SpiritualAbuseQualifies facts
+  | .damageToProperty facts => PropertyDamageQualifies facts
+  | .elderAbuse facts => ElderAbuseQualifies facts
+  | .coerciveBehaviour facts => CoerciveBehaviourQualifies facts
+  | .controllingBehaviour facts => ControllingBehaviourQualifies facts
+  | .exposeChild facts => ChildExposureQualifies facts
+  | .unauthorisedEntry facts => UnauthorisedEntryQualifies facts
+  | .residualConduct facts => ResidualConductQualifies facts
+
+/-- The umbrella definition requires a qualifying constituent form and the
+separate statutory harm/reasonable-belief condition. Its form must match the
+incident classification consumed by the wider Act model. -/
+structure DomesticViolenceDefinitionFacts where
+  classification : DomesticViolenceAct
+  formEvidence : DomesticViolenceFormEvidence
+  harmOrReasonableBeliefOfHarm : Prop
+
+def DomesticViolenceDefinitionQualifies
+    (f : DomesticViolenceDefinitionFacts) : Prop :=
+  f.classification.form = f.formEvidence.form ∧
+  f.formEvidence.qualifies ∧
+  f.harmOrReasonableBeliefOfHarm
+
+theorem domestic_violence_form_evidence_is_listed
+    (e : DomesticViolenceFormEvidence) :
+    e.form ∈ violenceForms := by
+  cases e <;> simp [DomesticViolenceFormEvidence.form, violenceForms]
+
+theorem domestic_violence_definition_requires_form_and_harm
+    (f : DomesticViolenceDefinitionFacts)
+    (h : DomesticViolenceDefinitionQualifies f) :
+    f.classification.form = f.formEvidence.form ∧
+    f.formEvidence.qualifies ∧
+    f.harmOrReasonableBeliefOfHarm := h
+
 theorem child_iff_under_eighteen (age : Nat) :
     IsChild age ↔ age < 18 := Iff.rfl
 
