@@ -8019,6 +8019,7 @@ example : HarassmentQualifies
 incitement to cause harm. -/
 example : SpiritualAbuseQualifies
     { mechanism := .advocacyOfHatredConstitutingIncitement,
+      directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
       advocacyConstitutesIncitementToCauseHarm := True,
       preventsConstitutionalFreedomOrExternalManifestation := False,
@@ -8038,6 +8039,7 @@ example : ¬ SpiritualAbuseQualifies
 is an independent spiritual-abuse alternative. -/
 example : SpiritualAbuseQualifies
     { mechanism := .preventionOfConstitutionalReligiousOrConscienceFreedom,
+      directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := True,
@@ -8047,11 +8049,24 @@ example : SpiritualAbuseQualifies
 /-- Manipulating beliefs to justify or rationalise abuse is a third route. -/
 example : SpiritualAbuseQualifies
     { mechanism := .manipulationOfBeliefsToJustifyAbuse,
+      directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := False,
       manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
   simp [SpiritualAbuseQualifies]
+
+/-- Spiritual conduct not directed at the complainant is outside the
+defined category even where the mechanism's other conditions are present. -/
+example : ¬ SpiritualAbuseQualifies
+    { mechanism := .manipulationOfBeliefsToJustifyAbuse,
+      directedAtComplainant := False,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
+      advocacyConstitutesIncitementToCauseHarm := False,
+      preventsConstitutionalFreedomOrExternalManifestation := False,
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
+  simp [SpiritualAbuseQualifies]
+
 
 
 /-! ## Section 1: composition into the domestic-violence umbrella -/
