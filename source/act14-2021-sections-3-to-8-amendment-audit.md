@@ -22,20 +22,15 @@ Substitutes the explanation duty: where reasonably possible, the functionary mus
 
 ### Act 14 s 4 — insertion of DVA ss 2A and 2B
 
-**Section 2A — functionary obligations.**
-- The Minister may designate additional persons as functionaries by Gazette notice, either by class/category or by employment in a class/category of entities.
-- A functionary who obtains information in performing duties/functions, evaluates it and thereby believes or suspects on reasonable grounds that a child, person with a disability or older person may be a complainant must, without delay, complete a prescribed report stating reasons and submit it in the prescribed manner to a social worker or SAPS member.
-- The functionary must conduct the s 18B risk assessment. After evaluating it, the functionary may provide or refer the complainant for further s 18B services.
-- A good-faith reporter under subsection (2) receives the stated civil, criminal and disciplinary immunity despite confidentiality restrictions; the reporter is entitled to identity confidentiality unless interests of justice require otherwise.
+**Exact collation:** `sections-2a-2b-exact-gazette-collation.md`.
 
-**Section 2B — adult reporting duty.**
-- Applies in circumstances other than DVA s 2A(2).
-- An adult who knows, believes or reasonably suspects that an act of domestic violence has been committed against a child, person with a disability or older person must report as soon as possible to a social worker or SAPS.
-- The report must use the prescribed form, state reasons and be submitted in the prescribed manner.
-- The same good-faith immunity and identity-confidentiality rules are stated.
-- Failure to comply with subsection (1) is an offence.
+Section 4 inserts both provisions after DVA s 2; neither had a predecessor. The complete enacted text, subsection/paragraph structure, printed pp. 18 and 20 image checks, commencement and current-transcription comparison are recorded in the exact collation.
 
-The two regimes must not be collapsed: s 2A is a functionary's evaluated information obtained in the course of duties/functions and includes a risk-assessment duty; s 2B is a residual adult reporting duty, expressly excluding circumstances under s 2A(2), and carries its own offence provision.
+Section 2A provides for ministerial designation of additional functionaries; a functionary's evaluated information gateway; a without-delay prescribed report to a social worker or SAPS; a separate mandatory s 18B risk assessment; discretionary further services after evaluation; and good-faith immunity and conditional identity confidentiality.
+
+Section 2B imposes a residual duty on an adult person, outside s 2A(2), to report as soon as possible knowledge, belief or reasonable suspicion of domestic violence against a child, person with a disability or older person. It specifies report form, reasons and submission route, provides the stated good-faith immunity and conditional identity confidentiality, and makes failure to comply with subsection (1) an offence.
+
+The regimes are not interchangeable. The section 2B offence is expressly attached to subsection (1), not separately to each procedural requirement in subsection (2). The current transcription was corrected to restore the Gazette full stop after “offence” in s 2B(4); no other discrepancy was identified. This closes the s 2A/s 2B textual tranche only.
 
 ### Act 14 s 5 — substitution of DVA s 3
 
