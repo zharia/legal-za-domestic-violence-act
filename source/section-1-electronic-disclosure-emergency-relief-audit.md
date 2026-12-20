@@ -32,3 +32,14 @@ Official source: https://www.justice.gov.za/legislation/acts/1998-116.pdf
 ## Additional section 1 terms formalised in the next increment
 
 The same source audit now also maps the “electronic communication” definition as an electronic payload disclosed through a qualifying DVA electronic communications service, preserving the statutory non-exhaustive payload list. The general “communication” definition has a separate non-electronic content type (letter, text, photo, video/audio recording or other means of imparting information/ideas) and expressly rejects an electronic communication. The “medical practitioner” term is explicitly tied to registration under the Health Professions Act 1974. Regressions cover simulated/manipulated images, non-electronic audio recordings, exclusion of electronic communications from the general communication definition, and the registration gate. See Definitions.lean and Verification.lean.
+
+
+## Section 5B consumption of the defined electronic-disclosure concept — 20 December 2026
+
+DVA s 1 defines disclosure by means of an electronic communications service through distinct sending, storage and link routes. The storage and link routes require the content to be stored on an electronic communications network and capable of being viewed, copied or downloaded; the sending routes do not inherit that accessibility condition. The predicate `IsDvaElectronicDisclosure` in `Definitions.lean` already preserves this distinction.
+
+The s 5B(1) direction gateway concerns an electronic communication used to commit domestic violence and whether the respondent disclosed that communication. Added `Section5BElectronicDisclosureDefinitionLink` and its coherence/linked-permission predicates in `WholeAct.lean`. The linked route requires the section 1 disclosure predicate as well as the existing s 5B application, necessity and provider-capability gateway. It connects the gateway's electronic-communication proposition to the definition's electronic-communication fact without changing the underlying s 5B discretion or treating the provider's information as a judicial finding.
+
+Verification adds a positive projection and negative boundaries for inaccessible stored content and a link to inaccessible stored content. The model deliberately leaves the s 5B necessity and provider-capability assessments as separate statutory inputs.
+
+This is a bounded s 1 → s 5B cross-reference, not an exhaustive audit of every electronic-communication use in the Act, and it does not formalise the Electronic Communications Act itself. A5 remains partial.
