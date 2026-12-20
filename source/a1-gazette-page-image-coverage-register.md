@@ -47,3 +47,8 @@ The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and
 ## Section 4 provision-level collation update — 20 December 2026
 
 The original Act 116/1998 s 4 page image (GG 19537 printed p. 8) and Act 14/2021 s 7 page images (GG 45824 printed pp. 22–24) have now been used in a dedicated complete s 4 source collation: `section-4-exact-gazette-collation.md`. The original wording, enacted omission/insertion markup and current working transcription were reconciled; no discrepancy was identified. This upgrades the recorded work from page-image coverage to a bounded provision-level text collation for s 4 only. It does not close the remaining text on those pages or adjacent s 4A.
+
+
+## Section 4A provision-level collation update — 20 December 2026
+
+Act 14/2021 s 8, printed pp. 24 and 26, has now received a dedicated complete source-text collation: `section-4a-exact-gazette-collation.md`. Both page images were inspected, including the subsection (6) continuation across the page break. The inserted text was checked against the current transcription; no discrepancy was identified. The page-image register's existing visual-coverage evidence is now supplemented by a provision-level text disposition for s 4A. No earlier DVA s 4A version exists.
