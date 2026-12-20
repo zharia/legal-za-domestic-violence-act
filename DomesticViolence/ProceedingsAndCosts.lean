@@ -252,6 +252,23 @@ def Section16ExternalProcedureInterface
       f.superiorCourtsActAppealReviewProvisionsApply)
 
 
+/-- Section 11(1)(b): the closed-attendance rule does not derogate from
+other powers of the court to hear proceedings in camera or exclude any
+person. This is a preservation rule, not a new source of those powers. -/
+inductive Section11OtherCourtPower
+  | hearInCamera
+  | excludeAnyPerson
+  deriving DecidableEq, Repr
+
+structure Section11OtherCourtPowerFacts where
+  power : Section11OtherCourtPower
+  powerExistsApartFromSection11 : Prop
+  section11LimitsThatPower : Prop
+
+def Section11OtherCourtPowerPreserved
+    (f : Section11OtherCourtPowerFacts) : Prop :=
+  f.powerExistsApartFromSection11 → ¬ f.section11LimitsThatPower
+
 /-- Section 13(2): the regulations made under section 19 must provide
 State financial assistance for the fees of any service under the Act to
 both classes identified by the subsection: a complainant and a respondent
