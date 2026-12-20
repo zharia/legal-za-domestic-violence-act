@@ -4546,6 +4546,60 @@ example :
         prescribedManner := True } := by
   simp [Section13ServiceCompliant]
 
+
+/-! ## Section 1(2)(a)-(b): preserved third-party remedy and concurrent filing -/
+
+example :
+    Section1ThirdPartyHarassmentRemedyAvailable
+      { complainant := 1, thirdPartyActor := 3,
+        actorQualifiesAsThirdPartyActor := True,
+        conductWouldBeDomesticViolenceIfCommittedByRespondent := True,
+        conductConstitutesHarassmentUnderProtectionFromHarassmentAct := True } := by
+  simp [Section1ThirdPartyHarassmentRemedyAvailable]
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : ¬ f.actorQualifiesAsThirdPartyActor) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact h hAvailable.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : ¬ f.conductWouldBeDomesticViolenceIfCommittedByRespondent) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact h hAvailable.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : ¬ f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact h hAvailable.2.2
+
+example :
+    Section1ConcurrentApplicationRouteAvailable
+      { complainant := 1, paragraphAApplicationQualifies := True,
+        section4ApplicationMade := True,
+        applicationsMadeSimultaneously := True } := by
+  simp [Section1ConcurrentApplicationRouteAvailable]
+
+example (f : Section1ConcurrentApplicationFacts)
+    (h : ¬ f.paragraphAApplicationQualifies) :
+    ¬ Section1ConcurrentApplicationRouteAvailable f := by
+  intro hAvailable
+  exact h hAvailable.1
+
+example (f : Section1ConcurrentApplicationFacts)
+    (h : ¬ f.section4ApplicationMade) :
+    ¬ Section1ConcurrentApplicationRouteAvailable f := by
+  intro hAvailable
+  exact h hAvailable.2.1
+
+example (f : Section1ConcurrentApplicationFacts)
+    (h : ¬ f.applicationsMadeSimultaneously) :
+    ¬ Section1ConcurrentApplicationRouteAvailable f := by
+  intro hAvailable
+  exact h hAvailable.2.2
+
 end DomesticViolenceAct
 
 
