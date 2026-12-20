@@ -299,3 +299,8 @@ Sources:
 - Department of Justice 2025/2026 Annual Report, SORMA report, PDF p. 24 / printed p. 20: https://www.justice.gov.za/vg/sxo/SORMA-Report-2025-2026.pdf
 - Ministerial National Assembly replies, 3 December 2025: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
 - Proclamation R.117/2023, GG 48419: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+
+## Complete provision-version index supersedes selected crosswalk — 20 December 2026
+
+The selected 17-record `dvaPrimaryAmendmentLinks` list remains useful as an executable regression subset, but it is not the documentary source-of-truth inventory for A2. That role is now fulfilled by `source/dva-provision-version-interval-register.md`, which enumerates original, substituted, inserted and retained DVA provision units across ss 1–22 and the Schedule; assigns half-open effective intervals; and links each unit to its source audit. It also records the distinct commencement dates and the identified transition/savings provisions with case-specific questions reserved. The interval register closes the A2 source chronology/index deliverable within the bounded five-amending-Act corpus. It does not close A1's exact text redline or purport to settle legal interpretation for pending cases. The Lean crosswalk is deliberately not expanded in this source-index increment: no executable temporal selector is authorised for the unresolved case-specific questions.
