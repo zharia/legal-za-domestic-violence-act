@@ -304,9 +304,114 @@ example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
       f.forceNecessityAssessment.decisionMaker = .sapsMember) :=
   section3a_force_is_limited_by_necessity f h refused used
 
-/-- Jurisdiction uses any one of the three statutory connecting factors. -/
-example (j : JurisdictionAssessment) (h : CourtHasSection12Jurisdiction j) :
-    j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection := h
+/-- Section 12(1): any one of the statutory connecting factors
+establishes jurisdiction. -/
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.complainantPermanentResidence]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.complainantTemporaryResidence]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.complainantStudy]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.complainantBusiness]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.complainantEmployment]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.respondentPermanentResidence]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.respondentTemporaryResidence]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.respondentStudy]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.respondentBusiness]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.respondentEmployment]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+example :
+    CourtHasSection12Jurisdiction
+      { connections := [.causeOfAction]
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+/-- Section 12(1) negative: a court with none of the statutory area
+connections has no jurisdiction under this section. -/
+example :
+    ¬ CourtHasSection12Jurisdiction
+      { connections := []
+        specificMinimumPeriodRequired := False } := by
+  simp [CourtHasSection12Jurisdiction]
+
+/-- Section 12(2): a specific minimum period is not required. -/
+example :
+    Section12NoMinimumPeriodRequired
+      { connections := [.complainantTemporaryResidence]
+        specificMinimumPeriodRequired := False } := by
+  simp [Section12NoMinimumPeriodRequired]
+
+/-- Section 12(2) negative: a model that imposes a specific minimum period
+does not satisfy the statutory rule. -/
+example :
+    ¬ Section12NoMinimumPeriodRequired
+      { connections := [.respondentStudy]
+        specificMinimumPeriodRequired := True } := by
+  simp [Section12NoMinimumPeriodRequired]
+
+/-- Section 12(3): an issued order is enforceable at an enforcement
+location anywhere within the Republic. -/
+example :
+    Section12NationwideEnforceability
+      { protectionOrderIssued := True
+        enforcementLocationWithinRepublic := True
+        protectionOrderEnforceableAtLocation := True } := by
+  simp [Section12NationwideEnforceability]
+
+/-- Section 12(3) negative: the model rejects non-enforceability of an
+issued order at a location within the Republic. -/
+example :
+    ¬ Section12NationwideEnforceability
+      { protectionOrderIssued := True
+        enforcementLocationWithinRepublic := True
+        protectionOrderEnforceableAtLocation := False } := by
+  simp [Section12NationwideEnforceability]
 
 /-- The Act's delegated regulations are part of the formalisation scope. -/
 example : regulationRegister.length = 37 := regulation_register_count
