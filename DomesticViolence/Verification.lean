@@ -8029,6 +8029,7 @@ example : SpiritualAbuseQualifies
 /-- Advocacy without incitement does not satisfy that spiritual-abuse route. -/
 example : ¬ SpiritualAbuseQualifies
     { mechanism := .advocacyOfHatredConstitutingIncitement,
+      directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := False,
