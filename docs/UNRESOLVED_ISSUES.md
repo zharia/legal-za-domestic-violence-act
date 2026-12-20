@@ -182,3 +182,20 @@ The initial audit found four categories represented only by ViolenceForm/mechani
 **Disposition:** this specific four-predicate/composition gap is resolved. A5 remains partial: complete 52-term cross-section reconciliation, functionary-route linkage, incorporated-definition version intervals, historical definitions and source discrepancies remain open.
 
 Source records: `source/section-1-zero-hit-definition-use-disposition.md`; `source/section-1-defined-term-textual-use-inventory.md`.
+
+
+## U-058 — RESOLVED: DVA s 18(5)(d) over-inclusive consolidated text (20 December 2026)
+
+**Severity at discovery:** High  
+**Category:** A1 primary-source transcription / A2 amendment lineage  
+**Anchor:** Act 1 of 2011 Schedule 1 item 1(b); DVA s 18(5)(d).
+
+The working consolidated text retained original s 18(5)(d)(i) and (ii) (complaints received; disciplinary proceedings and decisions) alongside the 2011 replacement's subparagraph (iii). The official Gazette says paragraphs (c) and (d) are substituted. The replacement paragraph (d), on GG 34298 printed folios 36 and 38, contains the six-monthly reporting lead-in and only subparagraph (iii), concerning steps taken following Secretariat recommendations.
+
+**Resolution:** removed original subparagraphs (i) and (ii) from `source/domestic-violence-act-116-of-1998.md`; corrected the 2011 amendment audit and s 13–22 lineage record; created `source/section-18-5d-gazette-substitution-correction.md` with the Gazette locator, page-image verification and temporal boundary. Act 14/2021 s 23 does not amend s 18(5)(d).
+
+**Verification:** the official Gazette page images and text layer were compared. The correction is limited to the enacted replacement text; the legal effect on historic reporting obligations, reports already submitted or administrative practice is not decided.
+
+**Disposition:** the identified transcription discrepancy is resolved. A1/A2 remain open for the wider source reconciliation and historical-version map.
+
+Sources: Act 1 of 2011, GG 34298, Schedule 1 item 1(b), https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf ; `source/section-18-5d-gazette-substitution-correction.md`.
