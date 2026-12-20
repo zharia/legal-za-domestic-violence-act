@@ -80,3 +80,7 @@ Act 14/2021 s 16, printed p. 52, now has a dedicated collation in `section-10-ex
 ### Qualification to the section 9 visual-verification record
 
 The section 9 collation's Gazette text-layer result contains a duplicated “be” in the subsection 9(2) amendment text (“must be be kept”). The consolidated transcription has one “be”. The page-image screenshot could not be retrieved to determine whether the duplication appears in the printed image or is a text-layer artefact. The prior s 9 collation and progress record have been qualified accordingly; the visual status is unresolved, not verified.
+
+## Section 11(2) provision-level collation update — 20 December 2026
+
+Act 14/2021 s 17, printed p. 52, has now received a dedicated amendment-text collation in `section-11-exact-gazette-collation.md`. The existing page-image coverage record already lists printed p. 52 as visually inspected; this pass relies on that record and does not claim a fresh image inspection. The substituted s 11(2)(a)–(b) wording matches the working transcription. This upgrades the record for the identified subsection only; s 11(1) is retained and its complete independent redline remains part of the wider A1 retained-text requirement.
