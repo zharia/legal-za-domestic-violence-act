@@ -54,6 +54,8 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 **A1 primary-source acquisition increment (19 December 2026):** located the original promulgated Act as Government Gazette 19537, 2 December 1998, through the South African Government's official document attachment, with a second Parliament-hosted Gazette copy. The 3 April 2024 SAFLII consolidation is now explicitly labelled a secondary comparison text; the Justice Department consolidation updated to 14 April 2023 remains a separate official consolidation with a known 2024 amendment gap. Source hierarchy and links are recorded in `source/domestic-violence-act-116-of-1998.md` and `source/primary-act-amendment-chronology.md`. **A1 remains open:** page-by-page reconciliation of the converted text against the Gazette and each amending Act has not yet been completed.
 
+**Clerk actor cross-reference increment (20 Dec 2026):** the s 1 “clerk of the court” qualification (appointed clerk or assistant clerk under s 13 of the Magistrates' Courts Act) is now connected to the clerk duties in DVA ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3) and the clerk service alternative in s 13(1)(a). Added `Section4ClerkDefinitionLink`, `Section5ClerkDefinitionLink`, `Section10ClerkDefinitionLink` and `Section13ClerkDefinitionLink` in `WholeAct.lean`; verification rejects an unappointed person and preserves the assistant-clerk route. The s 13 wrapper constrains only the clerk option, not sheriff/peace-officer alternatives. Source audit and traceability updated. This is a bounded actor-qualification reconciliation; remaining “clerk” uses and the complete 52-term cross-section map remain open. A5 remains **Partial**.
+
 ## B. Operative statutory semantics
 
 
