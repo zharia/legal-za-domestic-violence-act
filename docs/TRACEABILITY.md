@@ -1274,3 +1274,8 @@ This does not close the token-level redline, retained-text completeness, histori
 ## A1 exact source collation — DVA section 4
 
 The original DVA s 4 (GG 19537, printed p. 8), the full substitution enacted by Act 14/2021 s 7 (GG 45824, printed pp. 22–24), and the current working transcription are collated in `source/section-4-exact-gazette-collation.md`. The page images were inspected; the current text matches within this provision. The source note records the amendment operations and 14 April 2023 version boundary. This is a provision-specific textual closure, not an Act-wide A1 sign-off.
+
+
+## A1 exact source collation — DVA section 4A
+
+The complete twelve-subsection insertion enacted by Act 14/2021 s 8 is collated in `source/section-4a-exact-gazette-collation.md`. The official Gazette page images, printed pp. 24 and 26, and the current working transcription were checked, including the page-break continuation in subsection (6). The transcription matches. Section 4A is new and has no prior version in Act 116/1998. The collation records the express statutory dependencies and limits; it is a provision-specific closure, not Act-wide A1 sign-off.
