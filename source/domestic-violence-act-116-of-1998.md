@@ -2155,10 +2155,8 @@ the President by proclamation in the Gazette.
 (Section 20)  
 > [Schedule inserted by s 27 of Act 14 of 2021 with effect from 14 April 2023.]
 
-NO. AND YEAR OF LA         SHORT TITLE                         EXTENT OF REPEAL OR AMENDMENT  
+| No. and year of law | Short title | Extent of repeal or amendment |
 
-No. and year of                        Short title                               Extent of repeal  
-law  
 Act No. 51 of 1977         Criminal Procedure Act, 1977        Section 40 of the Criminal Procedure Act,  
 1977, is hereby amended by the substitution in  
 subsection (1) for paragraph (q) of the  
