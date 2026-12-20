@@ -57,7 +57,7 @@ The original and Act 14/2021 replacement wording for “damage to property” an
 
 ## Current exact-text collation coverage — 20 December 2026
 
-Seventeen of the 24 original defined-term identities now have explicit exact-text collation records:
+Nineteen of the 24 original defined-term identities now have explicit exact-text collation records:
 
 - Seven unchanged definitions: clerk of the court; complainant; member of the South African Police Service; peace officer; prescribed; protection order; sheriff.
 - “court”: original, 2008 and 2021 enacted versions, including both amendment operations.
@@ -65,8 +65,9 @@ Seventeen of the 24 original defined-term identities now have explicit exact-tex
 - “this Act”: original and 2021 punctuation operation.
 - “damage to property” and “economic abuse”: original and 2021 replacement wording.
 - “arm”, “dangerous weapon” and “stalking”: original definitions and the exact 2021 omission markup, with stalking's continued inclusion in harassment distinguished from deletion of its standalone definition.
+- “domestic relationship” and “domestic violence”: original and 2021 replacement wording, including the shared-residence qualification, “recently” omission, revised domestic-violence list, new forms, entry provisions and harm threshold.
 
-The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md`, `section-1-damage-to-property-economic-abuse-exact-collation.md` and `section-1-omitted-arm-dangerous-weapon-stalking-exact-collation.md`, together with the seven-definition table below. The seven remaining original identities requiring full exact-text collation are “domestic relationship”, “domestic violence”, “emergency monetary relief”, “emotional, verbal and psychological abuse”, “harassment”, “intimidation” and “physical abuse”. The historical operation matrix is not a substitute for those seven redlines.
+The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md`, `section-1-damage-to-property-economic-abuse-exact-collation.md`, `section-1-omitted-arm-dangerous-weapon-stalking-exact-collation.md` and `section-1-domestic-relationship-domestic-violence-exact-collation.md`, together with the five-definition table below. The five remaining original identities requiring full exact-text collation are “emergency monetary relief”, “emotional, verbal and psychological abuse”, “harassment”, “intimidation” and “physical abuse”. The historical operation matrix is not a substitute for those five redlines.
 
 ## Version intervals and identity counts
 
@@ -119,3 +120,8 @@ The original folio images and the complete Act 14 s 2 page-image sequence were i
 ## Exact collation increment — omitted original definitions (20 December 2026)
 
 `section-1-omitted-arm-dangerous-weapon-stalking-exact-collation.md` records the exact original and Act 14/2021 omission wording for “arm”, “dangerous weapon” and “stalking”. It distinguishes deletion of the standalone stalking definition/list item from retention of stalking conduct in the substituted harassment definition, and distinguishes the new two-limb “weapon” definition from the former “arm”/“dangerous weapon” definitions. No correction to the current transcription was required. Existing page-image coverage records the original pages and the full Act 14/2021 s 2 page sequence as inspected; no fresh image inspection is claimed. This raises exact-text collation coverage from 14 to 17 of the 24 original definition identities. Seven remain. A1 remains open.
+
+
+## Exact collation increment — domestic relationship and domestic violence (20 December 2026)
+
+Created `section-1-domestic-relationship-domestic-violence-exact-collation.md`. Collated both original definitions against Act 14/2021 s 2's enacted amendment markup and checked the result against the current section 1 transcription. For “domestic relationship”, recorded retention of paragraphs (a)–(e), the revised close-relationship/shared-residence condition in paragraph (f), deletion of “recently”, and the new separate “close relationship” definition. For “domestic violence”, recorded the amended conjunction, replacement of stalking with spiritual abuse in the list, added forms, expanded residence/workplace/place-of-study entry limbs, and revised paragraph (j) and harm threshold. The standalone stalking-list deletion is distinguished from its express retention within harassment. No current-transcription correction was required. Existing page-image coverage is relied upon; no fresh image inspection is claimed. Exact-text collation coverage is now 19/24, with five original definitions remaining. A1 remains open.
