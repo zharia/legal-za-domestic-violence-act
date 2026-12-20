@@ -1906,3 +1906,14 @@ The first full-workflow attempts after strengthening `Section13ServiceCompliant`
 - Updated B8, traceability, ontology, decision log and README navigation/status summary. B8 remains partial.
 - Source: `source/domestic-violence-act-116-of-1998.md`, s 16; `source/act14-2021-sections-19-to-28-amendment-audit.md`, Act 14 s 21. Commencement: 14 April 2023 under Proclamation R.117/2023.
 - Verification: exact-commit CI to follow. No claim of proof or full legal completeness is made.
+
+
+## Section 11(1)(b) court-power preservation — 20 December 2026
+
+**Checklist:** B8. **DVA anchor:** s 11(1)(b). **Acceptance target:** preserve the express non-derogation clause without treating the closed-attendance rule as exhaustive of the court's other powers or inventing the source/conditions of those powers.
+
+- Added `Section11OtherCourtPower` with separate `hearInCamera` and `excludeAnyPerson` cases, and `Section11OtherCourtPowerPreserved` to express that s 11 does not limit an independently existing power.
+- Added positive regressions for both categories and a negative regression rejecting a purported limitation. This models the statutory preservation clause only; it does not create or formalise any external or inherent court power.
+- Updated B8, the ontology and source-to-Lean traceability. B8 remains partial.
+- Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(b), read with s 11(1)(a). The current source record cross-checks retained s 11(1) wording against Act 14/2021 GG 45824 printed pp. 52 and 54; the non-derogation sentence itself is retained text.
+- Verification: new Lean regressions added. Exact-head CI result to be recorded after completion; no compilation or CI claim is made before that result.
