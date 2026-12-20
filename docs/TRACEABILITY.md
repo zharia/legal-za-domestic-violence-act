@@ -1157,3 +1157,8 @@ The existing typed interface predicates in `DomesticViolence/Schedule.lean` now 
 ## Section 17(1)(b)–(c) incorporated publication elements — 20 December 2026
 
 The source-to-model boundary for the two s 11 publication offences is now explicit in `source/section-17-publication-offence-elements.md`. `Section17Subsection1Facts` separates (i) information capable of identifying a party from the publication event, and (ii) issuance of a court direction under s 11(2)(b) from failure to comply. Verification rejects non-publication, non-identifying publication, breach without an issued direction and compliance with an issued direction. A positive paragraph (b) case confirms that paragraph (d)'s express wilfulness field is not imported as an additional enacted element. The model does not decide the general common-law mens rea/defence question; that remains open for authoritative legal analysis. See code commits `b67d0fb3c3fe9588809c0cdf8b333765a10ffff3` and `9b2f4d6b8239d3cb1c7e50d4ea63dca4f7d3d64b`.
+
+
+## DVA s 18(5)(d) — corrected statutory text and lineage
+
+Act 1 of 2011 Schedule 1 item 1(b), GG 34298 printed folios 36 and 38, substitutes paragraphs (c) and (d) of DVA s 18(5). The replacement paragraph (d) contains only subparagraph (iii): the National Commissioner's six-monthly report on steps taken as a result of Secretariat recommendations. The original paragraph (d)(i) and (ii) are not reproduced in the replacement and have been removed from the working consolidated transcription. The prior retained-text treatment was incorrect. The source audit and historical lineage record have been corrected. Full evidence: `source/section-18-5d-gazette-substitution-correction.md`.
