@@ -294,7 +294,7 @@ def dvaPrimaryAmendmentLinks : List DVAPrimaryAmendmentLink :=
   ]
 
 theorem dva_primary_amendment_link_count :
-    dvaPrimaryAmendmentLinks.length = 18 := by decide
+    dvaPrimaryAmendmentLinks.length = 17 := by decide
 
 theorem dva_2003_amendment_links_family_advocate_investigation :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
