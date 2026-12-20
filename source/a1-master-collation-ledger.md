@@ -46,6 +46,8 @@ The original Act's DVA provisions run from the long title/preamble through ss 1�
 
 | s 1 final definition “this Act”; s 1(2)(a)–(c) | `section-1-this-act-and-subsection-2-exact-collation.md` | Original/current punctuation and all three new interpretation paragraphs compared with Act 14/2021 s 2; no discrepancy. |
 
+| s 2 in full, including Act 14/2021 s 3 substitution of s 2(c) | `section-2-exact-gazette-collation.md` | Original section, exact replacement markup and current transcription compared; no discrepancy. |
+
 ## 3. Retained-text blocks already collated
 
 The following source notes explicitly compare the identified unchanged units with the original Gazette and check the neighbouring amendment boundary:
