@@ -53,6 +53,10 @@ The original Act's DVA provisions run from the long title/preamble through ss 1�
 
 | s 1(1), original identities (v), (ix): damage to property and economic abuse | `section-1-damage-to-property-economic-abuse-exact-collation.md` | Exact original and replacement wording, omission markup and current text compared; no discrepancy. |
 
+## Exact collation increment — DVA section 6
+
+`section-6-exact-gazette-collation.md` records the complete replacement enacted by Act 14 of 2021 s 11, GG 45824 printed pp. 40 and 42. Both page images were visually inspected; the replacement text and amendment operations were compared with the current working transcription. The source's duplicated inner paragraph labels in s 6(3)(b) are retained as enacted. No discrepancy was identified. This closes s 6 for bounded source-text collation only; A1 remains open.
+
 ## Exact collation increment — DVA sections 2A and 2B
 
 `sections-2a-2b-exact-gazette-collation.md` records the complete insertions made by Act 14 of 2021 s 4, printed GG 45824 pp. 18 and 20. Both inserted sections were checked against the Gazette text and page images and compared with the current transcription. One punctuation discrepancy was corrected: the full stop terminating s 2B(4) was absent from the transcription and is now restored. No other discrepancy was identified. This is a provision-bounded result; the wider amendment redline remains incomplete.
