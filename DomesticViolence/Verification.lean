@@ -1,5 +1,6 @@
 import DomesticViolence
 import DomesticViolence.ClerkDirectives
+import DomesticViolence.Schedule
 
 namespace DomesticViolenceAct
 
