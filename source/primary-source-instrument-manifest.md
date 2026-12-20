@@ -47,7 +47,7 @@ The Justice Department consolidation of Act 116/1998 states that it is updated t
 - The five amending Acts currently identified by the South African Government Act page are listed above. The bounded 20 Dec 2026 currency review located no additional principal-Act amending Act. This is not proof that no unindexed instrument exists.
 - The official Act consolidation's update boundary (14 Apr 2023) and the SAFLII comparison boundary (3 Apr 2024) are recorded separately.
 - A1 remains open: every provision, paragraph, proviso, Schedule item and amendment markup must still be reconciled against the relevant Gazette image; retained text and discrepancies require exhaustive disposition.
-- A2 remains open: the typed chronology and 17 selected provision-version links do not yet constitute a complete paragraph-level temporal model. Transitional and savings effects require item-by-item disposition.
+- A2 source chronology/interval-index deliverable is **complete within the bounded five-amending-Act corpus**. `source/dva-provision-version-interval-register.md` supersedes the selected 17-link executable subset as the documentary source-of-truth inventory, enumerates original/inserted/substituted/retained DVA units, assigns effective intervals and records identified transition/savings dispositions. Case-specific temporal application questions and any later-discovered instrument remain expressly reserved; this is not a universal Gazette-search certification or legal opinion.
 - No claim is made here that a legal reviewer has approved the interpretation, that every Gazette page has been visually inspected, or that Lean/CI has verified this source inventory.
 
 ## 6. Related repository records
@@ -60,3 +60,8 @@ The Justice Department consolidation of Act 116/1998 states that it is updated t
 - `source/judicial-matters-amendment-act-15-2023-domestic-violence.md` — 2024 s 17(1)(d) overlay.
 - `source/transitional-and-savings-effects-register.md` — identified transitional/savings provisions and open legal questions.
 - `source/primary-act-currency-review-2026-12-20.md` — bounded currency review.
+
+
+## A2 status reconciliation — 20 December 2026
+
+The earlier A2-open sentence in section 5 was superseded by completion of the documentary interval register. A2 is complete for source chronology and provision-version indexing within the identified five-amending-Act corpus. A1 remains open because the complete word-for-word retained-text redline and full Gazette-page reconciliation have not yet been completed. The reserved case-specific temporal questions in the interval register are not unclassified amendment gaps and are not converted into assumed temporal rules.
