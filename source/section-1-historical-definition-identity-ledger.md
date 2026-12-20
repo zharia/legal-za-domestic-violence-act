@@ -116,7 +116,7 @@ The following seven original definitions were compared against the original Gaze
 
 The original folio images and the complete Act 14 s 2 page-image sequence were inspected. The comparison is at the full definition-text level for these seven terms, not merely a conclusion that no amendment markup appears. “This Act” is not included in this tranche because the 2021 amendment markup records a punctuation operation there; its operative reading is addressed separately in the paragraph-level collation.
 
-**Retained-definition subset:** the seven unchanged definitions listed in the table above have explicit exact-text retained-definition comparisons. This is a subset count, not the total historical-definition collation count. Across all 24 original identities, 17 now have explicit exact-text collation records; the seven remaining identities are listed in the current coverage section above. The full historical redline and Act-wide retained-text work remain open. No Lean semantics or tests changed.
+**Retained-definition subset:** the seven unchanged definitions listed in the table above have explicit exact-text retained-definition comparisons. This is a subset count, not the total historical-definition collation count. Across all 24 original identities, all 24 now have explicit exact-text collation records. The historical identity collation is complete; the separate full token-level comparison of all 52 current definitions and s 1(2), together with Act-wide retained-text work, remains open. No Lean semantics or tests changed.
 
 
 ## Exact collation increment — omitted original definitions (20 December 2026)
