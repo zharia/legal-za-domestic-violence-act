@@ -1142,3 +1142,8 @@ Original Act 116 of 1998, GG 19537, printed folios 16–18, was compared with th
 ## DVA s 6A — commencement versus implementation evidence (20 Dec 2026)
 
 Act 14/2021 s 12 inserted DVA s 6A, but Proclamation R.117/2023 expressly excepted it from the 14 April 2023 commencement event. The Department of Justice 2025/2026 Annual Report reports IER Phase 2 development finalised as at June 2026 and says the administrator still had to be hired. That report is implementation evidence, not a commencement instrument under Act 14 s 28. No later commencement proclamation was located in this targeted review; retain no commencement date and keep U-055 open. Full evidence and limitations: `source/section-6a-commencement-status-update-2026-12-20.md`.
+
+
+## Sections 21–22 retained-text collation — 20 December 2026
+
+The focused audit `source/sections-21-to-22-retained-text-collation.md` checks DVA ss 21–22 against original Act 116/1998, GG 19537, printed folio 20 (PDF page 11). Section 21(1)–(2) matches the Gazette and preserves the limited deeming scope for applications, proceedings and interdicts under the specified repealed provisions of the Prevention of Family Violence Act 133 of 1993. Section 22's operative sentence matched, but the working transcription heading omitted “and commencement”; it is corrected to the Gazette heading “Short title and commencement”. No identified amendment among Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 targets either section; this remains a bounded source-corpus finding. No Lean semantics changed. A1/A2 remain open.
