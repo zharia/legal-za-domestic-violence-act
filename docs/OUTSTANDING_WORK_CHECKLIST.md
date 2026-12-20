@@ -571,3 +571,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — long-title and preamble retained-text collation (20 Dec 2026):** created `source/long-title-and-preamble-retained-text-collation.md`. Inspected the original Act Gazette page image (GG 19537, printed folio 2) and compared the long title, all three preamble recitals and enacting formula against the working transcription. No discrepancy was identified. The Gazette assent statement and markup legend were separately classified as source metadata. This closes only this front-matter tranche; the Act-wide retained-text redline and complete amendment-page verification remain open.
+
+
+**A1/A2 — s 18(4)(b) exact-version collation (20 Dec 2026):** created `source/section-18-4b-version-collation.md`. Checked Act 1/2011 Schedule 1 item 1(a) against the surviving current s 18(4)(b) text and Act 14/2021 s 23(b)'s limited substitution of paragraph (a). Corrected the working transcription's over-broad annotations: the 2011 operation is attributed to s 18(4)(b), and the 2021 operation to s 18(4)(a). No operative-wording discrepancy was identified in paragraph (b). This resolves a version-label ambiguity; A1 remains open for the complete Act-wide redline.
