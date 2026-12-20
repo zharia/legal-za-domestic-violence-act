@@ -1,5 +1,6 @@
 import DomesticViolence.Institutions
 import DomesticViolence.Reporting
+import DomesticViolence.Definitions
 
 /-!
 # Whole-Act formalisation and provision register
@@ -293,6 +294,36 @@ abbrev FunctionaryReportCompliant := Section2ACompliant
 
 abbrev AdultReportAssessment := Section2BReportFacts
 abbrev AdultReportCompliant := Section2BCompliant
+
+/-- A section 2A report's occupational trigger must agree with the
+section 1 statutory functionary qualification. The reporting record asserts
+the reporter's status; the qualification record supplies the enacted route
+and any designation gates. -/
+structure Section2AFunctionaryDefinitionLink where
+  report : Section2AReportFacts
+  qualification : FunctionaryQualification
+
+def Section2AFunctionaryDefinitionLinkCoherent
+    (link : Section2AFunctionaryDefinitionLink) : Prop :=
+  (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification)
+
+def Section2AFunctionaryDefinitionLinkedCompliant
+    (link : Section2AFunctionaryDefinitionLink) : Prop :=
+  Section2AFunctionaryDefinitionLinkCoherent link ∧
+  Section2ACompliant link.report
+
+theorem section2a_linked_compliance_preserves_qualification
+    (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
+    IsFunctionary link.qualification ∧
+    Section2ACompliant link.report :=
+  ⟨h.1.mp h.2.1, h.2⟩
+
+theorem section2a_linked_compliance_preserves_coherence
+    (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
+    (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification) :=
+  h.1
 
 /-- Section 5B deadline is five ordinary court days, not five elapsed days.
 The optional extension is a further five ordinary court days. -/
