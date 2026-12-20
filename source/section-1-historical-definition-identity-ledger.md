@@ -55,6 +55,18 @@ The original “this Act” definition and its Act 14/2021 punctuation change ar
 
 The original and Act 14/2021 replacement wording for “damage to property” and “economic abuse” is collated verbatim in `section-1-damage-to-property-economic-abuse-exact-collation.md`, including bracketed omission markup, new limbs, retained wording and current transcription checks. No discrepancy was identified in this tranche.
 
+## Current exact-text collation coverage — 20 December 2026
+
+Fourteen of the 24 original defined-term identities now have explicit exact-text collation records:
+
+- Seven unchanged definitions: clerk of the court; complainant; member of the South African Police Service; peace officer; prescribed; protection order; sheriff.
+- “court”: original, 2008 and 2021 enacted versions, including both amendment operations.
+- “residence”, “respondent” and “sexual abuse”: original and 2021 replacement wording.
+- “this Act”: original and 2021 punctuation operation.
+- “damage to property” and “economic abuse”: original and 2021 replacement wording.
+
+The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md` and `section-1-damage-to-property-economic-abuse-exact-collation.md`, together with the seven-definition table below. Ten original identities still require the same complete exact-text collation. The historical operation matrix is not a substitute for those ten redlines.
+
 ## Version intervals and identity counts
 
 | Interval | Applicable s 1 version | Defined-term identity count |
