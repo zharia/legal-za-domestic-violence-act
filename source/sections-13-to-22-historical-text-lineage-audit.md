@@ -63,7 +63,7 @@ The current consolidated transcription contained a missing space in s 18(4)(a): 
 
 The source annotation for s 18(5)(d) described Act 1/2011 s 36(1) as having “amended” the paragraph. The Act 1 Schedule 1 item 1(b) operation is substitution of paragraphs (c) and (d) of s 18(5); the annotation now accurately says “substituted”. This is a correction to the editorial lineage annotation, not to the enacted statutory words.
 
-No other s 13–22 transcription correction is asserted by this targeted pass.
+The retained-text collation for ss 21–22 is recorded separately in `source/sections-21-to-22-retained-text-collation.md`. It confirms the s 21 subsections and corrects the s 22 heading in the working transcription from “Short title” to the Gazette heading “Short title and commencement”. The operative s 22 sentence was already transcribed correctly. No other s 13–22 transcription correction is asserted by this targeted pass.
 
 ## 4. Page-image inspection and verification boundary
 
