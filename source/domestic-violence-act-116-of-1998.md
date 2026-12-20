@@ -1655,12 +1655,12 @@ of their property;
 (c)   the length of time since the alleged breach occurred; and  
 
 (d)   the nature and extent of the harm previously suffered in the domestic relationship by the  
-complainant or a related person  
+complainant or a related person.  
 > [S 8(5) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]
 
 (6)   Whenever a warrant of arrest is handed to a member of the South African Police Service in terms  
 of subsection (4)(a), the member must inform the complainant of their right to simultaneously lay  
-a criminal charge against the respondent, if applicable, and explain to the complainant how to lay  
+a charge against the respondent, if applicable, and explain to the complainant how to lay  
 such a charge.  
 > [S 8(6) substituted by s 14(c) of Act 14 of 2021 with effect from 14 April 2023.]
 
