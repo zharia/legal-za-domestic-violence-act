@@ -99,3 +99,10 @@ No general Criminal Procedure Act formalisation is undertaken. The narrow s 3A c
 
 - Act 14 of 2021, GG 45824, ss 3–8, printed folios 18–26: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+
+## Exact section 4 source collation — 20 December 2026
+
+Created `source/section-4-exact-gazette-collation.md`. It records the complete original s 4 (GG 19537, printed p. 8), the full Act 14/2021 s 7 replacement and omission/insertion operations (GG 45824, printed pp. 22–24), and the current operative wording. The original page image and both amending pages were visually inspected. The current working transcription matches the enacted replacement within this provision; no correction was required.
+
+The collation isolates the material changes to ex parte and electronic filing, the expanded applicant class and revised consent exceptions, the child terminology, the out-of-hours harm test, and the repository/submission duties. Subsection (6) is retained. This closes the s 4 textual tranche only; s 4A and the wider A1 redline remain open.
