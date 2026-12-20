@@ -1963,12 +1963,12 @@ constitutes misconduct as contemplated in the South African Police Service Act, 
 the Secretariat, established in terms of section 4(1) of the Civilian Secretariat for Police  
 Service Act, 2011 (Act 2 of 2011), must be informed immediately of any such failure  
 reported to the South African Police Service.  
-> [S 18(4) substituted by s 23(b) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 18(4)(a) substituted by s 23(b) of Act 14 of 2021 with effect from 14 April 2023.]
 
 (b)    Unless the Secretariat directs otherwise in any specific case, the South African Police  
 Service must institute disciplinary proceedings against any member who allegedly failed  
 to comply with an obligation referred to in paragraph (a).  
-> [S 18(4) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]
+> [S 18(4)(b) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]
 
 (5)  
 (a)    The National Director of Public Prosecutions must submit any prosecution policy and policy  
