@@ -1134,3 +1134,7 @@ The 6 August date remains visible in the Government Act landing-page citation an
 ## Section 5B(10)(b) source-text correction — 20 December 2026
 
 Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18), s 10 inserting DVA s 5B(10)(b), confirms the phrase “taken into consideration”. The comparison transcription's line-wrapped “taken int consideration” has been corrected. Source record: `source/section-5b-transcription-correction.md`. This is textual provenance, not a new semantic predicate or Lean mapping; no code change was required.
+
+## Retained text — DVA ss 10(3), 11(1), 12(3), 13(2) and 14
+
+Original Act 116 of 1998, GG 19537, printed folios 16–18, was compared with the working consolidated transcription. The specific amendment operations in Act 14/2021 ss 16–19 were checked to distinguish retained units from substituted ones. No discrepancy was identified in the five retained blocks. Detailed locators, amendment boundaries and limitations: `source/sections-10-to-14-retained-text-collation.md`. No semantic-model coverage is inferred from textual retention.
