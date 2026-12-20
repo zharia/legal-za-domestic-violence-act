@@ -1065,3 +1065,9 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 |---|---|---|---|---|
 | Act 14/2021 ss 19–27; Act 15/2023 s 19 | DVA ss 13, 15–20, 18A–18B; s 17(1)(d) version boundary | `dvaPrimaryAmendmentLinks` (17-entry chronology) | Exact amendment provision, DVA target, effective date, s 17(1)(d) supersession and s 19A publication date assertions | Selected version links complete for this tranche; whole-Act paragraph intervals remain partial |
 | Act 14/2021 ss 2–27 | Corresponding 30 DVA amendment targets in the 26-section map | GG 45824; Proclamation R.117/2023; Act 14 s 28(2) | `dva2021AmendmentCommencements` aligned to `dva2021AmendmentMap`; count, sequence, s 12 exception and s 26 publication, s 27 target and commencement assertions in `DomesticViolence/AmendmentChronology.lean` | Provision-level commencement states mapped; full historical paragraph intervals and savings effects remain open |
+
+### DVA transitional and savings effects — A2
+
+| Source anchor | DVA connection | Source record / disposition | Lean / regression | Status |
+|---|---|---|---|---|
+| DVA s 21(1)–(2); Act 31/2008 s 9(1)–(5); Act 1/2011 s 35(6); Act 14/2021 s 5C and s 28; Act 15/2023 s 19 | DVA s 21, s 1 “court”, ss 5C, 17(1)(d), 18(4)–(5) | `source/transitional-and-savings-effects-register.md` distinguishes the express DVA saving, potentially relevant court transition, external institutional handover, existing-order/pending-application coordination, commencement partition and bounded absence of bespoke savings. | Source-only increment; no temporal selector or external-statute predicate added pending legal interpretation. | Partial; explicit clauses classified, but pending-case application and offence-version temporal questions require South African legal review. |
