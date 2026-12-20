@@ -570,6 +570,14 @@ Section 20 and the Schedule amend:
 3. **Protection from Harassment Act 2011:** section 1(2) and section 10(5)(a), concerning relief under the Domestic Violence Act and the interaction of protection-order remedies.
 4. **Superior Courts Act 2013:** section 47(1), creating the stated exception for applications under the Domestic Violence Act in the provision concerning civil proceedings against judges.
 
+
+### Section 1(2) third-party remedy relationships
+
+- A **qualifying third-party actor** may be the respondent to a preserved Protection from Harassment Act remedy where the conduct would amount to DVA domestic violence if committed by a respondent and constitutes harassment under that Act.
+- That paragraph (a) application may be made simultaneously with a DVA section 4 application.
+- The paragraph (a) remedy and paragraph (c) personal attribution are distinct: the former preserves a route against the third-party actor under the PHA; the latter attributes third-party conduct to the respondent for DVA purposes.
+- The ontology records the PHA harassment qualification as an external interface, not as an assertion that the PHA has been formalised here.
+
 ## 19. Principal relationship inventory
 
 The following predicates form a practical graph vocabulary for indexing, cross-linking and knowledge representation:
