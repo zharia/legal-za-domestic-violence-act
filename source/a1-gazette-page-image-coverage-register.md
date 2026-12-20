@@ -35,7 +35,7 @@ The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and
 2. **Unfinished exact redline:** each inspected amendment page still requires a line-/token-level comparison against the working transcription, including amendment markup, retained fragments, punctuation and paragraph structure. A provision-level narrative does not meet this requirement.
 3. **Original Act retained text:** the original Act page images are broadly covered by the existing audit notes, but the exhaustive comparison of every unchanged operative unit against the working transcription is not complete.
 4. **Pre-2021 amendments:** Act 55/2003 and Act 1/2011 have bounded page-image evidence but still need full exact-text replacement/insertion collation. Act 31/2008's DVA row is image-checked and its exact definition lineage is separately recorded.
-5. **Historical s 1:** the 24 original identities are mapped; seven unchanged definitions have exact full-definition comparisons. The remaining original definitions need full wording deltas, including the 2008 “court” version and the 2021 deletions/insertions.
+5. **Section 1 textual completion:** the 24 original identities now have exact-text collation records, including the 2008 “court” interval and 2021 deletions/insertions. The full token-level comparison of all 52 current definitions and s 1(2) remains open.
 6. **Discrepancy log:** identified s 1 and s 18(5)(d) defects have dispositions. The complete Act-wide discrepancy log cannot be called closed until the remaining pages and retained text have been compared.
 7. **Independent legal review:** the repository contains no independent South African legal review sign-off. A source transcription audit by the implementer is not independent legal review.
 
@@ -45,7 +45,7 @@ Act 14/2021 s 11, substituting DVA s 6, has now received a dedicated exact colla
 
 ## A1 status
 
-**Open.** The page-image gap for Act 14/2021 ss 9–18 is closed, as is the page-image coverage subtask for the identified five-amending-Act corpus. Remaining blockers are the exhaustive word-for-word redline of amendment and retained text, full discrepancy disposition, historical s 1 version collation, and independent South African legal review. No Lean code or test changed in this register.
+**Open.** The page-image gap for Act 14/2021 ss 9–18 is closed, as is the page-image coverage subtask for the identified five-amending-Act corpus. Remaining blockers are the exhaustive word-for-word redline of amendment and retained text, full token-level comparison of all 52 current s 1 definitions and s 1(2), complete discrepancy disposition, and independent South African legal review. No Lean code or test changed in this register.
 
 
 ## Section 4 provision-level collation update — 20 December 2026
