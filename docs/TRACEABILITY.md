@@ -1269,3 +1269,8 @@ The original 1998, Act 31/2008 and Act 14/2021 versions of DVA s 1(1), “court�
 The A1 page-image coverage register now records the complete Act 14/2021 ss 9–18 printed-page sequence, pp. 28–54, including the previously unrecorded pp. 30, 32, 34, 36 and 38. This closes the page-image coverage subtask for the identified five-amending-Act corpus. The evidence is linked from `source/a1-gazette-page-image-coverage-register.md` and `source/section-5a-5c-gazette-page-image-collation.md`.
 
 This does not close the token-level redline, retained-text completeness, historical s 1 definition comparison or discrepancy-disposition requirements. Independent South African legal review remains outstanding. A1 remains open; no A1/A2 gate exit is claimed.
+
+
+## A1 exact source collation — DVA section 4
+
+The original DVA s 4 (GG 19537, printed p. 8), the full substitution enacted by Act 14/2021 s 7 (GG 45824, printed pp. 22–24), and the current working transcription are collated in `source/section-4-exact-gazette-collation.md`. The page images were inspected; the current text matches within this provision. The source note records the amendment operations and 14 April 2023 version boundary. This is a provision-specific textual closure, not an Act-wide A1 sign-off.
