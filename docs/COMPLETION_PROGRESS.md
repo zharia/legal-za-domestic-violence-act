@@ -2136,3 +2136,12 @@ This is a bounded s 1 → s 5B cross-reference, not an exhaustive audit of every
 
 
 **Electronic-disclosure verification closure (20 Dec 2026):** exact-head CI run 50563883891 passed on verification commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`, covering WholeAct implementation commit `5427cb0d6b0c49a3967721745bbd4b64bd66581d`. The clerk-definition link separately passed exact-head CI in run 50563683601 on commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. The next documentation-head CI must still be checked independently.
+
+
+## Section 1 provider-definition → section 5B direction linkage — 20 December 2026
+
+**Checklist:** A5. **DVA anchors:** s 1(1), “electronic communications service provider”; s 5B(1)(b), (2)–(8), (11). Added Section5BProviderDefinitionLink and Section5BProviderDefinitionLinkedDirectionPermitted in DomesticViolence/WholeAct.lean. The linked predicate requires the s 1 provider qualification (qualifying service plus ECA Chapter 3 licence or exemption) and the independent s 5B direction gateway. This preserves the distinction between statutory provider status and the court's belief that the provider can furnish the particular information.
+
+Added positive and negative regressions in DomesticViolence/Verification.lean: licensed provider; provider with neither licence nor exemption; and a qualified provider where the court's ability-to-furnish belief is absent. No ECA-wide model or assumption about the s 5B(8) provider list was added.
+
+Source note: source/section-1-electronic-service-provider-section-5b-link.md. Code commits: fd704eb9d774e297aa27dc89eea8e1aaaeb0296c and eeb4f8220ba5df634411d1d673addb78fb5f1fdd. Exact-head CI run [50564565908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564565908) was queued when recorded; verification is pending. A5 remains **Partial**; no broader definition-use reconciliation or external ECA formalisation is claimed.
