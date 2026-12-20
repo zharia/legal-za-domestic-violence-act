@@ -134,3 +134,5 @@ The page-image coverage subtask is closed within the five identified amending Ac
 
 
 | DVA s 8 amendment operations; Act 14/2021 s 14 | `section-8-exact-gazette-collation.md` | Substitution of s 8(1), ss (4)–(5), and s (6) collated against GG 45824 printed pp. 48–50 and current transcription. Corrected missing full stop in s 8(5)(d) and removed extraneous “criminal” from s 8(6). Retained ss (2)–(3) remain bounded, not independently certified here. |
+
+| DVA s 9 in full; Act 14/2021 s 15 whole-section substitution | `section-9-exact-gazette-collation.md` | Complete operative replacement collated against GG 45824 printed pp. 50 and 52 and current transcription. No discrepancy found. Existing page-image register records both pages as inspected; retained-text certification and Act-wide redline remain separate. |
