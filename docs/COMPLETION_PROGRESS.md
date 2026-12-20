@@ -2330,3 +2330,8 @@ This closes the historical identity/operation mapping subtask. It does not claim
 Extended the historical section 1 ledger with full-definition comparisons for seven original terms: clerk of the court, complainant, member of the South African Police Service, peace officer, prescribed, protection order and sheriff. The original Gazette wording and Act 14/2021 s 2 wording were compared against the inspected printed page images. No textual change was found in these seven definitions. The “this Act” definition is intentionally excluded because its punctuation is affected by express 2021 amendment markup.
 
 This is a bounded retained-text tranche. It does not close the character-level redline for the materially revised original definitions or A1's Act-wide retained-text criterion. No Lean code or tests changed.
+
+
+## A1 section 5 / ss 5A–5C Gazette collation — 20 December 2026
+
+Compared Act 14/2021 printed pp. 30, 32, 34, 36 and 38 page images with the current transcription of the s 5 continuation and inserted ss 5A–5C. The text and nested paragraph structure were checked; no new discrepancy was found. Page 36 confirms the correction of “taken int consideration” to “taken into consideration”. Evidence and scope limits: `source/section-5a-5c-gazette-page-image-collation.md`. No Lean code or tests changed.
