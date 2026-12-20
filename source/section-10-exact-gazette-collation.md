@@ -1,0 +1,71 @@
+# DVA section 10 — exact Gazette collation
+
+**Review date:** 20 December 2026  
+**Primary instrument:** Domestic Violence Amendment Act 14 of 2021, s 16, Government Gazette 45824, 28 January 2022.  
+**Primary locator:** printed p. 52; official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf .  
+**Commencement:** 14 April 2023 under Proclamation R.117 of 2023.  
+**Operation:** substitution of DVA s 10(1) and (2) only. Subsection (3) is retained.
+
+## 1. Enacted operation
+
+Act 14/2021 s 16 substitutes subsections (1) and (2) of section 10. It does not substitute the whole section. The pre-existing subsection (3), concerning notice to the complainant and respondent when an order is varied or set aside, remains in force.
+
+The Gazette's general explanatory note states that bold words in square brackets indicate omissions and underlined words indicate insertions. The operative wording below gives the resulting amended subsections.
+
+## 2. Complete operative replacement text
+
+**(1)**
+
+(a) A complainant or a respondent may, upon written notice to the other party and the court concerned, apply for the variation or setting aside of a protection order referred to in section 6 in the prescribed manner.
+
+(b) The other party must, if they oppose the application, within 10 days of the notice referred to in paragraph (a) being served, give written notice to the other party and the court setting out grounds and facts on which the application is opposed.
+
+**(2)** If the court is satisfied that—
+
+(a) circumstances have changed materially since the granting of the original protection order;
+
+(b) good cause has been shown for the variation or setting aside of the protection order; and
+
+(c) proper service has been effected on the respondent,
+
+it may issue an order to this effect: Provided that the court may not grant such an application to the complainant unless it is satisfied that the application is made freely and voluntarily.
+
+## 3. Retained subsection (3) — boundary text
+
+The following subsection is not replaced by Act 14/2021 s 16 and remains part of section 10:
+
+**(3)** The clerk of the court must forward a notice as prescribed to the complainant and the respondent if the protection order is varied or set aside as contemplated in subsection (1).
+
+The retained subsection is included here to make the amendment boundary explicit. This tranche confirms its presence and continuity in the consolidated text; it does not claim a separate historical word-for-word collation of the retained subsection against every earlier source.
+
+## 4. Amendment operations and textual checks
+
+| Unit | Act 14/2021 s 16 operation | Collation disposition |
+|---|---|---|
+| s 10(1)(a) | Substitutes the application entitlement and written-notice procedure; either complainant or respondent may apply. | Current transcription matches. |
+| s 10(1)(b) | Substitutes the opposing-party response duty, including the 10-day period after service of the notice under paragraph (a), and written grounds/facts to the other party and court. | Current transcription matches. |
+| s 10(2) | Substitutes the three cumulative matters for court satisfaction and changes the former “shall not” formulation to “may not” in the complainant-voluntariness proviso. | Current transcription matches. |
+| s 10(3) | No amendment operation in s 16. | Retained; expressly outside the substitution. |
+
+Key distinctions preserved:
+
+- The right to apply is conferred on either the complainant or respondent.
+- The opposing party's 10-day period runs from service of the paragraph (1)(a) notice.
+- The opposing party must notify both the other party and the court and state grounds and facts.
+- The court's discretion under subsection (2) is conditional on material change, good cause and proper service.
+- The proviso specifically prevents granting the complainant's application unless the court is satisfied that it is made freely and voluntarily.
+- Subsection (3)'s clerk-notification duty remains in place.
+
+## 5. Discrepancy disposition and visual-verification boundary
+
+The current transcription in `source/domestic-violence-act-116-of-1998.md`, section 10, matches the operative wording of the two substituted subsections and retains subsection (3). No discrepancy requiring correction was identified in the official Gazette text-layer comparison.
+
+The official Gazette text layer locates the amendment at printed p. 52. The PDF screenshot endpoint was inaccessible during this pass, so no fresh page-image inspection is claimed here. The existing page-image coverage register is not treated as a substitute for a fresh image-level check of the precise amendment text. This limitation is recorded rather than inferred away.
+
+## 6. Version interval and scope
+
+The former versions of DVA s 10(1) and (2) end, and the Act 14/2021 substituted versions begin, on **14 April 2023** under Proclamation R.117 of 2023. Subsection (3) remains continuous across that date within the reviewed amendment corpus.
+
+This closes the bounded source-text collation of the two operations in Act 14/2021 s 16. It does not certify the entire historical lineage of retained subsection (3), the whole Act redline, the procedural rules made under the Act, or the application of the section in a particular proceeding. Independent South African legal review remains outstanding. **A1 remains OPEN.**
+
+No Lean source, ontology or tests were changed.
