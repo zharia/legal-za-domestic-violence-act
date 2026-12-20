@@ -1162,3 +1162,10 @@ The source-to-model boundary for the two s 11 publication offences is now explic
 ## DVA s 18(5)(d) — corrected statutory text and lineage
 
 Act 1 of 2011 Schedule 1 item 1(b), GG 34298 printed folios 36 and 38, substitutes paragraphs (c) and (d) of DVA s 18(5). The replacement paragraph (d) contains only subparagraph (iii): the National Commissioner's six-monthly report on steps taken as a result of Secretariat recommendations. The original paragraph (d)(i) and (ii) are not reproduced in the replacement and have been removed from the working consolidated transcription. The prior retained-text treatment was incorrect. The source audit and historical lineage record have been corrected. Full evidence: `source/section-18-5d-gazette-substitution-correction.md`.
+
+
+## DVA s 1 enacted-text discrepancies — official-copy/corrigendum disposition (A1/A2)
+
+| Source anchor | Gazette / consolidation difference | Disposition and evidence | Status |
+|---|---|---|---|
+| Act 14/2021 s 2, DVA s 1(1), GG 45824 pp. 4–18 | Known differences in harassment/stalking, educator, electronic communications identity number, residence and health-care personnel wording | Targeted official-copy/corrigendum check of Justice and OCJ Gazette-hosted copies and the South African Government Act entry located no corrigendum or later amendment in the bounded 20 Dec 2026 search. Preserve signed Gazette text in the working consolidation. Full source note: `source/act14-section-1-official-copy-corrigendum-check.md`. | Targeted erratum-search step complete; full s 1 redline and Act-wide A1/A2 remain open |
