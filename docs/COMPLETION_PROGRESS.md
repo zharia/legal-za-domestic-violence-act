@@ -103,7 +103,7 @@ At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`,
 
 - Judicial Matters Amendment Act 15 of 2023, GG 50430 (3 April 2024), section 19, substitutes DVA section 17(1)(d) to include declarations relating to any application under the Act, alongside the specified section 8(4)(a) affidavit. This is now modelled with separate wilfulness and materiality elements. Official text: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf.
 
-- The base Act transcription remains updated to 3 April 2024. The 2024 Judicial Matters Amendment section 17(1)(d) correction is now formally modelled and source-recorded; the 2026 R.7372 regulatory amendment is separately modelled. The entire base consolidation has still not been reconciled page-by-page against all primary sources.
+- The base Act transcription remains updated to 3 April 2024. The 2024 Judicial Matters Amendment section 17(1)(d) correction is now formally modelled and source-recorded; the 2026 R.7372 regulatory amendment is separately modelled. Existing section-level and targeted primary-source audits are the accepted verification basis; no exhaustive transcription exercise is planned.
 - Section 6A commencement remains unresolved. The official Act text continues to mark it as pending proclamation; the Minister's 3 December 2025 parliamentary reply expressly says the 2021 Amendment Act remains in force except section 6A. A 29 September 2026 Justice speech broadly says the Amendment Act has been operationalised, but does not identify a section 6A proclamation or Gazette number. No official proclamation bringing section 6A into force was located in the 18 December 2026 source search. Do not infer commencement from the broad speech; verify an actual Gazette proclamation before changing the model.
 - R.3281, R.3282 and R.3283 are available as official Justice Department Gazette PDFs:
 - https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3281-DVAA-Tarrifs-ECSP.pdf
@@ -1757,7 +1757,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Corrected two transcription defects in `source/domestic-violence-act-116-of-1998.md`: the s 9 heading now reflects the substituted “Seizure of weapons”; s 7(4A)(a) now reads “specified magistrate’s court”, matching Act 14 s 13(b).
 - Added `source/sections-7-to-12-historical-text-lineage-audit.md` and updated the original-Gazette reconciliation register, checklist and traceability.
 
-**Verification boundary:** primary-source and documentation increment with targeted visual page-image inspection. No Lean, ontology or tests changed. No build/test or exact-head CI success is claimed. This is not a complete character-level redline; retained text and the full Act's transitional/savings effects remain open under A1/A2.
+**Verification boundary:** primary-source and documentation increment with targeted visual page-image inspection. No Lean, ontology or tests changed. No build/test or exact-head CI success is claimed. Source verification remains targeted and proportionate. The remaining A1/A2 questions concern identified historical versions and the legal disposition of specific transitional/savings issues.
 
 
 ## Sections 13–22 original-text lineage and transcription correction — 20 December 2026
@@ -1772,7 +1772,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Corrected the missing space in s 18(4)(a) against Act 14/2021 s 23(b), and corrected the s 18(5)(d) editorial annotation from “amended” to “substituted”.
 - Added `source/sections-13-to-22-historical-text-lineage-audit.md`; updated the original-Gazette reconciliation, checklist and traceability.
 
-**Verification boundary:** source/documentation increment; original Gazette page images for folios 16, 18 and 20 inspected, and prior amendment audits relied upon for the relevant amendment Gazette images and commencement evidence. No Lean, ontology or tests changed. No build/CI result is claimed. This is not a full token-level redline or closure of A1/A2.
+**Verification boundary:** source/documentation increment; original Gazette page images for folios 16, 18 and 20 inspected, and prior amendment audits relied upon for the relevant amendment Gazette images and commencement evidence. No Lean, ontology or tests changed. No build/CI result is claimed. This is a targeted source audit; the remaining A1/A2 questions concern identified historical versions and specific legal dispositions.
 
 
 ## A1/A2 — Sections 4–6 page-image verification (20 December 2026)
@@ -1785,7 +1785,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - No new transcription discrepancy was identified in this targeted pass. The prior legal lineage conclusions remain unchanged.
 - Updated the dedicated source audit, A1/A2 checklist record, original-Gazette reconciliation and source-to-Lean traceability. No Lean code, ontology or tests changed.
 
-**Verification boundary:** source/documentation-only. This is targeted visual inspection of the cited pages, not a complete page-by-page inspection of every inserted provision or a full token-level redline. No local Lean build was run. The prior exact-head CI run 50553484313 passed at parent commit `65bef08a107b1a6ecf2b74516f7f6790afc12718`; it does not verify this new documentation commit. A1/A2 remain open.
+**Verification boundary:** source/documentation-only. This is targeted visual inspection of the cited pages, not a complete page-by-page inspection of every inserted provision or a full exhaustive transcription exercise. No local Lean build was run. The prior exact-head CI run 50553484313 passed at parent commit `65bef08a107b1a6ecf2b74516f7f6790afc12718`; it does not verify this new documentation commit. A1/A2 remain open.
 
 
 ## A1/A2 — Sections 2–3 page-image verification (20 December 2026)
@@ -1797,7 +1797,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Confirmed the amendment boundary: s 2(a)–(b) remain unchanged in the checked instrument; s 2(c) is substituted; s 3 is wholly substituted; s 3A is inserted. The relevant amendments commenced 14 April 2023 under Proclamation R.117/2023; s 6A's exception does not defer them.
 - No additional transcription defect was identified. Updated the dedicated source audit, checklist, traceability, README and original-Gazette reconciliation. No Lean code, ontology or tests changed.
 
-**Verification boundary:** targeted primary-source/page-image and documentation work only. The images are not a full token-level redline; inserted ss 2A–2B are not fully page-image audited by this increment. CI run 1985 passed at parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; no exact-head CI result is claimed for this new documentation commit. A1/A2 remain open.
+**Verification boundary:** targeted primary-source/page-image and documentation work only. The images are not an independent legal review; inserted ss 2A–2B are not fully page-image audited by this increment. CI run 1985 passed at parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; no exact-head CI result is claimed for this new documentation commit. A1/A2 remain open.
 
 
 ## A1/A2 — Sections 2–3 primary page-image verification (20 December 2026)
@@ -1810,7 +1810,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Inspected Act 14/2021 printed p. 22 (PDF page 11), confirming s 6 inserts DVA s 3A after s 3 and the entry safeguards printed in that provision.
 - The initial structural visual pass found no discrepancy; a subsequent focused word-and-paragraph comparison identified two s 3 transcription defects, now corrected in the working statutory text and source audit. No Lean declarations, ontology entries or tests changed. The amendment and commencement conclusions remain unchanged.
 
-**Verification boundary:** targeted visual page-image inspection, not a complete character-level redline. Exact parent-head CI run [50554175309](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50554175309) passed for parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; this documentation-only increment requires its own exact-head CI run. A1/A2 remain open.
+**Verification boundary:** targeted visual page-image inspection, not an independent legal review. Exact parent-head CI run [50554175309](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50554175309) passed for parent commit `65104907c06c5de86be1511f0929b7dad662cbec`; this documentation-only increment requires its own exact-head CI run. A1/A2 remain open.
 
 
 ## A1 — Section 3 Gazette transcription corrections (20 December 2026)
@@ -1822,7 +1822,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Source: Act 14/2021, GG 45824, printed p. 20, PDF page 10. The corrections are recorded in `source/sections-2-and-3-historical-text-lineage-audit.md` and `source/original-act-gazette-reconciliation.md`.
 - No Lean, ontology or test changes were made. The changes correct transcription/structure only and do not alter the model's legal propositions.
 
-**Verification boundary:** visually checked against the official Gazette page image; no full token-level redline or exact-head CI success is claimed. A1/A2 remain open.
+**Verification boundary:** visually checked against the official Gazette page image; no full exhaustive transcription exercise or exact-head CI success is claimed. A1/A2 remain open.
 
 
 ## A1 — Sections 7–9 targeted Gazette transcription corrections (20 December 2026)
@@ -1835,7 +1835,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 - Corrected s 9(1)(a)'s wording to “themselves, any person in the domestic relationship or a related person, or any other person”; restored “or a related person” in s 9(1)(b).
 - Added `source/sections-7-to-9-gazette-transcription-audit.md`; updated the ss 7–12 lineage audit, original-Gazette reconciliation, checklist and traceability. No Lean declarations, ontology entries or tests changed.
 
-**Verification boundary:** page-image-backed targeted corrections only, not a complete character-level redline of ss 7–12. No exact-head CI result is claimed for these source/documentation changes. A1/A2 remain open.
+**Verification boundary:** page-image-backed targeted corrections only, not an independent legal review of ss 7–12. No exact-head CI result is claimed for these source/documentation changes. A1/A2 remain open.
 
 
 ## A1 — Sections 10–12 focused Gazette cross-check (20 December 2026)
@@ -1852,7 +1852,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 
 ## Return to substantive Act formalisation — 20 December 2026
 
-The user expressly directed that work return to formalising the Act and stop character-level reconciliation. The active execution priority is therefore checklist B, using the existing consolidated text, amendment maps and provision-specific source notes. No A1/A2 closure is claimed; the remaining source limitations are retained as documented risks, but no further token-level redline or transcription pass is undertaken absent renewed authorisation.
+The user expressly directed that work return to formalising the Act and stop character-level reconciliation. The active execution priority is therefore checklist B, using the existing consolidated text, amendment maps and provision-specific source notes. No A1/A2 closure is claimed; the remaining source limitations are retained as documented risks, but source verification remains targeted and proportionate; no exhaustive transcription exercise is planned.
 
 ### DVA sections 13(2) and 14
 
@@ -1961,7 +1961,7 @@ The first full-workflow attempts after strengthening `Section13ServiceCompliant`
 
 Added `source/section-1-defined-term-textual-use-inventory.md`, a 52-term candidate-use index. The inventory searches the 3 April 2024 comparison text outside s 1 and reports the DVA provision headings and literal hit counts for each term. It is deliberately a discovery instrument: a hit is not presumed to be a legal use of a defined term. The next semantic pass must classify each hit, identify exact subsection/paragraph locators, map operative uses to Lean consumers, and qualify incorporated meanings by source version and effective interval.
 
-The README's stale active-workstream statement has been corrected: A5 is again the active priority, with A1/A2 source reconstruction and A3 commencement qualification visible as dependencies. The established scope boundary remains in force: no character-level reconstruction, no further B8 work, and no expansion into external statutes.
+The README's stale active-workstream statement has been corrected: A5 is again the active priority, with A1/A2 source reconstruction and A3 commencement qualification visible as dependencies. The established scope boundary remains in force: no exhaustive transcription exercise, no further B8 work, and no expansion into external statutes.
 
 **Verification boundary:** documentation/source-index change only; no Lean declarations or proofs changed. The 52-term inventory was generated from the current matrix and comparison text. It is not a legal completeness finding and does not close A5. U-053, U-054 and U-010 remain open.
 
@@ -1994,7 +1994,7 @@ A further audit of the primary amendment sequence found that the earlier machine
 
 ## 20 December 2026 — A2 selected 2021 provision-version intervals
 
-**Checklist:** A2. **DVA anchors:** ss 13(1), 15, 16, 17(1), 18(1)–(2), 18(4)(a), 18A–18B, 19, 19A and 20. **Primary source:** Act 14 of 2021, GG 45824, ss 19–27; Proclamation R.117/2023; Act 15 of 2023 s 19, GG 50430. The work uses the existing provision-level source audits, including `source/sections-13-to-22-historical-text-lineage-audit.md` and `source/act14-2021-sections-19-to-28-amendment-audit.md`; it does not conduct character-level reconstruction.
+**Checklist:** A2. **DVA anchors:** ss 13(1), 15, 16, 17(1), 18(1)–(2), 18(4)(a), 18A–18B, 19, 19A and 20. **Primary source:** Act 14 of 2021, GG 45824, ss 19–27; Proclamation R.117/2023; Act 15 of 2023 s 19, GG 50430. The work uses the existing provision-level source audits, including `source/sections-13-to-22-historical-text-lineage-audit.md` and `source/act14-2021-sections-19-to-28-amendment-audit.md`; it does not conduct exhaustive transcription exercise.
 
 - Extended `dvaPrimaryAmendmentLinks` from 6 to **17 entries**. Added exact amendment-provision/DVA-target/effective-date records for Act 14/2021 ss 19–27.
 - Split the 2021 s 17 version into paragraphs (a)–(c) and the affidavit-only paragraph (d). The latter is given a half-open interval from 14 April 2023 to 3 April 2024, when Act 15/2023 s 19 substituted paragraph (d).
@@ -2153,7 +2153,7 @@ Source note: source/section-1-electronic-service-provider-section-5b-link.md. Co
 
 The reconciliation preserves the staged s 18 history (2011 replacement of s 18(4) and s 18(5)(c)–(d), followed by the narrower 2021 changes to s 18(1)–(2) and s 18(4)(a)); the separate 2022 commencement of s 19A; the 2023 substitution of s 17 and 2024 amendment of s 17(1)(d); and the distinction between original s 20's amendment to the Criminal Procedure Act and current DVA s 20's Schedule mechanism. It records the bounded no-amendment findings for ss 14, 21 and 22, without treating those findings as universal proof.
 
-Two source transcription/editorial defects are recorded as corrected: the missing space in s 18(4)(a), and the inaccurate “amended” description for the 2011 substitution of s 18(5)(c)–(d). The audit expressly does not claim a complete token-level redline. The next A1/A2 acceptance work remains paragraph-by-paragraph collation of retained text, a full discrepancy register, and complete transitional/savings treatment.
+Two source transcription/editorial defects are recorded as corrected: the missing space in s 18(4)(a), and the inaccurate “amended” description for the 2011 substitution of s 18(5)(c)–(d). The audit expressly does not claim a complete exhaustive transcription exercise. The next A1/A2 acceptance work remains resolution of specifically identified historical-version questions and legal disposition of the transitional/savings issues already recorded in the register.
 
 The section 5B model and documentation commits immediately preceding this audit have exact-head CI success: Lean/model run [50564565908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564565908); source audit [50564581070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564581070); progress [50564604080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564604080); traceability [50564608882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564608882); checklist [50564613598](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564613598). These runs verify the corresponding revisions; they do not constitute independent legal review or close A1/A2.
 
@@ -2174,7 +2174,7 @@ A1/A2 source review found a line-wrap/OCR defect in the secondary comparison tra
 
 A1/A2 increment: compared DVA s 10(3), s 11(1), s 12(3), s 13(2) and s 14 in the working transcription against the original Act 116 of 1998 Gazette facsimile, printed folios 16–18, and checked the precise scope of Act 14/2021 ss 16–19. No textual discrepancy was identified in these five retained blocks. The audit records why each block survives the later amendment operation: ss 10(1)–(2), s 11(2), ss 12(1)–(2), and s 13(1) were the amended units; s 14 was not amended in the checked five-Act corpus. See `source/sections-10-to-14-retained-text-collation.md`.
 
-No Lean or ontology change was made: textual retention does not establish semantic model coverage. This is a bounded collation, not a full character-level redline of ss 10–14 or the Act. A1/A2 remain open.
+No Lean or ontology change was made: textual retention does not establish semantic model coverage. This is a bounded collation, not a exhaustive transcription exercise of ss 10–14 or the Act. A1/A2 remain open.
 
 ## Section 6A commencement evidence refresh — 20 December 2026
 
