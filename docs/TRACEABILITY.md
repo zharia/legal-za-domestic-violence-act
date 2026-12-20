@@ -1095,3 +1095,12 @@ This closes the identified modelling gap between the section 1 occupational defi
 | s 1(1) “clerk of the court”; ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3), 13(1)(a) | Source audit: `source/section-1-institutional-repository-definitions.md`; qualification: `ClerkQualification` / `IsDvaClerkOfCourt` in `Definitions.lean`; duty wrappers: `Section4ClerkDefinitionLink`, `Section5ClerkDefinitionLink`, `Section10ClerkDefinitionLink`, `Section13ClerkDefinitionLink` in `WholeAct.lean`. | Positive qualification projections for each linked duty family; negative unappointed-person case; positive assistant-clerk inclusion; s 13 condition applies only when clerk is selected, leaving sheriff/peace-officer alternatives available. |
 
 The linked predicates preserve the existing provision-specific duty predicates and add the section 1 identity gate. Exact-head CI passed in run 50563683601 for code commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. They do not formalise the Magistrates' Courts Act itself or claim exhaustive reconciliation of every “clerk” occurrence in the Act/instruments.
+
+
+## Section 1 electronic disclosure → section 5B provider direction — 20 December 2026
+
+| DVA anchor | Source → model | Regression / boundary |
+|---|---|---|
+| s 1(1) “disclose by means of an electronic communications service”; s 5B(1) | `ElectronicDisclosureFacts` / `IsDvaElectronicDisclosure` in `Definitions.lean`; `Section5BDirectionGateway` in `ElectronicCommunications.lean`; `Section5BElectronicDisclosureDefinitionLink` in `WholeAct.lean`; source audit `section-1-electronic-disclosure-emergency-relief-audit.md`. | Linked direction entails the defined disclosure predicate and the existing s 5B gateway. Negative cases reject stored/link content not capable of being viewed, copied or downloaded. Sending routes do not inherit that storage condition. |
+
+This link makes the defined disclosure routes an explicit dependency of the s 5B direction gateway. It does not collapse the gateway's necessity or provider-capability inputs into the definition, and does not formalise the ECA.
