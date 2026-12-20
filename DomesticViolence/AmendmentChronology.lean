@@ -64,7 +64,8 @@ inductive DVA2021AffectedProvision
   | section12Jurisdiction
   | section13Service
   | section15Costs
-  | section16Regulations
+  | section16AppealReview
+  | section20ScheduleAmendments
   | section17Offences
   | section18Reporting
   | section18ADirectivesForClerks
@@ -99,12 +100,13 @@ def dva2021AmendmentMap : List DVA2021AmendmentMapEntry :=
   , ⟨18,[.section12Jurisdiction]⟩
   , ⟨19,[.section13Service]⟩
   , ⟨20,[.section15Costs]⟩
-  , ⟨21,[.section16Regulations]⟩
+  , ⟨21,[.section16AppealReview]⟩
   , ⟨22,[.section17Offences]⟩
   , ⟨23,[.section18Reporting]⟩
   , ⟨24,[.section18ADirectivesForClerks,.section18BDepartmentalDirectives]⟩
   , ⟨25,[.section19RegulationsAndPrescribedMatters]⟩
   , ⟨26,[.section19AParliamentarySubmissionAndFailureReports]⟩
+  , ⟨27,[.section20ScheduleAmendments]⟩
   ]
 
 /-- Commencement is recorded against each operative amendment section,
@@ -143,10 +145,11 @@ def dva2021AmendmentCommencements : List DVA2021AmendmentCommencement :=
   , ⟨24,some ⟨2023,4,14⟩,.fixedDate⟩
   , ⟨25,some ⟨2023,4,14⟩,.fixedDate⟩
   , ⟨26,some ⟨2022,1,28⟩,.onPublication⟩
+  , ⟨27,some ⟨2023,4,14⟩,.fixedDate⟩
   ]
 
-theorem dva2021_commencement_map_has_25_sections :
-    dva2021AmendmentCommencements.length = 25 := by decide
+theorem dva2021_commencement_map_has_26_sections :
+    dva2021AmendmentCommencements.length = 26 := by decide
 
 theorem dva2021_commencement_map_aligns_with_amendment_map :
     dva2021AmendmentCommencements.map (fun e => e.amendmentActSection) =
@@ -164,17 +167,31 @@ theorem dva2021_section26_commenced_on_publication :
       entry.commencementDate = some ⟨2022,1,28⟩ ∧
       entry.commencementMode = .onPublication := by decide
 
+theorem dva2021_section27_commenced_on_general_date :
+    ∃ entry ∈ dva2021AmendmentCommencements,
+      entry.amendmentActSection = 27 ∧
+      entry.commencementDate = some ⟨2023,4,14⟩ ∧
+      entry.commencementMode = .fixedDate := by decide
+
+theorem dva2021_section21_maps_to_appeal_review :
+    (dva2021AmendmentMap.find? (fun e => e.amendmentActSection = 21)).map
+      (fun e => e.principalActTargets) = some [.section16AppealReview] := by decide
+
+theorem dva2021_section27_maps_to_section20_schedule :
+    (dva2021AmendmentMap.find? (fun e => e.amendmentActSection = 27)).map
+      (fun e => e.principalActTargets) = some [.section20ScheduleAmendments] := by decide
+
 theorem dva2021_section25_commenced_on_general_date :
     ∃ entry ∈ dva2021AmendmentCommencements,
       entry.amendmentActSection = 25 ∧
       entry.commencementDate = some ⟨2023,4,14⟩ ∧
       entry.commencementMode = .fixedDate := by decide
 
-theorem dva2021_amendment_map_has_25_amending_sections :
-    dva2021AmendmentMap.length = 25 := by decide
+theorem dva2021_amendment_map_has_26_amending_sections :
+    dva2021AmendmentMap.length = 26 := by decide
 
-theorem dva2021_amendment_map_covers_29_principal_act_targets :
-    (dva2021AmendmentMap.flatMap (fun e => e.principalActTargets)).length = 29 := by decide
+theorem dva2021_amendment_map_covers_30_principal_act_targets :
+    (dva2021AmendmentMap.flatMap (fun e => e.principalActTargets )).length = 30 := by decide
 
 theorem dva2021_section10_inserts_5a_5b_5c :
     (dva2021AmendmentMap.find? (fun e => e.amendmentActSection = 10)).map
