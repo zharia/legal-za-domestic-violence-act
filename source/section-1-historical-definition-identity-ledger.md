@@ -66,3 +66,22 @@ The 2021 replacement deletes three original defined-term identities (“arm”, 
 - Proclamation R.97, commencement of Act 116 of 1998: https://www.gov.za/documents/domestic-violence-act
 - Proclamation R.41, commencement of Act 31 of 2008: https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf
 - Proclamation R.117, commencement of Act 14 of 2021: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
+
+
+## Exact unchanged-definition collation tranche — 20 December 2026
+
+The following seven original definitions were compared against the original Gazette page images and the text enacted by Act 14 of 2021 s 2. Their operative wording is unchanged; no intermediate Act 31/2008 operation applies to them.
+
+| Defined term | Original Gazette text locator | Act 14/2021 s 2 locator | Result |
+|---|---|---|---|
+| clerk of the court | GG 19537, printed p. 2 | GG 45824, printed p. 4 | Exact wording retained: appointment under s 13 of the Magistrates’ Courts Act, 1944 (Act No. 32 of 1944), including an assistant clerk appointed under that provision. |
+| complainant | GG 19537, printed p. 2 | GG 45824, printed p. 6 | Exact wording retained: any person who is or has been in a domestic relationship with a respondent and has been or allegedly has been subjected to domestic violence, including a child in the complainant’s care. |
+| member of the South African Police Service | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: any member as defined in s 1 of the South African Police Service Act, 1995 (Act No. 68 of 1995). |
+| peace officer | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: a peace officer as defined in s 1 of the Criminal Procedure Act, 1977 (Act No. 51 of 1977). |
+| prescribed | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: prescribed in terms of a regulation made under s 19. |
+| protection order | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: an order issued under s 5 or 6, with the s 6 exclusion of an interim protection order. |
+| sheriff | GG 19537, printed p. 6 | GG 45824, printed p. 16 | Exact wording retained: sheriff appointed under s 2(1) of the Sheriffs Act, 1986 (Act No. 90 of 1986), or an acting sheriff appointed under s 5(1) of that Act. |
+
+The original folio images and the complete Act 14 s 2 page-image sequence were inspected. The comparison is at the full definition-text level for these seven terms, not merely a conclusion that no amendment markup appears. “This Act” is not included in this tranche because the 2021 amendment markup records a punctuation operation there; its operative reading is addressed separately in the paragraph-level collation.
+
+**Disposition:** seven of the 24 original identities now have an explicit exact-text retained-definition comparison. The remaining original identities are addressed by the historical operation matrix and paragraph-level delta classification, but the full character-level redline of materially revised definitions remains open. No Lean semantics or tests changed.
