@@ -1223,3 +1223,8 @@ Original GG 19537 folio 20 was collated for these three retained units. Act 1/20
 | Proclamation R.41/2010 | GG 33448, printed p. 3 | Commencement fixed at 9 August 2010. | No date gap identified for the 2008 “court” interval. |
 
 The page-image inspection and source wording are recorded in `source/section-1-statutory-text-collation.md`; the three-version interval comparison is in `source/section-1-court-definition-exact-lineage.md`. This closes the 2008 DVA-row image check only. A1 remains open.
+
+
+## Section 1 historical identity traceability — 20 December 2026
+
+The original 24 defined-term identities are now mapped in `source/section-1-historical-definition-identity-ledger.md` to their original Gazette folios, the sole 2008 DVA s 1 amendment, and the 2021 whole-section replacement operations. This is source/version identity traceability, not the completed bidirectional source-to-Lean crosswalk. The detailed paragraph-level changes and known enacted-text/consolidation discrepancies remain in `source/section-1-statutory-text-collation.md`; A1's character-level and Act-wide retained-text redlines remain open.
