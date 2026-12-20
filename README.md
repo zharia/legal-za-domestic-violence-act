@@ -423,3 +423,6 @@ Section 16's appeal/review incorporation is represented as applying the provisio
 
 
 **Latest A5 increment (20 December 2026):** section 1 clerk qualification is now linked to the operative clerk duties in ss 4, 4A, 5, 10 and 13. See the [institutional definitions audit](source/section-1-institutional-repository-definitions.md), [zero-hit definition-use disposition](source/section-1-zero-hit-definition-use-disposition.md), and [traceability](docs/TRACEABILITY.md). A5 remains partial; this bounded link does not close the complete definition-to-use reconciliation.
+
+
+**Additional A5 cross-reference:** the section 1 electronic-disclosure definition is now linked to the section 5B(1) provider-direction gateway. The [electronic-disclosure audit](source/section-1-electronic-disclosure-emergency-relief-audit.md) and [traceability record](docs/TRACEABILITY.md) describe the bounded link and its remaining limits. A5 remains partial.
