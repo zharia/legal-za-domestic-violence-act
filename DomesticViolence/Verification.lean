@@ -4577,13 +4577,13 @@ example (f : Section1ThirdPartyHarassmentRemedyFacts)
 
 example :
     Section1ConcurrentApplicationRouteAvailable
-      { complainant := 1, paragraphAApplicationQualifies := True,
+      { complainant := 1, paragraphAApplicationMadeAndQualifies := True,
         section4ApplicationMade := True,
         applicationsMadeSimultaneously := True } := by
   simp [Section1ConcurrentApplicationRouteAvailable]
 
 example (f : Section1ConcurrentApplicationFacts)
-    (h : ¬ f.paragraphAApplicationQualifies) :
+    (h : ¬ f.paragraphAApplicationMadeAndQualifies) :
     ¬ Section1ConcurrentApplicationRouteAvailable f := by
   intro hAvailable
   exact h hAvailable.1
