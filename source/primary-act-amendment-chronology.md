@@ -124,7 +124,7 @@ Primary evidence:
 
 ## Remaining chronology work
 
-A2 remains open for a complete provision-by-provision comparison against every amending instrument, the exact historical text for each affected provision, all commencement proclamations and savings/transitional clauses, and a historical interval model. The table is a verified high-level chronology, not the complete redline.
+Historical status at the time of this entry: A2 remained open. This status was superseded on 20 December 2026 by `source/dva-provision-version-interval-register.md`, which completes the documentary provision-version index within the bounded five-amending-Act corpus. The chronology remains a high-level event record; A1's separate word-for-word Gazette redline and page-image closure remain open.
 
 A1 remains open for a complete reconstructed current Act text and paragraph-level disposition. The current official consolidation is not a current consolidation through 2026: it is expressly updated only to 14 April 2023. The 2024 amendment overlay is therefore mandatory; no claim is made that the official consolidation is complete.
 
