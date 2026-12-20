@@ -600,11 +600,19 @@ inductive PhysicalAbuseMechanism
   | threatToWithholdMedication
   deriving DecidableEq, Repr
 
-/-- The physical-abuse definition is complainant-directed. The absence-of-consent
-condition attaches to the three substance-administration alternatives only. -/
+inductive PhysicalAbuseSubstanceClass
+  | drugDefinedByDrugsAndDrugTraffickingAct
+  | scheduledSubstanceAffectingJudgementOrHarmful
+  | harmfulChemicalOrOtherSubstance
+  deriving DecidableEq, Repr
+
+/-- The physical-abuse definition is complainant-directed. Substance
+administration additionally requires a qualifying statutory substance and
+absence of consent; the other listed mechanisms have no consent qualifier. -/
 structure PhysicalAbuseFacts where
   mechanism : PhysicalAbuseMechanism
   directedAtComplainant : Prop
+  substanceClass : Option PhysicalAbuseSubstanceClass
   substanceAdministrationWithoutConsent : Prop
 
 def PhysicalAbuseQualifies (f : PhysicalAbuseFacts) : Prop :=
@@ -612,7 +620,8 @@ def PhysicalAbuseQualifies (f : PhysicalAbuseFacts) : Prop :=
     match f.mechanism with
     | .nonConsensualHarmfulSubstanceAdministration
     | .attemptedAdministration
-    | .threatenedAdministration => f.substanceAdministrationWithoutConsent
+    | .threatenedAdministration =>
+        f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome
     | _ => True
 
 inductive EconomicAbuseMechanism
@@ -623,14 +632,17 @@ inductive EconomicAbuseMechanism
   | coercionToSignFinancialManagementDocument
   deriving DecidableEq, Repr
 
-/-- Each economic-abuse route retains its own statutory qualifier. The
-deprivation limb requires legal entitlement or necessity; disposal/use
-require lack of permission; coercion routes remain separate alternatives. -/
+/-- Each economic-abuse route retains its own statutory qualifier. Deprivation
+requires resources legally due or necessary; disposal requires household
+effects or other property in which the complainant has an interest plus no
+permission; use requires financial resources plus no permission. -/
 structure EconomicAbuseFacts where
   mechanism : EconomicAbuseMechanism
   deprivationOfResourcesOccurred : Prop
-  resourcesLegallyDueOrRequiredByNecessity : Prop
-  disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred : Prop
+  resourcesLegallyDueUnderLaw : Prop
+  resourcesRequiredOutOfNecessity : Prop
+  disposalOfHouseholdEffectsOccurred : Prop
+  disposalOfOtherPropertyInWhichComplainantHasInterestOccurred : Prop
   disposalWithoutComplainantPermission : Prop
   useOfComplainantFinancialResourcesOccurred : Prop
   useWithoutComplainantPermission : Prop
@@ -640,9 +652,11 @@ structure EconomicAbuseFacts where
 def EconomicAbuseQualifies (f : EconomicAbuseFacts) : Prop :=
   match f.mechanism with
   | .deprivationOfLegallyDueOrNecessaryResources =>
-      f.deprivationOfResourcesOccurred ∧ f.resourcesLegallyDueOrRequiredByNecessity
+      f.deprivationOfResourcesOccurred ∧
+        (f.resourcesLegallyDueUnderLaw ∨ f.resourcesRequiredOutOfNecessity)
   | .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest =>
-      f.disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred ∧
+      (f.disposalOfHouseholdEffectsOccurred ∨
+        f.disposalOfOtherPropertyInWhichComplainantHasInterestOccurred) ∧
       f.disposalWithoutComplainantPermission
   | .unauthorisedUseOfFinancialResources =>
       f.useOfComplainantFinancialResourcesOccurred ∧ f.useWithoutComplainantPermission
