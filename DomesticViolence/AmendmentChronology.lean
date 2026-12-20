@@ -107,6 +107,69 @@ def dva2021AmendmentMap : List DVA2021AmendmentMapEntry :=
   , ⟨26,[.section19AParliamentarySubmissionAndFailureReports]⟩
   ]
 
+/-- Commencement is recorded against each operative amendment section,
+rather than inferred from the Act-wide event. Section 26 (inserting DVA
+s 19A) commenced on publication; section 12 (inserting DVA s 6A) remains
+proclamation-gated; the other 23 provisions commenced on 14 April 2023. -/
+structure DVA2021AmendmentCommencement where
+  amendmentActSection : Nat
+  commencementDate : Option LegalDate
+  commencementMode : CommencementMode
+  deriving DecidableEq, Repr
+
+def dva2021AmendmentCommencements : List DVA2021AmendmentCommencement :=
+  [ ⟨2,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨3,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨4,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨5,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨6,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨7,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨8,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨9,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨10,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨11,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨12,none,.proclamationOutstanding⟩
+  , ⟨13,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨14,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨15,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨16,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨17,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨18,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨19,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨20,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨21,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨22,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨23,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨24,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨25,some ⟨2023,4,14⟩,.fixedDate⟩
+  , ⟨26,some ⟨2022,1,28⟩,.onPublication⟩
+  ]
+
+theorem dva2021_commencement_map_has_25_sections :
+    dva2021AmendmentCommencements.length = 25 := by decide
+
+theorem dva2021_commencement_map_aligns_with_amendment_map :
+    dva2021AmendmentCommencements.map (fun e => e.amendmentActSection) =
+      dva2021AmendmentMap.map (fun e => e.amendmentActSection) := by decide
+
+theorem dva2021_section12_remains_uncommenced :
+    ∃ entry ∈ dva2021AmendmentCommencements,
+      entry.amendmentActSection = 12 ∧
+      entry.commencementDate = none ∧
+      entry.commencementMode = .proclamationOutstanding := by decide
+
+theorem dva2021_section26_commenced_on_publication :
+    ∃ entry ∈ dva2021AmendmentCommencements,
+      entry.amendmentActSection = 26 ∧
+      entry.commencementDate = some ⟨2022,1,28⟩ ∧
+      entry.commencementMode = .onPublication := by decide
+
+theorem dva2021_section25_commenced_on_general_date :
+    ∃ entry ∈ dva2021AmendmentCommencements,
+      entry.amendmentActSection = 25 ∧
+      entry.commencementDate = some ⟨2023,4,14⟩ ∧
+      entry.commencementMode = .fixedDate := by decide
+
 theorem dva2021_amendment_map_has_25_amending_sections :
     dva2021AmendmentMap.length = 25 := by decide
 
