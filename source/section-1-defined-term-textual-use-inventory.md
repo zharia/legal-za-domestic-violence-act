@@ -80,3 +80,9 @@ This tranche establishes a reproducible location index for all 52 defined-term l
 5. repeat the classification against primary amending instruments wherever the comparison text's currency is not established.
 
 The source/version gates remain open: A1/A2 still lack a complete Act-wide paragraph reconstruction and full commencement/transitional disposition; A3's section 6A status remains awaiting express commencement evidence, subject to the dated bounded search recorded in U-010. U-053 and U-054 remain unresolved. No character-level redline, transcription pass, or adjacent-statute formalisation was undertaken in this increment.
+
+## First-pass disposition of terms with no exact literal hit — 20 December 2026
+
+The zero-hit rows above have now been classified in source/section-1-zero-hit-definition-use-disposition.md. The classification distinguishes (i) constituent forms used through the umbrella definition of “domestic violence”; (ii) terms used internally by other section 1 definitions, including functionary, domestic relationship and related person; and (iii) false negatives caused by shortened or inflected operative wording, including “clerk” and the disclosure verbs.
+
+This is not a complete use reconciliation. The review identified four concrete gaps in the inspected Definitions module: physical abuse, economic abuse, harassment and spiritual abuse have category/mechanism enumerations but no dedicated qualifying-facts predicate. Their existence in ViolenceForm or a mechanism enum is not sufficient proof of the detailed statutory definition. Functionary-route linkage and the complete mapping of all domestic-violence forms also remain to be checked. A5 remains partial.
