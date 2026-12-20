@@ -161,23 +161,24 @@ The source texts establish the provisions and dates but do not settle these case
 
 Source record: `source/transitional-and-savings-effects-register.md`.
 
-## U-057 — Section 1 violence-form predicates incomplete (20 December 2026)
+## U-057 — RESOLVED: section 1 violence-form qualification predicates (20 December 2026)
 
-**Severity:** High  
+**Severity at discovery:** High  
 **Category:** A5 definition-to-model completeness  
-**Anchors:** DVA s 1(1), especially the constituent forms within the definition of “domestic violence”.
+**Anchors:** DVA s 1(1), constituent forms within the definition of “domestic violence”.
 
-The A5 zero-hit classification in `source/section-1-zero-hit-definition-use-disposition.md` inspected `DomesticViolence/Model.lean` and `DomesticViolence/Definitions.lean`. The initial four-term gap has been partly resolved. Physical abuse and economic abuse now have dedicated fact structures and qualifying predicates, with adversarial regressions. Two constituent terms remain represented only by category/mechanism enumeration without a dedicated qualifying-facts predicate:
+The initial audit found four categories represented only by ViolenceForm/mechanism enums: physical abuse, economic abuse, harassment and spiritual abuse. This was a genuine semantic coverage gap because an enum alone did not encode the statutory qualifying conditions.
 
-- harassment — HarassmentMechanism only;
-- spiritual abuse — SpiritualAbuseMechanism only.
+**Resolution implemented:**
+- Physical abuse now requires complainant-directed conduct; substance-administration alternatives additionally require a qualifying statutory substance class and absence of consent.
+- Economic abuse now preserves all five statutory routes and their distinct legal-entitlement/necessity, property-interest/permission, unauthorised-use and coercion conditions.
+- Harassment now preserves the special unreasonableness and belief-of-harm threshold for following/loitering, complainant-only routes, unreasonable property interference, and distinct disclosure effects for communications to the complainant and to another person.
+- Spiritual abuse now requires complainant-directed conduct across its alternatives; hatred advocacy also requires the religious/spiritual-belief nexus and incitement to cause harm. Prevention of constitutional freedom/external manifestation and manipulation to justify/rationalise abuse remain separate routes.
+- DomesticViolenceFormEvidence maps all sixteen constituent evidence constructors to the corresponding ViolenceForm value. DomesticViolenceDefinitionQualifies requires form/classification agreement, satisfaction of the constituent predicate, and the separate umbrella harm/reasonable-belief condition.
+- Positive, negative and boundary regressions cover the statutory qualifiers, target restrictions, disclosure-effect distinctions, form mismatch and missing umbrella harm.
 
-The new physical-abuse predicate preserves complainant-directed conduct and the qualifying substance/no-consent conditions for substance-administration alternatives. The new economic-abuse predicate preserves the statutory entitlement-or-necessity, property-interest/no-permission, unauthorised-use and coercion alternatives. Regressions cover positive and negative boundaries.
+**Verification:** exact-head CI passed in [run 50562262392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50562262392) for commit `32c6259552ba0f3f5c2cc5b1a342c4d5ad37d1eb`, including whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory. Two intermediate runs failed because the evolving SpiritualAbuseFacts record shape had not yet been propagated to every Verification example; the missing field was corrected and the final exact-head run passed.
 
-The existence of a category constructor or mechanism enum does not encode all statutory qualification conditions. The umbrella DomesticViolenceAct structure also records form and harm basis, but does not by itself prove that the selected form satisfies its section 1 definition.
+**Disposition:** this specific four-predicate/composition gap is resolved. A5 remains partial: complete 52-term cross-section reconciliation, functionary-route linkage, incorporated-definition version intervals, historical definitions and source discrepancies remain open.
 
-**Disposition:** A5 remains partial. Do not mark these definitions complete on the basis of enum coverage.
-
-**Closure evidence required:** a source-located harassment and spiritual-abuse fact structure and qualification predicate for each statutory limb, positive/negative/boundary regressions, and a composition check proving each qualifying form is correctly connected to the DVA domestic-violence umbrella without adding extra statutory conditions.
-
-Source record: `source/section-1-zero-hit-definition-use-disposition.md`.
+Source records: `source/section-1-zero-hit-definition-use-disposition.md`; `source/section-1-defined-term-textual-use-inventory.md`.
