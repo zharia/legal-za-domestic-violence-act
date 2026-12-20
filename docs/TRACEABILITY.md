@@ -1057,3 +1057,10 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 | s 12(1) | `source/domestic-violence-act-116-of-1998.md`, s 12(1)(a)–(c); substituted by Act 14/2021 s 18, effective 14 April 2023 | `Section12JurisdictionConnection` enumerates all ten complainant/respondent residence, study, business and employment connections plus cause-of-action location; `CourtHasSection12Jurisdiction` requires a non-empty set. | Eleven positive cases, one for each connection; empty-set negative. | Partial; location/court-area fact is represented by the typed connection value; no fact-finding is automated. |
 | s 12(2) | Same source, s 12(2) | `Section12PartyConnectionNoMinimumPeriodRequired` rejects a specific minimum-period requirement. | Positive no-minimum case and negative imposed-period case. | Partial; rule represented for party-based connectors. |
 | s 12(3) | Same source, s 12(3) | `Section12NationwideEnforceability` requires enforceability of an issued order at a location within the Republic. | Positive nationwide case and negative case where an issued order is not enforceable at an in-Republic location. | Partial; does not model execution procedure or cross-border recognition. |
+
+
+### Act 14 of 2021 provision-level commencement — A2
+
+| Amending provision | DVA anchor | Source and commencement | Lean mapping / regression | Status |
+|---|---|---|---|---|
+| Act 14/2021 ss 2–26 | Corresponding 29 DVA amendment targets in the 25-section map | GG 45824; Proclamation R.117/2023; Act 14 s 28(2) | `dva2021AmendmentCommencements` aligned to `dva2021AmendmentMap`; count, sequence, s 12 exception and s 26 publication assertions in `DomesticViolence/AmendmentChronology.lean` | Provision-level commencement states mapped; full historical paragraph intervals and savings effects remain open |
