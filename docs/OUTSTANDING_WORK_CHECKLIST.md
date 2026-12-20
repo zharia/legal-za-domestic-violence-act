@@ -36,6 +36,8 @@ A1 exact historical definition tranche (20 Dec 2026):** added `source/section-1-
 
 A1 remains the active blocker; A3 and A5 remain downstream source tasks. Do not treat the completed A2 index as closure of the combined source-authority gate while A1's full retained-text redline remains open. Freeze new B–E implementation, including further National Instruction, form, regulation and external-statute expansion, until the principal Act text and amendment history are reconciled. Exception: a narrowly scoped dependency may be investigated only where it is indispensable to resolve a named DVA source provision, and the reason must be recorded before implementation.
 
+**A1 section 3A exact collation (20 Dec 2026):** added `source/section-3a-exact-gazette-collation.md` for the new insertion made by Act 14 of 2021 s 6. The complete inserted text, operation, printed p. 22 image check, commencement and current transcription comparison are recorded; no discrepancy was identified. The Criminal Procedure Act s 26 reference is bounded to the DVA cross-reference and is not treated as authority to expand the external-statute workstream. Section 3A is closed for textual collation only; A1 remains open.
+
 **Next concrete tasks:**
 
 1. A1: create a complete primary-source manifest for the original Act and every amending Act; reconcile each Act provision and Schedule item against the official instrument texts; record every discrepancy and its disposition.
