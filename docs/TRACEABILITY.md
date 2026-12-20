@@ -1063,4 +1063,4 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 
 | Amending provision | DVA anchor | Source and commencement | Lean mapping / regression | Status |
 |---|---|---|---|---|
-| Act 14/2021 ss 2–26 | Corresponding 29 DVA amendment targets in the 25-section map | GG 45824; Proclamation R.117/2023; Act 14 s 28(2) | `dva2021AmendmentCommencements` aligned to `dva2021AmendmentMap`; count, sequence, s 12 exception and s 26 publication assertions in `DomesticViolence/AmendmentChronology.lean` | Provision-level commencement states mapped; full historical paragraph intervals and savings effects remain open |
+| Act 14/2021 ss 2–27 | Corresponding 30 DVA amendment targets in the 26-section map | GG 45824; Proclamation R.117/2023; Act 14 s 28(2) | `dva2021AmendmentCommencements` aligned to `dva2021AmendmentMap`; count, sequence, s 12 exception and s 26 publication, s 27 target and commencement assertions in `DomesticViolence/AmendmentChronology.lean` | Provision-level commencement states mapped; full historical paragraph intervals and savings effects remain open |
