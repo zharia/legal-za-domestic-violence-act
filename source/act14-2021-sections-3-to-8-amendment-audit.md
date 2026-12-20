@@ -106,3 +106,10 @@ No general Criminal Procedure Act formalisation is undertaken. The narrow s 3A c
 Created `source/section-4-exact-gazette-collation.md`. It records the complete original s 4 (GG 19537, printed p. 8), the full Act 14/2021 s 7 replacement and omission/insertion operations (GG 45824, printed pp. 22–24), and the current operative wording. The original page image and both amending pages were visually inspected. The current working transcription matches the enacted replacement within this provision; no correction was required.
 
 The collation isolates the material changes to ex parte and electronic filing, the expanded applicant class and revised consent exceptions, the child terminology, the out-of-hours harm test, and the repository/submission duties. Subsection (6) is retained. This closes the s 4 textual tranche only; s 4A and the wider A1 redline remain open.
+
+
+## Exact section 4A insertion collation — 20 December 2026
+
+Created `source/section-4a-exact-gazette-collation.md`. Act 14/2021 s 8 inserts a new DVA s 4A after s 4; there is no prior s 4A text in the original Act. The complete twelve-subsection insertion was checked against the official Gazette text layer and the page images for printed pp. 24 and 26, including the continuation of subsection (6) across the page break. The current working transcription matches; no textual discrepancy was identified.
+
+The collation records the applicant/timing gateways, filing and evidence process, conjunctive issuance threshold, station-commander/SAPS monitoring powers, limits on entry and force, confidential Annexure, service and repository duties, end-of-period report and national-instructions requirement. It expressly preserves the distinction between discretionary issuance and the conjunctive factual threshold. This closes the s 4A source-text tranche only; the wider A1 and source-to-model reconciliation remain open.
