@@ -285,3 +285,8 @@ Compile-time assertions check the 26-entry count, alignment with the amendment m
 **Boundary:** this closes the missing provision-level commencement annotation for the 2021 amendment map. It does not establish all historical consolidated wording, paragraph-level effective intervals for every retained passage, or transitional/savings effects. A1/A2 remain open.
 
 **Transitional and savings cross-reference:** the source-based disposition of DVA s 21, Act 31/2008 s 9, Act 1/2011 s 35(6), DVA s 5C and the later amendment-version boundaries is recorded in `source/transitional-and-savings-effects-register.md`. This is a bounded transition register; it does not resolve case-specific retroactivity or close A1/A2.
+
+
+### Proclamation R.41 publication-date provenance — U-054 resolved (20 December 2026)
+
+The official facsimile for Proclamation R.41, GG 33448, bears the printed header date 2 August 2010. The South African Government notices archive independently lists “Jurisdiction of Regional Courts Amendment Act: Commencement G 33448 RG 9350” under Proclamation P 41 dated 2 August 2010. The conflicting 6 August value appears in the Government Act landing-page citation and later Juta-rendered commencement tables. The facsimile and Government notices index are the stronger contemporaneous official evidence; the best-supported publication date is 2 August 2010. The proclamation expressly fixes **9 August 2010** as commencement, unaffected by the metadata discrepancy. U-054 is closed as an unresolved issue, while the conflicting 6 August metadata remains recorded for provenance. Source note: `source/act31-2008-dva-court-definition-audit.md`.
