@@ -1130,3 +1130,7 @@ This source record is not yet a paragraph-level source-to-Lean crosswalk: it doe
 | Act 31 of 2008 s 11(1); Proclamation R.41 | Proclamation dated 1 August 2010 expressly fixes commencement at 9 August 2010. | Effective date verified and unaffected by the publication metadata discrepancy. |
 
 The 6 August date remains visible in the Government Act landing-page citation and Juta-rendered commencement tables, but is outweighed by the contemporaneous facsimile and the Government's dated notices index. U-054 is closed as an unresolved issue; the conflicting metadata is retained as a provenance note. Detailed evidence: `source/act31-2008-dva-court-definition-audit.md`.
+
+## Section 5B(10)(b) source-text correction — 20 December 2026
+
+Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18), s 10 inserting DVA s 5B(10)(b), confirms the phrase “taken into consideration”. The comparison transcription's line-wrapped “taken int consideration” has been corrected. Source record: `source/section-5b-transcription-correction.md`. This is textual provenance, not a new semantic predicate or Lean mapping; no code change was required.
