@@ -63,10 +63,14 @@ This table is deliberately scoped to the actual statutory units named in each no
 | Act 14/2021 | ss 2–27, DVA ss 1–20 and Schedule, GG 45824 | Provision map; amendment audits ss 3–8, 9–18, 19–28; s 20/Schedule audit; individual section audits | Complete visual/page-level and token-level redline of every DVA-targeting amendment clause. Existing full s 1 image sequence and targeted page tranches do not certify all amendment pages. |
 | Act 15/2023 | s 19, DVA s 17(1)(d), GG 50430 | `judicial-matters-amendment-act-15-2023-domestic-violence.md` | Complete image and exact-text collation of the substitution clause and current working paragraph, including commencement notation. |
 
+
+
+**Page-image evidence index:** `a1-gazette-page-image-coverage-register.md` now records only those printed pages for which existing audits expressly document image inspection. It identifies Act 14/2021 printed pp. 30, 32, 34, 36 and 38 as not yet evidenced by page-image inspection in the ss 9–18 tranche (p. 36 has a text-layer/page-locator correction only). It also separates page-image inspection from the still-unfinished token-level redline. This is a coverage register, not a completion claim.
+
 ## 5. A1 closure blockers
 
 1. **s 1 historical redline:** complete the identity-by-identity, word-for-word comparison of all 24 original definitions against their 2021 dispositions, preserving the 2010 “court” substitution as a distinct interval. The 2008 Schedule row's page image has been checked; the existing paragraph-level delta classification is not yet a full text redline.
-2. **Amending-instrument page-image audit:** complete and record page-image verification for every Gazette page carrying a DVA-targeting amendment clause or Schedule row across all five amending Acts. Do not infer visual verification from OCR, a section audit, or the presence of a PDF link.
+2. **Amending-instrument page-image audit:** complete and record page-image verification for every Gazette page carrying a DVA-targeting amendment clause or Schedule row across all five amending Acts. The page coverage register identifies the outstanding Act 14/2021 ss 9–18 pages (printed pp. 30, 32, 34, 36 and 38). Do not infer visual verification from OCR, a section audit, or the presence of a PDF link.
 3. **Full token-level amendment redline:** reconcile every insertion, deletion, substitution, renumbering and retained fragment against `source/domestic-violence-act-116-of-1998.md`; include all punctuation/paragraph structure where the promulgated text makes it operative.
 4. **Original/current retained-text completeness:** extend the existing bounded collation records to every retained provision fragment not yet explicitly listed in section 3.
 5. **Discrepancy and source-currency closure:** every discovered discrepancy must link to its source page, corrected transcription, exact version interval and disposition. The 20 December 2026 currency check is bounded and does not establish universal absence of later Gazette material.
