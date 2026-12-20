@@ -1964,3 +1964,14 @@ Added `source/section-1-defined-term-textual-use-inventory.md`, a 52-term candid
 The README's stale active-workstream statement has been corrected: A5 is again the active priority, with A1/A2 source reconstruction and A3 commencement qualification visible as dependencies. The established scope boundary remains in force: no character-level reconstruction, no further B8 work, and no expansion into external statutes.
 
 **Verification boundary:** documentation/source-index change only; no Lean declarations or proofs changed. The 52-term inventory was generated from the current matrix and comparison text. It is not a legal completeness finding and does not close A5. U-053, U-054 and U-010 remain open.
+
+
+## 20 December 2026 — A2 provision-level commencement map
+
+- **Checklist:** A2 (amendment chronology); cross-cutting source/commencement control for Act 14 of 2021 ss 2–26.
+- **Implemented:** added `DVA2021AmendmentCommencement` and `dva2021AmendmentCommencements` in `DomesticViolence/AmendmentChronology.lean`. All 25 amending sections now have explicit commencement metadata. The list is proved to align section-for-section with `dva2021AmendmentMap`.
+- **Legal distinctions preserved:** Act 14 s 12 (DVA s 6A) remains without a commencement date and is marked proclamation-outstanding; Act 14 s 26 (DVA s 19A) commenced on publication on 28 January 2022; the other 23 amendment sections commenced on 14 April 2023 under Proclamation R.117/2023.
+- **Regressions added:** 25-entry count; exact section-sequence alignment; s 12 no-date/proclamation state; s 26 publication commencement; ordinary 14 April 2023 commencement.
+- **Documentation:** `source/primary-act-amendment-chronology.md`, `docs/OUTSTANDING_WORK_CHECKLIST.md` and `docs/TRACEABILITY.md` updated.
+- **Code commit:** `e767e27494a8929d305d718bae215f49e78e8e47`.
+- **Verification boundary:** Lean/CI has not yet been observed on the final repository head. No build pass is claimed. A1/A2 remain open for full historical text, retained-paragraph intervals and transitional/savings treatment; A5 remains partial and no B8 work was added.
