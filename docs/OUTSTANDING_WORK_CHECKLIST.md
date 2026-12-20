@@ -562,3 +562,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **Checklist status reconciliation (20 Dec 2026):** older progress entries that say “A1/A2 remain open” or “A2 remains partial” are historical snapshots and are superseded for A2 source-index scope by the completion entry above. A2's documentary chronology/interval register is complete within the five identified amending Acts. A1 remains open. The phrase “accepted source-verification basis” has been corrected: existing audits are reusable evidence but do not waive complete retained-text reconciliation.
+
+
+**A1 — retained-text collation for DVA ss 2, 7 and 8 (20 Dec 2026):** created source/sections-2-8-retained-text-collation.md. Compared original GG 19537 folios 6, 12 and 14 with the current working text for s 2(a)–(b), s 7(3), (4), (6)(a)–(b), and s 8(2)–(3); checked Act 14 ss 3, 13 and 14 to confirm the amendment boundaries. No discrepancy was identified in these seven retained units. This is a bounded increment only; the other retained text and the complete redline remain outstanding. A1 remains open.
