@@ -112,7 +112,7 @@ def dva2021AmendmentMap : List DVA2021AmendmentMapEntry :=
 /-- Commencement is recorded against each operative amendment section,
 rather than inferred from the Act-wide event. Section 26 (inserting DVA
 s 19A) commenced on publication; section 12 (inserting DVA s 6A) remains
-proclamation-gated; the other 23 provisions commenced on 14 April 2023. -/
+proclamation-gated; the other 24 provisions commenced on 14 April 2023. -/
 structure DVA2021AmendmentCommencement where
   amendmentActSection : Nat
   commencementDate : Option LegalDate
@@ -242,6 +242,51 @@ def dvaPrimaryAmendmentLinks : List DVAPrimaryAmendmentLink :=
       "Schedule 1, item 1(b)", "DVA s 18(5)(c)–(d)", ⟨2012,4,1⟩,
       none, none,
       "https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 19", "DVA s 13(1)", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 20", "DVA s 15", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 21", "DVA s 16", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 22", "DVA s 17(1)(a)-(c)", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 22", "DVA s 17(1)(d), affidavit-only version", ⟨2023,4,14⟩,
+      some ⟨2024,4,3⟩,
+      some "Judicial Matters Amendment Act 15 of 2023, s 19",
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 23(a)", "DVA s 18(1)-(2)", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 23(b)", "DVA s 18(4)(a)", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 24", "DVA ss 18A-18B", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 25", "DVA s 19", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 26", "DVA s 19A", ⟨2022,1,28⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
+  , ⟨"Domestic Violence Amendment Act 14 of 2021",
+      "s 27", "DVA s 20 and Schedule", ⟨2023,4,14⟩,
+      none, none,
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf"⟩
   , ⟨"Judicial Matters Amendment Act 15 of 2023",
       "s 19", "DVA s 17(1)(d)", ⟨2024,4,3⟩,
       none, none,
@@ -249,7 +294,7 @@ def dvaPrimaryAmendmentLinks : List DVAPrimaryAmendmentLink :=
   ]
 
 theorem dva_primary_amendment_link_count :
-    dvaPrimaryAmendmentLinks.length = 6 := by decide
+    dvaPrimaryAmendmentLinks.length = 18 := by decide
 
 theorem dva_2003_amendment_links_family_advocate_investigation :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
@@ -302,6 +347,58 @@ theorem dva_2011_section18_4a_historical_interval :
       link.effectiveDate = ⟨2012,4,1⟩ ∧
       link.effectiveUntilExclusive = some ⟨2023,4,14⟩ ∧
       link.supersededBy = some "Domestic Violence Amendment Act 14 of 2021, s 23(b)" := by decide
+
+theorem dva_2021_section13_service_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 19" ∧ link.dvaProvision = "DVA s 13(1)" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section15_costs_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 20" ∧ link.dvaProvision = "DVA s 15" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section16_appeal_review_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 21" ∧ link.dvaProvision = "DVA s 16" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section17_affidavit_only_interval :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.dvaProvision = "DVA s 17(1)(d), affidavit-only version" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ ∧
+      link.effectiveUntilExclusive = some ⟨2024,4,3⟩ ∧
+      link.supersededBy = some "Judicial Matters Amendment Act 15 of 2023, s 19" := by decide
+
+theorem dva_2021_section18_1_2_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 23(a)" ∧ link.dvaProvision = "DVA s 18(1)-(2)" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section18_4a_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 23(b)" ∧ link.dvaProvision = "DVA s 18(4)(a)" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section18a_18b_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 24" ∧ link.dvaProvision = "DVA ss 18A-18B" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section19_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 25" ∧ link.dvaProvision = "DVA s 19" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
+
+theorem dva_2021_section19a_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 26" ∧ link.dvaProvision = "DVA s 19A" ∧
+      link.effectiveDate = ⟨2022,1,28⟩ := by decide
+
+theorem dva_2021_section20_schedule_version_link :
+    ∃ link ∈ dvaPrimaryAmendmentLinks,
+      link.amendingProvision = "s 27" ∧ link.dvaProvision = "DVA s 20 and Schedule" ∧
+      link.effectiveDate = ⟨2023,4,14⟩ := by decide
 
 theorem dva_2024_amendment_links_section17_false_statement :
     ∃ link ∈ dvaPrimaryAmendmentLinks,
