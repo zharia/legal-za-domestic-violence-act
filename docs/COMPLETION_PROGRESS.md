@@ -2337,6 +2337,10 @@ This is a bounded retained-text tranche. It does not close the character-level r
 Compared Act 14/2021 printed pp. 30, 32, 34, 36 and 38 page images with the current transcription of the s 5 continuation and inserted ss 5A–5C. The text and nested paragraph structure were checked; no new discrepancy was found. Page 36 confirms the correction of “taken int consideration” to “taken into consideration”. Evidence and scope limits: `source/section-5a-5c-gazette-page-image-collation.md`. No Lean code or tests changed.
 
 
+## A1 section 3 exact Gazette collation — 20 December 2026
+
+Created `source/section-3-exact-gazette-collation.md`. The original s 3 and the complete Act 14/2021 s 5 replacement were compared, including the exact omission markup, subsection (1), the mandatory arrest subsection (2), and the non-SAPS peace-officer duties in subsection (3). The current working transcription matches. The Gazette's grammatically unusual wording in subsection (2) is deliberately preserved. No correction was required; no Lean code or tests changed.
+
 ## A1 section 2 exact Gazette collation — 20 December 2026
 
 Created `source/section-2-exact-gazette-collation.md`. The complete original section 2, the retained paragraphs (a) and (b), and the Act 14/2021 s 3 replacement of paragraph (c) were reconciled against the Gazette. The current text matches the enacted wording, including the “his or her” to “their” substitution. No correction was required. Section 2's textual collation is closed; no Lean code or tests changed.
