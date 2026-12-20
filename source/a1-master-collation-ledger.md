@@ -58,14 +58,14 @@ This table is deliberately scoped to the actual statutory units named in each no
 | Instrument | DVA-targeting provision / locator | Existing source audit | Remaining A1 requirement |
 |---|---|---|---|
 | Act 55/2003 | s 19; DVA s 5(1A), GG 26206 | `act55-2003-and-act1-2011-dva-amendment-audit.md`; ss 4–6 lineage | Verify every amended page image and exact insertion markup against the full working text; retain the later 2023 displacement interval. |
-| Act 31/2008 | Schedule 1 item 1, DVA s 1 “court”, GG 31579 | `act31-2008-dva-court-definition-audit.md` | Complete historical definition word-for-word redline and full relevant Schedule-page image verification. |
+| Act 31/2008 | Schedule 1 item 1, DVA s 1 “court”, GG 31579 | `act31-2008-dva-court-definition-audit.md` | Complete historical definition word-for-word redline; the DVA row on GG 31579 printed p. 5 has now been image-checked (see `section-1-statutory-text-collation.md`). |
 | Act 1/2011 | Schedule 1 item 1(a)–(b), DVA s 18(4), s 18(5)(c)–(d), GG 34298 | `act55-2003-and-act1-2011-dva-amendment-audit.md`; s 18 correction notes | Paragraph-level redline of both replaced units and every relevant Gazette page image, including exact amendment markup. |
 | Act 14/2021 | ss 2–27, DVA ss 1–20 and Schedule, GG 45824 | Provision map; amendment audits ss 3–8, 9–18, 19–28; s 20/Schedule audit; individual section audits | Complete visual/page-level and token-level redline of every DVA-targeting amendment clause. Existing full s 1 image sequence and targeted page tranches do not certify all amendment pages. |
 | Act 15/2023 | s 19, DVA s 17(1)(d), GG 50430 | `judicial-matters-amendment-act-15-2023-domestic-violence.md` | Complete image and exact-text collation of the substitution clause and current working paragraph, including commencement notation. |
 
 ## 5. A1 closure blockers
 
-1. **s 1 historical redline:** reconstruct all original roman-numbered definitions, the 2010 “court” substitution and the 2021 replacement as distinct versions. Existing current-definition coverage is not a historical text redline.
+1. **s 1 historical redline:** complete the identity-by-identity, word-for-word comparison of all 24 original definitions against their 2021 dispositions, preserving the 2010 “court” substitution as a distinct interval. The 2008 Schedule row's page image has been checked; the existing paragraph-level delta classification is not yet a full text redline.
 2. **Amending-instrument page-image audit:** complete and record page-image verification for every Gazette page carrying a DVA-targeting amendment clause or Schedule row across all five amending Acts. Do not infer visual verification from OCR, a section audit, or the presence of a PDF link.
 3. **Full token-level amendment redline:** reconcile every insertion, deletion, substitution, renumbering and retained fragment against `source/domestic-violence-act-116-of-1998.md`; include all punctuation/paragraph structure where the promulgated text makes it operative.
 4. **Original/current retained-text completeness:** extend the existing bounded collation records to every retained provision fragment not yet explicitly listed in section 3.
