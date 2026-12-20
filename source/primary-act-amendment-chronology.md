@@ -290,3 +290,12 @@ Compile-time assertions check the 26-entry count, alignment with the amendment m
 ### Proclamation R.41 publication-date provenance — U-054 resolved (20 December 2026)
 
 The official facsimile for Proclamation R.41, GG 33448, bears the printed header date 2 August 2010. The South African Government notices archive independently lists “Jurisdiction of Regional Courts Amendment Act: Commencement G 33448 RG 9350” under Proclamation P 41 dated 2 August 2010. The conflicting 6 August value appears in the Government Act landing-page citation and later Juta-rendered commencement tables. The facsimile and Government notices index are the stronger contemporaneous official evidence; the best-supported publication date is 2 August 2010. The proclamation expressly fixes **9 August 2010** as commencement, unaffected by the metadata discrepancy. U-054 is closed as an unresolved issue, while the conflicting 6 August metadata remains recorded for provenance. Source note: `source/act31-2008-dva-court-definition-audit.md`.
+
+### Section 6A — implementation evidence refresh (20 December 2026)
+
+The 2025/2026 Department of Justice Annual Report (SORMA report), reporting progress as at June 2026, records that development of the Integrated Electronic Repository was achieved and Phase 2 development finalised, but that the IER administrator still had to be hired. This is an implementation milestone only. It does not amend Proclamation R.117/2023, which expressly excepted section 6A from the 14 April 2023 commencement event, and it is not a commencement instrument under Act 14 section 28. The Minister's 3 December 2025 National Assembly reply separately continued to describe section 6A as outstanding. No later Gazette proclamation expressly commencing section 6A was located in this targeted review. Keep `commencementDate = none` and the proclamation-gated Lean state unchanged. The evidence does not establish deployment, production acceptance, operational access, or issue of section 6A(3) directives. Detailed source boundary: `source/section-6a-commencement-status-update-2026-12-20.md`.
+
+Sources:
+- Department of Justice 2025/2026 Annual Report, SORMA report, PDF p. 24 / printed p. 20: https://www.justice.gov.za/vg/sxo/SORMA-Report-2025-2026.pdf
+- Ministerial National Assembly replies, 3 December 2025: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html
+- Proclamation R.117/2023, GG 48419: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
