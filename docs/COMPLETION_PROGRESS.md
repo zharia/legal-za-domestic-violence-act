@@ -2323,3 +2323,10 @@ This closes the page-image check for the 2008 DVA-targeting Schedule row. It doe
 Created `source/section-1-historical-definition-identity-ledger.md`. The record maps all 24 original defined terms by original ordinal identity and Gazette folio, identifies the sole Act 31/2008 DVA s 1 operation (the “court” substitution), and records the Act 14/2021 whole-section replacement disposition for each identity. It confirms the three deleted original terms and distinguishes the newly inserted “weapon” definition. Original Gazette printed pp. 2, 4 and 6, the Act 31 Schedule 1 item 1 page, and the full Act 14 s 2 page-image span are recorded as visually inspected in the source notes.
 
 This closes the historical identity/operation mapping subtask. It does not claim a character-level redline of all materially revised definitions, Act-wide retained-text closure, A5 semantic validation or independent legal review. No Lean source or test was changed.
+
+
+## Section 1 unchanged-definition collation — 20 December 2026
+
+Extended the historical section 1 ledger with full-definition comparisons for seven original terms: clerk of the court, complainant, member of the South African Police Service, peace officer, prescribed, protection order and sheriff. The original Gazette wording and Act 14/2021 s 2 wording were compared against the inspected printed page images. No textual change was found in these seven definitions. The “this Act” definition is intentionally excluded because its punctuation is affected by express 2021 amendment markup.
+
+This is a bounded retained-text tranche. It does not close the character-level redline for the materially revised original definitions or A1's Act-wide retained-text criterion. No Lean code or tests changed.
