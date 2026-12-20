@@ -420,3 +420,6 @@ The audit `source/sections-2-and-3-historical-text-lineage-audit.md` now records
 
 
 Section 16's appeal/review incorporation is represented as applying the provisions contemplated in both the Magistrates' Courts Act 1944 and Superior Courts Act 2013 to proceedings under the DVA. The external procedural content remains a bounded dependency; see the B8 checklist and progress ledger.
+
+
+**Latest A5 increment (20 December 2026):** section 1 clerk qualification is now linked to the operative clerk duties in ss 4, 4A, 5, 10 and 13. See the [institutional definitions audit](source/section-1-institutional-repository-definitions.md), [zero-hit definition-use disposition](source/section-1-zero-hit-definition-use-disposition.md), and [traceability](docs/TRACEABILITY.md). A5 remains partial; this bounded link does not close the complete definition-to-use reconciliation.
