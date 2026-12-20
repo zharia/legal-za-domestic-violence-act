@@ -128,3 +128,9 @@ The s 17 row has been tightened to ensure the 3 April 2024 Act 15/2023 overlay i
 ### A1 source-collation link — DVA s 7 (20 December 2026)
 
 The Act 14/2021 s 13 operations affecting DVA s 7 are now linked to `section-7-exact-gazette-collation.md`. The interval boundary remains 14 April 2023 under Proclamation R.117 of 2023. The collation does not alter the A2 chronology or claim full retained-text redline closure.
+
+
+
+### A1 source-collation link — DVA s 8 (20 December 2026)
+
+The Act 14/2021 s 14 amendment operations affecting DVA s 8 are now linked to `section-8-exact-gazette-collation.md`. The amended units take effect from 14 April 2023 under Proclamation R.117 of 2023. This source-collation entry does not alter the A2 chronology or claim full retained-text redline closure.
