@@ -84,3 +84,7 @@ The section 9 collation's Gazette text-layer result contains a duplicated “be�
 ## Section 11(2) provision-level collation update — 20 December 2026
 
 Act 14/2021 s 17, printed p. 52, has now received a dedicated amendment-text collation in `section-11-exact-gazette-collation.md`. The existing page-image coverage record already lists printed p. 52 as visually inspected; this pass relies on that record and does not claim a fresh image inspection. The substituted s 11(2)(a)–(b) wording matches the working transcription. This upgrades the record for the identified subsection only; s 11(1) is retained and its complete independent redline remains part of the wider A1 retained-text requirement.
+
+## Section 12(1)–(2) provision-level collation update — 20 December 2026
+
+Act 14/2021 s 18, printed p. 54, has now received a dedicated amendment-text collation in `section-12-exact-gazette-collation.md`. The existing page-image coverage record lists printed p. 54 as visually inspected within the complete ss 9–18 sequence; this pass relies on that record and does not claim fresh image inspection. Both substituted subsections match the current working transcription. Subsection 12(3) remains unamended. This records a bounded collation only; complete retained-text redline and Act-wide A1 remain open.
