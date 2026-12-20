@@ -68,3 +68,7 @@ Act 14/2021 s 13, printed pp. 44, 46 and 48, has now received a dedicated amendm
 ## Section 8 provision-level collation update — 20 December 2026
 
 Act 14/2021 s 14, printed pp. 48–50, has received a bounded amendment-operation collation in `section-8-exact-gazette-collation.md`. The official Gazette text was compared with the current transcription, using the existing page-image coverage record for the Act 14 ss 9–18 sequence. Two transcription discrepancies were corrected: the missing full stop in s 8(5)(d) and the extraneous word “criminal” in s 8(6). This entry does not claim a new image capture or full retained-text certification for subsections (2)–(3).
+
+## Section 9 provision-level collation update — 20 December 2026
+
+Act 14/2021 s 15, printed pp. 50 and 52, now has a dedicated whole-section source collation in `section-9-exact-gazette-collation.md`. The operative replacement was checked against the official Gazette text layer and the current DVA s 9 transcription. No discrepancy was identified. This entry relies on the register's existing visual-inspection record for pp. 50 and 52; it does not claim fresh page-image inspection in this tranche. The broader token-level redline remains incomplete.
