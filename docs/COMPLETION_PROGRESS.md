@@ -2345,7 +2345,7 @@ Created `source/section-1-this-act-and-subsection-2-exact-collation.md`. The ori
 
 Created `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. It records the original 1998 and substituted 2021 wording for three definitions, identifies retained and added text, checks paragraph structure and confirms that the current working transcription matches the Gazette replacement. No correction was required. These three units join the seven unchanged definitions and the three-version “court” collation, bringing the explicit definition-level comparison count to twelve of the 24 original identities.
 
-This does not complete the remaining 13 original identities, the wider ss 1–22 retained/amended text redline, or independent legal review. No Lean code or tests changed.
+This does not complete the remaining 12 original identities, the wider ss 1–22 retained/amended text redline, or independent legal review. No Lean code or tests changed.
 
 ## A1 exact s 1 “court” historical redline — 20 December 2026
 
