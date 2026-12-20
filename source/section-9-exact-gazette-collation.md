@@ -82,7 +82,7 @@ In particular:
 - the former R200 threshold is replaced by the amount determined by the Minister in the Gazette; and
 - subsection (4) concerns firearm authorisation and fitness, notwithstanding the wider defined term “weapon” used elsewhere in the section.
 
-The existing page-image coverage register records visual inspection of the Act 14/2021 printed pp. 50 and 52 as part of the complete pp. 28–54 sequence. This focused tranche relies on that recorded image coverage and the official PDF text layer; it does not claim a new page-image capture in this pass.
+The official Gazette page images for printed pp. 50 and 52 were also visually inspected in this tranche (PDF page indices 24 and 25). The images confirm the amendment markup and page-break continuation, including the “may only be returned” substitution and the three forfeiture grounds. The images show no duplicated “be” in subsection (2).
 
 ## 5. Version interval and external-law boundary
 
