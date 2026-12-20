@@ -1104,3 +1104,12 @@ The linked predicates preserve the existing provision-specific duty predicates a
 | s 1(1) “disclose by means of an electronic communications service”; s 5B(1) | `ElectronicDisclosureFacts` / `IsDvaElectronicDisclosure` in `Definitions.lean`; `Section5BDirectionGateway` in `ElectronicCommunications.lean`; `Section5BElectronicDisclosureDefinitionLink` in `WholeAct.lean`; source audit `section-1-electronic-disclosure-emergency-relief-audit.md`. | Linked direction entails the defined disclosure predicate and the existing s 5B gateway. Negative cases reject stored/link content not capable of being viewed, copied or downloaded. Sending routes do not inherit that storage condition. |
 
 This link makes the defined disclosure routes an explicit dependency of the s 5B direction gateway. Exact verification-head CI passed in run 50563883891 for commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`. It does not collapse the gateway's necessity or provider-capability inputs into the definition, and does not formalise the ECA.
+
+
+## Section 1 electronic communications service provider → section 5B — 20 December 2026
+
+| DVA anchor | Source → model | Regression / boundary |
+|---|---|---|
+| s 1(1), “electronic communications service provider”; s 5B(1)(b), (2)–(8), (11) | ElectronicCommunicationsProviderQualification / IsDvaElectronicCommunicationsServiceProvider in Definitions.lean; Section5BProviderDefinitionLink / Section5BProviderDefinitionLinkedDirectionPermitted in WholeAct.lean; source audit section-1-electronic-service-provider-section-5b-link.md | Positive licensed-provider route; negative absence of both licence and exemption; negative where the court's separate belief that the provider can furnish particulars is absent. |
+
+The linked predicate requires both the statutory provider qualification and the independent s 5B direction gateway. It does not infer actual licensing, exemption, provider capability or inclusion on the s 5B(8) list. Exact-head CI run [50564565908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564565908) was queued at documentation time; verification remains pending. A5 remains partial.
