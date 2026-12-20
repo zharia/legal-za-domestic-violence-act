@@ -2292,3 +2292,8 @@ Created source/section-18-retained-text-collation.md. It compares s 18(3), s 18(
 ## A1 — Long title and preamble collation (20 December 2026)
 
 Inspected the Parliament-hosted facsimile of Government Gazette 19537, printed folio 2 (PDF page index 1). Compared the enacted long title, all three preamble recitals and enacting formula with `source/domestic-violence-act-116-of-1998.md`. No transcription discrepancy was identified. The Gazette's assent notation and explanatory markup legend were recorded as metadata, distinct from the operative text. The tranche is documented in `source/long-title-and-preamble-retained-text-collation.md`. This is a bounded A1 increment only; the Act-wide word-for-word redline and full page-image verification remain outstanding.
+
+
+## A1/A2 — DVA s 18(4)(b) exact-version collation (20 December 2026)
+
+Checked the Act 1 of 2011 Schedule 1 item 1(a) replacement of DVA s 18(4) and the later limited Act 14 of 2021 s 23(b) substitution of paragraph (a) only. Confirmed that current s 18(4)(b) remains the 2011 replacement, effective 1 April 2012, while current s 18(4)(a) is the 2021 replacement, effective 14 April 2023. Corrected the working text's annotations from whole-subsection attribution to exact paragraph attribution. The surviving paragraph (b) wording matches the enacted replacement in the checked text. Evidence: `source/section-18-4b-version-collation.md`. This is a targeted source/version correction, not Act-wide A1 closure.
