@@ -2165,3 +2165,7 @@ The section 5B model and documentation commits immediately preceding this audit 
 **Changes:** corrected/qualified the evidence discussion in `source/act31-2008-dva-court-definition-audit.md`; closed U-054 in `docs/UNRESOLVED_ISSUES.md`; added the provenance disposition to `source/primary-act-amendment-chronology.md` and `docs/TRACEABILITY.md`. No Lean code or legal semantics changed.
 
 **Evidence:** South African Government notices archive entry dated 2 August 2010 and official Gazette facsimile, GG 33448, folio 3. The 6 August metadata is retained transparently rather than erased. This resolves the publication-date issue on the best available official evidence; it does not close A1/A2 or the separate pending s 6A commencement issue U-055.
+
+## Section 5B(10)(b) Gazette transcription correction — 20 December 2026
+
+A1/A2 source review found a line-wrap/OCR defect in the secondary comparison transcription: “taken int consideration” is corrected to “taken into consideration”. The enacted wording is verified against Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18), s 10 inserting DVA s 5B(10)(b). The correction is recorded in `source/section-5b-transcription-correction.md`; the working transcription is corrected. No legal meaning, Lean predicate or ontology term changed, so no model change was warranted. This closes one pinpoint transcription defect only; A1/A2 remain open and the comparison Markdown is not an authoritative consolidation.
