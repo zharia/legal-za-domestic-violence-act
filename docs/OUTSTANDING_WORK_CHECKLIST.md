@@ -664,3 +664,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — section 1 historical definition collation (20 Dec 2026):** **24/24 original defined-term identities collated.** Added source/section-1-harassment-intimidation-physical-abuse-exact-collation.md for the final three identities. The collation reconciles original wording, Act 14/2021 s 2 amendment markup and the current transcription; no correction was required. Original Gazette printed pp. 4 and 6 and Act 14 printed pp. 10 and 14 images were inspected; Act 14 printed p. 12 was text-layer checked, with no fresh image-inspection claim. The historical-definition subtask is closed. A1 itself remains OPEN for the Act-wide retained-text reconciliation, complete discrepancy disposition and independent South African legal review. No Lean source or tests changed.
+
+
+**A1 — s 9(2) Gazette discrepancy resolved (20 Dec 2026):** inspected the official Act 14/2021 image at GG 45824 printed p. 50. The printed text has a single “be” (“must be kept”); the PDF text-layer duplication is an extraction artefact. The current transcription is correct. See source/section-9-exact-gazette-collation.md. This closes only that discrepancy; Act-wide discrepancy disposition and retained-text reconciliation remain open.
