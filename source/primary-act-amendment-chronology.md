@@ -255,7 +255,8 @@ The earlier event-level record distinguished the special commencement of DVA s 1
 | s 2 | s 1 | 14 April 2023 |
 | ss 3–11 | ss 2, 2A–2B, 3, 3A, 4, 4A, 5, 5A–5C, 6 | 14 April 2023 |
 | s 12 | s 6A | No commencement date assigned; proclamation remains outstanding |
-| ss 13–25 | ss 7–13, 15–19 (including ss 18A–18B) | 14 April 2023 |
+| ss 13–25 and s 27 | ss 7–13, 15–20 (including ss 18A–18B) | 14 April 2023 |
+| s 27 | s 20 and Schedule | 14 April 2023 |
 | s 26 | s 19A | 28 January 2022, on publication under Act 14 s 28(2) |
 | s 27 | s 20 and Schedule | 14 April 2023 |
 
