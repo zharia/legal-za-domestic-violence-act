@@ -2309,3 +2309,10 @@ A2 status is reconciled across the source chronology and transition register: th
 ## A1/A2 — exact historical s 1 “court” text collation (20 December 2026)
 
 Created `source/section-1-court-definition-exact-lineage.md`. It compares the original 1998 definition, the exact Act 31/2008 Schedule 1 substitution (including deletion of the family-court alternative), and the Act 14/2021 whole-section replacement (including the citation-only deletion). It assigns the three operative intervals: 15 December 1999–9 August 2010; 9 August 2010–14 April 2023; and 14 April 2023–current. The current wording is consistent with the enacted 2021 replacement; no regional-division route is silently imported. Linked the collation from the A1 master ledger and A2 interval register. This closes only the historical text tranche for the defined term “court”; the remaining s 1 definitions and Act-wide redline remain open.
+
+
+## A1 — Act 31/2008 s 1 amendment page-image verification (20 December 2026)
+
+Inspected the DVA row in Schedule 1 item 1 of Act 31 of 2008, GG 31579 printed p. 5 (PDF index 4). The page image confirms the exact replacement of the DVA s 1 “court” definition and that the row makes no other DVA s 1 definition change. Checked Proclamation R.41 of 2010, which fixes commencement at 9 August 2010. The source collation and three-version “court” lineage now record this evidence.
+
+This closes the page-image check for the 2008 DVA-targeting Schedule row. It does not close the full word-for-word historical redline of the 24 original s 1 definitions or the remaining amendment-page image audit across the other instruments. A1 remains open; A2 remains complete within the bounded five-Act corpus. No Lean code or tests changed.
