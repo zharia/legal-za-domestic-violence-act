@@ -2082,3 +2082,7 @@ A further audit of the primary amendment sequence found that the earlier machine
 ## Spiritual-abuse complainant nexus refinement — 20 December 2026
 
 The s 1 definition describes each spiritual-abuse alternative as conduct directed at the complainant. Added an explicit complainant-direction fact to SpiritualAbuseFacts and made it a necessary condition across all three alternatives. Added a negative regression showing that belief manipulation not directed at the complainant does not qualify. Code commits: `c7ec743` and `9b868e0`. The first exact-head attempt failed because the negative advocacy regression omitted the newly required directedAtComplainant field. Added that field in commit `32c6259`; exact-head CI then passed all steps in [run 50562262392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50562262392). U-057 is now resolved for the four constituent-form predicates and their umbrella composition.
+
+## Act 14 commencement crosswalk consistency correction — 20 December 2026
+
+The primary chronology's summary table repeated Act 14/2021 s 27 and consequently described ss 15–20 as if the whole range were covered by ss 13–25. Corrected the grouping to ss 13–25 → DVA ss 7–13 and 15–19, with s 26 → s 19A and s 27 → s 20/Schedule retained as separate rows. Added the transitional/savings register cross-reference. This is a documentation consistency correction; the typed 26-entry map and its verified code are unchanged. Commit: `7315c199c9daf94f1bd3dee2a95f386a50016bd7`. Documentation-head CI remains in progress.
