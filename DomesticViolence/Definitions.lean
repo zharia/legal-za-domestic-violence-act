@@ -678,6 +678,48 @@ inductive HarassmentMechanism
   | abusiveCommunicationMadeAvailableToAnother
   deriving DecidableEq, Repr
 
+inductive HarassmentTarget
+  | complainant
+  | relatedPerson
+  deriving DecidableEq, Repr
+
+inductive HarassmentDisclosureEffect
+  | abusiveDegradingOffensiveOrHumiliating
+  | violatesSexualIntegrityOrDignity
+  | inspiresBeliefOfHarmOrPropertyDamage
+  | containsPrivateInformation
+  deriving DecidableEq, Repr
+
+/-- Harassment retains the special reasonableness/belief threshold for
+following and loitering, the separate unreasonable-interference threshold,
+and the different communication effects for disclosure to the complainant
+and disclosure to another person. Repetition/unauthorised conduct is
+represented by the corresponding mechanism constructor. -/
+structure HarassmentFacts where
+  mechanism : HarassmentMechanism
+  target : HarassmentTarget
+  followingOrLoiteringIsUnreasonable : Prop
+  followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage : Prop
+  propertyInterferenceIsUnreasonable : Prop
+  disclosureEffect : Option HarassmentDisclosureEffect
+
+def HarassmentQualifies (f : HarassmentFacts) : Prop :=
+  match f.mechanism with
+  | .followingWatchingStalkingPursuingAccosting
+  | .loiteringNearRelevantPlace =>
+      f.followingOrLoiteringIsUnreasonable ∧
+      f.followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage
+  | .interferenceWithExclusiveProperty =>
+      f.target = .complainant ∧ f.propertyInterferenceIsUnreasonable
+  | .abusiveCommunicationToComplainant =>
+      f.target = .complainant ∧
+        (f.disclosureEffect = some .abusiveDegradingOffensiveOrHumiliating ∨
+          f.disclosureEffect = some .violatesSexualIntegrityOrDignity ∨
+          f.disclosureEffect = some .inspiresBeliefOfHarmOrPropertyDamage)
+  | .abusiveCommunicationMadeAvailableToAnother =>
+      f.target = .complainant ∧ f.disclosureEffect.isSome
+  | _ => f.target = .complainant
+
 inductive SexualHarassmentMechanism
   | unwelcomeSexualAttention
   | unwelcomeSexualConductOrCommunication
@@ -690,6 +732,25 @@ inductive SpiritualAbuseMechanism
   | preventionOfConstitutionalReligiousOrConscienceFreedom
   | manipulationOfBeliefsToJustifyAbuse
   deriving DecidableEq, Repr
+
+/-- The advocacy route requires both the religious/spiritual-belief nexus
+and incitement to cause harm. The other two routes are separate alternatives. -/
+structure SpiritualAbuseFacts where
+  mechanism : SpiritualAbuseMechanism
+  hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs : Prop
+  advocacyConstitutesIncitementToCauseHarm : Prop
+  preventsConstitutionalFreedomOrExternalManifestation : Prop
+  manipulatesBeliefsToJustifyOrRationaliseAbuse : Prop
+
+def SpiritualAbuseQualifies (f : SpiritualAbuseFacts) : Prop :=
+  match f.mechanism with
+  | .advocacyOfHatredConstitutingIncitement =>
+      f.hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs ∧
+      f.advocacyConstitutesIncitementToCauseHarm
+  | .preventionOfConstitutionalReligiousOrConscienceFreedom =>
+      f.preventsConstitutionalFreedomOrExternalManifestation
+  | .manipulationOfBeliefsToJustifyAbuse =>
+      f.manipulatesBeliefsToJustifyOrRationaliseAbuse
 
 inductive ControllingBehaviourMechanism
   | isolationFromSupport
