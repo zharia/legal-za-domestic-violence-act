@@ -43,6 +43,10 @@ The Act 14 amendment legend states that bold words in square brackets are omissi
 
 The full original/2008/2021 wording, including both amendment instruments' exact deletion/substitution markup, is recorded in `section-1-court-definition-exact-gazette-collation.md`. That record checks the current working transcription and closes the textual discrepancy disposition for this identity. The 2008 version is not collapsed into the 2021 version: its interval remains 9 August 2010 to 13 April 2023.
 
+## Exact text collation — residence, respondent and sexual abuse
+
+The original and Act 14/2021 replacement wording for “residence”, “respondent” and “sexual abuse” is collated verbatim in `section-1-residence-respondent-sexual-abuse-exact-collation.md`, including the precise retained wording, replacement wording, paragraph structure and current transcription check. No Act 31/2008 amendment applies to these three definitions. Their current wording took effect on 14 April 2023. No discrepancy was identified in this tranche.
+
 ## Version intervals and identity counts
 
 | Interval | Applicable s 1 version | Defined-term identity count |
