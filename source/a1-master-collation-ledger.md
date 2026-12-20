@@ -1,0 +1,93 @@
+# A1 master collation ledger — principal Act text and amendment operations
+
+**Review date:** 20 December 2026  
+**Checklist:** A1 (authoritative Act consolidation)  
+**Primary Act:** Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998  
+**Amending instruments:** Acts 55 of 2003, 31 of 2008, 1 of 2011, 14 of 2021 and 15 of 2023  
+**Status:** control ledger assembled; A1 remains open. This document does not certify a complete token-level redline.
+
+## 1. Acceptance standard
+
+A1 closes only when every operative unit in the current Act and each historical replacement/insertion has:
+
+1. an authoritative Gazette instrument and printed-page locator;
+2. a provision-level operation (insert, substitute, omit, renumber, retain) and amendment markup captured from the enacted instrument;
+3. a verified commencement interval, with separate assent, publication and commencement events;
+4. a word-for-word comparison of the operative text against the current working transcription, including retained text and punctuation where material;
+5. page-image verification for every relevant Gazette page, not OCR alone;
+6. a discrepancy disposition linked to the corrected working text; and
+7. a source-to-version-register link.
+
+A section-level narrative, amendment map, successful build or selected retained-text sample is not a substitute for these requirements.
+
+## 2. Original Act coverage register
+
+The original Act's DVA provisions run from the long title/preamble through ss 1–22. Original s 20 is a consequential amendment to Criminal Procedure Act 51 of 1977 s 40(1); it is not a modern DVA Schedule. The original Act contains no DVA Schedule. Printed folio locators are from GG 19537.
+
+| Unit | Original locator | Existing reconciliation evidence | Current A1 disposition |
+|---|---:|---|---|
+| Long title, preamble, enacting formula | 2 | `long-title-and-preamble-retained-text-collation.md` | Gazette image and transcription compared; no discrepancy found in this tranche. |
+| s 1 definitions/interpretation | 2–6 | `section-1-statutory-text-collation.md`; `section-1-lineage-audit.md`; definition-specific audits; Act 31/2008 court-definition audit | Current Act 14 replacement image sequence checked. Full historical original-to-2008-to-2021 definition redline, term-by-term, remains open. |
+| ss 2–3 | 6 | `sections-2-and-3-historical-text-lineage-audit.md` | Targeted lineage and image checks; identified transcription defects corrected. Full retained/amended paragraph redline remains open. |
+| ss 4–6 | 8–10 | `sections-4-to-6-historical-text-lineage-audit.md` | Targeted original/amendment images and lineage recorded. Full paragraph redline remains open. |
+| ss 7–9 | 10–16 | `sections-7-to-9-gazette-transcription-audit.md`; `sections-7-to-12-historical-text-lineage-audit.md` | Targeted 2021 image corrections made; retained blocks separately collated. Full paragraph redline remains open. |
+| ss 10–14 | 16–18 | `sections-10-to-14-retained-text-collation.md`; `sections-13-to-22-historical-text-lineage-audit.md` | Selected retained units collated; s 13(1) amendment boundary recorded. Not a full ss 10–14 redline. |
+| ss 15–17 | 18–20 | `sections-13-to-22-historical-text-lineage-audit.md`; `sections-17-19-21-offences-regulations-savings.md`; Act 15/2023 s 19 audit | Amendment lineage recorded. Complete Gazette-markup and page-image comparison of all replacement wording remains to be certified. |
+| s 18 | 20 | `section-18-retained-text-collation.md`; `section-18-4b-version-collation.md`; `section-18-5d-gazette-substitution-correction.md`; ss 13–22 lineage audit | Selected retained text collated; s 18(4) paragraph-level versions corrected; s 18(5)(d) replacement corrected. Complete paragraph/token redline of all s 18 versions remains open. |
+| s 19 | 20 | `sections-17-19-21-offences-regulations-savings.md`; ss 13–22 lineage audit | Whole-section substitution and chronology recorded; complete source-page and token-level redline not certified. |
+| s 20 and original CPA amendment | 20 | `act14-2021-s20-schedule-audit.md`; `schedule-consequential-amendments.md`; ss 13–22 lineage audit | Original consequential amendment distinguished from the 2021 replacement and Schedule. Full historical text/markup collation remains open. |
+| ss 21–22 | 20 | `sections-21-to-22-retained-text-collation.md` | Gazette image/text checked; s 22 heading corrected; no discrepancy in operative sentence. Bounded collation complete. |
+
+## 3. Retained-text blocks already collated
+
+The following source notes explicitly compare the identified unchanged units with the original Gazette and check the neighbouring amendment boundary:
+
+| Current unit | Collation record | Result |
+|---|---|---|
+| Long title, preamble, enacting formula | `long-title-and-preamble-retained-text-collation.md` | No discrepancy identified in the compared units. |
+| s 2(a)–(b); s 7(3), (4), (6)(a)–(b); s 8(2)–(3) | `sections-2-8-retained-text-collation.md` | No discrepancy identified in the listed units. |
+| s 10(3); s 11(1); s 12(3); s 13(2); s 14 | `sections-10-to-14-retained-text-collation.md` | No discrepancy identified in the five listed blocks. |
+| s 18(3); s 18(5)(a)–(b) | `section-18-retained-text-collation.md` | No discrepancy identified in the listed units. |
+| s 18(4)(b) | `section-18-4b-version-collation.md` | Text matches 2011 replacement; paragraph-specific version annotation corrected. |
+| s 21(1)–(2); s 22 | `sections-21-to-22-retained-text-collation.md` | Operative text checked; s 22 heading corrected. |
+
+This table is deliberately scoped to the actual statutory units named in each note. It must not be read as an exhaustive proof that every other unchanged token has been collated.
+
+## 4. Amendment instrument coverage
+
+| Instrument | DVA-targeting provision / locator | Existing source audit | Remaining A1 requirement |
+|---|---|---|---|
+| Act 55/2003 | s 19; DVA s 5(1A), GG 26206 | `act55-2003-and-act1-2011-dva-amendment-audit.md`; ss 4–6 lineage | Verify every amended page image and exact insertion markup against the full working text; retain the later 2023 displacement interval. |
+| Act 31/2008 | Schedule 1 item 1, DVA s 1 “court”, GG 31579 | `act31-2008-dva-court-definition-audit.md` | Complete historical definition word-for-word redline and full relevant Schedule-page image verification. |
+| Act 1/2011 | Schedule 1 item 1(a)–(b), DVA s 18(4), s 18(5)(c)–(d), GG 34298 | `act55-2003-and-act1-2011-dva-amendment-audit.md`; s 18 correction notes | Paragraph-level redline of both replaced units and every relevant Gazette page image, including exact amendment markup. |
+| Act 14/2021 | ss 2–27, DVA ss 1–20 and Schedule, GG 45824 | Provision map; amendment audits ss 3–8, 9–18, 19–28; s 20/Schedule audit; individual section audits | Complete visual/page-level and token-level redline of every DVA-targeting amendment clause. Existing full s 1 image sequence and targeted page tranches do not certify all amendment pages. |
+| Act 15/2023 | s 19, DVA s 17(1)(d), GG 50430 | `judicial-matters-amendment-act-15-2023-domestic-violence.md` | Complete image and exact-text collation of the substitution clause and current working paragraph, including commencement notation. |
+
+## 5. A1 closure blockers
+
+1. **s 1 historical redline:** reconstruct all original roman-numbered definitions, the 2010 “court” substitution and the 2021 replacement as distinct versions. Existing current-definition coverage is not a historical text redline.
+2. **Amending-instrument page-image audit:** complete and record page-image verification for every Gazette page carrying a DVA-targeting amendment clause or Schedule row across all five amending Acts. Do not infer visual verification from OCR, a section audit, or the presence of a PDF link.
+3. **Full token-level amendment redline:** reconcile every insertion, deletion, substitution, renumbering and retained fragment against `source/domestic-violence-act-116-of-1998.md`; include all punctuation/paragraph structure where the promulgated text makes it operative.
+4. **Original/current retained-text completeness:** extend the existing bounded collation records to every retained provision fragment not yet explicitly listed in section 3.
+5. **Discrepancy and source-currency closure:** every discovered discrepancy must link to its source page, corrected transcription, exact version interval and disposition. The 20 December 2026 currency check is bounded and does not establish universal absence of later Gazette material.
+6. **Independent legal review:** source collation can establish what was enacted and when; it cannot itself settle contested legal interpretation or certify a complete legal formalisation.
+
+## 6. Relationship to A2
+
+A2's documentary deliverable is the provision-version interval register, `dva-provision-version-interval-register.md`, read with the amendment chronology and transitional/savings register. A2 is complete as a source chronology and provision-version index within the five identified amending Acts. The conditional legal questions in the transitional/savings register are intentionally reserved; they are not missing dates or unidentified amendment operations. They require case facts and qualified legal interpretation, not invented universal temporal rules.
+
+A1 remains open. No A1/A2 combined gate exit is claimed.
+
+## 7. Source authority
+
+- Original Act 116 of 1998, GG 19537: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Act 55 of 2003, GG 26206: https://www.justice.gov.za/legislation/acts/2003-055.pdf
+- Act 31 of 2008, GG 31579: https://www.gov.za/sites/default/files/gcis_document/201409/315791201.pdf
+- Act 1 of 2011, GG 34298: https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf
+- Act 14 of 2021, GG 45824: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Act 15 of 2023, GG 50430: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+- Proclamation R.97 (original Act commencement): https://www.gov.za/documents/domestic-violence-act
+- Proclamation R.13 (Act 55/2003 commencement): https://www.gov.za/documents/judicial-matters-second-amendment-act
+- Proclamation R.41 (Act 31/2008 commencement): https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf
+- Proclamation R.3 (Act 1/2011 commencement): https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
+- Proclamation R.117 (Act 14/2021 commencement): https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
