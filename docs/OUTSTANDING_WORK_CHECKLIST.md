@@ -613,3 +613,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — exact section 4A insertion collation (20 Dec 2026):** created `source/section-4a-exact-gazette-collation.md`. Collated the full twelve-subsection insertion enacted by Act 14/2021 s 8 against the official Gazette text and printed page images 24 and 26, including the subsection (6) page continuation. The current working transcription matches; no discrepancy was identified. Section 4A did not exist in the original 1998 Act, so no prior version is asserted. This closes the s 4A source-text tranche only; Act-wide retained/amended text reconciliation, remaining historical s 1 identities, model reconciliation and independent legal review remain open. No Lean or tests changed.
+
+
+**A1 — section 6 exact Gazette collation (20 Dec 2026):** created `source/section-6-exact-gazette-collation.md` for the whole-section substitution made by Act 14/2021 s 11. Compared the complete replacement and amendment operations with the working transcription and inspected the official Gazette images for printed pp. 40 and 42. The unusual repeated inner paragraph labels in s 6(3)(b) are present in the Gazette and were preserved; no discrepancy was identified. This closes only the s 6 source-text tranche. A1 and independent South African legal review remain open. No Lean code or tests changed.
