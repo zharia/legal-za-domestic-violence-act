@@ -8434,6 +8434,8 @@ example (p : ElectronicCommunicationsProviderQualification)
 
 end DomesticViolenceAct
 
+namespace DomesticViolenceAct
+
 /-! ## DVA section 20 Schedule — independent interface regressions
 
 These tests cover the operative effects of the four Schedule rows without
@@ -8501,3 +8503,4 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
     f.requiredHeadOfCourtOrChiefJusticeConsentObtained :=
   h.2 hSubpoena
 
+end DomesticViolenceAct
