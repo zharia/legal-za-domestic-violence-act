@@ -1208,3 +1208,8 @@ Original GG 19537 folio 20 was collated for these three retained units. Act 1/20
 | A1 — authoritative text reconciliation | `source/a1-master-collation-ledger.md`; `source/original-act-gazette-reconciliation.md`; provision-specific collation/audit records | Open | Complete historical s 1 redline; verify all DVA-targeting Gazette pages; complete every amendment and retained-text token redline; disposition every discrepancy; independent legal review. |
 | A2 — documentary chronology/version index | `source/dva-provision-version-interval-register.md`; `source/primary-source-instrument-manifest.md`; `source/transitional-and-savings-effects-register.md` | Complete within the five identified amending Acts | Case-specific transition questions remain reserved; no universal temporal rule is inferred. |
 | Combined A1/A2 source-authority gate | A1 + A2 records above | Open (A1 blocker) | A1 acceptance evidence complete; reserved legal questions remain explicit and separately reviewed. |
+
+
+| DVA unit | Historical source versions | Exact text collation | Disposition |
+|---|---|---|---|
+| s 1(1) “court” | Act 116/1998 s 1(iv); Act 31/2008 Schedule 1 item 1; Act 14/2021 s 2 | `source/section-1-court-definition-exact-lineage.md` | Three version intervals and both amendment operations reconciled; no current-text discrepancy identified. |
