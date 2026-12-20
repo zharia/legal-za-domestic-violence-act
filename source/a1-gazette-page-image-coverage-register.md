@@ -72,3 +72,11 @@ Act 14/2021 s 14, printed pp. 48–50, has received a bounded amendment-operatio
 ## Section 9 provision-level collation update — 20 December 2026
 
 Act 14/2021 s 15, printed pp. 50 and 52, now has a dedicated whole-section source collation in `section-9-exact-gazette-collation.md`. The operative replacement was checked against the official Gazette text layer and the current DVA s 9 transcription. No discrepancy was identified. The printed pp. 50 and 52 images were directly inspected in this tranche (PDF page indices 24 and 25), confirming the amendment markup, the s 9(3) continuation and the s 9(4) duties. This closes the page-image check for this specific s 9 substitution; token-level redline of the entire instrument remains incomplete. The broader token-level redline remains incomplete.
+
+## Section 10 provision-level collation update — 20 December 2026
+
+Act 14/2021 s 16, printed p. 52, now has a dedicated collation in `section-10-exact-gazette-collation.md`. Subsections 10(1) and (2) were checked against the official Gazette text layer and current transcription; no discrepancy was identified. Subsection 10(3) is retained. The PDF screenshot endpoint was inaccessible during this pass, so this entry does not claim fresh page-image inspection for the precise s 10 amendment text.
+
+### Qualification to the section 9 visual-verification record
+
+The section 9 collation's Gazette text-layer result contains a duplicated “be” in the subsection 9(2) amendment text (“must be be kept”). The consolidated transcription has one “be”. The page-image screenshot could not be retrieved to determine whether the duplication appears in the printed image or is a text-layer artefact. The prior s 9 collation and progress record have been qualified accordingly; the visual status is unresolved, not verified.
