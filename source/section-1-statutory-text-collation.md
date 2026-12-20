@@ -180,3 +180,10 @@ Inspected the page image for the DVA row in Schedule 1 of Act 31 of 2008, GG 315
 The commencement proclamation, Proclamation R.41 of 2010, was checked: it fixes 9 August 2010 as the commencement date for Act 31 of 2008. The interval boundary used in the lineage record is therefore supported by the primary commencement instrument.
 
 **Boundary:** the 2008 DVA-targeting Schedule page-image task is complete. This does not complete the word-for-word historical redline of all 24 original definitions against the 2021 replacement, nor does it certify image inspection of every other DVA-targeting amendment page. The original 1998 s 1 folios and the 2021 replacement still require a systematic identity-by-identity exact-text comparison; the existing delta classification is not that redline. No Lean code or tests changed.
+
+
+## Historical original-definition identity ledger — 20 December 2026
+
+Created source/section-1-historical-definition-identity-ledger.md. It maps all 24 original s 1 definitions by their original ordinal identity, records their original Gazette folio, identifies the sole Act 31/2008 operation (the “court” definition), and classifies each identity's Act 14/2021 disposition. It records the 24 → 52 identity count and the three deleted original terms, while distinguishing the new “weapon” definition from the deleted “dangerous weapon” definition. This resolves the historical identity/sequence mapping and makes the intermediate 2008 court version explicit.
+
+The original Gazette page images for printed pp. 2, 4 and 6, the Act 31/2008 Schedule 1 item 1 page image, and the complete Act 14/2021 s 2 page-image sequence are the controlling visual evidence described in the ledger and this collation. This is a bounded historical identity and operation pass, not a complete character-level redline of all 24 original definitions against every word of the replacement, and not an A1 or A5 closure claim. No Lean semantics or tests changed.
