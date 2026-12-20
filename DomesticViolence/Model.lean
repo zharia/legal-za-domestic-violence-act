@@ -1209,4 +1209,68 @@ theorem older_person_female_age_59_not_yet_qualifies :
 theorem older_person_unaddressed_category_remains_undetermined :
     olderPersonAgeDetermination .notSpecifiedByCurrentDefinition 70 = none := by decide
 
+
+/-! ## Section 1(2)(a): preserved Protection from Harassment Act remedy
+
+This is a narrow interface only. The external Act's substantive harassment
+test is supplied as an explicit proposition; this model does not formalise
+the Protection from Harassment Act itself. -/
+
+structure Section1ThirdPartyHarassmentRemedyFacts where
+  complainant : Person
+  thirdPartyActor : Person
+  actorQualifiesAsThirdPartyActor : Prop
+  conductWouldBeDomesticViolenceIfCommittedByRespondent : Prop
+  conductConstitutesHarassmentUnderProtectionFromHarassmentAct : Prop
+
+def Section1ThirdPartyHarassmentRemedyAvailable
+    (f : Section1ThirdPartyHarassmentRemedyFacts) : Prop :=
+  f.actorQualifiesAsThirdPartyActor ∧
+  f.conductWouldBeDomesticViolenceIfCommittedByRespondent ∧
+  f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct
+
+theorem section1_2a_remedy_requires_qualifying_third_party_actor
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.actorQualifiesAsThirdPartyActor := h.1
+
+theorem section1_2a_remedy_requires_counterfactual_domestic_violence
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.conductWouldBeDomesticViolenceIfCommittedByRespondent := h.2.1
+
+theorem section1_2a_remedy_requires_harassment_under_external_act
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct := h.2.2
+
+/-! ## Section 1(2)(b): simultaneous application route -/
+
+structure Section1ConcurrentApplicationFacts where
+  complainant : Person
+  paragraphAApplicationQualifies : Prop
+  section4ApplicationMade : Prop
+  applicationsMadeSimultaneously : Prop
+
+def Section1ConcurrentApplicationRouteAvailable
+    (f : Section1ConcurrentApplicationFacts) : Prop :=
+  f.paragraphAApplicationQualifies ∧
+  f.section4ApplicationMade ∧
+  f.applicationsMadeSimultaneously
+
+theorem section1_2b_concurrent_route_requires_paragraph_a_application
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    f.paragraphAApplicationQualifies := h.1
+
+theorem section1_2b_concurrent_route_requires_section4_application
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    f.section4ApplicationMade := h.2.1
+
+theorem section1_2b_concurrent_route_requires_simultaneity
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    f.applicationsMadeSimultaneously := h.2.2
+
 end DomesticViolenceAct
