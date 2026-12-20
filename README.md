@@ -44,6 +44,8 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `DomesticViolence/FormSchemas.lean` — structured field/content inventories and compile-time count checks for Forms 1–42. These are not yet complete executable schemas with all exact field types, requiredness, validation and end-to-end flows.
 - `source/r3289-regulations-full-formalisation.md` — Gazette source map and substantive model crosswalk for regulations 1–37.
 - `source/act14-2021-provision-amendment-map.md` — provision-level amendment map for Act 14 of 2021.
+- `source/transitional-and-savings-effects-register.md` — DVA s 21 legacy saving, Act 31/2008 court transition, Act 1/2011 institutional handover, DVA s 5C existing-order/pending-application coordination and later amendment-version questions.
+- `source/section-1-defined-term-textual-use-inventory.md` and `source/section-1-zero-hit-definition-use-disposition.md` — 52-term discovery inventory and first-pass classification of terms whose exact labels do not recur outside s 1; not a complete cross-section reconciliation.
 - `source/external-dependency-interface-register.md` — typed 25-enactment dependency register and explicit version/crosswalk gaps.
 - `DomesticViolence/Sanctions.lean` — Preamble principles, statutory penalty ceilings, exact section 19A calendar deadlines and late-instrument validity, and dangerous-weapon forfeiture/return predicates.
 - `DomesticViolence/ArrestAndEntry.lean` — sections 3(1) and 3(2) distinct warrantless-arrest thresholds attributed to the attending peace officer, section 3(3) non-SAPS assistance duties and section 3A private-residence evidence-entry safeguards. 
