@@ -325,6 +325,88 @@ theorem section2a_linked_compliance_preserves_coherence
     (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification) :=
   h.1
 
+
+/-- Section 4 clerk duties are attributable only to a person satisfying
+the Act's incorporated clerk/assistant-clerk definition. -/
+structure Section4ClerkDefinitionLink where
+  qualification : ClerkQualification
+  information : Section4ClerkInformationFacts
+  repositoryCapture : Section4RepositoryCaptureFacts
+  immediateSubmission : Section4ImmediateSubmissionFacts
+  section4AProcessing : Option Section4AProcessingFacts
+
+def Section4ClerkDefinitionLinkedCompliant
+    (link : Section4ClerkDefinitionLink) : Prop :=
+  IsDvaClerkOfCourt link.qualification ∧
+  Section4ClerkInformationDuty link.information ∧
+  Section4RepositoryCaptureComplete link.repositoryCapture ∧
+  Section4ImmediateSubmissionCompliant link.immediateSubmission ∧
+  (link.section4AProcessing.elim True Section4AProcessingCompliant)
+
+/-- Sections 5(7)-(8): the clerk's post-service capture, notification,
+complainant service and police-forwarding duties retain the s 1 actor
+qualification, including the assistant-clerk alternative. -/
+structure Section5ClerkDefinitionLink where
+  qualification : ClerkQualification
+  respondentService : Section5PostRespondentService
+  policeForwarding : Section5PoliceForwarding
+
+def Section5ClerkDefinitionLinkedCompliant
+    (link : Section5ClerkDefinitionLink) : Prop :=
+  IsDvaClerkOfCourt link.qualification ∧
+  Section5PostRespondentServiceCompliant link.respondentService ∧
+  Section5PoliceForwardingCompliant link.policeForwarding
+
+/-- Section 10(3): the clerk's notification duty following variation or
+setting aside is linked to the statutory clerk qualification. -/
+structure Section10ClerkDefinitionLink where
+  qualification : ClerkQualification
+  outcome : Section10OutcomeAdministration
+
+def Section10ClerkDefinitionLinkedCompliant
+    (link : Section10ClerkDefinitionLink) : Prop :=
+  IsDvaClerkOfCourt link.qualification ∧
+  Section10OutcomeAdministrationDuty link.outcome
+
+/-- Section 13(1)(a): when the selected service actor is the clerk, that
+actor must satisfy the section 1 clerk definition. Sheriff and peace-officer
+routes remain independently available. -/
+structure Section13ClerkDefinitionLink where
+  qualification : ClerkQualification
+  service : Section13ServiceFacts
+
+def Section13ClerkDefinitionLinkedCompliant
+    (link : Section13ClerkDefinitionLink) : Prop :=
+  (link.service.actor = .clerkOfCourt →
+    IsDvaClerkOfCourt link.qualification) ∧
+  Section13ServiceCompliant link.service
+
+theorem section4_clerk_link_preserves_statutory_qualification
+    (link : Section4ClerkDefinitionLink)
+    (h : Section4ClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  h.1
+
+theorem section5_clerk_link_preserves_statutory_qualification
+    (link : Section5ClerkDefinitionLink)
+    (h : Section5ClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  h.1
+
+theorem section10_clerk_link_preserves_statutory_qualification
+    (link : Section10ClerkDefinitionLink)
+    (h : Section10ClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  h.1
+
+theorem section13_clerk_route_requires_statutory_qualification
+    (link : Section13ClerkDefinitionLink)
+    (h : Section13ClerkDefinitionLinkedCompliant link)
+    (hClerk : link.service.actor = .clerkOfCourt) :
+    IsDvaClerkOfCourt link.qualification :=
+  h.1 hClerk
+
+
 /-- Section 5B deadline is five ordinary court days, not five elapsed days.
 The optional extension is a further five ordinary court days. -/
 structure ProviderInformationDeadline where
