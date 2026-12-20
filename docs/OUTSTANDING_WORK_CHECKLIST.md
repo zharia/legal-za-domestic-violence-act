@@ -576,3 +576,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1/A2 — s 18(4)(b) exact-version collation (20 Dec 2026):** created `source/section-18-4b-version-collation.md`. Checked Act 1/2011 Schedule 1 item 1(a) against the surviving current s 18(4)(b) text and Act 14/2021 s 23(b)'s limited substitution of paragraph (a). Corrected the working transcription's over-broad annotations: the 2011 operation is attributed to s 18(4)(b), and the 2021 operation to s 18(4)(a). No operative-wording discrepancy was identified in paragraph (b). This resolves a version-label ambiguity; A1 remains open for the complete Act-wide redline.
+
+
+**A1 — Act 31/2008 DVA s 1 amendment page-image check (20 Dec 2026):** inspected the DVA row in Schedule 1 item 1, GG 31579 printed p. 5 (PDF index 4). The image confirms the exact substitution of the “court” definition and no other DVA s 1 definition in that row. Proclamation R.41/2010 confirms commencement on 9 Aug 2010. Evidence: `source/section-1-statutory-text-collation.md` and `source/section-1-court-definition-exact-lineage.md`. This closes the 2008 DVA-row page-image task only; the 24-definition historical word-for-word redline remains open. A1 and the combined A1/A2 gate remain open.
