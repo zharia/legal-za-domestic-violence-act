@@ -1169,3 +1169,8 @@ Act 1 of 2011 Schedule 1 item 1(b), GG 34298 printed folios 36 and 38, substitut
 | Source anchor | Gazette / consolidation difference | Disposition and evidence | Status |
 |---|---|---|---|
 | Act 14/2021 s 2, DVA s 1(1), GG 45824 pp. 4–18 | Known differences in harassment/stalking, educator, electronic communications identity number, residence and health-care personnel wording | Targeted official-copy/corrigendum check of Justice and OCJ Gazette-hosted copies and the South African Government Act entry located no corrigendum or later amendment in the bounded 20 Dec 2026 search. Preserve signed Gazette text in the working consolidation. Full source note: `source/act14-section-1-official-copy-corrigendum-check.md`. | Targeted erratum-search step complete; full s 1 redline and Act-wide A1/A2 remain open |
+
+
+## A2 complete source interval index — DVA ss 1–22 and Schedule
+
+The documentary source-of-truth version index is `source/dva-provision-version-interval-register.md`. It supersedes the selected 17-record Lean crosswalk for source coverage and enumerates amended, retained and inserted provision units, half-open effective intervals, commencement sources and the identified transition/savings dispositions. The selected Lean crosswalk remains a testable subset, not a complete temporal model. Case-specific temporal questions are reserved in the source register; no unsupported selector is encoded. A2 source chronology/index is complete within the bounded five-amending-Act corpus. A1 exact text reconciliation remains open.
