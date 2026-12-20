@@ -1021,3 +1021,10 @@ Act 14 of 2021 s 20, effective 14 April 2023, substituted DVA s 15(2). On issue 
 ## Section 16 appeal/review incorporation — 20 December 2026
 
 DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides that the appeal and review provisions contemplated in the Magistrates' Courts Act 1944 and Superior Courts Act 2013 apply to any proceedings under the DVA. The previous model incorrectly gated incorporation on an appeal/review proceeding already existing and made Superior Courts Act applicability conditional on a proceeding before a superior court. The revised `Section16ExternalProcedureInterface` is triggered by a proceeding under the DVA and records applicability of both incorporated bodies of appeal/review provisions. It does not claim that an appeal has already been instituted or that both routes are exercised simultaneously. Regressions cover both required incorporated bodies, the pre-appeal stage and the non-DVA boundary. External procedure content remains out of scope.
+
+
+## DVA section 11(1)(b) — non-derogation of other court powers
+
+| DVA anchor | Source | Lean semantics | Regression coverage | Status |
+|---|---|---|---|---|
+| s 11(1)(b) | `source/domestic-violence-act-116-of-1998.md`, s 11(1)(b) | `Section11OtherCourtPower` distinguishes in-camera hearing and exclusion of any person; `Section11OtherCourtPowerPreserved` states that s 11 does not limit an independently existing power. | Positive cases for both preserved power classes; negative case rejects a limitation of an independently existing power. | Partial; preservation boundary modelled. The source and conditions of other court powers are not formalised. |
