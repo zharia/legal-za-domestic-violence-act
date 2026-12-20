@@ -1174,3 +1174,8 @@ Act 1 of 2011 Schedule 1 item 1(b), GG 34298 printed folios 36 and 38, substitut
 ## A2 complete source interval index — DVA ss 1–22 and Schedule
 
 The documentary source-of-truth version index is `source/dva-provision-version-interval-register.md`. It supersedes the selected 17-record Lean crosswalk for source coverage and enumerates amended, retained and inserted provision units, half-open effective intervals, commencement sources and the identified transition/savings dispositions. The selected Lean crosswalk remains a testable subset, not a complete temporal model. Case-specific temporal questions are reserved in the source register; no unsupported selector is encoded. A2 source chronology/index is complete within the bounded five-amending-Act corpus. A1 exact text reconciliation remains open.
+
+
+## A1 retained text — DVA ss 2, 7 and 8
+
+Original GG 19537 folios 6, 12 and 14 were collated for s 2(a)–(b), s 7(3), (4), (6)(a)–(b), and s 8(2)–(3). Act 14/2021 ss 3, 13 and 14 establish that these units are retained outside the amended subsections. No textual discrepancy was identified in this bounded collation. Evidence: source/sections-2-8-retained-text-collation.md. This does not close A1's full retained-text redline.
