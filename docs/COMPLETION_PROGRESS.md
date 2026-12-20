@@ -2132,4 +2132,7 @@ Verification adds a positive projection and negative boundaries for inaccessible
 This is a bounded s 1 → s 5B cross-reference, not an exhaustive audit of every electronic-communication use in the Act, and it does not formalise the Electronic Communications Act itself. A5 remains partial.
 
 
-**Code verification:** exact-head CI is pending for commits `5427cb0d6b0c49a3967721745bbd4b64bd66581d` and `ff9be56aa3a68c422e22368ecca80f487f4e636a`; the result must be checked before this increment is called verified.
+**Code verification:** exact verification-head CI passed in run [50563883891](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563883891) for commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`; whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory all passed.
+
+
+**Electronic-disclosure verification closure (20 Dec 2026):** exact-head CI run 50563883891 passed on verification commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`, covering WholeAct implementation commit `5427cb0d6b0c49a3967721745bbd4b64bd66581d`. The clerk-definition link separately passed exact-head CI in run 50563683601 on commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. The next documentation-head CI must still be checked independently.
