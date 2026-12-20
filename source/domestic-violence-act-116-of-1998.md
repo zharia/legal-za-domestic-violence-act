@@ -2040,8 +2040,7 @@ attends a scene of an incident of domestic violence must provide to a complainan
 affected children;  
 
 (e)   a public education and communication initiative to educate the public on the provisions of  
-this Act, the obligations of the relevant functionaries, including the South African Police  
-Services, in respect of domestic violence incidents and institutions where complaints may  
+this Act, the obligations of the relevant functionaries, including the South African Police Service, in respect of domestic violence incidents and institutions where complaints may  
 be lodged against a functionary or a member of the South African Police Service or a  
 peace officer;  
 
