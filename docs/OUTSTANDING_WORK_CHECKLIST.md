@@ -502,3 +502,10 @@ Created `source/section-1-gazette-transcription-corrections.md`. Restored the en
 Created `source/section-1-defined-term-textual-use-inventory.md`. It records literal phrase hits for all 52 current defined terms across the 3 April 2024 comparison text, grouped by DVA provision heading with hit counts. The method explicitly treats hits as candidates, not as legally operative uses: each must still be classified, located to subsection/paragraph, mapped to its Lean consumer and checked against authoritative source versions. The register records the comparison-text limitation and preserves the open A1/A2/A3 gates, U-053 and U-054.
 
 This is a discovery increment only. It does not close the full A5 cross-reference reconciliation, incorporated-enactment versioning, historical-definition model, or independent review. No Lean code, character-level redline, or adjacent-statute model was added.
+
+
+### A2 commencement-map increment — 20 December 2026
+
+**DVA anchor:** cross-cutting A2; Act 14 of 2021 ss 2–26 and corresponding DVA targets. **Acceptance criterion:** each operative amending section must carry its own commencement state, with special commencement and exceptions represented explicitly rather than inherited from the Act-wide event. `DomesticViolence/AmendmentChronology.lean` now records all 25 amending sections (2–26), aligned by a Lean equality assertion with the 25-section target map. Section 12 (inserting DVA s 6A) has no commencement date and remains proclamation-gated; section 26 (inserting DVA s 19A) commenced on publication, 28 January 2022; the other 23 sections commenced on 14 April 2023. Count, alignment and exceptional-date regressions are included in the module. Source audit: `source/primary-act-amendment-chronology.md`.
+
+**Status:** A2 remains PARTIAL. This increment supplies per-amending-section commencement metadata, not a complete historical interval for every paragraph, retained provision or transitional/savings rule. Exact-head CI is required before treating the Lean assertions as verified by the repository workflow.
