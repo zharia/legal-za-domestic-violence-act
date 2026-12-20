@@ -65,7 +65,7 @@ The chronology now records the exact amending provision, affected DVA provision 
 | Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, item 1(b) | DVA s 18(5)(c)–(d) | Replaces the reporting recipient in the Secretariat’s six-monthly report and updates the National Commissioner’s report to include steps taken in response to Secretariat recommendations. | 1 April 2012 |
 | Judicial Matters Amendment Act 15 of 2023, s 19 | DVA s 17(1)(d) | Substitutes the false-statement offence wording to include the specified s 8(4)(a) affidavit OR a declaration relating to any application contemplated in the Act, with wilfulness and material falsity. | 3 April 2024 |
 
-The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. Each link now carries an effective-from date, an optional exclusive end date and an optional superseding amendment. The six-entry list is count-checked; historical intervals and exact targets have Lean assertions and corresponding Verification regressions.
+The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. Each link now carries an effective-from date, an optional exclusive end date and an optional superseding amendment. The selected list now contains 17 provision-version records and is count-checked; historical intervals and exact targets have Lean assertions and corresponding Verification regressions. The list remains selective and is not a whole-Act paragraph interval model.
 
 
 ### Act 14 of 2021 — selected DVA version links (20 December 2026)
