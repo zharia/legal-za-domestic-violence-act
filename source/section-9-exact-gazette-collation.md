@@ -82,7 +82,7 @@ In particular:
 - the former R200 threshold is replaced by the amount determined by the Minister in the Gazette; and
 - subsection (4) concerns firearm authorisation and fitness, notwithstanding the wider defined term “weapon” used elsewhere in the section.
 
-The official Gazette page images for printed pp. 50 and 52 were also visually inspected in this tranche (PDF page indices 24 and 25). The images confirm the amendment markup and page-break continuation, including the “may only be returned” substitution and the three forfeiture grounds. The image-level status of the duplicated “be” in the Gazette text layer remains unresolved because the screenshot endpoint was inaccessible during verification.
+The register contains earlier visual-coverage records for the relevant Gazette page sequence. In this tranche, the official PDF text layer was available but the screenshot endpoint was inaccessible; no fresh image inspection is claimed. The duplicated “be” in the text layer therefore remains unresolved as between a printed typographical duplication and a text-layer artefact.
 
 ## 5. Version interval and external-law boundary
 
