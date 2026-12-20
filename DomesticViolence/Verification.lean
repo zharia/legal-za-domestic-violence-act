@@ -8332,3 +8332,71 @@ example (p : ElectronicCommunicationsProviderQualification)
     Section5BDirectionPermitted]
 
 end DomesticViolenceAct
+
+/-! ## DVA section 20 Schedule — independent interface regressions
+
+These tests cover the operative effects of the four Schedule rows without
+formalising the surrounding external enactments. -/
+
+/-- CPA s 40(1)(q): the amended arrest ground retains all statutory gates. -/
+example (f : ScheduleCPASection40Facts)
+    (h : ScheduleCPASection40Ground f) :
+    f.reasonableSuspicionAssessment.Determined ∧
+      f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+      f.actContemplatedInSection1OfDomesticViolenceAct ∧
+      f.actConstitutesOffenceUnderAnyLaw := h
+
+/-- CPA s 40(1)(q): suspicion of a DVA act alone is insufficient if the act
+does not constitute an offence under any law. -/
+example (f : ScheduleCPASection40Facts)
+    (hNoOffence : ¬ f.actConstitutesOffenceUnderAnyLaw) :
+    ¬ ScheduleCPASection40Ground f := by
+  intro h
+  exact h.2.2.2 hNoOffence
+
+/-- FCA Schedule 2 item 7(e): either statutory order basis is represented,
+but an order against the person remains necessary. -/
+example (f : ScheduleFirearmsDisqualificationFacts)
+    (h : ScheduleFirearmsDisqualificationGround f) :
+    f.orderIssuedAgainstPerson := h
+
+/-- PHA s 1(2): DVA eligibility preserves, rather than displaces, the
+concurrent PHA application route. -/
+example (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (h : SchedulePHAConcurrentApplicationPermitted f) :
+    f.mayApplyForReliefUnderPHA := h hDVA
+
+/-- PHA s 10(5)(a): the statutory non-possession/non-application condition
+and availability of another remedy prohibit refusal solely on that basis. -/
+example (f : SchedulePHASection10Facts)
+    (h : SchedulePHARefusalProhibited f)
+    (hNoDVAOrder : f.notInPossessionOfDVAHarassmentOrder)
+    (hOtherRemedy : f.otherLegalRemedyAvailable) :
+    ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
+  h (Or.inl hNoDVAOrder) hOtherRemedy
+
+/-- PHA s 10(5)(a): the independent non-application route is also covered. -/
+example (f : SchedulePHASection10Facts)
+    (h : SchedulePHARefusalProhibited f)
+    (hNotApplying : f.notInProcessOfApplyingForDVAHarassmentOrder)
+    (hOtherRemedy : f.otherLegalRemedyAvailable) :
+    ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
+  h (Or.inr hNotApplying) hOtherRemedy
+
+/-- Superior Courts Act s 47(1): a civil summons or notice of motion against
+a judge is permitted only on the DVA-application exception. -/
+example (f : ScheduleSuperiorCourtsActSection47Facts)
+    (h : ScheduleSuperiorCourtsActProceedingPermitted f)
+    (hProcess : f.civilSummonsOrNoticeOfMotionAgainstJudge) :
+    f.proceedingIsDomesticViolenceActApplication :=
+  h.1 hProcess
+
+/-- Superior Courts Act s 47(1): the DVA exception does not remove the
+separate consent requirement for a civil subpoena served on a judge. -/
+example (f : ScheduleSuperiorCourtsActSection47Facts)
+    (h : ScheduleSuperiorCourtsActProceedingPermitted f)
+    (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge) :
+    f.requiredHeadOfCourtOrChiefJusticeConsentObtained :=
+  h.2 hSubpoena
+
