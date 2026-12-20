@@ -47,6 +47,10 @@ The full original/2008/2021 wording, including both amendment instruments' exact
 
 The original and Act 14/2021 replacement wording for “residence”, “respondent” and “sexual abuse” is collated verbatim in `section-1-residence-respondent-sexual-abuse-exact-collation.md`, including the precise retained wording, replacement wording, paragraph structure and current transcription check. No Act 31/2008 amendment applies to these three definitions. Their current wording took effect on 14 April 2023. No discrepancy was identified in this tranche.
 
+## Exact collation — “this Act” and s 1(2)(a)–(c)
+
+The original “this Act” definition and its Act 14/2021 punctuation change are collated verbatim, together with all three enacted s 1(2) interpretation paragraphs, in `section-1-this-act-and-subsection-2-exact-collation.md`. The semicolon replacing the original terminal full stop is recorded as an express omission/insertion-markup operation. The working text matches the Gazette replacement.
+
 ## Version intervals and identity counts
 
 | Interval | Applicable s 1 version | Defined-term identity count |
