@@ -2,7 +2,7 @@
 
 **Primary source:** Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022. Official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 
-The Act's section 1 is the arrangement-of-sections clause. Sections 2–26 amend or insert 29 principal-Act provisions as follows:
+The Act's section 1 is the arrangement-of-sections clause. Sections 2–27 amend or insert 30 principal-Act provisions as follows:
 
 | Amendment Act section | Principal Act target | Nature of change |
 |---:|---|---|
@@ -25,19 +25,20 @@ The Act's section 1 is the arrangement-of-sections clause. Sections 2–26 amend
 | 18 | DVA s 12 | Jurisdiction. |
 | 19 | DVA s 13 | Service. |
 | 20 | DVA s 15 | Costs. |
-| 21 | DVA s 16 | Regulations. |
+| 21 | DVA s 16 | Appeal and review. |
 | 22 | DVA s 17 | Offences. |
 | 23 | DVA s 18 | Reporting and oversight. |
 | 24 | DVA ss 18A–18B | Directives for clerks and five departmental directives. |
 | 25 | DVA s 19 | Regulations and prescribed matters. |
 | 26 | DVA s 19A | Parliamentary submission deadlines and failure reports. |
+| 27 | DVA s 20 and Schedule | Consequential amendments to four enactments. |
 
-The machine-readable mapping is `dva2021AmendmentMap` in `DomesticViolence/AmendmentChronology.lean`. It has 25 amendment-section entries and 29 principal-Act targets, with compile-time assertions for both totals and the s 5A–5C / s 18A–18B grouped insertions.
+The machine-readable mapping is `dva2021AmendmentMap` in `DomesticViolence/AmendmentChronology.lean`. It has 26 amendment-section entries and 30 principal-Act targets, with compile-time assertions for both totals and the s 5A–5C / s 18A–18B grouped insertions.
 
 ## Commencement overlay
 
 - Amendment Act s 26 (inserting DVA s 19A) commenced **on publication** under Act s 28(2): 28 January 2022. This is distinct from assent on 25 January 2022, which is the trigger for the separate 12-month submission period in s 19A.
 - Amendment Act s 12 (inserting DVA s 6A) remains subject to a separate proclamation and is represented as uncommenced pending that instrument.
-- The remaining operative amendments commenced on 14 April 2023 under Proclamation R117, GG 48419.
+- Amendment Act s 27 (DVA s 20 and the Schedule) and the other operative amendments commenced on 14 April 2023 under Proclamation R117, GG 48419.
 
-This map is not a complete redline. The amendment Act's bracketed deletions/insertions still need to be reconciled against the repository's consolidated Act text paragraph by paragraph, with transitional/savings consequences and interactions with the 2003, 2008, 2011 and 2023 amending Acts. In particular, DVA s 14 is not a target in Act 14 of 2021; absence from this map is deliberate.
+This map is not a complete redline. The amendment Act's bracketed deletions/insertions still need to be reconciled against the repository's consolidated Act text paragraph by paragraph, with transitional/savings consequences and interactions with the 2003, 2008, 2011 and 2023 amending Acts. In particular, DVA s 14 is not a target in Act 14 of 2021; absence from this map is deliberate. Section 27's Schedule is included as part of the principal Act's amended text, not treated as a freestanding amendment to the four external enactments.
