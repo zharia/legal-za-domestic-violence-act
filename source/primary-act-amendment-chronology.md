@@ -275,7 +275,7 @@ The earlier event-level record distinguished the special commencement of DVA s 1
 | s 2 | s 1 | 14 April 2023 |
 | ss 3–11 | ss 2, 2A–2B, 3, 3A, 4, 4A, 5, 5A–5C, 6 | 14 April 2023 |
 | s 12 | s 6A | No commencement date assigned; proclamation remains outstanding |
-| ss 13–25 and s 27 | ss 7–13, 15–20 (including ss 18A–18B) | 14 April 2023 |
+| ss 13–25 | ss 7–13 and 15–19 (including ss 18A–18B) | 14 April 2023 |
 | s 27 | s 20 and Schedule | 14 April 2023 |
 | s 26 | s 19A | 28 January 2022, on publication under Act 14 s 28(2) |
 | s 27 | s 20 and Schedule | 14 April 2023 |
@@ -283,3 +283,5 @@ The earlier event-level record distinguished the special commencement of DVA s 1
 Compile-time assertions check the 26-entry count, alignment with the amendment map, the s 12 no-date/proclamation state, the s 26 publication date, and an ordinary 14 April 2023 provision. The 2021 Amendment Act's s 1 (arrangement of sections) is not a principal-Act amendment target; Act 14 ss 27–28 and the Schedule are tracked separately in the source audits.
 
 **Boundary:** this closes the missing provision-level commencement annotation for the 2021 amendment map. It does not establish all historical consolidated wording, paragraph-level effective intervals for every retained passage, or transitional/savings effects. A1/A2 remain open.
+
+**Transitional and savings cross-reference:** the source-based disposition of DVA s 21, Act 31/2008 s 9, Act 1/2011 s 35(6), DVA s 5C and the later amendment-version boundaries is recorded in `source/transitional-and-savings-effects-register.md`. This is a bounded transition register; it does not resolve case-specific retroactivity or close A1/A2.
