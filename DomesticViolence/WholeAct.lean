@@ -353,15 +353,47 @@ def AttendancePermitted (a : AttendanceAssessment) : Prop :=
   (a.supportPersonForRespondent ∧ a.respondentSupportCount ≤ 3) ∨
   a.specificallyPermittedByCourt
 
-/-- Section 12 has three alternative jurisdictional connecting factors; no
-minimum residence/study/business/employment period is imported. -/
+/-- Section 12(1): the connecting factors are location-specific and
+include each permanent/temporary residence, study, business and employment
+route for either party, plus the place where the cause of action arose. -/
+inductive Section12JurisdictionConnection
+  | complainantPermanentResidence
+  | complainantTemporaryResidence
+  | complainantStudy
+  | complainantBusiness
+  | complainantEmployment
+  | respondentPermanentResidence
+  | respondentTemporaryResidence
+  | respondentStudy
+  | respondentBusiness
+  | respondentEmployment
+  | causeOfAction
+  deriving DecidableEq, Repr
+
 structure JurisdictionAssessment where
-  complainantConnection : Prop
-  respondentConnection : Prop
-  causeOfActionConnection : Prop
+  connections : List Section12JurisdictionConnection
+  specificMinimumPeriodRequired : Prop
 
 def CourtHasSection12Jurisdiction (j : JurisdictionAssessment) : Prop :=
-  j.complainantConnection ∨ j.respondentConnection ∨ j.causeOfActionConnection
+  j.connections ≠ []
+
+/-- Section 12(2): no specific minimum period may be imposed for the
+complainant/respondent residence, study, business or employment routes. -/
+def Section12NoMinimumPeriodRequired (j : JurisdictionAssessment) : Prop :=
+  ¬ j.specificMinimumPeriodRequired
+
+/-- Section 12(3): an issued protection order is enforceable at every
+enforcement location within the Republic. -/
+structure Section12NationwideEnforceabilityFacts where
+  protectionOrderIssued : Prop
+  enforcementLocationWithinRepublic : Prop
+  protectionOrderEnforceableAtLocation : Prop
+
+def Section12NationwideEnforceability
+    (f : Section12NationwideEnforceabilityFacts) : Prop :=
+  f.protectionOrderIssued →
+    (f.enforcementLocationWithinRepublic →
+      f.protectionOrderEnforceableAtLocation)
 
 /-- The Schedule's amendments are part of the Act's operative formalisation,
 not merely documentation. -/
