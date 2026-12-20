@@ -53,18 +53,19 @@ This is a replacement of the whole of s 18(4), not merely a change of institutio
 The Schedule substitutes paragraphs (c) and (d), respectively:
 
 - **s 18(5)(c):** the Secretariat must every six months report to Parliament the number and particulars of matters reported under s 18(4)(a), and the recommendations made in respect of those matters.
-- **s 18(5)(d):** the National Commissioner of SAPS must every six months report to Parliament. The amendment expressly replaces subparagraph (iii), concerning steps taken as a result of recommendations made by the Secretariat. The other subparagraphs of paragraph (d) are not textually replaced by this item and must not be reconstructed from this amendment alone.
+- **s 18(5)(d):** the Schedule substitutes paragraph (d) with the text set out in the Gazette: the National Commissioner must every six months submit a report to Parliament regarding steps taken as a result of recommendations made by the Secretariat. The substituted paragraph contains subparagraph (iii) only. The original subparagraphs (i) and (ii), which concerned complaints received and disciplinary proceedings/decisions, are not reproduced in the replacement and are therefore not retained in the operative paragraph on the face of the enacted substitution.
 
-The Schedule's introductory words are important: paragraph (b) substitutes paragraphs (c) and (d) of s 18(5); it does not substitute all of subsection (5). The replacement is of paragraph (d) as a whole, not merely a local edit to subparagraph (iii).
+The Schedule's introductory words are decisive for the textual operation: paragraph (b) substitutes paragraphs (c) and (d) of subsection (5) with the following paragraphs respectively. It does not say that only subparagraph (iii) is substituted. The complete replacement text for paragraph (d) is the lead-in plus subparagraph (iii) shown on printed folio 36 of GG 34298 (continued on folio 38 for the text of paragraph (d)).
 
 ### 2.3 Later amendment and surviving text
 
 Act 14 of 2021 s 23(b), effective 14 April 2023, substitutes **only s 18(4)(a)**. It updates the statutory reference to the Civilian Secretariat for Police Service Act from 2010 to 2011 and changes notification from “forthwith” to “immediately”.
 
-Act 14 of 2021 s 23(a) separately substitutes s 18(1) and (2). It does not substitute s 18(4)(b), s 18(5)(c), or s 18(5)(d). Accordingly:
+Act 14 of 2021 s 23(a) separately substitutes s 18(1) and (2), and s 23(b) substitutes only s 18(4)(a). It does not amend s 18(4)(b), s 18(5)(c), or s 18(5)(d). Accordingly:
 - the 2011 s 18(4)(a) wording is historical from 1 April 2012 to 14 April 2023;
 - the 2011 s 18(4)(b) default disciplinary duty remains part of the current s 18(4);
-- the 2011 s 18(5)(c) and (d) reporting paragraphs remain part of the current text, subject to any later amendment not identified in this limited audit.
+- the 2011 s 18(5)(c) replacement remains current;
+- the 2011 s 18(5)(d) replacement remains current, but its text consists of the National Commissioner's six-monthly report on steps taken as a result of Secretariat recommendations. The original subparagraphs (i) and (ii) are omitted by the complete paragraph substitution.
 
 **Primary sources:**
 - Act 1 of 2011, official Government Gazette PDF: https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf
@@ -82,3 +83,14 @@ No Lean code changed in this increment. In particular, this audit does not certi
 The English Gazette text was inspected at the printed page-image level for Act 55 of 2003 s 19 (printed folio 16) and Act 1 of 2011 Schedule 1 (printed folios 36–38). Commencement dates were checked against the relevant proclamation/official government record.
 
 This is a bounded amendment audit, not a full redline of either amending Act, a legal opinion on the external statutory references, or a certification that no later amendment affects these DVA provisions. A1/A2 remain open.
+
+
+## 5. Section 18(5)(d) consolidation discrepancy — resolved against the Gazette (20 December 2026)
+
+The working consolidated text had retained original s 18(5)(d)(i) and (ii) (complaints received; disciplinary proceedings and decisions) alongside the 2011 replacement's subparagraph (iii). That was inconsistent with the operative words of Act 1 of 2011 Schedule 1 item 1(b), which expressly substitutes paragraphs (c) and (d) of subsection (5) with the following paragraphs respectively. The replacement paragraph (d), shown in GG 34298 printed folio 36 and continued at folio 38, contains the six-monthly reporting lead-in and only subparagraph (iii), referring to steps taken as a result of Secretariat recommendations.
+
+The official Gazette page image was inspected. The working consolidated text has been corrected to remove the un-replaced original subparagraphs (i) and (ii). This is a primary-source correction, not an inference from the 2021 amendment. The later Act 14 of 2021 s 23(b) changes only s 18(4)(a), and does not restore or amend s 18(5)(d).
+
+This finding corrects the previous statement in this audit that subparagraphs (i) and (ii) survived. It also corrects the corresponding over-inclusive text in the working consolidation. The source discrepancy is closed on the face of the enacted replacement; the consequences for any historical report already due or submitted are outside this textual collation and require legal analysis if material.
+
+Detailed record: `source/section-18-5d-gazette-substitution-correction.md`.
