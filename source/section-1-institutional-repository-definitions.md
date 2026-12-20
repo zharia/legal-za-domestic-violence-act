@@ -33,3 +33,19 @@ DomesticViolence/Definitions.lean adds the corresponding qualification structure
 ## Boundaries
 
 The incorporated external legal tests remain evidence inputs: the Magistrates' Courts Act, Sheriffs Act, Social Service Professions Act, Criminal Procedure Act and SAPS Act each require current-version and provision-level analysis under E1–E2. The identity and appointment of the current Director-General and Minister remain effective-dated office-holder matters; A4 addresses the ministerial portfolio transfer, not every office-holder succession. Section 6A's not-yet-verified commencement status remains separate from this definitional model.
+
+
+## Section 1 clerk definition linked to operative duties — 20 December 2026
+
+The section 1 definition of “clerk of the court” is an incorporated identity: a clerk appointed under section 13 of the Magistrates' Courts Act 1944, including an assistant clerk so appointed. The qualification predicate in `DomesticViolence/Definitions.lean` already represented those two alternatives. The cross-section model now connects that qualification to the operative DVA uses that had previously been represented only by role labels or unqualified duty facts:
+
+| DVA provision | Clerk use connected to the section 1 qualification | Lean link |
+|---|---|---|
+| s 4(2), s 4(7)(a)–(b), and s 4A(4) | Explain relief and criminal-complaint rights to qualifying unrepresented applicants; capture application material; immediately submit the ordinary-route application and supporting affidavits; submit the s 4A application as soon as reasonably possible. | `Section4ClerkDefinitionLink` |
+| s 5(7)–(8) | Capture service returns, notify/serve the complainant, and forward certified order/warrant copies to the complainant's chosen police station. | `Section5ClerkDefinitionLink` |
+| s 10(3) | Forward prescribed variation/set-aside notice to complainant and respondent. | `Section10ClerkDefinitionLink` |
+| s 13(1)(a) | Where the clerk is the selected service actor, the actor must meet the statutory clerk definition; sheriff and peace-officer alternatives remain distinct. | `Section13ClerkDefinitionLink` |
+
+The wrappers in `DomesticViolence/WholeAct.lean` require `IsDvaClerkOfCourt` as a qualification condition alongside the relevant existing duty predicate. The section 13 wrapper applies the qualification condition only when the clerk actor is selected; it does not accidentally constrain the sheriff or peace-officer routes. Verification includes projections preserving the qualification, rejection of an unappointed person, and confirmation that an assistant clerk appointed under the same statutory route remains included.
+
+**Boundary:** this is an identity-to-actor reconciliation for the listed provisions, not a claim that every use of “clerk” in the Act or delegated instruments has been exhaustively audited. External Magistrates' Courts Act qualification remains an evidenced input; no attempt is made to formalise that Act. Exact code-head CI is required before verification is claimed.
