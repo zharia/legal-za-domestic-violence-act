@@ -4665,6 +4665,48 @@ example (q : FunctionaryQualification)
     q.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B :=
   (functionary_health_care_personnel_requires_both_conditions q h hnha hnotOther).2
 
+
+/-! ## Section 1 clerk definition ↔ operative clerk duties -/
+
+/-- A clerk appointed under the Magistrates' Courts Act qualifies for the
+section 4, section 5, section 10 and section 13 actor links. -/
+example (link : Section4ClerkDefinitionLink)
+    (h : Section4ClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  section4_clerk_link_preserves_statutory_qualification link h
+
+example (link : Section5ClerkDefinitionLink)
+    (h : Section5ClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  section5_clerk_link_preserves_statutory_qualification link h
+
+example (link : Section10ClerkDefinitionLink)
+    (h : Section10ClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  section10_clerk_link_preserves_statutory_qualification link h
+
+example (link : Section13ClerkDefinitionLink)
+    (h : Section13ClerkDefinitionLinkedCompliant link)
+    (hClerk : link.service.actor = .clerkOfCourt) :
+    IsDvaClerkOfCourt link.qualification :=
+  section13_clerk_route_requires_statutory_qualification link h hClerk
+
+/-- An unappointed person cannot satisfy a section 4 clerk duty link merely
+because the record carries the clerk role. -/
+example :
+    ¬ IsDvaClerkOfCourt
+      { appointedUnderMagistratesCourtsActSection13 := False
+        isAssistantClerkSoAppointed := False } := by
+  simp [IsDvaClerkOfCourt]
+
+/-- An assistant clerk appointed under the same statutory route remains
+within the section 1 definition. -/
+example :
+    IsDvaClerkOfCourt
+      { appointedUnderMagistratesCourtsActSection13 := False
+        isAssistantClerkSoAppointed := True } := by
+  simp [IsDvaClerkOfCourt]
+
 end DomesticViolenceAct
 
 
