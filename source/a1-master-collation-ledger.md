@@ -38,6 +38,10 @@ The original Act's DVA provisions run from the long title/preamble through ss 1�
 | s 20 and original CPA amendment | 20 | `act14-2021-s20-schedule-audit.md`; `schedule-consequential-amendments.md`; ss 13–22 lineage audit | Original consequential amendment distinguished from the 2021 replacement and Schedule. Full historical text/markup collation remains open. |
 | ss 21–22 | 20 | `sections-21-to-22-retained-text-collation.md` | Gazette image/text checked; s 22 heading corrected; no discrepancy in operative sentence. Bounded collation complete. |
 
+## 2A. Exact historical s 1 definition collation completed
+
+`section-1-court-definition-exact-gazette-collation.md` now records the complete enacted wording of the original, 2008 and 2021 versions of the “court” definition, including the exact amendment markup, word-level operations, commencement intervals, current-text comparison and discrepancy disposition. This closes the character-level source collation for one of the 24 original defined-term identities. It supplements, and does not replace, the three-version interval record in `section-1-court-definition-exact-lineage.md`.
+
 ## 3. Retained-text blocks already collated
 
 The following source notes explicitly compare the identified unchanged units with the original Gazette and check the neighbouring amendment boundary:
