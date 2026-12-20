@@ -4707,6 +4707,46 @@ example :
         isAssistantClerkSoAppointed := True } := by
   simp [IsDvaClerkOfCourt]
 
+
+/-! ## Section 1 electronic-disclosure definition ↔ section 5B gateway -/
+
+/-- A send by means of a qualifying electronic communications service is
+consumed by the section 5B direction gateway. -/
+example (link : Section5BElectronicDisclosureDefinitionLink)
+    (h : Section5BElectronicDisclosureLinkedDirectionPermitted link) :
+    IsDvaElectronicDisclosure link.disclosure ∧
+    Section5BDirectionPermitted link.directionGateway :=
+  section5b_linked_direction_uses_defined_disclosure link h
+
+/-- The storage limb cannot enter the section 5B route when the stored
+content is not viewable, copyable or downloadable. -/
+example :
+    ¬ Section5BElectronicDisclosureLinkedDirectionPermitted
+      { disclosure := {
+          act := .storeOnAccessibleNetwork
+          isElectronicCommunication := True
+          madeByMeansOfElectronicCommunicationsService := True
+          storedContentOnElectronicCommunicationsNetwork := True
+          storedContentCanBeViewedCopiedOrDownloaded := False }
+        directionGateway := {
+          section4ApplicationMade := True
+          electronicCommunicationUsedToCommitDomesticViolence := True
+          necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+          providerBelievedAbleToFurnishParticulars := True } } := by
+  simp [Section5BElectronicDisclosureLinkedDirectionPermitted,
+    Section5BElectronicDisclosureDefinitionLinkCoherent,
+    IsDvaElectronicDisclosure, Section5BDirectionPermitted]
+
+/-- The link-disclosure limb also retains the network-accessibility condition. -/
+example :
+    ¬ IsDvaElectronicDisclosure
+      { act := .provideLinkToStoredContent
+        isElectronicCommunication := True
+        madeByMeansOfElectronicCommunicationsService := True
+        storedContentOnElectronicCommunicationsNetwork := True
+        storedContentCanBeViewedCopiedOrDownloaded := False } := by
+  simp [IsDvaElectronicDisclosure]
+
 end DomesticViolenceAct
 
 
