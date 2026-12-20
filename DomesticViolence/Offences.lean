@@ -14,22 +14,29 @@ inductive Section17Subsection1Offence
 structure Section17Subsection1Facts where
   offence : Section17Subsection1Offence
   contravenesSection7ProhibitionConditionObligationOrOrder : Prop
-  publishesInformationThatMayIdentifyParty : Prop
+  publicationMayIdentifyParty : Prop
+  publicationOccurs : Prop
+  courtDirectionUnderSection11_2_bIssued : Prop
   failsToComplyWithCourtPublicationDirection : Prop
   affidavitMadeUnderSection8_4_a : Prop
   declarationRelatingToAnyApplicationUnderAct : Prop
   statementFalseInMaterialRespect : Prop
   statementMadeWilfully : Prop
 
+/-- Section 17(1) offence elements are kept separate. Paragraphs (a)-(c)
+incorporate their respective statutory contraventions; paragraph (d) alone
+expressly adds the cumulative material-falsity and wilfulness requirements.
+This does not determine any common-law fault requirement that may apply. -/
 def Section17Subsection1OffenceCommitted
     (f : Section17Subsection1Facts) : Prop :=
   match f.offence with
   | .contraventionOfSection7OrderTerm =>
       f.contravenesSection7ProhibitionConditionObligationOrOrder
   | .identityRevealingPublicationUnderSection11_2_a =>
-      f.publishesInformationThatMayIdentifyParty
+      f.publicationMayIdentifyParty ∧ f.publicationOccurs
   | .failureToComplyWithSection11_2_bDirection =>
-      f.failsToComplyWithCourtPublicationDirection
+      f.courtDirectionUnderSection11_2_bIssued ∧
+        f.failsToComplyWithCourtPublicationDirection
   | .wilfullyFalseMaterialStatementInAffidavitOrDeclaration =>
       (f.affidavitMadeUnderSection8_4_a ∨
         f.declarationRelatingToAnyApplicationUnderAct) ∧
