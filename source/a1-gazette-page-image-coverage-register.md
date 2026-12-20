@@ -39,6 +39,10 @@ The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and
 6. **Discrepancy log:** identified s 1 and s 18(5)(d) defects have dispositions. The complete Act-wide discrepancy log cannot be called closed until the remaining pages and retained text have been compared.
 7. **Independent legal review:** the repository contains no independent South African legal review sign-off. A source transcription audit by the implementer is not independent legal review.
 
+## Section 6 provision-level collation — 20 December 2026
+
+Act 14/2021 s 11, substituting DVA s 6, has now received a dedicated exact collation in `source/section-6-exact-gazette-collation.md`. The official page images for printed pp. 40 and 42 were inspected directly. The full replacement was compared with the working transcription, including the subsection (3)(b) repeated inner paragraph labels. No discrepancy was identified. This upgrades the page-image evidence to a bounded provision-level text collation for s 6 only; other text on those pages and the wider ss 5–12 redline remain open.
+
 ## A1 status
 
 **Open.** The page-image gap for Act 14/2021 ss 9–18 is closed, as is the page-image coverage subtask for the identified five-amending-Act corpus. Remaining blockers are the exhaustive word-for-word redline of amendment and retained text, full discrepancy disposition, historical s 1 version collation, and independent South African legal review. No Lean code or test changed in this register.
