@@ -940,7 +940,7 @@ Act 14 s 28 supplies the temporal rule: s 19A commenced on publication (28 Jan 2
 
 DVA s 14 (Act 116 of 1998, GG 19537) provides that any party to proceedings under the Act may be represented by a legal representative. The source audit `source/section-14-version-continuity-audit.md` checks the provision against the DVA amendment targets recorded for Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023; none targets s 14. The resulting 15 December 1999–present version interval is a bounded source finding, not certification of the complete amendment corpus.
 
-The existing `Section14RepresentationEntitlement` in `DomesticViolence/ProceedingsAndCosts.lean` maps the party condition to the entitlement, and `DomesticViolence/Verification.lean` contains a positive regression. The model does not impose a duty to retain counsel. A negative non-party regression and independent legal review remain outstanding.
+The existing `Section14RepresentationEntitlement` in `DomesticViolence/ProceedingsAndCosts.lean` maps the party condition to the entitlement. `DomesticViolence/Verification.lean` contains both a positive party regression and a negative non-party regression (`partyToProceedings := False`). The model does not impose a duty to retain counsel. The statutory predicate's party boundary is covered; independent legal review remains outstanding.
 
 
 ## Section 1 Gazette transcription corrections — 20 December 2026
