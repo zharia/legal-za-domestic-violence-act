@@ -2234,3 +2234,14 @@ The existing typed predicates in `DomesticViolence/Schedule.lean` were retained;
 
 The executable inventory exposed three proof errors in the previously added section 20 Schedule regressions. The CPA negative case attempted to apply a conjunction component as though it were a function; the PHA s 10(5)(a) cases supplied the disjunction and alternative-remedy evidence as separate arguments even though the predicate takes their conjunction as one premise. Corrected the proofs to apply the CPA negation to the actual offence proposition and to construct the complete PHA premise explicitly. The failure was in Verification proof construction, not the statutory predicates or the section 17 model. The pinned Lean aggregate build had succeeded, but executable inventory failed while compiling Verification. Code correction: `0d0d776fb7f313c0209082942af8df413f59a0f1`. Exact-head CI run has not yet been returned; do not treat the correction as verified until the full workflow, including executable inventory, passes.
 
+
+
+## A1/A2 — DVA s 18(5)(d) Gazette substitution correction (20 December 2026)
+
+**Provision:** DVA s 18(5)(d). **Primary source:** Act 1 of 2011, Schedule 1, DVA entry, item 1(b), GG 34298 printed folios 36 and 38. **Acceptance:** reconcile the complete substituted paragraph, not merely the changed institutional name.
+
+The primary Gazette states that paragraphs (c) and (d) of s 18(5) are substituted. The replacement paragraph (d) contains the National Commissioner's six-monthly reporting lead-in and only subparagraph (iii), concerning steps taken as a result of Secretariat recommendations. The original subparagraphs (i) and (ii), concerning complaints received and disciplinary proceedings/decisions, are not reproduced in the replacement. The working consolidated text had incorrectly carried those two original subparagraphs forward. Removed them from `source/domestic-violence-act-116-of-1998.md`.
+
+Corrected `source/act55-2003-and-act1-2011-dva-amendment-audit.md` and `source/sections-13-to-22-historical-text-lineage-audit.md` so the amendment history now accurately records whole-paragraph substitution. Detailed page-image evidence and the legal boundary are in `source/section-18-5d-gazette-substitution-correction.md`. This is a primary-source transcription/lineage correction, not an expansion into the IPID Act or Secretariat Act. The effect on historical reporting already performed or due is not decided.
+
+**Verification boundary:** no Lean code changed. Exact-head full-graph CI for code commit `0d0d776fb7f313c0209082942af8df413f59a0f1` passed in [run 50573029764](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50573029764), including pinned toolchain, whitespace, proof-hole scan, aggregate build and executable model inventory. This verifies the existing code state; it does not test the legal text correction. A1/A2 remain open.
