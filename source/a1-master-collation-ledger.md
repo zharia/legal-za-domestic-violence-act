@@ -50,6 +50,8 @@ The original Act's DVA provisions run from the long title/preamble through ss 1â
 
 | s 3 in full, including Act 14/2021 s 5 whole-section substitution | `section-3-exact-gazette-collation.md` | Original and replacement wording, amendment markup, all subsections and current transcription compared; no discrepancy. |
 
+| s 1(1), original identities (v), (ix): damage to property and economic abuse | `section-1-damage-to-property-economic-abuse-exact-collation.md` | Exact original and replacement wording, omission markup and current text compared; no discrepancy. |
+
 ## 3. Retained-text blocks already collated
 
 The following source notes explicitly compare the identified unchanged units with the original Gazette and check the neighbouring amendment boundary:
