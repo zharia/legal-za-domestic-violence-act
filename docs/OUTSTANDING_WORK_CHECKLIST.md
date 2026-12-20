@@ -493,3 +493,12 @@ Created `source/section-1-gazette-transcription-corrections.md`. Restored the en
 
 
 **A1 transcription correction — DVA s 3 (20 Dec 2026):** the Act 14/2021 GG 45824 printed p. 20 page image revealed two errors in the working text: s 3(2) reads “whom they”, not “who they”; and s 3(3)(c) is a separate paragraph after s 3(3)(b)(iii), whose ending is “if applicable; and”. Both have been corrected in `source/domestic-violence-act-116-of-1998.md` and documented in `source/sections-2-and-3-historical-text-lineage-audit.md`. These corrections do not close A1/A2; full retained-text redlines and all remaining source-page checks are still required.
+
+
+### A5 — 52-term textual-use discovery inventory (20 December 2026)
+
+**DVA anchor:** s 1(1), read against all operative sections and the Schedule. **Acceptance criterion:** locate candidate uses of every current defined-term label outside the definition section as the first stage of the full term-to-provision reconciliation.
+
+Created `source/section-1-defined-term-textual-use-inventory.md`. It records literal phrase hits for all 52 current defined terms across the 3 April 2024 comparison text, grouped by DVA provision heading with hit counts. The method explicitly treats hits as candidates, not as legally operative uses: each must still be classified, located to subsection/paragraph, mapped to its Lean consumer and checked against authoritative source versions. The register records the comparison-text limitation and preserves the open A1/A2/A3 gates, U-053 and U-054.
+
+This is a discovery increment only. It does not close the full A5 cross-reference reconciliation, incorporated-enactment versioning, historical-definition model, or independent review. No Lean code, character-level redline, or adjacent-statute model was added.
