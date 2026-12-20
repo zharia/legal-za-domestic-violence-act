@@ -35,3 +35,10 @@ The two section 18B routes have separate qualification gates. A National Health 
 ## Incorporated National Health Act qualification detail
 
 The model now separately represents (1) health-care personnel within the National Health Act s 1 definition and (2) officials employed by a qualifying public health establishment under that Act. Each is conjoined with the applicable DG Health section 18B category/class designation. The public-health-official route separately requires employment and a qualifying establishment. Positive and negative regressions demonstrate that neither National Health Act classification nor employment alone bypasses the designation gate. This does not resolve the content/version of any DG Health directive; that remains C5.
+
+
+## Section 2A definition linkage — 20 December 2026
+
+The statutory qualification routes above are now connected to the occupational-status input used by the section 2A(2) reporting model. `DomesticViolence/WholeAct.lean` defines `Section2AFunctionaryDefinitionLink`, requiring the report's `reporterIsFunctionary` proposition to be equivalent to `IsFunctionary` applied to the typed qualification record. Linked compliance also requires the full `Section2ACompliant` predicate. The link is deliberately evidentiary: it does not infer an individual's occupational status, establish that a Ministerial Gazette designation has been made, or supply the content of a section 18B directive.
+
+Positive and negative regressions are in `DomesticViolence/Verification.lean`. The negative case rejects a report marked as made by a functionary where none of the statutory qualification routes is satisfied. The health-care regression preserves the NHA status plus DG Health designation conjunction. The source and model link is recorded in `docs/TRACEABILITY.md`. Exact-head CI must be checked for code commits `ff53fd0` and `3ee0f3f`; A5 remains partial.
