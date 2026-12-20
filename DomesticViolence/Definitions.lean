@@ -737,20 +737,22 @@ inductive SpiritualAbuseMechanism
 and incitement to cause harm. The other two routes are separate alternatives. -/
 structure SpiritualAbuseFacts where
   mechanism : SpiritualAbuseMechanism
+  directedAtComplainant : Prop
   hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs : Prop
   advocacyConstitutesIncitementToCauseHarm : Prop
   preventsConstitutionalFreedomOrExternalManifestation : Prop
   manipulatesBeliefsToJustifyOrRationaliseAbuse : Prop
 
 def SpiritualAbuseQualifies (f : SpiritualAbuseFacts) : Prop :=
-  match f.mechanism with
-  | .advocacyOfHatredConstitutingIncitement =>
-      f.hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs ∧
-      f.advocacyConstitutesIncitementToCauseHarm
-  | .preventionOfConstitutionalReligiousOrConscienceFreedom =>
-      f.preventsConstitutionalFreedomOrExternalManifestation
-  | .manipulationOfBeliefsToJustifyAbuse =>
-      f.manipulatesBeliefsToJustifyOrRationaliseAbuse
+  f.directedAtComplainant ∧
+    match f.mechanism with
+    | .advocacyOfHatredConstitutingIncitement =>
+        f.hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs ∧
+        f.advocacyConstitutesIncitementToCauseHarm
+    | .preventionOfConstitutionalReligiousOrConscienceFreedom =>
+        f.preventsConstitutionalFreedomOrExternalManifestation
+    | .manipulationOfBeliefsToJustifyAbuse =>
+        f.manipulatesBeliefsToJustifyOrRationaliseAbuse
 
 inductive ControllingBehaviourMechanism
   | isolationFromSupport
