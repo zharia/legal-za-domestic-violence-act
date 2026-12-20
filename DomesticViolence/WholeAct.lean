@@ -4,6 +4,7 @@ import DomesticViolence.Definitions
 import DomesticViolence.Application
 import DomesticViolence.InterimOrders
 import DomesticViolence.ProceedingsAndCosts
+import DomesticViolence.ElectronicCommunications
 
 /-!
 # Whole-Act formalisation and provision register
@@ -408,6 +409,33 @@ theorem section13_clerk_route_requires_statutory_qualification
     (hClerk : link.service.actor = .clerkOfCourt) :
     IsDvaClerkOfCourt link.qualification :=
   h.1 hClerk
+
+
+
+/-- Section 5B(1): the statutory “disclose by means of an electronic
+communications service” definition is linked to the electronic communication
+whose disclosure the court is empowered to investigate. -/
+structure Section5BElectronicDisclosureDefinitionLink where
+  disclosure : ElectronicDisclosureFacts
+  directionGateway : Section5BDirectionGateway
+
+def Section5BElectronicDisclosureDefinitionLinkCoherent
+    (link : Section5BElectronicDisclosureDefinitionLink) : Prop :=
+  link.directionGateway.electronicCommunicationUsedToCommitDomesticViolence ↔
+    link.disclosure.isElectronicCommunication
+
+def Section5BElectronicDisclosureLinkedDirectionPermitted
+    (link : Section5BElectronicDisclosureDefinitionLink) : Prop :=
+  Section5BElectronicDisclosureDefinitionLinkCoherent link ∧
+  IsDvaElectronicDisclosure link.disclosure ∧
+  Section5BDirectionPermitted link.directionGateway
+
+theorem section5b_linked_direction_uses_defined_disclosure
+    (link : Section5BElectronicDisclosureDefinitionLink)
+    (h : Section5BElectronicDisclosureLinkedDirectionPermitted link) :
+    IsDvaElectronicDisclosure link.disclosure ∧
+    Section5BDirectionPermitted link.directionGateway :=
+  ⟨h.2.1, h.2.2⟩
 
 
 /-- Section 5B deadline is five ordinary court days, not five elapsed days.
