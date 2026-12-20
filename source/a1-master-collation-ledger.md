@@ -60,7 +60,7 @@ This table is deliberately scoped to the actual statutory units named in each no
 | Act 55/2003 | s 19; DVA s 5(1A), GG 26206 | `act55-2003-and-act1-2011-dva-amendment-audit.md`; ss 4–6 lineage | Verify every amended page image and exact insertion markup against the full working text; retain the later 2023 displacement interval. |
 | Act 31/2008 | Schedule 1 item 1, DVA s 1 “court”, GG 31579 | `act31-2008-dva-court-definition-audit.md` | DVA row on GG 31579 printed p. 5 image-checked; exact “court” substitution and 9 Aug 2010 commencement confirmed. Full historical s 1 word-for-word redline remains open. |
 | Act 1/2011 | Schedule 1 item 1(a)–(b), DVA s 18(4), s 18(5)(c)–(d), GG 34298 | `act55-2003-and-act1-2011-dva-amendment-audit.md`; s 18 correction notes | Paragraph-level redline of both replaced units and every relevant Gazette page image, including exact amendment markup. |
-| Act 14/2021 | ss 2–27, DVA ss 1–20 and Schedule, GG 45824 | Provision map; amendment audits ss 3–8, 9–18, 19–28; s 20/Schedule audit; individual section audits | Complete visual/page-level and token-level redline of every DVA-targeting amendment clause. Existing full s 1 image sequence and targeted page tranches do not certify all amendment pages. |
+| Act 14/2021 | ss 2–27, DVA ss 1–20 and Schedule, GG 45824 | Provision map; amendment audits ss 3–8, 9–18, 19–28; s 20/Schedule audit; individual section audits | Visual verification of all DVA-targeting Gazette pages is now recorded in `a1-gazette-page-image-coverage-register.md`, including the complete pp. 28–54 sequence inspected 20 Dec 2026. The complete token-level redline of every amendment clause and every retained fragment remains outstanding. |
 | Act 15/2023 | s 19, DVA s 17(1)(d), GG 50430 | `judicial-matters-amendment-act-15-2023-domestic-violence.md` | Complete image and exact-text collation of the substitution clause and current working paragraph, including commencement notation. |
 
 
@@ -70,7 +70,7 @@ This table is deliberately scoped to the actual statutory units named in each no
 ## 5. A1 closure blockers
 
 1. **s 1 historical redline:** complete the identity-by-identity, word-for-word comparison of all 24 original definitions against their 2021 dispositions, preserving the 2010 “court” substitution as a distinct interval. The 2008 Schedule row's page image has been checked; the existing paragraph-level delta classification is not yet a full text redline.
-2. **Amending-instrument page-image audit:** complete and record page-image verification for every Gazette page carrying a DVA-targeting amendment clause or Schedule row across all five amending Acts. The page coverage register identifies the outstanding Act 14/2021 ss 9–18 pages (printed pp. 30, 32, 34, 36 and 38). Do not infer visual verification from OCR, a section audit, or the presence of a PDF link.
+2. **Amending-instrument page-image audit — closed on current identified corpus:** the page coverage register records the page-image evidence for all DVA-targeting pages in the five identified amending Acts. The previously unrecorded Act 14/2021 printed pp. 30, 32, 34, 36 and 38 were visually inspected on 20 Dec 2026, completing the pp. 28–54 sequence. The register preserves the distinction between page-image coverage and token-level collation.
 3. **Full token-level amendment redline:** reconcile every insertion, deletion, substitution, renumbering and retained fragment against `source/domestic-violence-act-116-of-1998.md`; include all punctuation/paragraph structure where the promulgated text makes it operative.
 4. **Original/current retained-text completeness:** extend the existing bounded collation records to every retained provision fragment not yet explicitly listed in section 3.
 5. **Discrepancy and source-currency closure:** every discovered discrepancy must link to its source page, corrected transcription, exact version interval and disposition. The 20 December 2026 currency check is bounded and does not establish universal absence of later Gazette material.
@@ -80,7 +80,7 @@ This table is deliberately scoped to the actual statutory units named in each no
 
 A2's documentary deliverable is the provision-version interval register, `dva-provision-version-interval-register.md`, read with the amendment chronology and transitional/savings register. A2 is complete as a source chronology and provision-version index within the five identified amending Acts. The conditional legal questions in the transitional/savings register are intentionally reserved; they are not missing dates or unidentified amendment operations. They require case facts and qualified legal interpretation, not invented universal temporal rules.
 
-A1 remains open. No A1/A2 combined gate exit is claimed.
+The page-image coverage subtask is closed within the five identified amending Acts. A1 remains open because the exhaustive word-for-word amendment/retained-text redline and full discrepancy disposition are not complete, and independent legal review has not been obtained. No A1/A2 combined gate exit is claimed.
 
 ## 7. Source authority
 
