@@ -957,3 +957,8 @@ Removed the earlier NIComplaintDispatchCompliant summary predicate. It used 'wit
 - **Shared-residence personal service:** where complainant and respondent share a residence, the enumerated respondent-document set is handed personally to the respondent and the enumerated complainant-document set is handed personally to the complainant. These are separate recipient/document branches, not a general rule that every document must be hand-served.
 - **Alternative service:** only the court may authorise a specified alternative form or manner, and only where the court is satisfied that service in the prescribed manner cannot be effected.
 - Lean anchors: `Section13ServiceFacts`, `Section13ServiceCompliant`, `Section13SharedResidenceServiceCompliant`, `Section13AlternativeServiceFacts` and `Section13AlternativeServicePermitted`.
+
+
+## DVA section 11(1)(b) — preservation of other court powers
+
+The closed-attendance rule in s 11(1)(a) does not limit other powers of the court to hear proceedings in camera or exclude any person. `Section11OtherCourtPower` distinguishes those two preserved power classes; `Section11OtherCourtPowerPreserved` records the non-derogation boundary without creating a new power or importing the source of any other power. Regressions cover both preserved categories and reject a model state in which s 11 limits an independently existing power. Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(b). The other power's legal source and exercise conditions remain outside this DVA predicate.
