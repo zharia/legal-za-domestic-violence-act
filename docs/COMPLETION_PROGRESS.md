@@ -2282,3 +2282,8 @@ This completes the page-image inspection task for Act 14 s 2. It does not yet es
 ## A1 — retained-text collation for sections 2, 7 and 8 (20 December 2026)
 
 Created source/sections-2-8-retained-text-collation.md. It checks s 2(a)–(b), s 7(3), (4), (6)(a)–(b), and s 8(2)–(3) against the original Gazette at printed folios 6, 12 and 14, then confirms the partial-substitution boundaries in Act 14/2021 ss 3, 13 and 14. No discrepancy was identified in the listed retained units. The note explicitly distinguishes retained text from the amended neighbouring subsections and does not claim that the remaining retained units have been checked. A1 remains open for the rest of the retained text and the full word-for-word redline. No Lean code or tests changed; no CI result is claimed.
+
+
+## A1/A2 — retained-text collation for DVA section 18 (20 December 2026)
+
+Created source/section-18-retained-text-collation.md. It compares s 18(3), s 18(5)(a) and (b) with the original Gazette and checks the exact amendment boundaries in Act 1/2011 Schedule 1 items 1(a)–(b) and Act 14/2021 s 23. No discrepancy was identified in these retained units. This keeps the original National Commissioner instruction duty and the two original six-monthly parliamentary-submission duties distinct from the 2011 Secretariat substitutions and the 2023 s 18(1)–(2)/(4)(a) amendments. The note does not re-audit the already corrected s 18(5)(d) text. A1 remains open for all other retained text and the complete redline. No Lean code or tests changed; no CI result is claimed.
