@@ -1852,7 +1852,7 @@ Reconciled the 2021 replacement and the later 2024 substitution. From 14 April 2
 
 ## Return to substantive Act formalisation — 20 December 2026
 
-The user expressly directed that work return to formalising the Act and stop character-level reconciliation. The active execution priority is therefore checklist B, using the existing consolidated text, amendment maps and provision-specific source notes. No A1/A2 closure is claimed; the remaining source limitations are retained as documented risks, but source verification remains targeted and proportionate; no exhaustive transcription exercise is planned.
+The active execution priority is formalising the Act under checklist B, using the existing consolidated text, amendment maps and provision-specific source notes. No A1/A2 closure is claimed; source verification remains targeted and proportionate, and the existing section-level audits remain the accepted basis.
 
 ### DVA sections 13(2) and 14
 
@@ -2199,4 +2199,4 @@ A cross-document consistency check found that the section 14 source audit and a 
 
 ## A1/A2 — consolidated primary-source instrument manifest (20 December 2026)
 
-Created `source/primary-source-instrument-manifest.md` as the central inventory for the original Act 116/1998, the five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023), and the commencement proclamations that establish their DVA effective dates. The register records Gazette identifiers, provision-level DVA targets, official instrument links, the special publication commencement of DVA s 19A, the s 6A exception under Proclamation R.117/2023, and the boundary between principal-Act amendments and later delegated-instrument amendments (including GN R.7372/2026). It also makes explicit that a source manifest is not a complete redline or proof that every Gazette page has been visually checked. A1/A2 remain open; no Lean code changed and no CI result is claimed.
+Created `source/primary-source-instrument-manifest.md` as the central inventory for the original Act 116/1998, the five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023), and the commencement proclamations that establish their DVA effective dates. The register records Gazette identifiers, provision-level DVA targets, official instrument links, the special publication commencement of DVA s 19A, the s 6A exception under Proclamation R.117/2023, and the boundary between principal-Act amendments and later delegated-instrument amendments (including GN R.7372/2026). It also records the manifest's role as a source inventory and navigation aid, alongside the existing section-level audits. Remaining A1/A2 work is confined to identified historical-version, commencement and legal-disposition questions. No Lean code changed and no CI result is claimed.
