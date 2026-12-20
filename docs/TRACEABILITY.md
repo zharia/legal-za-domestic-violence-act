@@ -1199,3 +1199,12 @@ Original GG 19537 folio 20 was collated for these three retained units. Act 1/20
 |---|---|---|---|---|
 | s 18(4)(a) | Act 1/2011 s 36(1) replacement, then Act 14/2021 s 23(b) substitution of paragraph (a) only | 1 Apr 2012–14 Apr 2023; 14 Apr 2023–current | `source/domestic-violence-act-116-of-1998.md`; `source/section-18-4b-version-collation.md` | Annotation narrowed to exact paragraph. |
 | s 18(4)(b) | Act 1/2011 s 36(1) replacement; not amended by Act 14/2021 s 23(b) | 1 Apr 2012–current | `source/section-18-4b-version-collation.md` | Wording checked; annotation narrowed to exact paragraph. |
+
+
+## A1/A2 master source-control index (20 December 2026)
+
+| Gate | Controlling evidence | Status | Closure condition |
+|---|---|---|---|
+| A1 — authoritative text reconciliation | `source/a1-master-collation-ledger.md`; `source/original-act-gazette-reconciliation.md`; provision-specific collation/audit records | Open | Complete historical s 1 redline; verify all DVA-targeting Gazette pages; complete every amendment and retained-text token redline; disposition every discrepancy; independent legal review. |
+| A2 — documentary chronology/version index | `source/dva-provision-version-interval-register.md`; `source/primary-source-instrument-manifest.md`; `source/transitional-and-savings-effects-register.md` | Complete within the five identified amending Acts | Case-specific transition questions remain reserved; no universal temporal rule is inferred. |
+| Combined A1/A2 source-authority gate | A1 + A2 records above | Open (A1 blocker) | A1 acceptance evidence complete; reserved legal questions remain explicit and separately reviewed. |
