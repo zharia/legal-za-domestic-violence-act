@@ -67,20 +67,29 @@ def Section10OutcomeAdministrationDuty
 /-- Section 11(1): only the listed participants, up to three support
 persons per party, and persons permitted by the court may attend, subject
 to the court's interests-of-justice exclusion power. -/
+inductive Section11SupportPurposeParty
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
 structure Section11AttendanceFacts where
   attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness : Prop
-  attendeeIsSupportPersonOfParty : Prop
+  attendeeSupportFor : Option Section11SupportPurposeParty
   complainantSupportPersons : Nat
   respondentSupportPersons : Nat
   otherAttendeePermittedByCourt : Prop
   attendeeExcludedByCourtInInterestsOfJustice : Prop
 
+def Section11SupportAttendancePermitted (f : Section11AttendanceFacts) : Prop :=
+  match f.attendeeSupportFor with
+  | some .complainant => f.complainantSupportPersons ≤ 3
+  | some .respondent => f.respondentSupportPersons ≤ 3
+  | none => False
+
 def Section11AttendancePermitted (f : Section11AttendanceFacts) : Prop :=
   ¬ f.attendeeExcludedByCourtInInterestsOfJustice ∧
     (f.attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness ∨
-      (f.attendeeIsSupportPersonOfParty ∧
-        f.complainantSupportPersons ≤ 3 ∧
-        f.respondentSupportPersons ≤ 3) ∨
+      Section11SupportAttendancePermitted f ∨
       f.otherAttendeePermittedByCourt)
 
 /-- Section 11(2): publication that may directly or indirectly identify a
