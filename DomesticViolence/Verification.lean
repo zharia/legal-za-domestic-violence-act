@@ -7730,42 +7730,65 @@ example :
 
 /-! ## Section 1: physical and economic abuse qualification -/
 
-/-- Physical violence is a distinct physical-abuse route and does not acquire
-the no-consent condition reserved for substance administration. -/
+/-- Physical violence is complainant-directed and has no substance-consent
+condition. -/
 example : PhysicalAbuseQualifies
     { mechanism := .physicalViolence,
       directedAtComplainant := True,
+      substanceClass := none,
       substanceAdministrationWithoutConsent := False } := by
   simp [PhysicalAbuseQualifies]
 
-/-- A physical-abuse mechanism directed away from the complainant does not
-satisfy the complainant-directed definition. -/
+/-- A mechanism directed away from the complainant does not qualify. -/
 example : ¬ PhysicalAbuseQualifies
     { mechanism := .physicalViolence,
       directedAtComplainant := False,
+      substanceClass := none,
       substanceAdministrationWithoutConsent := True } := by
   simp [PhysicalAbuseQualifies]
 
-/-- Attempted substance administration is covered when it is without consent. -/
+/-- Attempted administration of a defined drug without consent qualifies. -/
 example : PhysicalAbuseQualifies
     { mechanism := .attemptedAdministration,
       directedAtComplainant := True,
+      substanceClass := some .drugDefinedByDrugsAndDrugTraffickingAct,
       substanceAdministrationWithoutConsent := True } := by
   simp [PhysicalAbuseQualifies]
 
-/-- The substance-administration branch fails where consent is not absent. -/
+/-- A scheduled substance route is represented only with its statutory
+effect-or-harm qualification and absence of consent. -/
+example : PhysicalAbuseQualifies
+    { mechanism := .threatenedAdministration,
+      directedAtComplainant := True,
+      substanceClass := some .scheduledSubstanceAffectingJudgementOrHarmful,
+      substanceAdministrationWithoutConsent := True } := by
+  simp [PhysicalAbuseQualifies]
+
+/-- Substance administration with consent does not satisfy the definition. -/
 example : ¬ PhysicalAbuseQualifies
     { mechanism := .threatenedAdministration,
       directedAtComplainant := True,
+      substanceClass := some .harmfulChemicalOrOtherSubstance,
       substanceAdministrationWithoutConsent := False } := by
   simp [PhysicalAbuseQualifies]
 
-/-- Economic deprivation qualifies where the resources are legally due. -/
+/-- A substance-administration route without a qualifying substance class
+is insufficient even where consent is absent. -/
+example : ¬ PhysicalAbuseQualifies
+    { mechanism := .nonConsensualHarmfulSubstanceAdministration,
+      directedAtComplainant := True,
+      substanceClass := none,
+      substanceAdministrationWithoutConsent := True } := by
+  simp [PhysicalAbuseQualifies]
+
+/-- Deprivation qualifies through legal entitlement. -/
 example : EconomicAbuseQualifies
     { mechanism := .deprivationOfLegallyDueOrNecessaryResources,
       deprivationOfResourcesOccurred := True,
-      resourcesLegallyDueOrRequiredByNecessity := True,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := False,
+      resourcesLegallyDueUnderLaw := True,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
@@ -7773,13 +7796,14 @@ example : EconomicAbuseQualifies
       coercedSignatureOfFinancialManagementDocument := False } := by
   simp [EconomicAbuseQualifies]
 
-/-- Economic deprivation also qualifies through necessity, independently of
-legal entitlement. -/
+/-- Deprivation also qualifies through necessity without legal entitlement. -/
 example : EconomicAbuseQualifies
     { mechanism := .deprivationOfLegallyDueOrNecessaryResources,
       deprivationOfResourcesOccurred := True,
-      resourcesLegallyDueOrRequiredByNecessity := True,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := False,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := True,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
@@ -7791,8 +7815,10 @@ example : EconomicAbuseQualifies
 example : ¬ EconomicAbuseQualifies
     { mechanism := .deprivationOfLegallyDueOrNecessaryResources,
       deprivationOfResourcesOccurred := True,
-      resourcesLegallyDueOrRequiredByNecessity := False,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := False,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
@@ -7800,13 +7826,29 @@ example : ¬ EconomicAbuseQualifies
       coercedSignatureOfFinancialManagementDocument := False } := by
   simp [EconomicAbuseQualifies]
 
-/-- Disposal requires both the complainant's property interest and absence
-of permission. -/
+/-- Disposal of household effects without permission is a qualifying route. -/
 example : EconomicAbuseQualifies
     { mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
       deprivationOfResourcesOccurred := False,
-      resourcesLegallyDueOrRequiredByNecessity := False,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := True,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := True,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
+      disposalWithoutComplainantPermission := True,
+      useOfComplainantFinancialResourcesOccurred := False,
+      useWithoutComplainantPermission := False,
+      coercedRelinquishmentOfAssetOrIncomeControl := False,
+      coercedSignatureOfFinancialManagementDocument := False } := by
+  simp [EconomicAbuseQualifies]
+
+/-- Disposal of other property requires the complainant's property interest. -/
+example : EconomicAbuseQualifies
+    { mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
+      deprivationOfResourcesOccurred := False,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := True,
       disposalWithoutComplainantPermission := True,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
@@ -7818,8 +7860,10 @@ example : EconomicAbuseQualifies
 example : ¬ EconomicAbuseQualifies
     { mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
       deprivationOfResourcesOccurred := False,
-      resourcesLegallyDueOrRequiredByNecessity := False,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := True,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := True,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
@@ -7827,12 +7871,15 @@ example : ¬ EconomicAbuseQualifies
       coercedSignatureOfFinancialManagementDocument := False } := by
   simp [EconomicAbuseQualifies]
 
-/-- Unauthorised use of financial resources is a separate alternative. -/
+/-- Unauthorised use of the complainant's financial resources is distinct
+from disposal of property. -/
 example : EconomicAbuseQualifies
     { mechanism := .unauthorisedUseOfFinancialResources,
       deprivationOfResourcesOccurred := False,
-      resourcesLegallyDueOrRequiredByNecessity := False,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := False,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := True,
       useWithoutComplainantPermission := True,
@@ -7840,12 +7887,14 @@ example : EconomicAbuseQualifies
       coercedSignatureOfFinancialManagementDocument := False } := by
   simp [EconomicAbuseQualifies]
 
-/-- Coercion to relinquish control is distinct from disposal or use. -/
+/-- Coercion to relinquish asset or income control is its own alternative. -/
 example : EconomicAbuseQualifies
     { mechanism := .coercionToRelinquishAssetOrIncomeControl,
       deprivationOfResourcesOccurred := False,
-      resourcesLegallyDueOrRequiredByNecessity := False,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := False,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
@@ -7853,12 +7902,14 @@ example : EconomicAbuseQualifies
       coercedSignatureOfFinancialManagementDocument := False } := by
   simp [EconomicAbuseQualifies]
 
-/-- Coercion to sign a financial-management document is its own alternative. -/
+/-- Coercion to sign a financial-management document is a separate route. -/
 example : EconomicAbuseQualifies
     { mechanism := .coercionToSignFinancialManagementDocument,
       deprivationOfResourcesOccurred := False,
-      resourcesLegallyDueOrRequiredByNecessity := False,
-      disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred := False,
+      resourcesLegallyDueUnderLaw := False,
+      resourcesRequiredOutOfNecessity := False,
+      disposalOfHouseholdEffectsOccurred := False,
+      disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
       disposalWithoutComplainantPermission := False,
       useOfComplainantFinancialResourcesOccurred := False,
       useWithoutComplainantPermission := False,
