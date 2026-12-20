@@ -989,3 +989,8 @@ The closed-attendance rule in s 11(1)(a) does not limit other powers of the cour
 ### Clerk identity and statutory actor links
 
 The section 1 “clerk of the court” concept is not interchangeable with a generic court-administration role. The DVA definition includes a clerk appointed under s 13 of the Magistrates' Courts Act 1944 and an assistant clerk so appointed. The formal model therefore separates the institutional role label from the qualification evidence (`ClerkQualification` / `IsDvaClerkOfCourt`). Cross-section links in `WholeAct.lean` require that qualification for the clerk duties in ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3) and the clerk alternative in s 13(1)(a). The s 13 link does not restrict the independent sheriff or peace-officer alternatives. Appointment under the incorporated external Act remains an evidenced input, not a formalisation of that Act.
+
+
+### Electronic disclosure and the section 5B direction gateway
+
+The DVA's defined “disclose by means of an electronic communications service” concept has distinct send, storage and link routes. The storage/link routes require content on an electronic communications network and actual capability of being viewed, copied or downloaded; sending does not acquire that condition. The section 5B(1) provider-direction model consumes this definition through `Section5BElectronicDisclosureDefinitionLink`, while retaining the separate s 5B necessity and provider-capability gates. This is a DVA cross-reference, not a general ECA model.
