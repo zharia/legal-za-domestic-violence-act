@@ -31,7 +31,7 @@ The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and
 
 ## Consolidated residuals
 
-1. **Uninspected Act 14/2021 pages:** printed pp. 30, 32, 34, 36 and 38 in the ss 9–18 tranche are not evidenced as image-inspected by the existing audit.
+1. **Act 14/2021 ss 9–18 page-image coverage — closed:** printed pp. 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52 and 54 are now expressly evidenced as visually inspected. The five intervening pages were inspected on 20 Dec 2026 and are recorded in the section 9–18 audit and the s 5A–5C collation note.
 2. **Unfinished exact redline:** each inspected amendment page still requires a line-/token-level comparison against the working transcription, including amendment markup, retained fragments, punctuation and paragraph structure. A provision-level narrative does not meet this requirement.
 3. **Original Act retained text:** the original Act page images are broadly covered by the existing audit notes, but the exhaustive comparison of every unchanged operative unit against the working transcription is not complete.
 4. **Pre-2021 amendments:** Act 55/2003 and Act 1/2011 have bounded page-image evidence but still need full exact-text replacement/insertion collation. Act 31/2008's DVA row is image-checked and its exact definition lineage is separately recorded.
@@ -41,4 +41,4 @@ The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and
 
 ## A1 status
 
-**Open.** The page-image gap for Act 14/2021 ss 9–18 is now closed. Remaining blockers are the exhaustive word-for-word redline of amendment and retained text, full discrepancy disposition, historical version collation, and independent legal review. No Lean code or test changed in this register.
+**Open.** The page-image gap for Act 14/2021 ss 9–18 is closed, as is the page-image coverage subtask for the identified five-amending-Act corpus. Remaining blockers are the exhaustive word-for-word redline of amendment and retained text, full discrepancy disposition, historical s 1 version collation, and independent South African legal review. No Lean code or test changed in this register.
