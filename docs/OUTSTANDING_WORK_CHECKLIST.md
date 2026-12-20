@@ -56,6 +56,9 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 **Clerk actor cross-reference increment (20 Dec 2026):** the s 1 “clerk of the court” qualification (appointed clerk or assistant clerk under s 13 of the Magistrates' Courts Act) is now connected to the clerk duties in DVA ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3) and the clerk service alternative in s 13(1)(a). Added `Section4ClerkDefinitionLink`, `Section5ClerkDefinitionLink`, `Section10ClerkDefinitionLink` and `Section13ClerkDefinitionLink` in `WholeAct.lean`; verification rejects an unappointed person and preserves the assistant-clerk route. The s 13 wrapper constrains only the clerk option, not sheriff/peace-officer alternatives. Source audit and traceability updated. This is a bounded actor-qualification reconciliation; remaining “clerk” uses and the complete 52-term cross-section map remain open. Exact code-head CI passed in run 50563683601 for commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. A5 remains **Partial**.
 
+
+**Electronic-disclosure cross-reference increment (20 Dec 2026):** the s 1 defined disclosure routes are now explicitly consumed by the s 5B(1) provider-direction gateway through `Section5BElectronicDisclosureDefinitionLink`. The link requires `IsDvaElectronicDisclosure` and the existing s 5B gateway, preserving the distinction between sending and storage/link accessibility. Regressions reject inaccessible stored and linked content. The s 5B necessity and provider-capability inputs remain separate. Source audit and traceability updated. This closes only the s 5B definition-use link; A5 remains **Partial**.
+
 ## B. Operative statutory semantics
 
 
