@@ -528,3 +528,7 @@ Added Section5BProviderDefinitionLink and Section5BProviderDefinitionLinkedDirec
 
 
 **U-054 closure — Proclamation R.41 publication date (20 Dec 2026):** the official Gazette facsimile header and the South African Government notices archive both date Proclamation P 41 / GG 33448 to 2 August 2010. The conflicting 6 August citation survives in the Act landing page/Juta-rendered tables and is retained as provenance metadata, not treated as the best-supported date. The proclamation expressly sets commencement at 9 August 2010. U-054 is closed on this evidence; see `source/act31-2008-dva-court-definition-audit.md` and `docs/UNRESOLVED_ISSUES.md`. This closes only the metadata discrepancy, not A1/A2.
+
+## A1/A2 source correction — section 5B(10)(b), 20 December 2026
+
+A pinpoint transcription defect in the comparison text was corrected against Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18): “taken int consideration” now reads “taken into consideration”. Evidence and limits are recorded in `source/section-5b-transcription-correction.md`. This is one textual correction only; it does not satisfy the retained-text redline, complete source manifest, historical interval map or transitional-effects acceptance criteria. A1/A2 remain open.
