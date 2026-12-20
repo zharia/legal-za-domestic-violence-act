@@ -114,3 +114,6 @@ The page-image coverage subtask is closed within the five identified amending Ac
 **Section 5 / ss 5A–5C collation:** `section-5a-5c-gazette-page-image-collation.md` records direct image-to-working-text comparison of Act 14/2021 printed pp. 30, 32, 34, 36 and 38. The s 5 continuation and inserted ss 5A–5C were checked for wording and paragraph structure; no new discrepancy was identified. The previously corrected “taken into consideration” phrase is confirmed. This closes a bounded tranche only.
 
 | DVA s 4 in full; Act 14/2021 s 7 whole-section substitution | `section-4-exact-gazette-collation.md` | Original s 4, complete enacted replacement markup and current operative transcription collated against original GG 19537 p. 8 and Act 14/2021 GG 45824 pp. 22–24; page images inspected; no current-text discrepancy identified. |
+
+
+| DVA s 4A in full; Act 14/2021 s 8 insertion | `section-4a-exact-gazette-collation.md` | Complete twelve-subsection insertion collated against GG 45824 printed pp. 24 and 26 and current transcription; both page images inspected; no textual discrepancy identified. No pre-insertion DVA s 4A version exists. |
