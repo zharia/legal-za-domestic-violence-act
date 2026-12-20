@@ -1240,6 +1240,10 @@ Seven original s 1 definitions now have explicit full-definition retained-text c
 Act 14/2021 printed pp. 30, 32, 34, 36 and 38 have a dedicated page-image-to-working-text collation in `source/section-5a-5c-gazette-page-image-collation.md`. The current transcription of the s 5 continuation and inserted ss 5A–5C matches the inspected text and paragraph structure in this tranche. This is textual source verification, not a semantic source-to-Lean review.
 
 
+## A1 exact s 1 definition collation — residence, respondent and sexual abuse — 20 December 2026
+
+The original and substituted wording for the s 1 definitions “residence”, “respondent” and “sexual abuse” is collated against GG 19537 and Act 14/2021 s 2 in `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. The source record gives the Gazette folios, exact text, version boundary and current transcription disposition. This is a bounded definition tranche only.
+
 ## A1 exact historical “court” definition collation — 20 December 2026
 
 The original 1998, Act 31/2008 and Act 14/2021 versions of DVA s 1(1), “court”, have a complete wording/markup collation in `source/section-1-court-definition-exact-gazette-collation.md`. The artefact links the three enacted versions to their Gazette folios, commencement intervals, current consolidated wording and discrepancy disposition. It supplements the version identity and chronology record; it does not close the remaining historical definitions or Act-wide retained-text redline.
