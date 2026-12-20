@@ -1233,3 +1233,8 @@ The original 24 defined-term identities are now mapped in `source/section-1-hist
 ## Section 1 retained-definition traceability — 20 December 2026
 
 Seven original s 1 definitions now have explicit full-definition retained-text comparisons against GG 19537 and Act 14 of 2021 s 2: clerk of the court, complainant, member of the South African Police Service, peace officer, prescribed, protection order and sheriff. The evidence is in source/section-1-historical-definition-identity-ledger.md. The comparison does not complete the source-to-Lean semantic crosswalk.
+
+
+## Section 5 / ss 5A–5C source traceability — 20 December 2026
+
+Act 14/2021 printed pp. 30, 32, 34, 36 and 38 have a dedicated page-image-to-working-text collation in `source/section-5a-5c-gazette-page-image-collation.md`. The current transcription of the s 5 continuation and inserted ss 5A–5C matches the inspected text and paragraph structure in this tranche. This is textual source verification, not a semantic source-to-Lean review.
