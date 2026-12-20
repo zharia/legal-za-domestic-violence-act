@@ -52,3 +52,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-029 | Apply the s 11(1)(f) and (g) three-person attendance limits independently to complainant and respondent support persons. | The subsection states a separate maximum for each party. A support attendee's eligibility must not depend on the other party's count. | `DomesticViolence/ProceedingsAndCosts.lean`; `Section11SupportAttendancePermitted`; regressions in `Verification.lean` (20 December 2026) |
+
+
+| DEC-030 | Represent s 12 jurisdiction as the disjunction of eleven typed location connections, with no minimum period for the party-based connections, and treat s 12(3) as Republic-wide enforceability. | The amended s 12(1) separately lists permanent/temporary residence, study, business and employment for either party, plus cause-of-action location; ss 12(2)–(3) add independent no-minimum-period and nationwide-enforceability rules. | `DomesticViolence/WholeAct.lean`; `Section12JurisdictionConnection`, `Section12NoMinimumPeriodRequired`, `Section12NationwideEnforceability`; regressions in `Verification.lean` (20 December 2026) |
