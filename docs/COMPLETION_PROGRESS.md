@@ -2228,3 +2228,9 @@ The existing typed predicates in `DomesticViolence/Schedule.lean` were retained;
 
 
 **Schedule regression namespace correction (20 December 2026):** the first correction added the Schedule import but did not fix the remaining namespace-scope defect: the new regression block followed the original `end DomesticViolenceAct`, so declarations were not resolved in the intended namespace. Moved the Schedule regression block into an explicit `DomesticViolenceAct` namespace in commit `37885fc58cdc908b638d1a2dafadadc491cda263`. Exact-head CI run [50572488149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50572488149) completed the pinned Lean build successfully; executable model inventory remained in progress when this note was committed. The earlier failed runs are retained as failed evidence, not relabelled.
+
+
+## Verification correction — Schedule interface proof terms (20 December 2026)
+
+The executable inventory exposed three proof errors in the previously added section 20 Schedule regressions. The CPA negative case attempted to apply a conjunction component as though it were a function; the PHA s 10(5)(a) cases supplied the disjunction and alternative-remedy evidence as separate arguments even though the predicate takes their conjunction as one premise. Corrected the proofs to apply the CPA negation to the actual offence proposition and to construct the complete PHA premise explicitly. The failure was in Verification proof construction, not the statutory predicates or the section 17 model. The pinned Lean aggregate build had succeeded, but executable inventory failed while compiling Verification. Code correction: `0d0d776fb7f313c0209082942af8df413f59a0f1`. Exact-head CI run has not yet been returned; do not treat the correction as verified until the full workflow, including executable inventory, passes.
+
