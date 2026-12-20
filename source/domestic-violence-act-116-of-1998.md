@@ -1217,7 +1217,7 @@ to the electronic communication, referred to in subsection (6)(a).
 
 (i)       the means of the complainant; and  
 
-(ii)      any other circumstances which, in the opinion of the court, should be taken int  
+(ii)      any other circumstances which, in the opinion of the court, should be taken into  
 consideration, to determine the ability of the complainant to pay the costs referred  
 to in paragraph (a).  
 
