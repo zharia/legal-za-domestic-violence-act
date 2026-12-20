@@ -1028,3 +1028,11 @@ DVA s 16, substituted by Act 14 of 2021 s 21 (effective 14 April 2023), provides
 | DVA anchor | Source | Lean semantics | Regression coverage | Status |
 |---|---|---|---|---|
 | s 11(1)(b) | `source/domestic-violence-act-116-of-1998.md`, s 11(1)(b) | `Section11OtherCourtPower` distinguishes in-camera hearing and exclusion of any person; `Section11OtherCourtPowerPreserved` states that s 11 does not limit an independently existing power. | Positive cases for both preserved power classes; negative case rejects a limitation of an independently existing power. | Partial; preservation boundary modelled. The source and conditions of other court powers are not formalised. |
+
+
+## DVA section 11 attendance and non-derogation — model refinement
+
+| DVA anchor | Source | Lean semantics | Regression coverage | Status |
+|---|---|---|---|---|
+| s 11(1)(a) | `source/domestic-violence-act-116-of-1998.md`, s 11(1)(a)(f)–(g) | `Section11SupportPurposeParty` and `Section11SupportAttendancePermitted` attribute the three-person cap to the party receiving support. | Positive cases for each party with the other party's count above three; negative fourth-person and unclassified-support cases. | Partial; attendance class and separate caps represented. |
+| s 11(1)(b) | Same source, s 11(1)(b) | `Section11OtherCourtPowerPreserved` preserves independent in-camera and exclusion powers. | Positive cases for both power classes; negative limitation case. | Partial; non-derogation only; independent powers not formalised. |
