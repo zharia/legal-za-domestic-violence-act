@@ -32,7 +32,7 @@ The following defined terms are constituent categories within s 1(1)'s umbrella 
 | controlling behaviour | Constituent form of domestic violence | `ViolenceForm.controllingBehaviour`; `ControllingBehaviourFacts`; `ControllingBehaviourQualifies` | Predicate exists; the model requires dependency/subservience and enumerates mechanisms; exact statutory structure still requires audit. |
 | expose a child to domestic violence | Constituent form of domestic violence | `ViolenceForm.exposingChildToDomesticViolence`; `ChildExposureFacts`; `ChildExposureQualifies` | Predicate exists; preserve intentionality and the child seeing, hearing or experiencing effects. |
 
-**Important boundary:** `ViolenceForm` is a category inventory. It does not itself prove that a particular incident satisfies the detailed definition. The four previously identified category-only gaps now have dedicated qualification predicates and positive/negative/boundary regressions. The umbrella composition and full definition-to-use reconciliation remain open.
+**Important boundary:** `ViolenceForm` is a category inventory. It does not itself prove that a particular incident satisfies the detailed definition. The four previously identified category-only gaps now have dedicated qualification predicates and positive/negative/boundary regressions. A further composition increment adds `DomesticViolenceFormEvidence` and `DomesticViolenceDefinitionQualifies`, tying each of the sixteen evidence constructors to its `ViolenceForm` value and the umbrella harm/reasonable-belief condition. Its exact-head CI is pending at this source-note revision. Full definition-to-use reconciliation remains open.
 
 ## 2. Indirect definition dependencies and lexical variants
 
