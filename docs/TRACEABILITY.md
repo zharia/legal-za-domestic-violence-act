@@ -1138,3 +1138,7 @@ Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18), s 10 inserting DVA s 5B(10)
 ## Retained text — DVA ss 10(3), 11(1), 12(3), 13(2) and 14
 
 Original Act 116 of 1998, GG 19537, printed folios 16–18, was compared with the working consolidated transcription. The specific amendment operations in Act 14/2021 ss 16–19 were checked to distinguish retained units from substituted ones. No discrepancy was identified in the five retained blocks. Detailed locators, amendment boundaries and limitations: `source/sections-10-to-14-retained-text-collation.md`. No semantic-model coverage is inferred from textual retention.
+
+## DVA s 6A — commencement versus implementation evidence (20 Dec 2026)
+
+Act 14/2021 s 12 inserted DVA s 6A, but Proclamation R.117/2023 expressly excepted it from the 14 April 2023 commencement event. The Department of Justice 2025/2026 Annual Report reports IER Phase 2 development finalised as at June 2026 and says the administrator still had to be hired. That report is implementation evidence, not a commencement instrument under Act 14 s 28. No later commencement proclamation was located in this targeted review; retain no commencement date and keep U-055 open. Full evidence and limitations: `source/section-6a-commencement-status-update-2026-12-20.md`.
