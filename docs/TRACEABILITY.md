@@ -64,6 +64,10 @@ The typed refusal/withdrawal gate is implemented in `DomesticViolence/Prosecutio
 
 DVA s 5B(6) permits the court to vary/set aside the provider removal order on good cause shown. `Section5BRemovalChallengeFacts.goodCauseAssessment` now uses `GoodCauseAssessment.CourtDetermined`; the provider's application or affidavit is not itself treated as the judicial finding. Positive and wrong-actor negative regressions cover the court's variation and outcome-notification branch.
 
+## Section 3A source traceability — 20 December 2026
+
+DVA s 3A is now linked to `source/section-3a-exact-gazette-collation.md`: Act 14 of 2021 s 6, GG 45824 printed p. 22, effective 14 April 2023. The record distinguishes the two factual gateway conditions, the permissive warrantless-entry power, its limited evidence-gathering purpose, the mandatory audible demand/purpose notice, and the reasonably-necessary-force qualification. It records the express Criminal Procedure Act 1977 s 26 cross-reference without asserting a complete external-statute model. This establishes source provenance for the provision; it does not assert that every related Lean declaration is semantically complete or independently reviewed.
+
 ## Section 4A(6) joint-residence and personal-safety grounds — 19 December 2026
 
 Section 4A(6) makes the notice-issuing gateway depend on sworn/affirmed information supporting both reasonable grounds to believe the parties share a joint residence and reasonable grounds to suspect a threat to personal safety. The two grounds are now distinct court-attributed assessments: `ReasonableBeliefAssessment.CourtDetermined` and `ReasonableSuspicionAssessment.CourtDetermined`. Regressions reject an applicant's belief and a peace officer's suspicion as substitutes for the court's findings.
