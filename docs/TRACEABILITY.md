@@ -506,11 +506,11 @@ Official SAPS V04.00 printed pp. 21–26. Lean: `DomesticViolence/NationalInstru
 Topics 6–8 now separately type the station support-directory consultation/content/update requirements, CSC and attending-vehicle document availability, mandatory station-order content, conditional radio-control distribution, regular training, third-party intake and dispatch, crew briefing, in-person CSC response, professional/no-turn-away treatment, Form 2/Form 3 routes and adult-reporter confidentiality. Topics 9–21 additionally cover shelter/medical documentation, service and return deadlines, incident records, monthly incident reports, member-involved incidents, misconduct and provincial oversight. These remain expanded selected clusters; full paragraph formalisation and discrepancy resolution remain open.
 
 
-### Domestic Violence Amendment Act 14 of 2021 — 25 amendment sections / 29 principal-Act targets
+### Domestic Violence Amendment Act 14 of 2021 — 26 amendment sections / 30 principal-Act targets
 
-| Act 14/2021 ss 2–26 | AmendmentChronology.lean: dva2021AmendmentMap | source/act14-2021-provision-amendment-map.md | compile-time count and grouped-target regressions |
+| Act 14/2021 ss 2–27 | AmendmentChronology.lean: dva2021AmendmentMap | source/act14-2021-provision-amendment-map.md | compile-time count and grouped-target regressions |
 
-The map distinguishes the uncommenced DVA s 6A insertion (Act s 12) from s 19A (Act s 26, commenced 28 January 2022) and the general 14 April 2023 commencement. Full redline and transitional/savings analysis remain open.
+The map includes Act 14 s 27's substitution of DVA s 20 and insertion of the four-row Schedule. It distinguishes the uncommenced DVA s 6A insertion (Act s 12) from s 19A (Act s 26, commenced 28 January 2022) and the general 14 April 2023 commencement. Full redline and transitional/savings analysis remain open.
 
 
 ### External dependency interfaces — 25 enactments
