@@ -162,3 +162,12 @@ This is a bounded transcription-fidelity increment. It does not complete the 52-
 ## Official-copy and corrigendum check — 20 December 2026
 
 A targeted check of the Justice Department- and Office of the Chief Justice-hosted copies of Act 14 of 2021, together with the South African Government Act entry, located no official corrigendum or later amending instrument correcting the s 2 wording differences listed above. The enacted Gazette wording remains the controlling transcription; the Justice consolidation is a comparison aid. This is a bounded negative search result, not proof of universal non-existence. The source, query scope and exact disposition are recorded in `source/act14-section-1-official-copy-corrigendum-check.md`. This closes that targeted search step only. The full s 1 redline and A1/A2 gate remain open. No Lean code or CI result is claimed.
+
+
+## Complete Act 14 s 2 Gazette page-image pass — 20 December 2026
+
+The full enacted s 2 page span, printed pp. 4–18 of GG 45824, has now been visually inspected page by page, including every page carrying the substituted s 1 text and the new subsection 1(2). The visual sequence is PDF page indices 1–8 (printed pp. 4, 6, 8, 10, 12, 14, 16 and 18); the preceding printed p. 2 was also inspected to confirm the amendment-markup legend, assent/publication particulars and inserted arrangement of sections. The page images were compared with the repository's current s 1 transcription and the existing discrepancy table.
+
+The images confirm the enacted bracket/underline operations and the source wording already recorded in this collation, including the retained word “stalking” within harassment despite deletion of the standalone definition, the singular “electronic communication” in the identity-number definition, “education psychological services”, “a directive” in the health-care definition, and all three paragraphs of s 1(2). No additional s 1 transcription defect was identified in this pass. This supersedes the earlier statement that only representative pages had been visually checked.
+
+**Boundary:** this closes the page-image inspection task for Act 14 s 2 and strengthens the section 1 source comparison. It does not by itself constitute a complete word-for-word redline of all 52 definitions and subsection 1(2), nor does it verify every retained definition against the original 1998 Gazette and the 2008 intermediate definition. The complete s 1 identity/version collation and the remaining Act-wide retained-text redline remain part of A1/A5. No Lean code or tests changed.
