@@ -984,3 +984,8 @@ The closed-attendance rule in s 11(1)(a) does not limit other powers of the cour
 - `Section12JurisdictionConnection` enumerates the complainant's and respondent's permanent-residence, temporary-residence, study, business and employment connections separately, together with the cause-of-action location. `CourtHasSection12Jurisdiction` requires at least one such connection.
 - `Section12PartyConnectionNoMinimumPeriodRequired` represents the express rule that no specific minimum period applies to the party-based connecting factors.
 - `Section12NationwideEnforceability` represents enforceability of an issued protection order at any enforcement location within the Republic.
+
+
+### Clerk identity and statutory actor links
+
+The section 1 “clerk of the court” concept is not interchangeable with a generic court-administration role. The DVA definition includes a clerk appointed under s 13 of the Magistrates' Courts Act 1944 and an assistant clerk so appointed. The formal model therefore separates the institutional role label from the qualification evidence (`ClerkQualification` / `IsDvaClerkOfCourt`). Cross-section links in `WholeAct.lean` require that qualification for the clerk duties in ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3) and the clerk alternative in s 13(1)(a). The s 13 link does not restrict the independent sheriff or peace-officer alternatives. Appointment under the incorporated external Act remains an evidenced input, not a formalisation of that Act.
