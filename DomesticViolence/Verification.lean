@@ -8275,3 +8275,60 @@ example (e : DomesticViolenceFormEvidence) :
   domestic_violence_form_evidence_is_listed e
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 5B statutory electronic communications service provider link -/
+
+/-- A licensed provider satisfying the s 1 definition can enter the s 5B
+direction route when the independent statutory gateway conditions hold. -/
+example :
+    Section5BProviderDefinitionLinkedDirectionPermitted
+      { provider := {
+          personhood := .entity
+          licensedUnderEcaChapter3 := True
+          exemptedFromEcaChapter3Licensing := False
+          providesDvaElectronicCommunicationsService := True }
+        directionGateway := {
+          section4ApplicationMade := True
+          electronicCommunicationUsedToCommitDomesticViolence := True
+          necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+          providerBelievedAbleToFurnishParticulars := True } } := by
+  simp [Section5BProviderDefinitionLinkedDirectionPermitted,
+    IsDvaElectronicCommunicationsServiceProvider,
+    Section5BDirectionPermitted]
+
+/-- A service provider with neither the required licence nor an exemption
+cannot satisfy the linked statutory provider route. -/
+example :
+    ¬ Section5BProviderDefinitionLinkedDirectionPermitted
+      { provider := {
+          personhood := .person
+          licensedUnderEcaChapter3 := False
+          exemptedFromEcaChapter3Licensing := False
+          providesDvaElectronicCommunicationsService := True }
+        directionGateway := {
+          section4ApplicationMade := True
+          electronicCommunicationUsedToCommitDomesticViolence := True
+          necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+          providerBelievedAbleToFurnishParticulars := True } } := by
+  simp [Section5BProviderDefinitionLinkedDirectionPermitted,
+    IsDvaElectronicCommunicationsServiceProvider,
+    Section5BDirectionPermitted]
+
+/-- The defined-provider qualification does not replace the court's
+separate belief that the provider can furnish the required particulars. -/
+example (p : ElectronicCommunicationsProviderQualification)
+    (h : IsDvaElectronicCommunicationsServiceProvider p) :
+    ¬ Section5BProviderDefinitionLinkedDirectionPermitted
+      { provider := p
+        directionGateway := {
+          section4ApplicationMade := True
+          electronicCommunicationUsedToCommitDomesticViolence := True
+          necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+          providerBelievedAbleToFurnishParticulars := False } } := by
+  simp [Section5BProviderDefinitionLinkedDirectionPermitted,
+    Section5BDirectionPermitted]
+
+end DomesticViolenceAct
