@@ -1870,8 +1870,8 @@ of section 6, make an order as to costs against the respondent in respect of the
 
 ## 16. Appeal and review
 
-The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944, and  
-the Superior Courts Act, 2013 (Act 10 of 2013), apply to any proceedings in terms of this Act.  
+The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and  
+the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act.  
 > [S 16 substituted by s 21 of Act 14 of 2021 with effect from 14 April 2023.]
 
 ## 17. Offences
