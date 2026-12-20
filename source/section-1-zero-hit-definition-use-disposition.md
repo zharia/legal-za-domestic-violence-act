@@ -61,3 +61,8 @@ The following defined terms are constituent categories within s 1(1)'s umbrella 
 This increment classifies the no-exact-hit subset and records the current predicates. It does not claim that all 52 terms have been reconciled against every operative use, nor does it close A5, A1 or A2. No character-level redline, adjacent-statute formalisation, or B8 work was undertaken. The Lean implementation and regressions are recorded in the progress ledger; the four-predicate and composition implementation passed exact-head CI in run 50562262392.
 
 Sources: DVA s 1(1)–(2), s 2A, ss 5B and 7; Act 14 of 2021 s 2 (GG 45824, printed pp. 4–18); `DomesticViolence/Model.lean` and `DomesticViolence/Definitions.lean` at the reviewed main head.
+
+
+## Functionary route linkage to s 2A — 20 December 2026
+
+The functionary indirect-use row is now connected to its operative reporting use. The s 2A reporting record's occupational-status proposition is reconciled with the section 1 `FunctionaryQualification` / `IsFunctionary` model by `Section2AFunctionaryDefinitionLink` in `WholeAct.lean`. This prevents the cross-section model from accepting a reporter-status assertion that is unsupported by any defined statutory route. The bridge preserves the independent NHA and section 18B designation inputs for health-care personnel and does not claim to model the contents/existence of the relevant designation instrument. This resolves the identified functionary-link gap only; it is not the complete 52-term cross-section reconciliation.
