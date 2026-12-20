@@ -507,7 +507,7 @@ The Act creates or recognises offences for:
 - adult failure to report under section 2B(1);
 - contravention of regulations where regulations create an offence.
 
-Penalties differ by offence class and prior conviction. The ontology deliberately links each offence to its operative provision rather than treating all non-compliance as one generic offence.
+Penalties differ by offence class and prior conviction. For s 17(1)(b), the identity-publication offence requires both information capable of identifying a party and publication; for s 17(1)(c), an issued s 11(2)(b) court direction and failure to comply are separate required facts. Paragraph (d) expressly requires a qualifying affidavit/declaration route, material falsity and wilfulness cumulatively. The model does not import paragraph (d)'s express wilfulness qualifier into paragraphs (b) or (c), and does not purport to exclude common-law fault. See [the section 17 publication-offence element audit](../source/section-17-publication-offence-elements.md). The ontology deliberately links each offence to its operative provision rather than treating all non-compliance as one generic offence.
 
 Separate institutional consequences include:
 - SAPS non-compliance as misconduct and possible disciplinary proceedings (s 18(4));
