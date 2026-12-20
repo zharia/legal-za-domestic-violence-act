@@ -130,3 +130,7 @@ The page-image coverage subtask is closed within the five identified amending Ac
 
 
 | DVA s 7 amendment operations; Act 14/2021 s 13 | `section-7-exact-gazette-collation.md` | The four operations (substitute ss (1)–(2), insert new s (4A), substitute s (5), substitute s (7)) were collated against GG 45824 printed pp. 44–48 and the current transcription; page images inspected; no discrepancy requiring correction. Retained ss (3), (4) and (6) are explicitly bounded, not thereby certified as fully redlined. |
+
+
+
+| DVA s 8 amendment operations; Act 14/2021 s 14 | `section-8-exact-gazette-collation.md` | Substitution of s 8(1), ss (4)–(5), and s (6) collated against GG 45824 printed pp. 48–50 and current transcription. Corrected missing full stop in s 8(5)(d) and removed extraneous “criminal” from s 8(6). Retained ss (2)–(3) remain bounded, not independently certified here. |
