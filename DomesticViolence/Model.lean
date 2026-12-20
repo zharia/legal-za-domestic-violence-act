@@ -1248,20 +1248,20 @@ theorem section1_2a_remedy_requires_harassment_under_external_act
 
 structure Section1ConcurrentApplicationFacts where
   complainant : Person
-  paragraphAApplicationQualifies : Prop
+  paragraphAApplicationMadeAndQualifies : Prop
   section4ApplicationMade : Prop
   applicationsMadeSimultaneously : Prop
 
 def Section1ConcurrentApplicationRouteAvailable
     (f : Section1ConcurrentApplicationFacts) : Prop :=
-  f.paragraphAApplicationQualifies ∧
+  f.paragraphAApplicationMadeAndQualifies ∧
   f.section4ApplicationMade ∧
   f.applicationsMadeSimultaneously
 
 theorem section1_2b_concurrent_route_requires_paragraph_a_application
     (f : Section1ConcurrentApplicationFacts)
     (h : Section1ConcurrentApplicationRouteAvailable f) :
-    f.paragraphAApplicationQualifies := h.1
+    f.paragraphAApplicationMadeAndQualifies := h.1
 
 theorem section1_2b_concurrent_route_requires_section4_application
     (f : Section1ConcurrentApplicationFacts)
