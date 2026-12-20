@@ -1287,3 +1287,8 @@ The original DVA s 4 (GG 19537, printed p. 8), the full substitution enacted by 
 ## A1 exact source collation — DVA section 4A
 
 The complete twelve-subsection insertion enacted by Act 14/2021 s 8 is collated in `source/section-4a-exact-gazette-collation.md`. The official Gazette page images, printed pp. 24 and 26, and the current working transcription were checked, including the page-break continuation in subsection (6). The transcription matches. Section 4A is new and has no prior version in Act 116/1998. The collation records the express statutory dependencies and limits; it is a provision-specific closure, not Act-wide A1 sign-off.
+
+
+## Section 6 source traceability — 20 December 2026
+
+DVA s 6 is linked to `source/section-6-exact-gazette-collation.md`: Act 14 of 2021 s 11, GG 45824 printed pp. 40 and 42, effective 14 April 2023. The collation distinguishes the s 5(3) prima-facie no-appearance route from the s 5(4) balance-of-probabilities hearing route, the separate complainant non-appearance paths, the protected-questioning conditions, service/repository duties and service-based effectiveness. It preserves the duplicated inner paragraph labels in s 6(3)(b) because they appear in the Gazette. This establishes source provenance and transcription fidelity for the provision; it does not certify complete semantic coverage of `DomesticViolence/FinalOrders.lean` or independent legal review.
