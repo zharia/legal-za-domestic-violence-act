@@ -1184,6 +1184,55 @@ example (f : Section11PublicationFacts)
     Section11PublicationProhibited f :=
   Or.inl ⟨hIdentity, hPublished⟩
 
+/-- Section 11(1)(a): a complainant support person is permitted when
+the complainant's own support-person count does not exceed three; the
+respondent's separate count is irrelevant to this branch. -/
+example :
+    Section11AttendancePermitted
+      { attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := some .complainant
+        complainantSupportPersons := 3
+        respondentSupportPersons := 4
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False } := by
+  simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
+
+/-- Section 11(1)(a): the respondent support-person limit is assessed
+independently of the complainant's count. -/
+example :
+    Section11AttendancePermitted
+      { attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := some .respondent
+        complainantSupportPersons := 4
+        respondentSupportPersons := 3
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False } := by
+  simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
+
+/-- Section 11(1)(a) negative: a fourth complainant support person is not
+permitted merely because the respondent has fewer support persons. -/
+example :
+    ¬ Section11AttendancePermitted
+      { attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := some .complainant
+        complainantSupportPersons := 4
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False } := by
+  simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
+
+/-- Section 11(1)(a): an attendee cannot claim the support-person exception
+without being identified as supporting one of the two parties. -/
+example :
+    ¬ Section11AttendancePermitted
+      { attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := none
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False } := by
+  simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
+
 /-- Section 11(1)(b): subsection (1)(a) does not limit an independently
 existing power to hear proceedings in camera. -/
 example :
