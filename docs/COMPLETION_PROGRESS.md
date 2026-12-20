@@ -2200,3 +2200,17 @@ A cross-document consistency check found that the section 14 source audit and a 
 ## A1/A2 — consolidated primary-source instrument manifest (20 December 2026)
 
 Created `source/primary-source-instrument-manifest.md` as the central inventory for the original Act 116/1998, the five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023), and the commencement proclamations that establish their DVA effective dates. The register records Gazette identifiers, provision-level DVA targets, official instrument links, the special publication commencement of DVA s 19A, the s 6A exception under Proclamation R.117/2023, and the boundary between principal-Act amendments and later delegated-instrument amendments (including GN R.7372/2026). It also records the manifest's role as a source inventory and navigation aid, alongside the existing section-level audits. Remaining A1/A2 work is confined to identified historical-version, commencement and legal-disposition questions. No Lean code changed and no CI result is claimed.
+
+
+## Section 20 Schedule interface regression coverage — 20 December 2026
+
+**Checklist:** B9; DVA s 20 and the four-row Schedule inserted by Act 14 of 2021 s 27. **Acceptance:** preserve each Schedule effect and its DVA-facing boundary without formalising the surrounding external enactments.
+
+Added eight focused regressions to `DomesticViolence/Verification.lean`:
+- CPA s 40(1)(q): projection of the peace-officer reasonable-suspicion assessment, DVA s 1 domestic-violence classification and offence-under-any-law condition; negative boundary where the offence condition is absent.
+- FCA Schedule 2 item 7(e): order-against-person condition for the two enumerated order bases.
+- PHA s 1(2): concurrent DVA/PHA application route.
+- PHA s 10(5)(a): both non-possession and non-application routes where another remedy exists, preserving the prohibition on refusal solely for that reason.
+- Superior Courts Act s 47(1): DVA-application exception to the civil process restriction and the separate consent condition for a subpoena served on a judge.
+
+The existing typed predicates in `DomesticViolence/Schedule.lean` were retained; no new external-law assumptions or changes to the operative predicates were introduced. This is verification coverage, not completion of B9: external statutory version interfaces, the full offence analysis and the remaining section 20/Schedule source-to-model audit remain open. Code commit: `e461ee0926544dae89620e6df81ceec7e17d4ff9`. Exact-head CI status was pending when this entry was written; no passing result is claimed.
