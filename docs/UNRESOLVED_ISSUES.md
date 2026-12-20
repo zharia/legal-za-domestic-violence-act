@@ -160,3 +160,24 @@ The source texts establish the provisions and dates but do not settle these case
 **Closure evidence required:** a reasoned legal memorandum addressing each statutory transition and its scope, supported by primary sources and representative procedural postures; any resulting model must encode the legal rule and boundary cases rather than a blanket retroactivity assumption.
 
 Source record: `source/transitional-and-savings-effects-register.md`.
+
+## U-057 — Section 1 violence-form predicates incomplete (20 December 2026)
+
+**Severity:** High  
+**Category:** A5 definition-to-model completeness  
+**Anchors:** DVA s 1(1), especially the constituent forms within the definition of “domestic violence”.
+
+The A5 zero-hit classification in `source/section-1-zero-hit-definition-use-disposition.md` inspected `DomesticViolence/Model.lean` and `DomesticViolence/Definitions.lean`. Four constituent defined terms are represented by a ViolenceForm constructor and/or mechanism enumeration but lack a dedicated qualifying-facts predicate in the inspected Definitions module:
+
+- physical abuse — PhysicalAbuseMechanism only;
+- economic abuse — EconomicAbuseMechanism only;
+- harassment — HarassmentMechanism only;
+- spiritual abuse — SpiritualAbuseMechanism only.
+
+The existence of a category constructor or mechanism enum does not encode all statutory qualification conditions. The umbrella DomesticViolenceAct structure also records form and harm basis, but does not by itself prove that the selected form satisfies its section 1 definition.
+
+**Disposition:** A5 remains partial. Do not mark these definitions complete on the basis of enum coverage.
+
+**Closure evidence required:** source-located fact structures and qualification predicates for each statutory limb, positive/negative/boundary regressions, and a composition check proving each qualifying form is correctly connected to the DVA domestic-violence umbrella without adding extra statutory conditions.
+
+Source record: `source/section-1-zero-hit-definition-use-disposition.md`.
