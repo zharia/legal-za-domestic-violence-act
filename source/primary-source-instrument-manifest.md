@@ -1,0 +1,62 @@
+# Primary-source instrument manifest — Domestic Violence Act 116 of 1998
+
+**Review date:** 20 December 2026  
+**Checklist anchors:** A1 (source authority), A2 (commencement chronology)  
+**Purpose:** inventory the enactment and every identified instrument that changes the principal Act, together with the commencement instruments needed to establish effective dates. This is a source-control manifest, not a claim that every page has been visually collated or every Gazette in the Republic has been exhaustively searched.
+
+## 1. Source hierarchy
+
+1. **Promulgated enactment:** the Government Gazette facsimile containing the signed Act and its enacted amendment markup.
+2. **Commencement instrument:** the proclamation fixing commencement under the relevant Act, where commencement is not immediate or is divided.
+3. **Official government landing page / departmental index:** discovery and corroboration; not a substitute for the Gazette text.
+4. **Consolidated comparison text:** useful for locating differences, but not authority for an amendment's exact wording or commencement where the original instrument says otherwise.
+
+The Justice Department consolidation of Act 116/1998 states that it is updated to GG 48419 of 14 April 2023. It does not incorporate the 3 April 2024 change to DVA s 17(1)(d). The SAFLII consolidation is updated to 3 April 2024 and is a secondary comparison text. Neither should be mistaken for a Gazette-by-Gazette historical reconstruction.
+
+## 2. Principal enactment and amendments
+
+| Instrument | Promulgation locator / primary text | DVA target | Commencement evidence | Status / remaining source work |
+|---|---|---|---|---|
+| Domestic Violence Act 116 of 1998 | GG 19537, 2 Dec 1998, Vol. 402, Notice 1551; official Gazette copy: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf ; Parliament copy: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf | Principal Act, ss 1–22; original s 20 consequentially amended CPA s 40(1), not a DVA Schedule | Proclamation 97, GG 20469, 13 Sep 1999; commencement 15 Dec 1999 (official Act page: https://www.gov.za/documents/domestic-violence-act) | Original provision/folio index exists; full page-image and token-level collation remains incomplete. |
+| Judicial Matters Second Amendment Act 55 of 2003 | GG 26206, 31 Mar 2004; official Justice PDF: https://www.justice.gov.za/legislation/acts/2003-055.pdf ; DVA amendment s 19, printed folio 16 | Inserts former DVA s 5(1A) | Proclamation R.13, GG 27406, 22 Mar 2005; s 19 commenced 31 Mar 2005 (official notice index: https://www.gov.za/documents/judicial-matters-second-amendment-act) | Target provision page image checked. Full Act and proclamation page-level collation remains open. Later displaced by Act 14/2021 s 9 from 14 Apr 2023. |
+| Jurisdiction of Regional Courts Amendment Act 31 of 2008 | GG 31579, 5 Nov 2008; official Gazette: https://www.gov.za/sites/default/files/gcis_document/201409/315791201.pdf ; Schedule 1, Act 116/1998 row, item 1 | Substitutes DVA s 1 definition of “court” | Proclamation R.41, GG 33448, published 2 Aug 2010; commencement fixed for 9 Aug 2010. Gazette facsimile: https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf | DVA Schedule row and proclamation checked. Historical definition interval [9 Aug 2010, 14 Apr 2023). |
+| Independent Police Investigative Directorate Act 1 of 2011 | GG 34298, 16 May 2011; official instrument copy: https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf ; Schedule 1, Act 116/1998 row, item 1, printed folios 36–38 | Replaces DVA s 18(4); substitutes s 18(5)(c) and (d) | Proclamation R.3, GG 35018, 10 Feb 2012; commencement 1 Apr 2012 (official Government Act record: https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011) | Schedule row checked. Act 14/2021 later substitutes only s 18(4)(a); surviving text must be versioned separately. |
+| Domestic Violence Amendment Act 14 of 2021 | GG 45824, 28 Jan 2022; official Justice PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf ; official Government entry: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022 | Extensive amendments; 26 operative amending sections (ss 2–27), including new ss 2A, 2B, 3A, 4A, 5A–5C, 6A, 18A, 18B and 19A | Act s 28(2): s 19A commenced on publication, 28 Jan 2022. Proclamation R.117, GG 48419, 14 Apr 2023: general commencement 14 Apr 2023 **except s 6A**. Proclamation: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf | Amendment sections and targeted page-image tranches are indexed; complete page-by-page and paragraph redline remains open. Section 6A has no verified commencement date. |
+| Judicial Matters Amendment Act 15 of 2023 | GG 50430, 3 Apr 2024; official Justice PDF: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf ; s 19, printed p. 22 | Substitutes DVA s 17(1)(d), adding declaration relating to any DVA application as an alternative to s 8(4)(a) affidavit | Commencement on publication, 3 Apr 2024; s 9 exception does not affect s 19. Official factsheet: https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm | Target text and effective boundary recorded; complete Act-wide page-image and paragraph redline remains open. |
+
+## 3. Commencement instrument register
+
+| Proclamation | Gazette / date | Function | DVA consequence |
+|---|---|---|---|
+| Proclamation 97 | GG 20469, 13 Sep 1999 | Commences Act 116/1998 | Principal Act effective 15 Dec 1999. |
+| Proclamation R.13 | GG 27406, 22 Mar 2005 | Commencement of Act 55/2003, with listed exceptions | DVA s 5(1A) insertion effective 31 Mar 2005; s 19 is not excepted. |
+| Proclamation R.41 | GG 33448, Gazette header 2 Aug 2010 | Commencement of Act 31/2008 | DVA s 1 “court” substitution effective 9 Aug 2010. |
+| Proclamation R.3 | GG 35018, 10 Feb 2012 | Commencement of Act 1/2011 | DVA s 18 amendments effective 1 Apr 2012. |
+| Proclamation R.117 | GG 48419, 14 Apr 2023 | Commencement of Act 14/2021 under s 28(1) | 14 Apr 2023 for the Act except s 6A. Does not displace the separate publication commencement of s 19A under s 28(2). |
+
+## 4. Related sources deliberately not classified as principal-Act amendments
+
+- GN R.7372, GG 54519, 17 Apr 2026, amends regulation 1(1) of the Domestic Violence Regulations, 2022 under DVA s 19(1). It is a delegated-instrument change, not an amendment to Act 116/1998. Source: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf .
+- GN R.5966, GG 52228, 7 Mar 2025, amends Regulation 7 and Form 6; it is also a delegated-instrument amendment.
+- GN R.3289, GG 48428, 14 Apr 2023, promulgates the Domestic Violence Regulations, 2022.
+- GN R.3281, R.3282 and R.3283, GG 48419, 14 Apr 2023, respectively concern ECSP tariffs, s 18A directives and weapon value; they are not amendments to the principal Act's text.
+- The existence of these instruments is relevant to the separate C/D workstream, but this manifest does not implement them or treat them as A1 amendments.
+
+## 5. Reconciliation state and explicit limits
+
+- The five amending Acts currently identified by the South African Government Act page are listed above. The bounded 20 Dec 2026 currency review located no additional principal-Act amending Act. This is not proof that no unindexed instrument exists.
+- The official Act consolidation's update boundary (14 Apr 2023) and the SAFLII comparison boundary (3 Apr 2024) are recorded separately.
+- A1 remains open: every provision, paragraph, proviso, Schedule item and amendment markup must still be reconciled against the relevant Gazette image; retained text and discrepancies require exhaustive disposition.
+- A2 remains open: the typed chronology and 17 selected provision-version links do not yet constitute a complete paragraph-level temporal model. Transitional and savings effects require item-by-item disposition.
+- No claim is made here that a legal reviewer has approved the interpretation, that every Gazette page has been visually inspected, or that Lean/CI has verified this source inventory.
+
+## 6. Related repository records
+
+- `source/primary-act-amendment-chronology.md` — typed chronology and selected provision crosswalk.
+- `source/original-act-gazette-reconciliation.md` — original Act folio index.
+- `source/act55-2003-and-act1-2011-dva-amendment-audit.md` — targeted 2003/2011 amendment audit.
+- `source/act31-2008-dva-court-definition-audit.md` — 2008 definition and commencement audit.
+- `source/act14-2021-provision-amendment-map.md` and `source/act14-2021-sections-*.md` — 2021 amendment map and source tranches.
+- `source/judicial-matters-amendment-act-15-2023-domestic-violence.md` — 2024 s 17(1)(d) overlay.
+- `source/transitional-and-savings-effects-register.md` — identified transitional/savings provisions and open legal questions.
+- `source/primary-act-currency-review-2026-12-20.md` — bounded currency review.
