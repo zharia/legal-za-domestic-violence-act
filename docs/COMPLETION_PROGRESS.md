@@ -2016,3 +2016,18 @@ A further audit of the primary amendment sequence found that the earlier machine
 - Corrected `docs/TRACEABILITY.md` to report the 17-entry chronology in commit `f7e22db8ce9df400f4fb4928de6416db517b6239`.
 - Exact-head CI for the code fix completed successfully in [run 50559988699](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50559988699): whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory all passed on `5b08bea1096e89de7cfd619d2823198aae32bb89`.
 - Scope remains A1/A2 source reconstruction; the 17 links are selected provision-version records, not a whole-Act paragraph interval model. A5 remains partial and is still the principal downstream implementation target once the source gate permits it. No B8 work was added.
+
+## DVA transitional and savings effects register — 20 December 2026
+
+**Checklist:** A1/A2. **DVA anchors:** s 21; s 1 “court”; s 5(1A); ss 5C and 18(4)–(5); s 17(1)(d). **Acceptance:** identify express transitional/savings text and distinguish DVA rules from external institutional/court transitions and commencement events.
+
+- Added `source/transitional-and-savings-effects-register.md`.
+- Recorded the narrow express saving in DVA s 21 for specified applications, proceedings and interdicts under the repealed provisions of the Prevention of Family Violence Act 133 of 1993.
+- Classified Act 31/2008 s 9(1) as potentially relevant to proceedings instituted in former 1929 Act courts, but not as a general DVA jurisdiction or saving rule. Sections 9(2)–(5) and the later 15 October 2010 rules transition are kept distinct from the 9 August 2010 commencement of the court transition.
+- Recorded Act 1/2011 s 35(6)'s preservation/transfer of ICD matters as an institutional transition connected to the DVA s 18(4)–(5) amendment, without conflating ICD investigations/service complaints with DVA reports or protection-order proceedings.
+- Distinguished DVA s 5C's commenced existing-order and pending-application coordination duties from the historical saving in s 21. The text does not resolve its application to cases already pending on 14 April 2023; no retroactivity selector was added.
+- Confirmed the Act 14 commencement partition and recorded the bounded absence of a general DVA savings clause in the reviewed commencement provisions. No bespoke saving was identified for the superseded Act 55/2003 s 5(1A) or the Act 15/2023 s 17(1)(d) amendment.
+- Updated the A2 checklist and source-to-Lean traceability. No Lean semantics were changed because the remaining temporal questions require legal interpretation rather than an invented default.
+- Source checks include the official Act 31/2008 Gazette, Act 1/2011 Gazette ss 35–37 and Schedule 1, GN 888, Act 14/2021 and Proclamation R.117, and Act 15/2023. The audit is bounded and does not claim a comprehensive jurisprudential retroactivity opinion.
+- The corrected chronology code run [50559988699](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50559988699) passed all workflow steps. Documentation-head CI for this new increment is pending and must be checked before claiming full verification.
+- A1/A2 remain partial; A5 remains the priority downstream workstream. No B8 or adjacent-statute implementation was added.
