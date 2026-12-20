@@ -616,3 +616,7 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — section 6 exact Gazette collation (20 Dec 2026):** created `source/section-6-exact-gazette-collation.md` for the whole-section substitution made by Act 14/2021 s 11. Compared the complete replacement and amendment operations with the working transcription and inspected the official Gazette images for printed pp. 40 and 42. The unusual repeated inner paragraph labels in s 6(3)(b) are present in the Gazette and were preserved; no discrepancy was identified. This closes only the s 6 source-text tranche. A1 and independent South African legal review remain open. No Lean code or tests changed.
+
+
+
+**A1 — DVA s 7 exact Gazette amendment collation (20 Dec 2026):** created `source/section-7-exact-gazette-collation.md`. Collated Act 14/2021 s 13's four operations affecting DVA s 7: substitution of subsections (1) and (2), insertion of new subsection (4A), substitution of subsection (5), and substitution of subsection (7). Inspected official Gazette page images printed pp. 44, 46 and 48 and compared the amended units with the current working transcription. No correction was required. Retained subsections (3), (4) and (6) are bounded but not certified by this pass. This closes the s 7 amendment tranche only; A1 and independent South African legal review remain open. No Lean code or tests changed.
