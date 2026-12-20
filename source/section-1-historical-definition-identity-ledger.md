@@ -75,7 +75,7 @@ The following seven original definitions were compared against the original Gaze
 | Defined term | Original Gazette text locator | Act 14/2021 s 2 locator | Result |
 |---|---|---|---|
 | clerk of the court | GG 19537, printed p. 2 | GG 45824, printed p. 4 | Exact wording retained: appointment under s 13 of the Magistrates’ Courts Act, 1944 (Act No. 32 of 1944), including an assistant clerk appointed under that provision. |
-| complainant | GG 19537, printed p. 2 | GG 45824, printed p. 6 | Exact wording retained: any person who is or has been in a domestic relationship with a respondent and has been or allegedly has been subjected to domestic violence, including a child in the complainant’s care. |
+| complainant | GG 19537, printed p. 2 | GG 45824, printed p. 6 | Exact wording retained: any person who is or has been in a domestic relationship with a respondent and who is or has been subjected or allegedly subjected to an act of domestic violence, including a child in the complainant’s care. |
 | member of the South African Police Service | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: any member as defined in s 1 of the South African Police Service Act, 1995 (Act No. 68 of 1995). |
 | peace officer | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: a peace officer as defined in s 1 of the Criminal Procedure Act, 1977 (Act No. 51 of 1977). |
 | prescribed | GG 19537, printed p. 6 | GG 45824, printed p. 14 | Exact wording retained: prescribed in terms of a regulation made under s 19. |
