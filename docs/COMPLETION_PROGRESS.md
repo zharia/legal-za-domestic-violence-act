@@ -1929,3 +1929,16 @@ The first full-workflow attempts after strengthening `Section13ServiceCompliant`
 - Updated B8, ontology, traceability, README and decision log. B8 remains partial.
 - Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(a)(f)–(g). This is a correction to the statutory actor/class attribution, not a change to the statutory limit.
 - Verification: the final Lean source commit `3c67dd7133c60fcc29b2cb238bc71fda49e3cb33` passed the pinned Lean build, proof-hole scan, whitespace check and executable model inventory in [workflow run 50557119121](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50557119121). Later commits in this increment changed documentation only.
+
+
+## Section 12 jurisdiction and nationwide enforceability — 20 December 2026
+
+**Checklist:** B8. **DVA anchor:** ss 12(1)–(3). **Acceptance target:** enumerate every statutory jurisdictional connection, preserve the no-minimum-period rule, and represent Republic-wide enforceability.
+
+- Replaced the coarse three-Boolean jurisdiction structure with `Section12JurisdictionConnection`, enumerating complainant and respondent permanent residence, temporary residence, study, business and employment separately, plus the cause-of-action location. `CourtHasSection12Jurisdiction` now requires at least one enumerated connection.
+- Added `Section12NoMinimumPeriodRequired` for s 12(2), and `Section12NationwideEnforceability` for s 12(3).
+- Added eleven positive jurisdiction regressions, an empty-connection negative, positive/negative minimum-period cases, and positive/negative nationwide-enforceability cases.
+- Scope boundary: a typed connection denotes that the court is within the relevant area; the model does not determine residence, employment, study or cause-of-action facts. No external procedural or enforcement statute was imported.
+- Updated B8, ontology and source-to-Lean traceability. B8 remains partial.
+- Source: `source/domestic-violence-act-116-of-1998.md`, ss 12(1)–(3); s 12(1)–(2) substituted by Act 14/2021 s 18, effective 14 April 2023.
+- Verification: exact-source CI to be recorded after the build completes.
