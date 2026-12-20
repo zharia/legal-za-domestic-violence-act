@@ -1213,3 +1213,13 @@ Original GG 19537 folio 20 was collated for these three retained units. Act 1/20
 | DVA unit | Historical source versions | Exact text collation | Disposition |
 |---|---|---|---|
 | s 1(1) “court” | Act 116/1998 s 1(iv); Act 31/2008 Schedule 1 item 1; Act 14/2021 s 2 | `source/section-1-court-definition-exact-lineage.md` | Three version intervals and both amendment operations reconciled; no current-text discrepancy identified. |
+
+
+## A1 — historical s 1 amendment page evidence (20 December 2026)
+
+| Instrument | Gazette page image checked | Exact operation confirmed | Remaining s 1 work |
+|---|---|---|---|
+| Act 31/2008, Schedule 1 item 1 | GG 31579, printed p. 5 (PDF index 4) | Substitution of the “court” definition only; replacement is the district magistrates' court formulation. | Complete identity-by-identity word-for-word historical redline of the original definitions and their 2021 dispositions. |
+| Proclamation R.41/2010 | GG 33448, printed p. 3 | Commencement fixed at 9 August 2010. | No date gap identified for the 2008 “court” interval. |
+
+The page-image inspection and source wording are recorded in `source/section-1-statutory-text-collation.md`; the three-version interval comparison is in `source/section-1-court-definition-exact-lineage.md`. This closes the 2008 DVA-row image check only. A1 remains open.
