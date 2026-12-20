@@ -38,6 +38,8 @@ A1 remains the active blocker; A3 and A5 remain downstream source tasks. Do not 
 
 **A1 section 3A exact collation (20 Dec 2026):** added `source/section-3a-exact-gazette-collation.md` for the new insertion made by Act 14 of 2021 s 6. The complete inserted text, operation, printed p. 22 image check, commencement and current transcription comparison are recorded; no discrepancy was identified. The Criminal Procedure Act s 26 reference is bounded to the DVA cross-reference and is not treated as authority to expand the external-statute workstream. Section 3A is closed for textual collation only; A1 remains open.
 
+**A1 sections 2A and 2B exact collation (20 Dec 2026):** created `source/sections-2a-2b-exact-gazette-collation.md` for the new insertions made by Act 14 of 2021 s 4. The complete wording, separate statutory gateways/duties, printed pp. 18 and 20 image checks, commencement and transcription comparison are recorded. One discrepancy was corrected in the working transcription: the missing full stop at the end of s 2B(4). No other discrepancy was identified. This closes only these two textual tranches; A1 remains open.
+
 **Next concrete tasks:**
 
 1. A1: create a complete primary-source manifest for the original Act and every amending Act; reconcile each Act provision and Schedule item against the official instrument texts; record every discrepancy and its disposition.
