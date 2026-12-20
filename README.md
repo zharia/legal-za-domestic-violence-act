@@ -96,7 +96,7 @@ A Lean theorem proves only the proposition encoded in the formal model. It does 
 | ID | Workstream | Outstanding deliverable |
 |---|---|---|
 | A1–A3 | Primary Act and commencement | Reconstruct the authoritative consolidated Act from Gazette texts; produce provision-level amendment redlines and transitional/savings analysis; finish commencement evidence and section 6A status verification. |
-| A5 | Definitions | All 51 section 1 terms now have model anchors; verify incorporated enactment versions/effective intervals and reconcile every cross-section use. |
+| A5 | Definitions | All 52 section 1 terms now have model anchors; verify incorporated enactment versions/effective intervals and reconcile every cross-section use. |
 | B1–B2 | Whole-Act semantics | Classify every operative paragraph in sections 1–22 and the Schedule; replace all descriptive-only ActRule rows with typed semantics or a reasoned non-mechanisable disposition. |
 | B3–B10 | Operative provisions | Complete paragraph-level semantics, exceptions, external interfaces and adversarial cases across sections 2–22. Selected evidence-backed, actor-attributed standards now cover ss 2, 2A, 2B, 3, 3A, 4A(6), 4(3), 4(5), 8 breach response, 10(2), 5B(6), 15(1) costs, R.3289 regs 4–5 and 32(15), Schedule CPA s 40 and selected National Instruction thresholds and whole-Act entry paths. B10 remains partial: complete cross-module actor/evidence audit, paragraph-level source reconciliation, and resolution of the recorded National Instruction conflicts remain. See [B10 source/model audit](source/open-textured-standards-audit.md). |
 | C1 | Regulations | Formalise every operative subregulation of R.3289, including branches, actors, deadlines, exceptions and current amendment overlays. |
