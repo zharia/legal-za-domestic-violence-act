@@ -49,3 +49,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-028 | Treat DVA s 11(1)(b) as a non-derogation rule preserving other court powers, not as a new grant or an exhaustive description of those powers. | The subsection expressly says s 11(1) does not limit other powers to hear proceedings in camera or exclude any person. Model the preserved categories while leaving the independent source and conditions of those powers outside the DVA predicate. | `DomesticViolence/ProceedingsAndCosts.lean`; `Section11OtherCourtPowerPreserved`; regressions in `Verification.lean` (20 December 2026) |
+
+
+| DEC-029 | Apply the s 11(1)(f) and (g) three-person attendance limits independently to complainant and respondent support persons. | The subsection states a separate maximum for each party. A support attendee's eligibility must not depend on the other party's count. | `DomesticViolence/ProceedingsAndCosts.lean`; `Section11SupportAttendancePermitted`; regressions in `Verification.lean` (20 December 2026) |
