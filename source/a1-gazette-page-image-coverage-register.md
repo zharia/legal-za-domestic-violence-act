@@ -114,3 +114,8 @@ Act 14/2021 s 23, printed folios 56–58, has a dedicated bounded collation in `
 ## Sections 18A–18B insertion collation update — 20 December 2026
 
 Act 14/2021 s 24, printed folios 58–60, has a dedicated insertion collation in `sections-18a-18b-exact-gazette-collation.md`. This pass relies on official Gazette text-layer locators and does not claim fresh page-image inspection. The section 18B(2)(e) transcription was corrected from “South African Police Services” to “South African Police Service”. The complete inserted provisions were reconciled at text level; visual page-image verification remains governed by the existing coverage evidence and is not newly asserted here.
+
+
+## Sections 19–19A collation update — 20 December 2026
+
+Act 14/2021 ss 25–26, printed folios 60–62, have dedicated bounded collations in `sections-19-19a-exact-gazette-collation.md`. The working transcription matches the enacted section 19 replacement and section 19A insertion; no correction was required. This pass used Gazette text-layer locators and did not freshly inspect the printed page images. The page-image status for these folios is therefore not upgraded by this entry. The distinct commencement dates are recorded: s 19A on 28 January 2022 and s 19 on 14 April 2023. A1 remains open.
