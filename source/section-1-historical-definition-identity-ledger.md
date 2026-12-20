@@ -39,6 +39,10 @@ The Act 14 amendment legend states that bold words in square brackets are omissi
 | (xxiii) | stalking | GG 19537, printed p. 6 | None | Standalone definition expressly omitted. The conduct is not wholly deleted: “stalking” remains in the substituted harassment definition, para (a)(i). |
 | (xxiv) | this Act | GG 19537, printed p. 6 | None | Definition retained; punctuation is conformed in the replacement text. |
 
+## Exact historical text collation — “court”
+
+The full original/2008/2021 wording, including both amendment instruments' exact deletion/substitution markup, is recorded in `section-1-court-definition-exact-gazette-collation.md`. That record checks the current working transcription and closes the textual discrepancy disposition for this identity. The 2008 version is not collapsed into the 2021 version: its interval remains 9 August 2010 to 13 April 2023.
+
 ## Version intervals and identity counts
 
 | Interval | Applicable s 1 version | Defined-term identity count |
