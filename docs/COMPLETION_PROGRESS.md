@@ -2297,3 +2297,10 @@ Inspected the Parliament-hosted facsimile of Government Gazette 19537, printed f
 ## A1/A2 — DVA s 18(4)(b) exact-version collation (20 December 2026)
 
 Checked the Act 1 of 2011 Schedule 1 item 1(a) replacement of DVA s 18(4) and the later limited Act 14 of 2021 s 23(b) substitution of paragraph (a) only. Confirmed that current s 18(4)(b) remains the 2011 replacement, effective 1 April 2012, while current s 18(4)(a) is the 2021 replacement, effective 14 April 2023. Corrected the working text's annotations from whole-subsection attribution to exact paragraph attribution. The surviving paragraph (b) wording matches the enacted replacement in the checked text. Evidence: `source/section-18-4b-version-collation.md`. This is a targeted source/version correction, not Act-wide A1 closure.
+
+
+## A1 master collation control and A2 status reconciliation (20 December 2026)
+
+Created `source/a1-master-collation-ledger.md` as the single control index for the original Act's 22 sections, the five identified amending instruments, the retained-text collations already completed, and the exact evidence still required for A1. The ledger prevents a section-level narrative or selected collation sample from being mistaken for a complete word-for-word redline. It identifies the historical s 1 sequence, all relevant amending-instrument page images, remaining amendment markups and retained fragments, and independent legal review as explicit closure work.
+
+A2 status is reconciled across the source chronology and transition register: the documentary provision-version index is complete within the bounded five-amending-Act corpus. The four case-specific transition questions remain reserved for qualified legal analysis; they are not missing source dates or unindexed amendment operations. The register makes this distinction explicit. A1 remains open, so the combined A1/A2 gate remains open. No Lean code changed in this documentation increment.
