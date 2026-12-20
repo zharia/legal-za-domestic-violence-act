@@ -1990,3 +1990,18 @@ A further audit of the primary amendment sequence found that the earlier machine
 **Code commit:** `6b464335975abc674925a14ba2bb9eee6d4f9f95`. **Documentation commits:** `fca0fa3a698db1771d6c509593ec0d50ee514f87`, `99574ad440576bd0cdbed52f12ac0426e1a66689`, `9226edbf5ed0b9c082d35470c4f8937c1afd36fd`, `3bcf19582d8a93824c145f1b68961cd4cb825d8c`, `45f7932eda1b942c5a540256fdca37ebe051d043`, and follow-up consistency corrections.
 
 **Verification:** corrected code commit `6b464335975abc674925a14ba2bb9eee6d4f9f95` passed the complete Lean workflow, including whitespace, proof-hole scan, Lake resolution, build and executable model inventory ([run 50559184840](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50559184840)). Documentation commits followed; current main head `ddc29f765969a2fe04fceee8cf34ff5c4738cf1e` has a workflow queued (run 50559336220) at the time of this update. A1/A2 remain partial pending complete historical text/version intervals and transitional/savings treatment.
+
+
+## 20 December 2026 — A2 selected 2021 provision-version intervals
+
+**Checklist:** A2. **DVA anchors:** ss 13(1), 15, 16, 17(1), 18(1)–(2), 18(4)(a), 18A–18B, 19, 19A and 20. **Primary source:** Act 14 of 2021, GG 45824, ss 19–27; Proclamation R.117/2023; Act 15 of 2023 s 19, GG 50430. The work uses the existing provision-level source audits, including `source/sections-13-to-22-historical-text-lineage-audit.md` and `source/act14-2021-sections-19-to-28-amendment-audit.md`; it does not conduct character-level reconstruction.
+
+- Extended `dvaPrimaryAmendmentLinks` from 6 to **18 entries**. Added exact amendment-provision/DVA-target/effective-date records for Act 14/2021 ss 19–27.
+- Split the 2021 s 17 version into paragraphs (a)–(c) and the affidavit-only paragraph (d). The latter is given a half-open interval from 14 April 2023 to 3 April 2024, when Act 15/2023 s 19 substituted paragraph (d).
+- Preserved the distinct publication commencement for DVA s 19A: 28 January 2022. Other listed 2021 provisions commence on 14 April 2023.
+- Added Lean assertions for the new targets, dates, and the s 17(1)(d) supersession boundary; corrected the stale commencement-map comment from 23 to 24 general-commencement provisions.
+- Updated the primary chronology, A2 checklist record and source-to-Lean traceability.
+
+**Code commit:** `a6298c3aed8af99b267ba0c21dfe0ad3c394a281`. **Documentation commits:** `f98f25da0ba325332e5f96b66b01e16de623b052`, `b7faf1764a80067506c81831752490e2e85d1e1a`, `bdee626db2c6669b53964899891080d5bc9f08c7`.
+
+**Verification boundary:** exact-code CI has not yet been checked for this increment. No build pass is claimed. The 18 links are a selected temporal crosswalk, not a complete historical interval model. Full retained-text intervals, remaining transitional/savings analysis and A1/A2 source-gate exit remain open; A5 remains partial. No B8 work was added.
