@@ -1,0 +1,44 @@
+# A1 Gazette page-image coverage and residual verification register
+
+**Review date:** 20 December 2026  
+**Branch:** main  
+**Purpose:** distinguish page-image inspections actually recorded in the source audits from pages still requiring inspection and from textual comparisons still incomplete.  
+**Status:** coverage register established; A1 remains open.
+
+## Reading this register
+
+“Inspected” below means a repository audit expressly records a visual/page-image check of that printed Gazette page. It does **not** mean that every word on the page has received a complete token-level redline against the current working transcription. The latter is a separate A1 acceptance test. A PDF text layer, OCR result, amendment map, or section narrative is not page-image evidence.
+
+Printed Gazette page numbers are used, not PDF viewer indices. Where the existing audit only says that a range was inspected, the range is reproduced as stated. Where it gives individual page numbers, only those numbers are treated as evidenced.
+
+## Page-image coverage by instrument
+
+| Instrument | DVA-targeting pages / locator | Image inspection recorded in repository | Residual page-image work |
+|---|---|---|---|
+| Domestic Violence Act 116 of 1998, GG 19537 (2 Dec 1998) | Printed pp. 2–20; DVA ss 1–22 and original CPA consequential amendment | Original front matter and s 1: pp. 2, 4, 6; ss 2–3: p. 6; ss 4–9: pp. 8, 10, 12, 14, 16; ss 10–22: pp. 16, 18, 20. These page checks are recorded in original-act-gazette-reconciliation.md and the provision-specific collation notes. | No known uninspected printed page in the published Act text. However, an exhaustive retained-text/token comparison of every operative unit against the working transcription remains incomplete. |
+| Judicial Matters Second Amendment Act 55 of 2003, GG 26206 | s 19, printed p. 16; insertion of DVA s 5(1A) | Printed p. 16 is recorded as visually inspected in act55-2003-and-act1-2011-dva-amendment-audit.md. | The full amendment clause and its exact insertion boundary still require explicit token-level comparison against the working transcription; the audit currently describes the insertion in substance. |
+| Jurisdiction of Regional Courts Amendment Act 31 of 2008, GG 31579 | Schedule 1 item 1, DVA s 1 “court”, printed p. 5 | Printed p. 5 is recorded as visually inspected in act31-2008-dva-court-definition-audit.md and the section 1 lineage notes. | The DVA-targeting row is bounded and identified; retain the 2008 version in the historical s 1 redline. |
+| Independent Police Investigative Directorate Act 1 of 2011, GG 34298 | Schedule 1 item 1(a)–(b), DVA s 18(4) and s 18(5)(c)–(d), English text, printed pp. 36–38 | Printed pp. 36 and 38 are recorded as visually inspected in act55-2003-and-act1-2011-dva-amendment-audit.md and the s 18(5)(d) correction note. | Exact replacement text and current working text need a complete token-level comparison, including the whole replacement paragraph (d) and surviving text outside the replaced units. |
+| Domestic Violence Amendment Act 14 of 2021, GG 45824 | s 2, DVA s 1, printed pp. 4–18 | Complete printed pp. 4–18 sequence, plus printed p. 2 for the amendment legend, is expressly recorded as inspected in the section 1 collation/checklist. | Historical original/2008/2021 definition redline is incomplete. Seven unchanged original definitions have exact retained-text comparisons; materially revised definitions still need full word-for-word deltas. |
+| Domestic Violence Amendment Act 14 of 2021, GG 45824 | ss 3–8, DVA ss 2(c), 2A–2B, 3, 3A, 4 and 4A, printed pp. 18–26 | Printed pp. 18, 20, 22, 24 and 26 are expressly recorded as inspected in act14-2021-sections-3-to-8-amendment-audit.md. | The audit expressly disclaims character-by-character comparison of every line. Complete insertion/substitution markup redline and retained fragments remain open. |
+| Domestic Violence Amendment Act 14 of 2021, GG 45824 | ss 9–18, DVA ss 5–12, printed pp. 28–54 | The section 9–18 audit expressly records printed pp. 28, 40, 42, 44, 46, 48, 50, 52 and 54 as inspected. | Printed pp. 30, 32, 34, 36 and 38 are not listed in that audit's page-image evidence. They must be inspected before claiming complete visual coverage of this tranche. The listed pages also still need full token-level comparison. |
+| Domestic Violence Amendment Act 14 of 2021, GG 45824 | ss 19–28 and Schedule, DVA ss 13, 15–20 and Schedule, printed pp. 54–66 | Printed pp. 54, 56, 58, 60, 62, 64 and 66 are expressly recorded as inspected in act14-2021-sections-19-to-28-amendment-audit.md. | The audit expressly states it is not a character-by-character redline of the whole principal Act. The page images must be compared line-by-line with the working transcription and amendment annotations. |
+| Judicial Matters Amendment Act 15 of 2023, GG 50430 | s 19, DVA s 17(1)(d), printed p. 22 | Printed p. 22 is recorded as the primary Gazette locator and page image in judicial-matters-amendment-act-15-2023-domestic-violence.md. | Exact replacement clause and current paragraph are described and interval-indexed; a separately recorded complete token-level redline and page-image verification artefact remains required by the master acceptance standard. |
+
+## Commencement instruments
+
+The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and their dates. For A1 source control, the commencement instrument is evidence of the effective boundary, not a substitute for the amending Act page image. This register does not assert that every page of each proclamation has been visually checked. The source records must be consulted before making that claim.
+
+## Consolidated residuals
+
+1. **Uninspected Act 14/2021 pages:** printed pp. 30, 32, 34, 36 and 38 in the ss 9–18 tranche are not evidenced as image-inspected by the existing audit.
+2. **Unfinished exact redline:** each inspected amendment page still requires a line-/token-level comparison against the working transcription, including amendment markup, retained fragments, punctuation and paragraph structure. A provision-level narrative does not meet this requirement.
+3. **Original Act retained text:** the original Act page images are broadly covered by the existing audit notes, but the exhaustive comparison of every unchanged operative unit against the working transcription is not complete.
+4. **Pre-2021 amendments:** Act 55/2003 and Act 1/2011 have bounded page-image evidence but still need full exact-text replacement/insertion collation. Act 31/2008's DVA row is image-checked and its exact definition lineage is separately recorded.
+5. **Historical s 1:** the 24 original identities are mapped; seven unchanged definitions have exact full-definition comparisons. The remaining original definitions need full wording deltas, including the 2008 “court” version and the 2021 deletions/insertions.
+6. **Discrepancy log:** identified s 1 and s 18(5)(d) defects have dispositions. The complete Act-wide discrepancy log cannot be called closed until the remaining pages and retained text have been compared.
+7. **Independent legal review:** the repository contains no independent South African legal review sign-off. A source transcription audit by the implementer is not independent legal review.
+
+## A1 status
+
+**Open.** This register narrows the remaining work and prevents overclaiming page-image coverage. It does not close A1. No Lean code or test changed in this register.
