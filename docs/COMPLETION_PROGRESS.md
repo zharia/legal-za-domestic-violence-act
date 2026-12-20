@@ -2287,3 +2287,8 @@ Created source/sections-2-8-retained-text-collation.md. It checks s 2(a)–(b), 
 ## A1/A2 — retained-text collation for DVA section 18 (20 December 2026)
 
 Created source/section-18-retained-text-collation.md. It compares s 18(3), s 18(5)(a) and (b) with the original Gazette and checks the exact amendment boundaries in Act 1/2011 Schedule 1 items 1(a)–(b) and Act 14/2021 s 23. No discrepancy was identified in these retained units. This keeps the original National Commissioner instruction duty and the two original six-monthly parliamentary-submission duties distinct from the 2011 Secretariat substitutions and the 2023 s 18(1)–(2)/(4)(a) amendments. The note does not re-audit the already corrected s 18(5)(d) text. A1 remains open for all other retained text and the complete redline. No Lean code or tests changed; no CI result is claimed.
+
+
+## A1 — Long title and preamble collation (20 December 2026)
+
+Inspected the Parliament-hosted facsimile of Government Gazette 19537, printed folio 2 (PDF page index 1). Compared the enacted long title, all three preamble recitals and enacting formula with `source/domestic-violence-act-116-of-1998.md`. No transcription discrepancy was identified. The Gazette's assent notation and explanatory markup legend were recorded as metadata, distinct from the operative text. The tranche is documented in `source/long-title-and-preamble-retained-text-collation.md`. This is a bounded A1 increment only; the Act-wide word-for-word redline and full page-image verification remain outstanding.
