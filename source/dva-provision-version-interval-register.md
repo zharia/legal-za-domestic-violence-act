@@ -122,3 +122,9 @@ It does **not** close A1's exact text reconciliation. In particular, the 1998 Ac
 ### Interval-register erratum — DVA s 17 (20 December 2026)
 
 The s 17 row has been tightened to ensure the 3 April 2024 Act 15/2023 overlay is not incorrectly applied to the entire section. Act 14/2021 s 22 substituted the whole section from 14 April 2023. Act 15/2023 s 19 then substituted **only** s 17(1)(d). Accordingly, s 17(1)(a)–(c) and (2)–(4) retain the Act 14 version from 14 April 2023 to the present bounded review date; only s 17(1)(d) has the separate 14 April 2023–3 April 2024 and 3 April 2024–current intervals. The table above is corrected. This is an internal interval-index correction; no statutory transcription or Lean code changed.
+
+
+
+### A1 source-collation link — DVA s 7 (20 December 2026)
+
+The Act 14/2021 s 13 operations affecting DVA s 7 are now linked to `section-7-exact-gazette-collation.md`. The interval boundary remains 14 April 2023 under Proclamation R.117 of 2023. The collation does not alter the A2 chronology or claim full retained-text redline closure.
