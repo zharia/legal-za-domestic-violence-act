@@ -1,6 +1,9 @@
 import DomesticViolence.Institutions
 import DomesticViolence.Reporting
 import DomesticViolence.Definitions
+import DomesticViolence.Application
+import DomesticViolence.InterimOrders
+import DomesticViolence.ProceedingsAndCosts
 
 /-!
 # Whole-Act formalisation and provision register
