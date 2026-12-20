@@ -100,3 +100,7 @@ Act 14/2021 s 20, printed p. 54, has received a dedicated whole-section substitu
 ## Section 16 whole-section substitution collation update — 20 December 2026
 
 Act 14/2021 s 21, printed p. 54, has received a dedicated whole-section collation in `section-16-exact-gazette-collation.md`. The existing page-image coverage register records p. 54 as visually inspected; this pass relies on that existing record and does not claim fresh image inspection. A transcription correction was made to include “(Act 32 of 1944)” and “Act No. 10 of 2013” in accordance with the enacted amendment. The consolidated PDF's omission of the first parenthetical citation is recorded as a source-publication variance. A1 remains open.
+
+## Section 17 whole-section substitution collation update — 20 December 2026
+
+Act 14/2021 s 22, printed p. 56, has received a dedicated whole-section collation in `section-17-exact-gazette-collation.md`. The existing register records printed p. 56 as visually inspected. The later Act 15/2023 s 19 paragraph amendment is separately recorded at printed p. 22, also previously image-inspected in the relevant Act 15 source audit. This pass relies on those existing records and does not claim fresh image inspection. The current transcription matches the Act 14 replacement with the later Act 15 s 17(1)(d) overlay. A1 remains open.
