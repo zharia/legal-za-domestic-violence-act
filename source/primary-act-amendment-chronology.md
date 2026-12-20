@@ -257,6 +257,7 @@ The earlier event-level record distinguished the special commencement of DVA s 1
 | s 12 | s 6A | No commencement date assigned; proclamation remains outstanding |
 | ss 13–25 | ss 7–13, 15–19 (including ss 18A–18B) | 14 April 2023 |
 | s 26 | s 19A | 28 January 2022, on publication under Act 14 s 28(2) |
+| s 27 | s 20 and Schedule | 14 April 2023 |
 
 Compile-time assertions check the 25-entry count, alignment with the amendment map, the s 12 no-date/proclamation state, the s 26 publication date, and an ordinary 14 April 2023 provision. The 2021 Amendment Act's s 1 (arrangement of sections) is not a principal-Act amendment target; Act 14 ss 27–28 and the Schedule are tracked separately in the source audits.
 
