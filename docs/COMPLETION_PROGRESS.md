@@ -2337,6 +2337,12 @@ This is a bounded retained-text tranche. It does not close the character-level r
 Compared Act 14/2021 printed pp. 30, 32, 34, 36 and 38 page images with the current transcription of the s 5 continuation and inserted ss 5A–5C. The text and nested paragraph structure were checked; no new discrepancy was found. Page 36 confirms the correction of “taken int consideration” to “taken into consideration”. Evidence and scope limits: `source/section-5a-5c-gazette-page-image-collation.md`. No Lean code or tests changed.
 
 
+## A1 exact s 1 “court” historical redline — 20 December 2026
+
+Created `source/section-1-court-definition-exact-gazette-collation.md`. It records the full original 1998 definition, the Act 31/2008 substitution and family-court omission, and the Act 14/2021 omission of the parenthetical statutory citation. The exact amendment markup, Gazette locators, commencement intervals and current working transcription were reconciled. No current transcription change was required; the discrepancy disposition for this defined term is closed.
+
+This is one complete definition-level redline, not completion of the other 23 original s 1 identities or the Act-wide A1 text. Independent legal review remains outstanding. No Lean source or tests changed.
+
 ## A1 page-image coverage reconciliation — 20 December 2026
 
 Reconciled the A1 control records after the direct Act 14/2021 page-image pass. The complete printed pp. 28–54 sequence for the ss 9–18 tranche is now recorded as visually inspected, including pp. 30, 32, 34, 36 and 38. Updated `source/a1-gazette-page-image-coverage-register.md` and corrected the stale page-image statement in `source/a1-master-collation-ledger.md`. The page-image coverage subtask is closed for the identified five-amending-Act corpus.
