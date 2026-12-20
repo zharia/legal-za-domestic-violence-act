@@ -71,3 +71,6 @@ The functionary indirect-use row is now connected to its operative reporting use
 ### Clerk definition use reconciliation — 20 December 2026
 
 The section 1 clerk identity is now linked to the statutory clerk roles in DVA ss 4(2), 4(7)(a)–(b), 4A(4), 5(7)–(8), 10(3) and 13(1)(a). See `Section4ClerkDefinitionLink`, `Section5ClerkDefinitionLink`, `Section10ClerkDefinitionLink` and `Section13ClerkDefinitionLink` in `WholeAct.lean`, with positive/negative verification in `Verification.lean`. This closes the identified actor-qualification gap for these provisions only; remaining lexical occurrences of “clerk” and the complete 52-term cross-section reconciliation remain open.
+
+
+**Verification:** the clerk qualification link code passed exact-head CI in run [50563683601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563683601) for commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. This does not expand the scope of the bounded reconciliation above.
