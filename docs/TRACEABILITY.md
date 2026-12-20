@@ -280,6 +280,18 @@ Official Justice consolidation s 1(1), complainant lines 138–139; respondent l
 The existing ThirdPartyAttribution structure in Model.lean now independently encodes the outsider requirement, respondent conspiracy/procurement/use alternatives, and commission/alleged commission versus aiding/alleged aiding alternatives. Verification includes positive cases for commission and aiding and a negative case for an actor within the domestic relationship. This replaces the earlier overcompressed conjunction.
 
 
+
+### DVA section 1(2)(a)–(b) — third-party remedy and concurrency
+
+Act 14 of 2021 s 2, GG 45824, printed pp. 16–18; DVA s 1(2)(a)–(b), effective 14 April 2023 under Proclamation R.117/2023. Source note: `source/section-1-third-party-remedy-and-concurrent-application.md`.
+
+| Statutory rule | Lean declaration | Regression coverage | Boundary |
+|---|---|---|---|
+| s 1(2)(a): preserved PHA remedy against a qualifying third-party actor where the conduct would be DVA domestic violence if committed by a respondent and constitutes PHA harassment | `Section1ThirdPartyHarassmentRemedyFacts`; `Section1ThirdPartyHarassmentRemedyAvailable` in `DomesticViolence/Model.lean` | Positive case; separate negatives for actor qualification, DVA counterfactual and PHA harassment | PHA harassment qualification remains an explicit external-law input; no PHA-wide formalisation |
+| s 1(2)(b): paragraph (a) application may be made simultaneously with a DVA s 4 application | `Section1ConcurrentApplicationFacts`; `Section1ConcurrentApplicationRouteAvailable` | Positive concurrent case; negatives for missing paragraph (a) application, missing s 4 application and non-simultaneity | Represents a concrete concurrent filing route, not a duty to file both applications |
+
+This advances the two previously unmodelled s 1(2) routes. Paragraph (c) remains separately represented by `ThirdPartyAttribution` and `RespondentDefinitionAssessment`; the three paragraphs must not be conflated. A5 remains partial.
+
 ### Section 1 child and care-giver definitions
 
 Official Justice consolidation s 1(1), care-giver lines 117–118 and child lines 119–120. Lean: IsChildByAge and CareGiverDefinitionAssessment in DomesticViolence/Model.lean; age and alternative-limb regressions in DomesticViolence/Verification.lean. Source: source/section-1-child-and-caregiver-definitions.md.
