@@ -39,7 +39,7 @@ The rows below account for every numbered DVA section in the original Act and ev
 | s 5, excluding former (1A) | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 9 substitutes the whole section. | sections-4-to-6-historical-text-lineage-audit.md |
 | former s 5(1A) | [31 Mar 2005, 14 Apr 2023) | Inserted by Act 55 s 19; displaced when Act 14 s 9 substituted the whole section. No separate saving identified. | sections-4-to-6-historical-text-lineage-audit.md; act55-2003-and-act1-2011-dva-amendment-audit.md |
 | ss 5A–5C | [14 Apr 2023, current) | Inserted by Act 14 s 10. | sections-4-to-6-historical-text-lineage-audit.md |
-| s 6 | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 11 substitutes the whole section. | sections-4-to-6-historical-text-lineage-audit.md |
+| s 6 | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 11 substitutes the whole section. | `section-6-exact-gazette-collation.md`; sections-4-to-6-historical-text-lineage-audit.md |
 | s 6A | Enacted by Act 14 s 12; commencement interval not yet opened | Proclamation R.117 expressly excepts s 6A. No verified subsequent commencement proclamation located in bounded source review. Do not assign an operative-from date. | primary-source manifest; currency review; Act 14 commencement audit. |
 | s 7(1)–(2) | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 13(a) substitutes both subsections. | sections-7-to-12-historical-text-lineage-audit.md |
 | s 7(3)–(4) and (6) | Original: [15 Dec 1999, current) | Retained; no amendment to these subsections identified. | sections-7-to-12-historical-text-lineage-audit.md |
