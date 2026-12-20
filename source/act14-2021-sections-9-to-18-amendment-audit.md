@@ -100,3 +100,7 @@ No Lean declarations, tests or ontology entries changed. Existing application, i
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - South African Government Act landing page: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
 - Consolidated-source annotation for DVA s 6A commencement: https://www1.saflii.org/za/legis/consol_act/dva1998178.pdf#page=35
+
+A1 section 7 exact collation — 20 December 2026
+
+Created `section-7-exact-gazette-collation.md` for Act 14/2021 s 13. The collation records the four distinct operations on DVA s 7: substitution of subsections (1) and (2), insertion of new subsection (4A), substitution of subsection (5), and substitution of subsection (7). The Gazette images for printed pp. 44, 46 and 48 were inspected and the amended units were compared with the current working transcription. No discrepancy requiring correction was identified. Subsections (3), (4) and (6) are identified as retained boundaries, not certified by this amendment collation. No Lean code or tests changed. A1 remains open.
