@@ -64,6 +64,10 @@ The typed refusal/withdrawal gate is implemented in `DomesticViolence/Prosecutio
 
 DVA s 5B(6) permits the court to vary/set aside the provider removal order on good cause shown. `Section5BRemovalChallengeFacts.goodCauseAssessment` now uses `GoodCauseAssessment.CourtDetermined`; the provider's application or affidavit is not itself treated as the judicial finding. Positive and wrong-actor negative regressions cover the court's variation and outcome-notification branch.
 
+## Sections 2A and 2B source traceability — 20 December 2026
+
+DVA ss 2A and 2B are now linked to `source/sections-2a-2b-exact-gazette-collation.md`: Act 14 of 2021 s 4, GG 45824 printed pp. 18 and 20, effective 14 April 2023. The record distinguishes the functionary designation/evaluated-information gateway, mandatory reporting and risk assessment, discretionary referral, adult residual reporting duty, good-faith protection, identity confidentiality and the offence attached to s 2B(1). The source comparison found and corrected a missing terminal full stop in the current s 2B(4) transcription. This establishes source provenance and a bounded text correction; it does not certify complete semantic modelling or legal review.
+
 ## Section 3A source traceability — 20 December 2026
 
 DVA s 3A is now linked to `source/section-3a-exact-gazette-collation.md`: Act 14 of 2021 s 6, GG 45824 printed p. 22, effective 14 April 2023. The record distinguishes the two factual gateway conditions, the permissive warrantless-entry power, its limited evidence-gathering purpose, the mandatory audible demand/purpose notice, and the reasonably-necessary-force qualification. It records the express Criminal Procedure Act 1977 s 26 cross-reference without asserting a complete external-statute model. This establishes source provenance for the provision; it does not assert that every related Lean declaration is semantically complete or independently reviewed.
