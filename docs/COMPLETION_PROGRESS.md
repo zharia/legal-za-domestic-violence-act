@@ -2316,3 +2316,10 @@ Created `source/section-1-court-definition-exact-lineage.md`. It compares the or
 Inspected the DVA row in Schedule 1 item 1 of Act 31 of 2008, GG 31579 printed p. 5 (PDF index 4). The page image confirms the exact replacement of the DVA s 1 “court” definition and that the row makes no other DVA s 1 definition change. Checked Proclamation R.41 of 2010, which fixes commencement at 9 August 2010. The source collation and three-version “court” lineage now record this evidence.
 
 This closes the page-image check for the 2008 DVA-targeting Schedule row. It does not close the full word-for-word historical redline of the 24 original s 1 definitions or the remaining amendment-page image audit across the other instruments. A1 remains open; A2 remains complete within the bounded five-Act corpus. No Lean code or tests changed.
+
+
+## Historical section 1 identity tranche — 20 December 2026
+
+Created `source/section-1-historical-definition-identity-ledger.md`. The record maps all 24 original defined terms by original ordinal identity and Gazette folio, identifies the sole Act 31/2008 DVA s 1 operation (the “court” substitution), and records the Act 14/2021 whole-section replacement disposition for each identity. It confirms the three deleted original terms and distinguishes the newly inserted “weapon” definition. Original Gazette printed pp. 2, 4 and 6, the Act 31 Schedule 1 item 1 page, and the full Act 14 s 2 page-image span are recorded as visually inspected in the source notes.
+
+This closes the historical identity/operation mapping subtask. It does not claim a character-level redline of all materially revised definitions, Act-wide retained-text closure, A5 semantic validation or independent legal review. No Lean source or test was changed.
