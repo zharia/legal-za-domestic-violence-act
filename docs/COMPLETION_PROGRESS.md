@@ -2377,3 +2377,10 @@ A1 itself remains **OPEN**. Outstanding acceptance work is the exhaustive word-f
 Created `source/section-4-exact-gazette-collation.md`. Collated the complete original s 4, the complete Act 14/2021 s 7 replacement including its omission/insertion markup, and the current operative wording. Inspected the original Gazette page image (GG 19537 printed p. 8) and both amendment page images (GG 45824 printed pp. 22–24). The current transcription matches within s 4; no correction was required.
 
 The collation records the new ex parte/electronic filing route, revised applicant and consent rules, child terminology, revised out-of-hours harm test, repository capture and clerk submission duties, while identifying subsection (6) as retained. This closes s 4's text tranche only. Section 4A and the Act-wide A1 retained/amended text reconciliation remain outstanding. No Lean code or tests changed.
+
+
+## A1 exact section 4A insertion collation — 20 December 2026
+
+Created `source/section-4a-exact-gazette-collation.md`. Collated the complete twelve-subsection section 4A inserted by Act 14/2021 s 8 against the official Gazette text and printed page images 24 and 26. Checked the page-break continuation in subsection (6), the full paragraph structure and the current working transcription. No textual discrepancy was identified.
+
+The collation records the joint-residence applicant condition and separate timing routes, filing/evidence process, conjunctive reasonable-grounds threshold, discretionary notice issuance, station-commander and SAPS tasks, entry/force limits, confidential Annexure, service and repository capture, end-of-period report and national-instructions duty. Section 4A was newly inserted; there is no pre-existing 1998 section 4A version. This closes only the s 4A text tranche. No Lean code or tests changed.
