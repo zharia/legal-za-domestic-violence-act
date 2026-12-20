@@ -1975,3 +1975,18 @@ The README's stale active-workstream statement has been corrected: A5 is again t
 - **Documentation:** `source/primary-act-amendment-chronology.md`, `docs/OUTSTANDING_WORK_CHECKLIST.md` and `docs/TRACEABILITY.md` updated.
 - **Code commit:** `e767e27494a8929d305d718bae215f49e78e8e47`.
 - **Verification:** exact code commit `e767e27494a8929d305d718bae215f49e78e8e47` passed the complete `build` workflow, including whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory ([run 50559062543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50559062543)). Documentation commits followed; the final documentation/README head is `0404674e73aa8fa2e5532dd360bd62252686b9c4`, for which no exact-head run has yet been observed. A1/A2 remain open for full historical text, retained-paragraph intervals and transitional/savings treatment; A5 remains partial and no B8 work was added.
+
+
+## 20 December 2026 — Act 14 amendment-map completeness correction
+
+A further audit of the primary amendment sequence found that the earlier machine-readable map stopped at Act 14 of 2021 s 26. It therefore omitted **s 27**, which substitutes DVA s 20 and inserts the four-row Schedule. The same audit found a target-label defect: Act 14 s 21 amends DVA s 16 (appeal and review), not regulations. These were substantive coverage/label errors, not cosmetic documentation issues.
+
+- Extended `dva2021AmendmentMap` to sections 2–27: **26 amending sections and 30 DVA targets**.
+- Added the DVA s 20/Schedule target and its 14 April 2023 commencement entry.
+- Corrected the s 21 target constructor to `.section16AppealReview` and added explicit assertions for the s 21 and s 27 mappings.
+- Extended the commencement map to 26 entries and retained exact alignment with the amendment-target map.
+- Updated `source/act14-2021-provision-amendment-map.md`, the primary chronology, checklist, completion specification, traceability and README counts.
+
+**Code commit:** `6b464335975abc674925a14ba2bb9eee6d4f9f95`. **Documentation commits:** `fca0fa3a698db1771d6c509593ec0d50ee514f87`, `99574ad440576bd0cdbed52f12ac0426e1a66689`, `9226edbf5ed0b9c082d35470c4f8937c1afd36fd`, `3bcf19582d8a93824c145f1b68961cd4cb825d8c`, `45f7932eda1b942c5a540256fdca37ebe051d043`, and follow-up consistency corrections.
+
+**Verification:** the earlier commencement-map code commit `e767e27494a8929d305d718bae215f49e78e8e47` passed CI, but that run predates this section-27 correction. The corrected code commit and final documentation head require their own CI result; no success is claimed yet. A1/A2 remain partial pending complete historical text/version intervals and transitional/savings treatment.
