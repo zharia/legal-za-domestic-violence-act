@@ -974,5 +974,5 @@ The closed-attendance rule in s 11(1)(a) does not limit other powers of the cour
 ### Section 12 — jurisdiction and nationwide enforceability
 
 - `Section12JurisdictionConnection` enumerates the complainant's and respondent's permanent-residence, temporary-residence, study, business and employment connections separately, together with the cause-of-action location. `CourtHasSection12Jurisdiction` requires at least one such connection.
-- `Section12NoMinimumPeriodRequired` represents the express rule that no specific minimum period applies to the party-based connecting factors.
+- `Section12PartyConnectionNoMinimumPeriodRequired` represents the express rule that no specific minimum period applies to the party-based connecting factors.
 - `Section12NationwideEnforceability` represents enforceability of an issued protection order at any enforcement location within the Republic.
