@@ -57,7 +57,7 @@ The original and Act 14/2021 replacement wording for “damage to property” an
 
 ## Current exact-text collation coverage — 20 December 2026
 
-Nineteen of the 24 original defined-term identities now have explicit exact-text collation records:
+Twenty-one of the 24 original defined-term identities now have explicit exact-text collation records:
 
 - Seven unchanged definitions: clerk of the court; complainant; member of the South African Police Service; peace officer; prescribed; protection order; sheriff.
 - “court”: original, 2008 and 2021 enacted versions, including both amendment operations.
@@ -66,8 +66,9 @@ Nineteen of the 24 original defined-term identities now have explicit exact-text
 - “damage to property” and “economic abuse”: original and 2021 replacement wording.
 - “arm”, “dangerous weapon” and “stalking”: original definitions and the exact 2021 omission markup, with stalking's continued inclusion in harassment distinguished from deletion of its standalone definition.
 - “domestic relationship” and “domestic violence”: original and 2021 replacement wording, including the shared-residence qualification, “recently” omission, revised domestic-violence list, new forms, entry provisions and harm threshold.
+- “emergency monetary relief” and “emotional, verbal and psychological abuse”: original and 2021 replacement wording, including expanded compensation/maintenance categories, changed temporal scope, revised harm/pattern requirements and added examples.
 
-The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md`, `section-1-damage-to-property-economic-abuse-exact-collation.md`, `section-1-omitted-arm-dangerous-weapon-stalking-exact-collation.md` and `section-1-domestic-relationship-domestic-violence-exact-collation.md`, together with the five-definition table below. The five remaining original identities requiring full exact-text collation are “emergency monetary relief”, “emotional, verbal and psychological abuse”, “harassment”, “intimidation” and “physical abuse”. The historical operation matrix is not a substitute for those five redlines.
+The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md`, `section-1-damage-to-property-economic-abuse-exact-collation.md`, `section-1-omitted-arm-dangerous-weapon-stalking-exact-collation.md`, `section-1-domestic-relationship-domestic-violence-exact-collation.md` and `section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md`, together with the three-definition table below. The three remaining original identities requiring full exact-text collation are “harassment”, “intimidation” and “physical abuse”. The historical operation matrix is not a substitute for those three redlines.
 
 ## Version intervals and identity counts
 
