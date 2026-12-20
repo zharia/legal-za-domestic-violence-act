@@ -109,3 +109,8 @@ Act 14/2021 s 22, printed p. 56, has received a dedicated whole-section collatio
 ## Section 18 amendment-operation collation update — 20 December 2026
 
 Act 14/2021 s 23, printed folios 56–58, has a dedicated bounded collation in `section-18-exact-gazette-collation.md`. Earlier Act 1/2011 Schedule 1 item 1, printed folios 34–36, is also recorded for the historical amendments to subsection (4) and subsection (5)(c)–(d). This pass relies on official Gazette text-layer locators and does not claim fresh page-image inspection. The bounded Act 14 replacements in subsections 18(1), (2) and (4)(a) match the working transcription. The retained subsections and their earlier version history remain part of the wider A1 reconciliation.
+
+
+## Sections 18A–18B insertion collation update — 20 December 2026
+
+Act 14/2021 s 24, printed folios 58–60, has a dedicated insertion collation in `sections-18a-18b-exact-gazette-collation.md`. This pass relies on official Gazette text-layer locators and does not claim fresh page-image inspection. The section 18B(2)(e) transcription was corrected from “South African Police Services” to “South African Police Service”. The complete inserted provisions were reconciled at text level; visual page-image verification remains governed by the existing coverage evidence and is not newly asserted here.
