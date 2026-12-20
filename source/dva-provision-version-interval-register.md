@@ -166,3 +166,8 @@ Act 14/2021 s 21 substitutes DVA s 16 in full, effective 14 April 2023 under Pro
 ### A1 source-collation link — DVA s 17 (20 December 2026)
 
 Act 14/2021 s 22 substitutes DVA s 17 in full, effective 14 April 2023. Act 15/2023 s 19 subsequently substitutes only s 17(1)(d), effective 3 April 2024. The provision-level intervals remain: s 17(1)(a)–(c) and (2)–(4) use the Act 14 replacement from 14 April 2023; s 17(1)(d) uses the affidavit-only Act 14 text until 2 April 2024 and the alternative affidavit/declaration Act 15 text from 3 April 2024. The current transcription matches the latter paragraph; see `section-17-exact-gazette-collation.md` and `judicial-matters-amendment-act-15-2023-domestic-violence.md`. No interval rows are altered by this collation.
+
+
+### A1 source-collation link — DVA s 18 (20 December 2026)
+
+Act 14/2021 s 23(a) substitutes DVA s 18(1) and (2), and s 23(b) substitutes s 18(4)(a), effective 14 April 2023 under Proclamation R.117 of 2023. The earlier Act 1/2011 Schedule 1 item 1 substituted s 18(4) and s 18(5)(c)–(d), effective 1 April 2012. The 2021 changes expand the prosecutor-authorisation restriction, revise the NDPP policy provision, and update the Secretariat reporting provision. Subsection 18(3), s 18(4)(b), and s 18(5) are not changed by Act 14 s 23; their earlier history must remain distinct. See `section-18-exact-gazette-collation.md`. This is a source-collation link and does not close the full retained-text redline or alter the A2 interval rows.
