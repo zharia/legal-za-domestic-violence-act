@@ -2337,6 +2337,10 @@ This is a bounded retained-text tranche. It does not close the character-level r
 Compared Act 14/2021 printed pp. 30, 32, 34, 36 and 38 page images with the current transcription of the s 5 continuation and inserted ss 5A–5C. The text and nested paragraph structure were checked; no new discrepancy was found. Page 36 confirms the correction of “taken int consideration” to “taken into consideration”. Evidence and scope limits: `source/section-5a-5c-gazette-page-image-collation.md`. No Lean code or tests changed.
 
 
+## A1 s 1 concluding text collation — 20 December 2026
+
+Created `source/section-1-this-act-and-subsection-2-exact-collation.md`. The original “this Act” definition is compared with the Act 14/2021 punctuation operation, and all three new s 1(2) paragraphs are transcribed and checked against the enacted Gazette text. The current working transcription matches; no correction was required. This closes only the identified s 1 text units.
+
 ## A1 exact s 1 definition tranche — residence, respondent and sexual abuse — 20 December 2026
 
 Created `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. It records the original 1998 and substituted 2021 wording for three definitions, identifies retained and added text, checks paragraph structure and confirms that the current working transcription matches the Gazette replacement. No correction was required. These three units join the seven unchanged definitions and the three-version “court” collation, bringing the explicit definition-level comparison count to eleven of the 24 original identities.
