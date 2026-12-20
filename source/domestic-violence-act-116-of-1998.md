@@ -2150,7 +2150,7 @@ hereby repealed.
 (2)   Any application made, proceedings instituted or interdict granted in terms of the Act referred to  
 in subsection (1) shall be deemed to have been made, instituted or granted in terms of this Act.  
 
-## 22. Short title
+## 22. Short title and commencement
 
 This Act shall be called the Domestic Violence Act, 1998, and comes into operation on a date fixed by  
 the President by proclamation in the Gazette.  
