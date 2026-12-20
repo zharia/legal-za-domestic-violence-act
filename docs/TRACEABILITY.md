@@ -1240,6 +1240,10 @@ Seven original s 1 definitions now have explicit full-definition retained-text c
 Act 14/2021 printed pp. 30, 32, 34, 36 and 38 have a dedicated page-image-to-working-text collation in `source/section-5a-5c-gazette-page-image-collation.md`. The current transcription of the s 5 continuation and inserted ss 5A–5C matches the inspected text and paragraph structure in this tranche. This is textual source verification, not a semantic source-to-Lean review.
 
 
+## A1 exact s 1 damage-to-property and economic-abuse collation — 20 December 2026
+
+The original and Act 14/2021 replacement wording for “damage to property” and “economic abuse” is recorded in `source/section-1-damage-to-property-economic-abuse-exact-collation.md`, including exact omission markup, replacement limbs and current transcription comparison.
+
 ## A1 section 3 exact source collation — 20 December 2026
 
 The full original and substituted s 3 text is collated in `source/section-3-exact-gazette-collation.md`, including amendment markup, Gazette locators, commencement and the current transcription comparison. All three subsections are covered in this bounded tranche.
