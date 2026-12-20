@@ -133,13 +133,13 @@ These issues are tracked in the controlling checklist. Passing Lean CI closes co
 **Category:** Primary-source / commencement  
 **Anchor:** Act 14 of 2021 s 12 (inserting DVA s 6A); Act 14 s 28; Proclamation R.117 of 2023, GG 48419.
 
-Proclamation R.117 expressly fixes 14 April 2023 as the commencement date for Act 14 of 2021 **with the exception of section 6A**. The South African Law Reports consolidated-source annotation for DVA s 6A states: “Date of commencement of s 6A: To be proclaimed.” A bounded search of the official source set during the 20 December 2026 audit did not locate a subsequent commencement proclamation.
+Proclamation R.117 expressly fixes 14 April 2023 as the commencement date for Act 14 of 2021 **with the exception of section 6A**. A targeted 20 December 2026 review again found no later Gazette proclamation expressly commencing section 6A. New implementation evidence does not alter that legal result: the Department of Justice 2025/2026 Annual Report (progress as at June 2026) says Integrated Electronic Repository development was achieved, Phase 2 was finalised, and the administrator still had to be hired. The Minister's 3 December 2025 National Assembly reply also described section 6A as the outstanding section dealing with the administrator and repository.
 
-**Disposition:** do not assign DVA s 6A an effective start date of 14 April 2023. Treat its text as enacted but commencement unresolved until an authoritative later proclamation or other legally sufficient commencement instrument is found. Do not infer that the exception suspends repository-capture obligations independently imposed by other DVA provisions that did commence.
+**Disposition:** do not assign DVA s 6A an effective start date of 14 April 2023. Preserve its status as enacted but not verified as commenced. Treat project development, Phase 2 completion and administrator recruitment as implementation milestones, not commencement instruments. Do not infer that the exception suspends repository-capture obligations independently imposed by other DVA provisions that did commence.
 
-**Closure evidence required:** locate and inspect the primary Gazette instrument proclaiming commencement (if issued), record its exact date and scope, and update the effective-version chronology. The negative search is bounded evidence only and does not prove that no proclamation exists.
+**Closure evidence required:** locate and inspect the primary Gazette instrument expressly proclaiming commencement (if issued), record its exact date and scope, and update the effective-version chronology. The negative search is bounded evidence only and does not prove that no proclamation exists.
 
-Source audit: source/act14-2021-sections-9-to-18-amendment-audit.md.
+Source audit: `source/section-6a-commencement-status-update-2026-12-20.md`; also `source/act14-2021-sections-9-to-18-amendment-audit.md`.
 
 ## U-056 — Transitional application to pending DVA proceedings requires legal qualification (20 December 2026)
 
