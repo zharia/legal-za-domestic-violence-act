@@ -1,0 +1,72 @@
+# DVA section 18 exact Gazette collation
+
+**Status:** bounded amendment-operation collation completed; A1 remains open.
+
+## Sources and effective versions
+
+- Principal Act: Domestic Violence Act 116 of 1998, section 18.
+- Earlier amendment: Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, amendment item 1, Government Gazette 34298, 16 May 2011, printed folios 34–36; effective 1 April 2012 under Proclamation R.3, Government Gazette 35018.
+- Later amendment: Domestic Violence Amendment Act 14 of 2021, section 23, Government Gazette 45824, 28 January 2022, printed folios 56–58; effective 14 April 2023 under Proclamation R.117, Government Gazette 48419.
+- Section 23(a) amends subsections (1) and (2), and section 23(b) substitutes paragraph (a) of subsection (4). It does not replace section 18 in full.
+
+## Act 14 of 2021 section 23 — exact operations
+
+### Subsection (1)
+
+The replacement begins:
+
+> (1) No prosecutor [shall] may—
+
+Paragraphs (a) and (b) remain the refusal-to-prosecute and withdrawal-of-charge acts. The qualifying scope is expanded from a contravention of section 17(1)(a) alone to that contravention **or any offence against a person in a domestic relationship** involving either:
+- the infliction of grievous bodily harm or a dangerous wound against the complainant or a related person; or
+- a threat with a weapon against the complainant or a related person.
+
+The authorisation requirement remains: a Director of Public Prosecutions, or a senior prosecuting-authority member designated in writing by that Director, must authorise refusal or withdrawal, generally or in the specific case. The amendment also changes the former gendered phrase “[he or she has been] authorised” to “authorised thereto”.
+
+### Subsection (2)
+
+The National Director of Public Prosecutions must determine prosecution policy and issue policy directives for any offence arising from an incident of domestic violence, in consultation with the Minister and after consultation with the Directors of Public Prosecutions. The amendment removes “of Justice” from “Minister [of Justice]”. The current text's “must” is retained.
+
+### Subsection (4)(a)
+
+The replacement updates the reporting recipient and statutory reference:
+- “Independent Complaints Directorate” becomes “Secretariat”;
+- “that Act” becomes “section 4(1) of the Civilian Secretariat for Police Service Act, 2011 (Act No. 2 of 2011)”;
+- “forthwith” becomes “immediately”.
+
+The operative duty remains that a failure by a SAPS member to comply with an obligation under the Act or the national instructions must be treated as misconduct, and the Secretariat must be informed immediately of any such failure reported to SAPS.
+
+## Earlier Act 1 of 2011 operations and retained boundaries
+
+Act 1 of 2011 Schedule 1 item 1 had already:
+- substituted subsection (4), including the Secretariat terminology and disciplinary-proceedings rule in paragraph (b); and
+- substituted subsection (5)(c) and (d), replacing the former Independent Complaints Directorate references with the Secretariat.
+
+Those operations took effect on 1 April 2012. The 2021 amendment changes subsection (4)(a) again, but does not re-enact subsection (4)(b) or subsection (5).
+
+Subsection (3), subsection (4)(b), and subsection (5) are therefore outside the 2021 section 23 amendment. Their earlier statutory histories remain relevant to A1's retained-text reconciliation.
+
+**Specific text-layer point:** Act 1 of 2011 Schedule 1 item 1(b) prints the substituted subsection 18(5)(d) with subparagraph (iii) only: “steps taken as a result of recommendations made by the [Independent Complaints Directorate] Secretariat.” The current working transcription likewise contains only subparagraph (iii). A later Acts Online display presents subparagraphs (i)–(iii), but that display does not override the enacted 2011 replacement text. The difference is recorded as a publication/display variance, not silently imported into the working text.
+
+## Working-text reconciliation
+
+The current working transcription was checked for:
+- the expanded subsection (1) offence scope and weapon/serious-injury alternatives;
+- the “shall” to “may” change and retained DPP authorisation;
+- removal of “of Justice” in subsection (2);
+- the Secretariat's correct statutory basis in subsection (4)(a);
+- “immediately” replacing “forthwith”; and
+- the distinct historical status of subsection (4)(b) and subsection (5).
+
+The amended wording matches the enacted operations. No transcription correction was required in the bounded section 18(1), (2) and (4)(a) units.
+
+## Page-image evidence and limits
+
+The official Gazette text locators are Act 14/2021 printed folios 56–58 and Act 1/2011 printed folios 34–36. This collation relies on the official Gazette text-layer content and existing source locators; it does not claim fresh page-image inspection. The wider retained-text history of subsections not changed by Act 14/2021 is not closed by this collation.
+
+## Authorities
+
+- Domestic Violence Amendment Act 14 of 2021, s 23, GG 45824, printed pp. 56–58: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=29
+- Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34–36: https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf#page=18
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Proclamation R.3, GG 35018, 10 February 2012: https://www.gov.za/documents/independent-police-investigative-directorate-act-1-2011-16-may-2011
