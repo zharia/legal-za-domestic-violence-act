@@ -167,17 +167,17 @@ Source record: `source/transitional-and-savings-effects-register.md`.
 **Category:** A5 definition-to-model completeness  
 **Anchors:** DVA s 1(1), especially the constituent forms within the definition of “domestic violence”.
 
-The A5 zero-hit classification in `source/section-1-zero-hit-definition-use-disposition.md` inspected `DomesticViolence/Model.lean` and `DomesticViolence/Definitions.lean`. Four constituent defined terms are represented by a ViolenceForm constructor and/or mechanism enumeration but lack a dedicated qualifying-facts predicate in the inspected Definitions module:
+The A5 zero-hit classification in `source/section-1-zero-hit-definition-use-disposition.md` inspected `DomesticViolence/Model.lean` and `DomesticViolence/Definitions.lean`. The initial four-term gap has been partly resolved. Physical abuse and economic abuse now have dedicated fact structures and qualifying predicates, with adversarial regressions. Two constituent terms remain represented only by category/mechanism enumeration without a dedicated qualifying-facts predicate:
 
-- physical abuse — PhysicalAbuseMechanism only;
-- economic abuse — EconomicAbuseMechanism only;
 - harassment — HarassmentMechanism only;
 - spiritual abuse — SpiritualAbuseMechanism only.
+
+The new physical-abuse predicate preserves complainant-directed conduct and the qualifying substance/no-consent conditions for substance-administration alternatives. The new economic-abuse predicate preserves the statutory entitlement-or-necessity, property-interest/no-permission, unauthorised-use and coercion alternatives. Regressions cover positive and negative boundaries.
 
 The existence of a category constructor or mechanism enum does not encode all statutory qualification conditions. The umbrella DomesticViolenceAct structure also records form and harm basis, but does not by itself prove that the selected form satisfies its section 1 definition.
 
 **Disposition:** A5 remains partial. Do not mark these definitions complete on the basis of enum coverage.
 
-**Closure evidence required:** source-located fact structures and qualification predicates for each statutory limb, positive/negative/boundary regressions, and a composition check proving each qualifying form is correctly connected to the DVA domestic-violence umbrella without adding extra statutory conditions.
+**Closure evidence required:** a source-located harassment and spiritual-abuse fact structure and qualification predicate for each statutory limb, positive/negative/boundary regressions, and a composition check proving each qualifying form is correctly connected to the DVA domestic-violence umbrella without adding extra statutory conditions.
 
 Source record: `source/section-1-zero-hit-definition-use-disposition.md`.
