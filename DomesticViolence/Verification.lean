@@ -4600,6 +4600,71 @@ example (f : Section1ConcurrentApplicationFacts)
   intro hAvailable
   exact h hAvailable.2.2
 
+
+/-! ## Section 1 functionary definition ↔ section 2A reporting cross-reference -/
+
+/-- Linked compliance entails both the operative reporting requirements
+and a qualification through one of the statutory functionary routes. -/
+example (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
+    IsFunctionary link.qualification ∧
+    Section2ACompliant link.report :=
+  section2a_linked_compliance_preserves_qualification link h
+
+/-- A report cannot invoke section 2A where its reporter-status assertion
+has no matching statutory qualification route. -/
+example :
+    ¬ Section2AFunctionaryDefinitionLinkedCompliant
+      { report := {
+          protectedClass := .child
+          reporterIsFunctionary := True
+          obtainedInCourseOfDuties := True
+          informationEvaluated := True
+          reasonableGroundsBeliefOrSuspicion := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .functionary
+            beliefOnReasonableGrounds := True
+            suspicionOnReasonableGrounds := False }
+          reportCompletedWithoutDelay := True
+          prescribedFormUsed := True
+          reasonsRecorded := True
+          recipient := .socialWorker
+          submittedInPrescribedManner := True
+          riskAssessmentConducted := True }
+        qualification := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } } := by
+  simp [Section2AFunctionaryDefinitionLinkedCompliant,
+    Section2AFunctionaryDefinitionLinkCoherent, IsFunctionary,
+    Section2ACompliant]
+
+/-- The health-care route retains its conjunctive National Health Act and
+section 18B designation requirements when used as a functionary route. -/
+example (q : FunctionaryQualification)
+    (h : IsFunctionary q)
+    (hnha : q.healthCarePersonnelUnderNationalHealthAct)
+    (hnotOther :
+      ¬ q.registeredMedicalPractitioner ∧ ¬ q.qualifiesAsSocialWorker ∧
+      ¬ q.educator ∧ ¬ q.careGiver ∧
+      ¬ (q.employedByPublicHealthEstablishment ∧
+        q.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∧
+      ¬ q.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
+      ¬ q.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
+    q.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B :=
+  (functionary_health_care_personnel_requires_both_conditions q h hnha hnotOther).2
+
 end DomesticViolenceAct
 
 
