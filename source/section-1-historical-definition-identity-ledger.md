@@ -1,0 +1,68 @@
+# Section 1 historical definition identity ledger — original, 2008 and 2021 versions
+
+**Review date:** 20 December 2026  
+**A1/A2 source control:** DVA s 1(1); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
+**Status:** historical identity and operation ledger completed for the 24 original defined terms. This is not a character-level transcription diff of every definition.
+
+## Method and controlling evidence
+
+This ledger follows each defined-term identity, not the alphabetical order or position in the replacement section. The original Act's s 1 is in GG 19537, printed folios 2–6. The relevant original Gazette page images were inspected: printed p. 2 (folio 2), p. 4 (folio 4) and p. 6 (folio 6). The 2021 substituted s 1 appears in Act 14 of 2021, s 2, printed pp. 4–18; the complete enacted page-image span and amendment-markup legend were inspected in the existing section-1-statutory-text-collation.md audit. Act 31 of 2008, Schedule 1 item 1, printed p. 5, was image-checked and changes only the DVA definition of “court”.
+
+The Act 14 amendment legend states that bold words in square brackets are omissions and underlining denotes insertions. The whole of s 1 was substituted by Act 14 s 2; the new text took effect on 14 April 2023. Act 31's DVA Schedule substitution took effect on 9 August 2010. The original Act commenced on 15 December 1999. The date intervals below are therefore half-open and distinguish the enacted versions.
+
+## Identity-by-identity historical register
+
+| Original ordinal | Defined-term identity | Original Act locator | Act 31/2008 operation | Act 14/2021 s 2 operation / current disposition |
+|---:|---|---|---|---|
+| (i) | arm | GG 19537, printed p. 2 | None | Definition expressly omitted; no current defined term. |
+| (ii) | clerk of the court | GG 19537, printed p. 2 | None | Retained without substantive amendment marking; appointment under Magistrates’ Courts Act s 13 and assistant-clerk inclusion remain. |
+| (iii) | complainant | GG 19537, printed p. 2 | None | Retained without substantive amendment marking; domestic-relationship, subjected/allegedly-subjected and child-in-care elements remain. |
+| (iv) | court | GG 19537, printed p. 4 | Schedule 1 item 1 substitutes “any magistrate’s court for a district contemplated in the Magistrates’ Courts Act, 1944 (Act No. 32 of 1944)” and omits the family-court alternative. | Whole s 1 replaced; the district magistrates’ court formulation remains and the parenthetical “Act 32 of 1944” citation is bracketed for omission. |
+| (v) | damage to property | GG 19537, printed p. 4 | None | Recast into wilful-damage/destruction and threat limbs; property nexus expanded to property belonging to, possessed by or controlled by complainant, or in which complainant has vested interest. |
+| (vi) | dangerous weapon | GG 19537, printed p. 4 | None | Definition expressly omitted. A separate new “weapon” definition is inserted; it is not a simple renaming of the old cross-reference. |
+| (vii) | domestic relationship | GG 19537, printed p. 4 | None | Six routes retained but paragraph (f) is narrowed/recast to persons in a “close relationship” who “share or [recently] shared” the same residence; “recently” is omitted and “close relationship” is newly defined. |
+| (viii) | domestic violence | GG 19537, printed p. 4 | None | List materially revised: new forms inserted; standalone stalking removed; residence/workplace/place-of-study entry limb and catch-all/harm threshold rewritten. Stalking remains expressly within harassment. |
+| (ix) | economic abuse | GG 19537, printed p. 4 | None | “Unreasonable” qualifiers omitted; education and accommodation language added; unauthorised use of financial resources and coercion concerning assets/income or financial-management documents added. |
+| (x) | emergency monetary relief | GG 19537, printed p. 4 | None | Timing expanded to losses suffered before or at issue; categories expanded/restructured; a separate maintenance limb added for specified dependants in complainant’s care pending Maintenance Act proceedings. |
+| (xi) | emotional, verbal and psychological abuse | GG 19537, printed p. 4 | None | Heading changes “and” to “or”; pattern/repetition qualifiers removed; harm requirement and examples materially expanded. |
+| (xii) | harassment | GG 19537, printed pp. 4–6 | None | Pattern/fear and repetition framing rewritten; stalking retained in para (a)(i); related persons and multiple electronic, tracking, access, interference and disclosure routes added. |
+| (xiii) | intimidation | GG 19537, printed p. 6 | None | Replaced by specified physical/property, threat, liberty-deprivation and electronic-threat limbs, with a concluding lawful-conduct compulsion condition. |
+| (xiv) | member of the South African Police Service | GG 19537, printed p. 6 | None | Retained without substantive amendment marking. |
+| (xv) | peace officer | GG 19537, printed p. 6 | None | Retained without substantive amendment marking. |
+| (xvi) | physical abuse | GG 19537, printed p. 6 | None | “Means any act or threatened act” becomes “includes”; express violence, liberty-deprivation, harmful-substance and medication-withholding limbs are added. |
+| (xvii) | prescribed | GG 19537, printed p. 6 | None | Retained without substantive amendment marking. |
+| (xviii) | protection order | GG 19537, printed p. 6 | None | Retained without substantive amendment marking; s 6 exclusion of interim protection orders remains. |
+| (xix) | residence | GG 19537, printed p. 6 | None | Former institutional inclusion replaced by a general definition of any part of a structure or other place used as a natural person’s residence, irrespective of other occupants. |
+| (xx) | respondent | GG 19537, printed p. 6 | None | Domestic-relationship gateway retained; alternative third-party-actor commission/use route added. |
+| (xxi) | sexual abuse | GG 19537, printed p. 6 | None | Retained and clarified: conduct need not constitute a sexual offence under the Sexual Offences legislation. |
+| (xxii) | sheriff | GG 19537, printed p. 6 | None | Retained without substantive amendment marking. |
+| (xxiii) | stalking | GG 19537, printed p. 6 | None | Standalone definition expressly omitted. The conduct is not wholly deleted: “stalking” remains in the substituted harassment definition, para (a)(i). |
+| (xxiv) | this Act | GG 19537, printed p. 6 | None | Definition retained; punctuation is conformed in the replacement text. |
+
+## Version intervals and identity counts
+
+| Interval | Applicable s 1 version | Defined-term identity count |
+|---|---|---:|
+| 15 December 1999 – 9 August 2010 | Original Act 116 of 1998 | 24 |
+| 9 August 2010 – 14 April 2023 | Original s 1 with Act 31/2008 “court” substitution | 24 |
+| From 14 April 2023 | Whole s 1 substituted by Act 14/2021 | 52 |
+
+The 2021 replacement deletes three original defined-term identities (“arm”, “dangerous weapon” and “stalking”) and adds 31 new identities, yielding 52 current s 1(1) definitions. “Weapon” is one of the 31 new identities and is separately classified. The count does not include s 1(2)(a)–(c), which is operative text rather than defined terms.
+
+## Source conclusions and limits
+
+1. The only DVA s 1 operation in Act 31 of 2008 is the substitution of “court” in Schedule 1 item 1. No other original definition is amended by that instrument.
+2. Act 14 of 2021 substitutes the whole of s 1, not merely selected definitions. Its bracket/underline markup must therefore be read as the enacted delta against the then-existing section, which already incorporated the 2008 court definition.
+3. The original ordinal identity mapping above resolves the historical sequence. It does not imply that original ordinal labels carry into the current alphabetically arranged definition sequence.
+4. The exact original wording is established from the original Gazette page images, not the secondary consolidated transcription. The Act 14 enacted markup supplies the deletion/insertion evidence for the replacement.
+5. The detailed paragraph-level delta and known consolidation discrepancies remain in section-1-statutory-text-collation.md. This ledger does not claim a complete character-by-character diff for every materially revised definition, nor does it close A1's Act-wide retained-text redline or A5 semantic validation.
+6. No legal interpretation is offered on the application of the revised definitions to conduct or proceedings predating 14 April 2023.
+
+## Primary sources
+
+- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed pp. 2, 4 and 6: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Jurisdiction of Regional Courts Amendment Act 31 of 2008, GG 31579, Schedule 1 item 1, printed p. 5: https://www.gov.za/sites/default/files/gcis_document/201409/315791201.pdf
+- Domestic Violence Amendment Act 14 of 2021, GG 45824, s 2, printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation R.97, commencement of Act 116 of 1998: https://www.gov.za/documents/domestic-violence-act
+- Proclamation R.41, commencement of Act 31 of 2008: https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf
+- Proclamation R.117, commencement of Act 14 of 2021: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
