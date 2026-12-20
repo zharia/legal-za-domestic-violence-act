@@ -1,0 +1,82 @@
+# Section 1 defined-term textual-use inventory
+
+**Review date:** 20 December 2026  
+**DVA anchor:** s 1(1), read with every operative provision and the Schedule  
+**Checklist:** A5  
+**Comparison source:** `source/domestic-violence-act-116-of-1998.md` (SAFLII consolidation updated 3 April 2024, patched only where later primary amendments are separately recorded).  
+**Status:** discovery inventory; not a completed legal-semantic reconciliation.
+
+## Method and limits
+
+The 52 current s 1 defined-term labels were taken from the repository's section 1 coverage matrix. Each label was searched case-insensitively as a literal phrase in the comparison text outside s 1. The table records the provision headings in which the phrase occurs and the number of textual hits within each provision. This is a discovery aid for locating candidate statutory uses.
+
+A textual hit is **not** automatically a legally operative use of the defined term: it may be part of an ordinary-language phrase, a heading, a cross-reference, or an explanatory passage. Conversely, the inventory cannot establish semantic equivalence, identify every incorporated meaning, or determine whether a provision uses a concept without repeating its defined label. Each candidate still requires a human disposition against the enacted and amended Gazette text. The 3 April 2024 comparison consolidation is not certified as the authoritative current text.
+
+## Candidate textual-use map
+
+| Defined term | Candidate DVA provisions (literal hit count) |
+|---|---|
+| capture | 4 (1); 4A (1); 5 (5); 6 (1) |
+| care giver | No textual hit outside s 1 in this comparison text |
+| child | 2A (1); 2B (1); 4 (4); 5 (3); 7 (5); 18B (3); 19 (1) |
+| clerk of court | No textual hit outside s 1 in this comparison text |
+| close relationship | No textual hit outside s 1 in this comparison text |
+| coercive behaviour | No textual hit outside s 1 in this comparison text |
+| communication | 5B (55); 7 (2); 15 (1); 17 (4); 18B (4) |
+| complainant | 2 (6); 2A (2); 3 (8); 4 (8); 4A (12); 5 (9); 5B (5); 5C (2); 6 (16); 7 (16); 8 (9); 10 (3); 11 (2); 12 (1); 13 (3); 18 (2); 18B (6); 19 (2); Schedule (2) |
+| controlling behaviour | No textual hit outside s 1 in this comparison text |
+| court | 4 (18); 4A (14); 5 (21); 5A (5); 5B (37); 5C (7); 6 (24); 7 (22); 8 (6); 9 (11); 10 (5); 11 (5); 12 (1); 13 (3); 15 (2); 16 (2); 18A (3); Schedule (8) |
+| damage to property | No textual hit outside s 1 in this comparison text |
+| disclose by means of electronic communications service | No textual hit outside s 1 in this comparison text |
+| Director-General | 5B (3); 6A (4); 18A (1); 18B (1); 19A (1) |
+| disability | 2A (1); 2B (1); 18B (2); 19 (1) |
+| domestic relationship | 6 (1); 8 (1); 9 (2); 18 (1) |
+| domestic violence | 2 (2); 2A (1); 2B (2); 3 (5); 3A (1); 4A (6); 5 (2); 5B (2); 5C (1); 6 (3); 6A (2); 7 (1); 18 (1); 18B (3); 19A (5); 22 (1); Schedule (5) |
+| economic abuse | No textual hit outside s 1 in this comparison text |
+| educator | No textual hit outside s 1 in this comparison text |
+| elder abuse | No textual hit outside s 1 in this comparison text |
+| electronic communication | 5B (43); 7 (1); 15 (1); 17 (4) |
+| electronic communications identity number | 5B (4) |
+| electronic communications network | No textual hit outside s 1 in this comparison text |
+| electronic communications service | 5B (24); 17 (3) |
+| electronic communications service provider | 5B (19); 17 (3) |
+| emergency monetary relief | 7 (1) |
+| emotional, verbal or psychological abuse | No textual hit outside s 1 in this comparison text |
+| expose a child to domestic violence | No textual hit outside s 1 in this comparison text |
+| functionary | 2A (3); 4 (1); 18B (3) |
+| harassment | Schedule (5) |
+| health care personnel | No textual hit outside s 1 in this comparison text |
+| integrated electronic repository | 5 (5); 6 (1); 6A (16) |
+| intimidation | No textual hit outside s 1 in this comparison text |
+| medical practitioner | No textual hit outside s 1 in this comparison text |
+| member of the South African Police Service | 2 (1); 2A (1); 3A (1); 4A (1); 8 (2); 9 (1); 18 (1); 18B (2) |
+| Minister | 2A (1); 5B (1); 9 (1); 18 (1); 18A (1); 19 (2); 19A (2) |
+| official in the employ of a public health establishment | No textual hit outside s 1 in this comparison text |
+| peace officer | 3 (5); 5 (1); 6 (1); 7 (1); 13 (1); 18B (2) |
+| physical abuse | No textual hit outside s 1 in this comparison text |
+| prescribed | 2 (2); 2A (2); 2B (2); 3 (2); 4 (3); 4A (8); 5 (9); 5A (1); 5B (18); 6 (7); 8 (4); 9 (1); 10 (2); 13 (2); 19 (2) |
+| protection order | 3 (2); 4 (4); 4A (5); 5 (16); 5B (3); 5C (5); 6 (14); 6A (2); 7 (7); 8 (6); 9 (1); 10 (5); 12 (2); 15 (1); 19 (1); Schedule (1) |
+| related person | 7 (4); 8 (2); 9 (2); 18 (2) |
+| related person abuse | No textual hit outside s 1 in this comparison text |
+| residence | 3A (9); 4A (5); 7 (6); 13 (2) |
+| respondent | 3 (4); 4 (2); 4A (7); 5 (12); 5B (6); 5C (1); 6 (19); 7 (14); 8 (12); 9 (9); 10 (3); 11 (1); 12 (1); 13 (3); 15 (1); 19 (2) |
+| sexual abuse | No textual hit outside s 1 in this comparison text |
+| sexual harassment | No textual hit outside s 1 in this comparison text |
+| sheriff | 5 (1); 6 (1); 13 (1) |
+| social worker | 2A (1); 2B (2); 5 (1) |
+| spiritual abuse | No textual hit outside s 1 in this comparison text |
+| third party actor | No textual hit outside s 1 in this comparison text |
+| this Act | 2 (1); 3 (1); 4 (1); 5A (2); 6A (2); 11 (2); 12 (1); 13 (2); 14 (1); 16 (1); 17 (1); 18 (3); 18A (1); 18B (2); 19 (6); 19A (1); 21 (1); 22 (1); Schedule (2) |
+| weapon | 7 (1); 9 (13); 18 (1) |
+
+## Reconciliation disposition
+
+This tranche establishes a reproducible location index for all 52 defined-term labels across the comparison text. It does **not** close A5. The next pass must:
+
+1. classify each hit as operative defined-term use, ordinary-language use, heading/cross-reference, or non-operative material;
+2. map operative uses to the precise subsection/paragraph and the Lean declaration/predicate that consumes the concept;
+3. record uses whose meaning is supplied by another DVA definition or an incorporated enactment;
+4. test negative/boundary cases where a definition's statutory scope is narrower than ordinary language;
+5. repeat the classification against primary amending instruments wherever the comparison text's currency is not established.
+
+The source/version gates remain open: A1/A2 still lack a complete Act-wide paragraph reconstruction and full commencement/transitional disposition; A3's section 6A status remains awaiting express commencement evidence, subject to the dated bounded search recorded in U-010. U-053 and U-054 remain unresolved. No character-level redline, transcription pass, or adjacent-statute formalisation was undertaken in this increment.
