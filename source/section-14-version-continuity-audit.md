@@ -32,8 +32,8 @@ On the evidence in these enacted amendment instruments and the repository's sour
 ## Model and traceability disposition
 
 - `DomesticViolence/ProceedingsAndCosts.lean` defines `Section14RepresentationFacts` with the party-to-proceedings condition and `Section14RepresentationEntitlement` as that condition.
-- `DomesticViolence/Verification.lean` contains a positive regression showing that a party satisfies the entitlement.
-- The model correctly avoids converting “may be represented” into a duty to retain counsel. The existing positive regression is not, by itself, a complete adversarial test suite; a non-party negative regression and independent legal review remain outstanding.
+- `DomesticViolence/Verification.lean` contains a positive party regression and a negative non-party regression. The latter proves that a person who is not a party does not satisfy `Section14RepresentationEntitlement`.
+- The model correctly avoids converting “may be represented” into a duty to retain counsel. The statutory predicate's party boundary is therefore covered by both positive and negative examples. Independent legal review remains outstanding.
 - No Lean code or tests were changed in this source-lineage increment.
 
 ## Sources
