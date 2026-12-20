@@ -1,0 +1,97 @@
+# DVA section 9 — exact Gazette collation
+
+**Review date:** 20 December 2026  
+**Primary instrument:** Domestic Violence Amendment Act 14 of 2021, s 15, Government Gazette 45824, 28 January 2022.  
+**Primary locator:** printed pp. 50 and 52 (Act pages 50 and 52); official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf .  
+**Commencement:** 14 April 2023 under Proclamation R.117 of 2023.  
+**Operation:** whole-section substitution of DVA s 9.
+
+## 1. Enacted operation
+
+Act 14/2021 s 15 substitutes the whole of section 9 of the principal Act. The Gazette amendment heading shows the deletion of “arms and dangerous” from the former heading, leaving **“Seizure of weapons”**. The replacement is not a partial amendment: the former section 9 is displaced in full from commencement.
+
+The Gazette's explanatory note defines bold square-bracketed text as omissions and underlined text as insertions. The operative text below is the resulting replacement wording, not a reproduction of the markup layer.
+
+## 2. Complete operative replacement
+
+### Seizure of weapons
+
+**9. (1)** The court must order a member of the South African Police Service to seize any weapon in the possession or under the control of a respondent as specified in that order, regardless of the requirements of the respondent’s employment to possess such weapon, if the court is satisfied on the evidence placed before it, including any affidavits supporting an application referred to in section 4(1), that—
+
+(a) the respondent has threatened or expressed the intention to kill or injure themselves, any person in the domestic relationship or a related person, or any other person, whether or not by means of such weapon; or
+
+(b) the possession of such weapon is not in the best interests of the respondent or any other person in a domestic relationship or a related person, as a result of the respondent’s—
+
+(i) state of mind or mental condition;
+
+(ii) inclination to violence; or
+
+(iii) use of or dependence on intoxicating liquor or drugs.
+
+**(2)** Any weapon contemplated in paragraph (a) of the definition of “weapon” seized in terms of subsection (1) must be kept by the South African Police Service and the court must direct the clerk of the court to refer a copy of the record of the evidence concerned to the relevant station commander for consideration in terms of section 102 of the Firearms Control Act, 2000, and a copy of the record must be submitted to the National Commissioner of the South African Police Service.
+
+**(3)** Any weapon contemplated in paragraph (b) of the definition of “weapon” seized in terms of subsection (1)—
+
+(a) must be given a distinctive identification mark and retained in police custody for such period of time as the court may determine; and
+
+(b) may only be returned to the respondent or, if the respondent is not the owner of the weapon, to the owner thereof, by order of the court and on such conditions as the court may determine:
+
+Provided that—
+
+(i) if, in the opinion of the court, the value of the weapon so seized is below the amount determined by the Minister in the Gazette from time to time;
+
+(ii) if the return of the weapon has not been ordered within 12 months after it had been so seized; or
+
+(iii) if the court is satisfied that it is in the interest of the safety of any person concerned,
+
+the court may order that the weapon be forfeited to the State.
+
+**(4)**
+
+(a) When a final protection order has been issued against the respondent in terms of section 6, the clerk of the court must as soon as reasonably possible, in the prescribed manner, inform the relevant station commander and National Commissioner of the South African Police Service thereof.
+
+(b) The relevant station commander must, on receipt of the information contemplated in paragraph (a)—
+
+(i) determine whether the respondent holds a licence, permit, competency certificate or other authorisation in terms of the Firearms Control Act, 2000, for any firearm;
+
+(ii) in terms of section 102 of the Firearms Control Act, 2000, determine whether the person is unfit to possess a firearm; and
+
+(iii) inform the National Commissioner of the South African Police Service of their decision regarding the fitness of the person to possess a firearm.
+
+## 3. Amendment operations and textual checks
+
+| Unit | Act 14/2021 s 15 operation | Collation disposition |
+|---|---|---|
+| Heading | Deletes “arms and dangerous”; operative heading is “Seizure of weapons”. | Current working heading is correct. |
+| s 9(1) | Replaces the former “arm or dangerous weapon” terminology with the defined “weapon”; revises the threat/intention limb and best-interests limb. | Current working text matches the enacted operative wording. |
+| s 9(2) | Replaces the former custody recipient and Arms and Ammunition Act reference. The paragraph (a) weapon is kept by SAPS; the clerk sends the evidentiary record to the relevant station commander for Firearms Control Act s 102 consideration and submits a copy to the National Commissioner. | Current working text matches. |
+| s 9(3) | Replaces the former dangerous-weapon terminology; changes “shall” to “may”; replaces the fixed R200 threshold with an amount determined by the Minister in the Gazette; retains the 12-month and safety grounds. | Current working text matches, including the three distinct forfeiture grounds. |
+| s 9(4)(a)–(b) | Adds post-final-order notification and station-commander firearm-authorisation/fitness duties. | Current working text matches. |
+
+The operative section differentiates the two limbs of the DVA definition of “weapon”. A paragraph (a) weapon is kept by SAPS and triggers the record-referral route. A paragraph (b) weapon is marked and held for a court-determined period, with return controlled by court order and the specified forfeiture proviso. The word “firearm” in subsection (4) is narrower than the defined “weapon”; the terms must not be treated as interchangeable.
+
+## 4. Discrepancy disposition
+
+The current transcription in `source/domestic-violence-act-116-of-1998.md`, section 9, matches the operative replacement text checked against the official Gazette text layer. No correction was required in this tranche.
+
+In particular:
+
+- the operative heading is “Seizure of weapons”;
+- subsection (2) reads “must be kept by the South African Police Service” (there is no duplicated “be” in the official text layer);
+- subsection (3)(b) uses “may only be returned”;
+- the former R200 threshold is replaced by the amount determined by the Minister in the Gazette; and
+- subsection (4) concerns firearm authorisation and fitness, notwithstanding the wider defined term “weapon” used elsewhere in the section.
+
+The existing page-image coverage register records visual inspection of the Act 14/2021 printed pp. 50 and 52 as part of the complete pp. 28–54 sequence. This focused tranche relies on that recorded image coverage and the official PDF text layer; it does not claim a new page-image capture in this pass.
+
+## 5. Version interval and external-law boundary
+
+The whole-section replacement took effect on **14 April 2023** under Proclamation R.117 of 2023. The former DVA s 9 version runs from the Act's commencement on 15 December 1999 until 14 April 2023; the Act 14/2021 replacement runs from 14 April 2023 onward within the reviewed corpus.
+
+The section cross-refers to Firearms Control Act 60 of 2000, particularly s 102, and assigns duties to SAPS station commanders and the National Commissioner. This collation verifies the DVA wording and its cross-reference; it does not independently reconcile or certify the external Firearms Control Act, its regulations, SAPS procedures, or the exercise of a particular firearm-fitness decision.
+
+## 6. Scope and A1 status
+
+This closes the bounded source-text collation for the Act 14/2021 s 15 substitution of DVA s 9. It does not certify every retained provision in the principal Act, the full Act-wide amendment redline, the complete historical source corpus, the legal effect of a particular case, or the model/ontology mapping. Independent South African legal review remains outstanding. **A1 remains OPEN.**
+
+No Lean source, ontology or tests were changed.
