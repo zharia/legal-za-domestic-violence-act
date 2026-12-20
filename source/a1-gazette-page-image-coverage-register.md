@@ -88,3 +88,7 @@ Act 14/2021 s 17, printed p. 52, has now received a dedicated amendment-text col
 ## Section 12(1)–(2) provision-level collation update — 20 December 2026
 
 Act 14/2021 s 18, printed p. 54, has now received a dedicated amendment-text collation in `section-12-exact-gazette-collation.md`. The existing page-image coverage record lists printed p. 54 as visually inspected within the complete ss 9–18 sequence; this pass relies on that record and does not claim fresh image inspection. Both substituted subsections match the current working transcription. Subsection 12(3) remains unamended. This records a bounded collation only; complete retained-text redline and Act-wide A1 remain open.
+
+## Section 13(1) provision-level collation update — 20 December 2026
+
+Act 14/2021 s 19, printed p. 54, has received a dedicated amendment-text collation in `section-13-exact-gazette-collation.md`. The existing page-image coverage record lists printed p. 54 as visually inspected in the complete ss 9–18 page sequence; this pass relies on that record and does not claim fresh image inspection. The substituted s 13(1)(a)–(c) wording matches the current working transcription. Subsection 13(2) remains unamended. This records a bounded amendment collation only; complete retained-text redline and Act-wide A1 remain open.
