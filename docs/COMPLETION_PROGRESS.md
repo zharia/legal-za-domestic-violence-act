@@ -2031,3 +2031,15 @@ A further audit of the primary amendment sequence found that the earlier machine
 - Source checks include the official Act 31/2008 Gazette, Act 1/2011 Gazette ss 35–37 and Schedule 1, GN 888, Act 14/2021 and Proclamation R.117, and Act 15/2023. The audit is bounded and does not claim a comprehensive jurisprudential retroactivity opinion.
 - The corrected chronology code run [50559988699](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50559988699) passed all workflow steps. Documentation-head CI for this new increment is pending and must be checked before claiming full verification.
 - A1/A2 remain partial; A5 remains the priority downstream workstream. No B8 or adjacent-statute implementation was added.
+
+## Section 1 defined-term zero-hit classification — 20 December 2026
+
+**Checklist:** A5. **DVA anchor:** s 1(1) read with the umbrella definition of domestic violence, domestic relationship, related person, functionary and s 1(2). **Acceptance:** classify exact-search zero-hit terms rather than treating the absence of a repeated label as absence of legal use; identify model gaps.
+
+- Added `source/section-1-zero-hit-definition-use-disposition.md` and linked it from `source/section-1-defined-term-textual-use-inventory.md`.
+- Classified zero-hit labels into (i) constituent forms of “domestic violence” used transitively through the umbrella definition; (ii) terms consumed internally by other s 1 definitions, including close relationship, functionary, related person and third-party actor; and (iii) lexical false negatives caused by “clerk” or inflected disclosure wording.
+- Mapped those categories to the existing `ViolenceForm` constructors and the relevant Definitions predicates/types. This is a source-to-model discovery disposition, not proof of full semantic equivalence.
+- Identified four substantive A5 gaps in the inspected Definitions module: physical abuse, economic abuse, harassment and spiritual abuse have category/mechanism enumerations but no dedicated qualifying-facts predicate. The inventory now explicitly warns that an enum is not a complete definition model.
+- Recorded further checks for functionary route linkage and full composition of every domestic-violence form into the umbrella concept.
+- Updated the A5 checklist and traceability. No Lean code or tests changed; no legal proposition was weakened or invented. No B8 or adjacent-statute work was added.
+- The source note is based on the current consolidated comparison text and the present Lean declarations; the operative text/version gates and all cross-section uses remain to be reconciled. A5 remains partial.
