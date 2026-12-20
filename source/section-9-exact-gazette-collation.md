@@ -72,17 +72,18 @@ The operative section differentiates the two limbs of the DVA definition of “w
 
 ## 4. Discrepancy disposition
 
-The current transcription in `source/domestic-violence-act-116-of-1998.md`, section 9, matches the intended single-“be” wording but does not reproduce the duplicated “be” in the official Gazette text layer. Because the page image could not be inspected, the discrepancy is recorded as unresolved rather than silently corrected or certified as a text-layer artefact. No change to the consolidated statute is made pending image-level resolution.
+The previously recorded duplication in the official PDF text layer is now resolved by direct inspection of the official Gazette page image. The image of GG 45824 printed p. 50 (PDF page index 24) shows subsection 9(2) as **“must be kept by the South African Police Service”** — a single “be”. It does not show the duplicated “be be” returned by the PDF text layer.
 
-In particular:
+The current transcription therefore correctly follows the printed enacted text. The duplication is classified as a PDF text-layer extraction artefact, not a Gazette typographical error and not a transcription defect. No change to the consolidated statute is required. The relevant image was inspected in this pass; this supersedes the earlier unresolved status.
+
+The remaining textual checks are unchanged:
 
 - the operative heading is “Seizure of weapons”;
-- the official Gazette text layer reproduces subsection (2) as “must be be kept by the South African Police Service”. The consolidated transcription reads “must be kept”. The duplicated “be” appears in the Gazette text layer; the page-image screenshot could not be retrieved during the later verification, so this collation does not resolve whether the duplication is present in the printed image or is a text-layer artefact. Do not represent the matter as visually resolved.
 - subsection (3)(b) uses “may only be returned”;
 - the former R200 threshold is replaced by the amount determined by the Minister in the Gazette; and
 - subsection (4) concerns firearm authorisation and fitness, notwithstanding the wider defined term “weapon” used elsewhere in the section.
 
-The register contains earlier visual-coverage records for the relevant Gazette page sequence. In this tranche, the official PDF text layer was available but the screenshot endpoint was inaccessible; no fresh image inspection is claimed. The duplicated “be” in the text layer therefore remains unresolved as between a printed typographical duplication and a text-layer artefact.
+The section 9 collation now has image-level disposition for the identified text-layer discrepancy. This does not certify every retained provision in the principal Act or close the Act-wide redline.
 
 ## 5. Version interval and external-law boundary
 
