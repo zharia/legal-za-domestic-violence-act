@@ -1179,3 +1179,8 @@ The documentary source-of-truth version index is `source/dva-provision-version-i
 ## A1 retained text — DVA ss 2, 7 and 8
 
 Original GG 19537 folios 6, 12 and 14 were collated for s 2(a)–(b), s 7(3), (4), (6)(a)–(b), and s 8(2)–(3). Act 14/2021 ss 3, 13 and 14 establish that these units are retained outside the amended subsections. No textual discrepancy was identified in this bounded collation. Evidence: source/sections-2-8-retained-text-collation.md. This does not close A1's full retained-text redline.
+
+
+## A1/A2 retained text — DVA s 18(3), s 18(5)(a)–(b)
+
+Original GG 19537 folio 20 was collated for these three retained units. Act 1/2011 Schedule 1 item 1 and Act 14/2021 s 23 do not substitute them. No discrepancy was identified. Evidence: source/section-18-retained-text-collation.md. The separate 2011 replacements in s 18(4) and s 18(5)(c)–(d), including the corrected paragraph (d), remain separately traced.
