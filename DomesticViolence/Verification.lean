@@ -5061,7 +5061,7 @@ namespace DomesticViolenceAct
 example : dvaEnactmentChronology.length = 8 :=
   dva_amendment_chronology_has_eight_events
 
-example : dvaPrimaryAmendmentLinks.length = 6 :=
+example : dvaPrimaryAmendmentLinks.length = 17 :=
   dva_primary_amendment_link_count
 
 example :
