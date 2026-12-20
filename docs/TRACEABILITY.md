@@ -1113,3 +1113,10 @@ This link makes the defined disclosure routes an explicit dependency of the s 5B
 | s 1(1), “electronic communications service provider”; s 5B(1)(b), (2)–(8), (11) | ElectronicCommunicationsProviderQualification / IsDvaElectronicCommunicationsServiceProvider in Definitions.lean; Section5BProviderDefinitionLink / Section5BProviderDefinitionLinkedDirectionPermitted in WholeAct.lean; source audit section-1-electronic-service-provider-section-5b-link.md | Positive licensed-provider route; negative absence of both licence and exemption; negative where the court's separate belief that the provider can furnish particulars is absent. |
 
 The linked predicate requires both the statutory provider qualification and the independent s 5B direction gateway. It does not infer actual licensing, exemption, provider capability or inclusion on the s 5B(8) list. Exact-head CI run [50564565908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564565908) was queued at documentation time; verification remains pending. A5 remains partial.
+
+
+## Sections 13–22 historical source lineage
+
+The provision/subsection lineage for DVA ss 13–22 is recorded in [the sections 13–22 historical text lineage audit](../source/sections-13-to-22-historical-text-lineage-audit.md). It maps original Act 116/1998 folios 16–20 to the identified Act 1/2011, Act 14/2021 and Act 15/2023 amendment operations, including effective-date boundaries and the staged s 18 sequence. The audit records visual inspection of the original Gazette folios and the identified Act 14 amendment pages, and documents the corrected s 18(4)(a) spacing and s 18(5)(c)–(d) amendment annotation.
+
+This source record is not yet a paragraph-level source-to-Lean crosswalk: it does not prove that every retained phrase has been redlined, nor that every semantic Lean declaration has a unique immutable source record. The bounded negative findings for ss 14, 21 and 22 are limited to the five identified amending Acts and remain subject to the Act-wide source-corpus gate. A1/A2 remain open.
