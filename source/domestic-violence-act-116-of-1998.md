@@ -1989,12 +1989,6 @@ out the recommendations made in respect of such matters.
 (d)    The National Commissioner of the South African Police Service must, every six months,  
 submit a report to Parliament regarding—  
 
-(i)       the number and particulars of complaints received against its members in respect  
-of any failure contemplated in subsection (4)(a);  
-
-(ii)      the disciplinary proceedings instituted as a result thereof and the decisions which  
-emanated from such proceedings; and  
-
 (iii)     steps taken as a result of recommendations made by the Secretariat.  
 > [S 18(5)(d) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]
 
