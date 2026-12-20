@@ -1,0 +1,63 @@
+# Section 1 definitions with no exact literal hit — first-pass use disposition
+
+**Review date:** 20 December 2026  
+**Checklist:** A5  
+**DVA anchor:** s 1(1), especially the umbrella definition of “domestic violence”, “domestic relationship”, “related person”, “functionary”, and s 1(2).  
+**Source inputs:** `source/section-1-defined-term-textual-use-inventory.md`; `DomesticViolence/Model.lean`; `DomesticViolence/Definitions.lean`
+
+## Method
+
+The existing textual-use inventory searches each current defined-term label as an exact literal phrase outside s 1. This note classifies the subset reported as having no exact hit. A zero exact hit is not treated as proof that a defined term has no operative use: some terms are used inside other s 1 definitions, some are constituent forms of the umbrella definition of domestic violence, and some appear in operative text in inflected or shortened form.
+
+The comparison text is a discovery aid. This is a first-pass source-to-model disposition, not a complete enacted-text cross-reference reconciliation. A named Lean declaration is evidence of a representation, not proof that every statutory condition is implemented.
+
+## 1. Constituent forms of “domestic violence”
+
+The following defined terms are constituent categories within s 1(1)'s umbrella definition of “domestic violence”. Their operative relevance is therefore transitive: the Act uses “domestic violence” in operative provisions, and the constituent categories determine what conduct can satisfy that defined umbrella. The fact that the individual category label is not repeated elsewhere is expected and must not be read as semantic redundancy.
+
+| Defined term | DVA source role | Current model representation | First-pass assessment |
+|---|---|---|---|
+| physical abuse | Constituent form of domestic violence | `ViolenceForm.physicalAbuse`; `PhysicalAbuseMechanism` | Category is enumerated, but no dedicated qualifying-facts predicate was found in `Definitions.lean`. Exact conditions require a further A5 audit. |
+| sexual abuse | Constituent form of domestic violence | `ViolenceForm.sexualAbuse`; `SexualAbuseFacts`; `SexualAbuseQualifies` | A qualifying predicate exists; confirm every source limb and boundary in the definition-level audit. |
+| emotional, verbal or psychological abuse | Constituent form of domestic violence | `ViolenceForm.emotionalVerbalPsychologicalAbuse`; `EmotionalAbuseFacts`; `EmotionalAbuseQualifies` | A qualifying predicate exists; verify the enacted list of conduct examples and harm element. |
+| economic abuse | Constituent form of domestic violence | `ViolenceForm.economicAbuse`; `EconomicAbuseMechanism` | Mechanism enumeration exists, but no dedicated qualifying-facts predicate was found. Treat as a substantive A5 gap, not as closed by the enum. |
+| intimidation | Constituent form of domestic violence | `ViolenceForm.intimidation`; `IntimidationFacts`; `IntimidationQualifies` | Predicate exists; retain the specified threat/violence/liberty-deprivation and compulsion-intent conditions. |
+| harassment | Constituent form of domestic violence | `ViolenceForm.harassment`; `HarassmentMechanism` | Mechanism enumeration exists, but no dedicated qualifying-facts predicate was found. The retained stalking conduct and other enumerated limbs need exact use reconciliation. |
+| sexual harassment | Constituent form of domestic violence | `ViolenceForm.sexualHarassment`; `SexualHarassmentFacts`; `SexualHarassmentQualifies` | Predicate exists; confirm all statutory alternatives and knowledge standard. |
+| related person abuse | Constituent form of domestic violence | `ViolenceForm.relatedPersonAbuse`; `RelatedPersonAbuseFacts`; `RelatedPersonAbuseQualifies` | Predicate exists and preserves the complainant-harm capability link. |
+| spiritual abuse | Constituent form of domestic violence | `ViolenceForm.spiritualAbuse`; `SpiritualAbuseMechanism` | Mechanism enumeration exists, but no dedicated qualifying-facts predicate was found. Treat as an A5 gap pending exact limb mapping. |
+| damage to property | Constituent form of domestic violence | `ViolenceForm.damageToProperty`; `PropertyDamageFacts`; `PropertyDamageQualifies` | Predicate exists; it requires wilful damage/destruction or threat and the statutory property nexus. |
+| elder abuse | Constituent form of domestic violence | `ViolenceForm.elderAbuse`; `ElderAbuseFacts`; `ElderAbuseQualifies` | Predicate exists; incorporated Older Persons Act version remains a separate effective-date dependency. |
+| coercive behaviour | Constituent form of domestic violence | `ViolenceForm.coerciveBehaviour`; `CoerciveBehaviourFacts`; `CoerciveBehaviourQualifies` | Predicate exists; confirm the lawful-right/abstention alternatives against the enacted definition. |
+| controlling behaviour | Constituent form of domestic violence | `ViolenceForm.controllingBehaviour`; `ControllingBehaviourFacts`; `ControllingBehaviourQualifies` | Predicate exists; the model requires dependency/subservience and enumerates mechanisms; exact statutory structure still requires audit. |
+| expose a child to domestic violence | Constituent form of domestic violence | `ViolenceForm.exposingChildToDomesticViolence`; `ChildExposureFacts`; `ChildExposureQualifies` | Predicate exists; preserve intentionality and the child seeing, hearing or experiencing effects. |
+
+**Important boundary:** `ViolenceForm` is a category inventory. It does not itself prove that a particular incident satisfies the detailed definition. The four gaps identified above (physical abuse, economic abuse, harassment and spiritual abuse) must not be treated as fully formalised solely because their category constructors/mechanism enums exist.
+
+## 2. Indirect definition dependencies and lexical variants
+
+| Defined term | Where its meaning enters the Act | Lean representation found | Reconciliation required |
+|---|---|---|---|
+| care giver | Included as a direct qualification route within “functionary”; functionary duties are operative under s 2A. | `IsCareGiver`; `FunctionaryQualification.careGiver`; `IsFunctionary` | Verify that the statutory care-giver qualification is connected to the functionary route without importing broader everyday meanings. |
+| educator | Included as a direct qualification route within “functionary”. | `IsDvaEducator`; `FunctionaryQualification.educator`; `IsFunctionary` | Verify institution/activity alternatives and the enacted special inclusions. |
+| health care personnel | A designated National Health Act category is a functionary route; s 18B designation is a separate gate. | `IsDvaHealthCarePersonnel`; `FunctionaryQualification` | Preserve the conjunctive NHA qualification and DG Health designation; do not treat all health personnel as functionaries. |
+| medical practitioner | Included as a direct qualification route within “functionary”. | `IsDvaMedicalPractitioner`; `FunctionaryQualification.registeredMedicalPractitioner` | Verify the imported registration status is connected to the functionary fact route, not merely represented in parallel. |
+| official in the employ of a public health establishment | A separately designated public-health employee route within “functionary”. | `IsDvaPublicHealthOfficial`; `FunctionaryQualification`; `IsFunctionary` | Preserve employer qualification, employment and DG Health designation as separate conjunctive conditions. |
+| close relationship | Used within the domestic-relationship route and the related-person definition. | `CloseRelationshipEvidence`; `DomesticRelationshipEvidence`; `RelatedPersonDefinitionEvidence` | Keep court assessment distinct from the shared/former shared-residence condition in the domestic-relationship limb; do not import that residence condition into related-person status. |
+| clerk of the court | The defined identity is used in operative provisions in the shortened textual form “clerk” rather than the complete definition label. | `IsDvaClerkOfCourt` | Exact phrase search is a false negative. Reconcile every “clerk” duty/permission to the statutory actor and assistant-clerk inclusion. |
+| electronic communications network | Incorporated into the DVA electronic-network definition and used as a condition of the service/disclosure definitions. | `IsDvaElectronicCommunicationsNetwork`; `IsDvaElectronicCommunicationsService`; `IsDvaElectronicDisclosure` | Confirm that the ECA network meaning plus computer-system inclusion is consumed by the operative electronic-service/disclosure rules. |
+| disclose by means of an electronic communications service | The definition is consumed through the inflected/structural disclosure wording in the electronic-communications provisions, particularly s 5B and s 7. | `ElectronicDisclosureFacts`; `IsDvaElectronicDisclosure` | Exact infinitive-phrase search is a false negative. Reconcile each send/store/link route and its view/copy/download condition to the enacted wording. |
+| third party actor | Used in the respondent definition and s 1(2)(a)–(c) attribution/remedy rules, all within s 1. | `ThirdPartyAttribution`; `RespondentDefinitionAssessment`; section 1(2) route predicates | The outside-s 1 search intentionally omits the operative s 1(2) uses. Ensure actor qualification and respondent attribution remain separate. |
+
+## 3. A5 implementation gaps exposed by this pass
+
+1. **Four constituent definitions lack a dedicated qualification predicate in the inspected Definitions module:** physical abuse, economic abuse, harassment and spiritual abuse. Their category/mechanism enumerations are useful but do not encode the full statutory conditions. The next modelling task must construct source-located fact structures and qualification predicates with positive, negative and boundary regressions.
+2. **Functionary route linkage needs a bidirectional check:** imported medical-practitioner and educator/care-giver/health-care categories are represented, but the use inventory must prove that each statutory qualification route feeds the actual functionary predicate and the relevant s 2A consumer.
+3. **Shortened/inflected terms defeat literal phrase search:** “clerk” and the disclosure verb forms require a provision-by-provision actor/action reconciliation rather than an exact phrase count.
+4. **The domestic-violence umbrella must be checked as a composition:** each enumerated form must be shown to map to the correct `ViolenceForm` constructor and, where applicable, its qualification predicate; the general incident/harm structure must not be mistaken for proof of a constituent definition.
+
+## 4. Scope and verification boundary
+
+This increment classifies the no-exact-hit subset and identifies concrete model gaps. It does not claim that all 52 terms have been reconciled against every operative use. It does not close A5, A1 or A2. No character-level redline, adjacent-statute formalisation, or B8 work was undertaken. No Lean source or tests changed in this source/documentation-only increment.
+
+Sources: DVA s 1(1)–(2), s 2A, ss 5B and 7; Act 14 of 2021 s 2 (GG 45824, printed pp. 4–18); `DomesticViolence/Model.lean` and `DomesticViolence/Definitions.lean` at the reviewed main head.
