@@ -2335,3 +2335,10 @@ This is a bounded retained-text tranche. It does not close the character-level r
 ## A1 section 5 / ss 5A–5C Gazette collation — 20 December 2026
 
 Compared Act 14/2021 printed pp. 30, 32, 34, 36 and 38 page images with the current transcription of the s 5 continuation and inserted ss 5A–5C. The text and nested paragraph structure were checked; no new discrepancy was found. Page 36 confirms the correction of “taken int consideration” to “taken into consideration”. Evidence and scope limits: `source/section-5a-5c-gazette-page-image-collation.md`. No Lean code or tests changed.
+
+
+## A1 page-image coverage reconciliation — 20 December 2026
+
+Reconciled the A1 control records after the direct Act 14/2021 page-image pass. The complete printed pp. 28–54 sequence for the ss 9–18 tranche is now recorded as visually inspected, including pp. 30, 32, 34, 36 and 38. Updated `source/a1-gazette-page-image-coverage-register.md` and corrected the stale page-image statement in `source/a1-master-collation-ledger.md`. The page-image coverage subtask is closed for the identified five-amending-Act corpus.
+
+A1 itself remains **OPEN**. Outstanding acceptance work is the exhaustive word-for-word redline of every amendment operation and retained operative fragment (including historical s 1 versions and the pre-2021 amendment clauses), complete discrepancy disposition, and independent South African legal review. The independent review cannot be self-certified by the source transcriber. The A1 checklist item remains unchecked. No Lean code or tests changed. The exact-head CI run for commit `ecbc56365e3a180c81d0a6fc21ac264d60e98b52` was queued at the time of this update; no result is claimed.
