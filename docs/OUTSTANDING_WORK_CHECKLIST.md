@@ -586,3 +586,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 Gazette page-image coverage register (20 Dec 2026):** created `source/a1-gazette-page-image-coverage-register.md`, separating actual documented page-image inspection from text-layer checks and token-level redline completion. Existing records cover the original Act's printed pp. 2–20, Act 55/2003 p. 16, Act 31/2008 p. 5, Act 1/2011 pp. 36 and 38, Act 14/2021 s 2 pp. 4–18, ss 3–8 pp. 18–26, selected pages in ss 9–18 and ss 19–28, and Act 15/2023 p. 22. The Act 14/2021 ss 9–18 audit does not evidence image inspection of pp. 30, 32, 34, 36 or 38; p. 36 has a text-layer correction only. The page register also makes clear that inspected pages have not all received a complete token-level redline. A1 remains open.
+
+
+**A1 ss 5A–5C collation (20 Dec 2026):** completed page-image-to-working-text comparison for Act 14/2021 printed pp. 30, 32, 34, 36 and 38, covering the end of substituted s 5 and inserted ss 5A–5C. No new discrepancy was identified; p. 36 confirms the corrected “taken into consideration” wording. Evidence: `source/section-5a-5c-gazette-page-image-collation.md`. This is a bounded collation, not A1 closure.
