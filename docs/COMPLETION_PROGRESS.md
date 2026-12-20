@@ -2086,3 +2086,14 @@ The s 1 definition describes each spiritual-abuse alternative as conduct directe
 ## Act 14 commencement crosswalk consistency correction — 20 December 2026
 
 The primary chronology's summary table repeated Act 14/2021 s 27 and consequently described ss 15–20 as if the whole range were covered by ss 13–25. Corrected the grouping to ss 13–25 → DVA ss 7–13 and 15–19, with s 26 → s 19A and s 27 → s 20/Schedule retained as separate rows. Added the transitional/savings register cross-reference. This is a documentation consistency correction; the typed 26-entry map and its verified code are unchanged. Commit: `7315c199c9daf94f1bd3dee2a95f386a50016bd7`. Documentation-head CI remains in progress.
+
+
+### Section 1 functionary → section 2A reporting cross-reference — 20 December 2026
+
+**DVA anchors:** s 1(1), definition of “functionary”; s 2A(1)–(2), Gazette-designated classes and the functionary reporting duty. **Checklist:** A5. **Primary source boundary:** the operative s 1 definition and s 2A text as amended by Act 14 of 2021, effective 14 April 2023; the section 18B designation gates remain separately represented. This increment does not model the contents of any unavailable designation Gazette notice or directive.
+
+The earlier model represented the s 1 functionary routes in `FunctionaryQualification` / `IsFunctionary`, while the section 2A reporting facts separately carried a proposition asserting that the reporter was a functionary. Added `Section2AFunctionaryDefinitionLink` in `DomesticViolence/WholeAct.lean`. Its coherence predicate requires the report's occupational-status proposition to be equivalent to the result of the statutory qualification routes; linked compliance additionally requires the operative section 2A reporting conditions. The wrapper therefore prevents a bare “functionary” assertion from bypassing the statutory qualification routes while preserving the underlying report facts and external designation evidence as distinct inputs.
+
+Verification adds a positive projection from linked compliance, a negative case where the report asserts functionary status but no statutory route is satisfied, and a health-care route regression retaining both National Health Act qualification and section 18B designation. This is a cross-reference bridge, not proof that any real reporter has the relevant qualification or that a designation instrument exists.
+
+**Code commits:** `ff53fd0b01b76aa0a78a643619532b3cf49483bc` (WholeAct bridge); `3ee0f3f9bc72b30c150c191f39e900e3b0edf24a` (Verification). Exact-head CI is required before this increment is described as verified. A5 remains **Partial**: the 52-term matrix is not a complete operative-use reconciliation; incorporated enactment versions/effective intervals, historical definition versions, remaining cross-section uses, A1/A2 source gates and A3 commencement qualification remain outstanding.
