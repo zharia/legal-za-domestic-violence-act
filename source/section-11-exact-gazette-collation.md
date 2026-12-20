@@ -1,0 +1,50 @@
+# DVA section 11(2) exact Gazette collation
+
+**Status:** bounded amendment-text collation completed; A1 remains open.
+
+## Source and version
+
+- Principal Act: Domestic Violence Act 116 of 1998, GG 19537, section 11.
+- Amendment: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 17, printed folio 52.
+- Commencement: 14 April 2023, under Proclamation R.117 of 2023, GG 48419.
+- Operation: substitution of subsection 11(2) only. Subsection 11(1), governing attendance and exclusion from proceedings, is retained.
+
+## Enacted replacement text
+
+> “(2) (a) No person [shall] may publish in any manner any information which might, directly or indirectly, reveal the identity of any party to the proceedings.
+>
+> (b) The court, if it is satisfied that it is in the interests of justice, may direct that any [further] information relating to proceedings held in terms of this Act [shall] may not be published: Provided that no direction in terms of this subsection applies in respect of the publication of a bona fide law report which does not mention the names or reveal the identities of the parties to the proceedings or of any witness at such proceedings.”
+
+Square-bracketed words are the amendment's omission markup, not operative words in the replacement.
+
+## Amendment operations
+
+1. In paragraph (a), “shall” is omitted and “may” inserted. The operative prohibition is therefore expressed as “No person may publish”.
+2. In paragraph (b), “further” is omitted, broadening the court's power beyond the previously qualified category of information.
+3. In paragraph (b), “shall” is omitted and “may” inserted in the non-publication direction.
+4. The bona fide law-report proviso is retained in the substituted paragraph and excludes qualifying reports from a direction under paragraph (b). The report must neither mention party names nor reveal the identities of parties or witnesses.
+5. The subsection (1) attendance regime is not amended by section 17 and remains a separate operative unit.
+
+## Working-text reconciliation
+
+The current transcription in `source/domestic-violence-act-116-of-1998.md` reproduces the operative replacement in paragraphs (a) and (b), without carrying the square-bracketed omission words into the operative text. The current wording agrees with the enacted text. No transcription correction was required in this bounded comparison.
+
+The current transcription separately annotates subsection 11(2) as substituted with effect from 14 April 2023. The version interval register already records the original and replacement intervals.
+
+## Page-image evidence and limits
+
+The A1 Gazette page-image coverage register records printed folio 52 as visually inspected within the complete Act 14/2021 ss 9–18 page sequence. This collation uses that existing coverage record; it does not claim a new screenshot or a fresh image inspection in this pass. The Gazette text-layer rendering of section 17 is also available in the official Department of Justice PDF.
+
+This is a provision-level amendment collation, not a complete token-level redline of all retained text on folio 52 or of the whole Act. It does not certify the legal interpretation or implementation of the publication restriction.
+
+## Dependencies and legal-review boundary
+
+The separately substituted DVA section 17 offence provision cross-refers to contraventions of section 11(2)(a) and failures to comply with directions under section 11(2)(b). The offence provision must be read from its own enacted version and commencement interval; this note does not infer penalties from section 11 alone.
+
+Independent South African legal review remains outstanding. A1 remains open for the full historical section 1 redline, complete amendment and retained-text redline, full discrepancy disposition, and independent legal review.
+
+## Authorities
+
+- Act 14 of 2021, GG 45824, s 17, printed p. 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=26
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
