@@ -532,3 +532,5 @@ Added Section5BProviderDefinitionLink and Section5BProviderDefinitionLinkedDirec
 ## A1/A2 source correction — section 5B(10)(b), 20 December 2026
 
 A pinpoint transcription defect in the comparison text was corrected against Act 14 of 2021, GG 45824, printed p. 36 (PDF p. 18): “taken int consideration” now reads “taken into consideration”. Evidence and limits are recorded in `source/section-5b-transcription-correction.md`. This is one textual correction only; it does not satisfy the retained-text redline, complete source manifest, historical interval map or transitional-effects acceptance criteria. A1/A2 remain open.
+
+**Sections 10–14 retained-text increment (20 Dec 2026):** collated s 10(3), s 11(1), s 12(3), s 13(2) and s 14 against original Act 116 of 1998, GG 19537, printed folios 16–18, and verified the specific amendment units in Act 14/2021 ss 16–19. No discrepancy was identified in these five retained blocks. See `source/sections-10-to-14-retained-text-collation.md`. This does not complete the full retained-text redline or establish Lean coverage; A1/A2 remain open.
