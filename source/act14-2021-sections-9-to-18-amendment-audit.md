@@ -104,3 +104,7 @@ No Lean declarations, tests or ontology entries changed. Existing application, i
 A1 section 7 exact collation — 20 December 2026
 
 Created `section-7-exact-gazette-collation.md` for Act 14/2021 s 13. The collation records the four distinct operations on DVA s 7: substitution of subsections (1) and (2), insertion of new subsection (4A), substitution of subsection (5), and substitution of subsection (7). The Gazette images for printed pp. 44, 46 and 48 were inspected and the amended units were compared with the current working transcription. No discrepancy requiring correction was identified. Subsections (3), (4) and (6) are identified as retained boundaries, not certified by this amendment collation. No Lean code or tests changed. A1 remains open.
+
+A1 section 8 exact collation — 20 December 2026
+
+Created `section-8-exact-gazette-collation.md` for Act 14/2021 s 14. The three operations on DVA s 8 are collated: substitution of subsection (1), substitution of subsections (4) and (5), and substitution of subsection (6). The enacted text was compared with the current transcription using the official Gazette text and the already-recorded page-image coverage for printed pp. 48–50. Two transcription discrepancies were found and corrected: a missing full stop at s 8(5)(d), and an extraneous “criminal” in s 8(6) (“lay a charge” is the enacted wording). Subsections (2) and (3) remain explicit unamended boundaries. No Lean code or tests changed. A1 remains open.
