@@ -57,7 +57,7 @@ The original and Act 14/2021 replacement wording for “damage to property” an
 
 ## Current exact-text collation coverage — 20 December 2026
 
-Fourteen of the 24 original defined-term identities now have explicit exact-text collation records:
+Seventeen of the 24 original defined-term identities now have explicit exact-text collation records:
 
 - Seven unchanged definitions: clerk of the court; complainant; member of the South African Police Service; peace officer; prescribed; protection order; sheriff.
 - “court”: original, 2008 and 2021 enacted versions, including both amendment operations.
@@ -65,7 +65,7 @@ Fourteen of the 24 original defined-term identities now have explicit exact-text
 - “this Act”: original and 2021 punctuation operation.
 - “damage to property” and “economic abuse”: original and 2021 replacement wording.
 
-The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md` and `section-1-damage-to-property-economic-abuse-exact-collation.md`, together with the seven-definition table below. Ten original identities still require the same complete exact-text collation. The historical operation matrix is not a substitute for those ten redlines.
+The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md` and `section-1-damage-to-property-economic-abuse-exact-collation.md`, together with the seven-definition table below. Seven original identities still require the same complete exact-text collation. The historical operation matrix is not a substitute for those ten redlines.
 
 ## Version intervals and identity counts
 
@@ -113,3 +113,8 @@ The following seven original definitions were compared against the original Gaze
 The original folio images and the complete Act 14 s 2 page-image sequence were inspected. The comparison is at the full definition-text level for these seven terms, not merely a conclusion that no amendment markup appears. “This Act” is not included in this tranche because the 2021 amendment markup records a punctuation operation there; its operative reading is addressed separately in the paragraph-level collation.
 
 **Disposition:** seven of the 24 original identities now have an explicit exact-text retained-definition comparison. The remaining original identities are addressed by the historical operation matrix and paragraph-level delta classification, but the full character-level redline of materially revised definitions remains open. No Lean semantics or tests changed.
+
+
+## Exact collation increment — omitted original definitions (20 December 2026)
+
+`section-1-omitted-arm-dangerous-weapon-stalking-exact-collation.md` records the exact original and Act 14/2021 omission wording for “arm”, “dangerous weapon” and “stalking”. It distinguishes deletion of the standalone stalking definition/list item from retention of stalking conduct in the substituted harassment definition, and distinguishes the new two-limb “weapon” definition from the former “arm”/“dangerous weapon” definitions. No correction to the current transcription was required. Existing page-image coverage records the original pages and the full Act 14/2021 s 2 page sequence as inspected; no fresh image inspection is claimed. This raises exact-text collation coverage from 14 to 17 of the 24 original definition identities. Seven remain. A1 remains open.
