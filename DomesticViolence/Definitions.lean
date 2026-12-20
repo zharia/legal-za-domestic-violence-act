@@ -600,13 +600,56 @@ inductive PhysicalAbuseMechanism
   | threatToWithholdMedication
   deriving DecidableEq, Repr
 
+/-- The physical-abuse definition is complainant-directed. The absence-of-consent
+condition attaches to the three substance-administration alternatives only. -/
+structure PhysicalAbuseFacts where
+  mechanism : PhysicalAbuseMechanism
+  directedAtComplainant : Prop
+  substanceAdministrationWithoutConsent : Prop
+
+def PhysicalAbuseQualifies (f : PhysicalAbuseFacts) : Prop :=
+  f.directedAtComplainant ∧
+    match f.mechanism with
+    | .nonConsensualHarmfulSubstanceAdministration
+    | .attemptedAdministration
+    | .threatenedAdministration => f.substanceAdministrationWithoutConsent
+    | _ => True
+
 inductive EconomicAbuseMechanism
   | deprivationOfLegallyDueOrNecessaryResources
-  | unauthorisedDisposalOfHouseholdEffects
+  | unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest
   | unauthorisedUseOfFinancialResources
   | coercionToRelinquishAssetOrIncomeControl
   | coercionToSignFinancialManagementDocument
   deriving DecidableEq, Repr
+
+/-- Each economic-abuse route retains its own statutory qualifier. The
+deprivation limb requires legal entitlement or necessity; disposal/use
+require lack of permission; coercion routes remain separate alternatives. -/
+structure EconomicAbuseFacts where
+  mechanism : EconomicAbuseMechanism
+  deprivationOfResourcesOccurred : Prop
+  resourcesLegallyDueOrRequiredByNecessity : Prop
+  disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred : Prop
+  disposalWithoutComplainantPermission : Prop
+  useOfComplainantFinancialResourcesOccurred : Prop
+  useWithoutComplainantPermission : Prop
+  coercedRelinquishmentOfAssetOrIncomeControl : Prop
+  coercedSignatureOfFinancialManagementDocument : Prop
+
+def EconomicAbuseQualifies (f : EconomicAbuseFacts) : Prop :=
+  match f.mechanism with
+  | .deprivationOfLegallyDueOrNecessaryResources =>
+      f.deprivationOfResourcesOccurred ∧ f.resourcesLegallyDueOrRequiredByNecessity
+  | .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest =>
+      f.disposalOfHouseholdEffectsOrOtherPropertyInterestOccurred ∧
+      f.disposalWithoutComplainantPermission
+  | .unauthorisedUseOfFinancialResources =>
+      f.useOfComplainantFinancialResourcesOccurred ∧ f.useWithoutComplainantPermission
+  | .coercionToRelinquishAssetOrIncomeControl =>
+      f.coercedRelinquishmentOfAssetOrIncomeControl
+  | .coercionToSignFinancialManagementDocument =>
+      f.coercedSignatureOfFinancialManagementDocument
 
 inductive HarassmentMechanism
   | followingWatchingStalkingPursuingAccosting
