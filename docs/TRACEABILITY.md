@@ -1240,6 +1240,10 @@ Seven original s 1 definitions now have explicit full-definition retained-text c
 Act 14/2021 printed pp. 30, 32, 34, 36 and 38 have a dedicated page-image-to-working-text collation in `source/section-5a-5c-gazette-page-image-collation.md`. The current transcription of the s 5 continuation and inserted ss 5A–5C matches the inspected text and paragraph structure in this tranche. This is textual source verification, not a semantic source-to-Lean review.
 
 
+## A1 exact historical “court” definition collation — 20 December 2026
+
+The original 1998, Act 31/2008 and Act 14/2021 versions of DVA s 1(1), “court”, have a complete wording/markup collation in `source/section-1-court-definition-exact-gazette-collation.md`. The artefact links the three enacted versions to their Gazette folios, commencement intervals, current consolidated wording and discrepancy disposition. It supplements the version identity and chronology record; it does not close the remaining historical definitions or Act-wide retained-text redline.
+
 ## A1 page-image coverage closure — 20 December 2026
 
 The A1 page-image coverage register now records the complete Act 14/2021 ss 9–18 printed-page sequence, pp. 28–54, including the previously unrecorded pp. 30, 32, 34, 36 and 38. This closes the page-image coverage subtask for the identified five-amending-Act corpus. The evidence is linked from `source/a1-gazette-page-image-coverage-register.md` and `source/section-5a-5c-gazette-page-image-collation.md`.
