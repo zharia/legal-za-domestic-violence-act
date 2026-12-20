@@ -372,15 +372,15 @@ inductive Section12JurisdictionConnection
 
 structure JurisdictionAssessment where
   connections : List Section12JurisdictionConnection
-  specificMinimumPeriodRequired : Prop
+  specificMinimumPeriodRequiredForPartyConnection : Prop
 
 def CourtHasSection12Jurisdiction (j : JurisdictionAssessment) : Prop :=
   j.connections ≠ []
 
 /-- Section 12(2): no specific minimum period may be imposed for the
 complainant/respondent residence, study, business or employment routes. -/
-def Section12NoMinimumPeriodRequired (j : JurisdictionAssessment) : Prop :=
-  ¬ j.specificMinimumPeriodRequired
+def Section12PartyConnectionNoMinimumPeriodRequired (j : JurisdictionAssessment) : Prop :=
+  ¬ j.specificMinimumPeriodRequiredForPartyConnection
 
 /-- Section 12(3): an issued protection order is enforceable at every
 enforcement location within the Republic. -/
