@@ -65,7 +65,7 @@ Seventeen of the 24 original defined-term identities now have explicit exact-tex
 - “this Act”: original and 2021 punctuation operation.
 - “damage to property” and “economic abuse”: original and 2021 replacement wording.
 
-The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md` and `section-1-damage-to-property-economic-abuse-exact-collation.md`, together with the seven-definition table below. Seven original identities still require the same complete exact-text collation. The historical operation matrix is not a substitute for those ten redlines.
+The supporting records are `section-1-court-definition-exact-gazette-collation.md`, `section-1-residence-respondent-sexual-abuse-exact-collation.md`, `section-1-this-act-and-subsection-2-exact-collation.md` and `section-1-damage-to-property-economic-abuse-exact-collation.md`, together with the seven-definition table below. Seven original identities still require the same complete exact-text collation. The historical operation matrix is not a substitute for those seven redlines.
 
 ## Version intervals and identity counts
 
