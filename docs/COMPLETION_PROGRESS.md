@@ -2043,3 +2043,15 @@ A further audit of the primary amendment sequence found that the earlier machine
 - Recorded further checks for functionary route linkage and full composition of every domestic-violence form into the umbrella concept.
 - Updated the A5 checklist and traceability. No Lean code or tests changed; no legal proposition was weakened or invented. No B8 or adjacent-statute work was added.
 - The source note is based on the current consolidated comparison text and the present Lean declarations; the operative text/version gates and all cross-section uses remain to be reconciled. A5 remains partial.
+
+## Section 1 physical and economic abuse qualification — 20 December 2026
+
+**Checklist:** A5. **DVA anchor:** s 1(1), physical abuse and economic abuse as constituent forms of domestic violence. **Acceptance:** replace category-only representation with typed facts that preserve the statutory alternatives and their qualifiers.
+
+- Added `PhysicalAbuseFacts` / `PhysicalAbuseQualifies` in `DomesticViolence/Definitions.lean`. The model requires complainant-directed conduct; only the three substance-administration alternatives require a qualifying statutory substance class and absence of consent. The substance classes distinguish a Drugs and Drug Trafficking Act drug, a qualifying scheduled substance, and a harmful chemical/other substance.
+- Added `EconomicAbuseFacts` / `EconomicAbuseQualifies`. The predicate keeps the five statutory routes distinct: deprivation of resources legally due OR necessary; disposal of household effects OR other property in which the complainant has an interest, without permission; use of the complainant's financial resources without permission; coercion to relinquish asset/income control; and coercion to sign a legal document enabling another person to manage the complainant's finances.
+- Corrected the economic-disposal mechanism label to include the other-property-interest limb; the prior constructor name had been narrower than the enacted definition.
+- Added positive, negative and boundary examples in `DomesticViolence/Verification.lean` for complainant-directed conduct, substance class and consent, both deprivation bases, household effects and other property, permission, unauthorised financial use, and both coercion routes.
+- Updated the A5 zero-hit disposition, source inventory, checklist, traceability and unresolved issue U-057. Two predicate gaps remain: harassment and spiritual abuse. Functionary route linkage and full umbrella composition remain open.
+- Code commits: `6e4d895` (initial predicates), `99c131c` (statutory qualifier refinement), `5653e54` (regression suite). Run 50561748532 failed the executable inventory because its Verification examples still used the earlier record shape; this was corrected in the subsequent regression commit. Exact-head CI for `5653e548baf17f6bbc1d713a21f188cea9cf3bc8` was queued at the time of this entry; no success is claimed until that run completes.
+- A5 remains partial. No B8 or adjacent-statute work was added.
