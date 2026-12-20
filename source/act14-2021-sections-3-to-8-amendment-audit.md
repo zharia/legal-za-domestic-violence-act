@@ -48,11 +48,13 @@ The permissive “any law” route in subsection (1) is not interchangeable with
 
 ### Act 14 s 6 — insertion of DVA s 3A
 
-A SAPS member may, without warrant and notwithstanding the proviso to Criminal Procedure Act s 26, enter a private residence to interrogate and obtain a statement from a person reasonably suspected to be there and able to furnish information, where:
-1. the member receives a report that an offence containing an element of physical violence was allegedly committed during a domestic-violence incident; and
-2. the member reasonably suspects the potential information-holder is in the private residence.
+**Exact collation:** `section-3a-exact-gazette-collation.md`.
 
-Before entry the member must audibly demand admission and notify the purpose. If an occupier refuses admission, the member may use force reasonably necessary to overcome resistance, including breaking a door or window. The power is not a general domestic-violence search power; its trigger and stated purpose are evidence-gathering under these conditions.
+Act 14 s 6 inserts a new section 3A immediately after DVA s 3; there is no predecessor DVA s 3A. The operative heading is “Entering of private residence for purposes of obtaining evidence” (the Arrangement of Sections uses “private dwelling”). The complete inserted wording, provision-level operation, commencement, printed-page locator, transcription comparison and bounded Criminal Procedure Act s 26 interface are recorded in the exact collation.
+
+In substance, the warrantless entry power is permissive and confined to a SAPS member who receives a report of an alleged offence containing an element of physical violence during a domestic-violence incident and reasonably suspects that a person able to furnish information is in a private residence. Entry is for interrogating that person and obtaining a statement. The member must audibly demand admission and state the purpose; force may be used only as reasonably necessary to overcome resistance where admission is not provided. It is not a general search power.
+
+The official Gazette printed page 22 was visually inspected. The current working transcription matches the enacted wording; no discrepancy was identified. Section 3A is closed for exact textual collation only; the Act-wide redline and independent legal review remain open.
 
 ### Act 14 s 7 — substitution of DVA s 4
 
