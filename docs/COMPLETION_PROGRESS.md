@@ -2363,7 +2363,7 @@ This does not complete the remaining 12 original identities, the wider ss 1–22
 
 Created `source/section-1-court-definition-exact-gazette-collation.md`. It records the full original 1998 definition, the Act 31/2008 substitution and family-court omission, and the Act 14/2021 omission of the parenthetical statutory citation. The exact amendment markup, Gazette locators, commencement intervals and current working transcription were reconciled. No current transcription change was required; the discrepancy disposition for this defined term is closed.
 
-This is one complete definition-level redline, not completion of the other 23 original s 1 identities or the Act-wide A1 text. Independent legal review remains outstanding. No Lean source or tests changed.
+The exact s 1 definition-level collation now covers fourteen of the 24 original identities: seven unchanged definitions, “court”, “residence”, “respondent”, “sexual abuse”, “this Act”, “damage to property” and “economic abuse”. Ten original identities remain for full definition-level collation, in addition to the Act-wide retained/amended text redline and independent legal review. No Lean source or tests changed.
 
 ## A1 page-image coverage reconciliation — 20 December 2026
 
