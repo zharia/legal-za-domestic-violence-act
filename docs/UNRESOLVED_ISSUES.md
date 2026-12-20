@@ -140,3 +140,23 @@ Proclamation R.117 expressly fixes 14 April 2023 as the commencement date for Ac
 **Closure evidence required:** locate and inspect the primary Gazette instrument proclaiming commencement (if issued), record its exact date and scope, and update the effective-version chronology. The negative search is bounded evidence only and does not prove that no proclamation exists.
 
 Source audit: source/act14-2021-sections-9-to-18-amendment-audit.md.
+
+## U-056 — Transitional application to pending DVA proceedings requires legal qualification (20 December 2026)
+
+**Severity:** High  
+**Category:** Amendment chronology / temporal interpretation  
+**Anchors:** Act 31 of 2008 s 9(1); DVA s 5C inserted by Act 14 of 2021 s 10; Act 14 s 28 and Proclamation R.117 of 2023; Act 15 of 2023 s 19.
+
+The source register at `source/transitional-and-savings-effects-register.md` identifies three distinct questions that must not be collapsed:
+
+1. Whether Act 31/2008 s 9(1), which preserves proceedings instituted in former Administration Amendment Act 9 of 1929 s 10 courts and left unconcluded at commencement, applies to a particular DVA proceeding instituted in such a court before 9 August 2010.
+2. Whether DVA s 5C, commenced 14 April 2023, applies to a matter already pending on that date where another s 5(1) application between the same parties is pending or an existing order may bear on the application.
+3. How the Act 15/2023 s 19 substitution of DVA s 17(1)(d), effective 3 April 2024, applies to conduct or prosecutions spanning that date.
+
+The source texts establish the provisions and dates but do not settle these case-sensitive temporal questions. Act 1/2011 s 35(6) is separately classified as an ICD/Secretariat institutional transition; it is not treated as a general DVA proceeding saving.
+
+**Disposition:** no retrospective or savings selector is coded. Preserve the effective text versions and require South African legal analysis against the facts of any affected proceeding. Do not infer that silence in an amending Act creates a saving or that a procedural provision necessarily applies retrospectively in every posture.
+
+**Closure evidence required:** a reasoned legal memorandum addressing each statutory transition and its scope, supported by primary sources and representative procedural postures; any resulting model must encode the legal rule and boundary cases rather than a blanket retroactivity assumption.
+
+Source record: `source/transitional-and-savings-effects-register.md`.
