@@ -1147,3 +1147,8 @@ Act 14/2021 s 12 inserted DVA s 6A, but Proclamation R.117/2023 expressly except
 ## Sections 21–22 retained-text collation — 20 December 2026
 
 The focused audit `source/sections-21-to-22-retained-text-collation.md` checks DVA ss 21–22 against original Act 116/1998, GG 19537, printed folio 20 (PDF page 11). Section 21(1)–(2) matches the Gazette and preserves the limited deeming scope for applications, proceedings and interdicts under the specified repealed provisions of the Prevention of Family Violence Act 133 of 1993. Section 22's operative sentence matched, but the working transcription heading omitted “and commencement”; it is corrected to the Gazette heading “Short title and commencement”. No identified amendment among Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 targets either section; this remains a bounded source-corpus finding. No Lean semantics changed. A1/A2 remain open.
+
+
+## DVA section 20 Schedule — regression coverage (B9)
+
+The existing typed interface predicates in `DomesticViolence/Schedule.lean` now have focused Verification examples for all Schedule effects: CPA s 40(1)(q) with an offence-under-any-law negative boundary; FCA Schedule 2 item 7(e)'s order-against-person condition; PHA s 1(2) concurrent application; both PHA s 10(5)(a) non-possession/non-application routes; and the Superior Courts Act s 47(1) DVA-application exception plus its independent subpoena-consent safeguard. The tests exercise only the DVA-facing Schedule changes and do not formalise the external Acts. Code commit: `e461ee0926544dae89620e6df81ceec7e17d4ff9`; CI pending at documentation time.
