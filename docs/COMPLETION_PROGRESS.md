@@ -2270,3 +2270,10 @@ Created `source/dva-provision-version-interval-register.md`. Unlike the former s
 The selected 17-record Lean crosswalk remains an executable subset; the new source register is the documentary inventory for A2. The chronology now links to it, and the controlling checklist marks A2 complete within the bounded corpus of five identified amending Acts. This is a source chronology/index completion, not a universal search guarantee or independent legal opinion.
 
 **A1 remains OPEN.** The existing Gazette checks are targeted tranches. The full retained-text redline, every amendment markup and all Gazette page-image checks across the original Act and five amending instruments have not been completed. A1 must not be marked complete until that evidence exists. No Lean code or tests changed in this increment. No CI result is claimed.
+
+
+## A1 — Act 14/2021 s 2 complete page-image coverage (20 December 2026)
+
+Inspected the entire Gazette page sequence for Act 14 s 2: printed pp. 4–18 (PDF indices 1–8), with printed p. 2 also checked for the explanatory amendment-markup legend, assent/publication details and inserted arrangement of sections. Compared the images with the current DVA s 1 transcription and the recorded discrepancies. The images confirm the full replacement s 1 structure, including all 52 current defined-term identities and s 1(2)(a)–(c). In particular, “stalking” is deleted as a standalone definition but remains expressly in harassment; the enacted singular “electronic communication”, “education psychological services” and “a directive” wordings are preserved. No further s 1 transcription defect was identified. See `source/section-1-statutory-text-collation.md`.
+
+This completes the page-image inspection task for Act 14 s 2. It does not yet establish a complete word-for-word historical redline of s 1 against the original 1998 and intermediate 2008 versions, or the Act-wide retained-text redline. A1 remains open. No Lean code or tests changed; no CI result is claimed.
