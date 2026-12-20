@@ -565,3 +565,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — retained-text collation for DVA ss 2, 7 and 8 (20 Dec 2026):** created source/sections-2-8-retained-text-collation.md. Compared original GG 19537 folios 6, 12 and 14 with the current working text for s 2(a)–(b), s 7(3), (4), (6)(a)–(b), and s 8(2)–(3); checked Act 14 ss 3, 13 and 14 to confirm the amendment boundaries. No discrepancy was identified in these seven retained units. This is a bounded increment only; the other retained text and the complete redline remain outstanding. A1 remains open.
+
+
+**A1/A2 — retained-text collation for DVA s 18 (20 Dec 2026):** created source/section-18-retained-text-collation.md. Compared s 18(3), s 18(5)(a) and (b) against original GG 19537 printed folio 20, and checked the limited amendment operations in Act 1/2011 Schedule 1 items 1(a)–(b) and Act 14/2021 s 23. No discrepancy was identified in these three retained units. The whole s 18 lineage, including substituted s 18(4) and s 18(5)(c)–(d), remains separately documented. This is a bounded collation; A1 remains open.
