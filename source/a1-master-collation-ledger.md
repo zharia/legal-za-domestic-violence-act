@@ -95,3 +95,6 @@ The page-image coverage subtask is closed within the five identified amending Ac
 - Proclamation R.41 (Act 31/2008 commencement): https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf
 - Proclamation R.3 (Act 1/2011 commencement): https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
 - Proclamation R.117 (Act 14/2021 commencement): https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
+
+
+**Section 5 / ss 5A–5C collation:** `section-5a-5c-gazette-page-image-collation.md` records direct image-to-working-text comparison of Act 14/2021 printed pp. 30, 32, 34, 36 and 38. The s 5 continuation and inserted ss 5A–5C were checked for wording and paragraph structure; no new discrepancy was identified. The previously corrected “taken into consideration” phrase is confirmed. This closes a bounded tranche only.
