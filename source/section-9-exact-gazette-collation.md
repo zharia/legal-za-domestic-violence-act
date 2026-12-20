@@ -77,12 +77,12 @@ The current transcription in `source/domestic-violence-act-116-of-1998.md`, sect
 In particular:
 
 - the operative heading is “Seizure of weapons”;
-- subsection (2) reads “must be kept by the South African Police Service” (there is no duplicated “be” in the official text layer);
+- the official Gazette text layer reproduces subsection (2) as “must be be kept by the South African Police Service”. The consolidated transcription reads “must be kept”. The duplicated “be” appears in the Gazette text layer; the page-image screenshot could not be retrieved during the later verification, so this collation does not resolve whether the duplication is present in the printed image or is a text-layer artefact. Do not represent the matter as visually resolved.
 - subsection (3)(b) uses “may only be returned”;
 - the former R200 threshold is replaced by the amount determined by the Minister in the Gazette; and
 - subsection (4) concerns firearm authorisation and fitness, notwithstanding the wider defined term “weapon” used elsewhere in the section.
 
-The official Gazette page images for printed pp. 50 and 52 were also visually inspected in this tranche (PDF page indices 24 and 25). The images confirm the amendment markup and page-break continuation, including the “may only be returned” substitution and the three forfeiture grounds. The images show no duplicated “be” in subsection (2).
+The official Gazette page images for printed pp. 50 and 52 were also visually inspected in this tranche (PDF page indices 24 and 25). The images confirm the amendment markup and page-break continuation, including the “may only be returned” substitution and the three forfeiture grounds. The image-level status of the duplicated “be” in the Gazette text layer remains unresolved because the screenshot endpoint was inaccessible during verification.
 
 ## 5. Version interval and external-law boundary
 
