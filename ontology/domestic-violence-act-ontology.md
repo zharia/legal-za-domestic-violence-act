@@ -969,3 +969,10 @@ The closed-attendance rule in s 11(1)(a) does not limit other powers of the cour
 - `Section11AttendancePermitted`: only the listed statutory attendee classes, a person permitted by the court, or an identified support person may attend, subject to an interests-of-justice exclusion. `Section11SupportAttendancePermitted` applies the maximum of three separately to the party whom the attendee supports; the complainant's count does not constrain the respondent's support-person branch, or vice versa.
 - `Section11OtherCourtPowerPreserved`: s 11(1)(b) preserves other powers to hear in camera or exclude any person. It does not create those powers or specify their independent source/conditions.
 - `Section11PublicationProhibited`: direct/indirect party-identification publication remains prohibited; a bona fide non-identifying law report is protected only against a discretionary information-publication direction, not against the separate identity prohibition.
+
+
+### Section 12 — jurisdiction and nationwide enforceability
+
+- `Section12JurisdictionConnection` enumerates the complainant's and respondent's permanent-residence, temporary-residence, study, business and employment connections separately, together with the cause-of-action location. `CourtHasSection12Jurisdiction` requires at least one such connection.
+- `Section12NoMinimumPeriodRequired` represents the express rule that no specific minimum period applies to the party-based connecting factors.
+- `Section12NationwideEnforceability` represents enforceability of an issued protection order at any enforcement location within the Republic.
