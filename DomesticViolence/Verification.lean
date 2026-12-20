@@ -7917,4 +7917,140 @@ example : EconomicAbuseQualifies
       coercedSignatureOfFinancialManagementDocument := True } := by
   simp [EconomicAbuseQualifies]
 
+
+/-! ## Section 1: harassment and spiritual-abuse qualification -/
+
+/-- Following/loitering requires both unreasonableness and the statutory
+belief-of-harm/property-damage consequence. -/
+example : HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting,
+      target := .relatedPerson,
+      followingOrLoiteringIsUnreasonable := True,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+/-- Following/loitering without the belief consequence does not qualify. -/
+example : ¬ HarassmentQualifies
+    { mechanism := .loiteringNearRelevantPlace,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := True,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+/-- Repeated electronic-service contact is a separate complainant-directed
+route and does not require a conversation or conveyed information. -/
+example : HarassmentQualifies
+    { mechanism := .repeatedElectronicServiceContact,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+/-- The repeated-contact limb is not broadened to contact with a related
+person where the enacted limb specifies the complainant. -/
+example : ¬ HarassmentQualifies
+    { mechanism := .repeatedElectronicServiceContact,
+      target := .relatedPerson,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+/-- Unreasonable interference with the complainant's exclusive property
+is a distinct harassment route. -/
+example : HarassmentQualifies
+    { mechanism := .interferenceWithExclusiveProperty,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := True,
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+/-- Reasonable property interference does not satisfy the harassment limb. -/
+example : ¬ HarassmentQualifies
+    { mechanism := .interferenceWithExclusiveProperty,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+/-- Abusive disclosure to the complainant is one of the permitted effects. -/
+example : HarassmentQualifies
+    { mechanism := .abusiveCommunicationToComplainant,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
+  simp [HarassmentQualifies]
+
+/-- Private information alone is not one of the s 1(h) effects for a
+communication disclosed to the complainant. -/
+example : ¬ HarassmentQualifies
+    { mechanism := .abusiveCommunicationToComplainant,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := some .containsPrivateInformation } := by
+  simp [HarassmentQualifies]
+
+/-- Disclosure to another person has a separate private-information route. -/
+example : HarassmentQualifies
+    { mechanism := .abusiveCommunicationMadeAvailableToAnother,
+      target := .complainant,
+      followingOrLoiteringIsUnreasonable := False,
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
+      propertyInterferenceIsUnreasonable := False,
+      disclosureEffect := some .containsPrivateInformation } := by
+  simp [HarassmentQualifies]
+
+/-- Advocacy of hatred requires both the religious/spiritual nexus and
+incitement to cause harm. -/
+example : SpiritualAbuseQualifies
+    { mechanism := .advocacyOfHatredConstitutingIncitement,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
+      advocacyConstitutesIncitementToCauseHarm := True,
+      preventsConstitutionalFreedomOrExternalManifestation := False,
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
+  simp [SpiritualAbuseQualifies]
+
+/-- Advocacy without incitement does not satisfy that spiritual-abuse route. -/
+example : ¬ SpiritualAbuseQualifies
+    { mechanism := .advocacyOfHatredConstitutingIncitement,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
+      advocacyConstitutesIncitementToCauseHarm := False,
+      preventsConstitutionalFreedomOrExternalManifestation := False,
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
+  simp [SpiritualAbuseQualifies]
+
+/-- Preventing constitutional freedom, including external manifestation,
+is an independent spiritual-abuse alternative. -/
+example : SpiritualAbuseQualifies
+    { mechanism := .preventionOfConstitutionalReligiousOrConscienceFreedom,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
+      advocacyConstitutesIncitementToCauseHarm := False,
+      preventsConstitutionalFreedomOrExternalManifestation := True,
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
+  simp [SpiritualAbuseQualifies]
+
+/-- Manipulating beliefs to justify or rationalise abuse is a third route. -/
+example : SpiritualAbuseQualifies
+    { mechanism := .manipulationOfBeliefsToJustifyAbuse,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
+      advocacyConstitutesIncitementToCauseHarm := False,
+      preventsConstitutionalFreedomOrExternalManifestation := False,
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
+  simp [SpiritualAbuseQualifies]
+
 end DomesticViolenceAct
