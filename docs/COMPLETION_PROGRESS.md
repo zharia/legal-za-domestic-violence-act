@@ -1928,4 +1928,4 @@ The first full-workflow attempts after strengthening `Section13ServiceCompliant`
 - Added regressions showing (i) a complainant support person remains permitted when the respondent count is four, (ii) the converse respondent case, (iii) a fourth support person for the relevant party is not permitted, and (iv) an unclassified attendee cannot use the support-person exception.
 - Updated B8, ontology, traceability, README and decision log. B8 remains partial.
 - Source: `source/domestic-violence-act-116-of-1998.md`, s 11(1)(a)(f)–(g). This is a correction to the statutory actor/class attribution, not a change to the statutory limit.
-- Verification: new Lean regressions added; exact-head CI pending.
+- Verification: the final Lean source commit `3c67dd7133c60fcc29b2cb238bc71fda49e3cb33` passed the pinned Lean build, proof-hole scan, whitespace check and executable model inventory in [workflow run 50557119121](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50557119121). Later commits in this increment changed documentation only.
