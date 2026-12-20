@@ -8053,4 +8053,62 @@ example : SpiritualAbuseQualifies
       manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
   simp [SpiritualAbuseQualifies]
 
+
+/-! ## Section 1: composition into the domestic-violence umbrella -/
+
+/-- A constituent form must match the incident classification and satisfy
+both its own definition and the umbrella harm threshold. -/
+example : DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .physicalAbuse, harmBasis := .actualHarm },
+      formEvidence := .physicalAbuse {
+        mechanism := .physicalViolence,
+        directedAtComplainant := True,
+        substanceClass := none,
+        substanceAdministrationWithoutConsent := False },
+      harmOrReasonableBeliefOfHarm := True } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    PhysicalAbuseQualifies]
+
+/-- A qualifying fact pattern cannot be attached to a different
+ViolenceForm classification. -/
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .economicAbuse, harmBasis := .actualHarm },
+      formEvidence := .physicalAbuse {
+        mechanism := .physicalViolence,
+        directedAtComplainant := True,
+        substanceClass := none,
+        substanceAdministrationWithoutConsent := False },
+      harmOrReasonableBeliefOfHarm := True } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form]
+
+/-- A qualifying constituent form without harm or reasonable belief of harm
+does not satisfy the umbrella definition. -/
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .physicalAbuse, harmBasis := .actualHarm },
+      formEvidence := .physicalAbuse {
+        mechanism := .physicalViolence,
+        directedAtComplainant := True,
+        substanceClass := none,
+        substanceAdministrationWithoutConsent := False },
+      harmOrReasonableBeliefOfHarm := False } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    PhysicalAbuseQualifies]
+
+/-- Every typed evidence constructor maps to one of the Act's sixteen
+enumerated ViolenceForm values. -/
+example (e : DomesticViolenceFormEvidence) :
+    e.form ∈ violenceForms :=
+  domestic_violence_form_evidence_is_listed e
+
 end DomesticViolenceAct
