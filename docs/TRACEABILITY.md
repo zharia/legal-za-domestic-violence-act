@@ -1228,3 +1228,8 @@ The page-image inspection and source wording are recorded in `source/section-1-s
 ## Section 1 historical identity traceability — 20 December 2026
 
 The original 24 defined-term identities are now mapped in `source/section-1-historical-definition-identity-ledger.md` to their original Gazette folios, the sole 2008 DVA s 1 amendment, and the 2021 whole-section replacement operations. This is source/version identity traceability, not the completed bidirectional source-to-Lean crosswalk. The detailed paragraph-level changes and known enacted-text/consolidation discrepancies remain in `source/section-1-statutory-text-collation.md`; A1's character-level and Act-wide retained-text redlines remain open.
+
+
+## Section 1 retained-definition traceability — 20 December 2026
+
+Seven original s 1 definitions now have explicit full-definition retained-text comparisons against GG 19537 and Act 14 of 2021 s 2: clerk of the court, complainant, member of the South African Police Service, peace officer, prescribed, protection order and sheriff. The evidence is in source/section-1-historical-definition-identity-ledger.md. The comparison does not complete the source-to-Lean semantic crosswalk.
