@@ -131,6 +131,9 @@ try {
     assert.ok(clauseLabels.length >= 1, "related numbered clauses must be extracted");
     assert.ok(clauseLabels.some(label => /clause \(f\)/i.test(label)), "domestic violence definition clause (f) must be surfaced");
     assert.ok(clauseLabels.some(label => /clause \(a\)/i.test(label)), "third-party harassment relief clause must be surfaced");
+    assert.ok(await page.locator("#results .framework-results .framework-card").count() > 0,
+      "general domestic-violence framework provisions must be surfaced separately");
+    assert.match(await page.locator("#results .framework-results").innerText(), /not as clauses that expressly mention harassment/i);
     await page.screenshot({ path: path.join(reportDir, "harassment-concept-results.png"), fullPage: true });
   });
 
