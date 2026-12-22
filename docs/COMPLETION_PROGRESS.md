@@ -3492,3 +3492,8 @@ Financial cases distinguish DVA s 7(3) rent/mortgage obligations linked to share
 ### Post-tranche complaint-routing audit — DVAQ-098
 
 A follow-up source check identified that the initial DVAQ-098 draft was too broad in suggesting IPID as a possible route for DVA non-compliance. The official IPID Complaints Procedure expressly states that IPID no longer deals with SAPS non-compliance with the DVA; those complaints are handled by the Secretariat of Police. It also routes ordinary service-delivery complaints (including failure to assist, investigate or give feedback) to SAPS provincial inspectorates. DVAQ-098 has been corrected, and the official IPID Act and complaint-routing guidance have been added to the authority registry. Court-clerk complaints are kept separate and directed to court management/DOJ channels. This is a material routing correction, not merely a wording change.
+
+
+### Authority URL correction — Older Persons Act source
+
+Verified the exact official Gazette attachment for the Older Persons Act 13 of 2006 and corrected its source URL in the authority registry to `https://www.gov.za/sites/default/files/gcis_document/201409/a13-062.pdf`. The prior URL omitted the final “2” in the Gazette filename. The separate 2025 amending Act remains recorded as uncommenced, not silently merged into the operative text.
