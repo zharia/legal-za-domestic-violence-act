@@ -109,3 +109,22 @@ test("asset loader fetches only same-origin corpus and index assets", async () =
   assert.ok(urls.every((url) => url.startsWith("https://example.test/legal/assets/")));
   assert.ok(urls.every((url) => !url.includes("section%203A")));
 });
+
+test("browser provision resolver returns exact text and linked provenance", () => {
+  const detail = client.resolveProvision("DVA-116-1998-s2A-v2023-04-14");
+  const sourceIds = new Set(detail.provision.source_ids);
+  assert.equal(detail.provision.text, corpus.provisions.find((item) => item.id === detail.provision.id).text);
+  assert.deepEqual(new Set(detail.sources.map((source) => source.id)), sourceIds);
+  assert.ok(detail.legal_events.every((event) => event.provision_id === detail.provision.id));
+  assert.equal(detail.corpus_version, corpus.corpus_version);
+});
+
+test("browser provision resolver rejects unknown IDs and dangling provenance", async () => {
+  assert.throws(() => client.resolveProvision("missing-provision"), /unknown provision_id/);
+  const broken = structuredClone(corpus);
+  broken.provisions[0].source_ids = ["missing-source"];
+  await assert.rejects(() => createSearchClient(broken, index), /missing provenance source/);
+  const brokenEvent = structuredClone(corpus);
+  brokenEvent.legal_events[0].authority_source_id = "missing-source";
+  await assert.rejects(() => createSearchClient(brokenEvent, index), /dangling provision or source/);
+});
