@@ -89,3 +89,8 @@ The source documentation correctly warns that 28 February is a boundary marker a
 ## Audit status
 
 This is a first structured audit increment, not sign-off of the entire formalisation. F-01 is corrected in code and awaiting exact-head CI. F-02 through F-05 remain open design/assurance limitations and must not be treated as defects silently resolved by the build.
+
+
+## Verification addendum — 22 December 2026
+
+The exact regression/code head `40443ea1742b8474acf844eeecf1ebeb5bcca09e` passed [CI run 51161488058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161488058). The pinned Lean setup, whitespace gate, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all completed successfully. The earlier run [51161471006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161471006) tested the intermediate model-only commit before the Verification fixture updates had landed; its inventory failure was expected from the missing new record fields. The subsequent exact-head run includes the complete model and regression changes and passed. F-01 is therefore **code-corrected and CI-verified**. F-02 through F-05 remain open as stated above.
