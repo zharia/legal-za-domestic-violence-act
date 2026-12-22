@@ -109,13 +109,13 @@ def main() -> int:
             "individual specifications must retain the legal-review gate")
     require(case_specs.get("case_count") == 340 and len(specs) == 340,
             "individual specifications must contain exactly 340 cases")
-    require(spec_ids == expected_ids[:300],
+    require(spec_ids == expected_ids[:340],
             "individual specifications must cover DVAQ-001 through DVAQ-340 exactly once and in order")
     require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 340,
-            "individual specification schema case_count constant must be 260")
+            "individual specification schema case_count constant must be 340")
     require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 340
             and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 340,
-            "individual specification schema must constrain exactly 220 cases")
+            "individual specification schema must constrain exactly 340 cases")
     authority_ids = {item.get("source_id") for item in case_specs.get("authorities", [])}
     require(len(authority_ids) >= 6, "individual specifications must declare all required primary and official guidance records")
     for spec in specs:
