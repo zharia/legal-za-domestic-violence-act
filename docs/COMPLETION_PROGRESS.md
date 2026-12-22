@@ -2939,7 +2939,7 @@ User-reported behaviour: the published page surfaced the warning that the corpus
 **User-reported defect:** the published assistant displayed the production-clearance warning and then yielded no useful results. The warning was not the retrieval gate; the substantive defect was that the default seed contained only ss 2A, 2B and 3A. That was inadequate for the requested assistant.
 
 **Implementation now committed directly to main:**
-- Added `assistant/corpus/seed/dva-full-act-comparison.json` with 38 searchable units, covering the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: enactment particulars/long title, preamble, arrangement, all numbered sections (including inserted sections), and Schedule.
+- Added `assistant/corpus/seed/dva-full-act-comparison.json` with 37 searchable units, covering the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: enactment particulars/long title, preamble, arrangement, all numbered sections (including inserted sections), and Schedule.
 - Retained the three separately source-collated enacted records for ss 2A, 2B and 3A, including their existing Gazette and commencement provenance.
 - Added the SAFLII comparison transcription as an explicitly secondary source record. Comparison-derived units identify the 3 April 2024 text basis, use unknown effective-date/currentness boundaries, and carry explicit limitations.
 - Changed corpus validation, deterministic build, benchmark, resolver/search tests and GitHub Pages build defaults to the full-Act seed.
