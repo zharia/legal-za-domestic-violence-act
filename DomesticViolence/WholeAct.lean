@@ -385,6 +385,12 @@ theorem section2a_ministerial_designation_requires_statutory_minister
     IsDvaMinister link.minister :=
   h.1
 
+theorem section2a_ministerial_designation_requires_gazette_notice
+    (link : Section2AMinisterialDesignationDefinitionLink)
+    (h : Section2AMinisterialDesignationDefinitionLinked link) :
+    link.noticePublishedInGazette :=
+  h.2.2.2.2.1
+
 theorem section2a_ministerial_designation_respects_effective_dated_portfolio
     (link : Section2AMinisterialDesignationDefinitionLink)
     (h : Section2AMinisterialDesignationDefinitionLinked link) :
