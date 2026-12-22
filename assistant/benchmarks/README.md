@@ -195,7 +195,7 @@ All 140 specifications remain provisional and require independent South African 
 
 ## Individual expected-answer specifications — v0.6.0
 
-The individual specification set now covers **DVAQ-001–DVAQ-180 (180 cases, 45% of the corpus)**. The DVAQ-141–DVAQ-180 tranche formalises interim-order procedure and return hearings (141–150), protection-order terms and breach response (151–160), evidence preservation and proof (161–170), and child/vulnerable-person reporting and safeguarding (171–180). The remaining 220 questions are still category-profile mappings and are not yet individually answer-keyed.
+The individual specification set now covers **DVAQ-001–DVAQ-220 (220 cases, 55% of the corpus)**. The DVAQ-141–180 tranche formalises interim/final court process, order terms and enforcement, evidence and proof, and child/dependant reporting. The DVAQ-181–220 tranche adds housing and financial relief, related-law boundaries and technology-facilitated abuse. The remaining 180 questions (DVAQ-221–400) are still category-profile mappings and are not yet individually answer-keyed.
 
 ### DVAQ-141–DVAQ-180 scope
 
@@ -237,7 +237,7 @@ These refinements preserve the distinction between the Act's express wording and
 
 ## Individual expected-answer specifications — DVAQ-181–220
 
-The individual specification set is version **0.7.0**, covering **220 of 400** canonical questions (55%).
+The individual specification set is version **0.7.1**, covering **220 of 400** canonical questions (55%).
 
 - **181–190 — housing and finances:** specified-part occupation, return to shared residence, utilities, household necessities, school and medical expenses, asset disposal, registered ownership, ownership boundaries, documents/medication and police accompaniment.
 - **191–200 — related-law boundaries:** online conduct, former-partner posts, parallel criminal and protection-order routes, divorce/maintenance, parental responsibilities, damages, prosecution after reconciliation, legal aid, criminal-court conditions and court-administration complaints.

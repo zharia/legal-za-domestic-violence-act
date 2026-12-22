@@ -253,7 +253,7 @@
     }
   ],
   "case_count": 220,
-  "coverage_note": "180 of 400 canonical questions have individual expected-answer specifications (45%). DVAQ-181–400 remain mapped to category-level profiles only. All specifications remain provisional and require independent South African legal-practitioner review. Individual expected-answer specifications now cover DVAQ-001 through DVAQ-220. DVAQ-181–220 covers housing and financial relief, related-law boundaries and technology-facilitated abuse. All remain provisional and require independent South African legal-practitioner review. Targeted commencement audit refined DVAQ-218: Cybercrimes Act sections 41–44 were excluded from the 1 December 2021 commencement by Proclamation R.42; no later commencement was confirmed in this audit. The specification now distinguishes those provisions from the DVA ss5A/5B court processes.",
+  "coverage_note": "220 of 400 canonical questions (55%) have individual expected-answer specifications, DVAQ-001 through DVAQ-220. DVAQ-221–400 remain mapped to category-level profiles only and are not yet individually answer-keyed. All specifications remain provisional and require independent South African legal-practitioner review. The DVAQ-181–220 tranche covers housing and financial relief, related-law boundaries and technology-facilitated abuse. DVAQ-218 was refined after checking Cybercrimes Act commencement: Proclamation R.42 excluded sections 41–44 from the 1 December 2021 commencement, and no later commencement was confirmed in this audit; the specification distinguishes those provisions from DVA ss5A/5B.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
