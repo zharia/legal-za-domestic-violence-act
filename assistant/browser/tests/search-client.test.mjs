@@ -67,6 +67,28 @@ test("browser client rejects stale and tampered indexes", async () => {
   await assert.rejects(() => createSearchClient(corpus, tampered), /text hash/);
 });
 
+test("browser client rejects incomplete, duplicate, inflated and fabricated postings", async () => {
+  const duplicate = structuredClone(index);
+  const duplicateToken = Object.keys(duplicate.postings)[0];
+  duplicate.postings[duplicateToken].push({ ...duplicate.postings[duplicateToken][0] });
+  await assert.rejects(() => createSearchClient(corpus, duplicate), /postings do not match/);
+
+  const inflated = structuredClone(index);
+  const inflatedToken = Object.keys(inflated.postings)[0];
+  inflated.postings[inflatedToken][0].frequency += 1;
+  await assert.rejects(() => createSearchClient(corpus, inflated), /postings do not match/);
+
+  const omitted = structuredClone(index);
+  delete omitted.postings[Object.keys(omitted.postings)[0]];
+  await assert.rejects(() => createSearchClient(corpus, omitted), /postings do not match/);
+
+  const fabricated = structuredClone(index);
+  fabricated.postings["fabricated-token"] = [{
+    document_id: corpus.provisions[0].id, field: "text", frequency: 1,
+  }];
+  await assert.rejects(() => createSearchClient(corpus, fabricated), /postings do not match/);
+});
+
 test("browser client validates request limits and dates", async () => {
   await assert.rejects(() => client.search({ contract_version: "1.0.0", request_id: "", query: "x" }), /request_id/);
   await assert.rejects(() => client.search({ contract_version: "1.0.0", request_id: "x", query: "x", limit: 0 }), /limit/);
