@@ -5534,6 +5534,65 @@ example :
     Section17_3EmployeePenalty = ⟨6,true,true,true⟩ := by
   rfl
 
+
+/-! ## Section 8(4): immediate written-notice fallback -/
+
+/-- Where the member finds insufficient grounds for arrest, the prescribed
+notice route is compliant only when the notice is handed over immediately,
+contains the required particulars and certification, and its duplicate
+original is immediately forwarded to the clerk. -/
+example :
+    Section8BreachResponseCompliant
+      { warrantAndPrescribedBreachAffidavitPresented := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := False }
+        riskToSafetyHealthWellbeingOrPropertyConsidered := True
+        seriousnessOfAllegedBreachConsidered := True
+        timeSinceAllegedBreachConsidered := True
+        priorHarmInDomesticRelationshipConsidered := True
+        memberImmediatelyArrestsRespondent := False
+        insufficientGroundsForArrest := True
+        prescribedWrittenNoticeHandedToRespondent := True
+        prescribedWrittenNoticeImmediatelyHandedToRespondent := True
+        respondentIdentityAndAppearanceParticularsIncluded := True
+        noticeImportExplainedAndCertified := True
+        duplicateOriginalImmediatelyForwardedToClerk := True } := by
+  simp [Section8BreachResponseCompliant,
+    ReasonableSuspicionAssessment.Determined]
+
+/-- Section 8(4)(c) negative regression: handing over the prescribed
+notice without doing so immediately is not compliant. -/
+example :
+    ¬ Section8BreachResponseCompliant
+      { warrantAndPrescribedBreachAffidavitPresented := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := False }
+        riskToSafetyHealthWellbeingOrPropertyConsidered := True
+        seriousnessOfAllegedBreachConsidered := True
+        timeSinceAllegedBreachConsidered := True
+        priorHarmInDomesticRelationshipConsidered := True
+        memberImmediatelyArrestsRespondent := False
+        insufficientGroundsForArrest := True
+        prescribedWrittenNoticeHandedToRespondent := True
+        prescribedWrittenNoticeImmediatelyHandedToRespondent := False
+        respondentIdentityAndAppearanceParticularsIncluded := True
+        noticeImportExplainedAndCertified := True
+        duplicateOriginalImmediatelyForwardedToClerk := True } := by
+  simp [Section8BreachResponseCompliant,
+    ReasonableSuspicionAssessment.Determined]
+
 end DomesticViolenceAct
 
 
