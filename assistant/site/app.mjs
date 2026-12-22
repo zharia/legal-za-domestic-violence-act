@@ -28,6 +28,11 @@ function element(tag, className, text) {
   return node;
 }
 
+function provisionTitle(provision) {
+  const path = provision.provision_path.join(" · ");
+  return path === provision.heading ? provision.heading : path + " — " + provision.heading;
+}
+
 function renderWarnings(messages = []) {
   warnings.replaceChildren();
   for (const message of [...new Set(messages)]) {
@@ -100,7 +105,7 @@ function renderResults(response) {
     const card = element("article", "result result-expanded");
     const copy = element("div", "result-copy");
     copy.append(element("span", "tag", provision.legal_review_status.replaceAll("_", " ")));
-    copy.append(element("h3", "", provision.provision_path.join(" · ") + " — " + provision.heading));
+    copy.append(element("h3", "", provisionTitle(provision)));
     copy.append(element("p", "metadata", provision.temporal_status.currentness_note));
     const passages = extractLegalPassages(provision, queryInput.value);
     const matchPanel = element("div", "match-passages");
