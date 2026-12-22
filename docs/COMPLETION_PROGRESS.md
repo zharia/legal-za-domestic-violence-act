@@ -2898,6 +2898,6 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 
 **Regression:** `DomesticViolence/Verification.lean` proves the qualification projection and rejects a represented issuer who does not hold the section 1 office.
 
-**Code commits:** `294383332a72e655d5d4d624a672ddc6b3a5b694` (typed link); `1438832d55e781bf833d71ce5b0b2382ff78f1bc` (regression). **CI:** exact-head run pending at time of this record.
+**Code commits:** `294383332a72e655d5d4d624a672ddc6b3a5b694` (typed link); `1438832d55e781bf833d71ce5b0b2382ff78f1bc` (regression). **CI:** exact-head Lean formalisation run [51040846452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51040846452) passed for code commit `1438832d55e781bf833d71ce5b0b2382ff78f1bc`. Whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed.
 
 **Boundary:** this connects the defined issuer identity only; it does not prove the incumbent office-holder at a historical date or independently verify the issue instrument's authority. U-015 remains open because Gazette publication does not establish prior parliamentary submission under s 18A(2). A5 remains PARTIAL; A1/A2, A3 s 6A commencement, E2 currency and independent South African legal review remain separate gates.
