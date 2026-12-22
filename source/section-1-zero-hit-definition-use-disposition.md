@@ -54,7 +54,7 @@ The following defined terms are constituent categories within s 1(1)'s umbrella 
 1. **Constituent-form predicates now exist for all four previously identified gaps.** Physical abuse and economic abuse preserve their statutory qualifiers; harassment and spiritual abuse preserve their separate alternatives and boundary conditions. Their composition into the domestic-violence umbrella is now represented and verified; complete paragraph-to-predicate and 52-term cross-section mapping still require review.
 2. **Functionary route linkage needs a bidirectional check:** imported medical-practitioner and educator/care-giver/health-care categories are represented, but the use inventory must prove that each statutory qualification route feeds the actual functionary predicate and the relevant s 2A consumer.
 3. **Shortened/inflected terms defeat literal phrase search:** “clerk” and the disclosure verb forms require a provision-by-provision actor/action reconciliation rather than an exact phrase count.
-4. **The domestic-violence umbrella now has an explicit composition check:** `DomesticViolenceFormEvidence` maps each of the sixteen statutory forms to the correct `ViolenceForm` constructor and delegates to the relevant qualification predicate; `DomesticViolenceDefinitionQualifies` also requires the form/classification match and the umbrella harm/reasonable-belief condition. Exact-head CI passed in run 50562262392. The remaining issue is paragraph-level source-to-predicate reconciliation, not the existence of a composition function.
+4. **The domestic-violence umbrella now has an explicit composition check:** `DomesticViolenceFormEvidence` maps each of the sixteen statutory forms to the correct `ViolenceForm` constructor and delegates to the relevant qualification predicate; `DomesticViolenceDefinitionQualifies` also requires the form/classification match and the umbrella harm/reasonable-belief condition. Exact-head CI passed in run 50562262392. The remaining issue is paragraph-level source-to-predicate reconciliation for the other defined terms and operative consumers, not the existence of the composition function.
 
 ## 4. Scope and verification boundary
 
@@ -82,3 +82,8 @@ The section 1 disclosure predicate is now consumed explicitly by the s 5B(1) pro
 
 
 **Verification:** the electronic-disclosure → s 5B cross-reference passed exact verification-head CI in run [50563883891](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563883891), commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`.
+
+
+## Section 13 service-actor qualification links — 22 December 2026
+
+The earlier s 13 clerk link was not the complete actor reconciliation: s 13(1)(a) also permits a sheriff and a peace officer. Their s 1 qualification predicates already existed, but the service actor model did not require those qualifications when either role was selected. `Section13SheriffDefinitionLink` and `Section13PeaceOfficerDefinitionLink` now close that specific connection in `WholeAct.lean`. Regressions preserve the acting-sheriff route and reject an unappointed sheriff and a person without the incorporated peace-officer qualification. See `source/section-1-institutional-repository-definitions.md` and `docs/TRACEABILITY.md`. This is not a full audit of every occurrence of these defined terms elsewhere in the Act.
