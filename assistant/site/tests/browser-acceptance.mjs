@@ -106,7 +106,7 @@ try {
     await page.locator("#results .result").first().waitFor();
     report.timings_ms.exact_search = Number((performance.now() - started).toFixed(2));
     assert.match(await page.locator("#results .result h3").first().innerText(), /2A/i);
-    await page.getByRole("button", { name: /Read provision and sources/ }).first().click();
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /2A/i);
     assert.notEqual(await page.locator("#detail-content .provision-text").innerText(), "");
