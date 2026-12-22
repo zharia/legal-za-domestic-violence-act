@@ -3372,3 +3372,12 @@ Added an explicit prescribed-manner condition to the section 4A notice-service p
 ## 22 December 2026 — F-20 section 8(6) conditional charge information
 
 Corrected the complainant-information duty so explanation of the right to lay a simultaneous criminal charge and how to lay it is required only where such a charge is applicable. The duty still activates when the warrant is handed to a SAPS member. Added a projection theorem and positive/negative regressions for applicable and inapplicable cases. Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80`, `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572`, `ba8bed9285b780a70b2793c04a07f796d74a3ad8`. Exact-head CI [51173836255](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173836255) passed all configured checks, including full build and executable inventory.
+
+
+## Benchmark validator CI integration (22 December 2026)
+
+Integrated `python assistant/benchmarks/validate_benchmark.py` into `.github/workflows/assistant-pages.yml` immediately after Python setup and before the assistant's existing test/build stages. The validator now runs on every relevant `main` push and on workflow dispatch; a structural failure prevents the Pages build and deployment job from proceeding. The benchmark README documents this enforcement point.
+
+**Scope:** this closes the previous CI-integration gap for the 400-question corpus and v0.1 answer-rubric contract. The validator remains standard-library-only and checks IDs, counts, category balance, mappings, profile references, review gates, scoring totals and schema count constraints. It does not perform full JSON Schema validation, verify statutory propositions, establish legal currentness, or score assistant answers. No question is promoted to individually answer-keyed by this change. The 400 question-specific reviews and independent South African legal review remain outstanding.
+
+**Verification status:** workflow and documentation updates were committed directly to `main`. The workflow is triggered by the commit; its exact-head result must be inspected before claiming CI passage. No successful run is claimed in this ledger entry.
