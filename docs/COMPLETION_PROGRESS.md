@@ -3203,3 +3203,6 @@ The final post-visual-review build passed in [Pages workflow 51162299693](https:
 - Live research edition: https://zharia.github.io/legal-za-domestic-violence-act/
 
 The extraction is still a structural heuristic over the transcribed provision text, not a canonical clause database or an independently adjudicated relevance graph. The general framework group is retrieval assistance, not a legal conclusion. Independent legal annotation/adjudication and source/currentness review remain outstanding.
+
+
+The extraction regression also caught an over-correction: excluding all matches inside quoted definitions hid the relevant domestic-violence definition limb (f). The parser was refined to extract numbered limbs only within a related-definition span, while still preventing a match in one definition from inheriting a marker from the preceding definition. The final regression now verifies clauses (f) and (fA) are available, while rejecting the unrelated clause-(e) association. The corrected exact-head suite passed.
