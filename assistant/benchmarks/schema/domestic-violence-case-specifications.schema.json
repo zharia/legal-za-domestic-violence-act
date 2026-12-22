@@ -58,7 +58,7 @@
     },
     "authorities": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 3,
       "items": {
         "type": "object",
         "required": [
@@ -90,12 +90,12 @@
       }
     },
     "case_count": {
-      "const": 10
+      "const": 20
     },
     "case_specifications": {
       "type": "array",
-      "minItems": 10,
-      "maxItems": 10,
+      "minItems": 20,
+      "maxItems": 20,
       "items": {
         "type": "object",
         "required": [
@@ -112,7 +112,7 @@
         "properties": {
           "question_id": {
             "type": "string",
-            "pattern": "^DVAQ-0(0[1-9]|10)$"
+            "pattern": "^DVAQ-0(0[1-9]|1[0-9]|20)$"
           },
           "topic": {
             "type": "string"
