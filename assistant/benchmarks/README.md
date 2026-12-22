@@ -130,7 +130,7 @@ The current individual specification set is [domestic-violence-case-specificatio
 - **Maturity:** provision-level primary-source checked, but not reviewed by a South African legal practitioner. The close-relationship/shared-residence limb and its application to former co-residents is expressly left fact-sensitive rather than converted into a categorical rule.
 - The remaining **380** cases are category-profile mappings only and must not be treated as individually answer-keyed.
 
-The structural validator requires exactly DVAQ-001–DVAQ-020 in canonical order, non-empty case-specific fields, declared HTTPS primary-source records, and explicit legal-review gates. It also requires the Protection from Harassment Act source record because the benchmark now tests alternative and concurrent remedy selection. This is structural validation, not legal validation.
+The structural validator requires exactly DVAQ-001–DVAQ-060 in canonical order, non-empty case-specific fields, declared HTTPS primary-source records, and explicit legal-review gates. It also requires the Protection from Harassment Act source record because the benchmark now tests alternative and concurrent remedy selection. This is structural validation, not legal validation.
 
 
 ## Individual expected-answer specifications — v0.3.0
