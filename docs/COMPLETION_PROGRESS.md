@@ -24,6 +24,17 @@ Created `source/section-3a-exact-gazette-collation.md` and linked it from the Ac
 
 Created `source/sections-2a-2b-exact-gazette-collation.md` and linked it from the Act 14 sections 3–8 audit and A1 master ledger. Act 14 of 2021 s 4 inserts both provisions after DVA s 2. The complete text was checked against the official Gazette and printed pages 18 and 20, then compared with the current transcription. One discrepancy was found and corrected: the transcription omitted the full stop after “offence” in s 2B(4). No other discrepancy was identified. The collation preserves the distinct functionary and adult reporting regimes, including s 2A's mandatory risk assessment and s 2B's offence boundary. No Lean code or tests changed. A1 and independent South African legal review remain open. A new exact-head CI run is required after these documentation/source changes; no CI result is claimed here.
 
+
+## Assistant benchmark increment — expected-answer rubric contract (22 December 2026)
+
+Added `assistant/benchmarks/domestic-violence-answer-rubric-v0.1.json` and its JSON Schema. The contract links all 400 canonical question IDs to 20 reusable category-level legal-route profiles. Each profile specifies provisional statutory anchors, a route-selection rule, essential answer behaviour, prohibited shortcuts and clarification/escalation conditions. The contract also defines seven weighted scoring dimensions and critical-failure gates. The question corpus itself was not altered.
+
+**Verification and maturity:** 400/400 IDs are mapped exactly once; 20/20 category profiles exist; the rubric remains explicitly `engineering_draft_legal_review_required`. Every case is marked `question_specific_review: required`, and every profile is marked as not reviewed by a South African legal practitioner. This is a structured evaluation contract, not a 400-answer gold set. No model-response scoring or legal-correctness claim is made.
+
+**Currentness correction:** the research pass identified GN R.7372, GG 54519 (17 April 2026), an amendment to regulation 1 inserting the definition of “sign”/“signed”, including intended initial/name signatures and advanced electronic signatures under ECTA. GN R.5966, GG 52228 (7 March 2025), also remains material to regulation 7 and Forms 6/6A, including non-service of Form 6A personal information on the respondent. Both official notices are now recorded in the rubric's legal-currentness register and benchmark README. The Act consolidation source is updated to 3 April 2024; it must not be mistaken for a consolidated 2026 Act/regulations publication.
+
+**Outstanding next work:** question-by-question review of all 400 cases; subsection-level authority verification; resolve external-statute interfaces; validate current directives, forms and commencement status; add a deterministic rubric/schema validator and a benchmark runner only after the expected-answer contract has been reviewed. Independent South African legal review remains a release gate.
+
 ## Verified completed changes
 
 | R.3282 section 18A directive formalisation | All nine numbered directives transcribed and mapped to typed duty/condition structures. Issuer and Gazette publication are separate from the unverified prior parliamentary-submission condition required before effect. | `DomesticViolence/ClerkDirectives.lean`; `source/section-18a-r3282-clerk-directives.md`; exact-code CI passed, including dedicated positive/negative R.3282 regressions, in run [50474786012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50474786012) |
