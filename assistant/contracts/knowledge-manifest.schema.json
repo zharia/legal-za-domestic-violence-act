@@ -26,7 +26,7 @@
   ],
   "properties": {
     "manifest_version": {
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "builder_version": {
       "type": "string",
@@ -93,6 +93,9 @@
         },
         "search_index": {
           "$ref": "#/$defs/indexAsset"
+        },
+        "experimental_minisearch": {
+          "$ref": "#/$defs/minisearchAsset"
         }
       }
     }
@@ -188,6 +191,57 @@
               "minLength": 1
             }
           }
+        }
+      }
+    },
+    "minisearchAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "media_type",
+        "sha256",
+        "size_bytes",
+        "corpus_version",
+        "engine",
+        "engine_version",
+        "status",
+        "configuration_sha256",
+        "asset_schema_version"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^releases/[a-f0-9]{64}/minisearch-[a-f0-9]{64}\\.json$"
+        },
+        "media_type": {
+          "const": "application/json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corpus_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "const": "MiniSearch"
+        },
+        "engine_version": {
+          "const": "7.2.0"
+        },
+        "status": {
+          "const": "experimental_non_production"
+        },
+        "configuration_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "asset_schema_version": {
+          "const": "1.0.0"
         }
       }
     }
