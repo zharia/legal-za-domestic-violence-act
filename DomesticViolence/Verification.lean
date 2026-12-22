@@ -9308,6 +9308,58 @@ example (facts : Section19ARegulationScopeFacts)
           facts.reportsAtEachParliamentDeterminedIntervalSubmitted)) :=
   section19a_regulation_reporting_is_scope_conditioned facts h scope
 
+/-! ## Section 19A(1)(b): section 18B departmental Director-General regressions -/
+
+/-- The Health Director-General route is accepted only with the matching
+departmental qualification and the complete initial/continuing report facts. -/
+example :
+    Section19A18BReportingDefinitionLinkedCompliant
+      { qualification := {
+          isDirectorGeneralHealth := True
+          isDirectorGeneralSocialDevelopment := False
+          isDirectorGeneralBasicEducation := False
+          isDirectorGeneralHigherEducationAndTraining := False
+          isDirectorGeneralCommunicationsAndDigitalTechnologies := False }
+        facts := {
+          office := .directorGeneralHealth18B
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True }
+        sameDirectorGeneralAsResponsibleOffice := True } := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+
+/-- A qualification for Social Development cannot stand in for the
+departmental Director-General responsible for Health. -/
+example :
+    ¬ Section19A18BReportingDefinitionLinkedCompliant
+      { qualification := {
+          isDirectorGeneralHealth := False
+          isDirectorGeneralSocialDevelopment := True
+          isDirectorGeneralBasicEducation := False
+          isDirectorGeneralHigherEducationAndTraining := False
+          isDirectorGeneralCommunicationsAndDigitalTechnologies := False }
+        facts := {
+          office := .directorGeneralHealth18B
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True }
+        sameDirectorGeneralAsResponsibleOffice := True } := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+
 /-! ## Section 19A(2): Ministerial regulation-reporting regressions -/
 
 /-- The s 19A(2) reporting actor must satisfy the section 1 Minister
