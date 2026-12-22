@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import sys
@@ -14,12 +15,42 @@ sys.path.insert(0, str(ROOT / "assistant/corpus"))
 from build_corpus import build_artifacts  # noqa: E402
 
 
-def build_site(output: Path, source_revision: str) -> dict[str, object]:
+def build_site(output: Path, source_revision: str, minisearch_index: Path | None = None) -> dict[str, object]:
     schema_path = ROOT / "assistant/corpus/schema/corpus.schema.json"
     seed_path = ROOT / "assistant/corpus/seed/dva-full-act-comparison.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     artifacts = build_artifacts(seed, schema, source_revision)
+    if minisearch_index is not None:
+        mini_bytes = minisearch_index.read_bytes()
+        mini = json.loads(mini_bytes)
+        corpus = json.loads(artifacts["corpus.json"])
+        if (mini.get("asset_schema_version") != "1.0.0" or
+                mini.get("engine") != "MiniSearch" or
+                mini.get("engine_version") != "7.2.0" or
+                mini.get("status") != "experimental_non_production" or
+                mini.get("corpus_version") != corpus["corpus_version"] or
+                mini.get("provision_count") != len(corpus["provisions"])):
+            raise RuntimeError("MiniSearch asset is incompatible with this corpus or experiment contract")
+        mini_sha = hashlib.sha256(mini_bytes).hexdigest()
+        config_bytes = json.dumps(mini["configuration"], ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        config_sha = hashlib.sha256(config_bytes).hexdigest()
+        manifest = json.loads(artifacts["manifest.json"])
+        mini_path = f"releases/{manifest['release_id']}/minisearch-{mini_sha}.json"
+        manifest["assets"]["experimental_minisearch"] = {
+            "path": mini_path,
+            "media_type": "application/json",
+            "sha256": mini_sha,
+            "size_bytes": len(mini_bytes),
+            "corpus_version": mini["corpus_version"],
+            "engine": mini["engine"],
+            "engine_version": mini["engine_version"],
+            "status": mini["status"],
+            "configuration_sha256": config_sha,
+            "asset_schema_version": mini["asset_schema_version"],
+        }
+        artifacts[mini_path] = mini_bytes
+        artifacts["manifest.json"] = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
     if output.exists():
         shutil.rmtree(output)
@@ -63,8 +94,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--minisearch-index", type=Path)
     args = parser.parse_args()
-    manifest = build_site(args.output.resolve(), args.source_revision)
+    manifest = build_site(args.output.resolve(), args.source_revision, args.minisearch_index)
     print(
         f"Built Pages site: corpus={manifest['corpus_version']} "
         f"provisions={manifest['provision_count']} "
