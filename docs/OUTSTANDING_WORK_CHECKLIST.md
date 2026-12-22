@@ -799,3 +799,7 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 - [x] **Section 17(3) actor/penalty linkage:** actor-indexed penalty model distinguishes provider and employee consequences; positive regressions added. Exact-head CI passed in [run 51168353561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168353561).
+
+
+- [x] **F-09 implementation:** section 8(4)(c) fallback now requires immediate handoff of the prescribed written notice; positive and negative regressions added. Code commits: 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376, 5afa30c9a7a60ab398eda7e132bcc25a7e660a78.
+- [ ] **F-09 verification:** confirm the exact code/regression head passes pinned Lean CI, proof-hole scan, aggregate build and executable inventory.
