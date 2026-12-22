@@ -328,14 +328,3 @@ Expanded individual specifications from 300 to **340 of 400 cases (85%)**, versi
 ### Validation and maturity
 
 Added Criminal Procedure Act, NPA Act, Constitution, POPIA, PAIA and Victims' Charter authorities. Updated schema and validator to require exactly 340 ordered specifications, preserving the 400-question corpus and rubric mappings. **340/400 (85%)** individually specified; 60 remain category-profile-only. All cases remain provisional and require independent South African legal-practitioner review.
-
-
-## Individual expected-answer specifications — v0.10.0
-
-The individual set covers **DVAQ-001–DVAQ-340 (340 cases, 85%)**. DVAQ-301–320 addresses criminal process and prosecution; DVAQ-321–340 addresses privacy, confidentiality and records.
-
-The criminal tranche distinguishes DVA protective relief from investigation, prosecution, bail and trial. It records the limited DVA s18(1) prosecutorial restriction for specified offences rather than inventing a blanket prohibition on withdrawal. It avoids categorical outcomes for bail, witness compellability, charging and sentencing.
-
-The privacy tranche formalises DVA s11 attendance/publication restrictions, the 2025 Form 6A non-service rule, and the distinction between party access and unrestricted public access. POPIA and PAIA are treated as qualified interfaces, not as overriding statutory court process. DVA s6A (integrated electronic repository) was excluded from commencement by Proclamation R.117 of 2023 and is not represented as operational.
-
-**Maturity:** 340/400 individually specified; 60 remain category-profile-only. All specifications remain provisional and require independent South African legal-practitioner review.
