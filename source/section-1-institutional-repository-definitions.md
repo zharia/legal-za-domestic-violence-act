@@ -75,3 +75,14 @@ The section 6 administration predicate in DomesticViolence/FinalOrders.lean now 
 **DVA anchors:** s 1(1) definitions of “clerk of the court”, “sheriff” and “peace officer”; ss 5(3)(a), 6(5), 13(1)(a).  
 **Checklist:** A5.  
 **Boundary:** the service-event identity correspondence is represented as an explicit proposition-valued input; the model does not infer from an aggregate service flag which person performed the service. External qualification rules remain evidence inputs. A5 remains partial pending full use reconciliation and external-version intervals. Exact-head CI passed in run 51036752145 for code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; the subsequent documentation commits do not alter Lean source.
+
+
+## Section 3 peace-officer consumer links — 22 December 2026
+
+The s 1 peace-officer definition is now linked to all three section 3 operative routes: discretionary arrest under s 3(1), mandatory arrest under s 3(2), and assistance by a responding non-SAPS peace officer under s 3(3). Section3ArrestDefinitionLink exposes separate linked predicates for the two arrest thresholds; Section3AssistanceDefinitionLink retains the existing response and non-SAPS conditions. Each link expressly identifies the qualified person as the same officer represented in the operative facts.
+
+Verification proves the qualification projections and rejects an unqualified person on both arrest and assistance routes. The Criminal Procedure Act s 1 qualification remains an evidenced external input; no general CPA formalisation is undertaken.
+
+**DVA anchors:** s 1(1) “peace officer”; s 3(1)–(3).  
+**Checklist:** A5.  
+**Boundary:** this closes the identified section 3 uses only. It does not establish the currency of the incorporated CPA definition or complete the whole-Act peace-officer use audit. Exact-head CI status is recorded in docs/COMPLETION_PROGRESS.md.
