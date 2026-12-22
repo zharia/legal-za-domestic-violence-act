@@ -1420,3 +1420,6 @@ The five s 18B Directors-General are kept distinct from the s 1 defined “Direc
 ## Section 18B reporting-office regression correction — 22 December 2026
 
 The initial model-inventory run compiled the production `Sanctions.lean` mapping but failed in verification because three examples used non-existent shorthand `Section19AReportingOffice` constructors. Those examples now reference the exact constructors defined by the reporting-office type. A positive regression also establishes that all five correctly populated departmental qualifications satisfy their respective office mapping. The prior run is recorded as failed at the verification stage; the corrected exact-head workflow remains the acceptance gate.
+
+
+The verification layer now includes five end-to-end `Section19A18BReportingDefinitionLinkedCompliant` fixtures using each of the five exact office constructors. Each fixture supplies the matching departmental qualification and the initial plus Parliament-determined continuing reporting facts. This supplements the individual mapping equalities and cross-department substitution rejection; it is not a substitute for successful CI execution.
