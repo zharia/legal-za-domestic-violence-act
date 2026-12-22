@@ -35,6 +35,12 @@ Added `assistant/benchmarks/domestic-violence-answer-rubric-v0.1.json` and its J
 
 **Outstanding next work:** question-by-question review of all 400 cases; subsection-level authority verification; resolve external-statute interfaces; validate current directives, forms and commencement status; add a deterministic rubric/schema validator and a benchmark runner only after the expected-answer contract has been reviewed. Independent South African legal review remains a release gate.
 
+## Benchmark validation increment (22 December 2026)
+
+Added `assistant/benchmarks/validate_benchmark.py`, a standard-library-only structural validator for the 400-question corpus and answer-rubric contract. It checks sequential/unique canonical IDs, duplicate question text, 20×20 category balance, one-to-one case mapping, profile/category correspondence, explicit legal-review gates, scoring weights totalling 100 and fixed-count schema constraints. The README now documents the invocation. A parallel read-back validation against the committed GitHub contents confirmed 400/400 question IDs covered exactly once, 20 profiles referenced, no missing profile references, 100 scoring points and all cases still flagged for individual review.
+
+The validator has not yet been wired into CI or executed from a clean local checkout in this work increment. It is structural only and expressly does not validate legal correctness or implement the full JSON Schema specification. CI integration and a question-by-question answer-key review remain open.
+
 ## Verified completed changes
 
 | R.3282 section 18A directive formalisation | All nine numbered directives transcribed and mapped to typed duty/condition structures. Issuer and Gazette publication are separate from the unverified prior parliamentary-submission condition required before effect. | `DomesticViolence/ClerkDirectives.lean`; `source/section-18a-r3282-clerk-directives.md`; exact-code CI passed, including dedicated positive/negative R.3282 regressions, in run [50474786012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50474786012) |
