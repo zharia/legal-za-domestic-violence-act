@@ -1,4 +1,5 @@
 import DomesticViolence.Repository
+import DomesticViolence.Definitions
 
 namespace DomesticViolenceAct
 
@@ -236,6 +237,39 @@ theorem r3282_failure_by_clerk_is_misconduct
     (hfailure : f.failedToComplyWithDirective)
     (h : R3282DisciplinaryConsequence f) :
     f.misconductConstituted := (h hfailure).1
+
+/-- The directive 9 clerk branch is attributable only to a person
+satisfying the DVA section 1 definition of "clerk of the court". The
+correspondence between the qualified person and the clerk named in the
+disciplinary facts remains an explicit evidence input. Other directive 9
+roles are not subjected to the clerk qualification. -/
+structure R3282ClerkDisciplinaryDefinitionLink where
+  qualification : ClerkQualification
+  facts : R3282DisciplinaryFacts
+  sameClerkAsDirective9Actor : Prop
+
+def R3282ClerkDisciplinaryDefinitionLinkedCompliant
+    (link : R3282ClerkDisciplinaryDefinitionLink) : Prop :=
+  R3282DisciplinaryConsequence link.facts ∧
+    (link.facts.role = .clerkOfCourt →
+      (link.sameClerkAsDirective9Actor ∧
+        IsDvaClerkOfCourt link.qualification))
+
+theorem r3282_clerk_disciplinary_route_requires_statutory_qualification
+    (link : R3282ClerkDisciplinaryDefinitionLink)
+    (h : R3282ClerkDisciplinaryDefinitionLinkedCompliant link)
+    (hFailure : link.facts.failedToComplyWithDirective)
+    (hClerk : link.facts.role = .clerkOfCourt) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hClerk).2
+
+theorem r3282_clerk_disciplinary_route_preserves_misconduct_consequence
+    (link : R3282ClerkDisciplinaryDefinitionLink)
+    (h : R3282ClerkDisciplinaryDefinitionLinkedCompliant link)
+    (hFailure : link.facts.failedToComplyWithDirective) :
+    link.facts.misconductConstituted ∧
+      link.facts.publicServiceRegulationsAndResolution2Applied :=
+  h.1 hFailure
 
 theorem r3282_no_specific_time_limit_requires_no_delay
     (f : R3282ServiceAndForwarding)
