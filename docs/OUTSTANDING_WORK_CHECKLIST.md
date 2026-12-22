@@ -787,3 +787,6 @@ Regressions reject an unqualified Minister and a missing subsequent report where
 - [ ] Continue provision-level semantic disposition and bidirectional traceability; descriptive catalogue rows and list counts are not semantic closure.
 
 Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit increment, not whole-project legal sign-off.
+
+
+**F-01 final verification:** the full section 2 compliance predicate now projects completed notice and explanation assessments. Regression suite and full exact-head CI passed for `e8f63b382c061e9da5ad5598ebe7c0b48f3a324c` in [run 51161904709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161904709). F-01 closed. F-02–F-05 remain open.
