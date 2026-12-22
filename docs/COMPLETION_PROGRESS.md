@@ -3367,3 +3367,8 @@ The monitoring terms now require the directed SAPS member to be under the comman
 ## 22 December 2026 — F-19 section 4A(8) prescribed service manner
 
 Added an explicit prescribed-manner condition to the section 4A notice-service predicate. Service must still reach both the station commander and respondent, and the electronic-contact annexure remains withheld from the respondent. Added positive and negative regressions for service manner and annexure disclosure. Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85`, `2aec1163ebec8c88b486731dbfb915968e5ed687`, and projection correction `77eac5bd89b0b5283c74787a181c756e1e578485`. Exact-head CI [51173410131](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173410131) passed all configured checks, including full build and executable inventory. An initial theorem-projection error was corrected before the final run.
+
+
+## 22 December 2026 — F-20 section 8(6) conditional charge information
+
+Corrected the complainant-information duty so explanation of the right to lay a simultaneous criminal charge and how to lay it is required only where such a charge is applicable. The duty still activates when the warrant is handed to a SAPS member. Added a projection theorem and positive/negative regressions for applicable and inapplicable cases. Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80`, `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572`, `ba8bed9285b780a70b2793c04a07f796d74a3ad8`. Exact-head CI pending.
