@@ -66,7 +66,7 @@ def build_site(output: Path, source_revision: str, minisearch_index: Path | None
             built_corpus.get("currentness_certified") is not False):
         raise RuntimeError("preview builder refuses a corpus outside the experimental, unapproved, uncertified state")
 
-    for name in ("index.html", "app.mjs", "styles.css", "legal-extracts.mjs"):
+    for name in ("index.html", "app.mjs", "styles.css", "legal-extracts.mjs", "legal-guidance.mjs"):
         shutil.copy2(SITE / name, output / name)
     shutil.copy2(ROOT / "assistant/browser/search-client.mjs", output / "search-client.mjs")
     (output / "slm").mkdir(parents=True, exist_ok=True)
@@ -79,6 +79,7 @@ def build_site(output: Path, source_revision: str, minisearch_index: Path | None
         output / "app.mjs",
         output / "styles.css",
         output / "legal-extracts.mjs",
+        output / "legal-guidance.mjs",
         output / "search-client.mjs",
         output / "slm/browser-slm.mjs",
         output / "data/corpus.json",
