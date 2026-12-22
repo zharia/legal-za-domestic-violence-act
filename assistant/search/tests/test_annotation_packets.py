@@ -21,7 +21,7 @@ class AnnotationPacketTests(unittest.TestCase):
             self.assertNotIn("ranking", case)
             self.assertEqual(len(case["query_text_sha256"]), 64)
             self.assertTrue(case["case_id"].startswith("case-"))
-            self.assertFalse(any(word in case["case_id"] for word in ("paraphrase", "ambiguous", "negative", "temporal")) )
+            self.assertFalse(any(word in case["case_id"] for word in ("paraphrase", "ambiguous", "negative", "temporal"))
 
     def test_completed_packet_requires_reviewer_provenance_and_rationales(self):
         packet = build_packet("reviewer-a")
@@ -55,9 +55,8 @@ class AnnotationPacketTests(unittest.TestCase):
         for case in packet["cases"]:
             case["annotation_status"] = "complete"
             case["reviewer_rationale"] = "No additional provision identified."
-            if case["case_id"].startswith("temporal-"):
-                case["temporal_as_of"] = "2026-12-22"
-                case["applicable_version"] = "reviewer-assessed test value"
+            case["temporal_as_of"] = "2026-12-22"
+            case["applicable_version"] = "reviewer-assessed test value"
         packet["cases"][0]["relevant_provisions"] = [{
             "provision_id": "DVA:s1",
             "relevance_grade": 9,
