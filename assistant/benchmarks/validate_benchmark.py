@@ -107,14 +107,14 @@ def main() -> int:
     spec_ids = [item.get("question_id") for item in specs]
     require(case_specs.get("status") == "engineering_draft_legal_review_required",
             "individual specifications must retain the legal-review gate")
-    require(case_specs.get("case_count") == 260 and len(specs) == 260,
+    require(case_specs.get("case_count") == 300 and len(specs) == 300,
             "individual specifications must contain exactly 220 cases")
-    require(spec_ids == expected_ids[:260],
+    require(spec_ids == expected_ids[:300],
             "individual specifications must cover DVAQ-001 through DVAQ-260 exactly once and in order")
-    require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 260,
+    require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 300,
             "individual specification schema case_count constant must be 260")
-    require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 260
-            and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 260,
+    require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 300
+            and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 300,
             "individual specification schema must constrain exactly 220 cases")
     authority_ids = {item.get("source_id") for item in case_specs.get("authorities", [])}
     require(len(authority_ids) >= 6, "individual specifications must declare all required primary and official guidance records")
@@ -131,10 +131,10 @@ def main() -> int:
     print("PASS: 400 canonical questions; 20 categories × 20; unique IDs and question text.")
     print("PASS: 400 rubric mappings; 20 matching profiles; no missing or duplicate case mappings.")
     print("PASS: scoring weights total 100; legal-review gates remain explicit.")
-    require(case_specs.get("version") == "0.8.0", "individual specification version must be 0.8.0")
+    require(case_specs.get("version") == "0.9.0", "individual specification version must be 0.9.0")
     require("PHA-17-2011-CONSOLIDATED" in authority_ids, "Protection from Harassment Act authority must be declared")
     print("PASS: rubric and two-hundred-sixty-case specification schemas are valid JSON with aligned fixed-count constraints.")
-    print("PASS: DVAQ-001–DVAQ-260 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")
+    print("PASS: DVAQ-001–DVAQ-300 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")
     print("NOTE: this structural validator does not validate legal correctness or fully implement JSON Schema.")
     return 0
 
