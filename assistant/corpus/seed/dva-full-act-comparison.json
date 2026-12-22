@@ -53,7 +53,7 @@
     {
       "id": "DVA-SAFLII-CONSOLIDATION-2024",
       "instrument_title": "Domestic Violence Act 116 of 1998 — SAFLII consolidated comparison text",
-      "instrument_type": "delegated_instrument",
+      "instrument_type": "secondary_consolidation",
       "instrument_number": "Consolidated Act comparison, updated 3 April 2024",
       "published_on": "2024-04-03",
       "gazette": "Not a Government Gazette; secondary consolidated comparison",
@@ -191,8 +191,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Enactment particulars and long title",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -227,8 +227,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Preamble",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -263,8 +263,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Arrangement of Sections",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -299,8 +299,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 1. Definitions",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -335,8 +335,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 2. Duty to assist and inform complainant of rights",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -371,8 +371,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 3. Arrest by peace officer without warrant and assistance to complainant",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -407,8 +407,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 4. Application for protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -443,8 +443,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 4A. Domestic violence safety monitoring notice",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -479,8 +479,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5. Consideration of application and issuing of interim protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -515,8 +515,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5A. Attendance of witnesses",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -551,8 +551,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5B. Electronic communications service provider to furnish particulars to court",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -587,8 +587,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5C. Existing and reciprocal orders or applications",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -623,8 +623,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 6. Issuing of final protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -659,8 +659,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 6A. Integrated electronic repository for domestic violence protection orders",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -695,8 +695,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 7. Court’s powers in respect of protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -731,8 +731,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 8. Warrant of arrest upon issuing of protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -767,8 +767,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 9. Seizure of weapons",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -803,8 +803,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 10. Variation or setting aside of protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -839,8 +839,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 11. Attendance of proceedings and prohibition of publication of certain information",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -875,8 +875,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 12. Jurisdiction",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -911,8 +911,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 13. Service of documents",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -947,8 +947,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 14. Legal representation",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -983,8 +983,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 15. Orders as to costs of service and directions",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1019,8 +1019,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 16. Appeal and review",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1055,8 +1055,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 17. Offences",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1091,8 +1091,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18. Application of Act by prosecuting authority and members of South African Police Service",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1127,8 +1127,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18A. Directives for clerks of court",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1163,8 +1163,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18B. Directives by Departments of Health, Social Development, Basic Education, Higher",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1199,8 +1199,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 19. Regulations",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1235,8 +1235,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 19A. Period within which directives and regulations must be submitted to Parliament",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1271,8 +1271,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 20. Amendment of laws",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1307,8 +1307,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 21. Repeal of laws and savings",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1343,8 +1343,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 22. Short title and commencement",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -1379,8 +1379,8 @@
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; Schedule (including table of laws amended)",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
-        "operation": "original_enactment",
-        "authority_source_id": "DVA-116-1998",
+        "operation": "consolidated_comparison",
+        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
