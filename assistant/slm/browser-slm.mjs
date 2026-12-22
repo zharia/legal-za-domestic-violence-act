@@ -132,16 +132,20 @@ export async function createLocalSlm({
   runtimeLoader = (url) => import(url), webgpuAvailable = Boolean(globalThis.navigator?.gpu),
   onProgress = () => {},
 } = {}) {
-  if (!webgpuAvailable) throw new Error("This browser does not expose WebGPU. Deterministic search remains available without the SLM.");
+  const device = webgpuAvailable ? "webgpu" : "wasm";
   const runtime = await runtimeLoader(runtimeUrl);
   if (!runtime?.pipeline || !runtime?.env) throw new Error("Transformers.js runtime is unavailable");
   runtime.env.allowRemoteModels = true;
   runtime.env.useBrowserCache = true;
-  const generator = await runtime.pipeline("text-generation", modelId, {
-    device: "webgpu", dtype: "q4", progress_callback: (progress) => onProgress(progress),
-  });
+  const pipelineOptions = {
+    dtype: "q4",
+    progress_callback: (progress) => onProgress(progress),
+  };
+  if (webgpuAvailable) pipelineOptions.device = "webgpu";
+  const generator = await runtime.pipeline("text-generation", modelId, pipelineOptions);
   return Object.freeze({
     modelId,
+    device,
     async rerank(question, records) {
       const messages = buildRerankMessages(question, records);
       const output = await generator(messages, { max_new_tokens: 160, do_sample: false, return_full_text: false });

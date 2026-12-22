@@ -2957,3 +2957,6 @@ The optional local SLM path now performs two bounded operations after the user i
 
 
 **Temporal and stale-query safeguards — 22 December 2026:** the SLM answer prompt now receives the historical `as_of` date selected in deterministic search and is explicitly instructed not to infer applicability where temporal boundaries are unknown. The interface disables the SLM action whenever the query or historical date differs from the search that produced the current candidate set, and locks query/date/search controls while re-ranking and drafting are in progress. Mocked-runtime tests cover the date context and reject malformed date strings. This reduces stale-evidence and temporal-context errors; it does not validate legal applicability or model factual accuracy.
+
+
+**Inference-device fallback — 22 December 2026:** SLM initialisation now prefers WebGPU but falls back to the Transformers.js browser WASM/CPU backend when WebGPU is unavailable. Both paths use the same quantised model and strict answer/citation contract. Mocked-runtime coverage verifies both device selections. CPU fallback is expected to be slower; actual performance and browser/device compatibility remain unmeasured.

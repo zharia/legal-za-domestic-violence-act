@@ -20,7 +20,7 @@ test("answer parser requires citations or explicit insufficiency", () => {
   assert.throws(() => parseGroundedAnswer(JSON.stringify({ answer: "Uncited claim.", citations: [], insufficient_evidence: false }), ["DVA-test-s2A"]), /no verifiable provision citations/);
   assert.equal(parseGroundedAnswer(JSON.stringify({ answer: "Evidence is insufficient.", citations: [], insufficient_evidence: true }), ["DVA-test-s2A"]).insufficient_evidence, true);
 });
-test("local SLM requires WebGPU and uses quantized local inference", async () => {
+test("local SLM prefers WebGPU and falls back to browser WASM", async () => {
   let pipelineOptions;
   const runtime = { env: {}, pipeline: async (_task, _model, options) => {
     pipelineOptions = options;
@@ -39,5 +39,7 @@ test("local SLM requires WebGPU and uses quantized local inference", async () =>
   assert.equal(pipelineOptions.dtype, "q4");
   assert.equal(runtime.env.useBrowserCache, true);
   assert.equal(answer.citations[0], "DVA-test-s2A");
-  await assert.rejects(createLocalSlm({ webgpuAvailable: false }), /WebGPU/);
+  const cpuModel = await createLocalSlm({ webgpuAvailable: false, runtimeLoader: async () => runtime });
+  assert.equal(cpuModel.device, "wasm");
+  assert.equal(pipelineOptions.device, undefined);
 });
