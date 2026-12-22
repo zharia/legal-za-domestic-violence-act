@@ -1,0 +1,61 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from build_corpus import build_artifacts, tokenize
+
+CORPUS = json.loads((ROOT / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
+CORPUS_SCHEMA = json.loads((ROOT / "schema" / "corpus.schema.json").read_text(encoding="utf-8"))
+INDEX_SCHEMA = json.loads((REPO_ROOT / "assistant" / "contracts" / "search-index.schema.json").read_text(encoding="utf-8"))
+
+
+class CorpusBuildTests(unittest.TestCase):
+    def test_tokenizer_is_casefolded_and_unicode_aware(self):
+        self.assertEqual(tokenize("ÉCONOMIQUE Abuse section-2A"), ["économique", "abuse", "section", "2a"])
+
+    def test_build_is_byte_for_byte_deterministic(self):
+        first = build_artifacts(copy.deepcopy(CORPUS), CORPUS_SCHEMA, "test-revision")
+        second = build_artifacts(copy.deepcopy(CORPUS), CORPUS_SCHEMA, "test-revision")
+        self.assertEqual(first, second)
+
+    def test_build_emits_corpus_index_and_manifest(self):
+        artifacts = build_artifacts(CORPUS, CORPUS_SCHEMA, "test-revision")
+        self.assertEqual(set(artifacts), {"corpus.json", "search-index.json", "manifest.json"})
+        built = json.loads(artifacts["corpus.json"])
+        manifest = json.loads(artifacts["manifest.json"])
+        self.assertTrue(all(len(item["text_sha256"]) == 64 for item in built["provisions"]))
+        self.assertEqual(manifest["provision_count"], len(CORPUS["provisions"]))
+        self.assertEqual(manifest["source_revision"], "test-revision")
+        self.assertFalse(manifest["currentness_certified"])
+        self.assertEqual(manifest["legal_review_status"], "not_independently_reviewed")
+
+    def test_search_index_obeys_exchange_schema(self):
+        artifacts = build_artifacts(CORPUS, CORPUS_SCHEMA)
+        index = json.loads(artifacts["search-index.json"])
+        errors = list(Draft202012Validator(INDEX_SCHEMA, format_checker=FormatChecker()).iter_errors(index))
+        self.assertEqual(errors, [])
+
+    def test_search_index_preserves_provisional_status(self):
+        index = json.loads(build_artifacts(CORPUS, CORPUS_SCHEMA)["search-index.json"])
+        self.assertTrue(all(
+            document["legal_review_status"] == "not_independently_reviewed"
+            for document in index["documents"]
+        ))
+
+    def test_every_posting_resolves_to_a_document(self):
+        index = json.loads(build_artifacts(CORPUS, CORPUS_SCHEMA)["search-index.json"])
+        document_ids = {document["id"] for document in index["documents"]}
+        for entries in index["postings"].values():
+            for entry in entries:
+                self.assertIn(entry["document_id"], document_ids)
+
+
+if __name__ == "__main__":
+    unittest.main()
