@@ -106,4 +106,4 @@ For s 9(4)(a), Section9FinalOrderClerkDefinitionLink ties the notification actor
 
 Verification covers the unappointed-person rejection, assistant-clerk alternative, weapon-class boundary, prescribed-manner failure and absence of a final-order trigger. The source and commencement are already established by the s 9 exact collation: Act 14 of 2021 s 15, GG 45824, printed pp. 50–52; commencement 14 April 2023.
 
-**DVA anchors:** s 1(1) “clerk of the court”; s 9(2), s 9(4)(a). **Checklist:** A5. **Boundary:** no Firearms Control Act s 102 model or Magistrates' Courts Act appointment model is introduced; both remain external evidence inputs. A5 remains partial pending the wider definition-use audit and version reconciliation.
+**DVA anchors:** s 1(1) “clerk of the court”; s 9(2), s 9(4)(a). **Checklist:** A5. **Boundary:** no Firearms Control Act s 102 model or Magistrates' Courts Act appointment model is introduced; both remain external evidence inputs. Exact-head Lean CI passed in run 51038885052 for code commit 8ede00ef3653f2b9d4fdc83c1c3578dbce841fd0. A5 remains partial pending the wider definition-use audit and version reconciliation.
