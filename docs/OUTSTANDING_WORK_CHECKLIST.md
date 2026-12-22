@@ -694,3 +694,16 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 The following source-text subtasks are complete and must not be repeated: (i) historical collation of all 24 original definition identities; (ii) dedicated exact-text collation of all 31 definitions inserted in 2021; and (iii) exact Gazette collation of s 1(2)(a)–(c), recorded in `source/section-1-this-act-and-subsection-2-exact-collation.md`. The s 1(2)(a)–(b) Protection from Harassment Act gateway and concurrent-application interface, including positive/negative regression cases, is already recorded in `source/section-1-third-party-remedy-and-concurrent-application.md`; paragraph (c) attribution is also recorded there and in the model impact audit.
 
 The next A1 section 1 task is the integrated current s 1(1) reconciliation and its incorporation into the Act-wide retained-text redline, followed by disposition of identified source/consolidation variances. The 52-definition source-to-model semantic and cross-reference audit remains A5 work. **A1 remains OPEN**; this note closes no broader gate and does not replace independent South African legal review.
+
+
+### A5 — Section 5 and section 6 service-actor consumer links (22 December 2026)
+
+**DVA anchors:** s 1(1) definitions of “clerk of the court”, “sheriff” and “peace officer”; ss 5(3)(a) and 6(5); s 13(1)(a) general service requirements. **Acceptance criterion:** connect the actor selected for each actual service event to the incorporated section 1 qualification, preserve the peace-officer identification condition, and ensure final-order administration cannot pass without the authorised-actor condition.
+
+Implemented DvaServiceActorDefinitionLink and the section 5 and section 6 consumer links in DomesticViolence/WholeAct.lean. Section 5 links the typed respondent-service event to the interim service packet. Section 6 represents respondent and complainant service events separately, with a qualification link for each. Both consume the common section 13 service conditions. Section6FinalOrderAdministrationCompliant now includes the previously omitted servedByClerkSheriffOrIdentifiedPeaceOfficer condition.
+
+Regressions reject an unappointed sheriff and a peace officer not identified by the court; projection tests preserve actor qualification on the s 5/s 6 paths; a section 6 negative case proves the administration predicate fails when the authorised-actor condition is absent.
+
+**Verification:** code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; Lean CI run 51036752145 was in progress when this entry was written. Do not treat the increment as verified until that exact-commit run completes successfully.
+
+**Boundary:** this closes only the model connection for the section 5(3)(a) and section 6(5) service events. The section 13 source rule and the section 1 incorporated external qualification rules remain bounded external evidence inputs. This does not close the full A5 use reconciliation, E2 currency, A1 source reconciliation, A3 section 6A commencement evidence or independent legal review.
