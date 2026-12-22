@@ -349,3 +349,18 @@ The former `Section4ANoticeServiceCompliant` predicate required service on both 
 **Primary source:** DVA s 4A(8), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
 Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85` (service predicate) and `2aec1163ebec8c88b486731dbfb915968e5ed687` (regressions). The final code/regression head `77eac5bd89b0b5283c74787a181c756e1e578485` passed [CI run 51173410131](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173410131), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. The preceding run exposed an incorrect theorem projection after the predicate gained a conjunct; the projection was corrected and the exact final head passed. F-19 is closed for the prescribed-service condition.
+
+
+## Finding F-20 — section 8(6) treated conditional charge information as unconditional
+
+**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+
+The former `Section8ComplainantInformationDuty` required the member to explain the right to lay a simultaneous criminal charge and the method of laying it whenever the warrant was handed to a SAPS member. Section 8(6) qualifies the right by the words **“if applicable”**. The previous predicate could therefore require explanations where no simultaneous charge was applicable.
+
+**Correction:** introduced `criminalChargeApplicable` as an explicit fact and made both the right explanation and method explanation conditional on applicability, while preserving the trigger that the warrant must have been handed to a SAPS member. Added a projection theorem for the applicable case.
+
+**Regressions:** positive no-charge-applicable case without an inapplicable explanation; positive applicable case with both explanations; negative applicable case omitting the method explanation.
+
+**Primary source:** DVA s 8(6), substituted by Act 14 of 2021 s 14(c), GG 45824, printed pp. 48 and 50; see [official consolidated Act, s 8(6)](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9).
+
+Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80` (conditional predicate), `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572` (projection theorem) and `ba8bed9285b780a70b2793c04a07f796d74a3ad8` (regressions). Exact-head CI pending; F-20 remains open until the final code/regression head passes.
