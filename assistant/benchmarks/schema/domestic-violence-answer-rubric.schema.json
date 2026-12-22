@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/assistant/benchmarks/schema/domestic-violence-answer-rubric.schema.json",
+  "title": "South African Domestic Violence Answer Rubric Contract",
+  "type": "object",
+  "required": [
+    "rubric_id",
+    "title",
+    "version",
+    "created",
+    "jurisdiction",
+    "source_dataset",
+    "status",
+    "purpose",
+    "legal_currency",
+    "scoring_dimensions",
+    "critical_failures",
+    "profiles",
+    "cases",
+    "case_count",
+    "coverage_note"
+  ],
+  "properties": {
+    "rubric_id": {
+      "const": "za-domestic-violence-answer-contract"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "jurisdiction": {
+      "const": "South Africa"
+    },
+    "status": {
+      "enum": [
+        "engineering_draft_legal_review_required",
+        "reviewed",
+        "retired"
+      ]
+    },
+    "source_dataset": {
+      "type": "object",
+      "required": [
+        "path",
+        "version",
+        "count"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "count": {
+          "const": 400
+        }
+      }
+    },
+    "legal_currency": {
+      "type": "object"
+    },
+    "scoring_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "weight",
+          "description"
+        ]
+      }
+    },
+    "critical_failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "expected_route",
+          "primary_authorities",
+          "route_rule",
+          "required_answer_elements",
+          "prohibited_shortcuts",
+          "clarification_and_escalation",
+          "legal_review_status",
+          "evidence_status"
+        ]
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 400,
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "profile_id",
+          "case_status",
+          "question_specific_review"
+        ]
+      }
+    },
+    "case_count": {
+      "const": 400
+    },
+    "coverage_note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
