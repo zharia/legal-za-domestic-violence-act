@@ -3,6 +3,7 @@ import DomesticViolence.Reporting
 import DomesticViolence.Definitions
 import DomesticViolence.Application
 import DomesticViolence.InterimOrders
+import DomesticViolence.FinalOrders
 import DomesticViolence.ProceedingsAndCosts
 import DomesticViolence.ElectronicCommunications
 
@@ -449,6 +450,100 @@ theorem section13_peace_officer_route_requires_statutory_qualification
     IsDvaPeaceOfficer link.qualification :=
   h.1 hPeaceOfficer
 
+
+
+/-- A service event under the Act is performed by one of the three
+statutory actors. The selected actor's section 1 qualification is linked to
+the same section 13 service facts; a peace officer additionally requires
+identification by the court where the provision so directs. -/
+structure DvaServiceActorDefinitionLink where
+  service : Section13ServiceFacts
+  clerkQualification : ClerkQualification
+  sheriffQualification : SheriffQualification
+  peaceOfficerQualification : PeaceOfficerQualification
+  peaceOfficerIdentifiedByCourt : Prop
+
+def DvaServiceActorDefinitionLinkedCompliant
+    (link : DvaServiceActorDefinitionLink) : Prop :=
+  Section13ServiceCompliant link.service ∧
+    (link.service.actor = .clerkOfCourt →
+      IsDvaClerkOfCourt link.clerkQualification) ∧
+    (link.service.actor = .sheriff →
+      IsDvaSheriff link.sheriffQualification) ∧
+    (link.service.actor = .peaceOfficer →
+      (IsDvaPeaceOfficer link.peaceOfficerQualification ∧
+        link.peaceOfficerIdentifiedByCourt))
+
+/-- Section 5(3)(a): the typed section 13 service event is the same
+respondent-service event recorded in the interim service packet. This
+prevents the aggregate authorised-actor flag from standing in for actor
+identity or statutory qualification. -/
+structure Section5InterimServiceDefinitionLink where
+  packet : Section5InterimServicePacket
+  actorQualification : DvaServiceActorDefinitionLink
+  sameRespondentServiceEventAsPacket : Prop
+
+def Section5InterimServiceDefinitionLinkedCompliant
+    (link : Section5InterimServiceDefinitionLink) : Prop :=
+  Section5InterimServiceCompliant link.packet ∧
+    link.sameRespondentServiceEventAsPacket ∧
+    DvaServiceActorDefinitionLinkedCompliant link.actorQualification
+
+theorem section5_interim_service_clerk_requires_statutory_qualification
+    (link : Section5InterimServiceDefinitionLink)
+    (h : Section5InterimServiceDefinitionLinkedCompliant link)
+    (hClerk : link.actorQualification.service.actor = .clerkOfCourt) :
+    IsDvaClerkOfCourt link.actorQualification.clerkQualification :=
+  h.2.2.2.1 hClerk
+
+theorem section5_interim_service_sheriff_requires_statutory_qualification
+    (link : Section5InterimServiceDefinitionLink)
+    (h : Section5InterimServiceDefinitionLinkedCompliant link)
+    (hSheriff : link.actorQualification.service.actor = .sheriff) :
+    IsDvaSheriff link.actorQualification.sheriffQualification :=
+  h.2.2.2.2.1 hSheriff
+
+theorem section5_interim_service_peace_officer_requires_qualification_and_court_identification
+    (link : Section5InterimServiceDefinitionLink)
+    (h : Section5InterimServiceDefinitionLinkedCompliant link)
+    (hPeaceOfficer : link.actorQualification.service.actor = .peaceOfficer) :
+    IsDvaPeaceOfficer link.actorQualification.peaceOfficerQualification ∧
+      link.actorQualification.peaceOfficerIdentifiedByCourt :=
+  h.2.2.2.2.2 hPeaceOfficer
+
+/-- Section 6(5): respondent and complainant service are separate events.
+Each event carries its own selected actor and qualification; the explicit
+correspondence propositions tie those events to the final-order
+administration record. -/
+structure Section6FinalOrderServiceDefinitionLink where
+  administration : Section6FinalOrderAdministration
+  respondentServiceActor : DvaServiceActorDefinitionLink
+  complainantServiceActor : DvaServiceActorDefinitionLink
+  respondentServiceIsFinalOrderService : Prop
+  complainantServiceIsFinalOrderService : Prop
+
+def Section6FinalOrderServiceDefinitionLinkedCompliant
+    (link : Section6FinalOrderServiceDefinitionLink) : Prop :=
+  Section6FinalOrderAdministrationCompliant link.administration ∧
+    link.respondentServiceIsFinalOrderService ∧
+    link.complainantServiceIsFinalOrderService ∧
+    DvaServiceActorDefinitionLinkedCompliant link.respondentServiceActor ∧
+    DvaServiceActorDefinitionLinkedCompliant link.complainantServiceActor
+
+theorem section6_final_order_service_respondent_sheriff_qualified
+    (link : Section6FinalOrderServiceDefinitionLink)
+    (h : Section6FinalOrderServiceDefinitionLinkedCompliant link)
+    (hSheriff : link.respondentServiceActor.service.actor = .sheriff) :
+    IsDvaSheriff link.respondentServiceActor.sheriffQualification :=
+  h.2.2.2.1.2.2.1 hSheriff
+
+theorem section6_final_order_service_complainant_peace_officer_qualified_and_identified
+    (link : Section6FinalOrderServiceDefinitionLink)
+    (h : Section6FinalOrderServiceDefinitionLinkedCompliant link)
+    (hPeaceOfficer : link.complainantServiceActor.service.actor = .peaceOfficer) :
+    IsDvaPeaceOfficer link.complainantServiceActor.peaceOfficerQualification ∧
+      link.complainantServiceActor.peaceOfficerIdentifiedByCourt :=
+  h.2.2.2.2.2.2.2 hPeaceOfficer
 
 
 /-- Section 5B(1): the statutory “disclose by means of an electronic
