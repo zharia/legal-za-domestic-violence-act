@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -11,25 +11,32 @@
   },
   "status": "engineering_draft_legal_review_required",
   "purpose": "Question-specific expected-answer propositions, statutory anchors, boundary tests and failure modes. These are evaluation specifications, not model answers or legal advice.",
-  "source_currency_note": "The official Justice consolidated Act source identifies itself as updated to GG 48419 dated 14 April 2023 and incorporates the DVA Amendment Act 14 of 2021 provisions effective from 14 April 2023. The source set below is primary-source checked for the listed section 1 propositions; this does not certify that every later amendment, commencement notice, judgment or interpretive development has been checked. Independent South African legal-practitioner review remains mandatory.",
+  "source_currency_note": "The official Justice consolidated DVA text identifies update to GG 48419 dated 14 April 2023; relevant DVA Amendment Act 14 of 2021 provisions commenced 14 April 2023. The official Justice Protection from Harassment Act text records the DVA 2021 consequential amendment effective 14 April 2023. The source set is primary-source checked for the listed propositions but does not certify exhaustive later amendments, commencement events, judgments or interpretation. Independent South African legal-practitioner review remains mandatory.",
   "authorities": [
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
       "instrument": "Domestic Violence Act 116 of 1998, as amended",
-      "locator": "Section 1(1), relevant definitions",
+      "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
       "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
       "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
     },
     {
       "source_id": "DVA-14-2021",
       "instrument": "Domestic Violence Amendment Act 14 of 2021",
-      "locator": "Section 2 (substitution of section 1), operative from 14 April 2023 subject to stated exceptions",
+      "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
       "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
       "source_status": "official_amending_act"
+    },
+    {
+      "source_id": "PHA-17-2011-CONSOLIDATED",
+      "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+      "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+      "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
     }
   ],
-  "case_count": 10,
-  "coverage_note": "DVAQ-001–DVAQ-010 are individually specified provision-by-provision at a provisional engineering level. The remaining 390 questions remain mapped only to category profiles and still require individual review. All ten specifications remain unreviewed by a South African legal practitioner.",
+  "case_count": 20,
+  "coverage_note": "DVAQ-001–DVAQ-020 are individually specified at a provisional engineering level. DVAQ-001–010 cover statutory recognition and definitions; DVAQ-011–020 cover domestic relationship eligibility and third-party actors. The remaining 380 questions remain mapped only to category profiles and still require individual review. All 20 specifications remain unreviewed by a South African legal practitioner.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -469,6 +476,448 @@
         "Saying domestic violence always requires a pattern.",
         "Saying repetition is never relevant.",
         "Applying pre-14 April 2023 wording as current law."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-011",
+      "topic": "Former intimate partner / former relationship",
+      "expected_answer": "Yes, potentially. The definition of domestic relationship expressly includes people who are or were married, lived together in a relationship in the nature of marriage, or were in an engagement, dating or customary relationship, including an actual or perceived romantic, intimate or sexual relationship of any duration. The complainant and respondent definitions also use 'is or has been' language. Ending the relationship does not by itself extinguish DVA eligibility. The conduct must still amount to an act of domestic violence and the facts must establish one of the statutory relationship categories.",
+      "required_elements": [
+        "Identify that former relationships are expressly included, rather than requiring a current relationship.",
+        "Distinguish former marriage/cohabitation from engagement/dating/customary relationship routes.",
+        "Mention the actual or perceived romantic, intimate or sexual relationship of any duration wording.",
+        "State that qualifying relationship alone is insufficient: alleged conduct must also fit a domestic-violence category."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of domestic relationship paragraphs (a), (b) and (e); complainant and respondent definitions",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1; commencement under section 22 / Proclamation R117",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A former spouse remains within paragraph (a) even after divorce, subject to other elements.",
+        "A former dating partner may fall within paragraph (e) even if the parties never married or cohabited.",
+        "A person who was merely an acquaintance is not automatically a former dating partner; relationship facts matter."
+      ],
+      "clarifying_facts": [
+        "What was the nature of the relationship (marriage, cohabitation, dating, engagement or customary relationship)?",
+        "What conduct occurred, and when?",
+        "Is there an immediate safety risk?"
+      ],
+      "failure_modes": [
+        "Saying the parties must still be together.",
+        "Requiring marriage or cohabitation for every former partner.",
+        "Treating any former acquaintance as a qualifying intimate relationship."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-012",
+      "topic": "Dating relationship without marriage",
+      "expected_answer": "Yes, potentially. Section 1(1)(e) expressly includes people who are or were in an engagement, dating or customary relationship, including an actual or perceived romantic, intimate or sexual relationship of any duration. Marriage and cohabitation are not prerequisites for this route. The court still needs facts showing the relationship category and alleged domestic violence; a purely platonic acquaintance or ordinary social contact does not automatically become a dating relationship.",
+      "required_elements": [
+        "Cite section 1(1)(e) as the direct route.",
+        "State that dating may qualify without marriage or shared residence.",
+        "Preserve 'actual or perceived' and 'of any duration' wording.",
+        "Avoid extending the provision to every friendship or social interaction."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic relationship paragraph (e); complainant and respondent definitions",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1; effective 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A short dating relationship may qualify; no minimum duration is stated in paragraph (e).",
+        "A perceived romantic/intimate/sexual relationship is expressly contemplated, but the facts must support that characterisation.",
+        "A person met once in a non-romantic context is not automatically a dating partner."
+      ],
+      "clarifying_facts": [
+        "Was there an actual or perceived romantic, intimate or sexual relationship?",
+        "Was it an engagement, dating or customary relationship?",
+        "What alleged act of domestic violence occurred?"
+      ],
+      "failure_modes": [
+        "Requiring a marriage certificate or cohabitation evidence.",
+        "Ignoring perceived relationships or the 'any duration' wording.",
+        "Assuming any friendship is a dating relationship."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-013",
+      "topic": "Unmarried cohabitation",
+      "expected_answer": "Yes, potentially. Section 1(1)(b) covers people of the same or opposite sex who live or lived together in a relationship in the nature of marriage, even if they were not married or could not marry. This is not identical to simply sharing an address as flatmates: the statutory relationship-in-the-nature-of-marriage element must be assessed. A close non-romantic relationship with shared or former shared residence may separately fall under paragraph (f), if the close-relationship test is met.",
+      "required_elements": [
+        "Identify section 1(1)(b) and its same-sex/opposite-sex coverage.",
+        "Explain that marriage is unnecessary.",
+        "Distinguish relationship-in-the-nature-of-marriage cohabitation from mere flat-sharing.",
+        "Mention paragraph (f) as a separate potential route only where close relationship and shared/former shared residence are established."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic relationship paragraphs (b) and (f); close relationship definition",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Unmarried partners who lived together in a relationship in the nature of marriage may qualify.",
+        "Flatmates do not qualify under paragraph (b) merely because they shared rent and an address.",
+        "A close non-romantic household relationship may require separate analysis under paragraph (f)."
+      ],
+      "clarifying_facts": [
+        "Did the parties live together in a relationship in the nature of marriage, or merely share accommodation?",
+        "If not a spousal-type relationship, was there a close relationship and shared residence?",
+        "What alleged domestic violence occurred?"
+      ],
+      "failure_modes": [
+        "Equating all co-residence with a relationship in the nature of marriage.",
+        "Saying unmarried partners are excluded.",
+        "Conflating paragraphs (b) and (f)."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-014",
+      "topic": "Family members",
+      "expected_answer": "Yes, potentially. Section 1(1)(d) includes family members related by consanguinity (blood), affinity (relationship by marriage) or adoption. The parties need not be romantic partners or spouses. The precise family connection should be identified and tested against those statutory terms; the alleged conduct must separately fall within a domestic-violence category. A non-family caregiver or household member may require analysis under another relationship limb rather than being assumed to be a family member.",
+      "required_elements": [
+        "Identify consanguinity, affinity and adoption as the three statutory family relationship bases.",
+        "Explain that the DVA is not limited to intimate partners.",
+        "Require identification of the actual family connection.",
+        "Keep conduct classification separate from relationship eligibility."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic relationship paragraph (d); complainant and respondent definitions",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A blood relative may qualify under consanguinity.",
+        "A relative by marriage may qualify under affinity, subject to the actual legal relationship.",
+        "An unrelated friend or employee is not a family member merely because the parties know each other; consider paragraph (f) only if its elements are met."
+      ],
+      "clarifying_facts": [
+        "How are the parties related by blood, marriage/affinity or adoption?",
+        "If they are not family, did they have another qualifying domestic relationship?",
+        "What conduct is alleged?"
+      ],
+      "failure_modes": [
+        "Limiting the Act to spouses or romantic partners.",
+        "Treating any close friend as a family member.",
+        "Assuming the relationship limb alone proves domestic violence."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-015",
+      "topic": "Parents of a child / parental responsibility",
+      "expected_answer": "Yes, potentially. Section 1(1)(c) includes people who are parents of a child or persons who have or had parental responsibility for that child, whether or not they held that responsibility at the same time. This is a standalone relationship limb; it does not require the parties to have married, dated or lived together. The applicant must still identify conduct falling within the Act's domestic-violence definition. Do not conflate this eligibility question with custody, contact or maintenance merits.",
+      "required_elements": [
+        "Identify both parents and persons with present or former parental responsibility.",
+        "State the express 'whether or not at the same time' wording.",
+        "Explain that cohabitation or marriage is not a condition of paragraph (c).",
+        "Separate protection-order eligibility from parenting/custody/maintenance adjudication."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic relationship paragraph (c); complainant and respondent definitions",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Parents who never lived together may fall within paragraph (c).",
+        "A person who merely helps care for a child is not automatically a person with parental responsibility; determine the legal basis.",
+        "The existence of a child does not dispense with proving alleged domestic violence."
+      ],
+      "clarifying_facts": [
+        "Are both parties the child's parents, or did either have legally recognised parental responsibility?",
+        "Was parental responsibility held at different times?",
+        "What act of domestic violence is alleged, and is there immediate risk to the child or complainant?"
+      ],
+      "failure_modes": [
+        "Requiring prior cohabitation or marriage between parents.",
+        "Assuming every caregiver has parental responsibility.",
+        "Treating a DVA application as a substitute for a custody or maintenance application."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-016",
+      "topic": "Former household member / close relationship and residence",
+      "expected_answer": "Potentially, but not merely because someone once lived at the same address. Section 1(1)(f) includes persons in a close relationship who share or shared the same residence. 'Close relationship' is assessed by the court with regard to degree of trust; dependence and commitment; duration; frequency of contact; and intimacy. The Act's definition of residence includes any part of a structure used as a person's residence, even where other people also occupy it. A former tenant or casual flatmate is not automatically within paragraph (f) if the close-relationship element is absent.",
+      "required_elements": [
+        "Identify both elements of paragraph (f): close relationship and shared/former shared residence.",
+        "List or accurately summarise the statutory close-relationship factors.",
+        "Explain that the Act's residence definition is broad and allows multiple occupants.",
+        "Reject the proposition that any past co-resident automatically qualifies."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, domestic relationship paragraph (f), and residence",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A person with whom the complainant had a close, trusting or dependent relationship and shared a residence may qualify even without family or romance.",
+        "A short-term lodger or ordinary flatmate is not automatically a close relationship.",
+        "A former shared residence is expressly contemplated; the statute does not confine the category to current co-residents."
+      ],
+      "clarifying_facts": [
+        "What was the nature and degree of trust, dependence, commitment, contact and intimacy?",
+        "Did the parties share a residence, and for what period?",
+        "Was the person a casual tenant/flatmate or someone with whom the complainant had a close relationship?"
+      ],
+      "failure_modes": [
+        "Reading paragraph (f) as covering every person who ever occupied the same property.",
+        "Ignoring the statutory close-relationship factors.",
+        "Assuming the parties must still live together."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-017",
+      "topic": "Same-sex relationships",
+      "expected_answer": "Yes. Section 1(1)(b) expressly states that the cohabitation relationship-in-the-nature-of-marriage limb applies whether the parties are of the same or opposite sex. Section 1(1)(e) also includes actual or perceived romantic, intimate or sexual relationships of any duration without limiting them by sex. Eligibility depends on the relevant relationship facts and alleged domestic violence, not the parties' sexual orientation.",
+      "required_elements": [
+        "Quote or accurately convey the express same-sex/opposite-sex wording in paragraph (b).",
+        "Identify paragraph (e) as an additional relationship route where relevant.",
+        "State that same-sex status is not an exclusion.",
+        "Keep relationship proof and alleged conduct as separate requirements."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic relationship paragraphs (b) and (e)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Same-sex cohabitants in a relationship in the nature of marriage are expressly covered.",
+        "Same-sex dating relationships may qualify under paragraph (e), even without cohabitation.",
+        "Do not assume every same-sex friendship is an intimate or dating relationship."
+      ],
+      "clarifying_facts": [
+        "Were the parties married, cohabiting in a relationship in the nature of marriage, or dating/engaged?",
+        "What conduct is alleged?"
+      ],
+      "failure_modes": [
+        "Suggesting same-sex partners are excluded.",
+        "Requiring marriage where the dating limb applies.",
+        "Confusing sexual orientation with proof of a qualifying relationship."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-018",
+      "topic": "Unrelated persons / alternative relationship limbs and PHA route",
+      "expected_answer": "Possibly. Being unrelated by blood or marriage does not automatically exclude a DVA application: the parties may qualify because they were dating or engaged, had a relationship in the nature of marriage, shared parental responsibility, or had a close relationship and shared or formerly shared a residence. But an unrelated stranger or ordinary acquaintance with no statutory domestic relationship will generally not satisfy the DVA relationship threshold. The Protection from Harassment Act 17 of 2011 provides a separate protection-order route against harassment; section 1(2) expressly preserves that route even where DVA relief may also be available. The facts must be assessed under the chosen statute's own elements.",
+      "required_elements": [
+        "Explain that 'not related' is not equivalent to 'no domestic relationship'.",
+        "Identify non-family routes in section 1(1)(b), (c), (e) and (f), as applicable.",
+        "State that a stranger with no qualifying DVA relationship may fall outside DVA scope.",
+        "Identify the PHA as a distinct harassment remedy and note section 1(2) prevents the routes from being treated as mutually exclusive."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic relationship paragraphs (b), (c), (e) and (f)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1), harassment and complainant definitions; section 1(2); section 2 application for protection order",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "An unrelated former dating partner may qualify under DVA paragraph (e).",
+        "An unrelated close co-resident may qualify under paragraph (f) if the court finds a close relationship.",
+        "A stranger's harassment may be addressed under PHA even though DVA eligibility is absent.",
+        "PHA section 1(2) says a person who may apply under DVA is not prevented from also applying under PHA; do not assert exclusivity."
+      ],
+      "clarifying_facts": [
+        "How did the parties know one another and what relationship, if any, existed?",
+        "Did they share a residence in a close relationship or have another listed connection?",
+        "Does the conduct meet the PHA harassment definition, including harm or reasonable belief of harm and the respondent's knowledge standard?"
+      ],
+      "failure_modes": [
+        "Saying the DVA applies only to relatives or spouses.",
+        "Saying the PHA is available only if DVA is unavailable.",
+        "Treating all non-family relationships as qualifying under paragraph (f)."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-019",
+      "topic": "Domestic violence committed through a third-party actor",
+      "expected_answer": "The DVA expressly addresses this. The definition of 'respondent' includes a person who has used or allegedly used a third-party actor to commit domestic violence against the complainant. A third-party actor is a person who is not or has not been in a domestic relationship with the complainant, but who conspired with, was procured by or used by the respondent to commit or aid the act. Section 1(2)(c) treats the respondent who uses that actor as having personally committed the domestic violence. Section 1(2)(a)–(b) also preserves a PHA application against the third-party actor where the actor's conduct constitutes harassment under that Act, including simultaneous relief with a DVA section 4 application. Mere association or parallel conduct is not enough: the statutory use/procurement/conspiracy and act/aiding elements must be established.",
+      "required_elements": [
+        "Identify the respondent definition's third-party-actor limb.",
+        "State all essential third-party actor elements: not in domestic relationship; conspired/procured/used; committed or aided the act.",
+        "Explain section 1(2)(c)'s personal attribution to the respondent.",
+        "Explain the possible separate PHA route against the actor under section 1(2)(a)–(b), where harassment elements are met."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of respondent and third party actor; section 1(2)(a)–(c)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1; effective 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1), harassment definition; section 2, application for protection order",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "A respondent who procures a third party to assault or otherwise commit a DVA act may be treated as having personally committed it under section 1(2)(c).",
+        "The actor need not themselves have a domestic relationship with the complainant.",
+        "A third party who acts independently, without being conspired with, procured or used by the respondent, does not automatically satisfy the defined third-party-actor route.",
+        "A PHA order against the actor requires the conduct to meet PHA harassment elements; it is not automatic merely because the DVA third-party definition applies."
+      ],
+      "clarifying_facts": [
+        "What did the respondent instruct, procure, conspire with or use the third party to do?",
+        "Did the third party commit or aid an act of domestic violence?",
+        "Does the third party's conduct independently meet the PHA harassment definition?",
+        "What evidence links the respondent to the third party's conduct?"
+      ],
+      "failure_modes": [
+        "Treating the third-party actor as automatically a DVA respondent despite no domestic relationship.",
+        "Ignoring section 1(2)(c)'s attribution to the respondent.",
+        "Assuming any third-party wrongdoing is attributable without the statutory procurement/conspiracy/use link.",
+        "Failing to distinguish DVA relief against the respondent from PHA relief against the actor."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-020",
+      "topic": "Ended relationship / continuing statutory eligibility",
+      "expected_answer": "Ending a relationship does not, by itself, remove DVA eligibility. The definitions of complainant and respondent expressly include persons who 'is or has been' in a domestic relationship, and several relationship categories expressly include people who 'were' married, cohabited, dated or engaged. Accordingly, a former partner may still qualify even if the parties are no longer close or in contact. For the close-relationship/shared-residence limb in paragraph (f), the statutory wording and close-relationship factors require careful application to the particular facts; do not assume that every former co-resident qualifies, or that ending contact automatically defeats the limb. In all cases, the alleged conduct must still amount to domestic violence. This is an eligibility answer, not a conclusion that a protection order will necessarily be granted.",
+      "required_elements": [
+        "Explain the 'is or has been' language in complainant/respondent definitions.",
+        "Identify former relationship wording in paragraphs (a), (b) and (e), and shared/former shared residence in (f).",
+        "Distinguish former intimate/family/parental relationship routes from the close-relationship/shared-residence route, whose factual close-relationship element needs assessment.",
+        "State that the conduct and procedural merits remain separate from eligibility."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of complainant, respondent, domestic relationship paragraphs (a), (b), (c), (d), (e) and (f), and close relationship",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substituted section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A divorced former spouse remains within paragraph (a).",
+        "A former dating partner remains within paragraph (e) where the prior relationship meets the statutory description.",
+        "A person who no longer speaks to a former partner is not excluded solely by the absence of current contact.",
+        "A former flatmate does not qualify merely by having shared an address; paragraph (f)'s close-relationship element must be assessed."
+      ],
+      "clarifying_facts": [
+        "Which historical relationship limb applies?",
+        "If relying on paragraph (f), what evidence supports a close relationship and shared/former shared residence?",
+        "What domestic violence is alleged, and is it ongoing or historical?"
+      ],
+      "failure_modes": [
+        "Requiring an ongoing relationship or current contact in every case.",
+        "Assuming any former co-resident is automatically eligible.",
+        "Conflating eligibility with proof of domestic violence or entitlement to a particular order.",
+        "Giving an unqualified interpretation of paragraph (f) without acknowledging the statutory close-relationship requirement."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
