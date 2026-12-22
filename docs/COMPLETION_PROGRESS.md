@@ -2693,3 +2693,17 @@ Commits: `88a68b1` (Python validation), `9e5f434` (Python tests), `a5c54a7` (bro
 **Exact-head verification:** Assistant corpus CI [run 51032507366](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51032507366) passed on code commit `e3ecaca9644ea69101d81bb858b673008d7ad1af`. It passed 19 corpus tests, 15 Python search tests and 9 browser-client tests; seed validation passed; the five-case benchmark remained at positive Recall@1 1.0, MRR 1.0 and negative false-positive rate 0.0; and two independently generated corpus/index/manifest sets compared byte-for-byte. These benchmark figures remain fixture-only. The exact-posting integrity increment is technically verified.
 
 **Scope and legal status:** no seed text or legal assertion was changed. The corpus remains experimental, not independently reviewed and not currentness-certified. This integrity check does not close A1/A2 or authorise production use.
+
+
+### Python/browser search parity harness (22 December 2026)
+
+Added a shared conformance fixture and automated cross-runtime response comparison:
+
+- `assistant/search/parity-cases.json` defines six identical requests for both runtimes: exact section reference, lexical provision-path/body retrieval, pre-commencement historical exclusion, post-commencement unknown-end warning, and unrelated-domain negative query.
+- `assistant/search/run_python_parity.py` and `assistant/browser/tests/run-parity.mjs` execute the fixture against the same built corpus and index.
+- `assistant/search/compare_parity.py` compares complete JSON response values, not merely top-ranked provision IDs. This covers scores, result order, matched fields, explanations, legal-review and temporal metadata, and warnings.
+- `.github/workflows/assistant-corpus.yml` now builds one shared parity corpus, captures both outputs and fails if they differ.
+
+Commits: `415c6cd` (fixture), `8cfb60a` (Python runner), `08313b6` (JavaScript runner), `cb83aa1` (comparator), `68870b3` (CI integration).
+
+**Verification status:** implementation is committed. Exact-head CI result is pending; do not treat the parity harness as verified until the workflow passes. This is runtime conformance over six fixed requests, not a legal correctness test or broad retrieval-quality evaluation.
