@@ -2990,3 +2990,16 @@ Implemented the first production-delivery tranche of the assistant knowledge-bui
 **Verification:** exact-head Assistant corpus validation passed in [run 51147372665](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372665): corpus suite 20 tests; search/resolver suite 24 tests; browser and SLM suites; MiniSearch evaluation; Python/JavaScript parity; retrieval benchmark; seed validation; and deterministic double-build. Exact-head Pages validation and deployment passed in [run 51147372663](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372663). The deployed artifact includes the immutable manifest-addressed corpus and index assets.
 
 **Remaining Phase 1 work:** add a pre-generated serialised MiniSearch asset as an explicitly experimental bundle component; broaden independently labelled relevance and adversarial fixtures; and, if useful, separate validation/build from deployment with an explicit Actions artifact hand-off. Phase 2 embeddings remain gated on model/language/quality benchmarking. The corpus remains experimental, not independently legally reviewed and not currentness-certified.
+## A5 section 6(6)(a) clerk qualification link — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “clerk of the court”; s 6(6)(a). **Source:** Act 14 of 2021 s 11, amending DVA s 6, Government Gazette 45824, printed pp. 40–42; commencement of s 6 on 14 April 2023 under Proclamation R.117 of 2023. The source collation and section 6 model remain the controlling text/model records.
+
+**Gap:** section 6 final-order administration already represented the clerk's immediate forwarding duty, separately from service on the respondent and complainant. However, the section 1 appointed-clerk / appointed-assistant-clerk qualification was not explicitly tied to the actor performing that forwarding.
+
+**Implementation:** added Section6ClerkForwardingDefinitionLink and Section6ClerkForwardingDefinitionLinkedCompliant in DomesticViolence/WholeAct.lean. The link requires IsDvaClerkOfCourt, the existing section 6 final-order administration compliance, and explicit same-qualified-clerk correspondence when a final order has issued. Projection theorems expose the qualification and the linked forwarding obligation.
+
+**Regressions:** added positive qualification and forwarding projections plus a negative case showing that an unqualified person cannot satisfy the linked clerk duty.
+
+**Scope boundary:** this is only the s 6(6)(a) clerk-forwarding link. It does not collapse forwarding into party service, and deliberately does not connect s 6(6)(b) repository capture to section 6A commencement. No external Sheriffs Act, Criminal Procedure Act or Magistrates' Courts Act rules were added.
+
+**Code commits:** fd974158363066e70d7713119f77bc79ca8e3c10 (typed link); 4777ab04d424b1be31742dd87a19ec9a942c2eb9 (regressions). Exact-head CI status is to be recorded after the run completes. A5 remains PARTIAL; A1/A2 source reconstruction, A3 section 6A commencement and independent South African legal review remain open.
