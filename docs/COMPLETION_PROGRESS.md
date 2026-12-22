@@ -2974,3 +2974,19 @@ The assistant retrieval work is now tracked as a multi-phase knowledge-build pip
 **Baseline audit:** the repository already generates deterministic corpus, inverted lexical index and SHA-256 manifest; the browser validates corpus/index compatibility and reconstructs the lexical posting projection; CI validates, double-builds, checks Python/browser parity and deploys static Pages assets. MiniSearch 7.2.0 is currently a CI-only experiment, not a deployed index or production dependency. Therefore the milestone does not falsely classify existing capabilities as unimplemented, nor does it claim semantic embeddings or derived knowledge graphs exist.
 
 **Next implementation tranche:** Phase 1: content-addressed immutable lexical assets, manifest-declared asset paths/checksums/compatibility, browser manifest-first loading, optional serialised MiniSearch experimental asset, corruption/compatibility tests, and verified Pages publication. BM25F remains the production fallback. Semantic embeddings, knowledge graphs and incremental browser caches remain explicitly deferred until their prerequisites and acceptance criteria are met.
+
+
+### Phase 1 lexical bundle implementation — 22 December 2026
+
+Implemented the first production-delivery tranche of the assistant knowledge-build milestone in [docs/assistant/KNOWLEDGE_BUILD_PIPELINE.md](assistant/KNOWLEDGE_BUILD_PIPELINE.md).
+
+- The corpus builder now emits content-addressed immutable corpus and BM25F index assets under `releases/<corpus-sha256>/`, retaining compatibility-path copies during migration.
+- Manifest version 1.1.0 records asset paths, media types, SHA-256 checksums, byte lengths, corpus versions, index format and analyser metadata, plus the release identifier.
+- Added the JSON Schema contract at `assistant/contracts/knowledge-manifest.schema.json`.
+- Browser loading is now manifest-first: it rejects unsupported versions and unsafe paths, verifies asset size and checksum, checks corpus-version consistency, and then runs the existing full structural/provenance validation.
+- Added tests for manifest schema conformance, deterministic release IDs, immutable output copies, browser asset resolution, checksum tampering and Pages artifact inclusion.
+- Production retrieval remains BM25F. MiniSearch remains a CI-only experiment; no semantic embeddings, vector store, knowledge graph or browser IndexedDB cache is claimed as implemented.
+
+**Verification:** exact-head Assistant corpus validation passed in [run 51147372665](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372665): corpus suite 20 tests; search/resolver suite 24 tests; browser and SLM suites; MiniSearch evaluation; Python/JavaScript parity; retrieval benchmark; seed validation; and deterministic double-build. Exact-head Pages validation and deployment passed in [run 51147372663](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372663). The deployed artifact includes the immutable manifest-addressed corpus and index assets.
+
+**Remaining Phase 1 work:** add a pre-generated serialised MiniSearch asset as an explicitly experimental bundle component; broaden independently labelled relevance and adversarial fixtures; and, if useful, separate validation/build from deployment with an explicit Actions artifact hand-off. Phase 2 embeddings remain gated on model/language/quality benchmarking. The corpus remains experimental, not independently legally reviewed and not currentness-certified.
