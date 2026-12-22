@@ -167,19 +167,17 @@ def Section4AWindowPermitted (f : Section4AApplicationFacts) : Prop :=
 def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
   f.complainantAndRespondentShareJointResidence ∧
     Section4AWindowPermitted f ∧
-    f.prescribedFormAndManner ∧ f.courtHasJurisdiction
-
-/-- Section 4A(2): an otherwise eligible application is procedurally lodged
-only when the selected statutory filing channel was actually used. -/
-def Section4AApplicationLodgementCompliant
-    (f : Section4AApplicationFacts) : Prop :=
-  Section4AApplicationPermitted f ∧
+    f.prescribedFormAndManner ∧ f.courtHasJurisdiction ∧
     Section4ALodgementCompliant f.lodgement
 
+/-- Section 4A(2): a compliant application must actually use the selected
+statutory filing channel, not merely name one. -/
 theorem section4a_application_must_use_selected_lodgement_route
     (f : Section4AApplicationFacts)
-    (h : Section4AApplicationLodgementCompliant f) :
-    Section4ALodgementCompliant f.lodgement := h.2
+    (h : Section4AApplicationPermitted f) :
+    Section4ALodgementCompliant f.lodgement := by
+  rcases h with ⟨_, _, _, _, hLodgement⟩
+  exact hLodgement
 
 theorem section4a_application_requires_joint_residence
     (f : Section4AApplicationFacts) (h : Section4AApplicationPermitted f) :
