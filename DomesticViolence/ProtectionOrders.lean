@@ -231,8 +231,11 @@ structure Section8BreachAssessmentFacts where
   insufficientGroundsDecisionMaker : OpenTexturedDecisionMaker
   prescribedWrittenNoticeHandedToRespondent : Prop
   prescribedWrittenNoticeImmediatelyHandedToRespondent : Prop
-  respondentIdentityAndAppearanceParticularsIncluded : Prop
-  noticeImportExplainedAndCertified : Prop
+  writtenNoticeInPrescribedForm : Prop
+  respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified : Prop
+  courtAndAppearanceDateAndTimeSpecified : Prop
+  section17_1_aChargeSpecified : Prop
+  memberSignedCertificateOfHandingAndExplanation : Prop
   duplicateOriginalImmediatelyForwardedToClerk : Prop
 
 def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :=
@@ -243,13 +246,18 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered ∧
       ((f.reasonableSuspicionAssessment.SAPSMemberDetermined →
-          f.memberImmediatelyArrestsRespondent) ∧
+          (f.memberImmediatelyArrestsRespondent ∧
+            ¬ f.prescribedWrittenNoticeHandedToRespondent)) ∧
         (f.insufficientGroundsForArrest →
           (f.insufficientGroundsDecisionMaker = .sapsMember ∧
+            ¬ f.memberImmediatelyArrestsRespondent ∧
             f.prescribedWrittenNoticeHandedToRespondent ∧
             f.prescribedWrittenNoticeImmediatelyHandedToRespondent ∧
-            f.respondentIdentityAndAppearanceParticularsIncluded ∧
-            f.noticeImportExplainedAndCertified ∧
+            f.writtenNoticeInPrescribedForm ∧
+            f.respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified ∧
+            f.courtAndAppearanceDateAndTimeSpecified ∧
+            f.section17_1_aChargeSpecified ∧
+            f.memberSignedCertificateOfHandingAndExplanation ∧
             f.duplicateOriginalImmediatelyForwardedToClerk)) ∧
         (f.reasonableSuspicionAssessment.SAPSMemberDetermined ∨
           f.insufficientGroundsForArrest) ∧
