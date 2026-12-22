@@ -74,4 +74,4 @@ The section 6 administration predicate in DomesticViolence/FinalOrders.lean now 
 
 **DVA anchors:** s 1(1) definitions of “clerk of the court”, “sheriff” and “peace officer”; ss 5(3)(a), 6(5), 13(1)(a).  
 **Checklist:** A5.  
-**Boundary:** the service-event identity correspondence is represented as an explicit proposition-valued input; the model does not infer from an aggregate service flag which person performed the service. External qualification rules remain evidence inputs. A5 remains partial pending full use reconciliation and external-version intervals. Exact-head CI result is recorded in docs/COMPLETION_PROGRESS.md.
+**Boundary:** the service-event identity correspondence is represented as an explicit proposition-valued input; the model does not infer from an aggregate service flag which person performed the service. External qualification rules remain evidence inputs. A5 remains partial pending full use reconciliation and external-version intervals. Exact-head CI passed in run 51036752145 for code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; the subsequent documentation commits do not alter Lean source.
