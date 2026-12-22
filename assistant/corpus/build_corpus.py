@@ -67,7 +67,7 @@ def build_artifacts(corpus: dict[str, Any], schema: dict[str, Any], source_revis
     index = {
         "index_format_version": "1.0.0",
         "corpus_version": built["corpus_version"],
-        "analyser": {"name": "unicode-word-casefold", "version": "1.0.0"},
+        "analyser": {"name": "unicode-word-lowercase", "version": "1.0.0"},
         "documents": documents,
         "postings": {
             token: sorted(entries, key=lambda item: (item["document_id"], item["field"]))
