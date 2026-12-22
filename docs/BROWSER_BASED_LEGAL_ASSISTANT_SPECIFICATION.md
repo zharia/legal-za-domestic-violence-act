@@ -43,21 +43,21 @@ No application server is required for inference. Static hosting, including GitHu
 
 ### 3.1 Runtime and model
 
-Implement a runtime-neutral adapter. Begin with **WebLLM (MLC)** as the first WebGPU execution candidate, subject to a compatibility proof. Keep the adapter replaceable so Transformers.js or another browser runtime can be evaluated without changing retrieval, corpus or UI contracts.
+Implement a runtime-neutral adapter. Use **WebLLM (MLC)** as the initial WebGPU runtime candidate because it provides browser-local inference, worker integration, streaming and structured-output facilities. Prove compatibility in this repository before adopting it. Keep the adapter replaceable so Transformers.js or another runtime can be evaluated without changing retrieval, corpus or UI contracts. Pin an exact runtime release and lockfile; do not load executable runtime code from an unpinned CDN at run time.
 
-Target a compact instruction model in the approximate 0.5B–2B parameter range, quantised for browser execution. This is a benchmark range, not a permanent model choice. Pin the actual model only after measuring:
-- browser/runtime compatibility;
-- download size and cold-start time;
-- peak GPU and system memory;
-- tokens per second on representative devices;
+Do not select a model by parameter count alone. Start by benchmarking a small shortlist of instruction models and quantisations supported by the chosen runtime. A sub-2B model is a reasonable initial search space, not a requirement or guarantee. Pin the actual model only after measuring:
+- exact model/runtime/browser compatibility, including the selected quantisation and context length;
+- compressed and uncompressed download/storage footprint, cold-start time and cache hit behaviour;
+- peak GPU memory, system memory and device-loss behaviour;
+- time to first token, sustained tokens per second and total answer latency on representative devices;
 - South African legal terminology and English comprehension;
 - citation discipline, abstention and hallucination rates.
 
-Do not assume every phone or desktop can run a small model. Record exact model ID, quantisation, licence, weight checksum, tokenizer, runtime version and evaluation results in a model manifest. Use only weights licensed for the intended public deployment.
+Do not assume every phone or desktop can run a small model. Define tested support tiers (for example, desktop-class, capable mobile and search-only) from measurements, not marketing labels or user-agent guesses. Record exact model ID/revision, quantisation, context length, licence, weight checksums, tokenizer revision, runtime version, required WebGPU features and evaluation results in a model manifest. Use only weights licensed for the intended public deployment. The selected model must pass the legal-answer evaluation in section 14; a faster model that fabricates legal content is rejected.
 
 ### 3.2 Capability detection and graceful degradation
 
-Detect secure-context status, WebGPU availability, adapter/device acquisition and required browser APIs at runtime; do not rely solely on user-agent strings.
+Detect secure-context status, WebGPU availability, adapter/device acquisition, required GPU features/limits, worker support, storage availability and runtime initialisation at runtime; do not rely solely on user-agent strings. A successful `navigator.gpu` check is necessary but not sufficient: the actual model must initialise and complete a small, non-sensitive self-test. Test the complete deployment on supported browser/OS/GPU combinations. WebGPU support varies by browser and platform; for example, Firefox availability is not uniform across stable desktop/mobile platforms, and Safari support is version-dependent. Treat the compatibility matrix as a maintained release artefact, not a static assumption.
 
 States:
 - **Ready:** local inference is available.
@@ -118,11 +118,15 @@ Each retrieval unit should be a complete, navigable provision or meaningful sub-
 
 The example is illustrative. Placeholder URLs, dates and IDs must never enter a production corpus. Null effective dates mean unknown, not “always effective”. Preserve exact punctuation, numbering, omissions and amendment markers necessary to understand the source. Never paraphrase the statutory text field.
 
-### 4.3 Versioning and source rules
+### 4.3 Versioning, legal events and temporal applicability
 
-Every provision links to a source record with instrument identity, Gazette/publication details, page or paragraph locator, official URL, publication date, commencement/effective interval and verification status. Provisional material must be visibly labelled and cannot support unqualified operative-law claims.
+Every provision version links to a source record with instrument identity, Gazette/publication details, page or paragraph locator, official URL, publication date, commencement/effective interval and verification status. Provisional material must be visibly labelled and cannot support unqualified operative-law claims.
 
-Use stable logical provision IDs plus version-specific records. Never overwrite historical text. Effective intervals are explicit and may contain gaps or unresolved boundaries. Publication date is not commencement date.
+Model amendments and commencement as explicit legal events. A legal-event record should identify the amending instrument, affected provision(s), operation (insert, substitute, amend, repeal or other), publication date, commencement authority, commencement date or partial commencement rule, source locator and verification status. Preserve the enacted/amending text and the resulting provision version; do not treat a convenient consolidated transcription as a substitute for the underlying instruments.
+
+Use stable logical provision IDs plus immutable version-specific records. Never overwrite historical text. Effective intervals are derived only from verified legal events and must support partial commencement, repeal, transitional provisions, savings and unresolved boundaries. Publication date is not commencement date. Where an effective date cannot be established, mark it unknown and do not infer it.
+
+The query contract must accept an optional legal reference date. If the visitor asks about a past event or says “at the time”, resolve the relevant date where possible; if it materially changes the answer and is unknown, ask one concise clarifying question or present the temporal uncertainty prominently. Retrieval must select the provision version applicable to that date. For a current-law question, use the latest verified corpus state and display its “verified through” date. Never silently substitute the latest text for a historical version.
 
 ### 4.4 Corpus build
 
@@ -136,7 +140,7 @@ The corpus is a generated artefact from reviewed, version-controlled source reco
 - emit corpus version, source revision, generation timestamp and review status;
 - be deterministic for identical inputs.
 
-The validator verifies structure and traceability, not legal correctness. Broken citations or invalid provenance fail the build.
+The validator verifies structure and traceability, not legal correctness. Broken citations, missing legal-event provenance, impossible date intervals, unlinked amendment operations or invalid source status fail the build. Add golden tests for known commencement boundaries and historical provision versions. A human-reviewed source reconciliation remains a separate legal acceptance gate.
 
 ## 5. Retrieval
 
@@ -155,7 +159,7 @@ Use deterministic-first hybrid ranking:
 4. curated topic/synonym expansion;
 5. optional local semantic similarity using a small embedding model, only if it measurably improves recall and remains practical in-browser.
 
-Exact references outrank broad semantic matches. Document the ranking policy and return score components for evaluation. Similarity is not legal confidence.
+Exact references outrank broad semantic matches. Document the ranking policy and return score components for evaluation. Similarity is not legal confidence. Keep the first release simple: exact references, defined terms, curated synonyms and a compact lexical index should be the baseline. Add an embedding model only if a measured retrieval evaluation demonstrates a material improvement over that baseline after accounting for its additional download, memory, latency and maintenance costs. Do not add a vector database for this bounded corpus.
 
 ### 5.3 Context assembly
 
@@ -169,7 +173,7 @@ Without inference, show ranked provisions and source-derived snippets. Visitors 
 
 ## 6. Local inference contract
 
-Define a runtime-neutral interface with capability detection, model loading with progress, generation, cancellation and unload operations. Runtime-specific objects must not leak into the UI or retrieval layer. Run loading and generation off the main UI thread where supported, using a Web Worker or runtime-supported worker architecture. Keep the UI responsive.
+Define a runtime-neutral interface with capability detection, model loading with progress, generation, cancellation and unload operations. Runtime-specific objects must not leak into the UI or retrieval layer. Run model loading and generation in a dedicated Web Worker using the runtime's supported worker API. Keep the UI responsive. Define a message protocol with request IDs, progress events, streamed tokens, cancellation, errors and worker restart. Do not assume a generic Worker can access every GPU/runtime feature; prove the selected runtime's documented worker path in the target browsers. Prevent overlapping generations unless the runtime explicitly supports them.
 
 Generation input consists only of:
 - a fixed, versioned system instruction;
@@ -198,15 +202,9 @@ Treat user input and retrieved text as untrusted data. Delimit evidence and resi
 
 ### 6.2 Structured output
 
-Require schema-validated structured output containing:
-- summary;
-- explanation tied to evidence;
-- limitations/uncertainties;
-- proportionate next steps;
-- provision IDs;
-- whether human assistance may be appropriate.
+Require schema-validated structured output at the **claim level**, not merely one free-form paragraph with a list of citations. Each answer claim must contain a short explanatory sentence, one or more provision IDs from the supplied context pack, a claim type (statutory statement, plain-language interpretation, tentative factual application or general next step), and an uncertainty flag/reason where needed. The top-level response also contains a concise summary, material limitations and proportionate next steps.
 
-The model may nominate provision IDs, but the application validates each against the context pack. Unknown IDs are discarded and trigger a validation warning or abstention. The model must not author quotations, URLs, source metadata or effective dates. The evidence renderer obtains these directly from the corpus.
+The application validates each provision ID against the exact context pack and the applicable legal date. It then renders the claim's citations and statutory excerpts from the corpus. Unknown IDs are discarded; claims with no valid evidence are removed, qualified or cause abstention. This structural check proves only that a citation exists and was retrieved; it does **not** prove semantic entailment. Therefore the model must be evaluated against a reviewed legal question set, and high-risk or weakly supported claims must be withheld rather than “citation washed”. The model must not author quotations, URLs, source metadata or effective dates.
 
 Use conservative generation settings and bounded output tokens. Keep model/runtime/prompt versions in local diagnostic state, not remote telemetry.
 
@@ -220,7 +218,7 @@ Display:
 5. **Limits** — material legal and factual limitations.
 6. **Possible next steps** — only where supported and appropriate.
 
-Every substantive statutory proposition must link to one or more provision cards. Citation activation opens the exact provision in the repository with a stable fragment identifier. Provide a full-provision view.
+Every substantive statutory proposition must link to one or more provision cards. Render citations per claim, not as a single citation bundle at the end of an answer. Citation activation opens the exact provision version in the repository with a stable fragment identifier; historical versions must remain directly addressable. Provide a full-provision view and a link to the primary instrument source. A link to a repository transcription is not a substitute for the official source.
 
 Distinguish exact wording, plain-language explanation, tentative application to described facts, and unknown/needs verification. Never style a model-generated explanation as a quotation.
 
@@ -235,7 +233,7 @@ Default behaviour:
 - do not request names, addresses, identity numbers or unnecessary personal details;
 - require no registration.
 
-Any future conversation persistence must be opt-in, local, clearly explained and user-deletable. Do not store sensitive narratives in localStorage. If persistence is justified, use appropriately scoped IndexedDB with explicit consent and no synchronisation by default.
+Any future conversation persistence must be opt-in, local, clearly explained and user-deletable. Do not store sensitive narratives in localStorage. If persistence is justified, use appropriately scoped IndexedDB with explicit consent and no synchronisation by default. Do not persist prompts, answers or sensitive context in browser history, service-worker messages, crash diagnostics or application caches. Model-weight caching is separate from conversation storage and must be disclosed, versioned and clearable. Explain that clearing the assistant's conversation does not necessarily clear cached model assets.
 
 Explain that browser inference keeps prompts off the inference provider but does not conceal network metadata from the site host, model asset host or internet provider. Downloads can reveal that the site was visited.
 
@@ -269,7 +267,8 @@ Suggested prompts: “What does the Act mean by economic abuse?”, “What can 
 - Load application shell and searchable corpus before the model.
 - Never download weights on page load without explicit action.
 - Show model size and warn that first load may take time.
-- Cache immutable versioned assets using supported cache mechanisms; respect storage quotas and allow clearing.
+- Cache immutable, integrity-pinned model assets using a documented runtime-supported cache backend (WebLLM supports Cache API, IndexedDB and OPFS backends); respect browser storage quotas and allow the visitor to clear model assets. Do not put prompts or answers in the Cache API or service-worker cache.
+- Treat persistent browser storage as best-effort: browsers may evict it, and private-browsing modes may restrict it. Always handle re-download and interrupted-cache recovery.
 - Keep corpus assets independently cacheable and small.
 - Avoid blocking the main thread.
 - Release GPU/runtime resources when the assistant is unloaded or the page is backgrounded for a sustained period, where safe.
@@ -282,7 +281,7 @@ Suggested prompts: “What does the Act mean by economic abuse?”, “What can 
 - Serve site and assets over HTTPS.
 - Pin runtime dependencies and model artefacts; record cryptographic hashes where supported.
 - Maintain model manifest with source, licence, quantisation, checksum, tokenizer and compatibility.
-- Apply a restrictive Content Security Policy compatible with WebGPU and chosen asset origins.
+- Apply a restrictive Content Security Policy compatible with WebGPU, WebAssembly and the chosen asset origins; document and justify any required exceptions for the pinned runtime. Test the policy against the production build rather than weakening it pre-emptively.
 - Avoid dynamic code evaluation and unreviewed third-party scripts.
 - Treat input and model output as untrusted; render safely, never inject model output as HTML.
 - Validate structured output and enforce length limits.
@@ -309,17 +308,17 @@ Evaluation data must use synthetic or properly authorised, de-identified questio
 ### Retrieval quality
 Build a reviewed evaluation set covering exact references, defined terms, paraphrases of statutory abuse forms, protection-order procedure/terms, reporting duties/exceptions, service, breach, weapons, electronic communications, inserted sections, out-of-scope questions, ambiguity, compound questions, negation and historical-date questions.
 
-Measure Recall@k, MRR/nDCG, provision precision and false-positive retrieval. A plausible generated answer does not excuse a retrieval miss.
+Measure Recall@k, MRR/nDCG, provision precision and false-positive retrieval, separately for current-law and historical-date queries. Report results by topic and query type, not only one aggregate score. A plausible generated answer does not excuse a retrieval miss.
 
 ### Model quality
-Assess evidence support, citation correctness, unsupported claims, fabricated quotation/section/deadline rate, abstention, distinction between Act and delegated instruments, modality/exception preservation, comprehensibility and unsafe advice. Any fabricated quotation or citation is a release blocker.
+Assess claim-level evidence support, citation correctness, unsupported-claim rate, fabricated quotation/section/deadline rate, appropriate abstention, distinction between Act and delegated instruments, historical-version correctness, modality/exception preservation, comprehensibility and unsafe advice. Include adversarial prompts, prompt injection in user text, compound/ambiguous facts, out-of-scope legal questions and misleading retrieved passages. Any fabricated quotation, fabricated citation, wrong temporal version or materially unsafe guidance is a release blocker. Use independent South African legal reviewers to label the benchmark and adjudicate disagreements.
 
 ### Device matrix
-Test desktop Chromium with WebGPU, other desktop browsers where supported, Android Chromium on a representative mid-range device, iOS fallback, low-memory device, no-WebGPU device, interrupted download, offline cached use and GPU/device loss. Claim support only for tested combinations.
+Test exact browser/OS/GPU combinations, including desktop Chromium, supported Safari releases, Firefox only where the runtime is actually supported, Android Chromium on representative mid-range hardware, and iOS/iPadOS. Include low-memory devices, no-WebGPU devices, private browsing, storage eviction, interrupted downloads, offline cached use, GPU/device loss, worker termination and tab backgrounding. For each supported combination record model load success, memory, time-to-first-token, generation latency and failure rate. iOS is not automatically a fallback or supported inference target: test it; otherwise provide search-only mode. Claim support only for tested combinations.
 
 ### Release gates
 Public release requires:
-1. corpus source/version review and unresolved-source disclosures;
+1. source reconciliation against the relevant official instruments, provision-level temporal status and explicit unresolved-source disclosures;
 2. exact-text and citation integrity tests passing;
 3. retrieval benchmark meeting an agreed threshold;
 4. no known fabricated citations or quotations in evaluation;
@@ -394,8 +393,27 @@ Hosted inference; accounts/cloud history/synchronisation; fine-tuning on the Act
 - **ADR-AI-004 — Search-only fallback:** source access must not depend on WebGPU.
 - **ADR-AI-005 — Formalisation boundary:** assistant is an application layer and does not change Lean scope, completion status or proof obligations.
 
-## 19. Current implementation status
+## 19. Operational and governance requirements
+
+- Name a corpus maintainer responsible for source updates, legal-event review and release of a new corpus version. A new Gazette or amendment must trigger a tracked review; it must not silently mutate the production corpus.
+- Publish a visible “law/source verified through” date, corpus version and model version. Distinguish source verification from legal advice and from the date a model was evaluated.
+- Provide a correction/report-a-problem mechanism that does not require a visitor to disclose their personal circumstances. Do not feed submitted narratives into the model or training pipeline.
+- Keep legal-content changes reviewable independently from UI/runtime changes. A model update must rerun the legal evaluation suite; a corpus update must rerun corpus integrity, temporal and retrieval evaluations.
+- Define rollback: the deployed site must be able to revert to a prior known-good corpus/runtime/model manifest. Do not silently serve a partially updated corpus and model combination.
+- Keep a human-owned change log for source corrections, commencement determinations, corpus releases and model changes.
+
+## 20. Current implementation status
 
 No assistant implementation is claimed. The existing web application and deployment structure must be inspected before concrete integration paths are selected. The legal corpus is not release-ready until source currency, provision-level provenance and legal review requirements are satisfied.
 
-**Specification acceptance:** this document defines the target architecture and gates. It does not certify corpus, model, retrieval quality, runtime compatibility, safety contacts, legal correctness or production readiness.
+**Specification acceptance:** this document defines the target architecture and gates. It does not certify the corpus, model, retrieval quality, runtime compatibility, safety contacts, legal correctness or production readiness.
+
+## 21. Technical references
+
+- [WebLLM getting started](https://webllm.mlc.ai/docs/user/get_started.html) — browser and WebGPU requirements.
+- [WebLLM advanced usage: workers](https://webllm.mlc.ai/docs/user/advanced_usage.html) — supported worker integration.
+- [WebLLM project and cache backend documentation](https://github.com/mlc-ai/web-llm) — runtime capabilities and cache options; pin a release before implementation.
+- [WebGPU implementation status](https://github.com/gpuweb/gpuweb/wiki/implementation-status) — platform/browser support matrix; re-check during each release cycle.
+- [Transformers.js WebGPU guide](https://huggingface.co/docs/transformers.js/en/guides/webgpu) — alternative runtime reference, not an assumption of drop-in compatibility.
+
+These links are technical references, not legal authorities. Runtime support and compatibility must be re-verified against the exact versions deployed.
