@@ -819,3 +819,6 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 **F-14 — section 4A(4)–(5) processing order (22 Dec 2026):** the clerk-submission-before-court-consideration sequence is now an explicit necessary condition whenever an application is lodged. Promptness of each step remains separately represented; no elapsed-time or calendar calculation is claimed. Positive and negative regressions added. Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97`, `f4b081ecc8fbda5af6ae5126afcddcaafc852c59`. Exact-head CI [run 51171138856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171138856) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. F-14 is closed for this event-order condition.
+
+
+**F-15 — section 4A(6) sworn-information provenance (22 Dec 2026):** the two court findings must now reference the same information record identified as being on oath or affirmation. Positive and negative source-identity regressions added. Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf`, `e4cb8de228b8e8b8a59e28ab0daacc06c9018222`. Exact-head CI pending; F-15 remains open pending CI. This does not close F-02's wider evidence-sufficiency and provenance issues.
