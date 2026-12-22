@@ -83,7 +83,7 @@ A domestic relationship is a relationship between complainant and respondent ari
 - **Clerk of the court:** a clerk appointed under section 13 of the Magistrates' Courts Act 1944, including an assistant clerk so appointed.
 - **Sheriff:** a sheriff appointed under section 2(1), or an acting sheriff appointed under section 5(1), of the Sheriffs Act 1986.
 - **Director-General:** Director-General: Justice and Constitutional Development.
-- **Minister:** the Cabinet member responsible for administration of justice.
+- **Minister:** the Cabinet member responsible for administration of justice. Under s 2A(1), that defined office-holder may designate an otherwise-unenumerated person by Gazette notice through either a person-class/category route or an employment-by-entity-class/category route. The actor link is effective-dated and does not itself assert that a real designation notice exists.
 - **Electronic communications service provider (ECSP):** a person or entity licensed or exempted under Chapter 3 of the Electronic Communications Act 2005 to provide a qualifying DVA electronic communications service. The service must consist wholly or mainly of conveyance over an electronic communications network; broadcasting services are excluded. The DVA expressly includes a computer system in the network concept.
 - **Administrator of the integrated electronic repository:** a fit and proper person appointed or designated by the Director-General, with the expertise, experience, conscientiousness and integrity specified in section 6A; accountable to the Director-General.
 
