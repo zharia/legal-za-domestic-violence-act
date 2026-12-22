@@ -3541,3 +3541,15 @@ Each case includes a provisional answer synthesis, required legal elements, auth
 - Updated benchmark README and this progress ledger.
 
 **Maturity:** 140/400 individually specified; 260 remain category-profile-only. All 140 are `provisional_primary_source_checked_legal_review_required`. No independent practitioner review, legal certification or gold-standard answer key is claimed.
+
+
+### CI verification — DVAQ-101–DVAQ-140
+
+The integrated Pages workflow run 208 (`83919df28e4e0a730b62b383f83513d910fc6b94`) has passed:
+- benchmark corpus/rubric/specification validator (including exact 140-case coverage);
+- corpus integrity and deterministic-build tests;
+- search, resolver and benchmark regression tests;
+- static Pages artifact tests; and
+- deterministic legal-guidance route tests.
+
+At the time of this entry, the workflow remained in progress installing headless Chromium. Browser-native tests, browser-local SLM contract tests, cross-runtime parity, production artifact verification and deployment had not yet completed. The preceding workflow runs 204–206 failed while the multi-file update was only partially integrated (case data, schema and validator were committed in separate sequential updates); run 208 validates the integrated files and passed the validator and all pre-browser test stages. No full CI or deployment success is claimed for this tranche until run 208 completes.
