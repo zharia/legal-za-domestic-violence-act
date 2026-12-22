@@ -3362,3 +3362,8 @@ Replaced the generic actor boolean with a closed submitter type limited to the s
 ## 22 December 2026 — F-18 section 4A(7) station-command relationship
 
 The monitoring terms now require the directed SAPS member to be under the command of the station commander serving the complainant's area. Added a projection theorem and positive/negative regressions. Existing entry and force proofs were updated for the additional condition. Code commits: `77283faa2a591096021150dafb6f51fe959fe298`, `9e0ea0c454b03973dd47e914f7e15e517d725c9b`, `316c5602bb67defccfe12f9cbfc4146e162b9c4c`. Exact-head CI [51172885258](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172885258) passed all configured checks, including full build and executable inventory.
+
+
+## 22 December 2026 — F-19 section 4A(8) prescribed service manner
+
+Added an explicit prescribed-manner condition to the section 4A notice-service predicate. Service must still reach both the station commander and respondent, and the electronic-contact annexure remains withheld from the respondent. Added positive and negative regressions for service manner and annexure disclosure. Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85`, `2aec1163ebec8c88b486731dbfb915968e5ed687`. Exact-head CI pending.
