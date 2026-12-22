@@ -3206,3 +3206,8 @@ The extraction is still a structural heuristic over the transcribed provision te
 
 
 The extraction regression also caught an over-correction: excluding all matches inside quoted definitions hid the relevant domestic-violence definition limb (f). The parser was refined to extract numbered limbs only within a related-definition span, while still preventing a match in one definition from inheriting a marker from the preceding definition. The final regression now verifies clauses (f) and (fA) are available, while rejecting the unrelated clause-(e) association. The corrected exact-head suite passed.
+
+
+## Formalisation audit increment — section 3A force gateway (22 December 2026)
+
+A semantic-vacuity review of the operative section 3A consumer found that the prior implication only constrained force when the occupier had refused admission; it did not prohibit the model from accepting force where admission had not been refused. The model also lacked an explicit resistance-against-entry fact, although s 3A(2)(b) limits the permitted force to overcoming resistance. Added `resistanceAgainstEntry` and changed `Section3AEntryProcedureCompliant` so any force used requires refusal, resistance, and a necessity assessment determined by the SAPS member. Force remains permissive, not mandatory. Added regression projections and negative cases rejecting force without refusal or resistance. Official text: Act 14 of 2021 s 6, GG 45824 p. 22; see `source/section-3a-exact-gazette-collation.md`. Code commits: `14f47c53183ebf5b0c54c39dd16e4a3b92ae510b`, `491402d6fa5972277e92c3fae289536733141289`. Exact-head CI is pending; no pass is claimed until the build and executable inventory complete.
