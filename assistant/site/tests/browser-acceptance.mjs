@@ -115,6 +115,15 @@ try {
     await page.screenshot({ path: path.join(reportDir, "desktop-provision-detail.png"), fullPage: true });
   });
 
+  await check("deterministic search continues offline after initial load", async () => {
+    await page.context().setOffline(true);
+    await page.getByLabel("Search by section, phrase or subject").fill("protection order");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.ok(await page.locator("#results .result").count() > 0);
+    await page.context().setOffline(false);
+  });
+
   await check("optional SLM failure leaves deterministic search usable", async () => {
     modelInvocationStarted = true;
     await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort("blockedbyclient"));
