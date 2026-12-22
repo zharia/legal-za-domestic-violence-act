@@ -3,7 +3,7 @@
 **Instrument:** Government Notice R.3282, Government Gazette 48419, Regulation Gazette 11571, 14 April 2023, pp. 6–9.
 **Issuer:** Director-General: Justice and Constitutional Development.
 **Enabling provision:** Domestic Violence Act 116 of 1998, section 18A.
-**Primary text:** https://media.lawlibrary.org.za/media/legislation/263055/source_file/dab44120c554b3d1/determination-of-value-of-weapon-2023.pdf (the Gazette issue containing R.3282; English directives at Gazette pp. 6–9).
+**Primary text:** https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf (official Justice-hosted Gazette PDF; English directives at Gazette pp. 6–9). The official notice index lists the instrument as GG 48419, GoN 3282, 14 April 2023. The PDF text layer was checked at directive 9 on printed pp. 8–9 on 22 December 2026; no fresh page-image inspection is claimed.
 **Government index:** https://www.gov.za/st/document?page=260 (lists R.3282 as “Domestic Violence Act: Directives”, GG 48419).
 
 ## Instrument status and statutory effect
@@ -40,7 +40,7 @@ Section 18A(3) requires the directives to ensure adequate disciplinary steps for
 - The parliamentary submission evidence required by section 18A(2), any later amendment/withdrawal of R.3282, and the current Code of Conduct text have not been independently verified. The instrument must not be described as having a proven effective date until the submission condition is evidenced.
 - The formalisation is a first operative model of all nine numbered directives, not independent legal certification.
 
-**Source verification date:** 19 December 2026. Gazette text reviewed at pages 6–9.
+**Source verification date:** 22 December 2026. Official Justice-hosted Gazette text layer reviewed at pages 6–9; page-image inspection is not claimed.
 
 ## Section 1 clerk-identity consumer link — 22 December 2026
 
