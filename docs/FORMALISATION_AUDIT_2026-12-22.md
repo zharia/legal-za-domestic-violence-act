@@ -243,7 +243,7 @@ The final exact-head run [51170033338](https://github.com/zharia/legal-za-domest
 
 ## Finding F-13 — section 4A(2) lodgement channel was declared but not consumed
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The application model declared the two statutory filing channels in `Section4ALodgement`, but the enum was not part of `Section4AApplicationFacts` and no operative application predicate required that either filing action had occurred. Consequently, the model could represent an otherwise eligible application without representing whether it was lodged with the clerk or electronically at the electronic address of the court having jurisdiction.
 
@@ -258,4 +258,4 @@ Code commits:
 - `8a231fe411c9b6449232127fad661a64cd6ed4d2` — integrate route into the application predicate.
 - `3878f4df6f2328449593741626e8a1c895fc08e4` — route regressions.
 
-Exact-head CI is pending. Do not mark F-13 closed until the final code/regression head passes the pinned Lean build and executable inventory.
+The final exact code/regression head `28dc5daf616731957aa1efa3659efe53e5ad6d31` passed [CI run 51170731410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51170731410), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. The preceding regression attempt exposed malformed Lean structure-literal layout; the fixtures were corrected, and the exact final head passed. F-13 is closed for the route-specific filing defect.
