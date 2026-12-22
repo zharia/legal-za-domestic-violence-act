@@ -34,7 +34,7 @@ Use distinct controlled pseudonyms. The generator gives each reviewer a reproduc
 - Grades: 0 = not relevant; 1 = contextual/background; 2 = materially relevant; 3 = directly answers.
 - If no provision is relevant, leave `relevant_provisions` empty and explain why in `reviewer_rationale`.
 - For temporal cases, complete `temporal_as_of` and `applicable_version`. Record commencement and effective-date reasoning in the rationale; do not infer commencement from inclusion in a later consolidation.
-- Record reviewer pseudonym, qualification/role, ISO review date and language competence. Afrikaans and isiZulu cases require the reviewer to record competence in the relevant language. Where that competence is absent, route the language cases for competent review rather than guessing.
+- Record reviewer pseudonym, qualification/role, ISO review date and language competence. For Afrikaans and isiZulu cases, set `language_review_status` to `reviewed_no_change` or `revised`, record `reviewed_query_text`, and provide its SHA-256 in `reviewed_query_text_sha256`. The original query text and hash remain unchanged. Where language competence is absent, route those cases for competent review rather than guessing.
 
 Do not include real litigant names, personal narratives or identifiable case facts.
 
