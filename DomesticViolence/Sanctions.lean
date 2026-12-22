@@ -321,6 +321,7 @@ structure Section19A18AReportingDefinitionLink where
 def Section19A18AReportingDefinitionLinkedCompliant
     (link : Section19A18AReportingDefinitionLink) : Prop :=
   Section19AInitialFailureReportCompliant link.facts ∧
+    Section19AContinuingReportsCompliant link.facts ∧
     link.facts.office = .directorGeneralJustice18A ∧
     link.sameDirectorGeneralAsResponsibleOffice ∧
     IsDvaDirectorGeneral link.qualification
@@ -329,7 +330,7 @@ theorem section19a_18a_failure_report_requires_statutory_director_general
     (link : Section19A18AReportingDefinitionLink)
     (h : Section19A18AReportingDefinitionLinkedCompliant link) :
     IsDvaDirectorGeneral link.qualification :=
-  h.2.2.2
+  h.2.2.2.2
 
 theorem section19a_18a_reporting_link_preserves_initial_report_duty
     (link : Section19A18AReportingDefinitionLink)
@@ -337,5 +338,13 @@ theorem section19a_18a_reporting_link_preserves_initial_report_duty
     (missed : link.facts.failedToSubmitWithinTwelveMonths) :
     link.facts.reportOfFailureAndReasonsSubmittedBy28February2023 :=
   h.1 missed
+
+theorem section19a_18a_reporting_link_preserves_continuing_reports
+    (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths)
+    (intervals : link.facts.laterReportIntervalsDeterminedByParliament) :
+    link.facts.reportsAtEachParliamentDeterminedIntervalSubmitted :=
+  h.2.1 missed intervals
 
 end DomesticViolenceAct
