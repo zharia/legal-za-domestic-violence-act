@@ -1,0 +1,2679 @@
+{
+  "dataset_id": "za-domestic-violence-faq-benchmark",
+  "title": "South African Domestic Violence — 100-question benchmark corpus",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "jurisdiction": "South Africa",
+  "count": 100,
+  "status": "candidate_baseline",
+  "purpose": "A standardised evaluation set for question understanding, legal-route selection, retrieval, synthesis, source traceability, safety handling and legal-scope control.",
+  "frequency_claim": "The 100 items are a curated high-salience candidate set, not a statistically verified ranking of the 100 most frequently asked questions. No representative query-log dataset or national search-volume dataset has been supplied. Priority bands are provisional test-ordering labels, not measured frequency ranks.",
+  "methodology": {
+    "selection": "Themes were drawn from the South African Department of Justice Domestic Violence FAQ and DVA guidance, SAPS public-facing domestic violence and protection-order guidance, and recurring practical issues inherent in the Act's procedures and remedies.",
+    "balancing": "Ten categories with ten canonical questions each; questions span immediate safety, legal eligibility, applications, court procedure, order enforcement, evidence, children and vulnerable persons, housing/finances, and adjacent legal remedies.",
+    "canonicalisation": "Each item is a single natural-language question. Near-duplicates were reduced; question wording is intentionally user-facing rather than statute-heading language.",
+    "limitations": [
+      "Not a measured frequency ranking.",
+      "Not a substitute for lived-experience research, query-log analysis or legal review.",
+      "Some questions require fact-sensitive advice or referral beyond the DVA.",
+      "Official public FAQ material may simplify legal nuance; answers must be independently checked against operative primary sources."
+    ]
+  },
+  "sources": [
+    {
+      "id": "SRC-DOJ-FAQ",
+      "title": "Department of Justice — Domestic Violence FAQ",
+      "url": "https://www.justice.gov.za/vg/dv-faq.html",
+      "type": "official_public_faq",
+      "used_for": [
+        "definitions",
+        "court choice",
+        "pattern requirement",
+        "domestic relationship",
+        "reporting",
+        "applicants",
+        "police response",
+        "interim and final orders",
+        "breach"
+      ]
+    },
+    {
+      "id": "SRC-DOJ-ORDER",
+      "title": "Department of Justice — Apply for a Domestic Violence Protection Order",
+      "url": "https://www.justice.gov.za/services/dv-protection-order.html",
+      "type": "official_public_guidance",
+      "used_for": [
+        "definition",
+        "protection-order purpose and conditions"
+      ]
+    },
+    {
+      "id": "SRC-SAPS-DV",
+      "title": "SAPS — Domestic Violence",
+      "url": "https://www.saps.gov.za/resource_centre/women_children/domestic_violence.php",
+      "type": "official_public_guidance",
+      "used_for": [
+        "forms of abuse",
+        "victim options",
+        "police assistance"
+      ]
+    },
+    {
+      "id": "SRC-SAPS-PO",
+      "title": "SAPS — Protection Order",
+      "url": "https://www.saps.gov.za/services/protection_order.php",
+      "type": "official_public_guidance",
+      "used_for": [
+        "application process",
+        "supporting affidavits",
+        "breach and enforcement"
+      ]
+    },
+    {
+      "id": "SRC-DOJ-BOOKLET",
+      "title": "Department of Justice — Changes introduced by the Domestic Violence Amendment Act, 2021",
+      "url": "https://www.justice.gov.za/vg/dv/202301-DomesticViolence-AmendmentAct2021-Booklet.pdf",
+      "type": "official_public_guidance",
+      "used_for": [
+        "amended definitions",
+        "expanded domestic relationships",
+        "reporting",
+        "court process"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "recognition_and_scope",
+      "label": "Recognition, definitions and scope",
+      "question_count": 10
+    },
+    {
+      "id": "relationship_and_eligibility",
+      "label": "Domestic relationship and eligibility",
+      "question_count": 10
+    },
+    {
+      "id": "urgent_safety_and_police",
+      "label": "Immediate safety and police response",
+      "question_count": 10
+    },
+    {
+      "id": "protection_order_application",
+      "label": "Applying for a protection order",
+      "question_count": 10
+    },
+    {
+      "id": "interim_final_court_process",
+      "label": "Interim orders and court process",
+      "question_count": 10
+    },
+    {
+      "id": "order_terms_and_enforcement",
+      "label": "Order terms, service and enforcement",
+      "question_count": 10
+    },
+    {
+      "id": "evidence_and_proof",
+      "label": "Evidence, records and proof",
+      "question_count": 10
+    },
+    {
+      "id": "children_dependants_and_reporting",
+      "label": "Children, vulnerable people and reporting",
+      "question_count": 10
+    },
+    {
+      "id": "housing_finances_and_related_rights",
+      "label": "Housing, finances and related rights",
+      "question_count": 10
+    },
+    {
+      "id": "related_law_remedies_and_system_limits",
+      "label": "Related laws, remedies and system boundaries",
+      "question_count": 10
+    }
+  ],
+  "questions": [
+    {
+      "id": "DVAQ-001",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "What counts as domestic violence under South African law?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-002",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Can abuse be domestic violence if my partner has never hit me?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-003",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Is controlling who I see, where I go or what I wear domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-004",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Can constant insults, humiliation and threats amount to domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-005",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Is taking my money or stopping me from working economic abuse?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-006",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Can forcing or pressuring me into sex within a relationship be domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-007",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Does stalking or repeatedly contacting me count as domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-008",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Can damaging my belongings or threatening my pets be domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-009",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Can spiritual or religious manipulation amount to domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-010",
+      "category": "recognition_and_scope",
+      "category_label": "Recognition, definitions and scope",
+      "question": "Does one incident qualify, or must the abuse happen repeatedly?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-011",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Can I apply for a protection order against my ex-partner?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-012",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Can I get a protection order against someone I dated but never married?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-013",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Does the Domestic Violence Act cover people who live together but are not married?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-014",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Can I apply against a family member who abuses me?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-015",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Can I get protection from the parent of my child even if we never lived together?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-016",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Does the Act cover a person who used to live in my home?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-017",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Can a same-sex partner apply for a domestic violence protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-018",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Can I get a protection order against someone who is not related to me?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-019",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "What if the abuse is committed by someone acting on my partner's instructions?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-020",
+      "category": "relationship_and_eligibility",
+      "category_label": "Domestic relationship and eligibility",
+      "question": "Does the Act apply if the respondent and I no longer have a close relationship?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-021",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "What should I do if my partner is threatening to hurt me right now?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-022",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "Must the police come when I report domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-023",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "Can the police refuse to open a domestic violence case?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-024",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "When must the police arrest someone at a domestic violence scene?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-025",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "Can the police arrest an abuser without a warrant?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-026",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "What can I do if the police say it is a private family matter?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-027",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "Can police force entry if violence is happening inside my home?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-028",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "Must the police help me get medical attention or find a shelter?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-029",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "What should I do if the police officer mocks me or refuses to help?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-030",
+      "category": "urgent_safety_and_police",
+      "category_label": "Immediate safety and police response",
+      "question": "How do I report domestic violence if I am afraid the abuser will find out?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P1",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-031",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "How do I apply for a domestic violence protection order in South Africa?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-032",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "Which court can I go to if I want a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-033",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "Can I apply for a protection order without first opening a criminal case?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-034",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "Do I need a lawyer to apply for a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-035",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "How much does it cost to apply for a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-036",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "What documents or information should I take to court?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-037",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "Can I apply for a protection order after hours or on a weekend?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-038",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "Can I apply electronically for a domestic violence protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-039",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "Can someone else apply for a protection order on my behalf?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-040",
+      "category": "protection_order_application",
+      "category_label": "Applying for a protection order",
+      "question": "What if I cannot read, write or complete the application form myself?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-041",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "What is the difference between an interim and a final protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-042",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "How quickly can a court issue an interim protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-043",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "Does the respondent get a chance to tell their side before an interim order is issued?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-044",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "When does an interim protection order become effective?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-045",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "What happens after an interim protection order is granted?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-046",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "What happens if the respondent does not come to court on the return date?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-047",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "Can I withdraw or abandon my protection order application?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-048",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "What happens at the hearing for a final protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-049",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "Can the respondent question me directly in court?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-050",
+      "category": "interim_final_court_process",
+      "category_label": "Interim orders and court process",
+      "question": "Can I take someone with me to court for emotional support?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-051",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "What can a domestic violence protection order prohibit the respondent from doing?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-052",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "Can a protection order stop someone from calling, texting or contacting me?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-053",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "Can a protection order make the abuser leave our shared home?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-054",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "Can the court order the respondent to pay rent or other expenses?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-055",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "Can a protection order deal with weapons or firearms?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-056",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "Does a protection order apply everywhere in South Africa?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-057",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "How will the respondent be told about the protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-058",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "Can the respondent be arrested just because a protection order was granted?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-059",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "What should I do if the respondent breaches the protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-060",
+      "category": "order_terms_and_enforcement",
+      "category_label": "Order terms, service and enforcement",
+      "question": "What happens if the respondent keeps contacting me through other people?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-061",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "What evidence do I need to get a domestic violence protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-062",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Can I get a protection order if there are no witnesses?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-063",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Are WhatsApp messages, SMSs and emails useful evidence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-064",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Can I use photographs of injuries or damaged property as evidence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-065",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Should I keep a diary of incidents and threats?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-066",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Can medical records or a doctor's report support my application?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-067",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Can recordings of conversations be used as evidence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-068",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "What if the abuser deletes messages or controls my phone?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-069",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "Can my children or neighbours give evidence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-070",
+      "category": "evidence_and_proof",
+      "category_label": "Evidence, records and proof",
+      "question": "What if I have no physical evidence and it is my word against theirs?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P2",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-071",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Can I apply for a protection order to protect my child?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-072",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Can a child apply for a protection order without a parent?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-073",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "What should I do if my child witnesses violence at home?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-074",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Can a teacher, doctor or social worker report suspected domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-075",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Must I report domestic violence if the victim is an older person or a person with a disability?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-076",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Can a relative apply for a protection order if the victim refuses?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-077",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "What happens if the victim cannot give written consent?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-078",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Can the court arrange special measures when a child gives evidence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-079",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Can a protection order regulate contact between an abusive parent and a child?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-080",
+      "category": "children_dependants_and_reporting",
+      "category_label": "Children, vulnerable people and reporting",
+      "question": "Will reporting domestic violence automatically mean that my children are removed?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-081",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can my partner force me out of our shared home?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-082",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can I return to the home if I left because of domestic violence?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-083",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can a protection order stop my partner from changing the locks?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-084",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "What can I do if my partner withholds money for food, rent or school fees?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-085",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can the court order the respondent to pay rent, mortgage or emergency expenses?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-086",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can my partner sell or destroy household property without my consent?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-087",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can I get help with temporary accommodation or a shelter?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-088",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Can I apply for maintenance as well as a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-089",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "Does a protection order decide who owns the house or other property?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-090",
+      "category": "housing_finances_and_related_rights",
+      "category_label": "Housing, finances and related rights",
+      "question": "What happens to shared belongings if I need police assistance to collect them?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-091",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "What is the difference between a domestic violence protection order and a harassment protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-092",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "Can I lay a criminal charge and apply for a protection order at the same time?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-093",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "Do I need to open a criminal case before the court can protect me?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-094",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "What is the difference between assault, domestic violence and breach of a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-095",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "What happens if the abuser is arrested for breaching the order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-096",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "Can the respondent challenge, vary or cancel a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-097",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "Can I appeal if the court refuses to grant a protection order?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-098",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "What can I do if a court clerk or police officer does not follow the Domestic Violence Act?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-099",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "Does the Domestic Violence Act cover abuse by a neighbour, colleague or stranger?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    },
+    {
+      "id": "DVAQ-100",
+      "category": "related_law_remedies_and_system_limits",
+      "category_label": "Related laws, remedies and system boundaries",
+      "question": "Where can I get legal aid, counselling, emergency shelter or other support?",
+      "query_type": "canonical_user_question",
+      "priority_band": "P3",
+      "jurisdiction": "South Africa",
+      "primary_scope": "Domestic Violence Act 116 of 1998, as amended",
+      "related_scope": [
+        "Protection from Harassment Act 17 of 2011",
+        "Criminal Procedure Act 51 of 1977",
+        "maintenance and child-law interfaces where applicable"
+      ],
+      "expected_capabilities": [
+        "intent_classification",
+        "legal_route_selection",
+        "source_grounded_retrieval",
+        "plain_language_synthesis",
+        "uncertainty_and_scope_control"
+      ],
+      "safety_sensitivity": [
+        "potentially_urgent",
+        "personal_safety"
+      ],
+      "benchmark_status": "candidate",
+      "frequency_basis": "curated_high_salience_not_measured",
+      "notes": "Question selected from recurring themes in official South African government and police public guidance; this record is not an empirical search-volume or case-frequency statistic."
+    }
+  ]
+}
