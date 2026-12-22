@@ -255,8 +255,8 @@
       "source_id": "MAGISTRATES-COURTS-RULES-2010",
       "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
       "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
-      "official_url": "https://www.justice.gov.za/legislation/notices/2024/20240308-gg50272rg11478gon4476-MCRules.pdf",
-      "source_status": "official_rules_and_2024_amendment_checked_2026_12_23; case-specific_appealability_requires_legal_review"
+      "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+      "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
     },
     {
       "source_id": "SUPERIOR-COURTS-ACT-10-2013",
@@ -13505,12 +13505,12 @@
     {
       "question_id": "DVAQ-292",
       "topic": "Appeal deadline",
-      "expected_answer": "The DVA does not state a standalone number of days; s16 imports the applicable appeal procedure. For a civil appeal from a magistrate's court, Magistrates' Courts Rule 51(3), as amended with effect from 12 April 2024, generally permits noting the appeal within 20 days after judgment or within 20 days after the clerk supplies a requested written judgment, whichever is longer. A written judgment must be requested within 10 days after judgment and before noting the appeal under Rule 51(1). This is a procedural rule, not a guarantee that every DVA decision is appealable; verify the applicable route immediately.",
+      "expected_answer": "The DVA does not state a standalone number of days; s16 imports the applicable appeal procedure. For a civil appeal from a magistrate's court, current Magistrates' Courts Rule 51(3) generally permits noting an appeal within 20 days after the judgment or within 20 days after the clerk supplies a requested written judgment. Rule 51(1) requires a written-judgment request within 10 days after judgment and before noting the appeal; the request may be made conventionally or through e-justice where operational. Rule 2(2) excludes Saturdays, Sundays and public holidays from periods under the Rules unless the contrary appears. Do not add the older 'whichever period is longer' formulation: it is absent from the current Rule 51(3) text. This procedural period does not guarantee that every DVA decision is appealable; verify the applicable route immediately.",
       "required_elements": [
-        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
-        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
-        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
-        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+        "Identify DVA s16 as importing ordinary appeal/review provisions rather than creating a separate DVA deadline.",
+        "State the current Rule 51(3) 20-day formulations without adding the superseded 'whichever is longer' phrase.",
+        "Include the Rule 51(1) 10-day written-judgment request condition and Rule 2(2) calculation rule.",
+        "Warn that appealability and the appropriate appeal/review route depend on the decision."
       ],
       "authorities": [
         {
@@ -13765,7 +13765,7 @@
     {
       "question_id": "DVAQ-297",
       "topic": "Wrong respondent details in order",
-      "expected_answer": "Contact the clerk and issuing court immediately, identify the precise error and provide reliable documents establishing the correct details. Distinguish a clerical/typographical mistake from an error that affects the identity of the respondent, service or enforceability. Section 10 is the prescribed route for variation or setting aside of a final s6 order where its material-change/good-cause requirements are met; it is not necessarily a simple clerical-correction mechanism. Do not alter the order yourself or assume police can enforce an ambiguous identity. Obtain a court direction on correction and re-service.",
+      "expected_answer": "Contact the clerk and issuing court immediately, identify the precise error and provide reliable documents establishing the correct details. Distinguish a clerical/typographical mistake from an error that affects the identity of the respondent, service or enforceability. Section 10 is the prescribed route for variation or setting aside of a final s6 order where its material-change/good-cause requirements are met; it is not necessarily a simple clerical-correction mechanism. Magistrates' Courts Rule 60(7)–(8) contains general provisions on obvious errors in process/notices and relief where a party was actually misled, but its application to a particular DVA protection-order document must be determined by the court and should not be assumed. Do not alter the order yourself or assume police can enforce an ambiguous identity. Obtain a court direction on correction and re-service.",
       "required_elements": [
         "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
         "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
@@ -13869,7 +13869,7 @@
     {
       "question_id": "DVAQ-299",
       "topic": "Rescission, variation and discharge",
-      "expected_answer": "The DVA's s10 language is “variation or setting aside” of a final protection order. Variation changes one or more terms while leaving the rest in place; setting aside removes the order. “Discharge” is often used descriptively for ending an interim or final order, while “rescission” may refer to setting aside a decision under applicable procedural law; neither label should be assumed to create a separate DVA remedy. Identify the actual order and decision, then use the correct statutory or review/appeal route.",
+      "expected_answer": "The DVA's s10 language is 'variation or setting aside' of a final protection order. Variation changes one or more terms while leaving the rest in place; setting aside removes the order. 'Discharge' is often used descriptively for ending an interim or final order. 'Rescission' is a procedural term used in other contexts, including Magistrates' Courts Rule 49 for rescission or variation of default judgments; do not assume that general default-judgment rule replaces the specific DVA s10 procedure for a final protection order. For an interim order, s5(9) says it remains in force until set aside by a competent court. Identify the actual order and decision, then use the correct statutory or review/appeal route.",
       "required_elements": [
         "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
         "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
