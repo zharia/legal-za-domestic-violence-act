@@ -825,3 +825,6 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 **F-16 — section 4A(12) conditional national instructions (22 Dec 2026):** consultation is mandatory and attributed to the National Commissioner and Justice Director-General; issuance is conditional on instructions being necessary and must follow consultation. Regressions cover no-need, necessary issuance, and omitted necessary instructions. Code commits: `85c65da4f289aac3b90283443f197b01422c929f`, `c99789d9359e6543dcc76e95f15a713d76b8b12f`. Exact-head CI [run 51171952417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171952417) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. F-16 is closed for this conditional-issuance defect.
+
+
+**F-17 — section 4A(11) typed expiry-report submitter (22 Dec 2026):** the report submitter is now a closed role type restricted to the station commander or delegate; filing itself remains a separate required fact when the monitoring period expires. Positive regressions cover both roles; a negative regression rejects an expired period without a filed report. Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d`, `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3`. Exact-head CI pending; F-17 remains open pending CI.
