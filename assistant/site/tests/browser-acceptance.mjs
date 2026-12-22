@@ -149,6 +149,7 @@ try {
 
   await check("historical-date filtering and uncertainty notice", async () => {
     await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.locator(".date-filter summary").click();
     await page.locator("#as-of").fill("2020-01-01");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .no-results").waitFor();
