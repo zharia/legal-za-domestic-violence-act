@@ -323,7 +323,7 @@ Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d` (typed submitter) and `
 
 ## Finding F-18 — section 4A(7) did not bind the deployed member to station command
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 Section 4A(7) empowers the court to order the station commander to direct a member of the South African Police Service **under their command**. The former `Section4AMonitoringTerms` model required the station commander to service the complainant's area, but did not represent the member's subordinate relationship to that commander. A direction could therefore pass without encoding the statutory command relationship.
 
@@ -333,4 +333,4 @@ Section 4A(7) empowers the court to order the station commander to direct a memb
 
 **Primary source:** DVA s 4A(7), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; the official Justice consolidation expressly assigns the member under the station command of the station commander serving the complainant's area. See [official consolidated Act, s 4A(7)](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9).
 
-Code commits: `77283faa2a591096021150dafb6f51fe959fe298` (fact and predicate) and `9e0ea0c454b03973dd47e914f7e15e517d725c9b` / `316c5602bb67defccfe12f9cbfc4146e162b9c4c` (theorem and regressions). Exact-head CI pending; F-18 remains open until the final code/regression head passes.
+Code commits: `77283faa2a591096021150dafb6f51fe959fe298` (fact and predicate) and `9e0ea0c454b03973dd47e914f7e15e517d725c9b` / `316c5602bb67defccfe12f9cbfc4146e162b9c4c` (theorem and regressions). The final code/regression head `316c5602bb67defccfe12f9cbfc4146e162b9c4c` passed [CI run 51172885258](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172885258), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-18 is closed for the station-command relationship condition.
