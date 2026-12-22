@@ -5515,7 +5515,7 @@ example :
     (Section17_3PenaltyForActor .serviceProvider).imprisonmentMaximumMonths =
       none ∧
     !(Section17_3PenaltyForActor .serviceProvider).imprisonmentMayBeImposed := by
-  rfl
+  simp [Section17_3PenaltyForActor]
 
 /-- Section 17(3): an employee may receive a fine, imprisonment up to six
 months, or both; the subsection supplies no numeric fine ceiling. -/
@@ -5526,7 +5526,7 @@ example :
     (Section17_3PenaltyForActor .employee).fineMayBeImposed ∧
     (Section17_3PenaltyForActor .employee).imprisonmentMayBeImposed ∧
     (Section17_3PenaltyForActor .employee).bothFineAndImprisonmentMayBeImposed := by
-  rfl
+  simp [Section17_3PenaltyForActor]
 
 /-- The legacy employee penalty projection remains consistent with the
 actor-specific section 17(3) record. -/
