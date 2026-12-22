@@ -276,21 +276,14 @@ theorem ordinary_return_requires_ten_days
   simp [ReturnDateCompliance.Valid, ha] at h
   exact h
 
-/-- Section 3A entry is not a general search power: all statutory predicates
-must be present, and force is bounded by reasonable necessity. -/
-structure EvidenceEntryAssessment where
-  reportedPhysicalViolenceOffence : Prop
-  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
-  audibleDemandMade : Prop
-  purposeAnnounced : Prop
-  forceNecessityAssessment : NecessityAssessment
+/-- Whole-Act section 3A vocabulary is an alias of the operative
+section-specific facts. Do not maintain a parallel, weaker entry model. -/
+abbrev EvidenceEntryAssessment := Section3AEntryFacts
 
+/-- A compliant evidence-entry record must satisfy both the statutory
+entry gateway and the entry procedure, including the conditional force rule. -/
 def EvidenceEntryCompliant (e : EvidenceEntryAssessment) : Prop :=
-  e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionAssessment.Determined ∧
-  e.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
-  e.audibleDemandMade ∧ e.purposeAnnounced ∧
-  e.forceNecessityAssessment.Determined ∧
-  e.forceNecessityAssessment.decisionMaker = .sapsMember
+  Section3AMayEnter e ∧ Section3AEntryProcedureCompliant e
 
 /-- Whole-Act aliases retain the public coverage vocabulary while
 reusing the operative section 2A/2B reporting semantics. No parallel Boolean
