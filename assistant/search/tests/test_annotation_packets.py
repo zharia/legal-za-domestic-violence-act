@@ -24,7 +24,7 @@ class AnnotationPacketTests(unittest.TestCase):
             self.assertNotIn("ranking", case)
             self.assertEqual(len(case["query_text_sha256"]), 64)
             self.assertTrue(case["case_id"].startswith("case-"))
-            self.assertFalse(any(word in case["case_id"] for word in ("paraphrase", "ambiguous", "negative", "temporal"))
+            self.assertFalse(any(word in case["case_id"] for word in ("paraphrase", "ambiguous", "negative", "temporal")))
 
     def test_completed_packet_requires_reviewer_provenance_and_rationales(self):
         packet = build_packet("reviewer-a")
