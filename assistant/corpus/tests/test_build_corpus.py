@@ -27,12 +27,17 @@ class CorpusBuildTests(unittest.TestCase):
 
     def test_build_emits_corpus_index_and_manifest(self):
         artifacts = build_artifacts(CORPUS, CORPUS_SCHEMA, "test-revision")
-        self.assertEqual(set(artifacts), {"corpus.json", "search-index.json", "manifest.json"})
+        self.assertEqual(set(artifacts), {"corpus.json", "search-index.json", "manifest.json", "releases/" + json.loads(artifacts["manifest.json"])["release_id"] + "/corpus.json", "releases/" + json.loads(artifacts["manifest.json"])["release_id"] + "/search-index.json"})
         built = json.loads(artifacts["corpus.json"])
         manifest = json.loads(artifacts["manifest.json"])
         self.assertTrue(all(len(item["text_sha256"]) == 64 for item in built["provisions"]))
         self.assertEqual(manifest["provision_count"], len(CORPUS["provisions"]))
         self.assertEqual(manifest["source_revision"], "test-revision")
+        self.assertEqual(manifest["manifest_version"], "1.1.0")
+        self.assertEqual(artifacts[manifest["assets"]["corpus"]["path"]], artifacts["corpus.json"])
+        self.assertEqual(artifacts[manifest["assets"]["search_index"]["path"]], artifacts["search-index.json"])
+        self.assertEqual(manifest["assets"]["corpus"]["size_bytes"], len(artifacts["corpus.json"]))
+        self.assertEqual(manifest["assets"]["search_index"]["sha256"], manifest["search_index_sha256"])
         self.assertFalse(manifest["currentness_certified"])
         self.assertEqual(manifest["legal_review_status"], "not_independently_reviewed")
 
