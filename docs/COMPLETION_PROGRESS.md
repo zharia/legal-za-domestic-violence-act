@@ -2916,3 +2916,19 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 **Evidence boundary:** the existing bounded official-index search in `source/delegated-instrument-register-2026-12-19.md` did not locate a distinct s 2A(1) designation notice. This is not proof that no notice exists. The model formalises the statutory proof obligations only; it does not invent or instantiate a real designation or its class scope. No delegated instrument content was expanded.
 
 **Code commit:** `f65b8c4600791b33176727c8120deab721062064`. **CI:** exact-head Lean run [51043351530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51043351530) passed: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This final run includes the additional negative Gazette-publication regression. Earlier attempts exposed and corrected (i) the nested disjunction projection in `WholeAct.lean` (runs 51041913066 and 51041942631), and (ii) the concrete pre-commencement regression proof (runs 51042084833, 51042289771 and 51042576922). The final run is on the corrected code commit and includes all regression examples. A5 remains PARTIAL; A1/A2, A3 section 6A commencement, external-definition version intervals and independent South African legal review remain separate gates.
+
+
+### Browser assistant preview usability correction — 22 December 2026
+
+User-reported behaviour: the published page surfaced the warning that the corpus was not cleared for production legal use and then appeared to return no results. Inspection of `assistant/browser/search-client.mjs` confirmed that this warning is emitted alongside search responses and does not gate retrieval. The actual coverage limitation was insufficiently prominent: the current seed contains only DVA ss 2A, 2B and 3A, not the complete Act.
+
+**Correction committed directly to main:**
+- The page now describes itself as a search over included provisions, explicitly names the three-section corpus boundary, and distinguishes the legal-governance warning from a system/search error.
+- All included provision records are displayed immediately on load, so the page is useful before a query is entered.
+- An empty result now identifies the three-provision search scope, states that the complete Act is not yet indexed, and suggests the supported section references/terms.
+- Search remains enabled. No legal-review, production-use or currentness gate was weakened or bypassed.
+- Added a static-site regression assertion for the scope notice, enabled retrieval, initial provision listing and empty-result explanation.
+
+**Files:** `assistant/site/app.mjs`, `assistant/site/index.html`, `assistant/site/styles.css`, `assistant/site/tests/test_build_site.py`, `assistant/README.md`, and this deployment/progress documentation. The GitHub Pages workflow is validating the updated main-branch artifact; the public page is not considered updated until that run deploys successfully.
+
+**Remaining corpus limitation:** retrieval relevance is bounded by the three records. Broad Act-wide questions cannot be answered until the remaining statutory provisions and relevant source/provenance records are ingested, validated and indexed. This UI correction does not claim full-Act coverage or legal approval.
