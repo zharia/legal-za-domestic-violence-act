@@ -304,3 +304,27 @@ The individual specification set now covers **DVAQ-001–DVAQ-300 (300 cases, 75
 - A final DVA protection order is not automatically suspended by noting an appeal (s6(7)(b)). The tranche distinguishes variation, setting aside, rescission terminology, discharge, appeal and review.
 
 All 300 specifications remain provisional and require independent South African legal-practitioner review. The validator is structural; it does not certify legal correctness, procedural applicability or the outcome of any particular case.
+
+
+## Individual expected-answer specifications — DVAQ-301–DVAQ-340
+
+Expanded individual specifications from 300 to **340 of 400 cases (85%)**, version **0.10.0**. This tranche follows canonical order: DVAQ-301–320 covers criminal process and prosecution; DVAQ-321–340 covers privacy, confidentiality and records. Each case includes an expected answer, required elements, authority locators, boundary tests, clarifying facts and failure modes.
+
+### Criminal process
+
+- Distinguished domestic violence as a category from specific offences under DVA s17 and other substantive criminal law.
+- Separated criminal complaints/investigation from civil protection-order applications; distinguished SAPS DVA incident recording from a criminal docket/CAS number.
+- Applied DVA s18(1) narrowly to s17(1)(a) breach and specified domestic-relationship offences involving grievous bodily harm/a dangerous wound or a weapon threat. This is not a universal complainant veto or a rule for every domestic-violence prosecution.
+- Distinguished CPA bail, witness compellability (including s195 spouse rule), charge multiplicity and sentencing from civil protection proceedings.
+
+### Privacy and records
+
+- Distinguished DVA s11 attendance/publication restrictions from file access and general secrecy.
+- Kept the Form 6A non-service rule specific; it is not extended to every address or every document.
+- Added POPIA/PAIA authorities for lawful processing, security, breach notification, access/correction, retention and judicial-record exclusions.
+- No blanket shelter-location privilege or fixed court-record retention period is asserted.
+- DVA s6A remains excluded from the 2023 commencement proclamation; it is not represented as an operational repository absent a later commencement instrument.
+
+### Validation and maturity
+
+Added Criminal Procedure Act, NPA Act, Constitution, POPIA, PAIA and Victims' Charter authorities. Updated schema and validator to require exactly 340 ordered specifications, preserving the 400-question corpus and rubric mappings. **340/400 (85%)** individually specified; 60 remain category-profile-only. All cases remain provisional and require independent South African legal-practitioner review.
