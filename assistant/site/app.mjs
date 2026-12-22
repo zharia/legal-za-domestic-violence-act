@@ -38,11 +38,18 @@ function renderContents() {
     button.setAttribute("aria-current", provision.id === activeProvisionId ? "true" : "false");
 
     const path = provision.provision_path.join(" · ");
-    const number = element("span", "contents-number", path.replace(/^section\s*/i, "§ "));
+    const sectionMatch = path.match(/^(?:section\s*)?(\d+[a-z]?)\b/i);
+    const marker = sectionMatch
+      ? "§ " + sectionMatch[1].toUpperCase()
+      : path.toLowerCase().includes("preamble") ? "PRE"
+      : path.toLowerCase().includes("arrangement") ? "ARR"
+      : path.toLowerCase().includes("schedule") ? "SCH"
+      : path.toLowerCase().includes("title") ? "ACT"
+      : "ACT";
+    const number = element("span", "contents-number", marker);
     const label = element("span", "contents-label");
-    label.append(document.createTextNode(provision.heading || "Untitled provision"));
-    const sub = element("small", "", path);
-    label.append(sub);
+    const heading = (provision.heading || "Untitled provision").replace(/^\d+[a-z]?\.\s*/i, "");
+    label.append(document.createTextNode(heading));
     button.append(number, label);
     button.addEventListener("click", () => showProvision(provision.id));
     contentsList.append(button);
