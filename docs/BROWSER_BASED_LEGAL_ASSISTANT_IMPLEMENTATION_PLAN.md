@@ -1,0 +1,355 @@
+# Browser-based legal assistant — implementation plan
+
+**Status:** Planned; implementation not yet started  
+**Specification:** [Browser-based legal assistant system specification](BROWSER_BASED_LEGAL_ASSISTANT_SPECIFICATION.md)  
+**Scope:** Optional, browser-local, retrieval-grounded assistant for the Domestic Violence Act (DVA)
+
+## 1. Delivery strategy
+
+Sprints are outcome-based. No fixed duration is prescribed; each sprint closes on evidence and acceptance criteria, not elapsed time.
+
+**Critical path:** repository/source reconnaissance → corpus contract and reviewed source tranche → deterministic corpus build → search-only experience → browser inference proof → evidence-bounded generation → release qualification → controlled maintenance.
+
+The first usable deliverable is deterministic statutory search. Search-only is a first-class product mode, not merely a fallback. Model selection, download and inference must never be prerequisites for statutory navigation or exact search. The model may explain retrieved law; it must not author statutory text, citation metadata, source URLs or effective dates.
+
+## 2. Workstream boundaries
+
+This is an optional application layer. It does not replace, accelerate by assumption, or alter the acceptance criteria for the repository's primary Lean formalisation. Assistant success does not establish legal correctness; Lean completion does not establish assistant quality.
+
+Keep the initial implementation compatible with static hosting. Do not introduce a backend, account system, hosted inference, remote conversation store, vector database or telemetry pipeline unless a separately reviewed decision changes the specification.
+
+Inspect the actual frontend, build system, deployment workflow and test conventions before selecting integration details. Do not assume a framework or prescribe a rewrite.
+
+## 3. Sprint plan
+
+### Sprint 0 — Repository and delivery reconnaissance
+
+**Objective:** Establish the real integration surface and resolve architectural unknowns before implementation.
+
+**Tasks**
+- Inspect repository tree, current site/frontend, build scripts, static hosting configuration, CI workflows, asset paths and navigation.
+- Identify the Act page and least intrusive location for an “Ask the Act” panel.
+- Inspect source records, amendment chronology, commencement evidence, provision anchors and machine-readable statutory content.
+- Inventory instruments and provision/version records by evidence status: verified, provisional, disputed or incomplete.
+- Confirm deployment origins, CSP constraints and ability to emit and validate static JSON assets.
+- Record integration decisions, risks and dependencies.
+
+**Deliverables**
+- Repository baseline and integration note.
+- Source-readiness inventory mapping instruments and provision/version records to evidence status.
+- Confirmed implementation stack and build/test entry points.
+- Prioritised risk and dependency register.
+
+**Acceptance / exit gate**
+- Actual application and deployment entry points are identified from repository evidence.
+- First corpus tranche is bounded and source authority/status explicit.
+- No framework rewrite or model selection without demonstrated need.
+- Blocking legal-source gaps are recorded rather than silently treated as current law.
+
+**Depends on:** None. **Release state:** No user-facing assistant yet.
+
+### Sprint 1 — Corpus contract and legal-source tranche
+
+**Objective:** Convert the conceptual record examples into a versioned, machine-validatable contract and prepare a small legally reviewable source tranche.
+
+**Tasks**
+- Define schemas/contracts for source instruments, logical provisions, immutable provision versions, legal events and corpus manifest.
+- Separate stable logical provision IDs from immutable version-specific IDs.
+- Define exact text, source locator, instrument identity/type, publication date, commencement authority, effective interval, review status and verification status.
+- Define null/unknown semantics. Unknown commencement dates must never become open-ended effective dates.
+- Select a narrow first tranche for which source and amendment/commencement provenance can be established.
+- Map source instruments and legal events, retaining enacted/amending text and commencement authority.
+- Define legal-review workflow and dispositions for provisional, disputed and excluded records.
+
+**Deliverables**
+- Versioned corpus schema and examples.
+- Source/provision/event inventory for the first tranche.
+- Legal-review checklist and provenance rules.
+- Synthetic fixture corpus for schema and builder tests.
+
+**Acceptance / exit gate**
+- Validation rejects duplicate IDs, missing sources, malformed locators, invalid dates, broken references and impossible event relationships.
+- Every production-candidate provision has a traceable source record.
+- Statutory text is preserved exactly, without paraphrase.
+- Unreviewed records cannot be mistaken for verified operative law.
+- Human legal acceptance is distinct from technical schema validation.
+
+**Depends on:** Sprint 0. **Release state:** Reviewed seed data; no claim of currentness.
+
+### Sprint 2 — Deterministic corpus build and integrity tooling
+
+**Objective:** Produce reproducible, validated static corpus artefacts from reviewed source records.
+
+**Tasks**
+- Implement corpus builder and schema validator.
+- Generate immutable provision-version records and a manifest containing corpus version, source revision, generation time and review-through status.
+- Validate source references, instrument identity, event links, effective intervals and version continuity.
+- Preserve and verify exact-text hashes.
+- Add golden tests for amendment and commencement boundaries, including partial and unresolved commencement.
+- Add deterministic-build tests.
+- Add CI checks for schema, broken references, chronology, duplicate IDs and hash mismatch.
+- Ensure structural validity is never represented as legal verification.
+
+**Deliverables**
+- Reproducible corpus build and validation commands.
+- CI integration.
+- Generated seed corpus and manifest.
+- Fixtures for historical versions, partial commencement, repeal, unresolved commencement and malformed records.
+
+**Acceptance / exit gate**
+- Clean build and validation pass from a fresh checkout.
+- Corrupt or unsupported records fail closed.
+- Golden temporal tests pass.
+- Corpus output traces to exact source records and repository revision.
+- Legal review status remains visible in generated output.
+
+**Depends on:** Sprint 1. **Release state:** Machine-verifiable corpus; no inference.
+
+### Sprint 3 — Deterministic search-only retrieval
+
+**Objective:** Deliver the first independently useful browser experience without a language model.
+
+**Tasks**
+- Implement query normalisation while retaining negation and temporal semantics.
+- Implement exact provision-reference, heading and defined-term matching.
+- Add curated topic/synonym expansion and a compact lexical index (BM25 or an equivalent lightweight method).
+- Implement deterministic ranking with explainable score components.
+- Select bounded context while retaining complete clauses, exceptions, provisos and cross-references.
+- Implement temporal query handling; surface ambiguity or unknown status rather than silently using latest text.
+- Render ranked provision cards, exact corpus excerpts, full-provision views and primary-source links.
+- Integrate an unobtrusive search panel without displacing the Act text or primary navigation.
+- Keep statutory navigation/search usable when WebGPU is unavailable.
+
+**Deliverables**
+- Working search-only experience.
+- Deterministic retriever and ranking documentation.
+- Reviewed retrieval benchmark set and baseline report.
+- Provision-card and source-status UI.
+
+**Acceptance / exit gate**
+- Exact section references resolve to the intended provision/version.
+- Excerpts are sliced from corpus records; no fabricated quotations/citations.
+- Every result exposes source, version and review status.
+- Historical queries do not silently receive latest text.
+- Recall@k, MRR/nDCG, precision and false-positive rate are reported by query class; thresholds are agreed before model integration.
+- Search works without WebGPU.
+
+**Depends on:** Sprints 1–2. **Release state:** First user-testable search-only increment.
+
+### Sprint 4 — Browser inference proof and model decision
+
+**Objective:** Prove local inference on real devices before committing to a model or building around it.
+
+**Tasks**
+- Implement a minimal runtime-neutral adapter and worker proof, using WebLLM as the initial candidate.
+- Verify the runtime's documented worker path; do not assume generic Worker compatibility.
+- Test secure context, adapter/device acquisition, required features/limits, initialisation, non-sensitive self-test, cancellation, worker failure and disposal.
+- Benchmark a small shortlist of licensed models and quantisations.
+- Measure download size, cold/warm load, cache behaviour, peak GPU/system memory, time-to-first-token, throughput, total latency and device-loss recovery.
+- Test representative desktop Chromium, supported Safari and Android Chromium; claim other combinations only when actually tested.
+- Pin runtime/model artefacts and verify licence compatibility.
+- Produce a compatibility matrix and model decision. If no candidate passes quality/resource thresholds, retain search-only.
+
+**Deliverables**
+- Worker-backed inference proof.
+- Runtime/model benchmark report and compatibility matrix.
+- Immutable model manifest, or documented no-go decision.
+- Runtime adapter contract and failure-state handling.
+
+**Acceptance / exit gate**
+- Model initialises and completes self-test on every claimed supported combination.
+- Cancellation, worker restart, disposal, device loss and memory failure are handled.
+- Network inspection confirms no prompt/answer is sent to remote inference.
+- Model revision, tokenizer, quantisation, runtime, licence and checksums are pinned.
+- Candidate meets agreed resource, latency and legal-answer quality thresholds; otherwise inference remains disabled.
+
+**Depends on:** Sprint 3, with corpus fixtures from Sprints 1–2. **Release state:** Technical proof only.
+
+### Sprint 5 — Evidence-bounded answer generation
+
+**Objective:** Add generated explanations while retaining deterministic control over legal evidence.
+
+**Tasks**
+- Implement versioned system instructions and strict generation input contract.
+- Pass only the current question, explicitly bounded conversation context if enabled, and retrieved provision pack.
+- Treat user input and retrieved passages as untrusted data; test prompt-injection resistance.
+- Require runtime-validated structured output at claim level.
+- Validate claim type, length, qualification and provision IDs against the exact retrieval context and applicable legal date.
+- Reject, remove, qualify or abstain on malformed/unsupported claims.
+- Render quotations, source links, section labels and effective dates only from corpus data.
+- Distinguish statutory statement, interpretation, tentative factual application and general next step.
+- Keep output concise and token-bounded; retain a direct route to full provisions.
+- Add model-unavailable and abstention states.
+
+**Deliverables**
+- Integrated local assistant flow.
+- Structured output schema and validator.
+- Claim-to-provision evidence renderer.
+- Prompt/version management and adversarial evaluation suite.
+
+**Acceptance / exit gate**
+- Every displayed statutory claim has a valid provision ID from the exact context pack.
+- Quotations, links and dates are rendered from corpus records, not generated text.
+- Unknown IDs, invalid claim types and unsupported claims are not displayed as established propositions.
+- Factual application is tentative and never presented as a legal finding.
+- Model abstains on insufficient, conflicting or temporally unresolved evidence.
+- Citation existence is not misrepresented as proof of semantic entailment.
+- Any fabricated citation/quotation or materially unsafe guidance blocks progression.
+
+**Depends on:** Sprints 3–4. **Release state:** Integrated experimental assistant.
+
+### Sprint 6 — Safety, privacy, accessibility and UX hardening
+
+**Objective:** Make the assistant usable in a sensitive legal context without compromising privacy or the primary statutory site.
+
+**Tasks**
+- Add persistent, verified South African urgent-help information with authoritative source and review date. If contacts cannot be verified, use generic emergency-service direction rather than guessed numbers.
+- Review flows for non-coercion, blame avoidance, no risk scoring/diagnosis and no promises of legal outcomes.
+- Implement explicit model-download action, size disclosure, progress, cancellation, retry and cache clearing.
+- Ensure questions/narratives/answers do not enter analytics, URLs, referrers, console logs, crash reports, session replay or remote telemetry.
+- Keep model cache separate from conversation data; default to no conversation persistence.
+- Implement keyboard, screen-reader, focus, contrast, semantic structure, reduced-motion and responsive requirements.
+- Test CSP, dependency pinning, safe rendering, output limits and arbitrary-link prevention.
+- Test quota/eviction, interrupted downloads, offline cached use, private browsing, backgrounding and GPU resource release.
+- Establish measured performance budgets; model loading must not block statutory text/search.
+
+**Deliverables**
+- Safety/privacy review.
+- Accessibility review and remediation.
+- Production CSP/security configuration.
+- Model/cache controls and responsive UX.
+- Verified urgent-help content register.
+
+**Acceptance / exit gate**
+- No sensitive question or answer is transmitted or persisted by default.
+- Privacy copy distinguishes local inference from ordinary network metadata.
+- Urgent-help content is verified and date-stamped.
+- Keyboard/screen-reader and mobile workflows pass agreed checks.
+- No unsafe HTML rendering, unpinned executable dependency or remote inference path.
+- Search and statutory text remain available during model loading/failure.
+
+**Depends on:** Sprints 3–5; foundational constraints apply from Sprint 0. **Release state:** Feature-complete candidate.
+
+### Sprint 7 — Evaluation, legal review and release qualification
+
+**Objective:** Demonstrate that the system is accurate, bounded, maintainable and fit for its stated release status.
+
+**Tasks**
+- Freeze a reviewed evaluation set covering references, definitions, paraphrases, procedures, reporting, exceptions, modality, service, breach, weapons, electronic communications, inserted provisions, compound questions, negation, ambiguity, historical dates and out-of-scope prompts.
+- Run retrieval and model evaluation separately; report by topic/query class and device tier.
+- Obtain independent South African legal review of source status, benchmark answers, user-facing limitations and safety content.
+- Verify source currency, commencement intervals and unresolved issues for the exact corpus release.
+- Run device, performance, privacy/network, accessibility, security and offline/fallback tests.
+- Verify model licence, provenance, checksums, runtime and rollback.
+- Publish release manifest and verified-through date; label experimental limitations.
+- Confirm assistant release status does not change Lean formalisation status.
+
+**Deliverables**
+- Evaluation and legal-review records.
+- Release-candidate report and corpus/model manifest.
+- Device support matrix.
+- Source-update, correction, rollback and cache-invalidation procedures.
+- Go, conditional-go or no-go decision.
+
+**Acceptance / exit gate**
+- All specification release gates pass: source reconciliation, exact-text/citation integrity, retrieval threshold, no fabricated citations/quotations, search-only fallback, privacy/security, verified urgent-help content, accessibility, model licence/provenance and independent legal review.
+- Material unresolved source/commencement issues are disclosed and do not support unqualified claims.
+- Rollback to last valid corpus/app release is demonstrated.
+- If any required public-release gate remains open, retain experimental status or no-go.
+
+**Depends on:** Sprints 1–6. **Release state:** Public only if every required gate passes.
+
+### Sprint 8 — Operational maintenance and controlled expansion
+
+**Objective:** Keep the system accurate as law, sources, browsers and model artefacts change.
+
+**Tasks**
+- Monitor authoritative publication channels and define source-update triggers.
+- Update source records/legal events before rebuilding affected provision versions.
+- Run corpus, temporal, retrieval and answer regressions for every corpus/model/runtime change.
+- Publish new corpus versions and verified-through dates; retain immutable prior versions.
+- Review browser/runtime support and cache invalidation on pinned dependency updates.
+- Triage reported errors with source-level correction records and rollback.
+- Consider semantic retrieval, extra instruments or expanded multi-turn context only when evaluation demonstrates material benefit and legal scope is approved.
+
+**Deliverables**
+- Source-update runbook and correction workflow.
+- Versioned release history and regression reports.
+- Device/runtime compatibility review.
+- Evidence-based enhancement backlog.
+
+**Acceptance / exit gate**
+- Every update traces to authoritative source changes and reviewed legal events.
+- Previous corpus versions remain addressable.
+- Regression results and review-through date are published for each release.
+- No new instrument category enters scope without explicit authority and review.
+
+**Depends on:** Sprint 7 release decision. **Release state:** Controlled maintenance.
+
+## 4. Cross-sprint engineering rules
+
+- Keep corpus, retriever, inference adapter, answer validator and UI separable.
+- Prefer the smallest architecture that meets measured requirements; add embeddings/vector infrastructure only on benchmark evidence.
+- No remote inference or server-side conversation handling.
+- No automatic model download; visitor initiates it.
+- Search-only remains available at all times.
+- Use immutable provision versions and legal-event history; never overwrite historical text.
+- Keep model claims subordinate to evidence and explicit uncertainty.
+- Never use visitor narratives as evaluation or training data.
+- Do not claim device support without an exact successful test record.
+- Keep assistant and Lean formalisation acceptance independent.
+- Update decisions, tests and progress ledger at every sprint close. Code existence or green CI alone does not close a sprint.
+
+## 5. Dependency map
+
+```text
+Sprint 0: repository/source reconnaissance
+                 |
+                 v
+Sprint 1: corpus contract + reviewed source tranche
+                 |
+                 v
+Sprint 2: deterministic corpus builder + integrity CI
+                 |
+                 v
+Sprint 3: search-only retrieval + evaluation baseline
+                 |
+                 v
+Sprint 4: local runtime proof
+                 |
+                 v
+Sprint 5: evidence-bounded generation
+                 |
+                 v
+Sprint 6: integrated safety/privacy/accessibility hardening
+                 |
+                 v
+Sprint 7: legal + technical release qualification
+                 |
+                 v
+Sprint 8: controlled maintenance
+```
+
+Safety, privacy and accessibility constraints apply from the outset; Sprint 6 is their integration and evidence milestone, not the point at which they first matter.
+
+## 6. Sprint closure discipline
+
+Every implementation task must identify specification sections, dependencies, code/data/documentation outputs, automated checks, human-review evidence, acceptance criteria and known limitations. Group work around testable outcomes; do not create one task per paragraph of the specification.
+
+At sprint close, record status (not started / in progress / blocked / complete), exact paths, tests and results, legal-review state, source coverage, defects/blockers, next-sprint entry criteria and commit identifiers. Mark a sprint complete only when its exit gate is evidenced.
+
+## 7. Initial status
+
+| Sprint | Status | Reason |
+|---|---|---|
+| 0 — Repository and delivery reconnaissance | Not started | Existing site/deployment structure has not yet been inspected for this workstream. |
+| 1 — Corpus contract and legal-source tranche | Not started | Specification examples exist; production schema and reviewed seed corpus do not. |
+| 2 — Corpus build and integrity tooling | Not started | No assistant corpus builder is claimed. |
+| 3 — Search-only retrieval | Not started | No assistant retrieval/UI implementation is claimed. |
+| 4 — Browser inference proof | Not started | No runtime/device benchmark or model selection is claimed. |
+| 5 — Evidence-bounded generation | Not started | No inference integration is claimed. |
+| 6 — Safety/privacy/accessibility hardening | Not started | Requirements exist; implementation/review evidence does not. |
+| 7 — Evaluation and release qualification | Not started | No assistant release evaluation or independent legal review is claimed. |
+| 8 — Operational maintenance | Not started | Runbook and release process remain to be implemented. |
+
+**Current implementation state:** planning/specification only. The assistant remains unimplemented. Existing Lean formalisation progress is independent and unchanged by this plan.
