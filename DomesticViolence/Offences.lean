@@ -141,9 +141,32 @@ def Section17_1_b_to_dPenalty :
 
 def Section17_2Penalty : Section17PenaltyMaximum := ⟨6,true,true,true⟩
 
-def Section17_3ProviderFineMaximumRand : Nat := 10000
+/-- Section 17(3) applies the same underlying s 5B(11)(a)-(d) offence
+routes to either a provider or its employee, but prescribes different
+sentencing consequences for the two actor classes. An absent numeric cap
+means that this subsection states no maximum for that component; it does not
+assert that the fine is unlimited. -/
+structure Section17ECSPPenalty where
+  fineMaximumRand : Option Nat
+  imprisonmentMaximumMonths : Option Nat
+  fineMayBeImposed : Bool
+  imprisonmentMayBeImposed : Bool
+  bothFineAndImprisonmentMayBeImposed : Bool
+  deriving DecidableEq, Repr
 
-def Section17_3EmployeePenalty : Section17PenaltyMaximum := ⟨6,true,true,true⟩
+def Section17_3PenaltyForActor :
+    Section17ECSPActor → Section17ECSPPenalty
+  | .serviceProvider => ⟨some 10000, none, true, false, false⟩
+  | .employee => ⟨none, some 6, true, true, true⟩
+
+def Section17_3ProviderFineMaximumRand : Nat :=
+  (Section17_3PenaltyForActor .serviceProvider).fineMaximumRand.getD 0
+
+def Section17_3EmployeePenalty : Section17PenaltyMaximum :=
+  ⟨(Section17_3PenaltyForActor .employee).imprisonmentMaximumMonths.getD 0,
+    (Section17_3PenaltyForActor .employee).fineMayBeImposed,
+    (Section17_3PenaltyForActor .employee).imprisonmentMayBeImposed,
+    (Section17_3PenaltyForActor .employee).bothFineAndImprisonmentMayBeImposed⟩
 
 def Section17_4Penalty : Section17PenaltyMaximum := ⟨3,true,true,true⟩
 
