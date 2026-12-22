@@ -16,7 +16,7 @@ from build_corpus import build_artifacts  # noqa: E402
 
 def build_site(output: Path, source_revision: str) -> dict[str, object]:
     schema_path = ROOT / "assistant/corpus/schema/corpus.schema.json"
-    seed_path = ROOT / "assistant/corpus/seed/dva-inserted-provisions.json"
+    seed_path = ROOT / "assistant/corpus/seed/dva-full-act-comparison.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     artifacts = build_artifacts(seed, schema, source_revision)
