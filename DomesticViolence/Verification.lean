@@ -5593,6 +5593,33 @@ example :
   simp [Section8BreachResponseCompliant,
     ReasonableSuspicionAssessment.Determined]
 
+
+/-! ## Section 4A(7)(c) and (10): conditional residence entry -/
+
+/-- A member's actual entry is permitted by the execution model only where
+the notice directs the section 4A(7)(c) entry action and the member has been
+prevented from seeing the complainant; prescribed execution remains required. -/
+example :
+    Section4AExecutionCompliant
+      { noticeDirectsVisitOrEntry := True
+        noticeDirectsEntryUnderSection4A7c := True
+        memberActuallyEntersJointResidence := True
+        memberPreventedFromSeeingComplainant := True
+        memberExecutesInPrescribedManner := True } := by
+  simp [Section4AExecutionCompliant]
+
+/-- Section 4A(7)(c) negative regression: a member cannot rely on the
+conditional entry power where they have not been prevented from seeing
+the complainant. -/
+example :
+    ¬ Section4AExecutionCompliant
+      { noticeDirectsVisitOrEntry := True
+        noticeDirectsEntryUnderSection4A7c := True
+        memberActuallyEntersJointResidence := True
+        memberPreventedFromSeeingComplainant := False
+        memberExecutesInPrescribedManner := True } := by
+  simp [Section4AExecutionCompliant]
+
 end DomesticViolenceAct
 
 
