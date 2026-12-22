@@ -363,6 +363,60 @@ def Section5ClerkDefinitionLinkedCompliant
   Section5PostRespondentServiceCompliant link.respondentService ∧
   Section5PoliceForwardingCompliant link.policeForwarding
 
+/-- Section 9(2): for a weapon within paragraph (a) of the statutory
+weapon definition, the court directs the clerk to refer the evidentiary
+record to the station commander. The actor link is conditional on that
+weapon class; it does not impose the firearm/arm referral route on other
+weapons. -/
+structure Section9CustodyClerkDefinitionLink where
+  qualification : ClerkQualification
+  custody : Section9CustodyFacts
+  sameClerkAsSection9_2Referral : Prop
+
+def Section9CustodyClerkDefinitionLinkedCompliant
+    (link : Section9CustodyClerkDefinitionLink) : Prop :=
+  Section9CustodyCompliant link.custody ∧
+    match link.custody.weaponClass with
+    | .firearmOrArmUnderFirearmsControlAct =>
+        link.sameClerkAsSection9_2Referral ∧
+          IsDvaClerkOfCourt link.qualification
+    | .otherWeapon => True
+
+/-- Section 9(4)(a): after a final protection order, the clerk's notice to
+the station commander and National Commissioner must be both timely and in
+the prescribed manner, and attributable to a qualified statutory clerk. -/
+structure Section9FinalOrderClerkDefinitionLink where
+  qualification : ClerkQualification
+  review : Section9FinalOrderFirearmReview
+  sameClerkAsSection9_4Notifier : Prop
+
+def Section9FinalOrderClerkDefinitionLinkedCompliant
+    (link : Section9FinalOrderClerkDefinitionLink) : Prop :=
+  Section9FinalOrderFirearmReviewDuty link.review ∧
+    (link.review.finalProtectionOrderIssued →
+      (link.sameClerkAsSection9_4Notifier ∧
+        IsDvaClerkOfCourt link.qualification))
+
+theorem section9_custody_clerk_route_requires_statutory_qualification
+    (link : Section9CustodyClerkDefinitionLink)
+    (h : Section9CustodyClerkDefinitionLinkedCompliant link)
+    (hFirearmOrArm :
+      link.custody.weaponClass = .firearmOrArmUnderFirearmsControlAct) :
+    IsDvaClerkOfCourt link.qualification := by
+  cases hClass : link.custody.weaponClass with
+  | firearmOrArmUnderFirearmsControlAct =>
+      exact (h.2).2
+  | otherWeapon =>
+      cases hFirearmOrArm
+
+theorem section9_final_order_clerk_route_requires_statutory_qualification
+    (link : Section9FinalOrderClerkDefinitionLink)
+    (h : Section9FinalOrderClerkDefinitionLinkedCompliant link)
+    (hFinalOrder : link.review.finalProtectionOrderIssued) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hFinalOrder).2
+
+
 /-- Section 10(3): the clerk's notification duty following variation or
 setting aside is linked to the statutory clerk qualification. -/
 structure Section10ClerkDefinitionLink where
