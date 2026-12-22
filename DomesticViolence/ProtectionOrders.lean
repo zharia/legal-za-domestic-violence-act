@@ -274,7 +274,8 @@ inductive Section9WeaponClass
 structure Section9CustodyFacts where
   weaponClass : Section9WeaponClass
   retainedBySAPS : Prop
-  evidenceRecordSentToStationCommanderForSection102 : Prop
+  courtDirectsClerkToReferEvidenceRecordForSection102 : Prop
+  clerkRefersEvidenceRecordToStationCommanderForSection102 : Prop
   evidenceRecordSentToNationalCommissioner : Prop
   distinctiveIdentificationMarkApplied : Prop
   custodyPeriodDeterminedByCourt : Prop
@@ -284,7 +285,8 @@ def Section9CustodyCompliant (f : Section9CustodyFacts) : Prop :=
   match f.weaponClass with
   | .firearmOrArmUnderFirearmsControlAct =>
       f.retainedBySAPS ∧
-      f.evidenceRecordSentToStationCommanderForSection102 ∧
+      f.courtDirectsClerkToReferEvidenceRecordForSection102 ∧
+      f.clerkRefersEvidenceRecordToStationCommanderForSection102 ∧
       f.evidenceRecordSentToNationalCommissioner
   | .otherWeapon =>
       f.distinctiveIdentificationMarkApplied ∧
@@ -312,6 +314,7 @@ decision to the National Commissioner. -/
 structure Section9FinalOrderFirearmReview where
   finalProtectionOrderIssued : Prop
   clerkInformsStationCommanderAndNationalCommissionerAsSoonAsReasonablyPossible : Prop
+  clerkInformsStationCommanderAndNationalCommissionerInPrescribedManner : Prop
   stationCommanderDeterminesFirearmAuthorisation : Prop
   stationCommanderDeterminesFitnessUnderSection102 : Prop
   decisionSentToNationalCommissioner : Prop
@@ -320,6 +323,7 @@ def Section9FinalOrderFirearmReviewDuty
     (f : Section9FinalOrderFirearmReview) : Prop :=
   f.finalProtectionOrderIssued →
     (f.clerkInformsStationCommanderAndNationalCommissionerAsSoonAsReasonablyPossible ∧
+      f.clerkInformsStationCommanderAndNationalCommissionerInPrescribedManner ∧
       f.stationCommanderDeterminesFirearmAuthorisation ∧
       f.stationCommanderDeterminesFitnessUnderSection102 ∧
       f.decisionSentToNationalCommissioner)
