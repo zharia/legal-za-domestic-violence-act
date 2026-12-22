@@ -771,3 +771,7 @@ Regressions reject an unqualified Minister and a missing subsequent report where
 - [ ] **Section 19A exact-head CI:** confirm the corrected regulation projection and new section 18B departmental-Director-General link both build and the executable model inventory completes.
 - [ ] **Section 19A(1)(b) departmental actor coverage:** add positive qualification regressions for each of the five section 18B offices, not only the Health representative case currently present.
 - [ ] **Section 19A primary parliamentary records:** obtain primary evidence for directive/regulation submissions, failure-and-reasons reports and any Parliament-determined subsequent intervals. Non-discovery in public indexed sources is not proof of non-existence or breach.
+
+
+- [ ] **Section 19A corrected exact-head CI:** rerun the full workflow after replacing the three invalid shorthand office constructors in the verification file and adding the all-five positive qualification regression; require the executable model inventory to pass.
+- [ ] **Section 19A linked-route coverage:** consider adding five independent end-to-end link fixtures, one per departmental Director-General route, after the corrected mapping suite passes.
