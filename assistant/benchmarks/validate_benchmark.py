@@ -131,7 +131,7 @@ def main() -> int:
     print("PASS: 400 canonical questions; 20 categories × 20; unique IDs and question text.")
     print("PASS: 400 rubric mappings; 20 matching profiles; no missing or duplicate case mappings.")
     print("PASS: scoring weights total 100; legal-review gates remain explicit.")
-    require(case_specs.get("version") == "0.7.0", "individual specification version must be 0.7.0")
+    require(case_specs.get("version") == "0.7.1", "individual specification version must be 0.7.0")
     require("PHA-17-2011-CONSOLIDATED" in authority_ids, "Protection from Harassment Act authority must be declared")
     print("PASS: rubric and two-hundred-twenty-case specification schemas are valid JSON with aligned fixed-count constraints.")
     print("PASS: DVAQ-001–DVAQ-220 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")

@@ -253,3 +253,8 @@ Official DOJ administrative complaint guidance was added as secondary source mat
 A targeted source check found that Proclamation R.42, Government Gazette 45562 (30 November 2021), excluded Cybercrimes Act sections 41–44 from the provisions commenced on 1 December 2021. These provisions cover expedited preservation, preservation of evidence and disclosure directions. The audit did not confirm a later commencement proclamation. DVAQ-218 has therefore been corrected: it no longer implies that these sections are available operative powers. It distinguishes SAPS reporting and investigative assessment from the DVA court-controlled subpoena (s5A) and electronic-service-provider direction (s5B) mechanisms. Cybercrimes Act s16, relied upon for non-consensual intimate-image disclosure, was part of the commenced Chapter 2 provisions.
 
 The authority register now records Proclamation R.42 and the commencement caveat. This is a material legal-currentness correction, not a change to corpus counts.
+
+
+### Specification release version correction — 0.7.1
+
+The commencement audit correction is recorded as specification release 0.7.1. The validator's exact-version gate has been advanced from 0.7.0 to 0.7.1 so the CI check matches the committed specification data. The 220-case count, canonical ordering, 400-question corpus and 400 rubric mappings are unchanged.
