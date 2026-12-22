@@ -156,3 +156,20 @@ The section 17(3) model distinguished service-provider and employee actors in th
 **Primary source:** Act 14 of 2021, s 22 substituting DVA s 17(3), official Government Gazette 45824, p 56 ([Justice-hosted Gazette PDF](https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=28)). The same actor split appears in the official Justice consolidation.
 
 Code commits: `06cf67d619dc4d463211c85f3fb34ba8edd4d2a4` (actor-indexed penalty model), `d634e613378fc66e40939938be203f4413d3e0eb` (regressions), and `c35d8aee490f915c891d822b471ab3635ca12dc2` (proof-tactic correction). The first exact-head attempt [51168134200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168134200) exposed two proof-script failures in the new compound assertions; the underlying Offences module and aggregate build succeeded. Replaced reflexivity with simplification for the compound propositions. The corrected exact-head run [51168353561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168353561) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. F-08 is closed for the actor-specific penalty mapping.
+
+
+## Finding F-09 — section 8 fallback omitted immediate notice delivery (22 December 2026)
+
+**Severity: Medium — corrected in code and regression coverage; exact-head CI verification pending.**
+
+Section 8(4)(c) requires the SAPS member, where there are insufficient grounds for arrest, to **immediately** hand the prescribed written notice to the respondent. The former Section8BreachResponseCompliant predicate required that the prescribed notice was handed to the respondent, but did not encode the statutory timing condition. A late handoff could therefore satisfy the fallback route.
+
+**Correction:** added prescribedWrittenNoticeImmediatelyHandedToRespondent to Section8BreachAssessmentFacts and made it a necessary conjunct of the insufficient-grounds notice route. Added a positive fallback regression and a negative regression in which the notice is handed over but not immediately.
+
+**Primary source:** official Justice consolidated Domestic Violence Act, s 8(4)(c), which expressly requires immediate handoff: https://www.justice.gov.za/legislation/acts/1998-116.pdf, lines 659–670 in the accessible text. This correction is limited to the notice timing condition; the other section 8 assessment and fallback conditions remain subject to the broader semantic audit.
+
+Code commits:
+- 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376 — operative predicate and fact.
+- 5afa30c9a7a60ab398eda7e132bcc25a7e660a78 — positive and negative regression cases.
+
+F-09 remains pending until the exact final code/regression head passes the full CI workflow.
