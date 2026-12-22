@@ -115,6 +115,25 @@ try {
     await page.screenshot({ path: path.join(reportDir, "desktop-provision-detail.png"), fullPage: true });
   });
 
+  await check("concept search returns exact definitions, clause extracts and highlighted terms", async () => {
+    await page.getByLabel("Search by section, phrase or subject").fill("Harassment");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    const first = page.locator("#results .result").first();
+    const definitions = first.locator(".match-passage.definition");
+    assert.ok(await definitions.count() >= 1, "the exact statutory definition must be surfaced");
+    const definitionText = await definitions.first().innerText();
+    assert.match(definitionText, /“harassment” means/i);
+    assert.match(definitionText, /repeatedly contact the complainant/i);
+    assert.match(definitionText, /unauthorised access/i);
+    assert.ok(await first.locator("mark.search-highlight").count() > 0, "matching term must be highlighted");
+    const clauseLabels = await first.locator(".match-passage.clause .passage-label").allInnerTexts();
+    assert.ok(clauseLabels.length >= 1, "related numbered clauses must be extracted");
+    assert.ok(clauseLabels.some(label => /clause \(f\)/i.test(label)), "domestic violence definition clause (f) must be surfaced");
+    assert.ok(clauseLabels.some(label => /clause \(a\)/i.test(label)), "third-party harassment relief clause must be surfaced");
+    await page.screenshot({ path: path.join(reportDir, "harassment-concept-results.png"), fullPage: true });
+  });
+
   await check("deterministic search continues offline after initial load", async () => {
     await page.context().setOffline(true);
     await page.getByLabel("Search by section, phrase or subject").fill("protection order");
