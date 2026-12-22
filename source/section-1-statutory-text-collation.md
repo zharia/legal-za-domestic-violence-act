@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; 27 of 31 new 2021 definitions now have dedicated exact-text collation records. Four new definitions, the complete current s 1(2) token-level check, the Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
+**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; all 31 new 2021 definitions now have dedicated exact-text collation records. The dedicated new-definition record set is complete, the complete current s 1(2) token-level check, the Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
 
 ## Controlling sources and method
 
@@ -212,3 +212,10 @@ Created `source/section-1-new-definitions-expose-child-through-medical-practitio
 ## New-definition exact-text collation increment — Minister through sexual harassment (22 December 2026)
 
 Created `source/section-1-new-definitions-minister-through-sexual-harassment-exact-collation.md`. Compared the enacted Act 14/2021 s 2 wording with the current transcription for “Minister”, “official in the employ of a public health establishment”, “related person”, “related person abuse” and “sexual harassment”. All five match; no transcription correction was required. The comparison preserves the two cumulative conditions for the public-health official, the family/household/close-relationship alternatives, all four related-person-abuse routes and their concluding harm condition, and all four sexual-harassment categories and their respondent/effect requirements. Existing Act 14 s 2 page-image coverage for printed pp. 4–18 is relied upon; no fresh image inspection is claimed. Dedicated new-definition exact-text coverage is now 27/31, with four remaining. Historical original-definition collation remains 24/24. A1 remains open for the remaining s 1 work and Act-wide acceptance gates.
+
+
+## New-definition exact-text collation increment — social worker through weapon (22 December 2026)
+
+Created `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`. Compared the enacted Act 14/2021 s 2 wording with the current transcription for “social worker”, “spiritual abuse”, “third party actor” and “weapon”. All four match; no transcription correction was required. The comparison preserves the Social Service Professions Act s 17 registration reference, all three spiritual-abuse routes, the third-party actor outsider/respondent-link/commission-or-aiding conditions, and the two-part weapon definition with its Firearms Control Act incorporation and residual grievous-harm limb. Existing Act 14 s 2 page-image coverage for printed pp. 4–18 is relied upon; no fresh image inspection is claimed.
+
+**Dedicated new-definition exact-text collation is now complete at 31/31.** Together with the 24/24 original-identity historical collation, every one of the 31 new defined-term identities and all 24 original identities has a dedicated definition collation record. This is not certification of a full token-level redline of all current s 1(1) text, s 1(2), or the Act as a whole. A1 remains open for those remaining acceptance requirements, discrepancy disposition and independent South African legal review.
