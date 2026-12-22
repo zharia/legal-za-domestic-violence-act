@@ -10,7 +10,7 @@ This directory contains the machine interfaces for the optional browser-local DV
 | search-index.schema.json | Generated lexical index exchanged between the corpus builder and browser retriever. |
 | search-request.schema.json | Versioned request contract for deterministic search. |
 | search-response.schema.json | Versioned search response; legal review and temporal status travel with every hit. |
-| provision-detail.schema.json | Exact corpus provision plus its linked source records and legal events. |
+| provision-detail.schema.json | Exact corpus provision plus its linked source records and legal events. |\n| knowledge-manifest.schema.json | Versioned manifest for immutable corpus/index assets, hashes, sizes and compatibility metadata. |
 
 All contracts use JSON Schema Draft 2020-12. contract_version and index_format_version are independent compatibility boundaries. A consumer must reject an unsupported major contract version and must not silently ignore unknown required semantics.
 
