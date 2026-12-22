@@ -452,3 +452,6 @@ Section 16's appeal/review incorporation is represented as applying the provisio
 
 
 A further A5 increment connects the section 1 clerk qualification to s 8(3)'s second/further warrant issuance. The qualification gate activates only when the prescribed affidavit, protective-need statement and existing-warrant execution/cancellation or loss/destruction condition are satisfied; the appointed assistant-clerk route is preserved. Exact-head Lean CI passed in run 51039456107 for code commit 3dfefb00904531092db38c6a732a2645361632c5; A5 remains partial.
+
+
+A5 consumer-link increment: the section 1 “clerk of the court” qualification is now connected to R.3282 directive 9's clerk-specific disciplinary route. The link applies only when the directive 9 actor is the clerk; court-manager, office-manager and supervisor routes remain separate. It preserves the appointed assistant-clerk alternative and records same-person identity as an evidence input. Exact-head CI is pending for code commit f60009a1e60442c1f3d381ee99bd57646a553c0f; A5 remains partial.
