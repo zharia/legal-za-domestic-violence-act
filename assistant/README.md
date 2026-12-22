@@ -40,10 +40,10 @@ From the repository root, with Python 3.12 and the pinned requirements installed
 The builder emits three files:
 
 - corpus.json: canonical JSON corpus with SHA-256 for every provision text.
-- search-index.json: deterministic Unicode-aware, case-folded lexical inverted index. Terms are sorted; postings are sorted by provision ID and field.
+- search-index.json: deterministic Unicode-aware, lowercased lexical inverted index. Terms are sorted; postings are sorted by provision ID and field.
 - manifest.json: input schema/seed hashes, output hashes, builder version, source revision and record counts.
 
-The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
+The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. The shared analyser uses Unicode lowercase normalisation (not full Unicode case-folding) so the Python builder and browser JavaScript client use the same defined operation. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
 
 The index is a retrieval data structure, not a legal source. It retains each provision's review and temporal status. This first analyser is intentionally simple and inspectable; ranking policy, stop words, synonyms, stemming and BM25 are not yet part of this contract and must be benchmarked before adoption.
 
@@ -77,3 +77,17 @@ The evaluator reports positive-case Recall@1, MRR, per-query-class Recall@1 and 
 Historical as_of filtering excludes versions whose known commencement is after the requested date. When a candidate's effective-to boundary is unknown, the result remains a retrieval candidate but carries a prominent warning: its presence does not establish that it was operative on that date. Unknown commencement is likewise surfaced as indeterminate, never silently treated as an open interval. Corpus-wide experimental, legal-review and currentness warnings are carried in every response.
 
 The seed contains no defined-terms registry or curated synonym set. The current engine therefore does not claim defined-term or synonym search. Those features require a separately sourced and versioned vocabulary artefact, with provenance and review status, rather than inferred legal definitions.
+
+
+## Browser-native search client
+
+assistant/browser/search-client.mjs is the framework-neutral browser implementation of the same versioned search contract. It runs locally over the static corpus and index; the query is never sent to a server. Its loader fetches only corpus.json and search-index.json from the application origin. It verifies the corpus/index version, provision set, exact text hashes and legal/temporal metadata with Web Crypto before enabling search. The module has no framework or model-runtime dependency.
+
+A host application can import createSearchClient(corpus, index) when it has already loaded and validated the JSON assets, or loadSearchClient({ baseUrl }) to fetch the two static assets from its own origin. The returned client exposes an asynchronous search(request) method matching search-response.schema.json. The Python implementation is the reference/test harness; the browser implementation is checked against the same fixed expected-result fixtures.
+
+Run browser tests after building the fixture corpus:
+
+    python assistant/corpus/build_corpus.py --output /tmp/browser-corpus-build --source-revision test
+    CORPUS_BUILD_DIR=/tmp/browser-corpus-build node --test assistant/browser/tests/*.test.mjs
+
+CI pins Node.js 22 for these tests. No user interface or deployment entry point is claimed by this module; it is the browser-side retrieval adapter to be integrated after the repository's hosting surface is selected.
