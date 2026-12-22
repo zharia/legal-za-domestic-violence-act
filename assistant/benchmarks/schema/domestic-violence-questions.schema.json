@@ -37,7 +37,7 @@
       "const": "South Africa"
     },
     "count": {
-      "const": 100
+      "const": 400
     },
     "status": {
       "enum": [
@@ -120,8 +120,8 @@
     },
     "categories": {
       "type": "array",
-      "minItems": 10,
-      "maxItems": 10,
+      "minItems": 20,
+      "maxItems": 20,
       "items": {
         "type": "object",
         "required": [
@@ -137,7 +137,7 @@
             "type": "string"
           },
           "question_count": {
-            "const": 10
+            "const": 20
           }
         },
         "additionalProperties": false
@@ -145,8 +145,8 @@
     },
     "questions": {
       "type": "array",
-      "minItems": 100,
-      "maxItems": 100,
+      "minItems": 400,
+      "maxItems": 400,
       "items": {
         "type": "object",
         "required": [
