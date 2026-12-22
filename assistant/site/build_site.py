@@ -5,12 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
-
-from build_corpus import build_artifacts
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "assistant/corpus"))
+from build_corpus import build_artifacts  # noqa: E402
 
 
 def build_site(output: Path, source_revision: str) -> dict[str, object]:
