@@ -2860,3 +2860,18 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 
 **Legal and privacy boundary:** the public artifact contains only the experimental corpus and application assets. It does not accept or store personal narratives, transmit queries, or use a backend, account system, analytics, telemetry or hosted inference. The corpus remains not independently legally reviewed and currentness uncertified. This implementation is a search-and-source interface, not a generative legal chatbot and not an operative-law release.
 
+
+
+## A5 section 18A(3) / R.3282 directive 9 clerk-use reconciliation — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “clerk of the court”; s 18A(3). **Delegated instrument anchor:** R.3282 of 2023, directive 9(1)–(2), Government Gazette 48419, 14 April 2023, printed pp. 8–9. The Act inserted s 18A by Act 14 of 2021 s 24; s 18A commenced on 14 April 2023 under Proclamation R.117 of 2023. Source records: `source/sections-18a-18b-exact-gazette-collation.md` and `source/section-18a-r3282-clerk-directives.md`.
+
+**Gap found in live code:** `R3282DisciplinaryFacts` distinguished court manager, office manager, supervisor and clerk, and `R3282DisciplinaryConsequence` represented directive 9's misconduct and disciplinary-procedure consequence. However, the clerk role was only an enum label: it did not consume the DVA s 1 appointed-clerk / appointed-assistant-clerk qualification. The generic consequence example likewise did not test that identity boundary.
+
+**Implementation:** added `R3282ClerkDisciplinaryDefinitionLink` and `R3282ClerkDisciplinaryDefinitionLinkedCompliant` in `DomesticViolence/ClerkDirectives.lean`. The wrapper preserves the existing directive 9 disciplinary consequence and conditionally requires that the same actor is a qualified DVA clerk when `role = .clerkOfCourt`. The same-person correspondence is an explicit proposition-valued evidence input. The link does not impose the clerk qualification on the separate court-manager, office-manager or supervisor branches.
+
+**Regressions:** `DomesticViolence/Verification.lean` now proves the clerk qualification projection; rejects an unappointed person; preserves the appointed assistant-clerk alternative; and confirms the qualification gate does not leak into the supervisor role. Existing directive 9 consequence tests remain intact.
+
+**Code commits:** `f665da5ede5bd6f5dce88c198a5a72c6e51e1f7c` (typed link); `f60009a1e60442c1f3d381ee99bd57646a553c0f` (regressions). **CI:** exact-head run pending at time of this record; update after completion.
+
+**Boundary:** this closes the identified section 1 clerk-identity consumer connection for R.3282 directive 9 only. It does not independently decide whether a person committed misconduct, whether disciplinary steps are adequate in a concrete case, or whether a sanction is lawful. It does not formalise the Public Service Regulations or Resolution 2 of 1999. U-015 remains open: Gazette publication does not prove the separate s 18A(2) prior-parliamentary-submission condition for R.3282 to take effect. A5 remains PARTIAL; A1/A2, A3 s 6A commencement, E2 currency and independent South African legal review remain separate gates.
