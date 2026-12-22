@@ -32,7 +32,7 @@ Code commits:
 - `c80477d4e159dbf2c5828801a88d75ad6617adda` — model correction.
 - `40443ea1742b8474acf844eeecf1ebeb5bcca09e` — verification regressions and updated fixtures.
 
-The exact-head workflows were queued/in progress at the time this audit note was prepared: [51161471006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161471006) and [51161488058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161488058). This correction is not called CI-verified until the latter run completes successfully.
+At the time this initial finding was drafted, the exact-head workflows were queued/in progress: [51161471006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161471006) and [51161488058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161488058). The subsequent verification addendum below records the successful exact-head result.
 
 ## Finding F-02 — catalogue coverage is not semantic completeness
 
@@ -80,7 +80,7 @@ The source documentation correctly warns that 28 February is a boundary marker a
 
 ## Remaining audit work
 
-1. Obtain a successful exact-head CI run for the F-01 correction.
+1. F-01 exact-head CI has passed; retain the run as its verification evidence.
 2. Extend the semantic-vacuity review beyond the shared core to every operative module and its consumers; prioritise predicates used in actual compliance gates, not orphaned declarations.
 3. Strengthen typed provenance and identity joins where a proposition-valued assumption currently carries a high-consequence actor or evidence claim.
 4. Replace inventory-only closure claims with provision-level semantic dispositions and bidirectional traceability.
