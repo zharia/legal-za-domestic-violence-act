@@ -123,3 +123,12 @@ The browser research preview now indexes the complete Act structure represented 
 
 
 **Current Pages deployment:** workflow [51047112168](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51047112168) deployed corpus v0.2.0 (37 units) successfully. Artifact source revision: `7ffb5f93761cba897a3eb07e8a60a1298a0672fb`; manifest SHA-256: `7b6887a3e6a895980b3edc480223aa479f29a554c4af9dda29e4257c18b3c030`. The public site is https://zharia.github.io/legal-za-domestic-violence-act/ .
+
+
+## Browser-local small language model (experimental)
+
+The optional SLM adapter is in `assistant/slm/browser-slm.mjs`. It uses the Transformers.js text-generation pipeline with the ONNX-compatible `onnx-community/Qwen2.5-0.5B-Instruct` model, WebGPU execution and 4-bit quantisation. The model is loaded only after the user explicitly requests a generated research draft; model weights are downloaded from the model host and cached by the browser. The runtime module is pinned to Transformers.js 3.7.2. If WebGPU or model loading is unavailable, deterministic retrieval remains fully functional.
+
+The SLM receives only the user's question and up to four exact provision records resolved by the validated browser search client, together with their available source metadata, review status, temporal status and limitations. It is instructed to answer only from those records and return a structured answer plus provision IDs. The adapter rejects malformed output, citations to IDs not supplied as evidence, and non-insufficient answers with no citations. The interface displays the model output as an unreviewed research draft and links each accepted citation back to the exact provision record. This is a citation-integrity gate, not a proof that every generated sentence is correct.
+
+The SLM does not rewrite the corpus, alter source text, determine commencement, infer effective dates, or promote legal-review/currentness status. It is not fine-tuned on South African legislation and must not be described as a legal expert. Model weights/runtime are fetched externally; question text and provision passages are processed in-browser and are not sent to a hosted inference endpoint. The first model download may be substantial and requires a WebGPU-capable browser. Tests exercise prompt construction, response validation and citation allow-listing with a mocked runtime; they do not certify model quality. A dedicated labelled answer-quality and adversarial evaluation set remains necessary before any production claim.

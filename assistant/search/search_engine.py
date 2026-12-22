@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from datetime import date
@@ -14,7 +15,9 @@ from typing import Any
 
 TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 REFERENCE_RE = re.compile(r"\b(?:section\s*)?([0-9]+[a-z]?)\b", re.IGNORECASE)
-FIELD_WEIGHTS = {"heading": 4.0, "path": 3.0, "text": 1.0}
+FIELD_WEIGHTS = {"heading": 3.0, "path": 2.5, "text": 1.0}
+BM25_K1 = 1.2
+BM25_B = 0.75
 
 
 def tokenize(value: str) -> list[str]:
@@ -22,10 +25,16 @@ def tokenize(value: str) -> list[str]:
 
 
 def section_reference(query: str) -> str | None:
-    match = re.search(r"\b(?:section\s*)?(\d+[a-z]?)\b", query, re.IGNORECASE)
-    if not match:
-        return None
-    return match.group(1).lower()
+    """Recognise explicit statutory references, never incidental numbers."""
+    match = re.search(
+        r"(?:\b(?:sections?|ss?)\s*|§\s*)([0-9]+[a-z]?)(?:\([0-9]+[a-z]?\))*",
+        query,
+        re.IGNORECASE,
+    )
+    if match:
+        return match.group(1).lower()
+    bare = re.fullmatch(r"\s*([0-9]+[a-z]?)\s*", query, re.IGNORECASE)
+    return bare.group(1).lower() if bare else None
 
 
 def temporal_decision(provision: dict[str, Any], as_of: str | None) -> tuple[bool, str | None]:
@@ -145,18 +154,43 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
     matched: dict[str, set[str]] = {}
     explanations: dict[str, list[str]] = {}
 
+    # BM25F-style scoring discounts common terms and normalises by field length.
+    fields = ("heading", "path", "text")
+    lengths: dict[str, dict[str, int]] = {}
+    for pid, provision in provisions.items():
+        lengths[pid] = {
+            "heading": len(tokenize(provision["heading"])),
+            "path": len(tokenize(" ".join(provision["provision_path"]))),
+            "text": len(tokenize(provision["text"])),
+        }
+    average_lengths = {
+        field: sum(lengths[pid][field] for pid in provisions) / max(len(provisions), 1)
+        for field in fields
+    }
+    document_frequency = {
+        (token, field): sum(1 for posting in index["postings"].get(token, []) if posting["field"] == field)
+        for token in query_tokens for field in fields
+    }
+
     for token in query_tokens:
         for posting in index["postings"].get(token, []):
             pid = posting["document_id"]
             if pid not in provisions:
                 raise ValueError(f"index references missing provision: {pid}")
             field = posting["field"]
-            contribution = FIELD_WEIGHTS[field] * posting["frequency"]
+            df = document_frequency[(token, field)]
+            if not df:
+                continue
+            count = len(provisions)
+            inverse_frequency = math.log(1.0 + (count - df + 0.5) / (df + 0.5))
+            average = average_lengths[field]
+            length = lengths[pid][field]
+            normaliser = BM25_K1 * (1.0 - BM25_B + BM25_B * length / average) if average else BM25_K1
+            tf = posting["frequency"]
+            contribution = FIELD_WEIGHTS[field] * inverse_frequency * (tf * (BM25_K1 + 1.0)) / (tf + normaliser)
             scores[pid] = scores.get(pid, 0.0) + contribution
             matched.setdefault(pid, set()).add(field)
-            explanations.setdefault(pid, []).append(
-                f"{field}:{token} x{posting['frequency']} (+{contribution:.2f})"
-            )
+            explanations.setdefault(pid, []).append(f"bm25:{field}:{token} (+{contribution:.6f})")
 
     if reference:
         for pid, provision in provisions.items():
@@ -174,7 +208,6 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
             scores[pid] = scores.get(pid, 0.0) + 20.0
             matched.setdefault(pid, set()).add("heading")
             explanations.setdefault(pid, []).append("exact-heading (+20.00)")
-
     warnings: list[str] = []
     if corpus.get("corpus_status") != "production":
         warnings.append("Experimental corpus: records are not cleared for production legal use.")

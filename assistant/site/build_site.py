@@ -36,6 +36,8 @@ def build_site(output: Path, source_revision: str) -> dict[str, object]:
     for name in ("index.html", "app.mjs", "styles.css"):
         shutil.copy2(SITE / name, output / name)
     shutil.copy2(ROOT / "assistant/browser/search-client.mjs", output / "search-client.mjs")
+    (output / "slm").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "assistant/slm/browser-slm.mjs", output / "slm/browser-slm.mjs")
     (output / ".nojekyll").write_text("\n", encoding="utf-8")
 
     required = [
@@ -44,6 +46,7 @@ def build_site(output: Path, source_revision: str) -> dict[str, object]:
         output / "app.mjs",
         output / "styles.css",
         output / "search-client.mjs",
+        output / "slm/browser-slm.mjs",
         output / "data/corpus.json",
         output / "data/search-index.json",
         output / "data/manifest.json",

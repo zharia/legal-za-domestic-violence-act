@@ -8,6 +8,7 @@ on:
       - 'assistant/contracts/**'
       - 'assistant/search/**'
       - 'assistant/browser/**'
+      - 'assistant/slm/**'
       - '.github/workflows/assistant-corpus.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'assistant/contracts/**'
       - 'assistant/search/**'
       - 'assistant/browser/**'
+      - 'assistant/slm/**'
       - '.github/workflows/assistant-corpus.yml'
   workflow_dispatch:
 
@@ -48,6 +50,8 @@ jobs:
         env:
           CORPUS_BUILD_DIR: /tmp/browser-corpus-build
         run: node --test assistant/browser/tests/*.test.mjs
+      - name: Run browser-local SLM contract tests
+        run: node --test assistant/slm/tests/*.test.mjs
       - name: Build shared cross-runtime parity corpus
         run: python assistant/corpus/build_corpus.py --output /tmp/parity-corpus-build --source-revision ci
       - name: Capture Python search responses

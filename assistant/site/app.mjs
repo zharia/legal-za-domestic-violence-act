@@ -157,6 +157,8 @@ function showProvision(provisionId) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!client) return;
+  lastSearchResponse = null;
+  byId("ask-slm").disabled = true;
   status.textContent = "Searching locally…";
   results.replaceChildren();
   detail.hidden = true;

@@ -90,6 +90,17 @@
           </div>
         </section>
 
+        <section class="slm-panel" aria-labelledby="slm-title">
+          <div class="section-heading">
+            <div><p class="kicker">OPTIONAL LOCAL INFERENCE</p><h2 id="slm-title">Ask the research assistant</h2></div>
+            <span class="local-label"><span class="local-indicator"></span> On-device SLM</span>
+          </div>
+          <p class="slm-explainer">Generate a research summary from the current search results. The small language model runs in this browser; its weights are downloaded on first use and cached by the browser. Your question and the Act passages are not sent to an inference service.</p>
+          <button id="ask-slm" type="button" disabled>Generate sourced summary</button>
+          <p id="slm-status" class="status" role="status" aria-live="polite">Search for a topic first. Local model inference is optional.</p>
+          <div id="slm-answer" class="slm-answer" aria-live="polite" hidden></div>
+        </section>
+
         <section id="detail" class="detail" aria-live="polite" hidden>
           <div class="detail-topline"><p class="kicker">CANONICAL PROVISION RECORD</p><button id="close-detail" class="quiet-button" type="button">Close <span aria-hidden="true">×</span></button></div>
           <div id="detail-content"></div>

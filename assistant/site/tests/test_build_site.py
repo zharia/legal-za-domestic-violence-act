@@ -15,7 +15,7 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertEqual(manifest["source_revision"], "test-revision")
             for relative in (
                 ".nojekyll", "index.html", "app.mjs", "styles.css", "search-client.mjs",
-                "data/corpus.json", "data/search-index.json", "data/manifest.json",
+                "slm/browser-slm.mjs", "data/corpus.json", "data/search-index.json", "data/manifest.json",
             ):
                 self.assertTrue((output / relative).is_file(), relative)
                 self.assertGreater((output / relative).stat().st_size, 0, relative)
@@ -50,11 +50,11 @@ class StaticSiteBuildTests(unittest.TestCase):
         css = (root / "styles.css").read_text()
         for required in (
             'id="contents-list"', 'id="search-form"', 'id="results"',
-            'id="detail"', 'id="warnings"', 'Domestic Violence Act',
+            'id="detail"', 'id="warnings"', 'id="ask-slm"', 'id="slm-answer"', 'Domestic Violence Act',
             "not an authoritative consolidation",
         ):
             self.assertIn(required, html)
-        for required in ("renderContents", "showProvision", "resolveProvision", "data-query"):
+        for required in ("renderContents", "showProvision", "resolveProvision", "data-query", "createLocalSlm", "lastSearchResponse"):
             self.assertIn(required, app)
         for token in ("--forest:", "--brass:", ".contents", ".provision-text", "@media"):
             self.assertIn(token, css)

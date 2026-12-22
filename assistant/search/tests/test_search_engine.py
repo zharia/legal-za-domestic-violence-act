@@ -44,6 +44,32 @@ class SearchEngineTests(unittest.TestCase):
         self.assertEqual(first["results"][0]["provision_id"], "DVA-116-1998-s2A-v2023-04-14")
         self.assertIn("exact-section-reference (+100.00)", first["results"][0]["explanation"])
 
+    def test_incidental_numbers_are_not_misread_as_section_references(self):
+        response = search(BUILT_CORPUS, INDEX, {
+            "contract_version": "1.0.0", "request_id": "incidental-number",
+            "query": "within 2 days",
+        })
+        self.assertTrue(response["results"])
+        self.assertTrue(all(
+            "exact-section-reference (+100.00)" not in item["explanation"]
+            for item in response["results"]
+        ))
+
+    def test_explicit_reference_forms_resolve_inserted_sections(self):
+        for query in ("section 2A", "s 2A", "§ 2A", "2A", "section 2A(1)"):
+            with self.subTest(query=query):
+                response = search(BUILT_CORPUS, INDEX, {
+                    "contract_version": "1.0.0", "request_id": "ref-form", "query": query,
+                })
+                self.assertEqual(response["results"][0]["provision_id"], "DVA-116-1998-s2A-v2023-04-14")
+
+    def test_bm25_explanations_are_field_weighted_and_deterministic(self):
+        response = search(BUILT_CORPUS, INDEX, {
+            "contract_version": "1.0.0", "request_id": "bm25", "query": "private residence",
+        })
+        self.assertEqual(response["results"][0]["provision_id"], "DVA-116-1998-s3A-v2023-04-14")
+        self.assertTrue(any(item.startswith("bm25:") for item in response["results"][0]["explanation"]))
+
     def test_historical_query_before_commencement_excludes_provision(self):
         response = search(BUILT_CORPUS, INDEX, {
             "contract_version": "1.0.0", "request_id": "historic",

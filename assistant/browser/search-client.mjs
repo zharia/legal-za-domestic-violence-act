@@ -1,13 +1,17 @@
 const TOKEN_RE = /[\p{L}\p{N}]+/gu;
-const FIELD_WEIGHTS = Object.freeze({ heading: 4, path: 3, text: 1 });
+const FIELD_WEIGHTS = Object.freeze({ heading: 3, path: 2.5, text: 1 });
+const BM25_K1 = 1.2;
+const BM25_B = 0.75
 
 function tokenize(value) {
   return [...value.matchAll(TOKEN_RE)].map((match) => match[0].toLowerCase());
 }
 
 function sectionReference(query) {
-  const match = query.match(/\b(?:section\s*)?(\d+[a-z]?)\b/i);
-  return match ? match[1].toLowerCase() : null;
+  const match = query.match(/(?:\b(?:sections?|ss?)\s*|§\s*)(\d+[a-z]?)(?:\(\d+[a-z]?\))*/i);
+  if (match) return match[1].toLowerCase();
+  const bare = query.trim().match(/^(\d+[a-z]?)$/i);
+  return bare ? bare[1].toLowerCase() : null;
 }
 
 function isoDate(value) {
@@ -169,37 +173,63 @@ export async function createSearchClient(corpus, index) {
       const scores = new Map();
       const matched = new Map();
       const explanations = new Map();
-      const add = (id, field, token, frequency, contribution, label = null) => {
+      const add = (id, field, contribution, label) => {
         scores.set(id, (scores.get(id) ?? 0) + contribution);
         if (!matched.has(id)) matched.set(id, new Set());
         matched.get(id).add(field);
         if (!explanations.has(id)) explanations.set(id, []);
-        explanations.get(id).push(label ?? `${field}:${token} x${frequency} (+${contribution.toFixed(2)})`);
+        explanations.get(id).push(label);
       };
 
+      // BM25F-style scoring normalises term frequency by provision length.
+      const fields = ["heading", "path", "text"];
+      const lengths = new Map();
+      for (const [id, provision] of provisions) {
+        lengths.set(id, {
+          heading: tokenize(provision.heading).length,
+          path: tokenize(provision.provision_path.join(" ")).length,
+          text: tokenize(provision.text).length,
+        });
+      }
+      const averageLengths = Object.fromEntries(fields.map((field) => [
+        field, [...lengths.values()].reduce((sum, item) => sum + item[field], 0) / Math.max(provisions.size, 1),
+      ]));
+      const documentFrequency = new Map();
+      for (const token of queryTokens) {
+        for (const field of fields) {
+          documentFrequency.set(token + "|" + field,
+            (index.postings[token] ?? []).filter((posting) => posting.field === field).length);
+        }
+      }
       for (const token of queryTokens) {
         for (const posting of index.postings[token] ?? []) {
           if (!provisions.has(posting.document_id)) throw new Error(`index references missing provision: ${posting.document_id}`);
-          add(posting.document_id, posting.field, token, posting.frequency,
-            FIELD_WEIGHTS[posting.field] * posting.frequency);
+          const field = posting.field;
+          const df = documentFrequency.get(token + "|" + field) ?? 0;
+          if (!df) continue;
+          const count = provisions.size;
+          const inverseFrequency = Math.log(1 + (count - df + 0.5) / (df + 0.5));
+          const average = averageLengths[field];
+          const length = lengths.get(posting.document_id)[field];
+          const normaliser = average ? BM25_K1 * (1 - BM25_B + BM25_B * length / average) : BM25_K1;
+          const tf = posting.frequency;
+          const contribution = FIELD_WEIGHTS[field] * inverseFrequency * (tf * (BM25_K1 + 1)) / (tf + normaliser);
+          add(posting.document_id, field, contribution, `bm25:${field}:${token} (+${contribution.toFixed(6)})`);
         }
       }
       if (reference) {
         for (const [id, provision] of provisions) {
           const path = tokenize(provision.provision_path.join(" "));
           const sectionLabel = path[0] === "section" ? (path[1] ?? "") : (path[0] ?? "");
-          if (sectionLabel === reference) add(id, "path", "", 0, 100, "exact-section-reference (+100.00)");
+          if (sectionLabel === reference) add(id, "path", 100, "exact-section-reference (+100.00)");
         }
       }
       const phrase = queryTokens.join(" ");
       if (phrase) {
         for (const [id, provision] of provisions) {
-          if (phrase === tokenize(provision.heading).join(" ")) {
-            add(id, "heading", "", 0, 20, "exact-heading (+20.00)");
-          }
+          if (phrase === tokenize(provision.heading).join(" ")) add(id, "heading", 20, "exact-heading (+20.00)");
         }
       }
-
       const warnings = [];
       if (corpus.corpus_status !== "production") warnings.push("Experimental corpus: records are not cleared for production legal use.");
       if (corpus.legal_review_status !== "approved") warnings.push("Independent legal review is outstanding.");

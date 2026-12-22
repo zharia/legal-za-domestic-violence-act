@@ -34,6 +34,30 @@ test("browser lexical search and explanations are deterministic", async () => {
   assert.ok(first.results[0].explanation.length > 0);
 });
 
+test("browser search does not promote incidental numbers to section references", async () => {
+  const response = await client.search({
+    contract_version: "1.0.0", request_id: "incidental-number", query: "within 2 days",
+  });
+  assert.ok(response.results.length > 0);
+  assert.ok(response.results.every((item) =>
+    !item.explanation.includes("exact-section-reference (+100.00)")));
+});
+
+test("browser recognises explicit statutory reference forms", async () => {
+  for (const query of ["section 2A", "s 2A", "§ 2A", "2A", "section 2A(1)"]) {
+    const response = await client.search({ contract_version: "1.0.0", request_id: "ref-form", query });
+    assert.equal(response.results[0].provision_id, "DVA-116-1998-s2A-v2023-04-14");
+  }
+});
+
+test("browser BM25 scoring is explained", async () => {
+  const response = await client.search({
+    contract_version: "1.0.0", request_id: "bm25", query: "private residence",
+  });
+  assert.equal(response.results[0].provision_id, "DVA-116-1998-s3A-v2023-04-14");
+  assert.ok(response.results[0].explanation.some((item) => item.startsWith("bm25:")));
+});
+
 test("browser historical date rejects non-canonical and impossible dates", async () => {
   for (const as_of of ["20240101", "2024-1-01", "2024-02-30"]) {
     await assert.rejects(client.search({

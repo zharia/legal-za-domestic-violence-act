@@ -45,6 +45,8 @@ jobs:
         env:
           CORPUS_BUILD_DIR: /tmp/browser-corpus-build
         run: node --test assistant/browser/tests/*.test.mjs
+      - name: Run browser-local SLM contract tests
+        run: node --test assistant/slm/tests/*.test.mjs
       - name: Build shared parity corpus
         run: python assistant/corpus/build_corpus.py --output /tmp/parity-corpus-build --source-revision ci
       - name: Capture Python parity responses
@@ -69,6 +71,7 @@ jobs:
           test -s /tmp/pages-site/index.html
           test -s /tmp/pages-site/app.mjs
           test -s /tmp/pages-site/search-client.mjs
+          test -s /tmp/pages-site/slm/browser-slm.mjs
           test -s /tmp/pages-site/data/corpus.json
           test -s /tmp/pages-site/data/search-index.json
           test -s /tmp/pages-site/data/manifest.json

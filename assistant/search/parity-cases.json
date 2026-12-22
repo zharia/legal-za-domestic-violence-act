@@ -39,6 +39,18 @@
       "request_id": "parity-negative",
       "query": "quantum entanglement",
       "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-short-reference",
+      "query": "s 2A",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-incidental-number",
+      "query": "within 2 days",
+      "limit": 5
     }
   ]
 }
