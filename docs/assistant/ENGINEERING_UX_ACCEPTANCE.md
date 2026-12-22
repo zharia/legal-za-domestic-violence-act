@@ -46,7 +46,7 @@ Use the following sequence on desktop and mobile:
 2. **Find:** Search for `section 2A`, then use the Protection order example. Are results intelligible and is the distinction between retrieval score and legal relevance clear?
 3. **Navigate:** Open a result and then select another provision from the contents. Can the user tell which provision is active?
 4. **Verify:** Inspect exact text, source instruments, source links, recorded legal events and limitations. Is it obvious what is and is not evidenced?
-5. **Historical scope:** Search section 2A as at 2020-01-01. Does the interface explain why the result is excluded and that date filtering is not a legal opinion?
+5. **Historical scope:** Search section 2A as at 2020-01-01. Verify that section 2A itself is excluded because its known commencement is later. Related provisions with uncertain effective dates may remain as candidates, but must carry uncertainty warnings. Confirm that the historical-scope notice makes clear this is not a legal opinion.
 6. **No match:** Search for an invented term. Is recovery obvious?
 7. **Keyboard:** Complete the search and open a provision without a mouse. Check visible focus and logical tab order.
 8. **Mobile:** Repeat the find/open/close flow at a narrow viewport. Check whether the contents panel and result actions remain comfortable to use.
