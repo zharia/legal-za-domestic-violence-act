@@ -81,3 +81,8 @@ The site build now defaults to `assistant/corpus/seed/dva-full-act-comparison.js
 The UI no longer describes the preview as a three-provision tranche. Initial load lists the Act units; a zero-hit message says that no lexical match was found in the indexed Act corpus. The production-clearance message remains visible but does not disable search.
 
 **Critical source boundary:** the SAFLII transcription is a secondary comparison updated 3 April 2024, not an official promulgated instrument or certified consolidation. The A1 master collation ledger remains open. Amendment markup, page-image comparison and provision-specific effective intervals are not complete across the Act. Those comparison-derived records therefore carry unknown commencement/currentness and explicit limitations; the corpus remains experimental, unreviewed and uncertified. Full-Act search coverage is not a legal approval or currentness claim.
+
+
+## Successful full-Act deployment — 22 December 2026
+
+Pages workflow [51047112168](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51047112168) completed with both `validate-and-build` and `deploy` successful. The deployed artifact was built from source revision `7ffb5f93761cba897a3eb07e8a60a1298a0672fb`; corpus version `0.2.0`; 37 provisions; manifest SHA-256 `7b6887a3e6a895980b3edc480223aa479f29a554c4af9dda29e4257c18b3c030`. Public project URL: https://zharia.github.io/legal-za-domestic-violence-act/ . The workflow's artifact checks and deployment action passed. A separate live browser smoke test was not available in this execution environment; visual verification remains distinct from CI/deployment success.
