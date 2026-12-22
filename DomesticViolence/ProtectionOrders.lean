@@ -201,15 +201,34 @@ def Section8ReplacementWarrantDuty
 exclusive paths. The arrest path requires reasonable suspicion of harm,
 assessed with all four statutory factors; otherwise a prescribed written
 notice and duplicate-original forwarding path applies. -/
+/-- Section 8(4)(b): the assessed suspicion is specifically whether
+the complainant is suffering or may suffer harm as a result of the alleged
+protection-order breach. This avoids reusing a generic suspicion finding
+whose subject could be unrelated to the statutory arrest threshold. -/
+structure Section8HarmSuspicionAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  complainantHarmAsResultOfAllegedBreachReasonablySuspected : Prop
+
+def Section8HarmSuspicionAssessment.SAPSMemberDetermined
+    (a : Section8HarmSuspicionAssessment) : Prop :=
+  a.decisionMaker = .sapsMember ∧
+    a.complainantHarmAsResultOfAllegedBreachReasonablySuspected
+
+def Section8HarmSuspicionAssessment.Valid
+    (a : Section8HarmSuspicionAssessment) : Prop :=
+  a.SAPSMemberDetermined ∧ a.basis.Supported
+
 structure Section8BreachAssessmentFacts where
   warrantAndPrescribedBreachAffidavitPresented : Prop
-  reasonableSuspicionAssessment : ReasonableSuspicionAssessment
+  reasonableSuspicionAssessment : Section8HarmSuspicionAssessment
   riskToSafetyHealthWellbeingOrPropertyConsidered : Prop
   seriousnessOfAllegedBreachConsidered : Prop
   timeSinceAllegedBreachConsidered : Prop
   priorHarmInDomesticRelationshipConsidered : Prop
   memberImmediatelyArrestsRespondent : Prop
   insufficientGroundsForArrest : Prop
+  insufficientGroundsDecisionMaker : OpenTexturedDecisionMaker
   prescribedWrittenNoticeHandedToRespondent : Prop
   prescribedWrittenNoticeImmediatelyHandedToRespondent : Prop
   respondentIdentityAndAppearanceParticularsIncluded : Prop
@@ -223,17 +242,18 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
       f.seriousnessOfAllegedBreachConsidered ∧
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered ∧
-      ((f.reasonableSuspicionAssessment.Determined →
+      ((f.reasonableSuspicionAssessment.SAPSMemberDetermined →
           f.memberImmediatelyArrestsRespondent) ∧
         (f.insufficientGroundsForArrest →
-          (f.prescribedWrittenNoticeHandedToRespondent ∧
+          (f.insufficientGroundsDecisionMaker = .sapsMember ∧
+            f.prescribedWrittenNoticeHandedToRespondent ∧
             f.prescribedWrittenNoticeImmediatelyHandedToRespondent ∧
             f.respondentIdentityAndAppearanceParticularsIncluded ∧
             f.noticeImportExplainedAndCertified ∧
             f.duplicateOriginalImmediatelyForwardedToClerk)) ∧
-        (f.reasonableSuspicionAssessment.Determined ∨
+        (f.reasonableSuspicionAssessment.SAPSMemberDetermined ∨
           f.insufficientGroundsForArrest) ∧
-        ¬ (f.reasonableSuspicionAssessment.Determined ∧
+        ¬ (f.reasonableSuspicionAssessment.SAPSMemberDetermined ∧
           f.insufficientGroundsForArrest)))
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
