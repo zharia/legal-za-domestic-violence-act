@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
-import { createSearchClient } from "../browser/search-client.mjs";
+import { createSearchClient } from "../search-client.mjs";
 
 const directory = process.env.CORPUS_BUILD_DIR;
 if (!directory) throw new Error("CORPUS_BUILD_DIR is required");
