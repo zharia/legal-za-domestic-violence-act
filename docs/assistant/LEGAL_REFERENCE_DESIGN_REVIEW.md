@@ -3,7 +3,7 @@
 **Date:** 22 December 2026  
 **Application:** [Domestic Violence Act 116 of 1998 reference](https://zharia.github.io/legal-za-domestic-violence-act/)  
 **Source:** `assistant/site/`  
-**Status:** First editorial redesign implemented and Pages deployment completed; live visual smoke testing remains outstanding.
+**Status:** Editorial redesign deployed; live visual smoke testing remains outstanding.
 
 ## 1. Design review
 
@@ -53,7 +53,7 @@ The static build continues to copy the page assets and regenerate the corpus/ind
 
 ## 5. Verification
 
-**GitHub Pages workflow run [51134843048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51134843048) completed successfully.** Both `validate-and-build` and `deploy` jobs passed. This includes the static Pages artifact tests, corpus/search/resolver tests, browser-native tests, cross-runtime parity comparison, benchmark evaluation, corpus validation and production artifact/provenance checks. The deployed artifact was built from source commit `11513926f8ad9b3c6b8b94e51986564f5f24f09f`.
+**GitHub Pages workflow run [51135221145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51135221145) completed successfully.** Both `validate-and-build` and `deploy` jobs passed. This includes the static Pages artifact tests, corpus/search/resolver tests, browser-native tests, cross-runtime parity comparison, benchmark evaluation, corpus validation and production artifact/provenance checks. The final deployed artifact was built from source commit `ae99127a43c141c7c5526672c2c0f413d4308a75`. A final contents-label correction ensures inserted sections such as 2A and 5B have clear section markers, while the Preamble, Arrangement, Schedule and title records receive distinct compact labels.
 
 The redesign is now published at the project Pages URL above. Automated checks establish structural and behavioural properties; they do not establish visual quality on every browser/device. I have not completed a live browser screenshot/smoke inspection, so I am not claiming final visual acceptance. A browser-level pass should still inspect desktop and mobile layouts, contents navigation, exact-reference search, lexical search, source links, keyboard operation and the project-path URL.
 
