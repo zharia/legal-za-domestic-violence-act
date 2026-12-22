@@ -42,6 +42,20 @@ const index = new MiniSearch({
   },
 });
 index.addAll(documents);
+const serialisedIndex = index.toJSON();
+const reloaded = MiniSearch.loadJSON(serialisedIndex, {
+  fields: configuration.fields,
+  storeFields: configuration.storeFields,
+  tokenize(value) {
+    return value.match(/[\\p{L}\\p{N}]+/gu)?.map((token) => token.toLowerCase()) || [];
+  },
+  processTerm(term) {
+    return term.toLowerCase();
+  },
+});
+if (reloaded.documentCount !== documents.length || reloaded.search("private residence").length === 0) {
+  throw new Error("serialised MiniSearch index failed its load-and-query round trip");
+}
 
 const asset = {
   asset_schema_version: "1.0.0",
@@ -52,6 +66,6 @@ const asset = {
   provision_count: documents.length,
   configuration,
   search_options: { prefix: true, fuzzy: 0.2 },
-  index: index.toJSON(),
+  index: serialisedIndex,
 };
 process.stdout.write(JSON.stringify(asset) + "\n");
