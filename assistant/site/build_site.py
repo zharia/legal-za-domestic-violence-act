@@ -25,7 +25,9 @@ def build_site(output: Path, source_revision: str) -> dict[str, object]:
         shutil.rmtree(output)
     (output / "data").mkdir(parents=True)
     for name, content in artifacts.items():
-        (output / "data" / name).write_bytes(content)
+        target = output / "data" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
 
     built_corpus = json.loads(artifacts["corpus.json"].decode("utf-8"))
     if (built_corpus.get("corpus_status") != "experimental_seed" or
