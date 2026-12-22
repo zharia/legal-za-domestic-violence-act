@@ -996,6 +996,18 @@ def Section2AssistanceAssessment.EvidenceBacked
   a.noticeReasonablenessAssessment.Valid ∧
   a.explanationReasonablenessAssessment.Valid
 
+theorem section2_compliance_requires_notice_assessment_made
+    (a : Section2AssistanceAssessment) (h : a.Compliant) :
+    a.noticeReasonablenessAssessment.assessmentMade := by
+  rcases h with ⟨_, _, _, _, hNotice, _, _, _⟩
+  exact hNotice.2
+
+theorem section2_compliance_requires_explanation_assessment_made
+    (a : Section2AssistanceAssessment) (h : a.Compliant) :
+    a.explanationReasonablenessAssessment.assessmentMade := by
+  rcases h with ⟨_, _, _, _, _, hExplanation, _, _⟩
+  exact hExplanation.2
+
 theorem section2_assistance_duty_is_not_excused_by_notice_impossibility
     (a : Section2AssistanceAssessment)
     (h : a.Compliant) :
