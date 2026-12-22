@@ -2690,6 +2690,6 @@ Implemented on `main`:
 
 Commits: `88a68b1` (Python validation), `9e5f434` (Python tests), `a5c54a7` (browser validation), `e3ecaca` (browser tests). Documentation commits follow.
 
-**Verification status:** implementation and mirrored regression tests are committed. The GitHub workflow-run lookup has not yet returned a run for the exact latest commit, so no passing CI result is claimed in this entry. The next acceptance check is the exact-head Assistant corpus workflow, including the corpus build, Python tests, Node tests and deterministic double-build comparison.
+**Exact-head verification:** Assistant corpus CI [run 51032507366](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51032507366) passed on code commit `e3ecaca9644ea69101d81bb858b673008d7ad1af`. It passed 19 corpus tests, 15 Python search tests and 9 browser-client tests; seed validation passed; the five-case benchmark remained at positive Recall@1 1.0, MRR 1.0 and negative false-positive rate 0.0; and two independently generated corpus/index/manifest sets compared byte-for-byte. These benchmark figures remain fixture-only. The exact-posting integrity increment is technically verified.
 
 **Scope and legal status:** no seed text or legal assertion was changed. The corpus remains experimental, not independently reviewed and not currentness-certified. This integrity check does not close A1/A2 or authorise production use.
