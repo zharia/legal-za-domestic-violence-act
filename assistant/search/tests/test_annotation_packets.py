@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from prepare_annotation_packet import build_packet, validate_packet
+from prepare_annotation_packet import build_packet, sha256_text, validate_packet
 
 
 class AnnotationPacketTests(unittest.TestCase):
@@ -38,6 +38,10 @@ class AnnotationPacketTests(unittest.TestCase):
             case["reviewer_rationale"] = "No additional provision identified."
             case["temporal_as_of"] = "2026-12-22"
             case["applicable_version"] = "reviewer-assessed test value"
+            if case["language"] in {"af", "zu"}:
+                case["reviewed_query_text"] = case["query_text"]
+                case["reviewed_query_text_sha256"] = sha256_text(case["reviewed_query_text"])
+                case["language_review_status"] = "reviewed_no_change"
         self.assertEqual(validate_packet(packet), [])
 
         packet["cases"][0]["relevant_provisions"] = [{
