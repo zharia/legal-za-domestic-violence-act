@@ -3068,3 +3068,12 @@ Added a 24-case draft query pool at `assistant/search/legal-query-annotation-poo
 **Legal/evidence boundary:** s 18A(2) Ministerial pre-effect submission remains distinct from s 19A(1)(a)'s 12-month deadline. Gazette publication is not evidence of parliamentary submission. No breach, compliance, or invalidity finding is made. C6 remains open; A5 remains partial.
 
 **Code commits:** d0a775158490f6f16c5a1c2799e952293cef037c (continuing-report requirement); 5a02f1cf723cfe67535455379d1306d9c219e090 (regressions). Exact-head workflow is being checked.
+
+
+### A5 — Section 19A(2) Ministerial regulation-reporting link (22 December 2026)
+
+Extended the section 19A(2) regulation model to represent subsequent reports at intervals determined by Parliament. Where a regulation is necessary or required for proper implementation/administration and the 12-month submission deadline is missed, compliance now requires the initial failure-and-reasons report and, conditionally, each subsequent report at Parliament-determined intervals. Added Section19ARegulationReportingDefinitionLink and Section19ARegulationReportingDefinitionLinkedCompliant, connecting the responsible Minister to MinisterQualification / IsDvaMinister with explicit same-person correspondence.
+
+Verification adds positive Minister qualification projection and negative cases rejecting an unqualified Minister and omission of a continuing report after intervals are determined. The scope condition is retained: section 19A(2) does not require every regulation-making power to be exercised; the duty concerns regulations necessary or required for proper implementation and administration.
+
+Code commits: 6afff86d3672b3a0440655ac84d6fadbf409c32d (model); 98b01560b63ea296e114cde20663bdd11e8a8c2b (regressions). Exact-head workflow pending.
