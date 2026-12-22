@@ -1365,3 +1365,12 @@ Exact-head Lean CI passed in [run 51043351530](https://github.com/zharia/legal-z
 | s 1(1) “clerk of the court”; s 6(6)(a) | ClerkQualification / IsDvaClerkOfCourt in Definitions.lean; Section6ClerkForwardingDefinitionLink and Section6ClerkForwardingDefinitionLinkedCompliant in WholeAct.lean; source record section-1-institutional-repository-definitions.md. | Qualified-clerk projection; same-qualified-clerk forwarding correspondence; immediate-forwarding duty after final-order issuance; negative unqualified-clerk case. Service duties and s 6(6)(b) repository capture remain distinct. |
 
 The link is limited to the clerk's forwarding duty to the complainant's chosen police station. It does not assert that the clerk personally performs either party-service event, and it does not treat the repository capture duty as evidence that s 6A has commenced.
+
+
+## Section 1 Minister → section 18A(2) parliamentary submission
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “Minister”; s 18A(2) | MinisterQualification / IsDvaMinister in Definitions.lean; R3282MinisterialSubmissionDefinitionLink and R3282MinisterialSubmissionDefinitionLinkedCompliant in ClerkDirectives.lean. R3282MayTakeEffect now requires a Ministerial submission as well as pre-effect submission. | Positive qualification projection; negative no-Minister-submission effect case; negative unqualified submitter. The actual parliamentary submission record remains unverified; Gazette publication is not proof of tabling. |
+
+The statutory Ministerial submission actor is now distinct from the Director-General issuer under s 18A(1). The s 19A(1)(a) 12-month deadline and s 19A(1)(b) failure-report duty remain separate temporal obligations and are not discharged by this actor link.
