@@ -775,3 +775,15 @@ Regressions reject an unqualified Minister and a missing subsequent report where
 
 - [ ] **Section 19A corrected exact-head CI:** rerun the full workflow after replacing the three invalid shorthand office constructors in the verification file and adding the all-five positive qualification regression; require the executable model inventory to pass.
 - [x] **Section 19A linked-route coverage:** added five independent end-to-end compliance fixtures, one per departmental Director-General route, each exercising initial and continuing report duties. Exact-head CI remains the acceptance gate.
+
+
+### Formalisation audit — 22 December 2026
+
+- [x] Correct the section 2 reasonableness-assessment model so an authorised actor alone cannot satisfy the assessment gate; represent completion separately from a negative/positive reasonableness outcome. Added positive/negative regressions and updated section 2 fixtures. Code: `c80477d4e159dbf2c5828801a88d75ad6617adda`, `40443ea1742b8474acf844eeecf1ebeb5bcca09e`.
+- [ ] Confirm exact-head CI for the reasonableness correction, including both aggregate build and executable inventory.
+- [ ] Continue semantic-vacuity review across all operative predicates and their actual consumers; prioritise compliance gates over unused declarations.
+- [ ] Replace high-consequence proposition-only office-holder identity assertions with typed person/office identifiers and explicit equality evidence.
+- [ ] Improve calendar-date modelling so statutory intervals are derived by calendar operations rather than only fixed constants; retain the precise “before the end of the month” boundary.
+- [ ] Continue provision-level semantic disposition and bidirectional traceability; descriptive catalogue rows and list counts are not semantic closure.
+
+Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit increment, not whole-project legal sign-off.
