@@ -297,16 +297,22 @@ def GoodCauseAssessment.Valid
     (a : GoodCauseAssessment) : Prop :=
   a.CourtDetermined ∧ a.basis.Supported
 
+/-- A reasonableness assessment separates the fact that the authorised
+actor actually made the assessment from its substantive conclusion. A
+negative conclusion is valid: it means the qualified actor determined that
+the relevant step was not reasonably possible. -/
 structure ReasonablenessAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
+  assessmentMade : Prop
   reasonablyPossible : Prop
 
 def ReasonablenessAssessment.Determined
     (a : ReasonablenessAssessment) : Prop :=
-  a.decisionMaker = .sapsMember ∨
-  a.decisionMaker = .functionary ∨
-  a.decisionMaker = .peaceOfficer
+  (a.decisionMaker = .sapsMember ∨
+    a.decisionMaker = .functionary ∨
+    a.decisionMaker = .peaceOfficer) ∧
+  a.assessmentMade
 
 def ReasonablenessAssessment.Valid
     (a : ReasonablenessAssessment) : Prop :=
