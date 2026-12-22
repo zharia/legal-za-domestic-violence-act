@@ -215,11 +215,16 @@ on oath or affirmation in the application and any additional evidence.
 Issuance remains discretionary ("may"). -/
 structure Section4ANoticeIssuanceFacts where
   informationOnOathOrAffirmation : Prop
+  swornInformationRecordId : Nat
+  jointResidenceAssessmentRecordId : Nat
+  personalSafetyAssessmentRecordId : Nat
   reasonableGroundsJointResidence : ReasonableBeliefAssessment
   reasonableGroundsToSuspectPersonalSafetyThreat : ReasonableSuspicionAssessment
 
 def Section4ANoticeIssuanceGateway (f : Section4ANoticeIssuanceFacts) : Prop :=
   f.informationOnOathOrAffirmation ∧
+    f.jointResidenceAssessmentRecordId = f.swornInformationRecordId ∧
+    f.personalSafetyAssessmentRecordId = f.swornInformationRecordId ∧
     f.reasonableGroundsJointResidence.CourtDetermined ∧
     f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined
 
@@ -227,7 +232,15 @@ theorem section4a_notice_requires_both_safety_and_residence_grounds
     (f : Section4ANoticeIssuanceFacts)
     (h : Section4ANoticeIssuanceGateway f) :
     f.reasonableGroundsJointResidence.CourtDetermined ∧
-      f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined := ⟨h.2.1, h.2.2⟩
+      f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined :=
+  ⟨h.2.2.2.1, h.2.2.2.2⟩
+
+theorem section4a_notice_assessments_share_sworn_information_record
+    (f : Section4ANoticeIssuanceFacts)
+    (h : Section4ANoticeIssuanceGateway f) :
+    f.jointResidenceAssessmentRecordId = f.swornInformationRecordId ∧
+      f.personalSafetyAssessmentRecordId = f.swornInformationRecordId :=
+  ⟨h.2.1, h.2.2.1⟩
 
 /-- Section 4A(7): the court may direct the station commander to deploy a
 subordinate member for a specified period and subject to specified conditions.
