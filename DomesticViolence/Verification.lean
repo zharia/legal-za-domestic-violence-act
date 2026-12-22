@@ -9218,11 +9218,9 @@ example : Section19AInstrument.section18ADirectives.responsibleOffice =
 /-- The section 18A responsible Director-General must satisfy the section 1
 office qualification when the s 19A(1)(b) reporting link is used. -/
 example (link : Section19A18AReportingDefinitionLink)
-    (h : Section19A18AReportingDefinitionLinkedCompliant link)
-    (hOffice : link.facts.office = .directorGeneralJustice18A) :
+    (h : Section19A18AReportingDefinitionLinkedCompliant link) :
     IsDvaDirectorGeneral link.qualification :=
-  section19a_18a_failure_report_requires_statutory_director_general
-    link h hOffice
+  section19a_18a_failure_report_requires_statutory_director_general link h
 
 /-- An unqualified person cannot discharge the linked section 18A
 Director-General failure-report duty. -/
@@ -9241,6 +9239,23 @@ example :
         sameDirectorGeneralAsResponsibleOffice := True } := by
   simp [Section19A18AReportingDefinitionLinkedCompliant,
     Section19AInitialFailureReportCompliant, IsDvaDirectorGeneral]
+
+/-- The section 18A identity link cannot be populated with one of
+the separate section 18B reporting offices. -/
+example :
+    ¬ Section19A18AReportingDefinitionLinkedCompliant
+      { qualification := {
+          holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := True }
+        facts := {
+          office := .directorGeneralHealth18B
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True }
+        sameDirectorGeneralAsResponsibleOffice := True } := by
+  simp [Section19A18AReportingDefinitionLinkedCompliant]
 
 /-- Late submission and later issuance preserve the instrument's validity
 but do not erase the distinct initial failure-report duty. -/
