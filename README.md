@@ -24,6 +24,8 @@ A further A5 consumer-link increment connects the section 1 clerk, sheriff and p
 
 The A5 defined-term consumer audit has also linked the section 1 peace-officer definition to section 3(1) discretionary arrest, section 3(2) mandatory arrest and section 3(3) non-SAPS assistance. The two arrest thresholds remain separate; the section 3 assistance route retains its responding/non-SAPS conditions. Initial CI attempts exposed a duplicated Lean documentation-comment opener; it was corrected in commit 477a4bde49641df934e74ec792cfab76c4f1e171. Exact-head CI passed in run 51037319113. A5 remains partial.
 
+A further A5 increment connects the section 1 clerk qualification to both section 9 firearm-administration duties: the court-directed evidentiary referral under s 9(2), and post-final-order notification under s 9(4)(a). The model now distinguishes the court's direction from the clerk's referral, and requires the final-order notice to be both timely and in the prescribed manner. The clerk gate applies only to the relevant weapon class / final-order trigger. Exact-head CI is being checked for code commit 2612a5b80dde939d50f4d8947253a5340944e7b0; A5 remains partial.
+
 Requirements: Lean 4 and Lake, pinned by `lean-toolchain`.
 
 ```sh
