@@ -14,6 +14,7 @@ from build_corpus import build_artifacts, tokenize
 CORPUS = json.loads((ROOT / "seed" / "dva-full-act-comparison.json").read_text(encoding="utf-8"))
 CORPUS_SCHEMA = json.loads((ROOT / "schema" / "corpus.schema.json").read_text(encoding="utf-8"))
 INDEX_SCHEMA = json.loads((REPO_ROOT / "assistant" / "contracts" / "search-index.schema.json").read_text(encoding="utf-8"))
+MANIFEST_SCHEMA = json.loads((REPO_ROOT / "assistant" / "contracts" / "knowledge-manifest.schema.json").read_text(encoding="utf-8"))
 
 
 class CorpusBuildTests(unittest.TestCase):
@@ -46,6 +47,21 @@ class CorpusBuildTests(unittest.TestCase):
         index = json.loads(artifacts["search-index.json"])
         errors = list(Draft202012Validator(INDEX_SCHEMA, format_checker=FormatChecker()).iter_errors(index))
         self.assertEqual(errors, [])
+
+    def test_manifest_obeys_versioned_knowledge_bundle_contract(self):
+        artifacts = build_artifacts(CORPUS, CORPUS_SCHEMA, "test-revision")
+        manifest = json.loads(artifacts["manifest.json"])
+        Draft202012Validator.check_schema(MANIFEST_SCHEMA)
+        errors = list(Draft202012Validator(MANIFEST_SCHEMA, format_checker=FormatChecker()).iter_errors(manifest))
+        self.assertEqual(errors, [])
+        self.assertEqual(manifest["release_id"], manifest["corpus_sha256"])
+        self.assertTrue(all(
+            asset["path"].startswith(f"releases/{manifest['release_id']}/")
+            for asset in manifest["assets"].values()
+        ))
+        invalid = copy.deepcopy(manifest)
+        invalid["assets"]["corpus"]["sha256"] = "not-a-hash"
+        self.assertTrue(list(Draft202012Validator(MANIFEST_SCHEMA).iter_errors(invalid)))
 
     def test_search_index_preserves_provisional_status(self):
         index = json.loads(build_artifacts(CORPUS, CORPUS_SCHEMA)["search-index.json"])
