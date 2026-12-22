@@ -513,7 +513,6 @@ theorem section3_assistance_requires_qualified_peace_officer
   h.2.2 (h.2.1 h.1.1)
 
 /-- A service event under the Act is performed by one of the three
-/-- A service event under the Act is performed by one of the three
 statutory actors. The selected actor's section 1 qualification is linked to
 the same section 13 service facts; a peace officer additionally requires
 identification by the court where the provision so directs. -/
