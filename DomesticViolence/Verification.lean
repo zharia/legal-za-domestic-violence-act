@@ -10140,4 +10140,37 @@ example :
         consultationPrecedesIssuance := False } := by
   simp [Section4ANationalInstructionDuty]
 
+
+/-- Section 4A(11): the station commander may file the expiry report with
+the prescribed information and in the prescribed manner. -/
+example :
+    Section4AExpiryReportDuty
+      { noticePeriodExpired := True
+        submitter := .stationCommander
+        reportFiled := True
+        prescribedInformationIncluded := True
+        filedWithClerkInPrescribedManner := True } := by
+  simp [Section4AExpiryReportDuty]
+
+/-- Section 4A(11): a delegate is also a permitted report submitter. -/
+example :
+    Section4AExpiryReportDuty
+      { noticePeriodExpired := True
+        submitter := .stationCommanderDelegate
+        reportFiled := True
+        prescribedInformationIncluded := True
+        filedWithClerkInPrescribedManner := True } := by
+  simp [Section4AExpiryReportDuty]
+
+/-- Section 4A(11): expiry of the monitoring period activates the report
+duty; a report that is not filed is non-compliant. -/
+example :
+    ¬ Section4AExpiryReportDuty
+      { noticePeriodExpired := True
+        submitter := .stationCommander
+        reportFiled := False
+        prescribedInformationIncluded := True
+        filedWithClerkInPrescribedManner := True } := by
+  simp [Section4AExpiryReportDuty]
+
 end DomesticViolenceAct
