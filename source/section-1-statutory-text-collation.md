@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; 22 of 31 new 2021 definitions now have dedicated exact-text collation records. Nine new definitions, the complete current s 1(2) token-level check, the Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
+**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; 27 of 31 new 2021 definitions now have dedicated exact-text collation records. Four new definitions, the complete current s 1(2) token-level check, the Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
 
 ## Controlling sources and method
 
@@ -207,3 +207,8 @@ Created `source/section-1-new-definitions-educator-through-electronic-service-pr
 ## New-definition exact-text collation increment — expose a child through medical practitioner (22 December 2026)
 
 Created `source/section-1-new-definitions-expose-child-through-medical-practitioner-exact-collation.md`. Compared the enacted Act 14/2021 s 2 wording with the current transcription for “expose a child to domestic violence”, “functionary”, “health care personnel”, “integrated electronic repository” and “medical practitioner”. All five match; no transcription correction was required. The comparison preserves the intentionality condition and both exposure modes, the two-part functionary definition and s 2A(1) cross-reference, the “a directive” phrase and s 18B condition, the s 6A repository cross-reference, and the Health Professions Act registration condition. Existing Act 14 s 2 page-image coverage for printed pp. 4–18 is relied upon; no fresh image inspection is claimed. Dedicated new-definition exact-text coverage is now 22/31, with nine remaining. Historical original-definition collation remains 24/24. A1 remains open for the remaining s 1 work and Act-wide acceptance gates.
+
+
+## New-definition exact-text collation increment — Minister through sexual harassment (22 December 2026)
+
+Created `source/section-1-new-definitions-minister-through-sexual-harassment-exact-collation.md`. Compared the enacted Act 14/2021 s 2 wording with the current transcription for “Minister”, “official in the employ of a public health establishment”, “related person”, “related person abuse” and “sexual harassment”. All five match; no transcription correction was required. The comparison preserves the two cumulative conditions for the public-health official, the family/household/close-relationship alternatives, all four related-person-abuse routes and their concluding harm condition, and all four sexual-harassment categories and their respondent/effect requirements. Existing Act 14 s 2 page-image coverage for printed pp. 4–18 is relied upon; no fresh image inspection is claimed. Dedicated new-definition exact-text coverage is now 27/31, with four remaining. Historical original-definition collation remains 24/24. A1 remains open for the remaining s 1 work and Act-wide acceptance gates.
