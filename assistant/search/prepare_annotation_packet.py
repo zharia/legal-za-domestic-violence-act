@@ -6,7 +6,6 @@ No retrieval results, expected provisions, or relevance labels are imported.
 import argparse
 import hashlib
 import json
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -71,6 +70,12 @@ def validate_packet(packet):
         errors.append("reviewer.qualification_or_role is required")
     if not reviewer.get("review_date", "").strip():
         errors.append("reviewer.review_date is required")
+    try:
+        date.fromisoformat(reviewer.get("review_date", ""))
+    except ValueError:
+        errors.append("reviewer.review_date must be ISO YYYY-MM-DD")
+    if len(packet.get("source_pool_sha256", "")) != 64:
+        errors.append("source_pool_sha256 must be a SHA-256 hex digest")
     ids = set()
     for case in packet.get("cases", []):
         cid = case.get("case_id", "<missing>")
@@ -79,8 +84,12 @@ def validate_packet(packet):
         ids.add(cid)
         if case.get("annotation_status") != "complete":
             errors.append(f"{cid}: annotation_status must be complete")
-        if not case.get("query_text_sha256"):
-            errors.append(f"{cid}: query hash missing")
+        if case.get("query_text_sha256") != sha256_text(case.get("query_text", "")):
+            errors.append(f"{cid}: query text hash mismatch")
+        if not case.get("query_text", "").strip():
+            errors.append(f"{cid}: query_text is required")
+        if not case.get("relevant_provisions") and not case.get("reviewer_rationale", "").strip():
+            errors.append(f"{cid}: explain why no provisions were judged relevant")
         for item in case.get("relevant_provisions", []):
             if item.get("relevance_grade") not in GRADES:
                 errors.append(f"{cid}: relevance_grade must be 0, 1, 2 or 3")
@@ -92,6 +101,8 @@ def validate_packet(packet):
                 errors.append(f"{cid}: source_locator required for relevant provision")
         if case.get("language") in {"af", "zu"} and not reviewer.get("language_competence"):
             errors.append(f"{cid}: reviewer language competence must be recorded")
+    if len(ids) != 24:
+        errors.append(f"expected 24 unique cases, found {len(ids)}")
     return errors
 
 
