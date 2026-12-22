@@ -3139,3 +3139,20 @@ Advanced the static research UI from source-level/static-artifact checks to real
 The historical-date test was corrected to check the true contract: section 2A itself is excluded before its known commencement, while other provisions with uncertain temporal boundaries may remain as candidates with explicit warnings. No legal relevance or currentness conclusions were inferred from these UI tests.
 
 **Still outstanding:** human usability feedback on real desktop/mobile devices, direct testing of actual SLM model download/inference on representative WebGPU and WASM devices, and the separate independent legal annotation/adjudication gate. Engineering acceptance does not certify legal correctness. BM25F remains production-authoritative and MiniSearch experimental.
+
+
+## Legal assistant — pinpoint statutory concept search correction (22 December 2026)
+
+The first human UI/UX walkthrough exposed that searching “Harassment” returned whole provision matches without visible highlighting. This did not meet the intended legal-research use case.
+
+Implemented a first correction directly on `main`:
+
+- Added `assistant/site/legal-extracts.mjs` to extract exact quoted definitions and numbered clause passages from a matched provision.
+- Updated `assistant/site/app.mjs` to display statutory definitions and matching clauses inline, highlight query terms, and retain a distinct action to open the full provision.
+- Added a separate wider-framework group for provisions that refer to “domestic violence”, since section 1 defines harassment as one form of domestic violence. The interface explicitly distinguishes these general framework provisions from clauses that expressly mention harassment.
+- Added styles for definition passages, clause extracts, highlighted terms and the broader framework group.
+- Added a Chromium regression for the harassment query, exact definition text, representative subclauses, highlight presence, section 1 clause references and the separate framework treatment.
+
+**Boundary:** the corpus currently stores whole sections as provision units. This first extraction pass infers nested clause boundaries from the numbering in the transcribed text. It is not yet a canonical clause hierarchy and requires wider validation against irregular statutory numbering, tables, amendment notes and cross-references. The general domestic-violence framework is a retrieval expansion, not an adjudicated legal-relevance classification.
+
+**Verification:** code and test changes are committed. Exact-head CI and Pages deployment are pending; no claim is made yet that the correction is live or that the new browser regression has passed.
