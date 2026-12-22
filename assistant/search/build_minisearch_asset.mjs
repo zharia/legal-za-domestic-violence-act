@@ -54,8 +54,8 @@ const reloaded = MiniSearch.loadJSON(JSON.stringify(serialisedIndex), {
     return term.toLowerCase();
   },
 });
-if (reloaded.documentCount !== documents.length || reloaded.search("private residence").length === 0) {
-  throw new Error("serialised MiniSearch index failed its load-and-query round trip");
+if (reloaded.documentCount !== documents.length || reloaded.search("private").length === 0) {
+  throw new Error(`serialised MiniSearch round trip failed: documents=${reloaded.documentCount}, terms=${reloaded.termCount}, queryHits=${reloaded.search("private").length}`);
 }
 
 const asset = {
