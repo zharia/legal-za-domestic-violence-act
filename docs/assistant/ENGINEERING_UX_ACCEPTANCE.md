@@ -124,3 +124,16 @@ Manual walkthrough now includes the harassment concept-search case. Search for H
 A visual inspection of the full-page harassment screenshot identified an extraction-boundary defect: a match inside the quoted “communication” definition could inherit an unrelated preceding clause marker. The extraction now recognises all quoted defined-term spans, surfaces definitions that refer to the query as related definitions, and prevents matches inside those spans from being attached to unrelated numbered clauses. The exact term definition is ordered first. The wider framework is collapsed by default to avoid overwhelming the primary search result.
 
 The expanded regression now checks the parent “domestic violence” definition, the “communication” cross-definition, the absence of the false clause association, and the collapsed framework disclosure. This refinement follows the first successful deployment and requires its own passing Pages run before it is considered live.
+
+
+## Final visual-review and concept-search deployment — 22 December 2026
+
+The post-deployment refinements passed and were deployed in [Pages workflow 51162299693](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51162299693), commit `cfe643e38098feddd0229eb8b41dac9c2eac6ec2`.
+
+- Nine Chromium end-to-end checks passed, including exact harassment definition extraction, related defined terms, clause (f), section 1(2)(a), no false association to an unrelated preceding clause, collapsed framework results, and keyboard operation of the disclosure.
+- All three axe-core WCAG 2.1 A/AA scans passed with zero violations.
+- Desktop ready: 650 ms; exact-section search: 72 ms on the hosted runner.
+- The final screenshots and JSON report are in [acceptance artefact 17590682313](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51162299693/artifacts/17590682313).
+- GitHub Pages deployment reported success for the tested commit. Live URL: https://zharia.github.io/legal-za-domestic-violence-act/
+
+The search result now puts the exact harassment definition first, then related definitions that mention it (including the domestic-violence and communication definitions), then the separately numbered limbs and cross-references. Broader domestic-violence framework provisions are grouped in a collapsed disclosure to preserve focus on the direct statutory treatment. The full provision remains available as a separate action.
