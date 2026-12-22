@@ -2932,3 +2932,20 @@ User-reported behaviour: the published page surfaced the warning that the corpus
 **Files:** `assistant/site/app.mjs`, `assistant/site/index.html`, `assistant/site/styles.css`, `assistant/site/tests/test_build_site.py`, `assistant/README.md`, and this deployment/progress documentation. The GitHub Pages workflow is validating the updated main-branch artifact; the public page is not considered updated until that run deploys successfully.
 
 **Remaining corpus limitation:** retrieval relevance is bounded by the three records. Broad Act-wide questions cannot be answered until the remaining statutory provisions and relevant source/provenance records are ingested, validated and indexed. This UI correction does not claim full-Act coverage or legal approval.
+
+
+### Full-Act corpus integration and search correction — 22 December 2026
+
+**User-reported defect:** the published assistant displayed the production-clearance warning and then yielded no useful results. The warning was not the retrieval gate; the substantive defect was that the default seed contained only ss 2A, 2B and 3A. That was inadequate for the requested assistant.
+
+**Implementation now committed directly to main:**
+- Added `assistant/corpus/seed/dva-full-act-comparison.json` with 38 searchable units, covering the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: enactment particulars/long title, preamble, arrangement, all numbered sections (including inserted sections), and Schedule.
+- Retained the three separately source-collated enacted records for ss 2A, 2B and 3A, including their existing Gazette and commencement provenance.
+- Added the SAFLII comparison transcription as an explicitly secondary source record. Comparison-derived units identify the 3 April 2024 text basis, use unknown effective-date/currentness boundaries, and carry explicit limitations.
+- Changed corpus validation, deterministic build, benchmark, resolver/search tests and GitHub Pages build defaults to the full-Act seed.
+- Updated the browser interface to list the complete indexed Act units, explain the secondary comparison basis and distinguish a zero lexical match from a missing corpus. The production/legal-review warning remains; search is not disabled.
+- Updated the deployment decision, implementation plan, repository baseline and assistant README to state the new coverage and legal-source boundary.
+
+**Important qualification:** this is full searchable coverage of the repository's 3 April 2024 secondary comparison transcription, not a certified operative consolidation. The A1 master collation remains open. Amendment markup, Gazette page-image comparison and effective intervals have not been fully reconciled across the Act. The corpus remains experimental, not independently reviewed and not currentness-certified. This work does not close A1/A2 or authorise production legal reliance.
+
+**Verification pending:** exact-head CI must validate the 38-unit seed, run Python/browser search and resolver tests, compare cross-runtime responses, and build the Pages artifact. The public URL is not considered updated until deployment succeeds and the deployed corpus manifest confirms the new corpus version and count.
