@@ -1037,6 +1037,9 @@ a complainant's or applicant's assertion cannot supply the court's finding. -/
 example :
     ¬ Section4ANoticeIssuanceGateway
       { informationOnOathOrAffirmation := True
+        swornInformationRecordId := 42
+        jointResidenceAssessmentRecordId := 42
+        personalSafetyAssessmentRecordId := 42
         reasonableGroundsJointResidence := {
           basis := {
             evidenceSourceIdentified := True
@@ -1062,6 +1065,9 @@ reasonable-grounds suspicion finding for the notice gateway. -/
 example :
     ¬ Section4ANoticeIssuanceGateway
       { informationOnOathOrAffirmation := True
+        swornInformationRecordId := 42
+        jointResidenceAssessmentRecordId := 42
+        personalSafetyAssessmentRecordId := 42
         reasonableGroundsJointResidence := {
           basis := {
             evidenceSourceIdentified := True
@@ -1077,6 +1083,63 @@ example :
             relevantFactorsConsidered := True
             reasonsRecorded := True }
           decisionMaker := .peaceOfficer
+          reasonableSuspicionFound := True } } := by
+  simp [Section4ANoticeIssuanceGateway,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+
+/-- Section 4A(6): both court findings must be traceable to the same
+information record given on oath or affirmation. -/
+example :
+    Section4ANoticeIssuanceGateway
+      { informationOnOathOrAffirmation := True
+        swornInformationRecordId := 42
+        jointResidenceAssessmentRecordId := 42
+        personalSafetyAssessmentRecordId := 42
+        reasonableGroundsJointResidence := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableBeliefFound := True }
+        reasonableGroundsToSuspectPersonalSafetyThreat := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableSuspicionFound := True } } := by
+  simp [Section4ANoticeIssuanceGateway,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- Section 4A(6): a court finding tied to a different information record
+cannot be used to satisfy the sworn-information gateway. -/
+example :
+    ¬ Section4ANoticeIssuanceGateway
+      { informationOnOathOrAffirmation := True
+        swornInformationRecordId := 42
+        jointResidenceAssessmentRecordId := 41
+        personalSafetyAssessmentRecordId := 42
+        reasonableGroundsJointResidence := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableBeliefFound := True }
+        reasonableGroundsToSuspectPersonalSafetyThreat := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
           reasonableSuspicionFound := True } } := by
   simp [Section4ANoticeIssuanceGateway,
     ReasonableBeliefAssessment.CourtDetermined,
