@@ -199,6 +199,7 @@ structure Section4AProcessingFacts where
   applicationLodged : Prop
   clerkSubmitsAsSoonAsReasonablyPossible : Prop
   courtConsidersAsSoonAsReasonablyPossible : Prop
+  clerkSubmissionPrecedesCourtConsideration : Prop
   additionalEvidenceReceived : Prop
   additionalEvidenceFormsPartOfRecord : Prop
 
@@ -206,6 +207,7 @@ def Section4AProcessingCompliant (f : Section4AProcessingFacts) : Prop :=
   f.applicationLodged →
     (f.clerkSubmitsAsSoonAsReasonablyPossible ∧
       f.courtConsidersAsSoonAsReasonablyPossible ∧
+      f.clerkSubmissionPrecedesCourtConsideration ∧
       (f.additionalEvidenceReceived → f.additionalEvidenceFormsPartOfRecord))
 
 /-- Section 4A(6): both statutory grounds must be supported by information
