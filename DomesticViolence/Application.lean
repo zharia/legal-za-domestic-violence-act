@@ -276,24 +276,32 @@ commander are repository records. -/
 structure Section4AClerkAdministrationFacts where
   applicationOutcomeNotified : Prop
   noticeIssued : Prop
-  noticeServedOnRespondentOrReturnReceived : Prop
+  noticeServedOnRespondent : Prop
+  respondentReturnOfServiceReceived : Prop
+  stationCommanderReturnOfServiceReceived : Prop
   complainantNotifiedOfService : Prop
   certifiedNoticeCopyForwardedToComplainant : Prop
   applicationCaptured : Prop
   noticeCaptured : Prop
-  returnOfServiceCaptured : Prop
-  stationCommanderServiceCaptured : Prop
+  respondentReturnOfServiceCaptured : Prop
+  stationCommanderReturnOfServiceCaptured : Prop
   otherPrescribedInformationCaptured : Prop
 
 def Section4AClerkAdministrationCompliant
     (f : Section4AClerkAdministrationFacts) : Prop :=
   f.applicationOutcomeNotified ∧
+    f.applicationCaptured ∧
     (f.noticeIssued →
-      f.certifiedNoticeCopyForwardedToComplainant) ∧
-    (f.noticeIssued ∧ f.noticeServedOnRespondentOrReturnReceived →
-      f.complainantNotifiedOfService) ∧
-    f.applicationCaptured ∧ f.noticeCaptured ∧ f.returnOfServiceCaptured ∧
-    f.stationCommanderServiceCaptured ∧ f.otherPrescribedInformationCaptured
+      (f.certifiedNoticeCopyForwardedToComplainant ∧
+        f.noticeCaptured)) ∧
+    (f.noticeIssued ∧
+      (f.noticeServedOnRespondent ∨ f.respondentReturnOfServiceReceived) →
+        f.complainantNotifiedOfService) ∧
+    (f.respondentReturnOfServiceReceived →
+      f.respondentReturnOfServiceCaptured) ∧
+    (f.stationCommanderReturnOfServiceReceived →
+      f.stationCommanderReturnOfServiceCaptured) ∧
+    f.otherPrescribedInformationCaptured
 
 /-- Section 4A(10): the member's execution of residence visits/entry is
 subject to the prescribed manner; this is not a general entry power. -/
