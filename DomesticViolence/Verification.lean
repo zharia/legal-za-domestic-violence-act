@@ -298,12 +298,34 @@ example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
     f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := ⟨h.1,h.2.1⟩
 
-/-- Force following refusal is constrained by reasonable necessity. -/
+/-- Any force used under section 3A requires refusal of admission,
+resistance against entry, and a member-determined necessity assessment. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
-    (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
-    (f.forceNecessityAssessment.Determined ∧
-      f.forceNecessityAssessment.decisionMaker = .sapsMember) :=
-  section3a_force_is_limited_by_necessity f h refused used
+    (used : f.forceUsed) :
+    f.occupierRefusedAdmission ∧ f.resistanceAgainstEntry ∧
+      f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember :=
+  section3a_force_requires_refusal_and_resistance f h used
+
+/-- Regression: force cannot be treated as section 3A-compliant where
+admission was not refused. -/
+example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
+    (used : f.forceUsed) (notRefused : ¬ f.occupierRefusedAdmission) : False :=
+  notRefused (section3a_force_requires_refusal_and_resistance f h used).1
+
+/-- Regression: force cannot be treated as section 3A-compliant where
+there is no resistance against entry. -/
+example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
+    (used : f.forceUsed) (noResistance : ¬ f.resistanceAgainstEntry) : False :=
+  noResistance (section3a_force_requires_refusal_and_resistance f h used).2.1
+
+/-- Once the refusal and resistance gateways are satisfied, force remains
+subject to a necessity assessment by the SAPS member. -/
+example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
+    (used : f.forceUsed) :
+    f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember :=
+  section3a_force_is_limited_by_necessity f h used
 
 /-- Section 12(1): any one of the statutory connecting factors
 establishes jurisdiction. -/
