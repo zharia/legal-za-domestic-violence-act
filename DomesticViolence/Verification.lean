@@ -9337,6 +9337,70 @@ example :
     Section19A18BOfficeQualificationMatches,
     Section18BDepartmentalDirectorGeneralQualified]
 
+/-- A reusable fully qualified fixture: every departmental
+qualification is true, while the responsible office is selected explicitly. -/
+def section19A18BAllQualifiedTestLink
+    (office : Section19AReportingOffice) :
+    Section19A18BReportingDefinitionLink :=
+  { qualification := {
+      isDirectorGeneralHealth := True
+      isDirectorGeneralSocialDevelopment := True
+      isDirectorGeneralBasicEducation := True
+      isDirectorGeneralHigherEducationAndTraining := True
+      isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+    facts := {
+      office := office
+      failedToSubmitWithinTwelveMonths := True
+      reportOfFailureAndReasonsSubmittedBy28February2023 := True
+      laterReportIntervalsDeterminedByParliament := True
+      reportsAtEachParliamentDeterminedIntervalSubmitted := True
+      instrumentLaterSubmitted := True
+      instrumentThereafterIssuedOrMade := True }
+    sameDirectorGeneralAsResponsibleOffice := True }
+
+/-- End-to-end linked compliance is independently exercised for each
+departmental Director-General route, not merely for the mapping function. -/
+example : Section19A18BReportingDefinitionLinkedCompliant
+    (section19A18BAllQualifiedTestLink .directorGeneralHealth18B) := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+example : Section19A18BReportingDefinitionLinkedCompliant
+    (section19A18BAllQualifiedTestLink .directorGeneralSocialDevelopment18B) := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+example : Section19A18BReportingDefinitionLinkedCompliant
+    (section19A18BAllQualifiedTestLink .directorGeneralBasicEducation18B) := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+example : Section19A18BReportingDefinitionLinkedCompliant
+    (section19A18BAllQualifiedTestLink .directorGeneralHigherEducation18B) := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+example : Section19A18BReportingDefinitionLinkedCompliant
+    (section19A18BAllQualifiedTestLink .directorGeneralCommunications18B) := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+
 /-- Each of the five section 18B departmental roles maps to its own
 qualification field rather than to the Justice Director-General definition. -/
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
