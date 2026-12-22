@@ -1457,3 +1457,8 @@ The National Commissioner must consult the Justice Director-General. The duty to
 ## Section 4A(11) expiry-report submitter identity — F-17
 
 The expiry-report facts now carry a closed `Section4AExpiryReportSubmitter` role type restricted to `stationCommander` or `stationCommanderDelegate`; filing is separately represented and required on expiry, together with prescribed information and manner. Regressions cover both roles and failure to file. Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d`, `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3`. Exact-head CI [run 51172459776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172459776) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. Source: DVA s 4A(11), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
+
+
+## Section 4A(7) station-command relationship — F-18
+
+`Section4AMonitoringTerms` now requires the directed SAPS member to be under the command of the station commander servicing the complainant's area. The predicate and projection theorem expose this condition; positive and negative regressions cover the compliant and non-compliant assignment. Code commits: `77283faa2a591096021150dafb6f51fe959fe298`, `9e0ea0c454b03973dd47e914f7e15e517d725c9b`, `316c5602bb67defccfe12f9cbfc4146e162b9c4c`. Exact-head CI pending. Source: DVA s 4A(7), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
