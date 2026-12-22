@@ -93,6 +93,17 @@ class SearchEngineTests(unittest.TestCase):
                 "contract_version": "1.0.0", "request_id": "tampered", "query": "section 2A",
             })
 
+
+    def test_dangling_index_posting_fails_closed(self):
+        broken = json.loads(json.dumps(INDEX))
+        broken["postings"]["fabricated"] = [{
+            "document_id": "not-a-provision", "field": "text", "frequency": 1,
+        }]
+        with self.assertRaisesRegex(ValueError, "posting references missing provision"):
+            search(BUILT_CORPUS, broken, {
+                "contract_version": "1.0.0", "request_id": "dangling", "query": "section 2A",
+            })
+
     def test_request_limits_and_date_type_are_checked(self):
         with self.assertRaisesRegex(ValueError, "request_id"):
             search(BUILT_CORPUS, INDEX, {"contract_version": "1.0.0", "query": "section 2A"})
