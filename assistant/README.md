@@ -9,7 +9,8 @@ This directory contains the machine interfaces for the optional browser-local DV
 | ../corpus/schema/corpus.schema.json | Canonical authoring/seed corpus: sources, immutable provision versions and legal events. |
 | search-index.schema.json | Generated lexical index exchanged between the corpus builder and browser retriever. |
 | search-request.schema.json | Versioned request contract for deterministic search. |
-| search-response.schema.json | Versioned response contract; legal review and temporal status travel with every hit. |
+| search-response.schema.json | Versioned search response; legal review and temporal status travel with every hit. |
+| provision-detail.schema.json | Exact corpus provision plus its linked source records and legal events. |
 
 All contracts use JSON Schema Draft 2020-12. contract_version and index_format_version are independent compatibility boundaries. A consumer must reject an unsupported major contract version and must not silently ignore unknown required semantics.
 
@@ -27,6 +28,8 @@ All contracts use JSON Schema Draft 2020-12. contract_version and index_format_v
 - Each hit contains a stable provision-version ID, logical provision ID, non-negative deterministic score, matched fields, legal-review status and temporal status.
 - Warnings carry temporal ambiguity, incomplete corpus status or other limitations. A result's presence is not a declaration that it is operative law.
 - The response deliberately does not carry generated quotations or source URLs. The application resolves exact text and source links from the validated corpus record, preventing the index or model from becoming a source of statutory wording.
+
+For a selected hit, `createSearchClient(...).resolveProvision(provision_id)` returns the exact provision record, only its linked canonical source records, and its provision-specific legal events. The Python reference resolver is `assistant/search/provision_resolver.py`. Both runtimes fail closed on dangling instrument/source/authority/event references and duplicate source, provision or event IDs. The resolver does not manufacture page numbers, excerpts, citations or URLs: it returns only fields already present in the corpus. Validate the returned object against `assistant/contracts/provision-detail.schema.json`. The exact `provision.text` is the corpus text; any display excerpt must be sliced from that value, not generated.
 
 ## Deterministic build
 
@@ -100,3 +103,8 @@ The shared request fixture at `assistant/search/parity-cases.json` is consumed b
     CORPUS_BUILD_DIR=/tmp/corpus-build python assistant/search/run_python_parity.py > /tmp/python.json
     CORPUS_BUILD_DIR=/tmp/corpus-build node assistant/browser/tests/run-parity.mjs > /tmp/javascript.json
     python assistant/search/compare_parity.py /tmp/python.json /tmp/javascript.json
+
+
+### Canonical provision detail and provenance
+
+The resolver is intentionally separate from search ranking. Search results remain compact and stable; selecting a result resolves the immutable provision version and its provenance from the same validated corpus. Source records include their official URL, Gazette/instrument identity, source authority/review status, repository evidence path and locator where supplied. Legal events retain enacted-source and commencement/authority links. Missing links fail closed rather than yielding a partial-looking citation. The contract validates shape; it does not certify source authority, legal correctness or currentness.
