@@ -110,9 +110,9 @@ def main() -> int:
     require(case_specs.get("case_count") == 260 and len(specs) == 260,
             "individual specifications must contain exactly 220 cases")
     require(spec_ids == expected_ids[:260],
-            "individual specifications must cover DVAQ-001 through DVAQ-220 exactly once and in order")
+            "individual specifications must cover DVAQ-001 through DVAQ-260 exactly once and in order")
     require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 260,
-            "individual specification schema case_count constant must be 220")
+            "individual specification schema case_count constant must be 260")
     require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 260
             and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 260,
             "individual specification schema must constrain exactly 220 cases")
