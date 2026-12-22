@@ -1,4 +1,5 @@
 import { loadSearchClient } from "./search-client.mjs";
+import { createLocalSlm } from "./slm/browser-slm.mjs";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("search-form");
@@ -13,6 +14,8 @@ const contentsList = byId("contents-list");
 let client;
 let corpus;
 let activeProvisionId = null;
+let lastSearchResponse = null;
+let localSlm = null;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -64,6 +67,8 @@ function setActiveProvision(provisionId) {
 }
 
 function renderResults(response) {
+  lastSearchResponse = response;
+  byId("ask-slm").disabled = response.results.length === 0;
   results.replaceChildren();
   renderWarnings(response.warnings);
   const count = response.results.length;
@@ -172,6 +177,8 @@ form.addEventListener("submit", async (event) => {
     if (dateInput.value) request.as_of = dateInput.value;
     const response = await client.search(request);
     renderResults(response);
+    byId("slm-answer").hidden = true;
+    byId("slm-status").textContent = "Search complete. The SLM is optional and runs locally when invoked.";
     status.textContent = response.results.length
       ? response.results.length + " matching unit(s) found in the " + corpus.provisions.length + "-unit Act corpus. Select a result to inspect its exact text and sources."
       : "Search complete. No matching unit was found in the " + corpus.provisions.length + "-unit Act corpus.";
@@ -189,6 +196,57 @@ for (const button of document.querySelectorAll("[data-query]")) {
 byId("close-detail").addEventListener("click", () => {
   detail.hidden = true;
   setActiveProvision(null);
+});
+
+byId("ask-slm").addEventListener("click", async () => {
+  if (!client || !lastSearchResponse?.results.length) return;
+  const button = byId("ask-slm");
+  const statusNode = byId("slm-status");
+  const answerNode = byId("slm-answer");
+  button.disabled = true;
+  answerNode.hidden = true;
+  statusNode.textContent = localSlm
+    ? "Preparing the evidence-grounded answer locally…"
+    : "Loading the local SLM and its model weights. The first load may take some time…";
+  try {
+    if (!localSlm) {
+      localSlm = await createLocalSlm({
+        onProgress: (progress) => {
+          const label = progress?.status || progress?.file || "Loading model";
+          const percent = Number.isFinite(progress?.progress) ? " " + Math.round(progress.progress) + "%" : "";
+          statusNode.textContent = "Preparing local model: " + label + percent;
+        },
+      });
+    }
+    const evidence = lastSearchResponse.results.slice(0, 4)
+      .map((hit) => client.resolveProvision(hit.provision_id));
+    const generated = await localSlm.answer(queryInput.value, evidence);
+    answerNode.replaceChildren();
+    answerNode.append(element("h3", "", "Research draft"));
+    answerNode.append(element("p", "slm-draft", generated.answer));
+    if (generated.insufficient_evidence) {
+      answerNode.append(element("p", "metadata", "The model reports that the retrieved passages are insufficient to answer this question."));
+    }
+    answerNode.append(element("h4", "", "Evidence supplied to the model"));
+    const citations = element("ul", "source-list");
+    for (const provisionId of generated.citations) {
+      const resolved = client.resolveProvision(provisionId);
+      const item = element("li");
+      const open = element("button", "quiet-button", resolved.provision.provision_path.join(" · ") + " — " + resolved.provision.heading);
+      open.type = "button";
+      open.addEventListener("click", () => showProvision(provisionId));
+      item.append(open);
+      citations.append(item);
+    }
+    if (generated.citations.length) answerNode.append(citations);
+    answerNode.append(element("p", "metadata", "Generated locally by " + generated.model_id + ". This is an unreviewed research draft, not legal advice. Verify every proposition against the exact provision and its source records."));
+    answerNode.hidden = false;
+    statusNode.textContent = "Local SLM draft generated. Verify its claims against the cited statutory text.";
+  } catch (error) {
+    statusNode.textContent = "Local SLM unavailable: " + error.message + " Deterministic search remains available.";
+  } finally {
+    button.disabled = !lastSearchResponse?.results.length;
+  }
 });
 
 try {
