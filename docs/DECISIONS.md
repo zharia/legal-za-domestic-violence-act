@@ -61,3 +61,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-032 | Connect the section 1 clerk qualification to both DVA s 9 clerk duties, with separate trigger conditions for s 9(2) and s 9(4)(a). | Section 9(2) makes the court direct the clerk to refer the paragraph (a) weapon evidentiary record; s 9(4)(a) makes the clerk notify after a final protection order, as soon as reasonably possible and in the prescribed manner. Keep the other-weapon custody branch and the no-final-order case outside those clerk gates. | DomesticViolence/ProtectionOrders.lean, DomesticViolence/WholeAct.lean; Section9CustodyClerkDefinitionLink, Section9FinalOrderClerkDefinitionLink; regressions in Verification.lean (22 December 2026). |
+
+
+| DEC-033 | Connect the section 1 clerk qualification to the DVA s 8(3) further-warrant issuer only when the prescribed statutory trigger is met. | Section 8(3) requires the prescribed affidavit stating the warrant is needed for protection and an existing warrant that was executed/cancelled or lost/destroyed. The appointed assistant-clerk route is included; no clerk qualification condition is imposed when the trigger is absent. | DomesticViolence/WholeAct.lean; Section8ReplacementWarrantClerkDefinitionLink; regressions in Verification.lean (22 December 2026). |
