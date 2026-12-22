@@ -3109,3 +3109,8 @@ Advanced the independent legal-query evaluation work from a draft prompt pool to
 
 
 The first correction run also identified one earlier verification example that still expected the narrower pre-correction theorem result. That regression was updated to assert the full result, including the conditional later-interval reports. The corrected verification is committed; the current main-head workflow is run [51154761999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51154761999), still in progress at the time of this update.
+
+
+## Section 18B departmental reporting-office regression correction — 22 December 2026
+
+The first exact-head executable inventory after introducing the five departmental reporting-office qualification mappings failed in `DomesticViolence.Verification`: three mapping examples used shorthand constructor names that do not exist in the `Section19AReportingOffice` type. The production mapping in `Sanctions.lean` was correct. The verification examples now use the exact five constructors (`directorGeneralHealth18B`, `directorGeneralSocialDevelopment18B`, `directorGeneralBasicEducation18B`, `directorGeneralHigherEducation18B`, and `directorGeneralCommunications18B`). Added a positive conjunction regression showing all five routes accept their corresponding qualifications. The prior run's formalisation build passed; its executable inventory failed on these three test-name errors. A fresh exact-head workflow is required before this tranche can be called green.
