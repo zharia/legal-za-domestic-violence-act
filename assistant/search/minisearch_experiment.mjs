@@ -70,7 +70,8 @@ function makeIndex() {
 const configurations = [
   { name: "minisearch-exact", options: { prefix: false, fuzzy: false } },
   { name: "minisearch-prefix", options: { prefix: true, fuzzy: false } },
-  { name: "minisearch-fuzzy", options: { prefix: true, fuzzy: 0.2 } },
+  { name: "minisearch-fuzzy-only", options: { prefix: false, fuzzy: 0.2 } },
+  { name: "minisearch-prefix-fuzzy", options: { prefix: true, fuzzy: 0.2 } },
 ];
 
 function evaluate(name, mini, options) {
