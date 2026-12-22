@@ -1,6 +1,7 @@
 import { loadSearchClient } from "./search-client.mjs";
 import { createLocalSlm } from "./slm/browser-slm.mjs";
 import { extractLegalPassages, appendHighlightedText } from "./legal-extracts.mjs";
+import { buildLegalGuidance } from "./legal-guidance.mjs";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("search-form");
@@ -86,6 +87,14 @@ function renderResults(response) {
   syncSlmButton();
   results.replaceChildren();
   renderWarnings(response.warnings);
+  const guidance = buildLegalGuidance(queryInput.value, corpus);
+  if (guidance) {
+    renderLegalGuidance(guidance);
+    byId("results-title").textContent = "Research answer";
+    byId("result-count").textContent = "SYNTHESIS";
+    return;
+  }
+  byId("results-title").textContent = "Search results";
   const count = response.results.length;
   byId("result-count").textContent = count ? count + (count === 1 ? " MATCH" : " MATCHES") : "";
   if (!count) {
@@ -173,6 +182,61 @@ function renderResults(response) {
   }
 }
 
+function renderLegalGuidance(guidance) {
+  results.replaceChildren();
+  const article = element("article", "legal-answer");
+  article.append(element("p", "answer-eyebrow", "STRUCTURED LEGAL ROUTE · " + guidance.evidence.length + " SUPPORTING PROVISIONS"));
+  article.append(element("h2", "answer-title", guidance.title));
+  article.append(element("p", "answer-introduction", guidance.introduction));
+
+  const route = element("div", "answer-route");
+  for (const section of guidance.sections) {
+    const block = element("section", "answer-step");
+    block.append(element("h3", "", section.title));
+    for (const paragraph of section.body) block.append(element("p", "", paragraph));
+    const refs = element("div", "answer-citations");
+    for (const logicalId of section.provisions) {
+      const record = guidance.evidence.find((item) => item.logical_id === logicalId);
+      if (!record) continue;
+      const button = element("button", "citation-link", record.provision_path.join(" · ") + " — " + record.heading);
+      button.type = "button";
+      button.addEventListener("click", () => showProvision(record.id));
+      refs.append(button);
+    }
+    block.append(refs);
+    route.append(block);
+  }
+  article.append(route);
+
+  const next = element("section", "answer-next");
+  next.append(element("h3", "", "Practical next steps"));
+  const list = element("ol", "");
+  for (const item of guidance.nextSteps) list.append(element("li", "", item));
+  next.append(list);
+  article.append(next);
+
+  const caveat = element("aside", "answer-qualification");
+  caveat.append(element("strong", "", "Scope and reliability"));
+  caveat.append(element("p", "", guidance.qualification));
+  article.append(caveat);
+
+  const evidence = element("details", "answer-evidence");
+  evidence.append(element("summary", "", "Inspect the supporting statutory provisions · " + guidance.evidence.length));
+  const evidenceList = element("div", "answer-evidence-list");
+  for (const record of guidance.evidence) {
+    const item = element("div", "answer-evidence-item");
+    const open = element("button", "citation-link", record.provision_path.join(" · ") + " — " + record.heading);
+    open.type = "button";
+    open.addEventListener("click", () => showProvision(record.id));
+    item.append(open);
+    item.append(element("p", "metadata", "Legal review: " + record.legal_review_status.replaceAll("_", " ") + " · " + record.temporal_status.currentness_note));
+    evidenceList.append(item);
+  }
+  evidence.append(evidenceList);
+  article.append(evidence);
+  results.append(article);
+}
+
 function showProvision(provisionId) {
   const resolved = client.resolveProvision(provisionId);
   const provision = resolved.provision;
@@ -257,9 +321,11 @@ form.addEventListener("submit", async (event) => {
     renderResults(response);
     byId("slm-answer").hidden = true;
     byId("slm-status").textContent = "Search complete. The SLM is optional and runs locally when invoked.";
-    status.textContent = response.results.length
-      ? response.results.length + " matching unit(s) found in the " + corpus.provisions.length + "-unit Act corpus. Select a result to inspect its exact text and sources."
-      : "Search complete. No matching unit was found in the " + corpus.provisions.length + "-unit Act corpus.";
+    status.textContent = buildLegalGuidance(request.query, corpus)
+      ? "A structured legal route has been assembled from linked statutory provisions. Open any citation to inspect its exact text and recorded sources."
+      : response.results.length
+        ? response.results.length + " matching unit(s) found in the " + corpus.provisions.length + "-unit Act corpus. Select a result to inspect its exact text and sources."
+        : "Search complete. No matching unit was found in the " + corpus.provisions.length + "-unit Act corpus.";
   } catch (error) {
     status.textContent = "Search could not be completed: " + error.message;
   }
