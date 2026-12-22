@@ -97,3 +97,20 @@ The exact regression/code head `40443ea1742b8474acf844eeecf1ebeb5bcca09e` passed
 
 
 A further verification refinement made the section 2 consumer guarantee explicit: two projection theorems now expose that a compliant section 2 assessment necessarily includes both the notice and explanation reasonableness assessments having actually been made. The regression suite checks those projections from the full compliance predicate. Code commits: `c6b4a75acdd3c5ec43d93c6c6d3f471886c5b94a`, `e8f63b382c061e9da5ad5598ebe7c0b48f3a324c`. The latest exact-head workflow [51161904709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161904709) passed all steps: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, aggregate build and executable inventory. F-01 is fully verified on this code head.
+
+
+## Finding F-06 — section 3A force gateway was only one-way
+
+**Severity: High — corrected in code; exact-head CI pending.**
+
+The former `Section3AEntryProcedureCompliant` predicate required a member-determined necessity assessment only under the implication “occupier refused admission → force used → necessity assessment”. That checked the conditions for force after refusal, but did not constrain the reverse direction: a record with `forceUsed` true and `occupierRefusedAdmission` false could still satisfy the procedure predicate. It also did not separately represent resistance against entry, despite the express statutory purpose of the force power being to overcome such resistance.
+
+The enacted text of DVA s 3A(2)(b) permits force if an occupier does not provide admission and only to the extent reasonably necessary to overcome resistance against entry. The official Gazette text is Act 14 of 2021 s 6, GG 45824, printed p. 22; the current official Justice consolidation reproduces the same wording. See [official Gazette Act 14 of 2021](https://justice.gov.za/legislation/acts/2021-014.pdf) and the repository's `source/section-3a-exact-gazette-collation.md`.
+
+**Correction:** added `resistanceAgainstEntry` to `Section3AEntryFacts`. The procedure predicate now requires any use of force to imply all of: refusal of admission, resistance against entry, a determined necessity assessment, and a necessity assessment attributed to the SAPS member. Force remains permissive; refusal does not compel its use. Added regressions projecting refusal/resistance/necessity from any force-compliant case and contradiction tests rejecting force without refusal or without resistance.
+
+Code commits:
+- `14f47c53183ebf5b0c54c39dd16e4a3b92ae510b` — predicate and facts.
+- `491402d6fa5972277e92c3fae289536733141289` — positive/negative regression suite.
+
+The exact-code CI result is pending. This is a scoped correction to the section 3A force-authorisation model, not a general conclusion about force under other legal powers. F-02 through F-05 remain open.
