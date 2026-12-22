@@ -5450,9 +5450,10 @@ are all evidenced, the model's section 18A effect gate is satisfied. -/
 example (s : R3282InstrumentStatus)
     (hIssuer : s.issuedByDirectorGeneralJustice)
     (hGazette : s.publishedInGazette48419)
-    (hParliament : s.submittedToParliamentBeforeEffect) :
+    (hParliament : s.submittedToParliamentBeforeEffect)
+    (hMinister : s.submittedByMinister) :
     R3282MayTakeEffect s :=
-  ⟨hIssuer, hGazette, hParliament⟩
+  ⟨hIssuer, hGazette, hParliament, hMinister⟩
 
 /-- The section 1 Director-General qualification projects from the
 section 18A(1) R.3282 issuer record. -/
