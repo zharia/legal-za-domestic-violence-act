@@ -3057,3 +3057,14 @@ The exact-head workflow for the code/test commits is being checked. The precedin
 ## Assistant search — independent legal-query evaluation substrate (22 December 2026)
 
 Added a 24-case draft query pool at `assistant/search/legal-query-annotation-pool.json`, covering English paraphrases, Afrikaans and isiZulu paraphrases, ambiguous references, adversarial negatives and temporal questions. The prompts are explicitly unadjudicated: no expected provision IDs or gold relevance labels are assigned. Added `docs/assistant/LEGAL_QUERY_EVALUATION.md` defining blind dual review, graded provision-level relevance, third-reviewer adjudication, multilingual review, temporal assessment, leakage controls, held-out evaluation and promotion gates. Added `assistant/search/validate_annotation_pool.py` and wired it into Assistant corpus CI as a structural check only. This closes the evaluation-protocol and query-pool preparation task, not the independent annotation task. No embeddings are selected or promoted; model comparison waits for a frozen adjudicated set. BM25F remains the production search path and MiniSearch remains experimental.
+
+
+### A5 — Section 19A(1)(b) continuing-report consumer and parliamentary evidence search (22 December 2026)
+
+**Model refinement:** Section19A18AReportingDefinitionLinkedCompliant now requires both the conditional initial failure report and Section19AContinuingReportsCompliant. The section 18A reporting link therefore cannot be treated as complete merely because an initial failure report was filed: where Parliament determines later intervals, reports at each such interval remain required. Added section19a_18a_reporting_link_preserves_continuing_reports and verification cases for the positive projection and rejection of a missing continuing report after intervals have been determined.
+
+**Evidence audit:** added source/section-19a-parliamentary-record-search-2026-12-22.md. Confirmed the official Act insertion of s 19A, the official Justice Gazette index entry for R. 3282, and the Justice-hosted directive PDF. A bounded search of publicly indexed Parliament/Justice sources did not locate a primary parliamentary tabling/submission record for R. 3282, the actual submission date, an initial s 19A(1)(b) failure report, or a parliamentary determination of later reporting intervals. This is not proof that the records do not exist and does not establish that the statutory failure trigger occurred.
+
+**Legal/evidence boundary:** s 18A(2) Ministerial pre-effect submission remains distinct from s 19A(1)(a)'s 12-month deadline. Gazette publication is not evidence of parliamentary submission. No breach, compliance, or invalidity finding is made. C6 remains open; A5 remains partial.
+
+**Code commits:** d0a775158490f6f16c5a1c2799e952293cef037c (continuing-report requirement); 5a02f1cf723cfe67535455379d1306d9c219e090 (regressions). Exact-head workflow is being checked.
