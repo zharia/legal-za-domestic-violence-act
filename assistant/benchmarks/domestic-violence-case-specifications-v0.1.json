@@ -16,7 +16,7 @@
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
       "instrument": "Domestic Violence Act 116 of 1998, as amended",
-      "locator": "Sections 2A–2B (reporting); 5A–5C; 6A (integrated electronic repository); 8, 11 (attendance and publication restrictions), 17–18 (offences and prosecution), and other applicable provisions. Section 6A was excluded from commencement by Proclamation R.117 of 2023; do not treat the repository provision as operative absent a later proclamation.",
+      "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
       "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
       "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
     },
@@ -16302,6 +16302,13 @@
           "locator": "National 24-hour shelter helpline 0800 001 005; published SMS/WhatsApp/Please Call Me numbers and shelter referral information. NGO referral service; not legislation and placement is subject to availability/eligibility.",
           "official_url": "https://www.nsmsa.org.za/shelter-list/",
           "source_status": "official_NSM_shelter_directory_checked_2026_12_23; placement_not_guaranteed"
+        },
+        {
+          "source_id": "CONSTITUTION-1996",
+          "instrument": "Constitution of the Republic of South Africa, 1996",
+          "locator": "Section 179: prosecuting authority and institution of criminal proceedings; read with DVA s18.",
+          "official_url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+          "source_status": "official_Justice_constitution_text"
         }
       ],
       "boundary_tests": [
@@ -17240,6 +17247,20 @@
           "locator": "National 24-hour shelter helpline 0800 001 005; published SMS/WhatsApp/Please Call Me numbers and shelter referral information. NGO referral service; not legislation and placement is subject to availability/eligibility.",
           "official_url": "https://www.nsmsa.org.za/shelter-list/",
           "source_status": "official_NSM_shelter_directory_checked_2026_12_23; placement_not_guaranteed"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        },
+        {
+          "source_id": "LEGAL-AID-SA",
+          "instrument": "Legal Aid South Africa, domestic violence and legal advice guidance",
+          "locator": "Domestic violence self-help guidance and legal advice access; secondary service information subject to eligibility and availability",
+          "official_url": "https://legal-aid.co.za/domestic-violence/",
+          "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
         }
       ],
       "boundary_tests": [
@@ -17307,6 +17328,13 @@
           "locator": "National 24-hour shelter helpline 0800 001 005; published SMS/WhatsApp/Please Call Me numbers and shelter referral information. NGO referral service; not legislation and placement is subject to availability/eligibility.",
           "official_url": "https://www.nsmsa.org.za/shelter-list/",
           "source_status": "official_NSM_shelter_directory_checked_2026_12_23; placement_not_guaranteed"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
         }
       ],
       "boundary_tests": [
@@ -17374,6 +17402,20 @@
           "locator": "National 24-hour shelter helpline 0800 001 005; published SMS/WhatsApp/Please Call Me numbers and shelter referral information. NGO referral service; not legislation and placement is subject to availability/eligibility.",
           "official_url": "https://www.nsmsa.org.za/shelter-list/",
           "source_status": "official_NSM_shelter_directory_checked_2026_12_23; placement_not_guaranteed"
+        },
+        {
+          "source_id": "SAPS-10111",
+          "instrument": "South African Police Service, 10111 Emergency Call Centre",
+          "locator": "24-hour police emergency call centre; 10111 for police emergencies",
+          "official_url": "https://www.saps.gov.za/services/cc_10111.php",
+          "source_status": "official_SAPS_emergency_service_page_checked_2026_12_22"
+        },
+        {
+          "source_id": "SAPS-MOBILE-112",
+          "instrument": "South African Police Service, Crime Prevention Tips",
+          "locator": "Official SAPS contact table lists 10111 as SAPS emergency number and 112 as mobile phone emergency number",
+          "official_url": "https://www.saps.gov.za/resource_centre/publications/pamphlets/documents/crime_prevention_tips.pdf",
+          "source_status": "official_SAPS_public_information_checked_2026_12_22"
         }
       ],
       "boundary_tests": [
@@ -18714,6 +18756,13 @@
           "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
           "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
           "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
         }
       ],
       "boundary_tests": [
