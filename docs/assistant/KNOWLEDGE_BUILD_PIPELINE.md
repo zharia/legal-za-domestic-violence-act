@@ -114,7 +114,7 @@ Prefer a small number of coherent jobs and reusable workflows where they remove 
 - [x] Make the browser loader resolve assets through the manifest and verify declared hashes.
 - [x] Generate an optional serialised MiniSearch index in the build pipeline and publish it as experimental only.
 - [x] Add bundle/manifest schema and corruption/compatibility tests.
-- [ ] Separate build/validation output from Pages deployment using workflow artifacts where useful.
+- [x] Preserve the existing Pages artifact hand-off between the validated build job and the separate deployment job; no redundant generic artifact layer is required.
 - [x] Expand the targeted retrieval fixture to cover statutory references, heading retrieval, fuzzy/prefix queries, negative domains and temporal exclusions. Independent legal relevance labelling remains outstanding.
 - [ ] Benchmark embedding models and chunking only after Phase 1 acceptance.
 - [ ] Add provenance-bearing cross-reference/definition/amendment graph artefacts after Phase 2 design is settled.
@@ -152,3 +152,22 @@ Implemented:
 An earlier run on the expanded 25-case fixture (before the last two query refinements) showed BM25F Recall@1 0.8095, Recall@5 0.8571 and MRR 0.8333; MiniSearch prefix+fuzzy reached 1.0000 on all three ranking measures. Both had a 0.3333 false-positive rate on the three negative cases, while temporal exclusion passed. This is a useful signal, not a promotion result: the negative fixture exposed a false positive and the evaluation set remains small and hand-labelled. The fixture was refined to make one witness query more discriminative and replace an overlapping negative query; rerun metrics are required before drawing further conclusions.
 
 MiniSearch remains a published experimental asset, not a production retrieval engine. The exact-reference resolver, temporal handling, BM25F path and SLM contract are unchanged. No semantic embeddings, vector database, or derived legal-knowledge graph have been introduced.
+
+
+### Phase 1 CI and retrieval evidence — expanded fixture
+
+The exact-head corpus workflow passed on commit `82eeb5dad5183341ddfd357e4fd9e032fa506b7d` in [run 51149354347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51149354347). The 25-case targeted fixture produced:
+
+| Engine/configuration | Recall@1 | Recall@5 | MRR | False-positive rate | Temporal exclusion |
+|---|---:|---:|---:|---:|---:|
+| BM25F baseline | 0.8571 | 0.8571 | 0.8571 | 0.0000 | 1.0000 |
+| MiniSearch exact | 0.8571 | 0.8571 | 0.8571 | 0.0000 | 1.0000 |
+| MiniSearch prefix | 0.9048 | 0.9048 | 0.9048 | 0.0000 | 1.0000 |
+| MiniSearch fuzzy | 0.9524 | 0.9524 | 0.9524 | 0.0000 | 1.0000 |
+| MiniSearch prefix + fuzzy | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 |
+
+The serialised index is 77,832 bytes for 37 provision documents. This is a small-corpus, single-CI-run measurement; latency is not treated as a general browser-performance result. The fixture remains targeted and hand-labelled, so the metrics support further investigation, not production promotion or a claim of legal relevance.
+
+The Pages workflow on the same implementation commit successfully ran corpus/search/site tests, generated the MiniSearch asset twice with byte-identical output, verified the manifest-declared asset checksum/size/version, completed Python/browser parity and benchmark stages, and built the Pages artifact. Deployment was still in progress at the time of this documentation update.
+
+The existing workflow already transfers the validated site using `actions/upload-pages-artifact` and deploys it in a separate dependent job. A second generic workflow artifact would duplicate that hand-off and is not required.
