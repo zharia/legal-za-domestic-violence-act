@@ -9267,4 +9267,33 @@ example (f : Section19AFailureReportFacts)
       f.reportOfFailureAndReasonsSubmittedBy28February2023 :=
   ⟨h.1, h.2, hReporting hMissed⟩
 
+/-- Once Parliament has determined subsequent reporting intervals,
+the linked section 18A reporting route requires reports at each such interval. -/
+example (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths)
+    (intervals : link.facts.laterReportIntervalsDeterminedByParliament) :
+    link.facts.reportsAtEachParliamentDeterminedIntervalSubmitted :=
+  section19a_18a_reporting_link_preserves_continuing_reports
+    link h missed intervals
+
+/-- A failure report does not satisfy the separate continuing-report duty
+when Parliament has set intervals and a report at those intervals is absent. -/
+example :
+    ¬ Section19A18AReportingDefinitionLinkedCompliant
+      { qualification := {
+          holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := True }
+        facts := {
+          office := .directorGeneralJustice18A
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := False
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True }
+        sameDirectorGeneralAsResponsibleOffice := True } := by
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
+
 end DomesticViolenceAct
