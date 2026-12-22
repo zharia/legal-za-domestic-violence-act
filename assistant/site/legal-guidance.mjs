@@ -4,7 +4,7 @@
  */
 const ROUTES = [{
   id: "harassment-protection",
-  matches: /\b(harass(?:ment|ing|ed)?|stalk(?:ing|ed)?)\b/i,
+  matches: /(?:what (?:do|can|should) i do if|what can i do when|if someone is|someone is|being)\s+(?:someone\s+)?(?:harass(?:ing|es|ed)|stalk(?:ing|s)?)/i,
   title: "What can I do if someone is harassing me?",
   introduction: "The Domestic Violence Act may provide a protection-order route where the conduct falls within its definition of domestic violence and the parties have a qualifying domestic relationship. The correct route depends first on who is responsible and the relationship between you.",
   sections: [
