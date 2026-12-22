@@ -1,0 +1,1467 @@
+{
+  "corpus_version": "0.2.0",
+  "corpus_status": "experimental_seed",
+  "review_cutoff": "2026-12-22",
+  "currentness_certified": false,
+  "legal_review_status": "not_independently_reviewed",
+  "sources": [
+    {
+      "id": "DVA-116-1998",
+      "instrument_title": "Domestic Violence Act 116 of 1998",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_located",
+      "reviewed_on": "2026-12-22",
+      "repository_evidence_path": "source/SOURCE_CURRENCY_AUDIT_2026-12-19.md",
+      "locator": "Government Gazette 19537, 2 December 1998",
+      "notes": "Principal enactment record for instrument identity. This seed's exact provision wording is sourced from the later amending Act 14 of 2021; the original Act contains no predecessor text for inserted sections 2A, 2B or 3A."
+    },
+    {
+      "id": "DVA-AA-14-2021",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2a-2b-exact-gazette-collation.md; source/section-3a-exact-gazette-collation.md",
+      "locator": "Section 4, printed pages 18 and 20 (DVA ss 2A and 2B); section 6, printed page 22 (DVA s 3A)",
+      "notes": "The repository collation records inspection of the official Gazette text and printed page images. The source instrument is an amending Act, not a consolidated principal Act."
+    },
+    {
+      "id": "DVA-PROC-R117-2023",
+      "instrument_title": "Proclamation R.117 of 2023 — commencement of Domestic Violence Amendment Act 14 of 2021",
+      "instrument_type": "commencement_proclamation",
+      "instrument_number": "R.117 of 2023",
+      "published_on": "2023-04-14",
+      "gazette": "Government Gazette 48419",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-19",
+      "repository_evidence_path": "source/SOURCE_CURRENCY_AUDIT_2026-12-19.md",
+      "locator": "Proclamation R.117 of 2023; commencement provision",
+      "notes": "The proclamation commenced the 2021 Amendment Act on 14 April 2023 except section 12 (DVA s 6A). The seed provisions here were inserted by sections 4 and 6, not the excluded section 12."
+    },
+    {
+      "id": "DVA-SAFlii-CONSOLIDATION-2024",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — SAFLII consolidated comparison text",
+      "instrument_type": "delegated_instrument",
+      "instrument_number": "Consolidated Act comparison, updated 3 April 2024",
+      "published_on": "2024-04-03",
+      "gazette": "Not a Government Gazette; secondary consolidated comparison",
+      "official_url": "https://www.saflii.org/za/legis/consol_act/dva1998178/",
+      "source_authority": "secondary_comparison_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-22",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "locator": "Complete 58-page consolidated comparison transcription; heading-level units",
+      "notes": "Secondary comparison source used to provide complete searchable Act coverage. It is not a primary promulgated instrument or certified consolidation. The repository's A1 master collation remains open."
+    }
+  ],
+  "provisions": [
+    {
+      "id": "DVA-116-1998-s2A-v2023-04-14",
+      "logical_id": "DVA-116-1998-s2A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "section 2A"
+      ],
+      "heading": "Obligations of functionaries relating to domestic violence",
+      "provision_kind": "section",
+      "text": "2A. (1) The Minister may, by notice in the Gazette, designate any other person—\n\n(a) belonging to a class or category of persons; or\n\n(b) who is in the employ of any class or category of entities,\n\nas a functionary.\n\n(2) A functionary, who in the course of the performance of their duties or the exercise of their functions obtains information which, after evaluation by them, causes them to believe or suspect on reasonable grounds, that a child, a person with a disability or an older person, may be a complainant as contemplated in section 1—\n\n(a) must without delay—\n\n(i) complete a report in the prescribed form setting out the reasons for such belief or suspicion; and\n\n(ii) in the prescribed manner submit the report to—\n\n(aa) a social worker; or\n\n(bb) a member of the South African Police Service;\n\n(b) must conduct a risk assessment as contemplated in section 18B; and\n\n(c) may, after the evaluation of the risk assessment referred to in paragraph (b), provide or refer the complainant for further services as contemplated in section 18B.\n\n(3) A functionary referred to in subsection (2)—\n\n(a) who makes the report, referred to in subsection (2)(a), in good faith, is not liable to civil, criminal or disciplinary action on the basis of the report, despite any law, policy or code of conduct prohibiting the disclosure of personal information; and\n\n(b) is entitled to have their identity kept confidential, unless the interests of justice require otherwise.",
+      "source_ids": [
+        "DVA-AA-14-2021",
+        "DVA-PROC-R117-2023"
+      ],
+      "source_locator": "GG 45824, printed page 18, Act 14 of 2021 section 4; commencement by Proc R.117/2023, GG 48419",
+      "repository_evidence_path": "source/sections-2a-2b-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Commencement is source-supported. This tranche does not establish a complete later amendment/supersession history or certify current force after the commencement date.",
+        "effective_from_status": "known"
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact enacted wording is source-collated, but this is not independent South African legal review.",
+        "Prescribed-form details and section 18B instruments are not included in this seed record.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s2B-v2023-04-14",
+      "logical_id": "DVA-116-1998-s2B",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "section 2B"
+      ],
+      "heading": "Obligation to report domestic violence and to provide information",
+      "provision_kind": "section",
+      "text": "2B. (1) In circumstances, other than those contemplated in section 2A(2), an adult person who knows, or believes or suspects on reasonable grounds, that an act of domestic violence has been committed against a child, a person with a disability or an older person, must report such knowledge, belief or suspicion as soon as possible, to a social worker or the South African Police Service.\n\n(2) The report referred to in subsection (1) must—\n\n(a) be made in the prescribed form;\n\n(b) set out the reasons for such knowledge, belief or suspicion; and\n\n(c) in the prescribed manner be submitted to a social worker or a member of the South African Police Service.\n\n(3) A person referred to in subsection (1)—\n\n(a) who makes the report in good faith, is not liable to civil, criminal or disciplinary action on the basis of the report, despite any law, policy or code of conduct prohibiting the disclosure of personal information; and\n\n(b) is entitled to have their identity kept confidential, unless the interests of justice require otherwise.\n\n(4) A person who fails to comply with subsection (1), is guilty of an offence.",
+      "source_ids": [
+        "DVA-AA-14-2021",
+        "DVA-PROC-R117-2023"
+      ],
+      "source_locator": "GG 45824, printed page 20, Act 14 of 2021 section 4; commencement by Proc R.117/2023, GG 48419",
+      "repository_evidence_path": "source/sections-2a-2b-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Commencement is source-supported. This tranche does not establish a complete later amendment/supersession history or certify current force after the commencement date.",
+        "effective_from_status": "known"
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact enacted wording is source-collated, but this is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s3A-v2023-04-14",
+      "logical_id": "DVA-116-1998-s3A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "section 3A"
+      ],
+      "heading": "Entering of private residence for purposes of obtaining evidence",
+      "provision_kind": "section",
+      "text": "3A. (1) If a member of the South African Police Service—\n\n(a) receives a report that an offence containing an element of physical violence has allegedly been committed during an incident of domestic violence; and\n\n(b) reasonably suspects that a person who may furnish information regarding that alleged offence is in any private residence,\n\nthat member may, notwithstanding the proviso to section 26 of the Criminal Procedure Act, 1977, without a warrant, enter that residence for the purposes of interrogating that person and obtaining a statement from them.\n\n(2) Any member referred to in subsection (1)—\n\n(a) must audibly demand admission to the residence and notify of the purpose for which the member seeks to enter that residence; and\n\n(b) may, if an occupier of the residence does not provide admission to the residence, use such force as may be reasonably necessary to overcome any resistance against entry to the residence, including the breaking of any door or window of that residence.",
+      "source_ids": [
+        "DVA-AA-14-2021",
+        "DVA-PROC-R117-2023"
+      ],
+      "source_locator": "GG 45824, printed page 22, Act 14 of 2021 section 6; commencement by Proc R.117/2023, GG 48419",
+      "repository_evidence_path": "source/section-3a-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Commencement is source-supported. This tranche does not establish a complete later amendment/supersession history or certify current force after the commencement date.",
+        "effective_from_status": "known"
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact enacted wording is source-collated, but this is not independent South African legal review.",
+        "The Criminal Procedure Act reference is retained as a narrow statutory cross-reference; no general external-statute text is imported.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-enactment-particulars-and-long-title-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-enactment-particulars-and-long-title",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "Enactment particulars and long title"
+      ],
+      "heading": "Enactment particulars and long title",
+      "provision_kind": "other",
+      "text": "# Domestic Violence Act 116 of 1998 (South Africa)\n\n> **Comparison text:** SAFLII consolidated Act, `dva1998178.pdf` (58 pages), updated to 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/ . This is a secondary consolidation, not the original promulgated Act.\n> **Primary enactment:** Domestic Violence Act 116 of 1998, Government Gazette 19537, 2 December 1998; official South African Government PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf . Parliament also hosts a copy of the Gazette: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf .\n> **Repository source review:** 19 December 2026.\n> **Editorial note:** This Markdown is a text conversion of the SAFLII consolidation used as a comparison baseline. It is not itself an authoritative promulgated text or a certified consolidation. The operative Act must be reconstructed from the original Gazette, each amending Act, and commencement/transitional instruments. Later amendments are overlaid only as separately source-verified; layout and table formatting have been adapted for Markdown.\n\n---\n\n> [Updated to 3 April 2024.**]\n> *Date of last changes incorporated into this Act.\n_____________________  \n(English text signed by the President.)  \n(Assented to 20 November 1998.)  \n_____________________  \nPublished: G. 19537 of 2 December 1998  \nCommencement: 15 December 1999  \nProcR 97, G. 20469 13 September 1999  \n\nAmended  \nJudicial Matters Second Amendment Act 55 of 2003 (GN 428, G. 26206, with effect from 31 March  \n2005 [ProcR 13, G. 27406]),  \nJurisdiction of Regional Courts Amendment Act 31 of 2008 (GN 1201, G. 31579, with effect from 9  \nAugust 2010 [ProcR 41, G. 33448]),  \nIndependent Police Investigative Directorate Act 1 of 2011 (GN 425, G. 34298, with effect from 1 April  \n2012 [ProcR 3, G. 35018]),  \nDomestic Violence Amendment Act 14 of 2021  \n(G. 45824 of 28 January 2022, with effect from 14 April 2023 [ProcR 117, G. 48419 of 14 April 2023];  \n[s 19A] s 26: 28 January 2022; [s 6A] s 12: To be proclaimed),  \nJudicial Matters Amendment Act 15 of 2023 (G. 50430 with effect from 3 April 2024).  \n\nACT  \n\nTo provide for the issuing of protection orders with regard to domestic violence; and for  \nmatters connected therewith.",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Enactment particulars and long title",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-preamble-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-preamble",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "Preamble"
+      ],
+      "heading": "Preamble",
+      "provision_kind": "other",
+      "text": "RECOGNISING that domestic violence is a serious social evil; that there is a high incidence of domestic  \nviolence within South African society; that victims of domestic violence are among the most vulnerable  \nmembers of society; that domestic violence takes on many forms; that acts of domestic violence may  \nbe committed in a wide range of domestic relationships; and that the remedies currently available to the  \nvictims of domestic violence have proved to be ineffective;  \nAND HAVING REGARD to the Constitution of South Africa, and in particular, the right to equality and  \nto freedom and security of the person; and the international commitments and obligations of the State  \ntowards ending violence against women and children, including obligations under the United Nations  \nConventions on the Elimination of all Forms of Discrimination Against Women and the Rights of the  \nChild;  \n\nS  \n\nIT IS THE PURPOSE of this Act to afford the victims of domestic violence the maximum protection from  \ndomestic abuse that the law can provide; and to introduce measures which seek to ensure that the  \nrelevant organs of state give full effect to the provisions of this Act, and thereby to convey that the State  \nis committed to the elimination of domestic violence;  \n\nBE IT THEREFORE ENACTED by the Parliament of the Republic of South Africa, as follows:—",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Preamble",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-arrangement-of-sections-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-arrangement-of-sections",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "Arrangement of Sections"
+      ],
+      "heading": "Arrangement of Sections",
+      "provision_kind": "other",
+      "text": "> [Arrangement of Sections inserted by s 1 of Act 14 of 2021 with effect from 14 April 2023.]\n\n- 1.    Definitions and interpretation  \n- 2.    Duty to assist and inform complainant of rights  \n- 2A.   Obligations of functionaries relating to domestic violence  \n- 2B.   Obligation to report domestic violence and to provide information  \n- 3.    Arrest by peace officer without warrant and assistance to complainant  \n- 3A.   Entering of private dwelling for purposes of obtaining evidence  \n- 4.    Application for protection order  \n- 4A.   Domestic violence safety monitoring notice  \n- 5.    Consideration of application and issuing of interim protection order  \n- 5A.   Attendance of witnesses  \n- 5B.   Electronic communications service provider to furnish particulars to court  \n- 5C.    Existing and reciprocal orders or applications  \n- 6.    Issuing of final protection order  \n- 6A.   Integrated electronic repository for domestic violence protection orders  \n- 7.    Court’s powers in respect of protection order  \n- 8.    Warrant of arrest upon issuing of protection order  \n- 9.    Seizure of weapons  \n- 10.   Variation or setting aside of protection order  \n- 11.   Attendance of proceedings and prohibition of publication of certain information  \n- 12.   Jurisdiction  \n- 13.   Service of documents  \n- 14.   Legal representation  \n- 15.   Orders as to costs of service and directions  \n- 16.   Appeal and review  \n- 17.   Offences  \n- 18.   Application of Act by prosecuting authority and members of South African Police Service  \n- 18A. Directives for clerks of court  \n- 18B. Directives by Departments of Health, Social Development, Basic Education, Higher Education  \nand Training and Communications and Digital Technologies  \n- 19.   Regulations  \n\n- 19A. Period within which directives and regulations must be submitted to Parliament  \n- 20.    Amendment of laws  \n- 21.    Repeal of laws and savings  \n- 22.    Short title and commencement  \n- Schedule",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Arrangement of Sections",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s1-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s1",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "1. Definitions"
+      ],
+      "heading": "1. Definitions",
+      "provision_kind": "section",
+      "text": "(1)    In this Act, unless the context indicates otherwise—  \n\n“capture” means to store documents in the—  \n\n(a)    manner; and  \n\n(b)    format,  \n\nin the integrated electronic repository, as may be provided for in the directives contemplated in section 6A(3)(i);  \n\n“care giver” means any person older than 18 years who, in relation to a child, a person with a disability  \nor an older person, takes responsibility for meeting the daily needs of, or is in substantial contact with,  \nsuch person;  \n\n“child” means a person under the age of 18 years;  \n\n“clerk of the court” means a clerk of the court appointed in terms of section 13 of the Magistrates’  \nCourts Act, 1944 (Act No. 32 of 1944), and includes an assistant clerk of the court so appointed;  \n\n“close relationship” means a relationship between the complainant and any other person, which the  \ncourt, with regard to the following criteria:  \n\n(a)    The degree of trust between the persons;  \n\n(b)    the level of each person’s dependence on, and commitment to, the other person;  \n\n(c)    length of time the relationship has existed;  \n\n(d)    frequency of contact between the persons; or  \n\n(e)    the degree of intimacy between the persons,  \n\nmay consider as a close relationship of a person with the complainant;  \n\n“coercive behaviour” means to compel or force a complainant to abstain from doing anything that  \nthey have a lawful right to do, or to do anything that they have a lawful right to abstain from doing;  \n\n“communication”, referred to in the definition of “harassment”, means anything that is used to impart  \ninformation or ideas, and includes a letter, text, photo, video recording and audio recordings, but  \nexcludes an electronic communication;  \n\n“complainant” means any person who is or has been in a domestic relationship with a respondent and  \nwho is or has been subjected or allegedly subjected to an act of domestic violence, including any child  \nin the care of the complainant;  \n\n“controlling behaviour” means behaviour towards a complainant that has the effect of making the  \ncomplainant dependent on, or subservient to, the respondent and includes—  \n\n(a)     isolating them from sources of support;  \n\n(b)    exploiting their resources or capacities for personal gain;  \n\n(c)    depriving them of the means needed for independence, resistance or escape; or  \n\n(d)    regulating their everyday behaviour;  \n\n“court” means any magistrate’s court for a district contemplated in the Magistrates’ Courts Act, 1944;  \n\n“damage to property” means—  \n\n(a)    the wilful damaging or destruction of property; or  \n\n(b)    threats to damage or destroy property,  \n\nbelonging to, or which is in the possession or under the control of, the complainant, or in which the  \ncomplainant has a vested interest;  \n\n“disclose by means of an electronic communications service” means to—  \n\n(a)     send an electronic communication to a person who is the intended recipient of the  \nelectronic communication or any other person;  \n\n(b)     store an electronic communication on an electronic communications network, where the  \nelectronic communication can be viewed, copied or downloaded; or  \n\n(c)     send or otherwise make available to a person, a link to an electronic communication that  \nhas been stored on an electronic communications network, where the electronic  \ncommunication can be viewed, copied or downloaded;  \n\n“Director-General” means the Director-General: Justice and Constitutional Development;  \n\n“disability” means a moderate to severe limitation of a person’s ability to function or perform daily  \nactivities as a result of a physical, sensory, communication, intellectual, mental or psychological  \nimpairment;  \n\n“domestic relationship” means a relationship between a complainant and a respondent in any of the  \nfollowing ways:  \n\n(a)     They are or were married to each other, including marriage according to any law, custom  \nor religion;  \n\n(b)     they (whether they are of the same or of the opposite sex) live or lived together in a  \nrelationship in the nature of marriage, although they are not, or were not, married to each  \nother, or are not able to be married to each other;  \n\n(c)     they are the parents of a child or are persons who have or had parental responsibility for  \nthat child (whether or not at the same time);  \n\n(d)     they are family members related by consanguinity, affinity or adoption;  \n\n(e)     they are or were in an engagement, dating or customary relationship, including an actual  \nor perceived romantic, intimate or sexual relationship of any duration; or  \n\n(f)     they are persons in a close relationship that share or shared the same residence;  \n\n“domestic violence” means—  \n\n(a)    physical abuse;  \n\n(b)    sexual abuse;  \n\n(c)    emotional, verbal or psychological abuse;  \n\n(d)    economic abuse;  \n\n(e)    intimidation;  \n\n(f)    harassment;  \n\n(fA)   sexual harassment;  \n\n(fB)   related person abuse;  \n\n(g)    spiritual abuse;  \n\n(h)    damage to property;  \n\n(hA) elder abuse;  \n\n(hB) coercive behaviour;  \n\n(hC) controlling behaviour;  \n\n(hD) to expose a child to domestic violence;  \n\n(i)    entry into the complainant’s—  \n\n(i)    permanent or temporary residence without their consent, where the parties do not  \nshare the same residence; or  \n\n(ii)   workplace or place of study, without their consent, where the parties do not share  \nthe same workplace or place of study; or  \n\n(j)      any other behaviour of an intimidating, threatening, abusive, degrading, offensive or  \nhumiliating nature towards a complainant,  \n\nwhere such conduct harms, or inspires the reasonable belief that harm may be caused to the  \ncomplainant;  \n\n“economic abuse” includes—  \n\n(a)      the deprivation of economic or financial resources to which a complainant is entitled under  \nlaw or which the complainant requires out of necessity, including education expenses,  \nhousehold necessities for the complainant, and mortgage bond repayments or payment of  \nrent in respect of the shared residence or accommodation;  \n\n(b)      the disposal of household effects or other property in which the complainant has an interest  \nwithout the complainant’s permission;  \n\n(c)      the use of financial resources of a complainant, without the complainant’s permission; or  \n\n(d)      the coercing of the complainant to—  \n\n(i)    relinquish control over assets or income; or  \n\n(ii)   sign a legal document that would enable the complainant’s finances to be managed  \nby another person;  \n\n“educator” means any person, including a person who is appointed to exclusively perform  \nextracurricular duties, who teaches, educates or trains other persons or who provides professional  \neducational services, including professional therapy and education psychological services, at all public  \nand independent schools as defined in the South African Schools Act, 1996 (Act No. 84 of 1996), all public  \nand private colleges and all public and private further education and training institutions established,  \ndeclared or registered in terms of the Further Education and Training Colleges Act, 2006 (Act No. 16 of  \n2006), and all public and private higher education institutions defined in the Higher Education Act, 1997  \n(Act No. 101 of 1997);  \n\n“elder abuse” means abuse of an older person as contemplated in section 30(2) of the Older Persons  \nAct, 2006 (Act No. 13 of 2006), occurring within a domestic relationship;  \n\n“electronic communication” means electronic representations of information in any form, and  \nincludes without limitation voice, sound, data, text, video, animation, visual images, moving images and  \npictures that are real, simulated or manipulated, or a combination or part thereof, that are disclosed by  \nmeans of an electronic communications service;  \n\n“electronic communications identity number” means a technical identification label which  \nrepresents the origin or destination of electronic communication;  \n\n“electronic communications network” means an “electronic communications network” as  \ndefined in section 1 of the Electronic Communications Act, 2005 (Act No. 36 of 2005), and includes a  \ncomputer system;  \n\n“electronic communications service” means any service which consists wholly or mainly of the  \nconveyance by any means of electronic communication over an electronic communication network, but  \nexcludes broadcasting services, as defined in section 1 of the Electronic Communications Act, 2005;  \n\n“electronic communications service provider” means an entity or a person who is licensed or  \nexempted from being licensed in terms of Chapter 3 of the Electronic Communications Act, 2005, to  \nprovide an electronic communications service;  \n\n“emergency monetary relief” means—  \n\n(a)    compensation for monetary losses suffered by a complainant before or at the time of the  \nissue of a protection order as a result of the domestic violence, including—  \n\n(i)     loss of earnings;  \n\n(ii)    medical, optical, dental and related expenses;  \n\n(iii)   relocation and accommodation expenses;  \n\n(iv)    expenses for acquiring household necessities;  \n\n(v)     education expenses;  \n\n(vi)    transportation costs; or  \n\n(vii)   expenses in respect of psychosocial services and counselling; and  \n\n(b)   maintenance of any child, person with a disability or older person in the care of the  \ncomplainant, to whom the respondent has a duty of care, pending finalisation  \nof maintenance proceedings in terms of the Maintenance Act, 1998 (Act No. 99 of 1998);  \n\n“emotional, verbal or psychological abuse” means degrading, manipulating, threatening, offensive,  \nintimidating or humiliating conduct towards a complainant that causes mental or psychological harm to  \na complainant, including—  \n\n(a)   insults, ridicule or name calling;  \n\n(b)   threats to cause emotional pain;  \n\n(c)   the exhibition of obsessive possessiveness or jealousy, which constitutes a serious  \ninvasion of the complainant’s privacy, liberty, integrity or security;  \n\n(d)   the wilful damaging or destruction of any property in close vicinity of a complainant;  \n\n(e)   to harm or threaten to harm a household pet or other animal, whose welfare affects a  \ncomplainant’s well-being;  \n\n(f)   to disclose or threaten to disclose a complainant’s sexual orientation or other private  \ninformation concerning a complainant, to others without the complainant’s consent;  \n\n(g)   to threaten the complainant with the death or injury of another person or damage of another  \nperson’s property; or  \n\n(h)   threats to commit suicide or self-harm;  \n\n“expose a child to domestic violence” means to intentionally cause a child to—  \n\n(a)   see or hear domestic violence; or  \n\n(b)   experience the effects of domestic violence;  \n\n“functionary” means—  \n\n(a)   a medical practitioner, health care personnel, a social worker, an official in the employ of  \na public health establishment, an educator or a care giver; and  \n\n(b)   any other person designated in terms of section 2A(1);  \n\n“harassment” means—  \n\n(a)   the unreasonable—  \n\n(i)    following, watching, stalking, pursuing or accosting of the complainant or a related  \nperson; or  \n\n(ii)   loitering outside of or near the building or place where the complainant or a related  \nperson resides, works, carries on business, studies or happens to be,  \n\nwhich inspires the belief in the complainant that they or a related person may be harmed or  \ntheir property may be damaged;  \n\n(b)   to repeatedly contact the complainant by means of an electronic communications service,  \nirrespective whether or not—  \n\n(i)    a conversation ensues; or  \n\n(ii)   any information is conveyed to the complainant;  \n\n(c)   the repeated sending or delivering of packages, communications or other objects to the  \ncomplainant, or leaving them where they may be found by, given to, or brought to the  \nattention of, the complainant;  \n\n(d)   the unauthorised access to a complainant’s communication or electronic communication;  \n\n(e)   the monitoring or tracking of the complainant’s movements, activities or interpersonal  \nassociations without the complainant’s consent, including, for example, by using  \ntechnology;  \n\n(f)   to enter any part of the joint residence that is exclusively used by the complainant or other  \nproperty of the complainant, without the complainant’s permission;  \n\n(g)   to unreasonably interfere with any property that is exclusively used by or is in the  \npossession of the complainant;  \n\n(h)    to disclose an electronic communication to the complainant, or cause the complainant to  \nreceive a communication, which—  \n\n(i)     is abusive, degrading, offensive or humiliating;  \n\n(ii)    violates or offends the sexual integrity or dignity of a complainant; or  \n\n(iii)   inspires the belief in the complainant that they or a related person may be harmed  \nor their property may be damaged; or  \n\n(i)    to disclose an electronic communication, or to make a communication available, to another  \nperson concerning a complainant, which—  \n\n(i)     contains information of a private nature;  \n\n(ii)    violates or offends the sexual integrity or dignity of a complainant;  \n\n(iii)   is abusive, degrading, offensive or humiliating; or  \n\n(iv)    inspires the belief in the complainant that they or a related person may be harmed  \nor their property may be damaged;  \n\n“health care personnel” means health care personnel as defined in section 1 of the National Health  \nAct, 2003 (Act No. 61 of 2003), and who belongs to any category or class of health care personnel  \ndesignated, as a functionary in terms of a directive contemplated in section 18B;  \n\n“integrated electronic repository” means the integrated electronic repository for domestic violence  \nprotection orders, established in terms of section 6A;  \n\n“intimidation” means—  \n\n(a)    physical violence, or damage to property belonging, to a complainant or any other person;  \n\n(b)    threats of physical violence, or damage to property belonging, to a complainant or any  \nother person;  \n\n(c)    to deprive the complainant or any other person of their liberty or threatening to do so; or  \n\n(d)      conveying a threat, or causing a complainant to receive a threat, which induces fear of  \nphysical violence, or damage to property belonging to a complainant or any other person  \nthrough electronic communication,  \n\nwhere such conduct is intended to compel a complainant to abstain from doing anything that they have  \na lawful right to do, or to do anything that they have a lawful right to abstain from doing;  \n\n“medical practitioner” means a person registered as a medical practitioner in terms of the Health  \nProfessions Act, 1974 (Act No. 56 of 1974);  \n\n“member of the South African Police Service” means any member as defined in section 1 of the  \nSouth African Police Service Act, 1995 (Act No. 68 of 1995);  \n\n“Minister” means the Cabinet member responsible for the administration of justice;  \n\n“official in the employ of a public health establishment” means a person who—  \n\n(a)      is in the employ of a public health establishment as defined in section 1 of the National  \nHealth Act, 2003 (Act No. 61 of 2003); and  \n\n(b)      belongs to any category or class of persons designated by the Director-General: Health  \nin terms of a directive contemplated in section 18B, as a functionary;  \n\n“peace officer” means a peace officer as defined in section 1 of the Criminal Procedure Act, 1977 (Act No. 51 of 1977);  \n\n“physical abuse” includes—  \n\n(a)            physical violence or threats of physical violence towards a complainant;  \n\n(b)      to deprive the complainant of their liberty or threatening to do so;  \n\n(c)      to administer, attempt to administer or threaten to administer—  \n\n(i)     any drug as defined in section 1(1) of the Drugs and Drug Trafficking Act, 1992 (Act No. 140 of 1992);  \n\n(ii)    any Scheduled substance as defined in section 1(1) of the Medicines and Related  \nSubstances Act, 1965 (Act No. 101 of 1965), that affects or may affect a complainant’s  \njudgement or decision-making abilities or is harmful to the health or wellbeing of  \nthe complainant; or  \n\n(iii)   any chemical or other substance that is harmful to the health or wellbeing of the  \ncomplainant,  \n\nto a complainant without the complainant’s consent; or  \n\n(d)    withholding or threatening to withhold a complainant’s medication;  \n\n“prescribed” means prescribed in terms of a regulation made under section 19;  \n\n“protection order” means an order issued in terms of section 5 or 6 but, in section 6, excludes an  \ninterim protection order;  \n\n“related person” means any member of the family or household of a complainant, or a person in a  \nclose relationship with the complainant;  \n\n“related person abuse” means to—  \n\n(a)    threaten the complainant with causing of physical violence to, or the damage of property  \nof, a related person;  \n\n(b)    threaten a related person with physical violence or causing damage to the property of,  \nsuch a person;  \n\n(c)    threaten a related person with causing of physical violence to, or the damage of property  \nof, a complainant; or  \n\n(d)    commit an act of physical violence against or cause damage to property of a related  \nperson,  \n\nwhere such actions can in the circumstances be regarded to cause harm to the complainant;  \n\n“residence” means any part of any structure, including a building, house, room, shed, hut, tent, mobile  \nhome, caravan, boat or other place, that is used as a place of residence by a natural person, irrespective of whether or not other persons also occupy that structure;  \n\n“respondent” means any person who is or has been in a domestic relationship with a complainant and  \nwho—  \n\n(a)      has committed or allegedly committed; or  \n\n(b)      has used or allegedly used a third party actor to commit or allegedly to commit,  \n\nan act of domestic violence against the complainant;  \n\n“sexual abuse” means any conduct that abuses, humiliates, degrades or otherwise violates the sexual  \nintegrity of the complainant, irrespective of whether or not such conduct constitutes a sexual offence as  \ncontemplated in the Criminal Law (Sexual Offences and Related Matters) Amendment Act, 2007 (Act No. 32 of 2007);  \n\n“sexual harassment” means any—  \n\n(a)      unwelcome sexual attention from a respondent who knows or ought reasonably to know  \nthat such attention is unwelcome;  \n\n(b)      unwelcome explicit or implicit behaviour, suggestions, gestures, remarks made,  \ncommunications sent or delivered, or electronic communications disclosed, to the  \ncomplainant—  \n\n(i)    of a sexual nature; or  \n\n(ii)   regarding the complainant’s or related person’s sexual orientation, gender or gender  \nexpression,  \n\nby a respondent, that has the effect of offending, intimidating or humiliating the  \ncomplainant;  \n\n(c)      implied or expressed promise of reward made to the complainant if they comply with a  \nsexually oriented request; or  \n\n(d)      implied or expressed threat of reprisal made to, or actual reprisal against, the complainant  \nfor refusal to comply with a sexually oriented request;  \n\n“sheriff” means a sheriff appointed in terms of section 2(1) of the Sheriffs Act, 1986 (Act No. 90 of 1986),  \nor an acting sheriff appointed in terms of section 5(1) of the said Act;  \n\n“social worker” means a person registered as a social worker in terms of section 17 of the Social  \nService Professions Act, 1978 (Act No. 110 of 1978);  \n\n“spiritual abuse” means—  \n\n(a)    advocating hatred against the complainant because of their religious or spiritual beliefs,  \nthat constitutes incitement to cause harm to the complainant;  \n\n(b)     preventing the complainant from exercising their constitutional right to freedom of  \nconscience, religion, thought, belief and opinion, including to give external manifestation  \nto their religious or spiritual convictions and beliefs; or  \n\n(c)    manipulating the complainant’s religious or spiritual convictions and beliefs to justify or  \nrationalise abusing the complainant;  \n\n“third party actor” means any person—  \n\n(a)    who is not or has not been in a domestic relationship with a complainant;  \n\n(b)    who conspired with, was procured by, or used by, the respondent to commit an act of  \ndomestic violence against the complainant; and  \n\n(c)    who—  \n\n(i)    committed or allegedly committed an act of domestic violence against the  \ncomplainant; or  \n\n(ii)   aided or allegedly aided the respondent in the commission of an act of domestic  \nviolence against the complainant;  \n\n“this Act” includes the regulations; and  \n\n“weapon” means—  \n\n(a)    any airgun, ammunition, imitation firearm, muzzle loading firearm, firearm or handgun as  \ndefined in section 1 of the Firearms Control Act, 2000 (Act No. 60 of 2000); or  \n\n(b)   any object, other than that which is referred to in paragraph (a), which is likely to inflict  \ngrievous bodily harm or a dangerous wound, if it were used to commit an assault.  \n\n(2)  \n(a)   This Act does not prevent a complainant from applying for relief in terms of the Protection  \nfrom Harassment Act, 2011 (Act No. 17 of 2011), where a third party actor committed an act  \nwhich, if committed by a respondent would amount to domestic violence against the  \ncomplainant, and which constitutes harassment in terms of that Act.  \n\n(b)   A complainant may simultaneously with an application for a protection order in terms of  \nsection 4, also apply for the relief referred to in paragraph (a) against a third party actor.  \n\n(c)   A respondent who uses a third party actor to commit an act of domestic violence against  \na complainant, is for purposes of this Act regarded as having committed such act of  \ndomestic violence, personally.  \n[S 1 amended by s 10(2) of Act 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 1. Definitions",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s2-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s2",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "2. Duty to assist and inform complainant of rights"
+      ],
+      "heading": "2. Duty to assist and inform complainant of rights",
+      "provision_kind": "section",
+      "text": "Any member of the South African Police Service must, at the scene of an incident of domestic violence  \nor as soon thereafter as is reasonably possible, or when the incident of domestic violence is reported—  \n\n(a)   render such assistance to the complainant as may be required in the circumstances,  \nincluding assisting or making arrangements for the complainant to find a suitable shelter  \nand to obtain medical treatment;  \n\n(b)   if it is reasonably possible to do so, hand a notice containing information as prescribed to  \nthe complainant in the official language of the complainant’s choice; and  \n\n(c)   if it is reasonably possible to do so, explain to the complainant the content of such notice  \nin the prescribed manner, including the remedies at their disposal in terms of this Act and  \nthe right to lodge a criminal complaint, if applicable.  \n> [S 2(c) substituted by s 3 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 2. Duty to assist and inform complainant of rights",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s3-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s3",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "3. Arrest by peace officer without warrant and assistance to complainant"
+      ],
+      "heading": "3. Arrest by peace officer without warrant and assistance to complainant",
+      "provision_kind": "section",
+      "text": "(1)   A peace officer who attends the scene of an incident of domestic violence, may without a warrant,  \narrest any respondent who such peace officer reasonably suspects of having committed an act  \nof domestic violence which constitutes an offence in terms of any law.  \n\n(2)   A peace officer must, without a warrant, arrest any respondent at the scene of an incident of  \ndomestic violence whom they on reasonable grounds believe of having committed an act of  \ndomestic violence which constitutes an offence containing an element of violence against a  \ncomplainant.  \n\n(3)   A peace officer contemplated in subsection (1) or (2), who is not a member of the South African  \nPolice Service, who responds to an incident of domestic violence, must—  \n\n(a)   where necessary, make arrangements for the complainant to obtain medical attention;  \n\n(b)   where a protection order has not been issued against the respondent, or where there is no  \npending application for a protection order against that respondent—  \n\n(i)        provide the complainant with a prescribed list containing the names and contact  \nparticulars of accessible shelters and public health establishments;  \n\n(ii)       if it is reasonably possible to do so, hand a notice containing information as  \nprescribed to the complainant in the official language of the complainant’s choice;  \n\n(iii)      if it is reasonably possible to do so, explain to the complainant the content of such  \nnotice, including the remedies at the complainant’s disposal in terms of this Act and  \nthe right to lodge a criminal complaint, if applicable; and  \n\n(c)   provide such further  \nassistance as contemplated in section 18B.  \n> [S 3 substituted by s 5 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 3. Arrest by peace officer without warrant and assistance to complainant",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s4-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s4",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "4. Application for protection order"
+      ],
+      "heading": "4. Application for protection order",
+      "provision_kind": "section",
+      "text": "(1)  \n(a)   Any complainant may, on an ex parte basis, in the prescribed form and manner, apply to  \nthe court for a protection order.  \n\n(b)  \n(i)    Subject to subparagraph (ii), the application referred to in paragraph (a) must be  \nlodged—  \n\n(aa)   with the clerk of the court; or  \n\n(bb)   electronically, by submitting the application to an electronic address,  \n\nof the court having jurisdiction.  \n\n(ii)   In the case of an urgent application outside ordinary court hours or on a day which  \nis not an ordinary court day, the application may, subject to any direction of the court,  \nbe submitted directly to the court.  \n\n(2)   If the complainant or a person referred to in subsection (3) is not represented by a legal  \nrepresentative, the clerk of the court must inform the complainant or person, in the prescribed  \nmanner of—  \n\n(a)   the relief available in terms of this Act; and  \n\n(b)    the right to also lodge a criminal complaint against the respondent, if a criminal offence  \nhas been committed by the respondent.  \n\n(3)  \n(a)   Notwithstanding the provisions of any other law, the application for a protection order may,  \nsubject to paragraph (b), be brought on behalf of the complainant by a functionary or  \nanother person who has a material interest in the wellbeing of the complainant.  \n\n(b)   An application referred to in paragraph (a) must be brought with the written consent of the  \ncomplainant, except in circumstances where the complainant is—  \n\n(i)    a child and the court considers the application to be in the best interests of that child;  \nor  \n\n(ii)      a person who, in the opinion of the court, is unable to provide the required consent.  \n\n(4)   Notwithstanding the provisions of any other law, any child, or any person on behalf of a child,  \nmay apply to the court for a protection order without the consent or assistance of a parent,  \nguardian or any other person.  \n\n(5)   The application referred to in subsection (1) may be considered by the court, outside ordinary  \ncourt hours or on a day which is not an ordinary court day, if the court is satisfied, from information  \nprovided in the application, that a reasonable belief exists, that the complainant is suffering or  \nmay suffer harm, if the application is not dealt with immediately.  \n\n(6)   Supporting affidavits by persons who have knowledge of the matter concerned may accompany  \nthe application.  \n\n(7)  \n(a)   The clerk of the court must capture all applications referred to in subsection (1)(b), any  \nsupporting affidavit and such other information as may be prescribed in the integrated  \nelectronic repository.  \n\n(b)   The clerk of the court must immediately submit an application referred to in subsection  \n(1)(b)(i) and supporting affidavits to the court.  \n> [S 4 substituted by s 7 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 4. Application for protection order",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s4A-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s4A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "4A. Domestic violence safety monitoring notice"
+      ],
+      "heading": "4A. Domestic violence safety monitoring notice",
+      "provision_kind": "section",
+      "text": "(1)   A complainant, who shares a joint residence with the respondent, may—  \n\n(a)   simultaneously with the application for a protection order in terms of section 4(1), or where  \nthe court has not issued an interim protection order, at any stage before the court issues  \na final protection order or discharges the matter in terms of section 6; or  \n\n(b)   where an interim protection order contemplated in section 5(2), or a final protection order  \ncontemplated in section 6, is in force, in the prescribed form and manner apply to the court  \nfor the issuing of a domestic violence safety monitoring notice.  \n\n(2)   The application referred to in subsection (1) must be lodged—  \n\n(a)   with the clerk of the court; or  \n\n(b)   electronically, by submitting the application to an electronic address, of the court having  \njurisdiction.  \n\n(3)   Supporting affidavits by persons who have knowledge of the matter concerned may accompany  \nthe application.  \n\n(4)   The clerk of the court must as soon as is reasonably possible submit an application referred to  \nin subsection (2) to the court.  \n\n(5)   The court must as soon as is reasonably possible consider an application submitted to it in terms  \nof subsection (4) and may, for that purpose, consider such additional evidence as it deems fit,  \nincluding oral evidence or evidence by affidavit, which must form part of the record of the  \nproceedings.  \n\n(6)   If the court is satisfied from information on oath or affirmation as set out in the application and  \nsuch additional evidence contemplated in subsection (5), that—  \n\n(a)   there are reasonable grounds for believing that the complainant and the respondent share  \na joint residence; and  \n\n(b)   there are reasonable grounds to suspect that the respondent poses a threat to the  \ncomplainant’s personal safety, the court may issue a domestic violence safety monitoring  \nnotice in the prescribed form.  \n\n(7)   A court may in terms of a domestic violence safety monitoring notice, order the station  \ncommander of a police station servicing the area where the complainant resides to direct a  \nmember of the South African Police Service under their command, for the period specified in the  \nnotice, and subject to any conditions specified in the notice, to do any or all of the following:  \n\n(a)   To contact the complainant at regular intervals by means of an electronic service at an  \nelectronic address as specified in an Annexure to the notice and to enquire about the  \ncomplainant’s wellbeing;  \n\n(b)   at regular intervals, to visit the joint residence and to see and to communicate in private  \nwith the complainant; and  \n\n(c)   where a member is prevented from seeing the complainant, to—  \n\n(i)    enter the joint residence to see and to communicate in private with the complainant;  \nand  \n\n(ii)       overcome resistance against such entry by using as much force as is reasonably  \nrequired by the circumstances, including breaking a door or window of the  \nresidence.  \n\n(8)    The notice must be served on the station commander and the respondent, in the prescribed  \nmanner: Provided that the Annexure referred to in subsection (7)(a), may not be disclosed to the  \nrespondent.  \n\n(9)    The clerk of the court must—  \n\n(a)   in the prescribed form and manner—  \n\n(i)        notify the complainant of the outcome of an application;  \n\n(ii)       where the court has issued a domestic violence safety monitoring notice, upon  \nservice or upon receipt of a return of service of the notice on the respondent,  \nnotify the complainant thereof; and  \n\n(iii)      forward a certified copy of the notice to the complainant; and  \n\n(b)   capture the application referred to in subsection (2), the domestic violence safety  \nmonitoring notice issued in terms of subsection (6), the return of service of the notice on  \nthe respondent and the station commander in terms of subsection (8), and such other  \ninformation as may be prescribed for purposes of this section, on the integrated electronic  \nrepository.  \n\n(10)   For purposes of subsection (7)(b) and (c), a member must execute the notice in the prescribed  \nmanner.  \n\n(11)   At the expiry of the period for which the notice was issued, a report containing the prescribed  \ninformation must be filed with the clerk of the court in the prescribed manner by the station  \ncommander referred to in subsection (7) or their delegate.  \n\n(12)   The National Commissioner of the South African Police Service in consultation with the Director-  \nGeneral must, in terms of section 18(3), issue national instructions as may be necessary for the  \npurpose of giving effect to the provisions of this section by the South African Police Service.  \n> [S 4A inserted by s 8 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 4A. Domestic violence safety monitoring notice",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s5-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s5",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "5. Consideration of application and issuing of interim protection order"
+      ],
+      "heading": "5. Consideration of application and issuing of interim protection order",
+      "provision_kind": "section",
+      "text": "(1)   The court must as soon as is reasonably possible consider an application submitted to it in terms  \nof section 4(1)(b) and may, for that purpose, consider such additional evidence as it deems fit,  \nincluding oral evidence or evidence by affidavit, which must form part of the record of the  \nproceedings.  \n\n(1A) Where circumstances permit, a court that considers an application referred to in subsection (1),  \nmay cause an investigation to be carried out—  \n\n(a)    by a Family Advocate contemplated in the Mediation in Certain Divorce Matters Act, 1987  \n(Act 24 of 1987), in whose area of jurisdiction that court is, with regard to the welfare of  \nany child affected by the proceedings in question, whereupon the provisions of that Act  \napply with the changes required by the context; or  \n\n(b)    by a designated social worker as contemplated in section 47 of the Children's Act, 2005  \n(Act 38 of 2005), if it appears to that court that a child involved in or affected by proceedings  \nin question is in need of care and protection, whereupon the provisions of that Act apply  \nwith the changes required by the context.  \n\n(2)   If the court is satisfied that—  \n\n(a)    there is prima facie evidence that the—  \n\n(i)    respondent is committing, or has committed an act of domestic violence;  \n\n(ii)   complainant is suffering or may suffer harm as a result of such domestic violence;  \nand  \n\n(b)    the issuing of a protection order is immediately necessary to protect the complainant  \nagainst the harm contemplated in paragraph (a) (ii),  \n\nthe court must, notwithstanding the fact that the respondent has not been given notice of the  \nproceedings contemplated in subsection (1), issue an interim protection order in the prescribed  \nform against the respondent.  \n\n(3)  \n(a)   Upon the issuing of an interim protection order, the court must direct that—  \n\n(i)     certified copies of the application referred to in section 4(1)(b), and any supporting  \naffidavit that accompanied the application;  \n\n(ii)    the record of any evidence noted in terms of subsection (1); and  \n\n(iii)   the original interim protection order issued in terms of subsection (2),  \n\nbe served on the respondent in the prescribed manner by the clerk of the court, sheriff or  \npeace officer identified by the court.  \n\n(b)   An interim protection order must call on the respondent to show cause on the return date  \nspecified in the order why the interim protection order should not be made final.  \n\n(c)   The clerk of the court must immediately, upon the issuing of an interim protection order—  \n\n(i)     in the prescribed form and manner notify the complainant thereof; and  \n\n(ii)    capture a copy of the interim protection order on the integrated electronic repository.  \n\n(4)  \n(a)   If the court does not issue an interim protection order in terms of subsection (2), the court  \nmust direct the clerk of the court, to cause certified copies of the application concerned  \nand any supporting affidavits to be served on the respondent in the prescribed manner,  \ntogether with a prescribed notice calling on the respondent to show cause on the return  \ndate specified in the notice why a protection order should not be issued.  \n\n(b)   The clerk of the court must in the prescribed form and manner, notify the complainant that  \nthe court has not issued an interim protection order and of the return date.  \n\n(c)   Upon service or upon receipt of a return of service of the documents referred to in  \nparagraph (a), on the respondent, the clerk of the court must capture the return of service  \nin the integrated electronic repository.  \n\n(5)  \n(a)   The return dates referred to in subsections (3)(b) and (4)(a) may not be less than 10 days  \nafter service has been effected upon the respondent: Provided that the return date referred  \n\nto in subsection (3)(b) and (4)(a) may be anticipated by the respondent upon not less than  \n24 hours' written notice to the complainant and the court.  \n\n(b)   The clerk of the court must capture the written notice in the integrated electronic repository.  \n\n(6)   An interim protection order is of force and effect from the time that the existence and content of  \nthe order have been served on the respondent.  \n\n(7)   Upon service or upon receipt of a return of service of the documents referred to in subsection  \n(3)(a), on the respondent, the clerk of the court must—  \n\n(a)    capture the return of service in the integrated electronic repository;  \n\n(b)   in the prescribed form and manner notify the complainant thereof; and  \n\n(c)   cause—  \n\n(i)    a certified copy of the interim protection order; and  \n\n(ii)   the original warrant of arrest contemplated in section 8(1)(a),  \n\nto be served on the complainant in the prescribed manner.  \n\n(8)   Upon service or upon receipt of a return of service of the documents referred to in subsection  \n(7)(c), on the complainant, the clerk of the court must—  \n\n(a)   capture the return of service in the integrated electronic repository; and  \n\n(b)   in the prescribed manner, forward certified copies of the interim protection order and of the  \nwarrant of arrest contemplated in section 8(1)(a) to the police station of the complainant's  \nchoice.  \n\n(9)   An interim protection order issued in terms of this section remains in force until it is set aside by  \na competent court.  \n[S 5 amended by s 19 of Act 55 of 2003 with effect from 31 March 2005; substituted by s 9 of Act 14  \nof 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5. Consideration of application and issuing of interim protection order",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s5A-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s5A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "5A. Attendance of witnesses"
+      ],
+      "heading": "5A. Attendance of witnesses",
+      "provision_kind": "section",
+      "text": "(1)   The court may, in the prescribed manner and at any stage of proceedings under this Act, cause  \nto be subpoenaed any person as a witness at those proceedings or to provide any book,  \ndocument or object, if the evidence of that person or book, document or object appears to the  \ncourt essential to the just decision of the case.  \n\n(2)  \n(a)   A person who is subpoenaed as provided for in subsection (1) must attend the proceedings  \nand remain in attendance at the proceedings until excused by the court.  \n\n(b)   A person who—  \n\n(i)       is in attendance at any proceedings under this Act, though not subpoenaed as a  \nwitness; and  \n\n(ii)      is warned by the court to remain in attendance at the proceedings, must remain in  \nattendance until excused by the court.  \n\n(3)   Any person who is subpoenaed in terms of subsection (1) or warned in terms of subsection (2)  \nto attend proceedings and who fails to—  \n\n(a)   attend or to remain in attendance;  \n\n(b)   appear at the place and on the date and at the time to which the proceedings in question  \nmay be adjourned;  \n\n(c)   remain in attendance at those proceedings as so adjourned; or  \n\n(d)   produce any book, document, object or thing specified in the subpoena, is guilty of an  \noffence.  \n> [S 5A inserted by s 10 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5A. Attendance of witnesses",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s5B-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s5B",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "5B. Electronic communications service provider to furnish particulars to court"
+      ],
+      "heading": "5B. Electronic communications service provider to furnish particulars to court",
+      "provision_kind": "section",
+      "text": "(1)   If an application for a protection order is made in terms of section 4 and it is necessary to  \ndetermine whether an electronic communication, which was used to commit an act of domestic  \nviolence, was disclosed by the respondent, the court may—  \n\n(a)   adjourn the proceedings to any time and date on the terms and conditions which the court  \ndeems appropriate; and  \n\n(b)   issue a direction in the prescribed form, directing an electronic communications service  \nprovider, that is believed to be able to furnish such particulars, to furnish the court in the  \nprescribed manner by means of an affidavit in the prescribed form with—  \n\n(i)     the electronic communications identity number from where the electronic  \ncommunication originated;  \n\n(ii)    the name, surname, identity number and address of the person to whom the  \nelectronic communications identity number has been assigned;  \n\n(iii)   any information which indicates that the electronic communication was or was not  \nsent from the electronic communications identity number of the person to the  \nelectronic communications identity number of the complainant;  \n\n(iv)    any information that is available to an electronic communications service provider  \nthat may be of assistance to the court to identify the person who disclosed the  \nelectronic communication or the electronic communications service provider, that  \nprovides a service to that person;  \n\n(v)     any information that is available to an electronic communications service provider  \nwhich may be of assistance to the court to identify the electronic communications  \nservice provider whose service is used to host or was or is used to disclose the  \nelectronic communication in question; or  \n\n(vi)    an assessment whether or not the electronic communications service provider is in  \na position—  \n\n(aa)   to remove the electronic communication or a link to the electronic  \ncommunication; or  \n\n(bb)   to disable access to such electronic communication or a link to such electronic  \ncommunication.  \n\n(2)   If the court issues a direction in terms of subsection (1)(b) the court must direct that the direction  \nbe served on the electronic communications service provider in the prescribed manner: Provided,  \nthat if the court is satisfied that the direction cannot be served in the prescribed manner, the court  \nmay make an order allowing service to be effected in the form and manner specified in that order.  \n\n(3)  \n(a)   The information referred to in subsection (1)(b) must be provided to the court within five  \nordinary court days from the time that the direction is served on an electronic  \ncommunications service provider.  \n\n(b)   An electronic communications service provider on which a direction is served, may in the  \nprescribed manner by means of an affidavit in the prescribed form apply to the court for—  \n\n(i)    an extension of the period of five ordinary court days referred to in paragraph (a) for  \na further period of five ordinary court days on the grounds that the information cannot  \nbe provided timeously; or  \n\n(ii)   the cancellation of the direction on the grounds that—  \n\n(aa)   it does not provide an electronic communications service to the complainant  \nor the respondent;  \n\n(bb)   the requested information is not available in the records of the electronic  \ncommunications service provider; or  \n\n(cc)   its service is not used to host or was or is not used to disclose the electronic  \ncommunication in question.  \n\n(4)   After receipt of an application in terms of subsection (3)(b), the court—  \n\n(a)   must consider the application;  \n\n(b)   may, in the prescribed manner, request such additional evidence by way of an affidavit  \nfrom the electronic communications service provider as it deems fit;  \n\n(c)   must give a decision in respect thereof; and  \n\n(d)   must inform the electronic communications service provider in the prescribed form and in  \nthe prescribed manner of the outcome of the application.  \n\n(5)  \n(a)   The court may, on receipt of an affidavit from an electronic communications service  \nprovider which contains the information referred to in subsection (1)(b), consider the  \n\nissuing of an interim protection order in terms of section 5(2) against the respondent on  \nthe date to which the proceedings have been adjourned.  \n\n(b)   Any information furnished to the court in terms of subsection (1)(b) forms part of the  \nevidence that a court may consider in terms of section 5(1).  \n\n(6)  \n(a)   If the court issues a protection order, the court must at the same time, in the prescribed  \nform and manner, issue an order to the electronic communications service provider whose  \nelectronic communications service is used to host or disclose the electronic  \ncommunication which was used to commit an act of domestic violence, to immediately  \nremove or disable access to the electronic communication.  \n\n(b)   An electronic communications service provider who is ordered to remove or disable access  \nto an electronic communication in terms of paragraph (a), may, within 14 days after the  \norder has been served on it in terms of paragraph (a), in the prescribed manner by means  \nof an affidavit in the prescribed form, apply to the court for the setting aside or amendment  \nof the order referred to in paragraph (a).  \n\n(c)   The court must as soon as is reasonably possible consider an application submitted to it  \nin terms of paragraph (b) and may for that purpose, in the prescribed manner by means of  \nan affidavit in the prescribed form request such additional evidence by way of an affidavit  \nfrom the electronic communications service provider as it deems fit, which must form part  \nof the record of the proceedings.  \n\n(d)   The court may if good cause has been shown for the variation or setting aside of the order,  \nissue an order to this effect and in the prescribed form and manner inform the electronic  \ncommunications service provider of the outcome of the application.  \n\n(7)   An electronic communications service provider must, within 48 hours after providing the  \ninformation referred to in subsection (1)(b) to the court, by means of an electronic communication,  \ninform the respondent of the—  \n\n(a)   information that was provided to the court;  \n\n(b)   reference number of the direction; and  \n\n(c)   address of the court who issued the direction.  \n\n(8)  \n\n(a)   The Director-General: Communications and Digital Technologies, must compile and  \nmaintain a list of electronic communications service providers that can provide the courts  \nwith the information referred to in subsection (1)(b).  \n\n(b)   The list referred to in paragraph (a) must contain the following particulars of each such  \nelectronic communications service provider:  \n\n(i)     The name and physical and postal addresses;  \n\n(ii)    an electronic mail address;  \n\n(iii)   a telephone and facsimile number; and  \n\n(iv)    the names of persons who are responsible for providing the information referred to  \nin subsection (1)(b).  \n\n(c)   An electronic communications service provider must, in the prescribed manner and without  \nundue delay, bring any change of any of the particulars referred to in paragraph (b) to the  \nattention of the Director-General: Communications and Digital Technologies.  \n\n(d)   The Director-General: Communications and Digital Technologies must, in the prescribed  \nmanner and without undue delay, make the list referred to in paragraph (a) and any  \nsubsequent amendments thereto available to all courts.  \n\n(9)    The Minister must, by notice in the Gazette, prescribe reasonable tariffs of compensation payable  \nto electronic communications service providers for—  \n\n(a)   providing the information referred to in subsection (1)(b);  \n\n(b)   providing the information contemplated in subsection (7) to the respondent; and  \n\n(c)   removing or disabling access to the electronic communications which was used to commit  \nan act of domestic violence, as contemplated in subsection (6)(a).  \n\n(10)  \n(a)   The complainant is liable for the costs, referred to in subsection (9), in respect of the  \nfurnishing of the information referred to in subsection (1)(b), providing the information  \n\ncontemplated in subsection (7) to the respondent, and the removing or disabling access  \nto the electronic communication, referred to in subsection (6)(a).  \n\n(b)   The court may, at any time hold an inquiry into—  \n\n(i)       the means of the complainant; and  \n\n(ii)      any other circumstances which, in the opinion of the court, should be taken into  \nconsideration, to determine the ability of the complainant to pay the costs referred  \nto in paragraph (a).  \n\n(c)   At the conclusion of the inquiry referred to in paragraph (b), the court may make such order  \nas the court deems fit relating to the payment of the costs referred to in paragraph (a),  \nincluding an order directing the State, subject to section 15, to pay such costs within  \navailable resources.  \n\n(d)   The court may, if it has ordered the State to pay the costs referred to in paragraph (c),  \ndirect who must refund the costs so paid by the State.  \n\n(11)   Any electronic communications service provider or employee of an electronic communications  \nservice provider who—  \n\n(a)   fails to furnish the required information within five ordinary court days from the time that  \nthe direction is served on such electronic communications service provider to a court in  \nterms of subsection (3)(a) or such extended period allowed by the court in terms of  \nsubsection (3)(b);  \n\n(b)   makes a false statement in an affidavit referred to in subsection (1)(b), (3)(b), (6)(b) or (c),  \nin a material respect;  \n\n(c)   fails to comply with an order to remove or disable access to the electronic communications  \nin terms of subsection (6)(a) or any variation in terms of subsection (6)(d) thereof; or  \n\n(d)   fails to comply with subsection (7), is guilty of an offence.  \n\n(12)   For purposes of this section “host” means to store an electronic communication on an electronic  \ncommunications network that is used to provide an electronic communications service, where it  \ncan be viewed, copied or downloaded.  \n> [S 5B inserted by s 10 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5B. Electronic communications service provider to furnish particulars to court",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s5C-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s5C",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "5C. Existing and reciprocal orders or applications"
+      ],
+      "heading": "5C. Existing and reciprocal orders or applications",
+      "provision_kind": "section",
+      "text": "(1)   The court must, before it issues an interim protection order referred to in section 5(2) or a final  \nprotection order referred to in section 6, establish whether there is any other order against the  \ncomplainant or respondent, which was previously issued by a court that may have a bearing on  \nthe application before the court.  \n\n(2)   Where it is established by the court, that considers an application in terms of section 5(1), that  \nthere is another application in terms of section 5(1) pending between the same parties, the court  \nmust—  \n\n(a)   order that both applications be dealt with together;  \n\n(b)   adjourn the matter for a hearing as contemplated in section 6; and  \n\n(c)   give directions regarding the notification of parties and service of documents.  \n\n(3)   Where existing orders are in place, the court—  \n\n(a)   must record those orders on the court file;  \n\n(b)   must, where it issues a protection order, or imposes any condition or makes any order  \nwhich it is competent to impose or make under section 7, ensure that the protection order  \ndoes not contradict any such existing orders; and  \n\n(c)   may, where it is satisfied that urgent relief against an act of domestic violence is necessary,  \nnotwithstanding any other order, issue a protection order or impose any condition or make  \nany order which it is competent to impose or make under section 7, and order that they  \nremain in force for a limited period as determined in order to afford the complainant an  \nopportunity to apply for the amendment, variation or setting aside of such order.  \n> [S 5C inserted by s 10 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5C. Existing and reciprocal orders or applications",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s6-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s6",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "6. Issuing of final protection order"
+      ],
+      "heading": "6. Issuing of final protection order",
+      "provision_kind": "section",
+      "text": "(1)   If the respondent does not appear on a return date contemplated in section 5(3), and if the court  \nis satisfied that—  \n\n(a)   proper service has been effected on the respondent; and  \n\n(b)   the application contains prima facie evidence that the respondent has committed or is  \ncommitting an act of domestic violence,  \n\nthe court must issue a final protection order in the prescribed form.  \n\n(1A) If the respondent does not appear on a return date contemplated in section 5(4), and if the court  \nis satisfied that proper service has been effected on the respondent, the court must proceed to  \nhear the matter and if the court after considering—  \n\n(a)   any evidence previously received in terms of section 5(1); and  \n\n(b)   such further affidavits or oral evidence as it may direct, that was adduced during the  \nhearing, which must form part of the record of the proceedings,  \n\nfinds, on a balance of probabilities, that the respondent has committed or is committing an act of  \ndomestic violence, the court must issue a final protection order in the prescribed form.  \n\n(2)    If the respondent appears on the return date contemplated in section 5(3) or (4), in order to  \noppose the issuing of a protection order, the court must proceed to hear the matter and—  \n\n(a)   consider any evidence previously received in terms of section 5(1);  \n\n(b)   consider such further affidavits or oral evidence as it may direct, which must form part of  \nthe record of the proceedings; and  \n\n(c)    if there is a dispute of fact, the court—  \n\n(i)    may on application of the complainant or the respondent adjourn the proceedings  \nto any time and date on the terms and conditions which the court deems appropriate  \nin order to afford the party concerned the opportunity to adduce further evidence;  \nand  \n\n(ii)   must extend the interim protection order.  \n\n(2A)  \n(a)   If the respondent appears but the complainant does not appear, or where both the  \nrespondent and the complainant do not appear, on the return date referred to in section  \n5(3), the court must extend the interim protection order and the return date, and the clerk  \nof the court must notify—  \n\n(i)    the complainant; or  \n\n(ii)   the complainant and the respondent, where both did not appear,  \n\nin the prescribed form and manner of the extended date.  \n\n(b)   The court may discharge the interim protection order if the complainant does not appear  \non the extended date.  \n\n(2B)  \n(a)   If the respondent appears but the complainant does not appear, or where both the  \nrespondent and the complainant do not appear, on the return date referred to in section  \n5(4), the court may, after due consideration of any evidence previously received in terms  \nof section 5(1) —  \n\n(i)    set a new return date for the hearing of oral evidence; or  \n\n(ii)   discharge the matter.  \n\n(b)   The clerk of the court must, in the prescribed form and manner, notify the parties of the  \nextended date in terms of paragraph (a)(i).  \n\n(3)  \n(a)   Sections 51A and 51C of the Magistrates' Courts Act, 1944, apply to a hearing  \ncontemplated in subsection (2).  \n\n(b)   In instances where paragraph (a) does not apply, the court may, of its own accord or at  \nthe request of the complainant or a witness who is in a domestic relationship with the  \nrespondent, and if it is in the interests of justice to do so, order that in the examination of  \nthe complainant or a witness, a respondent who is not represented by a legal  \nrepresentative—  \n\n(a)    is not entitled to cross-examine directly the complainant or such a witness; and  \n\n(b)    must put any question to the complainant or such a witness by stating the question  \nto the court, and the court is to repeat the question accurately to the complainant or  \nwitness.  \n[Duplication of numbering (b) as published in Act 14 of 2021.]  \n\n(4)   The court must, after a hearing as contemplated in subsection (2), issue a final protection order  \nin the prescribed form if it finds, on a balance of probabilities, that the respondent has committed  \nor is committing an act of domestic violence.  \n\n(5)   On the issuing of a final protection order the court must direct that—  \n\n(a)   the original of such order must be served on the respondent within 48 hours or as soon as  \nreasonably possible; and  \n\n(b)   a certified copy of such order, and the original warrant of arrest contemplated in section  \n8(1)(a), must be served on the complainant,  \n\nin the prescribed manner by the clerk of the court, sheriff or peace officer identified by the court.  \n\n(6)  \n(a)   The clerk of the court must immediately, in the prescribed manner, forward certified copies  \nof any protection order and of the warrant of arrest contemplated in section 8(1)(a) to the  \npolice station of the complainant's choice.  \n\n(b)   The clerk of the court must capture—  \n\n(i)     the final protection order;  \n\n(ii)    the warrant of arrest contemplated in section 8(1)(a); and  \n\n(iii)   the return of service of—  \n\n(aa)   the original final protection order on the respondent; and  \n\n(bb)   a copy of the final protection order and warrant of arrest on the complainant,  \n\non the integrated electronic repository.  \n\n(7)   Subject to the provisions of sections 5C(3)(c) and 7(7)(b), a final protection order issued in terms  \nof this section—  \n\n(a)   is of force and effect from the time that the existence and content of the order have been  \nserved on the respondent; and  \n\n(b)   remains in force until it is set aside, and the execution of such order is not automatically  \nsuspended upon the noting of an appeal.  \n> [S 6 substituted by s 11 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 6. Issuing of final protection order",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s6A-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s6A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "6A. Integrated electronic repository for domestic violence protection orders"
+      ],
+      "heading": "6A. Integrated electronic repository for domestic violence protection orders",
+      "provision_kind": "section",
+      "text": "(1)   The Director-General must develop, establish and maintain the integrated electronic repository  \nfor domestic violence protection orders.  \n\n(2)  \n(a)   The Director-General must appoint or designate a fit and proper person, with due regard  \nto their relevant expertise, experience, conscientiousness and integrity, as administrator  \nof the integrated electronic repository.  \n\n(b)   The administrator of the integrated electronic repository—  \n\n(i)     must carry out the administrative duties relating to the functioning of the integrated  \nelectronic repository;  \n\n(ii)    must manage, and exercise administrative control over the integrated electronic  \nrepository;  \n\n(iii)   must ensure compliance with any directive issued in terms of subsection (3); and  \n\n(iv)    is, for purposes of the exercise of the powers, performance of the functions and  \ncarrying out of the duties conferred upon, assigned to or imposed upon them under  \nthis Act, accountable to the Director-General.  \n\n(3)   In achieving the objectives contemplated in subsection (1), the Director-General must, in  \nconsultation with the administrator of the integrated electronic repository and the Information  \nRegulator established in terms of section 39 of the Protection of Personal Information Act, 2013  \n(Act No. 4 of 2013), issue directives to provide for—  \n\n(a)   the functional requirements of the integrated electronic repository;  \n\n(b)   the technical specifications for the integrated electronic repository;  \n\n(c)   the specifications for the interface between the integrated electronic repository and any  \nauthorised party interfacing with the integrated electronic repository;  \n\n(d)   the persons or categories or class of persons who will be authorised to access documents  \nor any other electronic records contained in the integrated electronic repository;  \n\n(e)   the standards governing the information security of the integrated electronic repository;  \n\n(f)   the operation of the integrated electronic repository;  \n\n(g)   the processing of information using the integrated electronic repository;  \n\n(h)   the secure retention and subsequent production of documents or any other electronic  \nrecords, which may be required for purposes of this Act, and which must be complied with  \nby persons interacting with the integrated electronic repository;  \n\n(i)   the capturing of documents in the integrated electronic repository; and  \n\n(j)   any other matter which may be necessary or expedient to prescribe in order to achieve or  \npromote the objects of the integrated electronic repository.  \n> [S 6A inserted by s 12 of Act 14 of 2021 with effect from 14 April 2023.]\n> [Date of commencement of s 6A: To be proclaimed.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 6A. Integrated electronic repository for domestic violence protection orders",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s7",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order"
+      ],
+      "heading": "7. Court’s powers in respect of protection order",
+      "provision_kind": "section",
+      "text": "(1)   The court may, by means of a protection order referred to in section 5 or 6, prohibit the respondent  \nfrom—  \n\n(a)   committing or attempting to commit any act of domestic violence;  \n\n(b)   enlisting the help of another person to commit any such act;  \n\n(c)   entering a residence shared by the complainant and the respondent: Provided that the  \ncourt may impose this prohibition only if it appears to be in the best interests of the  \ncomplainant;  \n\n(d)   entering a specified part of such a shared residence;  \n\n(e)   entering the complainant’s residence;  \n\n(f)   entering the complainant’s workplace or place of studies;  \n\n(g)   preventing the complainant who ordinarily lives or lived in a shared residence as  \ncontemplated in paragraph (c) from entering or remaining in the shared residence or a  \nspecified part of the shared residence;  \n\n(gA) disclosing any electronic communication or making available any communication, as may  \nbe specified in the protection order; or  \n\n(h)   committing any other act as specified in the protection order.  \n> [S 7(1) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)    The court may impose any additional conditions which it deems reasonably necessary to protect  \nand provide for the safety, health or wellbeing of the complainant, including—  \n\n(a)   an order—  \n\n(i)    to seize any weapon in the possession or under the control of the respondent, as  \ncontemplated in section 9; and  \n\n(ii)   that a peace officer must accompany the complainant to a specified place to assist  \nwith arrangements regarding the collection of personal property;  \n\n(b)   the making of a recommendation that the complainant should approach the relevant police  \nstation to investigate the matter with the view to institute a criminal prosecution against the  \nrespondent.  \n> [S 7(2) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(3)    In ordering a prohibition contemplated in subsection (1)(c), the court may impose on the  \nrespondent obligations as to the discharge of rent or mortgage payments having regard to the  \nfinancial needs and resources of the complainant and the respondent.  \n\n(4)    The court may order the respondent to pay emergency monetary relief having regard to the  \nfinancial needs and resources of the complainant and the respondent, and such order has the  \neffect of a civil judgment of a magistrate’s court.  \n\n(4A)  \n(a)   If the court is satisfied, from evidence adduced at a hearing in terms of section 6, that the  \nrespondent is probably a person contemplated in section 33(1) of the Prevention of and  \nTreatment for Substance Abuse Act, 2008 (Act 70 of 2008), the court may order the  \nrespondent to appear before a specified magistrate’s court having jurisdiction on a  \n\nspecified date and time in connection with an enquiry in terms of section 35 of the  \nPrevention of and Treatment for Substance Abuse Act, 2008.  \n\n(b)   Where the respondent concerned fails to appear at the place and on the date and at the  \ntime referred to in paragraph (a), a magistrate of the relevant court may, at the request of  \na prosecutor attached to the court, issue a warrant referred to in section 33(3) of the  \nPrevention of and Treatment for Substance Abuse Act, 2008, directing that the respondent  \nconcerned must be apprehended and be brought before the magistrate.  \n\n(c)   A prosecutor attached to the relevant court must obtain a report referred to in section 33(4)  \nof the Prevention of and Treatment for Substance Abuse Act, 2008.  \n\n(d)   Section 35 of the Prevention of and Treatment for Substance Abuse Act, 2008, applies,  \nwith the necessary changes required by the context, in respect of a respondent who  \nappears before a magistrate, in pursuance of an order made under paragraph (a), as if  \nthey were a person brought before the said magistrate in terms of section 33 of that Act  \nand as if the report obtained in terms of paragraph (c) were a report obtained in terms of  \nsection 33(4) of that Act.  \n\n(e)   A copy of the record of the hearing in terms of section 6, certified or purporting to be  \ncertified by the clerk of the court or, in the case where the proceedings were recorded by  \nelectronic means, by the person who transcribed the proceedings, as a true copy of such  \nrecord may, subject to subsection (5) and any direction of the court referred to in paragraph  \n(a), be produced at the said enquiry as evidence.  \n> [S 7(4A) inserted by s 13(b) of Act 14 of 2021 with effect from 14 April 2023.]\n(5)  \n(a)   The physical, home, study and work address and contact details of the complainant or  \nrelated person to whom the protection order relates must be omitted from the protection  \norder, unless the nature of the terms of the order necessitates the inclusion of such  \nparticulars.  \n\n(b)   The court may issue any directions to ensure that the complainant’s or related person’s  \nphysical, home, study and work address and contact details are not disclosed in any  \nmanner which may endanger the safety, health or wellbeing of the complainant or related  \nperson.  \n\n(c)   Where the complainant or related person is a child, the physical, home and work addresses  \nof the complainant or related person shall not be disclosed until a children’s court inquiry  \ninto the matter has been held.  \n> [S 7(5) substituted by s 13(c) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(6)   If the court is satisfied that it is in the best interests of any child it may—  \n\n(a)    refuse the respondent contact with such child; or  \n\n(b)    order contact with such child on such conditions as it may consider appropriate.  \n\n(7)  \n(a)    The court may not refuse—  \n\n(i)       to issue a protection order; or  \n\n(ii)      to impose any condition or make any order which it is competent to impose or make  \nunder this section,  \n\nmerely on the grounds that other legal remedies are available to the complainant.  \n\n(b)    If the court is of the opinion that any provision of a protection order deals with a matter that  \nshould, in the interests of justice, be dealt with further in terms of any other relevant law,  \nincluding the Maintenance Act, 1998, the court must order that such a provision must be  \nin force for such limited period as the court determines, in order to afford the party  \nconcerned the opportunity to seek appropriate relief in terms of such law.  \n> [S 7(7) substituted by s 13(d) of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 7. Court’s powers in respect of protection order",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s8-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s8",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "8. Warrant of arrest upon issuing of protection order"
+      ],
+      "heading": "8. Warrant of arrest upon issuing of protection order",
+      "provision_kind": "section",
+      "text": "(1)   Whenever a court issues a protection order in terms of section 5(2) or 6, the court must make an  \norder—  \n\n(a)    authorising the issue of a warrant for the arrest of the respondent, in the prescribed form;  \nand  \n\n(b)    suspending the execution of such warrant subject to compliance with any prohibition,  \ncondition, obligation or order imposed in terms of section 7.  \n> [S 8(1) substituted by s 14(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   The warrant referred to in subsection (1)(a) remains in force unless the protection order is set  \naside, or it is cancelled after execution.  \n\n(3)   The clerk of the court must issue the complainant with a second or further warrant of arrest, if the  \ncomplainant files an affidavit in the prescribed form in which it is stated that such warrant is  \nrequired for her or his protection and that the existing warrant of arrest has been—  \n\n(a)   executed and cancelled; or  \n\n(b)   lost or destroyed.  \n\n(4)  \n(a)   A complainant may hand the warrant of arrest together with an affidavit in the prescribed  \nform, wherein it is stated that the respondent has contravened any prohibition, condition,  \nobligation or order contained in a protection order, to any member of the South African  \nPolice Service.  \n\n(b)   If it appears to the member concerned that, subject to subsection (5), there are reasonable  \ngrounds to suspect that the complainant is suffering or may suffer harm as a result of the  \nalleged breach of the protection order by the respondent, the member must immediately  \narrest the respondent for allegedly committing the offence referred to in section 17(1)(a).  \n\n(c)   If the member concerned is of the opinion that there are insufficient grounds for arresting  \nthe respondent in terms of paragraph (b), the member must immediately hand a written notice, in the prescribed form, to the respondent which—  \n\n(i)     specifies the name, the residential and work address and the occupation or status  \nof the respondent;  \n\n(ii)    calls upon the respondent to appear before a court, and on the date and at the time,  \nspecified in the notice, on a charge of committing the offence referred to in section  \n17(1)(a); and  \n\n(iii)   contains a certificate signed by the member concerned to the effect that the member  \nhanded the original notice to the respondent and that the member explained the  \nimport thereof to the respondent.  \n\n(d)   The member must immediately forward a duplicate original of a notice referred to in  \nparagraph (c) to the clerk of the court concerned, and the mere production in the court of  \nsuch a duplicate original is prima facie proof that the original thereof was handed to the  \nrespondent specified therein.  \n> [S 8(4) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(5)   In considering whether or not the complainant is suffering or may suffer harm, as contemplated  \nin subsection (4)(b), the member of the South African Police Service must take into account—  \n\n(a)   the risk to the safety, health or wellbeing of the complainant or related person or damage  \nof their property;  \n\n(b)   the seriousness of the conduct comprising an alleged breach of the protection order;  \n\n(c)   the length of time since the alleged breach occurred; and  \n\n(d)   the nature and extent of the harm previously suffered in the domestic relationship by the  \ncomplainant or a related person.  \n> [S 8(5) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(6)   Whenever a warrant of arrest is handed to a member of the South African Police Service in terms  \nof subsection (4)(a), the member must inform the complainant of their right to simultaneously lay  \na charge against the respondent, if applicable, and explain to the complainant how to lay  \nsuch a charge.  \n> [S 8(6) substituted by s 14(c) of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 8. Warrant of arrest upon issuing of protection order",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s9-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s9",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "9. Seizure of weapons"
+      ],
+      "heading": "9. Seizure of weapons",
+      "provision_kind": "section",
+      "text": "(1)   The court must order a member of the South African Police Service to seize any weapon in the  \npossession or under the control of a respondent as specified in that order, regardless of the  \nrequirements of the respondent’s employment to possess such weapon, if the court is satisfied  \non the evidence placed before it, including any affidavits supporting an application referred to in  \nsection 4(1), that—  \n\n(a)   the respondent has threatened or expressed the intention to kill or injure themselves, any  \nperson in the domestic relationship or a related person, or any other person, whether or not  \nby means of such weapon; or  \n\n(b)   the possession of such weapon is not in the best interests of the respondent or any other  \nperson in a domestic relationship or a related person, as a result of the respondent’s—  \n\n(i)     state of mind or mental condition;  \n\n(ii)    inclination to violence; or  \n\n(iii)   use of or dependence on intoxicating liquor or drugs.  \n\n(2)   Any weapon contemplated in paragraph (a) of the definition of “weapon” seized in terms of  \nsubsection (1) must be kept by the South African Police Service and the court must direct the  \nclerk of the court to refer a copy of the record of the evidence concerned to the relevant station  \ncommander for consideration in terms of section 102 of the Firearms Control Act, 2000, and a  \ncopy of the record must be submitted to the National Commissioner of the South African Police  \nService.  \n\n(3)   Any weapon contemplated in paragraph (b) of the definition of “weapon” seized in terms of  \nsubsection (1)—  \n\n(a)     must be given a distinctive identification mark and retained in police custody for such  \nperiod of time as the court may determine; and  \n\n(b)     may only be returned to the respondent or, if the respondent is not the owner of the  \nweapon, to the owner thereof, by order of the court and on such conditions as the court  \nmay determine:  \n\nProvided that—  \n\n(i)     if, in the opinion of the court, the value of the weapon so seized is below the amount  \ndetermined by the Minister in the Gazette from time to time;  \n\n(ii)    if the return of the weapon has not been ordered within 12 months after it had been so  \nseized; or  \n\n(iii)   if the court is satisfied that it is in the interest of the safety of any person concerned,  \n\nthe court may order that the weapon be forfeited to the State.  \n\n(4)  \n(a)     When a final protection order has been issued against the respondent in terms of section  \n6, the clerk of the court must as soon as reasonably possible, in the prescribed manner,  \ninform the relevant station commander and National Commissioner of the South African  \nPolice Service thereof.  \n\n(b)     The relevant station commander must, on receipt of the information contemplated in  \nparagraph (a)—  \n\n(i)     determine whether the respondent holds a licence, permit, competency certificate  \nor other authorisation in terms of the Firearms Control Act, 2000, for any firearm;  \n\n(ii)    in terms of section 102 of the Firearms Control Act, 2000, determine whether the  \nperson is unfit to possess a firearm; and  \n\n(iii)   inform the National Commissioner of the South African Police Service of their  \ndecision regarding the fitness of the person to possess a firearm.  \n> [S 9 substituted by s 15 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 9. Seizure of weapons",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s10-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s10",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "10. Variation or setting aside of protection order"
+      ],
+      "heading": "10. Variation or setting aside of protection order",
+      "provision_kind": "section",
+      "text": "(1)  \n(a)    A complainant or a respondent may, upon written notice to the other party and the court  \nconcerned, apply for the variation or setting aside of a protection order referred to in section  \n6 in the prescribed manner.  \n\n(b)    The other party must, if they oppose the application, within 10 days of the notice referred  \nto in paragraph (a) being served, give written notice to the other party and the court setting  \nout grounds and facts on which the application is opposed.  \n> [S 10(1) substituted by s 16 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   If the court is satisfied that—  \n\n(a)    circumstances have changed materially since the granting of the original protection order;  \n\n(b)    good cause has been shown for the variation or setting aside of the protection order; and  \n\n(c)    proper service has been effected on the respondent,  \n\nit may issue an order to this effect: Provided that the court may not grant such an application to  \nthe complainant unless it is satisfied that the application is made freely and voluntarily.  \n> [S 10(2) substituted by s 16 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(3)   The clerk of the court must forward a notice as prescribed to the complainant and the respondent  \nif the protection order is varied or set aside as contemplated in subsection (1).",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 10. Variation or setting aside of protection order",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s11-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s11",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "11. Attendance of proceedings and prohibition of publication of certain information"
+      ],
+      "heading": "11. Attendance of proceedings and prohibition of publication of certain information",
+      "provision_kind": "section",
+      "text": "(1)  \n(a)   No person may be present during any proceedings in terms of this Act except—  \n\n(a)    officers of the court;  \n\n(b)    the parties to the proceedings;  \n\n(c)    any person bringing an application on behalf of the complainant in terms of section  \n4(3);  \n\n(d)    any legal representative representing any party to the proceedings;  \n\n(e)    witnesses;  \n\n(f)    not more than three persons for the purpose of providing support to the complainant;  \n\n(g)    not more than three persons for the purpose of providing support to the respondent;  \nand  \n\n(h)    any other person whom the court permits to be present:  \n\nProvided that the court may, if it is satisfied that it is in the interests of justice, exclude any  \nperson from attending any part of the proceedings.  \n\n(b)   Nothing in this subsection limits any other power of the court to hear proceedings in camera  \nor to exclude any person from attending such proceedings.  \n\n(2)  \n(a)   No person may publish in any manner any information which might, directly or indirectly,  \nreveal the identity of any party to the proceedings.  \n\n(b)   The court, if it is satisfied that it is in the interests of justice, may direct that any information  \nrelating to proceedings held in terms of this Act may not be published: Provided that no  \ndirection in terms of this subsection applies in respect of the publication of a bona fide law  \nreport which does not mention the names or reveal the identities of the parties to the  \nproceedings or of any witness at such proceedings.  \n> [S 11(2) substituted by s 17 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 11. Attendance of proceedings and prohibition of publication of certain information",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s12-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s12",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "12. Jurisdiction"
+      ],
+      "heading": "12. Jurisdiction",
+      "provision_kind": "section",
+      "text": "(1)   Any court within the area in which—  \n\n(a)   the complainant permanently or temporarily resides, studies, carries on business or is  \nemployed;  \n\n(b)   the respondent permanently or temporarily resides, studies, carries on business or is  \nemployed; or  \n\n(c)   the cause of action arose,  \n\nhas jurisdiction to grant a protection order as contemplated in this Act.  \n> [S 12(1) substituted by s 18 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   No specific minimum period is required in relation to subsection (1)(a) or (b).  \n> [S 12(2) substituted by s 18 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(3)   A protection order is enforceable throughout the Republic.",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 12. Jurisdiction",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s13-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s13",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "13. Service of documents"
+      ],
+      "heading": "13. Service of documents",
+      "provision_kind": "section",
+      "text": "(1)  \n(a)   Service of any document in terms of this Act must [forthwith] be effected immediately on  \nthe person affected by it at their residence or place of business, employment or study in  \nthe prescribed manner by the clerk of the court, the sheriff or a peace officer.  \n\n(b)   Where the complainant and respondent share the same residence, the service of  \ndocuments—  \n\n(i)      referred to in sections 5(3)(a) or (4) and 6(5)(a), must be effected by hand on the  \nrespondent personally; and  \n\n(ii)     referred to in sections 5(7)(c) and 6(5)(b), must be effected by hand on the  \ncomplainant personally.  \n\n(c)    If the court is satisfied that service of any document cannot be effected in the prescribed  \nmanner, the court may make an order allowing service to be effected in the form or manner  \nspecified in that order.  \n> [S13(1) substituted by s 19 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   The regulations contemplated in section 19 must make provision for financial assistance by the  \nState to a complainant or a respondent who does not have the means to pay the fees of any  \nservice in terms of this Act.",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 13. Service of documents",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s14-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s14",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "14. Legal representation"
+      ],
+      "heading": "14. Legal representation",
+      "provision_kind": "section",
+      "text": "Any party to proceedings in terms of this Act may be represented by a legal representative.",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 14. Legal representation",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s15-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s15",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "15. Orders as to costs of service and directions"
+      ],
+      "heading": "15. Orders as to costs of service and directions",
+      "provision_kind": "section",
+      "text": "(1)   The court may, having regard to the conduct of the parties as far as it may be relevant, make an  \norder as to costs against any party if it is satisfied that such party has acted frivolously, vexatiously  \nor unreasonably.  \n\n(2)   Notwithstanding subsection (1), the court must where a final protection order is issued in terms  \nof section 6, make an order as to costs against the respondent in respect of the—  \n\n(a)    service of any process or documents;  \n\n(b)    obtaining of information as contemplated in section 5B(1)(b);  \n\n(c)    providing of the information referred to in section 5B(6); or  \n\n(d)    removal of, or disabling of access to, electronic communication contemplated in section  \n5B(7).  \n> [S 15 substituted by s 20 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 15. Orders as to costs of service and directions",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s16-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s16",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "16. Appeal and review"
+      ],
+      "heading": "16. Appeal and review",
+      "provision_kind": "section",
+      "text": "The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and  \nthe Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act.  \n> [S 16 substituted by s 21 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 16. Appeal and review",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s17-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s17",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "17. Offences"
+      ],
+      "heading": "17. Offences",
+      "provision_kind": "section",
+      "text": "(1)   Notwithstanding the provisions of any other law, any person who—  \n\n(a)    contravenes any prohibition, condition, obligation or order imposed in terms of section 7;  \n\n(b)    contravenes the provisions of section 11(2)(a);  \n\n(c)    fails to comply with any direction in terms of the provisions of section 11(2)(b); or  \n\n(d)    in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application  \ncontemplated in this Act, wilfully makes a false statement in a material respect,  \n> [S 17(1)(d) substituted by s 19 of Act 15 of 2023 with effect from 3 April 2024.]\n\nis guilty of an offence and liable on conviction—  \n\n(i)    in the case of an offence referred to in paragraph (a)—  \n\n(aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding five  \nyears or to both such fine and such imprisonment; or  \n\n(bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not  \nexceeding 10 years; and  \n\n(ii)   in the case of an offence contemplated in paragraph (b), (c), or (d)—  \n\n(aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding two  \nyears or to both such fine and such imprisonment; or  \n\n(bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not  \nexceeding four years or to both such fine and such imprisonment.  \n\n(2)   Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to  \na fine or imprisonment for a period not exceeding six months or to both such fine and such  \nimprisonment.  \n\n(3)   Any electronic communications service provider or employee of an electronic communications  \nservice provider, who is convicted of an offence referred to in section 5B(11)(a), (b), (c) or (d), is  \nliable on conviction, in the case of—  \n\n(a)     an electronic communications service provider, to a fine not exceeding R10 000; or  \n\n(b)     an employee of an electronic communications service provider, to a fine or imprisonment  \nfor a period not exceeding six months or to both a fine and such imprisonment.  \n\n(4)   A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a  \nfine or to imprisonment for a period not exceeding three months or to both a fine and such  \nimprisonment.  \n> [S 17 substituted by s 22 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 17. Offences",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s18-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s18",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "18. Application of Act by prosecuting authority and members of South African Police Service"
+      ],
+      "heading": "18. Application of Act by prosecuting authority and members of South African Police Service",
+      "provision_kind": "section",
+      "text": "(1)   No prosecutor may—  \n\n(a)     refuse to institute a prosecution; or  \n\n(b)     withdraw a charge,  \n\nin respect of a contravention of section 17(1)(a), or in respect of any offence against a person in  \na domestic relationship—  \n\n(i)     involving the infliction of grievous bodily harm or a dangerous wound against the  \ncomplainant or a related person; or  \n\n(ii)    where the complainant or a related person is threatened with a weapon, unless authorised  \nthereto, whether in general or in any specific case, by a Director of Public Prosecutions as  \ncontemplated in section 13(1)(a) of the National Prosecuting Authority Act, 1998 (Act 32  \nof 1998), or a senior member of the prosecuting authority designated thereto in writing by  \nsuch a Director.  \n> [S 18(1) substituted by s 23(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   The National Director of Public Prosecutions referred to in section 10 of the National Prosecuting  \nAuthority Act, 1998, in consultation with the Minister and after consultation with the Directors of  \nPublic Prosecutions, must determine prosecution policy and issue policy directives regarding any  \noffence arising from an incident of domestic violence.  \n> [S 18(2) substituted by s 23(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(3)   The National Commissioner of the South African Police Service must issue national instructions  \nas contemplated in section 25 of the South African Police Service Act, 1995 (Act 68 of 1995),  \nwith which its members must comply in the execution of their functions in terms of this Act, and  \nany instructions so issued must be published in the Gazette.  \n\n(4)  \n(a)    Failure by a member of the South African Police Service to comply with an obligation  \nimposed in terms of this Act or the national instructions referred to in subsection (3),  \nconstitutes misconduct as contemplated in the South African Police Service Act, 1995, and  \nthe Secretariat, established in terms of section 4(1) of the Civilian Secretariat for Police  \nService Act, 2011 (Act 2 of 2011), must be informed immediately of any such failure  \nreported to the South African Police Service.  \n> [S 18(4)(a) substituted by s 23(b) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(b)    Unless the Secretariat directs otherwise in any specific case, the South African Police  \nService must institute disciplinary proceedings against any member who allegedly failed  \nto comply with an obligation referred to in paragraph (a).  \n> [S 18(4)(b) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]\n\n(5)  \n(a)    The National Director of Public Prosecutions must submit any prosecution policy and policy  \ndirectives determined or issued in terms of subsection (2) to Parliament, and the first policy  \nand directives so determined or issued, must be submitted to Parliament within six months  \nof the commencement of this Act.  \n\n(b)    The National Commissioner of the South African Police Service must submit any national  \ninstructions issued in terms of subsection (3) to Parliament, and the first instructions so  \nissued, must be submitted to Parliament within six months of the commencement of this  \nAct.  \n\n(c)    The Secretariat must, every six months, submit a report to Parliament regarding the  \nnumber and particulars of matters reported to it in terms of subsection (4)(a), and setting  \nout the recommendations made in respect of such matters.  \n> [S 18(5)(c) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]\n\n(d)    The National Commissioner of the South African Police Service must, every six months,  \nsubmit a report to Parliament regarding—  \n\n(iii)     steps taken as a result of recommendations made by the Secretariat.  \n> [S 18(5)(d) substituted by s 36(1) of Act 1 of 2011 with effect from 1 April 2012.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18. Application of Act by prosecuting authority and members of South African Police Service",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s18A-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s18A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "18A. Directives for clerks of court"
+      ],
+      "heading": "18A. Directives for clerks of court",
+      "provision_kind": "section",
+      "text": "(1)   The Director-General must issue directives with which clerks of the court must comply in the  \nexecution of their functions in terms of this Act, and any directives so issued must be published  \nin the Gazette.  \n\n(2)   The Minister must submit any directives issued in terms of subsection (1) to Parliament before  \nthose directives take effect.  \n\n(3)   The directives referred to in this section must ensure that adequate disciplinary steps will be  \ntaken against a clerk of the court who fails to comply with any directive.  \n(4)   Any directive issued under this section may be amended or withdrawn in like manner.  \n> [S 18A inserted by s 24 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18A. Directives for clerks of court",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s18B-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s18B",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "18B. Directives by Departments of Health, Social Development, Basic Education, Higher"
+      ],
+      "heading": "18B. Directives by Departments of Health, Social Development, Basic Education, Higher",
+      "provision_kind": "section",
+      "text": "Education and Training and Communications and Digital Technologies  \n\n(1)   The Directors-General: Health, Social Development, Basic Education, Higher Education and  \nTraining and Communications and Digital Technologies must—  \n\n(a)   in consultation with the Cabinet members responsible for health, social development, basic  \neducation, higher education, science and innovation, police and communications and  \ndigital technologies; and  \n\n(b)   after consultation with the Director-General, National Director of Public Prosecutions and  \nNational Commissioner of the South African Police Service, publish in the Gazette  \ndirectives regarding matters which are reasonably necessary or expedient to be provided  \nfor and which are to be followed by functionaries and other relevant persons when dealing  \nwith incidents of domestic violence, in order to achieve the objects of this Act.  \n\n(2)   Without limiting the scope of the directives contemplated in subsection (1), the directives must  \nprovide for—  \n\n(a)   services to be provided to a complainant who is a child, a person with a disability or an  \nolder person;  \n\n(b)   the manner in which a functionary must deal with a complainant who is a child, a person  \nwith a disability or an older person, in order to protect them against further acts of domestic  \nviolence;  \n\n(c)   services to be provided to a complainant who is an adult person;  \n\n(d)   the assistance that a member of the South African Police Service or a peace officer who  \nattends a scene of an incident of domestic violence must provide to a complainant and  \naffected children;  \n\n(e)   a public education and communication initiative to educate the public on the provisions of  \nthis Act, the obligations of the relevant functionaries, including the South African Police Service, in respect of domestic violence incidents and institutions where complaints may  \nbe lodged against a functionary or a member of the South African Police Service or a  \npeace officer;  \n\n(f)   the designation of accredited shelters;  \n\n(g)   standards and minimum conditions for the provision of services in accredited shelters; and  \n\n(h)   the manner in which a risk assessment must be conducted in respect of a complainant to  \nprovide or refer the complainant for further services.  \n\n(3)   The directives referred to in this section must ensure that adequate disciplinary steps are taken  \nagainst a functionary or person who fails to comply with any directive.  \n\n(4)   Any directives issued in   terms of subsection (1) must be submitted to Parliament before those  \ndirectives take effect.  \n> [S 18B inserted by s 24 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18B. Directives by Departments of Health, Social Development, Basic Education, Higher",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s19-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s19",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "19. Regulations"
+      ],
+      "heading": "19. Regulations",
+      "provision_kind": "section",
+      "text": "(1)   The Minister may make regulations regarding—  \n\n(a)   any form required to be prescribed in terms of this Act;  \n\n(b)   financial assistance to be provided by the State—  \n\n(i)    to a complainant or respondent who does not have the means to pay for fees of any  \nservice in terms of this Act; and  \n\n(ii)   to a witness who attends any proceedings in terms of this Act;  \n\n(c)   the granting of legal aid at State expense in appropriate cases in consultation with Legal  \nAid South Africa to the complainant, respondent, a person with a disability, an older person  \nor a child to assist them with an application for a protection order in terms of this Act;  \n\n(d)   any matter required to be prescribed in terms of this Act; and  \n\n(e)   any other matter which the Minister deems necessary or expedient to prescribe in order to  \nachieve the objects of this Act.  \n\n(2)    Any regulation made under subsection (1)—  \n\n(a)   must be submitted to Parliament prior to publication thereof in the Gazette;  \n\n(b)   which may result in expenditure for the State, must be made in consultation with the  \nCabinet member responsible for finance; and  \n\n(c)   may provide that any person who contravenes a provision thereof or fails to comply  \ntherewith is guilty of an offence and on conviction is liable to a fine or to imprisonment for  \na period not exceeding one year.  \n> [S 19 substituted by s 25 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 19. Regulations",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s19A-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s19A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "19A. Period within which directives and regulations must be submitted to Parliament"
+      ],
+      "heading": "19A. Period within which directives and regulations must be submitted to Parliament",
+      "provision_kind": "section",
+      "text": "(1)  \n(a)   The directives referred to in sections 18A and 18B must be submitted to Parliament within  \n12 months from the date of assent of the Domestic Violence Amendment Act, 2021.  \n\n(b)   A Director-General who is in terms of section 18A or 18B, responsible for the issuing of  \ndirectives must, in the event of a failure to submit the directives to Parliament, within 12  \nmonths from the date of assent of the Domestic Violence Amendment Act, 2021, report  \nsuch failure and the reasons for such failure to Parliament before the end of the month  \n\nfollowing upon the month during which the 12-month period expires and thereafter at such  \nintervals as Parliament may determine.  \n\n(c)   The failure to submit the directives referred to in paragraph (a) to Parliament within 12  \nmonths from the date of assent of the Domestic Violence Amendment Act, 2021, does not  \naffect the validity of any such directives that are submitted to Parliament after the expiration  \nof the said period and thereafter issued.  \n\n(2)  \n(a)   The Minister must, in terms of section 19(2) submit regulations that are necessary or  \nrequired to be made for the proper implementation and administration of this Act to  \nParliament within 12 months from the date of assent of the Domestic Violence Amendment  \nAct, 2021.  \n\n(b)   The Minister must, in the event of a failure to submit the regulations referred to in  \nparagraph (a) to Parliament, within 12 months from the date of assent of the Domestic  \nViolence Amendment Act, 2021, report such failure and the reasons for such failure to  \nParliament before the end of the month following upon the month during which the 12-  \nmonth period expires and thereafter at such intervals as Parliament may determine.  \n\n(c)   The failure to submit the regulations referred to in paragraph (a) to Parliament within 12  \nmonths from the date of assent of the Domestic Violence Amendment Act, 2021, does not  \naffect the validity of any such regulations that are submitted to Parliament after the  \nexpiration of the said period and made thereafter.  \n> [S 19A inserted by s 26 of Act 14 of 2021 with effect from 28 January 2022.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 19A. Period within which directives and regulations must be submitted to Parliament",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s20-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s20",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "20. Amendment of laws"
+      ],
+      "heading": "20. Amendment of laws",
+      "provision_kind": "section",
+      "text": "The laws mentioned in the Schedule are amended to the extent indicated in the third column of the  \nSchedule.  \n> [S 20 substituted by s 27 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 20. Amendment of laws",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s21-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s21",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "21. Repeal of laws and savings"
+      ],
+      "heading": "21. Repeal of laws and savings",
+      "provision_kind": "section",
+      "text": "(1)   Sections 1, 2, 3, 6 and 7 of the Prevention of Family Violence Act, 1993 (Act 133 of 1993), are  \nhereby repealed.  \n\n(2)   Any application made, proceedings instituted or interdict granted in terms of the Act referred to  \nin subsection (1) shall be deemed to have been made, instituted or granted in terms of this Act.",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 21. Repeal of laws and savings",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s22-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-s22",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "22. Short title and commencement"
+      ],
+      "heading": "22. Short title and commencement",
+      "provision_kind": "section",
+      "text": "This Act shall be called the Domestic Violence Act, 1998, and comes into operation on a date fixed by  \nthe President by proclamation in the Gazette.",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 22. Short title and commencement",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-schedule-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-schedule",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "Schedule"
+      ],
+      "heading": "Schedule",
+      "provision_kind": "schedule_item",
+      "text": "",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Schedule",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-laws-amended-comparison-2024-04-03",
+      "logical_id": "DVA-116-1998-laws-amended",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "Laws Amended"
+      ],
+      "heading": "Laws Amended",
+      "provision_kind": "other",
+      "text": "(Section 20)  \n> [Schedule inserted by s 27 of Act 14 of 2021 with effect from 14 April 2023.]\n\n| No. and year of law | Short title | Extent of repeal or amendment |\n\nAct No. 51 of 1977         Criminal Procedure Act, 1977        Section 40 of the Criminal Procedure Act,  \n1977, is hereby amended by the substitution in  \nsubsection (1) for paragraph (q) of the  \nfollowing paragraph:  \n‘‘(q) who is reasonably suspected of  \nhaving committed an act of domestic  \nviolence, as contemplated in section 1  \nof the Domestic Violence Act, 1998  \nand which constitutes an offence in  \n[respect of which violence is an  \nelement] terms of any law.’’.  \nAct No. 60 of 2000         Firearms Control Act, 2000          Schedule 2 to the Firearms Control Act, 2000,  \nis hereby amended by the substitution for  \nparagraph (e) of Item 7 of the following  \nparagraph:  \n‘‘(e) in terms of [section 18(1)(a) of]  \nthe Domestic Violence Act, 1998 (Act  \nNo. 116 of 1998) or the Protection  \nfrom Harassment Act, 2011 (Act No.  \n17 of 2011).\".  \nAct No. 17 of 2011         Protection from Harassment          The Protection from Harassment Act, 2011, is  \nAct, 2011                           hereby amended—  \n(a) by the substitution for subsection (2) of  \nsection 1 of the following subsection:  \n\"(2) This Act does not prevent a  \nperson who may apply for relief  \nagainst harassment [or stalking] in  \n\nterms of the Domestic Violence Act,  \n1998 (Act No. 116 of 1998), from  \napplying for relief in terms of this Act.’’;  \nand  \n(b) by the substitution in subsection (5) of  \nsection 10 for paragraph (a) of the following  \nparagraph:  \n\"(a) Provided that the complainant is  \nnot in possession of or not in the  \nprocess of applying for a protection  \norder     against     harassment        [or  \nstalking] as provided for in the  \nDomestic Violence Act, 1998 (Act No.  \n116 of 1998), the court may not  \nrefuse—  \n(i) to issue a protection order; or  \n(ii) to impose any condition or make  \nany order,  \nwhich it is competent to impose or  \nmake under this section, merely on the  \ngrounds that other legal remedies are  \navailable to the complainant.’’.  \nAct No. 10 of 2013   Superior Courts Act, 2013   The Superior Courts Act, 2013, is hereby  \namended by the substitution for subsection (1)  \nof section 47 of the following subsection:  \n\"(1) [Notwithstanding any other law]  \nExcept for an application made in  \nterms of the Domestic Violence Act,  \n1998 (Act No. 116 of 1998), no civil  \nproceedings by way of summons or  \nnotice of motion may be instituted  \nagainst any judge of a Superior Court,  \nand no subpoena in respect of civil  \nproceedings may be served on any  \njudge of a Superior Court, except with  \nthe consent of the head of that court  \nor, in the case of a head of court or the  \nChief Justice, with the consent of the  \nChief Justice or the President of the  \n\nSupreme Court of Appeal, as the case  \nmay be.\".",
+      "source_ids": [
+        "DVA-116-1998",
+        "DVA-SAFlii-CONSOLIDATION-2024"
+      ],
+      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: Laws Amended",
+      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998",
+        "effective_from": null,
+        "effective_from_status": "unknown"
+      },
+      "temporal_status": {
+        "effective_from": null,
+        "effective_from_status": "unknown",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
+        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
+        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+      ]
+    }
+  ],
+  "legal_events": [
+    {
+      "id": "DVA-EVENT-S2A-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s2A-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Proclamation R.117 of 2023 brought the section 4 insertion of DVA section 2A into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S2B-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s2B-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Proclamation R.117 of 2023 brought the section 4 insertion of DVA section 2B into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S3A-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s3A-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Proclamation R.117 of 2023 brought the section 6 insertion of DVA section 3A into force on 14 April 2023."
+    }
+  ]
+}
