@@ -42,6 +42,35 @@ async function validatePair(corpus, index) {
       provisions.size !== documents.size || [...provisions.keys()].some((id) => !documents.has(id))) {
     throw new Error("search index document set does not match corpus provisions");
   }
+  // The lexical index must be the exact deterministic projection of corpus
+  // text. Reject omissions, duplicate entries, inflated frequencies and
+  // fabricated tokens rather than trusting externally supplied postings.
+  const expectedPostings = {};
+  for (const provision of provisions.values()) {
+    const fields = {
+      heading: provision.heading,
+      path: provision.provision_path.join(" "),
+      text: provision.text,
+    };
+    for (const [field, value] of Object.entries(fields)) {
+      const frequencies = new Map();
+      for (const token of tokenize(value)) frequencies.set(token, (frequencies.get(token) ?? 0) + 1);
+      for (const [token, frequency] of frequencies) {
+        (expectedPostings[token] ??= []).push({
+          document_id: provision.id, field, frequency,
+        });
+      }
+    }
+  }
+  const sortPostings = (postings) => Object.fromEntries(
+    Object.entries(postings).sort(([left], [right]) => left.localeCompare(right))
+      .map(([token, entries]) => [token, [...entries].sort((left, right) =>
+        left.document_id.localeCompare(right.document_id) || left.field.localeCompare(right.field))]),
+  );
+  if (JSON.stringify(sortPostings(index.postings)) !== JSON.stringify(sortPostings(expectedPostings))) {
+    throw new Error("search index postings do not match corpus-derived token frequencies");
+  }
+
   for (const [id, provision] of provisions) {
     const document = documents.get(id);
     if (document.text_sha256 !== await sha256Hex(provision.text)) throw new Error(`search index text hash does not match corpus provision: ${id}`);
