@@ -131,3 +131,12 @@ The current individual specification set is [domestic-violence-case-specificatio
 - The remaining **380** cases are category-profile mappings only and must not be treated as individually answer-keyed.
 
 The structural validator requires exactly DVAQ-001–DVAQ-020 in canonical order, non-empty case-specific fields, declared HTTPS primary-source records, and explicit legal-review gates. It also requires the Protection from Harassment Act source record because the benchmark now tests alternative and concurrent remedy selection. This is structural validation, not legal validation.
+
+
+## Individual expected-answer specifications — v0.3.0
+
+The individual specification set now covers **DVAQ-001–DVAQ-060 (60 cases)**. The latest document version is 0.3.0. The additional DVAQ-021–DVAQ-060 tranche covers immediate threats and police response; police assistance, arrest thresholds and private-residence entry; medical/shelter support and safe reporting; protection-order applications, jurisdiction, fees, evidence, after-hours/electronic filing and third-party applicants; interim/final order procedure; respondent absence, withdrawal and hearings; cross-examination and support persons; order prohibitions, shared-home exclusion, expense-related conditions, weapons, territorial effect, service, arrest and breach enforcement.
+
+The specifications use the DVA Amendment Act 14 of 2021 as the primary statutory source, read with the 2022 Regulations and 2025 amendment (especially the replacement Form 6 and separate non-service Form 6A). Department of Justice FAQ material is explicitly identified as administrative guidance rather than legislation. Every case has a provisional answer synthesis, mandatory propositions, statutory locators, boundary tests, clarification facts and failure modes.
+
+**Maturity:** 60/400 individually specified; 340 remain category-profile-only. All 60 remain provisional and require independent South African legal-practitioner review. The validator enforces exact 60-case coverage and structure, not legal correctness. In particular, court timing, operational police response, cost administration and local filing arrangements must not be represented as guaranteed outcomes.
