@@ -41,3 +41,9 @@ Section 18A(3) requires the directives to ensure adequate disciplinary steps for
 - The formalisation is a first operative model of all nine numbered directives, not independent legal certification.
 
 **Source verification date:** 19 December 2026. Gazette text reviewed at pages 6–9.
+
+## Section 1 clerk-identity consumer link — 22 December 2026
+
+The clerk-specific branch of directive 9(1)–(2) is now connected to the DVA s 1 definition of “clerk of the court” through `R3282ClerkDisciplinaryDefinitionLink` in `DomesticViolence/ClerkDirectives.lean`. The link preserves directive 9's misconduct and disciplinary-procedure consequence while requiring the same actor to satisfy the DVA appointed-clerk or appointed-assistant-clerk qualification when the selected role is `clerkOfCourt`. It does not impose that qualification on court managers, office managers or supervisors. Regressions reject an unappointed clerk, accept the assistant-clerk alternative and preserve the non-clerk branch.
+
+This is a source-to-consumer identity connection, not a new interpretation of directive 9 or a claim that a particular disciplinary process is adequate. The prior parliamentary-submission evidence required by DVA s 18A(2) remains unverified; the instrument's effective date is therefore not established by Gazette publication alone.
