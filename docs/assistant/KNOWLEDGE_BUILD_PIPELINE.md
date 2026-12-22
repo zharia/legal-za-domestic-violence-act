@@ -179,3 +179,8 @@ The MiniSearch build script now rehydrates its serialised `toJSON()` payload usi
 
 
 The round-trip-hardened build was also published successfully: [Pages run 51150616578](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616578), built from implementation commit `07811429a70c0167c142150543eb94fc2359d459`. Both validation and the separate Pages deployment job completed successfully.
+
+
+## Independent legal-query evaluation set — 22 December 2026
+
+Established the annotation protocol in [LEGAL_QUERY_EVALUATION.md](LEGAL_QUERY_EVALUATION.md) and added a 24-case draft query pool at `assistant/search/legal-query-annotation-pool.json`. The pool spans English paraphrases, Afrikaans and isiZulu paraphrases, ambiguous statutory references, adversarial negatives and temporal questions. It intentionally contains no expected provision IDs: every case remains pending independent review, and the pool is not scored by retrieval CI. A structural validator checks case identity, language/stratum coverage and the absence of self-assigned gold labels. The corpus workflow runs this validator. This creates the reproducible annotation substrate; it does not claim independent legal review has occurred. BM25F remains production, MiniSearch remains experimental, and embedding evaluation is gated on an adjudicated, frozen development/held-out dataset.
