@@ -382,3 +382,10 @@ The first executable search core now exists in parallel with legal review:
 - The actual seed has no defined-terms registry or curated synonym set. These are explicitly deferred until source-backed, reviewable vocabulary data exists.
 
 **Sprint 3 state:** executable experimental retriever and a small regression benchmark are implemented. Browser UI, complete defined-term vocabulary, synonym expansion, broader independently labelled relevance corpus, clause-aware context selection and product acceptance thresholds remain open. The four-case fixture is a regression guard, not a statistically representative relevance study. No legal promotion is implied.
+
+
+### Browser integration adapter increment (22 December 2026)
+
+The Python search executor is now accompanied by a framework-neutral browser-native ES module at assistant/browser/search-client.mjs. It exposes createSearchClient(corpus, index) and loadSearchClient({ baseUrl }); the latter loads only the static corpus and index from the application origin. The client verifies corpus/index compatibility and provision text hashes with Web Crypto before search, then applies the same exact-reference, lexical, score-explanation and conservative temporal-warning rules as the Python reference implementation.
+
+Node.js 22 tests cover exact section lookup, lexical lookup, deterministic output, historical filtering, legal-status warnings, stale/tampered index rejection, request validation and static asset loading. This is an integration adapter, not a user interface: no framework, deployment path or frontend entry point has been assumed. Browser test CI is being run on the exact workflow commit before this increment is marked verified.
