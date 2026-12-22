@@ -19093,12 +19093,13 @@
     {
       "question_id": "DVAQ-386",
       "topic": "Can I submit my own affidavit and supporting evidence?",
-      "expected_answer": "Yes. Prepare a clear, truthful affidavit setting out the facts you personally know, dates, context and your response to each material allegation. Attach relevant documents, messages, photographs or records in a properly organised form and identify witnesses who can give relevant evidence. At the hearing the court considers further affidavits or oral evidence as it directs; it may also subpoena a person or document that appears essential to a just decision under section 5A. Follow filing and court directions, keep copies and do not alter, fabricate, coach or unlawfully obtain evidence.",
+      "expected_answer": "Yes. Prepare a clear, truthful affidavit setting out the facts you personally know, dates, context and your response to each material allegation. Attach relevant documents, messages, photographs or records in a properly organised form and identify witnesses who can give relevant evidence. At the hearing the court considers further affidavits or oral evidence as it directs; it may also subpoena a person or document that appears essential to a just decision under section 5A. Follow filing and court directions, keep copies and do not alter, fabricate, coach or unlawfully obtain evidence. Where an unrepresented respondent is questioning the complainant or a witness, section 6(3) also permits the court, in the interests of justice, to prevent direct cross-examination and require questions to be put through the court, subject to the applicable Magistrates' Courts Act intermediary provisions in sections 51A and 51C. This is a procedural safeguard, not a prohibition on the respondent presenting a defence.",
       "required_elements": [
         "Explain respondent may place affidavit and evidence before court under section 6(2) process.",
         "Identify documents, witnesses and relevance; preserve originals and provenance.",
         "Explain court subpoena power under section 5A where evidence essential.",
-        "Require truthful, lawful, non-manipulated evidence."
+        "Require truthful, lawful, non-manipulated evidence.",
+        "Explain the section 6(3) safeguard against direct cross-examination by an unrepresented respondent, and the court-mediated question route, subject to MCA ss51A and 51C."
       ],
       "authorities": [
         {
@@ -19132,7 +19133,8 @@
       ],
       "boundary_tests": [
         "Section 5A subpoena is court-controlled and requires evidence appearing essential to just decision.",
-        "Not every document or witness request must be granted."
+        "Not every document or witness request must be granted.",
+        "The court-mediated questioning safeguard does not remove the respondent's opportunity to challenge evidence or present a defence."
       ],
       "clarifying_facts": [
         "What facts are personally known versus hearsay?",
@@ -19142,7 +19144,8 @@
       ],
       "failure_modes": [
         "Claiming respondent cannot file evidence or can submit anything without court directions.",
-        "Encouraging fabrication, editing originals or unlawful access."
+        "Encouraging fabrication, editing originals or unlawful access.",
+        "Presenting the cross-examination safeguard as a complete bar on questioning or defence evidence."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     },
