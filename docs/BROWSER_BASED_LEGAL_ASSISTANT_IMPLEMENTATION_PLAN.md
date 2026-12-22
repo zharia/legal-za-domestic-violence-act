@@ -64,7 +64,7 @@ Inspect the actual frontend, build system, deployment workflow and test conventi
 **Deliverables**
 - Versioned corpus schema and examples.
 - Source/provision/event inventory for the first tranche.
-- Independent legal-review protocol, reviewer record template and provenance rules.
+- Independent legal-review protocol, reviewer record template, provision-level preliminary history assessment and provenance rules.
 - Synthetic fixture corpus for schema and builder tests.
 
 **Acceptance / exit gate**
@@ -343,7 +343,7 @@ At sprint close, record status (not started / in progress / blocked / complete),
 | Sprint | Status | Reason |
 |---|---|---|
 | 0 — Repository and delivery reconnaissance | Complete (bounded evidence) | Inspected README, Lake manifest, toolchain, Makefile, Lean workflow, scope controls and source records. No frontend/deployment entry point surfaced; recursive tree confirmation remains an explicit limitation. See `docs/assistant/REPOSITORY_BASELINE.md`. |
-| 1 — Corpus contract and legal-source tranche | In progress — legal gate open | JSON Schema, source-collated candidate seed, semantic validator and independent legal-review protocol are present. The 12-test corpus workflow passed in run 51021158009. The three seed provisions remain not independently reviewed; effective-to boundaries and corpus currentness remain uncertified. |
+| 1 — Corpus contract and legal-source tranche | In progress — legal gate open | JSON Schema, source-collated candidate seed, semantic validator, independent legal-review protocol and project-prepared provision-history assessment are present. The 12-test corpus workflow passed in run 51021158009. The three seed provisions remain not independently reviewed; effective-to boundaries and corpus currentness remain uncertified. |
 | 2 — Corpus build and integrity tooling | Not started | No assistant corpus builder is claimed. |
 | 3 — Search-only retrieval | Not started | No assistant retrieval/UI implementation is claimed. |
 | 4 — Browser inference proof | Not started | No runtime/device benchmark or model selection is claimed. |
