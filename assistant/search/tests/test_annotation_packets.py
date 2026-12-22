@@ -1,7 +1,4 @@
-import json
-import tempfile
 import unittest
-from pathlib import Path
 
 from assistant.search.prepare_annotation_packet import build_packet, validate_packet
 
@@ -23,6 +20,8 @@ class AnnotationPacketTests(unittest.TestCase):
             self.assertNotIn("expected_top", case)
             self.assertNotIn("ranking", case)
             self.assertEqual(len(case["query_text_sha256"]), 64)
+            self.assertTrue(case["case_id"].startswith("case-"))
+            self.assertFalse(any(word in case["case_id"] for word in ("paraphrase", "ambiguous", "negative", "temporal")) )
 
     def test_completed_packet_requires_reviewer_provenance_and_rationales(self):
         packet = build_packet("reviewer-a")
@@ -34,9 +33,8 @@ class AnnotationPacketTests(unittest.TestCase):
         for case in packet["cases"]:
             case["annotation_status"] = "complete"
             case["reviewer_rationale"] = "No additional provision identified."
-            if case["case_id"].startswith("temporal-"):
-                case["temporal_as_of"] = "2026-12-22"
-                case["applicable_version"] = "reviewer-assessed test value"
+            case["temporal_as_of"] = "2026-12-22"
+            case["applicable_version"] = "reviewer-assessed test value"
         self.assertEqual(validate_packet(packet), [])
 
         packet["cases"][0]["relevant_provisions"] = [{
