@@ -772,6 +772,38 @@ theorem section6_final_order_service_complainant_peace_officer_qualified_and_ide
   h.2.2.2.2.2.2.2 hPeaceOfficer
 
 
+/-- Section 6(6)(a): the clerk responsible for immediately forwarding
+certified copies of the final order and original warrant to the complainant's
+chosen police station must satisfy the section 1 clerk/assistant-clerk
+qualification. This is distinct from party service and from repository
+capture under s 6(6)(b). -/
+structure Section6ClerkForwardingDefinitionLink where
+  qualification : ClerkQualification
+  administration : Section6FinalOrderAdministration
+  sameQualifiedClerkPerformsForwarding : Prop
+
+def Section6ClerkForwardingDefinitionLinkedCompliant
+    (link : Section6ClerkForwardingDefinitionLink) : Prop :=
+  IsDvaClerkOfCourt link.qualification ∧
+    Section6FinalOrderAdministrationCompliant link.administration ∧
+    (link.administration.finalOrderIssued →
+      (link.sameQualifiedClerkPerformsForwarding ∧
+        link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation))
+
+theorem section6_clerk_forwarding_requires_qualified_clerk
+    (link : Section6ClerkForwardingDefinitionLink)
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification := h.1
+
+theorem section6_clerk_forwarding_is_linked_to_issued_final_order
+    (link : Section6ClerkForwardingDefinitionLink)
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hIssued : link.administration.finalOrderIssued) :
+    link.sameQualifiedClerkPerformsForwarding ∧
+      link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
+  h.2.2 hIssued
+
+
 /-- Section 5B(1): the statutory “disclose by means of an electronic
 communications service” definition is linked to the electronic communication
 whose disclosure the court is empowered to investigate. -/
