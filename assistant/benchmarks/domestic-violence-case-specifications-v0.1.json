@@ -13610,6 +13610,13 @@
           "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
           "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
           "source_status": "official_departmental_guidance_secondary_to_legislation"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1): written judgment request within 10 days after judgment and before noting appeal (conventional method or e-justice where operational, following GN R.6752/2025); Rule 51(3): appeal may be noted within 20 days after judgment or within 20 days after the clerk supplies the requested written judgment. Current Rule 51(3) does not contain 'whichever period is longer'. Rule 2(2) excludes Saturdays, Sundays and public holidays unless the contrary appears. Checked against consolidated text including amendments through GN R.7530/2026; Sabinet is a secondary access copy.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
         }
       ],
       "boundary_tests": [
@@ -16034,9 +16041,9 @@
         {
           "source_id": "DVA-116-1998-CONSOLIDATED-2023",
           "instrument": "Domestic Violence Act 116 of 1998, as amended",
-          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "locator": "Section 6A: proposed integrated electronic repository; excluded from commencement by Proclamation R.117 of 2023. Sections 5–6 and 11–13 govern the existing application/order, attendance/publication and service processes. Do not describe the s6A statutory repository as operational absent a later commencement instrument.",
           "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
-          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+          "source_status": "official_consolidated_text_read_with_Proclamation_R117_2023; s6A_excluded_from_commencement"
         },
         {
           "source_id": "DVA-REG-2025",
