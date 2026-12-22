@@ -3026,3 +3026,18 @@ Implemented the next Phase 1 tranche described in [docs/assistant/KNOWLEDGE_BUIL
 ### MiniSearch serialisation round-trip verification — 22 December 2026
 
 Added a build-time round-trip check: the generated MiniSearch JSON is reloaded with the same index options and must report all 37 documents and return a real search hit before the asset is emitted. This verifies actual reusability, not merely JSON serialisability. The exact-head corpus workflow passed in [run 51150616463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616463), including the round-trip, deterministic double-generation and expanded retrieval evaluation. Results remained BM25F Recall@1/Recall@5/MRR 0.8571; MiniSearch exact 0.8571, prefix 0.9048, fuzzy 0.9524 and prefix+fuzzy 1.0000; all tested configurations had zero false positives and passed the temporal exclusion checks. The 77,832-byte experimental index remains non-production. The round-trip-hardened implementation commit `07811429a70c0167c142150543eb94fc2359d459` was successfully validated and deployed in [Pages run 51150616578](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616578); both validation and deployment jobs passed.
+
+
+## A5 section 1 Minister → section 18A(2) R.3282 parliamentary submitter — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “Minister”; s 18A(2); related but distinct s 19A(1)(a) submission-period regime. **Source:** Act 14 of 2021 s 24, GG 45824, 28 January 2022, printed p. 58; consolidated DVA s 18A text. Official sources: https://www.gov.za/sites/default/files/gcis_document/202203/45824gen788.pdf and https://www.justice.gov.za/legislation/acts/1998-116.pdf.
+
+**Review finding:** the existing R.3282 status model required a pre-effect parliamentary-submission fact but did not represent the statutory actor who must perform it. It also treated a generic submission fact as sufficient for the effect gate. Section 18A(2) expressly assigns that submission to the Minister.
+
+**Implementation:** DomesticViolence/ClerkDirectives.lean adds submittedByMinister to R3282InstrumentStatus; R3282MayTakeEffect now requires both submission before effect and submission by the Minister. R3282MinisterialSubmissionDefinitionLink ties the represented submitting Minister to MinisterQualification / IsDvaMinister and explicit same-person correspondence.
+
+**Regressions:** DomesticViolence/Verification.lean projects the section 1 Minister qualification, rejects an effect gate with no Ministerial submission, and rejects an unqualified submitting office-holder. Existing issuer, Gazette and pre-effect requirements remain separate.
+
+**Evidence boundary:** no actual parliamentary tabling/submission is asserted. Gazette publication on 14 April 2023 does not prove prior submission. Section 19A(1)(a)'s 12-month submission period and s 19A(1)(b)'s failure-report duty are separate statutory questions; this increment does not decide whether either was met. No effective date is inferred.
+
+**Code commits:** 6bf0e9ec533c69a9dba1dd03f5c9884d23151297 (model); 93832f660a55466d6739cea3b496e7de80f05606 (regressions). Exact-head Lean CI is being checked for the regression commit.
