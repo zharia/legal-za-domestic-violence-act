@@ -3,56 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Experimental, browser-local search over a source-linked Domestic Violence Act corpus.">
-  <meta name="theme-color" content="#102b46">
-  <title>Ask the Act — Domestic Violence Act</title>
+  <meta name="description" content="A browser-local legal reference for the South African Domestic Violence Act 116 of 1998.">
+  <meta name="theme-color" content="#172f3b">
+  <title>Domestic Violence Act 116 of 1998 — Legal Reference</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="./" aria-label="Ask the Act home">ASK THE ACT</a>
-    <span class="header-note">South African Domestic Violence Act</span>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Domestic Violence Act reference home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-copy"><strong>LEGAL REFERENCE</strong><small>SOUTH AFRICA</small></span>
+    </a>
+    <div class="masthead-title">DOMESTIC VIOLENCE ACT <span>116 OF 1998</span></div>
+    <div class="masthead-meta"><span class="local-indicator"></span> BROWSER-LOCAL RESEARCH</div>
   </header>
+
   <main>
-    <section class="intro">
-      <p class="eyebrow">BROWSER-LOCAL LEGAL RESEARCH</p>
-      <h1>Find the provision.<br><em>Follow its sources.</em></h1>
-      <p class="lede">Search the full Act structure in the repository's 3 April 2024 comparison transcription and inspect available source and review history. Queries remain in this browser.</p>
-    </section>
-    <section class="notice" aria-labelledby="notice-title">
-      <strong id="notice-title">Research preview — complete-Act comparison corpus</strong>
-      <p>The corpus indexes the complete Act structure represented in the repository transcription: long title, preamble, arrangement, sections 1–22 (including inserted sections) and Schedule. Most text is from a secondary SAFLII comparison updated 3 April 2024, not an authoritative or certified consolidation. The A1 source collation remains open; the corpus has not received independent legal review and is not certified as current. This warning does not disable search. Do not rely on this tool for legal advice or an urgent safety decision.</p>
-    </section>
-    <section class="search-panel" aria-labelledby="search-title">
-      <h2 id="search-title">Search the Act</h2>
-      <form id="search-form">
-        <label for="query">Provision, phrase or topic</label>
-        <div class="search-row">
-          <input id="query" name="query" type="search" maxlength="2000" placeholder="e.g. section 2A, functionary, private residence" autocomplete="off" required>
-          <button type="submit">Search</button>
-        </div>
-        <details class="date-filter">
-          <summary>Historical date (optional)</summary>
-          <label for="as-of">Find provisions relevant to a date</label>
-          <input id="as-of" name="as-of" type="date">
-        </details>
-      </form>
-      <p id="status" class="status" role="status" aria-live="polite">Loading the local comparison corpus…</p>
-      <div id="warnings" class="warnings" aria-live="polite"></div>
-      <div id="results" class="results" aria-label="Act units and search results"></div>
-    </section>
-    <section id="detail" class="detail" aria-live="polite" hidden>
-      <div class="detail-heading">
-        <p class="eyebrow">CANONICAL PROVISION RECORD</p>
-        <button id="close-detail" class="quiet-button" type="button">Close</button>
+    <section class="page-intro">
+      <p class="kicker">STATUTE LIBRARY <span>/</span> ACT 116 OF 1998</p>
+      <h1>Domestic Violence Act</h1>
+      <p class="intro-deck">A structured reference to the Act, its provisions and the source records currently available for each provision.</p>
+      <div class="intro-meta">
+        <span>Republic of South Africa</span>
+        <span class="meta-divider"></span>
+        <span>Act 116 of 1998</span>
+        <span class="meta-divider"></span>
+        <span id="corpus-version">Preparing corpus…</span>
       </div>
-      <div id="detail-content"></div>
     </section>
+
+    <section class="research-notice" aria-labelledby="notice-title">
+      <div class="notice-symbol" aria-hidden="true">i</div>
+      <div class="notice-copy">
+        <div class="notice-heading"><strong id="notice-title">Research edition — not an authoritative consolidation</strong><span class="status-pill">EXPERIMENTAL</span></div>
+        <p>The corpus represents the complete Act structure in the repository transcription: long title, preamble, arrangement, sections 1–22 (including inserted sections) and Schedule. Most provision text is drawn from a secondary SAFLII comparison updated 3 April 2024. Source collation remains open; the corpus has not received independent legal review and is not certified as current.</p>
+        <p class="notice-foot">Use this reference for research and navigation only. It is not legal advice and must not be relied upon for an urgent safety decision.</p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="contents" aria-labelledby="contents-title">
+        <div class="contents-heading">
+          <div><p class="kicker">NAVIGATION</p><h2 id="contents-title">Contents of the Act</h2></div>
+          <span id="contents-count" class="unit-count">—</span>
+        </div>
+        <p class="contents-hint">Choose any part of the Act to inspect its text and available sources.</p>
+        <nav id="contents-list" class="contents-list" aria-label="Act provisions">
+          <p class="loading-note">Loading the Act structure…</p>
+        </nav>
+      </aside>
+
+      <section class="reader" aria-label="Search and provision reader">
+        <section class="search-panel" aria-labelledby="search-title">
+          <div class="section-heading">
+            <div><p class="kicker">RESEARCH TOOLS</p><h2 id="search-title">Find a provision</h2></div>
+            <span class="local-label"><span class="local-indicator"></span> Searches stay on this device</span>
+          </div>
+          <form id="search-form">
+            <label for="query">Search by section, phrase or subject</label>
+            <div class="search-row">
+              <input id="query" name="query" type="search" maxlength="2000" placeholder="Try “section 2A” or “reporting”" autocomplete="off" required>
+              <button type="submit">Search <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="search-examples" aria-label="Example searches">
+              <span>TRY</span>
+              <button type="button" data-query="section 2A">Section 2A</button>
+              <button type="button" data-query="protection order">Protection order</button>
+              <button type="button" data-query="functionary">Functionary</button>
+            </div>
+            <details class="date-filter">
+              <summary>Search as at a historical date</summary>
+              <label for="as-of">Date</label>
+              <input id="as-of" name="as-of" type="date">
+              <p>Historical filtering is constrained by the dates actually recorded in the corpus. Unknown effective dates remain uncertain.</p>
+            </details>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite">Loading the local comparison corpus…</p>
+          <div id="warnings" class="warnings" aria-live="polite"></div>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+          <div class="results-heading"><div><p class="kicker">YOUR RESEARCH</p><h2 id="results-title">Search results</h2></div><span id="result-count" class="result-count"></span></div>
+          <div id="results" class="results" aria-label="Search results">
+            <div class="empty-state"><span class="empty-mark">§</span><h3>Begin with the Act</h3><p>Select a provision from the contents, or search for a section number, phrase or subject. The exact text and its available source records will appear here.</p></div>
+          </div>
+        </section>
+
+        <section id="detail" class="detail" aria-live="polite" hidden>
+          <div class="detail-topline"><p class="kicker">CANONICAL PROVISION RECORD</p><button id="close-detail" class="quiet-button" type="button">Close <span aria-hidden="true">×</span></button></div>
+          <div id="detail-content"></div>
+        </section>
+      </section>
+    </div>
   </main>
-  <footer>
-    <span>Static site · Local search · No account or query upload</span>
-    <span id="corpus-version"></span>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark">ZA</span><span><strong>LEGAL REFERENCE</strong><small>DOMESTIC VIOLENCE ACT 116 OF 1998</small></span></div>
+    <p>Static reference edition · Local search · No account or query upload</p>
+    <p class="footer-disclaimer">Experimental corpus. Independent legal review outstanding. Currentness not certified.</p>
   </footer>
 </body>
 </html>
