@@ -1,5 +1,6 @@
 import { loadSearchClient } from "./search-client.mjs";
 import { createLocalSlm } from "./slm/browser-slm.mjs";
+import { extractLegalPassages, appendHighlightedText } from "./legal-extracts.mjs";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("search-form");
@@ -82,25 +83,37 @@ function renderResults(response) {
   renderWarnings(response.warnings);
   const count = response.results.length;
   byId("result-count").textContent = count ? count + (count === 1 ? " MATCH" : " MATCHES") : "";
-
   if (!count) {
-    results.append(element("p", "no-results",
-      "No match was found in the Act corpus. Try a section number, a phrase from the provision, or one of the suggested searches above."));
+    results.append(element("p", "no-results", "No match was found in the Act corpus. Try a section number, a phrase from the provision, or one of the suggested searches above."));
     return;
   }
-
   for (const hit of response.results) {
-    const provision = corpus.provisions.find((item) => item.id === hit.provision_id);
+    const provision = corpus.provisions.find(item => item.id === hit.provision_id);
     if (!provision) continue;
-
-    const card = element("article", "result");
+    const card = element("article", "result result-expanded");
     const copy = element("div", "result-copy");
     copy.append(element("span", "tag", provision.legal_review_status.replaceAll("_", " ")));
     copy.append(element("h3", "", provision.provision_path.join(" · ") + " — " + provision.heading));
-    copy.append(element("p", "", provision.temporal_status.currentness_note));
+    copy.append(element("p", "metadata", provision.temporal_status.currentness_note));
+    const passages = extractLegalPassages(provision, queryInput.value);
+    const matchPanel = element("div", "match-passages");
+    if (passages.length) {
+      for (const passage of passages) {
+        const passageNode = element("section", "match-passage " + passage.kind);
+        passageNode.append(element("span", "passage-label", passage.label));
+        const excerpt = element("p", "passage-text");
+        appendHighlightedText(excerpt, passage.text, queryInput.value);
+        passageNode.append(excerpt);
+        matchPanel.append(passageNode);
+      }
+    } else {
+      const excerpt = element("p", "passage-text");
+      appendHighlightedText(excerpt, provision.text.slice(0, 420) + (provision.text.length > 420 ? "…" : ""), queryInput.value);
+      matchPanel.append(excerpt);
+    }
+    copy.append(matchPanel);
     copy.append(element("p", "metadata", "Matched in " + hit.matched_fields.join(", ") + " · Retrieval score " + hit.score));
-
-    const open = element("button", "", "Read provision and sources →");
+    const open = element("button", "", "Open full provision →");
     open.type = "button";
     open.addEventListener("click", () => showProvision(hit.provision_id));
     card.append(copy, open);
