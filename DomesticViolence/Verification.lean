@@ -1231,6 +1231,124 @@ example (f : Section9ForfeitureFacts)
   h hOrder
 
 
+/-! ## Section 1 clerk definition ↔ section 9 firearm administration -/
+
+/-- The section 9(2) evidentiary-referral route is connected to the
+appointed clerk/assistant-clerk qualification only for paragraph (a)
+weapons. -/
+example (link : Section9CustodyClerkDefinitionLink)
+    (h : Section9CustodyClerkDefinitionLinkedCompliant link)
+    (hWeapon :
+      link.custody.weaponClass = .firearmOrArmUnderFirearmsControlAct) :
+    IsDvaClerkOfCourt link.qualification :=
+  section9_custody_clerk_route_requires_statutory_qualification
+    link h hWeapon
+
+/-- An unappointed person cannot satisfy the section 9(2) referral link
+merely because the record says the clerk referred the evidence. -/
+example :
+    ¬ Section9CustodyClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        custody := {
+          weaponClass := .firearmOrArmUnderFirearmsControlAct
+          retainedBySAPS := True
+          courtDirectsClerkToReferEvidenceRecordForSection102 := True
+          clerkRefersEvidenceRecordToStationCommanderForSection102 := True
+          evidenceRecordSentToNationalCommissioner := True
+          distinctiveIdentificationMarkApplied := False
+          custodyPeriodDeterminedByCourt := False
+          returnOnlyByCourtOrder := False }
+        sameClerkAsSection9_2Referral := True } := by
+  simp [Section9CustodyClerkDefinitionLinkedCompliant,
+    Section9CustodyCompliant, IsDvaClerkOfCourt]
+
+/-- The section 9(2) clerk link does not impose the paragraph (a) referral
+qualification on the distinct other-weapon custody route. -/
+example :
+    Section9CustodyClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        custody := {
+          weaponClass := .otherWeapon
+          retainedBySAPS := False
+          courtDirectsClerkToReferEvidenceRecordForSection102 := False
+          clerkRefersEvidenceRecordToStationCommanderForSection102 := False
+          evidenceRecordSentToNationalCommissioner := False
+          distinctiveIdentificationMarkApplied := True
+          custodyPeriodDeterminedByCourt := True
+          returnOnlyByCourtOrder := True }
+        sameClerkAsSection9_2Referral := False } := by
+  simp [Section9CustodyClerkDefinitionLinkedCompliant,
+    Section9CustodyCompliant]
+
+/-- An appointed assistant clerk remains within the s 1 definition for
+the section 9(2) referral route. -/
+example :
+    Section9CustodyClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := True }
+        custody := {
+          weaponClass := .firearmOrArmUnderFirearmsControlAct
+          retainedBySAPS := True
+          courtDirectsClerkToReferEvidenceRecordForSection102 := True
+          clerkRefersEvidenceRecordToStationCommanderForSection102 := True
+          evidenceRecordSentToNationalCommissioner := True
+          distinctiveIdentificationMarkApplied := False
+          custodyPeriodDeterminedByCourt := False
+          returnOnlyByCourtOrder := False }
+        sameClerkAsSection9_2Referral := True } := by
+  simp [Section9CustodyClerkDefinitionLinkedCompliant,
+    Section9CustodyCompliant, IsDvaClerkOfCourt]
+
+/-- The section 9(4)(a) notice is connected to the statutory clerk
+qualification, but only when a final protection order has issued. -/
+example (link : Section9FinalOrderClerkDefinitionLink)
+    (h : Section9FinalOrderClerkDefinitionLinkedCompliant link)
+    (hFinal : link.review.finalProtectionOrderIssued) :
+    IsDvaClerkOfCourt link.qualification :=
+  section9_final_order_clerk_route_requires_statutory_qualification
+    link h hFinal
+
+/-- A final-order notice that omits the prescribed manner is not compliant,
+even when the notifier is an appointed clerk. -/
+example :
+    ¬ Section9FinalOrderClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := True
+          isAssistantClerkSoAppointed := False }
+        review := {
+          finalProtectionOrderIssued := True
+          clerkInformsStationCommanderAndNationalCommissionerAsSoonAsReasonablyPossible := True
+          clerkInformsStationCommanderAndNationalCommissionerInPrescribedManner := False
+          stationCommanderDeterminesFirearmAuthorisation := True
+          stationCommanderDeterminesFitnessUnderSection102 := True
+          decisionSentToNationalCommissioner := True }
+        sameClerkAsSection9_4Notifier := True } := by
+  simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
+    Section9FinalOrderFirearmReviewDuty]
+
+/-- No final order means neither the s 9(4)(a) notification duty nor its
+clerk-qualification gate is activated. -/
+example :
+    Section9FinalOrderClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        review := {
+          finalProtectionOrderIssued := False
+          clerkInformsStationCommanderAndNationalCommissionerAsSoonAsReasonablyPossible := False
+          clerkInformsStationCommanderAndNationalCommissionerInPrescribedManner := False
+          stationCommanderDeterminesFirearmAuthorisation := False
+          stationCommanderDeterminesFitnessUnderSection102 := False
+          decisionSentToNationalCommissioner := False }
+        sameClerkAsSection9_4Notifier := False } := by
+  simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
+    Section9FinalOrderFirearmReviewDuty]
+
 /-- Section 10(1): an opposition notice must be within ten days and set
 out its grounds and facts. -/
 example (f : Section10OppositionFacts)
