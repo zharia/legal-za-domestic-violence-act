@@ -119,6 +119,43 @@ function renderResults(response) {
     card.append(copy, open);
     results.append(card);
   }
+
+  // Harassment is expressly one form of domestic violence under section 1.
+  // Surface the wider operative framework separately, without mislabelling
+  // those general provisions as express harassment provisions.
+  if (/\bharassment\b/i.test(queryInput.value)) {
+    const directIds = new Set(response.results.map(hit => hit.provision_id));
+    const frameworkProvisions = corpus.provisions.filter(provision =>
+      provision.provision_kind === "section" &&
+      !directIds.has(provision.id) &&
+      /\bdomestic violence\b/i.test(provision.text)
+    );
+    if (frameworkProvisions.length) {
+      const framework = element("section", "framework-results");
+      framework.append(element("h3", "", "Wider domestic-violence framework"));
+      framework.append(element("p", "framework-note",
+        "Harassment is included in the Act’s definition of domestic violence. The following extracts concern domestic violence generally; they are surfaced as potentially relevant framework provisions, not as clauses that expressly mention harassment. Their application depends on the particular wording, facts and legal interpretation."));
+      for (const provision of frameworkProvisions) {
+        const passages = extractLegalPassages(provision, "domestic violence");
+        if (!passages.length) continue;
+        const card = element("article", "framework-card");
+        const heading = element("h4", "");
+        heading.textContent = provision.provision_path.join(" · ") + " — " + provision.heading;
+        card.append(heading);
+        for (const passage of passages.slice(0, 3)) {
+          const excerpt = element("p", "passage-text framework-excerpt");
+          appendHighlightedText(excerpt, passage.text, "domestic violence");
+          card.append(excerpt);
+        }
+        const open = element("button", "quiet-button", "Open full provision →");
+        open.type = "button";
+        open.addEventListener("click", () => showProvision(provision.id));
+        card.append(open);
+        framework.append(card);
+      }
+      results.append(framework);
+    }
+  }
 }
 
 function showProvision(provisionId) {
