@@ -27,7 +27,7 @@ def sha256(data: bytes) -> str:
 
 
 def tokenize(value: str) -> list[str]:
-    return [match.group(0).casefold() for match in TOKEN_RE.finditer(value)]
+    return [match.group(0).lower() for match in TOKEN_RE.finditer(value)]
 
 
 def build_artifacts(corpus: dict[str, Any], schema: dict[str, Any], source_revision: str = "working-tree") -> dict[str, bytes]:
