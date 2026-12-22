@@ -115,25 +115,32 @@ try {
     await page.screenshot({ path: path.join(reportDir, "desktop-provision-detail.png"), fullPage: true });
   });
 
-  await check("concept search returns exact definitions, clause extracts and highlighted terms", async () => {
+  await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
     await page.getByLabel("Search by section, phrase or subject").fill("Harassment");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     const first = page.locator("#results .result").first();
     const definitions = first.locator(".match-passage.definition");
     assert.ok(await definitions.count() >= 1, "the exact statutory definition must be surfaced");
+    assert.match(await first.locator(".match-passage.definition .passage-label").first().innerText(), /statutory definition — harassment/i);
     const definitionText = await definitions.first().innerText();
     assert.match(definitionText, /“harassment” means/i);
     assert.match(definitionText, /repeatedly contact the complainant/i);
     assert.match(definitionText, /unauthorised access/i);
+    const relatedDefinitions = first.locator(".match-passage.related-definition");
+    assert.ok(await relatedDefinitions.count() >= 2, "related defined terms must be surfaced");
+    const relatedText = await relatedDefinitions.allInnerTexts();
+    assert.ok(relatedText.some(value => /“domestic violence” means/i.test(value)), "the parent domestic-violence definition must be surfaced");
+    assert.ok(relatedText.some(value => /“communication”/i.test(value)), "the communication cross-definition must be surfaced");
     assert.ok(await first.locator("mark.search-highlight").count() > 0, "matching term must be highlighted");
     const clauseLabels = await first.locator(".match-passage.clause .passage-label").allInnerTexts();
-    assert.ok(clauseLabels.length >= 1, "related numbered clauses must be extracted");
     assert.ok(clauseLabels.some(label => /clause \(f\)/i.test(label)), "domestic violence definition clause (f) must be surfaced");
     assert.ok(clauseLabels.some(label => /clause \(a\)/i.test(label)), "third-party harassment relief clause must be surfaced");
-    assert.ok(await page.locator("#results .framework-results .framework-card").count() > 0,
-      "general domestic-violence framework provisions must be surfaced separately");
-    assert.match(await page.locator("#results .framework-results").innerText(), /not as clauses that expressly mention harassment/i);
+    assert.ok(!clauseLabels.some(label => /clause \(e\)/i.test(label)), "a match inside a quoted definition must not be attached to an unrelated preceding clause");
+    const framework = page.locator("#results details.framework-results");
+    assert.ok(await framework.count() === 1, "broader framework must be grouped separately");
+    assert.equal(await framework.evaluate(node => node.open), false, "broader framework should be collapsed by default");
+    assert.ok(await framework.locator(".framework-card").count() > 0);
     await page.screenshot({ path: path.join(reportDir, "harassment-concept-results.png"), fullPage: true });
   });
 
