@@ -107,6 +107,39 @@ class SearchEngineTests(unittest.TestCase):
                 "contract_version": "1.0.0", "request_id": "dangling", "query": "section 2A",
             })
 
+    def test_incomplete_duplicate_and_inflated_postings_fail_closed(self):
+        request = {
+            "contract_version": "1.0.0", "request_id": "bad-postings", "query": "section 2A",
+        }
+        duplicate = json.loads(json.dumps(INDEX))
+        token = next(iter(duplicate["postings"]))
+        duplicate["postings"][token].append(dict(duplicate["postings"][token][0]))
+        with self.assertRaisesRegex(ValueError, "postings do not match"):
+            search(BUILT_CORPUS, duplicate, request)
+
+        inflated = json.loads(json.dumps(INDEX))
+        token = next(iter(inflated["postings"]))
+        inflated["postings"][token][0]["frequency"] += 1
+        with self.assertRaisesRegex(ValueError, "postings do not match"):
+            search(BUILT_CORPUS, inflated, request)
+
+        omitted = json.loads(json.dumps(INDEX))
+        del omitted["postings"][next(iter(omitted["postings"]))]
+        with self.assertRaisesRegex(ValueError, "postings do not match"):
+            search(BUILT_CORPUS, omitted, request)
+
+    def test_fabricated_posting_token_fails_closed(self):
+        fabricated = json.loads(json.dumps(INDEX))
+        fabricated["postings"]["fabricated-token"] = [{
+            "document_id": BUILT_CORPUS["provisions"][0]["id"],
+            "field": "text",
+            "frequency": 1,
+        }]
+        with self.assertRaisesRegex(ValueError, "postings do not match"):
+            search(BUILT_CORPUS, fabricated, {
+                "contract_version": "1.0.0", "request_id": "fabricated", "query": "section 2A",
+            })
+
     def test_unicode_lowercase_normalisation_matches_browser_contract(self):
         # Unicode lowercase preserves ß; full case-folding would expand it to "ss".
         self.assertEqual(tokenize("Straße STRASSE"), ["straße", "strasse"])
