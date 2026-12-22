@@ -114,3 +114,10 @@ Verification covers the unappointed-person rejection, assistant-clerk alternativ
 Section8ReplacementWarrantClerkDefinitionLink connects the s 8(3) further-warrant issuer to the section 1 definition of “clerk of the court”. It activates only where the complainant files the prescribed affidavit stating that the warrant is required for protection and the existing warrant has been executed and cancelled, or lost or destroyed. The model preserves the appointed assistant-clerk alternative. Verification rejects an unappointed issuer and confirms the no-affidavit boundary.
 
 **Source boundary:** s 8(3) is retained by Act 14 of 2021 s 14; see source/section-8-exact-gazette-collation.md for the section-level amendment operation and commencement. No Magistrates' Courts Act appointment rules are formalised. Exact-head CI passed in run 51039456107 for code commit 3dfefb00904531092db38c6a732a2645361632c5. A5 remains partial.
+
+
+## Section 18A(3) / R.3282 directive 9 clerk-use link — 22 December 2026
+
+The DVA s 1 “clerk of the court” definition is now consumed by the clerk-specific disciplinary route in R.3282 directive 9(1)–(2), implementing DVA s 18A(3). `R3282ClerkDisciplinaryDefinitionLink` ties the qualified person to the same actor represented in the directive 9 disciplinary facts. The link is conditional on the selected role being `.clerkOfCourt`; the distinct court-manager, office-manager and supervisor roles do not inherit the clerk qualification. Verification rejects an unappointed clerk, preserves the appointed assistant-clerk route and checks the non-clerk boundary.
+
+The instrument source record identifies directive 9(1)–(2) and the statutory disciplinary framework. This model does not decide the adequacy or lawfulness of an individual disciplinary outcome, nor does it formalise the Public Service Regulations or Resolution 2 of 1999. R.3282's separate s 18A(2) pre-effect parliamentary-submission evidence remains unresolved (U-015).
