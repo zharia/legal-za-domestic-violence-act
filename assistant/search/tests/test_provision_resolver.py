@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "search"))
 from provision_resolver import resolve_provision
 from jsonschema import Draft202012Validator, FormatChecker
 
-CORPUS = json.loads((ROOT / "corpus" / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
+CORPUS = json.loads((ROOT / "corpus" / "seed" / "dva-full-act-comparison.json").read_text(encoding="utf-8"))
 
 
 class ProvisionResolverTests(unittest.TestCase):
