@@ -338,7 +338,7 @@ example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     f.personWhoMayFurnishInformationInPrivateResidence ∧
     f.reasonableSuspicionAssessment.Determined ∧
     f.reasonableSuspicionAssessment.decisionMaker = .sapsMember :=
-  ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+  ⟨h.2.1,h.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
 
 /-- Regression: the section 3A entry gateway cannot be satisfied
 without the person-who-may-furnish-information being in a private residence. -/
