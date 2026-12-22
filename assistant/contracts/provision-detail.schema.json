@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/legal-za-domestic-violence-act/assistant/contracts/provision-detail.schema.json",
+  "title": "DVA assistant canonical provision detail",
+  "description": "Exact corpus provision and its linked provenance; schema validity does not establish legal correctness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "corpus_version",
+    "provision",
+    "sources",
+    "legal_events"
+  ],
+  "properties": {
+    "corpus_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "provision": {
+      "$ref": "../corpus/schema/corpus.schema.json#/$defs/provision"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../corpus/schema/corpus.schema.json#/$defs/source"
+      }
+    },
+    "legal_events": {
+      "type": "array",
+      "items": {
+        "$ref": "../corpus/schema/corpus.schema.json#/$defs/legalEvent"
+      }
+    }
+  }
+}
