@@ -59,7 +59,7 @@ class SearchEngineTests(unittest.TestCase):
 
     def test_provisional_legal_status_is_carried_to_every_hit(self):
         response = search(BUILT_CORPUS, INDEX, {
-            "contract_version": "1.0.0", "request_id": "status", "query": "reporting",
+            "contract_version": "1.0.0", "request_id": "status", "query": "report",
         })
         self.assertTrue(response["results"])
         self.assertTrue(all(item["legal_review_status"] == "not_independently_reviewed" for item in response["results"]))
