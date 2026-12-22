@@ -61,7 +61,7 @@ Approval of one provision does not certify the corpus as a whole. Corpus-level c
 
 ## 5. Candidate tranche register
 
-The following are review queue entries, not completed reviews:
+The following are review queue entries, not completed reviews. The project-prepared [candidate provision history assessment](PROVISION_HISTORY_ASSESSMENT.md) assembles known instrument chronology and delegated-instrument dependencies; it is a research aid, not a review decision:
 
 | Review ID | Candidate | Source-collation evidence | Commencement evidence | Current disposition |
 |---|---|---|---|---|
