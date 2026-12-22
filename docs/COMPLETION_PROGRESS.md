@@ -3604,3 +3604,15 @@ The validator and schema now enforce exactly 180 ordered specifications. All new
 ### Targeted statutory-definition precision pass — DVAQ-156–158, 165 and 168
 
 After the initial tranche integration, a targeted pass against the official DVA consolidated text refined five case propositions. The definition of emergency monetary relief expressly includes relocation/accommodation expenses and expenses for psychosocial services and counselling suffered before or at the time of the protection order; this is distinguished from compulsory counselling of a respondent. The definition of economic abuse expressly includes unauthorised disposal of household effects or property in which the complainant has an interest. The harassment definition expressly includes non-consensual technological tracking. The related-person abuse definition is now enumerated by its statutory categories. This improves source fidelity without changing the 180-case count or provisional legal-review status.
+
+
+### CI and deployment verification — DVAQ-141–DVAQ-180
+
+The integrated tranche and targeted statutory-definition refinements passed the complete GitHub Pages workflow on commit `4fbeb812f80392c3a662eede9225c08a2182723b`, run [214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51180464818).
+
+Both jobs completed successfully:
+
+- `validate-and-build`: benchmark validator, corpus integrity and deterministic-build tests, search/resolver/benchmark regressions, static Pages artifact tests, legal-guidance route tests, browser-native acceptance, cross-runtime parity, labelled retrieval evaluation, production asset/provenance verification and Chromium site acceptance.
+- `deploy`: GitHub Pages deployment completed successfully.
+
+No workflow step failed. The validator now checks exactly 180 ordered individual specifications, while retaining the 400-question corpus, 20 categories and all 400 rubric mappings. The structural validator does not establish legal correctness; independent South African legal-practitioner review remains outstanding.
