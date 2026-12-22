@@ -307,10 +307,17 @@ def Section4AClerkAdministrationCompliant
 subject to the prescribed manner; this is not a general entry power. -/
 structure Section4AExecutionFacts where
   noticeDirectsVisitOrEntry : Prop
+  noticeDirectsEntryUnderSection4A7c : Prop
+  memberActuallyEntersJointResidence : Prop
+  memberPreventedFromSeeingComplainant : Prop
   memberExecutesInPrescribedManner : Prop
 
 def Section4AExecutionCompliant (f : Section4AExecutionFacts) : Prop :=
-  f.noticeDirectsVisitOrEntry → f.memberExecutesInPrescribedManner
+  (f.noticeDirectsVisitOrEntry → f.memberExecutesInPrescribedManner) ∧
+  (f.memberActuallyEntersJointResidence →
+    (f.noticeDirectsVisitOrEntry ∧
+      f.noticeDirectsEntryUnderSection4A7c ∧
+      f.memberPreventedFromSeeingComplainant))
 
 /-- Section 4A(11): at expiry, the station commander or delegate must file
 the prescribed report with the clerk in the prescribed manner. -/
