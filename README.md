@@ -71,6 +71,9 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_IMPLEMENTATION_PLAN.md` — dependency-ordered sprint plan, deliverables, acceptance gates and initial status for implementing the browser-local assistant.
 - `docs/assistant/REPOSITORY_BASELINE.md` — bounded repository/deployment reconnaissance, source-readiness inventory and initial corpus tranche rationale.
 - `assistant/corpus/schema/corpus.schema.json` — initial versioned corpus contract; schema validity is not legal verification.
+- `assistant/corpus/validate_corpus.py` and `assistant/corpus/tests/` — schema and cross-record integrity validator with negative tests.
+- `assistant/corpus/requirements.txt` — pinned build-time JSON Schema validation dependency.
+- `.github/workflows/assistant-corpus.yml` — independent CI validation for assistant corpus changes.
 - `assistant/corpus/seed/dva-inserted-provisions.json` — source-collated candidate records for DVA sections 2A, 2B and 3A, with explicit temporal and legal-review limitations.
 - `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
