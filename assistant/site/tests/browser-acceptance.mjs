@@ -120,6 +120,7 @@ try {
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     const first = page.locator("#results .result").first();
+    assert.doesNotMatch(await first.locator("h3").innerText(), /1\. Definitions — 1\. Definitions/);
     const definitions = first.locator(".match-passage.definition");
     assert.ok(await definitions.count() >= 1, "the exact statutory definition must be surfaced");
     assert.match(await first.locator(".match-passage.definition .passage-label").first().innerText(), /statutory definition — harassment/i);
