@@ -44,6 +44,7 @@ const report = {
   timings_ms: {},
   accessibility: [],
   external_requests: [],
+  model_runtime_requests: [],
   console_errors: [],
   page_errors: [],
 };
@@ -69,10 +70,18 @@ async function scanAccessibility(page, label) {
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  let modelInvocationStarted = false;
   page.on("console", (message) => { if (message.type() === "error") report.console_errors.push(message.text()); });
   page.on("pageerror", (error) => report.page_errors.push(error.message));
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== origin) report.external_requests.push(request.url());
+    const url = new URL(request.url());
+    if (url.origin !== origin) {
+      if (modelInvocationStarted && ["cdn.jsdelivr.net", "huggingface.co", "hf.co"].includes(url.hostname)) {
+        report.model_runtime_requests.push(request.url());
+      } else {
+        report.external_requests.push(request.url());
+      }
+    }
   });
 
   await check("desktop boot and corpus integrity", async () => {
@@ -104,6 +113,19 @@ try {
     assert.equal(await page.locator("#ask-slm").isEnabled(), true);
     await scanAccessibility(page, "search results and provision detail");
     await page.screenshot({ path: path.join(reportDir, "desktop-provision-detail.png"), fullPage: true });
+  });
+
+  await check("optional SLM failure leaves deterministic search usable", async () => {
+    modelInvocationStarted = true;
+    await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort("blockedbyclient"));
+    await page.locator("#ask-slm").click();
+    await page.locator("#slm-status").filter({ hasText: "Local SLM unavailable" }).waitFor();
+    assert.match(await page.locator("#slm-status").innerText(), /Deterministic search remains available/);
+    assert.ok(report.model_runtime_requests.some((url) => url.includes("cdn.jsdelivr.net")));
+    await page.unroute("https://cdn.jsdelivr.net/**");
+    await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
   });
 
   await check("no-results recovery", async () => {
