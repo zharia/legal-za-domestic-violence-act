@@ -3317,3 +3317,8 @@ Established the first machine-readable candidate benchmark at `assistant/benchma
 ## 22 December 2026 — F-15 section 4A sworn-information provenance
 
 The section 4A(6) notice gateway now requires the court's joint-residence and personal-safety assessments to reference the same information record identified as having been provided on oath or affirmation. Added a projection theorem and positive/negative regressions for shared versus mismatched record identities. Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf`, `e4cb8de228b8e8b8a59e28ab0daacc06c9018222`. Exact-head CI [51171575936](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171575936) passed all configured checks. This improves provenance linkage but does not establish the factual sufficiency of the information or close F-02.
+
+
+## 22 December 2026 — F-16 section 4A(12) conditional national instructions
+
+Corrected the National Commissioner duty so consultation with the Justice Director-General remains mandatory, but instruction issuance is required only where national instructions are necessary. The model explicitly attributes both offices and requires consultation to precede any necessary issuance. Added positive and negative regressions, including the no-instructions-necessary case. Code commits: `85c65da4f289aac3b90283443f197b01422c929f`, `c99789d9359e6543dcc76e95f15a713d76b8b12f`. Exact-head CI pending.
