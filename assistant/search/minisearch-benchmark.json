@@ -35,7 +35,7 @@
     },
     {
       "id": "fuzzy-private-residence",
-      "query": "privat residense",
+      "query": "prvate residnce",
       "expected_top": "DVA-116-1998-s3A-v2023-04-14",
       "class": "fuzzy"
     },
