@@ -73,3 +73,8 @@ No JavaScript runtime, frontend package manager, static-site generator, test run
 **Remaining verification limitation:** confirm the complete repository tree and hosting/deployment settings from a local checkout or an exhaustive repository-tree API before creating or wiring frontend assets.
 
 **Sprint 1 entry:** the source-collated candidate tranche can be used to define the corpus contract and fixture, but cannot be labelled legally reviewed or current. The schema and seed data must encode that limitation rather than erase it.
+
+
+### Superseding corpus scope decision — 22 December 2026
+
+The original three-provision candidate tranche remains useful as a record of exact source collation for ss 2A, 2B and 3A, but it is no longer the browser assistant's default corpus. The assistant now builds from `assistant/corpus/seed/dva-full-act-comparison.json`, which covers 38 searchable units across the full Act structure in the repository's SAFLII comparison transcription. This changes retrieval coverage only; it does not close A1 or convert the secondary transcription into an authoritative consolidation. The source review and legal-currentness limitations above continue to apply.
