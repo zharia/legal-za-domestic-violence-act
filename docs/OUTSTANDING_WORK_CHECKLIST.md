@@ -704,6 +704,6 @@ Implemented DvaServiceActorDefinitionLink and the section 5 and section 6 consum
 
 Regressions reject an unappointed sheriff and a peace officer not identified by the court; projection tests preserve actor qualification on the s 5/s 6 paths; a section 6 negative case proves the administration predicate fails when the authorised-actor condition is absent.
 
-**Verification:** code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; Lean CI run 51036752145 was in progress when this entry was written. Do not treat the increment as verified until that exact-commit run completes successfully.
+**Verification:** code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; Lean CI run [51036752145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51036752145) completed successfully on the exact code commit. Build, proof-hole scan, whitespace check, Lake resolution and executable model inventory all passed.
 
 **Boundary:** this closes only the model connection for the section 5(3)(a) and section 6(5) service events. The section 13 source rule and the section 1 incorporated external qualification rules remain bounded external evidence inputs. This does not close the full A5 use reconciliation, E2 currency, A1 source reconciliation, A3 section 6A commencement evidence or independent legal review.
