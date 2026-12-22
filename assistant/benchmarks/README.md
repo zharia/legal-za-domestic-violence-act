@@ -102,3 +102,17 @@ The 2026 amendment is material to digital application/signature questions. The c
 ## Future extensions
 
 Workplace/education, sexual/reproductive abuse, cross-border mobility, property-specific disputes, family-law interfaces and institutional complaint pathways remain candidate specialist suites. They should be added as distinct, versioned expansions if empirical evidence or evaluation failures justify them.
+
+
+## Individual expected-answer specifications — v0.1.0
+
+The first question-specific specification increment is [domestic-violence-case-specifications-v0.1.json](./domestic-violence-case-specifications-v0.1.json), governed by [domestic-violence-case-specifications.schema.json](./schema/domestic-violence-case-specifications.schema.json).
+
+- Individually specified: **DVAQ-001–DVAQ-010** (recognition, definitions and scope).
+- Each case records a provisional expected-answer synthesis, mandatory answer elements, exact section 1 definition locators, official primary-source URLs, boundary tests, facts that may require clarification, and common failure modes.
+- Primary source base: the official Justice consolidated Domestic Violence Act updated to GG 48419 (14 April 2023), read with the Domestic Violence Amendment Act 14 of 2021 and its relevant commencement status.
+- The specifications distinguish statutory category elements, the domestic-relationship threshold, and separate criminal-law questions. They also preserve category-specific repetition requirements rather than imposing a universal rule.
+- **Maturity:** primary-source checked at the section 1 level, but still provisional and not reviewed by a South African legal practitioner. This does not certify exhaustive currentness, judicial interpretation or legal correctness.
+- The remaining **390** cases are still category-profile mappings only. Do not treat them as individually answer-keyed.
+
+The structural validator now requires exactly these ten individually specified IDs, non-empty answer/rubric fields, declared primary-source references and explicit legal-review gates. It does not assess whether a legal proposition is correct.
