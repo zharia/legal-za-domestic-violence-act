@@ -211,6 +211,7 @@ structure Section8BreachAssessmentFacts where
   memberImmediatelyArrestsRespondent : Prop
   insufficientGroundsForArrest : Prop
   prescribedWrittenNoticeHandedToRespondent : Prop
+  prescribedWrittenNoticeImmediatelyHandedToRespondent : Prop
   respondentIdentityAndAppearanceParticularsIncluded : Prop
   noticeImportExplainedAndCertified : Prop
   duplicateOriginalImmediatelyForwardedToClerk : Prop
@@ -226,6 +227,7 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
           f.memberImmediatelyArrestsRespondent) ∧
         (f.insufficientGroundsForArrest →
           (f.prescribedWrittenNoticeHandedToRespondent ∧
+            f.prescribedWrittenNoticeImmediatelyHandedToRespondent ∧
             f.respondentIdentityAndAppearanceParticularsIncluded ∧
             f.noticeImportExplainedAndCertified ∧
             f.duplicateOriginalImmediatelyForwardedToClerk)) ∧
