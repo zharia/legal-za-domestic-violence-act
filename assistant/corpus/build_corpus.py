@@ -80,7 +80,7 @@ def build_artifacts(corpus: dict[str, Any], schema: dict[str, Any], source_revis
     corpus_asset = f"releases/{release_id}/corpus.json"
     index_asset = f"releases/{release_id}/search-index.json"
     manifest = {
-        "manifest_version": "1.1.0",
+        "manifest_version": "1.2.0",
         "builder_version": BUILD_VERSION,
         "asset_contract_version": "1.0.0",
         "assets": {
