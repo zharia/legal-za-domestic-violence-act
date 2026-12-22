@@ -3629,3 +3629,10 @@ The source pass addressed DVA ss1, 4, 5A, 5B, 7, 8, 10, 14, 17–19; Protection 
 The tranche distinguishes specified-part and whole-residence exclusion; rent/mortgage obligations from emergency monetary relief; protective terms from property-title adjudication; statutory third-party actor attribution from mere account association; court-directed provider orders from direct takedown requests; threats from completed intimate-image disclosure offences; and administrative complaints from judicial appeal/review.
 
 The specification file is version 0.7.0. Schema and validator enforce exactly 220 ordered individual cases. The 400-question corpus and 400 rubric mappings remain unchanged. Legal review remains outstanding.
+
+
+### Commencement audit correction — DVAQ-218 (Cybercrimes Act evidence preservation)
+
+A targeted source check found that Proclamation R.42, Government Gazette 45562 (30 November 2021), excluded Cybercrimes Act sections 41–44 from the provisions commenced on 1 December 2021. These provisions cover expedited preservation, preservation of evidence and disclosure directions. The audit did not confirm a later commencement proclamation. DVAQ-218 has therefore been corrected: it no longer implies that these sections are available operative powers. It distinguishes SAPS reporting and investigative assessment from the DVA court-controlled subpoena (s5A) and electronic-service-provider direction (s5B) mechanisms. Cybercrimes Act s16, relied upon for non-consensual intimate-image disclosure, was part of the commenced Chapter 2 provisions.
+
+The authority register now records Proclamation R.42 and the commencement caveat. This is a material legal-currentness correction, not a change to corpus counts.

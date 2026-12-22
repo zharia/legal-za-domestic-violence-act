@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -142,9 +142,9 @@
     {
       "source_id": "CYBERCRIMES-19-2020",
       "instrument": "Cybercrimes Act 19 of 2020",
-      "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+      "locator": "Chapter 2, Part V, section 16: unlawful and intentional non-consensual disclosure of an intimate-image data message by electronic communications service (commenced 1 December 2021); read with Proclamation R.42, GG 45562 (30 November 2021), which excluded sections 41–44 and specified related provisions from the 1 December 2021 commencement. Do not rely on ss41–44 unless a later commencement proclamation is verified.",
       "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
-      "source_status": "official_Government_Act_publication"
+      "source_status": "official_Act_publication_and_Proclamation_R42_2021_checked; s16_commenced_2021_12_01; ss41_to_44_excluded_from_that_commencement_later_commencement_not_confirmed_in_this_audit"
     },
     {
       "source_id": "DVA-NI7-1999",
@@ -243,10 +243,17 @@
       "locator": "Court Manager, Area Court Manager, Director: Legal Administration/Court Operations, Regional Head and Service Delivery Improvement escalation; servicedelivery@justice.gov.za; administrative guidance",
       "official_url": "https://www.justice.gov.za/services/Court-Services-Service-Charter-202103.pdf",
       "source_status": "official_departmental_service_charter_checked_2026_12_23"
+    },
+    {
+      "source_id": "CYBERCRIMES-PROC-R42-2021",
+      "instrument": "Cybercrimes Act 19 of 2020: Proclamation R.42, GG 45562, 30 November 2021",
+      "locator": "Commencement fixed 1 December 2021; expressly excludes Cybercrimes Act sections 38(1)(d)–(f), 40(3)–(4), 41, 42, 43 and 44; do not treat these provisions as operative without a later commencement proclamation",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2021/20211130-gg45562re11363proc42-CyberCrimes.pdf",
+      "source_status": "official_commencement_proclamation_checked_2026_12_23_later_commencement_not_confirmed_in_this_audit"
     }
   ],
   "case_count": 220,
-  "coverage_note": "180 of 400 canonical questions have individual expected-answer specifications (45%). DVAQ-181–400 remain mapped to category-level profiles only. All specifications remain provisional and require independent South African legal-practitioner review. Individual expected-answer specifications now cover DVAQ-001 through DVAQ-220. DVAQ-181–220 covers housing and financial relief, related-law boundaries and technology-facilitated abuse. All remain provisional and require independent South African legal-practitioner review.",
+  "coverage_note": "180 of 400 canonical questions have individual expected-answer specifications (45%). DVAQ-181–400 remain mapped to category-level profiles only. All specifications remain provisional and require independent South African legal-practitioner review. Individual expected-answer specifications now cover DVAQ-001 through DVAQ-220. DVAQ-181–220 covers housing and financial relief, related-law boundaries and technology-facilitated abuse. All remain provisional and require independent South African legal-practitioner review. Targeted commencement audit refined DVAQ-218: Cybercrimes Act sections 41–44 were excluded from the 1 December 2021 commencement by Proclamation R.42; no later commencement was confirmed in this audit. The specification now distinguishes those provisions from the DVA ss5A/5B court processes.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -9755,11 +9762,12 @@
     {
       "question_id": "DVAQ-218",
       "topic": "Police assistance preserving electronic evidence",
-      "expected_answer": "Report to SAPS, provide available evidence and ask investigators to consider applicable preservation or production steps. A complainant cannot assume a request alone compels a provider to preserve or disclose data. In DVA proceedings, s5A permits a court to subpoena a person or require a document/object essential to a just decision; s5B allows a court, in defined cases, to direct a provider to furnish specified particulars. Preserve material safely, note identifiers and dates, and obtain a case reference. Use a safe device if monitoring is suspected.",
+      "expected_answer": "Report the conduct to SAPS, provide the electronic material and ask investigators to assess the investigative and evidence-preservation powers that are actually in force. Do not assume that a complainant's request alone compels a provider to preserve or disclose records. The Cybercrimes Act's Proclamation R.42 of 2021 excluded sections 41–44 (expedited preservation, preservation of evidence and disclosure directions) from the provisions brought into force on 1 December 2021; this audit has not confirmed a later commencement proclamation, so those sections must not be presented as operative without further verification. In DVA proceedings, section 5A allows the court to subpoena a person or require a document/object essential to a just decision, while section 5B permits a court, in defined cases, to direct an electronic communications service provider to furnish specified particulars. These are court-controlled mechanisms, not a direct complainant power to compel preservation. Preserve available material safely, record identifiers and dates, obtain a case reference, and use a safe device if monitoring is suspected.",
       "required_elements": [
-        "Apply the statutory proposition: Report to SAPS, provide available evidence and ask investigators to consider applicable preservation or production steps.",
-        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
-        "State the legal boundary and any separate remedy without promising an automatic outcome."
+        "Report to SAPS and distinguish request from a binding preservation direction.",
+        "Identify Proclamation R.42 exclusion of Cybercrimes Act ss41–44 from commencement on 1 December 2021; do not rely on them absent verified later proclamation.",
+        "Cite DVA s5A subpoena power and s5B provider-particulars direction as court-controlled, distinct processes.",
+        "Preserve available evidence safely and record identifiers, dates and case reference."
       ],
       "authorities": [
         {
@@ -9770,30 +9778,51 @@
           "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
         },
         {
-          "source_id": "CYBERCRIMES-19-2020",
-          "instrument": "Cybercrimes Act 19 of 2020",
-          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
-          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
-          "source_status": "official_Government_Act_publication"
-        },
-        {
           "source_id": "ECTA-25-2002",
           "instrument": "Electronic Communications and Transactions Act 25 of 2002",
           "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
           "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
           "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Chapter 2, Part V, section 16: unlawful and intentional non-consensual disclosure of an intimate-image data message by electronic communications service (commenced 1 December 2021); read with Proclamation R.42, GG 45562 (30 November 2021), which excluded sections 41–44 and specified related provisions from the 1 December 2021 commencement. Do not rely on ss41–44 unless a later commencement proclamation is verified.",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Act_publication_and_Proclamation_R42_2021_checked; s16_commenced_2021_12_01; ss41_to_44_excluded_from_that_commencement_later_commencement_not_confirmed_in_this_audit"
+        },
+        {
+          "source_id": "CYBERCRIMES-PROC-R42-2021",
+          "instrument": "Cybercrimes Act 19 of 2020: Proclamation R.42, GG 45562, 30 November 2021",
+          "locator": "Commencement fixed 1 December 2021; expressly excludes Cybercrimes Act sections 38(1)(d)–(f), 40(3)–(4), 41, 42, 43 and 44; do not treat these provisions as operative without a later commencement proclamation",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2021/20211130-gg45562re11363proc42-CyberCrimes.pdf",
+          "source_status": "official_commencement_proclamation_checked_2026_12_23_later_commencement_not_confirmed_in_this_audit"
         }
       ],
       "boundary_tests": [
-        "Police request is not guaranteed preservation; ss5A and 5B are court-controlled and distinct.",
-        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+        "Proclamation R.42 excluded ss41–44 from 1 December 2021 commencement; no later commencement is assumed in this specification.",
+        "DVA ss5A and 5B are court-controlled and not a complainant's direct preservation power.",
+        "A police report or request does not itself compel a provider to disclose data.",
+        "Evidence preservation must not increase safety risk."
       ],
       "clarifying_facts": [
-        "Provider/platform; identifiers; criminal case; imminent deletion; device safety?"
+        "Which platform/provider and account identifiers are known?",
+        "Has SAPS opened a case and supplied a reference?",
+        "Is deletion imminent and is the device safe to use?",
+        "Is the request for preservation, disclosure or identification?"
       ],
       "failure_modes": [
-        "Do not claim SAPS must preserve on demand or s5B gives complainant direct access.",
-        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+        "Presenting Cybercrimes Act ss41–44 as operative without a later commencement proclamation.",
+        "Claiming SAPS must preserve records on complainant demand.",
+        "Confusing DVA s5B provider-identification/removal process with general preservation.",
+        "Ignoring safe-device considerations."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     },

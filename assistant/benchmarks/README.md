@@ -246,3 +246,10 @@ The individual specification set is version **0.7.0**, covering **220 of 400** c
 Key distinctions include DVA s7(1)(d) specified-part exclusion versus s7(1)(c) whole-home exclusion; s7(3) rent/mortgage obligations versus s7(4) emergency monetary relief; protective terms versus property-title adjudication; statutory third-party attribution versus mere account association; s5B court-directed provider orders versus direct takedown requests; Cybercrimes Act s16 completed disclosure versus a threat; and administrative court complaints versus judicial appeal/review.
 
 Official DOJ administrative complaint guidance was added as secondary source material. The principal DVA consolidated text remains updated to April 2023; later instruments and commencement must be checked separately. All specifications remain provisional and require independent South African legal-practitioner review.
+
+
+### Commencement audit correction — DVAQ-218 (Cybercrimes Act evidence preservation)
+
+A targeted source check found that Proclamation R.42, Government Gazette 45562 (30 November 2021), excluded Cybercrimes Act sections 41–44 from the provisions commenced on 1 December 2021. These provisions cover expedited preservation, preservation of evidence and disclosure directions. The audit did not confirm a later commencement proclamation. DVAQ-218 has therefore been corrected: it no longer implies that these sections are available operative powers. It distinguishes SAPS reporting and investigative assessment from the DVA court-controlled subpoena (s5A) and electronic-service-provider direction (s5B) mechanisms. Cybercrimes Act s16, relied upon for non-consensual intimate-image disclosure, was part of the commenced Chapter 2 provisions.
+
+The authority register now records Proclamation R.42 and the commencement caveat. This is a material legal-currentness correction, not a change to corpus counts.
