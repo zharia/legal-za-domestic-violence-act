@@ -25,7 +25,7 @@ def build_packet(reviewer_id, source=None):
     for case in data["cases"]:
         query = case["query"]
         cases.append({
-            "case_id": case["id"],
+            "case_id": "case-" + sha256_text(data["dataset_version"] + ":" + case["id"])[:12],
             "language": case["language"],
             "query_text": query,
             "query_text_sha256": sha256_text(query),
@@ -79,7 +79,7 @@ def validate_packet(packet, source=POOL):
     source_hash = hashlib.sha256(raw).hexdigest()
     if packet.get("source_pool_sha256") != source_hash:
         errors.append("source_pool_sha256 does not match the current frozen query pool")
-    source_cases = {item["id"]: item for item in json.loads(raw)["cases"]}
+    source_cases = {("case-" + sha256_text(json.loads(raw)["dataset_version"] + ":" + item["id"])[:12]): item for item in json.loads(raw)["cases"]}
     ids = set()
     for case in packet.get("cases", []):
         cid = case.get("case_id", "<missing>")
@@ -110,8 +110,13 @@ def validate_packet(packet, source=POOL):
                 errors.append(f"{cid}: source_locator required for relevant provision")
         if case.get("language") in {"af", "zu"} and case.get("language") not in reviewer.get("language_competence", []):
             errors.append(f"{cid}: reviewer competence for {case.get('language')} must be recorded")
-        if cid.startswith("temporal-") and (not case.get("temporal_as_of") or not case.get("applicable_version")):
-            errors.append(f"{cid}: temporal_as_of and applicable_version are required")
+        if source_case and source_case["id"].startswith("temporal-"):
+            if not case.get("temporal_as_of") or not case.get("applicable_version"):
+                errors.append(f"{cid}: temporal_as_of and applicable_version are required")
+            try:
+                date.fromisoformat(case.get("temporal_as_of", ""))
+            except ValueError:
+                errors.append(f"{cid}: temporal_as_of must be ISO YYYY-MM-DD")
     if ids != set(source_cases):
         errors.append("packet case IDs do not exactly match the frozen query pool")
     if len(ids) != 24:
