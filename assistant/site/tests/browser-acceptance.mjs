@@ -163,6 +163,7 @@ try {
     assert.ok(steps.some(value => /protection order/i.test(value)));
     assert.ok(steps.some(value => /interim and final-order/i.test(value)));
     const citationLabels = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citationLabels.every(value => !/^(.*) — \\1$/.test(value)), "citation labels must not repeat identical provision path and heading");
     for (const required of ["1. Definitions", "2. Duty to assist", "4. Application", "5. Consideration", "6. Issuing", "7. Court’s powers", "8. Warrant"]) {
       assert.ok(citationLabels.some(value => value.includes(required)), "missing route citation: " + required);
     }
@@ -174,6 +175,7 @@ try {
     await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Application for protection order/i);
+    assert.doesNotMatch(await page.locator("#detail-content h2").innerText(), /—\\s*4\\. Application for protection order/i);
     await scanAccessibility(page, "synthesized harassment answer");
     await page.screenshot({ path: path.join(reportDir, "harassment-question-answer.png"), fullPage: true });
   });
