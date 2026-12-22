@@ -123,7 +123,7 @@ The exact code/regression head `491402d6fa5972277e92c3fae289536733141289` passed
 
 ## Finding F-07 — duplicate section 3A model omitted the location target
 
-**Severity: High — corrected in code; exact-head CI pending.**
+**Severity: High — corrected in code and exact-head CI-verified.**
 
 The Whole-Act module maintained a second `EvidenceEntryAssessment`/`EvidenceEntryCompliant` structure instead of reusing the operative section 3A model. This duplicate required a necessity assessment even when no force was used, but did not encode the refusal/resistance conditions now represented by the operative model. Its verification example merely projected those duplicate fields, so it did not test the actual section 3A entry predicate.
 
@@ -137,7 +137,7 @@ Code commits:
 - `8b99342c446b34dfe92c09639a6697a7c87b3398` — regression projection index correction.
 - `6569862fa92165a492b77ba02f95d3fb458620a7` — regression suite (subsequently corrected by the index commit above).
 
-Exact-head CI is pending. F-07 is not closed until the final code head passes both the aggregate build and executable inventory.
+The final corrected code/regression head `8b99342c446b34dfe92c09639a6697a7c87b3398` passed the aggregate build and executable inventory in [run 51166669733](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51166669733). F-07 is closed for this model consolidation and gateway.
 
 
 ### F-07 verification result
@@ -147,7 +147,7 @@ The final corrected code/regression head `8b99342c446b34dfe92c09639a6697a7c87b33
 
 ## Finding F-08 — section 17(3) actor-specific penalty was not connected to the actor
 
-**Severity: Medium — corrected in code and regression suite; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression suite and exact-head CI.**
 
 The section 17(3) model distinguished service-provider and employee actors in the offence facts, while the penalty was held in two disconnected constants. The offence predicate itself correctly applies the common section 5B(11)(a)–(d) offence routes to either actor class: section 17(3) differentiates the penalty, not the underlying offence elements. The defect was that no actor-indexed penalty function tied the selected actor to the correct statutory consequence.
 
@@ -155,4 +155,4 @@ The section 17(3) model distinguished service-provider and employee actors in th
 
 **Primary source:** Act 14 of 2021, s 22 substituting DVA s 17(3), official Government Gazette 45824, p 56 ([Justice-hosted Gazette PDF](https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=28)). The same actor split appears in the official Justice consolidation.
 
-Code change: pending commit. Exact-head CI is pending; F-08 remains open until the complete Lean build and executable inventory pass.
+Code commits: `06cf67d619dc4d463211c85f3fb34ba8edd4d2a4` (actor-indexed penalty model), `d634e613378fc66e40939938be203f4413d3e0eb` (regressions), and `c35d8aee490f915c891d822b471ab3635ca12dc2` (proof-tactic correction). The first exact-head attempt [51168134200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168134200) exposed two proof-script failures in the new compound assertions; the underlying Offences module and aggregate build succeeded. Replaced reflexivity with simplification for the compound propositions. The corrected exact-head run [51168353561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168353561) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. F-08 is closed for the actor-specific penalty mapping.
