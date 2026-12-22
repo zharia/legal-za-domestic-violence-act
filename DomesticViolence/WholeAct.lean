@@ -1,4 +1,5 @@
 import DomesticViolence.Institutions
+import DomesticViolence.ArrestAndEntry
 import DomesticViolence.Reporting
 import DomesticViolence.Definitions
 import DomesticViolence.Application
@@ -452,6 +453,66 @@ theorem section13_peace_officer_route_requires_statutory_qualification
 
 
 
+/-- Section 3(1)-(2): the same peace officer represented by the
+arrest facts must satisfy the section 1 incorporated definition. The two
+arrest thresholds remain separate and are exposed as separate linked
+predicates below. -/
+structure Section3ArrestDefinitionLink where
+  facts : Section3ArrestFacts
+  qualification : PeaceOfficerQualification
+  samePeaceOfficerAsArrestFacts : Prop
+
+def Section3ArrestDefinitionLinkedCompliant
+    (link : Section3ArrestDefinitionLink) : Prop :=
+  (link.facts.peaceOfficer → link.samePeaceOfficerAsArrestFacts) ∧
+    (link.samePeaceOfficerAsArrestFacts →
+      IsDvaPeaceOfficer link.qualification)
+
+def Section3MayArrestDefinitionLinkedPermitted
+    (link : Section3ArrestDefinitionLink) : Prop :=
+  Section3MayArrest link.facts ∧
+    Section3ArrestDefinitionLinkedCompliant link
+
+def Section3MustArrestDefinitionLinkedRequired
+    (link : Section3ArrestDefinitionLink) : Prop :=
+  Section3MustArrest link.facts ∧
+    Section3ArrestDefinitionLinkedCompliant link
+
+theorem section3_discretionary_arrest_requires_qualified_peace_officer
+    (link : Section3ArrestDefinitionLink)
+    (h : Section3MayArrestDefinitionLinkedPermitted link) :
+    IsDvaPeaceOfficer link.qualification :=
+  h.2.2 (h.2.1 h.1.1)
+
+theorem section3_mandatory_arrest_requires_qualified_peace_officer
+    (link : Section3ArrestDefinitionLink)
+    (h : Section3MustArrestDefinitionLinkedRequired link) :
+    IsDvaPeaceOfficer link.qualification :=
+  h.2.2 (h.2.1 h.1.1)
+
+/-- Section 3(3): the responding non-SAPS peace officer who owes the
+assistance duties must be the same person whose section 1 qualification is
+supplied. The non-SAPS and response conditions remain in the source model. -/
+structure Section3AssistanceDefinitionLink where
+  facts : Section3AssistanceFacts
+  qualification : PeaceOfficerQualification
+  samePeaceOfficerAsAssistanceFacts : Prop
+
+def Section3AssistanceDefinitionLinkedCompliant
+    (link : Section3AssistanceDefinitionLink) : Prop :=
+  Section3AssistanceCompliant link.facts ∧
+    (link.facts.peaceOfficer →
+      link.samePeaceOfficerAsAssistanceFacts) ∧
+    (link.samePeaceOfficerAsAssistanceFacts →
+      IsDvaPeaceOfficer link.qualification)
+
+theorem section3_assistance_requires_qualified_peace_officer
+    (link : Section3AssistanceDefinitionLink)
+    (h : Section3AssistanceDefinitionLinkedCompliant link) :
+    IsDvaPeaceOfficer link.qualification :=
+  h.2.2 (h.2.1 h.1.1)
+
+/-- A service event under the Act is performed by one of the three
 /-- A service event under the Act is performed by one of the three
 statutory actors. The selected actor's section 1 qualification is linked to
 the same section 13 service facts; a peace officer additionally requires
