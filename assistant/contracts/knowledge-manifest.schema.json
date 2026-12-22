@@ -137,42 +137,59 @@
       "$ref": "#/$defs/baseAsset"
     },
     "indexAsset": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/baseAsset"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "media_type",
+        "sha256",
+        "size_bytes",
+        "corpus_version",
+        "index_format_version",
+        "analyser"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^releases/[a-f0-9]{64}/[a-z-]+\\.json$"
         },
-        {
+        "media_type": {
+          "const": "application/json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corpus_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index_format_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "analyser": {
           "type": "object",
           "required": [
-            "index_format_version",
-            "analyser"
+            "name",
+            "version"
           ],
+          "additionalProperties": false,
           "properties": {
-            "index_format_version": {
+            "name": {
               "type": "string",
               "minLength": 1
             },
-            "analyser": {
-              "type": "object",
-              "required": [
-                "name",
-                "version"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "version": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
+            "version": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
-      ]
+      }
     }
   }
 }
