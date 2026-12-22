@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages-assistant
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate-and-build:
@@ -65,13 +65,14 @@ jobs:
         run: python assistant/site/build_site.py --output /tmp/pages-site --source-revision "$GITHUB_SHA"
       - name: Verify published asset set and provenance
         run: |
+          test -s /tmp/pages-site/.nojekyll
           test -s /tmp/pages-site/index.html
           test -s /tmp/pages-site/app.mjs
           test -s /tmp/pages-site/search-client.mjs
           test -s /tmp/pages-site/data/corpus.json
           test -s /tmp/pages-site/data/search-index.json
           test -s /tmp/pages-site/data/manifest.json
-          python -c "import json; m=json.load(open('/tmp/pages-site/data/manifest.json')); assert m['source_revision'] == '$GITHUB_SHA'; assert m['currentness_certified'] is False; assert m['legal_review_status'] != 'approved'"
+          python -c "import json; m=json.load(open('/tmp/pages-site/data/manifest.json')); assert m['source_revision'] == '$GITHUB_SHA'; assert m['currentness_certified'] is False; assert m['legal_review_status'] == 'not_independently_reviewed'"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/pages-site
