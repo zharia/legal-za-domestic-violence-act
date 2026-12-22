@@ -16,7 +16,7 @@ The browser and Python engines retain the existing field-weighted BM25-style imp
 - Build an ephemeral in-memory projection from the canonical corpus. Do not alter the corpus or its existing search-index contract.
 - Index heading, provision path and provision text as separate fields with boosts of 3.0, 2.5 and 1.0.
 - Use the same Unicode letter/number token family and lowercase normalisation as the browser search client.
-- Compare exact lexical, prefix-enabled and prefix-plus-fuzzy configurations.
+- Compare exact lexical, prefix-only, fuzzy-only and combined prefix-plus-fuzzy configurations.
 - Keep exact statutory-reference recognition and temporal filtering outside MiniSearch. Exact references receive a strong ranking boost only when the provision path itself matches the parsed section identifier.
 - Report Recall@1, Recall@5, MRR, false-positive rate, class-level pass rate, index build time, serialised index size and per-query latency.
 
