@@ -1452,3 +1452,8 @@ The notice-issuance gateway now requires both court assessment record IDs (joint
 ## Section 4A(12) conditional national-instruction duty — F-16
 
 The National Commissioner must consult the Justice Director-General. The duty to issue national instructions is conditional on such instructions being necessary; where necessary, issuance must follow consultation. The facts now name both responsible offices. Regressions cover consultation without unnecessary issuance, necessary instructions issued after consultation, and failure to issue necessary instructions. Code commits: `85c65da4f289aac3b90283443f197b01422c929f`, `c99789d9359e6543dcc76e95f15a713d76b8b12f`. Exact-head CI [run 51171952417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171952417) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. Source: DVA s 4A(12), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
+
+
+## Section 4A(11) expiry-report submitter identity — F-17
+
+The expiry-report facts now carry a closed `Section4AExpiryReportSubmitter` role type restricted to `stationCommander` or `stationCommanderDelegate`; filing is separately represented and required on expiry, together with prescribed information and manner. Regressions cover both roles and failure to file. Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d`, `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3`. Exact-head CI pending. Source: DVA s 4A(11), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
