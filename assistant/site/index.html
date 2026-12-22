@@ -57,13 +57,13 @@
       <section class="reader" aria-label="Search and provision reader">
         <section class="search-panel" aria-labelledby="search-title">
           <div class="section-heading">
-            <div><p class="kicker">RESEARCH TOOLS</p><h2 id="search-title">Find a provision</h2></div>
+            <div><p class="kicker">RESEARCH TOOLS</p><h2 id="search-title">Ask a legal question</h2></div>
             <span class="local-label"><span class="local-indicator"></span> Searches stay on this device</span>
           </div>
           <form id="search-form">
-            <label for="query">Search by section, phrase or subject</label>
+            <label for="query">Ask in ordinary language, or enter a section or phrase</label>
             <div class="search-row">
-              <input id="query" name="query" type="search" maxlength="2000" placeholder="Try “section 2A” or “reporting”" autocomplete="off" required>
+              <input id="query" name="query" type="search" maxlength="2000" placeholder="What do I do if someone is harassing me?" autocomplete="off" required>
               <button type="submit">Search <span aria-hidden="true">→</span></button>
             </div>
             <div class="search-examples" aria-label="Example searches">
@@ -84,7 +84,7 @@
         </section>
 
         <section class="results-section" aria-labelledby="results-title">
-          <div class="results-heading"><div><p class="kicker">YOUR RESEARCH</p><h2 id="results-title">Search results</h2></div><span id="result-count" class="result-count"></span></div>
+          <div class="results-heading"><div><p class="kicker">YOUR RESEARCH</p><h2 id="results-title">Research answer</h2></div><span id="result-count" class="result-count"></span></div>
           <div id="results" class="results" aria-label="Search results">
             <div class="empty-state"><span class="empty-mark">§</span><h3>Begin with the Act</h3><p>Select a provision from the contents, or search for a section number, phrase or subject. The exact text and its available source records will appear here.</p></div>
           </div>
@@ -92,10 +92,10 @@
 
         <section class="slm-panel" aria-labelledby="slm-title">
           <div class="section-heading">
-            <div><p class="kicker">OPTIONAL LOCAL INFERENCE</p><h2 id="slm-title">Ask the research assistant</h2></div>
+            <div><p class="kicker">OPTIONAL LOCAL INFERENCE</p><h2 id="slm-title">Experimental model draft</h2></div>
             <span class="local-label"><span class="local-indicator"></span> On-device SLM</span>
           </div>
-          <p class="slm-explainer">The small language model first re-ranks up to 20 lexical search candidates, then drafts a source-linked summary from the four strongest passages. It runs in this browser; its weights are downloaded on first use and cached by the browser. Your question and the Act passages are not sent to an inference service.</p>
+          <p class="slm-explainer">The structured legal route above is assembled automatically from curated statutory relationships and exact provision records. This optional experimental model can produce a separate draft for comparison; it is not the primary answer and may omit or misstate legal propositions. It runs in this browser; model weights are downloaded on first use and cached locally.</p>
           <button id="ask-slm" type="button" disabled>Refine and summarise locally</button>
           <p id="slm-status" class="status" role="status" aria-live="polite">Search for a topic first. Local model inference is optional.</p>
           <div id="slm-answer" class="slm-answer" aria-live="polite" hidden></div>
