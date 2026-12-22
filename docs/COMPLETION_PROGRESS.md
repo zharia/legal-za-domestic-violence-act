@@ -3599,3 +3599,8 @@ Expanded the individual expected-answer specifications from 140 to 180 cases (45
 ### Validation maturity
 
 The validator and schema now enforce exactly 180 ordered specifications. All new cases retain `provisional_primary_source_checked_legal_review_required`. The legal sources were checked against official Justice/Government publications and DOJ guidance on 22 December 2026, but source currency, legal interpretation, evidential admissibility and factual application still require independent South African legal-practitioner review. No gold-standard answer key or legal certification is claimed.
+
+
+### Targeted statutory-definition precision pass — DVAQ-156–158, 165 and 168
+
+After the initial tranche integration, a targeted pass against the official DVA consolidated text refined five case propositions. The definition of emergency monetary relief expressly includes relocation/accommodation expenses and expenses for psychosocial services and counselling suffered before or at the time of the protection order; this is distinguished from compulsory counselling of a respondent. The definition of economic abuse expressly includes unauthorised disposal of household effects or property in which the complainant has an interest. The harassment definition expressly includes non-consensual technological tracking. The related-person abuse definition is now enumerated by its statutory categories. This improves source fidelity without changing the 180-case count or provisional legal-review status.

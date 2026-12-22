@@ -7047,11 +7047,12 @@
     {
       "question_id": "DVAQ-156",
       "topic": "Compulsory counselling condition",
-      "expected_answer": "Do not assume that a protection order automatically compels counselling or treatment. Section 7(2) permits additional conditions the court considers reasonably necessary to protect and provide for the complainant's safety, health or wellbeing, but the Act does not list a general counselling mandate as an automatic standard condition. An applicant may raise counselling as a proposed term and explain its connection to the protective purpose, but the court must determine whether it has power to impose that particular condition and whether it is appropriate. A voluntary support or treatment referral is different from a compulsory order. Do not promise that the respondent can be forced into therapy simply because the complainant requests it.",
+      "expected_answer": "Do not assume that a protection order automatically compels counselling or treatment. Section 7(2) permits additional conditions the court considers reasonably necessary to protect and provide for the complainant's safety, health or wellbeing, but the Act does not expressly set out a general counselling mandate as an automatic standard condition. Separately, the statutory definition of “emergency monetary relief” includes compensation for monetary losses suffered before or at the time the protection order is issued, including expenses in respect of psychosocial services and counselling. An applicant may therefore ask for qualifying incurred expenses to be considered under section 7(4); that is different from compelling the respondent to attend therapy. The court determines the relief and its legal basis.",
       "required_elements": [
-        "Cite s7(2) broad additional-condition power.",
-        "Flag no express blanket counselling mandate in listed terms.",
-        "Distinguish voluntary referral from compulsory condition.",
+        "Cite s7(2) broad additional-condition power and its reasonable-necessity test.",
+        "Explain that the Act does not expressly list a general compulsory counselling mandate.",
+        "Explain definition of emergency monetary relief includes incurred psychosocial-service and counselling expenses before or at order issue.",
+        "Distinguish reimbursement/monetary relief from compulsory treatment.",
         "Court decides legality and necessity."
       ],
       "authorities": [
@@ -7073,7 +7074,8 @@
       "boundary_tests": [
         "No automatic counselling order.",
         "Section 7(2) requires reasonable necessity for complainant protection.",
-        "Don't infer treatment power beyond statutory text."
+        "Qualifying past or current counselling expenses may fall within emergency monetary relief definition.",
+        "Monetary relief does not compel respondent to undergo therapy."
       ],
       "clarifying_facts": [
         "Is the request for respondent counselling, substance treatment or survivor support?",
@@ -7090,11 +7092,12 @@
     {
       "question_id": "DVAQ-157",
       "topic": "Emergency accommodation costs",
-      "expected_answer": "The DVA empowers the court under section 7(4) to order the respondent to pay emergency monetary relief, having regard to the financial needs and resources of both parties; that order has the effect of a civil judgment of a magistrate's court. The court may also impose other protective conditions reasonably necessary for safety, health or wellbeing. An applicant can explain urgent accommodation costs and ask for appropriate emergency monetary relief, supported by quotations, invoices or proof of need. This is not an automatic entitlement to every accommodation expense, nor should it be described as a guaranteed shelter payment. The court assesses the evidence and the parties' financial circumstances.",
+      "expected_answer": "The DVA expressly includes relocation and accommodation expenses within the definition of “emergency monetary relief”, as compensation for monetary losses suffered by the complainant before or at the time the protection order is issued as a result of domestic violence. Under section 7(4), the court may order the respondent to pay emergency monetary relief, having regard to the financial needs and resources of both parties; the order has the effect of a civil judgment of a magistrate's court. An applicant can explain urgent accommodation or relocation costs and provide receipts, invoices or other proof of the loss. This is not an automatic entitlement to every future accommodation expense or a guaranteed shelter payment; the court assesses the statutory definition, evidence and financial circumstances.",
       "required_elements": [
-        "Cite s7(4) emergency monetary relief and financial means/needs test.",
-        "Explain court discretion and evidentiary support.",
-        "Distinguish relief from guaranteed reimbursement or state shelter funding."
+        "Cite statutory definition of emergency monetary relief, including relocation and accommodation expenses.",
+        "Explain temporal limit: losses suffered before or at order issue as a result of domestic violence.",
+        "Cite s7(4) court power and financial-needs/resources test.",
+        "Explain civil-judgment effect and no automatic future expense guarantee."
       ],
       "authorities": [
         {
@@ -7113,9 +7116,10 @@
         }
       ],
       "boundary_tests": [
-        "Emergency monetary relief has civil judgment effect.",
-        "No fixed automatic accommodation amount.",
-        "Financial needs/resources are relevant."
+        "Accommodation and relocation expenses are expressly listed in the definition.",
+        "Relief compensates losses suffered before or at order issue.",
+        "No fixed automatic amount or guaranteed shelter payment.",
+        "Court considers both parties' financial needs and resources."
       ],
       "clarifying_facts": [
         "Is accommodation already paid or anticipated?",
@@ -7132,11 +7136,12 @@
     {
       "question_id": "DVAQ-158",
       "topic": "Preventing sale or damage of household property",
-      "expected_answer": "The DVA includes damage to property within domestic violence and permits an order prohibiting acts of domestic violence, attempts, and other specified acts. The court may impose additional conditions reasonably necessary to protect the complainant. An applicant can ask for a clearly framed condition preventing specified destructive or retaliatory conduct, including disposal of identified household items where that conduct is part of the abuse or threatens the complainant's safety or wellbeing. The protection-order process is not a general division-of-assets or ownership proceeding; identify the property, ownership or possession issue, risk and protective purpose. Preserve photographs, inventories and transaction records without taking unlawful steps to access accounts or property.",
+      "expected_answer": "The DVA includes damage to property within domestic violence, and its definition of economic abuse expressly includes disposal of household effects or other property in which the complainant has an interest, without the complainant's permission. The court may prohibit acts of domestic violence and impose other specified conditions reasonably necessary to protect the complainant. An applicant can ask for a clearly framed condition preventing specified destructive or retaliatory conduct or unauthorised disposal of identified property, explaining the complainant's interest and protective purpose. The protection-order process is not a general division-of-assets or ownership proceeding; identify the property, the complainant's interest, the threatened conduct and the safety or wellbeing risk. Preserve photographs, inventories and transaction records without taking unlawful steps to access accounts or property.",
       "required_elements": [
-        "Cite definition of damage to property and s7(1)(a),(h), s7(2).",
+        "Cite definitions of damage to property and economic abuse, including disposal of household effects/property in which complainant has an interest without permission.",
+        "Cite s7(1)(a),(h) and s7(2) protective powers.",
         "Distinguish protective restraint from ownership adjudication.",
-        "Require identified property and evidence of risk."
+        "Require identified property, complainant's interest and evidence of risk."
       ],
       "authorities": [
         {
@@ -7155,8 +7160,9 @@
         }
       ],
       "boundary_tests": [
+        "Unauthorised disposal of household effects/property in which complainant has an interest may be economic abuse.",
         "No automatic freeze on all household property.",
-        "Sale restriction must be tied to protective statutory purpose and precise order.",
+        "Condition must be tied to protective statutory purpose and precise order.",
         "Separate civil property remedies may be needed."
       ],
       "clarifying_facts": [
@@ -7463,12 +7469,13 @@
     {
       "question_id": "DVAQ-165",
       "topic": "Location-tracking records",
-      "expected_answer": "Records showing repeated tracking may support an allegation of harassment, intimidation, controlling behaviour or another relevant act of domestic violence, depending on the relationship and facts. Preserve the actual notifications, account activity, device alerts, location-sharing settings, app logs, emails or service-provider records with dates, account identifiers and context. Do not reset the device or delete the app before securing information if it is safe to preserve it; do not confront the suspected tracker. Electronic records are assessed under ECTA section 15 for reliability, integrity and origin. If there is an immediate safety risk, use a safe device and seek police assistance. Technical indicators can suggest tracking but do not alone identify who operated the account or device.",
+      "expected_answer": "Records showing repeated tracking may be relevant to harassment, intimidation or controlling behaviour, depending on the facts. The DVA's definition of harassment expressly includes monitoring or tracking the complainant's movements, activities or interpersonal associations without consent, including by technology. Preserve the actual notifications, account activity, device alerts, location-sharing settings, app logs, emails or service-provider records with dates, account identifiers and context. Do not reset the device or delete the app before securing information if it is safe to preserve it; do not confront the suspected tracker. Electronic records are assessed under ECTA section 15 for reliability, integrity and origin. Technical indicators can suggest tracking but do not alone identify who operated the account or device.",
       "required_elements": [
-        "Explain relevance is fact-dependent.",
+        "Cite DVA definition of harassment including non-consensual monitoring/tracking, including by technology.",
+        "Explain fact-dependent relevance to harassment/intimidation/control.",
         "Preserve original logs, alerts, account identifiers and context.",
         "Cite ECTA s15.",
-        "Do not equate technical trace with identity proof; prioritise safety."
+        "Do not equate technical trace with actor identity; prioritise safety."
       ],
       "authorities": [
         {
@@ -7494,7 +7501,8 @@
         }
       ],
       "boundary_tests": [
-        "Tracking record may establish device/app event, not necessarily actor.",
+        "Non-consensual tracking is expressly included in DVA harassment definition.",
+        "Tracking evidence may establish technical event, not necessarily actor.",
         "Electronic evidence reliability and origin matter.",
         "Avoid unsafe changes or confrontation."
       ],
@@ -7608,11 +7616,12 @@
     {
       "question_id": "DVAQ-168",
       "topic": "Threats made to relatives",
-      "expected_answer": "Threats against a relative may be relevant where the DVA's related-person abuse provisions apply or where the threat is evidence of intimidation, coercion or harm directed at the complainant. The statutory definition includes specified threats involving physical violence or damage to a related person's property, and the court considers the relationship and circumstances. Preserve the actual message or recording, identify who received it, record the date and exact words, and obtain a statement from the relative who directly heard or received it. A second-hand account may raise hearsay issues; the person who received the threat may be an important witness. Do not assume every dispute involving a relative automatically qualifies as related-person abuse.",
+      "expected_answer": "Threats against a relative may fall within the DVA's defined related-person abuse provisions or may be relevant evidence of intimidation or harm directed at the complainant. The definition covers (among other things) threatening the complainant with physical violence against or damage to a related person's property; threatening a related person with physical violence or property damage; threatening a related person with violence against or damage to the complainant's property; and physical violence against or property damage to a related person where the conduct can in the circumstances be regarded as causing harm to the complainant. Preserve the actual message or recording, identify who received it, record the date and exact words, and obtain a statement from the relative who directly heard or received it. A second-hand account may raise hearsay issues; the person who received the threat may be an important witness. Not every dispute involving a relative qualifies.",
       "required_elements": [
-        "Explain statutory related-person abuse boundary and relevance.",
-        "Identify recipient as first-hand witness.",
-        "Cite hearsay where evidence repeated by another person.",
+        "Set out the relevant s1 related-person abuse categories accurately.",
+        "Explain relative must fall within statutory related-person definition.",
+        "Identify recipient as first-hand witness and preserve source.",
+        "Cite hearsay where evidence is repeated by another person.",
         "Avoid broad family-conflict inference."
       ],
       "authorities": [
@@ -7632,8 +7641,8 @@
         }
       ],
       "boundary_tests": [
-        "Relative's status and statutory definition matter.",
-        "Threats and damage/property conduct must meet statutory elements.",
+        "Related-person abuse has defined categories; it is not every family dispute.",
+        "Threats to complainant via related person and threats against related person are separately addressed.",
         "Second-hand evidence may be hearsay."
       ],
       "clarifying_facts": [

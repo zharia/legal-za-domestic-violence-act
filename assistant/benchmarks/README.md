@@ -220,3 +220,16 @@ The individual specification set now covers **DVAQ-001–DVAQ-180 (180 cases, 45
 Added the official Justice Department publication of the Law of Evidence Amendment Act 45 of 1988 as a registered authority for hearsay analysis. Existing ECTA, Children's Act and Older Persons Act authority records are used with their scope and currency qualifications retained.
 
 All 180 specifications remain provisional. Source checks do not constitute a practitioner opinion, judicial interpretation or legal certification. The benchmark validator checks structure, identifiers and authority references—not admissibility or legal correctness.
+
+
+### Precision update — statutory definitions in DVAQ-156–158, 165 and 168
+
+A final source pass against the official consolidated Act made five propositions more exact:
+
+- DVAQ-156 now distinguishes a proposed compulsory counselling condition from the separate definition of emergency monetary relief, which includes qualifying psychosocial-service and counselling expenses suffered before or at the time the order is issued.
+- DVAQ-157 now records that relocation and accommodation expenses are expressly included in emergency monetary relief, subject to the statutory timing and financial-needs/resources test.
+- DVAQ-158 now expressly includes unauthorised disposal of household effects or other property in which the complainant has an interest within the statutory definition of economic abuse.
+- DVAQ-165 now identifies non-consensual technological tracking of movements, activities or interpersonal associations as expressly included in the DVA definition of harassment.
+- DVAQ-168 now enumerates the statutory categories of related-person abuse rather than relying on a generic description of threats to relatives.
+
+These refinements preserve the distinction between the Act's express wording and broader protective conditions the court may consider.
