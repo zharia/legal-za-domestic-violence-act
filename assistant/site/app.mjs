@@ -23,7 +23,7 @@ function corpusWarnings() {
   const sections = corpus.provisions.map((item) => item.provision_path.join(" "));
   return [
     "Research preview only: this corpus is not cleared for production legal use. This is a legal-status warning, not a search-system error; retrieval remains enabled.",
-    "Coverage is limited to " + sections.join(", ") + ". This is not the complete Domestic Violence Act.",
+    "Coverage includes the complete Act structure represented in the repository transcription (" + sections.length + " searchable units, including the long title, preamble, sections, arrangement and Schedule). Most units use a secondary SAFLII comparison text updated 3 April 2024, not an authoritative or certified consolidation.",
     "The corpus has not received independent legal review and its currentness is not certified."
   ];
 }
@@ -41,9 +41,8 @@ function renderResults(response) {
     results.append(element(
       "p",
       "no-results",
-      "No match was found in this " + corpus.provisions.length +
-      "-provision research corpus (" + sections.join(", ") +
-      "). The complete Act is not yet indexed. Try one of those section references or a phrase used in the included provisions."
+      "No match was found in the " + corpus.provisions.length +
+      "-unit Act corpus. The complete Act structure is indexed, but this search is lexical rather than a legal interpretation. Try a section number, heading or phrase from the Act."
     ));
     return;
   }
@@ -128,8 +127,8 @@ form.addEventListener("submit", async (event) => {
     const response = await client.search(request);
     renderResults(response);
     status.textContent = response.results.length
-      ? response.results.length + " matching provision(s) in the current " + corpus.provisions.length + "-provision corpus."
-      : "Search completed: no match in the current " + corpus.provisions.length + "-provision corpus.";
+      ? response.results.length + " matching unit(s) in the complete-Act comparison corpus (" + corpus.provisions.length + " units)."
+      : "Search completed: no match in the complete-Act comparison corpus (" + corpus.provisions.length + " units).";
   } catch (error) {
     status.textContent = "Search could not be completed: " + error.message;
   }
@@ -152,7 +151,7 @@ try {
     })),
     warnings: []
   });
-  status.textContent = "Ready. Showing all " + corpus.provisions.length + " included provisions. Search runs locally in this browser.";
+  status.textContent = "Ready. Showing all " + corpus.provisions.length + " Act units. Search runs locally in this browser.";
 } catch (error) {
   status.textContent = "The assistant is unavailable: " + error.message;
   form.querySelector("button").disabled = true;
