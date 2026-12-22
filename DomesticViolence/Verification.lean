@@ -9296,4 +9296,49 @@ example :
     Section19AInitialFailureReportCompliant,
     Section19AContinuingReportsCompliant]
 
+/-! ## Section 19A(2): Ministerial regulation-reporting regressions -/
+
+/-- The s 19A(2) reporting actor must satisfy the section 1 Minister
+qualification. -/
+example (link : Section19ARegulationReportingDefinitionLink)
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
+    IsDvaMinister link.qualification :=
+  section19a_regulation_reporting_requires_statutory_minister link h
+
+/-- A necessary regulation cannot be reported through an unqualified
+Minister, even if the deadline/report facts are otherwise populated. -/
+example :
+    ¬ Section19ARegulationReportingDefinitionLinkedCompliant
+      { qualification := {
+          cabinetMemberResponsibleForAdministrationOfJustice := False }
+        facts := {
+          regulationNecessaryOrRequiredForImplementation := True
+          submittedToParliamentWithinTwelveMonths := True
+          failureAndReasonsReportedByDeadline := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          laterSubmittedToParliament := True
+          thereafterMade := True }
+        sameMinisterAsResponsibleMinister := True } := by
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied, IsDvaMinister]
+
+/-- If the necessary regulation missed the deadline, a failure report alone
+does not discharge continuing reports after Parliament sets intervals. -/
+example :
+    ¬ Section19ARegulationReportingDefinitionLinkedCompliant
+      { qualification := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        facts := {
+          regulationNecessaryOrRequiredForImplementation := True
+          submittedToParliamentWithinTwelveMonths := False
+          failureAndReasonsReportedByDeadline := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := False
+          laterSubmittedToParliament := True
+          thereafterMade := True }
+        sameMinisterAsResponsibleMinister := True } := by
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied]
+
 end DomesticViolenceAct
