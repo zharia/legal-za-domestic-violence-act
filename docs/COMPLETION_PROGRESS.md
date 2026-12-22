@@ -3457,3 +3457,33 @@ The tranche was checked against the official DVA Amendment Act 14 of 2021 and th
 ### Validator integrity correction — 60-case expansion
 
 During post-commit inspection, a broad textual update had inadvertently altered two unrelated 20-category assertions and left two schema-count constants at their former values. These validator defects were corrected before accepting the tranche. The two additional authority records referenced by the costs and firearm cases were also promoted into the declared authority registry. The validator now preserves the corpus invariants of exactly 20 categories with 20 questions each while independently requiring exactly 60 individual specifications. CI must confirm the corrected validator.
+
+
+## 22 December 2026 — Expanded individual benchmark tranche DVAQ-061–DVAQ-100
+
+Added 40 question-specific expected-answer specifications, expanding the individually specified set from 60 to 100 of the 400 canonical questions (25%). Version 0.4.0 covers:
+
+- 061–070: evidence requirements, absence of eyewitnesses, electronic messages, photographs, incident diaries, medical records, recordings, deleted/controlled devices, child/neighbour witnesses and absence of physical corroboration.
+- 071–080: child applications and protection, exposure to violence, professional/adult reporting duties, older-person/disability reporting, third-party consent, child evidence safeguards and whether reporting causes automatic removal.
+- 081–090: shared-home exclusion and return, lock changes, economic abuse, rent/mortgage and emergency monetary relief, household property, shelters, maintenance proceedings, ownership limits and police accompaniment to collect belongings.
+- 091–100: DVA/PHA distinction, concurrent criminal and protection-order routes, no-criminal-case prerequisite, assault/domestic-violence/breach distinctions, breach arrest, variation/setting aside, appeal/review, complaints about officials, stranger/third-party actor route and support services.
+
+### Source audit additions and legal distinctions
+
+Added official source records for GN R.7372, GG 54519 (17 April 2026), ECTA 25 of 2002, RICA 70 of 2002, Children's Act 38 of 2005, Older Persons Act 13 of 2006, Older Persons Amendment Act 1 of 2025, Maintenance Act 99 of 1998 and Legal Aid SA service guidance.
+
+The 2026 Regulations amendment inserts a definition of “sign” into regulation 1. It includes an initial or name in any font, style or size intended by the person to serve as a signature, and an advanced electronic signature under ECTA. DVAQ-038 was amended to incorporate this current regulation. This is distinct from the 2025 Form 6/Form 6A amendment.
+
+Evidence specifications distinguish ECTA s 15 admissibility/weight of data messages from authenticity, completeness and context. RICA s 4 is expressed narrowly: participant interception is not a general licence for third-party interception and does not protect recordings made for the purpose of committing an offence.
+
+Vulnerable-person reporting specifications distinguish DVA ss 2A and 2B, Children's Act s 110 and currently operative Older Persons Act s 26. Older Persons Amendment Act 1 of 2025 proposes changes to s 26 but official sources still state commencement is to be proclaimed; those changes are not treated as operative as at 22 December 2026.
+
+Financial cases distinguish DVA s 7(3) rent/mortgage obligations linked to shared-residence exclusion from s 7(4) emergency monetary relief and the limited interim maintenance component pending Maintenance Act proceedings. The child-witness specification does not promise intermediary measures in every civil protection-order hearing.
+
+### Validation and maturity
+
+- Expanded specification JSON and schema to exactly 100 ordered cases; schema ID pattern covers DVAQ-001–DVAQ-100.
+- Expanded the standard-library validator to require 100 individual cases while preserving 400 canonical questions and 20 categories × 20.
+- Updated benchmark README and source-currentness register.
+- All 100 remain `provisional_primary_source_checked_legal_review_required`; no independent practitioner review or legal certification is claimed.
+- The remaining 300 remain category-profile mappings only. The 400-question rubric is not an individually answer-keyed gold standard.
