@@ -3708,35 +3708,3 @@ DVAQ-297 now distinguishes a simple clerical error from an error affecting respo
 Added six authority records (CPA, NPA Act, Constitution, POPIA, PAIA and Victims' Charter); advanced the specification file to 0.10.0 and 340 cases; updated schema/validator to enforce DVAQ-001–340 in order; updated README and this ledger.
 
 **Review status:** all 340 remain `provisional_primary_source_checked_legal_review_required`. Structural validation is not legal certification. Independent South African legal-practitioner review remains outstanding.
-
-
-## Individual expected-answer specifications — DVAQ-301–DVAQ-340
-
-Expanded the individual specification set from 300 to **340 of 400 cases (85%)**, version **0.10.0**. The tranche follows canonical order: DVAQ-301–320 (criminal charges, prosecution and criminal procedure) and DVAQ-321–340 (privacy, confidentiality and personal information).
-
-### Criminal-process findings
-
-- Domestic violence is a protective-law concept; it is not one standalone criminal charge automatically covering every DVA-defined act. Specific conduct may separately satisfy offence elements.
-- Protection-order applications and criminal complaints are distinct and may proceed in parallel. A criminal charge is not a prerequisite to DVA relief.
-- DVA s18(1) imposes a limited restriction for specified breach and serious violence/weapon-related offences, subject to DPP authorisation; it is not a blanket bar on prosecutorial withdrawal in every related case.
-- CPA s6 distinguishes withdrawal before plea from stopping a prosecution after plea. The complainant's wishes do not themselves control the State's prosecution.
-- Bail, witness compellability, evidence sufficiency, charging and sentence remain dependent on the exact charge, stage, statutory text and facts.
-
-### Privacy and records findings
-
-- DVA s11 restricts attendance at proceedings to specified persons (subject to court control) and prohibits publication of information that may directly or indirectly identify a party. This is not a universal closed-file rule and does not remove necessary party access.
-- The 2025 Regulations amendment provides that Form 6A personal information is not served on the respondent; it does not make Form 6, orders and every supporting document categorically confidential.
-- POPIA provides qualified duties concerning lawful processing, security, access and correction; PAIA and court-specific procedures govern access subject to statutory exemptions and open-justice principles.
-- DVA s6A's integrated electronic repository was excluded from commencement by Proclamation R.117 of 2023. It is not represented as operational absent a later commencement proclamation.
-- No universal retention period or absolute confidentiality rule is asserted for all court, SAPS or shelter records.
-
-### Files and validation
-
-Added 40 individual specifications with expected-answer propositions, required elements, authority locators, boundary tests, clarifying facts and failure modes. Added authority records for the Criminal Procedure Act, NPA Act, Constitution, POPIA, PAIA and the DVA s6A commencement proclamation. Updated the schema, validator, benchmark README and this progress ledger to version 0.10.0 and exact count 340.
-
-**Maturity:** 340/400 individually specified (85%); 60 remain category-profile-only. Independent South African legal-practitioner review remains outstanding; structural validation is not legal certification.
-
-
-### Targeted statutory precision pass — DVAQ-314–315 and DVAQ-325–327
-
-A post-integration check against the DVA Amendment Act and current consolidated text made two refinements. First, the s17(1)(a) breach penalty is now stated precisely: first conviction, a fine or imprisonment up to five years or both; second or subsequent conviction, a fine or imprisonment up to 10 years. These are statutory maxima, not predictions of sentence. Secondly, DVA ss2A(3)(b) and 2B(3)(b) expressly entitle qualifying functionaries and adult reporters to identity confidentiality unless the interests of justice require otherwise. The corresponding good-faith protections in ss2A(3)(a) and 2B(3)(a) protect against civil, criminal or disciplinary action on the basis of the report. DVAQ-325–327 now distinguish these express reporter protections from s11's party-publication restriction and from absolute anonymity. Source check: official DVA text and Amendment Act. These refinements do not change the 340-case count or provisional review status.
