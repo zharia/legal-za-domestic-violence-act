@@ -7,6 +7,7 @@ on:
       - 'assistant/corpus/**'
       - 'assistant/contracts/**'
       - 'assistant/search/**'
+      - 'assistant/browser/**'
       - '.github/workflows/assistant-corpus.yml'
   pull_request:
     paths:
@@ -36,6 +37,16 @@ jobs:
         run: python -m unittest discover -s assistant/corpus/tests -v
       - name: Run deterministic search and benchmark regression tests
         run: python -m unittest discover -s assistant/search/tests -v
+      - name: Set up Node.js for browser client tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build fixture corpus for browser client tests
+        run: python assistant/corpus/build_corpus.py --output /tmp/browser-corpus-build --source-revision ci
+      - name: Run browser-native search client tests
+        env:
+          CORPUS_BUILD_DIR: /tmp/browser-corpus-build
+        run: node --test assistant/browser/tests/*.test.mjs
       - name: Evaluate labelled retrieval benchmark
         run: python assistant/search/evaluate_benchmark.py
       - name: Validate seed corpus
