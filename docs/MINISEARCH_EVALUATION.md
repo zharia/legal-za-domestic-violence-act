@@ -45,15 +45,15 @@ The experiment runs only in Assistant corpus CI and emits a JSON report into the
 
 ## Initial CI result — 22 December 2026
 
-Assistant corpus run [51142812820](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51142812820) completed successfully on the baseline-comparison implementation. MiniSearch 7.2.0 was evaluated against the 37-unit corpus and eight exploratory cases (seven positive, one unrelated-domain negative).
+Assistant corpus run [51143186341](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51143186341) completed successfully on the baseline-comparison implementation. MiniSearch 7.2.0 was evaluated against the 37-unit corpus and eight exploratory cases (seven positive, one unrelated-domain negative).
 
 | Configuration | Recall@1 | Recall@5 | MRR | False-positive rate | Build / init (ms) | Serialised index |
 |---|---:|---:|---:|---:|---:|---:|
-| Existing browser BM25F | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 31.3277 init | — |
-| MiniSearch exact | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 17.0476 build | 77,832 bytes |
-| MiniSearch prefix only | 0.7143 | 0.7143 | 0.7143 | 0.0000 | 9.3099 build | 77,832 bytes |
-| MiniSearch fuzzy only | 0.8571 | 0.8571 | 0.8571 | 0.0000 | 10.7326 build | 77,832 bytes |
-| MiniSearch prefix + fuzzy | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 11.3823 build | 77,832 bytes |
+| Existing browser BM25F | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 41.8947 init | — |
+| MiniSearch exact | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 22.1589 build | 77,832 bytes |
+| MiniSearch prefix only | 0.7143 | 0.7143 | 0.7143 | 0.0000 | 12.2110 build | 77,832 bytes |
+| MiniSearch fuzzy only | 0.8571 | 0.8571 | 0.8571 | 0.0000 | 15.5038 build | 77,832 bytes |
+| MiniSearch prefix + fuzzy | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 10.3339 build | 77,832 bytes |
 
 The fixture deliberately distinguishes the features: the existing browser BM25F and MiniSearch exact-only each retrieve the four exact statutory-reference targets (4/7 positives); prefix-only recovers the partial query (5/7); fuzzy-only recovers both typo queries (6/7); and combined prefix-plus-fuzzy retrieves all seven positives. All configurations reject the single unrelated-domain negative and preserve the four exact statutory-reference targets. On this deliberately targeted fixture, the combined MiniSearch mode therefore improves Recall@1 by 0.4286 absolute (three additional positive cases) over the current browser BM25F baseline.
 
