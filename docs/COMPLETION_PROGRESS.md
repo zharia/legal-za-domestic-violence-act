@@ -2593,3 +2593,8 @@ The next engineering increment has been implemented on main.
 **Important scope finding:** the current seed contains no defined-terms registry or curated synonym vocabulary. Neither has been invented. The initial search engine supports section references, heading/path matching and lexical body search only. A provenance-backed vocabulary artefact is required before defined-term/synonym search can be claimed.
 
 **Verification:** exact-head CI is pending for the latest search increment; no passing result is claimed until the workflow completes. The four-case fixture is a regression baseline, not a representative relevance evaluation. The corpus remains experimental and all legal-review/currentness restrictions remain in force.
+
+
+## A1 source-collation increment — first seven new section 1 definitions (22 December 2026)
+
+Created source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md. Compared the complete enacted Act 14 of 2021 s 2 wording with the current repository transcription for “capture”, “care giver”, “child”, “close relationship”, “coercive behaviour”, “communication” and “controlling behaviour”. All seven match, including operative wording, paragraph structure, punctuation, age threshold, conjunctions and cross-reference. No correction was required. The existing page-image register for printed pp. 4 and 6 is relied upon; this tranche does not claim fresh image inspection. New-definition exact-text coverage is now 7/31, separate from the 24/24 completed historical original-definition collation. No Lean source, ontology, executable code or tests changed. A1 remains open.
