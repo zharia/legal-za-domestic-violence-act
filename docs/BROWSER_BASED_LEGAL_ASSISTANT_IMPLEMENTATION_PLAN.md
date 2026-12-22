@@ -116,6 +116,7 @@ Inspect the actual frontend, build system, deployment workflow and test conventi
 - Implement deterministic ranking with explainable score components.
 - Select bounded context while retaining complete clauses, exceptions, provisos and cross-references.
 - Implement temporal query handling; surface ambiguity or unknown status rather than silently using latest text.
+- Resolve each selected result to its exact immutable corpus provision, linked source records and provision-specific legal events; validate the detail exchange contract and fail closed on dangling provenance.
 - Render ranked provision cards, exact corpus excerpts, full-provision views and primary-source links.
 - Integrate an unobtrusive search panel without displacing the Act text or primary navigation.
 - Keep statutory navigation/search usable when WebGPU is unavailable.
@@ -125,6 +126,7 @@ Inspect the actual frontend, build system, deployment workflow and test conventi
 - Deterministic retriever and ranking documentation.
 - Reviewed retrieval benchmark set and baseline report.
 - Provision-card and source-status UI.
+- Canonical provision-detail resolver and versioned provenance response contract.
 
 **Acceptance / exit gate**
 - Exact section references resolve to the intended provision/version.
