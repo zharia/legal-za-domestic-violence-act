@@ -278,6 +278,15 @@ def Section8ComplainantInformationDuty
       (f.rightToLayCriminalChargeExplained ∧
         f.methodOfLayingChargeExplained))
 
+theorem section8_charge_information_required_when_applicable
+    (f : Section8ComplainantInformationFacts)
+    (hDuty : Section8ComplainantInformationDuty f)
+    (hWarrant : f.warrantHandedToSAPSMember)
+    (hApplicable : f.criminalChargeApplicable) :
+    f.rightToLayCriminalChargeExplained ∧
+      f.methodOfLayingChargeExplained :=
+  hDuty hWarrant hApplicable
+
 /-- Section 9(1): weapon seizure is mandatory when either statutory
 evidentiary ground is satisfied. -/
 structure Section9SeizureGrounds where
