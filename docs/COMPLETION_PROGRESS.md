@@ -2707,3 +2707,10 @@ Added a shared conformance fixture and automated cross-runtime response comparis
 Commits: `415c6cd` (fixture), `8cfb60a` (Python runner), `08313b6` (JavaScript runner), `cb83aa1` (comparator), `68870b3` (CI integration).
 
 **Verification status:** implementation is committed. Exact-head CI result is pending; do not treat the parity harness as verified until the workflow passes. This is runtime conformance over six fixed requests, not a legal correctness test or broad retrieval-quality evaluation.
+
+
+## A1 section 1 completion-boundary reconciliation — 22 December 2026
+
+Reconciled the current status records after checking the dedicated source collations and existing model-interface record. The 24/24 historical original-definition collation, 31/31 new-definition exact-text collations, and the separate exact Gazette collation of s 1(2)(a)–(c) are complete. Section 1(2)(a)–(b) also has an existing bounded Protection from Harassment Act gateway/concurrent-application interface and positive/negative regression cases; paragraph (c) has an attribution model disposition. These completed items are no longer described as pending text collation. Updated `source/section-1-statutory-text-collation.md` and `source/a1-master-collation-ledger.md` to make the boundary explicit.
+
+**Remaining A1 section 1 work:** integrated reconciliation of the current s 1(1) text (including its introductory text and the complete definition sequence), disposition of identified source/consolidation variances, and integration into the Act-wide retained-text redline. The separate semantic/cross-reference validation of all 52 definitions remains an A5 task; this update does not mark A5 complete. A1 remains OPEN. No Lean source or tests were changed in this documentation correction.
