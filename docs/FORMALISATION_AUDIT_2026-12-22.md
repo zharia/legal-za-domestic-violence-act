@@ -259,3 +259,18 @@ Code commits:
 - `3878f4df6f2328449593741626e8a1c895fc08e4` — route regressions.
 
 The final exact code/regression head `28dc5daf616731957aa1efa3659efe53e5ad6d31` passed [CI run 51170731410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51170731410), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. The preceding regression attempt exposed malformed Lean structure-literal layout; the fixtures were corrected, and the exact final head passed. F-13 is closed for the route-specific filing defect.
+
+
+## Finding F-14 — section 4A(4)–(5) did not encode the submission/consideration sequence
+
+**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+
+The section 4A processing predicate required the clerk to submit the lodged application and the court to consider it as soon as reasonably possible. It did not encode the statutory dependency that the court considers the application submitted to it by the clerk under subsection (4). A state in which judicial consideration preceded the clerk's submission could therefore satisfy the former predicate.
+
+**Correction:** added `clerkSubmissionPrecedesCourtConsideration` to `Section4AProcessingFacts` and made it mandatory whenever an application is lodged. The existing prompt-submission and prompt-consideration requirements remain distinct. This is an explicit event-order premise, not a timestamp or elapsed-time calculation; the “as soon as reasonably possible” standards remain open-textured statutory assessments.
+
+**Regressions:** positive case with clerk submission preceding court consideration and both promptness conditions satisfied; negative case where the asserted order is reversed.
+
+**Primary source:** DVA s 4A(4)–(5), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
+
+Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97` (processing predicate) and `f4b081ecc8fbda5af6ae5126afcddcaafc852c59` (regressions). Exact-head CI pending; F-14 remains open until the final code/regression head passes.
