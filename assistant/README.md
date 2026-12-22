@@ -43,7 +43,7 @@ The builder emits three files:
 - search-index.json: deterministic Unicode-aware, lowercased lexical inverted index. Terms are sorted; postings are sorted by provision ID and field.
 - manifest.json: input schema/seed hashes, output hashes, builder version, source revision and record counts.
 
-The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. The shared analyser uses Unicode lowercase normalisation (not full Unicode case-folding) so the Python builder and browser JavaScript client use the same defined operation. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
+The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. The shared analyser uses Unicode lowercase normalisation (not full Unicode case-folding) so the Python builder, Python search engine and browser JavaScript client use the same defined operation. Historical request dates must use the exact YYYY-MM-DD calendar-date form in both runtimes. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
 
 The index is a retrieval data structure, not a legal source. It retains each provision's review and temporal status. This first analyser is intentionally simple and inspectable; ranking policy, stop words, synonyms, stemming and BM25 are not yet part of this contract and must be benchmarked before adoption.
 
