@@ -416,3 +416,13 @@ This resolves the hosting target left open by the initial repository reconnaissa
 **Revised Sprint 0 finding:** the integration surface is framework-neutral browser modules plus generated JSON assets; the hosting target is now known (GitHub Pages). The application entry point and asset layout are now established without a framework rewrite. Browser-level end-to-end testing against a project-path HTTP mount, deployment environment configuration and visual/accessibility review remain outstanding.
 
 **Release boundary:** GitHub Pages makes the deployed site public. The current three-provision corpus remains experimental, not independently legally reviewed and not currentness-certified. A functioning public assistant remains blocked by legal review and source-readiness gates. The decision to use Pages is not permission to present provisional material as verified operative law.
+
+
+
+### Full-Act corpus integration (22 December 2026)
+
+The initial three-provision seed was inadequate for the intended assistant. The default corpus is now `assistant/corpus/seed/dva-full-act-comparison.json`, with 38 searchable units covering the full structure represented by the repository's 3 April 2024 SAFLII comparison transcription: enactment particulars/long title, preamble, arrangement, all numbered sections (including inserted sections) and the Schedule. The separately source-collated enacted records for ss 2A, 2B and 3A are retained with their existing Gazette and commencement provenance.
+
+The corpus builder, validator, site builder, benchmark runner and relevant tests now use the full-Act seed by default. The browser interface lists the complete indexed corpus on load, describes the secondary comparison basis, and no longer claims that only three provisions are searchable. A zero-result message refers to the complete-Act lexical corpus rather than suggesting the Act is absent.
+
+**Legal boundary:** this is complete searchable coverage of the repository's secondary transcription, not a certified operative consolidation. SAFLII's comparison text is updated to 3 April 2024; A1 remains open, and not all amendment operations, Gazette page images, commencement intervals or later currency have been reconciled. The comparison-derived provision records therefore carry unknown temporal boundaries and explicit limitations. The corpus remains experimental, not independently reviewed and not currentness-certified. The production warning remains visible and retrieval remains enabled.
