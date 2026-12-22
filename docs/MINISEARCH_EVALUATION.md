@@ -42,3 +42,21 @@ The experiment runs only in Assistant corpus CI and emits a JSON report into the
 
 - [MiniSearch project](https://github.com/lucaong/minisearch)
 - [MiniSearch 7.2.0 package](https://www.npmjs.com/package/minisearch)
+
+## Initial CI result — 22 December 2026
+
+Assistant corpus run [51142433417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51142433417) completed successfully on the experiment implementation. MiniSearch 7.2.0 was evaluated against the 37-unit corpus and eight exploratory cases (seven positive, one unrelated-domain negative).
+
+| Configuration | Recall@1 | Recall@5 | MRR | False-positive rate | Index build (ms) | Serialised index |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 30.6998 | 77,832 bytes |
+| Prefix only | 0.7143 | 0.7143 | 0.7143 | 0.0000 | 17.8863 | 77,832 bytes |
+| Fuzzy only | 0.8571 | 0.8571 | 0.8571 | 0.0000 | 13.0052 | 77,832 bytes |
+| Prefix + fuzzy | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 12.4665 | 77,832 bytes |
+
+The fixture deliberately distinguishes the features: the exact configuration misses partial and misspelled terms; prefix-only recovers the partial query; fuzzy-only recovers the two typo queries; and the combined configuration recovers all seven positive cases. All configurations reject the single unrelated-domain negative and preserve the four exact statutory-reference targets.
+
+**Interpretation:** this is positive evidence that MiniSearch's prefix/fuzzy facilities can fill a lexical-retrieval gap in the present browser assistant. It is not evidence that MiniSearch ranks broad legal questions better than the current BM25F implementation. The benchmark contains only one positive target for each of the relevant query shapes, the corpus has just 37 units, and the measurements are from one hosted CI run. Query latency and build-time figures are indicative only, not device benchmarks. Recall@5 equals Recall@1 here because each relevant target was either ranked first or not retrieved.
+
+**Decision:** retain MiniSearch as an isolated experimental candidate-generation backend. Do not replace the current browser/Python BM25F engine or alter the deployed UI. The next useful comparison is a substantially expanded, independently labelled legal-query set run through the current engine, MiniSearch and a hybrid candidate-fusion strategy. That comparison must include ranking quality, false positives, exact-reference regression, temporal behaviour, and representative browser-device cost before any integration decision.
+
