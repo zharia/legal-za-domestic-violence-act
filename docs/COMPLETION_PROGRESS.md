@@ -3041,3 +3041,14 @@ Added a build-time round-trip check: the generated MiniSearch JSON is reloaded w
 **Evidence boundary:** no actual parliamentary tabling/submission is asserted. Gazette publication on 14 April 2023 does not prove prior submission. Section 19A(1)(a)'s 12-month submission period and s 19A(1)(b)'s failure-report duty are separate statutory questions; this increment does not decide whether either was met. No effective date is inferred.
 
 **Code commits:** 6bf0e9ec533c69a9dba1dd03f5c9884d23151297 (model); 93832f660a55466d6739cea3b496e7de80f05606 (regressions). Exact-head Lean CI is being checked for the regression commit.
+
+
+### A5 — Section 19A(1)(b) Director-General identity consumer link (22 December 2026)
+
+The existing section 19A temporal model was reviewed against the enacted subsection and the source status record. This increment connects the section 18A reporting office to the section 1 “Director-General” definition through `Section19A18AReportingDefinitionLink` and `Section19A18AReportingDefinitionLinkedCompliant` in `DomesticViolence/Sanctions.lean`. The link preserves the conditional initial failure-report duty and requires explicit same-office-holder correspondence plus the statutory Director-General qualification; an office label alone is not treated as proof of identity.
+
+`Verification.lean` adds regressions for the source-anchored 25 January 2023 submission deadline, the pre-end-of-February reporting boundary, the six directive-reporting offices, the section 18A responsibility allocation, the Director-General identity projection, rejection of an unqualified actor, and the separation between late instrument validity and the earlier failure-report duty.
+
+The exact-head workflow for the code/test commits is being checked. The preceding section 18A workflow exposed an outdated positive fixture: it supplied pre-effect submission but omitted the newly required Ministerial-submitter premise. That fixture has now been corrected; no statutory model rule was relaxed.
+
+**Boundary:** this is an identity/consumer-link increment, not proof that the Justice DG missed the deadline or filed/did not file a report. The existing parliamentary evidence audit remains bounded; no breach is inferred from questions or from failure to locate a record. C6 remains open pending primary submission/report records and any Parliament-determined subsequent reporting intervals. A5 remains partial.
