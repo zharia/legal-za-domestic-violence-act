@@ -43,7 +43,7 @@ const index = new MiniSearch({
 });
 index.addAll(documents);
 const serialisedIndex = index.toJSON();
-const reloaded = MiniSearch.loadJSON(serialisedIndex, {
+const reloaded = MiniSearch.loadJSON(JSON.stringify(serialisedIndex), {
   fields: configuration.fields,
   storeFields: configuration.storeFields,
   tokenize(value) {
