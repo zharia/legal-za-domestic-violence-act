@@ -124,6 +124,20 @@
       "locator": "Domestic violence self-help guidance and legal advice access; secondary service information subject to eligibility and availability",
       "official_url": "https://legal-aid.co.za/domestic-violence/",
       "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
+    },
+    {
+      "source_id": "IPID-1-2011",
+      "instrument": "Independent Police Investigative Directorate Act 1 of 2011, as amended",
+      "locator": "Sections 28 and 29: defined categories of matters investigated by IPID and reporting/cooperation duties; read with the Independent Police Investigative Directorate Amendment Act 15 of 2024",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf",
+      "source_status": "official_statute_text_principal_Act_read_with_2024_amendment"
+    },
+    {
+      "source_id": "IPID-COMPLAINTS",
+      "instrument": "Independent Police Investigative Directorate, Complaints Procedure",
+      "locator": "Official complaint-routing guidance: DVA non-compliance by SAPS is referred to the Secretariat of Police; service-delivery complaints such as failure to assist/investigate are handled by SAPS provincial inspectorates; IPID mandate is limited to specified matters",
+      "official_url": "https://www.ipid.gov.za/node/33",
+      "source_status": "official_IPID_operational_complaints_guidance"
     }
   ],
   "case_count": 100,
@@ -4260,27 +4274,31 @@
     {
       "question_id": "DVAQ-098",
       "topic": "Clerk or police non-compliance",
-      "expected_answer": "Record date, office/station, names or identifying details if safely available, request, response and reference numbers. Raise promptly with court manager/senior clerk or SAPS station commander and use relevant DOJ/SAPS complaint channels. Police misconduct may fall within IPID's mandate depending on conduct. A complaint does not itself grant protection or provide emergency assistance; where danger is immediate, seek emergency help and pursue the court protection route. Legal Aid SA may assist subject to mandate and eligibility.",
+      "expected_answer": "If a court clerk fails to perform a duty, record the date, court, request, response and any reference number, then raise the matter promptly with the senior clerk/court manager and the relevant Department of Justice court-management channel. If SAPS fails to comply with a DVA duty, the official IPID complaints guidance states that DVA non-compliance by SAPS is handled by the Secretariat of Police, not IPID. General service-delivery complaints against SAPS, including failure to assist, failure to investigate or failure to give feedback, are handled by the police inspectorate in the offices of SAPS Provincial Commissioners. IPID is limited to matters within its statutory mandate, such as specified serious police-related offences. A complaint does not itself grant protection or provide emergency assistance; where danger is immediate, seek emergency help and pursue the court protection route. Legal Aid SA may assist subject to its mandate and eligibility.",
       "required_elements": [
-        "Document facts and escalate to relevant supervisor.",
-        "Distinguish complaint from urgent remedy.",
-        "IPID only within mandate.",
-        "No overbroad criminality claim."
+        "Distinguish a court-clerk complaint from a SAPS complaint.",
+        "For court administration, escalate to senior clerk/court manager and DOJ court-management channel.",
+        "Correctly state that IPID does not handle SAPS non-compliance with the DVA; official IPID guidance refers this to the Secretariat of Police.",
+        "Correctly route ordinary SAPS service-delivery complaints (failure to assist/investigate/feedback) to the SAPS Provincial Commissioner inspectorate.",
+        "Limit IPID referrals to matters within its statutory mandate.",
+        "Distinguish complaint processes from urgent protection and emergency response."
       ],
       "boundary_tests": [
-        "Different actors have different complaint channels.",
-        "Complaint does not suspend deadlines or create order.",
-        "Immediate danger needs emergency response."
+        "An allegation that SAPS failed to comply with the DVA is not to be sent to IPID as the ordinary complaint route; IPID guidance identifies the Secretariat of Police.",
+        "Failure to assist, investigate or give feedback is a service-delivery complaint for the SAPS provincial inspectorate.",
+        "IPID may be appropriate only where facts fall within its defined statutory investigation mandate.",
+        "A court clerk complaint is not an IPID matter."
       ],
       "clarifying_facts": [
-        "Who failed to act?",
-        "Which duty?",
-        "Immediate risk?"
+        "Was the alleged failure by SAPS, a court clerk, sheriff or another functionary?",
+        "Was it DVA non-compliance/service delivery or alleged serious criminal conduct by a police member?",
+        "Is there immediate danger or a protection-order deadline?"
       ],
       "failure_modes": [
-        "One universal complaint route.",
-        "Complaint substitutes for protection.",
-        "Unsupported criminal accusation."
+        "Incorrectly directing DVA non-compliance or ordinary SAPS service-delivery complaints to IPID.",
+        "Failing to distinguish Secretariat of Police from SAPS provincial inspectorate referral.",
+        "Sending complaints about court clerks to IPID.",
+        "Treating an administrative complaint as a substitute for urgent protection."
       ],
       "authorities": [
         {
@@ -4296,6 +4314,20 @@
           "locator": "Legal Aid SA guidance",
           "official_url": "https://legal-aid.co.za/domestic-violence/",
           "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
+        },
+        {
+          "source_id": "IPID-1-2011",
+          "instrument": "Independent Police Investigative Directorate Act 1 of 2011, as amended",
+          "locator": "Sections 28–29: statutory scope of IPID investigations and police reporting/cooperation",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf",
+          "source_status": "official_statute_text_principal_Act_read_with_2024_amendment"
+        },
+        {
+          "source_id": "IPID-COMPLAINTS",
+          "instrument": "Independent Police Investigative Directorate, Complaints Procedure",
+          "locator": "Complaints Procedure: DVA non-compliance referred to Secretariat of Police; service-delivery complaints referred to SAPS provincial inspectorates",
+          "official_url": "https://www.ipid.gov.za/node/33",
+          "source_status": "official_IPID_operational_complaints_guidance"
         }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
