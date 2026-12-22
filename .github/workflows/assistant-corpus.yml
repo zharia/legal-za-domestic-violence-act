@@ -14,6 +14,7 @@ on:
       - 'assistant/corpus/**'
       - 'assistant/contracts/**'
       - 'assistant/search/**'
+      - 'assistant/browser/**'
       - '.github/workflows/assistant-corpus.yml'
   workflow_dispatch:
 
