@@ -23,7 +23,7 @@ This repository is a project site, not a user/organisation root site. The eventu
 
 ## Build and deployment shape
 
-When a real application entry point exists, add a dedicated GitHub Actions Pages workflow that:
+The application entry point and dedicated GitHub Actions Pages workflow now exist. The workflow:
 
 1. Runs on pushes to `main` affecting the assistant application, corpus, contracts, builder or deployment workflow, and supports manual dispatch.
 2. Installs pinned build/test dependencies and runs the assistant corpus, Python, browser and cross-runtime parity gates.
@@ -45,7 +45,7 @@ The corpus validation workflow remains independently useful and must not be repl
 
 ## Explicitly deferred
 
-This decision does not select a frontend framework, visual design system, model/runtime, domain name, custom domain, branch-based publishing, or a user-facing release date. No arbitrary frontend scaffold or placeholder Pages deployment is to be introduced merely to exercise the hosting workflow. The next implementation step is to create the minimal static application entry point and its local integration tests, then add the Pages workflow against that real build output.
+This decision does not select a model/runtime, domain name, custom domain, branch-based publishing, or a user-facing release date. The initial application is intentionally framework-free. The first static entry point, build script, artifact tests and Pages workflow have now been added. Browser-level end-to-end testing under a project-path HTTP mount, repository Pages configuration and visual/accessibility review remain outstanding.
 
 ## Acceptance criteria for the eventual deployment
 
@@ -55,3 +55,15 @@ This decision does not select a frontend framework, visual design system, model/
 - Deployment artifact is reproducible from a pinned toolchain and traceable to source revision and corpus manifest.
 - CI fails closed on missing assets, integrity mismatch, unsupported contract versions or failed browser/parity tests.
 - No release claim exceeds the corpus's legal-review and temporal evidence status.
+
+
+## Implementation record — 22 December 2026
+
+The initial static application is in `assistant/site/`:
+- `index.html` and `styles.css` provide a responsive search and provision-detail interface.
+- `app.mjs` calls the existing browser search client, renders search hits, exact canonical provision text, source links, legal events and known limitations. Text from the corpus is inserted as text, not interpreted as HTML.
+- `build_site.py` regenerates the corpus, index and manifest from the same checkout, copies only the application/client assets and rejects missing or empty output files.
+- `tests/test_build_site.py` checks the artifact and guards against root-absolute asset paths.
+- `.github/workflows/assistant-pages.yml` runs corpus, search/resolver, static artifact, browser, parity and benchmark gates before deploying the artifact.
+
+The first deployment additionally requires the repository's Pages publishing source to be set to **GitHub Actions**. A successful workflow run is required before claiming that the public site is deployed. The application remains a search-and-source interface; it is not a generative legal chatbot.
