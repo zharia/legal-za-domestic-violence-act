@@ -272,13 +272,18 @@ def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
         f.memberPreventedFromSeeingComplainant ∧
         f.forceWithinReasonableNecessity))
 
+theorem section4a_monitoring_member_must_be_under_station_command
+    (f : Section4AMonitoringTerms)
+    (h : Section4AMonitoringTermsCompliant f) :
+    f.memberUnderStationCommand := h.2.1
+
 theorem section4a_entry_and_force_are_conditioned_on_prevention
     (f : Section4AMonitoringTerms)
     (hEntryOrdered : f.entryActionIncludedInNotice)
     (hPrevented : f.memberPreventedFromSeeingComplainant)
     (h : Section4AMonitoringTermsCompliant f) :
     f.entryToSeeAndCommunicatePrivately := by
-  exact h.2.2.2.2.1 ⟨hEntryOrdered, hPrevented⟩
+  exact h.2.2.2.2.2.1 ⟨hEntryOrdered, hPrevented⟩
 
 theorem section4a_force_must_be_reasonably_necessary
     (f : Section4AMonitoringTerms)
@@ -287,7 +292,7 @@ theorem section4a_force_must_be_reasonably_necessary
     f.entryActionIncludedInNotice ∧
       f.memberPreventedFromSeeingComplainant ∧
       f.forceWithinReasonableNecessity :=
-  h.2.2.2.2.2 hForceUsed
+  h.2.2.2.2.2.2 hForceUsed
 
 /-- Section 4A(8): notice service is owed to both station commander and
 respondent, but the electronic-contact annexure must not be disclosed to
