@@ -405,9 +405,13 @@ theorem section9_custody_clerk_route_requires_statutory_qualification
     IsDvaClerkOfCourt link.qualification := by
   cases hClass : link.custody.weaponClass with
   | firearmOrArmUnderFirearmsControlAct =>
-      exact (h.2).2
+      have hQualified :
+          link.sameClerkAsSection9_2Referral ∧
+            IsDvaClerkOfCourt link.qualification := by
+        simpa [hClass] using h.2
+      exact hQualified.2
   | otherWeapon =>
-      cases hFirearmOrArm
+      simp [hClass] at hFirearmOrArm
 
 theorem section9_final_order_clerk_route_requires_statutory_qualification
     (link : Section9FinalOrderClerkDefinitionLink)
