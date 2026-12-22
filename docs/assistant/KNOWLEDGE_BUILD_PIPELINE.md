@@ -171,3 +171,8 @@ The serialised index is 77,832 bytes for 37 provision documents. This is a small
 The Pages workflow on the same implementation commit successfully ran corpus/search/site tests, generated the MiniSearch asset twice with byte-identical output, verified the manifest-declared asset checksum/size/version, completed Python/browser parity and benchmark stages, built the Pages artifact, and deployed it successfully in [run 51149354426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51149354426).
 
 The existing workflow already transfers the validated site using `actions/upload-pages-artifact` and deploys it in a separate dependent job. A second generic workflow artifact would duplicate that hand-off and is not required.
+
+
+### Serialisation round-trip hardening
+
+The MiniSearch build script now rehydrates its serialised `toJSON()` payload using `MiniSearch.loadJSON` with the same field, tokeniser, term-processing and search options, then verifies document count and a real query before emitting the asset. The exact-head corpus workflow passed this check, deterministic double-generation, the 25-case retrieval experiment and all existing assistant tests in [run 51150616463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616463). This closes the gap between proving that JSON output is deterministic and proving that the published index is actually reloadable and searchable.
