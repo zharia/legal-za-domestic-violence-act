@@ -4850,6 +4850,53 @@ example :
   simp [IsDvaPeaceOfficer]
 
 
+/-! ## Section 1 peace-officer definition ↔ section 3 powers and duties -/
+
+/-- Section 3(1)'s discretionary arrest route consumes the defined peace-
+officer qualification without changing its distinct reasonable-suspicion
+threshold. -/
+example (link : Section3ArrestDefinitionLink)
+    (h : Section3MayArrestDefinitionLinkedPermitted link) :
+    IsDvaPeaceOfficer link.qualification :=
+  section3_discretionary_arrest_requires_qualified_peace_officer link h
+
+/-- Section 3(2)'s mandatory arrest route independently consumes the same
+defined-term qualification and retains its reasonable-belief threshold. -/
+example (link : Section3ArrestDefinitionLink)
+    (h : Section3MustArrestDefinitionLinkedRequired link) :
+    IsDvaPeaceOfficer link.qualification :=
+  section3_mandatory_arrest_requires_qualified_peace_officer link h
+
+/-- A person cannot exercise either section 3 arrest route as a peace officer
+merely by being labelled as one in the facts. -/
+example (facts : Section3ArrestFacts) (hActor : facts.peaceOfficer) :
+    ¬ Section3ArrestDefinitionLinkedCompliant
+      { facts := facts
+        qualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
+        samePeaceOfficerAsArrestFacts := True } := by
+  intro h
+  exact h.2 True.intro
+
+/-- Section 3(3)'s non-SAPS assistance route also consumes the defined
+peace-officer qualification for the responding officer. -/
+example (link : Section3AssistanceDefinitionLink)
+    (h : Section3AssistanceDefinitionLinkedCompliant link) :
+    IsDvaPeaceOfficer link.qualification :=
+  section3_assistance_requires_qualified_peace_officer link h
+
+/-- A responding non-SAPS officer does not satisfy the section 3(3)
+definition link without the incorporated peace-officer qualification. -/
+example (facts : Section3AssistanceFacts) (hActor : facts.peaceOfficer) :
+    ¬ Section3AssistanceDefinitionLinkedCompliant
+      { facts := facts
+        qualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
+        samePeaceOfficerAsAssistanceFacts := True } := by
+  intro h
+  exact h.2.2 True.intro
+
+
 /-! ## Section 1 service-actor qualifications ↔ sections 5 and 6 -/
 
 /-- Section 5 interim service consumes the selected section 13 actor's
