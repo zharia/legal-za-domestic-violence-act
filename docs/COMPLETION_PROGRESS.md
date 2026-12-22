@@ -3252,3 +3252,8 @@ The first browser run failed because an acceptance selector still referenced the
 - Live Pages application: https://zharia.github.io/legal-za-domestic-violence-act/
 
 The delivered functionality is intentionally bounded to a curated harassment-help question route. General natural-language coverage, broader legal relationship mapping, source collation, currentness certification and independent South African legal review remain outstanding.
+
+
+## Formalisation audit increment — section 8(4)(c) immediate notice handoff (22 December 2026)
+
+The section 8 breach-response fallback was checked against the official consolidated Act. The model required the prescribed written notice to be handed to the respondent when grounds for arrest were insufficient, but omitted the statutory requirement that it be handed over **immediately**. Added an explicit immediate-handoff proposition to the facts and compliance predicate. Added a positive compliant fallback fixture and a negative fixture that rejects a notice handed over without immediacy. Code commits: 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376 and 5afa30c9a7a60ab398eda7e132bcc25a7e660a78. Exact-head CI verification is pending.
