@@ -1,6 +1,6 @@
 # Browser-based legal assistant — implementation plan
 
-**Status:** Planned; implementation not yet started  
+**Status:** Sprint 1 in progress; corpus contract and validation implemented, independent legal review outstanding  
 **Specification:** [Browser-based legal assistant system specification](BROWSER_BASED_LEGAL_ASSISTANT_SPECIFICATION.md)  
 **Scope:** Optional, browser-local, retrieval-grounded assistant for the Domestic Violence Act (DVA)
 
@@ -59,12 +59,12 @@ Inspect the actual frontend, build system, deployment workflow and test conventi
 - Define null/unknown semantics. Unknown commencement dates must never become open-ended effective dates.
 - Select a narrow first tranche for which source and amendment/commencement provenance can be established.
 - Map source instruments and legal events, retaining enacted/amending text and commencement authority.
-- Define legal-review workflow and dispositions for provisional, disputed and excluded records.
+- Define legal-review workflow and dispositions for provisional, disputed and excluded records. (Protocol and review queue published; independent sign-off remains outstanding.)
 
 **Deliverables**
 - Versioned corpus schema and examples.
 - Source/provision/event inventory for the first tranche.
-- Legal-review checklist and provenance rules.
+- Independent legal-review protocol, reviewer record template and provenance rules.
 - Synthetic fixture corpus for schema and builder tests.
 
 **Acceptance / exit gate**
@@ -343,7 +343,7 @@ At sprint close, record status (not started / in progress / blocked / complete),
 | Sprint | Status | Reason |
 |---|---|---|
 | 0 — Repository and delivery reconnaissance | Complete (bounded evidence) | Inspected README, Lake manifest, toolchain, Makefile, Lean workflow, scope controls and source records. No frontend/deployment entry point surfaced; recursive tree confirmation remains an explicit limitation. See `docs/assistant/REPOSITORY_BASELINE.md`. |
-| 1 — Corpus contract and legal-source tranche | In progress | JSON Schema, source-collated candidate seed and semantic integrity validator are implemented; 12 tests (including Gazette-text matching and unknown-commencement cases) and corpus validation passed in run 51021158009. Independent legal review and later-version/currentness certification remain open. |
+| 1 — Corpus contract and legal-source tranche | In progress — legal gate open | JSON Schema, source-collated candidate seed, semantic validator and independent legal-review protocol are present. The 12-test corpus workflow passed in run 51021158009. The three seed provisions remain not independently reviewed; effective-to boundaries and corpus currentness remain uncertified. |
 | 2 — Corpus build and integrity tooling | Not started | No assistant corpus builder is claimed. |
 | 3 — Search-only retrieval | Not started | No assistant retrieval/UI implementation is claimed. |
 | 4 — Browser inference proof | Not started | No runtime/device benchmark or model selection is claimed. |
@@ -352,4 +352,4 @@ At sprint close, record status (not started / in progress / blocked / complete),
 | 7 — Evaluation and release qualification | Not started | No assistant release evaluation or independent legal review is claimed. |
 | 8 — Operational maintenance | Not started | Runbook and release process remain to be implemented. |
 
-**Current implementation state:** planning/specification only. The assistant remains unimplemented. Existing Lean formalisation progress is independent and unchanged by this plan.
+**Current implementation state:** Sprint 1 engineering artefacts exist (schema, candidate seed, validator, 12 tests, corpus CI and legal-review protocol). No user-facing assistant, deterministic corpus builder, retrieval UI, browser inference runtime or model has been implemented. Existing Lean formalisation progress is independent.
