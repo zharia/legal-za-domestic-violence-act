@@ -1197,6 +1197,71 @@ example (f : Section8WarrantIssueFacts)
       f.executionSuspendedSubjectToCompliance :=
   h hIssued
 
+/-! ## Section 1 clerk definition ↔ section 8(3) further warrant -/
+
+/-- Once the statutory affidavit and existing-warrant trigger are present,
+the further-warrant issuer must satisfy the section 1 clerk definition. -/
+example (link : Section8ReplacementWarrantClerkDefinitionLink)
+    (h : Section8ReplacementWarrantClerkDefinitionLinkedCompliant link)
+    (hTrigger :
+      link.facts.prescribedAffidavitFiled ∧
+      link.facts.statesWarrantRequiredForProtection ∧
+      (link.facts.existingWarrantExecutedAndCancelled ∨
+        link.facts.existingWarrantLostOrDestroyed)) :
+    IsDvaClerkOfCourt link.qualification :=
+  section8_replacement_warrant_requires_statutory_clerk link h hTrigger
+
+/-- An unappointed person cannot issue a further warrant when the s 8(3)
+conditions are met, even if the fact record says the warrant was issued. -/
+example :
+    ¬ Section8ReplacementWarrantClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        facts := {
+          prescribedAffidavitFiled := True
+          statesWarrantRequiredForProtection := True
+          existingWarrantExecutedAndCancelled := True
+          existingWarrantLostOrDestroyed := False
+          clerkIssuesFurtherWarrant := True }
+        sameClerkAsSection8_3Issuer := True } := by
+  simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
+    Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
+
+/-- The appointed assistant-clerk alternative remains valid when the
+existing warrant was lost or destroyed rather than executed and cancelled. -/
+example :
+    Section8ReplacementWarrantClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := True }
+        facts := {
+          prescribedAffidavitFiled := True
+          statesWarrantRequiredForProtection := True
+          existingWarrantExecutedAndCancelled := False
+          existingWarrantLostOrDestroyed := True
+          clerkIssuesFurtherWarrant := True }
+        sameClerkAsSection8_3Issuer := True } := by
+  simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
+    Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
+
+/-- Without the prescribed affidavit trigger, s 8(3) imposes no further-
+warrant duty and the clerk qualification gate is not activated. -/
+example :
+    Section8ReplacementWarrantClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        facts := {
+          prescribedAffidavitFiled := False
+          statesWarrantRequiredForProtection := True
+          existingWarrantExecutedAndCancelled := True
+          existingWarrantLostOrDestroyed := False
+          clerkIssuesFurtherWarrant := False }
+        sameClerkAsSection8_3Issuer := False } := by
+  simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
+    Section8ReplacementWarrantDuty]
+
 /-- Section 8(4)-(5): the assessment records all four statutory risk
 factors before the arrest/notice decision. -/
 example (f : Section8BreachAssessmentFacts)
