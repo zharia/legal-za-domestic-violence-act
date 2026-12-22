@@ -116,6 +116,7 @@ structure Section3AEntryFacts where
   reportReceived : Prop
   allegedOffenceContainsPhysicalViolenceElement : Prop
   domesticViolenceIncident : Prop
+  personWhoMayFurnishInformationInPrivateResidence : Prop
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
   warrantlessEntry : Prop
   purposeIsInterrogationAndStatement : Prop
@@ -134,6 +135,7 @@ def Section3AMayEnter (f : Section3AEntryFacts) : Prop :=
   f.sapsMember ∧ f.reportReceived ∧
   f.allegedOffenceContainsPhysicalViolenceElement ∧
   f.domesticViolenceIncident ∧
+  f.personWhoMayFurnishInformationInPrivateResidence ∧
   f.reasonableSuspicionAssessment.Determined ∧
   f.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
   f.warrantlessEntry ∧ f.purposeIsInterrogationAndStatement
@@ -153,11 +155,15 @@ theorem section3a_entry_requires_report_and_physical_violence_offence
     f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement :=
   ⟨h.2.1,h.2.2.1⟩
 
+theorem section3a_entry_requires_information_holder_in_private_residence
+    (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
+    f.personWhoMayFurnishInformationInPrivateResidence := h.2.2.2.2.1
+
 theorem section3a_entry_requires_information_holder_suspicion
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     (f.reasonableSuspicionAssessment.Determined ∧
       f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) := by
-  rcases h with ⟨_, _, _, _, suspicionDetermined, decisionMaker, _, _⟩
+  rcases h with ⟨_, _, _, _, _, suspicionDetermined, decisionMaker, _, _⟩
   exact ⟨suspicionDetermined, decisionMaker⟩
 
 theorem section3a_entry_requires_audible_demand_and_notice
