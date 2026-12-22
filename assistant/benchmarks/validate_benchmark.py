@@ -59,12 +59,12 @@ def main() -> int:
     require(len({item.get("question", "").strip().casefold() for item in questions}) == 400,
             "canonical question text contains duplicates")
     category_ids = [item.get("id") for item in categories]
-    require(len(category_ids) == 20 and len(set(category_ids)) == 60,
+    require(len(category_ids) == 20 and len(set(category_ids)) == 20,
             "dataset must declare exactly 20 unique categories")
     counts = Counter(item.get("category") for item in questions)
     require(set(counts) == set(category_ids), "question category references do not match declared categories")
     for category in categories:
-        require(category.get("question_count") == 20 and counts[category["id"]] == 60,
+        require(category.get("question_count") == 20 and counts[category["id"]] == 20,
                 f"category {category.get('id')} must contain exactly 20 questions")
 
     require(dataset_schema.get("properties", {}).get("count", {}).get("const") == 400,
@@ -110,14 +110,14 @@ def main() -> int:
     require(case_specs.get("case_count") == 60 and len(specs) == 60,
             "individual specifications must contain exactly sixty cases")
     require(spec_ids == expected_ids[:60],
-            "individual specifications must cover DVAQ-001 through DVAQ-020 exactly once and in order")
-    require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 20,
-            "individual specification schema case_count constant must be 10")
+            "individual specifications must cover DVAQ-001 through DVAQ-060 exactly once and in order")
+    require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 60,
+            "individual specification schema case_count constant must be 60")
     require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 60
-            and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 20,
-            "individual specification schema must constrain exactly ten cases")
+            and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 60,
+            "individual specification schema must constrain exactly sixty cases")
     authority_ids = {item.get("source_id") for item in case_specs.get("authorities", [])}
-    require(len(authority_ids) >= 3, "individual specifications must declare DVA, amendment and related-law primary source records")
+    require(len(authority_ids) >= 6, "individual specifications must declare all required primary and official guidance records")
     for spec in specs:
         require(spec.get("status") == "provisional_primary_source_checked_legal_review_required",
                 f"{spec.get('question_id')} must retain provisional legal-review status")
