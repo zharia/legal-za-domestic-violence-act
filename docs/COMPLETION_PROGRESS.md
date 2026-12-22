@@ -3296,7 +3296,7 @@ The unused section 4A(2) filing-channel enumeration is now connected to the appl
 
 ## 22 December 2026 — F-14 section 4A processing order
 
-Added an explicit clerk-submission-before-court-consideration condition to the section 4A(4)–(5) processing predicate. This preserves the statutory sequence while keeping each “as soon as reasonably possible” obligation separate. Positive and negative regressions were added. The sequence is currently represented as an explicit ordering fact, not derived from timestamps; F-05's calendar/time assurance limitation remains open. Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97`, `f4b081ecc8fbda5af6ae5126afcddcaafc852c59`. Exact-head CI pending at this update.
+Added an explicit clerk-submission-before-court-consideration condition to the section 4A(4)–(5) processing predicate. This preserves the statutory sequence while keeping each “as soon as reasonably possible” obligation separate. Positive and negative regressions were added. The sequence is currently represented as an explicit ordering fact, not derived from timestamps; F-05's calendar/time assurance limitation remains open. Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97`, `f4b081ecc8fbda5af6ae5126afcddcaafc852c59`. Exact-head CI [51171138856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171138856) passed all configured checks, including the full build and executable inventory.
 
 
 ## 22 December 2026 — Initial 100-question domestic-violence benchmark corpus
