@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -31,6 +32,49 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertIn("22. Short title and commencement", headings)
             self.assertIn("Schedule", headings)
             self.assertTrue(any(item["logical_id"] == "DVA-116-1998-s2A" for item in corpus["provisions"]))
+
+    def test_optional_minisearch_asset_is_content_addressed_and_experimental(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            mini_path = root / "minisearch.json"
+            asset = {
+                "asset_schema_version": "1.0.0",
+                "engine": "MiniSearch",
+                "engine_version": "7.2.0",
+                "status": "experimental_non_production",
+                "corpus_version": "0.2.0",
+                "provision_count": 37,
+                "configuration": {"fields": ["heading", "path", "text"], "prefix": True, "fuzzy": 0.2},
+                "index": {"documentCount": 37},
+            }
+            mini_bytes = json.dumps(asset, separators=(",", ":")).encode("utf-8")
+            mini_path.write_bytes(mini_bytes)
+            output = root / "site"
+            manifest = build_site(output, "test-revision", mini_path)
+            descriptor = manifest["assets"]["experimental_minisearch"]
+            payload_path = output / "data" / descriptor["path"]
+            self.assertTrue(payload_path.is_file())
+            self.assertEqual(payload_path.read_bytes(), mini_bytes)
+            self.assertEqual(descriptor["sha256"], hashlib.sha256(mini_bytes).hexdigest())
+            self.assertEqual(descriptor["size_bytes"], len(mini_bytes))
+            self.assertEqual(descriptor["status"], "experimental_non_production")
+            self.assertEqual(descriptor["engine_version"], "7.2.0")
+
+    def test_minisearch_asset_with_wrong_corpus_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            mini_path = root / "minisearch.json"
+            mini_path.write_text(json.dumps({
+                "asset_schema_version": "1.0.0",
+                "engine": "MiniSearch",
+                "engine_version": "7.2.0",
+                "status": "experimental_non_production",
+                "corpus_version": "wrong",
+                "provision_count": 37,
+                "configuration": {},
+            }))
+            with self.assertRaisesRegex(RuntimeError, "incompatible"):
+                build_site(root / "site", "test-revision", mini_path)
 
     def test_asset_references_are_relative_for_pages_project_prefix(self):
         root = Path(__file__).resolve().parents[1]
