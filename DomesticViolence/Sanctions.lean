@@ -304,7 +304,9 @@ theorem section19a_regulation_reporting_is_scope_conditioned
     (h : Section19ARegulationDutySatisfied f)
     (scope : f.regulationNecessaryOrRequiredForImplementation) :
     f.submittedToParliamentWithinTwelveMonths ∨
-      f.failureAndReasonsReportedByDeadline :=
+      (f.failureAndReasonsReportedByDeadline ∧
+        (f.laterReportIntervalsDeterminedByParliament →
+          f.reportsAtEachParliamentDeterminedIntervalSubmitted)) :=
   h scope
 
 theorem section19a_late_regulations_may_be_made_after_submission
