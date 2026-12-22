@@ -74,6 +74,7 @@ class CorpusBuildTests(unittest.TestCase):
                 "matched_fields": ["text"],
                 "legal_review_status": "not_independently_reviewed",
                 "temporal_status": CORPUS["provisions"][0]["temporal_status"],
+                "explanation": ["text:report (+1.00)"],
             }],
             "warnings": ["Experimental corpus; legal review outstanding."],
         }
