@@ -18,14 +18,14 @@ FIELD_WEIGHTS = {"heading": 4.0, "path": 3.0, "text": 1.0}
 
 
 def tokenize(value: str) -> list[str]:
-    return [match.group(0).casefold() for match in TOKEN_RE.finditer(value)]
+    return [match.group(0).lower() for match in TOKEN_RE.finditer(value)]
 
 
 def section_reference(query: str) -> str | None:
     match = re.search(r"\b(?:section\s*)?(\d+[a-z]?)\b", query, re.IGNORECASE)
     if not match:
         return None
-    return "section " + match.group(1).casefold()
+    return "section " + match.group(1).lower()
 
 
 def temporal_decision(provision: dict[str, Any], as_of: str | None) -> tuple[bool, str | None]:
@@ -58,7 +58,7 @@ def validate_pair(corpus: dict[str, Any], index: dict[str, Any]) -> None:
     if len(documents) != len(documents_list) or set(provisions) != set(documents):
         raise ValueError("search index document set does not match corpus provisions")
     for token, entries in index["postings"].items():
-        if not token or token != token.casefold():
+        if not token or token != token.lower()
             raise ValueError("search index contains a non-canonical token")
         for entry in entries:
             if entry["document_id"] not in provisions:
@@ -98,7 +98,14 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
     if as_of is not None:
         if not isinstance(as_of, str):
             raise ValueError("as_of must be an ISO date string")
-        date.fromisoformat(as_of)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of):
+            raise ValueError("as_of must use YYYY-MM-DD format")
+        try:
+            parsed_as_of = date.fromisoformat(as_of)
+        except ValueError as exc:
+            raise ValueError("as_of must be a valid calendar date") from exc
+        if parsed_as_of.isoformat() != as_of:
+            raise ValueError("as_of must use canonical YYYY-MM-DD format")
 
     provisions = {item["id"]: item for item in corpus["provisions"]}
     query_tokens = list(dict.fromkeys(tokenize(query)))
