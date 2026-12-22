@@ -13,7 +13,7 @@ class StaticSiteBuildTests(unittest.TestCase):
             manifest = build_site(output, "test-revision")
             self.assertEqual(manifest["source_revision"], "test-revision")
             for relative in (
-                "index.html", "app.mjs", "styles.css", "search-client.mjs",
+                ".nojekyll", "index.html", "app.mjs", "styles.css", "search-client.mjs",
                 "data/corpus.json", "data/search-index.json", "data/manifest.json",
             ):
                 self.assertTrue((output / relative).is_file(), relative)
@@ -29,6 +29,9 @@ class StaticSiteBuildTests(unittest.TestCase):
         self.assertIn('new URL("./data/", import.meta.url)', app)
         self.assertNotIn('href="/', html)
         self.assertNotIn('src="/', html)
+        from urllib.parse import urljoin
+        deployed_module = "https://zharia.github.io/legal-za-domestic-violence-act/app.mjs"
+        self.assertEqual(urljoin(deployed_module, "./data/"), "https://zharia.github.io/legal-za-domestic-violence-act/data/")
 
 
 if __name__ == "__main__":
