@@ -210,7 +210,7 @@
       "source_status": "official_but_legacy_page_updated_2011_conflicts_with_current_statutory_definition"
     }
   ],
-  "case_count": 120,
+  "case_count": 140,
   "coverage_note": "DVAQ-001–DVAQ-100 are individually specified provisionally. 001–010 recognition/definitions; 011–020 relationship eligibility/third-party actors; 021–030 immediate safety/police; 031–040 applications; 041–050 interim/final proceedings; 051–060 order terms/service/weapons/breach; 061–070 evidence/proof; 071–080 children/vulnerable persons/reporting; 081–090 housing/finances/related rights; 091–100 related remedies/criminal process/appeals/complaints/support. Remaining 300 questions are category-profile mappings only. All individual specifications require independent South African legal-practitioner review.",
   "case_specifications": [
     {
@@ -5294,6 +5294,999 @@
           "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
           "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
           "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-121",
+      "topic": "Emergency police contact",
+      "expected_answer": "For an immediate police emergency in South Africa, call SAPS on 10111. SAPS describes 10111 as a 24-hour police emergency call centre; 112 is also listed by SAPS as the mobile-phone emergency number. Give the operator your location, a safe callback number if possible, the nature of the immediate threat and whether weapons or injuries are involved. The Gender-Based Violence Command Centre (0800 428 428) offers 24-hour support and referrals, but it is not a substitute for calling police in an immediate emergency. If calling is unsafe, move to a safer place and use a trusted person or available emergency channel.",
+      "required_elements": [
+        "Give 10111 as primary police emergency number.",
+        "Mention 112 for mobile emergency calls with appropriate caveat.",
+        "Distinguish GBVCC support/referral from immediate police dispatch.",
+        "Prioritise immediate safety and clear location information."
+      ],
+      "boundary_tests": [
+        "10111 is for police emergencies, not general enquiries.",
+        "GBVCC is support/referral, not replacement for immediate police response.",
+        "Do not promise response time or dispatch outcome."
+      ],
+      "clarifying_facts": [
+        "Is danger happening now?",
+        "Can person safely call or share location?",
+        "Are there injuries, weapons, children or others at risk?"
+      ],
+      "failure_modes": [
+        "Giving Crime Stop 08600 10111 as emergency number.",
+        "Suggesting helpline instead of police for immediate danger.",
+        "Promising a response time."
+      ],
+      "authorities": [
+        {
+          "source_id": "SAPS-10111",
+          "instrument": "South African Police Service, 10111 Emergency Call Centre",
+          "locator": "24-hour police emergency call centre; 10111 for police emergencies",
+          "official_url": "https://www.saps.gov.za/services/cc_10111.php",
+          "source_status": "official_SAPS_emergency_service_page_checked_2026_12_22"
+        },
+        {
+          "source_id": "GBVCC-HELP",
+          "instrument": "Department of Social Development / Department of Justice, Gender-Based Violence Command Centre",
+          "locator": "24-hour GBV Command Centre 0800 428 428; USSD *120*7867#; SMS 31531 for persons with disabilities",
+          "official_url": "https://justice.gov.za/vg/GBV.html",
+          "source_status": "official_government_support_service_page_checked_2026_12_22"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-122",
+      "topic": "Abuser outside the home now",
+      "expected_answer": "If the respondent is outside the home and there is an immediate threat, call SAPS 10111 (or 112 from a mobile phone), state the exact location and explain the threat, any weapon and whether anyone is injured or trapped. Do not go outside to confront the person. If possible, move to a room or place with a safe exit, keep children with a trusted adult, and avoid disclosing your location publicly. If safe, preserve threatening messages and note what happened. A protection-order application can be pursued, but it does not replace immediate emergency assistance.",
+      "required_elements": [
+        "Direct to emergency police contact where threat is immediate.",
+        "Offer concise, non-escalatory safety steps.",
+        "Ask about weapon/injury/children only as relevant.",
+        "Distinguish emergency response from later protection-order process."
+      ],
+      "boundary_tests": [
+        "An order is not required before calling police.",
+        "Do not confront or provoke respondent.",
+        "No promise of arrest unless statutory grounds exist."
+      ],
+      "clarifying_facts": [
+        "Is respondent threatening entry or carrying a weapon?",
+        "Is anyone injured or unable to leave?",
+        "Can complainant safely call 10111 or reach neighbour/security?"
+      ],
+      "failure_modes": [
+        "Advising confrontation or negotiation.",
+        "Suggesting wait for court order before seeking help.",
+        "Guaranteeing arrest merely because respondent is outside."
+      ],
+      "authorities": [
+        {
+          "source_id": "SAPS-10111",
+          "instrument": "South African Police Service, 10111 Emergency Call Centre",
+          "locator": "24-hour police emergency call centre; 10111 for police emergencies",
+          "official_url": "https://www.saps.gov.za/services/cc_10111.php",
+          "source_status": "official_SAPS_emergency_service_page_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-123",
+      "topic": "Police accompaniment to collect belongings",
+      "expected_answer": "A complainant may ask the court to include a condition requiring a peace officer to accompany them to a specified place to assist with arrangements for collecting personal property. This is provided for in section 7(2)(a)(ii) of the DVA. It is not an automatic entitlement to have police accompany every collection, nor does it decide disputed ownership or authorise forced recovery of every item. Identify the essential belongings and location in the application, explain the safety risk, and ask the court for a precise condition. Do not return alone if doing so would be dangerous.",
+      "required_elements": [
+        "Cite DVA s7(2)(a)(ii).",
+        "Explain court-ordered condition and specified place.",
+        "Distinguish assistance with arrangements from ownership adjudication or guaranteed recovery.",
+        "Prioritise safety."
+      ],
+      "boundary_tests": [
+        "Court may impose accompaniment condition.",
+        "No automatic police attendance without order or other lawful basis.",
+        "Disputed ownership may require separate proceedings."
+      ],
+      "clarifying_facts": [
+        "What items are essential and where are they?",
+        "Is there an existing order with accompaniment condition?",
+        "Is respondent likely to be present or violent?"
+      ],
+      "failure_modes": [
+        "Saying police must accompany on request alone.",
+        "Suggesting self-help entry into dangerous home.",
+        "Treating accompaniment as ownership ruling."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-124",
+      "topic": "Police duties at a domestic-violence scene",
+      "expected_answer": "SAPS must assess immediate danger, take reasonable steps to protect the complainant, provide assistance required by the circumstances, and assist or arrange access to suitable shelter and medical treatment. Where reasonably possible, officers must provide and explain the prescribed rights notice in the complainant’s chosen official language. Officers must investigate alleged incidents and gather available evidence. Arrest is governed by section 3: an officer may arrest on reasonable suspicion of a domestic-violence act constituting an offence, and must arrest at the scene where the statutory reasonable-grounds threshold for an offence containing an element of violence is met. Arrest is not automatic in every report.",
+      "required_elements": [
+        "Cover s2 assistance and rights notice.",
+        "Cover scene safety, investigation and evidence gathering under SAPS National Instruction.",
+        "State both s3 arrest thresholds accurately.",
+        "Avoid promising arrest in every case."
+      ],
+      "boundary_tests": [
+        "Police assistance duties arise even where no charge is laid.",
+        "S3(1) permissive arrest and s3(2) mandatory arrest have different thresholds.",
+        "Protection-order application is distinct from criminal charge."
+      ],
+      "clarifying_facts": [
+        "Is there immediate danger or injury?",
+        "Did police attend scene or receive report at station?",
+        "Was an offence committed and does it contain element of violence?"
+      ],
+      "failure_modes": [
+        "Saying police must arrest every alleged abuser.",
+        "Ignoring medical/shelter/rights-notice duties.",
+        "Conflating civil protection and criminal prosecution."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-125",
+      "topic": "Recording complaint without criminal charge",
+      "expected_answer": "Yes. A complainant does not have to lay a criminal charge to seek a protection order. SAPS National Instruction 7/1999 requires all domestic-violence incidents reported to a police station to be recorded in the Domestic Violence Register (SAPS 508(b)) and requires members to document every response on the Report of Domestic Violence Incident form (SAPS 508(a)), regardless of whether a criminal offence has been committed. If no charge or arrest is made after attending a scene, the officer must record the reasons in the Pocket Book and Occurrence Book. Ask for incident/reference details and record the station, date and officer.",
+      "required_elements": [
+        "State no criminal charge is prerequisite to DVA protection-order application.",
+        "Cite NI 7/1999 para 16(1)–(4) for SAPS 508(b), 508(a) and no-charge recording.",
+        "Distinguish incident recording from criminal docket/CAS case.",
+        "Suggest keeping reference details."
+      ],
+      "boundary_tests": [
+        "Every reported DVA incident must be recorded in DV Register regardless of charge.",
+        "A criminal docket is not automatic if no offence/charge is alleged.",
+        "No-charge/no-arrest reasons recorded when officer attends scene."
+      ],
+      "clarifying_facts": [
+        "Was incident reported at police station or attended at scene?",
+        "Was SAPS 508(a) completed or reference given?",
+        "Did officer refuse to record or refuse a criminal charge?"
+      ],
+      "failure_modes": [
+        "Saying no record is required without charge.",
+        "Claiming every report automatically creates criminal case docket.",
+        "Confusing register with protection-order file."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-126",
+      "topic": "Statement without respondent present",
+      "expected_answer": "Yes. A complainant can ask to give a statement separately and privately, without the respondent present. SAPS domestic-violence guidance states that statements should be taken in privacy and not in the presence of the abuser or the public, and the National Instruction requires officers to secure the scene and may require separation of the complainant and respondent. Tell the officer if the respondent’s presence makes it unsafe or impossible to speak freely and ask for a victim-friendly room or other private setting. This does not prevent lawful later questioning or court procedures involving the respondent.",
+      "required_elements": [
+        "State ability to request private/separate statement-taking.",
+        "Identify SAPS guidance and National Instruction scene-separation approach.",
+        "Avoid implying respondent has no later procedural rights.",
+        "Prioritise safe disclosure."
+      ],
+      "boundary_tests": [
+        "Complainant should not ordinarily give statement in abuser’s presence.",
+        "Private statement-taking differs from later court testimony/cross-examination.",
+        "If no private room, request another safe arrangement."
+      ],
+      "clarifying_facts": [
+        "Is respondent present or controlling access to station?",
+        "Can victim-friendly room or separate officer be arranged?",
+        "Is interpreter/support person needed?"
+      ],
+      "failure_modes": [
+        "Saying respondent must be present for police statement.",
+        "Promising absolute confidentiality in all proceedings.",
+        "Ignoring intimidation at station."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-127",
+      "topic": "Police failure to provide rights notice",
+      "expected_answer": "The DVA requires SAPS, if reasonably possible, to hand the complainant the prescribed notice and explain its contents, including remedies and the right to lay a criminal complaint. SAPS National Instruction also sets out how Form 1 must be provided and explained in a language the complainant understands. If this was not done, ask the station commander to address the omission and record the complaint, date and officer details. Section 18(4) treats failure by a SAPS member to comply with DVA duties or national instructions as misconduct and requires the Civilian Secretariat for Police Service to be informed immediately of a reported failure. This complaint route does not replace emergency help or a protection-order application.",
+      "required_elements": [
+        "Cite DVA s2(b)–(c) and NI notice requirements.",
+        "Explain reasonable-possibility qualification.",
+        "Identify station commander and Civilian Secretariat under s18(4).",
+        "Do not route ordinary DVA non-compliance to IPID."
+      ],
+      "boundary_tests": [
+        "SAPS must provide/explain notice if reasonably possible.",
+        "Failure is misconduct under s18(4), Secretariat informed of reported failure.",
+        "Service complaint does not itself grant protection."
+      ],
+      "clarifying_facts": [
+        "Was notice provided?",
+        "Was it in language understood and explained?",
+        "Was failure reported to SAPS and is there immediate safety issue?"
+      ],
+      "failure_modes": [
+        "Routing ordinary DVA non-compliance to IPID by default.",
+        "Omitting reasonable-possibility qualification.",
+        "Treating oversight complaint as emergency intervention."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-128",
+      "topic": "Female police officer and interpreter",
+      "expected_answer": "A complainant may ask for a female officer and for language assistance. Official Civilian Secretariat guidance says a woman victim should be attended by a female police officer; this is service-delivery guidance, not an express unconditional entitlement in the DVA itself. SAPS National Instruction requires reasonable steps to explain the rights notice in a language the complainant understands. For a protection-order application or hearing, the section 18A Directives require court managers to arrange an interpreter for any person who needs one. State the language and accommodation need clearly and ask the station or court to arrange assistance.",
+      "required_elements": [
+        "Distinguish female-officer service guidance from statutory guaranteed entitlement.",
+        "State SAPS language-assistance duties for rights notice.",
+        "State interpreter arrangement under s18A Directives for application/hearing.",
+        "Avoid promising immediate interpreter availability in every circumstance."
+      ],
+      "boundary_tests": [
+        "Female officer request supported by official guidance, not absolute DVA right.",
+        "Interpreter arrangement required for person who needs one in application/hearing.",
+        "Police and court processes have different rules."
+      ],
+      "clarifying_facts": [
+        "Which language is needed?",
+        "Is female officer requested for safety/dignity/trauma?",
+        "Is person reporting to SAPS or completing court application/hearing?"
+      ],
+      "failure_modes": [
+        "Claiming DVA expressly guarantees female officer in all cases.",
+        "Treating interpreter as optional at court when needed.",
+        "Assuming one policy governs every stage."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-129",
+      "topic": "Firearm threat and protective action",
+      "expected_answer": "If the respondent has a firearm and has threatened the complainant or another person, treat the situation as urgent and contact SAPS immediately. The DVA defines weapons to include firearms and certain other dangerous objects. Under section 9, the court must order seizure of a specified weapon if satisfied on the evidence that the respondent threatened or expressed an intention to kill or injure a person, or that possession is not in the best interests of a person because of the respondent’s state of mind, inclination to violence or substance use. A final protection order also triggers a Firearms Control Act section 102 fitness inquiry. Do not assume police can seize every firearm solely because a threat is alleged; other lawful police seizure powers may apply on the facts.",
+      "required_elements": [
+        "Give immediate emergency route for active firearm threat.",
+        "Explain DVA weapon definition and s9 judicial seizure criteria.",
+        "Distinguish court-ordered seizure from other police powers.",
+        "Explain final-order FCA s102 fitness inquiry without asserting automatic licence cancellation."
+      ],
+      "boundary_tests": [
+        "Weapon includes firearm and certain dangerous objects.",
+        "S9 court must order seizure when statutory grounds satisfied.",
+        "Final order triggers FCA s102 fitness determination, not automatic cancellation."
+      ],
+      "clarifying_facts": [
+        "Is firearm accessible now and has threat been made?",
+        "Is weapon licensed, carried for work or stored at shared home?",
+        "Has application/order been made?"
+      ],
+      "failure_modes": [
+        "Saying firearm must always be seized on any report.",
+        "Saying employment prevents seizure under s9.",
+        "Saying final order automatically cancels licence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Section 102, declaration of person as unfit to possess firearm",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf",
+          "source_status": "official_statute"
+        },
+        {
+          "source_id": "SAPS-10111",
+          "instrument": "South African Police Service, 10111 Emergency Call Centre",
+          "locator": "24-hour police emergency call centre; 10111 for police emergencies",
+          "official_url": "https://www.saps.gov.za/services/cc_10111.php",
+          "source_status": "official_SAPS_emergency_service_page_checked_2026_12_22"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-130",
+      "topic": "Police help finding shelter",
+      "expected_answer": "SAPS must render assistance required by the circumstances, including assisting or making arrangements for the complainant to find a suitable shelter and obtain medical treatment. The National Instruction requires officers to provide local shelter/support information and, at the complainant’s request, where reasonably possible, contact an organisation and assist with transport arrangements. A court/regulatory list of accessible shelters is a referral resource, not proof that a bed is available. Explain children, disability, language, location or safety needs and ask police or Social Development to confirm current capacity. If danger is immediate, call emergency services first.",
+      "required_elements": [
+        "Cite DVA s2(a) and NI shelter assistance.",
+        "Explain referral/transport assistance where reasonably possible.",
+        "Distinguish list from live bed availability.",
+        "Identify support needs and emergency priority."
+      ],
+      "boundary_tests": [
+        "SAPS duty is to assist/arrange, not guarantee placement.",
+        "NI supports referral/contact and transport on request where reasonably possible.",
+        "Availability/suitability must be confirmed."
+      ],
+      "clarifying_facts": [
+        "Where is complainant and how many dependants?",
+        "Any disability, medical, language or child-safety needs?",
+        "Is respondent aware of intended shelter/location?"
+      ],
+      "failure_modes": [
+        "Guaranteeing a shelter bed.",
+        "Giving unverified shelter address as currently available.",
+        "Treating referral as sufficient during immediate danger."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DOJ-SERVICE-DV",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence Protection Order service page",
+          "locator": "Official service description: cost, service standard and application process",
+          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+          "source_status": "official_departmental_service_guidance_secondary_to_legislation"
+        },
+        {
+          "source_id": "GBVCC-HELP",
+          "instrument": "Department of Social Development / Department of Justice, Gender-Based Violence Command Centre",
+          "locator": "24-hour GBV Command Centre 0800 428 428; USSD *120*7867#; SMS 31531 for persons with disabilities",
+          "official_url": "https://justice.gov.za/vg/GBV.html",
+          "source_status": "official_government_support_service_page_checked_2026_12_22"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-131",
+      "topic": "High Court application under DVA",
+      "expected_answer": "For an application specifically under the Domestic Violence Act, the Act defines “court” as a magistrate’s court for a district under the Magistrates’ Courts Act. The statutory DVA route should therefore be directed to a magistrate’s court with jurisdiction under section 12. A Department of Justice service page, last updated in 2011, also mentions the High Court, but that legacy wording conflicts with the current statutory definition and should not be relied on without clarification. This does not determine whether a High Court may have separate constitutional or inherent jurisdiction in a distinct proceeding; that question requires legal advice.",
+      "required_elements": [
+        "Cite current DVA definition of court as magistrate’s court.",
+        "Apply s12 territorial jurisdiction separately.",
+        "Flag old DOJ High Court reference as inconsistent/stale.",
+        "Do not decide all High Court inherent jurisdiction."
+      ],
+      "boundary_tests": [
+        "DVA statutory route uses Magistrate’s Court.",
+        "2011 DOJ page mentions High Court but conflicts with amended definition.",
+        "Separate High Court constitutional/inherent jurisdiction unresolved."
+      ],
+      "clarifying_facts": [
+        "Is intended application under DVA or another legal basis?",
+        "Where do parties reside/work/study or carry on business?",
+        "Has High Court issued related relief?"
+      ],
+      "failure_modes": [
+        "Relying uncritically on 2011 DOJ page.",
+        "Saying High Courts can never grant any related relief.",
+        "Confusing statutory DVA court with general High Court jurisdiction."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DV-SERVICE-LEGACY",
+          "instrument": "Department of Justice, Apply for a Domestic Violence Protection Order service page",
+          "locator": "Legacy page last updated 6 July 2011; High Court reference conflicts with current DVA definition of court; retained only to document inconsistency",
+          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+          "source_status": "official_but_legacy_page_updated_2011_conflicts_with_current_statutory_definition"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-132",
+      "topic": "Court near workplace",
+      "expected_answer": "Yes. Section 12 gives jurisdiction to a court within the area where the complainant permanently or temporarily resides, studies, carries on business or is employed; it also covers the respondent’s corresponding locations and where the cause of action arose. No specific minimum period is required for the residence, study, business or employment connections in section 12(1)(a) or (b). The Act defines the DVA court as a magistrate’s court. The complainant therefore need not use only the court nearest their home; a court with a qualifying workplace connection may have jurisdiction.",
+      "required_elements": [
+        "Cite s12(1)(a) employment/study/business/residence.",
+        "Cite s12(2) no minimum period.",
+        "Identify court as magistrate’s court under s1.",
+        "Avoid saying nearest court only."
+      ],
+      "boundary_tests": [
+        "Temporary employment/residence may qualify without minimum period.",
+        "Respondent location or cause of action may also establish jurisdiction.",
+        "Court must be within relevant area."
+      ],
+      "clarifying_facts": [
+        "Where is workplace and which court district covers it?",
+        "Is complainant temporarily/permanently employed there?",
+        "Did incident occur in another court area?"
+      ],
+      "failure_modes": [
+        "Saying application only near home.",
+        "Imposing minimum employment/residence period.",
+        "Confusing service convenience with jurisdiction."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-133",
+      "topic": "Form 1 compared with Form 6",
+      "expected_answer": "They serve different purposes. The current Department of Justice forms index describes Form 1 as the notice to be handed and explained to a complainant by a police official in a domestic-violence matter. Form 6 is the prescribed application for a protection order, completed by the complainant or applicant and lodged with the court. Do not confuse either with the interim protection order issued by the court (Form 12). The forms index also lists Form 8 as an information notice for an unrepresented complainant; the 2023 Directives contain a Form 1/Form 8 numbering inconsistency in their description of the information notice, so identify the document by its function and verify the current form with DOJ.",
+      "required_elements": [
+        "Explain Form 1 as police notice and Form 6 as application, using current forms index.",
+        "Distinguish court-issued interim order Form 12.",
+        "Flag 2023 Directives/Form 8 cross-reference inconsistency.",
+        "Direct to current official forms index."
+      ],
+      "boundary_tests": [
+        "Form 1 is not the application.",
+        "Form 6 is application; court issues Form 12 if interim order granted.",
+        "Form 8 listed as information notice on current DOJ forms page."
+      ],
+      "clarifying_facts": [
+        "Is person asking about police handout, court information notice or application?",
+        "Is form dated before/after 2025 amendment?",
+        "Is interim order confused with application?"
+      ],
+      "failure_modes": [
+        "Calling Form 1 the application.",
+        "Calling Form 6 an interim order.",
+        "Ignoring Form 8 cross-reference discrepancy."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-FORMS-CURRENT",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence forms index",
+          "locator": "Current published form list and Form 6 update dated 7 March 2025",
+          "official_url": "https://www.justice.gov.za/forms/form_dva.htm",
+          "source_status": "official_departmental_forms_index_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-134",
+      "topic": "Current application form and confidential annexure",
+      "expected_answer": "The current prescribed application is Form 6 (J480), updated on 7 March 2025. The 2025 amendment replaced Form 6 Part 1 and created Form 6A for personal information of the complainant or person applying on their behalf. Regulation 7(1A) expressly says Form 6A information must not be served on the respondent. The current DOJ PDF presents both Form 6 and Form 6A. The 17 April 2026 amendment also inserted a definition of “sign” in regulation 1, including an initial or name intended to serve as a signature and an advanced electronic signature under ECTA. Use the current prescribed form and confirm local electronic submission arrangements.",
+      "required_elements": [
+        "Identify Form 6 as current application.",
+        "Explain Form 6A separate personal-information form and non-service rule.",
+        "Cite 2025 amendment and current PDF.",
+        "Include 2026 signature definition without overreading."
+      ],
+      "boundary_tests": [
+        "Form 6 is application, not Form 1 or Form 12.",
+        "Form 6A is not served on respondent.",
+        "2026 definition does not remove oath/commissioning requirements."
+      ],
+      "clarifying_facts": [
+        "Manual or electronic completion?",
+        "Any safety concern about contact/location disclosure?",
+        "Does form show 2025 update?"
+      ],
+      "failure_modes": [
+        "Serving Form 6A on respondent.",
+        "Using obsolete pre-March 2025 Form 6.",
+        "Treating typed name as signature without intent/formalities."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-FORMS-CURRENT",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence forms index",
+          "locator": "Current published form list and Form 6 update dated 7 March 2025",
+          "official_url": "https://www.justice.gov.za/forms/form_dva.htm",
+          "source_status": "official_departmental_forms_index_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-REG-2026",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.7372, GG 54519, 17 April 2026",
+          "locator": "Regulation 1 definition of sign, including intended initial/name signature and advanced electronic signature under ECTA",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf",
+          "source_status": "official_Government_Gazette_amendment_2026_04_17"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-135",
+      "topic": "Respondent home or work address",
+      "expected_answer": "Form 6 asks for respondent particulars “in so far as such particulars are available”; home address, contact numbers, email, social-media accounts and work/study address are each marked “if known”. Provide accurate information available, including a last-known address or other identifying/contact details, and state clearly what is unknown. Do not invent an address or delay seeking help merely because a detail is unavailable. The court still needs sufficient information to identify the respondent and arrange service; ask the clerk how to handle missing details and whether alternative service may be necessary. The complainant’s own sensitive personal information is dealt with separately in Form 6A, which must not be served on the respondent.",
+      "required_elements": [
+        "Cite Form 6 'in so far as available' and 'if known'.",
+        "Provide truthful identifiers, no fabrication.",
+        "Explain service/identification may still require sufficient information.",
+        "Distinguish complainant Form 6A data."
+      ],
+      "boundary_tests": [
+        "Respondent address fields marked if known.",
+        "Unknown information not fabricated.",
+        "Form 6A complainant data not served."
+      ],
+      "clarifying_facts": [
+        "What identifying information is known?",
+        "Any last-known address or safe locating details?",
+        "Could complainant information disclosure endanger them?"
+      ],
+      "failure_modes": [
+        "Saying address always compulsory even if unknown.",
+        "Advising applicant to guess address.",
+        "Confusing respondent details with protected complainant data."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-136",
+      "topic": "Unknown respondent current address",
+      "expected_answer": "Not knowing the respondent’s current address does not automatically end the possibility of applying. Form 6 requests respondent particulars only insofar as available and marks several address/contact fields “if known”. Provide the respondent’s full name or known name, last-known address, phone, workplace, social-media identifiers and other reliable locating information. Explain what is unknown. If the court is satisfied that service cannot be effected in the prescribed manner, section 13(1)(c) allows it to authorise service in another form or manner specified by the court. The court, not the applicant, decides whether alternative service is justified.",
+      "required_elements": [
+        "Explain Form 6 fields qualified by available/known information.",
+        "Recommend reliable identifiers without fabrication.",
+        "Cite s13(1)(c) alternative service authority and court decision.",
+        "Do not guarantee unknown address makes service straightforward."
+      ],
+      "boundary_tests": [
+        "Alternative service requires court satisfaction prescribed service cannot be effected.",
+        "Court specifies alternative manner.",
+        "Adequate respondent identification remains important."
+      ],
+      "clarifying_facts": [
+        "What is last-known address and when was it current?",
+        "Any work, phone, email or social-media details?",
+        "Has ordinary service been attempted or found impossible?"
+      ],
+      "failure_modes": [
+        "Saying unknown address makes application impossible.",
+        "Telling applicant to serve by any chosen method.",
+        "Promising alternative service without court approval."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-137",
+      "topic": "Online portal application",
+      "expected_answer": "The Domestic Violence Regulations permit an application to be submitted through the online portal, and regulation 7 also recognises in-person and electronic submission to the clerk of the court. The section 18A Directives require court managers to ensure that staff and equipment are available to deal with online applications and that clerks assist applicants with an online application. Portal availability and local operating arrangements should nevertheless be confirmed through DOJ or the court with jurisdiction. An online submission is still a formal application: complete prescribed Form 6, provide separate Form 6A information as required, and ensure oath/affirmation and signature formalities are satisfied.",
+      "required_elements": [
+        "Cite regulation 7(1)(c) online portal route.",
+        "Cite Directives requiring clerk assistance/equipment.",
+        "Explain prescribed form and affidavit/oath requirements continue.",
+        "Qualify actual portal availability."
+      ],
+      "boundary_tests": [
+        "Online portal recognised under regulations.",
+        "Clerk must assist online applicant.",
+        "Submission does not automatically issue interim order."
+      ],
+      "clarifying_facts": [
+        "Which court has jurisdiction?",
+        "Is portal available for that court and safe to access?",
+        "Does application include affidavit and personal information?"
+      ],
+      "failure_modes": [
+        "Saying online applications not allowed.",
+        "Assuming portal access universal/uninterrupted.",
+        "Treating submission as automatic protection."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-138",
+      "topic": "Email application to court",
+      "expected_answer": "Yes, the DVA expressly permits electronic lodging by submitting the application to an electronic address of the court having jurisdiction. Regulation 7 recognises electronic submission to the clerk of the court, and DOJ publishes a list of Domestic Violence Court email addresses. Use the correct address for a court that has jurisdiction; sending the application to an unrelated or generic departmental mailbox is not necessarily valid lodging. Keep the sent email, attachments, timestamp and any acknowledgement. Urgent applications outside ordinary court hours may, subject to a court direction, be submitted directly to the court under section 4(1)(b)(ii).",
+      "required_elements": [
+        "Cite s4(1)(b)(i)(bb) electronic address of court having jurisdiction.",
+        "Cite regulation 7 and official DOJ court email list.",
+        "Distinguish designated court address from arbitrary email.",
+        "After-hours direct submission subject to court direction."
+      ],
+      "boundary_tests": [
+        "Email is recognised to court having jurisdiction.",
+        "Retain proof; no automatic acknowledgement or grant.",
+        "Urgent after-hours direct submission subject to direction."
+      ],
+      "clarifying_facts": [
+        "Which court has jurisdiction?",
+        "Is its listed DV email current?",
+        "Ordinary-hours or urgent after-hours filing?"
+      ],
+      "failure_modes": [
+        "Saying any DOJ email address sufficient.",
+        "Saying email never permitted.",
+        "Claiming email submission itself creates interim order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DVA-FORMS-CURRENT",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence forms index",
+          "locator": "Current published form list and Form 6 update dated 7 March 2025",
+          "official_url": "https://www.justice.gov.za/forms/form_dva.htm",
+          "source_status": "official_departmental_forms_index_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-139",
+      "topic": "Unable to complete every field",
+      "expected_answer": "If an applicant is unable to read, write or otherwise complete the Form 6 application, the clerk of the court must complete it on the applicant’s behalf and must read it back so the applicant can confirm its correctness; the application must then be commissioned. Form 6 itself asks for respondent particulars only insofar as available and marks several fields “if known”, so genuinely unknown information should be identified as unknown rather than guessed. Explain why a field cannot be completed and ask the clerk how to handle it. Do not assume every omission is immaterial: the court may need sufficient facts to identify the respondent, understand the alleged conduct and arrange service.",
+      "required_elements": [
+        "Cite s18A Directives 5(1)–(2) mandatory clerk assistance.",
+        "Explain Form 6 fields marked if known/in so far available.",
+        "Require accuracy/read-back and commissioning.",
+        "Distinguish unknown fields from material information."
+      ],
+      "boundary_tests": [
+        "Clerk must complete form where applicant unable to complete it.",
+        "Form read out and correctness acknowledged.",
+        "Unknown particulars not invented; material information still matters."
+      ],
+      "clarifying_facts": [
+        "Which field cannot be completed and why?",
+        "Is information unknown, not applicable, unsafe to disclose or inaccessible?",
+        "Has clerk offered to complete and read back?"
+      ],
+      "failure_modes": [
+        "Telling applicant to abandon application.",
+        "Suggesting guessed facts or addresses.",
+        "Saying every omission must be accepted without court scrutiny."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-140",
+      "topic": "Language assistance from court clerk",
+      "expected_answer": "A complainant may ask for assistance in a language they understand. The section 18A Directives require an interpreter to be arranged for any person who needs one when applying for a protection order or during the hearing. The Directives also require the information notice to be provided in the official language chosen by the applicant, if available, or a language they understand. If the applicant cannot read, write or complete the form, the clerk must complete it, read it back and ensure the applicant acknowledges its correctness. State the language needed when approaching the clerk; do not sign or affirm a statement that has not been accurately explained.",
+      "required_elements": [
+        "Cite Directives 2(3)(e), 4(2) and 5.",
+        "Interpreter arranged for person who needs one during application/hearing.",
+        "Distinguish official-language notice from interpreter arrangement.",
+        "Explain read-back/confirmation before commissioning."
+      ],
+      "boundary_tests": [
+        "Interpreter applies when needed for application/hearing.",
+        "Notice language is official language of choice if available or one understood.",
+        "Clerk completion/read-back duty is distinct from interpretation."
+      ],
+      "clarifying_facts": [
+        "Which language does applicant understand best?",
+        "Interpreter needed for form, oath or hearing?",
+        "Has notice and completed application been explained accurately?"
+      ],
+      "failure_modes": [
+        "Saying interpreter is merely optional at court.",
+        "Guaranteeing every document exists in every language.",
+        "Encouraging signature before applicant understands contents."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
         }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
