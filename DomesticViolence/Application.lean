@@ -355,11 +355,10 @@ def Section4AExecutionCompliant (f : Section4AExecutionFacts) : Prop :=
       f.noticeDirectsEntryUnderSection4A7c ∧
       f.memberPreventedFromSeeingComplainant))
 
-/-- Section 4A(11): at expiry, the station commander or delegate must file
-the prescribed report with the clerk in the prescribed manner. -/
-/-- Section 4A(11): only the station commander or a delegate may submit
-the expiry report to the clerk. The submitter is represented by a closed
-role type rather than an unqualified boolean. -/
+/-- Section 4A(11): at expiry, the station commander or a delegate
+must file the prescribed report with the clerk in the prescribed manner.
+The submitter is represented by a closed role type rather than an
+unqualified boolean. -/
 inductive Section4AExpiryReportSubmitter
   | stationCommander
   | stationCommanderDelegate
