@@ -2802,6 +2802,6 @@ DomesticViolence/Verification.lean adds qualification projections, an unappointe
 
 **Code commits:** 6b45d465beaab1427b4bd4dd6c013e9bca6f6a3d (s 9(2)/9(4) duty detail); 6fc4b0dc7db7544400e8ce211c53981f680706ed (section 1 clerk links); 2612a5b80dde939d50f4d8947253a5340944e7b0 (regressions).
 
-**CI:** exact-head Lean run pending at documentation time; update this entry after it completes. Do not infer verification from the prior s 3 or s 5/6 runs.
+**CI:** initial exact-head run [51038602339](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038602339) passed `lake build` and the proof-hole/whitespace/Lake checks but failed `lake exe dvaFormalisation` on the s 9 clerk qualification projection. The dependent-match proof was corrected in `8ede00ef3653f2b9d4fdc83c1c3578dbce841fd0`; exact-head CI for that correction is pending. Do not infer verification from the earlier successful s 3 or s 5/6 runs.
 
 **Boundary:** this is limited to the DVA's s 9 clerk duties. It does not formalise the Firearms Control Act s 102, firearm-fitness decisions, SAPS instructions or the external appointment law for clerks. A5 remains PARTIAL; A1 source reconstruction, A3 s 6A commencement evidence, E2 currency and independent South African legal review remain separate open gates.
