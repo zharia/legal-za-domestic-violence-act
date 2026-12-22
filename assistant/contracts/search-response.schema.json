@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/legal-za-domestic-violence-act/assistant/contracts/search-response.schema.json",
+  "title": "DVA assistant search response",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_version", "request_id", "corpus_version", "results", "warnings"],
+  "properties": {
+    "contract_version": {"type": "string", "const": "1.0.0"},
+    "request_id": {"type": "string", "minLength": 1},
+    "corpus_version": {"type": "string"},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["provision_id", "logical_id", "score", "matched_fields", "legal_review_status", "temporal_status"],
+        "properties": {
+          "provision_id": {"type": "string"},
+          "logical_id": {"type": "string"},
+          "score": {"type": "number", "minimum": 0},
+          "matched_fields": {"type": "array", "items": {"enum": ["heading", "path", "text"]}, "uniqueItems": true},
+          "legal_review_status": {"enum": ["not_independently_reviewed", "in_review", "reviewed_with_reservations", "approved"]},
+          "temporal_status": {"type": "object"}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}
