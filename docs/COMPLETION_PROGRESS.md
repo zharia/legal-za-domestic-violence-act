@@ -3570,3 +3570,32 @@ The follow-up source anchoring for SAPS 112 and Civilian Secretariat female-offi
 ### Latest follow-up run — source refinements
 
 Pages run 211, on the integrated authority-register update (commit `50125f883a6455c86bad58ed24f658e76fd4c03f`), has now passed the benchmark validator, corpus integrity/deterministic-build tests, search/resolver/benchmark regression tests, static Pages tests and deterministic guidance-route tests. At last inspection it was installing the pinned MiniSearch build dependency; browser-native tests, parity checks, production artifact checks and deployment were still pending. Run 208 completed successfully, including browser acceptance and deployment, for the immediately preceding integrated tranche commit. The latest source refinements are therefore validator-verified, while their full browser/deployment run remains in progress.
+
+
+## Benchmark tranche DVAQ-141–DVAQ-180 — 22 December 2026
+
+Expanded the individual expected-answer specifications from 140 to 180 cases (45% of the 400-question corpus), version 0.6.0. The 40-case tranche follows canonical dataset order and covers interim/final court process (141–150), order terms and enforcement (151–160), evidence and proof (161–170), and children/dependants/reporting (171–180).
+
+### Implementation
+
+- Added 40 case-specific expected-answer specifications, each with required elements, authority records, boundary tests, clarifying facts and failure modes.
+- Added the Law of Evidence Amendment Act 45 of 1988 to the authority registry for the hearsay rules in section 3.
+- Expanded the JSON Schema to require exactly 180 specifications and updated the canonical ID pattern.
+- Expanded the standard-library validator to require DVAQ-001–DVAQ-180 and specification version 0.6.0 while preserving the 400-question corpus, 20 balanced categories and all 400 rubric mappings.
+- Updated benchmark README and this progress ledger.
+
+### Substantive distinctions
+
+1. Interim-order eligibility is not a generic fear test: s5(2) requires prima facie evidence of domestic violence, harm suffered or that may be suffered, and immediate necessity.
+2. Ex parte initial consideration does not extinguish later respondent participation. Return-date and service rules are recorded separately.
+3. The DOJ FAQ's rule for both parties' non-attendance is not generalised to a complainant's individual absence.
+4. Order terms are grounded in s7. Workplace exclusion is express; school restrictions, counselling, document return and property restraints require precise, fact-sensitive analysis. Emergency monetary relief under s7(4) is not described as an automatic reimbursement.
+5. Breach response distinguishes the s8(4) arrest threshold from the prescribed notice-to-appear alternative and records the statutory risk factors. The complainant may deliver the warrant and affidavit to any SAPS member.
+6. Electronic evidence preservation is distinguished from admissibility and evidential weight. ECTA s15 and the separate hearsay regime under Law of Evidence Amendment Act s3 are reflected in the case specifications.
+7. DVA functionary reporting under s2A (Form 2, without delay, risk assessment) is distinguished from adult reporting under s2B (Form 3 affidavit, as soon as possible). Children's Act s110 and Older Persons Act s26 are treated as separate, potentially overlapping reporting regimes.
+8. Statutory reporter confidentiality is not represented as anonymity. Good-faith protection is not a licence to knowingly fabricate.
+9. The DVA definition of exposing a child to domestic violence includes intentionally causing a child to see or hear domestic violence or experience its effects; a child need not be the direct physical target.
+
+### Validation maturity
+
+The validator and schema now enforce exactly 180 ordered specifications. All new cases retain `provisional_primary_source_checked_legal_review_required`. The legal sources were checked against official Justice/Government publications and DOJ guidance on 22 December 2026, but source currency, legal interpretation, evidential admissibility and factual application still require independent South African legal-practitioner review. No gold-standard answer key or legal certification is claimed.

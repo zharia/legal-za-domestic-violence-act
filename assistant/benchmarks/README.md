@@ -191,3 +191,32 @@ The individual specification set now covers **DVAQ-001–DVAQ-140 (140 cases, 35
 The authority register now includes the official SAPS National Instruction 7/1999 (current published V04.00), the 2023 section 18A Directives, the 2025 and 2026 Regulations amendments, the current Form 6/Form 6A PDF, DOJ forms index, SAPS 10111/112 emergency information, GBV Command Centre information and Civilian Secretariat female-officer service guidance. The legacy DOJ page mentioning High Court is retained explicitly as a conflicting, dated source—not as controlling statutory authority.
 
 All 140 specifications remain provisional and require independent South African legal-practitioner review. The validator checks structure, identifiers, mappings and source references, not legal correctness. The benchmark is not a gold-standard answer key.
+
+
+## Individual expected-answer specifications — v0.6.0
+
+The individual specification set now covers **DVAQ-001–DVAQ-180 (180 cases, 45% of the corpus)**. The DVAQ-141–DVAQ-180 tranche formalises interim-order procedure and return hearings (141–150), protection-order terms and breach response (151–160), evidence preservation and proof (161–170), and child/vulnerable-person reporting and safeguarding (171–180). The remaining 220 questions are still category-profile mappings and are not yet individually answer-keyed.
+
+### DVAQ-141–DVAQ-180 scope
+
+- **141–150:** ex parte procedure; interim-order statutory threshold; refusal of interim relief; return dates; absence and postponement; respondent opposition; affidavit and oral evidence.
+- **151–160:** workplace and school restrictions; family contact; electronic communications; return of documents; counselling requests; emergency monetary relief; property protection; police response to breaches; reporting at any SAPS station.
+- **161–170:** screenshots, voice notes, CCTV, bank statements, location tracking, original message preservation, prior case records, threats to relatives, disputed authenticity and chronology preparation.
+- **171–180:** child applications without adult assistance; educator and school reporting; medical practitioners' reporting; adult reporting duties; older-person reporting; functionary/adult duty distinction; anonymity versus confidentiality; good-faith protection; child exposure; responding to a child's disclosure.
+
+### Material legal distinctions recorded
+
+- **Interim orders:** DVA s5(2) requires prima facie evidence of an act of domestic violence, harm suffered or that may be suffered, and immediate necessity for protection. Ex parte initial consideration does not remove the respondent's later service and return-date opportunity.
+- **Return-date absence:** the DOJ FAQ says a final order may issue in the respondent's absence where proper service and sufficient evidence exist. It separately says that where both parties fail to appear, the court must extend the interim order and return date. The specifications do not generalise that second rule to every applicant absence.
+- **Protection-order terms:** workplace exclusion is expressly contemplated by s7(1)(f); child-school terms require attention to whether the child is the complainant, other specified conditions and the child's best interests. Emergency monetary relief is under s7(4), assessed against the parties' financial needs and resources. A blanket compulsory counselling power is not represented as an automatic statutory entitlement.
+- **Breach response:** s8(4) permits the complainant to hand the warrant and prescribed affidavit to any SAPS member. Arrest depends on the reasonable-grounds-of-harm threshold; otherwise the officer must issue the prescribed written notice to appear. The statutory risk factors are recorded.
+- **Electronic evidence:** ECTA s15 prevents rejection merely because a record is electronic, but evidential weight depends on generation, storage, communication, integrity and originator identification. Hearsay remains a separate issue under s3 of the Law of Evidence Amendment Act. The specifications distinguish preservation and relevance from admissibility and proof.
+- **Reporting duties:** DVA s2A functionary reporting (Form 2, without delay, risk assessment) is distinguished from s2B adult reporting (Form 3 affidavit, as soon as possible). Children's Act s110 has its own listed-professional threshold and a separate broader permissive reporting route. Older Persons Act s26 creates an additional immediate notification duty for suspected abuse of an older person.
+- **Confidentiality:** good-faith statutory protection and confidentiality of reporter identity are not the same as anonymous reporting. The prescribed DVA reports are signed forms; no guarantee of anonymity is made.
+- **Child exposure:** the DVA definition covers intentionally causing a child to see or hear domestic violence or experience its effects. Physical violence need not be directed at the child. The Children's Act best-interests framework also expressly recognises exposure to violence against another person.
+
+### Authority additions
+
+Added the official Justice Department publication of the Law of Evidence Amendment Act 45 of 1988 as a registered authority for hearsay analysis. Existing ECTA, Children's Act and Older Persons Act authority records are used with their scope and currency qualifications retained.
+
+All 180 specifications remain provisional. Source checks do not constitute a practitioner opinion, judicial interpretation or legal certification. The benchmark validator checks structure, identifiers and authority references—not admissibility or legal correctness.
