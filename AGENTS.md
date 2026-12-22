@@ -20,6 +20,22 @@ If two records disagree, do not silently choose one. Identify the inconsistency,
 
 ## Scope lock — mandatory, not optional
 
+### Mandatory repository-state preflight — do this before selecting work
+
+A previous execution error arose from selecting a task from a partial status description instead of reconciling the live repository. The following preflight is mandatory for every continuation request (including “continue”, “next tasks”, and “complete the next tasks”):
+
+1. Resolve the current main HEAD and inspect the repository tree. Do not rely on conversation summaries, remembered status, old commit references or a previous assistant's proposed next step as the current repository state.
+2. Read the current README execution priority and the complete relevant entry in docs/OUTSTANDING_WORK_CHECKLIST.md, including its acceptance criteria, dependencies and implementation notes. The checklist controls status and task order.
+3. Read the latest relevant entries in docs/COMPLETION_PROGRESS.md, docs/TRACEABILITY.md and docs/UNRESOLVED_ISSUES.md. Inspect the exact source notes, Lean declarations, consumers and regressions named by those records.
+4. Build a small evidence-based status reconciliation: for each apparent outstanding criterion, distinguish **not implemented**, **implemented but not connected to its statutory consumer**, **connected but not verified**, **verified/closed**, and **blocked by missing source or legal evidence**. A type/declaration, a consumer model and a source-to-consumer link are different things. Do not collapse them.
+5. Select the earliest incomplete checklist item in the prescribed dependency order, then the smallest genuinely outstanding acceptance criterion within it. Do not follow an old “next task” sentence until confirming it is still true against current code and tests.
+6. If documentation says work is open but the current implementation and regressions show it is complete, verify the exact code and update the stale records before proceeding. If documentation says complete but code/tests do not support that status, reopen it and record the gap. Synchronise all affected status documents in the same increment.
+7. Never redo completed work merely because an older summary, inventory or conversation says it is outstanding. Conversely, do not infer closure from a coverage count or declaration inventory alone. State the precise evidence and residual boundary.
+8. Before committing, re-read the updated checklist and README priority to ensure they identify the next real task. Record the exact resulting HEAD and CI state.
+
+Do not begin implementation until this preflight identifies the controlling checklist ID, exact statutory anchor (or cross-cutting control), residual acceptance criterion, and the code/source/test evidence showing that it remains outstanding.
+
+
 **User-directed execution priority (20 December 2026):** the user has expressly prioritised checklist A5 (definitions and interpretive provisions) over further B8 implementation. Complete the remaining A1/A2 source-reconstruction dependencies and maintain the A3 commencement qualification before declaring A5 closed. Do not undertake character-level or token-level Act reconciliation, full-text redlining, or further transcription passes unless the user expressly reauthorises that work. A narrowly bounded A5 increment may proceed where the precise operative provision and commencement are already established from its primary amending Gazette; record that boundary and do not imply that A1/A2 are closed. Do not add further B8 work unless the user redirects the priority. This does not authorise expansion into adjacent legislation or delegated instruments.
 
 **The deliverable is the faithful formalisation of the South African Domestic Violence Act 116 of 1998 as enacted and amended, with its operative legal effect established from authoritative sources.** The controlling objective is not to build a general domestic-violence legal knowledge base, a broad criminal-procedure model, a generic compliance platform, or an implementation of every law that happens to be mentioned by an instrument.
@@ -62,8 +78,8 @@ When uncertain, stop before editing and resolve the scope against the checklist 
 
 ## 3. Required workflow for every task
 
-0. **Apply the scope lock.** Read the scope lock above and the README gold-path statement. Identify the next incomplete checklist item in dependency order and its exact DVA anchor. Reject adjacent work that is not necessary to close that item. Do not reinterpret the project as a general legal-instrument formalisation.
-1. **Select a checklist item.** State its ID and inspect its current status, dependencies, acceptance criteria and related unresolved issues. Work in the prescribed execution order: primary sources/currency (A), operative semantics (B), delegated instruments (C), forms/data flows (D), external enactments (E), verification/release governance (F).
+0. **Apply the mandatory repository-state preflight.** Resolve live main, read the controlling documents, inspect the existing code/source/consumer/test evidence, and reconcile statuses before selecting any task. The preflight above is compulsory and may not be replaced by conversation context or an old next-step note.
+1. **Select a checklist item.** Name its ID, exact statutory anchor, residual acceptance criterion and evidence that it remains open. Work in the prescribed execution order: primary sources/currency (A), operative semantics (B), delegated instruments (C), forms/data flows (D), external enactments (E), verification/release governance (F).
 2. **Inspect before editing.** Read the relevant official source, source note, Lean module, tests, ontology concepts, decisions and related documentation. Search for every occurrence of the affected concept and every downstream theorem/projection.
 3. **Establish the legal proposition.** Write down the exact actor, trigger, modality, conditions, exceptions, timing, consequence and source locator. Identify uncertainties and keep them explicit.
 4. **Implement the smallest coherent increment.** Prefer substantive typed structures, predicates, state transitions and explicit interfaces over descriptive strings or Boolean shortcuts. Do not create parallel duplicate concepts where an existing ontology type can be extended.
