@@ -357,16 +357,25 @@ def Section4AExecutionCompliant (f : Section4AExecutionFacts) : Prop :=
 
 /-- Section 4A(11): at expiry, the station commander or delegate must file
 the prescribed report with the clerk in the prescribed manner. -/
+/-- Section 4A(11): only the station commander or a delegate may submit
+the expiry report to the clerk. The submitter is represented by a closed
+role type rather than an unqualified boolean. -/
+inductive Section4AExpiryReportSubmitter
+  | stationCommander
+  | stationCommanderDelegate
+  deriving DecidableEq, Repr
+
 structure Section4AExpiryReportFacts where
   noticePeriodExpired : Prop
-  filedByStationCommanderOrDelegate : Prop
+  submitter : Section4AExpiryReportSubmitter
+  reportFiled : Prop
   prescribedInformationIncluded : Prop
   filedWithClerkInPrescribedManner : Prop
 
 def Section4AExpiryReportDuty (f : Section4AExpiryReportFacts) : Prop :=
   f.noticePeriodExpired →
-    (f.filedByStationCommanderOrDelegate ∧
-      f.prescribedInformationIncluded ∧ f.filedWithClerkInPrescribedManner)
+    (f.reportFiled ∧ f.prescribedInformationIncluded ∧
+      f.filedWithClerkInPrescribedManner)
 
 /-- Section 4A(12): the National Commissioner must consult the
 Director-General and issue national instructions only to the extent that
