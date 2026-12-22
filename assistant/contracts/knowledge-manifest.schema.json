@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/legal-za-domestic-violence-act/contracts/knowledge-manifest.schema.json",
+  "title": "Legal knowledge bundle manifest",
+  "description": "Versioned integrity and compatibility manifest for generated corpus and lexical search assets. It records engineering provenance, not legal authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "builder_version",
+    "asset_contract_version",
+    "assets",
+    "release_id",
+    "source_revision",
+    "corpus_version",
+    "input_schema_sha256",
+    "input_seed_sha256",
+    "corpus_sha256",
+    "search_index_sha256",
+    "source_count",
+    "provision_count",
+    "legal_event_count",
+    "legal_review_status",
+    "currentness_certified",
+    "deterministic"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "1.1.0"
+    },
+    "builder_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_contract_version": {
+      "const": "1.0.0"
+    },
+    "release_id": {
+      "$ref": "#/$defs/hash"
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "corpus_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_schema_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "input_seed_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "corpus_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "search_index_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "source_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provision_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "legal_event_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "legal_review_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currentness_certified": {
+      "const": false
+    },
+    "deterministic": {
+      "const": true
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "corpus",
+        "search_index"
+      ],
+      "properties": {
+        "corpus": {
+          "$ref": "#/$defs/corpusAsset"
+        },
+        "search_index": {
+          "$ref": "#/$defs/indexAsset"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "baseAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "media_type",
+        "sha256",
+        "size_bytes",
+        "corpus_version"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^releases/[a-f0-9]{64}/[a-z-]+\\.json$"
+        },
+        "media_type": {
+          "const": "application/json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corpus_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "corpusAsset": {
+      "$ref": "#/$defs/baseAsset"
+    },
+    "indexAsset": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseAsset"
+        },
+        {
+          "type": "object",
+          "required": [
+            "index_format_version",
+            "analyser"
+          ],
+          "properties": {
+            "index_format_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "analyser": {
+              "type": "object",
+              "required": [
+                "name",
+                "version"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
