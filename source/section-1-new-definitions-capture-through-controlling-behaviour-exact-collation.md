@@ -1,0 +1,122 @@
+# Section 1 exact Gazette collation — first seven new 2021 definitions
+
+**Review date:** 22 December 2026  
+**Provision:** Domestic Violence Act 116 of 1998, s 1(1), seven definitions introduced by substitution under Act 14 of 2021, s 2  
+**Effective interval:** 14 April 2023 onward, subject to any later amendment identified in the version register.  
+**Status:** Exact enacted wording compared with the current repository transcription; no discrepancy found in this tranche.
+
+## Scope and source method
+
+This tranche begins the separate token-level collation of the 31 defined-term identities added by the 2021 replacement of s 1. It covers the first seven new definitions in alphabetical order: “capture”, “care giver”, “child”, “close relationship”, “coercive behaviour”, “communication” and “controlling behaviour”.
+
+The controlling amendment is Domestic Violence Amendment Act 14 of 2021, s 2, Government Gazette 45824, 28 January 2022, printed pp. 4 and 6. The official Justice-hosted Gazette text layer was checked for the complete wording. The existing page-image coverage register records the complete Act 14 s 2 printed-page sequence as visually inspected; this tranche relies on that existing image record and does not claim a fresh visual inspection of printed pp. 4 or 6.
+
+The current repository transcription was read directly from source/domestic-violence-act-116-of-1998.md, s 1(1). Comparison normalises line wrapping only. It does not normalise words, punctuation, conjunctions, statutory references or paragraph structure.
+
+Primary source: https://www.justice.gov.za/legislation/acts/2021-014.pdf (Act 14 of 2021, s 2, printed pp. 4 and 6). Commencement source: Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf.
+
+## Exact enacted wording and transcription comparison
+
+### 1. “capture”
+
+**Gazette wording:**
+
+> “capture” means to store documents in the—
+>
+> (a) manner; and
+>
+> (b) format,
+>
+> in the integrated electronic repository, as may be provided for in the directives contemplated in section 6A(3)(i);
+
+**Current transcription:** Identical operative wording and paragraph structure.
+
+**Disposition:** Match. Both manner and format are required; the repository and directives cross-reference are retained. No correction.
+
+### 2. “care giver”
+
+**Gazette wording:**
+
+> “care giver” means any person older than 18 years who, in relation to a child, a person with a disability or an older person, takes responsibility for meeting the daily needs of, or is in substantial contact with, such person;
+
+**Current transcription:** Identical operative wording.
+
+**Disposition:** Match. The age condition is “older than 18 years”, not “18 years or older”; the daily-needs and substantial-contact routes are alternatives. No correction.
+
+### 3. “child”
+
+**Gazette wording:**
+
+> “child” means a person under the age of 18 years;
+
+**Current transcription:** Identical wording.
+
+**Disposition:** Match. No correction.
+
+### 4. “close relationship”
+
+**Gazette wording:**
+
+> “close relationship” means a relationship between the complainant and any other person, which the court, with regard to the following criteria:
+>
+> (a) The degree of trust between the persons;
+>
+> (b) the level of each person’s dependence on, and commitment to, the other person;
+>
+> (c) length of time the relationship has existed;
+>
+> (d) frequency of contact between the persons; or
+>
+> (e) the degree of intimacy between the persons,
+>
+> may consider as a close relationship of a person with the complainant;
+
+**Current transcription:** Identical wording, punctuation, capitalisation and paragraph structure.
+
+**Disposition:** Match. The enacted text uses “or” before criterion (e) and retains the unusual grammatical construction “which the court, with regard to the following criteria: … may consider”. Neither is silently edited. No correction.
+
+### 5. “coercive behaviour”
+
+**Gazette wording:**
+
+> “coercive behaviour” means to compel or force a complainant to abstain from doing anything that they have a lawful right to do, or to do anything that they have a lawful right to abstain from doing;
+
+**Current transcription:** Identical operative wording.
+
+**Disposition:** Match. Both the compelled abstention and compelled action alternatives are preserved. No correction.
+
+### 6. “communication”
+
+**Gazette wording:**
+
+> “communication”, referred to in the definition of “harassment”, means anything that is used to impart information or ideas, and includes a letter, text, photo, video recording and audio recordings, but excludes an electronic communication;
+
+**Current transcription:** Identical operative wording.
+
+**Disposition:** Match. The definition is expressly limited by its reference to harassment and expressly excludes an electronic communication. The singular “video recording” and plural “audio recordings” are retained as enacted. No correction.
+
+### 7. “controlling behaviour”
+
+**Gazette wording:**
+
+> “controlling behaviour” means behaviour towards a complainant that has the effect of making the complainant dependent on, or subservient to, the respondent and includes—
+>
+> (a) isolating them from sources of support;
+>
+> (b) exploiting their resources or capacities for personal gain;
+>
+> (c) depriving them of the means needed for independence, resistance or escape; or
+>
+> (d) regulating their everyday behaviour;
+
+**Current transcription:** Identical operative wording and paragraph structure.
+
+**Disposition:** Match. The introductory effect condition and all four inclusive examples are present. The final “or” in paragraph (c) and semicolon after paragraph (d) are retained. No correction.
+
+## Collation result and next tranche
+
+All seven definitions in this tranche match the enacted Act 14 of 2021 s 2 wording in the current repository transcription. No transcription change was required.
+
+This records exact-text collation for **7 of the 31 new defined-term identities** introduced in 2021. The 24 original identities are tracked separately in section-1-historical-definition-identity-ledger.md; this tranche does not alter that 24/24 result. The remaining 24 new definitions require the same exact-text comparison, unless a prior exact-text record can be shown to satisfy the same standard. Existing topical audits and Lean declarations are not substitutes for that comparison.
+
+The full token-level comparison of all 52 current definitions and s 1(2), the Act-wide retained-text redline, discrepancy disposition and independent South African legal review remain open. No Lean source, ontology, executable code or tests were changed.
