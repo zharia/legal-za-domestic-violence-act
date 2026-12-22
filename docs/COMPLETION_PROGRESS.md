@@ -2762,6 +2762,6 @@ Added Section3ArrestDefinitionLink and Section3AssistanceDefinitionLink to Domes
 
 DomesticViolence/Verification.lean adds positive projections for all three statutory routes and negative cases in which the represented officer lacks the incorporated Criminal Procedure Act s 1 qualification.
 
-**Code commit:** f1cbed0ae4274b75d3ecf99638adf85d371f1a98. **CI:** run 51037183834 was queued at documentation time; final verification status must be updated after it completes.
+**Code commits:** `38f39948444069ee211563927bd9c756dbed327a` (linked predicates) and `f1cbed0ae4274b75d3ecf99638adf85d371f1a98` (regressions). The first two exact-head attempts, runs [51037152692](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037152692) and [51037183834](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037183834), failed in `WholeAct.lean` because a duplicated ` /--` opened a nested documentation comment. Removed the duplicate in commit `477a4bde49641df934e74ec792cfab76c4f1e171`. **Exact-head verification:** Lean formalisation run [51037319113](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037319113) passed on that corrected commit: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Boundary:** the Criminal Procedure Act is not formalised. Its peace-officer definition remains an externally evidenced qualification input. This increment does not close the full A5 consumer audit or the A1/A3/E2/legal-review blockers.
