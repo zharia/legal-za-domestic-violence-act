@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildGroundedMessages, createLocalSlm, parseGroundedAnswer } from "../browser-slm.mjs";
+import { buildGroundedMessages, buildRerankMessages, createLocalSlm, parseGroundedAnswer, parseRerankOrder } from "../browser-slm.mjs";
 const record = { provision: { id: "DVA-test-s2A", logical_id: "DVA-s2A", provision_path: ["Section 2A"], heading: "Functionaries", text: "Exact statutory text.", legal_review_status: "not_independently_reviewed", temporal_status: { effective_from: "2023-04-14", effective_to: null }, limitations: ["Secondary comparison source."] }, sources: [{ instrument_title: "Act 14 of 2021", gazette: "GG 45824", locator: "p. 18" }] };
 test("grounded prompt carries exact evidence and provenance", () => {
   const messages = buildGroundedMessages("What does section 2A require?", [record], "2024-01-01");
@@ -42,4 +42,17 @@ test("local SLM prefers WebGPU and falls back to browser WASM", async () => {
   const cpuModel = await createLocalSlm({ webgpuAvailable: false, runtimeLoader: async () => runtime });
   assert.equal(cpuModel.device, "wasm");
   assert.equal(pipelineOptions.device, undefined);
+});
+test("rerank prompt is source-grounded and rank output is an exact candidate permutation", () => {
+  const messages = buildRerankMessages("Which provision addresses this?", [record]);
+  assert.match(messages[1].content, /Exact statutory text/);
+  assert.deepEqual(parseRerankOrder(JSON.stringify({
+    ranked_provision_ids: ["DVA-test-s2A"],
+  }), ["DVA-test-s2A"]).ranked_provision_ids, ["DVA-test-s2A"]);
+  assert.throws(() => parseRerankOrder(JSON.stringify({
+    ranked_provision_ids: ["DVA-fabricated"],
+  }), ["DVA-test-s2A"]), /exact permutation/);
+  assert.throws(() => parseRerankOrder(JSON.stringify({
+    ranked_provision_ids: ["DVA-test-s2A", "DVA-test-s2A"],
+  }), ["DVA-test-s2A"]), /exact permutation/);
 });
