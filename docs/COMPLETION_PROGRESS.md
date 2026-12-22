@@ -2729,3 +2729,24 @@ Reconciled the current status records after checking the dedicated source collat
 **Verification:** code commit `35422f47373708c5cc707c883f4b098934ee07bd`; GitHub Actions [Lean formalisation run 51035192475](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51035192475) completed successfully. The build, proof-hole scan, whitespace check, Lake resolution and executable model inventory all passed. Subsequent commits in this increment are documentation-only and do not alter the verified Lean source.
 
 **Boundary:** closes the s 13 sheriff and peace-officer qualification links only. It does not close the full 52-term paragraph-level consumer reconciliation, E2 external enactment currency, A1 source reconciliation, A3 section 6A commencement evidence or A5 as a whole. No adjacent statute was formalised. No further B8 work was undertaken. A5 remains PARTIAL.
+
+
+## A5 section 5/6 service-actor consumer links — 22 December 2026
+
+**DVA anchors:** s 1(1) “clerk of the court”, “sheriff” and “peace officer”; ss 5(3)(a), 6(5) and 13(1)(a).
+
+Live-source inspection found that section 5's interim service packet and section 6's final-order administration recorded only an aggregate authorised-actor proposition. Section 6's compliance predicate did not even consume that aggregate field. The current official consolidation and Act 14 of 2021 confirm the operative actor alternatives and the section 13 service rule.
+
+Implemented:
+- DvaServiceActorDefinitionLink in DomesticViolence/WholeAct.lean, carrying the selected service event, all three possible actor qualifications and the court-identification condition for the peace-officer route.
+- Section5InterimServiceDefinitionLink, explicitly connecting the typed section 13 service event to the same respondent-service event represented by the s 5 packet.
+- Section6FinalOrderServiceDefinitionLink, preserving respondent and complainant service as distinct events and attaching a separate actor-qualification link to each.
+- Corrected Section6FinalOrderAdministrationCompliant in DomesticViolence/FinalOrders.lean to require servedByClerkSheriffOrIdentifiedPeaceOfficer.
+
+DomesticViolence/Verification.lean adds qualification projection regressions, rejects an unappointed sheriff, rejects a peace officer lacking court identification even where the CPA qualification is present, and proves that s 6 administration fails when the authorised-actor condition is false.
+
+**Code commits:** 41b632d9799e9f1dd8c52cf8b978f0a8c9d852ae (s 6 actor condition); bd1a36bbc7967324b28f5298eaa10087b623ba2b (typed s 5/s 6 links); fabf7cbbc623cb5597c67b7ace2f31667f456106 (regressions).
+
+**CI:** Lean formalisation run 51036752145 was in progress at documentation time. Its result must be reconciled before claiming verification.
+
+**Boundary:** A5 remains PARTIAL. This is not a formalisation of the external Magistrates' Courts, Sheriffs or Criminal Procedure Acts. Remaining A5 work includes paragraph-level defined-term use reconciliation, remaining unlinked consumers, incorporated-definition version intervals and historical versions. A1 remains OPEN; A3 section 6A commencement evidence remains outstanding; independent South African legal review remains a separate blocker.
