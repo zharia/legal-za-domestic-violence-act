@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urljoin
 
 from build_site import build_site
 
@@ -28,26 +29,44 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertTrue(any(item["logical_id"] == "DVA-116-1998-s2A" for item in corpus["provisions"]))
 
     def test_asset_references_are_relative_for_pages_project_prefix(self):
-        html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
-        app = (Path(__file__).resolve().parents[1] / "app.mjs").read_text()
+        root = Path(__file__).resolve().parents[1]
+        html = (root / "index.html").read_text()
+        app = (root / "app.mjs").read_text()
         self.assertIn('./styles.css', html)
         self.assertIn('./app.mjs', html)
         self.assertIn('new URL("./data/", import.meta.url)', app)
         self.assertNotIn('href="/', html)
         self.assertNotIn('src="/', html)
-        from urllib.parse import urljoin
         deployed_module = "https://zharia.github.io/legal-za-domestic-violence-act/app.mjs"
-        self.assertEqual(urljoin(deployed_module, "./data/"), "https://zharia.github.io/legal-za-domestic-violence-act/data/")
+        self.assertEqual(
+            urljoin(deployed_module, "./data/"),
+            "https://zharia.github.io/legal-za-domestic-violence-act/data/",
+        )
 
-    def test_full_act_scope_and_empty_search_are_explained_not_blocked(self):
+    def test_editorial_layout_exposes_navigation_search_and_provision_reader(self):
         root = Path(__file__).resolve().parents[1]
         html = (root / "index.html").read_text()
         app = (root / "app.mjs").read_text()
-        self.assertIn("complete-Act comparison corpus", html)
-        self.assertIn("sections 1–22", html)
-        self.assertIn("retrieval remains enabled", app)
-        self.assertIn("complete-Act comparison corpus", app)
-        self.assertIn("corpus.provisions.map", app)
+        css = (root / "styles.css").read_text()
+        for required in (
+            'id="contents-list"', 'id="search-form"', 'id="results"',
+            'id="detail"', 'id="warnings"', 'Domestic Violence Act',
+            "not an authoritative consolidation",
+        ):
+            self.assertIn(required, html)
+        for required in ("renderContents", "showProvision", "resolveProvision", "data-query"):
+            self.assertIn(required, app)
+        for token in ("--forest:", "--brass:", ".contents", ".provision-text", "@media"):
+            self.assertIn(token, css)
+
+    def test_full_act_is_navigable_and_exact_text_is_resolved_from_corpus(self):
+        root = Path(__file__).resolve().parents[1]
+        app = (root / "app.mjs").read_text()
+        self.assertIn("corpus.provisions", app)
+        self.assertIn("client.resolveProvision(provisionId)", app)
+        self.assertIn("provision.text", app)
+        self.assertIn("resolved.sources", app)
+        self.assertIn("resolved.legal_events", app)
 
 
 if __name__ == "__main__":
