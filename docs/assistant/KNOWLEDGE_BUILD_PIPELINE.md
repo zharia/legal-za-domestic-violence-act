@@ -1,6 +1,6 @@
 # Assistant knowledge-build pipeline milestone
 
-**Status:** Phase 0 architecture and baseline audit complete; Phase 1 implementation in progress.  
+**Status:** Phase 0 complete; Phase 1 lexical bundle foundation implemented and deployed. Remaining Phase 1 work: serialised MiniSearch experiment asset and broader evaluation.  
 **Scope:** The browser-local Domestic Violence Act research assistant, its corpus-derived assets, retrieval evaluation and GitHub Actions delivery.  
 **Non-goal:** This milestone does not formalise statutory meaning, certify the corpus as current law, or replace legal source review.
 
@@ -110,10 +110,10 @@ Prefer a small number of coherent jobs and reusable workflows where they remove 
 
 ## Current outstanding work
 
-- [ ] Add content-addressed immutable asset paths and manifest descriptors.
-- [ ] Make the browser loader resolve assets through the manifest and verify declared hashes.
+- [x] Add content-addressed immutable asset paths and manifest descriptors.
+- [x] Make the browser loader resolve assets through the manifest and verify declared hashes.
 - [ ] Generate an optional serialised MiniSearch index in the build pipeline and publish it as experimental only.
-- [ ] Add bundle/manifest schemas and corruption/compatibility tests.
+- [x] Add bundle/manifest schema and corruption/compatibility tests.
 - [ ] Separate build/validation output from Pages deployment using workflow artifacts where useful.
 - [ ] Expand retrieval labels and adversarial/temporal fixtures.
 - [ ] Benchmark embedding models and chunking only after Phase 1 acceptance.
@@ -123,3 +123,17 @@ Prefer a small number of coherent jobs and reusable workflows where they remove 
 ## Current milestone decision
 
 Proceed with Phase 1. Do not begin embeddings, vector databases, broad knowledge graphs or incremental caching merely to complete a checklist. The immediate engineering value lies in a manifest-governed, immutable, verifiable lexical bundle and a CI pipeline that can reproduce and publish it atomically.
+
+
+## Phase 1 implementation log — 22 December 2026
+
+Implemented and deployed the lexical bundle foundation:
+
+- Corpus builder now emits immutable copies at `releases/<corpus-sha256>/corpus.json` and `search-index.json`, while retaining compatibility-path copies.
+- Manifest 1.1.0 declares immutable paths, media types, SHA-256 checksums, byte lengths, corpus versions, index format and analyser compatibility, plus release ID.
+- Added `assistant/contracts/knowledge-manifest.schema.json` and schema tests, including invalid-hash rejection.
+- Browser loader now fetches the manifest first, validates supported versions and safe relative paths, fetches the immutable same-origin assets, verifies byte lengths and checksums, checks corpus-version agreement, then performs the existing strict corpus/index structural validation.
+- Added browser tests for manifest-first resolution and checksum tampering; site tests verify the immutable files are present in the deployable Pages tree.
+- BM25F remains the live production retriever. MiniSearch remains CI-only and is not yet included as a runtime asset.
+
+Exact-head Assistant corpus validation passed in [run 51147372665](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372665), including corpus integrity/build tests (20), search/resolver regressions (24), browser tests, SLM contract tests, MiniSearch evaluation, Python/JavaScript response parity, benchmark evaluation and deterministic double-build. Exact-head Pages validation and deployment passed in [run 51147372663](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372663). The published Pages artifact includes the manifest-addressed immutable corpus/index assets. These are engineering checks only; they do not upgrade legal review, source authority or currentness status.
