@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Checklist anchors:** A1 (authoritative text), A2 (amendment delta), A5 (definition inventory)  
 **DVA anchor:** s 1(1)  
-**Status:** identity-level crosswalk completed for the original 24 definitions; exact token-level redline and semantic validation remain open.
+**Status:** identity-level crosswalk completed for the original 24 definitions and the 31 new terms. Dedicated exact-text collation records now cover all 52 defined-term identities, and s 1(2)(a)–(c) has a separate exact Gazette collation. The complete current s 1(1) redline and source-to-model semantic validation remain open.
 
 ## Method and version boundaries
 
