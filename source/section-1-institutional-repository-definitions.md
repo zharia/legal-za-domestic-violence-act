@@ -121,3 +121,8 @@ Section8ReplacementWarrantClerkDefinitionLink connects the s 8(3) further-warran
 The DVA s 1 “clerk of the court” definition is now consumed by the clerk-specific disciplinary route in R.3282 directive 9(1)–(2), implementing DVA s 18A(3). `R3282ClerkDisciplinaryDefinitionLink` ties the qualified person to the same actor represented in the directive 9 disciplinary facts. The link is conditional on the selected role being `.clerkOfCourt`; the distinct court-manager, office-manager and supervisor roles do not inherit the clerk qualification. Verification rejects an unappointed clerk, preserves the appointed assistant-clerk route and checks the non-clerk boundary.
 
 The instrument source record identifies directive 9(1)–(2) and the statutory disciplinary framework. This model does not decide the adequacy or lawfulness of an individual disciplinary outcome, nor does it formalise the Public Service Regulations or Resolution 2 of 1999. R.3282's separate s 18A(2) pre-effect parliamentary-submission evidence remains unresolved (U-015).
+
+
+## Section 18A(1) Director-General issuer link — 22 December 2026
+
+`R3282IssuerDefinitionLink` now connects the section 18A(1) Director-General issuer in the R.3282 instrument-status facts to the section 1 definition of “Director-General” (the Director-General: Justice and Constitutional Development). The same-office-holder correspondence is an explicit evidence input; the linked predicate requires `IsDvaDirectorGeneral` whenever issuance by that office-holder is asserted. A negative regression rejects a non-holder. This does not establish historical incumbency or cure the separate s 18A(2) prior-parliamentary-submission evidence gap.
