@@ -1,0 +1,57 @@
+# GitHub Pages deployment decision
+
+**Status:** Accepted architectural decision  
+**Date:** 22 December 2026  
+**Scope:** Browser-local DVA assistant only
+
+## Decision
+
+The browser-based legal assistant will be hosted as a static site on GitHub Pages. The repository's existing Lean formalisation remains an independent workstream and is not part of the assistant deployment.
+
+The application will execute in the visitor's browser. The canonical corpus and generated search index will be published as static, versioned assets alongside the application. Search and provision-detail resolution will run locally using the existing framework-neutral JavaScript client. User queries and personal narratives must not be transmitted to a backend because this design has no backend.
+
+## Hosting and URL constraints
+
+This repository is a project site, not a user/organisation root site. The eventual Pages URL therefore has a repository path prefix (normally `/<repository-name>/`). The application must not assume it is hosted at `/`.
+
+- Resolve application assets relative to the deployed application base URL, not the domain root.
+- Do not hard-code the production hostname into browser modules or corpus records.
+- Test both a root-mounted local preview and a project-path deployment.
+- Use relative URLs or an explicit build-time base path consistently for scripts, styles, corpus, index and navigation.
+- Preserve correct MIME types for JavaScript modules and JSON.
+- Do not rely on server rewrites or dynamic routes; use static paths and in-page state unless a deliberate static routing strategy is tested.
+
+## Build and deployment shape
+
+When a real application entry point exists, add a dedicated GitHub Actions Pages workflow that:
+
+1. Runs on pushes to `main` affecting the assistant application, corpus, contracts, builder or deployment workflow, and supports manual dispatch.
+2. Installs pinned build/test dependencies and runs the assistant corpus, Python, browser and cross-runtime parity gates.
+3. Builds the canonical corpus and index from the same validated source revision used for the deployment.
+4. Builds a static site into a clean output directory, copying only intended public application assets and generated corpus assets.
+5. Verifies the deployment artifact contains the expected entry point, corpus, index and manifest; rejects missing or zero-length files.
+6. Uploads the artifact with `actions/upload-pages-artifact` and deploys with `actions/deploy-pages`, using the least permissions required (`contents: read`, `pages: write`, `id-token: write`) and the Pages deployment environment.
+7. Records the source commit, corpus version and manifest hash in the published build metadata.
+
+The corpus validation workflow remains independently useful and must not be replaced by deployment. Deployment must not run merely because a documentation-only change was made.
+
+## Data and trust boundaries
+
+- The site and its published corpus assets are public. Do not put secrets, private case material, visitor submissions or personal narratives in the repository or deployment artifact.
+- Search queries remain in browser memory and are not sent to a server. Do not add analytics, telemetry, remote logging, hosted inference, accounts or conversation storage without a separately reviewed decision.
+- Static hosting does not make the corpus authoritative. Every result and provision view must preserve source, legal-review and temporal status from the canonical corpus.
+- No browser UI may describe experimental, unreviewed material as verified or current law.
+- The current seed remains experimental, not independently legally reviewed and not currentness-certified. Public deployment of a functioning assistant remains blocked until the legal review and source-readiness gates are satisfied. A technical preview, if later authorised, must make the limitations conspicuous and must not invite reliance.
+
+## Explicitly deferred
+
+This decision does not select a frontend framework, visual design system, model/runtime, domain name, custom domain, branch-based publishing, or a user-facing release date. No arbitrary frontend scaffold or placeholder Pages deployment is to be introduced merely to exercise the hosting workflow. The next implementation step is to create the minimal static application entry point and its local integration tests, then add the Pages workflow against that real build output.
+
+## Acceptance criteria for the eventual deployment
+
+- Works at the GitHub Pages project-site path, not only at domain root.
+- Browser assets and generated corpus/index load from the deployed origin and correct base path.
+- Search and provision resolution operate without a server-side query endpoint.
+- Deployment artifact is reproducible from a pinned toolchain and traceable to source revision and corpus manifest.
+- CI fails closed on missing assets, integrity mismatch, unsupported contract versions or failed browser/parity tests.
+- No release claim exceeds the corpus's legal-review and temporal evidence status.
