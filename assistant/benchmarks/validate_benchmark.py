@@ -17,6 +17,8 @@ DATASET_PATH = BENCHMARK_DIR / "domestic-violence-questions-v1.json"
 DATASET_SCHEMA_PATH = BENCHMARK_DIR / "schema" / "domestic-violence-questions.schema.json"
 RUBRIC_PATH = BENCHMARK_DIR / "domestic-violence-answer-rubric-v0.1.json"
 RUBRIC_SCHEMA_PATH = BENCHMARK_DIR / "schema" / "domestic-violence-answer-rubric.schema.json"
+CASE_SPECS_PATH = BENCHMARK_DIR / "domestic-violence-case-specifications-v0.1.json"
+CASE_SPECS_SCHEMA_PATH = BENCHMARK_DIR / "schema" / "domestic-violence-case-specifications.schema.json"
 
 
 class ValidationError(Exception):
@@ -42,6 +44,8 @@ def main() -> int:
     dataset_schema = load_json(DATASET_SCHEMA_PATH)
     rubric = load_json(RUBRIC_PATH)
     rubric_schema = load_json(RUBRIC_SCHEMA_PATH)
+    case_specs = load_json(CASE_SPECS_PATH)
+    case_specs_schema = load_json(CASE_SPECS_SCHEMA_PATH)
 
     questions = dataset.get("questions", [])
     categories = dataset.get("categories", [])
@@ -99,10 +103,36 @@ def main() -> int:
     require(rubric_schema.get("properties", {}).get("cases", {}).get("maxItems") == 400,
             "rubric schema cases maxItems must be 400")
 
+    specs = case_specs.get("case_specifications", [])
+    spec_ids = [item.get("question_id") for item in specs]
+    require(case_specs.get("status") == "engineering_draft_legal_review_required",
+            "individual specifications must retain the legal-review gate")
+    require(case_specs.get("case_count") == 10 and len(specs) == 10,
+            "individual specifications must contain exactly ten cases")
+    require(spec_ids == expected_ids[:10],
+            "individual specifications must cover DVAQ-001 through DVAQ-010 exactly once and in order")
+    require(case_specs_schema.get("properties", {}).get("case_count", {}).get("const") == 10,
+            "individual specification schema case_count constant must be 10")
+    require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 10
+            and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 10,
+            "individual specification schema must constrain exactly ten cases")
+    authority_ids = {item.get("source_id") for item in case_specs.get("authorities", [])}
+    require(len(authority_ids) >= 2, "individual specifications must declare primary source records")
+    for spec in specs:
+        require(spec.get("status") == "provisional_primary_source_checked_legal_review_required",
+                f"{spec.get('question_id')} must retain provisional legal-review status")
+        for field in ("expected_answer", "required_elements", "authorities", "boundary_tests", "clarifying_facts", "failure_modes"):
+            require(bool(spec.get(field)), f"{spec.get('question_id')} is missing {field}")
+        require(all(item.get("source_id") in authority_ids for item in spec.get("authorities", [])),
+                f"{spec.get('question_id')} references an undeclared primary source")
+        require(all(str(item.get("official_url", "")).startswith("https://") for item in spec.get("authorities", [])),
+                f"{spec.get('question_id')} has a non-HTTPS authority URL")
+
     print("PASS: 400 canonical questions; 20 categories × 20; unique IDs and question text.")
     print("PASS: 400 rubric mappings; 20 matching profiles; no missing or duplicate case mappings.")
     print("PASS: scoring weights total 100; legal-review gates remain explicit.")
-    print("PASS: both JSON Schemas are valid JSON and their fixed-count constraints agree.")
+    print("PASS: rubric and ten-case specification schemas are valid JSON with aligned fixed-count constraints.")
+    print("PASS: DVAQ-001–DVAQ-010 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")
     print("NOTE: this structural validator does not validate legal correctness or fully implement JSON Schema.")
     return 0
 
