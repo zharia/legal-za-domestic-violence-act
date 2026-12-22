@@ -1447,3 +1447,8 @@ The section 8 breach response now uses `Section8HarmSuspicionAssessment`, explic
 ## Section 4A(6) sworn-information source identity — F-15
 
 The notice-issuance gateway now requires both court assessment record IDs (joint residence and personal safety threat) to equal the ID of the information record identified as being on oath or affirmation. This ties both court findings to one declared source record while retaining separate court-determination requirements. Positive and negative source-identity regressions added. Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf`, `e4cb8de228b8e8b8a59e28ab0daacc06c9018222`. Exact-head CI [run 51171575936](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171575936) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. This source-ID link does not prove the information's factual sufficiency or replace the wider F-02 evidence-validity audit. Source: DVA s 4A(6), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
+
+
+## Section 4A(12) conditional national-instruction duty — F-16
+
+The National Commissioner must consult the Justice Director-General. The duty to issue national instructions is conditional on such instructions being necessary; where necessary, issuance must follow consultation. The facts now name both responsible offices. Regressions cover consultation without unnecessary issuance, necessary instructions issued after consultation, and failure to issue necessary instructions. Code commits: `85c65da4f289aac3b90283443f197b01422c929f`, `c99789d9359e6543dcc76e95f15a713d76b8b12f`. Exact-head CI pending. Source: DVA s 4A(12), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
