@@ -1,0 +1,56 @@
+# Assistant corpus and exchange contracts
+
+This directory contains the machine interfaces for the optional browser-local DVA assistant. It is independent of the Lean formalisation and does not certify the legal status of its inputs.
+
+## Contract map
+
+| Contract | Purpose |
+|---|---|
+| ../corpus/schema/corpus.schema.json | Canonical authoring/seed corpus: sources, immutable provision versions and legal events. |
+| search-index.schema.json | Generated lexical index exchanged between the corpus builder and browser retriever. |
+| search-request.schema.json | Versioned request contract for deterministic search. |
+| search-response.schema.json | Versioned response contract; legal review and temporal status travel with every hit. |
+
+All contracts use JSON Schema Draft 2020-12. contract_version and index_format_version are independent compatibility boundaries. A consumer must reject an unsupported major contract version and must not silently ignore unknown required semantics.
+
+### Search request
+
+- query: UTF-8 natural-language or exact-reference query; 1–2,000 characters.
+- as_of: optional ISO date for historical applicability. It is not permission to guess a missing effective boundary.
+- limit: optional result cap, default 10, maximum 50.
+- request_id: caller-generated opaque correlation value. Do not place personal narratives or other sensitive content in it.
+
+### Search response
+
+- request_id is echoed unchanged.
+- corpus_version identifies the corpus used.
+- Each hit contains a stable provision-version ID, logical provision ID, non-negative deterministic score, matched fields, legal-review status and temporal status.
+- Warnings carry temporal ambiguity, incomplete corpus status or other limitations. A result's presence is not a declaration that it is operative law.
+- The response deliberately does not carry generated quotations or source URLs. The application resolves exact text and source links from the validated corpus record, preventing the index or model from becoming a source of statutory wording.
+
+## Deterministic build
+
+From the repository root, with Python 3.12 and the pinned requirements installed:
+
+    python -m pip install -r assistant/corpus/requirements.txt
+    python assistant/corpus/validate_corpus.py
+    python assistant/corpus/build_corpus.py --output assistant/corpus/build
+    python -m unittest discover -s assistant/corpus/tests -v
+
+The builder emits three files:
+
+- corpus.json: canonical JSON corpus with SHA-256 for every provision text.
+- search-index.json: deterministic Unicode-aware, case-folded lexical inverted index. Terms are sorted; postings are sorted by provision ID and field.
+- manifest.json: input schema/seed hashes, output hashes, builder version, source revision and record counts.
+
+The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
+
+The index is a retrieval data structure, not a legal source. It retains each provision's review and temporal status. This first analyser is intentionally simple and inspectable; ranking policy, stop words, synonyms, stemming and BM25 are not yet part of this contract and must be benchmarked before adoption.
+
+## Trust and promotion boundary
+
+The current seed is an experimental, source-collated tranche. The build process may generate experimental artefacts from it so that engineering can progress, but it must preserve not_independently_reviewed, unknown effective-to boundaries and currentness_certified=false. No builder flag can promote a record. Legal promotion requires a separate provision-level review decision and evidence update.
+
+## CI guarantees
+
+The assistant corpus workflow validates the seed, runs integrity/build tests, builds twice in isolated output directories and byte-compares the artifacts. CI therefore checks reproducibility for the pinned Python/dependency environment. It does not certify legal correctness, source completeness, retrieval relevance, browser compatibility or currentness.
