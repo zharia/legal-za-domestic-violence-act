@@ -3487,3 +3487,8 @@ Financial cases distinguish DVA s 7(3) rent/mortgage obligations linked to share
 - Updated benchmark README and source-currentness register.
 - All 100 remain `provisional_primary_source_checked_legal_review_required`; no independent practitioner review or legal certification is claimed.
 - The remaining 300 remain category-profile mappings only. The 400-question rubric is not an individually answer-keyed gold standard.
+
+
+### Post-tranche complaint-routing audit — DVAQ-098
+
+A follow-up source check identified that the initial DVAQ-098 draft was too broad in suggesting IPID as a possible route for DVA non-compliance. The official IPID Complaints Procedure expressly states that IPID no longer deals with SAPS non-compliance with the DVA; those complaints are handled by the Secretariat of Police. It also routes ordinary service-delivery complaints (including failure to assist, investigate or give feedback) to SAPS provincial inspectorates. DVAQ-098 has been corrected, and the official IPID Act and complaint-routing guidance have been added to the authority registry. Court-clerk complaints are kept separate and directed to court management/DOJ channels. This is a material routing correction, not merely a wording change.
