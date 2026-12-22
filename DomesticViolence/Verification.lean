@@ -5073,8 +5073,7 @@ example :
         sameDesignatedPersonAsFunctionary := True
         personBelongsToDesignatedClassOrCategory := True
         personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
-  norm_num [Section2AMinisterialDesignationDefinitionLinked,
-    ResponsibilityDate.code]
+  decide
 
 /-- A directly enumerated functionary cannot be re-labelled as an "other
 person" to bypass the statutory boundary in s 1(1)(b). -/
