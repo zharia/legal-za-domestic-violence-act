@@ -780,7 +780,7 @@ Regressions reject an unqualified Minister and a missing subsequent report where
 ### Formalisation audit — 22 December 2026
 
 - [x] Correct the section 2 reasonableness-assessment model so an authorised actor alone cannot satisfy the assessment gate; represent completion separately from a negative/positive reasonableness outcome. Added positive/negative regressions and updated section 2 fixtures. Code: `c80477d4e159dbf2c5828801a88d75ad6617adda`, `40443ea1742b8474acf844eeecf1ebeb5bcca09e`.
-- [ ] Confirm exact-head CI for the reasonableness correction, including both aggregate build and executable inventory.
+- [x] Confirm exact-head CI for the reasonableness correction, including both aggregate build and executable inventory. Exact code head `40443ea1742b8474acf844eeecf1ebeb5bcca09e` passed run [51161488058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161488058).
 - [ ] Continue semantic-vacuity review across all operative predicates and their actual consumers; prioritise compliance gates over unused declarations.
 - [ ] Replace high-consequence proposition-only office-holder identity assertions with typed person/office identifiers and explicit equality evidence.
 - [ ] Improve calendar-date modelling so statutory intervals are derived by calendar operations rather than only fixed constants; retain the precise “before the end of the month” boundary.
