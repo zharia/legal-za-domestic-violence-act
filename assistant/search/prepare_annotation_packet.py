@@ -62,7 +62,7 @@ def build_packet(reviewer_id, source=None):
     }
 
 
-def validate_packet(packet):
+def validate_packet(packet, source=POOL):
     errors = []
     reviewer = packet.get("reviewer", {})
     if not reviewer.get("reviewer_id", "").strip():
@@ -75,14 +75,22 @@ def validate_packet(packet):
         date.fromisoformat(reviewer.get("review_date", ""))
     except ValueError:
         errors.append("reviewer.review_date must be ISO YYYY-MM-DD")
-    if len(packet.get("source_pool_sha256", "")) != 64:
-        errors.append("source_pool_sha256 must be a SHA-256 hex digest")
+    raw = Path(source).read_bytes()
+    source_hash = hashlib.sha256(raw).hexdigest()
+    if packet.get("source_pool_sha256") != source_hash:
+        errors.append("source_pool_sha256 does not match the current frozen query pool")
+    source_cases = {item["id"]: item for item in json.loads(raw)["cases"]}
     ids = set()
     for case in packet.get("cases", []):
         cid = case.get("case_id", "<missing>")
         if cid in ids:
             errors.append(f"{cid}: duplicate case")
         ids.add(cid)
+        source_case = source_cases.get(cid)
+        if source_case is None:
+            errors.append(f"{cid}: case is not in the frozen query pool")
+        elif case.get("query_text") != source_case["query"] or case.get("language") != source_case["language"]:
+            errors.append(f"{cid}: query or language differs from the frozen query pool")
         if case.get("annotation_status") != "complete":
             errors.append(f"{cid}: annotation_status must be complete")
         if case.get("query_text_sha256") != sha256_text(case.get("query_text", "")):
@@ -100,8 +108,12 @@ def validate_packet(packet):
                 errors.append(f"{cid}: rationale is required")
             if item.get("relevance_grade", 0) > 0 and not item.get("source_locator", "").strip():
                 errors.append(f"{cid}: source_locator required for relevant provision")
-        if case.get("language") in {"af", "zu"} and not reviewer.get("language_competence"):
-            errors.append(f"{cid}: reviewer language competence must be recorded")
+        if case.get("language") in {"af", "zu"} and case.get("language") not in reviewer.get("language_competence", []):
+            errors.append(f"{cid}: reviewer competence for {case.get('language')} must be recorded")
+        if cid.startswith("temporal-") and (not case.get("temporal_as_of") or not case.get("applicable_version")):
+            errors.append(f"{cid}: temporal_as_of and applicable_version are required")
+    if ids != set(source_cases):
+        errors.append("packet case IDs do not exactly match the frozen query pool")
     if len(ids) != 24:
         errors.append(f"expected 24 unique cases, found {len(ids)}")
     return errors
