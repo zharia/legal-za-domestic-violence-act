@@ -319,3 +319,18 @@ The former expiry-report model used `filedByStationCommanderOrDelegate : Prop`. 
 **Primary source:** DVA s 4A(11), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
 Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d` (typed submitter) and `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3` (regressions). The final code/regression head `2261056bd59726d198f6f2c5c479d63b5ea3f8e4` passed [CI run 51172459776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172459776), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. An initial adjacent documentation-comment parse error was inspected and corrected before the final run. F-17 is closed for the typed submitter defect.
+
+
+## Finding F-18 — section 4A(7) did not bind the deployed member to station command
+
+**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+
+Section 4A(7) empowers the court to order the station commander to direct a member of the South African Police Service **under their command**. The former `Section4AMonitoringTerms` model required the station commander to service the complainant's area, but did not represent the member's subordinate relationship to that commander. A direction could therefore pass without encoding the statutory command relationship.
+
+**Correction:** added `memberUnderStationCommand` to the monitoring terms and made it a necessary condition. Added a projection theorem exposing the requirement and updated the entry/force theorem projections for the expanded predicate.
+
+**Regressions:** positive complete monitoring terms with a member under station command; negative otherwise-identical terms with the member outside that command.
+
+**Primary source:** DVA s 4A(7), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; the official Justice consolidation expressly assigns the member under the station command of the station commander serving the complainant's area. See [official consolidated Act, s 4A(7)](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9).
+
+Code commits: `77283faa2a591096021150dafb6f51fe959fe298` (fact and predicate) and `9e0ea0c454b03973dd47e914f7e15e517d725c9b` / `316c5602bb67defccfe12f9cbfc4146e162b9c4c` (theorem and regressions). Exact-head CI pending; F-18 remains open until the final code/regression head passes.
