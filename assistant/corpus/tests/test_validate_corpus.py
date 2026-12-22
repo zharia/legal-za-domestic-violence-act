@@ -62,6 +62,30 @@ class CorpusValidationTests(unittest.TestCase):
         provision = next(item for item in CORPUS["provisions"] if item["logical_id"].endswith("s3A"))
         self.assertIn(provision["text"], normalized)
 
+    def test_uncommenced_provision_can_have_unknown_start_date(self):
+        corpus = copy.deepcopy(CORPUS)
+        provision = corpus["provisions"][0]
+        provision["legal_operation"]["effective_from"] = None
+        provision["legal_operation"]["effective_from_status"] = "unknown"
+        provision["temporal_status"]["effective_from"] = None
+        provision["temporal_status"]["effective_from_status"] = "unknown"
+        corpus["legal_events"] = [
+            event for event in corpus["legal_events"]
+            if event["provision_id"] != provision["id"]
+        ]
+        self.assertEqual(validate_data(SCHEMA, corpus), [])
+
+    def test_commencement_event_must_match_effective_date(self):
+        corpus = copy.deepcopy(CORPUS)
+        corpus["legal_events"][0]["effective_on"] = "2024-01-01"
+        self.assertTrue(any("commencement event date differs" in error for error in validate_data(SCHEMA, corpus)))
+
+    def test_commencement_authority_must_be_a_proclamation(self):
+        corpus = copy.deepcopy(CORPUS)
+        proclamation = next(source for source in corpus["sources"] if source["id"] == "DVA-PROC-R117-2023")
+        proclamation["instrument_type"] = "amending_act"
+        self.assertTrue(any("commencement authority must be a commencement proclamation" in error for error in validate_data(SCHEMA, corpus)))
+
 
 if __name__ == "__main__":
     unittest.main()
