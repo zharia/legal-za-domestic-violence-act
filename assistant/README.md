@@ -91,3 +91,12 @@ Run browser tests after building the fixture corpus:
     CORPUS_BUILD_DIR=/tmp/browser-corpus-build node --test assistant/browser/tests/*.test.mjs
 
 CI pins Node.js 22 for these tests. No user interface or deployment entry point is claimed by this module; it is the browser-side retrieval adapter to be integrated after the repository's hosting surface is selected.
+
+
+## Cross-runtime conformance
+
+The shared request fixture at `assistant/search/parity-cases.json` is consumed by both the Python reference engine and the browser-native JavaScript client. CI builds one corpus/index pair, runs the same six requests through both implementations, and compares the complete JSON response values (including order, scores, explanations, review status, temporal status and warnings). The fixture covers exact-reference lookup, two lexical paths, historical exclusion, historical uncertainty and an unrelated-domain negative query. It is a runtime-consistency check, not a legal validation or relevance benchmark. Run the parity scripts from the repository root after building assets:
+
+    CORPUS_BUILD_DIR=/tmp/corpus-build python assistant/search/run_python_parity.py > /tmp/python.json
+    CORPUS_BUILD_DIR=/tmp/corpus-build node assistant/browser/tests/run-parity.mjs > /tmp/javascript.json
+    python assistant/search/compare_parity.py /tmp/python.json /tmp/javascript.json
