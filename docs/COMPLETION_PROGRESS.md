@@ -3273,3 +3273,8 @@ The section 4A execution model was checked against the statutory entry trigger. 
 
 
 **F-09 exact-head closure:** the section 4A(9) conditional repository-capture predicate and its positive/negative regressions passed exact-head CI in [run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354), including the full Lean build and executable inventory. The earlier pending note is superseded.
+
+
+### Visual-review refinement — canonical provision titles
+
+The Chromium screenshot review found that a few citation labels and the provision reader repeated the same title twice when `provision_path` and `heading` were identical. The UI now renders the canonical title once in synthesis citations, evidence disclosure and the full-provision reader. This refinement was deployed successfully in [Pages workflow 51169623982](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169623982), commit `80603061cbb01f65d5a59ca727b5922c47946a70`. Visual evidence: [artefact 17592544306](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169623982/artifacts/17592544306). A subsequent browser assertion explicitly guards against this duplication.
