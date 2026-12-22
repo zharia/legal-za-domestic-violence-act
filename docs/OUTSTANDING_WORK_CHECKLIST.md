@@ -802,11 +802,11 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 - [x] **F-09 implementation:** section 8(4)(c) fallback now requires immediate handoff of the prescribed written notice; positive and negative regressions added. Code commits: 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376, 5afa30c9a7a60ab398eda7e132bcc25a7e660a78.
-- [ ] **F-09 verification:** confirm the exact code/regression head passes pinned Lean CI, proof-hole scan, aggregate build and executable inventory.
+- [x] **F-09 verification:** exact head `5afa30c9a7a60ab398eda7e132bcc25a7e660a78` passed full CI in [run 51169497702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169497702).
 
 
 **F-09 — section 4A(9) conditional record capture (22 Dec 2026):** predicate and regression changes are committed on `main`. The clerk model no longer requires a notice or returns that do not exist; each capture obligation is conditioned on the corresponding statutory event. Three regressions cover no notice, missing notice capture, and both service-return capture paths. Exact-head CI: [run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354) — pending at this update. Do not mark F-09 closed until exact-head CI passes. The next audit target remains section 8(4)–(6), particularly whether the assessment is explicitly about harm resulting from the alleged breach and whether the notice fallback encodes every prescribed element.
 
 
 - [x] **F-10 implementation:** section 4A actual entry now requires the notice's section 4A(7)(c) entry direction and the member having been prevented from seeing the complainant; positive and negative regressions added. Code commits: bc6a7da31dd7bd17d95a6ad6c539aff99d7b1ff8, 8aea7510a97717cb1c4131188a12744cdf72c29c.
-- [ ] **F-10 verification:** confirm exact-head Lean CI, proof-hole scan, aggregate build and executable inventory pass.
+- [x] **F-10 verification:** exact head `8aea7510a97717cb1c4131188a12744cdf72c29c` passed full CI in [run 51169660584](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169660584).
