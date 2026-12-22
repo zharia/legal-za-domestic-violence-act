@@ -44,6 +44,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pinned MiniSearch experiment dependency
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund minisearch@7.2.0
       - name: Build fixture corpus for browser client tests
         run: python assistant/corpus/build_corpus.py --output /tmp/browser-corpus-build --source-revision ci
       - name: Run browser-native search client tests
@@ -54,6 +56,12 @@ jobs:
         run: node --test assistant/slm/tests/*.test.mjs
       - name: Build shared cross-runtime parity corpus
         run: python assistant/corpus/build_corpus.py --output /tmp/parity-corpus-build --source-revision ci
+      - name: Run isolated MiniSearch retrieval experiment
+        env:
+          CORPUS_BUILD_DIR: /tmp/parity-corpus-build
+        run: node assistant/search/minisearch_experiment.mjs > /tmp/minisearch-experiment.json
+      - name: Publish MiniSearch experiment report
+        run: cat /tmp/minisearch-experiment.json
       - name: Capture Python search responses
         env:
           CORPUS_BUILD_DIR: /tmp/parity-corpus-build
