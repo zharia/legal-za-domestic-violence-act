@@ -9,8 +9,10 @@ const warnings = byId("warnings");
 const results = byId("results");
 const detail = byId("detail");
 const detailContent = byId("detail-content");
+const contentsList = byId("contents-list");
 let client;
 let corpus;
+let activeProvisionId = null;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -19,49 +21,68 @@ function element(tag, className, text) {
   return node;
 }
 
-function corpusWarnings() {
-  const sections = corpus.provisions.map((item) => item.provision_path.join(" "));
-  return [
-    "Research preview only: this corpus is not cleared for production legal use. This is a legal-status warning, not a search-system error; retrieval remains enabled.",
-    "Coverage includes the complete Act structure represented in the repository transcription (" + sections.length + " searchable units, including the long title, preamble, sections, arrangement and Schedule). Most units use a secondary SAFLII comparison text updated 3 April 2024, not an authoritative or certified consolidation.",
-    "The corpus has not received independent legal review and its currentness is not certified."
-  ];
+function renderWarnings(messages = []) {
+  warnings.replaceChildren();
+  for (const message of [...new Set(messages)]) {
+    warnings.append(element("p", "warning", message));
+  }
 }
 
-function renderWarnings(messages) {
-  warnings.replaceChildren();
-  for (const message of [...new Set(messages)]) warnings.append(element("p", "warning", message));
+function renderContents() {
+  contentsList.replaceChildren();
+  byId("contents-count").textContent = String(corpus.provisions.length).padStart(2, "0");
+  for (const provision of corpus.provisions) {
+    const button = element("button", "contents-item");
+    button.type = "button";
+    button.dataset.provisionId = provision.id;
+    button.setAttribute("aria-current", provision.id === activeProvisionId ? "true" : "false");
+
+    const path = provision.provision_path.join(" · ");
+    const number = element("span", "contents-number", path.replace(/^section\s*/i, "§ "));
+    const label = element("span", "contents-label");
+    label.append(document.createTextNode(provision.heading || "Untitled provision"));
+    const sub = element("small", "", path);
+    label.append(sub);
+    button.append(number, label);
+    button.addEventListener("click", () => showProvision(provision.id));
+    contentsList.append(button);
+  }
+}
+
+function setActiveProvision(provisionId) {
+  activeProvisionId = provisionId;
+  for (const button of contentsList.querySelectorAll(".contents-item")) {
+    button.setAttribute("aria-current", button.dataset.provisionId === provisionId ? "true" : "false");
+  }
 }
 
 function renderResults(response) {
   results.replaceChildren();
-  renderWarnings([...corpusWarnings(), ...response.warnings]);
-  if (!response.results.length) {
-    const sections = corpus.provisions.map((item) => item.provision_path.join(" "));
-    results.append(element(
-      "p",
-      "no-results",
-      "No match was found in the " + corpus.provisions.length +
-      "-unit Act corpus. The complete Act structure is indexed, but this search is lexical rather than a legal interpretation. Try a section number, heading or phrase from the Act."
-    ));
+  renderWarnings(response.warnings);
+  const count = response.results.length;
+  byId("result-count").textContent = count ? count + (count === 1 ? " MATCH" : " MATCHES") : "";
+
+  if (!count) {
+    results.append(element("p", "no-results",
+      "No match was found in the Act corpus. Try a section number, a phrase from the provision, or one of the suggested searches above."));
     return;
   }
+
   for (const hit of response.results) {
     const provision = corpus.provisions.find((item) => item.id === hit.provision_id);
     if (!provision) continue;
+
     const card = element("article", "result");
-    card.append(element("span", "tag", hit.is_browse
-      ? "Included provision"
-      : provision.legal_review_status.replaceAll("_", " ")));
-    card.append(element("h3", "", provision.provision_path.join(" · ") + " — " + provision.heading));
-    card.append(element("p", "", provision.temporal_status.currentness_note));
-    if (!hit.is_browse) {
-      card.append(element("p", "metadata", "Matched: " + hit.matched_fields.join(", ") + " · Score: " + hit.score));
-    }
-    const open = element("button", "", "View exact provision and sources");
+    const copy = element("div", "result-copy");
+    copy.append(element("span", "tag", provision.legal_review_status.replaceAll("_", " ")));
+    copy.append(element("h3", "", provision.provision_path.join(" · ") + " — " + provision.heading));
+    copy.append(element("p", "", provision.temporal_status.currentness_note));
+    copy.append(element("p", "metadata", "Matched in " + hit.matched_fields.join(", ") + " · Retrieval score " + hit.score));
+
+    const open = element("button", "", "Read provision and sources →");
     open.type = "button";
     open.addEventListener("click", () => showProvision(hit.provision_id));
-    card.append(open);
+    card.append(copy, open);
     results.append(card);
   }
 }
@@ -69,26 +90,40 @@ function renderResults(response) {
 function showProvision(provisionId) {
   const resolved = client.resolveProvision(provisionId);
   const provision = resolved.provision;
+  setActiveProvision(provisionId);
   detailContent.replaceChildren();
+
   detailContent.append(element("h2", "", provision.provision_path.join(" · ") + " — " + provision.heading));
   detailContent.append(element("p", "metadata", "Version: " + provision.id + " · Corpus: " + resolved.corpus_version));
   detailContent.append(element("p", "metadata", "Legal review: " + provision.legal_review_status.replaceAll("_", " ")));
   detailContent.append(element("p", "metadata", provision.temporal_status.currentness_note));
   detailContent.append(element("pre", "provision-text", provision.text));
+
   detailContent.append(element("h3", "", "Source instruments"));
-  const sourceList = element("ul", "source-list");
-  for (const source of resolved.sources) {
-    const item = element("li");
-    item.append(element("strong", "", source.instrument_title));
-    item.append(element("p", "metadata", [source.gazette, source.locator, source.source_review_status.replaceAll("_", " ")].filter(Boolean).join(" · ")));
-    const link = element("a", "", "Open official source");
-    link.href = source.official_url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    item.append(link);
-    sourceList.append(item);
+  if (!resolved.sources.length) {
+    detailContent.append(element("p", "metadata", "No linked source record is present for this provision in the current corpus."));
+  } else {
+    const sourceList = element("ul", "source-list");
+    for (const source of resolved.sources) {
+      const item = element("li");
+      item.append(element("strong", "", source.instrument_title));
+      item.append(element("p", "metadata", [
+        source.gazette,
+        source.locator,
+        source.source_review_status.replaceAll("_", " ")
+      ].filter(Boolean).join(" · ")));
+      if (source.official_url) {
+        const link = element("a", "", "Open recorded source");
+        link.href = source.official_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.append(link);
+      }
+      sourceList.append(item);
+    }
+    detailContent.append(sourceList);
   }
-  detailContent.append(sourceList);
+
   if (resolved.legal_events.length) {
     detailContent.append(element("h3", "", "Recorded legal events"));
     const eventList = element("ul", "source-list");
@@ -100,12 +135,14 @@ function showProvision(provisionId) {
     }
     detailContent.append(eventList);
   }
+
   if (provision.limitations?.length) {
     detailContent.append(element("h3", "", "Known limitations"));
     const list = element("ul", "source-list");
     for (const limitation of provision.limitations) list.append(element("li", "", limitation));
     detailContent.append(list);
   }
+
   detail.hidden = false;
   detail.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -121,20 +158,30 @@ form.addEventListener("submit", async (event) => {
       contract_version: "1.0.0",
       request_id: "browser-search",
       query: queryInput.value,
-      limit: 20,
+      limit: 20
     };
     if (dateInput.value) request.as_of = dateInput.value;
     const response = await client.search(request);
     renderResults(response);
     status.textContent = response.results.length
-      ? response.results.length + " matching unit(s) in the complete-Act comparison corpus (" + corpus.provisions.length + " units)."
-      : "Search completed: no match in the complete-Act comparison corpus (" + corpus.provisions.length + " units).";
+      ? response.results.length + " matching unit(s) found in the " + corpus.provisions.length + "-unit Act corpus. Select a result to inspect its exact text and sources."
+      : "Search complete. No matching unit was found in the " + corpus.provisions.length + "-unit Act corpus.";
   } catch (error) {
     status.textContent = "Search could not be completed: " + error.message;
   }
 });
 
-byId("close-detail").addEventListener("click", () => { detail.hidden = true; });
+for (const button of document.querySelectorAll("[data-query]")) {
+  button.addEventListener("click", () => {
+    queryInput.value = button.dataset.query;
+    form.requestSubmit();
+  });
+}
+byId("close-detail").addEventListener("click", () => {
+  detail.hidden = true;
+  setActiveProvision(null);
+});
+
 try {
   const dataBase = new URL("./data/", import.meta.url);
   client = await loadSearchClient({ baseUrl: dataBase });
@@ -142,17 +189,16 @@ try {
   if (!corpusResponse.ok) throw new Error("unable to load canonical corpus");
   corpus = await corpusResponse.json();
   byId("corpus-version").textContent = "Corpus " + corpus.corpus_version + " · " + corpus.provisions.length + " provisions";
-  renderResults({
-    results: corpus.provisions.map((provision) => ({
-      provision_id: provision.id,
-      is_browse: true,
-      matched_fields: [],
-      score: 0
-    })),
-    warnings: []
-  });
-  status.textContent = "Ready. Showing all " + corpus.provisions.length + " Act units. Search runs locally in this browser.";
+  renderContents();
+  results.replaceChildren();
+  results.append(element("div", "empty-state"));
+  const empty = results.firstElementChild;
+  empty.append(element("span", "empty-mark", "§"));
+  empty.append(element("h3", "", "Begin with the Act"));
+  empty.append(element("p", "", "Select a provision from the contents, or search for a section number, phrase or subject. The exact text and available source records will appear here."));
+  status.textContent = "Ready. All " + corpus.provisions.length + " Act units are available in the contents. Searches run locally in this browser.";
 } catch (error) {
-  status.textContent = "The assistant is unavailable: " + error.message;
-  form.querySelector("button").disabled = true;
+  status.textContent = "The reference could not be loaded: " + error.message;
+  form.querySelector("button[type=submit]").disabled = true;
+  contentsList.replaceChildren(element("p", "loading-note", "The Act contents are currently unavailable."));
 }
