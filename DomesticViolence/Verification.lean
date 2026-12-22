@@ -9335,6 +9335,24 @@ example :
     Section19A18BOfficeQualificationMatches,
     Section18BDepartmentalDirectorGeneralQualified]
 
+/-- Each of the five section 18B departmental roles maps to its own
+qualification field rather than to the Justice Director-General definition. -/
+example (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section19A18BOfficeQualificationMatches q .health =
+      q.isDirectorGeneralHealth := rfl
+example (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section19A18BOfficeQualificationMatches q .socialDevelopment =
+      q.isDirectorGeneralSocialDevelopment := rfl
+example (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section19A18BOfficeQualificationMatches q .basicEducation =
+      q.isDirectorGeneralBasicEducation := rfl
+example (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section19A18BOfficeQualificationMatches q .higherEducation18B =
+      q.isDirectorGeneralHigherEducationAndTraining := rfl
+example (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section19A18BOfficeQualificationMatches q .communications18B =
+      q.isDirectorGeneralCommunicationsAndDigitalTechnologies := rfl
+
 /-- A qualification for Social Development cannot stand in for the
 departmental Director-General responsible for Health. -/
 example :
