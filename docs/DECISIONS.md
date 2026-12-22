@@ -67,3 +67,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-034 | Connect the DVA section 1 clerk qualification to the clerk-specific disciplinary route in R.3282 directive 9, implementing s 18A(3), without qualifying the other three directive 9 roles as clerks. | Keep the same-person identity correspondence explicit; preserve the directive's misconduct and disciplinary-framework consequence; do not infer R.3282 legal effect from Gazette publication because s 18A(2) prior parliamentary submission remains separately evidenced. | `DomesticViolence/ClerkDirectives.lean`; `R3282ClerkDisciplinaryDefinitionLink`; regressions in `Verification.lean` (22 December 2026). |
+
+
+| DEC-035 | Connect the section 1 Director-General definition to the issuer represented in the section 18A(1) R.3282 instrument-status record. | Require the same office-holder to satisfy the Director-General: Justice and Constitutional Development qualification when issuance is asserted. Preserve the independent Gazette-publication and prior-parliamentary-submission conditions for effect; do not infer submission from publication. | `DomesticViolence/ClerkDirectives.lean`; `R3282IssuerDefinitionLink`; regression in `Verification.lean` (22 December 2026). |
