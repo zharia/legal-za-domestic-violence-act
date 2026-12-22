@@ -42,3 +42,8 @@ The section 18A(2) pre-effect submission condition and section 19A(1)(a) 12-mont
 The Lean model now carries the continuing-report condition for the Minister's s 19A(2) route as well as the s 19A(1) directive route. A regulation must first fall within the statutory necessity/implementation scope. If its 12-month submission deadline is missed, the model requires the initial failure-and-reasons report and, where Parliament determines later intervals, reports at each such interval. The new Minister identity link is implemented in Sanctions.lean and verified by regression cases.
 
 This model extension does not establish that any particular regulation was necessary, that the Minister missed the deadline, or that a report was filed or omitted. The bounded public parliamentary evidence search remains as described above.
+
+
+## Additional statutory actor distinction — section 18B / section 19A(1)(b)
+
+The enacted text identifies five departmental Directors-General in section 18B(1), while the amended Act's section 1 defined term “Director-General” is the Director-General: Justice and Constitutional Development. Section 19A(1)(b) expressly refers to the Director-General responsible under section 18A or 18B. The five section 18B reporting actors are therefore represented by a separate departmental qualification type, not by reusing the Justice-only section 1 qualification. Primary enacted source: Domestic Violence Amendment Act 14 of 2021, s 24 (inserting s 18B) and s 25 (inserting s 19A), GG 45824, 28 January 2022, official Justice PDF.
