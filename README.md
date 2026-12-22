@@ -455,3 +455,6 @@ A further A5 increment connects the section 1 clerk qualification to s 8(3)'s se
 
 
 A5 consumer-link increment: the section 1 “clerk of the court” qualification is now connected to R.3282 directive 9's clerk-specific disciplinary route. The link applies only when the directive 9 actor is the clerk; court-manager, office-manager and supervisor routes remain separate. It preserves the appointed assistant-clerk alternative and records same-person identity as an evidence input. Exact-head Lean CI passed in run 51040302207 for code commit f60009a1e60442c1f3d381ee99bd57646a553c0f; A5 remains partial.
+
+
+A further A5 increment connects the section 1 “Director-General” definition to the issuer named in s 18A(1) and R.3282. `R3282IssuerDefinitionLink` ties the represented issuer to the Justice and Constitutional Development Director-General qualification, with same-office-holder identity explicit as evidence. A negative regression rejects an unqualified issuer. Exact-head Lean CI is pending for code commit 1438832d55e781bf833d71ce5b0b2382ff78f1bc; A5 remains partial.
