@@ -5723,7 +5723,9 @@ example (f : Section19ARegulationScopeFacts)
     (h : Section19ARegulationDutySatisfied f)
     (scope : f.regulationNecessaryOrRequiredForImplementation) :
     f.submittedToParliamentWithinTwelveMonths ∨
-      f.failureAndReasonsReportedByDeadline :=
+      (f.failureAndReasonsReportedByDeadline ∧
+        (f.laterReportIntervalsDeterminedByParliament →
+          f.reportsAtEachParliamentDeterminedIntervalSubmitted)) :=
   section19a_regulation_reporting_is_scope_conditioned f h scope
 
 end DomesticViolenceAct
