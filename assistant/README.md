@@ -108,3 +108,10 @@ The shared request fixture at `assistant/search/parity-cases.json` is consumed b
 ### Canonical provision detail and provenance
 
 The resolver is intentionally separate from search ranking. Search results remain compact and stable; selecting a result resolves the immutable provision version and its provenance from the same validated corpus. Source records include their official URL, Gazette/instrument identity, source authority/review status, repository evidence path and locator where supplied. Legal events retain enacted-source and commencement/authority links. Missing links fail closed rather than yielding a partial-looking citation. The contract validates shape; it does not certify source authority, legal correctness or currentness.
+
+
+## GitHub Pages hosting decision
+
+The browser assistant is intended for GitHub Pages static hosting. Its application, canonical corpus and generated search index will be served as static assets; retrieval and provision-detail resolution execute in the visitor's browser. User queries are not sent to a backend. The repository is a project site, so the application must respect the repository-name path prefix and must not assume root hosting.
+
+The deployment workflow is deliberately deferred until a real static application entry point and build output exist. The detailed decision, security/trust boundaries, build contract and deployment acceptance criteria are in [the GitHub Pages deployment decision](../docs/assistant/GITHUB_PAGES_DEPLOYMENT.md). The existing corpus-validation workflow remains separate. No frontend framework has been selected, and this hosting decision does not promote the experimental corpus or authorise public reliance on it.
