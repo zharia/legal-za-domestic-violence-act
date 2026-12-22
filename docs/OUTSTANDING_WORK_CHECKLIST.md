@@ -796,3 +796,6 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 **F2 semantic-vacuity audit increment — section 3A duplicate-model removal:** replaced the independent Whole-Act `EvidenceEntryAssessment` structure with an alias of `Section3AEntryFacts`; `EvidenceEntryCompliant` now composes the operative entry gateway and procedure. Made the information-holder's presence in a private residence an explicit gateway fact and added positive/negative regressions. A no-force case now verifies that no necessity assessment is required when force is not used. Code commits `29bed9fb997815970818fc2456814b8a28386ed9`, `7fae62c16079de66f2968aaa07fe0ab743be8de7`, `6569862fa92165a492b77ba02f95d3fb458620a7`, `8b99342c446b34dfe92c09639a6697a7c87b3398`; exact-head CI pending.
+
+
+- [x] **Section 17(3) actor/penalty linkage:** actor-indexed penalty model now distinguishes provider and employee consequences; positive regressions added. Exact-head CI pending.
