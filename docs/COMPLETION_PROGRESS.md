@@ -3114,3 +3114,8 @@ The first correction run also identified one earlier verification example that s
 ## Section 18B departmental reporting-office regression correction — 22 December 2026
 
 The first exact-head executable inventory after introducing the five departmental reporting-office qualification mappings failed in `DomesticViolence.Verification`: three mapping examples used shorthand constructor names that do not exist in the `Section19AReportingOffice` type. The production mapping in `Sanctions.lean` was correct. The verification examples now use the exact five constructors (`directorGeneralHealth18B`, `directorGeneralSocialDevelopment18B`, `directorGeneralBasicEducation18B`, `directorGeneralHigherEducation18B`, and `directorGeneralCommunications18B`). Added a positive conjunction regression showing all five routes accept their corresponding qualifications. The prior run's formalisation build passed; its executable inventory failed on these three test-name errors. A fresh exact-head workflow is required before this tranche can be called green.
+
+
+### End-to-end Section 18B route fixtures — 22 December 2026
+
+Expanded the verification suite beyond constructor-level mapping checks. A reusable fully qualified fixture now drives five independent end-to-end compliance examples, one for each Section 18B departmental Director-General reporting office. Each example exercises the same initial failure-report and Parliament-determined continuing-report conditions through `Section19A18BReportingDefinitionLinkedCompliant`. The existing cross-department substitution negative case remains. This closes the previously listed coverage gap in the test source; acceptance still depends on the exact-head workflow completing both the Lean build and executable model inventory.
