@@ -3520,7 +3520,7 @@ At the time of this entry, the workflow remained in progress while installing he
 
 Expanded the individual expected-answer specification set from 100 to 140 cases (35% of the 400-question corpus), version 0.5.0. The tranche follows canonical dataset order and covers recognition and scope (101–110), domestic-relationship eligibility (111–120), urgent safety and police response (121–130), and protection-order applications/court access (131–140).
 
-Each case includes a provisional answer synthesis, required legal elements, authority locators, boundary tests, clarifying facts and failure modes. The authority register now includes official SAPS National Instruction 7/1999, section 18A Directives, 2025/2026 Regulations amendments, current Form 6/Form 6A, DOJ forms, SAPS emergency number and GBV Command Centre.
+Each case includes a provisional answer synthesis, required legal elements, authority locators, boundary tests, clarifying facts and failure modes. The authority register now includes official SAPS National Instruction 7/1999, section 18A Directives, 2025/2026 Regulations amendments, current Form 6/Form 6A, DOJ forms, SAPS 10111/112 emergency information, GBV Command Centre and Civilian Secretariat female-officer guidance.
 
 ### Material audit findings
 
@@ -3553,3 +3553,8 @@ The integrated Pages workflow run 208 (`83919df28e4e0a730b62b383f83513d910fc6b94
 - deterministic legal-guidance route tests.
 
 At the time of this entry, the workflow remained in progress installing headless Chromium. Browser-native tests, browser-local SLM contract tests, cross-runtime parity, production artifact verification and deployment had not yet completed. The preceding workflow runs 204–206 failed while the multi-file update was only partially integrated (case data, schema and validator were committed in separate sequential updates); run 208 validates the integrated files and passed the validator and all pre-browser test stages. No full CI or deployment success is claimed for this tranche until run 208 completes.
+
+
+### Additional source anchoring — emergency contact and gender-sensitive service
+
+Added official source records for the SAPS mobile emergency number 112 and the Civilian Secretariat for Police Service's public guidance that a woman victim should be attended by a female police officer. DVAQ-121/122 now cite the SAPS source for 112; DVAQ-128 cites the Civilian Secretariat source. The female-officer point remains expressly classified as service guidance, not an unconditional statutory entitlement under the DVA. This closes the source gap between the answer text and the authority register.
