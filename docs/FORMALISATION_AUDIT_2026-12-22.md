@@ -278,7 +278,7 @@ Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97` (processing predicate) 
 
 ## Finding F-15 — section 4A(6) assessments were not linked to the sworn-information record
 
-**Severity: High — source linkage added and regression-tested; exact-head CI pending.**
+**Severity: High — source linkage added, regression-tested and exact-head CI-verified.**
 
 The former `Section4ANoticeIssuanceGateway` required information on oath or affirmation and two court findings, but it did not require those findings to be based on the same sworn-information record. The predicate could therefore accept two court assessments while the oath/affirmation proposition referred to an unrelated information source.
 
@@ -288,4 +288,4 @@ The former `Section4ANoticeIssuanceGateway` required information on oath or affi
 
 **Primary source:** DVA s 4A(6), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
-Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf` (record linkage) and `e4cb8de228b8e8b8a59e28ab0daacc06c9018222` (regressions). Exact-head CI pending. This is a source-identity link, not a proof that the sworn information is factually sufficient or that the generic evidence-basis fields are true; those broader provenance and evidence-validity limits remain part of F-02.
+Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf` (record linkage) and `e4cb8de228b8e8b8a59e28ab0daacc06c9018222` (regressions). The final code/regression head `e4cb8de228b8e8b8a59e28ab0daacc06c9018222` passed [CI run 51171575936](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171575936), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-15 is closed for the shared-source identity link. This is not proof that the sworn information is factually sufficient or that the generic evidence-basis fields are true; those broader provenance and evidence-validity limits remain part of F-02.
