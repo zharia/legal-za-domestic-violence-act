@@ -156,7 +156,7 @@ def main() -> int:
     parser.add_argument(
         "--corpus",
         type=Path,
-        default=Path(__file__).parent / "seed" / "dva-inserted-provisions.json",
+        default=Path(__file__).parent / "seed" / "dva-full-act-comparison.json",
     )
     args = parser.parse_args()
 
