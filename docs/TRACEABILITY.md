@@ -1331,3 +1331,12 @@ The link records include explicit event-correspondence propositions because a ro
 | s 1(1) “peace officer”; s 3(3) | The responding non-SAPS officer who owes the assistance duties is linked to the incorporated definition. | Section3AssistanceDefinitionLink; Section3AssistanceDefinitionLinkedCompliant in WholeAct.lean | Positive qualification projection; negative unqualified-officer case. |
 
 The links use an explicit same-person correspondence input. They do not treat the CPA qualification as a conclusion derived from arrest facts and do not formalise the external CPA definition.
+
+
+## Section 1 clerk qualification → section 18A(3) / R.3282 directive 9 — 22 December 2026
+
+| DVA / instrument anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| DVA s 1(1) “clerk of the court”; s 18A(3); R.3282 directive 9(1)–(2) | `ClerkQualification` / `IsDvaClerkOfCourt` in `Definitions.lean`; `R3282DisciplinaryFacts` and `R3282DisciplinaryConsequence` in `ClerkDirectives.lean`; new `R3282ClerkDisciplinaryDefinitionLink` and `R3282ClerkDisciplinaryDefinitionLinkedCompliant`. | Rejects unappointed clerk; preserves appointed assistant clerk; does not apply clerk qualification to court-manager, office-manager or supervisor. Same-actor identity remains an explicit evidence input. |
+
+Exact-head CI for code commit `f60009a1e60442c1f3d381ee99bd57646a553c0f` is pending. The link does not establish R.3282's legal effect; the s 18A(2) prior-parliamentary-submission record remains outstanding under U-015.
