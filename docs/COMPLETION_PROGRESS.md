@@ -2805,3 +2805,16 @@ DomesticViolence/Verification.lean adds qualification projections, an unappointe
 **CI:** initial exact-head run [51038602339](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038602339) passed `lake build` and the proof-hole/whitespace/Lake checks but failed `lake exe dvaFormalisation` on the s 9 clerk qualification projection. The dependent-match proof was corrected in `8ede00ef3653f2b9d4fdc83c1c3578dbce841fd0`. Exact-head CI then passed in [run 51038885052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038885052) on that correction commit: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. Subsequent commits in this increment are documentation-only.
 
 **Boundary:** this is limited to the DVA's s 9 clerk duties. It does not formalise the Firearms Control Act s 102, firearm-fitness decisions, SAPS instructions or the external appointment law for clerks. A5 remains PARTIAL; A1 source reconstruction, A3 s 6A commencement evidence, E2 currency and independent South African legal review remain separate open gates.
+
+
+## A5 section 8(3) clerk-use reconciliation — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “clerk of the court”; s 8(3). **Source boundary:** s 8(3) is retained text under Act 14 of 2021 s 14; the section 8 collation records subsections (2) and (3) as unamended. The section 8 amended version commenced 14 April 2023 under Proclamation R.117 of 2023; the retained s 8(3) text originates in the principal Act, which commenced 15 December 1999. See source/section-8-exact-gazette-collation.md.
+
+The existing Section8ReplacementWarrantDuty model represented the prescribed affidavit, protective-need statement and alternative existing-warrant conditions, but its clerkIssuesFurtherWarrant proposition was not connected to the section 1 clerk qualification.
+
+Added Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct.lean. The linked predicate retains the existing statutory duty and conditionally requires the same warrant issuer to satisfy ClerkQualification / IsDvaClerkOfCourt only when the statutory trigger is met. DomesticViolence/Verification.lean adds a qualification projection, rejects an unappointed issuer, preserves the appointed assistant-clerk route on the lost/destroyed alternative, and confirms that no clerk gate is imposed when the prescribed affidavit trigger is absent.
+
+**Code commits:** beb3afd10950f3a680280db18d419c7e07426c21 (linked predicate); 3dfefb00904531092db38c6a732a2645361632c5 (regressions). **CI:** exact-head run pending; record the final result after completion.
+
+**Boundary:** this is limited to the DVA s 8(3) clerk-use connection. It does not formalise the Magistrates' Courts Act appointment rules, the external criminal process or the rest of s 8(4)–(6). A5 remains PARTIAL; A1/A2 source reconstruction, A3 s 6A commencement, E2 external currency and independent South African legal review remain separate open gates.
