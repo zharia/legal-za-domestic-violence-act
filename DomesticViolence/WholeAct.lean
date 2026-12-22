@@ -363,6 +363,38 @@ def Section5ClerkDefinitionLinkedCompliant
   Section5PostRespondentServiceCompliant link.respondentService ∧
   Section5PoliceForwardingCompliant link.policeForwarding
 
+/-- Section 8(3): the clerk who issues a second or further warrant
+must satisfy the section 1 clerk/assistant-clerk definition. The identity
+gate activates only when the prescribed affidavit and protective-need
+statement are filed and the existing warrant has been executed and
+cancelled, or lost or destroyed. -/
+structure Section8ReplacementWarrantClerkDefinitionLink where
+  qualification : ClerkQualification
+  facts : Section8ReplacementWarrantFacts
+  sameClerkAsSection8_3Issuer : Prop
+
+def Section8ReplacementWarrantClerkDefinitionLinkedCompliant
+    (link : Section8ReplacementWarrantClerkDefinitionLink) : Prop :=
+  Section8ReplacementWarrantDuty link.facts ∧
+    ((link.facts.prescribedAffidavitFiled ∧
+      link.facts.statesWarrantRequiredForProtection ∧
+      (link.facts.existingWarrantExecutedAndCancelled ∨
+        link.facts.existingWarrantLostOrDestroyed)) →
+      (link.sameClerkAsSection8_3Issuer ∧
+        IsDvaClerkOfCourt link.qualification))
+
+theorem section8_replacement_warrant_requires_statutory_clerk
+    (link : Section8ReplacementWarrantClerkDefinitionLink)
+    (h : Section8ReplacementWarrantClerkDefinitionLinkedCompliant link)
+    (hTrigger :
+      link.facts.prescribedAffidavitFiled ∧
+      link.facts.statesWarrantRequiredForProtection ∧
+      (link.facts.existingWarrantExecutedAndCancelled ∨
+        link.facts.existingWarrantLostOrDestroyed)) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hTrigger).2
+
+
 /-- Section 9(2): for a weapon within paragraph (a) of the statutory
 weapon definition, the court directs the clerk to refer the evidentiary
 record to the station commander. The actor link is conditional on that
