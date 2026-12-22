@@ -157,3 +157,8 @@ The individual specification set now covers **DVAQ-001–DVAQ-100 (100 cases)**.
 - **Financial relief:** DVA section 7(3) rent/mortgage obligations linked to shared-residence exclusion are distinguished from section 7(4) emergency monetary relief and its limited interim maintenance component pending Maintenance Act proceedings.
 
 Every case remains provisional and requires independent South African legal-practitioner review. The remaining 300 cases are category-profile mappings only. Structural validation is not legal validation.
+
+
+### Complaint-routing correction — DVAQ-098
+
+The individual specification now reflects the official IPID Complaints Procedure: IPID does **not** handle ordinary SAPS non-compliance with the Domestic Violence Act; those complaints are referred to the Secretariat of Police. SAPS service-delivery complaints such as failure to assist, investigate or provide feedback are handled by the police inspectorate in the offices of SAPS Provincial Commissioners. IPID's role is confined to matters within its statutory mandate. Complaints about court-clerk administration should be escalated through the court manager/senior clerk and Department of Justice channels. This distinction prevents a misdirected complaint.
