@@ -3162,3 +3162,6 @@ The first Pages browser run exposed a packaging omission: the new `legal-extract
 
 
 The next Chromium run reached the application successfully and passed desktop boot plus the landing-page accessibility scan. It then failed because an older browser assertion still searched for the previous button label (“Read provision and sources”) after the UI action was intentionally renamed to “Open full provision”. Updated the acceptance test to use the new label. This was a stale test selector, not an application runtime failure. A fresh exact-head run is pending.
+
+
+**Verification completed:** the corrected exact-head Pages build and Chromium job passed in [workflow 51160633256](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256). All nine browser checks passed, including the new harassment concept-search regression; all three axe-core WCAG 2.1 A/AA scans reported zero violations. Hosted-runner baseline: 698 ms to ready and 87 ms for exact-section search. Screenshots and JSON report are in [acceptance artefact 17590319337](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256/artifacts/17590319337). The deployment job was still queued at the time of this entry, so publication remains pending confirmation.
