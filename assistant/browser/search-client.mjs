@@ -7,7 +7,7 @@ function tokenize(value) {
 
 function sectionReference(query) {
   const match = query.match(/\b(?:section\s*)?(\d+[a-z]?)\b/i);
-  return match ? `section ${match[1].toLowerCase()}` : null;
+  return match ? match[1].toLowerCase() : null;
 }
 
 function isoDate(value) {
@@ -186,8 +186,9 @@ export async function createSearchClient(corpus, index) {
       }
       if (reference) {
         for (const [id, provision] of provisions) {
-          const path = tokenize(provision.provision_path.join(" ")).join(" ");
-          if (path.includes(reference)) add(id, "path", "", 0, 100, "exact-section-reference (+100.00)");
+          const path = tokenize(provision.provision_path.join(" "));
+          const sectionLabel = path[0] === "section" ? (path[1] ?? "") : (path[0] ?? "");
+          if (sectionLabel === reference) add(id, "path", "", 0, 100, "exact-section-reference (+100.00)");
         }
       }
       const phrase = queryTokens.join(" ");
