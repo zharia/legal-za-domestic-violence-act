@@ -76,9 +76,32 @@ def build_artifacts(corpus: dict[str, Any], schema: dict[str, Any], source_revis
     }
     corpus_bytes = canonical_bytes(built)
     index_bytes = canonical_bytes(index)
+    release_id = sha256(corpus_bytes)
+    corpus_asset = f"releases/{release_id}/corpus.json"
+    index_asset = f"releases/{release_id}/search-index.json"
     manifest = {
-        "manifest_version": "1.0.0",
+        "manifest_version": "1.1.0",
         "builder_version": BUILD_VERSION,
+        "asset_contract_version": "1.0.0",
+        "assets": {
+            "corpus": {
+                "path": corpus_asset,
+                "media_type": "application/json",
+                "sha256": sha256(corpus_bytes),
+                "size_bytes": len(corpus_bytes),
+                "corpus_version": built["corpus_version"],
+            },
+            "search_index": {
+                "path": index_asset,
+                "media_type": "application/json",
+                "sha256": sha256(index_bytes),
+                "size_bytes": len(index_bytes),
+                "index_format_version": index["index_format_version"],
+                "analyser": index["analyser"],
+                "corpus_version": built["corpus_version"],
+            },
+        },
+        "release_id": release_id,
         "source_revision": source_revision,
         "corpus_version": built["corpus_version"],
         "input_schema_sha256": sha256(canonical_bytes(schema)),
@@ -95,6 +118,8 @@ def build_artifacts(corpus: dict[str, Any], schema: dict[str, Any], source_revis
     return {
         "corpus.json": corpus_bytes,
         "search-index.json": index_bytes,
+        corpus_asset: corpus_bytes,
+        index_asset: index_bytes,
         "manifest.json": canonical_bytes(manifest),
     }
 
@@ -112,7 +137,9 @@ def main() -> int:
         artifacts = build_artifacts(seed, schema, args.source_revision)
         args.output.mkdir(parents=True, exist_ok=True)
         for name, content in artifacts.items():
-            (args.output / name).write_bytes(content)
+            target = args.output / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"Corpus build failed: {exc}", file=sys.stderr)
         return 2
