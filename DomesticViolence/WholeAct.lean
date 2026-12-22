@@ -398,8 +398,8 @@ theorem section2a_ministerial_designation_yields_functionary
   rcases h with ⟨_, _, _, _, _, _, _, hClass, hEmployment, hRoute, _⟩
   unfold IsFunctionary
   rcases hRoute with hPerson | hEmployee
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (hClass.mp hPerson))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (hEmployment.mp hEmployee))))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (hClass.mp hPerson)))))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (hEmployment.mp hEmployee)))))))
 
 
 /-- Section 4 clerk duties are attributable only to a person satisfying
