@@ -40,3 +40,29 @@
 .framework-card { padding: 14px 2px; border-top: 1px solid #e7e4dc; }
 .framework-card h4 { margin: 0 0 9px; color: #233d46; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-weight: 600; }
 .framework-excerpt { margin: 7px 0; padding: 9px 12px; background: #f8f7f2; border-left: 2px solid #8b9b91; }
+
+
+/* Structured legal answer: explanation first, statutory evidence one layer beneath. */
+.legal-answer{max-width:900px;margin:0 auto;padding:24px 8px 12px}
+.answer-eyebrow{margin:0 0 10px;color:var(--brass);font-size:.64rem;font-weight:800;letter-spacing:.13em}
+.answer-title{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.65rem,3vw,2.35rem);font-weight:600;line-height:1.2}
+.answer-introduction{max-width:76ch;margin:14px 0 24px;color:#344b53;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.75}
+.answer-route{display:grid;gap:0}
+.answer-step{padding:20px 0 19px;border-top:1px solid var(--line)}
+.answer-step h3,.answer-next h3{margin:0 0 9px;color:#203b43;font-family:Georgia,"Times New Roman",serif;font-size:1.19rem;font-weight:600}
+.answer-step p{max-width:78ch;margin:8px 0;color:#34464c;font-size:.91rem;line-height:1.8}
+.answer-citations{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.citation-link{padding:6px 9px;color:var(--forest-dark);background:#edf2ed;border:1px solid #d6e0d7;border-radius:2px;font-size:.68rem;font-weight:700;text-align:left}
+.citation-link:hover{background:#e1ebe2;border-color:#9db4a3}
+.answer-next{margin-top:12px;padding:18px 20px;background:#f1f3ed;border-left:3px solid var(--forest)}
+.answer-next ol{margin:8px 0 0;padding-left:21px}
+.answer-next li{padding:4px 0 4px 4px;color:#34464c;font-size:.86rem;line-height:1.65}
+.answer-qualification{margin-top:17px;padding:14px 16px;background:var(--warning-bg);border-left:3px solid #b89a63;color:#5b4c32}
+.answer-qualification strong{font-size:.73rem;letter-spacing:.04em}
+.answer-qualification p{margin:5px 0 0;font-size:.75rem;line-height:1.65}
+.answer-evidence{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.answer-evidence summary{width:fit-content;cursor:pointer;color:var(--forest);font-size:.76rem;font-weight:750}
+.answer-evidence-list{display:grid;gap:7px;margin-top:10px}
+.answer-evidence-item{padding:10px 12px;background:#f8f7f2}
+.answer-evidence-item .metadata{margin:5px 0 0}
+@media(max-width:650px){.legal-answer{padding:18px 0 8px}.answer-introduction{font-size:1.02rem}.answer-step{padding:16px 0}.answer-step p{font-size:.87rem}.answer-next{padding:15px}}
