@@ -150,6 +150,34 @@ try {
     await page.screenshot({ path: path.join(reportDir, "harassment-concept-results.png"), fullPage: true });
   });
 
+  await check("natural-language harassment question produces a structured legal route", async () => {
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("What do I do if someone is harassing me?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await page.locator("#results-title").innerText(), /Research answer/);
+    assert.match(await answer.locator(".answer-introduction").innerText(), /qualifying domestic relationship/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 4);
+    assert.ok(steps.some(value => /applicable legal route/i.test(value)));
+    assert.ok(steps.some(value => /protection order/i.test(value)));
+    assert.ok(steps.some(value => /interim and final-order/i.test(value)));
+    const citationLabels = await answer.locator(".answer-citations button").allInnerTexts();
+    for (const required of ["1. Definitions", "2. Duty to assist", "4. Application", "5. Consideration", "6. Issuing", "7. Court’s powers", "8. Warrant"]) {
+      assert.ok(citationLabels.some(value => value.includes(required)), "missing route citation: " + required);
+    }
+    assert.match(await answer.locator(".answer-next").innerText(), /Practical next steps/);
+    assert.match(await answer.locator(".answer-qualification").innerText(), /independent legal review/i);
+    assert.equal(await answer.locator("details.answer-evidence").evaluate(node => node.open), false);
+    await answer.locator("details.answer-evidence summary").click();
+    assert.equal(await answer.locator("details.answer-evidence").evaluate(node => node.open), true);
+    await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Application for protection order/i);
+    await scanAccessibility(page, "synthesized harassment answer");
+    await page.screenshot({ path: path.join(reportDir, "harassment-question-answer.png"), fullPage: true });
+  });
+
   await check("deterministic search continues offline after initial load", async () => {
     await page.context().setOffline(true);
     await page.getByLabel("Search by section, phrase or subject").fill("protection order");
