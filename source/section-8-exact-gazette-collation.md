@@ -103,4 +103,4 @@ No further discrepancy was identified in the amended subsections during this bou
 
 ## Section 1 clerk-use formalisation note — 22 December 2026
 
-The retained s 8(3) clerk duty is now linked to the section 1 “clerk of the court” qualification through Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct.lean. The link is conditional on the prescribed affidavit, protective-need statement and one of the two existing-warrant events. The source text and version boundary above remain unchanged; this is a model-to-source traceability addition, not a new transcription claim.
+The retained s 8(3) clerk duty is now linked to the section 1 “clerk of the court” qualification through Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct.lean. The link is conditional on the prescribed affidavit, protective-need statement and one of the two existing-warrant events. The source text and version boundary above remain unchanged; this is a model-to-source traceability addition, not a new transcription claim. Exact-head CI passed in run 51039456107 for code commit 3dfefb00904531092db38c6a732a2645361632c5.
