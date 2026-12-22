@@ -91,3 +91,8 @@ This is not a complete use reconciliation. The first implementation pass has now
 ## Clerk definition: section 9 operative-use disposition — 22 December 2026
 
 The “clerk of the court” use in s 9(2) and s 9(4)(a) is now connected to the section 1 qualification. The s 9(2) link is limited to the paragraph (a) weapon branch and models the court's direction and the clerk's referral as distinct facts. The s 9(4)(a) link activates only after a final protection order and preserves both the “as soon as reasonably possible” and prescribed-manner requirements. See Section9CustodyClerkDefinitionLink, Section9FinalOrderClerkDefinitionLink and the s 9 source collation. This disposition closes those two actor-use connections only; it does not complete the Act-wide clerk or 52-term use audit.
+
+
+## Clerk definition: section 8(3) operative-use disposition — 22 December 2026
+
+The s 8(3) clerk who issues a second or further warrant is now connected to the section 1 qualification through Section8ReplacementWarrantClerkDefinitionLink. The gate activates only when the prescribed affidavit, protective-need statement and executed/cancelled or lost/destroyed existing-warrant condition are met. The appointed assistant-clerk route is retained. This closes the s 8(3) use only, not the Act-wide clerk or 52-term consumer audit.
