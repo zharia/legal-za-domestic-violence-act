@@ -173,3 +173,18 @@ Code commits:
 - 5afa30c9a7a60ab398eda7e132bcc25a7e660a78 — positive and negative regression cases.
 
 F-09 remains pending until the exact final code/regression head passes the full CI workflow.
+
+
+## Finding F-09 — section 4A(9) repository capture required records that may not exist
+
+**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+
+The former `Section4AClerkAdministrationCompliant` predicate required a notice record, a return-of-service record and station-commander service capture unconditionally. Section 4A(9)(b), however, requires repository capture of the application, a notice where one has been issued, and returns of service where those returns exist. A compliant application that the court declines to grant must not be forced to invent a notice or service-return record. The previous model also conflated service on the respondent with receipt of a return of service, although s 4A(9)(a)(ii) makes either event a trigger for complainant notification.
+
+**Correction:** the clerk-administration facts now distinguish respondent service, respondent return receipt and station-commander return receipt. Application capture remains unconditional; notice capture and the certified copy are conditional on notice issuance; complainant notification is triggered by respondent service or receipt of the respondent return; each return-capture duty is conditional on receipt of that return. The model no longer demands records for events that have not occurred.
+
+**Regressions:** added a compliant no-notice-issued case with no fictitious notice/return records; a negative case rejecting an issued notice whose notice record is missing; and a positive case requiring capture of both received returns and complainant notification.
+
+Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7` (predicate) and `cc63b85e292027924e4bd1138fd8f661ed0ed03a` (regressions). The exact-head workflow is [run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354); status was queued/in progress at the time this entry was written. The preceding predicate-only run [51169437035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169437035) had passed the Lean build and was executing the model inventory. Do not treat F-09 as CI-closed until the exact-head run passes.
+
+**Source:** DVA s 4A(9), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`. This is a scoped model correction, not an Act-wide source or legal review.
