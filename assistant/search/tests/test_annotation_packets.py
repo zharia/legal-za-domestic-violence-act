@@ -1,6 +1,9 @@
+import sys
 import unittest
+from pathlib import Path
 
-from assistant.search.prepare_annotation_packet import build_packet, validate_packet
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from prepare_annotation_packet import build_packet, validate_packet
 
 
 class AnnotationPacketTests(unittest.TestCase):
