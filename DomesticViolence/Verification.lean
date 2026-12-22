@@ -5507,6 +5507,33 @@ example :
         storedContentCanBeViewedCopiedOrDownloaded := False } := by
   simp [IsDvaElectronicDisclosure]
 
+/-- Section 17(3): the service-provider route has a R10 000 fine cap
+and no imprisonment penalty under this subsection. -/
+example :
+    (Section17_3PenaltyForActor .serviceProvider).fineMaximumRand =
+      some 10000 ∧
+    (Section17_3PenaltyForActor .serviceProvider).imprisonmentMaximumMonths =
+      none ∧
+    !(Section17_3PenaltyForActor .serviceProvider).imprisonmentMayBeImposed := by
+  rfl
+
+/-- Section 17(3): an employee may receive a fine, imprisonment up to six
+months, or both; the subsection supplies no numeric fine ceiling. -/
+example :
+    (Section17_3PenaltyForActor .employee).fineMaximumRand = none ∧
+    (Section17_3PenaltyForActor .employee).imprisonmentMaximumMonths =
+      some 6 ∧
+    (Section17_3PenaltyForActor .employee).fineMayBeImposed ∧
+    (Section17_3PenaltyForActor .employee).imprisonmentMayBeImposed ∧
+    (Section17_3PenaltyForActor .employee).bothFineAndImprisonmentMayBeImposed := by
+  rfl
+
+/-- The legacy employee penalty projection remains consistent with the
+actor-specific section 17(3) record. -/
+example :
+    Section17_3EmployeePenalty = ⟨6,true,true,true⟩ := by
+  rfl
+
 end DomesticViolenceAct
 
 
