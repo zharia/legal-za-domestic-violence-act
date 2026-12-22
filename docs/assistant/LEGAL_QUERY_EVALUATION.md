@@ -12,7 +12,7 @@ The current 25-case MiniSearch fixture is useful for regression engineering, but
 
 - assistant/search/legal-query-annotation-pool.json: 24 candidate prompts across English, Afrikaans and isiZulu, including paraphrases, ambiguous references, temporal questions and adversarial negatives.
 - assistant/search/validate_annotation_pool.py: structural validation of the unadjudicated source pool only.
-- assistant/search/prepare_annotation_packet.py: creates reviewer-specific, deterministically ordered blind packets and validates completed submissions against the frozen pool, including query hashes, reviewer provenance, language competence, temporal fields and provision-level rationales.
+- assistant/search/prepare_annotation_packet.py: creates reviewer-specific, deterministically ordered blind packets and validates completed submissions against the frozen pool, including query hashes, reviewer provenance, language competence, original and reviewed multilingual wording hashes, temporal fields and provision-level rationales.
 - assistant/search/tests/test_annotation_packets.py: regression tests for reproducibility, ranking/label exclusion and submission validation.
 - docs/assistant/ANNOTATION_REVIEWER_GUIDE.md: reviewer instructions, secure handling and adjudication procedure.
 - Existing benchmark.json and minisearch-benchmark.json remain engineering regression fixtures; do not conflate them with the independently adjudicated set.
