@@ -353,7 +353,7 @@ Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85` (service predicate) and
 
 ## Finding F-20 — section 8(6) treated conditional charge information as unconditional
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The former `Section8ComplainantInformationDuty` required the member to explain the right to lay a simultaneous criminal charge and the method of laying it whenever the warrant was handed to a SAPS member. Section 8(6) qualifies the right by the words **“if applicable”**. The previous predicate could therefore require explanations where no simultaneous charge was applicable.
 
@@ -363,4 +363,4 @@ The former `Section8ComplainantInformationDuty` required the member to explain t
 
 **Primary source:** DVA s 8(6), substituted by Act 14 of 2021 s 14(c), GG 45824, printed pp. 48 and 50; see [official consolidated Act, s 8(6)](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9).
 
-Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80` (conditional predicate), `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572` (projection theorem) and `ba8bed9285b780a70b2793c04a07f796d74a3ad8` (regressions). Exact-head CI pending; F-20 remains open until the final code/regression head passes.
+Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80` (conditional predicate), `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572` (projection theorem) and `ba8bed9285b780a70b2793c04a07f796d74a3ad8` (regressions). The final code/regression head `ba8bed9285b780a70b2793c04a07f796d74a3ad8` passed [CI run 51173836255](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173836255), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-20 is closed for the conditional charge-information defect.
