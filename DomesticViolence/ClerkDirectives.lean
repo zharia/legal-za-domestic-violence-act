@@ -40,6 +40,29 @@ theorem gazette_publication_alone_does_not_establish_effect
   intro he
   exact h he.2.2
 
+/-- The Director-General issuer named by section 18A(1) is the
+office-holder defined in section 1. The correspondence between the qualified
+office-holder and the person represented by the instrument-status record
+remains explicit evidence. -/
+structure R3282IssuerDefinitionLink where
+  qualification : DirectorGeneralQualification
+  status : R3282InstrumentStatus
+  sameDirectorGeneralAsIssuer : Prop
+
+def R3282InstrumentIssuerDefinitionLinkedCompliant
+    (link : R3282IssuerDefinitionLink) : Prop :=
+  R3282MayTakeEffect link.status ∧
+    (link.status.issuedByDirectorGeneralJustice →
+      (link.sameDirectorGeneralAsIssuer ∧
+        IsDvaDirectorGeneral link.qualification))
+
+theorem r3282_issuer_requires_statutory_director_general
+    (link : R3282IssuerDefinitionLink)
+    (h : R3282InstrumentIssuerDefinitionLinkedCompliant link)
+    (hIssuer : link.status.issuedByDirectorGeneralJustice) :
+    IsDvaDirectorGeneral link.qualification :=
+  (h.2 hIssuer).2
+
 /-- Directive 1: defined expressions are inherited from the Act/Regulations;
 the additional instrument-specific terms are represented explicitly. -/
 inductive R3282DefinedTerm
