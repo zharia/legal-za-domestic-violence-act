@@ -1,5 +1,6 @@
 import copy
 import json
+import re
 import unittest
 from pathlib import Path
 import sys
@@ -57,7 +58,7 @@ class CorpusValidationTests(unittest.TestCase):
 
     def test_section_3a_text_matches_gazette_collation(self):
         source = (REPO_ROOT / "source" / "section-3a-exact-gazette-collation.md").read_text(encoding="utf-8")
-        normalized = source.replace("> ", "").replace("**", "")
+        normalized = re.sub(r"(?m)^> ?", "", source).replace("**", "")
         provision = next(item for item in CORPUS["provisions"] if item["logical_id"].endswith("s3A"))
         self.assertIn(provision["text"], normalized)
 
