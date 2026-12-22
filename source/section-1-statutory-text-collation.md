@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status:** all 24 original definition identities have historical exact-text collation records; the first seven of 31 new 2021 definitions now have exact-text collation records. The remaining new definitions, complete current s 1(2) token-level check, and legal review remain open.
+**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; 17 of 31 new 2021 definitions now have dedicated exact-text collation records. Fourteen new definitions, the complete current s 1(2) token-level check, the Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
 
 ## Controlling sources and method
 
@@ -197,3 +197,8 @@ Created section-1-new-definitions-capture-through-controlling-behaviour-exact-co
 ## Exact-text collation increment — five further new definitions (22 December 2026)
 
 Created section-1-new-definitions-disclosure-through-electronic-identity-number-exact-collation.md. Compared the complete enacted wording with the current transcription for “disclose by means of an electronic communications service”, “Director-General”, “disability”, “electronic communication” and “electronic communications identity number”. All five match, including the three distinct disclosure routes and their conditional accessibility requirements, the Director-General office title, disability threshold and causal wording, the electronic-media list, and the identity-number definition. No correction was required. Existing page-image coverage is relied upon; no fresh image inspection is claimed. Dedicated exact-text records now cover 12/31 new identities, in addition to the 24/24 historical original identities.
+
+
+## New-definition exact-text collation increment — educator through electronic communications service provider (22 December 2026)
+
+Created `source/section-1-new-definitions-educator-through-electronic-service-provider-exact-collation.md`. Compared the enacted Act 14/2021 s 2 wording with the current transcription for “educator”, “elder abuse”, “electronic communications network”, “electronic communications service” and “electronic communications service provider”. All five match; no correction was required. The comparison preserves the express extracurricular-appointee inclusion, Older Persons Act s 30(2) reference, ECA incorporation and computer-system inclusion, the singular “electronic communication network” phrase within the service definition, and the Chapter 3 licence-or-exemption condition. Existing Act 14 s 2 page-image coverage for printed pp. 4–18 is relied upon; no fresh visual inspection is claimed. Dedicated new-definition exact-text coverage is now 17/31; 14 remain. The 24/24 historical original-definition collation remains complete. A1 remains open for the remaining s 1 work and Act-wide acceptance gates.
