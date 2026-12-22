@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Latest completed Lean CI evidence:** the documentation update at commit `a122a8e8963aded55b117e95ac629d6a6950d0f7` passed the pinned Lean toolchain, whitespace gate, proof-hole scan, aggregate build and model inventory in [run 51020696911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51020696911). The subsequent assistant-progress documentation changes do not alter Lean code. The latest ledger commit `5a77ae723ae7236794a6fe5f0ade9deeee0664f4` triggered Lean workflow [51021308616](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021308616), which was still in progress when checked.
+**Latest completed Lean CI evidence:** the documentation update at commit `a122a8e8963aded55b117e95ac629d6a6950d0f7` passed the pinned Lean toolchain, whitespace gate, proof-hole scan, aggregate build and model inventory in [run 51020696911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51020696911). The subsequent assistant-progress documentation changes do not alter Lean code. The latest ledger commit `9ae70e6026a5029d67ba626c9213da35b4af86de` passed the Lean formalisation workflow in [run 51021378993](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021378993).
 
 
 **PARTIALLY COMPLETE**
@@ -2531,3 +2531,14 @@ Added three source-integrity tests comparing the ss 2A, 2B and 3A seed wording w
 The existing Lean workflow for documentation update commit `a122a8e8963aded55b117e95ac629d6a6950d0f7` also passed in [run 51020696911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51020696911). This validates the repository's existing Lean build/inventory path; it does not test the browser assistant.
 
 **Sprint 1 remains open:** the candidate tranche has source-text collation and automated integrity checks, but it has not received independent South African legal review or a complete later-version/currentness audit. No production corpus, frontend, retrieval UI, model or inference path is claimed.
+
+
+### Browser assistant — Sprint 1 legal-review governance increment (22 December 2026)
+
+Added [the independent corpus legal-review protocol](assistant/LEGAL_REVIEW_PROTOCOL.md) in commit faa7b9e62640347cc7fa1faa86d450c23cab2f8a. It establishes separation of duties, provision-version-level review records, source/commencement/temporal checks, explicit decision semantics, a reviewer attestation template and a three-item queue for DVA ss 2A, 2B and 3A. The protocol expressly distinguishes project source collation and automated validation from independent legal review. All three candidates remain not_reviewed; their effective-to boundaries remain not established and the corpus remains not currentness-certified.
+
+Updated the implementation plan to correct its stale “implementation not yet started” status, record the completed engineering artefacts and identify the outstanding human legal gate. Linked the protocol from README. Documentation commits: plan and README commits are recorded in the immediately preceding commit history; this ledger update is the current progress record.
+
+**Current Lean CI:** latest main-head documentation commit before this increment, `9ae70e6026a5029d67ba626c9213da35b4af86de`, passed Lean workflow [51021378993](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021378993). The assistant corpus CI's last evidenced pass remains [51021158009](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021158009), with all 12 tests and seed validation successful. The new protocol and documentation changes do not alter corpus code or Lean code; their own exact-head workflow status is to be checked after this update.
+
+**Sprint disposition:** Sprint 1 remains in progress, not closed. The legal-review protocol deliverable is now present, but the independent reviewer sign-offs, later-version/currentness assessment and any resulting corrections are not. Sprint 2 remains gated; no deterministic corpus builder or production corpus is claimed.
