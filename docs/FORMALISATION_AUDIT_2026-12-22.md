@@ -334,3 +334,18 @@ Section 4A(7) empowers the court to order the station commander to direct a memb
 **Primary source:** DVA s 4A(7), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; the official Justice consolidation expressly assigns the member under the station command of the station commander serving the complainant's area. See [official consolidated Act, s 4A(7)](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9).
 
 Code commits: `77283faa2a591096021150dafb6f51fe959fe298` (fact and predicate) and `9e0ea0c454b03973dd47e914f7e15e517d725c9b` / `316c5602bb67defccfe12f9cbfc4146e162b9c4c` (theorem and regressions). The final code/regression head `316c5602bb67defccfe12f9cbfc4146e162b9c4c` passed [CI run 51172885258](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172885258), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-18 is closed for the station-command relationship condition.
+
+
+## Finding F-19 — section 4A(8) omitted prescribed manner of service
+
+**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+
+The former `Section4ANoticeServiceCompliant` predicate required service on both the station commander and respondent and prohibited disclosure of the electronic-contact annexure to the respondent. It did not represent the separate statutory requirement that the notice be served **in the prescribed manner**.
+
+**Correction:** added `servedInPrescribedManner` as an independent necessary condition. Added a projection theorem for the prescribed-service requirement while retaining both recipient-service and annexure-confidentiality conditions.
+
+**Regressions:** positive service to both recipients in the prescribed manner with annexure withheld; negative service to both recipients outside the prescribed manner; negative disclosure of the annexure despite otherwise compliant service.
+
+**Primary source:** DVA s 4A(8), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
+
+Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85` (service predicate) and `2aec1163ebec8c88b486731dbfb915968e5ed687` (regressions). Exact-head CI pending; F-19 remains open until the final code/regression head passes.
