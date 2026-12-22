@@ -5236,6 +5236,29 @@ example (s : R3282InstrumentStatus)
     R3282MayTakeEffect s :=
   ⟨hIssuer, hGazette, hParliament⟩
 
+/-- The section 1 Director-General qualification projects from the
+section 18A(1) R.3282 issuer record. -/
+example (link : R3282IssuerDefinitionLink)
+    (h : R3282InstrumentIssuerDefinitionLinkedCompliant link)
+    (hIssuer : link.status.issuedByDirectorGeneralJustice) :
+    IsDvaDirectorGeneral link.qualification :=
+  r3282_issuer_requires_statutory_director_general link h hIssuer
+
+/-- An instrument cannot satisfy the linked issuer condition when its
+represented Director-General does not hold the section 1 office. -/
+example :
+    ¬ R3282InstrumentIssuerDefinitionLinkedCompliant
+      { qualification := {
+          holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := False }
+        status := {
+          issuedByDirectorGeneralJustice := True
+          publishedInGazette48419 := True
+          publicationDateIs14April2023 := True
+          submittedToParliamentBeforeEffect := True }
+        sameDirectorGeneralAsIssuer := True } := by
+  simp [R3282InstrumentIssuerDefinitionLinkedCompliant,
+    R3282MayTakeEffect, IsDvaDirectorGeneral]
+
 /-- The two electronic receipt channels retain their distinct required steps. -/
 example (f : R3282ElectronicReceipt)
     (h : R3282ElectronicReceiptSatisfied f)
