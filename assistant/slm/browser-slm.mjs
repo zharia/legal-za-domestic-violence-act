@@ -148,7 +148,7 @@ export async function createLocalSlm({
     device,
     async rerank(question, records) {
       const messages = buildRerankMessages(question, records);
-      const output = await generator(messages, { max_new_tokens: 160, do_sample: false, return_full_text: false });
+      const output = await generator(messages, { max_new_tokens: 320, do_sample: false, return_full_text: false });
       return parseRerankOrder(extractGeneratedText(output), records.map((record) => record.provision.id));
     },
     async answer(question, records, asOf = null) {
