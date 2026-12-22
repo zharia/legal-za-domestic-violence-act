@@ -3735,3 +3735,31 @@ Expanded the individual specification set from 340 to **380 of 400 cases (95%)**
 Added 40 individual specifications, each with expected answer, required elements, authority locators, boundary tests, clarifying facts, failure modes and provisional legal-review status. Added official referral sources and a commencement-status authority for the Older Persons Amendment Act 1 of 2025. Updated the specification version to 0.11.0 and exact count to 380; updated the JSON Schema, validator, benchmark README and this progress ledger.
 
 **Maturity:** 380/400 individually specified (95%); 20 remain category-profile-only. Independent South African legal-practitioner review remains outstanding. Structural validation is not legal certification.
+
+
+## Individual expected-answer specifications — DVAQ-381–DVAQ-400
+
+Completed the final 20 individual specifications, expanding the set from 380 to **400/400 (100%)**, version **0.12.0**. The canonical sequence is complete; no questions remain category-profile-only.
+
+### Respondent procedure and fairness
+
+- Distinguished interim-order service under DVA s5(3) from the section 5(4) notice-to-show-cause route where no interim order is issued. The prescribed Form 13 notice and service package are captured.
+- Formalised respondent opportunity to oppose on the return date, submit further affidavits/oral evidence as directed, and seek an adjournment where a factual dispute requires evidence. Section 5A subpoena power is court-controlled and limited to evidence appearing essential to a just decision.
+- Distinguished absence under s6(1) (s5(3) route: proper service plus prima facie evidence) from absence under s6(1A) (s5(4) route: proper service, hearing, and proof on a balance of probabilities).
+- Recorded s11(1)(a)(g) support-person provision (up to three for respondent, subject to court control) and s14 legal representation.
+- DVA Regulations 2022 reg 35 expressly extends Legal Aid South Africa Regulations GN R.745/2017 to respondents. Representation remains subject to Legal Aid South Africa's eligibility and merits assessment; it is not automatic.
+
+### Orders, criminal exposure and remedies
+
+- Corrected the section 17(1)(d) proposition to reflect Judicial Matters Amendment Act 15 of 2023: wilfully false statement in a material respect in an affidavit under s8(4)(a) or a declaration relating to any DVA application. The case specifications expressly reject treating inconsistency, mistake or an unsuccessful application as automatically criminal.
+- Distinguished s3 warrantless arrest powers and thresholds from s8 warrants attached to interim/final protection orders.
+- Distinguished the section 5(3) interim order return-date route from the section 5(4) no-interim route when explaining absence and finalisation.
+- Reinforced that informal consent does not vary an order; child contact is subject to s7(6) best interests; shared-home restrictions remain operative notwithstanding ownership; and s10 is the final-order variation/setting-aside route.
+- Recorded s17(1)(a) first/subsequent conviction maxima and the separate s8 breach-arrest assessment.
+- Respondent appeal and variation are separated; a final order is not automatically suspended by noting an appeal under s6(7)(b).
+
+### Engineering changes
+
+Added 20 individual specifications and two authority-register entries: Judicial Matters Amendment Act 15 of 2023 and Legal Aid South Africa Regulations GN R.745/2017. Updated the schema and validator to require exactly 400 ordered specifications, version 0.12.0. Updated this README and completion ledger.
+
+**Corpus completion:** 400/400 individually specified (100%). All cases retain provisional primary-source-checked/legal-review-required status. This completes the engineering specification coverage, not independent legal review or certification.
