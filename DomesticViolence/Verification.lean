@@ -10239,4 +10239,36 @@ example :
         annexureDisclosedToRespondent := True } := by
   simp [Section4ANoticeServiceCompliant]
 
+
+/-- Section 8(6): if a warrant is handed to a SAPS member but no
+simultaneous criminal charge is applicable, the conditional explanation
+duties do not demand an inapplicable explanation. -/
+example :
+    Section8ComplainantInformationDuty
+      { warrantHandedToSAPSMember := True
+        criminalChargeApplicable := False
+        rightToLayCriminalChargeExplained := False
+        methodOfLayingChargeExplained := False } := by
+  simp [Section8ComplainantInformationDuty]
+
+/-- Section 8(6): where a simultaneous criminal charge is applicable, the
+member must explain both the right and the method of laying the charge. -/
+example :
+    Section8ComplainantInformationDuty
+      { warrantHandedToSAPSMember := True
+        criminalChargeApplicable := True
+        rightToLayCriminalChargeExplained := True
+        methodOfLayingChargeExplained := True } := by
+  simp [Section8ComplainantInformationDuty]
+
+/-- Section 8(6): where a charge is applicable, omission of the method
+explanation is non-compliant even if the right itself is explained. -/
+example :
+    ¬ Section8ComplainantInformationDuty
+      { warrantHandedToSAPSMember := True
+        criminalChargeApplicable := True
+        rightToLayCriminalChargeExplained := True
+        methodOfLayingChargeExplained := False } := by
+  simp [Section8ComplainantInformationDuty]
+
 end DomesticViolenceAct
