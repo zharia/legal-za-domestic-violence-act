@@ -128,6 +128,56 @@ Use stable logical provision IDs plus immutable version-specific records. Never 
 
 The query contract must accept an optional legal reference date. If the visitor asks about a past event or says “at the time”, resolve the relevant date where possible; if it materially changes the answer and is unknown, ask one concise clarifying question or present the temporal uncertainty prominently. Retrieval must select the provision version applicable to that date. For a current-law question, use the latest verified corpus state and display its “verified through” date. Never silently substitute the latest text for a historical version.
 
+### 4.3.1 Source and legal-event records
+
+The corpus format must define separate, typed records for source instruments, provision versions and legal events. Do not duplicate an incomplete source citation into every provision and then treat it as independently authoritative.
+
+Minimum source record:
+
+```json
+{
+  "source_id": "source-dva-116-1998-as-enacted",
+  "instrument_id": "DVA-116-1998",
+  "instrument_title": "Domestic Violence Act, 1998",
+  "instrument_number": "116 of 1998",
+  "instrument_type": "principal_act",
+  "issuing_authority": "Republic of South Africa",
+  "gazette_number": null,
+  "gazette_date": null,
+  "publication_date": null,
+  "official_url": "https://official-source.example/document.pdf",
+  "locator": {"page": 1, "printed_page": null, "paragraph": null},
+  "retrieved_at": "YYYY-MM-DD",
+  "content_sha256": "hex-digest",
+  "source_status": "primary_official",
+  "verification_status": "verified | provisional | disputed",
+  "reviewed_by_role": "legal_reviewer",
+  "reviewed_on": null
+}
+```
+
+Minimum legal-event record:
+
+```json
+{
+  "event_id": "DVA-EVENT-example",
+  "instrument_id": "DVA-2021-014",
+  "event_type": "amend | insert | substitute | repeal | commence | transitional",
+  "affected_provision_ids": ["DVA-..."],
+  "published_on": "YYYY-MM-DD",
+  "commencement_authority_source_id": "source-id",
+  "commencement_rule": "Exact source-grounded description",
+  "effective_from": null,
+  "effective_to": null,
+  "partial_commencement": false,
+  "transitional_effect": null,
+  "verification_status": "verified | provisional | disputed",
+  "source_id": "source-id"
+}
+```
+
+These are contract examples, not factual source assertions. Null dates are unknown. The production schema must validate date formats, source references, instrument identity and event-to-provision relationships. A commencement event and an amendment event are distinct when the amending instrument does not itself commence the relevant provision. Preserve the authority for each commencement determination.
+
 ### 4.4 Corpus build
 
 The corpus is a generated artefact from reviewed, version-controlled source records. The build must:
@@ -207,6 +257,53 @@ Require schema-validated structured output at the **claim level**, not merely on
 The application validates each provision ID against the exact context pack and the applicable legal date. It then renders the claim's citations and statutory excerpts from the corpus. Unknown IDs are discarded; claims with no valid evidence are removed, qualified or cause abstention. This structural check proves only that a citation exists and was retrieved; it does **not** prove semantic entailment. Therefore the model must be evaluated against a reviewed legal question set, and high-risk or weakly supported claims must be withheld rather than “citation washed”. The model must not author quotations, URLs, source metadata or effective dates.
 
 Use conservative generation settings and bounded output tokens. Keep model/runtime/prompt versions in local diagnostic state, not remote telemetry.
+
+### 6.3 Runtime interface and model manifest
+
+The adapter contract must expose capability inspection, model initialisation, generation, cancellation and disposal without leaking WebLLM-specific types. At minimum, the application-facing interface has these operations:
+
+```ts
+interface LocalInferenceRuntime {
+  inspect(): Promise<{
+    secureContext: boolean;
+    webgpuAvailable: boolean;
+    workerAvailable: boolean;
+    supported: boolean;
+    reason?: string;
+  }>;
+  load(manifest: ModelManifest, onProgress: (event: LoadProgress) => void): Promise<void>;
+  generate(input: GenerationInput, options: GenerationOptions): AsyncIterable<GenerationEvent>;
+  cancel(requestId: string): Promise<void>;
+  dispose(): Promise<void>;
+}
+```
+
+The concrete manifest must pin model ID and immutable revision, model/tokenizer file URLs, SHA-256 digests, quantisation, context limit, runtime package/version, required WebGPU features/limits, licence identifier and licence URL, cache policy, supported platforms and evaluation report revision. The manifest is reviewed source code/configuration, not dynamically accepted from an arbitrary model host. If the runtime cannot verify a digest before use, the build/deployment pipeline must verify the downloaded artefacts and the limitation must be documented.
+
+Generation events must be typed (started, token, completed, cancelled, failed). Cancellation must terminate the active request and leave the UI in a recoverable state. Never report “local and private” merely because a model was loaded: the app must also be verified to make no inference network calls.
+
+### 6.4 Structured answer contract
+
+Use a runtime-validated schema. A minimal logical shape is:
+
+```json
+{
+  "summary": "Short answer.",
+  "claims": [
+    {
+      "text": "A concise statutory or explanatory claim.",
+      "claim_type": "statutory | interpretation | factual_application | general_next_step",
+      "provision_ids": ["DVA-provision-version-id"],
+      "qualification": null
+    }
+  ],
+  "limitations": ["Material uncertainty or missing evidence."],
+  "next_steps": ["Proportionate, non-coercive information."],
+  "human_assistance_suggested": false
+}
+```
+
+The application must reject malformed output, unknown claim types, overlong fields and provision IDs absent from the exact retrieval context. A claim marked `statutory` requires at least one applicable provision ID. A claim marked `factual_application` must be expressly tentative and cannot assert a legal finding. A claim without support must not be rendered as an established legal proposition. The application does not claim to algorithmically prove semantic entailment; claim-level citation is a traceability requirement backed by evaluation and conservative release policy.
 
 ## 7. Evidence-first presentation
 
