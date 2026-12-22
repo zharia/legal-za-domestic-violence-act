@@ -102,6 +102,9 @@ jobs:
           assert mini["status"] == "experimental_non_production"
           assert mini["engine_version"] == "7.2.0"
           assert mini["corpus_version"] == manifest["corpus_version"]
+          assert mini["provision_count"] == manifest["provision_count"]
+          config = json.dumps(mini["configuration"], ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+          assert hashlib.sha256(config).hexdigest() == asset["configuration_sha256"]
           PY
           python -c "import json; m=json.load(open('/tmp/pages-site/data/manifest.json')); assert m['source_revision'] == '$GITHUB_SHA'; assert m['currentness_certified'] is False; assert m['legal_review_status'] == 'not_independently_reviewed'"
       - uses: actions/upload-pages-artifact@v3
