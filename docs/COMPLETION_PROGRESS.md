@@ -3003,3 +3003,21 @@ Implemented the first production-delivery tranche of the assistant knowledge-bui
 **Scope boundary:** this is only the s 6(6)(a) clerk-forwarding link. It does not collapse forwarding into party service, and deliberately does not connect s 6(6)(b) repository capture to section 6A commencement. No external Sheriffs Act, Criminal Procedure Act or Magistrates' Courts Act rules were added.
 
 **Code commits:** fd974158363066e70d7713119f77bc79ca8e3c10 (typed link); 4777ab04d424b1be31742dd87a19ec9a942c2eb9 (regressions). Exact-head Lean formalisation CI passed in [run 51149419866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51149419866) for code commit 4777ab04d424b1be31742dd87a19ec9a942c2eb9. Whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. A5 remains PARTIAL; A1/A2 source reconstruction, A3 section 6A commencement and independent South African legal review remain open.
+
+
+## Assistant knowledge bundle — MiniSearch asset and expanded retrieval evaluation (22 December 2026)
+
+Implemented the next Phase 1 tranche described in [docs/assistant/KNOWLEDGE_BUILD_PIPELINE.md](assistant/KNOWLEDGE_BUILD_PIPELINE.md).
+
+- Added `assistant/search/build_minisearch_asset.mjs` to generate a deterministic MiniSearch 7.2.0 serialised index from the same canonical corpus build as BM25F.
+- Manifest advanced to 1.2.0. Its optional `experimental_minisearch` descriptor records content-addressed path, SHA-256, byte length, corpus version, engine/package version, configuration hash and explicit non-production status.
+- Pages CI now installs the pinned dependency, generates the serialised asset twice and byte-compares outputs, packages it under the immutable corpus release directory, then validates its manifest descriptor, hash, size, engine version and corpus version before uploading the Pages artifact.
+- Browser loader accepts manifest 1.2.0 but does not load or execute the experimental MiniSearch asset. BM25F remains the sole production retrieval path.
+- Added static-site tests for optional asset packaging and corpus-version mismatch rejection.
+- Expanded the MiniSearch fixture from 10 to 25 cases, covering statutory references, provision headings, fuzzy/prefix input, temporal exclusions and negative-domain queries.
+
+**Evaluation evidence:** corpus workflow [run 51149354347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51149354347) passed. On the 25-case fixture (21 positive retrieval cases, 3 negative cases and 2 temporal checks), BM25F Recall@1/Recall@5/MRR was 0.8571/0.8571/0.8571; MiniSearch exact matched that baseline; prefix achieved 0.9048; fuzzy achieved 0.9524; prefix+fuzzy achieved 1.0000. All four MiniSearch configurations had 0 false positives in the refined fixture and passed temporal exclusion. The serialised index was 77,832 bytes for 37 provisions. These are targeted hand-labelled engineering results, not independent legal relevance validation or evidence sufficient to promote MiniSearch into production.
+
+**Deployment:** Pages validation on the same implementation revision passed corpus, search, site, browser, SLM, parity, benchmark, deterministic asset-build and manifest-integrity stages. The Pages artifact was handed to the separate deploy job; final deployment status is recorded once confirmed.
+
+**Workflow decision:** the existing `actions/upload-pages-artifact` / `actions/deploy-pages` two-job hand-off already fulfils the workflow-artifact requirement. A redundant generic artifact transfer has not been added.
