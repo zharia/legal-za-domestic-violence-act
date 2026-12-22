@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Build the static GitHub Pages application and its canonical data assets."""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+from build_corpus import build_artifacts
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = Path(__file__).resolve().parent
+
+
+def build_site(output: Path, source_revision: str) -> dict[str, object]:
+    schema_path = ROOT / "assistant/corpus/schema/corpus.schema.json"
+    seed_path = ROOT / "assistant/corpus/seed/dva-inserted-provisions.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    artifacts = build_artifacts(seed, schema, source_revision)
+
+    if output.exists():
+        shutil.rmtree(output)
+    (output / "data").mkdir(parents=True)
+    for name, content in artifacts.items():
+        (output / "data" / name).write_bytes(content)
+
+    for name in ("index.html", "app.mjs", "styles.css"):
+        shutil.copy2(SITE / name, output / name)
+    shutil.copy2(ROOT / "assistant/browser/search-client.mjs", output / "search-client.mjs")
+
+    required = [
+        output / "index.html",
+        output / "app.mjs",
+        output / "styles.css",
+        output / "search-client.mjs",
+        output / "data/corpus.json",
+        output / "data/search-index.json",
+        output / "data/manifest.json",
+    ]
+    missing = [str(path.relative_to(output)) for path in required if not path.is_file() or path.stat().st_size == 0]
+    if missing:
+        raise RuntimeError("site artifact is incomplete: " + ", ".join(missing))
+    return json.loads((output / "data/manifest.json").read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--source-revision", required=True)
+    args = parser.parse_args()
+    manifest = build_site(args.output.resolve(), args.source_revision)
+    print(
+        f"Built Pages site: corpus={manifest['corpus_version']} "
+        f"provisions={manifest['provision_count']} "
+        f"manifest={manifest['corpus_sha256']} "
+        f"source={manifest['source_revision']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
