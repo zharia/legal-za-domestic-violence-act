@@ -45,19 +45,19 @@ The experiment runs only in Assistant corpus CI and emits a JSON report into the
 
 ## Initial CI result — 22 December 2026
 
-Assistant corpus run [51143186341](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51143186341) completed successfully on the baseline-comparison implementation. MiniSearch 7.2.0 was evaluated against the 37-unit corpus and eight exploratory cases (seven positive, one unrelated-domain negative).
+Assistant corpus run [51143714947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51143714947) completed successfully on the baseline-comparison implementation. MiniSearch 7.2.0 was evaluated against the 37-unit corpus and ten exploratory cases (eight positive, one unrelated-domain negative and one temporal-exclusion constraint).
 
-| Configuration | Recall@1 | Recall@5 | MRR | False-positive rate | Build / init (ms) | Serialised index |
-|---|---:|---:|---:|---:|---:|---:|
-| Existing browser BM25F | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 41.8947 init | — |
-| MiniSearch exact | 0.5714 | 0.5714 | 0.5714 | 0.0000 | 22.1589 build | 77,832 bytes |
-| MiniSearch prefix only | 0.7143 | 0.7143 | 0.7143 | 0.0000 | 12.2110 build | 77,832 bytes |
-| MiniSearch fuzzy only | 0.8571 | 0.8571 | 0.8571 | 0.0000 | 15.5038 build | 77,832 bytes |
-| MiniSearch prefix + fuzzy | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 10.3339 build | 77,832 bytes |
+| Configuration | Recall@1 | Recall@5 | MRR | False-positive rate | Temporal exclusion | Build / init (ms) | Serialised index |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Existing browser BM25F | 0.6250 | 0.6250 | 0.6250 | 0.0000 | 1.0000 | 26.9768 init | — |
+| MiniSearch exact | 0.6250 | 0.6250 | 0.6250 | 0.0000 | 1.0000 | 14.9555 build | 77,832 bytes |
+| MiniSearch prefix only | 0.7500 | 0.7500 | 0.7500 | 0.0000 | 1.0000 | 6.8001 build | 77,832 bytes |
+| MiniSearch fuzzy only | 0.8750 | 0.8750 | 0.8750 | 0.0000 | 1.0000 | 8.9363 build | 77,832 bytes |
+| MiniSearch prefix + fuzzy | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 5.7289 build | 77,832 bytes |
 
-The fixture deliberately distinguishes the features: the existing browser BM25F and MiniSearch exact-only each retrieve the four exact statutory-reference targets (4/7 positives); prefix-only recovers the partial query (5/7); fuzzy-only recovers both typo queries (6/7); and combined prefix-plus-fuzzy retrieves all seven positives. All configurations reject the single unrelated-domain negative and preserve the four exact statutory-reference targets. On this deliberately targeted fixture, the combined MiniSearch mode therefore improves Recall@1 by 0.4286 absolute (three additional positive cases) over the current browser BM25F baseline.
+The fixture deliberately distinguishes the features: the existing browser BM25F and MiniSearch exact-only each retrieve five of eight positive cases; prefix-only retrieves six; fuzzy-only retrieves seven; and combined prefix-plus-fuzzy retrieves all eight. All configurations reject the unrelated-domain negative, and all correctly exclude the known s 2A version from a pre-commencement search while retaining it after its recorded commencement date. On this deliberately targeted fixture, combined MiniSearch improves Recall@1 by 0.3750 absolute (three additional positive cases) over the current browser BM25F baseline.
 
-**Interpretation:** this is positive evidence that MiniSearch's prefix/fuzzy facilities can fill a lexical-retrieval gap in the present browser assistant. It is not evidence that MiniSearch ranks broad legal questions better than the current BM25F implementation. The benchmark contains only one positive target for each of the relevant query shapes, the corpus has just 37 units, and the measurements are from one hosted CI run. Query latency and build-time figures are indicative only, not device benchmarks. Recall@5 equals Recall@1 here because each relevant target was either ranked first or not retrieved.
+**Interpretation:** this is positive evidence that MiniSearch's prefix/fuzzy facilities can fill a lexical-retrieval gap in the present browser assistant. It is not evidence that MiniSearch ranks broad legal questions better than the current BM25F implementation. The benchmark contains only one positive target for each of the relevant query shapes, the corpus has just 37 units, and the measurements are from one hosted CI run. The temporal test verifies exclusion of the specifically dated provision, not that all related provisions disappear from historical search; other provisions may legitimately mention that section. Query latency and build-time figures are indicative only, not device benchmarks. Recall@5 equals Recall@1 here because each relevant target was either ranked first or not retrieved.
 
 **Decision:** retain MiniSearch as an isolated experimental candidate-generation backend. Do not replace the current browser/Python BM25F engine or alter the deployed UI. The next useful comparison is a substantially expanded, independently labelled legal-query set run through the current engine, MiniSearch and a hybrid candidate-fusion strategy. That comparison must include ranking quality, false positives, exact-reference regression, temporal behaviour, and representative browser-device cost before any integration decision.
 
