@@ -717,6 +717,6 @@ Implemented Section3ArrestDefinitionLink and Section3AssistanceDefinitionLink in
 
 Verification adds qualification projections for both arrest routes and the assistance duty, plus negative cases rejecting an unqualified peace officer. No external Criminal Procedure Act rules are imported; its s 1 qualification remains an evidenced input.
 
-**Code commit:** f1cbed0ae4274b75d3ecf99638adf85d371f1a98. Lean CI run 51037183834 was queued when this entry was written; update this status after the exact-commit run completes.
+**Code commit:** f1cbed0ae4274b75d3ecf99638adf85d371f1a98. Initial CI run 51037183834 failed at executable inventory because a duplicated documentation-comment opener caused an unterminated comment in WholeAct.lean. The duplicate was removed in commit 477a4bde49641df934e74ec792cfab76c4f1e171. Exact-head CI then passed in run [51037319113](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037319113) on that fix commit; build, proof-hole scan, whitespace, Lake resolution and executable model inventory all passed.
 
 **Boundary:** this closes only the section 3 peace-officer consumer links. A5 remains partial; remaining defined-term uses, external-version intervals, A1 source reconciliation, A3 commencement evidence and independent legal review remain open.

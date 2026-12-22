@@ -22,7 +22,7 @@ The A5 first pass classifies all 52 defined-term labels and the subset with no e
 A further A5 consumer-link increment connects the section 1 clerk, sheriff and peace-officer qualifications to the section 5 interim-service and section 6 final-order service events. Section 6 administration now makes its authorised-service-actor condition mandatory. The links preserve separate respondent/complainant service events and require court identification when a peace officer is selected. Exact-head Lean CI passed in run 51036752145 for code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; A5 remains partial.
 
 
-The A5 defined-term consumer audit has also linked the section 1 peace-officer definition to section 3(1) discretionary arrest, section 3(2) mandatory arrest and section 3(3) non-SAPS assistance. The two arrest thresholds remain separate; the section 3 assistance route retains its responding/non-SAPS conditions. Exact-commit CI for this increment is pending.
+The A5 defined-term consumer audit has also linked the section 1 peace-officer definition to section 3(1) discretionary arrest, section 3(2) mandatory arrest and section 3(3) non-SAPS assistance. The two arrest thresholds remain separate; the section 3 assistance route retains its responding/non-SAPS conditions. Initial CI attempts exposed a duplicated Lean documentation-comment opener; it was corrected in commit 477a4bde49641df934e74ec792cfab76c4f1e171. Exact-head CI passed in run 51037319113. A5 remains partial.
 
 Requirements: Lean 4 and Lake, pinned by `lean-toolchain`.
 
