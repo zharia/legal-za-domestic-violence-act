@@ -2765,3 +2765,20 @@ DomesticViolence/Verification.lean adds positive projections for all three statu
 **Code commits:** `38f39948444069ee211563927bd9c756dbed327a` (linked predicates) and `f1cbed0ae4274b75d3ecf99638adf85d371f1a98` (regressions). The first two exact-head attempts, runs [51037152692](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037152692) and [51037183834](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037183834), failed in `WholeAct.lean` because a duplicated ` /--` opened a nested documentation comment. Removed the duplicate in commit `477a4bde49641df934e74ec792cfab76c4f1e171`. **Exact-head verification:** Lean formalisation run [51037319113](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51037319113) passed on that corrected commit: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Boundary:** the Criminal Procedure Act is not formalised. Its peace-officer definition remains an externally evidenced qualification input. This increment does not close the full A5 consumer audit or the A1/A3/E2/legal-review blockers.
+
+### Browser assistant — canonical provision provenance resolution (22 December 2026)
+
+**Workstream:** browser-local legal assistant only. No Lean formalisation, statutory predicate or source-collation task was undertaken in this increment.
+
+Implemented a canonical provision-detail resolver alongside (not inside) the compact search response:
+- `assistant/browser/search-client.mjs` exposes `resolveProvision(provision_id)`, returning the exact immutable corpus provision, the source records referenced by its `source_ids`, and legal events for that provision.
+- `assistant/search/provision_resolver.py` supplies the Python reference implementation.
+- `assistant/contracts/provision-detail.schema.json` defines the detail shape by reusing the canonical corpus schema definitions.
+- Browser and Python resolvers reject duplicate source/provision/event IDs and dangling instrument, source, legal-operation authority, provision, enacted-source or event-authority references. Unknown provision IDs fail explicitly.
+- Tests assert exact text identity against the canonical corpus, source/event linkage, unknown IDs and corrupted provenance. The search response contract and ranking payload remain unchanged; no generated quotation, citation or URL is introduced.
+
+**Code commits:** `0c0be18eb48d2663eacaad1f1e3070c453cac1dc` (browser resolver), `8972ed9f9eaf46eaea1a4831a9eaa90d839dbb7d` (Python resolver), `1ec59e624a1de084149441a57ab16ae447505065` (detail schema), `23367115920d98abfc92c4dd73abba77cdbc3d02` (Python tests), and `bb67904e69dea6346acc106648f5adf0a4f0fa71` (browser tests).
+
+**Exact-head CI:** Assistant corpus validation run [51038374709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038374709) completed the corpus integrity/build tests, Python search/resolver tests, browser search/resolver tests, six-case cross-runtime search parity, labelled retrieval benchmark, seed validation and deterministic two-build comparison successfully. All test and build steps passed. The corpus remains experimental, not independently reviewed and not currentness-certified.
+
+**Documentation:** `assistant/README.md` now documents the detail resolver and contract; the browser-assistant implementation plan records provenance resolution as a Sprint 3 task/deliverable. This is not a UI integration or public-release milestone. The actual hosting/frontend integration point remains unselected, and the corpus has only three inserted provisions.
