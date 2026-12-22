@@ -76,6 +76,35 @@ class SearchEngineTests(unittest.TestCase):
         errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(response))
         self.assertEqual(errors, [])
 
+
+    def test_mismatched_corpus_index_fails_closed(self):
+        stale = json.loads(json.dumps(INDEX))
+        stale["corpus_version"] = "99.0.0"
+        with self.assertRaisesRegex(ValueError, "versions do not match"):
+            search(BUILT_CORPUS, stale, {
+                "contract_version": "1.0.0", "request_id": "stale", "query": "section 2A",
+            })
+
+    def test_tampered_index_text_hash_fails_closed(self):
+        tampered = json.loads(json.dumps(INDEX))
+        tampered["documents"][0]["text_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "text hash"):
+            search(BUILT_CORPUS, tampered, {
+                "contract_version": "1.0.0", "request_id": "tampered", "query": "section 2A",
+            })
+
+    def test_request_limits_and_date_type_are_checked(self):
+        with self.assertRaisesRegex(ValueError, "request_id"):
+            search(BUILT_CORPUS, INDEX, {"contract_version": "1.0.0", "query": "section 2A"})
+        with self.assertRaisesRegex(ValueError, "limit"):
+            search(BUILT_CORPUS, INDEX, {
+                "contract_version": "1.0.0", "request_id": "limit", "query": "section 2A", "limit": 0,
+            })
+        with self.assertRaisesRegex(ValueError, "as_of"):
+            search(BUILT_CORPUS, INDEX, {
+                "contract_version": "1.0.0", "request_id": "date", "query": "section 2A", "as_of": 2024,
+            })
+
     def test_bad_contract_and_limit_fail_closed(self):
         with self.assertRaises(ValueError):
             search(BUILT_CORPUS, INDEX, {"contract_version": "9.0.0", "query": "section 2A"})
