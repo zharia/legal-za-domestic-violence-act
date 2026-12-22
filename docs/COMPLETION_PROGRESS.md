@@ -3322,3 +3322,16 @@ The section 4A(6) notice gateway now requires the court's joint-residence and pe
 ## 22 December 2026 — F-16 section 4A(12) conditional national instructions
 
 Corrected the National Commissioner duty so consultation with the Justice Director-General remains mandatory, but instruction issuance is required only where national instructions are necessary. The model explicitly attributes both offices and requires consultation to precede any necessary issuance. Added positive and negative regressions, including the no-instructions-necessary case. Code commits: `85c65da4f289aac3b90283443f197b01422c929f`, `c99789d9359e6543dcc76e95f15a713d76b8b12f`. Exact-head CI pending.
+
+
+## 22 December 2026 — Expanded question benchmark to 400 canonical cases
+
+The original 100-question candidate set has been expanded to version 2.0.0: `assistant/benchmarks/domestic-violence-questions-v1.json` now contains 400 canonical South African domestic-violence questions across 20 balanced categories. Stable IDs run from DVAQ-001 through DVAQ-400; the original first 100 IDs and canonical question strings are preserved.
+
+The expanded suite adds deeper coverage of digital/technology-facilitated abuse, firearms and weapons, court accessibility and language, service and warrant procedure, variation/discharge/appeals, criminal process, privacy/confidentiality, shelters and healthcare support, older persons/disability/caregiving, and respondent-side procedural fairness. The existing ten categories were also expanded from ten to twenty questions each.
+
+The question set was revised after an initial over-expansion exceeded the requested scale; the committed release is the balanced 400-record version, not the transient draft. Structural checks on the final JSON confirm 400 records, 400 unique sequential IDs, 20 categories with exactly 20 records each, and no duplicate canonical question strings. The JSON Schema and benchmark README were updated to version 2.0.0 / 400-record constraints.
+
+Official DOJ FAQ, DVA information hub, prescribed forms, the 2022 Regulations and the 2021 Amendment Act, together with SAPS public guidance, inform topical coverage. These materials do not establish statistical frequency. The dataset remains a curated high-salience benchmark, not an empirically ranked top-400 list. Priority bands are evaluation ordering only. A true frequency ranking requires privacy-preserving, representative enquiry/search data and documented sampling.
+
+No answer key or legal scoring rubric has been invented. The next step is a separate, legally reviewable expected-answer/evidence rubric, followed by an automated runner and release-to-release regression report. Specialist suites for workplace/education, sexual/reproductive abuse, cross-border mobility, property disputes, family-law interfaces and institutional complaint pathways remain possible future extensions.
