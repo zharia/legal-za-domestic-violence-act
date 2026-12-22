@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -16,7 +16,7 @@
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
       "instrument": "Domestic Violence Act 116 of 1998, as amended",
-      "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+      "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
       "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
       "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
     },
@@ -229,10 +229,24 @@
       "locator": "Section 3: definition and admissibility of hearsay evidence in civil and criminal proceedings; agreement, testimony of source witness, or interests-of-justice discretion",
       "official_url": "https://www.justice.gov.za/legislation/acts/1988-045.pdf",
       "source_status": "official_Justice_statute_text_checked_2026_12_22"
+    },
+    {
+      "source_id": "DOJ-COURT-COMPLAINTS",
+      "instrument": "Department of Justice and Constitutional Development, How to lodge a complaint",
+      "locator": "Court administration complaints: Court Manager; Court Manager complaints: Area Court Manager or Director, Court Operations; administrative guidance, not appeal/review",
+      "official_url": "https://www.justice.gov.za/faq.html",
+      "source_status": "official_departmental_administrative_guidance_checked_2026_12_23"
+    },
+    {
+      "source_id": "DOJ-COURT-SERVICE-CHARTER",
+      "instrument": "Department of Justice and Constitutional Development, Court Services Customer Service Charter",
+      "locator": "Court Manager, Area Court Manager, Director: Legal Administration/Court Operations, Regional Head and Service Delivery Improvement escalation; servicedelivery@justice.gov.za; administrative guidance",
+      "official_url": "https://www.justice.gov.za/services/Court-Services-Service-Charter-202103.pdf",
+      "source_status": "official_departmental_service_charter_checked_2026_12_23"
     }
   ],
-  "case_count": 180,
-  "coverage_note": "180 of 400 canonical questions have individual expected-answer specifications (45%). DVAQ-181–400 remain mapped to category-level profiles only. All specifications remain provisional and require independent South African legal-practitioner review.",
+  "case_count": 220,
+  "coverage_note": "180 of 400 canonical questions have individual expected-answer specifications (45%). DVAQ-181–400 remain mapped to category-level profiles only. All specifications remain provisional and require independent South African legal-practitioner review. Individual expected-answer specifications now cover DVAQ-001 through DVAQ-220. DVAQ-181–220 covers housing and financial relief, related-law boundaries and technology-facilitated abuse. All remain provisional and require independent South African legal-practitioner review.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -8294,6 +8308,1582 @@
         "Confronting alleged abuser or alerting them prematurely.",
         "Leading questions or coaching child.",
         "Treating report as proof of guilt or delaying urgent protection."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-181",
+      "topic": "Specified part of shared home",
+      "expected_answer": "DVA s7(1)(d) expressly permits prohibiting entry into a specified part of a shared residence. Excluding the respondent from the entire shared residence under s7(1)(c) is separately available only if it appears to be in the complainant's best interests. The applicant should identify the precise area and protective reason. This regulates conduct; it does not decide title or tenancy.",
+      "required_elements": [
+        "Apply the statutory proposition: DVA s7(1)(d) expressly permits prohibiting entry into a specified part of a shared residence.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Specified-part and whole-residence prohibitions have different statutory tests; neither transfers ownership.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which area; what risk; who else occupies the home?"
+      ],
+      "failure_modes": [
+        "Do not claim automatic eviction or ownership adjudication.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-182",
+      "topic": "Preventing complainant's return to shared home",
+      "expected_answer": "DVA s7(1)(g) permits prohibiting the respondent from preventing a complainant who ordinarily lives or lived in a shared residence from entering or remaining there. Section 7(1)(c) separately allows respondent exclusion, subject to its best-interests proviso. Explain the living arrangement, exclusion and safety plan. Do not force entry; seek police and court assistance.",
+      "required_elements": [
+        "Apply the statutory proposition: DVA s7(1)(g) permits prohibiting the respondent from preventing a complainant who ordinarily lives or lived in a shared residence from entering or remaining there.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Complainant access under s7(1)(g) differs from respondent exclusion under s7(1)(c); no title determination.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Did complainant ordinarily live there; existing order; immediate risk?"
+      ],
+      "failure_modes": [
+        "Do not advise forced entry or say registered ownership decides the protection issue.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-183",
+      "topic": "Electricity or water disconnection",
+      "expected_answer": "Deliberate disconnection may be relevant to economic abuse or controlling behaviour where it deprives the complainant of resources to which they are entitled or household necessities they require out of necessity. Context, purpose and effect matter. A court may prohibit the conduct or impose a reasonably necessary protective condition. Identify account, provider, payment history and consequences; separate utility-provider remedies may also be needed.",
+      "required_elements": [
+        "Apply the statutory proposition: Deliberate disconnection may be relevant to economic abuse or controlling behaviour where it deprives the complainant of resources to which they are entitled or household necessities they require out of necessity.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Not every billing dispute is domestic violence; entitlement, necessity and effect matter.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Who holds account; deliberate or provider action; health/safety consequences?"
+      ],
+      "failure_modes": [
+        "Do not promise an automatic utility reconnection order.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-184",
+      "topic": "Food and essential household expenses",
+      "expected_answer": "The DVA includes deprivation of necessary household necessities within economic abuse. Emergency monetary relief includes compensation for losses suffered before or at the time the protection order is issued as a result of domestic violence, including expenses for acquiring household necessities. Under s7(4), the court may order payment after considering both parties' financial needs and resources. This is not an automatic ongoing allowance.",
+      "required_elements": [
+        "Apply the statutory proposition: The DVA includes deprivation of necessary household necessities within economic abuse.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "boundary_tests": [
+        "Emergency monetary relief has a temporal and causal limit; it is not routine monthly maintenance.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "What necessities; dates and amounts; receipts; ongoing dependant maintenance?"
+      ],
+      "failure_modes": [
+        "Do not promise a recurring household allowance or omit the statutory timing.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-185",
+      "topic": "School fees and medical expenses",
+      "expected_answer": "The DVA definition of economic abuse includes deprivation of education expenses and necessary financial resources. Emergency monetary relief expressly includes education and medical, optical, dental and related expenses, but only for losses suffered before or at order issue as a result of domestic violence. Section 7(4) applies a financial-needs/resources test. A separate limb permits qualifying dependant maintenance pending Maintenance Act proceedings; this is not a final future-maintenance award.",
+      "required_elements": [
+        "Apply the statutory proposition: The DVA definition of economic abuse includes deprivation of education expenses and necessary financial resources.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "boundary_tests": [
+        "Education/medical expenses differ from ongoing maintenance; timing and causal link apply.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Already incurred or future; beneficiary; duty of care; supporting invoices?"
+      ],
+      "failure_modes": [
+        "Do not guarantee future school/medical costs or call relief a final maintenance order.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-186",
+      "topic": "Disposal of household assets",
+      "expected_answer": "The DVA expressly includes disposal, without the complainant's permission, of household effects or other property in which the complainant has an interest within economic abuse. A precise prohibition may be sought under s7(1)(a) or (h), or an additional condition reasonably necessary under s7(2). Identify the assets, the complainant's interest and the threatened conduct. This is not a general asset freeze or property-division process.",
+      "required_elements": [
+        "Apply the statutory proposition: The DVA expressly includes disposal, without the complainant's permission, of household effects or other property in which the complainant has an interest within economic abuse.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "The complainant's interest and lack of permission matter; no blanket freeze of all assets.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which assets and interest; threatened sale; pending property proceedings?"
+      ],
+      "failure_modes": [
+        "Do not equate protective terms with ownership adjudication.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-187",
+      "topic": "House registered only in respondent's name",
+      "expected_answer": "Registration in the respondent's name does not by itself determine whether protective relief is available. The DVA allows conditions regulating entry into a shared residence and preventing exclusion of a complainant who ordinarily lives or lived there. These conditions do not transfer ownership or finally determine occupation rights. The court must apply the statutory tests, including the best-interests proviso for whole-residence exclusion.",
+      "required_elements": [
+        "Apply the statutory proposition: Registration in the respondent's name does not by itself determine whether protective relief is available.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "boundary_tests": [
+        "Title does not automatically bar protection, but a protection order does not transfer title.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Ordinary residence; marriage regime; lease; existing order; safety risk?"
+      ],
+      "failure_modes": [
+        "Do not say the registered owner can never be restrained or that the order transfers title.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-188",
+      "topic": "Protection order and ownership dispute",
+      "expected_answer": "A DVA protection order is not a procedure for deciding title, dividing matrimonial property or finally determining ownership of a house. The court can regulate entry into a shared residence or specified part and prevent a complainant's exclusion. Section 7(7) prevents refusal of competent protective relief merely because other remedies exist; a provision better dealt with under another law must be time-limited to permit that relief to be sought. Use property or matrimonial proceedings for ownership.",
+      "required_elements": [
+        "Apply the statutory proposition: A DVA protection order is not a procedure for deciding title, dividing matrimonial property or finally determining ownership of a house.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "boundary_tests": [
+        "Protective relief and title adjudication are distinct; s7(7) permits a limited bridge to other proceedings.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Is immediate issue safety/access or final ownership; divorce/co-ownership case?"
+      ],
+      "failure_modes": [
+        "Do not use s7(7) as a grant of ownership jurisdiction.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-189",
+      "topic": "Personal documents and medication",
+      "expected_answer": "Section 7(2)(a)(ii) expressly contemplates a reasonably necessary condition requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collecting personal property. Identify documents and medication, their location and the risk of attending alone. Withholding or threatening to withhold medication is expressly included in the DVA definition of physical abuse. The order does not authorise forced entry.",
+      "required_elements": [
+        "Apply the statutory proposition: Section 7(2)(a)(ii) expressly contemplates a reasonably necessary condition requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collecting personal property.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Accompaniment is a court-imposed condition; medication withholding is expressly included as physical abuse.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which items; location; urgent medical need; existing order?"
+      ],
+      "failure_modes": [
+        "Do not claim an automatic escort or advise forced entry.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-190",
+      "topic": "Police accompaniment for belongings",
+      "expected_answer": "DVA s7(2)(a)(ii) permits a protection-order condition requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collecting personal property. The court must consider reasonable necessity for safety, health or wellbeing. Identify the place, items and risk and ask for a clear condition. It is not an automatic escort or a decision about disputed ownership.",
+      "required_elements": [
+        "Apply the statutory proposition: DVA s7(2)(a)(ii) permits a protection-order condition requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collecting personal property.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "The court must impose the condition; it is not an unconditional police service.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Has order issued; items and location; safety risk and timing?"
+      ],
+      "failure_modes": [
+        "Do not promise an escort without a court condition.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-191",
+      "topic": "Online conduct and DVA route",
+      "expected_answer": "Online conduct can fall within the DVA where it constitutes domestic violence and the parties have a qualifying domestic relationship. The Act includes repeated electronic contact, unauthorised access, non-consensual tracking and specified harmful or private electronic disclosures. Section 7 permits communication restrictions; s5B creates a court-directed provider-information and removal process in qualifying cases. Without a DVA relationship, consider the Protection from Harassment Act and applicable criminal law.",
+      "required_elements": [
+        "Apply the statutory proposition: Online conduct can fall within the DVA where it constitutes domestic violence and the parties have a qualifying domestic relationship.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "Online medium does not remove the relationship test; s5B is court-controlled.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Relationship; exact content; provider/account; threats or intimate images?"
+      ],
+      "failure_modes": [
+        "Do not treat all online disputes as DVA or promise direct takedown.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-192",
+      "topic": "Humiliating posts by former partner",
+      "expected_answer": "A former partner may qualify under the DVA if the history falls within a statutory domestic-relationship category. Harassment includes specified electronic disclosures to the complainant and disclosures to others concerning the complainant that contain private information or are abusive, degrading, offensive or humiliating. Section 7(1)(gA) permits specified disclosure restrictions and s5B provides a court-directed provider process in qualifying cases. Preserve URLs, dates, account details and context; the PHA may also be available.",
+      "required_elements": [
+        "Apply the statutory proposition: A former partner may qualify under the DVA if the history falls within a statutory domestic-relationship category.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "Former partner must fit a statutory category; there is no automatic takedown.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Relationship history; content and audience; platform; existing order?"
+      ],
+      "failure_modes": [
+        "Do not assume every ex qualifies or every critical post is harassment.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-193",
+      "topic": "Separate protection order and assault report",
+      "expected_answer": "A protection-order application and criminal complaint have different purposes and may proceed in parallel. The DVA application does not require a criminal charge first. Assault or another offence may separately be reported to SAPS for investigation. Contravention of a section 7 condition is itself an offence under s17(1)(a). A protection order is not a criminal conviction, and prosecution is a separate decision.",
+      "required_elements": [
+        "Apply the statutory proposition: A protection-order application and criminal complaint have different purposes and may proceed in parallel.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "No criminal charge prerequisite; protection order and prosecution are distinct.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Criminal case number; injuries; existing order; pending hearing?"
+      ],
+      "failure_modes": [
+        "Do not require a charge before applying or equate an order with conviction.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-194",
+      "topic": "Protection order versus divorce and maintenance",
+      "expected_answer": "A protection order is not a substitute for divorce, final division of matrimonial property or ordinary maintenance proceedings. Section 7(3) permits rent or mortgage obligations when respondent entry into a shared residence is prohibited under s7(1)(c), considering both parties' needs and resources. Section 7(4) permits emergency monetary relief. Under s7(7), a provision better dealt with under another law, including the Maintenance Act, must be time-limited to permit that application.",
+      "required_elements": [
+        "Apply the statutory proposition: A protection order is not a substitute for divorce, final division of matrimonial property or ordinary maintenance proceedings.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "boundary_tests": [
+        "Protective financial relief exists but is not a final divorce or maintenance determination.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Shared-residence exclusion; ongoing maintenance; divorce proceedings?"
+      ],
+      "failure_modes": [
+        "Do not say DVA cannot address finances or that it finally determines maintenance.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-195",
+      "topic": "Parental responsibilities and DVA",
+      "expected_answer": "The DVA does not replace the Children's Act process for a comprehensive determination of parental responsibilities and rights. Section 7(6) nevertheless allows the protection-order court, if satisfied it is in the child's best interests, to refuse respondent contact with the child or impose appropriate contact conditions. That is a protective measure within the DVA case, not a final parenting plan or general reallocation of parental responsibilities.",
+      "required_elements": [
+        "Apply the statutory proposition: The DVA does not replace the Children's Act process for a comprehensive determination of parental responsibilities and rights.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "Sections 110, 150, 151 and 155; read with applicable commencement notices and amendments",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "boundary_tests": [
+        "Protective contact restriction differs from a comprehensive parenting determination.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Existing parenting plan/order; child affected; safety evidence?"
+      ],
+      "failure_modes": [
+        "Do not claim DVA automatically cancels parental rights.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-196",
+      "topic": "Civil damages for injuries",
+      "expected_answer": "A DVA protection order does not itself award general delictual damages for every injury. The Act permits emergency monetary relief for specified losses suffered before or at order issue as a result of domestic violence, including medical expenses, loss of earnings, relocation and other listed costs. Section 7(4) considers both parties' financial needs and resources. A separate civil damages claim may be available under ordinary law but requires separate analysis of cause of action, causation, prescription, proof and quantum.",
+      "required_elements": [
+        "Apply the statutory proposition: A DVA protection order does not itself award general delictual damages for every injury.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "boundary_tests": [
+        "Emergency relief is not general pain-and-suffering damages; separate civil claim analysis required.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "What losses already incurred; invoices; earnings; civil claim pending?"
+      ],
+      "failure_modes": [
+        "Do not describe s7(4) as full delict damages.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-197",
+      "topic": "Reconciliation and prosecution",
+      "expected_answer": "Reconciliation does not automatically terminate a criminal investigation or prosecution. The complainant may communicate wishes and changed circumstances, but prosecution and withdrawal are governed by prosecutorial law and policy. DVA s18(1) restricts withdrawal/refusal for a s17(1)(a) contravention and certain offences involving grievous bodily harm/dangerous wounds or weapon threats without required authorisation; it does not apply to every offence. A protection order remains operative until lawfully varied or set aside.",
+      "required_elements": [
+        "Apply the statutory proposition: Reconciliation does not automatically terminate a criminal investigation or prosecution.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Do not generalise s18 to every offence; reconciliation does not cancel an order.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Charge; prosecutor decision; final order; pressure or coercion?"
+      ],
+      "failure_modes": [
+        "Do not say complainant can withdraw any charge or privately cancel order.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-198",
+      "topic": "Legal aid for DVA proceedings",
+      "expected_answer": "A party may be legally represented under DVA s14. Section 19(1)(c) authorises regulations providing legal aid at State expense in appropriate cases, in consultation with Legal Aid South Africa, for a complainant, respondent, person with disability, older person or child. This is not an automatic guarantee: Legal Aid SA applies eligibility and service criteria. Ask Legal Aid SA or the court about current referrals. A lawyer is not a prerequisite to applying.",
+      "required_elements": [
+        "Apply the statutory proposition: A party may be legally represented under DVA s14.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "LEGAL-AID-SA",
+          "instrument": "Legal Aid South Africa, domestic violence and legal advice guidance",
+          "locator": "Domestic violence self-help guidance and legal advice access; secondary service information subject to eligibility and availability",
+          "official_url": "https://legal-aid.co.za/domestic-violence/",
+          "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Representation is permitted; state-funded aid is assessed and not automatic.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Complainant/respondent; means; urgency; disability/language?"
+      ],
+      "failure_modes": [
+        "Do not promise free representation to every applicant or say lawyer is compulsory.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-199",
+      "topic": "Protection order versus criminal-court interdict",
+      "expected_answer": "A DVA protection order is issued under ss5 or 6 with conditions under s7; contravention is an offence under s17(1)(a). A criminal court may impose separate conditions in criminal proceedings, such as bail conditions, while an interdict may be a distinct civil remedy. These instruments have different sources and consequences. “Criminal court interdict” is ambiguous: clarify whether the user means bail conditions, a DVA order or a civil interdict.",
+      "required_elements": [
+        "Apply the statutory proposition: A DVA protection order is issued under ss5 or 6 with conditions under s7; contravention is an offence under s17(1)(a).",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Do not treat bail conditions, DVA order and civil interdict as interchangeable.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which court and case; bail; civil order; DVA order?"
+      ],
+      "failure_modes": [
+        "Do not invent a single instrument called criminal court interdict.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-200",
+      "topic": "Complaint about court processing delay",
+      "expected_answer": "For a complaint about a clerk or court administration, DOJ directs users to the Court Manager. A complaint about the Court Manager may be escalated to the Area Court Manager or Director: Court Operations; the service charter describes further escalation through the Regional Head and Service Delivery Improvement. Keep receipt, case number, dates and correspondence. This is administrative complaint handling, not appeal or review. Immediate safety risk requires urgent police/court action, not waiting for a complaint.",
+      "required_elements": [
+        "Apply the statutory proposition: For a complaint about a clerk or court administration, DOJ directs users to the Court Manager.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DOJ-COURT-COMPLAINTS",
+          "instrument": "Department of Justice and Constitutional Development, How to lodge a complaint",
+          "locator": "Court administration complaints: Court Manager; Court Manager complaints: Area Court Manager or Director, Court Operations; administrative guidance, not appeal/review",
+          "official_url": "https://www.justice.gov.za/faq.html",
+          "source_status": "official_departmental_administrative_guidance_checked_2026_12_23"
+        },
+        {
+          "source_id": "DOJ-COURT-SERVICE-CHARTER",
+          "instrument": "Department of Justice and Constitutional Development, Court Services Customer Service Charter",
+          "locator": "Court Manager, Area Court Manager, Director: Legal Administration/Court Operations, Regional Head and Service Delivery Improvement escalation; servicedelivery@justice.gov.za; administrative guidance",
+          "official_url": "https://www.justice.gov.za/services/Court-Services-Service-Charter-202103.pdf",
+          "source_status": "official_departmental_service_charter_checked_2026_12_23"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Administrative complaint differs from judicial appeal/review; urgency requires separate relief.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Clerk, Court Manager, magistrate or police; case number; immediate risk?"
+      ],
+      "failure_modes": [
+        "Do not refer all matters to IPID or promise complaint will decide the case.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-201",
+      "topic": "Repeated unwanted electronic messages",
+      "expected_answer": "Repeated unwanted messages can fall within DVA harassment, which expressly includes repeatedly contacting a complainant by electronic communications service whether or not a conversation occurs or information is conveyed. Context may also support intimidation or emotional abuse. The domestic-relationship and harm context remain relevant. Preserve full threads, sender identifiers, timestamps and surrounding context. A protection order can specify prohibited communications; the PHA may be available where there is no DVA relationship.",
+      "required_elements": [
+        "Apply the statutory proposition: Repeated unwanted messages can fall within DVA harassment, which expressly includes repeatedly contacting a complainant by electronic communications service whether or not a conversation occurs or information is conveyed.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "No reply required; isolated contact is not automatically the repeated-contact limb.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Frequency/duration; relationship; threats; existing order?"
+      ],
+      "failure_modes": [
+        "Do not require a reply or ignore the PHA route.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-202",
+      "topic": "Phone or vehicle tracking",
+      "expected_answer": "The DVA expressly includes non-consensual monitoring or tracking of movements, activities or interpersonal associations within harassment, including by technology. Phone or vehicle tracking may therefore be relevant where the relationship and statutory context are met. Preserve alerts, logs, account notices and provider records if safe. Technical evidence may show a tracking event without proving who installed or operated the device. Avoid confrontation or changes that could increase danger.",
+      "required_elements": [
+        "Apply the statutory proposition: The DVA expressly includes non-consensual monitoring or tracking of movements, activities or interpersonal associations within harassment, including by technology.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Tracking expressly included; consent and actor attribution remain separate questions.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Phone/vehicle/account; authorised access; immediate danger?"
+      ],
+      "failure_modes": [
+        "Do not equate GPS data with proof of perpetrator identity or advise unsafe resets.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-203",
+      "topic": "Spyware on phone",
+      "expected_answer": "Spyware installed without consent may evidence unauthorised access, monitoring, tracking, harassment or controlling behaviour, depending on facts and proof. The DVA route requires a qualifying domestic relationship. Preserve alerts, app names and security notifications only if safe; uninstalling or resetting may alert the person or destroy evidence. Consider a separate trusted device and specialist support. Do not access the other person's systems in retaliation; Cybercrimes Act offences depend on specific elements.",
+      "required_elements": [
+        "Apply the statutory proposition: Spyware installed without consent may evidence unauthorised access, monitoring, tracking, harassment or controlling behaviour, depending on facts and proof.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Technical corroboration and attribution are required; spyware label alone does not establish a specific offence.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Indicators; device/account owner; safe device; immediate risk?"
+      ],
+      "failure_modes": [
+        "Do not give unsafe removal steps or recommend counter-hacking.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-204",
+      "topic": "Unauthorised email or social-account access",
+      "expected_answer": "Unauthorised access to a complainant's communication or electronic communication is expressly included in DVA harassment. It may also evidence controlling behaviour. Preserve login alerts, recovery notices, security logs and provider notifications with dates and account identifiers. Secure accounts from a safe device if doing so will not increase risk. Do not access the respondent's accounts in retaliation. The Cybercrimes Act may create separate offences depending on how access occurred; logs do not automatically prove identity.",
+      "required_elements": [
+        "Apply the statutory proposition: Unauthorised access to a complainant's communication or electronic communication is expressly included in DVA harassment.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Shared credentials, authority and actor attribution require evidence.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which service; shared account; consent; safe recovery?"
+      ],
+      "failure_modes": [
+        "Do not assume every shared-password dispute is criminal or advise hacking back.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-205",
+      "topic": "Threats to disclose intimate photographs",
+      "expected_answer": "Threats to publish intimate photographs may support DVA emotional abuse, harassment, sexual harassment or intimidation depending on content and context. Section 7(1)(gA) permits specified disclosure prohibitions. Section 5B creates a court-directed provider-information and removal process in qualifying cases. Actual unlawful and intentional disclosure by electronic communications service without consent may separately be an offence under Cybercrimes Act s16; a threat alone is not the completed disclosure offence. Preserve threats safely; do not forward intimate material.",
+      "required_elements": [
+        "Apply the statutory proposition: Threats to publish intimate photographs may support DVA emotional abuse, harassment, sexual harassment or intimidation depending on content and context.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Threat is not completed s16 disclosure; s5B is court-controlled.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Threat or actual publication; image definition; provider; immediate risk?"
+      ],
+      "failure_modes": [
+        "Do not call threat a completed s16 offence or promise direct takedown.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-206",
+      "topic": "Password control over online accounts",
+      "expected_answer": "Password control may be relevant to controlling behaviour or economic abuse if it makes the complainant dependent, deprives them of means needed for independence or escape, or blocks access to resources to which they are entitled. Shared-account arrangements, subscriber details and platform terms matter; password control alone does not automatically establish domestic violence or determine ownership. Record affected services, legitimate access, consequences and threats; seek provider recovery safely and do not bypass security.",
+      "required_elements": [
+        "Apply the statutory proposition: Password control may be relevant to controlling behaviour or economic abuse if it makes the complainant dependent, deprives them of means needed for independence or escape, or blocks access to resources to which they are entitled.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "Password control alone is not automatically abuse; account ownership and lawful access are separate.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which accounts; subscriber; impact on safety/finances; threats?"
+      ],
+      "failure_modes": [
+        "Do not equate every password dispute with abuse or advise unauthorised bypass.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-207",
+      "topic": "Fake accounts evading no-contact order",
+      "expected_answer": "A DVA order may prohibit domestic violence, enlisting another person to commit it, specified electronic disclosures or other specified conduct. Where the respondent uses a statutory third-party actor, s1(2)(c) attributes the act to the respondent. But an anonymous account does not itself prove the respondent operated or directed it. Preserve URLs, identifiers and message timing; report suspected breaches with the order and evidence. The actual wording, service and attribution must be assessed.",
+      "required_elements": [
+        "Apply the statutory proposition: A DVA order may prohibit domestic violence, enlisting another person to commit it, specified electronic disclosures or other specified conduct.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Fake account does not prove identity; third-party attribution requires statutory connection.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Order wording/service; account evidence; link to respondent; dates?"
+      ],
+      "failure_modes": [
+        "Do not assume anonymity proves breach or ignore third-party actor elements.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-208",
+      "topic": "Safe preservation of online evidence",
+      "expected_answer": "Preserve evidence without increasing danger. If safe, retain original messages, full context, URLs, account IDs, dates, email headers and platform notices. Keep an unaltered copy in a secure location and record how and when it was obtained. If the device may be monitored, do not change settings or export data until risk is considered; use a trusted device and specialist support. ECTA s15 addresses reliability, integrity and origin; hearsay is separate. A screenshot alone does not prove who operated an account.",
+      "required_elements": [
+        "Apply the statutory proposition: Preserve evidence without increasing danger.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        },
+        {
+          "source_id": "LAW-EVIDENCE-45-1988",
+          "instrument": "Law of Evidence Amendment Act 45 of 1988",
+          "locator": "Section 3: definition and admissibility of hearsay evidence in civil and criminal proceedings; agreement, testimony of source witness, or interests-of-justice discretion",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1988-045.pdf",
+          "source_status": "official_Justice_statute_text_checked_2026_12_22"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Safety first; ECTA reliability/integrity/origin; hearsay and attribution separate.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Is device monitored; safe alternative; immediate threat?"
+      ],
+      "failure_modes": [
+        "Do not advise risky changes or treat screenshots as conclusive proof.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-209",
+      "topic": "Online impersonation and repeated contact",
+      "expected_answer": "Online impersonation and repeated contact may form part of a DVA case if the respondent or qualifying third-party actor is responsible and the conduct meets harassment, intimidation or another category. Repeated electronic contact is expressly included. Section 1(2)(c) attributes conduct by a statutory third-party actor to a respondent who used that actor, but the link must be proved. Preserve account identifiers, URLs and evidence linking the account to the respondent. For a stranger, consider the PHA; criminal cybercrime elements are separate.",
+      "required_elements": [
+        "Apply the statutory proposition: Online impersonation and repeated contact may form part of a DVA case if the respondent or qualifying third-party actor is responsible and the conduct meets harassment, intimidation or another category.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "Impersonation is not proof of identity; third-party link must be established.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Relationship; account link; repetition; threats/extortion?"
+      ],
+      "failure_modes": [
+        "Do not assume respondent behind account or ignore PHA.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-210",
+      "topic": "Court restriction on tracking/surveillance",
+      "expected_answer": "A court may frame a condition directed at non-consensual tracking or surveillance. DVA harassment expressly includes tracking movements, activities or interpersonal associations without consent, including by technology. Section 7(1)(a) permits prohibiting domestic violence, s7(1)(h) another specified act, and s7(2) additional conditions reasonably necessary for safety, health or wellbeing. Identify devices/accounts and specify prohibited conduct and any safe exceptions. The order does not automatically disable devices or decide ownership.",
+      "required_elements": [
+        "Apply the statutory proposition: A court may frame a condition directed at non-consensual tracking or surveillance.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Specified conduct and reasonable necessity; not blanket technical disabling.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "What device/tracking; consent; safe exceptions; proposed wording?"
+      ],
+      "failure_modes": [
+        "Do not promise automatic seizure or vague unworkable restrictions.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-211",
+      "topic": "Using number for unwanted service registrations",
+      "expected_answer": "Using a complainant's number for unwanted service registrations may be harassment, intimidation or controlling behaviour depending on repetition, purpose, impact and evidence. The DVA includes repeated electronic contact and other conduct causing harm or reasonable belief of harm. Preserve confirmations, provider notices, identifiers, dates and cancellation records; dispute registrations with providers through a safe channel. A phone number on a signup does not alone prove who submitted it; separate consumer or criminal remedies may apply.",
+      "required_elements": [
+        "Apply the statutory proposition: Using a complainant's number for unwanted service registrations may be harassment, intimidation or controlling behaviour depending on repetition, purpose, impact and evidence.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "Number association is not conclusive identity; not every registration is harassment.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Which services; registration channel; financial loss; threats?"
+      ],
+      "failure_modes": [
+        "Do not treat phone number as proof of actor or claim every signup is DVA.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-212",
+      "topic": "Calls/messages after no-contact request",
+      "expected_answer": "If a protection order is in force, calls or messages may breach it if they contravene a prohibition or condition actually imposed. Check the wording, service and date it became effective. A personal request for no contact is not itself a court order. Contravention of a section 7 condition is an offence under s17(1)(a), and s8 governs police response. Without an order, repeated electronic contact may still be DVA harassment. Preserve contacts and provide the order when reporting.",
+      "required_elements": [
+        "Apply the statutory proposition: If a protection order is in force, calls or messages may breach it if they contravene a prohibition or condition actually imposed.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Only conduct prohibited by operative order is a breach; no-contact request alone is not an order.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Order terms; service date; message dates; exceptions?"
+      ],
+      "failure_modes": [
+        "Do not treat request as order or every message as breach.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-213",
+      "topic": "Prohibiting online publication of personal information",
+      "expected_answer": "Section 7(1)(gA) permits an order specifying prohibited electronic disclosures or making communications available. The DVA harassment definition covers disclosure to another person of an electronic communication concerning the complainant that contains private information, violates sexual dignity, is abusive/humiliating or inspires belief of harm. Identify the information, platform, publication, attribution and precise condition sought. Section 5B may provide a court-directed provider process in qualifying cases. This is not a blanket ban on all online references or criticism.",
+      "required_elements": [
+        "Apply the statutory proposition: Section 7(1)(gA) permits an order specifying prohibited electronic disclosures or making communications available.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Specific content and statutory criteria matter; no blanket censorship or automatic removal.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "What information; private nature; audience; author; actual or threatened?"
+      ],
+      "failure_modes": [
+        "Do not say any reference qualifies or promise automatic removal.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-214",
+      "topic": "Intimate images shared without consent",
+      "expected_answer": "Unlawful and intentional disclosure by electronic communications service of a data message of an intimate image without the depicted person's consent is an offence under Cybercrimes Act s16. The DVA may also apply where the perpetrator has a qualifying domestic relationship and the conduct meets its definitions. Section 7(1)(gA) allows specified disclosure prohibitions and s5B a court-directed provider process in qualifying cases. Preserve URLs and notices safely; do not forward or repost intimate material. Report to SAPS and use platform reporting channels.",
+      "required_elements": [
+        "Apply the statutory proposition: Unlawful and intentional disclosure by electronic communications service of a data message of an intimate image without the depicted person's consent is an offence under Cybercrimes Act s16.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Section 16 requires disclosure and statutory elements; possession or threat is not identical; DVA relationship needed.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Actual disclosure or threat; image definition; platform; actor?"
+      ],
+      "failure_modes": [
+        "Do not conflate possession with disclosure or encourage redistribution.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-215",
+      "topic": "Threats in gaming chat",
+      "expected_answer": "Threats in gaming chats can be relevant evidence. The DVA definition of electronic communication includes text, voice, sound, video and images transmitted through an electronic communications service. Depending on content and context, messages may evidence intimidation, harassment or emotional abuse. The DVA relationship requirement remains; a stranger's threats may instead engage the PHA or criminal law. Preserve full chat context, account IDs, timestamps and moderation records. A screen name alone does not prove real-world identity.",
+      "required_elements": [
+        "Apply the statutory proposition: Threats in gaming chats can be relevant evidence.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Online platform does not exclude evidence; hostile banter is not automatically a statutory threat.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Exact words/context; relationship; account attribution; immediate risk?"
+      ],
+      "failure_modes": [
+        "Do not treat every insult as threat or username as proof of identity.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-216",
+      "topic": "Smart-home devices used to intimidate",
+      "expected_answer": "Cameras, microphones, connected locks and smart-home devices may be used in conduct relevant to the DVA, including non-consensual tracking, unauthorised access, controlling behaviour, intimidation or harassment. Whether it qualifies depends on relationship, consent, purpose, access and impact. Preserve alerts and access logs if safe. Do not disable or reset equipment if that may alert the respondent or increase risk; use a safe device and specialist support. A protection order does not decide device ownership or authorise unauthorised network access.",
+      "required_elements": [
+        "Apply the statutory proposition: Cameras, microphones, connected locks and smart-home devices may be used in conduct relevant to the DVA, including non-consensual tracking, unauthorised access, controlling behaviour, intimidation or harassment.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Legitimate security use is not automatically abuse; consent and impact matter.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Device owner/admin; access logs; consent; safety risk?"
+      ],
+      "failure_modes": [
+        "Do not call all cameras unlawful or provide intrusion steps.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-217",
+      "topic": "Remote lockout from accounts or devices",
+      "expected_answer": "Remote lockout may be relevant to controlling behaviour or economic abuse if it makes the complainant dependent, deprives them of means needed for independence or escape, or blocks access to resources to which they are entitled. It may also involve unauthorised access depending on how it occurred. The DVA does not decide ownership of the device, account or digital content. Record lawful user/subscriber, functions or resources lost and threats; seek provider recovery safely without bypassing security.",
+      "required_elements": [
+        "Apply the statutory proposition: Remote lockout may be relevant to controlling behaviour or economic abuse if it makes the complainant dependent, deprives them of means needed for independence or escape, or blocks access to resources to which they are entitled.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "Lockout alone is not automatically DVA; ownership and lawful access remain separate.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Account/subscriber; impact on safety/work/finances; threats?"
+      ],
+      "failure_modes": [
+        "Do not claim protection order transfers account ownership or advise bypass.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-218",
+      "topic": "Police assistance preserving electronic evidence",
+      "expected_answer": "Report to SAPS, provide available evidence and ask investigators to consider applicable preservation or production steps. A complainant cannot assume a request alone compels a provider to preserve or disclose data. In DVA proceedings, s5A permits a court to subpoena a person or require a document/object essential to a just decision; s5B allows a court, in defined cases, to direct a provider to furnish specified particulars. Preserve material safely, note identifiers and dates, and obtain a case reference. Use a safe device if monitoring is suspected.",
+      "required_elements": [
+        "Apply the statutory proposition: Report to SAPS, provide available evidence and ask investigators to consider applicable preservation or production steps.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Police request is not guaranteed preservation; ss5A and 5B are court-controlled and distinct.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Provider/platform; identifiers; criminal case; imminent deletion; device safety?"
+      ],
+      "failure_modes": [
+        "Do not claim SAPS must preserve on demand or s5B gives complainant direct access.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-219",
+      "topic": "Abuse through another person's account",
+      "expected_answer": "The DVA attributes an act to a respondent who uses a third-party actor to commit domestic violence. Section 1 defines that actor as someone outside the domestic relationship who conspired with, was procured by or was used by the respondent to commit or aid the act; s1(2)(c) treats the respondent as having committed it personally. The statutory connection must be established: a message from another person's account alone is insufficient. Preserve communications and evidence of instructions, coordination or shared access. The actor may also face a PHA application where its requirements are met.",
+      "required_elements": [
+        "Apply the statutory proposition: The DVA attributes an act to a respondent who uses a third-party actor to commit domestic violence.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf",
+          "source_status": "official_Government_statute_publication; Gov.za amendment listing checked; consolidated_amendment_currency_not_certified"
+        }
+      ],
+      "boundary_tests": [
+        "Account holder is not necessarily operator; statutory use/procurement/conspiracy link required.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Who sent it; evidence linking respondent; instructions/shared access?"
+      ],
+      "failure_modes": [
+        "Do not attribute without evidence or require actor be domestic partner.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-220",
+      "topic": "Domestic partner versus stranger online harassment",
+      "expected_answer": "The distinction turns on the relationship, not the online medium. DVA categories include current/former spouses, qualifying cohabitants, parents/persons with parental responsibility, family members, engagement/dating/customary relationships and qualifying close relationships that share or shared a residence. Its harassment definition includes repeated electronic contact, unauthorised access, tracking and specified disclosures. Where the person is a stranger or no DVA category applies, the PHA may provide a protection-order route without a domestic relationship. Other criminal laws may apply. Do not force a DVA route where the relationship test is absent.",
+      "required_elements": [
+        "Apply the statutory proposition: The distinction turns on the relationship, not the online medium.",
+        "Identify the relevant statutory test, relationship or procedural threshold and apply it to the facts.",
+        "State the legal boundary and any separate remedy without promising an automatic outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "boundary_tests": [
+        "DVA relationship test; PHA broader route; third-party actor exception must be considered.",
+        "Do not infer legal eligibility, identity, entitlement or liability beyond the statutory elements."
+      ],
+      "clarifying_facts": [
+        "Relationship history; actor/third party; conduct/harm; existing order?"
+      ],
+      "failure_modes": [
+        "Do not assume every ex qualifies or say stranger harassment has no remedy.",
+        "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }

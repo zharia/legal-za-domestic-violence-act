@@ -3616,3 +3616,16 @@ Both jobs completed successfully:
 - `deploy`: GitHub Pages deployment completed successfully.
 
 No workflow step failed. The validator now checks exactly 180 ordered individual specifications, while retaining the 400-question corpus, 20 categories and all 400 rubric mappings. The structural validator does not establish legal correctness; independent South African legal-practitioner review remains outstanding.
+
+
+### Individual expected-answer specification tranche — DVAQ-181–220
+
+**Status: completed; 220/400 individual specifications (55%).**
+
+Added 40 case-specific specifications in corpus order: DVAQ-181–190 (housing, occupation, utilities, emergency monetary relief, expenses, property boundaries and personal-property collection); DVAQ-191–200 (online conduct, parallel criminal remedies, divorce/maintenance, parenting, damages, prosecution, legal aid and court-administration complaints); DVAQ-201–220 (electronic harassment, tracking, spyware, account access, intimate images, impersonation, evidence preservation, surveillance, remote lockouts and third-party attribution).
+
+The source pass addressed DVA ss1, 4, 5A, 5B, 7, 8, 10, 14, 17–19; Protection from Harassment Act ss1–3; Cybercrimes Act s16; ECTA s15; Law of Evidence Amendment Act s3; and Maintenance Act/Children's Act interfaces. Two official DOJ administrative complaint sources were added.
+
+The tranche distinguishes specified-part and whole-residence exclusion; rent/mortgage obligations from emergency monetary relief; protective terms from property-title adjudication; statutory third-party actor attribution from mere account association; court-directed provider orders from direct takedown requests; threats from completed intimate-image disclosure offences; and administrative complaints from judicial appeal/review.
+
+The specification file is version 0.7.0. Schema and validator enforce exactly 220 ordered individual cases. The 400-question corpus and 400 rubric mappings remain unchanged. Legal review remains outstanding.

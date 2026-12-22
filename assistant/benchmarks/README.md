@@ -233,3 +233,16 @@ A final source pass against the official consolidated Act made five propositions
 - DVAQ-168 now enumerates the statutory categories of related-person abuse rather than relying on a generic description of threats to relatives.
 
 These refinements preserve the distinction between the Act's express wording and broader protective conditions the court may consider.
+
+
+## Individual expected-answer specifications — DVAQ-181–220
+
+The individual specification set is version **0.7.0**, covering **220 of 400** canonical questions (55%).
+
+- **181–190 — housing and finances:** specified-part occupation, return to shared residence, utilities, household necessities, school and medical expenses, asset disposal, registered ownership, ownership boundaries, documents/medication and police accompaniment.
+- **191–200 — related-law boundaries:** online conduct, former-partner posts, parallel criminal and protection-order routes, divorce/maintenance, parental responsibilities, damages, prosecution after reconciliation, legal aid, criminal-court conditions and court-administration complaints.
+- **201–220 — technology-facilitated abuse:** electronic harassment, tracking, spyware, account access, intimate images, password control, fake accounts, evidence preservation, impersonation, surveillance, nuisance registrations, no-contact breaches, personal-information publication, gaming chats, smart-home devices, remote lockouts, provider evidence and third-party attribution.
+
+Key distinctions include DVA s7(1)(d) specified-part exclusion versus s7(1)(c) whole-home exclusion; s7(3) rent/mortgage obligations versus s7(4) emergency monetary relief; protective terms versus property-title adjudication; statutory third-party attribution versus mere account association; s5B court-directed provider orders versus direct takedown requests; Cybercrimes Act s16 completed disclosure versus a threat; and administrative court complaints versus judicial appeal/review.
+
+Official DOJ administrative complaint guidance was added as secondary source material. The principal DVA consolidated text remains updated to April 2023; later instruments and commencement must be checked separately. All specifications remain provisional and require independent South African legal-practitioner review.
