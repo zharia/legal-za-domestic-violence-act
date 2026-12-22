@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "search"))
 
 from build_corpus import build_artifacts
 from search_engine import search
+from jsonschema import Draft202012Validator, FormatChecker
 
 CORPUS = json.loads((ROOT / "corpus" / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "corpus" / "schema" / "corpus.schema.json").read_text(encoding="utf-8"))
@@ -63,6 +64,17 @@ class SearchEngineTests(unittest.TestCase):
         self.assertTrue(response["results"])
         self.assertTrue(all(item["legal_review_status"] == "not_independently_reviewed" for item in response["results"]))
         self.assertTrue(any("Independent legal review is outstanding" in item for item in response["warnings"]))
+
+
+    def test_search_response_conforms_to_exchange_schema(self):
+        schema_path = ROOT / "contracts" / "search-response.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        response = search(BUILT_CORPUS, INDEX, {
+            "contract_version": "1.0.0", "request_id": "schema", "query": "section 3A",
+        })
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(response))
+        self.assertEqual(errors, [])
 
     def test_bad_contract_and_limit_fail_closed(self):
         with self.assertRaises(ValueError):
