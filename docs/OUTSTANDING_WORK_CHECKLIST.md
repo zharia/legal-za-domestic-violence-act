@@ -834,3 +834,6 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 **F-19 — section 4A(8) prescribed service manner (22 Dec 2026):** service now requires the prescribed manner in addition to service on both station commander and respondent; annexure non-disclosure remains mandatory. Positive and negative regressions added. Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85`, `2aec1163ebec8c88b486731dbfb915968e5ed687`. Exact-head CI [run 51173410131](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173410131) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. An initial theorem-projection error was corrected before the final run. F-19 is closed for this prescribed-service condition.
+
+
+**F-20 — section 8(6) conditional charge information (22 Dec 2026):** the member's explanations of the right to lay a simultaneous criminal charge and the method of laying it are now conditional on a charge being applicable, while the warrant-handoff trigger remains mandatory. Positive/negative regressions added. Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80`, `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572`, `ba8bed9285b780a70b2793c04a07f796d74a3ad8`. Exact-head CI pending; F-20 remains open pending CI.
