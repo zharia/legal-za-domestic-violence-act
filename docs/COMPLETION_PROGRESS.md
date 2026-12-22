@@ -3514,3 +3514,30 @@ The exact-content run for the 100-case tranche (workflow run 202, commit `67e359
 - deterministic legal-guidance route tests.
 
 At the time of this entry, the workflow remained in progress while installing headless Chromium; browser-native tests, parity checks, production artifact checks and deployment had not yet completed. A subsequent authority-URL-only correction to the ECTA registry entry produced workflow run 203, which was queued behind the existing Pages workflow due to the repository's concurrency group. No full CI/deployment success is claimed until the latest run completes.
+
+
+## Benchmark tranche DVAQ-101–DVAQ-140 — 22 December 2026
+
+Expanded the individual expected-answer specification set from 100 to 140 cases (35% of the 400-question corpus), version 0.5.0. The tranche follows canonical dataset order and covers recognition and scope (101–110), domestic-relationship eligibility (111–120), urgent safety and police response (121–130), and protection-order applications/court access (131–140).
+
+Each case includes a provisional answer synthesis, required legal elements, authority locators, boundary tests, clarifying facts and failure modes. The authority register now includes official SAPS National Instruction 7/1999, section 18A Directives, 2025/2026 Regulations amendments, current Form 6/Form 6A, DOJ forms, SAPS emergency number and GBV Command Centre.
+
+### Material audit findings
+
+1. **High Court reference conflict:** DVA s1 defines “court” as a magistrate’s court for a district. The DOJ general protection-order service page (updated 6 July 2011) also refers to the High Court, creating a direct source inconsistency. DVAQ-131 follows the current statutory definition for a DVA application and expressly leaves separate High Court inherent/constitutional jurisdiction unresolved.
+2. **Form numbering conflict:** the DOJ forms index lists Form 1 as the police notice and Form 8 as the information notice for an unrepresented applicant, while the 2023 section 18A Directives call Form 1 the information notice. DVAQ-133 documents the discrepancy and identifies forms by function.
+3. **2025 confidentiality amendment:** Form 6A contains personal information for office use and must not be served on the respondent. Form 6 is the application form.
+4. **2026 signature definition:** GN R.7372 of 17 April 2026 defines “sign” to include an initial or name intended to serve as a signature and an advanced electronic signature under ECTA. This does not dispense with oath/affirmation or commissioning formalities.
+5. **No-charge recording:** SAPS National Instruction 7/1999 requires all reported DVA incidents to be recorded in the Domestic Violence Register and requires SAPS 508(a) incident report regardless of whether a criminal offence has been committed. A criminal charge is not a prerequisite to a protection-order application.
+6. **Language assistance:** section 18A Directives require an interpreter to be arranged for a person who needs one for a protection-order application or hearing. The female-officer point is presented as official service guidance, not an absolute statutory entitlement.
+
+### Files and validation changes
+
+- Added 40 individual case specifications DVAQ-101–DVAQ-140.
+- Bumped specification version to 0.5.0 and case count to 140.
+- Expanded JSON Schema to exactly 140 records and updated question-ID pattern.
+- Expanded standard-library validator to require exactly DVAQ-001–DVAQ-140 while preserving 400 canonical questions, 20 categories × 20 and all 400 rubric mappings.
+- Corrected the validator's stale schema-error text that referred to 60 cases.
+- Updated benchmark README and this progress ledger.
+
+**Maturity:** 140/400 individually specified; 260 remain category-profile-only. All 140 are `provisional_primary_source_checked_legal_review_required`. No independent practitioner review, legal certification or gold-standard answer key is claimed.
