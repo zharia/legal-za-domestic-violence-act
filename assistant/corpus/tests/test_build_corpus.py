@@ -11,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from build_corpus import build_artifacts, tokenize
 
-CORPUS = json.loads((ROOT / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
+CORPUS = json.loads((ROOT / "seed" / "dva-full-act-comparison.json").read_text(encoding="utf-8"))
 CORPUS_SCHEMA = json.loads((ROOT / "schema" / "corpus.schema.json").read_text(encoding="utf-8"))
 INDEX_SCHEMA = json.loads((REPO_ROOT / "assistant" / "contracts" / "search-index.schema.json").read_text(encoding="utf-8"))
 
