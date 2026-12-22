@@ -1383,3 +1383,10 @@ The statutory Ministerial submission actor is now distinct from the Director-Gen
 | s 1(1) “Director-General”; ss 18A and 19A(1)(b) | `DirectorGeneralQualification` / `IsDvaDirectorGeneral`; `Section19A18AReportingDefinitionLink` and `Section19A18AReportingDefinitionLinkedCompliant` in `Sanctions.lean`. | Same responsible office-holder must satisfy the statutory Director-General qualification; initial failure-report duty remains conditional on missing the 12-month submission deadline. Tests preserve the statutory dates and reject an unqualified actor. |
 
 This links only the Justice Director-General's s 18A reporting route. The five s 18B Director-General routes remain separately enumerated. The model does not assert actual non-submission, a failure report, or any later reporting interval absent primary evidence.
+
+
+## Section 19A(1)(b) continuing-report traceability
+
+| DVA anchor | Source → Lean | Regression / evidence boundary |
+|---|---|---|
+| s 19A(1)(b), read with s 18A and s 1(1) “Director-General” | Section19AContinuingReportsCompliant and Section19A18AReportingDefinitionLinkedCompliant in Sanctions.lean. | Initial failure report and any subsequent reports at Parliament-determined intervals are separate conditions. Regressions reject omission of a later report once intervals are determined. Actual parliamentary submission/report records remain unverified; see source/section-19a-parliamentary-record-search-2026-12-22.md. |
