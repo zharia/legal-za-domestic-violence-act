@@ -1,6 +1,6 @@
 # Completion progress ledger
 
-**Last updated:** 20 December 2026  
+**Last updated:** 22 December 2026  
 **Current branch:** main  
 **Purpose:** Out-of-band record of verified implementation progress and outstanding work under [COMPLETION_SPECIFICATION.md](COMPLETION_SPECIFICATION.md).
 
@@ -9,7 +9,7 @@
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
 
 
-**Last exact-head CI verification before this documentation increment:** `65bef08a107b1a6ecf2b74516f7f6790afc12718` passed the pinned Lean toolchain, whitespace gate, proof-hole scan, aggregate build and model inventory in [run 50553484313](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50553484313). The source/documentation-only changes recorded below are not covered by that run; a new exact-head run is required after this commit.
+**Latest completed Lean CI evidence:** the documentation update at commit `a122a8e8963aded55b117e95ac629d6a6950d0f7` passed the pinned Lean toolchain, whitespace gate, proof-hole scan, aggregate build and model inventory in [run 51020696911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51020696911). The subsequent assistant-progress documentation changes do not alter Lean code. The latest ledger commit `5a77ae723ae7236794a6fe5f0ade9deeee0664f4` triggered Lean workflow [51021308616](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021308616), which was still in progress when checked.
 
 
 **PARTIALLY COMPLETE**
