@@ -2800,7 +2800,7 @@ Implemented in DomesticViolence/WholeAct.lean:
 
 DomesticViolence/Verification.lean adds qualification projections, an unappointed-referrer negative case, an assistant-clerk positive case, a boundary case for other weapons, a missing-prescribed-manner negative case, and a no-final-order boundary case.
 
-**Code commits:** 6b45d465beaab1427b4bd4dd6c013e9bca6f6a3d (s 9(2)/9(4) duty detail); 6fc4b0dc7db7544400e8ce211c53981f680706ed (section 1 clerk links); 2612a5b80dde939d50f4d8947253a5340944e7b0 (regressions).
+**Code commits:** 6b45d465beaab1427b4bd4dd6c013e9bca6f6a3d (s 9(2)/9(4) duty detail); 6fc4b0dc7db7544400e8ce211c53981f680706ed (section 1 clerk links); 2612a5b80dde939d50f4d8947253a5340944e7b0 (regressions); 8ede00ef3653f2b9d4fdc83c1c3578dbce841fd0 (dependent-match proof correction).
 
 **CI:** initial exact-head run [51038602339](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038602339) passed `lake build` and the proof-hole/whitespace/Lake checks but failed `lake exe dvaFormalisation` on the s 9 clerk qualification projection. The dependent-match proof was corrected in `8ede00ef3653f2b9d4fdc83c1c3578dbce841fd0`. Exact-head CI then passed in [run 51038885052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038885052) on that correction commit: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. Subsequent commits in this increment are documentation-only.
 
