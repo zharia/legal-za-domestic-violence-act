@@ -3683,3 +3683,28 @@ Expanded the individual specification set from 260 to **300 of 400 cases (75%)**
 A current consolidated Magistrates' Courts Rules check identified that the current Rule 51(3) wording does not contain the older phrase 'whichever period is longer'. DVAQ-292 was corrected to state the two 20-day trigger formulations as they appear in the current rule, to include Rule 51(1)'s 10-day written-judgment request requirement, and to note Rule 2(2)'s exclusion of Saturdays, Sundays and public holidays unless the contrary appears. The authority record now notes the later Rules amendments through GN R.7530/2026 and identifies the consolidated access copy as secondary, while retaining the Gazette amendment identifiers.
 
 DVAQ-297 now distinguishes a simple clerical error from an error affecting respondent identity or service and records the general Rule 60(7)–(8) error/relief provisions without assuming they automatically govern every DVA document. DVAQ-299 distinguishes DVA s10's specific variation/setting-aside route from Rule 49's general default-judgment rescission procedure. These refinements do not change the 300-case count or provisional legal-review status.
+
+
+## Individual expected-answer specifications — DVAQ-301–DVAQ-340 — 23 December 2026
+
+**Status: implemented; 340/400 individual specifications (85%), version 0.10.0.** Added 40 cases in canonical order: DVAQ-301–320 (criminal process/prosecution) and DVAQ-321–340 (privacy/confidentiality/records). Each includes an expected answer, required elements, authority references, boundary tests, clarifying facts and failure modes.
+
+### Criminal-process findings
+
+1. Domestic violence is not one universal criminal charge. DVA s17 creates specified offences; other conduct may constitute offences under separate laws.
+2. Criminal reporting/investigation and a DVA protection-order application are distinct and may run in parallel. SAPS incident recording is not equated with a criminal CAS/docket.
+3. DVA s18(1) is applied only to its specified categories: s17(1)(a) breach and certain domestic-relationship offences involving grievous bodily harm/a dangerous wound or a weapon threat. It is not a blanket rule or complainant veto.
+4. CPA bail, witness attendance/compellability, charge multiplicity and sentencing are distinguished from civil protection procedure.
+
+### Privacy and records findings
+
+1. DVA s11 attendance and publication rules are distinguished from court-file access.
+2. Form 6A non-service is kept specific; it is not extended to all addresses, Form 6 or every affidavit.
+3. POPIA and PAIA are treated as distinct regimes for personal-information processing and access to records. Security, breach notification, correction and retention are addressed without inventing a universal retention period.
+4. DVA s6A repository is not described as operational: the 2023 proclamation excluded it and no later commencement instrument was confirmed in this tranche.
+
+### Engineering changes
+
+Added six authority records (CPA, NPA Act, Constitution, POPIA, PAIA and Victims' Charter); advanced the specification file to 0.10.0 and 340 cases; updated schema/validator to enforce DVAQ-001–340 in order; updated README and this ledger.
+
+**Review status:** all 340 remain `provisional_primary_source_checked_legal_review_required`. Structural validation is not legal certification. Independent South African legal-practitioner review remains outstanding.
