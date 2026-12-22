@@ -9961,23 +9961,24 @@ example :
     Section8HarmSuspicionAssessment.SAPSMemberDetermined]
 
 
+
 /-- Section 4A(2): filing with the clerk is a complete statutory lodgement
 route when the application is otherwise eligible. -/
 example :
     Section4AApplicationPermitted
       { complainantAndRespondentShareJointResidence := True
-  submissionWindow := .withSection4Application
-  simultaneousWithSection4Application := True
-  noInterimOrderIssued := False
-  beforeFinalOrderOrDischarge := False
-  interimOrFinalOrderInForce := False
-  prescribedFormAndManner := True
-  courtHasJurisdiction := True
-  lodgement := { route := .withCourtClerk
-        lodgedWithCourtClerk := True
-        submittedToCourtElectronicAddress := False } } := by
-  simp [Section4AApplicationPermitted,
-    Section4AApplicationPermitted, Section4AWindowPermitted,
+        submissionWindow := .withSection4Application
+        simultaneousWithSection4Application := True
+        noInterimOrderIssued := False
+        beforeFinalOrderOrDischarge := False
+        interimOrFinalOrderInForce := False
+        prescribedFormAndManner := True
+        courtHasJurisdiction := True
+        lodgement := {
+          route := .withCourtClerk
+          lodgedWithCourtClerk := True
+          submittedToCourtElectronicAddress := False } } := by
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
     Section4ALodgementCompliant]
 
 /-- Section 4A(2): electronic submission to the court's electronic address
@@ -9985,18 +9986,18 @@ is an independent permitted lodgement route. -/
 example :
     Section4AApplicationPermitted
       { complainantAndRespondentShareJointResidence := True
-  submissionWindow := .withSection4Application
-  simultaneousWithSection4Application := True
-  noInterimOrderIssued := False
-  beforeFinalOrderOrDischarge := False
-  interimOrFinalOrderInForce := False
-  prescribedFormAndManner := True
-  courtHasJurisdiction := True
-  lodgement := { route := .electronicCourtAddress
-        lodgedWithCourtClerk := False
-        submittedToCourtElectronicAddress := True } } := by
-  simp [Section4AApplicationPermitted,
-    Section4AApplicationPermitted, Section4AWindowPermitted,
+        submissionWindow := .withSection4Application
+        simultaneousWithSection4Application := True
+        noInterimOrderIssued := False
+        beforeFinalOrderOrDischarge := False
+        interimOrFinalOrderInForce := False
+        prescribedFormAndManner := True
+        courtHasJurisdiction := True
+        lodgement := {
+          route := .electronicCourtAddress
+          lodgedWithCourtClerk := False
+          submittedToCourtElectronicAddress := True } } := by
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
     Section4ALodgementCompliant]
 
 /-- Section 4A(2): evidence of electronic submission cannot cure failure
@@ -10004,18 +10005,18 @@ to lodge through the selected clerk-filing route. -/
 example :
     ¬ Section4AApplicationPermitted
       { complainantAndRespondentShareJointResidence := True
-  submissionWindow := .withSection4Application
-  simultaneousWithSection4Application := True
-  noInterimOrderIssued := False
-  beforeFinalOrderOrDischarge := False
-  interimOrFinalOrderInForce := False
-  prescribedFormAndManner := True
-  courtHasJurisdiction := True
-  lodgement := { route := .withCourtClerk
-        lodgedWithCourtClerk := False
-        submittedToCourtElectronicAddress := True } } := by
-  simp [Section4AApplicationPermitted,
-    Section4AApplicationPermitted, Section4AWindowPermitted,
+        submissionWindow := .withSection4Application
+        simultaneousWithSection4Application := True
+        noInterimOrderIssued := False
+        beforeFinalOrderOrDischarge := False
+        interimOrFinalOrderInForce := False
+        prescribedFormAndManner := True
+        courtHasJurisdiction := True
+        lodgement := {
+          route := .withCourtClerk
+          lodgedWithCourtClerk := False
+          submittedToCourtElectronicAddress := True } } := by
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
     Section4ALodgementCompliant]
 
 end DomesticViolenceAct
