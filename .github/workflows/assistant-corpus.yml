@@ -139,6 +139,8 @@ jobs:
         run: node assistant/browser/tests/run-parity.mjs > /tmp/javascript-search-responses.json
       - name: Compare cross-runtime responses
         run: python assistant/search/compare_parity.py /tmp/python-search-responses.json /tmp/javascript-search-responses.json
+      - name: Validate draft legal-query annotation pool
+        run: python assistant/search/validate_annotation_pool.py
       - name: Evaluate labelled retrieval benchmark
         run: python assistant/search/evaluate_benchmark.py
       - name: Validate seed corpus
