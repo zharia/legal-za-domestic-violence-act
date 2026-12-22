@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from prepare_annotation_packet import build_packet, validate_packet
+from assistant.search.prepare_annotation_packet import build_packet, validate_packet
 
 
 class AnnotationPacketTests(unittest.TestCase):
