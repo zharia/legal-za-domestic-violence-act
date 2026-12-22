@@ -92,3 +92,8 @@ The earlier s 13 clerk link was not the complete actor reconciliation: s 13(1)(a
 ## Section 3 peace-officer consumer disposition — 22 December 2026
 
 The section 1 “peace officer” definition is now linked to s 3(1) discretionary arrest, s 3(2) mandatory arrest and s 3(3) non-SAPS assistance through Section3ArrestDefinitionLink and Section3AssistanceDefinitionLink. The two arrest thresholds remain separate. Regressions reject an unqualified officer. See docs/TRACEABILITY.md and source/section-1-institutional-repository-definitions.md. This does not close the whole-Act use audit or external CPA currency.
+
+
+## Clerk definition: section 6(6)(a) operative-use disposition — 22 December 2026
+
+The clerk's immediate forwarding duty after final-order issuance is now linked to the section 1 appointed-clerk / appointed-assistant-clerk qualification through Section6ClerkForwardingDefinitionLink. The link requires same-qualified-clerk correspondence and preserves the distinct respondent-service and complainant-service events. It excludes the separate section 6(6)(b) integrated-repository capture obligation; no section 6A commencement inference is made. This closes the s 6(6)(a) actor-use connection only, not the complete Act-wide clerk or 52-term consumer audit.
