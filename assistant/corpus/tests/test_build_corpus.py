@@ -79,6 +79,9 @@ class CorpusBuildTests(unittest.TestCase):
         }
         self.assertEqual(list(Draft202012Validator(request_schema).iter_errors(request)), [])
         self.assertEqual(list(Draft202012Validator(response_schema).iter_errors(response)), [])
+        invalid_response = json.loads(json.dumps(response))
+        invalid_response["results"][0]["temporal_status"]["effective_to_status"] = "known"
+        self.assertTrue(list(Draft202012Validator(response_schema).iter_errors(invalid_response)))
 
     def test_every_posting_resolves_to_a_document(self):
         index = json.loads(build_artifacts(CORPUS, CORPUS_SCHEMA)["search-index.json"])
