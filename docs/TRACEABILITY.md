@@ -1374,3 +1374,12 @@ The link is limited to the clerk's forwarding duty to the complainant's chosen p
 | s 1(1) “Minister”; s 18A(2) | MinisterQualification / IsDvaMinister in Definitions.lean; R3282MinisterialSubmissionDefinitionLink and R3282MinisterialSubmissionDefinitionLinkedCompliant in ClerkDirectives.lean. R3282MayTakeEffect now requires a Ministerial submission as well as pre-effect submission. | Positive qualification projection; negative no-Minister-submission effect case; negative unqualified submitter. The actual parliamentary submission record remains unverified; Gazette publication is not proof of tabling. |
 
 The statutory Ministerial submission actor is now distinct from the Director-General issuer under s 18A(1). The s 19A(1)(a) 12-month deadline and s 19A(1)(b) failure-report duty remain separate temporal obligations and are not discharged by this actor link.
+
+
+## Section 1 Director-General → section 19A(1)(b) failure-report duty
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “Director-General”; ss 18A and 19A(1)(b) | `DirectorGeneralQualification` / `IsDvaDirectorGeneral`; `Section19A18AReportingDefinitionLink` and `Section19A18AReportingDefinitionLinkedCompliant` in `Sanctions.lean`. | Same responsible office-holder must satisfy the statutory Director-General qualification; initial failure-report duty remains conditional on missing the 12-month submission deadline. Tests preserve the statutory dates and reject an unqualified actor. |
+
+This links only the Justice Director-General's s 18A reporting route. The five s 18B Director-General routes remain separately enumerated. The model does not assert actual non-submission, a failure report, or any later reporting interval absent primary evidence.
