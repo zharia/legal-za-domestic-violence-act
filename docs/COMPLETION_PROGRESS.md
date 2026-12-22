@@ -2750,3 +2750,18 @@ DomesticViolence/Verification.lean adds qualification projection regressions, re
 **CI:** Lean formalisation run [51036752145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51036752145) completed successfully on exact code commit fabf7cbbc623cb5597c67b7ace2f31667f456106. The build, proof-hole scan, whitespace check, Lake resolution and executable model inventory all passed. Subsequent commits in this increment are documentation-only.
 
 **Boundary:** A5 remains PARTIAL. This is not a formalisation of the external Magistrates' Courts, Sheriffs or Criminal Procedure Acts. Remaining A5 work includes paragraph-level defined-term use reconciliation, remaining unlinked consumers, incorporated-definition version intervals and historical versions. A1 remains OPEN; A3 section 6A commencement evidence remains outstanding; independent South African legal review remains a separate blocker.
+
+
+## A5 section 3 peace-officer consumer links — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “peace officer”; s 3(1)–(3).
+
+The live use-disposition record and Lean module showed three section 3 uses of the defined peace-officer identity that were not connected to the section 1 predicate: discretionary arrest, mandatory arrest and the non-SAPS responding-officer assistance duty.
+
+Added Section3ArrestDefinitionLink and Section3AssistanceDefinitionLink to DomesticViolence/WholeAct.lean. The discretionary and mandatory routes have separate linked predicates and qualification projections; neither threshold is merged or weakened. The assistance link preserves the existing responding and non-SAPS conditions. Each link explicitly ties the qualified identity to the officer in the relevant operative facts.
+
+DomesticViolence/Verification.lean adds positive projections for all three statutory routes and negative cases in which the represented officer lacks the incorporated Criminal Procedure Act s 1 qualification.
+
+**Code commit:** f1cbed0ae4274b75d3ecf99638adf85d371f1a98. **CI:** run 51037183834 was queued at documentation time; final verification status must be updated after it completes.
+
+**Boundary:** the Criminal Procedure Act is not formalised. Its peace-officer definition remains an externally evidenced qualification input. This increment does not close the full A5 consumer audit or the A1/A3/E2/legal-review blockers.
