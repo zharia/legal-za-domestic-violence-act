@@ -2886,3 +2886,18 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 
 
 **Final exact-head result for Pages pipeline (run [51040470561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51040470561), commit `7dd1c06e9805d0f4c5e5303ec42bf53daeff0326`):** validation/build job succeeded. Corpus integrity tests: 19 passed; Python search/resolver tests: 21 passed; static artifact tests: 2 passed; browser tests: 11 passed, 0 failed; cross-runtime parity: 6/6; seed validation: 3 sources, 3 provisions, 3 legal events; site artifact built with corpus version 0.1.0 and source revision matching the commit; all expected assets and manifest checks passed; Pages artifact upload succeeded. The deploy job then failed with HTTP 404 and GitHub's explicit instruction to enable Pages. Thus the implementation and artifact are validated, but no live Pages deployment exists yet. Required owner action: open repository Settings → Pages and select GitHub Actions as the build/deployment source, then rerun the workflow.
+
+
+## A5 section 18A(1) Director-General issuer definition-use reconciliation — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “Director-General”; s 18A(1)–(2). **Instrument anchor:** R.3282 of 2023, Government Gazette 48419, 14 April 2023. The official Justice-hosted Gazette PDF is recorded in `source/section-18a-r3282-clerk-directives.md`; the Act's inserted s 18A and commencement are recorded in `source/sections-18a-18b-exact-gazette-collation.md`.
+
+**Gap found:** `R3282InstrumentStatus.issuedByDirectorGeneralJustice` represented the s 18A(1) issuer fact, but the office-holder was not linked to the section 1 Director-General definition. The issuer proposition and the legal qualification were therefore separate, unconnected facts.
+
+**Implementation:** added `R3282IssuerDefinitionLink` and `R3282InstrumentIssuerDefinitionLinkedCompliant` in `DomesticViolence/ClerkDirectives.lean`. When the status asserts issuance by the Director-General, the linked predicate requires the same office-holder to satisfy `DirectorGeneralQualification` / `IsDvaDirectorGeneral`. Same-person correspondence remains an explicit evidence input. The existing Gazette publication and prior-parliamentary-submission requirements in `R3282MayTakeEffect` remain unchanged and distinct.
+
+**Regression:** `DomesticViolence/Verification.lean` proves the qualification projection and rejects a represented issuer who does not hold the section 1 office.
+
+**Code commits:** `294383332a72e655d5d4d624a672ddc6b3a5b694` (typed link); `1438832d55e781bf833d71ce5b0b2382ff78f1bc` (regression). **CI:** exact-head run pending at time of this record.
+
+**Boundary:** this connects the defined issuer identity only; it does not prove the incumbent office-holder at a historical date or independently verify the issue instrument's authority. U-015 remains open because Gazette publication does not establish prior parliamentary submission under s 18A(2). A5 remains PARTIAL; A1/A2, A3 s 6A commencement, E2 currency and independent South African legal review remain separate gates.
