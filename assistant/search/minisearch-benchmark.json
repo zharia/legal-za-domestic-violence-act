@@ -29,19 +29,19 @@
     },
     {
       "id": "prefix-private-residence",
-      "query": "private resid",
+      "query": "priv resi",
       "expected_top": "DVA-116-1998-s3A-v2023-04-14",
       "class": "prefix"
     },
     {
       "id": "fuzzy-private-residence",
-      "query": "privat residence",
+      "query": "privat residense",
       "expected_top": "DVA-116-1998-s3A-v2023-04-14",
       "class": "fuzzy"
     },
     {
       "id": "fuzzy-residence-typo",
-      "query": "private residense",
+      "query": "privat residense",
       "expected_top": "DVA-116-1998-s3A-v2023-04-14",
       "class": "fuzzy"
     },
