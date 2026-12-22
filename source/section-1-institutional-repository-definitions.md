@@ -95,3 +95,15 @@ The section 1 definition of “peace officer” incorporates the Criminal Proced
 `Verification.lean` proves all three qualification projections and rejects an unqualified officer for both arrest and assistance routes. The same-person correspondence is an explicit evidence input; the model does not infer CPA qualification from the arrest facts. No general CPA formalisation is undertaken.
 
 **DVA anchors:** s 1(1) “peace officer”; s 3(1)–(3). **Checklist:** A5. **Boundary:** these are the identified s 3 uses only; other peace-officer occurrences and CPA effective-version currency remain open. Exact-head CI passed in run 51037319113 for corrected commit `477a4bde49641df934e74ec792cfab76c4f1e171`.
+
+## Section 9 clerk definition-use links — 22 December 2026
+
+The section 1 “clerk of the court” definition is now linked to both s 9 clerk duties.
+
+For s 9(2), the amended custody facts distinguish the court's direction that the clerk refer the evidentiary record from the clerk's actual referral to the station commander. Section9CustodyClerkDefinitionLink requires the section 1 appointed-clerk or appointed-assistant-clerk qualification for the clerk performing that referral, and only on the paragraph (a) weapon branch. The other-weapon custody regime is not subjected to this referral qualification.
+
+For s 9(4)(a), Section9FinalOrderClerkDefinitionLink ties the notification actor to the section 1 qualification when a final protection order has issued. The s 9(4) duty predicate separately requires notification as soon as reasonably possible and in the prescribed manner.
+
+Verification covers the unappointed-person rejection, assistant-clerk alternative, weapon-class boundary, prescribed-manner failure and absence of a final-order trigger. The source and commencement are already established by the s 9 exact collation: Act 14 of 2021 s 15, GG 45824, printed pp. 50–52; commencement 14 April 2023.
+
+**DVA anchors:** s 1(1) “clerk of the court”; s 9(2), s 9(4)(a). **Checklist:** A5. **Boundary:** no Firearms Control Act s 102 model or Magistrates' Courts Act appointment model is introduced; both remain external evidence inputs. A5 remains partial pending the wider definition-use audit and version reconciliation.
