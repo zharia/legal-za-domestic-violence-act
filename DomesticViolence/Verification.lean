@@ -9818,4 +9818,89 @@ example :
         otherPrescribedInformationCaptured := True } := by
   simp [Section4AClerkAdministrationCompliant]
 
+
+/-- Section 8(4)(b): the arrest branch is driven by a SAPS-member suspicion
+specifically concerning harm to the complainant caused by the alleged breach. -/
+example :
+    Section8BreachResponseCompliant
+      { warrantAndPrescribedBreachAffidavitPresented := True
+  reasonableSuspicionAssessment := {
+    basis := {
+      evidenceSourceIdentified := True
+      factsAvailableAtDecision := True
+      relevantFactorsConsidered := True
+      reasonsRecorded := True }
+    decisionMaker := .sapsMember
+    complainantHarmAsResultOfAllegedBreachReasonablySuspected := True }
+        riskToSafetyHealthWellbeingOrPropertyConsidered := True
+  seriousnessOfAllegedBreachConsidered := True
+  timeSinceAllegedBreachConsidered := True
+  priorHarmInDomesticRelationshipConsidered := True
+  memberImmediatelyArrestsRespondent := True
+  insufficientGroundsForArrest := False
+  insufficientGroundsDecisionMaker := .sapsMember
+  prescribedWrittenNoticeHandedToRespondent := False
+  prescribedWrittenNoticeImmediatelyHandedToRespondent := False
+  respondentIdentityAndAppearanceParticularsIncluded := False
+  noticeImportExplainedAndCertified := False
+  duplicateOriginalImmediatelyForwardedToClerk := False } := by
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+
+/-- Section 8(4)(c): the insufficient-grounds opinion belongs to the SAPS
+member; an applicant's or other actor's view cannot activate the notice path. -/
+example :
+    ¬ Section8BreachResponseCompliant
+      { warrantAndPrescribedBreachAffidavitPresented := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          complainantHarmAsResultOfAllegedBreachReasonablySuspected := False }
+        riskToSafetyHealthWellbeingOrPropertyConsidered := True
+        seriousnessOfAllegedBreachConsidered := True
+        timeSinceAllegedBreachConsidered := True
+        priorHarmInDomesticRelationshipConsidered := True
+        memberImmediatelyArrestsRespondent := False
+        insufficientGroundsForArrest := True
+        insufficientGroundsDecisionMaker := .applicant
+        prescribedWrittenNoticeHandedToRespondent := True
+        prescribedWrittenNoticeImmediatelyHandedToRespondent := True
+        respondentIdentityAndAppearanceParticularsIncluded := True
+        noticeImportExplainedAndCertified := True
+        duplicateOriginalImmediatelyForwardedToClerk := True } := by
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+
+/-- Section 8(4)(b): a suspicion attributed to an unrelated actor cannot
+satisfy the SAPS member's statutory arrest assessment. -/
+example :
+    ¬ Section8BreachResponseCompliant
+      { warrantAndPrescribedBreachAffidavitPresented := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .applicant
+          complainantHarmAsResultOfAllegedBreachReasonablySuspected := True }
+        riskToSafetyHealthWellbeingOrPropertyConsidered := True
+        seriousnessOfAllegedBreachConsidered := True
+        timeSinceAllegedBreachConsidered := True
+        priorHarmInDomesticRelationshipConsidered := True
+        memberImmediatelyArrestsRespondent := True
+        insufficientGroundsForArrest := False
+        insufficientGroundsDecisionMaker := .sapsMember
+        prescribedWrittenNoticeHandedToRespondent := False
+        prescribedWrittenNoticeImmediatelyHandedToRespondent := False
+        respondentIdentityAndAppearanceParticularsIncluded := False
+        noticeImportExplainedAndCertified := False
+        duplicateOriginalImmediatelyForwardedToClerk := False } := by
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+
 end DomesticViolenceAct
