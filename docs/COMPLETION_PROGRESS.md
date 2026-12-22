@@ -3381,3 +3381,20 @@ Integrated `python assistant/benchmarks/validate_benchmark.py` into `.github/wor
 **Scope:** this closes the previous CI-integration gap for the 400-question corpus and v0.1 answer-rubric contract. The validator remains standard-library-only and checks IDs, counts, category balance, mappings, profile references, review gates, scoring totals and schema count constraints. It does not perform full JSON Schema validation, verify statutory propositions, establish legal currentness, or score assistant answers. No question is promoted to individually answer-keyed by this change. The 400 question-specific reviews and independent South African legal review remain outstanding.
 
 **Verification status:** workflow and documentation updates were committed directly to `main`. The workflow is triggered by the commit; its exact-head result must be inspected before claiming CI passage. No successful run is claimed in this ledger entry.
+
+
+## 22 December 2026 — First ten individual benchmark answer specifications
+
+Created assistant/benchmarks/domestic-violence-case-specifications-v0.1.json and its JSON Schema. DVAQ-001–DVAQ-010 now have individual provisional expected-answer specifications rather than only category-level mappings. Each entry records an expected-answer synthesis; required propositions and exact section 1 statutory definition locators; official primary-source URLs (the Justice consolidated Act updated to GG 48419, read with the Domestic Violence Amendment Act 14 of 2021); boundary/negative tests; facts requiring clarification; and common failure modes.
+
+The first ten specifications cover the general DVA definition and relationship threshold; non-physical abuse; controlling/coercive behaviour; emotional/verbal/psychological abuse; economic abuse; sexual abuse/sexual harassment; harassment and repeated contact; property damage and threats to animals; spiritual abuse; and whether repetition is universally required.
+
+**Legal distinctions captured:** conduct classification is separate from the domestic-relationship test; the amended emotional-abuse definition does not retain the former universal pattern/repetition wording; repetition remains an element of particular harassment limbs; sexual abuse under the DVA is not contingent on proving a criminal sexual offence; and damage to property and harm/threats to animals arise under distinct definition limbs. These are provisional statutory readings, not practitioner-approved interpretations.
+
+The validator now checks exact ten-case coverage, non-empty individual specification fields, declared HTTPS primary-source records, and continued legal-review gates. It still does not evaluate legal correctness or execute the future model-answer scoring protocol.
+
+### CI failure investigation and correction
+
+The exact-head Pages workflow for benchmark-validator integration (51174460937) completed with failure, although the benchmark validator and all earlier test stages passed. The failure was isolated to the Chromium acceptance assertion for a duplicated provision heading: the detail view rendered the provision path and heading separately even though provisionTitle() already normalises that presentation. Updated assistant/site/app.mjs to use the existing normalisation helper. This is a narrowly scoped presentation fix; it does not alter legal corpus data or answer synthesis. Exact-head CI must be checked before claiming the regression closed or deployment successful.
+
+**Current benchmark status:** 10/400 individually specified; 390/400 remain profile-only. All ten are marked provisional_primary_source_checked_legal_review_required; none is represented as independently legally reviewed. The source-currentness caveat remains in force.
