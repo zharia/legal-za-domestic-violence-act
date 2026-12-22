@@ -382,4 +382,98 @@ theorem section19a_18a_reporting_link_preserves_continuing_reports
     link.facts.reportsAtEachParliamentDeterminedIntervalSubmitted :=
   h.2.1 missed intervals
 
+
+/-!
+## Section 19A(1)(b) — section 18B departmental reporting actors
+
+The five Directors-General named in section 18B are distinct departmental
+office-holders. They must not be collapsed into the section 1 defined
+“Director-General”, which is specifically the Justice and Constitutional
+Development office-holder.
+-/
+
+/-- The five departmental offices expressly responsible for section 18B
+directives and the corresponding section 19A(1)(b) reporting route. -/
+inductive Section18BDepartmentalDirectorGeneral
+  | health
+  | socialDevelopment
+  | basicEducation
+  | higherEducationAndTraining
+  | communicationsAndDigitalTechnologies
+  deriving DecidableEq, Repr
+
+/-- Evidence that a person holds one or more of the five named departmental
+Director-General offices. These qualifications are kept separate from the
+Act's defined Justice Director-General qualification. -/
+structure Section18BDepartmentalDirectorGeneralQualification where
+  isDirectorGeneralHealth : Prop
+  isDirectorGeneralSocialDevelopment : Prop
+  isDirectorGeneralBasicEducation : Prop
+  isDirectorGeneralHigherEducationAndTraining : Prop
+  isDirectorGeneralCommunicationsAndDigitalTechnologies : Prop
+
+def Section18BDepartmentalDirectorGeneralQualified
+    (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section18BDepartmentalDirectorGeneral → Prop
+  | .health => q.isDirectorGeneralHealth
+  | .socialDevelopment => q.isDirectorGeneralSocialDevelopment
+  | .basicEducation => q.isDirectorGeneralBasicEducation
+  | .higherEducationAndTraining => q.isDirectorGeneralHigherEducationAndTraining
+  | .communicationsAndDigitalTechnologies =>
+      q.isDirectorGeneralCommunicationsAndDigitalTechnologies
+
+def Section19A18BOfficeQualificationMatches
+    (q : Section18BDepartmentalDirectorGeneralQualification) :
+    Section19AReportingOffice → Prop
+  | .directorGeneralHealth18B =>
+      Section18BDepartmentalDirectorGeneralQualified q .health
+  | .directorGeneralSocialDevelopment18B =>
+      Section18BDepartmentalDirectorGeneralQualified q .socialDevelopment
+  | .directorGeneralBasicEducation18B =>
+      Section18BDepartmentalDirectorGeneralQualified q .basicEducation
+  | .directorGeneralHigherEducation18B =>
+      Section18BDepartmentalDirectorGeneralQualified q .higherEducationAndTraining
+  | .directorGeneralCommunications18B =>
+      Section18BDepartmentalDirectorGeneralQualified q .communicationsAndDigitalTechnologies
+  | _ => False
+
+/-- The section 18B reporting actor must correspond to one of the five
+departmental offices and the same office-holder responsible for the report.
+The initial and Parliament-determined continuing reporting conditions remain
+those defined for section 19A(1)(b). -/
+structure Section19A18BReportingDefinitionLink where
+  qualification : Section18BDepartmentalDirectorGeneralQualification
+  facts : Section19AFailureReportFacts
+  sameDirectorGeneralAsResponsibleOffice : Prop
+
+def Section19A18BReportingDefinitionLinkedCompliant
+    (link : Section19A18BReportingDefinitionLink) : Prop :=
+  Section19AInitialFailureReportCompliant link.facts ∧
+    Section19AContinuingReportsCompliant link.facts ∧
+    link.sameDirectorGeneralAsResponsibleOffice ∧
+    Section19A18BOfficeQualificationMatches
+      link.qualification link.facts.office
+
+theorem section19a_18b_reporting_requires_matching_departmental_director_general
+    (link : Section19A18BReportingDefinitionLink)
+    (h : Section19A18BReportingDefinitionLinkedCompliant link) :
+    Section19A18BOfficeQualificationMatches
+      link.qualification link.facts.office :=
+  h.2.2.2
+
+theorem section19a_18b_reporting_link_preserves_initial_report_duty
+    (link : Section19A18BReportingDefinitionLink)
+    (h : Section19A18BReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
+    link.facts.reportOfFailureAndReasonsSubmittedBy28February2023 :=
+  h.1 missed
+
+theorem section19a_18b_reporting_link_preserves_continuing_reports
+    (link : Section19A18BReportingDefinitionLink)
+    (h : Section19A18BReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths)
+    (intervals : link.facts.laterReportIntervalsDeterminedByParliament) :
+    link.facts.reportsAtEachParliamentDeterminedIntervalSubmitted :=
+  h.2.1 missed intervals
+
 end DomesticViolenceAct
