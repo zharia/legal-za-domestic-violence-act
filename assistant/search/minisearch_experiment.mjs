@@ -28,16 +28,16 @@ const documents = corpus.provisions.map((item) => ({
 }));
 
 function sectionReference(query) {
-  const match = query.match(/(?:\\b(?:sections?|ss?)\\s*|§\\s*)(\\d+[a-z]?)(?:\\(\\d+[a-z]?\\))*/i);
+  const match = query.match(/(?:\b(?:sections?|ss?)\s*|§\s*)(\d+[a-z]?)(?:\(\d+[a-z]?\))*/i);
   if (match) return match[1].toLowerCase();
-  const bare = query.trim().match(/^(\\d+[a-z]?)$/i);
+  const bare = query.trim().match(/^(\d+[a-z]?)$/i);
   return bare ? bare[1].toLowerCase() : null;
 }
 
 function exactReferenceMatch(provision, reference) {
   if (!reference) return false;
   const firstPath = provision.provision_path[0] || "";
-  const section = firstPath.match(/^(?:section\\s+)?(\\d+[a-z]?)(?:\\.|\\s|$)/i);
+  const section = firstPath.match(/^(?:section\s+)?(\d+[a-z]?)(?:\.|\s|$)/i);
   return section?.[1]?.toLowerCase() === reference;
 }
 
@@ -59,7 +59,7 @@ function makeIndex() {
       combineWith: "OR",
     },
     tokenize(value) {
-      return value.match(/[\\p{L}\\p{N}]+/gu)?.map((token) => token.toLowerCase()) || [];
+      return value.match(/[\p{L}\p{N}]+/gu)?.map((token) => token.toLowerCase()) || [];
     },
     processTerm(term) {
       return term.toLowerCase();
