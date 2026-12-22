@@ -731,3 +731,10 @@ Verification adds qualification projections for both arrest routes and the assis
 
 **Boundary:** this closes only the section 3 peace-officer consumer links. A5 remains partial; remaining defined-term uses, external-version intervals, A1 source reconciliation, A3 commencement evidence and independent legal review remain open.
 **A5 bounded consumer-link increment — DVA s 6(6)(a), 22 December 2026:** connected the s 1 appointed clerk/assistant-clerk qualification to the clerk's immediate forwarding of the certified final order and original warrant to the complainant's chosen police station. Section6ClerkForwardingDefinitionLink in WholeAct.lean requires the same qualified clerk to perform the forwarding once a final order issues; Verification.lean contains qualification/forwarding projections and an unqualified-person negative regression. This does not conflate forwarding with service on either party and does not formalise s 6(6)(b) repository capture or imply commencement of s 6A. Exact-head CI is pending. A5 remains partial.
+
+
+### A5 — Section 18A(2) Ministerial submission actor
+
+Section 18A(2) now has a distinct Ministerial actor link: the section 1 Minister qualification and same-submitter correspondence are required when the R.3282 effect gate is satisfied. The effect gate separately requires that submission occurred before effect and that it was made by the Minister. Negative regressions reject a generic/non-Minister submission and an unqualified submitting office-holder.
+
+**Still open:** obtain authoritative parliamentary tabling/submission evidence and determine the actual submission date. Separately reconcile the s 19A(1)(a) 12-month deadline and s 19A(1)(b) reporting consequence. No claim is made that R.3282 has an evidenced effective date.
