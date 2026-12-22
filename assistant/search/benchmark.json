@@ -1,0 +1,31 @@
+{
+  "benchmark_version": "1.0.0",
+  "purpose": "Small regression fixture for deterministic section-reference and lexical retrieval. This is not a representative relevance study.",
+  "corpus_version": "0.1.0",
+  "cases": [
+    {
+      "id": "ref-2a",
+      "query": "section 2A",
+      "expected_top": "DVA-116-1998-s2A-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-2b",
+      "query": "section 2B",
+      "expected_top": "DVA-116-1998-s2B-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-3a",
+      "query": "section 3A",
+      "expected_top": "DVA-116-1998-s3A-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "lex-private-residence",
+      "query": "private residence",
+      "expected_top": "DVA-116-1998-s3A-v2023-04-14",
+      "class": "lexical"
+    }
+  ]
+}
