@@ -53,48 +53,98 @@ def validate_data(schema: dict[str, Any], corpus: dict[str, Any]) -> list[str]:
         for duplicate in sorted(_duplicates(values)):
             errors.append(f"duplicate {label} id: {duplicate}")
 
+    source_by_id = {item["id"]: item for item in sources}
     source_id_set = set(source_ids)
     provision_id_set = set(provision_ids)
 
     for provision in provisions:
         pid = provision["id"]
-        if provision["instrument_id"] not in source_id_set:
-            errors.append(
-                f"{pid}: instrument_id does not resolve to a source record: "
-                f"{provision['instrument_id']}"
-            )
+        instrument_id = provision["instrument_id"]
+        if instrument_id not in source_id_set:
+            errors.append(f"{pid}: instrument_id does not resolve to a source record: {instrument_id}")
+
         for source_id in provision["source_ids"]:
             if source_id not in source_id_set:
                 errors.append(f"{pid}: source reference does not resolve: {source_id}")
-        authority_id = provision["legal_operation"]["authority_source_id"]
+
+        operation = provision["legal_operation"]
+        authority_id = operation["authority_source_id"]
         if authority_id not in source_id_set:
             errors.append(f"{pid}: legal-operation authority does not resolve: {authority_id}")
+        else:
+            expected_authority_type = {
+                "original_enactment": "principal_act",
+                "insert": "amending_act",
+                "substitute": "amending_act",
+                "amend": "amending_act",
+                "repeal": "amending_act",
+                "commence": "commencement_proclamation",
+                "transitional": "amending_act",
+            }[operation["operation"]]
+            actual_type = source_by_id[authority_id]["instrument_type"]
+            if actual_type != expected_authority_type:
+                errors.append(
+                    f"{pid}: {operation['operation']} authority must be "
+                    f"{expected_authority_type}, not {actual_type}"
+                )
 
         temporal = provision["temporal_status"]
-        operation_date = provision["legal_operation"]["effective_from"]
-        if temporal["effective_from"] != operation_date:
+        operation_date = operation["effective_from"]
+        temporal_date = temporal["effective_from"]
+        if temporal_date != operation_date:
             errors.append(f"{pid}: temporal effective_from differs from legal-operation effective_from")
-        if temporal["effective_to"] is None and temporal["effective_to_status"] != "not_established":
+
+        start_status = temporal["effective_from_status"]
+        if temporal_date is None and start_status not in ("unknown", "not_applicable"):
+            errors.append(f"{pid}: null effective_from must be marked unknown or not_applicable")
+        if temporal_date is not None and start_status != "known":
+            errors.append(f"{pid}: a dated effective_from must be marked known")
+
+        end_date = temporal["effective_to"]
+        end_status = temporal["effective_to_status"]
+        if end_date is None and end_status != "not_established":
             errors.append(f"{pid}: null effective_to must be marked not_established")
-        if temporal["effective_to"] is not None and temporal["effective_to_status"] != "known":
+        if end_date is not None and end_status != "known":
             errors.append(f"{pid}: a dated effective_to must be marked known")
+        if temporal_date is not None and end_date is not None and end_date <= temporal_date:
+            errors.append(f"{pid}: effective_to must be later than effective_from")
+
+        provision_events = [event for event in events if event["provision_id"] == pid]
+        commencement_events = [event for event in provision_events if event["event_type"] == "commencement"]
+        if temporal_date is None and commencement_events:
+            errors.append(f"{pid}: unknown commencement date must not have a commencement event")
+        if temporal_date is not None:
+            if len(commencement_events) != 1:
+                errors.append(f"{pid}: a known effective_from must have exactly one commencement event")
+            elif commencement_events[0]["effective_on"] != temporal_date:
+                errors.append(f"{pid}: commencement event date differs from effective_from")
 
     for event in events:
         eid = event["id"]
         if event["provision_id"] not in provision_id_set:
             errors.append(f"{eid}: provision reference does not resolve: {event['provision_id']}")
-        for key in ("authority_source_id", "enacted_source_id"):
-            if event[key] not in source_id_set:
-                errors.append(f"{eid}: {key} does not resolve: {event[key]}")
+
+        authority_id = event["authority_source_id"]
+        enacted_id = event["enacted_source_id"]
+        for key, source_id in (("authority_source_id", authority_id), ("enacted_source_id", enacted_id)):
+            if source_id not in source_id_set:
+                errors.append(f"{eid}: {key} does not resolve: {source_id}")
+
+        if authority_id in source_by_id:
+            authority_type = source_by_id[authority_id]["instrument_type"]
+            if event["event_type"] == "commencement" and authority_type != "commencement_proclamation":
+                errors.append(f"{eid}: commencement authority must be a commencement proclamation")
+            if event["event_type"] in ("insertion", "substitution", "amendment", "repeal") and authority_type != "amending_act":
+                errors.append(f"{eid}: amendment event authority must be an amending Act")
 
     if corpus["currentness_certified"] and any(
-        item["temporal_status"]["effective_to_status"] == "not_established"
+        item["temporal_status"]["effective_from_status"] != "known"
+        or item["temporal_status"]["effective_to_status"] != "known"
         for item in provisions
     ):
-        errors.append("currentness_certified cannot be true while a provision end-date is not established")
+        errors.append("currentness_certified cannot be true while a provision boundary is not established")
 
     return errors
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
