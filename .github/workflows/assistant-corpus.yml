@@ -36,6 +36,8 @@ jobs:
         run: python -m unittest discover -s assistant/corpus/tests -v
       - name: Run deterministic search and benchmark regression tests
         run: python -m unittest discover -s assistant/search/tests -v
+      - name: Evaluate labelled retrieval benchmark
+        run: python assistant/search/evaluate_benchmark.py
       - name: Validate seed corpus
         run: python assistant/corpus/validate_corpus.py
       - name: Build corpus and search index twice
