@@ -3708,3 +3708,30 @@ DVAQ-297 now distinguishes a simple clerical error from an error affecting respo
 Added six authority records (CPA, NPA Act, Constitution, POPIA, PAIA and Victims' Charter); advanced the specification file to 0.10.0 and 340 cases; updated schema/validator to enforce DVAQ-001–340 in order; updated README and this ledger.
 
 **Review status:** all 340 remain `provisional_primary_source_checked_legal_review_required`. Structural validation is not legal certification. Independent South African legal-practitioner review remains outstanding.
+
+
+## Individual expected-answer specifications — DVAQ-341–DVAQ-380
+
+Expanded the individual specification set from 340 to **380 of 400 cases (95%)**, version **0.11.0**. The tranche follows canonical order: DVAQ-341–360 (shelters, healthcare and survivor support) and DVAQ-361–380 (older persons, disability and caregiving).
+
+### Shelter and survivor-support findings
+
+- Current referral sources are recorded for the GBV Command Centre and National Shelter Movement. The answer specifications explicitly require confirmation of capacity, eligibility, accessibility, family composition and safe arrival; a referral is not a guaranteed bed.
+- Emergency police response is distinguished from shelter/social-work referral. Healthcare is not made conditional on first opening a criminal case.
+- Transport, pets, admission of teenagers, services for men, disability accommodation, language availability and long-term counselling are not represented as universal entitlements.
+- DVA s4(3) standing and consent requirements remain applicable when a social worker or another person applies on behalf of a complainant.
+
+### Older-persons and disability findings
+
+- DVA eligibility remains dependent on the statutory domestic-relationship and conduct definitions. The Older Persons Act provides additional care-and-protection, reporting and abuse-offence routes.
+- Older Persons Act s26 currently requires **any person** who suspects abuse or an abuse-related injury to notify the Director-General or a police official immediately; good-faith notification is protected from liability, and failure to notify is an offence.
+- The DVA s2A functionary duty is kept distinct from Older Persons Act s26's wider reporting duty.
+- Older Persons Act s27 provides a police written-notice process directed at the alleged offender pending a court hearing; it is not a general power to remove an older person from their home.
+- **Commencement correction:** Older Persons Amendment Act 1 of 2025 remains listed by gov.za as "To be proclaimed" on 23 December 2026. Its proposed s25A temporary-safe-care removal power (which itself requires consent of the older person or authorised person where the older person is incapable) is not treated as operative. Proposed changes to s26 recipients and investigation timing are likewise not applied.
+- Residential-care abuse is tested against the Older Persons Act's trust-relationship framework; it does not automatically satisfy the DVA domestic-relationship threshold.
+
+### Files and validation
+
+Added 40 individual specifications, each with expected answer, required elements, authority locators, boundary tests, clarifying facts, failure modes and provisional legal-review status. Added official referral sources and a commencement-status authority for the Older Persons Amendment Act 1 of 2025. Updated the specification version to 0.11.0 and exact count to 380; updated the JSON Schema, validator, benchmark README and this progress ledger.
+
+**Maturity:** 380/400 individually specified (95%); 20 remain category-profile-only. Independent South African legal-practitioner review remains outstanding. Structural validation is not legal certification.
