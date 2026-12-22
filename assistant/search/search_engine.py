@@ -68,6 +68,37 @@ def validate_pair(corpus: dict[str, Any], index: dict[str, Any]) -> None:
             frequency = entry["frequency"]
             if not isinstance(frequency, int) or isinstance(frequency, bool) or frequency < 1:
                 raise ValueError("search index posting frequency must be a positive integer")
+    # Treat the index as a deterministic projection of corpus text, not as
+    # independently trusted input. This catches omitted, duplicated, inflated,
+    # stale and fabricated postings before they can affect ranking.
+    expected_postings: dict[str, list[dict[str, Any]]] = {}
+    for provision in provisions.values():
+        fields = {
+            "heading": provision["heading"],
+            "path": " ".join(provision["provision_path"]),
+            "text": provision["text"],
+        }
+        for field_name, field_value in fields.items():
+            frequencies: dict[str, int] = {}
+            for token in tokenize(field_value):
+                frequencies[token] = frequencies.get(token, 0) + 1
+            for token, frequency in frequencies.items():
+                expected_postings.setdefault(token, []).append({
+                    "document_id": provision["id"],
+                    "field": field_name,
+                    "frequency": frequency,
+                })
+    expected_postings = {
+        token: sorted(entries, key=lambda item: (item["document_id"], item["field"]))
+        for token, entries in sorted(expected_postings.items())
+    }
+    actual_postings = {
+        token: sorted(entries, key=lambda item: (item["document_id"], item["field"]))
+        for token, entries in sorted(index["postings"].items())
+    }
+    if actual_postings != expected_postings:
+        raise ValueError("search index postings do not match corpus-derived token frequencies")
+
     for pid, provision in provisions.items():
         document = documents[pid]
         digest = hashlib.sha256(provision["text"].encode("utf-8")).hexdigest()
