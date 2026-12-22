@@ -3650,3 +3650,29 @@ Expanded the individual specification set from 220 to **260 of 400 cases (65%)**
 Material distinctions: DVA s9(1)'s two alternative evidence-based grounds; different firearm (s9(2)) and dangerous-weapon (s9(3)) custody/return/forfeiture rules; final-order notification and separate FCA s102 fitness process; limited SAPS scene powers under FCA s110(1) and National Instruction 7/1999; section 18A clerk/interpreter assistance; electronic filing and after-hours routes; narrow Form 6A non-service protection; and administrative complaint escalation distinct from appeal/review.
 
 The schema and validator now require exactly 260 ordered specifications while preserving the 400-question corpus and 400 rubric mappings. All 260 remain provisional and require independent South African legal-practitioner review. Structural validation does not establish legal correctness or certify source currency.
+
+
+## Individual expected-answer specifications — DVAQ-261–DVAQ-300
+
+Expanded the individual specification set from 260 to **300 of 400 cases (75%)**, version **0.9.0**. The 40-case tranche follows canonical corpus order: DVAQ-261–280 covers service, warrants and breach procedure; DVAQ-281–300 covers variation, setting aside, appeal and review.
+
+### Material legal and procedural distinctions
+
+1. **Service and effect:** an interim order becomes effective against the respondent when its existence and content are served (s5(6)); the same service-trigger applies to a final order (s6(7)(a)). Orders are enforceable throughout South Africa (s12(3)).
+2. **Service responsibility and substituted service:** service is effected by the clerk, sheriff or peace officer under s13 and regulation 32. Failed service triggers a prescribed route to court-authorised substituted service; Forms 41 and 42 are identified by function.
+3. **Warrant:** s8 requires authorisation of a warrant with an interim or final order, but suspends execution while the respondent complies. Section 8(3) provides for a further warrant after prescribed affidavit where the original is lost/destroyed or executed and cancelled.
+4. **Breach response:** s8(4) requires the warrant and prescribed affidavit. Mandatory arrest depends on reasonable grounds to suspect harm, with the s8(5) factors; otherwise police must hand over a prescribed notice to appear and send a duplicate to the clerk. A breach of any s7 term may be an offence under s17(1)(a), but not every allegation automatically requires arrest.
+5. **Variation and setting aside:** s10 expressly concerns a protection order referred to in s6 (final order). It requires written notice to the other party and court, material change, good cause and proper service on the respondent. Opposition is due within 10 days. A complainant's application must be free and voluntary.
+6. **Interim order distinction:** s5(9) provides that an interim order remains in force until set aside by a competent court. The tranche does not incorrectly apply s10/Form 12 to interim orders as though the procedures were identical.
+7. **Appeal and review:** s16 imports the applicable Magistrates' Courts Act and Superior Courts Act procedures. Rule 51(3), as amended effective 12 April 2024, generally provides 20 days to note a civil appeal, with the written-judgment alternative. Appealability and reviewability remain decision-specific.
+8. **No automatic suspension:** s6(7)(b) expressly provides that a final protection order is not automatically suspended by noting an appeal.
+
+### Files and validation changes
+
+- Added 40 individual specifications DVAQ-261–DVAQ-300, each with expected answer, required elements, authority locators, boundary tests, clarifying facts and failure modes.
+- Expanded authority register with the current Magistrates' Courts Rules appeal rule and Superior Courts Act; refined DVA consolidated text and regulation locators for service, substituted service, warrants and Form 12.
+- Advanced specification version to 0.9.0 and case count to 300.
+- Expanded JSON Schema and standard-library validator to require exactly 300 ordered specifications, while preserving the 400-question corpus and 400 rubric mappings.
+- Updated benchmark README and this progress ledger.
+
+**Maturity:** 300/400 individually specified; 100 remain category-profile-only. All 300 retain provisional_primary_source_checked_legal_review_required. Appeal deadlines and availability are procedural and decision-specific; independent South African legal-practitioner review remains required. Structural validation is not legal certification.
