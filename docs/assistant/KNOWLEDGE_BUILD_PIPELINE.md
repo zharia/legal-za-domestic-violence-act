@@ -1,6 +1,6 @@
 # Assistant knowledge-build pipeline milestone
 
-**Status:** Phase 0 complete; Phase 1 lexical bundle foundation and optional serialised MiniSearch experiment asset implemented. Deployment/evaluation verification for the latest fixture revision is in progress.  
+**Status:** Phase 0 complete; Phase 1 lexical bundle and optional serialised MiniSearch experiment asset implemented, validated and deployed. Broader independent legal relevance labelling remains outstanding.  
 **Scope:** The browser-local Domestic Violence Act research assistant, its corpus-derived assets, retrieval evaluation and GitHub Actions delivery.  
 **Non-goal:** This milestone does not formalise statutory meaning, certify the corpus as current law, or replace legal source review.
 
@@ -168,6 +168,6 @@ The exact-head corpus workflow passed on commit `82eeb5dad5183341ddfd357e4fd9e03
 
 The serialised index is 77,832 bytes for 37 provision documents. This is a small-corpus, single-CI-run measurement; latency is not treated as a general browser-performance result. The fixture remains targeted and hand-labelled, so the metrics support further investigation, not production promotion or a claim of legal relevance.
 
-The Pages workflow on the same implementation commit successfully ran corpus/search/site tests, generated the MiniSearch asset twice with byte-identical output, verified the manifest-declared asset checksum/size/version, completed Python/browser parity and benchmark stages, and built the Pages artifact. Deployment was still in progress at the time of this documentation update.
+The Pages workflow on the same implementation commit successfully ran corpus/search/site tests, generated the MiniSearch asset twice with byte-identical output, verified the manifest-declared asset checksum/size/version, completed Python/browser parity and benchmark stages, built the Pages artifact, and deployed it successfully in [run 51149354426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51149354426).
 
 The existing workflow already transfers the validated site using `actions/upload-pages-artifact` and deploys it in a separate dependent job. A second generic workflow artifact would duplicate that hand-off and is not required.
