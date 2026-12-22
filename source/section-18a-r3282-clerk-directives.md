@@ -52,3 +52,10 @@ This is a source-to-consumer identity connection, not a new interpretation of di
 ## Section 1 Director-General issuer identity link — 22 December 2026
 
 The R.3282 instrument-status issuer fact is now connected to the DVA s 1 “Director-General” definition by `R3282IssuerDefinitionLink` in `DomesticViolence/ClerkDirectives.lean`. The link requires the same represented office-holder to satisfy the Justice and Constitutional Development Director-General qualification. This identity connection does not alter the separate R3282MayTakeEffect gate: Gazette publication and prior parliamentary submission are still separate conjuncts, and the latter remains unverified (U-015).
+
+
+## Section 18A(2) Ministerial submission actor — 22 December 2026
+
+The section 18A(2) submission condition is now modelled as two distinct facts: submission to Parliament before the directives take effect, and submission by the Minister. R3282MayTakeEffect requires both, in addition to issuance by the Director-General and Gazette publication. R3282MinisterialSubmissionDefinitionLink connects the submitting office-holder to the section 1 “Minister” qualification and carries an explicit same-Minister identity correspondence.
+
+The model does not infer parliamentary submission from Gazette publication, does not claim that R.3282 was in fact tabled, and does not assign an evidenced effective date. The source record still lacks a verified parliamentary submission instrument/receipt. The statutory 12-month submission/reporting regime in section 19A(1) is a separate temporal obligation and is not treated as a substitute for section 18A(2)'s pre-effect condition.
