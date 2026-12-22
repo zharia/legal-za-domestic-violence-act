@@ -2837,3 +2837,26 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 
 **Next assistant engineering task:** implement the smallest real static application entry point around the existing browser search client and provision resolver, test its project-path asset resolution, then add the Pages artifact/deployment workflow. No frontend framework is selected by this decision.
 
+
+
+### Browser assistant — static application and GitHub Pages pipeline (22 December 2026)
+
+**Workstream:** browser-local legal assistant only.
+
+**Implemented:**
+- Added `assistant/site/index.html`, `styles.css` and `app.mjs`: a framework-free responsive interface with local search, result cards, exact provision views, linked official source records, legal-event chronology and record limitations.
+- Search uses the existing browser-native client and its integrity/provenance validation. User queries are processed in the browser. The UI uses DOM text nodes/textContent for corpus-derived text rather than injecting corpus strings as HTML.
+- Asset paths are relative to the deployed module and therefore preserve the GitHub Pages project-site prefix.
+- Added `assistant/site/build_site.py`, which builds the corpus/index/manifest from the checked-out seed and schema, copies the application/client assets into a clean output directory and verifies the expected artifact set.
+- Added `assistant/site/tests/test_build_site.py` to check artifact completeness, manifest provenance and absence of root-absolute asset paths.
+- Added `.github/workflows/assistant-pages.yml`. It runs corpus integrity/build tests, Python search/resolver tests, static artifact tests, browser tests, complete cross-runtime parity, the labelled retrieval benchmark and seed validation before uploading and deploying the static artifact.
+- Updated the assistant README, implementation plan and GitHub Pages decision document to reflect the implementation and outstanding deployment prerequisites.
+
+**Implementation correction:** the first standalone builder revision imported the corpus builder as though its directory were on Python's import path. Corrected in `e881de7ca4934fb28ad83796c06dd79c1f5c190b` by explicitly adding the repository's corpus-builder directory before importing it. The artifact test exercises the builder; the Pages workflow is the authoritative clean-run check.
+
+**Commits in this increment:** `68fdde24` (HTML shell), `6142a3e4` (styles), `9e2730bd` (browser UI), `40674a8b` (site builder), `73d328e1` (artifact tests), `8f7d91cd` (Pages workflow), `e881de7c` (builder import correction), `59ceac36` (README), `ce641625` (implementation plan), plus this deployment/progress documentation update.
+
+**Deployment boundary:** the Pages workflow has been added but a live deployment is not yet claimed. Repository Settings → Pages must use GitHub Actions as the publishing source. The exact-head workflow result must be inspected before treating the artifact as deployable. Browser-level end-to-end testing under an HTTP project-path mount, accessibility/visual review and repository Pages configuration remain outstanding.
+
+**Legal and privacy boundary:** the public artifact contains only the experimental corpus and application assets. It does not accept or store personal narratives, transmit queries, or use a backend, account system, analytics, telemetry or hosted inference. The corpus remains not independently legally reviewed and currentness uncertified. This implementation is a search-and-source interface, not a generative legal chatbot and not an operative-law release.
+
