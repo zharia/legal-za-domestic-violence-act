@@ -188,6 +188,6 @@ The individual specification set now covers **DVAQ-001–DVAQ-140 (140 cases, 35
 
 ### New authority records
 
-The authority register now includes the official SAPS National Instruction 7/1999 (current published V04.00), the 2023 section 18A Directives, the 2025 and 2026 Regulations amendments, the current Form 6/Form 6A PDF, DOJ forms index, SAPS 10111 emergency service and GBV Command Centre information. The legacy DOJ page mentioning High Court is retained explicitly as a conflicting, dated source—not as controlling statutory authority.
+The authority register now includes the official SAPS National Instruction 7/1999 (current published V04.00), the 2023 section 18A Directives, the 2025 and 2026 Regulations amendments, the current Form 6/Form 6A PDF, DOJ forms index, SAPS 10111/112 emergency information, GBV Command Centre information and Civilian Secretariat female-officer service guidance. The legacy DOJ page mentioning High Court is retained explicitly as a conflicting, dated source—not as controlling statutory authority.
 
 All 140 specifications remain provisional and require independent South African legal-practitioner review. The validator checks structure, identifiers, mappings and source references, not legal correctness. The benchmark is not a gold-standard answer key.
