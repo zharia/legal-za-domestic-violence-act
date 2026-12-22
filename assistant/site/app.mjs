@@ -243,7 +243,7 @@ function showProvision(provisionId) {
   setActiveProvision(provisionId);
   detailContent.replaceChildren();
 
-  detailContent.append(element("h2", "", provision.provision_path.join(" · ") + " — " + provision.heading));
+  detailContent.append(element("h2", "", provisionTitle(provision)));
   detailContent.append(element("p", "metadata", "Version: " + provision.id + " · Corpus: " + resolved.corpus_version));
   detailContent.append(element("p", "metadata", "Legal review: " + provision.legal_review_status.replaceAll("_", " ")));
   detailContent.append(element("p", "metadata", provision.temporal_status.currentness_note));
