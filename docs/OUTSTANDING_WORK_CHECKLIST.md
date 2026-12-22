@@ -667,3 +667,6 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — s 9(2) Gazette discrepancy resolved (20 Dec 2026):** inspected the official Act 14/2021 image at GG 45824 printed p. 50. The printed text has a single “be” (“must be kept”); the PDF text-layer duplication is an extraction artefact. The current transcription is correct. See source/section-9-exact-gazette-collation.md. This closes only that discrepancy; Act-wide discrepancy disposition and retained-text reconciliation remain open.
+
+
+**A1 — new section 1 definitions exact-text tranche (22 Dec 2026):** completed exact Gazette-to-transcription collation for the first seven new 2021 definitions: capture, care giver, child, close relationship, coercive behaviour, communication and controlling behaviour. All match; no transcription correction was required. Added source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md. New-definition coverage: **7/31**. Historical original-definition identity collation remains **24/24**. Existing Gazette page-image register is relied upon; no fresh visual inspection claimed. Remaining new definitions, complete current s 1(2) token-level check, Act-wide retained-text redline, discrepancy disposition and independent South African legal review remain outstanding.
