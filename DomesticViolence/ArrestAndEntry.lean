@@ -122,6 +122,7 @@ structure Section3AEntryFacts where
   audibleDemandForAdmission : Prop
   purposeOfEntryNotified : Prop
   occupierRefusedAdmission : Prop
+  resistanceAgainstEntry : Prop
   forceUsed : Prop
   forceNecessityAssessment : NecessityAssessment
 
@@ -141,10 +142,11 @@ def Section3AMayEnter (f : Section3AEntryFacts) : Prop :=
 for every member exercising the section 3A power. -/
 def Section3AEntryProcedureCompliant (f : Section3AEntryFacts) : Prop :=
   f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified ∧
-  (f.occupierRefusedAdmission →
-    (f.forceUsed →
-    (f.forceNecessityAssessment.Determined ∧
-     f.forceNecessityAssessment.decisionMaker = .sapsMember)))
+  (f.forceUsed →
+    (f.occupierRefusedAdmission ∧
+      f.resistanceAgainstEntry ∧
+      f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember))
 
 theorem section3a_entry_requires_report_and_physical_violence_offence
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
@@ -162,10 +164,19 @@ theorem section3a_entry_requires_audible_demand_and_notice
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
     f.audibleDemandForAdmission ∧ f.purposeOfEntryNotified := ⟨h.1,h.2.1⟩
 
+theorem section3a_force_requires_refusal_and_resistance
+    (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
+    (used : f.forceUsed) :
+    f.occupierRefusedAdmission ∧ f.resistanceAgainstEntry ∧
+      f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember :=
+  h.2.2 used
+
 theorem section3a_force_is_limited_by_necessity
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
-    (refused : f.occupierRefusedAdmission) (used : f.forceUsed) :
-    (f.forceNecessityAssessment.Determined ∧
-      f.forceNecessityAssessment.decisionMaker = .sapsMember) := h.2.2 refused used
+    (used : f.forceUsed) :
+    f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember :=
+  (section3a_force_requires_refusal_and_resistance f h used).2.2
 
 end DomesticViolenceAct
