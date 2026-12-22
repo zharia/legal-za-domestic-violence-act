@@ -67,6 +67,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `source/sections-2a-2b-reporting.md` — primary-source record and formalisation boundary for sections 2A and 2B.
 - `source/prosecutorial-directives-and-18b-status-2026-12-19.md` — section 18/18B instrument evidence, formalisation scope and unresolved primary-source gaps.
 - `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
+- `docs/BROWSER_BASED_LEGAL_ASSISTANT_SPECIFICATION.md` — specification for an optional browser-local, retrieval-grounded DVA assistant; architecture only, not yet implemented.
 - `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
 - `.github/workflows/lean.yml` — build and executable smoke check on relevant changes.
