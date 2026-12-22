@@ -188,3 +188,20 @@ The former `Section4AClerkAdministrationCompliant` predicate required a notice r
 Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7` (predicate) and `cc63b85e292027924e4bd1138fd8f661ed0ed03a` (regressions). The exact-head workflow is [run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354); status was queued/in progress at the time this entry was written. The preceding predicate-only run [51169437035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169437035) had passed the Lean build and was executing the model inventory. Do not treat F-09 as CI-closed until the exact-head run passes.
 
 **Source:** DVA s 4A(9), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`. This is a scoped model correction, not an Act-wide source or legal review.
+
+
+## Finding F-10 — section 4A execution omitted the conditional-entry trigger (22 December 2026)
+
+**Severity: High — corrected in code and regression coverage; exact-head CI verification pending.**
+
+The section 4A(7)(c) entry power is conditional: it applies where the SAPS member is prevented from seeing the complainant. The previous Section4AExecutionFacts/Section4AExecutionCompliant pair represented only whether the notice directed a visit or entry and whether execution followed the prescribed manner. It did not represent the member's actual entry as a separate event or require that actual entry to be preceded by the statutory prevention condition. Consequently, the execution predicate could accept entry without the trigger in s 4A(7)(c).
+
+**Correction:** added explicit facts for a notice directing entry under s 4A(7)(c), actual entry into the joint residence, and prevention from seeing the complainant. The execution predicate now requires any actual entry to be covered by the notice's s 4A(7)(c) entry direction and to occur only where the member was prevented from seeing the complainant. The existing prescribed-manner requirement remains in force. Added positive and negative execution regressions.
+
+**Primary source:** official Justice consolidated Domestic Violence Act, s 4A(7)(c) and (10), which makes entry conditional on the member being prevented from seeing the complainant and requires execution in the prescribed manner: https://www.justice.gov.za/legislation/acts/1998-116.pdf, lines 386–403 in the accessible text.
+
+Code commits:
+- bc6a7da31dd7bd17d95a6ad6c539aff99d7b1ff8 — execution facts and predicate.
+- 8aea7510a97717cb1c4131188a12744cdf72c29c — positive and negative regression cases.
+
+F-10 remains pending until exact-head CI passes. This is a correction to the section 4A execution gateway, not a claim that all section 4A processing, service, evidence or monitoring duties are fully audited.
