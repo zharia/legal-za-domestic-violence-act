@@ -9340,13 +9340,13 @@ example :
 /-- Each of the five section 18B departmental roles maps to its own
 qualification field rather than to the Justice Director-General definition. -/
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
-    Section19A18BOfficeQualificationMatches q .health =
+    Section19A18BOfficeQualificationMatches q .directorGeneralHealth18B =
       q.isDirectorGeneralHealth := rfl
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
-    Section19A18BOfficeQualificationMatches q .socialDevelopment =
+    Section19A18BOfficeQualificationMatches q .directorGeneralSocialDevelopment18B =
       q.isDirectorGeneralSocialDevelopment := rfl
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
-    Section19A18BOfficeQualificationMatches q .basicEducation =
+    Section19A18BOfficeQualificationMatches q .directorGeneralBasicEducation18B =
       q.isDirectorGeneralBasicEducation := rfl
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
     Section19A18BOfficeQualificationMatches q .directorGeneralHigherEducation18B =
@@ -9354,6 +9354,47 @@ example (q : Section18BDepartmentalDirectorGeneralQualification) :
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
     Section19A18BOfficeQualificationMatches q .directorGeneralCommunications18B =
       q.isDirectorGeneralCommunicationsAndDigitalTechnologies := rfl
+
+/-- A fully qualified departmental office-holder satisfies the
+corresponding reporting-office qualification for each of the five routes. -/
+example :
+    Section19A18BOfficeQualificationMatches
+      { isDirectorGeneralHealth := True
+        isDirectorGeneralSocialDevelopment := True
+        isDirectorGeneralBasicEducation := True
+        isDirectorGeneralHigherEducationAndTraining := True
+        isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+      .directorGeneralHealth18B ∧
+    Section19A18BOfficeQualificationMatches
+      { isDirectorGeneralHealth := True
+        isDirectorGeneralSocialDevelopment := True
+        isDirectorGeneralBasicEducation := True
+        isDirectorGeneralHigherEducationAndTraining := True
+        isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+      .directorGeneralSocialDevelopment18B ∧
+    Section19A18BOfficeQualificationMatches
+      { isDirectorGeneralHealth := True
+        isDirectorGeneralSocialDevelopment := True
+        isDirectorGeneralBasicEducation := True
+        isDirectorGeneralHigherEducationAndTraining := True
+        isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+      .directorGeneralBasicEducation18B ∧
+    Section19A18BOfficeQualificationMatches
+      { isDirectorGeneralHealth := True
+        isDirectorGeneralSocialDevelopment := True
+        isDirectorGeneralBasicEducation := True
+        isDirectorGeneralHigherEducationAndTraining := True
+        isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+      .directorGeneralHigherEducation18B ∧
+    Section19A18BOfficeQualificationMatches
+      { isDirectorGeneralHealth := True
+        isDirectorGeneralSocialDevelopment := True
+        isDirectorGeneralBasicEducation := True
+        isDirectorGeneralHigherEducationAndTraining := True
+        isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+      .directorGeneralCommunications18B := by
+  simp [Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 
 /-- A qualification for Social Development cannot stand in for the
 departmental Director-General responsible for Health. -/
