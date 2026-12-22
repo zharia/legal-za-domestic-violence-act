@@ -163,7 +163,7 @@ function renderResults(response) {
         if (!passages.length) continue;
         const card = element("article", "framework-card");
         const heading = element("h4", "");
-        heading.textContent = provision.provision_path.join(" · ") + " — " + provision.heading;
+        heading.textContent = provisionTitle(provision);
         card.append(heading);
         for (const passage of passages.slice(0, 3)) {
           const excerpt = element("p", "passage-text framework-excerpt");
@@ -198,7 +198,7 @@ function renderLegalGuidance(guidance) {
     for (const logicalId of section.provisions) {
       const record = guidance.evidence.find((item) => item.logical_id === logicalId);
       if (!record) continue;
-      const button = element("button", "citation-link", record.provision_path.join(" · ") + " — " + record.heading);
+      const button = element("button", "citation-link", (record.provision_path.join(" · ") === record.heading ? record.heading : record.provision_path.join(" · ") + " — " + record.heading));
       button.type = "button";
       button.addEventListener("click", () => showProvision(record.id));
       refs.append(button);
