@@ -3,7 +3,7 @@
 **Date:** 22 December 2026  
 **Application:** [Domestic Violence Act 116 of 1998 reference](https://zharia.github.io/legal-za-domestic-violence-act/)  
 **Source:** `assistant/site/`  
-**Status:** First editorial redesign implemented; deployment verification pending.
+**Status:** First editorial redesign implemented and Pages deployment completed; live visual smoke testing remains outstanding.
 
 ## 1. Design review
 
@@ -51,11 +51,11 @@ The complete 37-unit Act structure remains available through the contents rail, 
 
 The static build continues to copy the page assets and regenerate the corpus/index/manifest from the same repository revision.
 
-## 5. Verification and release gates
+## 5. Verification
 
-The Pages workflow is responsible for running corpus, search, resolver, browser, parity, benchmark and static-artifact tests before publishing. The redesigned site must pass that workflow before it is described as deployed.
+**GitHub Pages workflow run [51134843048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51134843048) completed successfully.** Both `validate-and-build` and `deploy` jobs passed. This includes the static Pages artifact tests, corpus/search/resolver tests, browser-native tests, cross-runtime parity comparison, benchmark evaluation, corpus validation and production artifact/provenance checks. The deployed artifact was built from source commit `11513926f8ad9b3c6b8b94e51986564f5f24f09f`.
 
-The automated checks establish structural and behavioural properties; they do not establish visual quality on every browser/device. A browser-level smoke test should still inspect desktop and mobile layouts, contents navigation, exact-reference search, lexical search, source links, keyboard operation and the project-path URL after deployment.
+The redesign is now published at the project Pages URL above. Automated checks establish structural and behavioural properties; they do not establish visual quality on every browser/device. I have not completed a live browser screenshot/smoke inspection, so I am not claiming final visual acceptance. A browser-level pass should still inspect desktop and mobile layouts, contents navigation, exact-reference search, lexical search, source links, keyboard operation and the project-path URL.
 
 The current corpus remains experimental, not independently legally reviewed and not certified as current. The visual redesign does not alter those legal-status constraints.
 
