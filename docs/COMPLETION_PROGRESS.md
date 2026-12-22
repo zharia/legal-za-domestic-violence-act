@@ -3159,3 +3159,6 @@ Implemented a first correction directly on `main`:
 
 
 The first Pages browser run exposed a packaging omission: the new `legal-extracts.mjs` import was not copied by the static-site builder, causing a same-origin 404 before application readiness. Corrected `assistant/site/build_site.py` to copy and require the helper, added an explicit workflow artifact check, and prioritised definition-bearing results above incidental lexical matches. The failed run is [51159895129](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51159895129); the failure was a missing built asset, not a failed legal-extraction assertion. A fresh exact-head Pages run is pending.
+
+
+The next Chromium run reached the application successfully and passed desktop boot plus the landing-page accessibility scan. It then failed because an older browser assertion still searched for the previous button label (“Read provision and sources”) after the UI action was intentionally renamed to “Open full provision”. Updated the acceptance test to use the new label. This was a stale test selector, not an application runtime failure. A fresh exact-head run is pending.
