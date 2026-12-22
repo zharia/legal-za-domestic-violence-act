@@ -1358,3 +1358,10 @@ Exact-head Lean CI passed in [run 51040846452](https://github.com/zharia/legal-z
 | s 1(1) “Minister”; s 2A(1) | `MinisterQualification` / `IsDvaMinister` in `Definitions.lean`; `ministerResponsibleOn` in `Institutions.lean`; `Section2AMinisterialDesignationDefinitionLink`, `Section2AMinisterialDesignationDefinitionLinked` and `Section2AOtherPersonNotOtherwiseEnumerated` in `WholeAct.lean`. | Both Gazette-designation alternatives; same Minister and same designated person; portfolio effective on designation date; s 2A commencement gate; rejection of non-Minister, pre-commencement use and direct-enumerated person misuse. No actual notice is asserted. |
 
 Exact-head Lean CI passed in [run 51043351530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51043351530) for code commit `f65b8c4600791b33176727c8120deab721062064`. The verification suite also rejects a designation without Gazette publication. Source: Act 14 of 2021 s 2 (Minister definition) and s 4 (s 2A(1)), GG 45824, 28 January 2022, printed pp. 14 and 18; Proclamation R.117 of 2023, GG 48419, 14 April 2023.
+## Section 1 clerk definition → section 6(6)(a) forwarding duty — 22 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “clerk of the court”; s 6(6)(a) | ClerkQualification / IsDvaClerkOfCourt in Definitions.lean; Section6ClerkForwardingDefinitionLink and Section6ClerkForwardingDefinitionLinkedCompliant in WholeAct.lean; source record section-1-institutional-repository-definitions.md. | Qualified-clerk projection; same-qualified-clerk forwarding correspondence; immediate-forwarding duty after final-order issuance; negative unqualified-clerk case. Service duties and s 6(6)(b) repository capture remain distinct. |
+
+The link is limited to the clerk's forwarding duty to the complainant's chosen police station. It does not assert that the clerk personally performs either party-service event, and it does not treat the repository capture duty as evidence that s 6A has commenced.
