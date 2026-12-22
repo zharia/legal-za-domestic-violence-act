@@ -286,6 +286,8 @@ structure Section19ARegulationScopeFacts where
   regulationNecessaryOrRequiredForImplementation : Prop
   submittedToParliamentWithinTwelveMonths : Prop
   failureAndReasonsReportedByDeadline : Prop
+  laterReportIntervalsDeterminedByParliament : Prop
+  reportsAtEachParliamentDeterminedIntervalSubmitted : Prop
   laterSubmittedToParliament : Prop
   thereafterMade : Prop
 
@@ -293,7 +295,9 @@ def Section19ARegulationDutySatisfied
     (f : Section19ARegulationScopeFacts) : Prop :=
   f.regulationNecessaryOrRequiredForImplementation →
     (f.submittedToParliamentWithinTwelveMonths ∨
-      f.failureAndReasonsReportedByDeadline)
+      (f.failureAndReasonsReportedByDeadline ∧
+        (f.laterReportIntervalsDeterminedByParliament →
+          f.reportsAtEachParliamentDeterminedIntervalSubmitted)))
 
 theorem section19a_regulation_reporting_is_scope_conditioned
     (f : Section19ARegulationScopeFacts)
@@ -307,6 +311,35 @@ theorem section19a_late_regulations_may_be_made_after_submission
     (f : Section19ARegulationScopeFacts)
     (h : f.laterSubmittedToParliament ∧ f.thereafterMade) :
     f.laterSubmittedToParliament ∧ f.thereafterMade := h
+
+/-- Section 19A(2)(b)'s reporting route is performed by the Minister defined
+in section 1; the represented Minister must be the same office-holder as the
+person responsible for the report. -/
+structure Section19ARegulationReportingDefinitionLink where
+  qualification : MinisterQualification
+  facts : Section19ARegulationScopeFacts
+  sameMinisterAsResponsibleMinister : Prop
+
+def Section19ARegulationReportingDefinitionLinkedCompliant
+    (link : Section19ARegulationReportingDefinitionLink) : Prop :=
+  Section19ARegulationDutySatisfied link.facts ∧
+    link.sameMinisterAsResponsibleMinister ∧
+    IsDvaMinister link.qualification
+
+theorem section19a_regulation_reporting_requires_statutory_minister
+    (link : Section19ARegulationReportingDefinitionLink)
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
+    IsDvaMinister link.qualification :=
+  h.2.2
+
+theorem section19a_regulation_reporting_preserves_continuing_reports
+    (link : Section19ARegulationReportingDefinitionLink)
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link)
+    (scope : link.facts.regulationNecessaryOrRequiredForImplementation)
+    (late : ¬ link.facts.submittedToParliamentWithinTwelveMonths)
+    (intervals : link.facts.laterReportIntervalsDeterminedByParliament) :
+    link.facts.reportsAtEachParliamentDeterminedIntervalSubmitted :=
+  (h.1 scope).resolve_left (fun timely => False.elim (late timely)) |>.2 intervals
 
 
 /-- Section 19A(1)(b) assigns the failure-report duty for section 18A
