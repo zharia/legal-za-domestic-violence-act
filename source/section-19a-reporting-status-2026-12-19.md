@@ -131,3 +131,14 @@ This statement is not treated as a substitute for the exact parliamentary paper,
 ### 4.6 Statutory terminology correction in the 2026 question papers
 
 Question Papers 10 and 11 describe the matter as “directives of section 19A and section 18B”. That phrasing is not a precise statement of the Act. Section 19A does not confer a directive-issuing power; it regulates submission of the section 18A/18B directives and the Ministerial/DG failure-report duties. The substantive directives are issued under section 18A and section 18B; section 19A governs their parliamentary submission and the consequences/reporting of failure. The repository's formal model follows the Act's allocation of powers, not the question papers' shorthand.
+
+
+## 7. Section 19A(1)(b) — section 1 Director-General identity link (22 December 2026)
+
+The existing temporal model and source review above are now connected to the section 1 definition for the Justice Director-General responsible for section 18A directives. `Section19A18AReportingDefinitionLink` in `DomesticViolence/Sanctions.lean` requires the same person represented by the s 18A reporting office to satisfy `DirectorGeneralQualification` / `IsDvaDirectorGeneral`. Its linked-compliance predicate retains the conditional initial failure-report duty; it does not turn the failure trigger into an assumption that the office missed the deadline.
+
+The new verification cases preserve the 25 January 2023 submission deadline and the before-end-of-February 2023 reporting boundary, verify the six distinct directive-reporting offices and s 18A allocation, project the statutory office qualification, and reject an unqualified actor. They also preserve the distinction between late submission/issuance validity and the independent failure-report duty.
+
+The reporting date field's 28 February 2023 value is a calendar boundary representation only. The statutory words are “before the end of the month”; operational compliance is tested against the instant before 1 March 2023, not by treating the whole of 28 February as an automatically compliant reporting window.
+
+This does not establish actual submission, non-submission, an initial failure report, or any subsequent Parliament-determined reporting interval. C6 remains open until primary records are located for each relevant office.
