@@ -2675,3 +2675,21 @@ Added `source/section-1-new-definitions-minister-through-sexual-harassment-exact
 Added `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md` and updated the section 1 statutory collation and A1 master ledger. Compared four definitions inserted by Act 14/2021 s 2 against the enacted Gazette wording and current transcription: “social worker”, “spiritual abuse”, “third party actor” and “weapon”. All four match; no transcription correction was required. The record preserves the Social Service Professions Act s 17 reference, three spiritual-abuse routes, third-party actor conditions and both limbs of the weapon definition. Existing page-image coverage for Act 14 s 2 printed pp. 4–18 is relied upon; no fresh image inspection is claimed.
 
 **Dedicated new-definition exact-text collation is now complete: 31/31.** Together with the 24/24 original-definition historical collation, every original and new defined-term identity has a dedicated collation record. This closes only the definition-record subtask, not the complete current s 1(1) token-level check, s 1(2), Act-wide retained-text redline, discrepancy disposition or independent South African legal review. A1 remains OPEN. No Lean source, ontology, executable code or tests changed.
+
+
+### Browser assistant — exact lexical-index projection validation (22 December 2026)
+
+A further cross-runtime integrity review found a remaining gap: existing validation checked posting shape, field names, positive frequencies and referenced provision IDs, but did not establish that the postings were a complete and exact projection of the canonical corpus text. A modified index could therefore omit terms, duplicate rows, inflate frequencies or introduce fabricated terms while passing the previous structural checks.
+
+Implemented on `main`:
+
+- Python `assistant/search/search_engine.py` reconstructs expected token frequencies from each provision's heading, provision path and body text, then compares the complete sorted posting map before search.
+- Browser `assistant/browser/search-client.mjs` applies the same corpus-derived projection check before enabling search.
+- Added Python and Node tests for omitted tokens, duplicate posting rows, inflated frequencies and fabricated tokens.
+- Updated the assistant README and browser implementation plan to describe this stronger integrity boundary.
+
+Commits: `88a68b1` (Python validation), `9e5f434` (Python tests), `a5c54a7` (browser validation), `e3ecaca` (browser tests). Documentation commits follow.
+
+**Verification status:** implementation and mirrored regression tests are committed. The GitHub workflow-run lookup has not yet returned a run for the exact latest commit, so no passing CI result is claimed in this entry. The next acceptance check is the exact-head Assistant corpus workflow, including the corpus build, Python tests, Node tests and deterministic double-build comparison.
+
+**Scope and legal status:** no seed text or legal assertion was changed. The corpus remains experimental, not independently reviewed and not currentness-certified. This integrity check does not close A1/A2 or authorise production use.
