@@ -129,6 +129,23 @@ inductive Section4ASubmissionWindow
   | whileInterimOrFinalOrderInForce
   deriving DecidableEq, Repr
 
+/-- Section 4A(2): the filing channel is either delivery to the clerk of
+the court or electronic submission to an electronic address of that court. -/
+inductive Section4ALodgement
+  | withCourtClerk
+  | electronicCourtAddress
+  deriving DecidableEq, Repr
+
+structure Section4ALodgementFacts where
+  route : Section4ALodgement
+  lodgedWithCourtClerk : Prop
+  submittedToCourtElectronicAddress : Prop
+
+def Section4ALodgementCompliant (f : Section4ALodgementFacts) : Prop :=
+  match f.route with
+  | .withCourtClerk => f.lodgedWithCourtClerk
+  | .electronicCourtAddress => f.submittedToCourtElectronicAddress
+
 structure Section4AApplicationFacts where
   complainantAndRespondentShareJointResidence : Prop
   submissionWindow : Section4ASubmissionWindow
@@ -138,6 +155,7 @@ structure Section4AApplicationFacts where
   interimOrFinalOrderInForce : Prop
   prescribedFormAndManner : Prop
   courtHasJurisdiction : Prop
+  lodgement : Section4ALodgementFacts
 
 def Section4AWindowPermitted (f : Section4AApplicationFacts) : Prop :=
   match f.submissionWindow with
@@ -151,16 +169,21 @@ def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
     Section4AWindowPermitted f ∧
     f.prescribedFormAndManner ∧ f.courtHasJurisdiction
 
+/-- Section 4A(2): an otherwise eligible application is procedurally lodged
+only when the selected statutory filing channel was actually used. -/
+def Section4AApplicationLodgementCompliant
+    (f : Section4AApplicationFacts) : Prop :=
+  Section4AApplicationPermitted f ∧
+    Section4ALodgementCompliant f.lodgement
+
+theorem section4a_application_must_use_selected_lodgement_route
+    (f : Section4AApplicationFacts)
+    (h : Section4AApplicationLodgementCompliant f) :
+    Section4ALodgementCompliant f.lodgement := h.2
+
 theorem section4a_application_requires_joint_residence
     (f : Section4AApplicationFacts) (h : Section4AApplicationPermitted f) :
     f.complainantAndRespondentShareJointResidence := h.1
-
-/-- Section 4A(2): the application uses either clerk filing or the court's
-electronic address. -/
-inductive Section4ALodgement
-  | withCourtClerk
-  | electronicCourtAddress
-  deriving DecidableEq, Repr
 
 /-- Section 4A(3): supporting affidavits from persons with knowledge may
 accompany the application; they are not made a universal precondition. -/
