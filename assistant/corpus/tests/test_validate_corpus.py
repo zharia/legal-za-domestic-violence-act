@@ -12,7 +12,7 @@ from validate_corpus import validate_data
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SCHEMA = json.loads((ROOT / "schema" / "corpus.schema.json").read_text(encoding="utf-8"))
-CORPUS = json.loads((ROOT / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
+CORPUS = json.loads((ROOT / "seed" / "dva-full-act-comparison.json").read_text(encoding="utf-8"))
 
 
 class CorpusValidationTests(unittest.TestCase):
