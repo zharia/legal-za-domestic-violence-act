@@ -9676,4 +9676,60 @@ example :
   simp [Section19ARegulationReportingDefinitionLinkedCompliant,
     Section19ARegulationDutySatisfied]
 
+
+/-- Section 4A(9): an application with no safety-monitoring notice issued
+does not require fictitious notice or service-return repository records. -/
+example :
+    Section4AClerkAdministrationCompliant
+      { applicationOutcomeNotified := True
+        noticeIssued := False
+        noticeServedOnRespondent := False
+        respondentReturnOfServiceReceived := False
+        stationCommanderReturnOfServiceReceived := False
+        complainantNotifiedOfService := False
+        certifiedNoticeCopyForwardedToComplainant := False
+        applicationCaptured := True
+        noticeCaptured := False
+        respondentReturnOfServiceCaptured := False
+        stationCommanderReturnOfServiceCaptured := False
+        otherPrescribedInformationCaptured := True } := by
+  simp [Section4AClerkAdministrationCompliant]
+
+/-- Section 4A(9): once a notice is issued, both the notice record and the
+certified copy to the complainant are required. -/
+example :
+    ¬ Section4AClerkAdministrationCompliant
+      { applicationOutcomeNotified := True
+        noticeIssued := True
+        noticeServedOnRespondent := False
+        respondentReturnOfServiceReceived := False
+        stationCommanderReturnOfServiceReceived := False
+        complainantNotifiedOfService := False
+        certifiedNoticeCopyForwardedToComplainant := True
+        applicationCaptured := True
+        noticeCaptured := False
+        respondentReturnOfServiceCaptured := False
+        stationCommanderReturnOfServiceCaptured := False
+        otherPrescribedInformationCaptured := True } := by
+  simp [Section4AClerkAdministrationCompliant]
+
+/-- Section 4A(9): receipt of each service return independently triggers
+capture of that return; complainant notification follows respondent service
+or receipt of the respondent return. -/
+example :
+    Section4AClerkAdministrationCompliant
+      { applicationOutcomeNotified := True
+        noticeIssued := True
+        noticeServedOnRespondent := False
+        respondentReturnOfServiceReceived := True
+        stationCommanderReturnOfServiceReceived := True
+        complainantNotifiedOfService := True
+        certifiedNoticeCopyForwardedToComplainant := True
+        applicationCaptured := True
+        noticeCaptured := True
+        respondentReturnOfServiceCaptured := True
+        stationCommanderReturnOfServiceCaptured := True
+        otherPrescribedInformationCaptured := True } := by
+  simp [Section4AClerkAdministrationCompliant]
+
 end DomesticViolenceAct
