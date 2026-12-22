@@ -28,6 +28,21 @@
       "class": "exact_reference"
     },
     {
+      "id": "temporal-before-commencement",
+      "query": "section 2A",
+      "as_of": "2020-01-01",
+      "expected_top": null,
+      "expected_empty": true,
+      "class": "temporal_negative"
+    },
+    {
+      "id": "temporal-after-commencement",
+      "query": "section 2A",
+      "as_of": "2024-01-01",
+      "expected_top": "DVA-116-1998-s2A-v2023-04-14",
+      "class": "temporal_positive"
+    },
+    {
       "id": "prefix-private-residence",
       "query": "priv resi",
       "expected_top": "DVA-116-1998-s3A-v2023-04-14",
