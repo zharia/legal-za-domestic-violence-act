@@ -2577,3 +2577,19 @@ The latest Lean workflow for the prior main head completed successfully: run [51
 
 
 **Temporal contract correction verified (22 December 2026):** assistant corpus CI [run 51023916930](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51023916930) passed after the cross-field temporal constraints were added. All 19 unit tests passed, the seed validated, and the two independent builds compared byte-for-byte. This closes the exchange-contract temporal-consistency test defect identified in run 51023795336.
+
+
+### Browser assistant — deterministic search engine and benchmark (22 December 2026)
+
+The next engineering increment has been implemented on main.
+
+- Added assistant/search/search_engine.py, a deterministic search executor consuming the built corpus and lexical index. It implements exact section-reference boosts, lexical matching over heading/provision path/body, fixed and documented field weights, stable tie-breaking and score explanations.
+- Added historical-date filtering with conservative semantics: provisions with known commencement after the requested date are excluded; unknown commencement and unknown effective-to boundaries are surfaced as indeterminate warnings. A retrieval hit is never described as proof that a provision was operative on the requested date.
+- Added assistant/search/benchmark.json with four labelled regression cases: exact references for ss 2A, 2B and 3A, plus a lexical private-residence query.
+- Added assistant/search/evaluate_benchmark.py reporting Recall@1, MRR and per-class Recall@1; added six search-engine tests for expected top results, deterministic explanations, pre-commencement exclusion, unknown-end warnings, legal-status propagation, fail-closed contract/limit handling and response-schema conformance.
+- Extended assistant corpus CI to run the search tests and labelled benchmark, and to trigger on assistant/search changes.
+- Updated assistant/README.md, root README and the implementation plan with the engine contract, scoring baseline, invocation, benchmark limitations and deferred vocabulary work.
+
+**Important scope finding:** the current seed contains no defined-terms registry or curated synonym vocabulary. Neither has been invented. The initial search engine supports section references, heading/path matching and lexical body search only. A provenance-backed vocabulary artefact is required before defined-term/synonym search can be claimed.
+
+**Verification:** exact-head CI is pending for the latest search increment; no passing result is claimed until the workflow completes. The four-case fixture is a regression baseline, not a representative relevance evaluation. The corpus remains experimental and all legal-review/currentness restrictions remain in force.
