@@ -308,7 +308,7 @@ Code commits: `85c65da4f289aac3b90283443f197b01422c929f` (conditional duty and a
 
 ## Finding F-17 — section 4A(11) expiry-report submitter was an untyped boolean
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The former expiry-report model used `filedByStationCommanderOrDelegate : Prop`. That boolean asserted a permitted actor but did not encode which office-holder submitted the report. It could not distinguish the station commander from a delegate, nor did the type system prevent an unrelated actor from being asserted as the submitter.
 
@@ -318,4 +318,4 @@ The former expiry-report model used `filedByStationCommanderOrDelegate : Prop`. 
 
 **Primary source:** DVA s 4A(11), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
-Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d` (typed submitter) and `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3` (regressions). Exact-head CI pending; F-17 remains open until the final code/regression head passes.
+Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d` (typed submitter) and `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3` (regressions). The final code/regression head `2261056bd59726d198f6f2c5c479d63b5ea3f8e4` passed [CI run 51172459776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172459776), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. An initial adjacent documentation-comment parse error was inspected and corrected before the final run. F-17 is closed for the typed submitter defect.
