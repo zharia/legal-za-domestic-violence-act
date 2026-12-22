@@ -198,13 +198,11 @@ def Section8ReplacementWarrantDuty
       f.clerkIssuesFurtherWarrant
 
 /-- Section 8(4)-(5): the SAPS response to an alleged breach has two
-exclusive paths. The arrest path requires reasonable suspicion of harm,
-assessed with all four statutory factors; otherwise a prescribed written
-notice and duplicate-original forwarding path applies. -/
-/-- Section 8(4)(b): the assessed suspicion is specifically whether
-the complainant is suffering or may suffer harm as a result of the alleged
-protection-order breach. This avoids reusing a generic suspicion finding
-whose subject could be unrelated to the statutory arrest threshold. -/
+exclusive paths. The arrest assessment specifically concerns whether the
+complainant is suffering or may suffer harm as a result of the alleged
+protection-order breach and must take all four statutory factors into
+account. If the SAPS member considers the grounds insufficient, the
+prescribed written-notice and duplicate-original forwarding path applies. -/
 structure Section8HarmSuspicionAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
