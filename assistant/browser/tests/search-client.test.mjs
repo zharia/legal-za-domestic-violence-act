@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test, before } from "node:test";
 import { createSearchClient, loadSearchClient } from "../search-client.mjs";
@@ -119,19 +120,67 @@ test("browser client validates request limits and dates", async () => {
   await assert.rejects(() => client.search({ contract_version: "1.0.0", request_id: "x", query: "x", as_of: "2024-02-31" }), /calendar date/);
 });
 
-test("asset loader fetches only same-origin corpus and index assets", async () => {
+test("asset loader resolves and verifies immutable assets through the manifest", async () => {
   const urls = [];
+  const corpusText = JSON.stringify(corpus);
+  const indexText = JSON.stringify(index);
+  const digest = (value) => createHash("sha256").update(value, "utf8").digest("hex");
+  const manifest = {
+    manifest_version: "1.1.0",
+    asset_contract_version: "1.0.0",
+    corpus_version: corpus.corpus_version,
+    assets: {
+      corpus: {
+        path: "releases/" + "a".repeat(64) + "/corpus.json",
+        sha256: digest(corpusText),
+        size_bytes: Buffer.byteLength(corpusText),
+        corpus_version: corpus.corpus_version,
+      },
+      search_index: {
+        path: "releases/" + "a".repeat(64) + "/search-index.json",
+        sha256: digest(indexText),
+        size_bytes: Buffer.byteLength(indexText),
+        corpus_version: index.corpus_version,
+      },
+    },
+  };
   const fakeFetch = async (url) => {
-    urls.push(String(url));
-    const value = String(url).endsWith("corpus.json") ? corpus : index;
-    return { ok: true, json: async () => value };
+    const value = String(url);
+    urls.push(value);
+    if (value.endsWith("/manifest.json")) return { ok: true, json: async () => manifest };
+    if (value.endsWith("/corpus.json")) return { ok: true, text: async () => corpusText };
+    if (value.endsWith("/search-index.json")) return { ok: true, text: async () => indexText };
+    return { ok: false };
   };
   const loaded = await loadSearchClient({ baseUrl: "https://example.test/legal/assets", fetchImpl: fakeFetch });
   const response = await loaded.search({ contract_version: "1.0.0", request_id: "load", query: "section 3A" });
   assert.equal(response.results[0].provision_id, "DVA-116-1998-s3A-v2023-04-14");
-  assert.equal(urls.length, 2);
+  assert.equal(urls.length, 3);
   assert.ok(urls.every((url) => url.startsWith("https://example.test/legal/assets/")));
-  assert.ok(urls.every((url) => !url.includes("section%203A")));
+  assert.ok(urls.some((url) => url.endsWith("/manifest.json")));
+  assert.ok(urls.some((url) => url.includes("/releases/") && url.endsWith("/corpus.json")));
+  assert.ok(!urls.some((url) => url.includes("section%203A")));
+});
+
+test("asset loader rejects corrupted immutable assets", async () => {
+  const corpusText = JSON.stringify(corpus);
+  const indexText = JSON.stringify(index);
+  const manifest = {
+    manifest_version: "1.1.0",
+    asset_contract_version: "1.0.0",
+    corpus_version: corpus.corpus_version,
+    assets: {
+      corpus: { path: "release/corpus.json", sha256: "0".repeat(64), size_bytes: Buffer.byteLength(corpusText), corpus_version: corpus.corpus_version },
+      search_index: { path: "release/search-index.json", sha256: createHash("sha256").update(indexText).digest("hex"), size_bytes: Buffer.byteLength(indexText), corpus_version: index.corpus_version },
+    },
+  };
+  const fakeFetch = async (url) => String(url).endsWith("/manifest.json")
+    ? { ok: true, json: async () => manifest }
+    : { ok: true, text: async () => String(url).endsWith("/corpus.json") ? corpusText : indexText };
+  await assert.rejects(
+    () => loadSearchClient({ baseUrl: "https://example.test/assets/", fetchImpl: fakeFetch }),
+    /checksum does not match/,
+  );
 });
 
 test("browser provision resolver returns exact text and linked provenance", () => {
