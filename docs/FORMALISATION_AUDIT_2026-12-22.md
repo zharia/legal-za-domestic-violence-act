@@ -178,9 +178,9 @@ Code commits:
 The initial immediate-handoff correction passed exact-head CI in run 51169497702. The subsequent F-11 expansion below remains pending exact-head CI.
 
 
-## Finding F-09 — section 4A(9) repository capture required records that may not exist
+## Finding F-11 — section 4A(9) repository capture required records that may not exist
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The former `Section4AClerkAdministrationCompliant` predicate required a notice record, a return-of-service record and station-commander service capture unconditionally. Section 4A(9)(b), however, requires repository capture of the application, a notice where one has been issued, and returns of service where those returns exist. A compliant application that the court declines to grant must not be forced to invent a notice or service-return record. The previous model also conflated service on the respondent with receipt of a return of service, although s 4A(9)(a)(ii) makes either event a trigger for complainant notification.
 
@@ -217,3 +217,24 @@ F-10 is closed for this conditional-entry execution gateway; the exact code/regr
 - **F-11:** the initial immediate-handoff sub-correction passed [CI run 51169497702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169497702). The expanded head `248c8c9fc6572108112fe8cc06fee0045a28fc93` is pending [CI run 51169968544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169968544).
 
 F-09 and F-10 are closed for their scoped defects. F-11's expanded code is pending exact-head verification. These closures do not close the remaining section 8/4A review or F-02 through F-05. They do not close the remaining section 8 or section 4A review, nor the wider F-02 through F-05 assurance limitations.
+
+
+## Finding F-12 — section 8 breach response did not bind suspicion to the statutory harm or fully specify the notice route
+
+**Severity: High — corrected in code, regression-tested and exact-head CI-verified.**
+
+The former section 8(4) model reused a generic `ReasonableSuspicionAssessment`. It did not encode what the suspicion was about: whether the complainant is suffering or may suffer harm as a result of the alleged protection-order breach. The insufficient-grounds branch also carried no decision-maker identity, and the predicate could accept the arrest and notice actions together. The notice content was represented by broad summary propositions, leaving the statutory particulars insufficiently explicit.
+
+**Correction:** introduced `Section8HarmSuspicionAssessment`, whose operative proposition is specifically the reasonable suspicion of complainant harm resulting from the alleged breach and whose decision-maker is the SAPS member. The insufficient-grounds opinion is separately attributed to the SAPS member. The two response routes are exclusive at both the assessment and action levels: the arrest route requires immediate arrest and no written notice; the fallback requires no arrest and the prescribed notice. The notice model now separately represents prescribed form, respondent name/residential and work addresses/occupation or status, court and appearance date/time, the section 17(1)(a) charge, the member's signed certificate confirming handoff and explanation, immediate handoff, and immediate duplicate-original forwarding to the clerk.
+
+**Regressions:** positive targeted-harm arrest route; negative wrong-actor suspicion; negative wrong-actor insufficient-grounds opinion; negative simultaneous arrest and notice; retained positive and negative immediate-notice timing tests; and the four-factor assessment projection.
+
+**Primary source:** DVA s 8(4)(b)–(d) and s 8(5), as substituted by Act 14 of 2021 s 14(b), GG 45824, printed pp. 48–50. The official Justice consolidation states the harm-as-result-of-alleged-breach threshold, four mandatory factors, immediate arrest, and the detailed prescribed notice contents. See [official consolidated Act, s 8](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9) and `source/section-8-exact-gazette-collation.md`.
+
+Code commits:
+- `5dc05ae40a23630377fca7ff01287af4acb69971` — dedicated harm assessment and SAPS attribution.
+- `d709e0a3dce67e598ca31c31d6e906695d24dc90` — complete notice particulars and exclusive paths.
+- `248c8c9fc6572108112fe8cc06fee0045a28fc93` — regression coverage.
+- `5b43b658e334265d928fc818ffd52daa7d6ddc89` — Lean documentation-comment correction.
+
+The final exact-head run [51170033338](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51170033338) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. Earlier exact-head attempts failed on an adjacent Lean documentation-comment parse error; the comment was consolidated and the final exact-head run passed. F-12 is closed for the identified section 8(4)–(5) semantic gaps. This does not close the whole of section 8 or the wider F-02 through F-05 assurance findings.
