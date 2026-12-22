@@ -565,6 +565,7 @@ example :
             relevantFactorsConsidered := True
             reasonsRecorded := False }
         decisionMaker := .sapsMember
+        assessmentMade := True
         reasonablyPossible := False } := by
   simp [ReasonablenessAssessment.Valid, ReasonablenessAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported]
@@ -6397,6 +6398,34 @@ namespace DomesticViolenceAct
 
 /-! ## Section 2: assistance is unconditional; notice/explanation are conditional -/
 
+/-- A qualified actor's negative reasonableness conclusion is a completed
+assessment and may activate the statutory impossibility exception. -/
+example :
+    ReasonablenessAssessment.Determined
+      { basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .sapsMember
+        assessmentMade := True
+        reasonablyPossible := False } := by
+  simp [ReasonablenessAssessment.Determined]
+
+/-- Merely naming an authorised actor is insufficient: the assessment must
+actually have been made before the conditional notice route can be relied on. -/
+example :
+    ¬ ReasonablenessAssessment.Determined
+      { basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .sapsMember
+        assessmentMade := False
+        reasonablyPossible := False } := by
+  simp [ReasonablenessAssessment.Determined]
+
 example :
     let assessment : Section2AssistanceAssessment :=
       { responseTimingSatisfied := True
@@ -6409,6 +6438,7 @@ example :
                        relevantFactorsConsidered := True
                        reasonsRecorded := False }
             decisionMaker := .sapsMember
+            assessmentMade := True
             reasonablyPossible := False }
         noticeHandedToComplainant := False
         noticeInChosenOfficialLanguage := False
@@ -6418,6 +6448,7 @@ example :
                        relevantFactorsConsidered := True
                        reasonsRecorded := False }
             decisionMaker := .sapsMember
+            assessmentMade := True
             reasonablyPossible := False }
         noticeContentExplained := False
         remediesExplained := False
@@ -6439,6 +6470,7 @@ example :
                 relevantFactorsConsidered := False
                 reasonsRecorded := False }
             decisionMaker := .sapsMember
+            assessmentMade := True
             reasonablyPossible := False }
         noticeHandedToComplainant := False
         noticeInChosenOfficialLanguage := False
@@ -6449,6 +6481,7 @@ example :
                 relevantFactorsConsidered := False
                 reasonsRecorded := False }
             decisionMaker := .sapsMember
+            assessmentMade := True
             reasonablyPossible := False }
         noticeContentExplained := False
         remediesExplained := False
