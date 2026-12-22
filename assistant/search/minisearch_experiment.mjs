@@ -80,6 +80,8 @@ async function evaluateBaseline() {
   let reciprocalRank = 0;
   let negative = 0;
   let falsePositives = 0;
+  let temporalConstraints = 0;
+  let temporalConstraintPasses = 0;
   const byClass = {};
   const rows = [];
 
@@ -102,6 +104,10 @@ async function evaluateBaseline() {
       negative += 1;
       passed = ids.length === 0;
       falsePositives += Number(!passed);
+    } else if (item.expected_excluded) {
+      temporalConstraints += 1;
+      passed = !ids.includes(item.expected_excluded);
+      temporalConstraintPasses += Number(passed);
     } else {
       positive += 1;
       rank = ids.indexOf(item.expected_top) >= 0 ? ids.indexOf(item.expected_top) + 1 : null;
@@ -116,6 +122,7 @@ async function evaluateBaseline() {
       class: item.class,
       query: item.query,
       expected_top: item.expected_top ?? null,
+      expected_excluded: item.expected_excluded ?? null,
       actual_top: ids[0] ?? null,
       expected_rank: rank,
       passed,
@@ -133,6 +140,7 @@ async function evaluateBaseline() {
     recall_at_5: positive ? Number((hitsAt5 / positive).toFixed(4)) : 0,
     mrr: positive ? Number((reciprocalRank / positive).toFixed(4)) : 0,
     false_positive_rate: negative ? Number((falsePositives / negative).toFixed(4)) : 0,
+    temporal_exclusion_pass_rate: temporalConstraints ? Number((temporalConstraintPasses / temporalConstraints).toFixed(4)) : null,
     by_class_pass_rate: Object.fromEntries(Object.entries(byClass).sort().map(([key, values]) => [
       key, Number((values.filter(Boolean).length / values.length).toFixed(4)),
     ])),
@@ -155,6 +163,8 @@ function evaluate(name, mini, options) {
   let reciprocalRank = 0;
   let negative = 0;
   let falsePositives = 0;
+  let temporalConstraints = 0;
+  let temporalConstraintPasses = 0;
   const byClass = {};
   const rows = [];
 
@@ -178,6 +188,10 @@ function evaluate(name, mini, options) {
       negative += 1;
       passed = ids.length === 0;
       falsePositives += Number(!passed);
+    } else if (item.expected_excluded) {
+      temporalConstraints += 1;
+      passed = !ids.includes(item.expected_excluded);
+      temporalConstraintPasses += Number(passed);
     } else {
       positive += 1;
       rank = ids.indexOf(item.expected_top) >= 0 ? ids.indexOf(item.expected_top) + 1 : null;
@@ -192,6 +206,7 @@ function evaluate(name, mini, options) {
       class: item.class,
       query: item.query,
       expected_top: item.expected_top ?? null,
+      expected_excluded: item.expected_excluded ?? null,
       actual_top: ids[0] ?? null,
       expected_rank: rank,
       passed,
@@ -209,6 +224,7 @@ function evaluate(name, mini, options) {
     recall_at_5: positive ? Number((hitsAt5 / positive).toFixed(4)) : 0,
     mrr: positive ? Number((reciprocalRank / positive).toFixed(4)) : 0,
     false_positive_rate: negative ? Number((falsePositives / negative).toFixed(4)) : 0,
+    temporal_exclusion_pass_rate: temporalConstraints ? Number((temporalConstraintPasses / temporalConstraints).toFixed(4)) : null,
     by_class_pass_rate: Object.fromEntries(Object.entries(byClass).sort().map(([key, values]) => [
       key, Number((values.filter(Boolean).length / values.length).toFixed(4)),
     ])),
