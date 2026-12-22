@@ -271,11 +271,44 @@ export async function loadSearchClient({ baseUrl, fetchImpl = globalThis.fetch }
     throw new Error("corpus assets must be loaded from the application origin");
   }
   if (!base.pathname.endsWith("/")) base.pathname += "/";
+  const manifestResponse = await fetchImpl(new URL("manifest.json", base), { credentials: "same-origin" });
+  if (!manifestResponse.ok) throw new Error("unable to load legal knowledge manifest");
+  const manifest = await manifestResponse.json();
+  if (manifest?.manifest_version !== "1.1.0" || manifest?.asset_contract_version !== "1.0.0") {
+    throw new Error("unsupported legal knowledge manifest or asset contract version");
+  }
+  const corpusAsset = manifest.assets?.corpus;
+  const indexAsset = manifest.assets?.search_index;
+  for (const [name, asset] of [["corpus", corpusAsset], ["search index", indexAsset]]) {
+    if (!asset || typeof asset.path !== "string" || !asset.path || asset.path.startsWith("/") ||
+        asset.path.split("/").includes("..") || !/^[a-f0-9]{64}$/.test(asset.sha256) ||
+        !Number.isSafeInteger(asset.size_bytes) || asset.size_bytes < 1) {
+      throw new Error(`invalid ${name} asset descriptor in manifest`);
+    }
+  }
   const [corpusResponse, indexResponse] = await Promise.all([
-    fetchImpl(new URL("corpus.json", base), { credentials: "same-origin" }),
-    fetchImpl(new URL("search-index.json", base), { credentials: "same-origin" }),
+    fetchImpl(new URL(corpusAsset.path, base), { credentials: "same-origin" }),
+    fetchImpl(new URL(indexAsset.path, base), { credentials: "same-origin" }),
   ]);
-  if (!corpusResponse.ok || !indexResponse.ok) throw new Error("unable to load static legal corpus assets");
-  const [corpus, index] = await Promise.all([corpusResponse.json(), indexResponse.json()]);
+  if (!corpusResponse.ok || !indexResponse.ok) throw new Error("unable to load versioned legal corpus assets");
+  const [corpusText, indexText] = await Promise.all([corpusResponse.text(), indexResponse.text()]);
+  for (const [name, content, asset] of [
+    ["corpus", corpusText, corpusAsset],
+    ["search index", indexText, indexAsset],
+  ]) {
+    if (new TextEncoder().encode(content).byteLength !== asset.size_bytes) {
+      throw new Error(`${name} asset size does not match manifest`);
+    }
+    if (await sha256Hex(content) !== asset.sha256) {
+      throw new Error(`${name} asset checksum does not match manifest`);
+    }
+  }
+  const corpus = JSON.parse(corpusText);
+  const index = JSON.parse(indexText);
+  if (corpus.corpus_version !== manifest.corpus_version ||
+      corpus.corpus_version !== corpusAsset.corpus_version ||
+      index.corpus_version !== indexAsset.corpus_version) {
+    throw new Error("manifest, corpus and index versions do not match");
+  }
   return createSearchClient(corpus, index);
 }
