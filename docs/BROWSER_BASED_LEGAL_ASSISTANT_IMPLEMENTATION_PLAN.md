@@ -415,7 +415,7 @@ This resolves the hosting target left open by the initial repository reconnaissa
 
 **Revised Sprint 0 finding:** the integration surface is framework-neutral browser modules plus generated JSON assets; the hosting target is now known (GitHub Pages). The application entry point and asset layout are now established without a framework rewrite. Browser-level end-to-end testing against a project-path HTTP mount, deployment environment configuration and visual/accessibility review remain outstanding.
 
-**Release boundary:** GitHub Pages makes the deployed site public. The current three-provision corpus remains experimental, not independently legally reviewed and not currentness-certified. A functioning public assistant remains blocked by legal review and source-readiness gates. The decision to use Pages is not permission to present provisional material as verified operative law.
+**Release boundary:** GitHub Pages makes the deployed site public. The full-Act comparison corpus remains experimental, not independently legally reviewed and not currentness-certified. A functioning public assistant remains blocked by legal review and source-readiness gates. The decision to use Pages is not permission to present provisional material as verified operative law.
 
 
 
