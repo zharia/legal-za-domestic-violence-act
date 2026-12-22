@@ -141,6 +141,8 @@ Proclamation R.117 expressly fixes 14 April 2023 as the commencement date for Ac
 
 Source audit: `source/section-6a-commencement-status-update-2026-12-20.md`; also `source/act14-2021-sections-9-to-18-amendment-audit.md`.
 
+**Follow-up source check (22 December 2026):** a further targeted search of the official Justice and South African Government domains for a section 6A commencement proclamation located no later instrument. The official R.117/2023 Gazette remains explicit that 14 April 2023 commencement excludes section 6A. Current official consolidated material continues to label the section's commencement as “to be proclaimed”. This is an updated bounded negative search, not proof that no later proclamation exists. No effective date has been assigned.
+
 ## U-056 — Transitional application to pending DVA proceedings requires legal qualification (20 December 2026)
 
 **Severity:** High  
