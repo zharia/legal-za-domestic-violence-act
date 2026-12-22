@@ -42,6 +42,24 @@ class CorpusValidationTests(unittest.TestCase):
         corpus["currentness_certified"] = True
         self.assertTrue(any("currentness_certified cannot be true" in error for error in validate_data(SCHEMA, corpus)))
 
+    def test_section_2a_text_matches_gazette_collation(self):
+        source = (ROOT / "source" / "sections-2a-2b-exact-gazette-collation.md").read_text(encoding="utf-8")
+        normalized = source.replace("**", "")
+        provision = next(item for item in CORPUS["provisions"] if item["logical_id"].endswith("s2A"))
+        self.assertIn(provision["text"], normalized)
+
+    def test_section_2b_text_matches_gazette_collation(self):
+        source = (ROOT / "source" / "sections-2a-2b-exact-gazette-collation.md").read_text(encoding="utf-8")
+        normalized = source.replace("**", "")
+        provision = next(item for item in CORPUS["provisions"] if item["logical_id"].endswith("s2B"))
+        self.assertIn(provision["text"], normalized)
+
+    def test_section_3a_text_matches_gazette_collation(self):
+        source = (ROOT / "source" / "section-3a-exact-gazette-collation.md").read_text(encoding="utf-8")
+        normalized = source.replace("> ", "").replace("**", "")
+        provision = next(item for item in CORPUS["provisions"] if item["logical_id"].endswith("s3A"))
+        self.assertIn(provision["text"], normalized)
+
 
 if __name__ == "__main__":
     unittest.main()
