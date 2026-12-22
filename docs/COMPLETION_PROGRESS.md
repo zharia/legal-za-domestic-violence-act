@@ -2927,3 +2927,5 @@ The earlier usability correction documented the three-provision preview and its 
 
 
 **Pages deployment completed — 22 December 2026:** exact-head Pages workflow [51047112168](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51047112168) completed successfully. Both validation/build and deploy jobs passed. The uploaded artifact was built from source revision `7ffb5f93761cba897a3eb07e8a60a1298a0672fb`, corpus version `0.2.0`, 37 provisions, manifest SHA-256 `7b6887a3e6a895980b3edc480223aa479f29a554c4af9dda29e4257c18b3c030`. Published URL: https://zharia.github.io/legal-za-domestic-violence-act/ . The Pages deployment action reported success; a separate live browser fetch was not available in this verification environment, so no claim of visual/browser smoke testing is made.
+
+The same exact-head run validated 4 source records, 37 provision units and 3 legal events. The ten-case labelled fixture produced Recall@1 1.0 and MRR 1.0 across nine positive cases, with false-positive rate 0.0 on its single unrelated-domain negative. These figures describe only this small regression fixture; they are not a general search-quality evaluation.
