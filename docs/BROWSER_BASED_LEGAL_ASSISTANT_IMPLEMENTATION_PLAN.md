@@ -394,3 +394,8 @@ Node.js 22 tests cover exact section lookup, lexical lookup, deterministic outpu
 ### Search-index integrity hardening (22 December 2026)
 
 The Python reference engine and browser-native adapter now verify that the lexical postings are the exact deterministic projection of the canonical provision headings, paths and body text. This supplements the existing corpus/index version, document-set, text-hash, logical-ID, legal-review and temporal-metadata checks. Missing tokens, fabricated tokens, duplicate posting rows and altered frequencies fail closed before retrieval. Mirrored Python and Node regression tests cover each corruption class. This is an integrity control, not a legal review or a retrieval-quality claim. Exact-head Assistant corpus CI run [51032507366](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51032507366) passed on the implementation commit. It passed 19 corpus tests, 15 Python search tests and 9 browser-client tests, plus corpus validation, the five-case regression benchmark and deterministic two-build comparison.
+
+
+### Cross-runtime conformance harness (22 December 2026)
+
+A shared six-request fixture now exercises Python and browser JavaScript against the same built corpus/index assets. CI compares complete response JSON values, including score, ordering, explanations, status metadata and warnings. The harness is intended to detect semantic drift between the reference and browser implementations; it does not establish legal correctness or general retrieval quality. Implementation commit: `68870b3`. Exact-head CI verification pending.
