@@ -1312,3 +1312,14 @@ The links apply the defined-term qualification only when the corresponding actor
 | s 1(1) same definitions; s 6(5); s 13(1)(a) | Respondent and complainant service are separate typed events; each selected actor is independently linked to the relevant section 1 qualification. The administration predicate now requires the statutory authorised-actor condition. | Section6FinalOrderServiceDefinitionLink; Section6FinalOrderServiceDefinitionLinkedCompliant in WholeAct.lean; Section6FinalOrderAdministrationCompliant in FinalOrders.lean | Missing authorised-actor condition rejected; complainant peace-officer qualification/identification projection. |
 
 The link records include explicit event-correspondence propositions because a role label or aggregate “served by authorised actor” flag is not itself evidence of which actor performed which service event. The model treats the statutory qualifications as evidenced inputs; it does not import the external Acts' substantive appointment/qualification law.
+
+
+### Section 1 peace-officer definition → section 3 arrest and assistance — 22 December 2026
+
+| DVA provision | Source-to-consumer connection | Lean model | Regression coverage |
+|---|---|---|---|
+| s 1(1) “peace officer”; s 3(1) | The attending officer exercising discretionary arrest is tied to the incorporated peace-officer qualification; the reasonable-suspicion threshold remains distinct. | Section3ArrestDefinitionLink; Section3MayArrestDefinitionLinkedPermitted in WholeAct.lean | Positive qualification projection; negative unqualified-officer case. |
+| s 1(1) “peace officer”; s 3(2) | The officer exercising mandatory arrest is tied to the same definition; the reasonable-grounds belief and violent-offence threshold remains separate. | Section3ArrestDefinitionLink; Section3MustArrestDefinitionLinkedRequired in WholeAct.lean | Positive qualification projection; negative unqualified-officer case. |
+| s 1(1) “peace officer”; s 3(3) | The responding non-SAPS officer who owes the assistance duties is linked to the incorporated definition. | Section3AssistanceDefinitionLink; Section3AssistanceDefinitionLinkedCompliant in WholeAct.lean | Positive qualification projection; negative unqualified-officer case. |
+
+The links use an explicit same-person correspondence input. They do not treat the CPA qualification as a conclusion derived from arrest facts and do not formalise the external CPA definition.
