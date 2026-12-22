@@ -707,3 +707,16 @@ Regressions reject an unappointed sheriff and a peace officer not identified by 
 **Verification:** code commit fabf7cbbc623cb5597c67b7ace2f31667f456106; Lean CI run [51036752145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51036752145) completed successfully on the exact code commit. Build, proof-hole scan, whitespace check, Lake resolution and executable model inventory all passed.
 
 **Boundary:** this closes only the model connection for the section 5(3)(a) and section 6(5) service events. The section 13 source rule and the section 1 incorporated external qualification rules remain bounded external evidence inputs. This does not close the full A5 use reconciliation, E2 currency, A1 source reconciliation, A3 section 6A commencement evidence or independent legal review.
+
+
+### A5 — Section 3 peace-officer consumer links (22 December 2026)
+
+**DVA anchors:** s 1(1) definition of “peace officer”; s 3(1)–(3). **Acceptance criterion:** connect the person exercising each statutory arrest/assistance route to the incorporated peace-officer qualification without conflating the discretionary and mandatory arrest thresholds or broadening the non-SAPS assistance duty.
+
+Implemented Section3ArrestDefinitionLink and Section3AssistanceDefinitionLink in DomesticViolence/WholeAct.lean. Separate linked predicates preserve s 3(1)'s discretionary reasonable-suspicion route and s 3(2)'s mandatory reasonable-belief route. The s 3(3) link consumes the existing responding non-SAPS assistance predicate. Each link explicitly records that the qualified person is the same peace officer represented by the operative facts.
+
+Verification adds qualification projections for both arrest routes and the assistance duty, plus negative cases rejecting an unqualified peace officer. No external Criminal Procedure Act rules are imported; its s 1 qualification remains an evidenced input.
+
+**Code commit:** f1cbed0ae4274b75d3ecf99638adf85d371f1a98. Lean CI run 51037183834 was queued when this entry was written; update this status after the exact-commit run completes.
+
+**Boundary:** this closes only the section 3 peace-officer consumer links. A5 remains partial; remaining defined-term uses, external-version intervals, A1 source reconciliation, A3 commencement evidence and independent legal review remain open.
