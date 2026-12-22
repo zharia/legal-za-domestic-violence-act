@@ -1,7 +1,7 @@
 {
   "benchmark_version": "1.0.0",
   "purpose": "Small regression fixture for deterministic section-reference and lexical retrieval. This is not a representative relevance study.",
-  "corpus_version": "0.1.0",
+  "corpus_version": "0.2.0",
   "cases": [
     {
       "id": "ref-2a",
@@ -33,6 +33,36 @@
       "expected_top": null,
       "expected_empty": true,
       "class": "negative"
+    },
+    {
+      "id": "ref-1",
+      "query": "section 1",
+      "expected_top": "DVA-116-1998-s1-comparison-2024-04-03",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-4",
+      "query": "section 4",
+      "expected_top": "DVA-116-1998-s4-comparison-2024-04-03",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-6a",
+      "query": "section 6A",
+      "expected_top": "DVA-116-1998-s6A-comparison-2024-04-03",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-18b",
+      "query": "section 18B",
+      "expected_top": "DVA-116-1998-s18B-comparison-2024-04-03",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-schedule",
+      "query": "Schedule",
+      "expected_top": "DVA-116-1998-schedule-comparison-2024-04-03",
+      "class": "exact_reference"
     }
   ]
 }
