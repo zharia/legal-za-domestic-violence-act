@@ -1,0 +1,37 @@
+# Section 19A parliamentary submission and reporting evidence search
+
+**Search date:** 22 December 2026  
+**Scope:** public, indexed primary and official sources for parliamentary submission/tabling of the section 18A directives (R. 3282) and any section 19A(1)(b) initial or continuing failure reports.
+
+## Statutory checkpoints
+
+Act 14 of 2021 was assented to on 25 January 2022. Section 19A(1)(a) required the directives in sections 18A and 18B to be submitted to Parliament within 12 months. Section 19A(1)(b) requires the responsible Director-General, if that deadline was missed, to report the failure and reasons before the end of the following month, and thereafter at intervals Parliament determines. Section 19A(1)(c) preserves the validity of directives submitted late and thereafter issued. Section 19A commenced on 28 January 2022; it was not deferred to the general 14 April 2023 commencement date.
+
+The 12-month period therefore expired on 25 January 2023. The following month was February 2023; the statutory reporting boundary is before the end of that month. The model's 28 February date is a calendar boundary marker only, not a claim that any report at any time on that date necessarily satisfies the statutory phrase.
+
+## Positive primary-source findings
+
+- The official Act text in Government Gazette 45824, Act 14 of 2021, section 26, inserts section 19A and contains the deadline, failure-report and late-validity provisions.
+- The Department of Justice's official 2023 Gazette index identifies R. 3282, GG 48419, 14 April 2023, as the section 18A directives.
+- The official Justice-hosted R. 3282 PDF identifies the Director-General: Justice and Constitutional Development as issuer and reproduces the directives.
+- The consolidated Act text records section 18A(2)'s separate rule that the Minister must submit the directives to Parliament before they take effect.
+
+## Parliamentary record search and limitation
+
+Searches were made across publicly indexed Parliament and Justice domains for R. 3282, section 18A, section 19A, and parliamentary submission/tabling language, including Parliament's ATC/document index. The results located the enacted Act and historical Bill/amendment papers, but did **not** locate a primary parliamentary tabling entry, committee referral, ATC notice, tabled report, or record establishing the actual submission date for R. 3282. Nor did the results locate a section 19A(1)(b) report of failure and reasons, or a parliamentary determination of later reporting intervals.
+
+This is a bounded negative search result, not proof that no such records exist. Search indexing may omit records, and submission may be recorded under a different title, department, committee or correspondence reference. The Gazette publication of R. 3282 is not itself proof of submission to Parliament. Equally, absence of a located report is not proof that the statutory failure trigger occurred.
+
+## Status and next evidence required
+
+**Unresolved:** obtain the Minister's parliamentary submission record under section 18A(2), including the actual date; obtain the responsible Justice Director-General's section 19A(1)(b) initial report and reasons if the 25 January 2023 deadline was missed; and obtain any parliamentary decision setting later reporting intervals plus the corresponding reports.
+
+The section 18A(2) pre-effect submission condition and section 19A(1)(a) 12-month deadline are distinct legal requirements. Evidence satisfying one must not be presumed to satisfy the other. C6 remains open; no finding of breach, compliance, or invalidity is made on this search alone.
+
+## Sources
+
+- Act 14 of 2021, GG 45824, 28 January 2022: https://www.gov.za/sites/default/files/gcis_document/202203/45824gen788.pdf
+- Department of Justice, consolidated Domestic Violence Act: https://www.justice.gov.za/legislation/acts/1998-116.pdf
+- Department of Justice, 2023 Gazette notices index: https://justice.gov.za/legislation/notices/notice2023.html
+- Department of Justice, R. 3282 section 18A directives: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf
+- Parliament's public website: https://www.parliament.gov.za/
