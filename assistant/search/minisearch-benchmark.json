@@ -1,0 +1,56 @@
+{
+  "benchmark_version": "1.0.0",
+  "purpose": "Exploratory MiniSearch lexical retrieval fixture. This extends, but does not replace, the canonical regression benchmark and is not a representative relevance study.",
+  "corpus_version": "0.2.0",
+  "cases": [
+    {
+      "id": "ref-2a-prefix",
+      "query": "s 2A",
+      "expected_top": "DVA-116-1998-s2A-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-2a-symbol",
+      "query": "§ 2A",
+      "expected_top": "DVA-116-1998-s2A-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-2a-bare",
+      "query": "2A",
+      "expected_top": "DVA-116-1998-s2A-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-6a-prefix",
+      "query": "s 6A",
+      "expected_top": "DVA-116-1998-s6A-comparison-2024-04-03",
+      "class": "exact_reference"
+    },
+    {
+      "id": "prefix-private-residence",
+      "query": "private resid",
+      "expected_top": "DVA-116-1998-s3A-v2023-04-14",
+      "class": "prefix"
+    },
+    {
+      "id": "fuzzy-private-residence",
+      "query": "privat residence",
+      "expected_top": "DVA-116-1998-s3A-v2023-04-14",
+      "class": "fuzzy"
+    },
+    {
+      "id": "fuzzy-residence-typo",
+      "query": "private residense",
+      "expected_top": "DVA-116-1998-s3A-v2023-04-14",
+      "class": "fuzzy"
+    },
+    {
+      "id": "negative-unrelated-domain",
+      "query": "quantum entanglement",
+      "expected_top": null,
+      "expected_empty": true,
+      "class": "negative"
+    }
+  ]
+}
