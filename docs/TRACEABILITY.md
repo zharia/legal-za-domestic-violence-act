@@ -1442,3 +1442,8 @@ The section 8 breach response now uses `Section8HarmSuspicionAssessment`, explic
 ## Section 4A(4)–(5) clerk submission before court consideration — F-14
 
 `Section4AProcessingFacts` now includes `clerkSubmissionPrecedesCourtConsideration`, required whenever an application is lodged. The two “as soon as reasonably possible” obligations remain independent; the ordering proposition is an explicit event-order input, not a derived timestamp comparison. Positive and negative regressions added. Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97`, `f4b081ecc8fbda5af6ae5126afcddcaafc852c59`. Exact-head CI [run 51171138856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171138856) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. Source: DVA s 4A(4)–(5), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
+
+
+## Section 4A(6) sworn-information source identity — F-15
+
+The notice-issuance gateway now requires both court assessment record IDs (joint residence and personal safety threat) to equal the ID of the information record identified as being on oath or affirmation. This ties both court findings to one declared source record while retaining separate court-determination requirements. Positive and negative source-identity regressions added. Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf`, `e4cb8de228b8e8b8a59e28ab0daacc06c9018222`. Exact-head CI pending. This source-ID link does not prove the information's factual sufficiency or replace the wider F-02 evidence-validity audit. Source: DVA s 4A(6), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
