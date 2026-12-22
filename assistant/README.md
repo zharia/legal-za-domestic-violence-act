@@ -149,3 +149,10 @@ The corpus builder now emits content-addressed immutable copies of the canonical
 The browser loader is manifest-first. It fetches the manifest, rejects unsupported manifest/asset-contract versions and malformed or traversal-like asset paths, loads the declared same-origin immutable assets, verifies byte lengths and SHA-256 checksums, checks corpus-version agreement, and only then enables the existing full corpus/index structural validation. The app may continue to read the compatibility `data/corpus.json` path for initial table-of-contents rendering; search itself uses the manifest-addressed bundle.
 
 MiniSearch remains a CI-only experiment at this stage. Its serialised index is not yet a release asset and is not a production dependency. The next Phase 1 increment is to add the optional prebuilt MiniSearch artefact and its explicit experiment metadata, followed by broader retrieval evaluation. BM25F remains the production search engine. The new bundle still inherits the canonical corpus's experimental, unreviewed and currentness-uncertified status.
+
+
+### Experimental MiniSearch bundle asset
+
+The Pages build optionally publishes a pre-generated MiniSearch 7.2.0 index alongside the corpus and BM25F index. CI generates the asset twice and byte-compares it before packaging. Manifest 1.2.0 may declare it as `assets.experimental_minisearch`, including its immutable path, SHA-256, byte length, corpus version, engine/package version, configuration hash and explicit `experimental_non_production` status.
+
+The browser currently ignores this optional asset and continues to use the verified BM25F index. The asset exists for controlled evaluation and future candidate-fusion work; it is not a production search dependency. Its presence must not be interpreted as semantic retrieval or legal validation. Build it with `node assistant/search/build_minisearch_asset.mjs` after installing the pinned `minisearch@7.2.0` package and generating the corpus build.
