@@ -72,3 +72,12 @@ The first deployment additionally requires the repository's Pages publishing sou
 ## Browser preview scope and empty-result behaviour (22 December 2026)
 
 The current public seed contains only three provision records: DVA sections 2A, 2B and 3A. It is not a full-Act corpus. The interface must state that coverage boundary before search, list all included provisions on initial load, and explain that a zero-match response means no match in this three-provision tranche—not that the corpus is unavailable. The message that the corpus is not cleared for production legal use is a governance warning; it must never be used as a retrieval-disable condition. Search remains available in this research preview while legal review and currentness certification remain outstanding.
+
+
+## Full-Act comparison corpus integration — 22 December 2026
+
+The site build now defaults to `assistant/corpus/seed/dva-full-act-comparison.json`, containing 38 searchable units: enactment particulars/long title, preamble, arrangement of sections, all numbered sections in the 3 April 2024 SAFLII comparison (including inserted sections), and the Schedule. Sections 2A, 2B and 3A retain their separately source-collated enacted wording and commencement records; the remaining units are represented from the secondary comparison transcription.
+
+The UI no longer describes the preview as a three-provision tranche. Initial load lists the Act units; a zero-hit message says that no lexical match was found in the indexed Act corpus. The production-clearance message remains visible but does not disable search.
+
+**Critical source boundary:** the SAFLII transcription is a secondary comparison updated 3 April 2024, not an official promulgated instrument or certified consolidation. The A1 master collation ledger remains open. Amendment markup, page-image comparison and provision-specific effective intervals are not complete across the Act. Those comparison-derived records therefore carry unknown commencement/currentness and explicit limitations; the corpus remains experimental, unreviewed and uncertified. Full-Act search coverage is not a legal approval or currentness claim.
