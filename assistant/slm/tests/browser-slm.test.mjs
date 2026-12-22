@@ -3,10 +3,12 @@ import { test } from "node:test";
 import { buildGroundedMessages, createLocalSlm, parseGroundedAnswer } from "../browser-slm.mjs";
 const record = { provision: { id: "DVA-test-s2A", logical_id: "DVA-s2A", provision_path: ["Section 2A"], heading: "Functionaries", text: "Exact statutory text.", legal_review_status: "not_independently_reviewed", temporal_status: { effective_from: "2023-04-14", effective_to: null }, limitations: ["Secondary comparison source."] }, sources: [{ instrument_title: "Act 14 of 2021", gazette: "GG 45824", locator: "p. 18" }] };
 test("grounded prompt carries exact evidence and provenance", () => {
-  const messages = buildGroundedMessages("What does section 2A require?", [record]);
+  const messages = buildGroundedMessages("What does section 2A require?", [record], "2024-01-01");
   assert.equal(messages.length, 2);
   assert.match(messages[1].content, /Exact statutory text/);
   assert.match(messages[1].content, /Act 14 of 2021/);
+  assert.match(messages[1].content, /2024-01-01/);
+  assert.throws(() => buildGroundedMessages("Question", [record], "2024-1-1"), /as_of/);
   assert.match(messages[0].content, /Do not invent statutory wording/);
 });
 test("answer parser allow-lists citation IDs", () => {
@@ -32,7 +34,7 @@ test("local SLM requires WebGPU and uses quantized local inference", async () =>
   const model = await createLocalSlm({ webgpuAvailable: true, runtimeLoader: async () => runtime });
   const rerank = await model.rerank("Explain section 2A", [record]);
   assert.deepEqual(rerank.ranked_provision_ids, ["DVA-test-s2A"]);
-  const answer = await model.answer("Explain section 2A", [record]);
+  const answer = await model.answer("Explain section 2A", [record], "2024-01-01");
   assert.equal(pipelineOptions.device, "webgpu");
   assert.equal(pipelineOptions.dtype, "q4");
   assert.equal(runtime.env.useBrowserCache, true);

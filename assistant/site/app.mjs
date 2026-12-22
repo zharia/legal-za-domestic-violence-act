@@ -203,7 +203,11 @@ byId("ask-slm").addEventListener("click", async () => {
   const button = byId("ask-slm");
   const statusNode = byId("slm-status");
   const answerNode = byId("slm-answer");
+  const searchButton = form.querySelector('button[type="submit"]');
   button.disabled = true;
+  queryInput.disabled = true;
+  dateInput.disabled = true;
+  searchButton.disabled = true;
   answerNode.hidden = true;
   statusNode.textContent = localSlm
     ? "Preparing the evidence-grounded answer locally…"

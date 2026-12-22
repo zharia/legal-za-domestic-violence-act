@@ -14,8 +14,11 @@ const SYSTEM_PROMPT = [
   "Citations must contain only exact provision IDs supplied in the evidence payload.",
 ].join(" ");
 
-export function buildGroundedMessages(question, records) {
+export function buildGroundedMessages(question, records, asOf = null) {
   if (typeof question !== "string" || !question.trim() || question.length > 2000) throw new TypeError("question must contain 1 to 2000 characters");
+  if (asOf !== null && (typeof asOf !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(asOf))) {
+    throw new TypeError("as_of must be null or a canonical ISO date");
+  }
   if (!Array.isArray(records) || records.length < 1 || records.length > 4) throw new TypeError("one to four resolved provision records are required");
   const evidence = records.map((record) => {
     const provision = record?.provision;
@@ -36,7 +39,13 @@ export function buildGroundedMessages(question, records) {
   return [
     { role: "system", content: SYSTEM_PROMPT },
     { role: "user", content: JSON.stringify({
-      question, corpus_notice: "Experimental corpus; independent legal review outstanding; currentness not certified.", evidence,
+      question,
+      requested_as_of: asOf,
+      historical_scope_notice: asOf
+        ? "The date is a retrieval constraint. Unknown commencement or end dates remain indeterminate; do not infer historical legal applicability."
+        : "No historical date was requested.",
+      corpus_notice: "Experimental corpus; independent legal review outstanding; currentness not certified.",
+      evidence,
     }) },
   ];
 }
@@ -138,8 +147,8 @@ export async function createLocalSlm({
       const output = await generator(messages, { max_new_tokens: 160, do_sample: false, return_full_text: false });
       return parseRerankOrder(extractGeneratedText(output), records.map((record) => record.provision.id));
     },
-    async answer(question, records) {
-      const messages = buildGroundedMessages(question, records);
+    async answer(question, records, asOf = null) {
+      const messages = buildGroundedMessages(question, records, asOf);
       const output = await generator(messages, { max_new_tokens: 480, do_sample: false, return_full_text: false });
       const parsed = parseGroundedAnswer(extractGeneratedText(output), records.map((record) => record.provision.id));
       return { ...parsed, model_id: modelId };
