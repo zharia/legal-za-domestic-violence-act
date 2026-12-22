@@ -137,3 +137,22 @@ The post-deployment refinements passed and were deployed in [Pages workflow 5116
 - GitHub Pages deployment reported success for the tested commit. Live URL: https://zharia.github.io/legal-za-domestic-violence-act/
 
 The search result now puts the exact harassment definition first, then related definitions that mention it (including the domestic-violence and communication definitions), then the separately numbered limbs and cross-references. Broader domestic-violence framework provisions are grouped in a collapsed disclosure to preserve focus on the direct statutory treatment. The full provision remains available as a separate action.
+
+
+## Natural-language legal-route synthesis — 22 December 2026
+
+The user review identified that pinpoint search, even with better highlighting, still behaved like a keyword concordance. The interface therefore now distinguishes a natural-language help question from a keyword-only statutory search.
+
+Implemented a first curated question route for questions such as **“What do I do if someone is harassing me?”**:
+
+- Added `assistant/site/legal-guidance.mjs`, a deterministic question-intent and evidence-assembly layer. It resolves provisions by stable logical ID from the loaded corpus; it does not fabricate provision identifiers or statutory text.
+- The harassment route assembles sections 1, 2, 4, 5, 6, 7 and 8 into four explanatory stages: identify the applicable route, consider a protection-order application, understand interim/final order stages, and prepare an evidentiary record.
+- The answer distinguishes the DVA domestic-relationship route from the third-party Protection from Harassment Act route preserved by DVA s 1(2)(a)–(b). Practical record-keeping suggestions are explicitly labelled as suggestions rather than statutory filing requirements.
+- Each stage links to its supporting provision. Exact provision text and source records remain available through the existing reader. The full evidence list is collapsed by default.
+- The response carries explicit limits: the corpus is experimental, independent legal review is outstanding, currentness is uncertified, and the interface does not determine whether the facts satisfy a statutory test.
+- Natural-language synthesis is now the primary result for the recognised question form. A keyword-only search for “Harassment” remains the existing statutory search, preserving the concept-search workflow.
+- The static-site builder copies and verifies the new module. Browser acceptance covers the full question, the four-stage synthesis, all seven expected statutory citations, practical next steps, the qualification, evidence disclosure, provision navigation and accessibility. A dedicated Node test checks route assembly and missing-evidence handling.
+
+**Architectural boundary:** this is a curated first route, not a general-purpose legal chatbot and not an LLM-generated answer. Unsupported question types continue to use deterministic statutory search. Further routes should be added only with explicit provision maps, source-backed wording, negative cases and tests; a language model must not be allowed to invent legal relationships.
+
+**Verification:** code and documentation are committed to `main`. Exact-head CI and Pages deployment are required before calling this increment live; no passing result is claimed in this entry.
