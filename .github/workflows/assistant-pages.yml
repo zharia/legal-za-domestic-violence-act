@@ -39,6 +39,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Run legal guidance route tests
+        run: node --test assistant/site/tests/*.test.mjs
       - name: Install pinned MiniSearch build dependency
         run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund minisearch@7.2.0 playwright@1.57.0 axe-core@4.10.3
       - name: Install headless Chromium for real-browser acceptance tests
@@ -87,6 +89,7 @@ jobs:
           test -s /tmp/pages-site/index.html
           test -s /tmp/pages-site/app.mjs
           test -s /tmp/pages-site/legal-extracts.mjs
+          test -s /tmp/pages-site/legal-guidance.mjs
           test -s /tmp/pages-site/search-client.mjs
           test -s /tmp/pages-site/slm/browser-slm.mjs
           test -s /tmp/pages-site/data/corpus.json
