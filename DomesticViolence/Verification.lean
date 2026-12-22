@@ -1175,7 +1175,10 @@ example (f : Section4ANoticeServiceFacts)
 Director-General and issuance by the National Commissioner. -/
 example (f : Section4ANationalInstructionFacts)
     (h : Section4ANationalInstructionDuty f) :
-    f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued :=
+    f.nationalCommissionerConsultedJusticeDirectorGeneral ∧
+      (f.nationalInstructionsNecessary →
+        (f.nationalCommissionerIssuedNecessaryInstructions ∧
+          f.consultationPrecedesIssuance)) :=
   section4a_national_instruction_requires_consultation_and_issuance f h
 
 
@@ -10106,5 +10109,35 @@ example :
         additionalEvidenceReceived := False
         additionalEvidenceFormsPartOfRecord := False } := by
   simp [Section4AProcessingCompliant]
+
+
+/-- Section 4A(12): consultation remains mandatory even where no national
+instructions are necessary, and no unnecessary instruction is demanded. -/
+example :
+    Section4ANationalInstructionDuty
+      { nationalCommissionerConsultedJusticeDirectorGeneral := True
+        nationalInstructionsNecessary := False
+        nationalCommissionerIssuedNecessaryInstructions := False
+        consultationPrecedesIssuance := False } := by
+  simp [Section4ANationalInstructionDuty]
+
+/-- Section 4A(12): where national instructions are necessary, the National
+Commissioner must issue them after consulting the Justice Director-General. -/
+example :
+    Section4ANationalInstructionDuty
+      { nationalCommissionerConsultedJusticeDirectorGeneral := True
+        nationalInstructionsNecessary := True
+        nationalCommissionerIssuedNecessaryInstructions := True
+        consultationPrecedesIssuance := True } := by
+  simp [Section4ANationalInstructionDuty]
+
+/-- Section 4A(12): necessary national instructions cannot be omitted. -/
+example :
+    ¬ Section4ANationalInstructionDuty
+      { nationalCommissionerConsultedJusticeDirectorGeneral := True
+        nationalInstructionsNecessary := True
+        nationalCommissionerIssuedNecessaryInstructions := False
+        consultationPrecedesIssuance := False } := by
+  simp [Section4ANationalInstructionDuty]
 
 end DomesticViolenceAct
