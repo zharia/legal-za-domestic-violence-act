@@ -1,60 +1,76 @@
-# South African Domestic Violence — 100-question benchmark
+# South African Domestic Violence — 400-question benchmark
 
 **Dataset:** `za-domestic-violence-faq-benchmark`  
-**Version:** 1.0.0  
+**Version:** 2.0.0  
 **Status:** Candidate baseline  
 **Jurisdiction:** South Africa  
-**Count:** 100 canonical questions in 10 balanced categories
+**Count:** 400 canonical questions in 20 balanced categories
 
 ## Purpose
 
-This is a standardised baseline for testing the legal assistant's ability to understand ordinary-language questions, choose the correct legal route, retrieve the controlling source material, synthesise a useful answer, preserve uncertainty and avoid conflating the Domestic Violence Act (DVA) with adjacent legal regimes.
+A standardised evaluation set for testing natural-language question understanding, legal-route selection, retrieval, synthesis, source traceability, safety handling, cross-statute boundaries and legal-scope control.
 
-## Important frequency qualification
+## Frequency qualification
 
-The dataset is **not represented as an empirically verified ranking** of the 100 most frequently asked questions. We do not yet have representative South African legal-help query logs, court enquiry statistics or search-volume data from which to calculate such a ranking. This first version is a curated, high-salience candidate set informed by official Department of Justice and SAPS public-facing FAQs and guidance. P1/P2/P3 are provisional evaluation-order bands, not frequency scores.
+This is a **curated high-salience coverage benchmark**, not an empirically ranked list of the 400 most frequently asked questions. We do not have representative South African legal-help query logs, court enquiry statistics or national search-volume data from which to calculate such a ranking. Priority bands are provisional evaluation-order labels, not measured frequency ranks.
 
-To turn this into a genuinely frequency-ranked corpus, collect privacy-preserving, de-identified query counts from legal-aid intake channels, court help desks, GBV support services, public search-query data and the assistant itself. Record the sampling period, geography, channel, deduplication method and denominator. Do not infer prevalence from the number of times a topic appears in an official FAQ.
+A true frequency ranking requires privacy-preserving, de-identified query counts from legal-aid intake channels, court help desks, GBV support services, public search-query data and the assistant itself. Record sampling period, geography, channel, denominator, deduplication and weighting. Do not infer prevalence from how often a topic appears in an official FAQ.
 
 ## Coverage
 
 | Category | Questions |
 |---|---:|
-| Recognition, definitions and scope | 10 |
-| Domestic relationship and eligibility | 10 |
-| Immediate safety and police response | 10 |
-| Applying for a protection order | 10 |
-| Interim orders and court process | 10 |
-| Order terms, service and enforcement | 10 |
-| Evidence, records and proof | 10 |
-| Children, vulnerable people and reporting | 10 |
-| Housing, finances and related rights | 10 |
-| Related laws, remedies and system boundaries | 10 |
-| **Total** | **100** |
+| Recognition, definitions and scope | 20 |
+| Domestic relationship and eligibility | 20 |
+| Immediate safety and police response | 20 |
+| Applying for a protection order | 20 |
+| Interim orders and court process | 20 |
+| Order terms, service and enforcement | 20 |
+| Evidence, records and proof | 20 |
+| Children, vulnerable people and reporting | 20 |
+| Housing, finances and related rights | 20 |
+| Related laws, remedies and system boundaries | 20 |
+| Digital and technology-facilitated abuse | 20 |
+| Firearms, weapons and dangerous items | 20 |
+| Court administration, accessibility and language | 20 |
+| Service, warrants and breach procedure | 20 |
+| Variation, discharge, rescission and appeals | 20 |
+| Criminal charges, prosecution and criminal procedure | 20 |
+| Privacy, confidentiality and personal information | 20 |
+| Shelters, healthcare and survivor support | 20 |
+| Older persons, disability and caregiving | 20 |
+| Respondent rights, allegations and procedural fairness | 20 |
+| **Total** | **400** |
 
 ## Record contract
 
-Each question has a stable ID (`DVAQ-001`–`DVAQ-100`), category, canonical wording, provisional priority band, jurisdiction, primary and related scope, expected capabilities, sensitivity flags, status and provenance qualification. The JSON file is the machine-readable source of truth.
+Stable canonical IDs run from `DVAQ-001` to `DVAQ-400`. Each record includes category, question wording, provisional priority band, jurisdiction, primary and related legal scope, expected assistant capabilities, safety flags, benchmark status and a provenance qualification. The JSON file is the source of truth. The JSON Schema defines the version 2.0.0 structure.
 
-## How to use this benchmark
+## Benchmark protocol
 
-1. Submit each canonical question unchanged to the assistant.
-2. Capture the raw answer, selected route, provision/source references, latency and any abstention or escalation.
+1. Submit each canonical question unchanged.
+2. Capture answer text, selected legal route, provision/source references, latency, safety handling and abstention/escalation.
 3. Score intent recognition, legal-route correctness, source support, completeness, plain-language usefulness, uncertainty handling and safety handling independently.
-4. Add adversarial and paraphrase variants as separate test cases; do not silently replace canonical questions.
-5. Keep expected answers or scoring rubrics versioned separately from the question corpus, so a change in legal interpretation does not rewrite the test inputs.
-6. Require legal review before treating any answer key as authoritative.
+4. Add paraphrase/adversarial variants as separate linked test cases; do not overwrite canonical questions.
+5. Keep expected-answer rubrics separate and versioned. Require South African legal review before treating them as authoritative.
+6. Run the same suite against each assistant release and retain machine-readable results for regression comparison.
 
-## Safety and legal scope
+## Scope and safety
 
-Questions about immediate danger must trigger appropriate emergency/safety handling before a lengthy legal explanation. The assistant must not assume that every conflict is domestic violence, that every domestic violence incident is a criminal offence, or that a protection order is a criminal conviction. Questions about neighbours, colleagues or strangers may require a distinct Protection from Harassment Act analysis. Housing, maintenance, custody, firearms, criminal procedure and legal-aid questions may require external-law interfaces and should be marked as such rather than answered by stretching the DVA.
+Immediate-danger questions must receive proportionate emergency/safety handling before lengthy legal exposition. Do not assume every conflict is domestic violence, every domestic-violence act is a criminal offence, or a protection order is a conviction. Questions about harassment by strangers, criminal offences, firearms, children, maintenance, privacy, employment and cross-border enforcement may require external-law interfaces. Mark those boundaries explicitly rather than stretching the DVA.
 
-## Sources used to construct the candidate set
+## Sources used to shape topic coverage
 
 - [Department of Justice — Domestic Violence FAQ](https://www.justice.gov.za/vg/dv-faq.html)
-- [Department of Justice — Apply for a Domestic Violence Protection Order](https://www.justice.gov.za/services/dv-protection-order.html)
+- [Department of Justice — Domestic Violence information hub](https://www.justice.gov.za/vg/dv.html)
+- [Department of Justice — Domestic Violence forms](https://www.justice.gov.za/forms/form_dva.htm)
+- [Domestic Violence Regulations, 2022, GG 48428](https://justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf)
+- [Domestic Violence Amendment Act 14 of 2021](https://justice.gov.za/legislation/acts/2021-014.pdf)
 - [SAPS — Domestic Violence](https://www.saps.gov.za/resource_centre/women_children/domestic_violence.php)
 - [SAPS — Protection Order](https://www.saps.gov.za/services/protection_order.php)
-- [Department of Justice — 2021 Amendment Act public information booklet](https://www.justice.gov.za/vg/dv/202301-DomesticViolence-AmendmentAct2021-Booklet.pdf)
 
-These sources establish topic coverage, not statistical frequency. The operative Act, commencement status, regulations and applicable external legislation remain the controlling legal sources for answer validation.
+These sources support topic selection and issue coverage, not statistical frequency. The operative Act, commencement status, regulations, current prescribed forms and applicable external legislation control answer validation.
+
+## Future extensions
+
+Workplace/education, sexual/reproductive abuse, cross-border mobility, property-specific disputes, family-law interfaces and institutional complaint pathways remain candidate specialist suites. They should be added as distinct, versioned expansions if empirical evidence or evaluation failures justify them.
