@@ -1002,3 +1002,6 @@ The clerk's s 9 role is also actor-qualified: for paragraph (a) weapons, the cou
 ### Electronic disclosure and the section 5B direction gateway
 
 The DVA's defined “disclose by means of an electronic communications service” concept has distinct send, storage and link routes. The storage/link routes require content on an electronic communications network and actual capability of being viewed, copied or downloaded; sending does not acquire that condition. The section 5B(1) provider-direction model consumes this definition through `Section5BElectronicDisclosureDefinitionLink`, while retaining the separate s 5B necessity and provider-capability gates. This is a DVA cross-reference, not a general ECA model.
+### Section 6(6)(a) clerk-forwarding actor qualification
+
+The clerk's duty to forward the certified final protection order and original warrant immediately to the complainant's chosen police station is now connected to the section 1 clerk qualification by Section6ClerkForwardingDefinitionLink. The model requires the same qualified clerk to perform the forwarding after final-order issuance. This is separate from the respondent and complainant service events. The connection deliberately excludes s 6(6)(b) repository capture and does not imply that s 6A has commenced.
