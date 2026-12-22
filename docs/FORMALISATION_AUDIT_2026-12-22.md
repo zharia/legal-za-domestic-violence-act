@@ -195,7 +195,7 @@ Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7` (predicate) and `cc63b8
 
 ## Finding F-10 — section 4A execution omitted the conditional-entry trigger (22 December 2026)
 
-**Severity: High — corrected in code and regression coverage; exact-head CI verification pending.**
+**Severity: High — corrected in code, regression coverage and exact-head CI.**
 
 The section 4A(7)(c) entry power is conditional: it applies where the SAPS member is prevented from seeing the complainant. The previous Section4AExecutionFacts/Section4AExecutionCompliant pair represented only whether the notice directed a visit or entry and whether execution followed the prescribed manner. It did not represent the member's actual entry as a separate event or require that actual entry to be preceded by the statutory prevention condition. Consequently, the execution predicate could accept entry without the trigger in s 4A(7)(c).
 
@@ -239,3 +239,23 @@ Code commits:
 - `5b43b658e334265d928fc818ffd52daa7d6ddc89` — Lean documentation-comment correction.
 
 The final exact-head run [51170033338](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51170033338) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. Earlier exact-head attempts failed on an adjacent Lean documentation-comment parse error; the comment was consolidated and the final exact-head run passed. F-12 is closed for the identified section 8(4)–(5) semantic gaps. This does not close the whole of section 8 or the wider F-02 through F-05 assurance findings.
+
+
+## Finding F-13 — section 4A(2) lodgement channel was declared but not consumed
+
+**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+
+The application model declared the two statutory filing channels in `Section4ALodgement`, but the enum was not part of `Section4AApplicationFacts` and no operative application predicate required that either filing action had occurred. Consequently, the model could represent an otherwise eligible application without representing whether it was lodged with the clerk or electronically at the electronic address of the court having jurisdiction.
+
+**Correction:** introduced `Section4ALodgementFacts`, pairing the selected route with the corresponding actual filing fact. The route-sensitive predicate accepts clerk filing only when lodged with the clerk, and electronic filing only when submitted to the court's electronic address. The selected route is now part of `Section4AApplicationFacts`, and the route-sensitive requirement is integrated directly into `Section4AApplicationPermitted`, rather than left as an orphan predicate.
+
+**Regressions:** positive clerk-filing route; positive electronic-submission route; negative mismatch where electronic submission is asserted but the selected route is clerk filing.
+
+**Primary source:** DVA s 4A(2), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
+
+Code commits:
+- `17dee4facccb16bf53fbf7d0982d7b92e4c0fa48` — route facts and application linkage.
+- `8a231fe411c9b6449232127fad661a64cd6ed4d2` — integrate route into the application predicate.
+- `3878f4df6f2328449593741626e8a1c895fc08e4` — route regressions.
+
+Exact-head CI is pending. Do not mark F-13 closed until the final code/regression head passes the pinned Lean build and executable inventory.
