@@ -10019,4 +10019,29 @@ example :
   simp [Section4AApplicationPermitted, Section4AWindowPermitted,
     Section4ALodgementCompliant]
 
+
+/-- Section 4A(4)-(5): the clerk's submission precedes the court's
+consideration, and both steps are completed as soon as reasonably possible. -/
+example :
+    Section4AProcessingCompliant
+      { applicationLodged := True
+        clerkSubmitsAsSoonAsReasonablyPossible := True
+        courtConsidersAsSoonAsReasonablyPossible := True
+        clerkSubmissionPrecedesCourtConsideration := True
+        additionalEvidenceReceived := False
+        additionalEvidenceFormsPartOfRecord := False } := by
+  simp [Section4AProcessingCompliant]
+
+/-- Section 4A(4)-(5): court consideration cannot be treated as compliant
+if it precedes the clerk's statutory submission of the application. -/
+example :
+    ¬ Section4AProcessingCompliant
+      { applicationLodged := True
+        clerkSubmitsAsSoonAsReasonablyPossible := True
+        courtConsidersAsSoonAsReasonablyPossible := True
+        clerkSubmissionPrecedesCourtConsideration := False
+        additionalEvidenceReceived := False
+        additionalEvidenceFormsPartOfRecord := False } := by
+  simp [Section4AProcessingCompliant]
+
 end DomesticViolenceAct
