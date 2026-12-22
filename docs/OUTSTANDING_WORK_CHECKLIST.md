@@ -738,3 +738,12 @@ Verification adds qualification projections for both arrest routes and the assis
 Section 18A(2) now has a distinct Ministerial actor link: the section 1 Minister qualification and same-submitter correspondence are required when the R.3282 effect gate is satisfied. The effect gate separately requires that submission occurred before effect and that it was made by the Minister. Negative regressions reject a generic/non-Minister submission and an unqualified submitting office-holder.
 
 **Still open:** obtain authoritative parliamentary tabling/submission evidence and determine the actual submission date. Separately reconcile the s 19A(1)(a) 12-month deadline and s 19A(1)(b) reporting consequence. No claim is made that R.3282 has an evidenced effective date.
+
+
+### A5 — Section 19A(1)(b) Justice Director-General reporting actor
+
+**DVA anchors:** s 1(1) “Director-General”; ss 18A and 19A(1)(b). `Section19A18AReportingDefinitionLink` in `DomesticViolence/Sanctions.lean` connects the Justice Director-General responsible for s 18A directives to the statutory s 1 office qualification, with explicit same-person correspondence. The conditional report-of-failure-and-reasons duty remains triggered only by failure to submit within 12 months. Regressions cover the source-anchored dates, the six directive-reporting offices, the s 18A office allocation, the identity projection and rejection of an unqualified actor.
+
+The s 19A(1)(a) deadline is 25 January 2023. The statutory reporting formulation is before the end of February 2023; 28 February in the calendar model is a boundary marker, not a claim that a report delivered at any time on that date necessarily meets the literal wording. Late submission/issuance validity remains distinct from the earlier reporting obligation.
+
+**Still open:** primary evidence of the Justice DG's timely submission or, if late, the initial failure report and reasons, plus any subsequent intervals determined by Parliament and reports due at those intervals. No breach is inferred from absence in the bounded search. C6 remains open.
