@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'assistant/corpus/**'
+      - 'assistant/contracts/**'
       - '.github/workflows/assistant-corpus.yml'
   pull_request:
     paths:
       - 'assistant/corpus/**'
+      - 'assistant/contracts/**'
       - '.github/workflows/assistant-corpus.yml'
   workflow_dispatch:
 
@@ -16,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-and-build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,7 +30,15 @@ jobs:
           cache-dependency-path: assistant/corpus/requirements.txt
       - name: Install pinned corpus validation dependency
         run: python -m pip install -r assistant/corpus/requirements.txt
-      - name: Run corpus integrity tests
+      - name: Run corpus integrity and deterministic-build tests
         run: python -m unittest discover -s assistant/corpus/tests -v
       - name: Validate seed corpus
         run: python assistant/corpus/validate_corpus.py
+      - name: Build corpus and search index twice
+        run: |
+          python assistant/corpus/build_corpus.py --output /tmp/corpus-build-a --source-revision ci
+          python assistant/corpus/build_corpus.py --output /tmp/corpus-build-b --source-revision ci
+          diff -ru /tmp/corpus-build-a /tmp/corpus-build-b
+          test -s /tmp/corpus-build-a/corpus.json
+          test -s /tmp/corpus-build-a/search-index.json
+          test -s /tmp/corpus-build-a/manifest.json
