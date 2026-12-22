@@ -26,14 +26,16 @@
 .match-passages { display: grid; gap: 10px; margin: 12px 0 8px; }
 .match-passage { padding: 11px 13px; background: #f8f7f2; border-left: 2px solid #a88a55; }
 .match-passage.definition { background: #f4f1e8; border-left-color: #80602e; }
+.match-passage.related-definition { background: #f7f6f1; border-left-color: #8b9b91; }
 .passage-label { display: block; margin-bottom: 5px; color: #69542f; font-size: .62rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .passage-text { margin: 0; color: #283b40; font-family: Georgia, "Times New Roman", serif; font-size: .88rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .search-highlight { padding: 0 1px; color: #172f3b; background: #f1d98d; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @media(max-width:650px) { .match-passage { padding: 10px; } .passage-text { font-size: .84rem; } }
 
 
-.framework-results { margin-top: 24px; padding-top: 18px; border-top: 2px solid #d9d0bd; }
-.framework-results > h3 { margin: 0 0 5px; color: #233d46; font-size: 1.25rem; }
+.framework-results { margin-top: 24px; padding-top: 14px; border-top: 2px solid #d9d0bd; }
+.framework-summary { width: fit-content; cursor: pointer; color: #233d46; font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; }
+.framework-content { padding-top: 12px; }
 .framework-note { max-width: 850px; margin: 0 0 13px; color: #5c6868; font-size: .73rem; line-height: 1.6; }
 .framework-card { padding: 14px 2px; border-top: 1px solid #e7e4dc; }
 .framework-card h4 { margin: 0 0 9px; color: #233d46; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-weight: 600; }
