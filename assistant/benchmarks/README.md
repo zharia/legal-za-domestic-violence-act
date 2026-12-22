@@ -262,7 +262,7 @@ The commencement audit correction is recorded as specification release 0.7.1. Th
 
 ## Individual expected-answer specifications — v0.8.0
 
-The individual specification set now covers **DVAQ-001–DVAQ-260 (260 cases, 65% of the corpus)**. DVAQ-221–240 addresses firearms and dangerous weapons; DVAQ-241–260 addresses court administration, accessibility, language and procedural access. The remaining 140 questions (DVAQ-261–400) remain category-profile mappings and are not individually answer-keyed.
+At the time of that historical tranche entry, DVAQ-221–260 had just been specified; current coverage is recorded in the v0.9.0 section below.
 
 ### DVAQ-221–DVAQ-240 — firearms and dangerous weapons
 
