@@ -1154,6 +1154,29 @@ example (f : Section6FinalOrderStatus)
   section6_appeal_alone_is_not_a_stay f hAppeal hNoStay
 
 
+/-- Section 6(6)(a): final-order forwarding is linked to the
+qualified section 1 clerk identity. -/
+example (link : Section6ClerkForwardingDefinitionLink)
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  section6_clerk_forwarding_requires_qualified_clerk link h
+
+/-- Section 6(6)(a): after a final order issues, the same qualified clerk
+must perform the immediate forwarding duty. -/
+example (link : Section6ClerkForwardingDefinitionLink)
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hIssued : link.administration.finalOrderIssued) :
+    link.sameQualifiedClerkPerformsForwarding ∧
+      link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
+  section6_clerk_forwarding_is_linked_to_issued_final_order link h hIssued
+
+/-- Section 6(6)(a): an unqualified person cannot satisfy the clerk link. -/
+example (link : Section6ClerkForwardingDefinitionLink)
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hUnqualified : ¬ IsDvaClerkOfCourt link.qualification) : False :=
+  hUnqualified h.1
+
+
 /-- Section 7(1)(c): a shared-residence exclusion is available only if
 the court finds it to be in the complainant's best interests. -/
 example (f : Section7ProhibitionFacts)
