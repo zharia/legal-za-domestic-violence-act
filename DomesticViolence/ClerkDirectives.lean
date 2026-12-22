@@ -43,7 +43,7 @@ theorem gazette_publication_alone_does_not_establish_effect
     (h : ¬ s.submittedToParliamentBeforeEffect) :
     ¬ R3282MayTakeEffect s := by
   intro he
-  exact h he.2.2
+  exact h he.2.2.1
 
 /-- The Director-General issuer named by section 18A(1) is the
 office-holder defined in section 1. The correspondence between the qualified
