@@ -195,7 +195,7 @@ All 140 specifications remain provisional and require independent South African 
 
 ## Individual expected-answer specifications — v0.6.0
 
-The individual specification set now covers **DVAQ-001–DVAQ-220 (220 cases, 55% of the corpus)**. The DVAQ-141–180 tranche formalises interim/final court process, order terms and enforcement, evidence and proof, and child/dependant reporting. The DVAQ-181–220 tranche adds housing and financial relief, related-law boundaries and technology-facilitated abuse. The remaining 180 questions (DVAQ-221–400) are still category-profile mappings and are not yet individually answer-keyed.
+The individual specification set now covers **DVAQ-001–DVAQ-260 (260 cases, 65% of the corpus)**. The DVAQ-141–180 tranche formalises interim/final court process, order terms and enforcement, evidence and proof, and child/dependant reporting. The DVAQ-181–220 tranche adds housing and financial relief, related-law boundaries and technology-facilitated abuse. The remaining 180 questions (DVAQ-221–400) are still category-profile mappings and are not yet individually answer-keyed.
 
 ### DVAQ-141–DVAQ-180 scope
 
@@ -258,3 +258,26 @@ The authority register now records Proclamation R.42 and the commencement caveat
 ### Specification release version correction — 0.7.1
 
 The commencement audit correction is recorded as specification release 0.7.1. The validator's exact-version gate has been advanced from 0.7.0 to 0.7.1 so the CI check matches the committed specification data. The 220-case count, canonical ordering, 400-question corpus and 400 rubric mappings are unchanged.
+
+
+## Individual expected-answer specifications — v0.8.0
+
+The individual specification set now covers **DVAQ-001–DVAQ-260 (260 cases, 65% of the corpus)**. DVAQ-221–240 addresses firearms and dangerous weapons; DVAQ-241–260 addresses court administration, accessibility, language and procedural access. The remaining 140 questions (DVAQ-261–400) remain category-profile mappings and are not individually answer-keyed.
+
+### DVAQ-221–DVAQ-240 — firearms and dangerous weapons
+
+- DVA s9(1) seizure requires one of two alternative, evidence-based grounds: a threat/expressed intention to kill or injure (whether or not by means of the weapon), or possession not in the best interests of the respondent or another protected person for the specified state-of-mind/mental-condition, inclination-to-violence or intoxicating-substance reasons.
+- Firearms under s9(2) and dangerous weapons under s9(3) have distinct custody, return and forfeiture rules. Possession/control is not identical to ownership.
+- A final DVA order triggers s9(4) notification and a separate FCA s102 fitness process; it does not itself automatically cancel a licence. FCA s102 notice and opportunity to make representations remain material.
+- SAPS National Instruction 7/1999 paragraph 4 records the distinct scene route under FCA s110(1), including arm/ammunition seizure on specified grounds and a licence check/docket step for an unlicensed firearm. A protection order is not a prerequisite to every police seizure, but the power is not general or unlimited.
+
+### DVAQ-241–DVAQ-260 — court administration, accessibility and language
+
+- Section 18A Directives are used for clerk assistance and interpreter arrangements. Procedural help is distinguished from legal representation or an unlimited duty to advise on every adjacent remedy.
+- Literacy, language and communication needs are access issues, not eligibility bars. Oath/affirmation and commissioning remain applicable; the 2026 definition of sign does not dispense with them.
+- Electronic submission is tied to DVA s4 and regulation 7, with jurisdiction and official-channel verification; no email address or portal endpoint is invented.
+- The 2025 Form 6A non-service rule is stated narrowly and not inflated into blanket anonymity or confidentiality for the entire court file.
+- Transport difficulty, lost papers, application status, after-hours filing, support persons and disability access are handled without inventing automatic subsidies, guaranteed outcomes or unverified facilities.
+- Administrative complaints are routed through the Court Manager and DOJ service-charter escalation, distinct from appeal/review of judicial decisions and police complaint routes.
+
+All specifications remain provisional and require independent South African legal-practitioner review. The validator is structural, not a legal opinion or certified answer key.
