@@ -46,6 +46,7 @@ const serialisedIndex = index.toJSON();
 const reloaded = MiniSearch.loadJSON(JSON.stringify(serialisedIndex), {
   fields: configuration.fields,
   storeFields: configuration.storeFields,
+  searchOptions: { boost: configuration.boost, combineWith: "OR" },
   tokenize(value) {
     return value.match(/[\\p{L}\\p{N}]+/gu)?.map((token) => token.toLowerCase()) || [];
   },
