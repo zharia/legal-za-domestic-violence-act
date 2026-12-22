@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status:** paragraph-level delta classification completed for the 1998 s 1 definitions and newly enacted s 1(2); exact full-text collation and legal review remain open.
+**Status:** all 24 original definition identities have historical exact-text collation records; the first seven of 31 new 2021 definitions now have exact-text collation records. The remaining new definitions, complete current s 1(2) token-level check, and legal review remain open.
 
 ## Controlling sources and method
 
@@ -187,3 +187,8 @@ The commencement proclamation, Proclamation R.41 of 2010, was checked: it fixes 
 Created source/section-1-historical-definition-identity-ledger.md. It maps all 24 original s 1 definitions by their original ordinal identity, records their original Gazette folio, identifies the sole Act 31/2008 operation (the “court” definition), and classifies each identity's Act 14/2021 disposition. It records the 24 → 52 identity count and the three deleted original terms, while distinguishing the new “weapon” definition from the deleted “dangerous weapon” definition. This resolves the historical identity/sequence mapping and makes the intermediate 2008 court version explicit.
 
 The original Gazette page images for printed pp. 2, 4 and 6, the Act 31/2008 Schedule 1 item 1 page image, and the complete Act 14/2021 s 2 page-image sequence are the controlling visual evidence described in the ledger and this collation. This is a bounded historical identity and operation pass, not a complete character-level redline of all 24 original definitions against every word of the replacement, and not an A1 or A5 closure claim. No Lean semantics or tests changed.
+
+
+## Exact-text collation increment — first seven new 2021 definitions (22 December 2026)
+
+Created section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md. Compared the complete enacted Gazette wording with the current transcription for “capture”, “care giver”, “child”, “close relationship”, “coercive behaviour”, “communication” and “controlling behaviour”. The comparison preserves exact paragraph structure, punctuation, conjunctions, age threshold and cross-reference wording. All seven match; no transcription correction was required. Existing page-image coverage for Act 14 s 2 printed pp. 4 and 6 is relied upon; no fresh image inspection is claimed. This is 7/31 new definitions, separate from the completed 24/24 historical original-identity collation. Full current s 1 and Act-wide retained-text work remain open.
