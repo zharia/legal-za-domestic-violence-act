@@ -3077,3 +3077,10 @@ Extended the section 19A(2) regulation model to represent subsequent reports at 
 Verification adds positive Minister qualification projection and negative cases rejecting an unqualified Minister and omission of a continuing report after intervals are determined. The scope condition is retained: section 19A(2) does not require every regulation-making power to be exercised; the duty concerns regulations necessary or required for proper implementation and administration.
 
 Code commits: 6afff86d3672b3a0440655ac84d6fadbf409c32d (model); 98b01560b63ea296e114cde20663bdd11e8a8c2b (regressions). Exact-head workflow pending.
+
+
+## Section 19A(2) regulation-reporting projection correction — 22 December 2026
+
+The exact-head workflow for the first s 19A(2) Ministerial reporting implementation compiled the core library but exposed a defective theorem projection in `Sanctions.lean`: the scope-conditioned theorem discarded the continuing-report conjunct when stating its result. The compliance predicate itself already required the initial failure-and-reasons report and, where Parliament determines intervals, reports at those intervals. The theorem now exposes that complete disjunction/conjunction without weakening the predicate. A verification regression asserts that the projection retains the full statutory condition. The corrected code and regression are committed; the new exact-head CI result is pending. No claim of successful model-inventory execution is made until that run completes.
+
+The five s 18B departmental Director-General routes remain separately enumerated. They are not linked to the Act's defined term “Director-General”, which expressly means the Director-General: Justice and Constitutional Development; reusing that qualification for the five departmental office-holders would be a category error. A distinct departmental-office qualification model is the next suitable tranche.
