@@ -1,0 +1,91 @@
+# Formalisation audit — 22 December 2026
+
+## Executive assessment
+
+The repository contains a substantial, kernel-checked Lean model, a broad provision and instrument inventory, and an executable regression suite. The public aggregate imports the principal domain modules; `Main.lean` imports both the aggregate and `DomesticViolence.Verification`. The latest pre-audit exact-head run, [51160671609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160671609), passed the pinned Lean build, proof-hole scan and executable model inventory.
+
+**Audit conclusion: partial assurance, not legal verification.** The code is structurally coherent and the CI gate is meaningful, but a passing build cannot establish that the source transcription, every legal rule, or every proposition-valued input is correct. The project documentation already recognises these boundaries. This audit adds a concrete semantic correction and records the remaining assurance gaps.
+
+## Scope and method
+
+Reviewed the current `main` state at `8b64317ff7e6b1e7208be96ac62c43781d198792` and the core formalisation path:
+
+- `DomesticViolence/Model.lean`: core actors, open-textured assessments, procedural thresholds and shared invariants.
+- `DomesticViolence/Definitions.lean`: defined-term qualification and external-law interfaces.
+- `DomesticViolence/WholeAct.lean`: component/subsection and normative-rule registers.
+- `DomesticViolence/Procedure.lean`, `Regulations.lean`, `RegulationSemantics.lean`, `ProtectionOrders.lean`, `Sanctions.lean`, `ArrestAndEntry.lean`, `Reporting.lean`, `NationalInstruction.lean` and `DepartmentalDirectives.lean`: representative operative models.
+- `DomesticViolence.lean`, `Main.lean`, `Verification.lean`, `docs/FORMALISATION.md`, traceability and outstanding-work records.
+
+Checked the import/build path, executable regression coverage, proof-hole gate, selected positive and negative boundary cases, and the distinction between formal assumptions and derived conclusions. This was a semantic and architecture audit, not a new full primary-Gazette collation or an independent legal opinion.
+
+## Finding F-01 — reasonableness could be treated as assessed without an assessment
+
+**Severity: High — corrected in code; exact-head CI pending.**
+
+Before correction, `ReasonablenessAssessment.Determined` checked only that the decision-maker was one of the permitted actors. It did not require that the actor had actually made the assessment. The section 2 compliance predicate relies on this value before applying the conditional notice and explanation duties. Consequently, a record could name an authorised actor, set `reasonablyPossible := False`, and pass the compliance gate without representing a completed reasonableness assessment.
+
+The existing negative `ReasonablenessAssessment.Valid` regression did not catch this: it failed because its evidence source was absent, not because the reasonableness conclusion or completion of the assessment was checked.
+
+**Correction:** added a distinct `assessmentMade : Prop` field. `Determined` now requires both an authorised decision-maker and a completed assessment. The outcome remains separate: a completed negative conclusion (`reasonablyPossible := False`) remains a valid route and does not force the notice/explanation duties. Added positive and negative regressions for that distinction, and propagated the new field through the existing section 2 fixtures.
+
+Code commits:
+- `c80477d4e159dbf2c5828801a88d75ad6617adda` — model correction.
+- `40443ea1742b8474acf844eeecf1ebeb5bcca09e` — verification regressions and updated fixtures.
+
+The exact-head workflows were queued/in progress at the time this audit note was prepared: [51161471006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161471006) and [51161488058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161488058). This correction is not called CI-verified until the latter run completes successfully.
+
+## Finding F-02 — catalogue coverage is not semantic completeness
+
+**Severity: High — open, accurately bounded in existing documentation.**
+
+`WholeAct.ActRule` stores actor, modality, effect, trigger, consequence and anchor, but the trigger and consequence are descriptive strings. The catalogue is useful for navigation and traceability; it does not itself encode executable legal conditions. The theorem that the rule catalogue exceeds a row count proves only that the list is non-empty at that size. Similarly, component and subsection counts prove inventory shape, not that every operative paragraph has been semantically modelled.
+
+**Disposition:** no false closure claimed. Continue to treat the descriptive catalogue, subsection register and instrument counts as coverage aids. A provision should be marked substantively formalised only where an operative predicate, a reasoned non-mechanisable disposition, or an explicit external-law boundary is recorded and linked to tests.
+
+## Finding F-03 — proposition-valued inputs are assumptions, not evidence
+
+**Severity: High — architectural limitation, open.**
+
+Many model structures use `Prop` fields for facts, allegations, professional assessments, judicial findings, service events, statutory designations and parliamentary records. Lean proves consequences conditional on those propositions. It does not establish that the underlying event happened, that a source is authentic, or that a decision-maker reached the asserted conclusion.
+
+Some assessment types add evidence-basis structures and separate evidence-backed predicates. This is a useful pattern, but it is not uniformly enforced across all legal domains. A theorem named “requires” often projects a conjunct from a compliance predicate; that is a valid logical consequence, not independent proof that the predicate faithfully captures the statute.
+
+**Disposition:** retain explicit assumptions where mechanisation would invent facts or usurp judicial/professional judgment. Improve high-impact interfaces with typed provenance, source references, dates, actor identity and evidence status. Keep compliance, evidential support and legal conclusion as separate layers.
+
+## Finding F-04 — identity links are not yet identity-safe data structures
+
+**Severity: Medium — open.**
+
+Several office-holder links (including the section 19A reporting links) carry a proposition such as `sameDirectorGeneralAsResponsibleOffice : Prop`. This makes identity correspondence an explicit premise, which is better than inferring identity from an office label. It does not, however, encode the two persons as typed identifiers and prove their equality. The premise can be supplied without a machine-checkable identity join.
+
+**Disposition:** for high-consequence actor attribution, prefer typed office-holder/person identifiers and explicit equality, while retaining evidence that the identifier was correctly assigned to the office-holder on the relevant date.
+
+## Finding F-05 — date constants are not calendar proofs
+
+**Severity: Medium — open.**
+
+The section 19A dates are represented as fixed `StatutoryCalendarDate` constants. The associated `decide` theorem confirms that the constants equal the same literals; it does not derive the twelve-month deadline from assent or prove calendar arithmetic. The generic `ParliamentaryInstrumentDeadline` abstraction also uses a month count and a separate report proposition rather than a date-calculation function.
+
+The source documentation correctly warns that 28 February is a boundary marker and does not establish that a report delivered at any time on that date necessarily satisfies the statutory phrase “before the end” of the month.
+
+**Disposition:** keep the source-anchored dates as declared facts for now; do not describe their current theorem as a proof of calendar computation. A future date layer should use a real calendar representation and encode the statutory interval wording explicitly.
+
+## Positive findings
+
+- The public aggregate imports the principal model modules, and the executable entry point imports `Verification`; this avoids the earlier failure mode in which newly added modules were not actually compiled by CI.
+- The latest pre-audit CI passed the pinned toolchain, whitespace, proof-hole scan, aggregate build and executable inventory.
+- The proof-hole search found no `sorry`, `admit` or `axiom` declarations in the checked source search; the CI proof-hole gate also passed on the pre-audit head.
+- Core models generally preserve important legal distinctions: allegation versus finding, discretionary versus mandatory arrest, issue versus service/effectiveness, interim versus final thresholds, and separate reporting actors.
+- The documentation does not claim that inventory counts or Lean proofs certify the legal correctness of the supplied consolidation. The known source-currency, commencement, external-law and independent-review limitations remain visible.
+
+## Remaining audit work
+
+1. Obtain a successful exact-head CI run for the F-01 correction.
+2. Extend the semantic-vacuity review beyond the shared core to every operative module and its consumers; prioritise predicates used in actual compliance gates, not orphaned declarations.
+3. Strengthen typed provenance and identity joins where a proposition-valued assumption currently carries a high-consequence actor or evidence claim.
+4. Replace inventory-only closure claims with provision-level semantic dispositions and bidirectional traceability.
+5. Continue primary-source and legal review independently of Lean compilation. In particular, the Act consolidation, delegated instruments, commencement, external statutes and parliamentary records remain subject to their existing open audit items.
+
+## Audit status
+
+This is a first structured audit increment, not sign-off of the entire formalisation. F-01 is corrected in code and awaiting exact-head CI. F-02 through F-05 remain open design/assurance limitations and must not be treated as defects silently resolved by the build.
