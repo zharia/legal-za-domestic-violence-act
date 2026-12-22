@@ -136,3 +136,12 @@ The SLM receives the selected historical date, when present, as an explicit temp
 ## Experimental MiniSearch evaluation
 
 An isolated MiniSearch 7.2.0 experiment runs in Assistant corpus CI to assess exact, prefix and fuzzy lexical retrieval against a small exploratory fixture. It is not loaded by the published browser assistant and does not replace the canonical BM25-style engine. Method, metrics and promotion gates are documented in [`docs/MINISEARCH_EVALUATION.md`](../docs/MINISEARCH_EVALUATION.md). The experiment does not provide semantic retrieval or legal validation.
+
+
+## Versioned lexical knowledge bundle
+
+The corpus builder now emits content-addressed immutable copies of the canonical corpus and BM25F inverted index under `releases/<corpus-sha256>/`, alongside the compatibility-path copies. Manifest version 1.1.0 is the authoritative release pointer: it declares each asset path, media type, SHA-256, byte length, corpus version and (for the index) analyser/format version. Identical canonical corpus bytes therefore resolve to the same immutable release directory; a changed corpus receives a different path. The build remains deterministic for identical inputs and source-revision metadata.
+
+The browser loader is manifest-first. It fetches the manifest, rejects unsupported manifest/asset-contract versions and malformed or traversal-like asset paths, loads the declared same-origin immutable assets, verifies byte lengths and SHA-256 checksums, checks corpus-version agreement, and only then enables the existing full corpus/index structural validation. The app may continue to read the compatibility `data/corpus.json` path for initial table-of-contents rendering; search itself uses the manifest-addressed bundle.
+
+MiniSearch remains a CI-only experiment at this stage. Its serialised index is not yet a release asset and is not a production dependency. The next Phase 1 increment is to add the optional prebuilt MiniSearch artefact and its explicit experiment metadata, followed by broader retrieval evaluation. BM25F remains the production search engine. The new bundle still inherits the canonical corpus's experimental, unreviewed and currentness-uncertified status.
