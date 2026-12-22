@@ -5277,6 +5277,62 @@ example (f : R3282DisciplinaryFacts)
       f.publicServiceRegulationsAndResolution2Applied :=
   h hFailure
 
+/-- The section 1 clerk qualification projects from the directive 9
+disciplinary route when the actor is the clerk of the court. -/
+example (link : R3282ClerkDisciplinaryDefinitionLink)
+    (h : R3282ClerkDisciplinaryDefinitionLinkedCompliant link)
+    (hClerk : link.facts.role = .clerkOfCourt) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hClerk).2
+
+/-- An unappointed person cannot be represented as the clerk in the
+directive 9 disciplinary route. -/
+example :
+    ¬ R3282ClerkDisciplinaryDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        facts := {
+          role := .clerkOfCourt
+          failedToComplyWithDirective := True
+          misconductConstituted := True
+          publicServiceRegulationsAndResolution2Applied := True }
+        sameClerkAsDirective9Actor := True } := by
+  simp [R3282ClerkDisciplinaryDefinitionLinkedCompliant,
+    R3282DisciplinaryConsequence, IsDvaClerkOfCourt]
+
+/-- The appointed assistant-clerk alternative remains within the DVA
+definition for directive 9 disciplinary purposes. -/
+example :
+    R3282ClerkDisciplinaryDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := True }
+        facts := {
+          role := .clerkOfCourt
+          failedToComplyWithDirective := True
+          misconductConstituted := True
+          publicServiceRegulationsAndResolution2Applied := True }
+        sameClerkAsDirective9Actor := True } := by
+  simp [R3282ClerkDisciplinaryDefinitionLinkedCompliant,
+    R3282DisciplinaryConsequence, IsDvaClerkOfCourt]
+
+/-- The clerk qualification does not leak into directive 9's distinct
+court-manager, office-manager or supervisor roles. -/
+example :
+    R3282ClerkDisciplinaryDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        facts := {
+          role := .supervisor
+          failedToComplyWithDirective := True
+          misconductConstituted := True
+          publicServiceRegulationsAndResolution2Applied := True }
+        sameClerkAsDirective9Actor := False } := by
+  simp [R3282ClerkDisciplinaryDefinitionLinkedCompliant,
+    R3282DisciplinaryConsequence]
+
 
 /-- The statutory operational acceptance model retains each mandatory
 service/content cluster and the disciplinary safeguard. -/
