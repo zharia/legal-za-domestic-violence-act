@@ -24,14 +24,19 @@ structure R3282InstrumentStatus where
   publishedInGazette48419 : Prop
   publicationDateIs14April2023 : Prop
   submittedToParliamentBeforeEffect : Prop
+  submittedByMinister : Prop
 
 def R3282MayTakeEffect (s : R3282InstrumentStatus) : Prop :=
   s.issuedByDirectorGeneralJustice ∧ s.publishedInGazette48419 ∧
-    s.submittedToParliamentBeforeEffect
+    s.submittedToParliamentBeforeEffect ∧ s.submittedByMinister
 
 theorem r3282_effect_requires_prior_parliamentary_submission
     (s : R3282InstrumentStatus) (h : R3282MayTakeEffect s) :
-    s.submittedToParliamentBeforeEffect := h.2.2
+    s.submittedToParliamentBeforeEffect := h.2.2.1
+
+theorem r3282_effect_requires_submission_by_minister
+    (s : R3282InstrumentStatus) (h : R3282MayTakeEffect s) :
+    s.submittedByMinister := h.2.2.2
 
 theorem gazette_publication_alone_does_not_establish_effect
     (s : R3282InstrumentStatus)
@@ -62,6 +67,29 @@ theorem r3282_issuer_requires_statutory_director_general
     (hIssuer : link.status.issuedByDirectorGeneralJustice) :
     IsDvaDirectorGeneral link.qualification :=
   (h.2 hIssuer).2
+
+/-- Section 18A(2) assigns parliamentary submission to the section 1
+Minister. The identity of the submitting Minister is an explicit evidence
+link; Gazette publication and a generic submission fact cannot substitute
+for this actor qualification. -/
+structure R3282MinisterialSubmissionDefinitionLink where
+  qualification : MinisterQualification
+  status : R3282InstrumentStatus
+  sameMinisterAsSubmittingMinister : Prop
+
+def R3282MinisterialSubmissionDefinitionLinkedCompliant
+    (link : R3282MinisterialSubmissionDefinitionLink) : Prop :=
+  R3282MayTakeEffect link.status ∧
+    (link.status.submittedByMinister →
+      (link.sameMinisterAsSubmittingMinister ∧
+        IsDvaMinister link.qualification))
+
+theorem r3282_submission_requires_statutory_minister
+    (link : R3282MinisterialSubmissionDefinitionLink)
+    (h : R3282MinisterialSubmissionDefinitionLinkedCompliant link) :
+    IsDvaMinister link.qualification :=
+  (h.2 (by exact h.1.2.2.2)).2
+
 
 /-- Directive 1: defined expressions are inherited from the Act/Regulations;
 the additional instrument-specific terms are represented explicitly. -/
