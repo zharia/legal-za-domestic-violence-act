@@ -274,7 +274,7 @@ export async function loadSearchClient({ baseUrl, fetchImpl = globalThis.fetch }
   const manifestResponse = await fetchImpl(new URL("manifest.json", base), { credentials: "same-origin" });
   if (!manifestResponse.ok) throw new Error("unable to load legal knowledge manifest");
   const manifest = await manifestResponse.json();
-  if (manifest?.manifest_version !== "1.1.0" || manifest?.asset_contract_version !== "1.0.0") {
+  if (!["1.1.0", "1.2.0"].includes(manifest?.manifest_version) || manifest?.asset_contract_version !== "1.0.0") {
     throw new Error("unsupported legal knowledge manifest or asset contract version");
   }
   const corpusAsset = manifest.assets?.corpus;
