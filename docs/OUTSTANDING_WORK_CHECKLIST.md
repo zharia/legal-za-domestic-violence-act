@@ -831,3 +831,6 @@ Audit report: `docs/FORMALISATION_AUDIT_2026-12-22.md`. This is a first audit in
 
 
 **F-18 — section 4A(7) station-command relationship (22 Dec 2026):** monitoring terms now require the directed member to be under the command of the station commander serving the complainant's area. Positive/negative regressions added and existing entry/force theorem projections updated. Code commits: `77283faa2a591096021150dafb6f51fe959fe298`, `9e0ea0c454b03973dd47e914f7e15e517d725c9b`, `316c5602bb67defccfe12f9cbfc4146e162b9c4c`. Exact-head CI [run 51172885258](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172885258) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. F-18 is closed for this station-command condition.
+
+
+**F-19 — section 4A(8) prescribed service manner (22 Dec 2026):** service now requires the prescribed manner in addition to service on both station commander and respondent; annexure non-disclosure remains mandatory. Positive and negative regressions added. Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85`, `2aec1163ebec8c88b486731dbfb915968e5ed687`. Exact-head CI pending; F-19 remains open pending CI.
