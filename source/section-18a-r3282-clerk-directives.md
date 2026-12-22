@@ -47,3 +47,8 @@ Section 18A(3) requires the directives to ensure adequate disciplinary steps for
 The clerk-specific branch of directive 9(1)–(2) is now connected to the DVA s 1 definition of “clerk of the court” through `R3282ClerkDisciplinaryDefinitionLink` in `DomesticViolence/ClerkDirectives.lean`. The link preserves directive 9's misconduct and disciplinary-procedure consequence while requiring the same actor to satisfy the DVA appointed-clerk or appointed-assistant-clerk qualification when the selected role is `clerkOfCourt`. It does not impose that qualification on court managers, office managers or supervisors. Regressions reject an unappointed clerk, accept the assistant-clerk alternative and preserve the non-clerk branch.
 
 This is a source-to-consumer identity connection, not a new interpretation of directive 9 or a claim that a particular disciplinary process is adequate. The prior parliamentary-submission evidence required by DVA s 18A(2) remains unverified; the instrument's effective date is therefore not established by Gazette publication alone.
+
+
+## Section 1 Director-General issuer identity link — 22 December 2026
+
+The R.3282 instrument-status issuer fact is now connected to the DVA s 1 “Director-General” definition by `R3282IssuerDefinitionLink` in `DomesticViolence/ClerkDirectives.lean`. The link requires the same represented office-holder to satisfy the Justice and Constitutional Development Director-General qualification. This identity connection does not alter the separate R3282MayTakeEffect gate: Gazette publication and prior parliamentary submission are still separate conjuncts, and the latter remains unverified (U-015).
