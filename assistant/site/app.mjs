@@ -87,7 +87,14 @@ function renderResults(response) {
     results.append(element("p", "no-results", "No match was found in the Act corpus. Try a section number, a phrase from the provision, or one of the suggested searches above."));
     return;
   }
-  for (const hit of response.results) {
+  const orderedHits = [...response.results].sort((left, right) => {
+    const leftProvision = corpus.provisions.find(item => item.id === left.provision_id);
+    const rightProvision = corpus.provisions.find(item => item.id === right.provision_id);
+    const leftHasDefinition = leftProvision && extractLegalPassages(leftProvision, queryInput.value).some(item => item.kind === "definition");
+    const rightHasDefinition = rightProvision && extractLegalPassages(rightProvision, queryInput.value).some(item => item.kind === "definition");
+    return Number(rightHasDefinition) - Number(leftHasDefinition) || right.score - left.score;
+  });
+  for (const hit of orderedHits) {
     const provision = corpus.provisions.find(item => item.id === hit.provision_id);
     if (!provision) continue;
     const card = element("article", "result result-expanded");
