@@ -70,6 +70,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_SPECIFICATION.md` — specification for an optional browser-local, retrieval-grounded DVA assistant; architecture only, not yet implemented.
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_IMPLEMENTATION_PLAN.md` — dependency-ordered sprint plan, deliverables, acceptance gates and initial status for implementing the browser-local assistant.
 - `docs/assistant/REPOSITORY_BASELINE.md` — bounded repository/deployment reconnaissance, source-readiness inventory and initial corpus tranche rationale.
+- `docs/assistant/LEGAL_REVIEW_PROTOCOL.md` — independent reviewer criteria, provision-level review record, decision semantics and the open review queue for the candidate seed.
 - `assistant/corpus/schema/corpus.schema.json` — initial versioned corpus contract; schema validity is not legal verification.
 - `assistant/corpus/validate_corpus.py` and `assistant/corpus/tests/` — schema and cross-record integrity validator with negative tests.
 - `assistant/corpus/requirements.txt` — pinned build-time JSON Schema validation dependency.
