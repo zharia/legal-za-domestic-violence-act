@@ -3297,3 +3297,18 @@ The unused section 4A(2) filing-channel enumeration is now connected to the appl
 ## 22 December 2026 — F-14 section 4A processing order
 
 Added an explicit clerk-submission-before-court-consideration condition to the section 4A(4)–(5) processing predicate. This preserves the statutory sequence while keeping each “as soon as reasonably possible” obligation separate. Positive and negative regressions were added. The sequence is currently represented as an explicit ordering fact, not derived from timestamps; F-05's calendar/time assurance limitation remains open. Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97`, `f4b081ecc8fbda5af6ae5126afcddcaafc852c59`. Exact-head CI pending at this update.
+
+
+## 22 December 2026 — Initial 100-question domestic-violence benchmark corpus
+
+Established the first machine-readable candidate benchmark at `assistant/benchmarks/domestic-violence-questions-v1.json`, with its dataset contract at `assistant/benchmarks/schema/domestic-violence-questions.schema.json` and usage/methodology documentation at `assistant/benchmarks/README.md`.
+
+- Exactly 100 canonical, ordinary-language questions, with stable identifiers `DVAQ-001`–`DVAQ-100`.
+- Ten balanced categories of ten questions each: recognition/scope; relationship/eligibility; urgent safety/police; protection-order applications; interim/final procedure; order terms/enforcement; evidence; children/vulnerable persons/reporting; housing/finances; and adjacent laws/remedies/system limits.
+- Every record carries category, provisional P1/P2/P3 evaluation band, South African jurisdiction, primary DVA scope, related-law scope where relevant, expected assistant capabilities, safety-sensitivity flags, benchmark status and provenance qualification.
+- The corpus cites official Department of Justice and SAPS public-facing FAQs/guidance as topic-selection sources. It deliberately does **not** claim these sources establish statistical frequency.
+- Frequency qualification is explicit: this is a curated high-salience candidate set, not a measured top-100 ranking. A true frequency ranking requires representative, privacy-preserving query counts and documented sampling from channels such as legal-aid intake, court help desks, GBV support services and search-query data.
+- Validation performed against the committed JSON: 100 records, 100 unique IDs, 10 categories with 10 records apiece, no duplicate canonical question strings, all records include expected capability labels; priority bands comprise 30 P1, 40 P2 and 30 P3.
+- No answer key is included yet. Expected answer rubrics must be developed and legally reviewed separately from canonical question inputs, to avoid embedding unverified legal conclusions in the test set.
+
+**Next benchmark increment:** build a versioned scoring rubric and answer-evidence contract; then implement a runner that submits all 100 questions to the deployed assistant and records route selection, citations, answer quality, safety handling and abstention. The corpus remains a candidate baseline until reviewed by South African legal practitioners and supplemented with empirical query-frequency evidence.
