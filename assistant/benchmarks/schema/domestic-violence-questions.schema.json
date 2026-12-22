@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/assistant/benchmarks/schema/domestic-violence-questions.schema.json",
+  "title": "South African Domestic Violence Question Benchmark",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "title",
+    "version",
+    "created",
+    "jurisdiction",
+    "count",
+    "status",
+    "purpose",
+    "frequency_claim",
+    "methodology",
+    "sources",
+    "categories",
+    "questions"
+  ],
+  "properties": {
+    "dataset_id": {
+      "const": "za-domestic-violence-faq-benchmark"
+    },
+    "title": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "jurisdiction": {
+      "const": "South Africa"
+    },
+    "count": {
+      "const": 100
+    },
+    "status": {
+      "enum": [
+        "candidate_baseline",
+        "reviewed",
+        "retired"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 20
+    },
+    "frequency_claim": {
+      "type": "string",
+      "minLength": 20
+    },
+    "methodology": {
+      "type": "object",
+      "required": [
+        "selection",
+        "balancing",
+        "canonicalisation",
+        "limitations"
+      ],
+      "properties": {
+        "selection": {
+          "type": "string"
+        },
+        "balancing": {
+          "type": "string"
+        },
+        "canonicalisation": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "type",
+          "used_for"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string"
+          },
+          "used_for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "question_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "question_count": {
+            "const": 10
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "category_label",
+          "question",
+          "query_type",
+          "priority_band",
+          "jurisdiction",
+          "primary_scope",
+          "related_scope",
+          "expected_capabilities",
+          "safety_sensitivity",
+          "benchmark_status",
+          "frequency_basis",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DVAQ-\\d{3}$"
+          },
+          "category": {
+            "type": "string"
+          },
+          "category_label": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 12
+          },
+          "query_type": {
+            "const": "canonical_user_question"
+          },
+          "priority_band": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "jurisdiction": {
+            "const": "South Africa"
+          },
+          "primary_scope": {
+            "type": "string"
+          },
+          "related_scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "safety_sensitivity": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "benchmark_status": {
+            "enum": [
+              "candidate",
+              "reviewed",
+              "retired"
+            ]
+          },
+          "frequency_basis": {
+            "const": "curated_high_salience_not_measured"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
