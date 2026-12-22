@@ -58,3 +58,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-031 | Scope the s 12(2) no-minimum-period rule to the complainant/respondent connections in s 12(1)(a)–(b), not the cause-of-action connection in s 12(1)(c). | The subsection expressly refers only to subsection (1)(a) or (b). A general predicate would overstate the statutory text. | `DomesticViolence/WholeAct.lean`; `Section12PartyConnectionNoMinimumPeriodRequired`; regressions in `Verification.lean` (20 December 2026) |
+
+
+| DEC-032 | Connect the section 1 clerk qualification to both DVA s 9 clerk duties, with separate trigger conditions for s 9(2) and s 9(4)(a). | Section 9(2) makes the court direct the clerk to refer the paragraph (a) weapon evidentiary record; s 9(4)(a) makes the clerk notify after a final protection order, as soon as reasonably possible and in the prescribed manner. Keep the other-weapon custody branch and the no-final-order case outside those clerk gates. | DomesticViolence/ProtectionOrders.lean, DomesticViolence/WholeAct.lean; Section9CustodyClerkDefinitionLink, Section9FinalOrderClerkDefinitionLink; regressions in Verification.lean (22 December 2026). |
