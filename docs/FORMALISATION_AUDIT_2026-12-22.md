@@ -274,3 +274,18 @@ The section 4A processing predicate required the clerk to submit the lodged appl
 **Primary source:** DVA s 4A(4)–(5), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
 Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97` (processing predicate) and `f4b081ecc8fbda5af6ae5126afcddcaafc852c59` (regressions). The final exact code/regression head `f4b081ecc8fbda5af6ae5126afcddcaafc852c59` passed [CI run 51171138856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171138856), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-14 is closed for the event-order condition.
+
+
+## Finding F-15 — section 4A(6) assessments were not linked to the sworn-information record
+
+**Severity: High — source linkage added and regression-tested; exact-head CI pending.**
+
+The former `Section4ANoticeIssuanceGateway` required information on oath or affirmation and two court findings, but it did not require those findings to be based on the same sworn-information record. The predicate could therefore accept two court assessments while the oath/affirmation proposition referred to an unrelated information source.
+
+**Correction:** added an explicit record identity for the sworn information and separate record identities for the joint-residence and personal-safety assessments. The gateway now requires both assessment record identities to equal the sworn-information record identity, in addition to the existing requirement that the court itself reaches both statutory findings. Added a projection theorem exposing the shared-record requirement.
+
+**Regressions:** positive case where both court findings reference the same sworn-information record; negative case where one assessment references a different record. Existing actor-attribution negatives remain.
+
+**Primary source:** DVA s 4A(6), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
+
+Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf` (record linkage) and `e4cb8de228b8e8b8a59e28ab0daacc06c9018222` (regressions). Exact-head CI pending. This is a source-identity link, not a proof that the sworn information is factually sufficient or that the generic evidence-basis fields are true; those broader provenance and evidence-validity limits remain part of F-02.
