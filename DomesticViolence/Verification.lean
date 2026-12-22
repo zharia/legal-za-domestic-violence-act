@@ -9347,10 +9347,10 @@ example (q : Section18BDepartmentalDirectorGeneralQualification) :
     Section19A18BOfficeQualificationMatches q .basicEducation =
       q.isDirectorGeneralBasicEducation := rfl
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
-    Section19A18BOfficeQualificationMatches q .higherEducation18B =
+    Section19A18BOfficeQualificationMatches q .directorGeneralHigherEducation18B =
       q.isDirectorGeneralHigherEducationAndTraining := rfl
 example (q : Section18BDepartmentalDirectorGeneralQualification) :
-    Section19A18BOfficeQualificationMatches q .communications18B =
+    Section19A18BOfficeQualificationMatches q .directorGeneralCommunications18B =
       q.isDirectorGeneralCommunicationsAndDigitalTechnologies := rfl
 
 /-- A qualification for Social Development cannot stand in for the
