@@ -99,3 +99,8 @@ No further discrepancy was identified in the amended subsections during this bou
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 14, printed pp. 48–50: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Official Gazette text for Act 14 s 14, reproduced by the Office of the Chief Justice: https://www.ocj.gov.za/legislation/acts/2021-014.pdf
+
+
+## Section 1 clerk-use formalisation note — 22 December 2026
+
+The retained s 8(3) clerk duty is now linked to the section 1 “clerk of the court” qualification through Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct.lean. The link is conditional on the prescribed affidavit, protective-need statement and one of the two existing-warrant events. The source text and version boundary above remain unchanged; this is a model-to-source traceability addition, not a new transcription claim.
