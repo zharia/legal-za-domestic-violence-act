@@ -5,6 +5,7 @@ No retrieval results, expected provisions, or relevance labels are imported.
 """
 import argparse
 import hashlib
+from datetime import date
 import json
 from pathlib import Path
 
