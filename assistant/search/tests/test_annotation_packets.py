@@ -64,6 +64,10 @@ class AnnotationPacketTests(unittest.TestCase):
             case["reviewer_rationale"] = "No additional provision identified."
             case["temporal_as_of"] = "2026-12-22"
             case["applicable_version"] = "reviewer-assessed test value"
+            if case["language"] in {"af", "zu"}:
+                case["reviewed_query_text"] = case["query_text"]
+                case["reviewed_query_text_sha256"] = sha256_text(case["reviewed_query_text"])
+                case["language_review_status"] = "reviewed_no_change"
         packet["cases"][0]["relevant_provisions"] = [{
             "provision_id": "DVA:s1",
             "relevance_grade": 9,
