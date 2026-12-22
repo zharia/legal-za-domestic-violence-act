@@ -5551,20 +5551,28 @@ example :
             relevantFactorsConsidered := True
             reasonsRecorded := True }
           decisionMaker := .sapsMember
-          reasonableSuspicionFound := False }
+          complainantHarmAsResultOfAllegedBreachReasonablySuspected := False }
         riskToSafetyHealthWellbeingOrPropertyConsidered := True
         seriousnessOfAllegedBreachConsidered := True
         timeSinceAllegedBreachConsidered := True
         priorHarmInDomesticRelationshipConsidered := True
         memberImmediatelyArrestsRespondent := False
         insufficientGroundsForArrest := True
+        insufficientGroundsDecisionMaker := .sapsMember
         prescribedWrittenNoticeHandedToRespondent := True
         prescribedWrittenNoticeImmediatelyHandedToRespondent := True
-        respondentIdentityAndAppearanceParticularsIncluded := True
-        noticeImportExplainedAndCertified := True
+        writtenNoticeInPrescribedForm := True
+
+        respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := True
+
+        courtAndAppearanceDateAndTimeSpecified := True
+
+        section17_1_aChargeSpecified := True
+
+        memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
-    ReasonableSuspicionAssessment.Determined]
+    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
 
 /-- Section 8(4)(c) negative regression: handing over the prescribed
 notice without doing so immediately is not compliant. -/
@@ -5578,20 +5586,28 @@ example :
             relevantFactorsConsidered := True
             reasonsRecorded := True }
           decisionMaker := .sapsMember
-          reasonableSuspicionFound := False }
+          complainantHarmAsResultOfAllegedBreachReasonablySuspected := False }
         riskToSafetyHealthWellbeingOrPropertyConsidered := True
         seriousnessOfAllegedBreachConsidered := True
         timeSinceAllegedBreachConsidered := True
         priorHarmInDomesticRelationshipConsidered := True
         memberImmediatelyArrestsRespondent := False
         insufficientGroundsForArrest := True
+        insufficientGroundsDecisionMaker := .sapsMember
         prescribedWrittenNoticeHandedToRespondent := True
         prescribedWrittenNoticeImmediatelyHandedToRespondent := False
-        respondentIdentityAndAppearanceParticularsIncluded := True
-        noticeImportExplainedAndCertified := True
+        writtenNoticeInPrescribedForm := True
+
+        respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := True
+
+        courtAndAppearanceDateAndTimeSpecified := True
+
+        section17_1_aChargeSpecified := True
+
+        memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
-    ReasonableSuspicionAssessment.Determined]
+    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
 
 
 /-! ## Section 4A(7)(c) and (10): conditional residence entry -/
