@@ -4950,6 +4950,189 @@ example (q : FunctionaryQualification)
   (functionary_health_care_personnel_requires_both_conditions q h hnha hnotOther).2
 
 
+/-! ## Section 1 Minister definition ↔ section 2A(1) designation -/
+
+/-- A section 2A(1) designation through the person-class route must be
+issued by the qualified Minister, published in the Gazette and tied to the
+same otherwise-unenumerated person used by the functionary qualification. -/
+example :
+    Section2AMinisterialDesignationDefinitionLinked
+      { minister := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        designationDate := ⟨2023, 4, 14⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        functionary := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := True
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        noticeIssuedByMinister := True
+        noticePublishedInGazette := True
+        sameMinisterAsIssuer := True
+        sameDesignatedPersonAsFunctionary := True
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
+  simp [Section2AMinisterialDesignationDefinitionLinked,
+    Section2AOtherPersonNotOtherwiseEnumerated, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate]
+
+/-- The alternative section 2A(1)(b) employment-class route remains
+distinct and is evaluated against the office-holder responsible on the
+designation date. -/
+example :
+    Section2AMinisterialDesignationDefinitionLinked
+      { minister := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        designationDate := ⟨2026, 12, 22⟩
+        ministerialPortfolio := .justiceAndConstitutionalDevelopment
+        functionary := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := True }
+        noticeIssuedByMinister := True
+        noticePublishedInGazette := True
+        sameMinisterAsIssuer := True
+        sameDesignatedPersonAsFunctionary := True
+        personBelongsToDesignatedClassOrCategory := False
+        personEmployedByDesignatedClassOrCategoryOfEntities := True } := by
+  simp [Section2AMinisterialDesignationDefinitionLinked,
+    Section2AOtherPersonNotOtherwiseEnumerated, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate]
+
+/-- The linked designation route actually entails the section 1
+functionary predicate, rather than merely recording an issuer identity. -/
+example (link : Section2AMinisterialDesignationDefinitionLink)
+    (h : Section2AMinisterialDesignationDefinitionLinked link) :
+    IsFunctionary link.functionary :=
+  section2a_ministerial_designation_yields_functionary link h
+
+/-- A designation cannot be attributed to a person who does not satisfy
+the section 1 Minister definition. -/
+example :
+    ¬ Section2AMinisterialDesignationDefinitionLinked
+      { minister := {
+          cabinetMemberResponsibleForAdministrationOfJustice := False }
+        designationDate := ⟨2023, 4, 14⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        functionary := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := True
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        noticeIssuedByMinister := True
+        noticePublishedInGazette := True
+        sameMinisterAsIssuer := True
+        sameDesignatedPersonAsFunctionary := True
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
+  simp [Section2AMinisterialDesignationDefinitionLinked, IsDvaMinister]
+
+/-- Section 2A(1)'s Ministerial power cannot be exercised under this link
+before the subsection's 14 April 2023 commencement. -/
+example :
+    ¬ Section2AMinisterialDesignationDefinitionLinked
+      { minister := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        designationDate := ⟨2023, 4, 13⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        functionary := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := True
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        noticeIssuedByMinister := True
+        noticePublishedInGazette := True
+        sameMinisterAsIssuer := True
+        sameDesignatedPersonAsFunctionary := True
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
+  simp [Section2AMinisterialDesignationDefinitionLinked]
+
+/-- A directly enumerated functionary cannot be re-labelled as an "other
+person" to bypass the statutory boundary in s 1(1)(b). -/
+example :
+    ¬ Section2AMinisterialDesignationDefinitionLinked
+      { minister := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        designationDate := ⟨2023, 4, 14⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        functionary := {
+          registeredMedicalPractitioner := True
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := True
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        noticeIssuedByMinister := True
+        noticePublishedInGazette := True
+        sameMinisterAsIssuer := True
+        sameDesignatedPersonAsFunctionary := True
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
+  simp [Section2AMinisterialDesignationDefinitionLinked,
+    Section2AOtherPersonNotOtherwiseEnumerated]
+
+/-- A published notice does not cure a missing same-person link between
+the designated class member and the asserted functionary. -/
+example :
+    ¬ Section2AMinisterialDesignationDefinitionLinked
+      { minister := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        designationDate := ⟨2023, 4, 14⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        functionary := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := True
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        noticeIssuedByMinister := True
+        noticePublishedInGazette := True
+        sameMinisterAsIssuer := True
+        sameDesignatedPersonAsFunctionary := False
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
+  simp [Section2AMinisterialDesignationDefinitionLinked,
+    Section2AOtherPersonNotOtherwiseEnumerated, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate]
+
 /-! ## Section 1 clerk definition ↔ operative clerk duties -/
 
 /-- A clerk appointed under the Magistrates' Courts Act qualifies for the
