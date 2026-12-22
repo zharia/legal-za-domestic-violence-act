@@ -281,3 +281,26 @@ The individual specification set now covers **DVAQ-001–DVAQ-260 (260 cases, 65
 - Administrative complaints are routed through the Court Manager and DOJ service-charter escalation, distinct from appeal/review of judicial decisions and police complaint routes.
 
 All specifications remain provisional and require independent South African legal-practitioner review. The validator is structural, not a legal opinion or certified answer key.
+
+
+## Individual expected-answer specifications — v0.9.0
+
+The individual specification set now covers **DVAQ-001–DVAQ-300 (300 cases, 75% of the corpus)**. DVAQ-261–280 covers service, warrants and breach procedure; DVAQ-281–300 covers variation, setting aside, appeal and review. The remaining 100 questions (DVAQ-301–DVAQ-400) remain category-profile mappings and are not individually answer-keyed.
+
+### DVAQ-261–DVAQ-280 — service, warrants and breach
+
+- Interim orders under s5(6) and final orders under s6(7)(a) become effective against the respondent when the existence and content are served. Section 12(3) makes protection orders enforceable throughout South Africa.
+- Service under s13 is effected by the clerk, sheriff or peace officer in the prescribed manner. Regulation 32 provides for non-service follow-up and substituted service through a court-authorised process, including Forms 41 and 42.
+- Section 8 requires an arrest warrant to be authorised with an interim or final order, but execution is suspended while the respondent complies. A replacement warrant is required where the original is lost/destroyed or executed and cancelled, subject to the prescribed affidavit.
+- The s8(4) breach process requires the warrant and prescribed affidavit. Arrest is mandatory only where reasonable grounds to suspect harm are present, assessed with the s8(5) factors. If the arrest threshold is not met, police must issue a prescribed notice to appear and forward a duplicate to the clerk.
+- A breach of any s7 term may engage s17(1)(a); indirect conduct, delayed reporting and proof of a report require fact-specific assessment rather than automatic conclusions.
+
+### DVAQ-281–DVAQ-300 — variation, setting aside, appeal and review
+
+- Section 10 applies expressly to a protection order referred to in s6 (final order). Either party may apply with written notice to the other party and the court concerned, using the prescribed Form 12 process.
+- The court must be satisfied that circumstances have materially changed, good cause exists and proper service has been effected on the respondent. An opposing party has 10 days after service of notice to give written grounds and facts. A complainant's application may not be granted unless the court is satisfied it is free and voluntary.
+- Interim orders are treated separately: s5(9) keeps an interim order in force until set aside by a competent court. The tranche does not overstate s10/Form 12 as an interim-order variation procedure.
+- Section 16 imports the applicable Magistrates' Courts Act and Superior Courts Act appeal/review provisions. Rule 51(3) generally provides 20 days to note a civil appeal, with the written-judgment alternative under Rule 51(1)–(3); appealability and review grounds remain decision-specific.
+- A final DVA protection order is not automatically suspended by noting an appeal (s6(7)(b)). The tranche distinguishes variation, setting aside, rescission terminology, discharge, appeal and review.
+
+All 300 specifications remain provisional and require independent South African legal-practitioner review. The validator is structural; it does not certify legal correctness, procedural applicability or the outcome of any particular case.
