@@ -3184,3 +3184,6 @@ The audit also records open limitations: descriptive ActRule strings and invento
 
 
 **Formalisation audit verification update:** exact code/regression head `40443ea1742b8474acf844eeecf1ebeb5bcca09e` passed full Lean CI in [run 51161488058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161488058), including the executable model inventory. The earlier intermediate model-only run failed inventory because Verification fixtures had not yet been updated with the new `assessmentMade` field; the subsequent complete exact-head run passed. The section 2 reasonableness-assessment correction is now code-corrected and CI-verified. The remaining semantic-vacuity, typed-identity, calendar-model and semantic-coverage audit items remain open.
+
+
+**Section 2 reasonableness audit — final exact-head check:** made the consumer invariant explicit with projections proving that any `Section2AssistanceAssessment.Compliant` record includes completed notice and explanation assessments. Added the regression projection from the full compliance predicate. Code head `e8f63b382c061e9da5ad5598ebe7c0b48f3a324c` passed [CI run 51161904709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161904709), including the executable model inventory. This supersedes the earlier intermediate model-only failure and confirms the full correction.
