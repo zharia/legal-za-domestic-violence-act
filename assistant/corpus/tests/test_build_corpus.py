@@ -17,7 +17,7 @@ INDEX_SCHEMA = json.loads((REPO_ROOT / "assistant" / "contracts" / "search-index
 
 
 class CorpusBuildTests(unittest.TestCase):
-    def test_tokenizer_is_casefolded_and_unicode_aware(self):
+    def test_tokenizer_is_unicode_lowercase_aware(self):
         self.assertEqual(tokenize("ÉCONOMIQUE Abuse section-2A"), ["économique", "abuse", "section", "2a"])
 
     def test_build_is_byte_for_byte_deterministic(self):
