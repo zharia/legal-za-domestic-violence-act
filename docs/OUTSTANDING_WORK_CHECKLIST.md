@@ -747,3 +747,10 @@ Section 18A(2) now has a distinct Ministerial actor link: the section 1 Minister
 The s 19A(1)(a) deadline is 25 January 2023. The statutory reporting formulation is before the end of February 2023; 28 February in the calendar model is a boundary marker, not a claim that a report delivered at any time on that date necessarily meets the literal wording. Late submission/issuance validity remains distinct from the earlier reporting obligation.
 
 **Still open:** primary evidence of the Justice DG's timely submission or, if late, the initial failure report and reasons, plus any subsequent intervals determined by Parliament and reports due at those intervals. No breach is inferred from absence in the bounded search. C6 remains open.
+
+
+### A5 — Section 19A continuing reports and parliamentary record search
+
+Section19A18AReportingDefinitionLinkedCompliant now consumes both the initial failure-report condition and the continuing-report condition. Where Parliament has determined intervals, the linked section 18A Justice Director-General route requires reports at those intervals. Regressions reject a case in which the initial report exists but a later report is absent after an interval has been determined.
+
+The bounded public-source search is recorded in source/section-19a-parliamentary-record-search-2026-12-22.md. It confirms the official R. 3282 publication but did not locate the primary parliamentary submission record/date, an initial failure report, or any Parliament-determined later reporting intervals. Absence from the searched/indexed material is not proof of non-existence or breach. Section 18A(2) and section 19A(1)(a) remain separate requirements. C6 remains open.
