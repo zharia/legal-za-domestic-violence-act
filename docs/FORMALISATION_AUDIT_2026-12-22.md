@@ -293,7 +293,7 @@ Code commits: `239cffaed81d62bbe82a25e5924334379c8e68bf` (record linkage) and `e
 
 ## Finding F-16 — section 4A(12) treated conditional instruction issuance as unconditional
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The former `Section4ANationalInstructionDuty` required both consultation with the Director-General and issuance of national instructions in every case. Section 4A(12) requires the National Commissioner to consult the Director-General and issue such instructions **as may be necessary**. The former predicate therefore over-constrained the statutory duty by requiring instructions even where none were necessary. It also left the responsible offices implicit and did not encode consultation before issuance.
 
@@ -303,4 +303,4 @@ The former `Section4ANationalInstructionDuty` required both consultation with th
 
 **Primary source:** DVA s 4A(12), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
-Code commits: `85c65da4f289aac3b90283443f197b01422c929f` (conditional duty and actor identity) and `c99789d9359e6543dcc76e95f15a713d76b8b12f` (regressions). Exact-head CI pending; F-16 remains open until the final code/regression head passes.
+Code commits: `85c65da4f289aac3b90283443f197b01422c929f` (conditional duty and actor identity) and `c99789d9359e6543dcc76e95f15a713d76b8b12f` (regressions). The final code/regression head `c99789d9359e6543dcc76e95f15a713d76b8b12f` passed [CI run 51171952417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171952417), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-16 is closed for the conditional instruction-issuance defect.
