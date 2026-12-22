@@ -328,3 +328,14 @@ Expanded individual specifications from 300 to **340 of 400 cases (85%)**, versi
 ### Validation and maturity
 
 Added Criminal Procedure Act, NPA Act, Constitution, POPIA, PAIA and Victims' Charter authorities. Updated schema and validator to require exactly 340 ordered specifications, preserving the 400-question corpus and rubric mappings. **340/400 (85%)** individually specified; 60 remain category-profile-only. All cases remain provisional and require independent South African legal-practitioner review.
+
+
+## Individual expected-answer specifications — v0.11.0
+
+The individual set now covers **DVAQ-001–DVAQ-380 (380 cases, 95%)**. The DVAQ-341–360 tranche covers shelter, healthcare, counselling and survivor support; DVAQ-361–380 covers older persons, disability, caregiving and related reporting duties.
+
+The shelter tranche distinguishes emergency police response from social-work and shelter referral. It records current GBV Command Centre and National Shelter Movement referral channels but does not promise admission, transport, pet accommodation, counselling availability or eligibility. Medical care is not made conditional on opening a criminal case. DVA application-on-behalf requirements remain governed by s4(3).
+
+The older-persons tranche treats the DVA and Older Persons Act as cumulative routes, distinguishes DVA s2A functionary reporting from Older Persons Act s26 reporting by any person, and records the s26 good-faith protection and offence for failure to report. A material commencement safeguard is preserved: Older Persons Amendment Act 1 of 2025 remains "to be proclaimed" as at 23 December 2026. Its proposed s25A temporary-safe-care removal power and amended reporting recipients are not treated as operative.
+
+**Maturity:** 380/400 individually specified; 20 remain category-profile-only. All cases remain provisional and require independent South African legal-practitioner review.
