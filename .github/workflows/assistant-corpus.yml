@@ -56,6 +56,22 @@ jobs:
         run: node --test assistant/slm/tests/*.test.mjs
       - name: Build shared cross-runtime parity corpus
         run: python assistant/corpus/build_corpus.py --output /tmp/parity-corpus-build --source-revision ci
+      - name: Generate serialised MiniSearch asset twice
+        env:
+          CORPUS_BUILD_DIR: /tmp/parity-corpus-build
+        run: |
+          node assistant/search/build_minisearch_asset.mjs > /tmp/minisearch-a.json
+          node assistant/search/build_minisearch_asset.mjs > /tmp/minisearch-b.json
+          cmp /tmp/minisearch-a.json /tmp/minisearch-b.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          asset = json.loads(Path('/tmp/minisearch-a.json').read_text())
+          assert asset['engine_version'] == '7.2.0'
+          assert asset['status'] == 'experimental_non_production'
+          assert asset['corpus_version'] == '0.2.0'
+          assert asset['provision_count'] == 37
+          PY
       - name: Run isolated MiniSearch retrieval experiment
         env:
           CORPUS_BUILD_DIR: /tmp/parity-corpus-build
