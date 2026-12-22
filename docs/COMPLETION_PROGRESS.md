@@ -2647,3 +2647,14 @@ Added `source/section-1-new-definitions-educator-through-electronic-service-prov
 ## Assistant corpus validation correction — 22 December 2026
 
 Inspected the exact-head failure for commit `7b87b66dc0d705c424e02e336f73c21285794392`, run [51029639565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51029639565). The corpus integrity suite passed (19 tests); the search regression suite could not import `assistant/search/search_engine.py` because the canonical-token guard's `if` statement lacked its terminating colon. The source was corrected in follow-up commit `d5e5afe23f38b25baca6e94c3b70bd9c9b44411a`. Its exact-head Assistant corpus validation run [51029790389](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51029790389) was in progress when this entry was written; no passing result is claimed. The statutory collation did not modify search code. 
+
+
+## Cross-runtime analyser and date-contract correction — verified (22 December 2026)
+
+The Python reference search engine now uses Unicode lowercase normalisation for query tokens, section references and canonical posting-token validation, matching the corpus builder and browser client. A regression test distinguishes lowercase from full case-folding using the German sharp-s character. Python historical-date validation now requires canonical `YYYY-MM-DD`, validates the calendar date, and rejects compact, non-padded and impossible dates. Browser tests exercise the same invalid date cases. The pull-request workflow path filter now includes `assistant/browser/**`, matching the push filter.
+
+The first four Assistant CI attempts (runs 51029639565, 51029649028, 51029658187 and 51029666100) failed at Python import because the initial token-validation edit omitted a colon. This was a source-edit defect, not a runner or corpus failure; the corpus suite passed on those attempts. The syntax was corrected in commit `d5e5afe23f38b25baca6e94c3b70bd9c9b44411a`.
+
+**Exact-head verification:** Assistant corpus CI [run 51029790389](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51029790389) completed successfully on the corrected code. It passed 19 corpus tests, 13 Python search tests, 8 browser-client tests, corpus validation, the five-case benchmark and the deterministic two-build comparison. The fixture benchmark remains 4 positive and 1 negative case, with Recall@1 1.0, MRR 1.0 and false-positive rate 0.0. These are regression-fixture results only, not general retrieval-quality evidence.
+
+The legal corpus remains experimental, independently unreviewed and not currentness-certified. No legal promotion or public assistant release is implied.
