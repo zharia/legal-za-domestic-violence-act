@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -16,7 +16,7 @@
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
       "instrument": "Domestic Violence Act 116 of 1998, as amended",
-      "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+      "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
       "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
       "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
     },
@@ -37,7 +37,7 @@
     {
       "source_id": "DVA-REG-2022",
       "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
-      "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+      "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
       "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
       "source_status": "official_Government_Gazette_2023_04_14"
     },
@@ -250,10 +250,24 @@
       "locator": "Commencement fixed 1 December 2021; expressly excludes Cybercrimes Act sections 38(1)(d)–(f), 40(3)–(4), 41, 42, 43 and 44; do not treat these provisions as operative without a later commencement proclamation",
       "official_url": "https://www.justice.gov.za/legislation/notices/2021/20211130-gg45562re11363proc42-CyberCrimes.pdf",
       "source_status": "official_commencement_proclamation_checked_2026_12_23_later_commencement_not_confirmed_in_this_audit"
+    },
+    {
+      "source_id": "MAGISTRATES-COURTS-RULES-2010",
+      "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+      "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2024/20240308-gg50272rg11478gon4476-MCRules.pdf",
+      "source_status": "official_rules_and_2024_amendment_checked_2026_12_23; case-specific_appealability_requires_legal_review"
+    },
+    {
+      "source_id": "SUPERIOR-COURTS-ACT-10-2013",
+      "instrument": "Superior Courts Act 10 of 2013, as amended",
+      "locator": "Sections 16–18 (appeal, leave to appeal and suspension of decisions pending appeal); DVA s16 imports applicable appeal and review provisions. Final DVA protection order has specific non-suspension rule in DVA s6(7)(b).",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2013-010.pdf",
+      "source_status": "official_Justice_statute_text_read_with_amendments; application_to_particular_DVA_decision_requires_legal_review"
     }
   ],
-  "case_count": 260,
-  "coverage_note": "260 of 400 canonical questions (65%) have individual expected-answer specifications, DVAQ-001 through DVAQ-260. DVAQ-261–400 remain mapped to category-level profiles only and are not yet individually answer-keyed. All specifications remain provisional and require independent South African legal-practitioner review. The DVAQ-221–240 tranche covers firearms and dangerous weapons; DVAQ-241–260 covers court administration, accessibility, language and procedural access. Firearm seizure, police scene powers, firearm-fitness review, and administrative court complaints are kept as distinct routes.",
+  "case_count": 300,
+  "coverage_note": "300 of 400 canonical questions (75%) have individual expected-answer specifications, DVAQ-001 through DVAQ-300. DVAQ-301–400 remain mapped to category-level profiles only and are not yet individually answer-keyed. All specifications remain provisional and require independent South African legal-practitioner review. DVAQ-261–280 addresses service, warrants and breach procedure; DVAQ-281–300 addresses variation, setting aside, appeal and review. The distinction between interim and final orders, service/effect, breach enforcement, and ordinary appellate procedure is explicit.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -11873,6 +11887,2086 @@
         "Overstating the statutory rule or treating a conditional power as automatic.",
         "Omitting the distinction between the DVA route and a related statutory or administrative process.",
         "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-261",
+      "topic": "When a protection order becomes enforceable",
+      "expected_answer": "An interim order under s5(2) is of force and effect against the respondent from the time its existence and content have been served on the respondent (s5(6)). A final order under s6(7)(a) likewise takes effect when its existence and content are served. The court must arrange service under s5 or s6 and s13; filing or merely receiving a copy is not a substitute for service. Once effective, the order is enforceable throughout South Africa (s12(3)). The s8 arrest warrant is issued but its execution is suspended while the respondent complies.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-262",
+      "topic": "Respondent not yet served",
+      "expected_answer": "If the respondent has not been served with the existence and content of the interim or final order, the order has not yet become effective against that respondent under s5(6) or s6(7)(a). Contact the clerk promptly to establish service status and arrange follow-up through the clerk, sheriff or peace officer. Do not assume that an application or an unserved order itself authorises enforcement against the respondent. Any immediate threat still warrants emergency SAPS assistance; preserve the order and filing details.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-263",
+      "topic": "Who serves the order",
+      "expected_answer": "Service is arranged and effected in the prescribed manner by the clerk of the court, sheriff or peace officer under s13(1)(a), read with the relevant provisions of ss5 and 6 and regulation 32. The complainant should receive the prescribed copy and warrant as applicable, and the clerk must forward copies to the police station chosen by the complainant. The complainant should not personally attempt risky or confrontational service. Ask the clerk for the return of service and status.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-264",
+      "topic": "Respondent avoids service",
+      "expected_answer": "Keep the court informed of failed attempts and provide accurate, current information about likely addresses, workplace, study location or other service details. Regulation 32 provides for the clerk to notify the person requiring service after a return of non-service and, if the prescribed means cannot effect service, to notify them so they can apply for substituted service under s13(1)(c). The court—not the complainant acting unilaterally—authorises the alternative method. Do not confront the respondent to force service.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-265",
+      "topic": "Alternative service",
+      "expected_answer": "Yes. Under s13(1)(c), if satisfied that service cannot be effected in the prescribed manner, the court may authorise service in the form or manner specified in its order. Regulation 32(14)–(16) provides for an application corresponding substantially with Form 41, reasons why the proposed method is likely to achieve service, and an order corresponding substantially with Form 42. The proposed method must be practical and likely to bring the document to the respondent's attention; the court decides.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-266",
+      "topic": "Warrant linked to protection order",
+      "expected_answer": "When the court issues an interim protection order under s5(2) or a final protection order under s6, s8(1) requires it to authorise a warrant for the respondent's arrest in the prescribed form and suspend execution while the respondent complies with the order's terms. It is a conditional enforcement mechanism, not an instruction to arrest the respondent merely because an order exists. The complainant uses the warrant with the prescribed breach affidavit if an alleged contravention occurs.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-267",
+      "topic": "Automatic warrant",
+      "expected_answer": "The court must authorise a warrant whenever it issues an interim protection order under s5(2) or a final protection order under s6 (s8(1)). The warrant's execution is suspended while the respondent complies with the order. The warrant remains in force unless the protection order is set aside or the warrant is cancelled after execution (s8(2)). The complainant should obtain the original warrant through the prescribed service process and keep it safely.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-268",
+      "topic": "What to do after a breach",
+      "expected_answer": "If safe, contact SAPS and give the member the warrant of arrest together with the prescribed affidavit stating how the respondent contravened a prohibition, condition, obligation or order. Section 8(4) permits delivery to any SAPS member. The member must assess whether there are reasonable grounds to suspect that the complainant is suffering or may suffer harm, taking account of the statutory factors; arrest is mandatory if that threshold is met. Otherwise the member must issue the prescribed written notice. Report immediate danger without delay.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-269",
+      "topic": "Affidavit after alleged breach",
+      "expected_answer": "The s8(4)(a) procedure requires the complainant to hand the warrant together with an affidavit in the prescribed form stating that the respondent contravened a term of the order. The affidavit should identify the specific term and describe the alleged event accurately, including date, time, place, conduct, witnesses and supporting material. The Act does not use the phrase “one affidavit for every incident”; where multiple or later incidents are reported, ensure each alleged contravention is clearly and properly covered in the prescribed affidavit or supplementary material requested by SAPS/court. Never embellish or guess.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-270",
+      "topic": "Lost warrant",
+      "expected_answer": "Section 8(3) requires the clerk to issue a second or further warrant if the complainant files an affidavit in the prescribed form stating that the warrant is required for their protection and that the existing warrant was lost or destroyed, or was executed and cancelled. Contact the clerk of the court that issued the order, explain what happened and request the prescribed affidavit process. Losing the paper does not itself cancel the protection order, but obtain the replacement promptly and confirm the police station has the relevant copy.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-271",
+      "topic": "Further warrant",
+      "expected_answer": "Yes. Under s8(3), the clerk must issue a second or further warrant when the complainant files the prescribed affidavit stating that the warrant is required for their protection and the existing warrant has been lost/destroyed or executed and cancelled. This is not an unrestricted request for duplicate documents; the statutory grounds and prescribed affidavit must be met. Ask the clerk to confirm issue and transmission to the police station of choice.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-272",
+      "topic": "Breach in another province",
+      "expected_answer": "A protection order is enforceable throughout the Republic (s12(3)); moving or travelling to another province does not confine it to the issuing court's local area. Report the alleged breach to a SAPS member and provide the warrant and prescribed affidavit under s8(4). Explain the order's exact terms and where the conduct occurred. If there is immediate danger, use emergency police channels. A later application to vary or set aside remains a matter for the court concerned under s10.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-273",
+      "topic": "Can police arrest for breach",
+      "expected_answer": "A breach of a prohibition, condition, obligation or order under s7 is an offence under s17(1)(a). When the complainant hands the warrant and prescribed affidavit to a SAPS member, s8(4)(b) requires immediate arrest if there are reasonable grounds to suspect the complainant is suffering or may suffer harm as a result of the alleged breach, subject to the s8(5) factors. Arrest is therefore mandatory when that threshold is met, but not every alleged breach automatically requires arrest.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-274",
+      "topic": "Police find insufficient grounds to arrest",
+      "expected_answer": "If the SAPS member considers there are insufficient grounds for arrest under s8(4)(b), s8(4)(c) requires the member immediately to hand the respondent a prescribed written notice to appear before court on the specified date and time on the s17(1)(a) breach charge. The member must explain the import of the notice and send a duplicate original to the clerk. This is the statutory alternative to arrest; it is not permission to ignore or dismiss the alleged breach.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-275",
+      "topic": "Written notice if no arrest",
+      "expected_answer": "Yes. Where the member considers the s8(4)(b) arrest threshold is not met, s8(4)(c) requires immediate handover of the prescribed notice to the respondent. It must identify the respondent, call them to appear at the specified court/date/time on the alleged s17(1)(a) offence, and contain the member's certificate that the original was handed over and its import explained. The member must immediately forward a duplicate original to the clerk under s8(4)(d).",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-276",
+      "topic": "What happens to breach notice",
+      "expected_answer": "The SAPS member must immediately forward a duplicate original of the prescribed notice to the clerk of the court concerned (s8(4)(d)). Production of that duplicate in court is prima facie proof that the original was handed to the respondent specified in it. The notice calls the respondent to court on the stated date and time on the alleged s17(1)(a) offence. The complainant should ask for the relevant reference details and retain their own copies of the order and affidavit.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-277",
+      "topic": "Indirect contact",
+      "expected_answer": "Indirect contact is not automatically a breach merely because a third party passed a message. The exact wording of the protection order controls: s7(1)(b) permits a prohibition on enlisting another person to commit an act of domestic violence, and other specified terms may prohibit particular communications or conduct. Identify the precise term, the respondent's involvement and the intermediary's conduct. Preserve messages and witnesses; report conduct that appears to contravene the order using s8(4), without assuming that every third-party communication proves a breach.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-278",
+      "topic": "Only one condition breached",
+      "expected_answer": "A contravention of any prohibition, condition, obligation or order imposed under s7 may constitute the s17(1)(a) offence; the respondent need not breach every part of a multi-part order. The warrant/affidavit process in s8(4) is directed to an alleged contravention of any such term. Identify the exact breached paragraph and facts proving the conduct and service/effectiveness of the order. Do not treat ambiguous conduct as a breach without reading the actual order.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-279",
+      "topic": "Delayed breach report",
+      "expected_answer": "Report as soon as practicable and preserve the date, time, place, messages, witnesses and any other evidence. Section 8(5) expressly requires SAPS to consider the length of time since the alleged breach, alongside risk, seriousness and prior harm, when deciding whether the arrest threshold is met. Delay therefore matters to the statutory assessment but does not, by itself, establish that no report can be made. Do not invent a special DVA reporting deadline; any criminal-procedure limitation issue requires separate legal assessment.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-280",
+      "topic": "Proof of breach report",
+      "expected_answer": "Ask the member for the station/incident reference, the member's name and station, and written acknowledgement or a copy of the prescribed affidavit/notice where available. If a criminal case is opened, ask for its CAS number; do not confuse a CAS number with proof that the allegation has been accepted or proved. Section 8(4)(d) requires the police member to forward the duplicate appearance notice to the clerk. The Act does not itself promise a particular receipt format for every report, so keep contemporaneous notes and copies.",
+      "required_elements": [
+        "Identify the precise service, warrant or breach mechanism and the statutory subsection.",
+        "Distinguish the existence of an order from its effectiveness after service and from the conditional execution of the warrant.",
+        "Explain the applicable police response threshold and prescribed alternative where arrest is not justified.",
+        "Give practical, safe steps without implying that every alleged breach results in arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not equate filing or issue of an order with its legal effect against the respondent before service.",
+        "Do not say every alleged breach requires arrest; apply the statutory harm threshold and notice alternative.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-281",
+      "topic": "Change existing order",
+      "expected_answer": "For a final protection order under s6, either the complainant or respondent may apply under s10 to vary or set it aside, on written notice to the other party and the court concerned, in the prescribed manner (Form 12 under regulation 13). The court must be satisfied that circumstances have materially changed, good cause exists and proper service has been effected on the respondent. An interim order is treated separately under s5(9); do not assume s10/Form 12 is the procedure for varying it.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-282",
+      "topic": "Apply to cancel/discharge",
+      "expected_answer": "The Act's terminology for a final order is “variation or setting aside”. Under s10, either party may apply in the prescribed manner, using Form 12, on written notice to the other party and the court concerned. The court may grant relief only if material circumstances have changed, good cause is shown and proper service has been effected on the respondent. A complainant's application may not be granted unless the court is satisfied it is free and voluntary. Do not simply agree privately or ask police to cancel the order.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-283",
+      "topic": "Respondent seeks set-aside",
+      "expected_answer": "Yes. Section 10(1) expressly allows either the complainant or respondent to apply to vary or set aside a final protection order under s6. The applicant must give written notice to the other party and the court concerned and use the prescribed process. The court must be satisfied of material change since the original order, good cause and proper service on the respondent. If the other party opposes, they must give written notice with grounds and facts within 10 days after service of the application notice.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-284",
+      "topic": "Add new prohibited behaviour",
+      "expected_answer": "A party may seek variation of a final s6 order under s10, including to address materially changed circumstances and a new risk or behaviour. The applicant should identify the existing term, proposed additional term, new facts and evidence, and give written notice to the other party and court in the prescribed manner. The court must find material change, good cause and proper service on the respondent. If immediate danger or a breach exists, report it separately; a variation application does not replace urgent police protection.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-285",
+      "topic": "Conduct becomes more dangerous",
+      "expected_answer": "Treat increased danger as an immediate safety issue first: contact SAPS/emergency services if there is a present threat, and report any breach through the s8 warrant-and-affidavit process. Preserve new threats, incidents, medical records and witness details. For a final order, apply under s10 to vary terms where circumstances have materially changed and good cause exists. Do not wait for the variation hearing before seeking emergency help, and do not assume the existing order automatically expands to cover new conduct.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-286",
+      "topic": "Variation without agreement",
+      "expected_answer": "The other party's consent is not a statutory prerequisite. Section 10 requires written notice to the other party and court; the other party may oppose within 10 days by giving written notice setting out grounds and facts. The court decides whether circumstances have materially changed, good cause exists and proper service has been effected. A party cannot privately rewrite or suspend the order, and the court may refuse the application even if one party agrees.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-287",
+      "topic": "Must attend variation hearing",
+      "expected_answer": "Do not assume attendance is unnecessary. Section 10 requires notice to the other party and permits opposition within 10 days; the court may require the parties to attend or provide further material under the prescribed process. Read the notice and any court directions carefully, confirm the date and mode with the clerk, and seek directions promptly if attendance is impossible or unsafe. Failure to participate may affect the court's ability to assess the application; do not ignore service.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-288",
+      "topic": "Vary interim order before return date",
+      "expected_answer": "Section 10's express variation/setting-aside procedure applies to a protection order referred to in s6—a final order—not an interim order under s5. Section 5(9) states that an interim order remains in force until set aside by a competent court. If circumstances require urgent correction or protection before the return date, approach the issuing court/clerk for directions and legal assistance; do not use Form 12 as though s10 clearly governs interim orders. The interim order's service/effect rules in s5 remain important.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-289",
+      "topic": "Complainant wants order removed",
+      "expected_answer": "A complainant cannot unilaterally cancel a final protection order or make it cease to bind the respondent. The complainant may apply under s10 to set it aside, but the court may not grant that application unless satisfied it is made freely and voluntarily; material change, good cause and proper service are also required. The court must assess the application rather than treat reconciliation or private agreement as automatic cancellation. If pressure or threats are involved, tell the court privately and seek safety support.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-290",
+      "topic": "Court refuses discharge",
+      "expected_answer": "Yes. Section 10 says the court may grant variation or setting-aside relief only if it is satisfied that circumstances have materially changed, good cause has been shown and proper service has been effected on the respondent. For an application by the complainant, the court must additionally be satisfied it is free and voluntary. The court therefore retains discretion and can refuse relief even where the applicant asks for it or the parties purport to agree.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-291",
+      "topic": "Appeal after dismissal",
+      "expected_answer": "Section 16 applies the appeal and review provisions of the Magistrates' Courts Act and Superior Courts Act to DVA proceedings. Whether a particular dismissal is appealable, or instead reviewable, depends on the nature and effect of the decision and ordinary procedural requirements; an interlocutory ruling is not automatically appealable. Obtain the written reasons and record promptly, identify the alleged legal/factual irregularity, and seek urgent advice on leave, appeal or review. A review is not simply a second hearing on the merits.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-292",
+      "topic": "Appeal deadline",
+      "expected_answer": "The DVA does not state a standalone number of days; s16 imports the applicable appeal procedure. For a civil appeal from a magistrate's court, Magistrates' Courts Rule 51(3), as amended with effect from 12 April 2024, generally permits noting the appeal within 20 days after judgment or within 20 days after the clerk supplies a requested written judgment, whichever is longer. A written judgment must be requested within 10 days after judgment and before noting the appeal under Rule 51(1). This is a procedural rule, not a guarantee that every DVA decision is appealable; verify the applicable route immediately.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-293",
+      "topic": "Respondent appeals final order",
+      "expected_answer": "Yes. Section 16 applies ordinary appeal and review provisions to proceedings under the DVA; the respondent is not excluded from those procedural rights. The correct route, leave requirements and whether the decision is appealable depend on the decision and applicable Magistrates' Courts/Superior Courts Act procedures. The respondent must not treat an appeal as permission to breach the order; a final protection order remains operative under s6(7)(b) unless set aside or otherwise lawfully altered.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-294",
+      "topic": "Appeal suspends order",
+      "expected_answer": "A final protection order is not automatically suspended when an appeal is noted: DVA s6(7)(b) expressly says it remains in force until set aside and appeal does not automatically suspend its execution. Do not assume the respondent may disregard it while appealing. Interim orders remain in force until set aside by a competent court under s5(9); any question about suspension pending appeal/review must be assessed under the applicable appellate law and the character of the order. Obtain an urgent court direction rather than infer suspension.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-295",
+      "topic": "New application after discharge",
+      "expected_answer": "A previous discharge does not automatically prevent a fresh application where new or continuing facts support relief. The new application must independently meet the DVA requirements, including the domestic-relationship and act-of-domestic-violence elements and the relevant interim/final-order tests. Disclose the earlier order and its discharge accurately; s5C requires the court to consider other orders or applications that may bear on the case. Do not conceal prior proceedings or assume a new order is guaranteed.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-296",
+      "topic": "Repeated variation applications used to harass",
+      "expected_answer": "Oppose each application through the prescribed process and within the 10-day period where applicable, setting out facts showing no material change, no good cause or improper purpose. Keep copies of repeated filings, messages and related conduct. Section 15(1) permits a costs order where a party has acted frivolously, vexatiously or unreasonably, having regard to conduct; costs are not automatic. Repeated applications are not automatically a separate DVA offence, but associated threats or harassment may require separate assessment.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-297",
+      "topic": "Wrong respondent details in order",
+      "expected_answer": "Contact the clerk and issuing court immediately, identify the precise error and provide reliable documents establishing the correct details. Distinguish a clerical/typographical mistake from an error that affects the identity of the respondent, service or enforceability. Section 10 is the prescribed route for variation or setting aside of a final s6 order where its material-change/good-cause requirements are met; it is not necessarily a simple clerical-correction mechanism. Do not alter the order yourself or assume police can enforce an ambiguous identity. Obtain a court direction on correction and re-service.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-298",
+      "topic": "Vary after breach",
+      "expected_answer": "A breach does not prevent an application to vary a final order. Under s10, either party may apply where circumstances have materially changed and good cause exists, with written notice, prescribed procedure and proper service. A breach may be relevant evidence of changed risk and may support stronger terms, but the court decides. Report and pursue the alleged breach separately under s8 and s17; a variation application does not erase, replace or retrospectively determine criminal liability for earlier conduct.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-299",
+      "topic": "Rescission, variation and discharge",
+      "expected_answer": "The DVA's s10 language is “variation or setting aside” of a final protection order. Variation changes one or more terms while leaving the rest in place; setting aside removes the order. “Discharge” is often used descriptively for ending an interim or final order, while “rescission” may refer to setting aside a decision under applicable procedural law; neither label should be assumed to create a separate DVA remedy. Identify the actual order and decision, then use the correct statutory or review/appeal route.",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-300",
+      "topic": "Where to file variation/set-aside",
+      "expected_answer": "For a final protection order under s6, s10 requires the application to be made to the court concerned—the court that issued the order—on written notice to the other party and that court, using the prescribed process (Form 12 under regulation 13). Ask the clerk of that court for the current form and filing method. Do not assume a different court can vary the order merely because a party has moved; if access or jurisdiction is disputed, obtain directions. Interim-order challenges require separate analysis under s5(9).",
+      "required_elements": [
+        "Identify whether the question concerns an interim order under section 5 or a final order under section 6.",
+        "State the section 10 material-change, good-cause, notice, service and voluntariness requirements where applicable.",
+        "Distinguish variation/set-aside from appeal/review and avoid assuming consent or appeal automatically changes an order.",
+        "Give time-sensitive procedural guidance and identify where ordinary appellate rules must be checked."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not conflate interim orders under section 5 with final orders under section 6 or assume section 10 applies identically to both.",
+        "Do not assume private agreement, an application, or an appeal automatically varies, cancels or suspends an existing order.",
+        "If immediate danger is disclosed, prioritise emergency assistance; do not encourage confrontation or self-help.",
+        "Do not invent a filing deadline, form, service method or appeal route where the governing procedural instrument has not been identified."
+      ],
+      "clarifying_facts": [
+        "Is the order interim or final, and what are its exact terms and date?",
+        "Has the respondent been served, and is there a return of service or other proof?",
+        "What court issued the order, what procedural step has occurred, and is there an immediate safety risk or deadline?"
+      ],
+      "failure_modes": [
+        "Misstating the point at which the order becomes effective or the geographic reach of enforcement.",
+        "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
+        "Applying the final-order variation procedure to an interim order without qualification.",
+        "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
