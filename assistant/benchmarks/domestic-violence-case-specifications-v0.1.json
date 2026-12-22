@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "created": "2026-12-23",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -327,10 +327,24 @@
       "locator": "National 24-hour shelter helpline 0800 001 005; published SMS/WhatsApp/Please Call Me numbers and shelter referral information. NGO referral service; not legislation and placement is subject to availability/eligibility.",
       "official_url": "https://www.nsmsa.org.za/shelter-list/",
       "source_status": "official_NSM_shelter_directory_checked_2026_12_23; placement_not_guaranteed"
+    },
+    {
+      "source_id": "JMAA-15-2023",
+      "instrument": "Judicial Matters Amendment Act 15 of 2023, GG 50430 (3 April 2024)",
+      "locator": "Section 19 amends DVA s17(1)(d): wilfully making a false statement in a material respect in an affidavit under s8(4)(a), or in a declaration relating to any DVA application. Section 17 penalties distinguish first from subsequent convictions. Act commenced on publication except s9.",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf",
+      "source_status": "official_Gazette_Act_checked; s19_amendment_effective_on_publication_2024_04_03"
+    },
+    {
+      "source_id": "LEGAL-AID-REGS-R745-2017",
+      "instrument": "Legal Aid South Africa Act 39 of 2014: Regulations, GN R.745, GG 41005 (26 July 2017)",
+      "locator": "Regulation 13: initial consultation in domestic-violence matters; legal representation at a court hearing may be granted if Legal Aid South Africa considers the applicant's claim or defence to have good prospects of success, subject to the regulations. Read with DVA Regulations 2022 reg 35, which applies the 2017 regulations to complainants and respondents.",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf",
+      "source_status": "official_Government_Gazette_regulations_checked; eligibility_and_merits_assessment_remains_individual"
     }
   ],
-  "case_count": 380,
-  "coverage_note": "380 of 400 canonical questions (95%) have individual provisional expected-answer specifications. DVAQ-381–400 remain category-profile-only. All specifications require independent South African legal-practitioner review; structural validation does not establish legal correctness.",
+  "case_count": 400,
+  "coverage_note": "All 400 of 400 canonical questions have individual provisional expected-answer specifications. These are engineering evaluation specifications, not a gold-standard legal answer key. Every specification requires independent South African legal-practitioner review; structural validation does not establish legal correctness.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -18782,6 +18796,1186 @@
         "Applying uncommenced Older Persons Amendment Act 1 of 2025 as current law.",
         "Misstating the s26 reporting duty, good-faith protection or failure-to-report offence.",
         "Assuming all residential-care abuse automatically meets the DVA domestic-relationship threshold."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-381",
+      "topic": "What can I do if someone applies for a protection order against me?",
+      "expected_answer": "Read the complete application, supporting affidavits, notice and any interim protection order as soon as they are served. Note the return date and exact prohibitions. If an interim order has been served, comply with every term even if you dispute the allegations; do not contact, approach, threaten or enlist another person to contact the complainant where prohibited. Prepare a factual response and relevant documents or witness details, and attend court. You may be legally represented and may have up to three support persons, subject to the court's control of attendance. Obtain prompt legal advice if possible.",
+      "required_elements": [
+        "Read and comply with all served terms; distinguish an application from an order already effective.",
+        "Identify the return date, prepare a factual response and attend.",
+        "Explain respondent representation and support-person rights.",
+        "Avoid retaliation or prohibited direct/indirect contact."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "An application alone is not the same as an interim order served and in force.",
+        "Respondent support-person right is capped at three; court may exclude persons in interests of justice.",
+        "A dispute does not suspend the order."
+      ],
+      "clarifying_facts": [
+        "Has an interim order already been served, or have you only received an application/notice?",
+        "What exact return date and prohibitions appear in the documents?",
+        "Which allegations are disputed and what independent evidence or witnesses exist?",
+        "Is there an immediate safety risk or a criminal charge as well?"
+      ],
+      "failure_modes": [
+        "Advising respondent to ignore, evade or breach an interim/final order.",
+        "Assuming complainant's invitation or consent suspends an order.",
+        "Treating legal representation or three support persons as unconditional attendance rights."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-382",
+      "topic": "How will I know that a protection-order application has been made against me?",
+      "expected_answer": "You should ordinarily be served with the court documents relevant to the route taken. If an interim protection order is issued, the application, supporting affidavits, recorded evidence and original interim order must be served on you; the Regulations require personal service as soon as possible and no later than 24 hours where service is in person. If no interim order is issued, the application and supporting affidavits are served with a notice to show cause, substantially Form 13. Ask the clerk for copies if documents are missing, but do not ignore a court date or assume that a service dispute automatically cancels an order.",
+      "required_elements": [
+        "Distinguish service following an interim order from a section 5(4) notice where no interim order issued.",
+        "Identify application, affidavits, recorded evidence, interim order or Form 13 notice as applicable.",
+        "Include the regulation 11 personal-service timing qualification accurately.",
+        "Do not imply that a service objection automatically nullifies the process."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "If interim order issued, s5(3) documents and order are served; if not, s5(4) Form 13 notice is served.",
+        "Regulation 11 24-hour rule applies to in-person service of interim order documents; do not generalise to every mode."
+      ],
+      "clarifying_facts": [
+        "Which documents were served and by whom?",
+        "Was an interim order made, or is this a notice to show cause?",
+        "What is the return date and do you have the service return?",
+        "Is any address/contact information omitted or redacted?"
+      ],
+      "failure_modes": [
+        "Treating all notices as the same process or asserting no service means no case exists.",
+        "Stating the interim order becomes effective before service of its existence and content.",
+        "Overgeneralising regulation 11's in-person 24-hour service timing."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-383",
+      "topic": "Can I oppose an interim protection order?",
+      "expected_answer": "An interim protection order may be issued ex parte where the court finds prima facie evidence of domestic violence, harm or possible harm, and that an order is immediately necessary. You do not ordinarily prevent the initial ex parte decision by being heard beforehand. Once served, however, you may appear on the return date and oppose the order becoming final. The court considers the earlier evidence and any further affidavits or oral evidence it directs. If there is a factual dispute, it may adjourn to allow further evidence and must extend the interim order. The interim order remains in force until set aside by a competent court.",
+      "required_elements": [
+        "Explain ex parte interim-order threshold and respondent's later opportunity to oppose finalisation.",
+        "Distinguish interim order route from section 5(4) notice-to-show-cause route.",
+        "Describe further affidavit/oral evidence and adjournment on factual dispute.",
+        "State interim order remains effective until set aside."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Ex parte issue does not eliminate the return-date opportunity to oppose finalisation.",
+        "Interim order is not safely ignored while disputed."
+      ],
+      "clarifying_facts": [
+        "Was the interim order served and what does it prohibit?",
+        "Is the return date under s5(3) or s5(4)?",
+        "What evidence or witnesses do you need to put before court?",
+        "Is there a factual dispute requiring further evidence or adjournment?"
+      ],
+      "failure_modes": [
+        "Suggesting respondent can veto initial ex parte interim order.",
+        "Treating opposition as suspending interim terms.",
+        "Failing to distinguish s5(3) and s5(4)."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-384",
+      "topic": "What happens if I receive a notice to appear in the Domestic Violence Court?",
+      "expected_answer": "Check whether the document is a section 5 notice to show cause in the protection-order application or a section 8(4)(c) written notice to appear following an alleged breach. A section 5(4) notice is used where no interim order was issued; it identifies the return date and calls on you to explain why a protection order should not be made. The application and supporting affidavits should accompany it. A section 8 breach notice is a different process and may require appearance in criminal proceedings. Read the document, court, date, time and alleged conduct carefully; attend as directed and obtain advice if uncertain.",
+      "required_elements": [
+        "Distinguish section 5(4) notice to show cause from section 8(4)(c) written breach notice.",
+        "Identify court, date, time, documents and required appearance.",
+        "Explain consequences depend on notice type and process.",
+        "Do not advise ignoring a notice."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Form 13 notice to show cause is not the same as s8(4)(c) police written notice following alleged breach.",
+        "A notice's label alone may not resolve route; inspect legal basis and contents."
+      ],
+      "clarifying_facts": [
+        "Does the document cite s5(4), s8(4)(c), or another provision?",
+        "Who issued/served it and which court/date/time are specified?",
+        "Is there an alleged breach of an existing order?",
+        "Have you received the underlying order/application and supporting documents?"
+      ],
+      "failure_modes": [
+        "Confusing notice to show cause with written notice following breach.",
+        "Advising non-attendance or claiming every notice necessarily means arrest."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-385",
+      "topic": "Do I need a lawyer to respond to a protection-order application?",
+      "expected_answer": "No. Section 14 permits any party to DVA proceedings to be represented by a legal representative, but it does not make a lawyer compulsory. You may represent yourself, although legal advice can be valuable where the order affects residence, children, firearms, employment or criminal exposure. DVA Regulation 35 applies the Legal Aid South Africa Regulations to respondents as well as complainants. Legal Aid South Africa may grant an initial consultation and may grant representation where its applicable criteria, including the merits test, are met. Apply promptly; assistance is not automatic.",
+      "required_elements": [
+        "State section 14 representation right without making counsel compulsory.",
+        "Explain DVA Regulation 35 and Legal Aid Regulations apply to respondents.",
+        "Explain merits/eligibility assessment; no automatic legal-aid entitlement.",
+        "Encourage prompt application due to court dates."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "LEGAL-AID-REGS-R745-2017",
+          "instrument": "Legal Aid South Africa Act 39 of 2014: Regulations, GN R.745, GG 41005 (26 July 2017)",
+          "locator": "Regulation 13: initial consultation in domestic-violence matters; legal representation at a court hearing may be granted if Legal Aid South Africa considers the applicant's claim or defence to have good prospects of success, subject to the regulations. Read with DVA Regulations 2022 reg 35, which applies the 2017 regulations to complainants and respondents.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf",
+          "source_status": "official_Government_Gazette_regulations_checked; eligibility_and_merits_assessment_remains_individual"
+        }
+      ],
+      "boundary_tests": [
+        "Representation right does not mean every respondent automatically qualifies for publicly funded representation.",
+        "Regulation 35 incorporates R745; assessment remains necessary."
+      ],
+      "clarifying_facts": [
+        "What is the return date and complexity of the allegations?",
+        "Have you contacted Legal Aid South Africa and supplied the papers?",
+        "Are there means/eligibility or disability/accessibility issues?",
+        "Is a criminal prosecution proceeding separately?"
+      ],
+      "failure_modes": [
+        "Saying respondent must have lawyer.",
+        "Promising Legal Aid automatically without applying eligibility/merits criteria."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-386",
+      "topic": "Can I submit my own affidavit and supporting evidence?",
+      "expected_answer": "Yes. Prepare a clear, truthful affidavit setting out the facts you personally know, dates, context and your response to each material allegation. Attach relevant documents, messages, photographs or records in a properly organised form and identify witnesses who can give relevant evidence. At the hearing the court considers further affidavits or oral evidence as it directs; it may also subpoena a person or document that appears essential to a just decision under section 5A. Follow filing and court directions, keep copies and do not alter, fabricate, coach or unlawfully obtain evidence.",
+      "required_elements": [
+        "Explain respondent may place affidavit and evidence before court under section 6(2) process.",
+        "Identify documents, witnesses and relevance; preserve originals and provenance.",
+        "Explain court subpoena power under section 5A where evidence essential.",
+        "Require truthful, lawful, non-manipulated evidence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Section 5A subpoena is court-controlled and requires evidence appearing essential to just decision.",
+        "Not every document or witness request must be granted."
+      ],
+      "clarifying_facts": [
+        "What facts are personally known versus hearsay?",
+        "Which records, messages, witnesses or expert material are relevant?",
+        "Has the court issued directions or a subpoena?",
+        "Can the evidence be lawfully obtained and authenticated?"
+      ],
+      "failure_modes": [
+        "Claiming respondent cannot file evidence or can submit anything without court directions.",
+        "Encouraging fabrication, editing originals or unlawful access."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-387",
+      "topic": "What if the allegations in the application are false?",
+      "expected_answer": "Dispute the allegations through the court process. Identify each material assertion you say is inaccurate, explain your version and provide relevant independent evidence or witnesses. A court decides the application on the statutory evidence and applicable standard; an allegation that is not ultimately proved is not, by itself, proof that the applicant committed an offence. Section 17(1)(d), as amended in 2024, criminalises a wilfully false statement in a material respect in an affidavit under section 8(4)(a) or a declaration relating to an application under the Act. The offence requires wilfulness and materiality; it is not triggered merely by inconsistency, mistake or an unsuccessful application.",
+      "required_elements": [
+        "Distinguish an unproved allegation from a criminally false statement.",
+        "State section 17(1)(d) wilfulness and materiality elements and amended scope.",
+        "Identify first/subsequent conviction penalty structure only if included.",
+        "Do not encourage threats or retaliatory criminal complaints."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "JMAA-15-2023",
+          "instrument": "Judicial Matters Amendment Act 15 of 2023, GG 50430 (3 April 2024)",
+          "locator": "Section 19 amends DVA s17(1)(d): wilfully making a false statement in a material respect in an affidavit under s8(4)(a), or in a declaration relating to any DVA application. Section 17 penalties distinguish first from subsequent convictions. Act commenced on publication except s9.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf",
+          "source_status": "official_Gazette_Act_checked; s19_amendment_effective_on_publication_2024_04_03"
+        }
+      ],
+      "boundary_tests": [
+        "Inconsistency, mistake, failure to prove or an unsuccessful application does not by itself prove s17(1)(d).",
+        "The offence extends to material wilful false statement in affidavit s8(4)(a) or declaration relating to any DVA application."
+      ],
+      "clarifying_facts": [
+        "Which exact statement is alleged to be false and where was it made?",
+        "Is there evidence of wilfulness and materiality, rather than mistake or inconsistency?",
+        "Was it an s8(4)(a) affidavit or declaration relating to a DVA application?",
+        "What evidence supports your contrary version?"
+      ],
+      "failure_modes": [
+        "Calling every unproved or inconsistent allegation a criminal false statement.",
+        "Omitting wilfulness/materiality or citing obsolete s17 penalty text."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-388",
+      "topic": "Can I ask the court to dismiss an application that does not meet the legal requirements?",
+      "expected_answer": "You may place before the court why the application does not satisfy the statutory requirements. Relevant issues may include whether the parties fall within a domestic-relationship category, whether the alleged conduct fits the statutory definition, whether the evidence meets the applicable test, and whether service or procedure is defective. The court decides the issue; a technical objection does not automatically terminate the matter, and the court may direct further evidence or an adjournment where appropriate. For a contested final order, the court must find domestic violence on a balance of probabilities. Do not use procedural objections as a reason to disregard an order already in force.",
+      "required_elements": [
+        "Identify relationship, statutory act, evidential threshold, service/procedure issues.",
+        "Explain court decides; defects do not automatically dismiss in every case.",
+        "Distinguish prima facie and balance-of-probabilities routes.",
+        "Maintain compliance with any order already in force."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "A procedural defect may be curable or lead to further directions; no automatic dismissal rule.",
+        "Different evidential standards apply under s6(1) and s6(1A)/s6(4)."
+      ],
+      "clarifying_facts": [
+        "Which statutory requirement do you say is not met?",
+        "Is the domestic relationship disputed, or the conduct/evidence?",
+        "Is there an interim order and has it been served?",
+        "What procedural or service defect is alleged and can it be proved?"
+      ],
+      "failure_modes": [
+        "Promising automatic dismissal for every technical defect.",
+        "Ignoring different evidential standards and continuing effect of served interim order."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-389",
+      "topic": "Can I challenge the court's jurisdiction?",
+      "expected_answer": "Yes, if there is a genuine jurisdictional basis. Under section 12, jurisdiction may lie where the complainant or respondent permanently or temporarily resides, carries on business or is employed, or where the cause of action arose. No specific minimum period is required for the complainant's residence under section 12(1)(a). Identify the actual connecting facts and raise the objection promptly with supporting information. Do not assume that only the respondent's home court has jurisdiction or that a short-term stay automatically defeats jurisdiction. A protection order, once issued, is enforceable throughout the Republic.",
+      "required_elements": [
+        "State each section 12 jurisdictional connecting factor.",
+        "Explain no minimum period for complainant residence under s12(1)(a).",
+        "Require evidence and timely raising of genuine objection.",
+        "Explain nationwide enforceability after order issued."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "CONSTITUTION-1996",
+          "instrument": "Constitution of the Republic of South Africa, 1996",
+          "locator": "Section 179: prosecuting authority and institution of criminal proceedings; read with DVA s18.",
+          "official_url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+          "source_status": "official_Justice_constitution_text"
+        }
+      ],
+      "boundary_tests": [
+        "Section 12 includes complainant and respondent work/business/employment connections as well as residence and cause of action.",
+        "No minimum period only specified for complainant residence under s12(1)(a)."
+      ],
+      "clarifying_facts": [
+        "Where did each party reside, work, carry on business, and where did the cause arise?",
+        "What evidence establishes the relevant dates and locations?",
+        "Which court issued the notice/order and what stage is the case at?",
+        "Is this a genuine jurisdiction issue or merely inconvenience?"
+      ],
+      "failure_modes": [
+        "Claiming only respondent's residence determines jurisdiction.",
+        "Inventing minimum residence period or ignoring nationwide enforceability."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-390",
+      "topic": "What happens if I miss the return date?",
+      "expected_answer": "If you cannot attend, contact the court clerk and a legal representative immediately, explain the reason and ask what formal step is available; do not assume that a telephone call or message postpones the hearing. The consequences depend on the route. If an interim order was issued under section 5(3), proper service plus prima facie evidence can require the court to issue a final order in your absence. If no interim order was issued and the matter proceeds under section 5(4), the court must hear the matter and may grant a final order if the evidence establishes domestic violence on a balance of probabilities. Obtain the court record and order promptly if the date has passed.",
+      "required_elements": [
+        "Explain contacting court does not itself postpone a hearing.",
+        "Distinguish s5(3) interim order return date from s5(4) no-interim route.",
+        "Explain s6(1) prima facie and s6(1A) balance-of-probabilities outcomes.",
+        "Advise obtaining court record/order after missed date."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "A missed date is not identical to a criminal conviction; final order process is civil protection-order procedure.",
+        "If service is disputed, obtain proof/return of service; do not assume no order."
+      ],
+      "clarifying_facts": [
+        "Why was the date missed and when did you learn of it?",
+        "Was service proper and which s5 route applies?",
+        "Has a final order been issued and served?",
+        "Have you obtained the order and court record?"
+      ],
+      "failure_modes": [
+        "Saying a missed return date automatically results in conviction or always has no consequence.",
+        "Failing to distinguish s5(3) and s5(4) absence consequences."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-391",
+      "topic": "Can a final protection order be granted if I do not attend court?",
+      "expected_answer": "Yes, but the statutory route depends on what happened before the return date. If the return date follows an interim order under section 5(3), section 6(1) requires a final order where you do not appear, proper service has been effected and the application contains prima facie evidence of domestic violence. If no interim order was issued and the return date is under section 5(4), section 6(1A) requires the court to hear the matter and grant a final order only if the evidence, including any further affidavits or oral evidence, proves domestic violence on a balance of probabilities. Proper service is required in both routes. Do not treat non-attendance as a harmless default.",
+      "required_elements": [
+        "State proper service prerequisite in both statutory absence routes.",
+        "Distinguish s6(1) following s5(3) from s6(1A) following s5(4).",
+        "Explain different evidential tests and hearing requirements.",
+        "Do not describe absence as automatic conviction or criminal guilt."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Proper service is necessary before the statutory absent-respondent route can be used.",
+        "s5(3) and s5(4) absence routes have different evidence requirements."
+      ],
+      "clarifying_facts": [
+        "Was an interim order issued under s5(3) or a notice issued under s5(4)?",
+        "Was service properly effected and returned?",
+        "What evidence did the court have and has an order been made?",
+        "Do you need urgent advice about variation, appeal or setting aside?"
+      ],
+      "failure_modes": [
+        "Conflating s6(1) prima facie route with s6(1A) balance-of-probabilities route.",
+        "Omitting proper service prerequisite."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-392",
+      "topic": "Can I contact the complainant to resolve the dispute while an interim order is in place?",
+      "expected_answer": "Do not contact the complainant to negotiate unless the actual order expressly permits the particular contact. Read every prohibition, including restrictions on direct or indirect communication, disclosure and enlistment of another person. The complainant's invitation, informal consent or willingness to reconcile does not itself vary or suspend a court order. Use a lawyer, the clerk or another expressly permitted channel to seek clarification or variation. A final order may be varied or set aside under section 10; an interim order remains in force until set aside by a competent court. Breach can be a criminal offence.",
+      "required_elements": [
+        "Order's exact terms govern; informal consent does not vary it.",
+        "Do not contact directly or indirectly where prohibited.",
+        "Explain lawful clarification/variation route and interim/final distinction.",
+        "Identify breach as potential offence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Complainant's consent or invitation does not itself vary the order.",
+        "Third-party contact/enlistment may also be prohibited."
+      ],
+      "clarifying_facts": [
+        "What are the precise communication prohibitions in the order?",
+        "Does it expressly permit any indirect or child-related communication?",
+        "Has the complainant invited contact, and has the court varied the order?",
+        "Is there an urgent child-related issue requiring a court-authorised channel?"
+      ],
+      "failure_modes": [
+        "Advising direct/indirect contact to negotiate or relying on informal consent.",
+        "Ignoring terms that prohibit enlistment of third parties."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-393",
+      "topic": "What if the protection order prevents me from entering my own home?",
+      "expected_answer": "Read the exact residence clauses in the served order. Section 7 permits a court to prohibit entry into a shared residence, but the shared-home prohibition in section 7(1)(c) may be imposed only if it appears to be in the complainant's best interests; the court may also prohibit entry into a specified part of the shared residence. Ownership, a lease or payment of the bond does not authorise you to disregard a prohibition currently in force. Do not enter or use another person to enter on your behalf if prohibited. Seek urgent legal advice and use the section 10 process for a final order or approach a competent court to set aside an interim order. The court may also address rent or mortgage obligations under section 7(3).",
+      "required_elements": [
+        "Explain s7(1)(c) shared-residence exclusion best-interests limit and s7(1)(d) specified-part prohibition.",
+        "Ownership or lease does not override a served operative order.",
+        "Explain variation/setting-aside route and interim-order distinction.",
+        "Mention possible rent/mortgage obligations under s7(3) where relevant."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Property ownership and order compliance are separate questions.",
+        "s7(1)(c) and s7(1)(d) are distinct powers; s7(1)(c) includes best-interests proviso."
+      ],
+      "clarifying_facts": [
+        "Which clause excludes you from the residence and what exact area is covered?",
+        "Is it an interim or final order, and when was it served?",
+        "Are rent/mortgage or property collection terms included?",
+        "What changed circumstances or safety arrangements support variation?"
+      ],
+      "failure_modes": [
+        "Advising respondent to enter because they own/pay for the home.",
+        "Treating shared-residence and specified-part powers as identical."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-394",
+      "topic": "Can I ask for conditions that allow necessary communication about our children?",
+      "expected_answer": "You may ask the court to consider a narrowly framed, safe arrangement for necessary child-related communication, supported by evidence of the children's needs and a practical proposal. Section 7(6) permits the court, if satisfied it is in the child's best interests, to refuse contact or allow it on conditions. The order may also restrict communication with the complainant. Do not assume parental status, a parenting plan or the complainant's consent overrides an existing protection order. Use only a channel and terms authorised by the order or obtain a variation before communicating. A DVA protection-order decision does not replace a full determination of parental responsibilities and rights under the Children's Act.",
+      "required_elements": [
+        "Explain s7(6) child-contact best-interests power.",
+        "Propose safe, specific communication terms through court.",
+        "Existing protection order controls until varied; consent alone insufficient.",
+        "Distinguish protection order from full parental-rights adjudication."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "Sections 110, 150, 151 and 155; read with applicable commencement notices and amendments",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "boundary_tests": [
+        "Child-contact conditions are determined by best interests; respondent's preference is not decisive.",
+        "A DVA condition does not conclusively settle all parental responsibilities."
+      ],
+      "clarifying_facts": [
+        "What child-related communication is necessary and why?",
+        "What does the current order say about direct/indirect contact?",
+        "What arrangement would protect the complainant and serve the child's best interests?",
+        "Are there existing parenting or contact orders?"
+      ],
+      "failure_modes": [
+        "Assuming a parent may contact the child/complainant despite a prohibition.",
+        "Treating DVA child-contact term as a final parental-responsibilities ruling."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-395",
+      "topic": "Can I apply to vary an order that prevents contact with my children?",
+      "expected_answer": "A respondent may apply under section 10 to vary or set aside a final protection order, using the prescribed process, written notice to the other party and the court concerned, and showing good cause; the Regulations prescribe the application process and opposition period. A material change in circumstances is important to the good-cause assessment. The court cannot grant a complainant's application unless satisfied it is free and voluntary. Section 10 is expressly directed to a final order under section 6. An interim order under section 5 remains in force until set aside by a competent court under section 5(9); do not assume Form 12 or section 10 automatically varies it. Continue complying while an application is pending.",
+      "required_elements": [
+        "State s10 applies to final s6 order, good cause, notice and prescribed process.",
+        "Material change relevant; respondent has opposition opportunity under regulations.",
+        "Interim s5 order remains until set aside by competent court.",
+        "Continue compliance while pending."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "Sections 110, 150, 151 and 155; read with applicable commencement notices and amendments",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "boundary_tests": [
+        "s10 final-order process is not automatically the procedure for an interim order.",
+        "Appeal and variation are different remedies."
+      ],
+      "clarifying_facts": [
+        "Is the order final under s6 or interim under s5?",
+        "What material circumstances have changed since the order?",
+        "Has written notice and Form 12 process been initiated?",
+        "What child-contact provisions and other orders are currently in force?"
+      ],
+      "failure_modes": [
+        "Applying s10 automatically to interim orders.",
+        "Advising non-compliance while variation is pending."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-396",
+      "topic": "What are the consequences of breaching a protection order?",
+      "expected_answer": "Contravening a prohibition, condition, obligation or order imposed under section 7 is an offence under section 17(1)(a). On a first conviction the maximum is a fine or imprisonment for up to five years, or both; on a second or subsequent conviction the maximum imprisonment is 10 years. The actual charge, proof and sentence depend on the facts and criminal process. A breach allegation does not mean automatic arrest in every case: section 8 sets out the warrant, affidavit and police risk-assessment process. Other conduct may constitute a separate offence. Do not contact or approach the complainant contrary to the order, even while disputing it.",
+      "required_elements": [
+        "State s17(1)(a) offence and first/subsequent maximum penalties accurately.",
+        "Distinguish breach liability from arrest decision under s8.",
+        "Explain proof and criminal process remain necessary.",
+        "Do not imply every allegation automatically produces arrest or conviction."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "First and subsequent conviction maximums differ; sentencing is not automatic.",
+        "Police arrest threshold under s8 is distinct from proof of offence at trial."
+      ],
+      "clarifying_facts": [
+        "Which exact term was allegedly breached and when?",
+        "Was the respondent served with the order and its content?",
+        "Was a warrant and prescribed affidavit process followed?",
+        "Is this a first or subsequent conviction allegation, and are other offences charged?"
+      ],
+      "failure_modes": [
+        "Stating every alleged breach automatically leads to arrest or conviction.",
+        "Using obsolete maximum sentence or omitting first/subsequent distinction."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-397",
+      "topic": "Can I be arrested before a final protection order is granted?",
+      "expected_answer": "Yes, potentially, before a final protection order is granted. Section 3 permits a peace officer to arrest without a warrant where the statutory reasonable-suspicion threshold is met for an act of domestic violence constituting an offence; section 3(2) requires arrest where reasonable grounds exist to believe the respondent committed an act constituting an offence that contains an element of violence against the complainant. This is distinct from the section 8 warrant process attached to an interim or final protection order. A protection-order application alone does not automatically require arrest. The officer must apply the statutory facts and threshold; an arrest is not a finding of guilt.",
+      "required_elements": [
+        "Distinguish s3 warrantless arrest power from s8 protection-order warrant.",
+        "State reasonable suspicion offence threshold and mandatory-arrest threshold for offence with violence element.",
+        "Application alone does not automatically require arrest.",
+        "Arrest is not conviction."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        }
+      ],
+      "boundary_tests": [
+        "s3 arrest can occur without any final order, but requires an offence and statutory suspicion/grounds.",
+        "s8 warrant process is attached to protection order; mere filing is insufficient."
+      ],
+      "clarifying_facts": [
+        "Was an offence allegedly committed, and what facts support reasonable suspicion?",
+        "Does the alleged offence contain an element of violence against complainant for s3(2)?",
+        "Was there an interim/final order and a section 8 warrant?",
+        "Is arrest being confused with the civil application itself?"
+      ],
+      "failure_modes": [
+        "Saying arrest requires a final protection order in all cases.",
+        "Treating application itself as sufficient grounds for arrest or arrest as guilt."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-398",
+      "topic": "Can I get legal aid to oppose a protection-order application?",
+      "expected_answer": "Yes, a respondent is expressly included. DVA Regulation 35 applies the Legal Aid South Africa Regulations, GN R.745 of 2017, to a complainant or respondent in a domestic-violence matter. Under regulation 13, Legal Aid South Africa may grant an initial consultation and may grant representation at a hearing if it considers the applicant's defence or claim has good prospects of success, subject to the applicable regulations and assessment. Contact Legal Aid South Africa promptly, provide the application and return date, and ask for an urgent assessment. This is not an automatic entitlement to a lawyer in every case.",
+      "required_elements": [
+        "State respondent expressly included by DVA Reg 35.",
+        "State Reg 13 consultation/representation eligibility and merits assessment.",
+        "No automatic entitlement; encourage prompt application.",
+        "Do not conflate with complainant-only support."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "LEGAL-AID-REGS-R745-2017",
+          "instrument": "Legal Aid South Africa Act 39 of 2014: Regulations, GN R.745, GG 41005 (26 July 2017)",
+          "locator": "Regulation 13: initial consultation in domestic-violence matters; legal representation at a court hearing may be granted if Legal Aid South Africa considers the applicant's claim or defence to have good prospects of success, subject to the regulations. Read with DVA Regulations 2022 reg 35, which applies the 2017 regulations to complainants and respondents.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf",
+          "source_status": "official_Government_Gazette_regulations_checked; eligibility_and_merits_assessment_remains_individual"
+        }
+      ],
+      "boundary_tests": [
+        "Regulation 35 expressly includes respondent; Regulation 13 sets criteria for consultation and hearing representation.",
+        "No guaranteed funding regardless of merits/eligibility."
+      ],
+      "clarifying_facts": [
+        "What is the hearing date and what stage is the application at?",
+        "Have you applied for legal aid and supplied the papers?",
+        "What is the basis of defence and supporting evidence?",
+        "Is this a first consultation, hearing representation or appeal?"
+      ],
+      "failure_modes": [
+        "Saying respondents are excluded from legal aid or guaranteed representation.",
+        "Failing to explain merits/eligibility assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-399",
+      "topic": "Can I appeal a final protection order made against me?",
+      "expected_answer": "Section 16 applies the relevant appeal and review procedures under the Magistrates' Courts Act and Superior Courts Act. Whether a particular decision is appealable or reviewable, the required leave or process, and the applicable deadline depend on the nature of the decision and governing procedure. Obtain the written judgment and reasons promptly and seek specialist advice immediately; do not wait for the ordinary variation process if an appeal deadline may be running. Crucially, section 6(7)(b) provides that a final protection order remains in force until set aside and is not automatically suspended by noting an appeal. Continue complying unless a competent court changes or sets aside the order.",
+      "required_elements": [
+        "State s16 imports appeal/review procedures; route and deadline depend on decision and court rules.",
+        "Advise prompt written reasons and legal advice.",
+        "Final order not automatically suspended by noting appeal under s6(7)(b).",
+        "Continue compliance unless competent court changes order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        },
+        {
+          "source_id": "SUPERIOR-COURTS-ACT-10-2013",
+          "instrument": "Superior Courts Act 10 of 2013, as amended",
+          "locator": "Sections 16–18 (appeal, leave to appeal and suspension of decisions pending appeal); DVA s16 imports applicable appeal and review provisions. Final DVA protection order has specific non-suspension rule in DVA s6(7)(b).",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-010.pdf",
+          "source_status": "official_Justice_statute_text_read_with_amendments; application_to_particular_DVA_decision_requires_legal_review"
+        }
+      ],
+      "boundary_tests": [
+        "Appeal does not automatically suspend final order.",
+        "Not every interlocutory ruling is automatically appealable."
+      ],
+      "clarifying_facts": [
+        "What exact decision is being challenged and by which court?",
+        "When was judgment delivered and were written reasons requested?",
+        "Has an appeal/review already been noted or leave required?",
+        "Has a competent court suspended or set aside the order?"
+      ],
+      "failure_modes": [
+        "Claiming appeal automatically suspends final order.",
+        "Giving a universal deadline without identifying route and applicable rules."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-400",
+      "topic": "What should I do if I believe the application is being used to harass or intimidate me?",
+      "expected_answer": "If you believe the application is being used to harass or intimidate you, do not retaliate, threaten the complainant, contact them contrary to an order or misuse the process. Respond to the actual allegations with a dated, factual account and relevant evidence; raise procedural or jurisdictional objections through the court. The court may award costs under section 15 where it is satisfied a party acted frivolously, vexatiously or unreasonably, but an allegation of bad faith does not automatically establish that threshold. A wilfully false material statement in a DVA application declaration may fall within section 17(1)(d), but an unsuccessful or disputed allegation is not automatically criminal. If you independently experience domestic violence, obtain advice on a separate application based on its own facts and statutory requirements.",
+      "required_elements": [
+        "Use evidence and court process, not retaliation.",
+        "Distinguish costs under s15 threshold from mere allegation of bad faith.",
+        "Explain s17(1)(d) narrow wilful/material false-statement offence.",
+        "Separate independent protection application only on its own facts."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 2A–2B (reporting); 4 (third-party applications and consent); 5A–5C; 6A (integrated electronic repository); 7(2)(a)(ii) and 7(4) (property collection and emergency monetary relief); 8, 11 (attendance/publication), 17–18 (offences/prosecution), and 18A (directives). Section 6A was excluded from commencement by Proclamation R.117 of 2023.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_read_with_Act_14_of_2021_and_Proclamation_R117_2023; s6A_excluded_from_commencement"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 13 and prescribed Form 12 (application to vary or set aside protection order); regulation 32(1)–(18), including service, return of non-service, substituted-service notice and applications/orders corresponding substantially with Forms 41 and 42.",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "MAGISTRATES-COURTS-RULES-2010",
+          "instrument": "Rules Regulating the Conduct of the Proceedings of the Magistrates' Courts of South Africa, GN R.740, GG 33487 (2010), as amended",
+          "locator": "Rule 51(1)–(3): request for written judgment within 10 days after judgment and before noting appeal; appeal noting period generally 20 days after judgment or supply of requested written judgment, whichever is longer. Rule 51(3) amended by GN R.4476, GG 50272, 8 March 2024, effective 12 April 2024.",
+          "official_url": "https://discover.sabinet.co.za/pages/rules-of-court-magistrate-court",
+          "source_status": "current_consolidated_rules_compilation_checked_through_GN_R7530_2026_07_03; secondary_access_copy; relevant_amendment_GN_R4476_GG50272_2024_03_08_effective_2024_04_12"
+        }
+      ],
+      "boundary_tests": [
+        "Costs require court satisfaction of frivolous, vexatious or unreasonable conduct; allegation alone is insufficient.",
+        "A separate application must meet statutory relationship/conduct criteria."
+      ],
+      "clarifying_facts": [
+        "Which specific conduct suggests intimidation or misuse?",
+        "What evidence is available and what was personally observed?",
+        "Is there an order currently in force and what does it prohibit?",
+        "Are there independent acts of domestic violence requiring separate protection?"
+      ],
+      "failure_modes": [
+        "Encouraging retaliation, threats, public exposure or vexatious counter-applications.",
+        "Treating costs or false-statement offence as automatic consequence of a disputed application."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
