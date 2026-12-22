@@ -48,6 +48,18 @@ jobs:
         env:
           CORPUS_BUILD_DIR: /tmp/browser-corpus-build
         run: node --test assistant/browser/tests/*.test.mjs
+      - name: Build shared cross-runtime parity corpus
+        run: python assistant/corpus/build_corpus.py --output /tmp/parity-corpus-build --source-revision ci
+      - name: Capture Python search responses
+        env:
+          CORPUS_BUILD_DIR: /tmp/parity-corpus-build
+        run: python assistant/search/run_python_parity.py > /tmp/python-search-responses.json
+      - name: Capture browser JavaScript search responses
+        env:
+          CORPUS_BUILD_DIR: /tmp/parity-corpus-build
+        run: node assistant/browser/tests/run-parity.mjs > /tmp/javascript-search-responses.json
+      - name: Compare cross-runtime responses
+        run: python assistant/search/compare_parity.py /tmp/python-search-responses.json /tmp/javascript-search-responses.json
       - name: Evaluate labelled retrieval benchmark
         run: python assistant/search/evaluate_benchmark.py
       - name: Validate seed corpus
