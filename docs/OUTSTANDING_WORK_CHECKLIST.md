@@ -685,3 +685,10 @@ A pinpoint transcription defect in the comparison text was corrected against Act
 
 
 **A1 — section 1 new-definition collation records completed (22 Dec 2026):** added `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`. Four final definitions inserted by Act 14/2021 s 2 were compared with enacted Gazette wording and current transcription: “social worker”, “spiritual abuse”, “third party actor” and “weapon”. All four match; no correction was required. Existing page-image register coverage for Act 14 s 2 printed pp. 4–18 is relied upon; no fresh visual-inspection claim is made. Dedicated exact-text collation coverage for new defined-term identities is now **31/31**; historical original identities remain **24/24**. This closes the dedicated definition-record coverage subtask, not the full token-level verification of current s 1(1), s 1(2), the Act-wide retained-text redline, discrepancy disposition or independent South African legal review. A1 remains OPEN. No Lean code or tests changed.
+
+
+## Section 1 status correction — 22 December 2026
+
+The following source-text subtasks are complete and must not be repeated: (i) historical collation of all 24 original definition identities; (ii) dedicated exact-text collation of all 31 definitions inserted in 2021; and (iii) exact Gazette collation of s 1(2)(a)–(c), recorded in `source/section-1-this-act-and-subsection-2-exact-collation.md`. The s 1(2)(a)–(b) Protection from Harassment Act gateway and concurrent-application interface, including positive/negative regression cases, is already recorded in `source/section-1-third-party-remedy-and-concurrent-application.md`; paragraph (c) attribution is also recorded there and in the model impact audit.
+
+The next A1 section 1 task is the integrated current s 1(1) reconciliation and its incorporation into the Act-wide retained-text redline, followed by disposition of identified source/consolidation variances. The 52-definition source-to-model semantic and cross-reference audit remains A5 work. **A1 remains OPEN**; this note closes no broader gate and does not replace independent South African legal review.
