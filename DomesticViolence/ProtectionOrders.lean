@@ -267,14 +267,16 @@ the complainant must be told of the right to lay a simultaneous criminal
 charge, if applicable, and how to do so. -/
 structure Section8ComplainantInformationFacts where
   warrantHandedToSAPSMember : Prop
-  rightToLayCriminalChargeExplainedIfApplicable : Prop
+  criminalChargeApplicable : Prop
+  rightToLayCriminalChargeExplained : Prop
   methodOfLayingChargeExplained : Prop
 
 def Section8ComplainantInformationDuty
     (f : Section8ComplainantInformationFacts) : Prop :=
   f.warrantHandedToSAPSMember →
-    (f.rightToLayCriminalChargeExplainedIfApplicable ∧
-      f.methodOfLayingChargeExplained)
+    (f.criminalChargeApplicable →
+      (f.rightToLayCriminalChargeExplained ∧
+        f.methodOfLayingChargeExplained))
 
 /-- Section 9(1): weapon seizure is mandatory when either statutory
 evidentiary ground is satisfied. -/
