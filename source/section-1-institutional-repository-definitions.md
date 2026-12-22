@@ -126,3 +126,8 @@ The instrument source record identifies directive 9(1)–(2) and the statutory d
 ## Section 18A(1) Director-General issuer link — 22 December 2026
 
 `R3282IssuerDefinitionLink` now connects the section 18A(1) Director-General issuer in the R.3282 instrument-status facts to the section 1 definition of “Director-General” (the Director-General: Justice and Constitutional Development). The same-office-holder correspondence is an explicit evidence input; the linked predicate requires `IsDvaDirectorGeneral` whenever issuance by that office-holder is asserted. A negative regression rejects a non-holder. This does not establish historical incumbency or cure the separate s 18A(2) prior-parliamentary-submission evidence gap.
+
+
+## Section 1 Minister definition → section 2A(1) issuer — 22 December 2026
+
+`MinisterQualification` / `IsDvaMinister` is now consumed by `Section2AMinisterialDesignationDefinitionLink` in `DomesticViolence/WholeAct.lean`. The link represents the s 2A(1) designation issuer as the Cabinet member responsible for administration of justice, ties that office-holder to the effective-dated ministerial responsibility history (`ministerResponsibleOn`), and requires a Gazette notice on or after the 14 April 2023 commencement of s 2A. Same-Minister identity is explicit. This is an actor-definition link, not evidence that a particular notice was issued.
