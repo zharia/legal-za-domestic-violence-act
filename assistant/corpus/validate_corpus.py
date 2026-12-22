@@ -74,6 +74,7 @@ def validate_data(schema: dict[str, Any], corpus: dict[str, Any]) -> list[str]:
         else:
             expected_authority_type = {
                 "original_enactment": "principal_act",
+                "consolidated_comparison": "secondary_consolidation",
                 "insert": "amending_act",
                 "substitute": "amending_act",
                 "amend": "amending_act",
