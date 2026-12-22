@@ -263,7 +263,7 @@ The final exact code/regression head `28dc5daf616731957aa1efa3659efe53e5ad6d31` 
 
 ## Finding F-14 — section 4A(4)–(5) did not encode the submission/consideration sequence
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The section 4A processing predicate required the clerk to submit the lodged application and the court to consider it as soon as reasonably possible. It did not encode the statutory dependency that the court considers the application submitted to it by the clerk under subsection (4). A state in which judicial consideration preceded the clerk's submission could therefore satisfy the former predicate.
 
@@ -273,4 +273,4 @@ The section 4A processing predicate required the clerk to submit the lodged appl
 
 **Primary source:** DVA s 4A(4)–(5), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
-Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97` (processing predicate) and `f4b081ecc8fbda5af6ae5126afcddcaafc852c59` (regressions). Exact-head CI pending; F-14 remains open until the final code/regression head passes.
+Code commits: `1b5c942703d83927d72aae5370dcbb13984f6b97` (processing predicate) and `f4b081ecc8fbda5af6ae5126afcddcaafc852c59` (regressions). The final exact code/regression head `f4b081ecc8fbda5af6ae5126afcddcaafc852c59` passed [CI run 51171138856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51171138856), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-14 is closed for the event-order condition.
