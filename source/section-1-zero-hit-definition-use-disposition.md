@@ -87,3 +87,8 @@ The section 1 disclosure predicate is now consumed explicitly by the s 5B(1) pro
 ## Section 13 service-actor qualification links — 22 December 2026
 
 The earlier s 13 clerk link was not the complete actor reconciliation: s 13(1)(a) also permits a sheriff and a peace officer. Their s 1 qualification predicates already existed, but the service actor model did not require those qualifications when either role was selected. `Section13SheriffDefinitionLink` and `Section13PeaceOfficerDefinitionLink` now close that specific connection in `WholeAct.lean`. Regressions preserve the acting-sheriff route and reject an unappointed sheriff and a person without the incorporated peace-officer qualification. See `source/section-1-institutional-repository-definitions.md` and `docs/TRACEABILITY.md`. This is not a full audit of every occurrence of these defined terms elsewhere in the Act.
+
+ 
+## Section 3 peace-officer consumer disposition — 22 December 2026
+
+The section 1 “peace officer” definition is now linked to s 3(1) discretionary arrest, s 3(2) mandatory arrest and s 3(3) non-SAPS assistance through Section3ArrestDefinitionLink and Section3AssistanceDefinitionLink. The two arrest thresholds remain separate. Regressions reject an unqualified officer. See docs/TRACEABILITY.md and source/section-1-institutional-repository-definitions.md. This does not close the whole-Act use audit or external CPA currency.
