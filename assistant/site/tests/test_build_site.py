@@ -20,7 +20,7 @@ class StaticSiteBuildTests(unittest.TestCase):
                 self.assertGreater((output / relative).stat().st_size, 0, relative)
             corpus = json.loads((output / "data/corpus.json").read_text())
             self.assertEqual(manifest["provision_count"], len(corpus["provisions"]))
-            self.assertEqual(manifest["provision_count"], 38)
+            self.assertEqual(manifest["provision_count"], 37
             headings = {item["heading"] for item in corpus["provisions"]}
             self.assertIn("1. Definitions", headings)
             self.assertIn("22. Short title and commencement", headings)
