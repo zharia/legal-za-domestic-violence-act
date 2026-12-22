@@ -10208,4 +10208,35 @@ example :
         forceWithinReasonableNecessity := False } := by
   simp [Section4AMonitoringTermsCompliant]
 
+
+/-- Section 4A(8): service on both the station commander and respondent
+in the prescribed manner, while withholding the annexure, is compliant. -/
+example :
+    Section4ANoticeServiceCompliant
+      { servedOnStationCommander := True
+        servedOnRespondent := True
+        servedInPrescribedManner := True
+        annexureDisclosedToRespondent := False } := by
+  simp [Section4ANoticeServiceCompliant]
+
+/-- Section 4A(8): service on both recipients is insufficient if the
+prescribed manner of service was not followed. -/
+example :
+    ¬ Section4ANoticeServiceCompliant
+      { servedOnStationCommander := True
+        servedOnRespondent := True
+        servedInPrescribedManner := False
+        annexureDisclosedToRespondent := False } := by
+  simp [Section4ANoticeServiceCompliant]
+
+/-- Section 4A(8): prescribed service cannot cure disclosure of the
+electronic-contact annexure to the respondent. -/
+example :
+    ¬ Section4ANoticeServiceCompliant
+      { servedOnStationCommander := True
+        servedOnRespondent := True
+        servedInPrescribedManner := True
+        annexureDisclosedToRespondent := True } := by
+  simp [Section4ANoticeServiceCompliant]
+
 end DomesticViolenceAct
