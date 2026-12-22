@@ -16,7 +16,7 @@ from search_engine import search
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=Path, default=HERE.parent / "corpus" / "seed" / "dva-inserted-provisions.json")
+    parser.add_argument("--seed", type=Path, default=HERE.parent / "corpus" / "seed" / "dva-full-act-comparison.json")
     parser.add_argument("--schema", type=Path, default=HERE.parent / "corpus" / "schema" / "corpus.schema.json")
     parser.add_argument("--benchmark", type=Path, default=HERE / "benchmark.json")
     parser.add_argument("--minimum-recall-at-1", type=float, default=1.0)
