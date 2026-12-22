@@ -173,3 +173,10 @@ Pages workflow [51169102062](https://github.com/zharia/legal-za-domestic-violenc
 - Published application: https://zharia.github.io/legal-za-domestic-violence-act/
 
 This verifies the bounded harassment question route only. It does not establish that arbitrary natural-language legal questions are answered, nor does it close source collation, currentness or independent legal review.
+
+
+### Post-deployment visual review — citation and provision-title cleanup
+
+A review of the actual Chromium screenshot confirmed the answer reads as an explanation rather than a list of lexical hits. It also exposed repeated provision labels where the corpus path and heading are identical. The synthesis citations and full-provision reader now use one canonical title when those fields match.
+
+This runtime refinement was built, exercised in Chromium and deployed successfully in [Pages workflow 51169623982](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169623982), commit `80603061cbb01f65d5a59ca727b5922c47946a70`. The screenshot artifact is [17592544306](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169623982/artifacts/17592544306). The later acceptance increment adds explicit assertions against duplicated citation and detail headings; its exact-head run is separate from this deployment.
