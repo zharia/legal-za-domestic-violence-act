@@ -19,3 +19,14 @@
   border-top: 1px solid var(--line, #d8dedb);
 }
 .slm-draft { white-space: pre-wrap; line-height: 1.7; }
+
+
+/* Pinpoint legal passages are the primary result; full provisions remain one click away. */
+.result-expanded { align-items: start; }
+.match-passages { display: grid; gap: 10px; margin: 12px 0 8px; }
+.match-passage { padding: 11px 13px; background: #f8f7f2; border-left: 2px solid #a88a55; }
+.match-passage.definition { background: #f4f1e8; border-left-color: #80602e; }
+.passage-label { display: block; margin-bottom: 5px; color: #69542f; font-size: .62rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.passage-text { margin: 0; color: #283b40; font-family: Georgia, "Times New Roman", serif; font-size: .88rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.search-highlight { padding: 0 1px; color: #172f3b; background: #f1d98d; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+@media(max-width:650px) { .match-passage { padding: 10px; } .passage-text { font-size: .84rem; } }
