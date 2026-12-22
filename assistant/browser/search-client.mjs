@@ -2,12 +2,12 @@ const TOKEN_RE = /[\p{L}\p{N}]+/gu;
 const FIELD_WEIGHTS = Object.freeze({ heading: 4, path: 3, text: 1 });
 
 function tokenize(value) {
-  return [...value.matchAll(TOKEN_RE)].map((match) => match[0].toLocaleLowerCase("und"));
+  return [...value.matchAll(TOKEN_RE)].map((match) => match[0].toLowerCase());
 }
 
 function sectionReference(query) {
   const match = query.match(/\b(?:section\s*)?(\d+[a-z]?)\b/i);
-  return match ? `section ${match[1].toLocaleLowerCase("und")}` : null;
+  return match ? `section ${match[1].toLowerCase()}` : null;
 }
 
 function isoDate(value) {
@@ -52,7 +52,7 @@ async function validatePair(corpus, index) {
     }
   }
   for (const [token, entries] of Object.entries(index.postings)) {
-    if (!token || token !== token.toLocaleLowerCase("und") || !Array.isArray(entries)) {
+    if (!token || token !== token.toLowerCase() || !Array.isArray(entries)) {
       throw new Error("search index contains a non-canonical token or posting list");
     }
     for (const entry of entries) {
