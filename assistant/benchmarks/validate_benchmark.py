@@ -115,7 +115,7 @@ def main() -> int:
             "individual specification schema case_count constant must be 140")
     require(case_specs_schema.get("properties", {}).get("case_specifications", {}).get("minItems") == 140
             and case_specs_schema.get("properties", {}).get("case_specifications", {}).get("maxItems") == 140,
-            "individual specification schema must constrain exactly one hundred cases")
+            "individual specification schema must constrain exactly 140 cases")
     authority_ids = {item.get("source_id") for item in case_specs.get("authorities", [])}
     require(len(authority_ids) >= 6, "individual specifications must declare all required primary and official guidance records")
     for spec in specs:
