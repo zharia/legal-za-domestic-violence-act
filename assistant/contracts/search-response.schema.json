@@ -12,12 +12,13 @@
       "type": "array",
       "items": {
         "type": "object", "additionalProperties": false,
-        "required": ["provision_id", "logical_id", "score", "matched_fields", "legal_review_status", "temporal_status"],
+        "required": ["provision_id", "logical_id", "score", "matched_fields", "legal_review_status", "temporal_status", "explanation"],
         "properties": {
           "provision_id": {"type": "string"},
           "logical_id": {"type": "string"},
           "score": {"type": "number", "minimum": 0},
           "matched_fields": {"type": "array", "items": {"enum": ["heading", "path", "text"]}, "uniqueItems": true},
+          "explanation": {"type": "array", "items": {"type": "string"}},
           "legal_review_status": {"enum": ["not_independently_reviewed", "in_review", "reviewed_with_reservations", "approved"]},
           "temporal_status": {
             "type": "object", "additionalProperties": false,
