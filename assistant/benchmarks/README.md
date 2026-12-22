@@ -140,3 +140,5 @@ The individual specification set now covers **DVAQ-001–DVAQ-060 (60 cases)**. 
 The specifications use the DVA Amendment Act 14 of 2021 as the primary statutory source, read with the 2022 Regulations and 2025 amendment (especially the replacement Form 6 and separate non-service Form 6A). Department of Justice FAQ material is explicitly identified as administrative guidance rather than legislation. Every case has a provisional answer synthesis, mandatory propositions, statutory locators, boundary tests, clarification facts and failure modes.
 
 **Maturity:** 60/400 individually specified; 340 remain category-profile-only. All 60 remain provisional and require independent South African legal-practitioner review. The validator enforces exact 60-case coverage and structure, not legal correctness. In particular, court timing, operational police response, cost administration and local filing arrangements must not be represented as guaranteed outcomes.
+
+The current production authoring increment is 40 individual question specifications per tranche, subject to source coverage and validation capacity.
