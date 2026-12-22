@@ -3106,3 +3106,6 @@ Advanced the independent legal-query evaluation work from a draft prompt pool to
 **CI boundary:** the existing Assistant corpus workflow runs `python -m unittest discover -s assistant/search/tests -v`, so the new tests enter the established validation gate. The draft-pool structural check remains separate. No completed reviewer packets, legal labels or adjudications were fabricated or committed. The independent legal-review dependency therefore remains open; semantic-model benchmarking remains deferred. BM25F remains production-authoritative and MiniSearch experimental.
 
 **Next external dependency:** obtain two independent completed packets, validate both, adjudicate disagreements through a third suitably qualified South African legal reviewer, then freeze a versioned gold release before model comparison.
+
+
+The first correction run also identified one earlier verification example that still expected the narrower pre-correction theorem result. That regression was updated to assert the full result, including the conditional later-interval reports. The corrected verification is committed; the current main-head workflow is run [51154761999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51154761999), still in progress at the time of this update.
