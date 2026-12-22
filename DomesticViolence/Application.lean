@@ -316,7 +316,7 @@ theorem section4a_service_requires_prescribed_manner
 theorem section4a_annexure_must_remain_withheld_from_respondent
     (f : Section4ANoticeServiceFacts)
     (h : Section4ANoticeServiceCompliant f) :
-    ¬ f.annexureDisclosedToRespondent := h.2.2.2.2
+    ¬ f.annexureDisclosedToRespondent := h.2.2.2
 
 /-- Section 4A(9): complainant notification of the outcome is mandatory;
 after notice service/return, further notification and a certified copy are
