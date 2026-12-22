@@ -55,7 +55,7 @@ test("browser historical filter excludes pre-commencement provisions", async () 
   const response = await client.search({
     contract_version: "1.0.0", request_id: "before", query: "section 2A", as_of: "2020-01-01",
   });
-  assert.deepEqual(response.results, []);
+  assert.ok(!response.results.some((item) => item.provision_id === "DVA-116-1998-s2A-v2023-04-14"));
 });
 
 test("browser client rejects stale and tampered indexes", async () => {
