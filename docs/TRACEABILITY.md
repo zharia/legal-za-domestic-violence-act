@@ -1415,3 +1415,8 @@ The five s 18B departmental Directors-General are not modelled as the section 1 
 | s 18B(1), read with s 19A(1)(b) | `Section18BDepartmentalDirectorGeneralQualification`, `Section19A18BReportingDefinitionLink` and `Section19A18BReportingDefinitionLinkedCompliant` in `Sanctions.lean`. | The selected Health, Social Development, Basic Education, Higher Education and Training, or Communications and Digital Technologies reporting office must match its own departmental qualification and same-office-holder correspondence. Initial and Parliament-determined continuing report conditions are retained. Positive Health and negative cross-department substitution regressions are present. |
 
 The five s 18B Directors-General are kept distinct from the s 1 defined “Director-General” (Justice and Constitutional Development). The model does not incorrectly reuse the Justice qualification for the five departmental offices. Exact-head CI remains pending.
+
+
+## Section 18B reporting-office regression correction — 22 December 2026
+
+The initial model-inventory run compiled the production `Sanctions.lean` mapping but failed in verification because three examples used non-existent shorthand `Section19AReportingOffice` constructors. Those examples now reference the exact constructors defined by the reporting-office type. A positive regression also establishes that all five correctly populated departmental qualifications satisfy their respective office mapping. The prior run is recorded as failed at the verification stage; the corrected exact-head workflow remains the acceptance gate.
