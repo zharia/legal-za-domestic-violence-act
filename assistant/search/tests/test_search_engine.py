@@ -1,0 +1,75 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "corpus"))
+sys.path.insert(0, str(ROOT / "search"))
+
+from build_corpus import build_artifacts
+from search_engine import search
+
+CORPUS = json.loads((ROOT / "corpus" / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "corpus" / "schema" / "corpus.schema.json").read_text(encoding="utf-8"))
+BENCHMARK = json.loads((ROOT / "search" / "benchmark.json").read_text(encoding="utf-8"))
+ARTIFACTS = build_artifacts(CORPUS, SCHEMA, "search-test")
+BUILT_CORPUS = json.loads(ARTIFACTS["corpus.json"])
+INDEX = json.loads(ARTIFACTS["search-index.json"])
+
+
+class SearchEngineTests(unittest.TestCase):
+    def test_fixed_benchmark_top_result(self):
+        for case in BENCHMARK["cases"]:
+            with self.subTest(case=case["id"]):
+                response = search(BUILT_CORPUS, INDEX, {
+                    "contract_version": "1.0.0",
+                    "request_id": case["id"],
+                    "query": case["query"],
+                    "limit": 5,
+                })
+                self.assertTrue(response["results"])
+                self.assertEqual(response["results"][0]["provision_id"], case["expected_top"])
+
+    def test_reference_lookup_is_deterministic_and_explainable(self):
+        request = {"contract_version": "1.0.0", "request_id": "ref", "query": "section 2A"}
+        first = search(BUILT_CORPUS, INDEX, request)
+        second = search(BUILT_CORPUS, INDEX, request)
+        self.assertEqual(first, second)
+        self.assertEqual(first["results"][0]["provision_id"], "DVA-116-1998-s2A-v2023-04-14")
+        self.assertIn("exact-section-reference (+100.00)", first["results"][0]["explanation"])
+
+    def test_historical_query_before_commencement_excludes_provision(self):
+        response = search(BUILT_CORPUS, INDEX, {
+            "contract_version": "1.0.0", "request_id": "historic",
+            "query": "section 2A", "as_of": "2020-01-01",
+        })
+        self.assertEqual(response["results"], [])
+
+    def test_historical_query_with_unknown_end_warns_without_certifying(self):
+        response = search(BUILT_CORPUS, INDEX, {
+            "contract_version": "1.0.0", "request_id": "historic",
+            "query": "section 2A", "as_of": "2024-01-01",
+        })
+        self.assertEqual(response["results"][0]["provision_id"], "DVA-116-1998-s2A-v2023-04-14")
+        self.assertTrue(any("Effective-to boundary is not established" in item for item in response["warnings"]))
+        self.assertTrue(any("not certified" in item for item in response["warnings"]))
+
+    def test_provisional_legal_status_is_carried_to_every_hit(self):
+        response = search(BUILT_CORPUS, INDEX, {
+            "contract_version": "1.0.0", "request_id": "status", "query": "reporting",
+        })
+        self.assertTrue(response["results"])
+        self.assertTrue(all(item["legal_review_status"] == "not_independently_reviewed" for item in response["results"]))
+        self.assertTrue(any("Independent legal review is outstanding" in item for item in response["warnings"]))
+
+    def test_bad_contract_and_limit_fail_closed(self):
+        with self.assertRaises(ValueError):
+            search(BUILT_CORPUS, INDEX, {"contract_version": "9.0.0", "query": "section 2A"})
+        with self.assertRaises(ValueError):
+            search(BUILT_CORPUS, INDEX, {"contract_version": "1.0.0", "query": "section 2A", "limit": 0})
+
+
+if __name__ == "__main__":
+    unittest.main()
