@@ -72,6 +72,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `assistant/contracts/` — JSON Schema contracts for search requests, search responses and the generated lexical index.
 - `assistant/corpus/build_corpus.py` — deterministic canonical corpus, text-hash, lexical index and integrity-manifest builder.
 - `assistant/search/` — deterministic exact-reference and lexical search engine, labelled retrieval regression fixture and benchmark evaluator.
+- `assistant/browser/search-client.mjs` — framework-neutral browser-local retrieval client with Web Crypto corpus/index integrity checks.
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_IMPLEMENTATION_PLAN.md` — dependency-ordered sprint plan, deliverables, acceptance gates and initial status for implementing the browser-local assistant.
 - `docs/assistant/REPOSITORY_BASELINE.md` — bounded repository/deployment reconnaissance, source-readiness inventory and initial corpus tranche rationale.
 - `docs/assistant/LEGAL_REVIEW_PROTOCOL.md` — independent reviewer criteria, provision-level review record, decision semantics and the open review queue for the candidate seed.
