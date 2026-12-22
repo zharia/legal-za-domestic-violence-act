@@ -411,6 +411,45 @@ theorem section13_clerk_route_requires_statutory_qualification
   h.1 hClerk
 
 
+/-- Section 13(1)(a): when the selected service actor is a sheriff, that
+actor must satisfy the DVA's incorporated sheriff/acting-sheriff definition. -/
+structure Section13SheriffDefinitionLink where
+  qualification : SheriffQualification
+  service : Section13ServiceFacts
+
+def Section13SheriffDefinitionLinkedCompliant
+    (link : Section13SheriffDefinitionLink) : Prop :=
+  (link.service.actor = .sheriff →
+    IsDvaSheriff link.qualification) ∧
+  Section13ServiceCompliant link.service
+
+theorem section13_sheriff_route_requires_statutory_qualification
+    (link : Section13SheriffDefinitionLink)
+    (h : Section13SheriffDefinitionLinkedCompliant link)
+    (hSheriff : link.service.actor = .sheriff) :
+    IsDvaSheriff link.qualification :=
+  h.1 hSheriff
+
+/-- Section 13(1)(a): when the selected service actor is a peace officer,
+the actor must satisfy the DVA's incorporated CPA definition. -/
+structure Section13PeaceOfficerDefinitionLink where
+  qualification : PeaceOfficerQualification
+  service : Section13ServiceFacts
+
+def Section13PeaceOfficerDefinitionLinkedCompliant
+    (link : Section13PeaceOfficerDefinitionLink) : Prop :=
+  (link.service.actor = .peaceOfficer →
+    IsDvaPeaceOfficer link.qualification) ∧
+  Section13ServiceCompliant link.service
+
+theorem section13_peace_officer_route_requires_statutory_qualification
+    (link : Section13PeaceOfficerDefinitionLink)
+    (h : Section13PeaceOfficerDefinitionLinkedCompliant link)
+    (hPeaceOfficer : link.service.actor = .peaceOfficer) :
+    IsDvaPeaceOfficer link.qualification :=
+  h.1 hPeaceOfficer
+
+
 
 /-- Section 5B(1): the statutory “disclose by means of an electronic
 communications service” definition is linked to the electronic communication
