@@ -101,7 +101,7 @@ A further verification refinement made the section 2 consumer guarantee explicit
 
 ## Finding F-06 — section 3A force gateway was only one-way
 
-**Severity: High — corrected in code; exact-head CI pending.**
+**Severity: High — corrected in code and exact-head CI-verified.**
 
 The former `Section3AEntryProcedureCompliant` predicate required a member-determined necessity assessment only under the implication “occupier refused admission → force used → necessity assessment”. That checked the conditions for force after refusal, but did not constrain the reverse direction: a record with `forceUsed` true and `occupierRefusedAdmission` false could still satisfy the procedure predicate. It also did not separately represent resistance against entry, despite the express statutory purpose of the force power being to overcome such resistance.
 
@@ -138,3 +138,8 @@ Code commits:
 - `6569862fa92165a492b77ba02f95d3fb458620a7` — regression suite (subsequently corrected by the index commit above).
 
 Exact-head CI is pending. F-07 is not closed until the final code head passes both the aggregate build and executable inventory.
+
+
+### F-07 verification result
+
+The final corrected code/regression head `8b99342c446b34dfe92c09639a6697a7c87b3398` passed full CI in [run 51166669733](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51166669733). The pinned Lean setup, whitespace gate, proof-hole scan, Lake resolution, full aggregate build and executable model inventory all passed. The preceding intermediate runs failed the executable inventory because the new section 3A conjunction had not yet been fully reflected in the projection fixture; the projection was corrected and the subsequent exact-head run passed. F-07 is closed for this model consolidation and gateway. F2 remains open for the wider repository.
