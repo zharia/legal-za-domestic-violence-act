@@ -138,9 +138,11 @@ function renderResults(response) {
       /\bdomestic violence\b/i.test(provision.text)
     );
     if (frameworkProvisions.length) {
-      const framework = element("section", "framework-results");
-      framework.append(element("h3", "", "Wider domestic-violence framework"));
-      framework.append(element("p", "framework-note",
+      const framework = element("details", "framework-results");
+      const frameworkSummary = element("summary", "framework-summary", "Wider domestic-violence framework · " + frameworkProvisions.length + " provisions");
+      framework.append(frameworkSummary);
+      const frameworkContent = element("div", "framework-content");
+      frameworkContent.append(element("p", "framework-note",
         "Harassment is included in the Act’s definition of domestic violence. The following extracts concern domestic violence generally; they are surfaced as potentially relevant framework provisions, not as clauses that expressly mention harassment. Their application depends on the particular wording, facts and legal interpretation."));
       for (const provision of frameworkProvisions) {
         const passages = extractLegalPassages(provision, "domestic violence");
@@ -158,8 +160,9 @@ function renderResults(response) {
         open.type = "button";
         open.addEventListener("click", () => showProvision(provision.id));
         card.append(open);
-        framework.append(card);
+        frameworkContent.append(card);
       }
+      framework.append(frameworkContent);
       results.append(framework);
     }
   }
