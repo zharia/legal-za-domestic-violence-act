@@ -195,7 +195,7 @@ All 140 specifications remain provisional and require independent South African 
 
 ## Individual expected-answer specifications — v0.6.0
 
-The individual specification set now covers **DVAQ-001–DVAQ-260 (260 cases, 65% of the corpus)**. The DVAQ-141–180 tranche formalises interim/final court process, order terms and enforcement, evidence and proof, and child/dependant reporting. The DVAQ-181–220 tranche adds housing and financial relief, related-law boundaries and technology-facilitated abuse. The remaining 180 questions (DVAQ-221–400) are still category-profile mappings and are not yet individually answer-keyed.
+The individual specification set now covers **DVAQ-001–DVAQ-260 (260 cases, 65% of the corpus)**. The DVAQ-141–180 tranche formalises interim/final court process, order terms and enforcement, evidence and proof, and child/dependant reporting. The DVAQ-181–220 tranche adds housing and financial relief, related-law boundaries and technology-facilitated abuse. At the time of that historical tranche entry, DVAQ-221–DVAQ-400 remained category-profile mappings; current coverage is recorded in the v0.8.0 section below.
 
 ### DVAQ-141–DVAQ-180 scope
 
