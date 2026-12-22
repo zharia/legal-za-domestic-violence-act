@@ -1,0 +1,34 @@
+name: Assistant corpus validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assistant/corpus/**'
+      - '.github/workflows/assistant-corpus.yml'
+  pull_request:
+    paths:
+      - 'assistant/corpus/**'
+      - '.github/workflows/assistant-corpus.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: assistant/corpus/requirements.txt
+      - name: Install pinned corpus validation dependency
+        run: python -m pip install -r assistant/corpus/requirements.txt
+      - name: Run corpus integrity tests
+        run: python -m unittest discover -s assistant/corpus/tests -v
+      - name: Validate seed corpus
+        run: python assistant/corpus/validate_corpus.py
