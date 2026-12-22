@@ -2747,6 +2747,6 @@ DomesticViolence/Verification.lean adds qualification projection regressions, re
 
 **Code commits:** 41b632d9799e9f1dd8c52cf8b978f0a8c9d852ae (s 6 actor condition); bd1a36bbc7967324b28f5298eaa10087b623ba2b (typed s 5/s 6 links); fabf7cbbc623cb5597c67b7ace2f31667f456106 (regressions).
 
-**CI:** Lean formalisation run 51036752145 was in progress at documentation time. Its result must be reconciled before claiming verification.
+**CI:** Lean formalisation run [51036752145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51036752145) completed successfully on exact code commit fabf7cbbc623cb5597c67b7ace2f31667f456106. The build, proof-hole scan, whitespace check, Lake resolution and executable model inventory all passed. Subsequent commits in this increment are documentation-only.
 
 **Boundary:** A5 remains PARTIAL. This is not a formalisation of the external Magistrates' Courts, Sheriffs or Criminal Procedure Acts. Remaining A5 work includes paragraph-level defined-term use reconciliation, remaining unlinked consumers, incorporated-definition version intervals and historical versions. A1 remains OPEN; A3 section 6A commencement evidence remains outstanding; independent South African legal review remains a separate blocker.
