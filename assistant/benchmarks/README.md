@@ -339,3 +339,16 @@ The shelter tranche distinguishes emergency police response from social-work and
 The older-persons tranche treats the DVA and Older Persons Act as cumulative routes, distinguishes DVA s2A functionary reporting from Older Persons Act s26 reporting by any person, and records the s26 good-faith protection and offence for failure to report. A material commencement safeguard is preserved: Older Persons Amendment Act 1 of 2025 remains "to be proclaimed" as at 23 December 2026. Its proposed s25A temporary-safe-care removal power and amended reporting recipients are not treated as operative.
 
 **Maturity:** 380/400 individually specified; 20 remain category-profile-only. All cases remain provisional and require independent South African legal-practitioner review.
+
+
+## Individual expected-answer specifications — v0.12.0 (complete corpus)
+
+The individual specification layer now covers **DVAQ-001–DVAQ-400 (400 cases, 100%)**. The final DVAQ-381–400 tranche addresses respondent rights, allegations and procedural fairness.
+
+The respondent tranche distinguishes service and notice routes, including an interim-order service package from the section 5(4) notice-to-show-cause route where no interim order is issued. It formalises the different absence outcomes under section 6(1) and section 6(1A), the respondent's ability to oppose and adduce evidence, court-controlled subpoenas, support-person and legal-representation rights, and the limits on direct cross-examination.
+
+It also corrects the false-statement rule to reflect DVA s17(1)(d) as amended by Judicial Matters Amendment Act 15 of 2023: the offence concerns a wilfully false statement in a material respect in a section 8(4)(a) affidavit or a declaration relating to any application under the Act. An unsuccessful or inconsistent application is not automatically criminal.
+
+The specifications distinguish DVA s3 warrantless arrest from the s8 warrant process, clarify that a final order is not automatically suspended by noting an appeal, and require compliance with operative orders while variation/appeal is pending. Respondent legal aid is recognised under DVA Regulations reg 35 and Legal Aid Regulations GN R.745/2017, subject to the applicable merits and eligibility assessment.
+
+**Maturity:** 400/400 individual expected-answer specifications exist. All remain provisional engineering specifications requiring independent South African legal-practitioner review. This milestone does not create a legally certified gold-standard answer key.
