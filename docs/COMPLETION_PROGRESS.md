@@ -2606,3 +2606,14 @@ Created source/section-1-new-definitions-capture-through-controlling-behaviour-e
 ## A1 source-collation increment — five further new section 1 definitions (22 December 2026)
 
 Created source/section-1-new-definitions-disclosure-through-electronic-identity-number-exact-collation.md. Compared the enacted Act 14 of 2021 s 2 wording with the current transcription for “disclose by means of an electronic communications service”, “Director-General”, “disability”, “electronic communication” and “electronic communications identity number”. All five match, including the separate direct-send, stored-content and link disclosure routes and their conditional accessibility requirements. No correction was required. The existing Gazette page-image register is relied upon; no fresh visual inspection is claimed. Dedicated new-definition exact-text coverage is now 12/31; historical original-definition collation remains 24/24. No Lean source, ontology, executable code or tests changed.
+
+
+**Search verification and hardening follow-up (22 December 2026):**
+
+- Search CI run [51024827538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51024827538) passed the corpus suite, search regression suite and four-case benchmark after correcting the morphology-mismatched fixture.
+- Search input integrity was then strengthened: the executor now rejects mismatched corpus/index versions, provision sets, exact-text hashes, logical IDs, legal-review/temporal metadata and dangling or malformed postings. Request ID, query length, result limit and historical-date type are checked fail-closed.
+- Added negative tests for stale corpus/index versions, tampered text hashes, dangling postings and malformed request fields.
+- Exact-head CI [run 51025123064](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51025123064) passed: 19 corpus tests, 11 search tests, corpus validation and the two-build byte comparison. The four-case benchmark reported Recall@1 1.0 and MRR 1.0 (exact-reference class 1.0; lexical class 1.0). This is only a small regression fixture, not evidence of general search quality.
+- The initial failed search test [51024588210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51024588210) remains documented above; the correction did not add stemming or broaden matching semantics.
+
+**Current engineering status:** the deterministic search core is executable and CI-verified against its small fixture set. It is not yet a browser interface or a legally cleared search service. Larger, independently labelled query sets, relevance/false-positive evaluation, defined-term/synonym data with provenance, frontend integration and human legal review remain open.
