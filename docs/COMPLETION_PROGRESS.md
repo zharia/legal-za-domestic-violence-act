@@ -2818,3 +2818,22 @@ Added Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct
 **Code commits:** beb3afd10950f3a680280db18d419c7e07426c21 (linked predicate); 3dfefb00904531092db38c6a732a2645361632c5 (regressions). **CI:** exact-head run pending; record the final result after completion.
 
 **Boundary:** this is limited to the DVA s 8(3) clerk-use connection. It does not formalise the Magistrates' Courts Act appointment rules, the external criminal process or the rest of s 8(4)–(6). A5 remains PARTIAL; A1/A2 source reconstruction, A3 s 6A commencement, E2 external currency and independent South African legal review remain separate open gates.
+
+
+### Browser assistant — GitHub Pages hosting decision (22 December 2026)
+
+**Workstream:** browser-local legal assistant only.
+
+The hosting target is now fixed as GitHub Pages, using a static project site. The assistant application, canonical corpus and generated lexical index will be static assets; search and canonical provision resolution will execute in the visitor's browser. User queries are not sent to a backend. The repository's project-site path prefix is an explicit requirement: scripts, styles, navigation and corpus/index requests must not assume deployment at the domain root.
+
+**Architecture/documentation changes:**
+- Added `docs/assistant/GITHUB_PAGES_DEPLOYMENT.md`, recording the decision, project-path constraints, intended Actions deployment shape, permissions, artifact checks, public-data/trust boundaries and deployment acceptance criteria.
+- Updated `assistant/README.md` to describe GitHub Pages as the hosting target and link to the decision.
+- Updated `docs/BROWSER_BASED_LEGAL_ASSISTANT_IMPLEMENTATION_PLAN.md` to supersede the unresolved hosting-target finding and record the static deployment dependency.
+
+**Deliberate non-implementation:** no Pages workflow or placeholder site was added. Repository inspection confirms that the assistant currently has a framework-neutral browser retrieval module and JSON assets/contracts, but no user-facing application entry point or static-site build output. A deployment workflow without a real application would publish an empty or misleading artifact. The Pages workflow will be added alongside the first actual static application build, with corpus integrity, Python, browser and cross-runtime parity checks as prerequisites.
+
+**Security and release boundary:** Pages deployment is public. The static artifact must contain no secrets, visitor narratives or private case material. No analytics, telemetry, remote inference, accounts or server-side conversation storage are authorised by this decision. The current three-provision corpus remains experimental, not independently legally reviewed and not currentness-certified; public reliance remains blocked pending the independent legal/source-readiness gates.
+
+**Next assistant engineering task:** implement the smallest real static application entry point around the existing browser search client and provision resolver, test its project-path asset resolution, then add the Pages artifact/deployment workflow. No frontend framework is selected by this decision.
+
