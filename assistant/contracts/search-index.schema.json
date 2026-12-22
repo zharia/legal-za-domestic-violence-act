@@ -11,7 +11,7 @@
     "analyser": {
       "type": "object", "additionalProperties": false,
       "required": ["name", "version"],
-      "properties": {"name": {"type": "string", "const": "unicode-word-casefold"}, "version": {"type": "string"}}
+      "properties": {"name": {"type": "string", "const": "unicode-word-lowercase"}, "version": {"type": "string"}}
     },
     "documents": {
       "type": "array", "items": {
