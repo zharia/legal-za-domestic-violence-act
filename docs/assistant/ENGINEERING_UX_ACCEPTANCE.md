@@ -1,0 +1,66 @@
+# Engineering and UI/UX acceptance — pre-annotation phase
+
+**Scope:** browser delivery, deterministic search interaction, provision navigation, provenance display, responsive behaviour, accessibility and local-model failure handling.  
+**Not in scope:** legal correctness, statutory completeness, authoritative currentness or relevance gold labels. Those remain subject to the independent legal-review workstream.
+
+## Automated real-browser gate
+
+The GitHub Pages workflow builds the exact static artifact that it intends to publish, serves that artifact locally, and exercises it in headless Chromium before deployment. It uses pinned Playwright and axe-core versions.
+
+The acceptance script is `assistant/site/tests/browser-acceptance.mjs`. It checks:
+
+1. The app boots, validates and loads the corpus, and exposes all 37 provision units.
+2. The desktop landing and provision-reader states have no axe-detected WCAG 2.1 A/AA violations.
+3. An exact section-reference search finds section 2A and opens the canonical provision record with its text and source records.
+4. An unmatchable query produces an intelligible empty state rather than a broken or stale result panel.
+5. A historical date filters a provision whose known commencement is later, while retaining the historical-scope warning.
+6. The 390px mobile layout has no horizontal overflow and the contents navigation works with keyboard activation.
+7. The deterministic search and provision-reading path makes no third-party network requests.
+8. The browser emits no console errors or uncaught exceptions.
+
+It records startup and search timings, accessibility findings, screenshots and a JSON report. The Pages workflow uploads these as the `legal-assistant-ui-acceptance` Actions artifact, including on test failure. The artifact is retained for 14 days.
+
+## Performance budgets
+
+The initial acceptance run records actual timings before hard budgets are fixed. The first baseline should be gathered on GitHub's hosted Chromium runner and on a representative mid-range desktop/mobile device. Do not turn one hosted-runner measurement into a universal user-facing speed claim.
+
+Proposed gates after the baseline is observed:
+
+- Ready state after same-origin static assets load: p95 under 3 seconds on the reference device.
+- Deterministic exact-reference search: p95 under 250 ms on the reference device.
+- No blocking model download during initial page load or ordinary search.
+- Search and provision reading must remain usable when the optional SLM is unavailable.
+- No third-party request from the deterministic search/navigation path.
+
+The SLM has a separate first-run cost: the browser downloads its runtime and model weights, then performs inference locally. Measure first download, cached startup, WebGPU inference and WASM fallback independently. Do not bundle those costs into deterministic-search performance.
+
+## Manual product walkthrough
+
+Run the published research edition at:
+
+https://zharia.github.io/legal-za-domestic-violence-act/
+
+Use the following sequence on desktop and mobile:
+
+1. **Orientation:** Is the experimental-corpus warning immediately visible and understandable? Is the purpose of the tool clear without reading the documentation?
+2. **Find:** Search for `section 2A`, then use the Protection order example. Are results intelligible and is the distinction between retrieval score and legal relevance clear?
+3. **Navigate:** Open a result and then select another provision from the contents. Can the user tell which provision is active?
+4. **Verify:** Inspect exact text, source instruments, source links, recorded legal events and limitations. Is it obvious what is and is not evidenced?
+5. **Historical scope:** Search section 2A as at 2020-01-01. Does the interface explain why the result is excluded and that date filtering is not a legal opinion?
+6. **No match:** Search for an invented term. Is recovery obvious?
+7. **Keyboard:** Complete the search and open a provision without a mouse. Check visible focus and logical tab order.
+8. **Mobile:** Repeat the find/open/close flow at a narrow viewport. Check whether the contents panel and result actions remain comfortable to use.
+9. **Optional SLM:** Only if desired, invoke local refinement. Record first-load time, model download experience, device used, answer usefulness, citation navigation and behaviour when model loading fails. Verify that the UI continues to offer deterministic search if the SLM is unavailable.
+
+For the deterministic search flow, the browser network panel should show same-origin application assets only. Invoking the optional SLM is different: it downloads the Transformers.js runtime and model weights from their configured hosts; inference then runs in the browser. The question and provision passages are not submitted to a remote inference endpoint by this implementation.
+
+## Defect classification
+
+Record each finding with: device/browser, viewport, steps to reproduce, expected result, actual result, severity, screenshot/console evidence and whether it blocks use.
+
+- **P0:** application unavailable, wrong provision text displayed, cross-origin query submission, or a failure that could materially mislead a user about the research-only status.
+- **P1:** core search/navigation unusable, source provenance inaccessible, serious accessibility barrier, or responsive layout blocks the task.
+- **P2:** confusing status/warning, weak result comprehension, avoidable latency, or a non-blocking accessibility issue.
+- **P3:** cosmetic inconsistency or minor refinement.
+
+A successful automated run establishes only that the tested UI paths and technical controls work against the current experimental corpus. It does not establish legal correctness or user satisfaction. Human usability feedback remains a separate acceptance input.
