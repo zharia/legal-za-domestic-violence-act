@@ -2815,7 +2815,7 @@ The existing Section8ReplacementWarrantDuty model represented the prescribed aff
 
 Added Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct.lean. The linked predicate retains the existing statutory duty and conditionally requires the same warrant issuer to satisfy ClerkQualification / IsDvaClerkOfCourt only when the statutory trigger is met. DomesticViolence/Verification.lean adds a qualification projection, rejects an unappointed issuer, preserves the appointed assistant-clerk route on the lost/destroyed alternative, and confirms that no clerk gate is imposed when the prescribed affidavit trigger is absent.
 
-**Code commits:** beb3afd10950f3a680280db18d419c7e07426c21 (linked predicate); 3dfefb00904531092db38c6a732a2645361632c5 (regressions). **CI:** exact-head run pending; record the final result after completion.
+**Code commits:** beb3afd10950f3a680280db18d419c7e07426c21 (linked predicate); 3dfefb00904531092db38c6a732a2645361632c5 (regressions). **CI:** exact-head Lean formalisation run [51039456107](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51039456107) passed for code commit 3dfefb00904531092db38c6a732a2645361632c5. Whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed.
 
 **Boundary:** this is limited to the DVA s 8(3) clerk-use connection. It does not formalise the Magistrates' Courts Act appointment rules, the external criminal process or the rest of s 8(4)–(6). A5 remains PARTIAL; A1/A2 source reconstruction, A3 s 6A commencement, E2 external currency and independent South African legal review remain separate open gates.
 
