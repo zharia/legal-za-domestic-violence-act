@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validate-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +40,9 @@ jobs:
         with:
           node-version: '22'
       - name: Install pinned MiniSearch build dependency
-        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund minisearch@7.2.0
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund minisearch@7.2.0 playwright@1.57.0 axe-core@4.10.3
+      - name: Install headless Chromium for real-browser acceptance tests
+        run: npx playwright install --with-deps chromium
       - name: Build corpus for experimental MiniSearch asset
         run: python assistant/corpus/build_corpus.py --output /tmp/minisearch-corpus --source-revision "$GITHUB_SHA"
       - name: Generate serialised experimental MiniSearch asset
@@ -107,6 +109,19 @@ jobs:
           assert hashlib.sha256(config).hexdigest() == asset["configuration_sha256"]
           PY
           python -c "import json; m=json.load(open('/tmp/pages-site/data/manifest.json')); assert m['source_revision'] == '$GITHUB_SHA'; assert m['currentness_certified'] is False; assert m['legal_review_status'] == 'not_independently_reviewed'"
+      - name: Exercise the built site in Chromium
+        env:
+          PAGES_SITE_DIR: /tmp/pages-site
+          UI_TEST_REPORT_DIR: /tmp/ui-acceptance
+        run: node assistant/site/tests/browser-acceptance.mjs
+      - name: Upload browser screenshots and acceptance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legal-assistant-ui-acceptance
+          path: /tmp/ui-acceptance/
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/pages-site
