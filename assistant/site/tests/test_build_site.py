@@ -33,6 +33,15 @@ class StaticSiteBuildTests(unittest.TestCase):
         deployed_module = "https://zharia.github.io/legal-za-domestic-violence-act/app.mjs"
         self.assertEqual(urljoin(deployed_module, "./data/"), "https://zharia.github.io/legal-za-domestic-violence-act/data/")
 
+    def test_preview_scope_and_empty_search_are_explained_not_blocked(self):
+        root = Path(__file__).resolve().parents[1]
+        html = (root / "index.html").read_text()
+        app = (root / "app.mjs").read_text()
+        self.assertIn("only sections 2A, 2B and 3A", html)
+        self.assertIn("retrieval remains enabled", app)
+        self.assertIn("The complete Act is not yet indexed", app)
+        self.assertIn("corpus.provisions.map", app)
+
 
 if __name__ == "__main__":
     unittest.main()
