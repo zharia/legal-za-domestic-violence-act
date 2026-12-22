@@ -401,3 +401,18 @@ The Python reference engine and browser-native adapter now verify that the lexic
 ### Cross-runtime conformance harness (22 December 2026)
 
 A shared six-request fixture now exercises Python and browser JavaScript against the same built corpus/index assets. CI compares complete response JSON values, including score, ordering, explanations, status metadata and warnings. The harness is intended to detect semantic drift between the reference and browser implementations; it does not establish legal correctness or general retrieval quality. Implementation commits: `415c6cd`–`68870b3`; the runner import correction is `b791f39`. Exact-head Assistant corpus CI [run 51033076072](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51033076072) passed. All six full responses matched; 19 corpus tests, 15 Python tests and 9 browser tests passed, alongside seed validation, benchmark and deterministic build checks.
+
+
+## 9. Hosting decision — GitHub Pages (22 December 2026)
+
+**Decision:** The browser-local assistant will be hosted as a static GitHub Pages project site. See [GitHub Pages deployment decision](assistant/GITHUB_PAGES_DEPLOYMENT.md).
+
+This resolves the hosting target left open by the initial repository reconnaissance. The existing framework-neutral browser search client and canonical provision resolver remain the retrieval layer. The future static application will load the generated corpus and search index from the same deployed origin; queries and visitor narratives remain in browser memory and are not sent to a backend. No backend, hosted inference, accounts, remote conversation store, analytics or telemetry are in scope.
+
+**Project-site constraint:** the deployed application has a repository-name path prefix. All scripts, styles, navigation and corpus/index requests must resolve against an explicit application base URL or relative paths; root-relative URLs are not acceptable unless proven to preserve the project prefix. Local root preview and project-path deployment must both be tested.
+
+**Deployment workflow is not yet implemented.** The repository currently has no assistant UI entry point or static site build output. Adding a Pages workflow now would publish an empty or misleading placeholder. The workflow will be introduced with the actual application build and will run the assistant integrity, Python, browser and cross-runtime parity gates before producing and deploying a verified static artifact. The corpus workflow remains separate.
+
+**Revised Sprint 0 finding:** the integration surface is framework-neutral browser modules plus generated JSON assets; the hosting target is now known (GitHub Pages). The application entry point, UI framework decision (if any), exact asset layout and deployed base-path implementation remain to be established by implementation rather than assumed. This does not require a framework rewrite.
+
+**Release boundary:** GitHub Pages makes the deployed site public. The current three-provision corpus remains experimental, not independently legally reviewed and not currentness-certified. A functioning public assistant remains blocked by legal review and source-readiness gates. The decision to use Pages is not permission to present provisional material as verified operative law.
