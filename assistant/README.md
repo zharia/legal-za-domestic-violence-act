@@ -54,3 +54,26 @@ The current seed is an experimental, source-collated tranche. The build process 
 ## CI guarantees
 
 The assistant corpus workflow validates the seed, runs integrity/build tests, builds twice in isolated output directories and byte-compares the artifacts. CI therefore checks reproducibility for the pinned Python/dependency environment. It does not certify legal correctness, source completeness, retrieval relevance, browser compatibility or currentness.
+
+
+## Deterministic search engine (experimental)
+
+The first search-only engine is in assistant/search/search_engine.py. It consumes the canonical built corpus and generated lexical index; it does not query the language model.
+
+Build and query from the repository root:
+
+    python assistant/corpus/build_corpus.py --output assistant/corpus/build
+    printf '%s\n' '{"contract_version":"1.0.0","request_id":"local-1","query":"section 2A","limit":5}' | python assistant/search/search_engine.py
+
+The request and response use the versioned JSON contracts above. Results include matched fields and explicit score-contribution explanations. The baseline ranking is intentionally transparent: heading term frequency is weighted 4, provision-path frequency 3, body-text frequency 1, and an exact section-reference match adds 100. An exact full-heading phrase adds 20. Ties are resolved by stable provision-version ID. These are baseline weights, not empirically optimised relevance parameters.
+
+The checked-in benchmark at assistant/search/benchmark.json contains a small labelled regression set for exact section references and a lexical query. Run it with:
+
+    python -m unittest discover -s assistant/search/tests -v
+    python assistant/search/evaluate_benchmark.py
+
+The evaluator reports Recall@1, MRR and per-query-class Recall@1. The current fixture is intentionally small and must not be represented as a statistically meaningful relevance evaluation. Expand it with independently labelled query classes and adversarial negatives before setting product-quality thresholds.
+
+Historical as_of filtering excludes versions whose known commencement is after the requested date. When a candidate's effective-to boundary is unknown, the result remains a retrieval candidate but carries a prominent warning: its presence does not establish that it was operative on that date. Unknown commencement is likewise surfaced as indeterminate, never silently treated as an open interval. Corpus-wide experimental, legal-review and currentness warnings are carried in every response.
+
+The seed contains no defined-terms registry or curated synonym set. The current engine therefore does not claim defined-term or synonym search. Those features require a separately sourced and versioned vocabulary artefact, with provenance and review status, rather than inferred legal definitions.
