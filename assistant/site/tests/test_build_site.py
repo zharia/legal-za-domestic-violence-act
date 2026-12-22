@@ -59,6 +59,8 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertEqual(descriptor["size_bytes"], len(mini_bytes))
             self.assertEqual(descriptor["status"], "experimental_non_production")
             self.assertEqual(descriptor["engine_version"], "7.2.0")
+            config_bytes = json.dumps(asset["configuration"], ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            self.assertEqual(descriptor["configuration_sha256"], hashlib.sha256(config_bytes).hexdigest())
 
     def test_minisearch_asset_with_wrong_corpus_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
