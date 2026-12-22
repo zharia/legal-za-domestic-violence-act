@@ -58,7 +58,7 @@ def validate_pair(corpus: dict[str, Any], index: dict[str, Any]) -> None:
     if len(documents) != len(documents_list) or set(provisions) != set(documents):
         raise ValueError("search index document set does not match corpus provisions")
     for token, entries in index["postings"].items():
-        if not token or token != token.lower()
+        if not token or token != token.lower():
             raise ValueError("search index contains a non-canonical token")
         for entry in entries:
             if entry["document_id"] not in provisions:
