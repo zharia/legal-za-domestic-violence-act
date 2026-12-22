@@ -114,6 +114,6 @@ The corrected search UI passed the exact-head Chromium suite in Pages workflow [
 - Desktop ready: 698 ms; exact-section search: 87 ms on this hosted runner.
 - The browser evidence artefact is [available here](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256/artifacts/17590319337).
 
-The run's build and browser-acceptance job succeeded. The separate Pages deployment job was still queued when this documentation update was prepared; the live site must not be assumed updated until deployment completes.
+The build, browser-acceptance job and Pages deployment all completed successfully. GitHub Pages reported deployment success for commit `d8fa875b3f77f0eeb7716af978fc6759667f7007`; the published URL is https://zharia.github.io/legal-za-domestic-violence-act/.
 
 Manual walkthrough now includes the harassment concept-search case. Search for Harassment and check that the exact definition is the first direct result, its internal limbs remain intact, and broader framework material is visibly distinguished from express harassment clauses.
