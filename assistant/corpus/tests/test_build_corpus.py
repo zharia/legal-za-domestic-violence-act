@@ -49,6 +49,37 @@ class CorpusBuildTests(unittest.TestCase):
             for document in index["documents"]
         ))
 
+
+    def test_search_exchange_examples_obey_contracts(self):
+        contracts = REPO_ROOT / "assistant" / "contracts"
+        request_schema = json.loads((contracts / "search-request.schema.json").read_text(encoding="utf-8"))
+        response_schema = json.loads((contracts / "search-response.schema.json").read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(request_schema)
+        Draft202012Validator.check_schema(response_schema)
+        request = {
+            "contract_version": "1.0.0",
+            "request_id": "test-0001",
+            "query": "reporting obligations",
+            "as_of": "2026-12-22",
+            "limit": 5,
+        }
+        response = {
+            "contract_version": "1.0.0",
+            "request_id": "test-0001",
+            "corpus_version": CORPUS["corpus_version"],
+            "results": [{
+                "provision_id": CORPUS["provisions"][0]["id"],
+                "logical_id": CORPUS["provisions"][0]["logical_id"],
+                "score": 1.0,
+                "matched_fields": ["text"],
+                "legal_review_status": "not_independently_reviewed",
+                "temporal_status": CORPUS["provisions"][0]["temporal_status"],
+            }],
+            "warnings": ["Experimental corpus; legal review outstanding."],
+        }
+        self.assertEqual(list(Draft202012Validator(request_schema).iter_errors(request)), [])
+        self.assertEqual(list(Draft202012Validator(response_schema).iter_errors(response)), [])
+
     def test_every_posting_resolves_to_a_document(self):
         index = json.loads(build_artifacts(CORPUS, CORPUS_SCHEMA)["search-index.json"])
         document_ids = {document["id"] for document in index["documents"]}
