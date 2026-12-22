@@ -3676,3 +3676,10 @@ Expanded the individual specification set from 260 to **300 of 400 cases (75%)**
 - Updated benchmark README and this progress ledger.
 
 **Maturity:** 300/400 individually specified; 100 remain category-profile-only. All 300 retain provisional_primary_source_checked_legal_review_required. Appeal deadlines and availability are procedural and decision-specific; independent South African legal-practitioner review remains required. Structural validation is not legal certification.
+
+
+### Targeted appeal-rule currency correction — DVAQ-292, 297 and 299
+
+A current consolidated Magistrates' Courts Rules check identified that the current Rule 51(3) wording does not contain the older phrase 'whichever period is longer'. DVAQ-292 was corrected to state the two 20-day trigger formulations as they appear in the current rule, to include Rule 51(1)'s 10-day written-judgment request requirement, and to note Rule 2(2)'s exclusion of Saturdays, Sundays and public holidays unless the contrary appears. The authority record now notes the later Rules amendments through GN R.7530/2026 and identifies the consolidated access copy as secondary, while retaining the Gazette amendment identifiers.
+
+DVAQ-297 now distinguishes a simple clerical error from an error affecting respondent identity or service and records the general Rule 60(7)–(8) error/relief provisions without assuming they automatically govern every DVA document. DVAQ-299 distinguishes DVA s10's specific variation/setting-aside route from Rule 49's general default-judgment rescission procedure. These refinements do not change the 300-case count or provisional legal-review status.
