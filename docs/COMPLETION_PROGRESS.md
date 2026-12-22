@@ -3335,3 +3335,8 @@ The question set was revised after an initial over-expansion exceeded the reques
 Official DOJ FAQ, DVA information hub, prescribed forms, the 2022 Regulations and the 2021 Amendment Act, together with SAPS public guidance, inform topical coverage. These materials do not establish statistical frequency. The dataset remains a curated high-salience benchmark, not an empirically ranked top-400 list. Priority bands are evaluation ordering only. A true frequency ranking requires privacy-preserving, representative enquiry/search data and documented sampling.
 
 No answer key or legal scoring rubric has been invented. The next step is a separate, legally reviewable expected-answer/evidence rubric, followed by an automated runner and release-to-release regression report. Specialist suites for workplace/education, sexual/reproductive abuse, cross-border mobility, property disputes, family-law interfaces and institutional complaint pathways remain possible future extensions.
+
+
+## 22 December 2026 — F-17 section 4A(11) typed expiry-report submitter
+
+Replaced the generic actor boolean with a closed submitter type limited to the station commander or a station-commander delegate. Report filing is now a separate fact, required with prescribed information and manner when the monitoring period expires. Added positive cases for both permitted submitters and a negative no-report case. Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d`, `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3`. Exact-head CI pending.
