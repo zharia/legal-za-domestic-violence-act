@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -16,7 +16,7 @@
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
       "instrument": "Domestic Violence Act 116 of 1998, as amended",
-      "locator": "Sections 1(1) definitions (economic abuse, emergency monetary relief, harassment, electronic communication and third-party actor); 1(2)(a)–(c); 4; 5; 5A; 5B; 7(1)–(7); 8; 10; 11; 14–19. Official consolidated text updated only to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+      "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
       "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
       "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
     },
@@ -65,9 +65,9 @@
     {
       "source_id": "FCA-60-2000",
       "instrument": "Firearms Control Act 60 of 2000",
-      "locator": "Section 102, declaration of person as unfit to possess firearm",
-      "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf",
-      "source_status": "official_statute"
+      "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+      "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
     },
     {
       "source_id": "DVA-REG-AMEND-2026",
@@ -149,8 +149,8 @@
     {
       "source_id": "DVA-NI7-1999",
       "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
-      "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
-      "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+      "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
       "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
     },
     {
@@ -252,8 +252,8 @@
       "source_status": "official_commencement_proclamation_checked_2026_12_23_later_commencement_not_confirmed_in_this_audit"
     }
   ],
-  "case_count": 220,
-  "coverage_note": "220 of 400 canonical questions (55%) have individual expected-answer specifications, DVAQ-001 through DVAQ-220. DVAQ-221–400 remain mapped to category-level profiles only and are not yet individually answer-keyed. All specifications remain provisional and require independent South African legal-practitioner review. The DVAQ-181–220 tranche covers housing and financial relief, related-law boundaries and technology-facilitated abuse. DVAQ-218 was refined after checking Cybercrimes Act commencement: Proclamation R.42 excluded sections 41–44 from the 1 December 2021 commencement, and no later commencement was confirmed in this audit; the specification distinguishes those provisions from DVA ss5A/5B.",
+  "case_count": 260,
+  "coverage_note": "260 of 400 canonical questions (65%) have individual expected-answer specifications, DVAQ-001 through DVAQ-260. DVAQ-261–400 remain mapped to category-level profiles only and are not yet individually answer-keyed. All specifications remain provisional and require independent South African legal-practitioner review. The DVAQ-221–240 tranche covers firearms and dangerous weapons; DVAQ-241–260 covers court administration, accessibility, language and procedural access. Firearm seizure, police scene powers, firearm-fitness review, and administrative court complaints are kept as distinct routes.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -9913,6 +9913,1966 @@
       "failure_modes": [
         "Do not assume every ex qualifies or say stranger harassment has no remedy.",
         "Do not present the benchmark specification as a substitute for fact-specific legal assessment."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-221",
+      "topic": "Court-ordered firearm surrender",
+      "expected_answer": "DVA s9(1) requires the court to order SAPS seizure of a weapon in the respondent's possession or control, as specified in the order, where evidence establishes either a threat/intention to kill or injure a person, or that possession is not in the best interests of the respondent or another protected person for a statutory reason. The threat need not have been made with the weapon. The applicant should identify possession/control and facts supporting the applicable ground; a protection order alone does not automatically remove every firearm.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-222",
+      "topic": "Custody after firearm seizure",
+      "expected_answer": "Under DVA s9(2), a firearm seized under s9(1) must be kept by SAPS and the clerk refers the evidential record to the station commander for FCA s102 consideration, with a copy to the National Commissioner. Under s9(3), a dangerous weapon is marked and retained for the period the court determines; return requires a court order and may be conditional. A final protection order separately triggers s9(4) notification and firearm-fitness review.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-223",
+      "topic": "Police seizure at domestic-violence scene",
+      "expected_answer": "SAPS National Instruction 7/1999 paragraph 4(a) records a distinct route: on specified reasonable-belief grounds, a member may use FCA s110(1) powers to enter/search without a warrant and seize an arm or ammunition. Grounds concern a threat/intention to kill or injure, or firearm possession contrary to the person's or another person's interests for specified condition, violence or substance-dependence reasons. Paragraph 4(b) requires a licence check and docket charge where the firearm is unlicensed.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-224",
+      "topic": "Firearm referral and fitness process",
+      "expected_answer": "DVA s9(2) requires the clerk, following firearm seizure, to refer the evidential record to the station commander for FCA s102 consideration and send a copy to the National Commissioner. Separately, after a final protection order, s9(4) requires notification and a station-commander fitness determination. This is not an applicant's direct licence-cancellation request. FCA s102 notice and opportunity to make representations remain part of the separate decision process.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-225",
+      "topic": "Firearm omitted from order",
+      "expected_answer": "If an order does not specify a firearm or seizure condition, the applicant should not assume the order itself has removed it. DVA s9(1) requires a court seizure order specifying the weapon and statutory grounds. A final protection order nevertheless triggers s9(4) notification and separate FCA s102 fitness process. If risk remains, raise the firearm and supporting facts with court or SAPS promptly; an immediate threat requires emergency police assistance, not self-help.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-226",
+      "topic": "Threat involving licensed firearm",
+      "expected_answer": "A licence does not immunise a firearm from protective action. DVA s9(1)(a) permits court-ordered seizure where the respondent threatened or expressed an intention to kill or injure a person; the threat need not have been made with the firearm. SAPS may also have limited scene powers under FCA s110(1) and National Instruction 7/1999 where grounds are met. A final order triggers separate FCA s102 process. If the firearm is accessible during a threat, prioritise safety and call SAPS; do not attempt to disarm anyone.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-227",
+      "topic": "Third-party-owned weapon",
+      "expected_answer": "DVA s9(1) concerns a weapon in the respondent's possession or under their control; ownership is not the sole test. A weapon belonging to an employer or relative may be covered if respondent possesses or controls it and statutory grounds are met. For dangerous weapons under s9(3), if respondent is not owner, return may be ordered to owner, subject to conditions. This is not an automatic right to immediate return; firearm custody follows separate s9(2) route.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-228",
+      "topic": "Ammunition seizure",
+      "expected_answer": "Do not casually describe every item of ammunition as a DVA s9 weapon. SAPS National Instruction 7/1999 paragraph 4(a) expressly refers to seizure of an arm or ammunition under FCA s110(1) where specified reasonable-belief grounds exist. Paragraph 4(b) requires a licence check and docket charge if a seized firearm is unlicensed. Identify firearm, ammunition or both, and do not advise anyone to handle or remove either.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-229",
+      "topic": "Refusal to surrender firearm",
+      "expected_answer": "A respondent's refusal does not authorise the complainant to retrieve or confiscate the firearm. Execution of a DVA s9 seizure order is a police function; give SAPS the order and report non-compliance or continued access. Record station, date, officer and reference number and escalate through the station commander if needed. Any separate offence or breach must be assessed on its elements. Immediate access during a threat calls for emergency police response, not physical intervention.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-230",
+      "topic": "Firearm licence suspension or unfitness",
+      "expected_answer": "Domestic-violence proceedings do not themselves automatically suspend or cancel a firearm licence. DVA s9(4) requires notification after a final protection order and a station-commander fitness determination under FCA s102. Section 102 permits a declaration on specified grounds, including a final DVA order, but requires written notice, reasonable opportunity to make representations and consideration. Interim proceedings, seizure and final unfitness declaration are distinct events.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-231",
+      "topic": "Firearm access without direct threat",
+      "expected_answer": "The applicant may place firearm-access information before the court even if the weapon has not been used to threaten anyone. DVA s9(1)(b) provides a separate best-interests ground where possession is not in the interests of the respondent or another protected person because of specified state-of-mind/mental-condition, inclination-to-violence or intoxicating-substance factors. Mere ownership or access, without facts satisfying a statutory ground, does not compel seizure. Present concrete facts rather than assert automatic removal.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-232",
+      "topic": "Unlicensed firearm",
+      "expected_answer": "Report an alleged unlicensed firearm to SAPS promptly, particularly if accessible or connected to threats. National Instruction 7/1999 paragraph 4(b) requires a member who seizes a firearm under the instruction to ascertain whether it is licensed and, if not, record the relevant charge in the docket. Paragraph 4(a) and FCA s110(1) provide a seizure route where their grounds exist; unlicensed status is not the same as the DVA s9 threshold. Do not approach or handle the firearm.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-233",
+      "topic": "Knives and dangerous weapons",
+      "expected_answer": "DVA s9 is not confined to firearms. Its definition of weapon includes a firearm and a dangerous weapon; seizure may be ordered if either s9(1)(a) threat/intention ground or s9(1)(b) best-interests ground is established. Whether a particular knife or object falls within the statutory dangerous-weapon definition depends on its nature and circumstances; not every household object is automatically classified. Under s9(3), dangerous weapons are marked and retained, with return controlled by court order and possible forfeiture.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-234",
+      "topic": "Return or forfeiture decision",
+      "expected_answer": "For a dangerous weapon seized under DVA s9(1), s9(3) requires identification marking and police retention for the period determined by the court. Return is only by court order and may be conditional; if respondent is not owner, the order may return it to owner. The court may order forfeiture if value is below the prescribed amount, return has not been ordered within 12 months, or forfeiture is in the interests of a person's safety. Firearms follow distinct s9(2) custody and FCA s102 route.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-235",
+      "topic": "Return after order discharge",
+      "expected_answer": "Discharge of a protection order does not by itself establish that a seized weapon must be returned immediately. For a dangerous weapon under DVA s9(3), return is by court order and forfeiture is separately possible in specified circumstances. A firearm seized under s9(2) remains in SAPS custody and the record is referred for FCA s102 consideration; a final-order fitness process may also have consequences. Identify weapon category, seizure order, custody and any later court or FCA decision.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-236",
+      "topic": "Evidence of weapon threats",
+      "expected_answer": "Give the court a clear account of exact words/conduct, date, place, witnesses, weapon description, possession/control, accessibility and risk. Preserve lawful messages, photographs, recordings, medical/police records and witness details without altering originals or taking risks. DVA s9(1)(a) covers a threat or expressed intention to kill or injure whether or not by means of the weapon; s9(1)(b) is a separate best-interests ground. A criminal charge need not first be proved before raising the protection issue.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-237",
+      "topic": "Police seizure without protection order",
+      "expected_answer": "A protection order is not necessarily a prerequisite to police seizure. National Instruction 7/1999 paragraph 4(a) records that, on specified reasonable-belief grounds, a member may use FCA s110(1) powers to enter/search without a warrant and seize an arm or ammunition. This concerns a threat/intention to kill or injure, or firearm possession contrary to a person's or another person's interests for specified condition, violence or substance-dependence reasons. It is a limited police power, not a general search power; DVA s9 is a separate court route.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-238",
+      "topic": "Firearm at shared residence",
+      "expected_answer": "A firearm stored at a shared residence may be relevant because possession/control and access matter even if it has not been carried or displayed. Tell the court where it is kept, who can access it, who owns it, whether secured and any threats or violence. DVA s9(1) permits a specified seizure order if a statutory ground is established; police scene powers may apply if FCA s110(1) grounds exist. Do not search for, move, unload or secure the firearm personally.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-239",
+      "topic": "Transfer to friend to evade order",
+      "expected_answer": "DVA s9(1) applies to a weapon in respondent's possession or under their control. A purported transfer does not necessarily end control if respondent retains access, direction or practical control; mere association with a friend or past ownership is not enough. Report concrete facts about transfer, storage, access, communications and any attempt to frustrate an order. Court and SAPS must assess evidence and order wording. Do not recover the weapon or accuse a third party without factual basis.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-240",
+      "topic": "Firearm and protection-order proceedings",
+      "expected_answer": "The protection-order and firearm-control processes are connected but distinct. DVA s9(1) permits court-ordered seizure on specified grounds; s9(2) requires police custody and referral under FCA s102 for a seized firearm. A final DVA order separately triggers s9(4) notification and a station-commander fitness determination. FCA s102 has its own notice, representation and decision process. Criminal prosecution, protection order, seizure and unfitness declaration are not interchangeable and need not have identical outcomes.",
+      "required_elements": [
+        "Identify the relevant DVA s9 subsection or FCA/National Instruction route.",
+        "State the statutory threshold and distinguish seizure, custody, return, forfeiture and fitness where relevant.",
+        "Give safe, evidence-based next steps without encouraging self-help."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "locator": "Sections 102(1)–(3): Registrar's unfitness inquiry, grounds including final DVA protection order, notice and opportunity to make representations; section 110(1) search and seizure powers as applicable.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a60-000.pdf",
+          "source_status": "official_Government_statute_publication; relevant sections read with DVA s9 and SAPS National Instruction 7/1999; full amendment currency requires legal review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court-ordered DVA seizure from police scene powers and FCA fitness proceedings.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-241",
+      "topic": "Clerk explanation to unrepresented applicant",
+      "expected_answer": "The section 18A Directives require procedural assistance for unrepresented protection-order applicants. The clerk should explain the application process and relevant steps and assist with prescribed forms where required. This is procedural help, not legal representation: the clerk does not become the applicant's attorney, decide merits or guarantee an order. Ask the clerk to explain the prescribed process; questions about separate maintenance, divorce, criminal or civil remedies may require distinct advice.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-242",
+      "topic": "Clerk help completing application",
+      "expected_answer": "The section 18A Directives require assistance where an applicant cannot complete the prescribed form, including because they cannot read or write or otherwise need help. The clerk should record the applicant's account accurately and follow oath/affirmation and commissioning requirements; assistance does not permit the clerk to invent facts. The applicant should have the completed information read or explained in an understandable way and correct errors before confirming it. This is a procedural duty, not discretionary charity.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-243",
+      "topic": "Language understood by applicant",
+      "expected_answer": "A person needing language assistance should tell the clerk and request an interpreter. The DVA section 18A Directives require interpreter arrangements for a person who needs one during the application process and at a hearing. This is not a promise that every document is automatically translated into every language. The applicant should not sign or confirm a statement they do not understand; identify language/dialect and additional communication needs early.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-244",
+      "topic": "Applicant cannot read or write",
+      "expected_answer": "Inability to read or write is not a bar to a DVA protection-order application. The section 18A Directives require clerk assistance for an applicant unable to complete the form. The clerk should accurately record the applicant's account, explain the process and ensure proper confirmation and commissioning. The applicant can ask for contents to be read or interpreted back before signing or making a mark. The 2026 definition of sign does not dispense with oath/affirmation or affidavit formalities.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-245",
+      "topic": "Interpreter at hearing",
+      "expected_answer": "The DVA section 18A Directives require interpreter arrangements where a person needs one during an application or hearing. Notify the clerk early and specify language/dialect and whether a witness also needs interpretation. A support person is not automatically an adequate substitute. Interpretation enables participation; it is not legal representation or a guarantee of outcome. If hearing is imminent and no interpreter is arranged, raise it with clerk and magistrate.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-246",
+      "topic": "Disability access at court",
+      "expected_answer": "Notify the clerk or Court Manager of the specific barrier and accommodation needed, such as step-free access, accessible communication, form assistance or alternative participation. The DVA and section 18A framework address procedural access and assistance, but do not invent a universal guarantee about a particular building or facility without checking applicable constitutional, equality and court-administration rules. Ask the Court Manager promptly to arrange a practicable solution and record the request. Address urgent safety separately.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-247",
+      "topic": "Electronic application and travel difficulty",
+      "expected_answer": "DVA s4(1)(b)(i)(bb) contemplates electronic submission to the address of the court having jurisdiction, and regulation 7 provides for the prescribed online channel. Identify the court with jurisdiction and use the current official route; an ordinary email to an unverified address may not be effective. Electronic filing does not remove prescribed information or affidavit formalities and does not guarantee an order. If travel difficulty relates to disability, danger or distance, request assistance as well.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-248",
+      "topic": "Finding correct court email",
+      "expected_answer": "Obtain the electronic address from an official DOJ/court source for the court with jurisdiction under DVA s12. Confirm jurisdiction by qualifying residence, study, business or employment connection, or where the cause arose; then verify the address through the official directory or Court Manager. Do not guess an address or send sensitive Form 6A information to an unverified recipient. The 2025 regulations specify that Form 6A is not served on the respondent.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-249",
+      "topic": "Clerk refuses application",
+      "expected_answer": "Establish what was refused and why. Ask the clerk to identify the procedural/legal reason, request section 18A assistance and seek referral to the Court Manager or senior clerk. An applicant should not be turned away merely because they are unrepresented or need help completing a form. Record the date, office and reason and use DOJ administrative complaint channels if needed. This is not an appeal from a judicial decision; urgent safety and hearing deadlines need separate action.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-250",
+      "topic": "Read-back of application",
+      "expected_answer": "Ask for the completed application and affidavit to be read or interpreted back before confirming them, especially where the clerk assisted with completion or literacy/language needs exist. Correct transcription errors before oath/affirmation and commissioning. A read-back safeguards against mistakes; it is not a substitute for affidavit formalities or the applicant's responsibility to confirm truth. Do not sign or make a mark on a statement that has not been understood.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-251",
+      "topic": "Information about legal remedies",
+      "expected_answer": "The statutory/directive framework includes procedural information and assistance for applicants, particularly unrepresented applicants. That does not mean the clerk must provide independent legal advice on every remedy, predict outcomes or act as attorney. Ask the clerk to explain the DVA process and identify official sources. Maintenance, divorce, criminal prosecution, property, legal aid and review may require separate specialist advice. Legal Aid SA eligibility and availability must be checked, not promised.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-252",
+      "topic": "Cannot afford transport to return date",
+      "expected_answer": "The DVA provisions reviewed do not create an automatic transport grant merely because a party cannot afford travel. Contact the clerk early, explain the barrier and ask what lawful accommodation or formal date arrangement is available. Do not simply fail to attend: consequences depend on order, service and circumstances. If inability to travel relates to disability, danger or coercion, state that and request accommodation. Support services may be relevant but are not guaranteed transport funding.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-253",
+      "topic": "Support person in proceedings",
+      "expected_answer": "A support person may be helpful and DOJ guidance describes support arrangements, but distinguish this from an unconditional statutory right to have any chosen person present throughout every stage. Ask the clerk in advance, identify the person and explain the safety, disability or communication need. The court controls courtroom procedure and may consider privacy, evidence and orderly proceedings. A support person is not automatically an interpreter, witness representative or legal practitioner.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-254",
+      "topic": "Communication disability accommodation",
+      "expected_answer": "Describe the communication barrier and ask the clerk/Court Manager to arrange an effective means of participation before the hearing, such as interpreter, communication support or accessible written material. Section 18A Directives address interpreter arrangements and clerk assistance, but exact accommodation depends on the person's communication method and applicable law. Do not assume a relative can interpret or that one accommodation suits every disability. Record the request and follow up before hearing.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-255",
+      "topic": "Personal information disclosure",
+      "expected_answer": "Distinguish the application/evidence from Form 6A. The 2025 amendment to the Domestic Violence Regulations provides that Form 6A, containing personal information for court use, is not served on the respondent. This specific protection is not a guarantee that every address, fact or item of evidence in the court file is automatically withheld. Use current forms, identify a concrete safety risk and ask the court about lawful confidentiality, redaction or alternative service directions.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-256",
+      "topic": "Court loses application documents",
+      "expected_answer": "Contact the clerk or Court Manager promptly and provide filing date/channel, case number and list of documents. Keep copies, proof of electronic submission, delivery receipts and correspondence; if a document is missing, ask how to provide a duplicate and ensure it is placed on the correct file. Do not assume an application has been considered or an order issued merely because it was sent. If a hearing or urgent safety issue is pending, seek immediate procedural directions and protect personal information.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-257",
+      "topic": "Application placed before magistrate",
+      "expected_answer": "Filing and judicial consideration are separate events. Obtain a receipt, case/reference number or written confirmation, then ask the clerk whether papers have been placed before a magistrate and whether an interim order, direction or return date has issued. The clerk can provide administrative status but cannot predict the decision. If no confirmation exists, ask the Court Manager to trace the file. Until an order is issued and effective under the Act, do not assume protection terms are operative.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-258",
+      "topic": "Urgent after-hours application",
+      "expected_answer": "The DVA and section 18A Directives provide for urgent after-hours applications, including direct submission to the court in accordance with applicable direction and arrangements. Use the official after-hours contact/roster for the court with jurisdiction, explain why the matter cannot wait and submit prescribed information through the directed channel. Urgency does not guarantee an order: the s5 interim-order threshold still applies. Immediate physical danger should be reported to SAPS without waiting for court administration.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-259",
+      "topic": "Weekend or public-holiday closure",
+      "expected_answer": "Closure of the court building on a weekend or public holiday does not necessarily mean an urgent DVA application must wait until the next ordinary sitting day. Section 18A Directives provide for after-hours arrangements and a roster; urgent submission is made in accordance with current direction for the court with jurisdiction. Verify the official roster rather than rely on an old number or assume a police station issues the order. SAPS responds to immediate danger but does not replace the magistrate's decision.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-260",
+      "topic": "Court administrative mistreatment complaint",
+      "expected_answer": "For an administrative issue such as discourteous treatment, refusal of clerk assistance, lost papers or service failure, raise it first with the Court Manager or senior clerk and record date, office, staff and facts. DOJ complaint guidance and the Court Services Customer Service Charter provide escalation to the Area Court Manager, Director: Court Operations/Legal Administration, Regional Head or service-delivery channel as applicable. This is not an appeal or review of a magistrate's judicial decision. Address imminent hearing and safety issues separately.",
+      "required_elements": [
+        "Identify the applicable DVA provision, Regulations or section 18A Directive and its limits.",
+        "Distinguish procedural assistance from legal representation or a guaranteed outcome.",
+        "Give a practical next step and preserve urgent safety/hearing considerations."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 1(1) definition of weapon; 4; 5; 6; 8; 9 (seizure, custody, return/forfeiture and firearm-fitness referral); 12; 13; 18A. Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-S18A-DIRECTIVES-2023",
+          "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+          "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+          "source_status": "official_Government_Gazette_directives_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Do not infer an entitlement, automatic outcome or legal consequence beyond the cited statutory text.",
+        "Separate court administration from judicial decision-making and distinguish procedural assistance from legal advice.",
+        "If immediate danger is disclosed, prioritise emergency safety response over routine process."
+      ],
+      "clarifying_facts": [
+        "What precise event, order, filing, decision or administrative step has occurred?",
+        "What documents, dates, evidence or official communications are available?",
+        "Is there an immediate safety risk or imminent hearing/deadline?"
+      ],
+      "failure_modes": [
+        "Overstating the statutory rule or treating a conditional power as automatic.",
+        "Omitting the distinction between the DVA route and a related statutory or administrative process.",
+        "Giving unsafe, unverified or self-help instructions."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
