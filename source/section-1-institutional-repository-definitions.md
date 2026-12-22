@@ -62,3 +62,16 @@ The s 1 definitions of “sheriff” and “peace officer” were already repres
 **DVA anchor:** s 1(1) definitions of “sheriff” and “peace officer”; s 13(1)(a).  
 **Checklist:** A5.  
 **Boundary:** this closes the s 13 actor-qualification link for these two roles only. It does not claim every sheriff/peace-officer occurrence elsewhere in the Act has been reconciled, nor does it close E2 external-version currency. Exact code-head CI passed in run 51035192475 for commit `35422f47373708c5cc707c883f4b098934ee07bd` (build, proof-hole scan, whitespace, Lake resolution and executable inventory). Subsequent documentation-only commits do not alter the verified Lean source.
+
+
+## Section 5 and section 6 service-actor consumer links — 22 December 2026
+
+The section 1 definitions of clerk, sheriff and peace officer are now connected not only to section 13's closed actor list, but also to the actual service-event consumers in ss 5(3)(a) and 6(5).
+
+DvaServiceActorDefinitionLink in DomesticViolence/WholeAct.lean carries a typed section 13 service event and the three possible incorporated qualifications. A selected peace officer must both satisfy the Criminal Procedure Act s 1 qualification input and be identified by the court. The section 5 wrapper links that event to the respondent-service event in the interim service packet. The section 6 wrapper keeps respondent and complainant service events distinct and qualifies the selected actor for each. Both links retain section 13's immediate-service, place, person-affected and prescribed-manner conditions.
+
+The section 6 administration predicate in DomesticViolence/FinalOrders.lean now requires its existing servedByClerkSheriffOrIdentifiedPeaceOfficer field; previously that field was present in the structure but omitted from the compliance predicate. Regressions cover missing actor authorisation, an unappointed sheriff, and a peace officer who is qualified under the incorporated CPA definition but has not been identified by the court.
+
+**DVA anchors:** s 1(1) definitions of “clerk of the court”, “sheriff” and “peace officer”; ss 5(3)(a), 6(5), 13(1)(a).  
+**Checklist:** A5.  
+**Boundary:** the service-event identity correspondence is represented as an explicit proposition-valued input; the model does not infer from an aggregate service flag which person performed the service. External qualification rules remain evidence inputs. A5 remains partial pending full use reconciliation and external-version intervals. Exact-head CI result is recorded in docs/COMPLETION_PROGRESS.md.
