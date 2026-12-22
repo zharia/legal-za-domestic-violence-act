@@ -1390,3 +1390,10 @@ This links only the Justice Director-General's s 18A reporting route. The five s
 | DVA anchor | Source → Lean | Regression / evidence boundary |
 |---|---|---|
 | s 19A(1)(b), read with s 18A and s 1(1) “Director-General” | Section19AContinuingReportsCompliant and Section19A18AReportingDefinitionLinkedCompliant in Sanctions.lean. | Initial failure report and any subsequent reports at Parliament-determined intervals are separate conditions. Regressions reject omission of a later report once intervals are determined. Actual parliamentary submission/report records remain unverified; see source/section-19a-parliamentary-record-search-2026-12-22.md. |
+
+
+## Section 19A(2) Ministerial reporting traceability
+
+| DVA anchor | Source → Lean | Regression / evidence boundary |
+|---|---|---|
+| s 1(1) “Minister”; s 19A(2)(a)–(c), read with s 19(2) | MinisterQualification / IsDvaMinister; Section19ARegulationReportingDefinitionLink and Section19ARegulationReportingDefinitionLinkedCompliant in Sanctions.lean. | Duty applies only where regulations are necessary or required for proper implementation/administration. A missed deadline requires initial failure-and-reasons reporting and reports at Parliament-determined intervals. Actual submissions/reports remain unverified. |
