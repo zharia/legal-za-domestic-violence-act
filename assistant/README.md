@@ -72,7 +72,7 @@ The checked-in benchmark at assistant/search/benchmark.json contains a small lab
     python -m unittest discover -s assistant/search/tests -v
     python assistant/search/evaluate_benchmark.py
 
-The evaluator reports Recall@1, MRR and per-query-class Recall@1. The current fixture is intentionally small and must not be represented as a statistically meaningful relevance evaluation. Expand it with independently labelled query classes and adversarial negatives before setting product-quality thresholds.
+The evaluator reports positive-case Recall@1, MRR, per-query-class Recall@1 and negative-query false-positive rate. CI currently requires Recall@1 of 1.0 and a false-positive rate of 0.0 on the checked-in fixture. The fixture now includes an unrelated-domain negative query. It is intentionally small and must not be represented as a statistically meaningful relevance evaluation. Expand it with independently labelled query classes and adversarial negatives before setting product-quality thresholds.
 
 Historical as_of filtering excludes versions whose known commencement is after the requested date. When a candidate's effective-to boundary is unknown, the result remains a retrieval candidate but carries a prominent warning: its presence does not establish that it was operative on that date. Unknown commencement is likewise surfaced as indeterminate, never silently treated as an open interval. Corpus-wide experimental, legal-review and currentness warnings are carried in every response.
 
