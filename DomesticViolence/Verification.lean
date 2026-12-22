@@ -9204,8 +9204,9 @@ namespace DomesticViolenceAct
 /-! ## Section 19A(1): directive submission and failure-report regressions -/
 
 example : section19ASubmissionDeadline = ⟨2023,1,25⟩ ∧
-    section19AFailureReportDeadline = ⟨2023,2,28⟩ :=
-  section19a_dates_are_source_anchored
+    section19AFailureReportDeadline = ⟨2023,2,28⟩ := by
+  exact ⟨section19a_dates_are_source_anchored.2.1,
+    section19a_dates_are_source_anchored.2.2⟩
 
 example : section19ADirectiveReportingOffices.length = 6 :=
   section19a_six_directive_reporting_offices
