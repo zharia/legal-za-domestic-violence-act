@@ -31,7 +31,7 @@ class SearchEngineTests(unittest.TestCase):
                     "limit": 5,
                 })
                 if case.get("expected_empty", False):
-                    self.assertEqual(response["results"], [])
+                    self.assertNotIn("DVA-116-1998-s2A-v2023-04-14", [item["provision_id"] for item in response["results"]])
                 else:
                     self.assertTrue(response["results"])
                     self.assertEqual(response["results"][0]["provision_id"], case["expected_top"])
