@@ -9197,3 +9197,58 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
   h.2 hSubpoena
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 19A(1): directive submission and failure-report regressions -/
+
+example : section19ASubmissionDeadline = ⟨2023,1,25⟩ ∧
+    section19AFailureReportDeadline = ⟨2023,2,28⟩ :=
+  section19a_dates_are_source_anchored
+
+example : section19ADirectiveReportingOffices.length = 6 :=
+  section19a_six_directive_reporting_offices
+
+example : Section19AInstrument.section18ADirectives.responsibleOffice =
+    .directorGeneralJustice :=
+  section19a_18a_responsibility
+
+/-- The section 18A responsible Director-General must satisfy the section 1
+office qualification when the s 19A(1)(b) reporting link is used. -/
+example (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (hOffice : link.facts.office = .directorGeneralJustice18A) :
+    IsDvaDirectorGeneral link.qualification :=
+  section19a_18a_failure_report_requires_statutory_director_general
+    link h hOffice
+
+/-- An unqualified person cannot discharge the linked section 18A
+Director-General failure-report duty. -/
+example :
+    ¬ Section19A18AReportingDefinitionLinkedCompliant
+      { qualification := {
+          holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := False }
+        facts := {
+          office := .directorGeneralJustice18A
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True }
+        sameDirectorGeneralAsResponsibleOffice := True } := by
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant, IsDvaDirectorGeneral]
+
+/-- Late submission and later issuance preserve the instrument's validity
+but do not erase the distinct initial failure-report duty. -/
+example (f : Section19AFailureReportFacts)
+    (h : Section19ALateInstrumentValidityPreserved f)
+    (hMissed : f.failedToSubmitWithinTwelveMonths)
+    (hReporting : Section19AInitialFailureReportCompliant f) :
+    f.instrumentLaterSubmitted ∧ f.instrumentThereafterIssuedOrMade ∧
+      f.reportOfFailureAndReasonsSubmittedBy28February2023 :=
+  ⟨h.1, h.2, hReporting hMissed⟩
+
+end DomesticViolenceAct
