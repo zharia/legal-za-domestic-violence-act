@@ -3257,3 +3257,8 @@ The delivered functionality is intentionally bounded to a curated harassment-hel
 ## Formalisation audit increment — section 8(4)(c) immediate notice handoff (22 December 2026)
 
 The section 8 breach-response fallback was checked against the official consolidated Act. The model required the prescribed written notice to be handed to the respondent when grounds for arrest were insufficient, but omitted the statutory requirement that it be handed over **immediately**. Added an explicit immediate-handoff proposition to the facts and compliance predicate. Added a positive compliant fallback fixture and a negative fixture that rejects a notice handed over without immediacy. Code commits: 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376 and 5afa30c9a7a60ab398eda7e132bcc25a7e660a78. Exact-head CI verification is pending.
+
+
+## 22 December 2026 — F-09 section 4A repository-capture correction
+
+Audited the section 4A(9) clerk administration predicate against the exact inserted text. Corrected the unconditional requirement to capture a notice and service returns: notice capture/certified-copy duties now activate only when a notice is issued; respondent and station-commander return capture activate only when the corresponding return is received; complainant notification activates on respondent service or receipt of the respondent return. Added positive and negative regressions, including a no-notice-issued path. Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7`, `cc63b85e292027924e4bd1138fd8f661ed0ed03a`. Exact-head CI run 51169466354 was pending at documentation time. F-09 remains provisionally open pending that run. Section 8(4)–(6) assessment semantics and the remainder of section 4A are still under audit; this increment does not close either provision.
