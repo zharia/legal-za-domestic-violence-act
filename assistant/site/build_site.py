@@ -27,11 +27,19 @@ def build_site(output: Path, source_revision: str) -> dict[str, object]:
     for name, content in artifacts.items():
         (output / "data" / name).write_bytes(content)
 
+    built_corpus = json.loads(artifacts["corpus.json"].decode("utf-8"))
+    if (built_corpus.get("corpus_status") != "experimental_seed" or
+            built_corpus.get("legal_review_status") == "approved" or
+            built_corpus.get("currentness_certified") is not False):
+        raise RuntimeError("preview builder refuses a corpus outside the experimental, unapproved, uncertified state")
+
     for name in ("index.html", "app.mjs", "styles.css"):
         shutil.copy2(SITE / name, output / name)
     shutil.copy2(ROOT / "assistant/browser/search-client.mjs", output / "search-client.mjs")
+    (output / ".nojekyll").write_text("", encoding="utf-8")
 
     required = [
+        output / ".nojekyll",
         output / "index.html",
         output / "app.mjs",
         output / "styles.css",
