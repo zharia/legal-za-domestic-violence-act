@@ -368,18 +368,27 @@ def Section4AExpiryReportDuty (f : Section4AExpiryReportFacts) : Prop :=
     (f.filedByStationCommanderOrDelegate ∧
       f.prescribedInformationIncluded ∧ f.filedWithClerkInPrescribedManner)
 
-/-- Section 4A(12): National Commissioner must consult the Director-General
-and issue such national instructions as may be necessary under section 18(3). -/
+/-- Section 4A(12): the National Commissioner must consult the
+Director-General and issue national instructions only to the extent that
+such instructions are necessary under section 18(3). -/
 structure Section4ANationalInstructionFacts where
-  directorGeneralConsulted : Prop
-  necessaryInstructionsIssued : Prop
+  nationalCommissionerConsultedJusticeDirectorGeneral : Prop
+  nationalInstructionsNecessary : Prop
+  nationalCommissionerIssuedNecessaryInstructions : Prop
+  consultationPrecedesIssuance : Prop
 
 def Section4ANationalInstructionDuty (f : Section4ANationalInstructionFacts) : Prop :=
-  f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued
+  f.nationalCommissionerConsultedJusticeDirectorGeneral ∧
+    (f.nationalInstructionsNecessary →
+      (f.nationalCommissionerIssuedNecessaryInstructions ∧
+        f.consultationPrecedesIssuance))
 
 theorem section4a_national_instruction_requires_consultation_and_issuance
     (f : Section4ANationalInstructionFacts)
     (h : Section4ANationalInstructionDuty f) :
-    f.directorGeneralConsulted ∧ f.necessaryInstructionsIssued := h
+    f.nationalCommissionerConsultedJusticeDirectorGeneral ∧
+      (f.nationalInstructionsNecessary →
+        (f.nationalCommissionerIssuedNecessaryInstructions ∧
+          f.consultationPrecedesIssuance)) := h
 
 end DomesticViolenceAct
