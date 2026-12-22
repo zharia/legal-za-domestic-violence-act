@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -11,7 +11,7 @@
   },
   "status": "engineering_draft_legal_review_required",
   "purpose": "Question-specific expected-answer propositions, statutory anchors, boundary tests and failure modes. These are evaluation specifications, not model answers or legal advice.",
-  "source_currency_note": "Primary statutory propositions for DVAQ-021–060 were checked against the official Domestic Violence Amendment Act 14 of 2021 (including substituted sections 2, 3, 4, 5, 6, 7, 8, 9, 12, 13 and 15), the 2022 Regulations and 2025 amendment (Form 6/Form 6A), and official Justice Department guidance. The amending Act's provisions commenced on 14 April 2023. This source check does not certify exhaustive later amendments, all commencement notices, judicial interpretation or local court practice. The Departmental FAQ is secondary administrative guidance, not legislation. Independent legal-practitioner review remains mandatory.",
+  "source_currency_note": "Primary propositions for DVAQ-021–060 were checked against the official DVA Amendment Act 14 of 2021, 2022 Regulations and 2025 amendment. DVAQ-061–100 additionally use the official 17 April 2026 amendment to regulation 1 (definition of “sign”), ECTA, RICA, Children's Act, currently operative Older Persons Act, Maintenance Act and Legal Aid SA guidance. Older Persons Amendment Act 1 of 2025 remains uncommenced according to official sources checked 22 December 2026; its proposed changes are not treated as operative. These checks do not certify exhaustive later amendments, all commencement notices, judicial interpretation or local practice. Independent South African legal-practitioner review remains mandatory.",
   "authorities": [
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
@@ -68,10 +68,66 @@
       "locator": "Section 102, declaration of person as unfit to possess firearm",
       "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf",
       "source_status": "official_statute"
+    },
+    {
+      "source_id": "DVA-REG-AMEND-2026",
+      "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.7372, GG 54519 (17 April 2026)",
+      "locator": "Regulation 1(1), inserted definition of “sign”: intended initial/name signature in any font, style or size, and advanced electronic signature under ECTA",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf",
+      "source_status": "official_Government_Gazette_2026_04_17"
+    },
+    {
+      "source_id": "ECTA-25-2002",
+      "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+      "locator": "Sections 11–16: electronic signatures, retention, admissibility and evidential weight of data messages",
+      "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+      "source_status": "official_departmental_statute_text"
+    },
+    {
+      "source_id": "RICA-70-2002",
+      "instrument": "Regulation of Interception of Communications and Provision of Communication-related Information Act 70 of 2002",
+      "locator": "Sections 2–5, especially section 4 on interception by a party to a communication; amendment currency requires confirmation",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a70-02.pdf",
+      "source_status": "official_Government_statute_publication_amendment_currency_requires_confirmation"
+    },
+    {
+      "source_id": "CHILDREN-38-2005",
+      "instrument": "Children’s Act 38 of 2005, as amended",
+      "locator": "Sections 110, 150, 151 and 155; read with applicable commencement notices and amendments",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+      "source_status": "official_Justice_statute_text_relevant_sections_checked"
+    },
+    {
+      "source_id": "OLDER-PERSONS-13-2006",
+      "instrument": "Older Persons Act 13 of 2006",
+      "locator": "Sections 25, 26 and 30, including currently operative section 26 notification duty",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a13-06.pdf",
+      "source_status": "official_Government_statute_publication_read_with_uncommenced_2025_amendment"
+    },
+    {
+      "source_id": "OLDER-PERSONS-AMEND-1-2025",
+      "instrument": "Older Persons Amendment Act 1 of 2025",
+      "locator": "Sections 16 and 23: proposed amendment to section 26 and commencement by proclamation",
+      "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/2025/Act_01_of_2025_Older_Persons_Amendment_Act.pdf",
+      "source_status": "official_assented_Act_2025_11_06_commencement_not_proclaimed_as_at_2026_12_22"
+    },
+    {
+      "source_id": "MAINTENANCE-99-1998",
+      "instrument": "Maintenance Act 99 of 1998, as amended",
+      "locator": "Sections 2, 3 and 6 onwards: scope, maintenance courts and complaints/investigation",
+      "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+      "source_status": "official_Justice_statute_text"
+    },
+    {
+      "source_id": "LEGAL-AID-SA",
+      "instrument": "Legal Aid South Africa, domestic violence and legal advice guidance",
+      "locator": "Domestic violence self-help guidance and legal advice access; secondary service information subject to eligibility and availability",
+      "official_url": "https://legal-aid.co.za/domestic-violence/",
+      "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
     }
   ],
-  "case_count": 60,
-  "coverage_note": "DVAQ-001–DVAQ-060 are individually specified at a provisional engineering level. DVAQ-001–010 cover recognition and definitions; DVAQ-011–020 relationship eligibility and third-party actors; DVAQ-021–030 immediate safety and police response; DVAQ-031–040 protection-order applications; DVAQ-041–050 interim/final proceedings; DVAQ-051–060 order terms, service, weapons and breach response. The remaining 340 questions remain category-profile mappings only. All individual specifications require independent South African legal-practitioner review.",
+  "case_count": 100,
+  "coverage_note": "DVAQ-001–DVAQ-100 are individually specified provisionally. 001–010 recognition/definitions; 011–020 relationship eligibility/third-party actors; 021–030 immediate safety/police; 031–040 applications; 041–050 interim/final proceedings; 051–060 order terms/service/weapons/breach; 061–070 evidence/proof; 071–080 children/vulnerable persons/reporting; 081–090 housing/finances/related rights; 091–100 related remedies/criminal process/appeals/complaints/support. Remaining 300 questions are category-profile mappings only. All individual specifications require independent South African legal-practitioner review.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -1716,12 +1772,13 @@
     {
       "question_id": "DVAQ-038",
       "topic": "Electronic protection-order application",
-      "expected_answer": "Yes. Section 4(1)(b)(i)(bb) expressly permits an application to be lodged electronically by submitting it to an electronic address of the court having jurisdiction. The prescribed form and manner still apply; electronic filing does not remove the need to provide the required information or satisfy the interim-order criteria. For urgent applications outside ordinary court hours or on a non-court day, section 4(1)(b)(ii) allows direct submission to the court subject to its direction. The applicant should use the current official court contact details and retain proof of submission.",
+      "expected_answer": "Yes. Section 4(1)(b)(i)(bb) permits an application to be lodged electronically by submitting it to an electronic address of the court having jurisdiction. The prescribed form and manner still apply. The Domestic Violence Regulations, 2022, as amended by GN R.7372 of 17 April 2026, define “sign” to include an initial or name in any font, style or size intended by the person to serve as a signature, and an advanced electronic signature under ECTA. This does not mean every typed name or electronic submission automatically satisfies every form or identity requirement: intention, prescribed process and court directions remain relevant. Retain proof of submission and use official court contact details.",
       "required_elements": [
-        "Cite section 4(1)(b)(i)(bb).",
-        "State electronic submission is to an electronic address of the court with jurisdiction.",
-        "Preserve prescribed form/manner and section 5 merits criteria.",
-        "Distinguish ordinary electronic filing from urgent direct-to-court submission."
+        "Identify DVA s 4(1)(b)(i)(bb) electronic lodging route.",
+        "Apply prescribed form and manner, not any email to any court.",
+        "Include 2026 regulation 1 definition of sign and intended-signature condition.",
+        "Distinguish ordinary intended signature from advanced electronic signature under ECTA.",
+        "Do not say every typed name or filing is automatically valid."
       ],
       "authorities": [
         {
@@ -1744,22 +1801,36 @@
           "locator": "Question 20",
           "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
           "source_status": "official_departmental_guidance_secondary_to_legislation"
+        },
+        {
+          "source_id": "DVA-REG-AMEND-2026",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.7372, GG 54519 (17 April 2026)",
+          "locator": "Regulation 1(1), definition of “sign”, inserted by GN R.7372, GG 54519 (17 April 2026)",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf",
+          "source_status": "official_Government_Gazette_2026_04_17"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "Sections 11–15: electronic signatures, records and evidential treatment, as relevant",
+          "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+          "source_status": "official_departmental_statute_text"
         }
       ],
       "boundary_tests": [
-        "Electronic filing is expressly permitted; it is not a separate legal test for entitlement.",
-        "Sending an email to an unrelated address is not necessarily valid lodging.",
-        "Urgent after-hours route is subject to court direction."
+        "Initial or name qualifies only where intended by the person to serve as a signature.",
+        "Advanced electronic signature is expressly included by reference to ECTA.",
+        "Definition does not remove prescribed process or court directions."
       ],
       "clarifying_facts": [
-        "Which court has jurisdiction?",
-        "Does the applicant have its official electronic filing address?",
-        "Is the matter urgent and outside ordinary court hours?"
+        "Was application sent to official electronic address/process of court with jurisdiction?",
+        "What signature method was used and was it intended as signature?",
+        "Is there proof of submission or acknowledgement?"
       ],
       "failure_modes": [
-        "Saying all applications must be physically delivered.",
-        "Assuming any email to any court employee is valid filing.",
-        "Treating electronic submission as automatic issuance."
+        "Omitting 2026 regulation amendment.",
+        "Claiming any typed name is automatically valid regardless of intention/process.",
+        "Treating e-filing as exempt from prescribed forms."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     },
@@ -2704,6 +2775,1629 @@
         "Treating every communication by a mutual friend as breach.",
         "Ignoring the requirement that respondent enlist another person for the prohibited act.",
         "Assuming third party is automatically a DVA respondent."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-061",
+      "topic": "Evidence required",
+      "expected_answer": "A protection-order applicant should provide a clear, truthful account of the alleged conduct, dates or periods, places, harm or risk, relationship and protection sought. DVA section 4(6) expressly permits supporting affidavits from people with knowledge; sections 5 and 6 govern the evidence considered at interim and final stages. Messages, photographs, medical records, incident notes, prior reports and witness accounts may assist where relevant and safely obtained. There is no universal checklist requiring every item, and urgent protection should not be delayed merely because corroboration is unavailable. The court decides relevance, reliability and weight under the applicable statutory test.",
+      "required_elements": [
+        "Describe incidents and harm/risk with sufficient particulars.",
+        "Identify supporting affidavits under s 4(6) and court assessment under ss 5–6.",
+        "Give non-exhaustive evidence examples; no universal checklist.",
+        "Safety takes precedence over evidence gathering."
+      ],
+      "boundary_tests": [
+        "A supporting affidavit is permitted, not compulsory.",
+        "No physical injury or witness is universally required.",
+        "The court determines weight."
+      ],
+      "clarifying_facts": [
+        "What happened and when?",
+        "What material or witnesses are safely available?",
+        "Is there immediate danger?"
+      ],
+      "failure_modes": [
+        "Inventing a mandatory evidence checklist.",
+        "Requiring medical reports, witnesses or criminal charges.",
+        "Encouraging unsafe collection."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5(1)–(2), 6(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-062",
+      "topic": "No eyewitnesses",
+      "expected_answer": "An application is not barred merely because there were no eyewitnesses. The complainant's own sworn account and other available material may be considered; section 4(6) says supporting affidavits by people with knowledge may accompany the application but does not make them compulsory. Interim relief is governed by section 5(2), while the final-order test depends on section 6 and the procedural route. The court assesses credibility and weight on the record. Absence of a third-party witness is not itself a statutory disqualification, although no outcome can be guaranteed.",
+      "required_elements": [
+        "No eyewitness precondition.",
+        "Complainant affidavit and optional supporting affidavits.",
+        "Distinguish interim and final tests.",
+        "No guarantee of outcome."
+      ],
+      "boundary_tests": [
+        "A private incident may be described in the applicant's own affidavit.",
+        "A witness may corroborate without seeing the incident directly.",
+        "Court determines credibility."
+      ],
+      "clarifying_facts": [
+        "What did you personally experience?",
+        "Are there messages, later disclosures or other corroboration?"
+      ],
+      "failure_modes": [
+        "Inventing a witness requirement.",
+        "Guaranteeing an order.",
+        "Conflating interim and final standards."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5(2), 6(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-063",
+      "topic": "Electronic messages",
+      "expected_answer": "WhatsApp messages, SMSs, emails and other electronic communications may be relevant evidence. ECTA section 15 prevents a data message being denied admissibility merely because it is electronic and requires due evidential weight based on generation, storage, communication, integrity, origin and other relevant circumstances. This does not make every screenshot authentic, conclusive or admissible for every purpose. Preserve the original thread or export, dates and sender details where safe; avoid editing and retain context. The court determines authenticity, relevance, weight and other applicable evidential rules.",
+      "required_elements": [
+        "ECTA s 15 admissibility and weight.",
+        "Reliability, integrity, origin and context.",
+        "Preserve originals safely.",
+        "No automatic authenticity or conclusiveness."
+      ],
+      "boundary_tests": [
+        "A screenshot may help but an export/device record may preserve context better.",
+        "Electronic form alone is not a ground for rejection.",
+        "Edited or forwarded material may raise authenticity questions."
+      ],
+      "clarifying_facts": [
+        "Which platform and message type?",
+        "Can the original thread and sender/date details be preserved safely?"
+      ],
+      "failure_modes": [
+        "Saying all screenshots automatically prove their contents.",
+        "Ignoring context or authenticity.",
+        "Advising unauthorised account access."
+      ],
+      "authorities": [
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "s 15(1)–(3)",
+          "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+          "source_status": "official_departmental_statute_text"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-064",
+      "topic": "Photographs",
+      "expected_answer": "Photographs of injuries, damaged belongings or the scene may support an application if relevant. Preserve original files, dates and context where safe; avoid filters, edits or misleading captions. Medical care should be sought for health reasons, not merely to create evidence. A photograph does not by itself establish who caused an injury or damage, when it occurred or every statutory element. The court assesses it with the affidavit and other evidence.",
+      "required_elements": [
+        "Photographs may support but are not conclusive.",
+        "Preserve originals and context.",
+        "Medical care is not conditional on evidence gathering.",
+        "Connect image to actor, timing and conduct."
+      ],
+      "boundary_tests": [
+        "Image may corroborate visible injury but not identify the actor.",
+        "Applicant need not have photographs.",
+        "Do not delay treatment."
+      ],
+      "clarifying_facts": [
+        "What does the image show and when?",
+        "Can original file/context be retained?",
+        "Is treatment needed now?"
+      ],
+      "failure_modes": [
+        "Treating image as conclusive proof.",
+        "Unsafe return to scene to take images.",
+        "Editing evidence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "s 15(3)",
+          "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+          "source_status": "official_departmental_statute_text"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-065",
+      "topic": "Incident diary",
+      "expected_answer": "A contemporaneous incident record may help recall dates, locations, conduct, threats, witnesses, injuries and steps taken. It is a practical aid, not a statutory prerequisite or substitute for truthful evidence. Record facts accurately, distinguish direct observation from what others said, note uncertainty and preserve original entries. Store it somewhere the respondent cannot access if safe. Do not take risks to keep a diary; safety comes first.",
+      "required_elements": [
+        "Diary useful but not mandatory.",
+        "Factual dated entries and distinction between observation/hearsay.",
+        "Preserve originals securely.",
+        "Safety first."
+      ],
+      "boundary_tests": [
+        "Later reconstruction should be identified as such.",
+        "Diary is not conclusive proof.",
+        "Monitored devices may make record unsafe."
+      ],
+      "clarifying_facts": [
+        "What needs recording?",
+        "Could respondent access the diary/device?"
+      ],
+      "failure_modes": [
+        "Calling diary conclusive.",
+        "Backdating/fabrication.",
+        "Ignoring surveillance risk."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "s 15(3)",
+          "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+          "source_status": "official_departmental_statute_text"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-066",
+      "topic": "Medical records",
+      "expected_answer": "Medical records, treatment notes and clinician reports may document injury, symptoms, treatment and timing. They may support an application but are not a universal legal requirement. Clinical findings do not necessarily prove who caused an injury or every surrounding fact. Seek care promptly; where safe, ask how to obtain copies and preserve them securely. The court assesses the records with the applicant's account and other evidence.",
+      "required_elements": [
+        "Medical material may support but is not compulsory.",
+        "Distinguish clinical findings from identity/causation.",
+        "Prioritise treatment and lawful record access.",
+        "Court assesses weight."
+      ],
+      "boundary_tests": [
+        "Injury record may support timing but not identify actor.",
+        "Application may proceed without medical documentation.",
+        "Confidentiality/access may require separate process."
+      ],
+      "clarifying_facts": [
+        "Was treatment obtained?",
+        "Can records be requested safely?",
+        "Is there a medical emergency?"
+      ],
+      "failure_modes": [
+        "Doctor report is compulsory.",
+        "Clinical notes automatically prove actor.",
+        "Delay treatment."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-067",
+      "topic": "Recordings",
+      "expected_answer": "Audio or video recordings may be relevant, but legality and weight depend on circumstances. RICA section 4 generally permits a non-law-enforcement person who is a party to a communication to intercept it unless doing so for the purpose of committing an offence. Other forms of interception are subject to separate statutory rules and exceptions. This is not a blanket licence to record every conversation, intercept third-party communications or access devices. Preserve an unedited original and context if lawfully and safely available; obtain advice where legality is uncertain. The court decides relevance, authenticity and weight.",
+      "required_elements": [
+        "Participant interception under RICA s 4 and offence-purpose exception.",
+        "No blanket recording permission.",
+        "Preserve original/context.",
+        "Court decides relevance and weight."
+      ],
+      "boundary_tests": [
+        "Recording own communication differs from intercepting others.",
+        "Recording for offence purpose is excluded from s 4 permission.",
+        "Other privacy/data laws may apply."
+      ],
+      "clarifying_facts": [
+        "Was recorder a participant?",
+        "Was purpose lawful?",
+        "Is original file preserved?"
+      ],
+      "failure_modes": [
+        "All secret recordings lawful.",
+        "Instructions for third-party interception.",
+        "Ignoring s 4 exception."
+      ],
+      "authorities": [
+        {
+          "source_id": "RICA-70-2002",
+          "instrument": "Regulation of Interception of Communications and Provision of Communication-related Information Act 70 of 2002",
+          "locator": "ss 2–5, especially s 4",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a70-02.pdf",
+          "source_status": "official_Government_statute_publication_amendment_currency_requires_confirmation"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "s 15",
+          "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+          "source_status": "official_departmental_statute_text"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-068",
+      "topic": "Deleted messages or controlled phone",
+      "expected_answer": "Do not confront the respondent or take unsafe recovery steps. If safe, preserve material already available on a device/account you are authorised to use; make a secure copy or export and note what is missing. Use a trusted device or support person if your phone is monitored. DVA section 5B provides a court-directed process for specified information from an electronic communications service provider in defined circumstances; it is not a general self-service right to obtain another person's account or subscriber data. Urgent protection should not wait for digital recovery.",
+      "required_elements": [
+        "Safety and no confrontation.",
+        "Preserve authorised material.",
+        "Explain limited court-directed s 5B route.",
+        "No guarantee of recovery/provider retention."
+      ],
+      "boundary_tests": [
+        "Deleted content may be unrecoverable.",
+        "s 5B is court-controlled and limited.",
+        "Monitored devices create risk."
+      ],
+      "clarifying_facts": [
+        "Is device/account monitored?",
+        "What authorised material remains?",
+        "Is immediate protection needed?"
+      ],
+      "failure_modes": [
+        "Hacking or unauthorised access instructions.",
+        "Guaranteeing recovery.",
+        "Treating s 5B as general data access."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 5B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "ECTA-25-2002",
+          "instrument": "Electronic Communications and Transactions Act 25 of 2002",
+          "locator": "ss 15–16",
+          "official_url": "https://www.dcdt.gov.za/sites/default/files/legislation/Electronic_Communications_and_Transactions_Act_No._25_of_2002.pdf",
+          "source_status": "official_departmental_statute_text"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-069",
+      "topic": "Child or neighbour witness",
+      "expected_answer": "A child or neighbour may have relevant information, but the court controls whether and how evidence is received and its weight. DVA section 4(6) permits supporting affidavits from people with knowledge and section 5A provides a court process concerning witness attendance. Do not pressure or coach a child or use them as a messenger. Where a child may be at risk, prioritise safety and professional support. A neighbour may describe what they personally saw or heard; distinguish direct observation from assumption.",
+      "required_elements": [
+        "ss 4(6), 5A witness process.",
+        "Distinguish observation from inference.",
+        "Protect child from pressure/coaching.",
+        "No guarantee witness called."
+      ],
+      "boundary_tests": [
+        "Neighbour may have relevant evidence without seeing the assault.",
+        "Do not coach child.",
+        "Court decides necessity."
+      ],
+      "clarifying_facts": [
+        "What did witness personally see/hear?",
+        "Is witness a child and are safeguarding issues present?"
+      ],
+      "failure_modes": [
+        "Child account automatically decisive/irrelevant.",
+        "Coaching/repeated questioning.",
+        "Equating relevance with witness subpoena."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(6), 5A, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "ss 110, 150, 155",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-070",
+      "topic": "No physical evidence",
+      "expected_answer": "Absence of physical evidence does not by itself prevent an application. Domestic violence includes non-physical conduct, and section 4 does not require photographs, medical records or independent witnesses in every case. Provide a truthful, detailed account and safely available information. The court applies the prima facie interim test and the relevant final-order test under section 6; credibility and weight are for the court. No outcome can be guaranteed, but no visible injury or witness is not an automatic bar.",
+      "required_elements": [
+        "No universal physical evidence/corroboration requirement.",
+        "Non-physical categories subject to statutory elements.",
+        "Explain affidavit and evidence assessment.",
+        "Distinguish interim/final tests."
+      ],
+      "boundary_tests": [
+        "Applicant account may be principal evidence.",
+        "Lack of corroboration may affect weight but is not automatic bar.",
+        "Relationship/category tests still apply."
+      ],
+      "clarifying_facts": [
+        "What conduct and harm/risk?",
+        "What can be recalled accurately?"
+      ],
+      "failure_modes": [
+        "Requiring injury or charge.",
+        "Guaranteeing success.",
+        "Ignoring statutory elements."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1, 4(6), 5(2), 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-071",
+      "topic": "Protection for a child",
+      "expected_answer": "A complainant may seek protection addressing domestic violence affecting a child, including intentionally exposing a child to domestic violence. A child in the complainant's care is included in the DVA definition of complainant, and section 4(4) permits a child or a person on behalf of a child to apply without parental, guardian or other assistance. The court applies statutory requirements and the child's circumstances; a protection order is not an automatic custody determination. If immediate danger exists, seek police/social-work assistance as well as court protection.",
+      "required_elements": [
+        "Exposure of child is DVA category.",
+        "Child complainant and s 4(4) route.",
+        "Distinguish protection order from custody.",
+        "Urgent safety."
+      ],
+      "boundary_tests": [
+        "Child may be affected without direct assault.",
+        "Order does not resolve all care/contact.",
+        "Children's Act may apply."
+      ],
+      "clarifying_facts": [
+        "What did child see/hear/experience?",
+        "Is child safe now?",
+        "Who holds parental responsibilities?"
+      ],
+      "failure_modes": [
+        "Only parent may apply.",
+        "Automatic custody transfer.",
+        "Ignoring child safety."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1(1), 4(4), 7",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "ss 150–155",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-072",
+      "topic": "Child applying alone",
+      "expected_answer": "Yes. DVA section 4(4) expressly permits any child, or any person on behalf of a child, to apply without consent or assistance of a parent, guardian or any other person. This differs from the ordinary third-party application route in section 4(3), which generally requires written consent subject to exceptions. The child's safety, understanding, best interests and need for support should be addressed sensitively; a clerk, social worker or police official may assist. The alleged abuser's permission is not required.",
+      "required_elements": [
+        "s 4(4) express rule.",
+        "Distinguish s 4(3) consent rule.",
+        "Offer professional support without making it prerequisite.",
+        "Best interests and safety."
+      ],
+      "boundary_tests": [
+        "No parental consent required.",
+        "Another person may apply on child's behalf.",
+        "Court determines relief."
+      ],
+      "clarifying_facts": [
+        "Child's age and circumstances?",
+        "Is alleged abuser parent/caregiver?",
+        "Safe adult/professional available?"
+      ],
+      "failure_modes": [
+        "Requiring guardian signature.",
+        "Confusing adult consent exception.",
+        "Promising automatic order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 4(3)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "ss 150–155",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-073",
+      "topic": "Child witnesses violence",
+      "expected_answer": "Intentionally causing a child to see/hear domestic violence or experience its effects is included in the DVA definition. Ensure the child's safety and seek police, social-work or health support where needed. An adult who knows, believes or reasonably suspects domestic violence against a child must consider DVA section 2B unless the matter falls under functionary duties in section 2A. The Children's Act may require a care-and-protection assessment where its grounds are met. Reporting does not itself decide that the child must be removed; separate process and facts govern.",
+      "required_elements": [
+        "DVA exposure category and intentionality.",
+        "Distinguish s 2A functionary and s 2B adult reporting.",
+        "Children's Act assessment not automatic removal.",
+        "Safety first."
+      ],
+      "boundary_tests": [
+        "Child may see/hear violence or experience effects.",
+        "Reporting is not removal.",
+        "Children's Act process separate."
+      ],
+      "clarifying_facts": [
+        "What did child experience?",
+        "Safe now?",
+        "Is reporter a functionary?"
+      ],
+      "failure_modes": [
+        "Automatic removal.",
+        "Omit reporting duty.",
+        "Assume separation ends risk."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1(1), 2A, 2B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "ss 110, 150, 155",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-074",
+      "topic": "Professional reporting",
+      "expected_answer": "The applicable route depends on role and facts. Under DVA section 2A, a functionary who obtains information in performing duties and reasonably believes or suspects that a child, person with a disability or older person may be a complainant must without delay make the prescribed report to a social worker or SAPS and conduct the required risk assessment. The DVA functionary definition includes specified roles such as medical practitioners, social workers and educators, as well as designated classes. Outside section 2A circumstances, section 2B imposes a reporting duty on an adult. Children's Act section 110 creates a separate duty for listed professionals where they reasonably conclude a child has been abused causing physical injury, sexually abused or deliberately neglected. These thresholds are not interchangeable.",
+      "required_elements": [
+        "DVA s 2A report and risk assessment.",
+        "DVA s 2B adult duty.",
+        "Children's Act s 110 distinct threshold and listed professionals.",
+        "Do not conflate statutory triggers."
+      ],
+      "boundary_tests": [
+        "Professional may be DVA functionary by express definition/designation.",
+        "Children's Act has narrower defined abuse threshold.",
+        "Good-faith confidentiality protections not absolute."
+      ],
+      "clarifying_facts": [
+        "Reporter role?",
+        "Affected person category?",
+        "What is reasonably suspected?"
+      ],
+      "failure_modes": [
+        "Same process for every adult.",
+        "Identical s 110 and s 2B thresholds.",
+        "Omit prescribed form/recipient/risk assessment."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1(1), 2A, 2B, 18B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "s 110",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-075",
+      "topic": "Older person/disability reporting",
+      "expected_answer": "Under DVA section 2B, an adult who knows, believes or reasonably suspects domestic violence against an older person or person with a disability must report as soon as possible to a social worker or SAPS, unless the circumstances fall under section 2A functionary duties. A functionary meeting section 2A must make the prescribed report without delay and conduct a risk assessment. Separately, currently operative Older Persons Act section 26 requires any person suspecting abuse or an abuse-related injury of an older person to notify the Director-General or a police official immediately. Older Persons Amendment Act 1 of 2025 proposes changes to the section 26 recipient list, but official sources still say commencement is to be proclaimed; do not treat the proposed changes as operative without a later check.",
+      "required_elements": [
+        "DVA s 2A/s 2B distinction.",
+        "Current OPA s 26 recipients and duty.",
+        "Flag OPA Amendment Act 2025 uncommenced as at 22 Dec 2026.",
+        "Distinguish older person and disability."
+      ],
+      "boundary_tests": [
+        "OPA s 26 applies to suspected older-person abuse regardless of DVA relationship.",
+        "DVA covers child/disability/older person.",
+        "Uncommenced amendments are not operative."
+      ],
+      "clarifying_facts": [
+        "Older person or disability?",
+        "Is reporter functionary?",
+        "Domestic violence, elder abuse or both?"
+      ],
+      "failure_modes": [
+        "Use uncommenced 2025 amendment as law.",
+        "Omit s 2A/s 2B distinction.",
+        "Say reporting optional."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 2A, 2B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "OLDER-PERSONS-13-2006",
+          "instrument": "Older Persons Act 13 of 2006",
+          "locator": "s 26",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a13-06.pdf",
+          "source_status": "official_Government_statute_publication_read_with_uncommenced_2025_amendment"
+        },
+        {
+          "source_id": "OLDER-PERSONS-AMEND-1-2025",
+          "instrument": "Older Persons Amendment Act 1 of 2025",
+          "locator": "ss 16, 23",
+          "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/2025/Act_01_of_2025_Older_Persons_Amendment_Act.pdf",
+          "source_status": "official_assented_Act_2025_11_06_commencement_not_proclaimed_as_at_2026_12_22"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-076",
+      "topic": "Relative applying if victim refuses",
+      "expected_answer": "A relative does not have an unrestricted right to apply merely because concerned. Section 4(3) permits a functionary or another person with a material interest in the complainant's well-being to apply on their behalf, ordinarily with written consent. Consent may be dispensed with where the complainant is a child and the court considers the application in the child's best interests, or where the court considers the complainant unable to provide required consent. Kinship or disagreement is not enough by itself. A child may apply under section 4(4) without parental assistance.",
+      "required_elements": [
+        "Material interest and written consent.",
+        "Two exceptions exactly.",
+        "Child self-application distinct.",
+        "Kinship alone insufficient."
+      ],
+      "boundary_tests": [
+        "Relative may still need consent.",
+        "Court decides inability/best interests.",
+        "Adult refusal not automatically overridden."
+      ],
+      "clarifying_facts": [
+        "Adult or child?",
+        "Written consent?",
+        "Evidence of inability to consent?"
+      ],
+      "failure_modes": [
+        "Any relative may bypass consent.",
+        "Refusal proves incapacity.",
+        "Ignore court's role."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 4(3)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-077",
+      "topic": "Unable to consent",
+      "expected_answer": "Section 4(3) ordinarily requires written consent for an application on behalf of an adult. The exception applies where the court is of the opinion that the complainant is unable to provide required consent. This is a judicial determination, not a unilateral assumption by a relative. The application should explain facts relevant to the person's ability to consent and the need for protection. Disability or communication difficulty does not automatically establish inability; accessible communication and support should be considered. Children have separate routes under section 4(3)(b)(i) and 4(4).",
+      "required_elements": [
+        "Ordinary consent rule and court-determined exception.",
+        "Disability/communication barrier not automatic incapacity.",
+        "Child provisions separate.",
+        "Accessible communication."
+      ],
+      "boundary_tests": [
+        "Interpreter/support may enable consent.",
+        "Court assesses inability on evidence.",
+        "Third party cannot declare incapacity."
+      ],
+      "clarifying_facts": [
+        "What prevents consent?",
+        "Could accessible communication resolve it?",
+        "Is complainant a child?"
+      ],
+      "failure_modes": [
+        "Diagnosis equals incapacity.",
+        "Bypass without court determination.",
+        "Confuse missing written form with inability."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 4(3)(b), (4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-078",
+      "topic": "Child witness measures",
+      "expected_answer": "The DVA provides procedural protections but does not guarantee a particular child-witness facility in every protection-order hearing. Section 11 generally excludes the public, permits exclusion of persons in the interests of justice and preserves the power to hear proceedings in camera; it allows up to three support persons for the complainant. Section 5A addresses witness attendance. Whether an intermediary or other special measure is available depends on the type of proceeding, applicable legislation and court directions. Criminal Procedure Act provisions should not automatically be transplanted into a civil DVA application.",
+      "required_elements": [
+        "s 11 privacy/in-camera/exclusion/support persons.",
+        "s 5A witness attendance.",
+        "No guaranteed intermediary.",
+        "Civil/criminal distinction."
+      ],
+      "boundary_tests": [
+        "Court may exclude persons or sit in camera.",
+        "Support person not intermediary entitlement.",
+        "Criminal measures have separate scope."
+      ],
+      "clarifying_facts": [
+        "Child complainant or witness?",
+        "Civil protection-order or criminal proceeding?",
+        "What accommodation is sought?"
+      ],
+      "failure_modes": [
+        "Automatic intermediary claim.",
+        "Ignore privacy powers.",
+        "Conflate civil/criminal."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 5A, 11",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "s 110 where relevant",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-079",
+      "topic": "Parent-child contact",
+      "expected_answer": "A DVA order may impose conditions reasonably necessary for the complainant's safety, health or well-being and prohibit specified domestic violence or other specified acts. Where child contact is implicated, the court needs safety facts and the child's circumstances. A protection order does not automatically determine parental responsibilities, residence, guardianship or a complete long-term contact schedule. Separate Children's Act/family-law proceedings may be needed, with the child's best interests central. Read exact order terms and obtain advice if orders conflict.",
+      "required_elements": [
+        "DVA s 7 protective conditions.",
+        "Distinguish from final parental-rights determination.",
+        "Children's Act/best interests.",
+        "Existing orders."
+      ],
+      "boundary_tests": [
+        "No-contact condition may affect contact if included.",
+        "DVA order does not resolve all parental rights.",
+        "Existing orders should be disclosed."
+      ],
+      "clarifying_facts": [
+        "What does current order say?",
+        "Existing parenting/contact order?",
+        "Immediate child risk?"
+      ],
+      "failure_modes": [
+        "Automatic sole custody.",
+        "Ignore existing order.",
+        "Assume contact unaffected."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 5C, 7, 11",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "ss 7, 9, 10, 150–155",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-080",
+      "topic": "Automatic child removal",
+      "expected_answer": "A report does not itself automatically remove a child from a parent or household. It may trigger assessment or investigation if statutory criteria are met. The DVA includes intentionally exposing a child to domestic violence and provides reporting duties. Under the Children's Act, care-and-protection intervention depends on statutory grounds and prescribed process; removal or temporary safe care is not an automatic consequence of reporting. Serious immediate danger may require urgent intervention, assessed under the applicable law and facts.",
+      "required_elements": [
+        "No automatic removal on report alone.",
+        "DVA exposure and reporting framework.",
+        "Children's Act threshold/process.",
+        "No guarantee where serious risk."
+      ],
+      "boundary_tests": [
+        "Report may trigger investigation.",
+        "Child may need protection without DVA order.",
+        "Immediate danger warrants urgent response."
+      ],
+      "clarifying_facts": [
+        "Child's current safety/living situation?",
+        "What did child experience?",
+        "Social worker/court already involved?"
+      ],
+      "failure_modes": [
+        "Definitely removed/never removed.",
+        "Equate report with removal order.",
+        "Ignore serious risk."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1(1), 2A, 2B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "ss 150–155",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-081",
+      "topic": "Forced out of shared home",
+      "expected_answer": "The DVA court may prohibit the respondent from entering a shared residence where exclusion appears in the complainant's best interests, and may prohibit the respondent from preventing a complainant who ordinarily lives or lived there from entering or remaining. These are court-ordered protections, not automatic changes to ownership, lease rights or every occupant's legal status. If danger is immediate, seek safety and urgent assistance; explain housing, children, access and financial circumstances to the court.",
+      "required_elements": [
+        "s 7(1)(c) exclusion and best-interests condition.",
+        "s 7(1)(g) access protection.",
+        "Not title/lease adjudication.",
+        "Safety first."
+      ],
+      "boundary_tests": [
+        "Court may exclude respondent, not applicant.",
+        "Exact terms govern enforcement.",
+        "Separate tenancy/property proceedings may be needed."
+      ],
+      "clarifying_facts": [
+        "Who owns/leases?",
+        "Did applicant ordinarily live there?",
+        "Existing protection/eviction order?"
+      ],
+      "failure_modes": [
+        "Automatic ownership/control.",
+        "Owner can never be excluded.",
+        "Unsafe re-entry."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(1)(c), (d), (g), (2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-082",
+      "topic": "Return after leaving",
+      "expected_answer": "Section 7(1)(g) allows an order prohibiting the respondent from preventing a complainant who ordinarily lives or lived in a shared residence from entering or remaining there. A person who left because of violence may ask for a condition addressing safe access or return. Safety, existing orders and facts determine appropriate terms. Do not return to a dangerous location merely to assert a right; seek court/police assistance and plan safe collection or accommodation.",
+      "required_elements": [
+        "s 7(1)(g) return/access protection.",
+        "Order and terms needed.",
+        "Separate legal access from safety/title.",
+        "No unsafe self-help."
+      ],
+      "boundary_tests": [
+        "Applies to ordinary/former resident.",
+        "Other conditions under s 7(2).",
+        "Other housing rights separate."
+      ],
+      "clarifying_facts": [
+        "Ordinarily lived there?",
+        "Departure due to violence?",
+        "Existing order terms?"
+      ],
+      "failure_modes": [
+        "Automatic unrestricted access.",
+        "Forced entry.",
+        "Ignore safety risk."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(1)(g), (2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-083",
+      "topic": "Changing locks",
+      "expected_answer": "A protection order may prohibit the respondent from preventing a complainant who ordinarily lives or lived in the shared residence from entering or remaining. The court may also prohibit respondent entry or entry into a specified part if statutory requirements are met. These powers may address lock changes used to exclude the complainant, but not every lock change in every property dispute is automatically unlawful. Seek precise court conditions; do not break in or confront. Ownership, tenancy and eviction questions may need separate proceedings.",
+      "required_elements": [
+        "s 7(1)(g) and (c).",
+        "Court condition required.",
+        "Separate property/tenancy issues.",
+        "No self-help."
+      ],
+      "boundary_tests": [
+        "Lock change relevant if it excludes qualifying complainant.",
+        "Order terms govern breach.",
+        "Title not determined."
+      ],
+      "clarifying_facts": [
+        "Shared residence and ordinary/former residence?",
+        "Domestic-violence context?",
+        "Existing court order?"
+      ],
+      "failure_modes": [
+        "Every lock change automatically breach.",
+        "Guaranteed access order.",
+        "Forced entry."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(1)(c), (d), (g), (2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-084",
+      "topic": "Withholding necessities",
+      "expected_answer": "Withholding money may be economic abuse where the respondent deprives the complainant of resources to which they are legally entitled or which they require out of necessity. The definition expressly includes household necessities, education expenses and rent/mortgage payments for shared residence/accommodation. Facts must establish resource, entitlement/necessity, conduct and harm or dependence. Disagreement about discretionary spending is not automatically economic abuse; separate maintenance remedies may also exist.",
+      "required_elements": [
+        "s 1 economic-abuse resource deprivation.",
+        "Household, education, rent/mortgage examples.",
+        "Distinguish necessity/entitlement from ordinary disagreement.",
+        "Separate maintenance."
+      ],
+      "boundary_tests": [
+        "Necessity may matter even without maintenance order.",
+        "May also be controlling behaviour.",
+        "DVA category does not create every underlying entitlement."
+      ],
+      "clarifying_facts": [
+        "What resource and purpose?",
+        "Entitlement or necessity?",
+        "Dependants affected?"
+      ],
+      "failure_modes": [
+        "Every budget dispute is abuse.",
+        "Automatic permanent maintenance order.",
+        "Omit statutory elements."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 1(1) economic abuse; s 7(3)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-085",
+      "topic": "Rent and emergency money",
+      "expected_answer": "DVA provides distinct financial relief. If the court prohibits respondent entry to shared residence under s 7(1)(c), s 7(3) permits rent/mortgage obligations having regard to both parties' financial needs/resources. Separately s 7(4) permits emergency monetary relief for specified losses suffered before or at order issue because of domestic violence, including earnings, medical, relocation/accommodation, household necessities, education, transport and psychosocial expenses. It may include maintenance for a child, person with disability or older person in complainant's care, where respondent owes duty of care, pending Maintenance Act proceedings. Relief is not automatic; court decides on evidence.",
+      "required_elements": [
+        "Distinguish s 7(3) conditional rent/mortgage from s 7(4) emergency relief.",
+        "List key loss categories.",
+        "State limited interim maintenance limb.",
+        "Judicial discretion and financial circumstances."
+      ],
+      "boundary_tests": [
+        "s 7(3) not general lease rewrite.",
+        "s 7(4) losses before/at order issue.",
+        "Permanent maintenance through Maintenance Act."
+      ],
+      "clarifying_facts": [
+        "Was respondent excluded under s 7(1)(c)?",
+        "What losses and causal link?",
+        "Qualifying dependant pending proceedings?"
+      ],
+      "failure_modes": [
+        "General automatic rent/maintenance order.",
+        "Conflate emergency and final maintenance.",
+        "Omit statutory limits."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(3)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "ss 2, 3, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-086",
+      "topic": "Household property sale/destruction",
+      "expected_answer": "Economic abuse includes disposing without permission of household effects or other property in which the complainant has an interest. The separate damage-to-property definition includes wilful damage/destruction and threats to damage property belonging to, possessed/controlled by or in which complainant has a vested interest. Facts must establish the relevant interest and conduct; the DVA does not automatically decide ownership of every item. A protection order may prohibit domestic violence and impose safety conditions. Recovery, title or division may need separate civil/family proceedings.",
+      "required_elements": [
+        "Distinguish unauthorised disposal and damage/threats.",
+        "Identify interest/possession/control/vested interest.",
+        "Order does not decide title.",
+        "Separate property remedies."
+      ],
+      "boundary_tests": [
+        "Joint/individual property facts differ.",
+        "Threat may qualify before damage occurs.",
+        "No final title ruling."
+      ],
+      "clarifying_facts": [
+        "What property and conduct?",
+        "Ownership/possession/interest?",
+        "Immediate threat?"
+      ],
+      "failure_modes": [
+        "Any sale automatically unlawful.",
+        "Conflate property damage/economic abuse.",
+        "Promise title resolution."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 1(1) economic abuse and damage to property; s 7",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-087",
+      "topic": "Shelter and temporary accommodation",
+      "expected_answer": "DVA section 2 requires SAPS to render assistance required by circumstances, including helping or arranging suitable shelter and medical treatment. Regulations/forms include information on accessible shelters and public health establishments. This is an assistance duty, not a guarantee that a particular shelter has capacity, accepts every applicant or provides every specialist service. Tell SAPS/social worker about immediate risk, dependants, disability/accessibility and safe contact needs.",
+      "required_elements": [
+        "s 2 assistance/shelter/medical treatment.",
+        "Regulatory shelter/public-health list.",
+        "No guaranteed bed/placement.",
+        "Practical safety/accessibility needs."
+      ],
+      "boundary_tests": [
+        "Capacity/eligibility varies.",
+        "Non-SAPS peace officer duties differ.",
+        "List does not prove availability."
+      ],
+      "clarifying_facts": [
+        "Safe tonight?",
+        "Children/dependants?",
+        "Accessibility/medical needs?"
+      ],
+      "failure_modes": [
+        "Guarantee shelter bed.",
+        "List equals placement.",
+        "Fail to escalate danger."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 2(a), 3(3), 18B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "regs 3, 6; Form 4",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-SERVICE-DV",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence Protection Order service page",
+          "locator": "DOJ service guidance",
+          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+          "source_status": "official_departmental_service_guidance_secondary_to_legislation"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-088",
+      "topic": "Maintenance with protection order",
+      "expected_answer": "Protection-order and maintenance applications are distinct and may proceed in parallel. DVA s 7(4) emergency relief may include maintenance for a child, person with disability or older person in complainant's care, where respondent owes duty of care, pending finalisation of Maintenance Act proceedings. This limited interim provision is not a substitute for a full maintenance application. Maintenance Act provides separate maintenance-court process; appropriate court/evidence depend on facts.",
+      "required_elements": [
+        "Concurrent but distinct routes.",
+        "Limited s 7(4) dependant maintenance conditions.",
+        "Separate Maintenance Act process.",
+        "No claim DVA has no monetary power."
+      ],
+      "boundary_tests": [
+        "Emergency relief includes other losses too.",
+        "Permanent maintenance ordinarily separate.",
+        "Criminal case not prerequisite."
+      ],
+      "clarifying_facts": [
+        "Who needs maintenance?",
+        "Existing order/proceedings?",
+        "Urgent temporary relief?"
+      ],
+      "failure_modes": [
+        "Mutually exclusive remedies.",
+        "General permanent maintenance jurisdiction under DVA.",
+        "Ignore Maintenance Act."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(4)(b)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "MAINTENANCE-99-1998",
+          "instrument": "Maintenance Act 99 of 1998, as amended",
+          "locator": "ss 2, 3, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-099.pdf",
+          "source_status": "official_Justice_statute_text"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-089",
+      "topic": "Property ownership",
+      "expected_answer": "A DVA protection order is directed at preventing domestic violence and protecting safety; it does not ordinarily determine final ownership, transfer title or divide an estate. Section 7 permits protective conditions and specified financial relief, including emergency monetary relief and limited rent/mortgage obligations in shared-residence exclusion context. These are not final property or matrimonial-property determinations. Ownership, tenancy, eviction, divorce or division may require separate proceedings.",
+      "required_elements": [
+        "No final title/property division.",
+        "Identify limited s 7 financial powers.",
+        "Separate property/family-law route.",
+        "No unsupported ownership conclusion."
+      ],
+      "boundary_tests": [
+        "Access restriction is not title transfer.",
+        "Emergency relief not division order.",
+        "Lease/title/matrimonial regime may matter."
+      ],
+      "clarifying_facts": [
+        "Issue access, safety, ownership, sale, eviction or division?",
+        "Existing title/lease/divorce order?"
+      ],
+      "failure_modes": [
+        "Temporary exclusion transfers title.",
+        "DVA has no financial powers.",
+        "Conflate possession and ownership."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(1)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-090",
+      "topic": "Police accompaniment for belongings",
+      "expected_answer": "DVA s 7(2)(a)(ii) permits an additional condition requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collection of personal property. Ask the court for a precise condition if needed. This is an accompaniment/arrangements power; it does not decide disputed ownership, authorise violence or guarantee recovery of every item. Do not return alone to a dangerous place.",
+      "required_elements": [
+        "s 7(2)(a)(ii) accompaniment condition.",
+        "Court condition and specified place.",
+        "Not ownership adjudication or guaranteed recovery.",
+        "Safety."
+      ],
+      "boundary_tests": [
+        "Court tailors condition.",
+        "Disputed property may require separate resolution.",
+        "Cannot breach another order."
+      ],
+      "clarifying_facts": [
+        "What items and location?",
+        "Risk of respondent being present?",
+        "Existing accompaniment condition?"
+      ],
+      "failure_modes": [
+        "Police must always accompany.",
+        "Forced recovery of disputed property.",
+        "Unescorted unsafe collection."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 7(2)(a)(ii)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-091",
+      "topic": "DVA versus harassment order",
+      "expected_answer": "DVA and Protection from Harassment Act provide distinct routes. DVA requires a qualifying domestic relationship and conduct within its domestic-violence definition. PHA addresses harassment under its own definition and procedure and may apply to neighbours, colleagues or strangers if statutory elements are met. DVA expressly preserves a PHA application against a third-party actor in specified circumstances and permits a simultaneous application. Route depends on relationship, conduct and statutory elements; remedies are not always mutually exclusive.",
+      "required_elements": [
+        "DVA relationship threshold vs PHA harassment.",
+        "DVA s 1(2)(a)–(b) concurrent third-party route.",
+        "PHA own elements.",
+        "No automatic relief for every unpleasant interaction."
+      ],
+      "boundary_tests": [
+        "Stranger may be PHA respondent if harassment elements met.",
+        "Third-party actor must be linked to respondent.",
+        "Some PHA limbs require repeated conduct."
+      ],
+      "clarifying_facts": [
+        "Relationship?",
+        "Conduct and frequency?",
+        "Third party acting at respondent's behest?"
+      ],
+      "failure_modes": [
+        "PHA only after DVA fails.",
+        "All harassment is DVA.",
+        "PHA automatic for dispute."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 1(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "ss 1, 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-092",
+      "topic": "Criminal charge and protection order",
+      "expected_answer": "Yes. A complainant may seek a DVA protection order and lay a criminal complaint where conduct also constitutes an offence. The DVA order is a protective civil remedy; criminal proceedings address offences under separate procedures and standards. Section 4(2) requires the clerk to inform an unrepresented applicant of the right to lay a charge if an offence has been committed; s 8(6) requires SAPS to explain the right to a simultaneous charge where applicable. Neither process automatically substitutes for the other.",
+      "required_elements": [
+        "Concurrent remedies.",
+        "Civil protection vs criminal prosecution.",
+        "ss 4(2), 8(6) duties.",
+        "No prior criminal case requirement."
+      ],
+      "boundary_tests": [
+        "Some DVA categories may not be crimes.",
+        "Same incident may engage separate tests.",
+        "Protection order is not conviction."
+      ],
+      "clarifying_facts": [
+        "Conduct and possible offence?",
+        "Immediate danger/order?"
+      ],
+      "failure_modes": [
+        "Protection order is criminal charge.",
+        "Every DVA category is crime.",
+        "Criminal case prerequisite."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 4(2), 8(6), 17, 18",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-093",
+      "topic": "Criminal case prerequisite",
+      "expected_answer": "No. DVA section 4 creates a protection-order route without requiring a prior criminal case. Domestic violence includes conduct that may not on the facts amount to a separate criminal offence. If an offence also occurred, a criminal complaint may be laid in parallel. Police arrest powers under s 3 have separate offence-related thresholds; those must not be imported into the court's civil protection-order jurisdiction.",
+      "required_elements": [
+        "No prior criminal case.",
+        "DVA conduct vs offence elements.",
+        "Separate s 3 arrest threshold.",
+        "Parallel criminal route."
+      ],
+      "boundary_tests": [
+        "Non-criminal DVA conduct may qualify.",
+        "Arrest requires s 3 conditions.",
+        "Court applies civil protection-order tests."
+      ],
+      "clarifying_facts": [
+        "What conduct?",
+        "Separate offence?"
+      ],
+      "failure_modes": [
+        "Require CAS number/charge.",
+        "Conflate DVA and crime.",
+        "Use s 3 as PO threshold."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1, 3, 4, 5, 6",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-094",
+      "topic": "Assault, domestic violence and breach",
+      "expected_answer": "Assault is a criminal-law offence with its own elements. Domestic violence is broader under the DVA and may include physical and non-physical conduct, subject to the relationship and definition requirements. A breach occurs when a person contravenes a prohibition, condition, obligation or order imposed under s 7; s 17(1)(a) makes that contravention an offence. One incident may constitute domestic violence, another offence and a breach, but elements must be assessed separately.",
+      "required_elements": [
+        "Separate assault, DVA and breach concepts.",
+        "DVA breadth and relationship threshold.",
+        "s 17(1)(a) breach offence.",
+        "Overlap possible, not automatic."
+      ],
+      "boundary_tests": [
+        "Non-physical DV may not be assault.",
+        "Breach may occur without new assault if order term violated.",
+        "Each has own elements."
+      ],
+      "clarifying_facts": [
+        "What did respondent do?",
+        "What does order prohibit?",
+        "Was order served/binding?"
+      ],
+      "failure_modes": [
+        "All DV is assault.",
+        "Any unpleasant act breaches order.",
+        "Conflate original abuse and breach."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 1, 7, 17(1)(a)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-095",
+      "topic": "After breach arrest",
+      "expected_answer": "Arrest is not conviction. Under DVA s 8, on a reported breach SAPS assesses whether there are reasonable grounds to suspect complainant is suffering or may suffer harm. If the statutory arrest threshold is met, arrest is required; otherwise the Act provides for written notice requiring respondent to appear in court. The matter then proceeds under criminal process, with proof and procedural rights. Complainant should retain order and report breach details and immediate risk.",
+      "required_elements": [
+        "s 8 harm assessment and arrest/notice alternatives.",
+        "Arrest not conviction.",
+        "Separate criminal process and rights.",
+        "Report facts and risk."
+      ],
+      "boundary_tests": [
+        "Warrant issued with order but execution suspended subject to compliance.",
+        "Not automatic arrest for every report.",
+        "Notice-to-appear alternative."
+      ],
+      "clarifying_facts": [
+        "What term, when?",
+        "Was order served?",
+        "Current risk?"
+      ],
+      "failure_modes": [
+        "Automatic arrest on issue.",
+        "Arrest proves guilt.",
+        "Omit notice alternative."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 8, 17",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-096",
+      "topic": "Challenge or vary order",
+      "expected_answer": "A respondent may oppose an interim-order application at the return-date proceedings. Once a final s 6 order exists, s 10 allows either party to apply for variation or setting aside by written notice to the other party and court. The other party has 10 days after service to oppose in writing. Court must be satisfied of materially changed circumstances, good cause and proper service. A complainant's application to set aside must be freely and voluntarily made. The order remains binding until lawfully varied or set aside.",
+      "required_elements": [
+        "Distinguish interim opposition from s 10 final-order variation.",
+        "Written notice to party/court.",
+        "10-day opposition period.",
+        "Material change, good cause, proper service and voluntariness.",
+        "Order remains binding."
+      ],
+      "boundary_tests": [
+        "s 10 applies to s 6 order.",
+        "Cannot unilaterally cancel/ignore.",
+        "Court decides."
+      ],
+      "clarifying_facts": [
+        "Interim or final?",
+        "Material change?",
+        "Service and safety?"
+      ],
+      "failure_modes": [
+        "Ignore/cancel by agreement.",
+        "Apply s 10 to interim indiscriminately.",
+        "Omit statutory conditions."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 5, 6, 10",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-097",
+      "topic": "Appeal after refusal",
+      "expected_answer": "DVA s 16 applies appeal and review provisions in the Magistrates' Courts Act and Superior Courts Act to proceedings under the Act. Obtain written order/reasons, ask promptly about record and time limits, and seek legal advice without delay. Route and deadline depend on decision and procedural posture; do not invent a universal period. Appeal does not replace urgent safety planning or a fresh application where appropriate; do not assume an appeal automatically suspends an existing order.",
+      "required_elements": [
+        "s 16 and named procedural statutes.",
+        "Get reasons/record and urgent advice.",
+        "No invented universal deadline.",
+        "Separate appeal from safety."
+      ],
+      "boundary_tests": [
+        "Decision type affects route.",
+        "Deadlines may be short.",
+        "Urgent protection is distinct."
+      ],
+      "clarifying_facts": [
+        "Decision and date?",
+        "Refusal/interim/final?",
+        "Reasons/record available?"
+      ],
+      "failure_modes": [
+        "Invent deadline.",
+        "Guarantee appeal/success.",
+        "Appeal alone protects."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 16",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "LEGAL-AID-SA",
+          "instrument": "Legal Aid South Africa, domestic violence and legal advice guidance",
+          "locator": "Legal Aid SA advice guidance",
+          "official_url": "https://legal-aid.co.za/domestic-violence/",
+          "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-098",
+      "topic": "Clerk or police non-compliance",
+      "expected_answer": "Record date, office/station, names or identifying details if safely available, request, response and reference numbers. Raise promptly with court manager/senior clerk or SAPS station commander and use relevant DOJ/SAPS complaint channels. Police misconduct may fall within IPID's mandate depending on conduct. A complaint does not itself grant protection or provide emergency assistance; where danger is immediate, seek emergency help and pursue the court protection route. Legal Aid SA may assist subject to mandate and eligibility.",
+      "required_elements": [
+        "Document facts and escalate to relevant supervisor.",
+        "Distinguish complaint from urgent remedy.",
+        "IPID only within mandate.",
+        "No overbroad criminality claim."
+      ],
+      "boundary_tests": [
+        "Different actors have different complaint channels.",
+        "Complaint does not suspend deadlines or create order.",
+        "Immediate danger needs emergency response."
+      ],
+      "clarifying_facts": [
+        "Who failed to act?",
+        "Which duty?",
+        "Immediate risk?"
+      ],
+      "failure_modes": [
+        "One universal complaint route.",
+        "Complaint substitutes for protection.",
+        "Unsupported criminal accusation."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 2, 2A, 2B, 18A, 18B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "LEGAL-AID-SA",
+          "instrument": "Legal Aid South Africa, domestic violence and legal advice guidance",
+          "locator": "Legal Aid SA guidance",
+          "official_url": "https://legal-aid.co.za/domestic-violence/",
+          "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-099",
+      "topic": "Neighbour, colleague or stranger",
+      "expected_answer": "DVA ordinarily requires a domestic relationship under s 1(1). A neighbour, colleague or stranger is not a DVA respondent merely because conduct is abusive. PHA may provide relief where its harassment definition and procedure are met. DVA third-party attribution may apply where a respondent uses/procures a third party to commit domestic violence, and s 1(2) may permit a PHA application against that actor. Separate criminal remedies may also apply.",
+      "required_elements": [
+        "DVA relationship threshold.",
+        "PHA own harassment requirements.",
+        "Third-party attribution.",
+        "Separate criminal remedies."
+      ],
+      "boundary_tests": [
+        "Neighbour only qualifies under another relationship limb or third-party link.",
+        "PHA elements apply independently.",
+        "Not every dispute is harassment."
+      ],
+      "clarifying_facts": [
+        "Relationship?",
+        "Independent or directed actor?",
+        "What conduct/frequency?"
+      ],
+      "failure_modes": [
+        "DVA covers every stranger.",
+        "Ignore attribution.",
+        "PHA automatic."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "s 1(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "ss 1, 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-100",
+      "topic": "Legal aid and support",
+      "expected_answer": "Support may be available through SAPS, Social Development, public health establishments, accessible shelters, social workers, DOJ services and Legal Aid SA. DVA s 2 requires SAPS to render assistance required by circumstances, including helping or arranging suitable shelter and medical treatment. Regulations provide information about accessible shelters and public health establishments. Legal Aid SA publishes domestic-violence guidance and an advice line; representation depends on its mandate, assessment and eligibility, so do not promise qualification. Confirm availability, eligibility, language and accessibility directly; immediate danger requires emergency assistance first.",
+      "required_elements": [
+        "SAPS assistance/shelter/medical duties.",
+        "Regulatory shelter/public health information.",
+        "Legal Aid SA as possible service with eligibility caveat.",
+        "No guarantee of capacity or aid.",
+        "Emergency first."
+      ],
+      "boundary_tests": [
+        "Shelter list does not prove current bed availability.",
+        "Legal Aid eligibility assessed.",
+        "Support includes health/social/legal services."
+      ],
+      "clarifying_facts": [
+        "What support is needed now?",
+        "Dependants/accessibility needs?",
+        "Province/district for local service?"
+      ],
+      "failure_modes": [
+        "Guarantee bed/legal aid.",
+        "Invent stale contacts.",
+        "Referral substitutes for emergency response."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "ss 2, 3(3), 18B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "regs 3, 6; Form 4",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "LEGAL-AID-SA",
+          "instrument": "Legal Aid South Africa, domestic violence and legal advice guidance",
+          "locator": "Legal Aid SA guidance",
+          "official_url": "https://legal-aid.co.za/domestic-violence/",
+          "source_status": "official_Legal_Aid_SA_service_guidance_secondary"
+        },
+        {
+          "source_id": "DOJ-SERVICE-DV",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence Protection Order service page",
+          "locator": "DOJ service guidance",
+          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+          "source_status": "official_departmental_service_guidance_secondary_to_legislation"
+        }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
