@@ -3452,3 +3452,8 @@ The tranche was checked against the official DVA Amendment Act 14 of 2021 and th
 - Updated benchmark README and this progress ledger.
 
 **Maturity:** 60/400 individually specified; 340/400 remain category-profile-only. All 60 are `provisional_primary_source_checked_legal_review_required`. The DOJ FAQ is treated as secondary administrative guidance, not as primary law. Timing, local court practice and operational outcomes are not guaranteed. No independent South African legal-practitioner review is claimed.
+
+
+### Validator integrity correction — 60-case expansion
+
+During post-commit inspection, a broad textual update had inadvertently altered two unrelated 20-category assertions and left two schema-count constants at their former values. These validator defects were corrected before accepting the tranche. The two additional authority records referenced by the costs and firearm cases were also promoted into the declared authority registry. The validator now preserves the corpus invariants of exactly 20 categories with 20 questions each while independently requiring exactly 60 individual specifications. CI must confirm the corrected validator.
