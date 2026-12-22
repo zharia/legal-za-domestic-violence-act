@@ -70,3 +70,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-035 | Connect the section 1 Director-General definition to the issuer represented in the section 18A(1) R.3282 instrument-status record. | Require the same office-holder to satisfy the Director-General: Justice and Constitutional Development qualification when issuance is asserted. Preserve the independent Gazette-publication and prior-parliamentary-submission conditions for effect; do not infer submission from publication. | `DomesticViolence/ClerkDirectives.lean`; `R3282IssuerDefinitionLink`; regression in `Verification.lean` (22 December 2026). |
+
+
+| DEC-036 | Link the DVA section 1 “Minister” definition to the issuer of a section 2A(1) functionary designation. | Require the statutory Minister qualification, same-office-holder identity, the effective-dated ministerial portfolio and a Gazette notice on/after section 2A commencement. Preserve the person-class and employee-of-entity-class alternatives and the “other person” boundary; do not infer an actual designation from the model. | `DomesticViolence/WholeAct.lean`; `Section2AMinisterialDesignationDefinitionLink`; regressions in `Verification.lean` (22 December 2026). |
