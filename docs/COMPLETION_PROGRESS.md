@@ -3502,3 +3502,15 @@ Verified the exact official Gazette attachment for the Older Persons Act 13 of 2
 ### Authority URL correction — ECTA
 
 Replaced the earlier departmental-hosted ECTA URL with the exact official Government of South Africa statute attachment (`a25-02.pdf`). The Government page records the Act's amendments, but the registry does not claim a fully consolidated amendment review; the relevant ECTA sections remain subject to legal-practitioner currency review.
+
+
+### CI verification status — 22 December 2026
+
+The exact-content run for the 100-case tranche (workflow run 202, commit `67e359f4b817306afa56a7331fb28e00bacf9f0e`) has passed:
+- benchmark corpus/rubric/specification validator;
+- corpus integrity and deterministic-build tests;
+- search, resolver and benchmark regression tests;
+- static Pages artifact tests; and
+- deterministic legal-guidance route tests.
+
+At the time of this entry, the workflow remained in progress while installing headless Chromium; browser-native tests, parity checks, production artifact checks and deployment had not yet completed. A subsequent authority-URL-only correction to the ECTA registry entry produced workflow run 203, which was queued behind the existing Pages workflow due to the repository's concurrency group. No full CI/deployment success is claimed until the latest run completes.
