@@ -3091,3 +3091,18 @@ The five s 18B departmental Director-General routes remain separately enumerated
 Added a separate qualification model for the five departmental Directors-General named in s 18B: Health; Social Development; Basic Education; Higher Education and Training; and Communications and Digital Technologies. The new `Section19A18BReportingDefinitionLink` ties the selected reporting office to its corresponding departmental qualification, requires same-office-holder correspondence, and retains both the conditional initial failure-and-reasons report and subsequent reports at intervals determined by Parliament. Positive Health-route and negative cross-department substitution regressions were added.
 
 This is intentionally distinct from `DirectorGeneralQualification` / `IsDvaDirectorGeneral`: the Act's section 1 defined term “Director-General” means the Director-General: Justice and Constitutional Development, whereas s 18B names five other departmental office-holders. Applying the Justice-only definition to those five would be incorrect. The statutory text is in Act 14 of 2021, s 24 (inserting ss 18A–18B) and s 25 (inserting s 19A), GG 45824. The exact-head CI for this new tranche is pending.
+
+
+## Assistant search — blind annotation packet tooling (22 December 2026)
+
+Advanced the independent legal-query evaluation work from a draft prompt pool to a reproducible reviewer hand-off:
+
+- Added `assistant/search/prepare_annotation_packet.py`. It generates reviewer-specific packets from the frozen 24-case pool, with deterministic but distinct case ordering, per-query SHA-256 hashes and a source-pool hash. The packet deliberately excludes query strata, expected provisions, search rankings and system-generated relevance suggestions.
+- Added completed-packet validation against the frozen pool. It checks exact case coverage and unchanged query text/language, reviewer pseudonym and qualification/role, ISO review date, language competence for Afrikaans/isiZulu cases, temporal as-of/version fields, relevance grades, rationales and source locators.
+- Added `assistant/search/tests/test_annotation_packets.py` covering reproducibility, distinct reviewer order, absence of labels/rankings and validation failures.
+- Added `docs/assistant/ANNOTATION_REVIEWER_GUIDE.md` with separate packet generation, blind-review rules, secure handling, grade definitions, temporal review, validation and third-reviewer adjudication.
+- Updated `docs/assistant/LEGAL_QUERY_EVALUATION.md` to record the operational workflow and its limits.
+
+**CI boundary:** the existing Assistant corpus workflow runs `python -m unittest discover -s assistant/search/tests -v`, so the new tests enter the established validation gate. The draft-pool structural check remains separate. No completed reviewer packets, legal labels or adjudications were fabricated or committed. The independent legal-review dependency therefore remains open; semantic-model benchmarking remains deferred. BM25F remains production-authoritative and MiniSearch experimental.
+
+**Next external dependency:** obtain two independent completed packets, validate both, adjudicate disagreements through a third suitably qualified South African legal reviewer, then freeze a versioned gold release before model comparison.
