@@ -3156,3 +3156,6 @@ Implemented a first correction directly on `main`:
 **Boundary:** the corpus currently stores whole sections as provision units. This first extraction pass infers nested clause boundaries from the numbering in the transcribed text. It is not yet a canonical clause hierarchy and requires wider validation against irregular statutory numbering, tables, amendment notes and cross-references. The general domestic-violence framework is a retrieval expansion, not an adjudicated legal-relevance classification.
 
 **Verification:** code and test changes are committed. Exact-head CI and Pages deployment are pending; no claim is made yet that the correction is live or that the new browser regression has passed.
+
+
+The first Pages browser run exposed a packaging omission: the new `legal-extracts.mjs` import was not copied by the static-site builder, causing a same-origin 404 before application readiness. Corrected `assistant/site/build_site.py` to copy and require the helper, added an explicit workflow artifact check, and prioritised definition-bearing results above incidental lexical matches. The failed run is [51159895129](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51159895129); the failure was a missing built asset, not a failed legal-extraction assertion. A fresh exact-head Pages run is pending.
