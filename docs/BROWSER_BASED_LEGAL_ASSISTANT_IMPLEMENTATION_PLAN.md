@@ -367,3 +367,17 @@ The engineering lane is deliberately decoupled from the independent legal-review
 - Added `assistant/README.md` with contract semantics, build commands, artifact definitions and promotion boundaries.
 
 This closes the initial deterministic-build tooling deliverable on an experimental fixture. It does not close independent legal review, currentness, source completeness, ranking quality, browser integration or public release. The search analyser is a deliberately transparent baseline; relevance evaluation must precede more elaborate ranking or model integration.
+
+
+## 8. Sprint 3 progress — deterministic search core (22 December 2026)
+
+The first executable search core now exists in parallel with legal review:
+
+- Added a runtime-neutral Python reference implementation at assistant/search/search_engine.py. It consumes only the canonical built corpus and generated inverted index.
+- Implemented deterministic exact section-reference matching, heading/path/body lexical retrieval, stable tie-breaking, and explainable score contributions. Baseline field weights are explicit and version-independent; they are not claimed to be relevance-optimised.
+- Added optional historical-date filtering. A provision known to commence after the requested date is excluded. Unknown commencement and unknown effective-to boundaries remain indeterminate and produce warnings; retrieval is not treated as proof of operative status.
+- Search responses carry the review/temporal status and corpus-wide warnings. Exact statutory wording and source metadata remain resolvable only from the canonical corpus.
+- Added a labelled regression fixture, benchmark evaluator (Recall@1, MRR and per-class Recall@1), search contract validation and CI execution.
+- The actual seed has no defined-terms registry or curated synonym set. These are explicitly deferred until source-backed, reviewable vocabulary data exists.
+
+**Sprint 3 state:** executable experimental retriever and a small regression benchmark are implemented. Browser UI, complete defined-term vocabulary, synonym expansion, broader independently labelled relevance corpus, clause-aware context selection and product acceptance thresholds remain open. The four-case fixture is a regression guard, not a statistically representative relevance study. No legal promotion is implied.
