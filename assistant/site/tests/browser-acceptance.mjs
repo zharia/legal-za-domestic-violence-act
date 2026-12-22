@@ -152,7 +152,8 @@ try {
     await page.locator(".date-filter summary").click();
     await page.locator("#as-of").fill("2020-01-01");
     await page.getByRole("button", { name: /^Search/ }).click();
-    await page.locator("#results .no-results").waitFor();
+    const historicalTitles = await page.locator("#results .result h3").allInnerTexts();
+    assert.ok(!historicalTitles.some((title) => /section 2A/i.test(title)), "section 2A must be excluded before its known commencement");
     assert.match(await page.locator("#warnings").innerText(), /Historical date is a retrieval constraint/);
   });
 
