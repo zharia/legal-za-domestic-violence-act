@@ -338,7 +338,7 @@ Code commits: `77283faa2a591096021150dafb6f51fe959fe298` (fact and predicate) an
 
 ## Finding F-19 — section 4A(8) omitted prescribed manner of service
 
-**Severity: Medium — corrected in code and regression-tested; exact-head CI pending.**
+**Severity: Medium — corrected in code, regression-tested and exact-head CI-verified.**
 
 The former `Section4ANoticeServiceCompliant` predicate required service on both the station commander and respondent and prohibited disclosure of the electronic-contact annexure to the respondent. It did not represent the separate statutory requirement that the notice be served **in the prescribed manner**.
 
@@ -348,4 +348,4 @@ The former `Section4ANoticeServiceCompliant` predicate required service on both 
 
 **Primary source:** DVA s 4A(8), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`.
 
-Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85` (service predicate) and `2aec1163ebec8c88b486731dbfb915968e5ed687` (regressions). Exact-head CI pending; F-19 remains open until the final code/regression head passes.
+Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85` (service predicate) and `2aec1163ebec8c88b486731dbfb915968e5ed687` (regressions). The final code/regression head `77eac5bd89b0b5283c74787a181c756e1e578485` passed [CI run 51173410131](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173410131), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. The preceding run exposed an incorrect theorem projection after the predicate gained a conjunct; the projection was corrected and the exact final head passed. F-19 is closed for the prescribed-service condition.
