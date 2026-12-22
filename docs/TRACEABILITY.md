@@ -1423,3 +1423,12 @@ The initial model-inventory run compiled the production `Sanctions.lean` mapping
 
 
 The verification layer now includes five end-to-end `Section19A18BReportingDefinitionLinkedCompliant` fixtures using each of the five exact office constructors. Each fixture supplies the matching departmental qualification and the initial plus Parliament-determined continuing reporting facts. This supplements the individual mapping equalities and cross-department substitution rejection; it is not a substitute for successful CI execution.
+
+
+## Section 4A(9) conditional repository-capture model — F-11
+
+The clerk-administration predicate now requires application capture, but conditions notice capture and certified-copy forwarding on actual notice issuance; complainant notification on respondent service or receipt of the respondent return; and each return-capture obligation on receipt of the corresponding respondent or station-commander return. Regression cases include no notice issued, missing notice capture, and receipt/capture of both returns. Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7`, `cc63b85e292027924e4bd1138fd8f661ed0ed03a`. Exact-head CI [51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354) passed. Source: DVA s 4A(9), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
+
+## Section 8(4)–(5) harm assessment and response exclusivity — F-12
+
+The section 8 breach response now uses `Section8HarmSuspicionAssessment`, explicitly targeting reasonable suspicion that the complainant is suffering or may suffer harm as a result of the alleged breach, attributed to the SAPS member. The insufficient-grounds opinion is separately attributed to the SAPS member. Arrest and written-notice actions are mutually exclusive. The notice route represents prescribed form, respondent name/address/occupation particulars, court and appearance date/time, the s 17(1)(a) charge, signed handoff/explanation certificate, immediate handoff and immediate duplicate-original forwarding. Regressions cover the correct and incorrect actors, the harm target and action exclusivity. Code commits: `5dc05ae40a23630377fca7ff01287af4acb69971`, `d709e0a3dce67e598ca31c31d6e906695d24dc90`, `248c8c9fc6572108112fe8cc06fee0045a28fc93`, `5b43b658e334265d928fc818ffd52daa7d6ddc89`. Exact-head CI [51170033338](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51170033338) passed. Source: DVA s 8(4)(b)–(d), s 8(5), Act 14 of 2021 s 14(b); see `source/section-8-exact-gazette-collation.md`.
