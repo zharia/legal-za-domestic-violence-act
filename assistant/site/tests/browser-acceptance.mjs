@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/** Real Chromium acceptance tests for the published static research UI. */
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+import { chromium } from "playwright";
+
+const require = createRequire(import.meta.url);
+const axePath = require.resolve("axe-core");
+const root = path.resolve(process.env.PAGES_SITE_DIR || "/tmp/pages-site");
+const reportDir = path.resolve(process.env.UI_TEST_REPORT_DIR || "/tmp/ui-acceptance");
+const mime = {
+  ".html": "text/html; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8", ".wasm": "application/wasm",
+};
+
+await (await import("node:fs/promises")).mkdir(reportDir, { recursive: true });
+const server = createServer(async (request, response) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+    const candidate = path.resolve(root, "." + pathname);
+    if (candidate !== root && !candidate.startsWith(root + path.sep)) throw new Error("invalid path");
+    const target = pathname.endsWith("/") ? path.join(candidate, "index.html") : candidate;
+    const info = await stat(target);
+    if (!info.isFile()) throw new Error("not a file");
+    response.writeHead(200, { "content-type": mime[path.extname(target)] || "application/octet-stream", "cache-control": "no-store" });
+    response.end(await readFile(target));
+  } catch {
+    response.writeHead(404);
+    response.end("Not found");
+  }
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const address = server.address();
+const origin = `http://127.0.0.1:${address.port}`;
+const browser = await chromium.launch({ headless: true });
+const report = {
+  base_url: origin,
+  checks: [],
+  timings_ms: {},
+  accessibility: [],
+  external_requests: [],
+  console_errors: [],
+  page_errors: [],
+};
+
+async function check(name, fn) {
+  const started = performance.now();
+  await fn();
+  report.checks.push({ name, duration_ms: Number((performance.now() - started).toFixed(2)), passed: true });
+  console.log("PASS", name);
+}
+async function scanAccessibility(page, label) {
+  await page.addScriptTag({ path: axePath });
+  const result = await page.evaluate(async () => window.axe.run(document, {
+    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+  }));
+  report.accessibility.push({ state: label, violations: result.violations.map((item) => ({
+    id: item.id, impact: item.impact, description: item.description,
+    nodes: item.nodes.map((node) => ({ target: node.target, summary: node.failureSummary })),
+  })) });
+  assert.equal(result.violations.length, 0,
+    `Accessibility violations in ${label}: ${result.violations.map((v) => v.id + " (" + v.nodes.length + ")").join(", ")}`);
+}
+
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  page.on("console", (message) => { if (message.type() === "error") report.console_errors.push(message.text()); });
+  page.on("pageerror", (error) => report.page_errors.push(error.message));
+  page.on("request", (request) => {
+    if (new URL(request.url()).origin !== origin) report.external_requests.push(request.url());
+  });
+
+  await check("desktop boot and corpus integrity", async () => {
+    const started = performance.now();
+    await page.goto(origin, { waitUntil: "networkidle" });
+    await page.locator("#status").filter({ hasText: "Ready." }).waitFor();
+    report.timings_ms.desktop_ready = Number((performance.now() - started).toFixed(2));
+    assert.equal(await page.locator("#contents-count").innerText(), "37");
+    assert.equal(await page.locator("#contents-list .contents-item").count(), 37);
+    assert.match(await page.locator("#corpus-version").innerText(), /Corpus 0\.2\.0/);
+  });
+
+  await check("accessible desktop landing and navigation", async () => {
+    await scanAccessibility(page, "desktop landing");
+    await page.screenshot({ path: path.join(reportDir, "desktop-landing.png"), fullPage: true });
+  });
+
+  await check("exact section search and source-backed provision reader", async () => {
+    const started = performance.now();
+    await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    report.timings_ms.exact_search = Number((performance.now() - started).toFixed(2));
+    assert.match(await page.locator("#results .result h3").first().innerText(), /2A/i);
+    await page.getByRole("button", { name: /Read provision and sources/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /2A/i);
+    assert.notEqual(await page.locator("#detail-content .provision-text").innerText(), "");
+    assert.equal(await page.locator("#ask-slm").isEnabled(), true);
+    await scanAccessibility(page, "search results and provision detail");
+    await page.screenshot({ path: path.join(reportDir, "desktop-provision-detail.png"), fullPage: true });
+  });
+
+  await check("no-results recovery", async () => {
+    await page.getByLabel("Search by section, phrase or subject").fill("zzzxqv-unmatchable-phrase");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .no-results").waitFor();
+    assert.match(await page.locator("#status").innerText(), /No matching unit/);
+  });
+
+  await check("historical-date filtering and uncertainty notice", async () => {
+    await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.locator("#as-of").fill("2020-01-01");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .no-results").waitFor();
+    assert.match(await page.locator("#warnings").innerText(), /Historical date is a retrieval constraint/);
+  });
+
+  await check("mobile responsive layout and keyboard navigation", async () => {
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+    mobile.on("console", (message) => { if (message.type() === "error") report.console_errors.push(message.text()); });
+    mobile.on("pageerror", (error) => report.page_errors.push(error.message));
+    await mobile.goto(origin, { waitUntil: "networkidle" });
+    await mobile.locator("#status").filter({ hasText: "Ready." }).waitFor();
+    const dimensions = await mobile.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    assert.ok(dimensions.document <= dimensions.viewport + 1,
+      `mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
+    const firstProvision = mobile.locator("#contents-list .contents-item").first();
+    await firstProvision.focus();
+    await mobile.keyboard.press("Enter");
+    await mobile.locator("#detail").waitFor({ state: "visible" });
+    await scanAccessibility(mobile, "mobile provision detail");
+    await mobile.screenshot({ path: path.join(reportDir, "mobile-provision-detail.png"), fullPage: true });
+    await mobile.close();
+  });
+
+  assert.deepEqual(report.external_requests, [], "the search and provision UI must not make third-party requests");
+  assert.deepEqual(report.console_errors, [], "browser console must be free of errors");
+  assert.deepEqual(report.page_errors, [], "browser runtime must be free of uncaught exceptions");
+  await (await import("node:fs/promises")).writeFile(path.join(reportDir, "report.json"), JSON.stringify(report, null, 2) + "\n");
+  console.log(JSON.stringify({ checks: report.checks.length, timings_ms: report.timings_ms, accessibility_states: report.accessibility.length }));
+} catch (error) {
+  await (await import("node:fs/promises")).writeFile(path.join(reportDir, "report.json"), JSON.stringify({ ...report, failure: error.message }, null, 2) + "\n");
+  throw error;
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
