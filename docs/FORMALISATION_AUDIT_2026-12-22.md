@@ -119,3 +119,22 @@ The exact-code CI result is pending. This is a scoped correction to the section 
 ### F-06 verification result
 
 The exact code/regression head `491402d6fa5972277e92c3fae289536733141289` passed full CI in [run 51166065220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51166065220). Pinned Lean setup, whitespace gate, proof-hole scan, Lake resolution, aggregate formalisation build and executable model inventory all completed successfully. F-06 is closed for the section 3A force predicate. This does not close the wider F2 semantic-vacuity audit.
+
+
+## Finding F-07 — duplicate section 3A model omitted the location target
+
+**Severity: High — corrected in code; exact-head CI pending.**
+
+The Whole-Act module maintained a second `EvidenceEntryAssessment`/`EvidenceEntryCompliant` structure instead of reusing the operative section 3A model. This duplicate required a necessity assessment even when no force was used, but did not encode the refusal/resistance conditions now represented by the operative model. Its verification example merely projected those duplicate fields, so it did not test the actual section 3A entry predicate.
+
+Separately, `Section3AMayEnter` required a generic `reasonableSuspicionFound` proposition but did not explicitly represent the object and location of that suspicion: a person who may furnish information regarding the alleged offence being in a private residence. That is the specific statutory target in s 3A(1)(b), not an incidental description.
+
+**Correction:** added `personWhoMayFurnishInformationInPrivateResidence` to `Section3AEntryFacts` and made it a necessary conjunct of `Section3AMayEnter`. Added a projection theorem and negative regression showing that the gateway cannot be satisfied when the person is not in a private residence. Replaced the duplicate Whole-Act structure with `EvidenceEntryAssessment := Section3AEntryFacts` and defined `EvidenceEntryCompliant` as the conjunction of the operative entry gateway and procedure. Replaced the old tautological projection with a full operative-gateway projection and a positive no-force case demonstrating that necessity is not required when force is not used.
+
+Code commits:
+- `29bed9fb997815970818fc2456814b8a28386ed9` — explicit information-holder location in the entry facts and gateway.
+- `7fae62c16079de66f2968aaa07fe0ab743be8de7` — remove duplicate Whole-Act model.
+- `8b99342c446b34dfe92c09639a6697a7c87b3398` — regression projection index correction.
+- `6569862fa92165a492b77ba02f95d3fb458620a7` — regression suite (subsequently corrected by the index commit above).
+
+Exact-head CI is pending. F-07 is not closed until the final code head passes both the aggregate build and executable inventory.
