@@ -30,6 +30,35 @@ async function sha256Hex(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+function validateProvenance(corpus) {
+  if (!Array.isArray(corpus.sources) || !Array.isArray(corpus.provisions) || !Array.isArray(corpus.legal_events)) {
+    throw new TypeError("corpus provenance collections are invalid");
+  }
+  const sources = new Map(corpus.sources.map((source) => [source.id, source]));
+  if (sources.size !== corpus.sources.length) throw new Error("corpus contains duplicate source IDs");
+  const provisions = new Map(corpus.provisions.map((provision) => [provision.id, provision]));
+  if (provisions.size !== corpus.provisions.length) throw new Error("corpus contains duplicate provision IDs");
+  for (const provision of provisions.values()) {
+    if (!sources.has(provision.instrument_id)) throw new Error(`provision references missing instrument source: ${provision.id}`);
+    if (!Array.isArray(provision.source_ids) || provision.source_ids.length === 0 ||
+        provision.source_ids.some((sourceId) => !sources.has(sourceId))) {
+      throw new Error(`provision references missing provenance source: ${provision.id}`);
+    }
+    if (!sources.has(provision.legal_operation?.authority_source_id)) {
+      throw new Error(`provision references missing legal-operation authority: ${provision.id}`);
+    }
+  }
+  const eventIds = new Set();
+  for (const event of corpus.legal_events) {
+    if (eventIds.has(event.id)) throw new Error("corpus contains duplicate legal-event IDs");
+    eventIds.add(event.id);
+    if (!provisions.has(event.provision_id) || !sources.has(event.authority_source_id) ||
+        !sources.has(event.enacted_source_id)) {
+      throw new Error(`legal event contains a dangling provision or source reference: ${event.id}`);
+    }
+  }
+}
+
 async function validatePair(corpus, index) {
   if (index?.index_format_version !== "1.0.0") throw new Error("unsupported search-index format version");
   if (index.corpus_version !== corpus?.corpus_version) throw new Error("search index and corpus versions do not match");
@@ -107,10 +136,23 @@ function temporalDecision(provision, asOf) {
 }
 
 export async function createSearchClient(corpus, index) {
+  validateProvenance(corpus);
   await validatePair(corpus, index);
   const provisions = new Map(corpus.provisions.map((item) => [item.id, item]));
 
   return Object.freeze({
+    resolveProvision(provisionId) {
+      if (typeof provisionId !== "string" || !provisionId) throw new TypeError("provision_id must be a non-empty string");
+      const provision = provisions.get(provisionId);
+      if (!provision) throw new RangeError(`unknown provision_id: ${provisionId}`);
+      const sourceIds = new Set(provision.source_ids);
+      return {
+        corpus_version: corpus.corpus_version,
+        provision: structuredClone(provision),
+        sources: corpus.sources.filter((source) => sourceIds.has(source.id)).map((source) => structuredClone(source)),
+        legal_events: corpus.legal_events.filter((event) => event.provision_id === provisionId).map((event) => structuredClone(event)),
+      };
+    },
     async search(request) {
       if (request?.contract_version !== "1.0.0") throw new TypeError("unsupported search contract version");
       if (typeof request.request_id !== "string" || request.request_id.length < 1 || request.request_id.length > 128) {
