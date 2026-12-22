@@ -10,7 +10,8 @@ This directory contains the machine interfaces for the optional browser-local DV
 | search-index.schema.json | Generated lexical index exchanged between the corpus builder and browser retriever. |
 | search-request.schema.json | Versioned request contract for deterministic search. |
 | search-response.schema.json | Versioned search response; legal review and temporal status travel with every hit. |
-| provision-detail.schema.json | Exact corpus provision plus its linked source records and legal events. |\n| knowledge-manifest.schema.json | Versioned manifest for immutable corpus/index assets, hashes, sizes and compatibility metadata. |
+| provision-detail.schema.json | Exact corpus provision plus its linked source records and legal events. |
+| knowledge-manifest.schema.json | Versioned manifest for immutable corpus/index assets, hashes, sizes and compatibility metadata. |
 
 All contracts use JSON Schema Draft 2020-12. contract_version and index_format_version are independent compatibility boundaries. A consumer must reject an unsupported major contract version and must not silently ignore unknown required semantics.
 
@@ -44,7 +45,7 @@ The builder emits three files:
 
 - corpus.json: canonical JSON corpus with SHA-256 for every provision text.
 - search-index.json: deterministic Unicode-aware, lowercased lexical inverted index. Terms are sorted; postings are sorted by provision ID and field.
-- manifest.json: input schema/seed hashes, output hashes, builder version, source revision and record counts.
+- manifest.json: input schema/seed hashes, output hashes, builder version, source revision, record counts and versioned asset descriptors.\n- releases/<corpus-sha256>/corpus.json and search-index.json: immutable, content-addressed copies referenced by the manifest.
 
 The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. The shared analyser uses Unicode lowercase normalisation (not full Unicode case-folding) so the Python builder, Python search engine and browser JavaScript client use the same defined operation. Historical request dates must use the exact YYYY-MM-DD calendar-date form in both runtimes. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
 
