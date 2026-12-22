@@ -49,3 +49,16 @@ The section 1 definition of “clerk of the court” is an incorporated identity
 The wrappers in `DomesticViolence/WholeAct.lean` require `IsDvaClerkOfCourt` as a qualification condition alongside the relevant existing duty predicate. The section 13 wrapper applies the qualification condition only when the clerk actor is selected; it does not accidentally constrain the sheriff or peace-officer routes. Verification includes projections preserving the qualification, rejection of an unappointed person, and confirmation that an assistant clerk appointed under the same statutory route remains included.
 
 **Boundary:** this is an identity-to-actor reconciliation for the listed provisions, not a claim that every use of “clerk” in the Act or delegated instruments has been exhaustively audited. External Magistrates' Courts Act qualification remains an evidenced input; no attempt is made to formalise that Act. Exact code-head CI passed in run 50563683601 for commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`.
+
+
+## Section 13 sheriff and peace-officer actor qualification links — 22 December 2026
+
+The s 1 definitions of “sheriff” and “peace officer” were already represented by `IsDvaSheriff` and `IsDvaPeaceOfficer`, and s 13(1)(a) already constrained service actors to the enumerated clerk, sheriff or peace-officer alternatives. The missing connection was between the selected sheriff/peace-officer role and the corresponding s 1 qualification.
+
+`Section13SheriffDefinitionLink` and `Section13PeaceOfficerDefinitionLink` in `DomesticViolence/WholeAct.lean` now require the selected s 13 actor to satisfy the corresponding defined-term predicate. The links are conditional on the actor actually being the sheriff or peace officer; they do not impose those qualifications on the other statutory service routes. The underlying immediate-service, person-affected and prescribed-manner requirements remain independently required by `Section13ServiceCompliant`.
+
+`Verification.lean` adds projection regressions for both actor links, rejects an unappointed sheriff and an unqualified peace officer, and confirms the statutory acting-sheriff appointment alternative. The external Sheriffs Act and Criminal Procedure Act qualification rules remain evidence inputs; this change does not formalise either external Act.
+
+**DVA anchor:** s 1(1) definitions of “sheriff” and “peace officer”; s 13(1)(a).  
+**Checklist:** A5.  
+**Boundary:** this closes the s 13 actor-qualification link for these two roles only. It does not claim every sheriff/peace-officer occurrence elsewhere in the Act has been reconciled, nor does it close E2 external-version currency. Exact-head CI must be checked on the resulting commit before the increment is described as verified.
