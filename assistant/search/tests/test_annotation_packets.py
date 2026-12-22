@@ -33,7 +33,10 @@ class AnnotationPacketTests(unittest.TestCase):
         })
         for case in packet["cases"]:
             case["annotation_status"] = "complete"
-            case["reviewer_rationale"] = "No additional provision identified." 
+            case["reviewer_rationale"] = "No additional provision identified."
+            if case["case_id"].startswith("temporal-"):
+                case["temporal_as_of"] = "2026-12-22"
+                case["applicable_version"] = "reviewer-assessed test value"
         self.assertEqual(validate_packet(packet), [])
 
         packet["cases"][0]["relevant_provisions"] = [{
@@ -54,6 +57,9 @@ class AnnotationPacketTests(unittest.TestCase):
         for case in packet["cases"]:
             case["annotation_status"] = "complete"
             case["reviewer_rationale"] = "No additional provision identified."
+            if case["case_id"].startswith("temporal-"):
+                case["temporal_as_of"] = "2026-12-22"
+                case["applicable_version"] = "reviewer-assessed test value"
         packet["cases"][0]["relevant_provisions"] = [{
             "provision_id": "DVA:s1",
             "relevance_grade": 9,
