@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/legal-za-domestic-violence-act/assistant/corpus/schema/corpus.schema.json",
+  "title": "DVA assistant corpus",
+  "description": "Versioned, provenance-bearing corpus for the browser-local DVA assistant. Schema validity is not legal verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "corpus_version",
+    "corpus_status",
+    "review_cutoff",
+    "currentness_certified",
+    "legal_review_status",
+    "sources",
+    "provisions",
+    "legal_events"
+  ],
+  "properties": {
+    "corpus_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "corpus_status": { "enum": ["experimental_seed", "reviewed_candidate", "release_candidate", "released"] },
+    "review_cutoff": { "$ref": "#/$defs/date" },
+    "currentness_certified": { "type": "boolean" },
+    "legal_review_status": { "enum": ["not_independently_reviewed", "in_review", "reviewed_with_reservations", "approved"] },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" },
+      "minItems": 1
+    },
+    "provisions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/provision" },
+      "minItems": 1
+    },
+    "legal_events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/legalEvent" }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "instrument_title", "instrument_type", "instrument_number",
+        "published_on", "gazette", "official_url", "source_authority",
+        "source_review_status", "reviewed_on"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]+$" },
+        "instrument_title": { "type": "string", "minLength": 1 },
+        "instrument_type": {
+          "enum": ["principal_act", "amending_act", "commencement_proclamation", "delegated_instrument"]
+        },
+        "instrument_number": { "type": "string", "minLength": 1 },
+        "published_on": { "$ref": "#/$defs/date" },
+        "gazette": { "type": "string", "minLength": 1 },
+        "official_url": { "type": "string", "format": "uri" },
+        "source_authority": { "enum": ["primary_official_source", "secondary_comparison_source"] },
+        "source_review_status": {
+          "enum": ["source_not_checked", "source_located", "source_text_checked", "source_image_checked"]
+        },
+        "reviewed_on": { "$ref": "#/$defs/date" },
+        "repository_evidence_path": { "type": "string", "minLength": 1 },
+        "locator": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "provision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "logical_id", "instrument_id", "provision_path", "heading",
+        "provision_kind", "text", "source_ids", "source_locator",
+        "legal_operation", "temporal_status", "legal_review_status"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "logical_id": { "type": "string", "minLength": 1 },
+        "instrument_id": { "type": "string", "minLength": 1 },
+        "provision_path": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "heading": { "type": "string", "minLength": 1 },
+        "provision_kind": {
+          "enum": ["section", "subsection", "paragraph", "definition", "schedule_item", "other"]
+        },
+        "text": { "type": "string", "minLength": 1 },
+        "text_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "source_locator": { "type": "string", "minLength": 1 },
+        "repository_evidence_path": { "type": "string", "minLength": 1 },
+        "legal_operation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "authority_source_id", "effective_from"],
+          "properties": {
+            "operation": { "enum": ["original_enactment", "insert", "substitute", "amend", "repeal", "commence", "transitional"] },
+            "authority_source_id": { "type": "string", "minLength": 1 },
+            "effective_from": { "$ref": "#/$defs/date" }
+          }
+        },
+        "temporal_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["effective_from", "effective_to", "effective_to_status", "currentness_note"],
+          "properties": {
+            "effective_from": { "$ref": "#/$defs/date" },
+            "effective_to": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+            "effective_to_status": { "enum": ["known", "not_established", "not_applicable"] },
+            "currentness_note": { "type": "string", "minLength": 1 }
+          }
+        },
+        "legal_review_status": {
+          "enum": ["not_independently_reviewed", "in_review", "reviewed_with_reservations", "approved"]
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "legalEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "provision_id", "event_type", "effective_on",
+        "authority_source_id", "enacted_source_id", "description"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "provision_id": { "type": "string", "minLength": 1 },
+        "event_type": { "enum": ["insertion", "substitution", "amendment", "repeal", "commencement", "transitional_effect"] },
+        "effective_on": { "$ref": "#/$defs/date" },
+        "authority_source_id": { "type": "string", "minLength": 1 },
+        "enacted_source_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
