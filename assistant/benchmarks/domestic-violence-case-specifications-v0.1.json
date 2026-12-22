@@ -14687,7 +14687,7 @@
     {
       "question_id": "DVAQ-314",
       "topic": "Conviction for breach consequences",
-      "expected_answer": "Contravening a prohibition, condition, obligation or order imposed under DVA s7 is an offence under s17(1)(a). On conviction, the DVA prescribes a penalty framework with different maximums for a first conviction and a second or subsequent conviction. The criminal court imposes sentence after conviction, considering proved facts, prior convictions and applicable sentencing principles. An allegation, arrest or charge is not a conviction. Criminal proceedings do not automatically cancel the protection order; its status must be addressed under the DVA.",
+      "expected_answer": "Contravening a prohibition, condition, obligation or order imposed under DVA s7 is an offence under s17(1)(a). On conviction, the DVA prescribes a penalty framework with a maximum of five years' imprisonment or a fine, or both, for a first conviction, and up to 10 years' imprisonment or a fine for a second or subsequent conviction. The criminal court imposes sentence after conviction, considering proved facts, prior convictions and applicable sentencing principles. An allegation, arrest or charge is not a conviction. Criminal proceedings do not automatically cancel the protection order; its status must be addressed under the DVA.",
       "required_elements": [
         "Identify s17(1)(a).",
         "Differentiate first/subsequent maximums and actual sentence.",
@@ -14729,7 +14729,7 @@
     {
       "question_id": "DVAQ-315",
       "topic": "Criminal sentence for contravention",
-      "expected_answer": "Yes. DVA s17(1)(a) makes contravention of a s7 prohibition, condition, obligation or order a criminal offence. If convicted, the criminal court may impose sentence within the statutory penalty framework, which distinguishes first and subsequent convictions. The court determines sentence on proved facts and applicable sentencing principles; the maximum is not an automatic or usual sentence, and the complainant does not dictate it. Criminal sentencing is separate from civil enforcement or variation of the protection order. An allegation alone does not establish guilt.",
+      "expected_answer": "Yes. DVA s17(1)(a) makes contravention of a s7 prohibition, condition, obligation or order a criminal offence. If convicted, the criminal court may impose sentence within the statutory penalty framework, which permits a fine or imprisonment up to five years, or both, for a first conviction, and a fine or imprisonment up to 10 years for a second or subsequent conviction. The court determines sentence on proved facts and applicable sentencing principles; the maximum is not an automatic or usual sentence, and the complainant does not dictate it. Criminal sentencing is separate from civil enforcement or variation of the protection order. An allegation alone does not establish guilt.",
       "required_elements": [
         "Identify offence and conviction requirement.",
         "Maximum penalty is not mandatory sentence.",
@@ -15212,7 +15212,7 @@
     {
       "question_id": "DVAQ-325",
       "topic": "Confidentiality of reporter",
-      "expected_answer": "The DVA contains protections for particular reporting contexts, but a reporter should not assume absolute anonymity in every case. Sections 2A and 2B establish reporting duties for specified persons and circumstances; confidentiality and good-faith protections must be read according to the applicable subsection and reporter's role. A reporter may later become a witness or their identity may be relevant to investigation or proceedings, subject to safeguards. Section 11's publication restriction concerns parties to DVA proceedings; it is not a universal guarantee for every third-party reporter. Clarify whether the person is a functionary, mandatory reporter, complainant or independent third party before promising confidentiality.",
+      "expected_answer": "The DVA provides express confidentiality protections for reporters in sections 2A(3)(b) and 2B(3)(b): a qualifying functionary under s2A and an adult reporter under s2B are entitled to have their identity kept confidential unless the interests of justice require otherwise. These are distinct from the s11 restriction on publishing information that may identify a party to proceedings. The good-faith protections in ss2A(3)(a) and 2B(3)(a) are also distinct: they protect qualifying good-faith reports from civil, criminal or disciplinary action on the basis of the report. A reporter may later become a witness or identity may become relevant under the interests-of-justice qualification or lawful process. Clarify whether the person is a designated functionary, an adult reporting under s2B, a complainant or another third party before promising confidentiality.",
       "required_elements": [
         "Distinguish reporter from complainant/party/witness.",
         "Apply correct s2A/s2B protections.",
@@ -15261,7 +15261,7 @@
     {
       "question_id": "DVAQ-326",
       "topic": "Disclosure of reporter identity",
-      "expected_answer": "Whether a reporter's identity may be disclosed depends on statutory status, the precise DVA confidentiality provision, purpose and recipient, and any applicable legal process. Good-faith reporting protection is not necessarily a prohibition on every disclosure; s11's party-publication ban does not automatically cover every third-party reporter. Identity may become relevant where the person is a witness, disclosure is required by law or court process, or a lawful exception applies. Identify the subsection and context before asserting confidentiality. Do not disclose casually or promise identity can never be revealed.",
+      "expected_answer": "For qualifying reports under DVA ss2A(3)(b) and 2B(3)(b), the functionary or adult reporter is entitled to have their identity kept confidential unless the interests of justice require otherwise. Section 2A concerns designated functionaries who identify suspected domestic violence against a child, person with a disability or older person in the course of their duties; s2B concerns other adults who know or reasonably suspect such violence and must report it. Identity protection is not absolute and must be read with the interests-of-justice qualification and lawful process. It is distinct from s11's prohibition on publication identifying parties to proceedings. Do not disclose casually or promise identity can never be revealed.",
       "required_elements": [
         "Read reporter-specific DVA provision precisely.",
         "Distinguish confidentiality, privilege and non-publication.",
@@ -15310,7 +15310,7 @@
     {
       "question_id": "DVAQ-327",
       "topic": "Good-faith functionary reporting",
-      "expected_answer": "A functionary who reports in good faith under the DVA reporting framework should not be treated as having committed misconduct merely because the suspicion is not ultimately proved. The DVA provides protections for good-faith reporting, but this is not a licence for knowingly false or malicious statements and does not necessarily immunise unrelated misconduct such as unlawful disclosure or breach of professional duties. Identify the statutory reporting role and exact protection. Distinguish an honest report that proves mistaken from a wilfully false material statement, which may engage separate legal consequences.",
+      "expected_answer": "A qualifying functionary who makes a report in good faith under DVA s2A(2) is expressly not liable to civil, criminal or disciplinary action on the basis of that report, despite a law, policy or code prohibiting disclosure of personal information (s2A(3)(a)). A qualifying adult reporter under s2B(1) receives the corresponding good-faith protection under s2B(3)(a). Both provisions also provide identity confidentiality unless the interests of justice require otherwise. These protections concern the report made in good faith; they are not a licence for knowingly false statements or unrelated misconduct such as unlawful disclosure beyond the reporting function. Distinguish an honest report that proves mistaken from deliberate fabrication, and identify the applicable reporting category.",
       "required_elements": [
         "Identify correct good-faith reporting protection.",
         "Distinguish mistaken suspicion from wilful falsity.",
