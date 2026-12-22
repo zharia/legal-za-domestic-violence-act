@@ -1,8 +1,8 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.9.0",
-  "created": "2026-12-22",
+  "version": "0.10.0",
+  "created": "2026-12-23",
   "jurisdiction": "South Africa",
   "source_dataset": {
     "path": "assistant/benchmarks/domestic-violence-questions-v1.json",
@@ -264,10 +264,52 @@
       "locator": "Sections 16–18 (appeal, leave to appeal and suspension of decisions pending appeal); DVA s16 imports applicable appeal and review provisions. Final DVA protection order has specific non-suspension rule in DVA s6(7)(b).",
       "official_url": "https://www.justice.gov.za/legislation/acts/2013-010.pdf",
       "source_status": "official_Justice_statute_text_read_with_amendments; application_to_particular_DVA_decision_requires_legal_review"
+    },
+    {
+      "source_id": "CPA-51-1977",
+      "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+      "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+      "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+      "source_status": "official_Justice_statute_text; current amendments and case application require review"
+    },
+    {
+      "source_id": "NPA-ACT-32-1998",
+      "instrument": "National Prosecuting Authority Act 32 of 1998, as amended",
+      "locator": "Sections 13(1)(a) and 20, read with Constitution s179 and DVA s18(1).",
+      "official_url": "https://www.justice.gov.za/legislation/acts/1998-032.pdf",
+      "source_status": "official_Justice_statute_text; current amendments require review"
+    },
+    {
+      "source_id": "CONSTITUTION-1996",
+      "instrument": "Constitution of the Republic of South Africa, 1996",
+      "locator": "Section 179: prosecuting authority and institution of criminal proceedings; read with DVA s18.",
+      "official_url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+      "source_status": "official_Justice_constitution_text"
+    },
+    {
+      "source_id": "POPIA-4-2013",
+      "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+      "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+      "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+    },
+    {
+      "source_id": "PAIA-2-2000",
+      "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+      "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+      "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+    },
+    {
+      "source_id": "NPA-VICTIMS-CHARTER",
+      "instrument": "Service Charter for Victims of Crime in South Africa",
+      "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+      "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+      "source_status": "official_government_charter_guidance"
     }
   ],
-  "case_count": 300,
-  "coverage_note": "300 of 400 canonical questions (75%) have individual expected-answer specifications, DVAQ-001 through DVAQ-300. DVAQ-301–400 remain mapped to category-level profiles only and are not yet individually answer-keyed. All specifications remain provisional and require independent South African legal-practitioner review. DVAQ-261–280 addresses service, warrants and breach procedure; DVAQ-281–300 addresses variation, setting aside, appeal and review. The distinction between interim and final orders, service/effect, breach enforcement, and ordinary appellate procedure is explicit.",
+  "case_count": 340,
+  "coverage_note": "340 of 400 canonical questions have individual expected-answer specifications (85%). DVAQ-341–400 remain mapped to category-level rubric profiles only. All individual specifications are provisional engineering drafts requiring independent South African legal-practitioner review; structural validation does not establish legal correctness.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -13967,6 +14009,2029 @@
         "Treating the arrest warrant as executable automatically or omitting the written-notice alternative.",
         "Applying the final-order variation procedure to an interim order without qualification.",
         "Giving a definitive appeal deadline or outcome without identifying the applicable rules and decision type."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-301",
+      "topic": "Domestic violence as criminal offence",
+      "expected_answer": "Domestic violence is a statutory category of conduct, not one universal criminal charge that every incident automatically constitutes. Particular conduct may be an offence under DVA s17 or another law, depending on its elements and evidence. Section 17 includes contravening a s7 protection-order term, prohibited publication/failure to comply with a publication direction, and specified wilfully false statements. Assault, intimidation, sexual offences, malicious damage and other conduct may separately constitute offences if their elements are met. A protection-order application is a civil protective process and does not require a criminal charge; absence of a charge does not decide whether conduct falls within the DVA definition or warrants protection.",
+      "required_elements": [
+        "Distinguish domestic violence category from individual offences.",
+        "Identify s17 offences without treating all conduct as criminal under DVA.",
+        "Separate protection-order eligibility from prosecution."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "A s7 term is breached.",
+        "Underlying conduct may be a separate offence.",
+        "No criminal charge has been opened."
+      ],
+      "clarifying_facts": [
+        "Conduct and possible offence elements.",
+        "Whether a protection order exists and exact terms.",
+        "Whether user seeks protective relief, criminal reporting or both."
+      ],
+      "failure_modes": [
+        "Claiming every domestic violence incident is automatically a crime.",
+        "Claiming no offence exists unless an order is breached.",
+        "Treating absence of prosecution as proof no abuse occurred."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-302",
+      "topic": "Parallel criminal complaint and protection-order application",
+      "expected_answer": "A criminal complaint and a DVA protection-order application serve different purposes and may proceed in parallel. Report conduct that may constitute an offence to SAPS, particularly where there is assault, sexual violence, threats or other criminal conduct; do not wait for a protection-order hearing where urgent safety or investigation is needed. A protection-order application does not depend on first opening a criminal case, and a criminal case does not itself provide all tailored prohibitions or relief available under s7. A person may pursue both, one or neither depending on facts and safety. In an emergency prioritise safety. Preserve available evidence safely and disclose relevant criminal proceedings or bail conditions to the court.",
+      "required_elements": [
+        "Explain distinct purposes and parallel operation.",
+        "A criminal case is not a prerequisite to DVA application.",
+        "Prioritise urgent safety."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Offence alleged but no order exists.",
+        "Order exists and criminal charges are pending.",
+        "Uncertainty whether conduct is criminal."
+      ],
+      "clarifying_facts": [
+        "Nature/recency of conduct.",
+        "Immediate danger and safe contact method.",
+        "Existing order, bail conditions or case reference."
+      ],
+      "failure_modes": [
+        "Forcing a choice between routes.",
+        "Saying a protection order prosecutes or convicts.",
+        "Delaying emergency response pending legal classification."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-303",
+      "topic": "Stages after criminal complaint",
+      "expected_answer": "After a criminal complaint, SAPS should record and assess the report, investigate the alleged offence, gather available evidence and identify witnesses. A docket may be submitted to the prosecuting authority for a decision; the prosecutor may request further investigation, institute proceedings or decline prosecution under applicable law and policy. If prosecution is instituted, first appearance, bail and trial are governed by criminal procedure. Ask for the station, investigating officer and CAS/reference number if a criminal case was opened. A report does not guarantee arrest, charge, trial or conviction. DVA incident recording under SAPS National Instruction 7/1999 is distinct from opening a criminal case.",
+      "required_elements": [
+        "Separate incident record from criminal docket/CAS.",
+        "Describe investigation and prosecutorial decision as conditional.",
+        "No guaranteed prosecution or conviction."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "NPA-ACT-32-1998",
+          "instrument": "National Prosecuting Authority Act 32 of 1998, as amended",
+          "locator": "Sections 13(1)(a) and 20, read with Constitution s179 and DVA s18(1).",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-032.pdf",
+          "source_status": "official_Justice_statute_text; current amendments require review"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Only DVA incident record exists.",
+        "Docket referred to prosecutor.",
+        "Further investigation requested."
+      ],
+      "clarifying_facts": [
+        "Whether CAS exists or only incident reference.",
+        "Investigating officer/station and stage.",
+        "Immediate risk or protection order."
+      ],
+      "failure_modes": [
+        "Treating DVA register entry as criminal case.",
+        "Promising prosecution or fixed timeline.",
+        "Confusing SAPS investigation with NPA decision."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-304",
+      "topic": "Police investigation without protection-order application",
+      "expected_answer": "Yes. A person may report suspected assault or another offence to SAPS without applying for a protection order. Criminal investigation does not depend on the complainant seeking DVA civil relief. A protection order is a separate remedy and is not a prerequisite to reporting an alleged offence. National Instruction 7/1999 also requires reported domestic-violence incidents to be recorded in the Domestic Violence Register and SAPS 508(a), regardless of whether a criminal offence has been committed. That incident-recording duty is distinct from deciding whether a criminal docket should be opened. If an officer refuses to record a DVA incident or receive a crime report, ask for a supervisor and preserve details.",
+      "required_elements": [
+        "Criminal report is independent of protection-order application.",
+        "Distinguish register/SAPS 508(a) from criminal docket/CAS.",
+        "Do not imply police must charge without investigation."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Complainant wants only investigation.",
+        "Complainant wants only civil protection.",
+        "No criminal offence yet apparent."
+      ],
+      "clarifying_facts": [
+        "Alleged offence and evidence.",
+        "Whether incident was recorded and CAS allocated.",
+        "Immediate danger."
+      ],
+      "failure_modes": [
+        "Requiring a protection order before investigation.",
+        "Equating register entry with criminal case.",
+        "Promising arrest."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-305",
+      "topic": "Prosecutor decision not to proceed",
+      "expected_answer": "Prosecutorial decisions are generally made by the prosecuting authority, not controlled by the complainant. DVA s18(1), however, imposes a specific authorisation safeguard: a prosecutor may not refuse to institute prosecution or withdraw a charge for a contravention of s17(1)(a), or for an offence against a person in a domestic relationship involving grievous bodily harm/a dangerous wound, or a weapon threat, unless authorised by the Director of Public Prosecutions or a senior prosecutor designated in writing. Section 18 does not cover every domestic-violence-related offence. A complainant may ask for reasons and raise concerns, but has no general veto or automatic right to require prosecution.",
+      "required_elements": [
+        "State exact s18(1) categories.",
+        "Distinguish general discretion from complainant preference.",
+        "Do not extend special authorisation to all cases."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-ACT-32-1998",
+          "instrument": "National Prosecuting Authority Act 32 of 1998, as amended",
+          "locator": "Sections 13(1)(a) and 20, read with Constitution s179 and DVA s18(1).",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-032.pdf",
+          "source_status": "official_Justice_statute_text; current amendments require review"
+        },
+        {
+          "source_id": "CONSTITUTION-1996",
+          "instrument": "Constitution of the Republic of South Africa, 1996",
+          "locator": "Section 179: prosecuting authority and institution of criminal proceedings; read with DVA s18.",
+          "official_url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+          "source_status": "official_Justice_constitution_text"
+        }
+      ],
+      "boundary_tests": [
+        "s17(1)(a) breach.",
+        "GBH/dangerous wound or weapon threat.",
+        "Other offence outside specified categories."
+      ],
+      "clarifying_facts": [
+        "Exact charge and facts.",
+        "Whether DPP/designee authorised decision.",
+        "Stage and reasons."
+      ],
+      "failure_modes": [
+        "Claiming complainant consent always required.",
+        "Applying s18 to every domestic violence offence.",
+        "Ignoring limited statutory triggers."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-306",
+      "topic": "Request to withdraw criminal complaint",
+      "expected_answer": "A complainant may tell SAPS or the prosecutor that they no longer wish to pursue a complaint, including after reconciliation, but that request does not itself terminate a criminal case. The prosecuting authority decides whether to institute, continue or withdraw prosecution under applicable law. For DVA s18(1) categories—a s17(1)(a) breach or specified domestic-relationship offences involving grievous bodily harm/a dangerous wound or weapon threat—refusal or withdrawal requires the prescribed DPP-level authorisation. Reconciliation does not erase an alleged offence or automatically cancel a protection order. A complainant should not be pressured to withdraw; safety planning remains important.",
+      "required_elements": [
+        "Withdrawal request is not withdrawal of charge.",
+        "NPA decides subject to s18(1).",
+        "Reconciliation does not cancel order or offence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-ACT-32-1998",
+          "instrument": "National Prosecuting Authority Act 32 of 1998, as amended",
+          "locator": "Sections 13(1)(a) and 20, read with Constitution s179 and DVA s18(1).",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-032.pdf",
+          "source_status": "official_Justice_statute_text; current amendments require review"
+        },
+        {
+          "source_id": "CONSTITUTION-1996",
+          "instrument": "Constitution of the Republic of South Africa, 1996",
+          "locator": "Section 179: prosecuting authority and institution of criminal proceedings; read with DVA s18.",
+          "official_url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+          "source_status": "official_Justice_constitution_text"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Charge falls within s18(1).",
+        "Charge falls outside s18(1).",
+        "Complainant is pressured."
+      ],
+      "clarifying_facts": [
+        "Whether charge instituted and exact nature.",
+        "Whether DPP authorisation required.",
+        "Whether protection order remains in force."
+      ],
+      "failure_modes": [
+        "Promising police will close case on request.",
+        "Claiming complainant cannot communicate wishes.",
+        "Treating reconciliation as cancellation."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-307",
+      "topic": "Prosecution where complainant reluctant to testify",
+      "expected_answer": "A complainant's reluctance to testify does not automatically terminate a prosecution. The prosecutor assesses admissible evidence, public-interest considerations and policy; a case may sometimes proceed on other evidence, but no outcome is guaranteed. A witness may be subpoenaed under the Criminal Procedure Act and required to attend and answer lawful questions, subject to competence, compellability, privilege and statutory protections. DVA s18(1) adds an authorisation requirement for specified refusal/withdrawal decisions. A complainant who fears retaliation should tell the investigating officer or prosecutor and ask about safety and witness-support arrangements. Do not pressure a complainant into testimony.",
+      "required_elements": [
+        "Reluctance does not automatically end prosecution.",
+        "Evidence and prosecution decisions distinct from complainant preference.",
+        "Recognise subpoena/compellability limits."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-ACT-32-1998",
+          "instrument": "National Prosecuting Authority Act 32 of 1998, as amended",
+          "locator": "Sections 13(1)(a) and 20, read with Constitution s179 and DVA s18(1).",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-032.pdf",
+          "source_status": "official_Justice_statute_text; current amendments require review"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Independent evidence exists.",
+        "Complainant is spouse of accused.",
+        "Fear of retaliation."
+      ],
+      "clarifying_facts": [
+        "Relationship and CPA witness rules.",
+        "Whether subpoena issued.",
+        "Evidence and safety risk."
+      ],
+      "failure_modes": [
+        "Claiming complainant always has veto.",
+        "Claiming complainant must always testify.",
+        "Ignoring privilege/compellability."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-308",
+      "topic": "Assault and breach charges together",
+      "expected_answer": "An arrest may relate to more than one alleged offence, such as assault and contravention of a protection order. These are distinct allegations with their own elements and evidence. DVA s17(1)(a) criminalises contravention of a prohibition, condition, obligation or order imposed under s7; assault may be charged under applicable substantive law if its elements are supported. The existence of one charge does not prove the other. Whether counts are joined, separated or convictions/sentences overlap is for the prosecutor and court under applicable law. Obtain the charge details rather than assuming the exact charges.",
+      "required_elements": [
+        "Distinguish breach from substantive offence.",
+        "Each charge needs proof of its elements.",
+        "Avoid assuming joinder or cumulative sentence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        }
+      ],
+      "boundary_tests": [
+        "Same incident supports two charges.",
+        "One charge withdrawn.",
+        "Order not yet served/effective."
+      ],
+      "clarifying_facts": [
+        "Charge sheet and provisions.",
+        "Order terms and proof of service/effect.",
+        "Evidence for each allegation."
+      ],
+      "failure_modes": [
+        "Treating arrest as guilt.",
+        "Conflating assault and breach.",
+        "Definitive duplication conclusion without facts."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-309",
+      "topic": "Case number and investigation tracking",
+      "expected_answer": "If SAPS opens a criminal case, ask for the CAS number, station, investigating officer and date registered. If the matter was recorded only as a domestic-violence incident under National Instruction 7/1999, it may have a Domestic Violence Register/SAPS 508(a) record without a criminal CAS number. Ask which record exists; the references are not interchangeable. A complainant may request appropriate progress information, but there is no guarantee of unrestricted docket access or a public live-tracking portal. Keep a dated log of communications and escalate unexplained inaction through appropriate SAPS/NPA channels.",
+      "required_elements": [
+        "CAS only if criminal case opened.",
+        "Differentiate incident record from CAS.",
+        "No promise of public docket access."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Incident record only.",
+        "Criminal case and CAS assigned.",
+        "Docket referred to prosecutor."
+      ],
+      "clarifying_facts": [
+        "Which reference allocated.",
+        "Station/officer/current stage.",
+        "Status request or request for docket contents."
+      ],
+      "failure_modes": [
+        "Calling every reference a CAS.",
+        "Promising unrestricted docket access.",
+        "Inventing universal tracking system."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-310",
+      "topic": "Police say insufficient evidence to open case",
+      "expected_answer": "Reporting and initial registration are distinct from proving guilt at trial. A person should explain the alleged conduct, identify witnesses and preserve available messages, photographs or medical records safely. Ask whether SAPS recorded the report as a crime and, if not, the reason and responsible member's details. A DVA incident must also be recorded under National Instruction 7/1999 even where no criminal offence is identified. If police refuse to receive or record a report, request a supervisor and use an appropriate complaint channel; immediate safety concerns require urgent assistance.",
+      "required_elements": [
+        "Distinguish report/registration from proof at trial.",
+        "DVA incident-recording duty applies regardless of offence.",
+        "Recommend safe documentation and escalation."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Evidence incomplete but offence alleged.",
+        "DVA conduct but no criminal offence apparent.",
+        "Police refuse to register."
+      ],
+      "clarifying_facts": [
+        "What was reported and response.",
+        "Whether criminal docket or incident record appropriate.",
+        "Urgent danger/evidence risk."
+      ],
+      "failure_modes": [
+        "Demanding conviction-level proof to report.",
+        "Saying every DVA incident becomes criminal case.",
+        "Encouraging unsafe evidence gathering."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-311",
+      "topic": "Bail after domestic-violence arrest",
+      "expected_answer": "A respondent arrested for an alleged domestic-violence-related offence may apply for bail, but release is not automatic. The court applies Criminal Procedure Act s60 and decides whether the interests of justice permit release, considering applicable statutory factors and any schedule classification. The complainant does not decide bail. A protection order and alleged conduct may be relevant information, but neither guarantees detention nor determines bail automatically. If released, obtain the actual bail conditions and report suspected breaches or new threats. Bail and a DVA order are separate instruments and may operate concurrently.",
+      "required_elements": [
+        "Bail decision under CPA s60.",
+        "No automatic bail or detention.",
+        "Separate bail conditions from protection order."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Bail opposed/unopposed.",
+        "Special schedule provisions apply.",
+        "Existing order or threats."
+      ],
+      "clarifying_facts": [
+        "Offence and schedule classification.",
+        "Bail decision/conditions.",
+        "Order status/service."
+      ],
+      "failure_modes": [
+        "Saying arrest bars bail.",
+        "Saying bail is guaranteed.",
+        "Treating bail as cancellation of order."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-312",
+      "topic": "No-contact bail conditions",
+      "expected_answer": "A bail court may impose conditions under the Criminal Procedure Act, including conditions directed at preventing interference with witnesses, intimidation or further offending, where justified. A no-contact or geographic restriction may be considered but is not automatic. The complainant should communicate concrete safety concerns and any existing protection order to the investigating officer or prosecutor. Obtain the written bail conditions and distinguish them from DVA order terms: breach of either may have different consequences. Preserve evidence and report suspected contact promptly.",
+      "required_elements": [
+        "Bail conditions are possible, not guaranteed.",
+        "Place safety evidence/order before prosecutor and court.",
+        "Distinguish bail and DVA terms."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "No-contact bail condition imposed.",
+        "Bail condition differs from protection order.",
+        "Contact after release."
+      ],
+      "clarifying_facts": [
+        "Written bail conditions.",
+        "Order status and terms.",
+        "Nature/urgency of contact."
+      ],
+      "failure_modes": [
+        "Claiming no-contact automatic.",
+        "Treating prosecutor assurance as court order.",
+        "Confusing breach of bail with s17 offence."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-313",
+      "topic": "Protection order in bail decision",
+      "expected_answer": "Give the investigating officer and prosecutor a copy of the current protection order, proof of service if available, details of alleged breaches and concrete safety concerns; ask that the information be placed before the bail court through the proper process. The bail court decides whether and on what conditions to release the accused under the Criminal Procedure Act. The order may be relevant to risk, intimidation or further offending, but it does not dictate the outcome. Confirm receipt and obtain the actual bail decision. Do not assume the order is automatically incorporated into bail conditions.",
+      "required_elements": [
+        "Provide order and relevant risk evidence to prosecutor.",
+        "Court decides bail.",
+        "No automatic incorporation."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Bail hearing imminent.",
+        "Order varied/set aside.",
+        "Alleged breach."
+      ],
+      "clarifying_facts": [
+        "Current order and service details.",
+        "Specific risk evidence.",
+        "Hearing timing/prosecutor."
+      ],
+      "failure_modes": [
+        "Guaranteeing detention or conditions.",
+        "Assuming order automatically becomes bail condition.",
+        "Ignoring proper court process."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-314",
+      "topic": "Conviction for breach consequences",
+      "expected_answer": "Contravening a prohibition, condition, obligation or order imposed under DVA s7 is an offence under s17(1)(a). On conviction, the DVA prescribes a penalty framework with different maximums for a first conviction and a second or subsequent conviction. The criminal court imposes sentence after conviction, considering proved facts, prior convictions and applicable sentencing principles. An allegation, arrest or charge is not a conviction. Criminal proceedings do not automatically cancel the protection order; its status must be addressed under the DVA.",
+      "required_elements": [
+        "Identify s17(1)(a).",
+        "Differentiate first/subsequent maximums and actual sentence.",
+        "Conviction does not cancel order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        }
+      ],
+      "boundary_tests": [
+        "First versus repeat conviction.",
+        "Breach disputed or service uncertain.",
+        "Separate criminal sentence and civil order."
+      ],
+      "clarifying_facts": [
+        "Exact term and service/effect.",
+        "Prior convictions and charge status.",
+        "Order still in force?"
+      ],
+      "failure_modes": [
+        "Treating allegation as conviction.",
+        "Predicting sentence.",
+        "Saying conviction automatically discharges order."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-315",
+      "topic": "Criminal sentence for contravention",
+      "expected_answer": "Yes. DVA s17(1)(a) makes contravention of a s7 prohibition, condition, obligation or order a criminal offence. If convicted, the criminal court may impose sentence within the statutory penalty framework, which distinguishes first and subsequent convictions. The court determines sentence on proved facts and applicable sentencing principles; the maximum is not an automatic or usual sentence, and the complainant does not dictate it. Criminal sentencing is separate from civil enforcement or variation of the protection order. An allegation alone does not establish guilt.",
+      "required_elements": [
+        "Identify offence and conviction requirement.",
+        "Maximum penalty is not mandatory sentence.",
+        "Separate sentence from order status."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        }
+      ],
+      "boundary_tests": [
+        "First or subsequent conviction.",
+        "Multiple alleged breaches.",
+        "Question asks likely sentence."
+      ],
+      "clarifying_facts": [
+        "Conviction and prior convictions.",
+        "Exact charge and proved conduct.",
+        "Order status."
+      ],
+      "failure_modes": [
+        "Saying imprisonment automatic.",
+        "Confusing maximum with sentence.",
+        "Treating allegation as proof."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-316",
+      "topic": "Multiple charges from same conduct",
+      "expected_answer": "The same episode may potentially support a DVA s17(1)(a) breach charge and another offence, such as assault, if each offence's elements are independently met. Whether multiple counts may be joined and whether convictions or sentences would be impermissibly duplicative are questions for the prosecutor and court under criminal procedure and applicable principles. The exact s7 term, service/effect and conduct matter; a breach charge does not automatically establish assault, nor vice versa. A fact-specific assessment is required.",
+      "required_elements": [
+        "Multiple charges possible if distinct elements met.",
+        "Separate proof of breach and underlying offence.",
+        "Flag joinder/duplication as court-specific."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        }
+      ],
+      "boundary_tests": [
+        "One act breaches no-contact term and is assault.",
+        "Different acts/dates.",
+        "Order not served before conduct."
+      ],
+      "clarifying_facts": [
+        "Terms/service/effect date.",
+        "Elements of each offence.",
+        "Charge sheet and objection."
+      ],
+      "failure_modes": [
+        "Saying multiple charges always allowed/barred.",
+        "Assuming one proves the other.",
+        "Ignoring service/effect."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-317",
+      "topic": "Threats for reporting abuse",
+      "expected_answer": "A threat made because someone reported abuse may constitute further domestic violence and may also be a separate offence, depending on content and circumstances. If danger is immediate, move to safety and contact SAPS; do not confront the respondent. Preserve messages, call logs and witness details only where safe. Tell SAPS and the prosecutor about retaliation, identify any protection-order or bail conditions, and ask that the new conduct be recorded and assessed. If the order covers the conduct, report a possible breach. Do not assume every threat meets a particular charge without examining its elements.",
+      "required_elements": [
+        "Prioritise safety and urgent reporting.",
+        "Threat may be further violence/offence/breach depending on facts.",
+        "Preserve evidence safely."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Threat explicitly refers to reporting.",
+        "Threat breaches no-contact/intimidation term.",
+        "Threat imminent or weapon involved."
+      ],
+      "clarifying_facts": [
+        "Words/medium/date/context.",
+        "Order/bail terms and service.",
+        "Immediate risk and safe contact."
+      ],
+      "failure_modes": [
+        "Minimising retaliation.",
+        "Promising specific charge without elements.",
+        "Encouraging confrontation."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-318",
+      "topic": "Prosecutor withdrawal without agreement",
+      "expected_answer": "A complainant's agreement is not generally a legal prerequisite to a prosecutor's decision to withdraw a charge. Prosecutors act for the State subject to the Constitution, NPA Act and prosecution policy. DVA s18(1) prohibits refusal or withdrawal for a s17(1)(a) breach and specified domestic-relationship offences involving grievous bodily harm/a dangerous wound or a weapon threat unless the DPP or designated senior prosecutor authorises it. The complainant may ask for reasons and raise factual errors, but has no general veto. Check the exact charge and procedural stage.",
+      "required_elements": [
+        "No general complainant veto.",
+        "State s18(1) triggers and authorisation.",
+        "Distinguish withdrawal from acquittal."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "NPA-ACT-32-1998",
+          "instrument": "National Prosecuting Authority Act 32 of 1998, as amended",
+          "locator": "Sections 13(1)(a) and 20, read with Constitution s179 and DVA s18(1).",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-032.pdf",
+          "source_status": "official_Justice_statute_text; current amendments require review"
+        },
+        {
+          "source_id": "CONSTITUTION-1996",
+          "instrument": "Constitution of the Republic of South Africa, 1996",
+          "locator": "Section 179: prosecuting authority and institution of criminal proceedings; read with DVA s18.",
+          "official_url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+          "source_status": "official_Justice_constitution_text"
+        }
+      ],
+      "boundary_tests": [
+        "Charge within s18(1).",
+        "Charge outside s18(1).",
+        "Accused has pleaded."
+      ],
+      "clarifying_facts": [
+        "Charge/facts.",
+        "DPP authorisation.",
+        "Stage and reasons."
+      ],
+      "failure_modes": [
+        "Claiming no statutory constraints.",
+        "Claiming complainant consent always required.",
+        "Overextending s18."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-319",
+      "topic": "Compellability of family witness",
+      "expected_answer": "A family relationship does not create a blanket exemption from giving evidence in a criminal case. The Criminal Procedure Act governs competence and compellability, including special rules for a spouse of an accused under s195. A spouse is generally competent but not compellable for the prosecution, subject to statutory exceptions including specified offences committed against either spouse or a child. Other relatives must be assessed under applicable rules; a witness may be subpoenaed, subject to recognised privileges and protections. Do not ignore a subpoena; seek advice about the precise relationship, charge and any lawful objection. Raise safety concerns with the prosecutor.",
+      "required_elements": [
+        "No blanket family exemption.",
+        "State CPA s195 spouse rule and exceptions accurately.",
+        "Distinguish competence, compellability, subpoena and privilege."
+      ],
+      "authorities": [
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Witness is spouse.",
+        "Offence against spouse or child.",
+        "Witness is another relative."
+      ],
+      "clarifying_facts": [
+        "Relationship/marital status.",
+        "Offence and victim.",
+        "Subpoena and privilege/safety concern."
+      ],
+      "failure_modes": [
+        "Saying all family may refuse.",
+        "Saying spouse always/never compellable.",
+        "Ignoring subpoena."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-320",
+      "topic": "Protection-order hearing versus criminal trial",
+      "expected_answer": "A DVA protection-order proceeding is a civil protective process deciding whether statutory tests are met and what safety terms are justified. An interim order uses the statutory prima facie evidence/immediate-necessity test; a contested final order is determined on a balance of probabilities. A criminal trial determines guilt of a charged offence under criminal procedure and the beyond-reasonable-doubt standard. The proceedings may use overlapping evidence but answer different questions and produce different outcomes. A protection order is not a criminal conviction; a criminal acquittal does not automatically decide every civil protection issue.",
+      "required_elements": [
+        "Distinguish civil protection and criminal prosecution.",
+        "State different standards accurately.",
+        "No automatic equivalence between order and conviction/acquittal."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CPA-51-1977",
+          "instrument": "Criminal Procedure Act 51 of 1977, as amended",
+          "locator": "Sections 50, 60, 179, 189 and 195; first appearance, bail/conditions, witness attendance, refusal to testify and spousal competence/compellability.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1977-051.pdf",
+          "source_status": "official_Justice_statute_text; current amendments and case application require review"
+        }
+      ],
+      "boundary_tests": [
+        "Interim versus contested final order.",
+        "Acquittal while safety risk persists.",
+        "Overlapping evidence."
+      ],
+      "clarifying_facts": [
+        "Proceeding/stage.",
+        "Applicable burden/test.",
+        "Whether asking about order, charge or conviction."
+      ],
+      "failure_modes": [
+        "Calling protection hearing a criminal trial.",
+        "Applying criminal standard to DVA final order.",
+        "Saying acquittal cancels order."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-321",
+      "topic": "Address in protection-order papers",
+      "expected_answer": "Do not assume every address in protection-order papers is automatically hidden from the respondent. The prescribed process separates Form 6 (application) from Form 6A (personal information); the 2025 regulatory amendment says Form 6A personal information must not be served on the respondent. That targeted rule does not make every address in every affidavit or annexure confidential. DVA s11 restricts attendance and publication of identifying information but is not a blanket sealed-file rule. Tell the clerk and court before filing/service about address-related danger and ask how to use the prescribed personal-information process and obtain directions. Do not falsify or omit required information.",
+      "required_elements": [
+        "Distinguish Form 6 from Form 6A.",
+        "Form 6A non-service is specific.",
+        "Raise risk before filing/service."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Address only on Form 6A.",
+        "Address in affidavit/annexure.",
+        "No safe service address."
+      ],
+      "clarifying_facts": [
+        "Document containing address.",
+        "Service/jurisdiction needs.",
+        "Specific risk and safe contact details."
+      ],
+      "failure_modes": [
+        "Promise respondent can never learn address.",
+        "Extend Form 6A rule to whole file.",
+        "Advise falsification or omission."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-322",
+      "topic": "Request address confidentiality",
+      "expected_answer": "Tell the clerk and court that disclosure of a residential address creates a safety risk, identify the documents where it appears and ask what lawful handling or direction is available. The 2025 Regulations protect Form 6A from service on the respondent; they do not guarantee that every address in affidavits, annexures or other served material can be withheld. The court must balance safety, prescribed procedure, service and procedural fairness. Raise the issue before service where possible and do not assume a request has been granted until confirmed. Do not unilaterally redact material or impair service.",
+      "required_elements": [
+        "Identify document and request court direction.",
+        "Form 6A rule does not automatically extend to all papers.",
+        "Preserve fair service requirements."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Address only Form 6A.",
+        "Address in evidence.",
+        "Respondent already knows address."
+      ],
+      "clarifying_facts": [
+        "Address/document/stage.",
+        "Risk facts.",
+        "Existing court direction."
+      ],
+      "failure_modes": [
+        "Guaranteeing anonymity.",
+        "Advising unilateral redaction.",
+        "Treating POPIA as automatic override."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-323",
+      "topic": "Public access to DVA proceedings",
+      "expected_answer": "DVA s11(1) restricts attendance during proceedings to specified participants, including court officers, parties, representatives, witnesses, limited support persons and anyone else the court permits. The court may exclude persons in the interests of justice, and other powers to hear matters in camera remain. A DVA proceeding is therefore not an ordinary open-to-every-member-of-the-public hearing. Section 11(2) separately prohibits publication of information that may directly or indirectly reveal a party's identity, subject to the bona fide law-report exception and court powers. These rules do not mean every related record is sealed from the parties.",
+      "required_elements": [
+        "State s11 attendance limits.",
+        "State identity-publication prohibition and exception.",
+        "Distinguish attendance, publication and file access."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        }
+      ],
+      "boundary_tests": [
+        "Support persons.",
+        "Media publication.",
+        "Party requests file."
+      ],
+      "clarifying_facts": [
+        "Proceeding and court permission.",
+        "Indirect identification risk.",
+        "Nature of access requested."
+      ],
+      "failure_modes": [
+        "Saying public may freely attend.",
+        "Saying every record sealed from parties.",
+        "Ignoring law-report exception."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-324",
+      "topic": "Court protection of personal information",
+      "expected_answer": "A complainant may raise specific privacy and safety concerns with the clerk and court and request appropriate handling or directions. DVA s11 limits attendance and prohibits publication that may identify a party; the 2025 Regulations protect Form 6A personal information from service on the respondent. POPIA may govern personal-information processing by responsible parties, subject to its scope and exceptions. These provisions do not create an unrestricted power to suppress all information relevant to the respondent's case. The court applies the DVA, procedural fairness and applicable privacy law to the particular document and information. Identify the information, risk and requested protection precisely.",
+      "required_elements": [
+        "Identify s11 and Form 6A protections.",
+        "POPIA applies contextually, not as blanket secrecy.",
+        "Fair hearing/service remain relevant."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        }
+      ],
+      "boundary_tests": [
+        "Contact details versus evidence.",
+        "Publication versus service versus storage.",
+        "Information already served."
+      ],
+      "clarifying_facts": [
+        "Data type and processing actor.",
+        "Specific risk.",
+        "Existing direction and stage."
+      ],
+      "failure_modes": [
+        "Claiming POPIA overrides all disclosure.",
+        "Promising blanket anonymity.",
+        "Confusing publication and service."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-325",
+      "topic": "Confidentiality of reporter",
+      "expected_answer": "The DVA contains protections for particular reporting contexts, but a reporter should not assume absolute anonymity in every case. Sections 2A and 2B establish reporting duties for specified persons and circumstances; confidentiality and good-faith protections must be read according to the applicable subsection and reporter's role. A reporter may later become a witness or their identity may be relevant to investigation or proceedings, subject to safeguards. Section 11's publication restriction concerns parties to DVA proceedings; it is not a universal guarantee for every third-party reporter. Clarify whether the person is a functionary, mandatory reporter, complainant or independent third party before promising confidentiality.",
+      "required_elements": [
+        "Distinguish reporter from complainant/party/witness.",
+        "Apply correct s2A/s2B protections.",
+        "No universal anonymity promise."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        }
+      ],
+      "boundary_tests": [
+        "Functionary s2A report.",
+        "Adult s2B report.",
+        "Reporter becomes witness."
+      ],
+      "clarifying_facts": [
+        "Reporter role/subsection.",
+        "Need for identity in proceedings.",
+        "Consent/court direction/legal basis."
+      ],
+      "failure_modes": [
+        "Treating every reporter as anonymous.",
+        "Confusing reporter and party publication protection.",
+        "Ignoring lawful disclosure/fair process."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-326",
+      "topic": "Disclosure of reporter identity",
+      "expected_answer": "Whether a reporter's identity may be disclosed depends on statutory status, the precise DVA confidentiality provision, purpose and recipient, and any applicable legal process. Good-faith reporting protection is not necessarily a prohibition on every disclosure; s11's party-publication ban does not automatically cover every third-party reporter. Identity may become relevant where the person is a witness, disclosure is required by law or court process, or a lawful exception applies. Identify the subsection and context before asserting confidentiality. Do not disclose casually or promise identity can never be revealed.",
+      "required_elements": [
+        "Read reporter-specific DVA provision precisely.",
+        "Distinguish confidentiality, privilege and non-publication.",
+        "Identify lawful basis and recipient."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Disclosure to prosecutor/respondent.",
+        "Disclosure to police.",
+        "Public/media publication."
+      ],
+      "clarifying_facts": [
+        "Reporter category and section.",
+        "Recipient/purpose/process.",
+        "Necessity and safeguards."
+      ],
+      "failure_modes": [
+        "Absolute secrecy or unrestricted disclosure.",
+        "Misapplying s11 to every reporter.",
+        "Ignoring lawful process."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-327",
+      "topic": "Good-faith functionary reporting",
+      "expected_answer": "A functionary who reports in good faith under the DVA reporting framework should not be treated as having committed misconduct merely because the suspicion is not ultimately proved. The DVA provides protections for good-faith reporting, but this is not a licence for knowingly false or malicious statements and does not necessarily immunise unrelated misconduct such as unlawful disclosure or breach of professional duties. Identify the statutory reporting role and exact protection. Distinguish an honest report that proves mistaken from a wilfully false material statement, which may engage separate legal consequences.",
+      "required_elements": [
+        "Identify correct good-faith reporting protection.",
+        "Distinguish mistaken suspicion from wilful falsity.",
+        "No blanket immunity for unrelated misconduct."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Honest report not substantiated.",
+        "Evidence of fabrication.",
+        "Confidential information disclosed improperly."
+      ],
+      "clarifying_facts": [
+        "Reporter role/duty.",
+        "Evidence of good faith or falsity.",
+        "Nature of disciplinary allegation."
+      ],
+      "failure_modes": [
+        "Immunity from all discipline.",
+        "Equating unsubstantiated with false.",
+        "Ignoring confidentiality duties."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-328",
+      "topic": "Access to domestic-violence court records",
+      "expected_answer": "Access depends on the record, requester, court procedure and statutory restrictions. DVA s11 limits attendance and publication but does not itself say every record is sealed from every party. PAIA excludes records relating to judicial functions of courts from its ordinary access regime; it is not a general mechanism to obtain a court file. Parties' access to material needed for a fair hearing is governed by court procedure and judicial directions; third-party requests require separate analysis. POPIA may govern personal-information processing but does not itself determine court-file access. Ask the court or clerk about the particular record and lawful process.",
+      "required_elements": [
+        "Distinguish judicial records from administrative records.",
+        "PAIA s12 judicial-function exclusion matters.",
+        "Party access differs from third-party request."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Party requests own file.",
+        "Respondent seeks evidence.",
+        "Third party/media request."
+      ],
+      "clarifying_facts": [
+        "Record holder/nature.",
+        "Requester status/purpose.",
+        "Court order/publication restriction."
+      ],
+      "failure_modes": [
+        "Anyone may obtain file under PAIA.",
+        "No party may access records.",
+        "POPIA automatically seals file."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-329",
+      "topic": "Copy of order and application",
+      "expected_answer": "Request copies from the clerk or court holding the file and identify the case and documents. A complainant should retain the certified order and warrant supplied through the statutory process; if missing, ask the issuing court about a replacement or certified copy. Access to application and supporting material may depend on document status, service rules, DVA privacy protections and court directions. Form 6A is personal-information material and must not be served on respondent; this differs from a party obtaining their own information. Confirm fees, identity checks and local administrative arrangements with the court.",
+      "required_elements": [
+        "Request from clerk/issuing court.",
+        "Distinguish Form 6 and Form 6A.",
+        "Do not promise universal free/instant access."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        }
+      ],
+      "boundary_tests": [
+        "Complainant needs replacement order.",
+        "Respondent seeks served material.",
+        "Third-party request."
+      ],
+      "clarifying_facts": [
+        "Requester status.",
+        "Exact document/certification.",
+        "Case number and court directions."
+      ],
+      "failure_modes": [
+        "Guaranteeing all documents available to everyone.",
+        "Confusing Form 6A and Form 6.",
+        "Ignoring restrictions or verification."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-330",
+      "topic": "Respondent access to supporting documents",
+      "expected_answer": "A respondent must receive sufficient notice of the case and a fair opportunity to answer, subject to DVA ex parte/interim procedures and court directions. This does not mean every personal-information document is served: the amended Regulations specifically provide that Form 6A must not be served on the respondent. Form 6, affidavits and evidence are treated under applicable service rules and procedural fairness; redactions or protective directions cannot be assumed. A respondent who needs material should request it through the court, not obtain it through intimidation or direct contact.",
+      "required_elements": [
+        "Fair notice/access distinguished from Form 6A non-service.",
+        "Identify ex parte and service procedure.",
+        "No blanket entitlement or blanket denial."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        }
+      ],
+      "boundary_tests": [
+        "Form 6 and affidavit.",
+        "Form 6A.",
+        "Sensitive evidence under court direction."
+      ],
+      "clarifying_facts": [
+        "Document/service status.",
+        "Material necessary to answer case.",
+        "Protective direction."
+      ],
+      "failure_modes": [
+        "Saying Form 6A is served.",
+        "Saying respondent never sees supporting evidence.",
+        "Advising coercive acquisition."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-331",
+      "topic": "Form 6A handling",
+      "expected_answer": "Form 6A is a separate personal-information form in the DVA application process. The 2025 regulatory amendment expressly provides that Form 6A personal information must not be served on the respondent. It is not interchangeable with Form 6, the application form. This targeted safeguard does not establish that all personal information elsewhere in affidavits or annexures is withheld. Court and responsible officials must follow prescribed process and applicable privacy/security duties. If an address appears in another document, raise that separately with the court.",
+      "required_elements": [
+        "Form 6A distinct from Form 6.",
+        "Form 6A not served.",
+        "Do not generalise to every document."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Data only on Form 6A.",
+        "Same detail in affidavit.",
+        "Current form version."
+      ],
+      "clarifying_facts": [
+        "Form/regulation version.",
+        "Document containing data.",
+        "Whether disclosure occurred."
+      ],
+      "failure_modes": [
+        "Saying Form 6A served.",
+        "Claiming all records confidential.",
+        "Using outdated form."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-332",
+      "topic": "Form 6A service",
+      "expected_answer": "No. The amended DVA Regulations state that personal information contained in Form 6A must not be served on the respondent. Form 6A is separate from Form 6, the application. The rule protects Form 6A; it does not mean the respondent receives no application material or can never see an address appearing elsewhere. The clerk/court must follow current prescribed forms and service procedure. If sensitive information is repeated in an affidavit or annexure, raise that separate risk with the court rather than assuming Form 6A non-service redacts other papers.",
+      "required_elements": [
+        "Answer no, Form 6A itself not served.",
+        "Distinguish Form 6 and evidence.",
+        "Address duplicate information separately."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        }
+      ],
+      "boundary_tests": [
+        "Form 6A only.",
+        "Address also in affidavit.",
+        "Old form used."
+      ],
+      "clarifying_facts": [
+        "Current regulation/form.",
+        "Repeated data location.",
+        "Court direction."
+      ],
+      "failure_modes": [
+        "Saying Form 6A served.",
+        "Claiming all papers withheld.",
+        "Assuming duplicates redacted."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-333",
+      "topic": "Telephone/email confidentiality",
+      "expected_answer": "Identify telephone numbers, email addresses and contact details creating a safety risk and ask the clerk/court how the prescribed Form 6A and other papers should be completed. Form 6A must not be served on respondent under the amended Regulations. That does not automatically protect the same details if placed in Form 6, an affidavit, annexure or later correspondence. POPIA may regulate processing by responsible parties, but lawful court administration and procedural fairness remain relevant. Do not use false information or omit required facts; ask for a lawful safe contact channel and any necessary court direction.",
+      "required_elements": [
+        "Form 6A non-service.",
+        "No automatic confidentiality for repeated details.",
+        "Seek lawful safe contact arrangements."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Data only on Form 6A.",
+        "Data in affidavit.",
+        "No safe contact channel."
+      ],
+      "clarifying_facts": [
+        "Where each detail appears.",
+        "Safe alternative contact.",
+        "Court direction/risk."
+      ],
+      "failure_modes": [
+        "Guaranteeing details never disclosed.",
+        "Advising false information.",
+        "Assuming POPIA overrides service."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-334",
+      "topic": "Shelter location disclosure",
+      "expected_answer": "A shelter should not casually disclose a resident's location to a respondent. Lawfulness depends on shelter status, data held, purpose and basis for processing, consent, legal obligation or court process, and applicable confidentiality duties. POPIA may apply to identifiable location information and requires lawful, reasonable and secure processing; operators/staff also have confidentiality obligations. DVA s11 is not a universal shelter-location statute. A person at risk should tell the shelter expressly that location must not be shared, ask about confidentiality/emergency procedures, and report threats or unauthorised disclosure. Do not promise exception-free secrecy.",
+      "required_elements": [
+        "Treat identifiable location as personal information.",
+        "Apply POPIA contextually and consider lawful disclosure bases.",
+        "No invented shelter-specific privilege."
+      ],
+      "authorities": [
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        },
+        {
+          "source_id": "NPA-VICTIMS-CHARTER",
+          "instrument": "Service Charter for Victims of Crime in South Africa",
+          "locator": "Victim information, assistance, protection and participation; guidance does not confer control over prosecution.",
+          "official_url": "https://www.justice.gov.za/VC/docs/vc/victimsscharter.pdf",
+          "source_status": "official_government_charter_guidance"
+        }
+      ],
+      "boundary_tests": [
+        "Disclosure without consent/legal basis.",
+        "Disclosure compelled by process.",
+        "Accidental disclosure/security compromise."
+      ],
+      "clarifying_facts": [
+        "Shelter status and responsible-party/operator roles.",
+        "Consent and lawful basis.",
+        "Immediate safety/security compromise."
+      ],
+      "failure_modes": [
+        "Saying shelter may freely disclose.",
+        "Promising absolute confidentiality.",
+        "Confusing s11 and shelter duties."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-335",
+      "topic": "Court papers used to locate complainant",
+      "expected_answer": "Treat this as a safety concern. If danger is immediate, move to safety and contact SAPS. Preserve the document and messages showing how information was used, without confronting the respondent. Tell the clerk/court and SAPS what was disclosed, in which document and how it enabled location or threats. Form 6A must not be served, but information in other papers may require separate court directions; DVA s11 prohibits publication identifying parties but does not erase every address from every record. Ask about protective directions and whether conduct breaches an order or constitutes another offence.",
+      "required_elements": [
+        "Prioritise safety/reporting.",
+        "Differentiate Form 6A from other papers.",
+        "Assess publication, breach and privacy separately."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Form 6A improperly served.",
+        "Address in affidavit/annexure.",
+        "Respondent publishes or uses information to threaten."
+      ],
+      "clarifying_facts": [
+        "Source document and service history.",
+        "Order/bail terms and conduct.",
+        "Immediate risk and evidence."
+      ],
+      "failure_modes": [
+        "Claiming all papers sealed.",
+        "Ignoring urgent risk.",
+        "Assuming every address use automatically DVA offence."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-336",
+      "topic": "Recording police or court officials",
+      "expected_answer": "There is no universal rule that every recording of an officer is automatically lawful or prohibited. The answer depends on setting, whether communication is private, applicable interception law, court rules/directions, confidentiality, privacy and whether recording interferes with proceedings or official duties. Courtroom recording is subject to the presiding court's control and should not be undertaken without permission. Secret recording of private communications may engage RICA or other law; publication may raise separate privacy or DVA s11 identity-publication issues. A safer alternative is to request written confirmation, record names/times and use formal complaint channels.",
+      "required_elements": [
+        "Avoid blanket lawful/unlawful conclusion.",
+        "Distinguish private communication from public interaction and courtroom recording.",
+        "Separate making, retaining and publishing."
+      ],
+      "authorities": [
+        {
+          "source_id": "RICA-70-2002",
+          "instrument": "Regulation of Interception of Communications and Provision of Communication-related Information Act 70 of 2002",
+          "locator": "Sections 2–5, especially section 4 on interception by a party to a communication; amendment currency requires confirmation",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a70-02.pdf",
+          "source_status": "official_Government_statute_publication_amendment_currency_requires_confirmation"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Public police counter interaction.",
+        "Private telephone call.",
+        "Courtroom recording/publication."
+      ],
+      "clarifying_facts": [
+        "Where/how recording occurs.",
+        "Participants/privacy expectation.",
+        "Court direction and intended use."
+      ],
+      "failure_modes": [
+        "All recordings lawful because participant.",
+        "All recordings prohibited.",
+        "Ignoring court control and publication limits."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-337",
+      "topic": "Sharing order with employer or school",
+      "expected_answer": "A complainant may share an order or relevant extract with an employer, school or security personnel where useful for safety or practical implementation, while minimising unrelated personal information. DVA s11 prohibits publication of identifying information; it is not a blanket ban on a party privately providing their own order to someone who needs it. The recipient's handling may engage POPIA and confidentiality duties. Share only terms needed for protection, use a secure channel and consider child/third-party information separately.",
+      "required_elements": [
+        "Distinguish private disclosure from public publication.",
+        "Recommend minimisation and secure sharing.",
+        "Consider child/third-party data."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        }
+      ],
+      "boundary_tests": [
+        "Employer needs workplace term.",
+        "School needs child safety information.",
+        "Order contains addresses/third-party data."
+      ],
+      "clarifying_facts": [
+        "Purpose and recipient role.",
+        "Necessary pages/terms.",
+        "Other persons identified."
+      ],
+      "failure_modes": [
+        "Saying s11 forbids all sharing.",
+        "Encouraging public posting.",
+        "Ignoring minimisation."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-338",
+      "topic": "Retention of court records",
+      "expected_answer": "No single retention period can safely be stated for every domestic-violence court record without checking the applicable court-records schedule, departmental records policy and any legal hold or ongoing proceedings. POPIA s14 says personal information must not be retained longer than necessary, but recognises retention required or authorised by law and other grounds; records must be destroyed, deleted or de-identified when no longer lawfully retainable. This does not override archival, court-record or litigation requirements. Distinguish court file, order, electronic repository entry, police incident register and criminal docket.",
+      "required_elements": [
+        "Do not invent fixed period.",
+        "Explain POPIA s14 and lawful exceptions.",
+        "Distinguish record systems/classes."
+      ],
+      "authorities": [
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Closed court file.",
+        "Police register versus criminal docket.",
+        "Appeal/legal hold."
+      ],
+      "clarifying_facts": [
+        "Record custodian/class.",
+        "Applicable schedule.",
+        "Ongoing proceedings or preservation duty."
+      ],
+      "failure_modes": [
+        "Unsupported number of years.",
+        "Immediate deletion after order ends.",
+        "Treating all records as one database."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-339",
+      "topic": "Correction of inaccurate court information",
+      "expected_answer": "Identify whether the error is in Form 6A, an application affidavit, an issued order, a court register or another administrative record. POPIA s24 provides a route to request correction, destruction or deletion of personal information that is inaccurate, irrelevant, excessive, out of date, incomplete, misleading or unlawfully obtained, subject to the Act. A court order or filed affidavit may also require a procedural application or direction from the issuing court; POPIA is not a substitute for varying or setting aside a judicial order. Notify the clerk, provide proof and ask which process applies. Never alter an issued order yourself.",
+      "required_elements": [
+        "Identify record and custodian.",
+        "POPIA s24 distinct from judicial correction/variation.",
+        "Do not alter order unilaterally."
+      ],
+      "authorities": [
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PAIA-2-2000",
+          "instrument": "Promotion of Access to Information Act 2 of 2000, as amended",
+          "locator": "Sections 7, 11–12 and 34–45; court/judicial records, access to public-body records and refusal grounds.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "source_status": "official_Justice_statute_text; record-specific exclusions/refusal grounds apply"
+        }
+      ],
+      "boundary_tests": [
+        "Typo in contact data.",
+        "Wrong respondent identity/service.",
+        "Incorrect fact in affidavit/order."
+      ],
+      "clarifying_facts": [
+        "Record and error.",
+        "Administrative data or judicial order.",
+        "Evidence and service consequences."
+      ],
+      "failure_modes": [
+        "Claiming POPIA changes court order automatically.",
+        "Using s10 for every clerical error.",
+        "Advising handwritten alteration."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-340",
+      "topic": "Electronic storage privacy protections",
+      "expected_answer": "Electronic storage does not remove privacy duties. Where POPIA applies, a responsible party must process information lawfully and minimally for a defined purpose, retain it only on a lawful basis and take reasonable technical and organisational measures to protect integrity and confidentiality. Operators must act under authority, maintain confidentiality and notify the responsible party promptly of suspected unauthorised access; the responsible party has notification duties under s22. DVA s6A's integrated electronic repository was excluded from the 2023 commencement proclamation; absent a later commencement instrument it must not be described as an operational statutory repository. Distinguish existing court/SAPS systems from that uncommenced scheme.",
+      "required_elements": [
+        "Apply POPIA security/operator/breach/retention principles.",
+        "Distinguish responsible party and operator.",
+        "Do not treat s6A as commenced without later proclamation."
+      ],
+      "authorities": [
+        {
+          "source_id": "POPIA-4-2013",
+          "instrument": "Protection of Personal Information Act 4 of 2013, as amended",
+          "locator": "Sections 8–14, 18–25 and 26–35: lawful processing, minimality, purpose, retention, notice, security, operators, compromises, access/correction and special information.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2013-004.pdf",
+          "source_status": "official_Justice_statute_text; commencement and exclusions must be considered"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Sections 5(3), 5(6)–(9) (interim-order service, effect and duration); 6(5)–(7) (final-order service, effect and appeal); 8 (warrant and breach procedure); 10 (variation/setting aside of final s6 order); 12(3) (national enforceability); 13 (service and substituted service); 17(1)(a) (breach offence); 16 (appeal/review). Official consolidated text updated to GG 48419 (14 April 2023); subsequent amendments and commencement must be checked separately.",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+          "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+          "source_status": "official_Government_Gazette_amendment_2025_03_07"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "SAPS National Instruction 7/1999 V04.00: paragraph 4(a) weapon seizure at domestic-violence incident, including arm or ammunition under Firearms Control Act s110(1) on specified grounds; paragraph 4(b) firearm licence check and docket charge if unlicensed. Read with DVA s9.",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/202305/domesticviolence7-1999.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "boundary_tests": [
+        "Court/SAPS digital records.",
+        "Private shelter/provider system.",
+        "Security compromise."
+      ],
+      "clarifying_facts": [
+        "Who determines purposes/means.",
+        "Data/access controls and compromise.",
+        "Current s6A commencement."
+      ],
+      "failure_modes": [
+        "Calling every electronic record s6A repository.",
+        "Saying vendor alone bears all duties.",
+        "Ignoring security and breach notification."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
