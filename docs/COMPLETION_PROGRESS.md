@@ -3420,3 +3420,35 @@ Expanded the individual expected-answer specification set from ten to twenty cas
 - Updated the benchmark README with coverage and maturity limitations.
 
 **Status:** 20/400 individually specified; 380/400 remain category-profile-only. The new ten are marked provisional_primary_source_checked_legal_review_required. The close-relationship limb, particularly former co-residence after a relationship has ended, is deliberately not treated as settled by a simplistic rule. No independent legal-practitioner review is claimed.
+
+
+## 22 December 2026 — Expanded benchmark tranche DVAQ-021–DVAQ-060
+
+Responding to the need for larger working increments, the individual expected-answer specification batch size has been increased from 10 to 40 cases. Added 40 individual specifications in one tranche, expanding coverage from 20 to 60 cases (document version 0.3.0).
+
+### Coverage added
+
+- DVAQ-021–030: immediate threats, police attendance and duties, refusal to assist, mandatory/discretionary warrantless arrest, police entry under section 3A, medical/shelter assistance, officer misconduct and confidentiality/safe reporting.
+- DVAQ-031–040: application process, court jurisdiction, independence from criminal proceedings, legal representation, fees/costs, supporting evidence, urgent after-hours applications, electronic filing, third-party applicants and literacy/language assistance.
+- DVAQ-041–050: interim/final distinction, consideration timing, ex parte procedure, service/effectiveness, post-issuance process, non-appearance, withdrawal/non-attendance, final hearing, cross-examination protections and support persons.
+- DVAQ-051–060: prohibitions, electronic/no-contact terms, shared-residence exclusion, expenses/maintenance interface, weapons/firearms, territorial effect, service, arrest on issuance versus breach, breach response and indirect contact.
+
+### Statutory/source distinctions formalised
+
+The tranche was checked against the official DVA Amendment Act 14 of 2021 and the official 2022 Regulations plus the 7 March 2025 amendment. Important propositions encoded include:
+
+- Sections 3(1) and 3(2) are not interchangeable: discretionary arrest on reasonable suspicion of an offence under any law versus mandatory arrest at the scene on reasonable grounds to believe an offence containing an element of violence was committed.
+- Section 3A is a specific evidence-gathering entry power requiring a report of an offence containing physical violence and reasonable suspicion that an information-holder is inside; it is not a general entry/search authority.
+- Section 4 permits ex parte and electronic applications, and section 4(5) supplies the harm threshold for out-of-hours consideration. Section 12 has multiple jurisdictional connecting factors and no specific minimum period for residence/employment/study/business connections.
+- Section 5(2) interim relief requires prima facie evidence, harm and immediate necessity; an interim order takes effect on service of its existence and content. Section 6 distinguishes the prima facie non-appearance route after an interim order from the balance-of-probabilities hearing where no interim order was issued.
+- Sections 7–9 distinguish the range of court-imposed conditions, conditional exclusion from a shared residence, weapons seizure, and a warrant whose execution is suspended subject to compliance. A breach response under section 8 includes a statutory harm assessment and an alternative notice-to-appear route.
+- The 2025 Regulations require a separate Form 6A for personal information and expressly prohibit service of that form on the respondent. This prevents the benchmark from repeating obsolete Form 6 Part 2 handling.
+
+### Files and validation
+
+- Expanded the individual specification JSON to 60 cases, document version 0.3.0.
+- Expanded its JSON Schema to require exactly 60 cases and constrain IDs through DVAQ-060.
+- Updated the structural validator to require DVAQ-001–DVAQ-060 in canonical order, declared authority records, all case-specific fields and explicit legal-review gates.
+- Updated benchmark README and this progress ledger.
+
+**Maturity:** 60/400 individually specified; 340/400 remain category-profile-only. All 60 are `provisional_primary_source_checked_legal_review_required`. The DOJ FAQ is treated as secondary administrative guidance, not as primary law. Timing, local court practice and operational outcomes are not guaranteed. No independent South African legal-practitioner review is claimed.
