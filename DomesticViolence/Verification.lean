@@ -10173,4 +10173,39 @@ example :
         filedWithClerkInPrescribedManner := True } := by
   simp [Section4AExpiryReportDuty]
 
+
+/-- Section 4A(7): a monitoring direction must assign a member under the
+command of the station commander servicing the complainant's area. -/
+example :
+    Section4AMonitoringTermsCompliant
+      { stationCommanderServesComplainantArea := True
+        memberUnderStationCommand := True
+        periodSpecified := True
+        conditionsSpecified := True
+        electronicWellbeingContactsOrdered := True
+        regularResidenceVisitsAndPrivateCommunicationOrdered := False
+        entryActionIncludedInNotice := False
+        memberPreventedFromSeeingComplainant := False
+        entryToSeeAndCommunicatePrivately := False
+        forceUsedToOvercomeResistance := False
+        forceWithinReasonableNecessity := False } := by
+  simp [Section4AMonitoringTermsCompliant]
+
+/-- Section 4A(7): a member outside the station command cannot satisfy
+the monitoring direction, even where the other terms are complete. -/
+example :
+    ¬ Section4AMonitoringTermsCompliant
+      { stationCommanderServesComplainantArea := True
+        memberUnderStationCommand := False
+        periodSpecified := True
+        conditionsSpecified := True
+        electronicWellbeingContactsOrdered := True
+        regularResidenceVisitsAndPrivateCommunicationOrdered := False
+        entryActionIncludedInNotice := False
+        memberPreventedFromSeeingComplainant := False
+        entryToSeeAndCommunicatePrivately := False
+        forceUsedToOvercomeResistance := False
+        forceWithinReasonableNecessity := False } := by
+  simp [Section4AMonitoringTermsCompliant]
+
 end DomesticViolenceAct
