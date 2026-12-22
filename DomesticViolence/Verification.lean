@@ -5073,7 +5073,10 @@ example :
         sameDesignatedPersonAsFunctionary := True
         personBelongsToDesignatedClassOrCategory := True
         personEmployedByDesignatedClassOrCategoryOfEntities := False } := by
-  decide
+  intro hLinked
+  have hDate := hLinked.2.1
+  change 20230414 ≤ 20230413 at hDate
+  exact (by decide : ¬ 20230414 ≤ 20230413) hDate
 
 /-- A directly enumerated functionary cannot be re-labelled as an "other
 person" to bypass the statutory boundary in s 1(1)(b). -/
