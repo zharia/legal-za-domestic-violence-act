@@ -3558,3 +3558,10 @@ At the time of this entry, the workflow remained in progress installing headless
 ### Additional source anchoring — emergency contact and gender-sensitive service
 
 Added official source records for the SAPS mobile emergency number 112 and the Civilian Secretariat for Police Service's public guidance that a woman victim should be attended by a female police officer. DVAQ-121/122 now cite the SAPS source for 112; DVAQ-128 cites the Civilian Secretariat source. The female-officer point remains expressly classified as service guidance, not an unconditional statutory entitlement under the DVA. This closes the source gap between the answer text and the authority register.
+
+
+### Updated browser acceptance status
+
+Run 208 subsequently completed the full `validate-and-build` job successfully, including headless Chromium installation, browser-native tests, browser-local SLM contract tests, cross-runtime parity comparison, labelled retrieval evaluation, production artifact/provenance checks and exercising the built site in Chromium. No step failed. Its separate Pages deployment job remained queued when last checked.
+
+The follow-up source anchoring for SAPS 112 and Civilian Secretariat female-officer guidance, together with the validator diagnostic correction, is included in the later integrated Pages run 211. That run was pending behind run 208's deployment/concurrency group at the time of this update. Accordingly, the browser acceptance result is confirmed for run 208's integrated 140-case tranche; final CI for the latest source-registry refinements and deployment remains pending.
