@@ -2918,34 +2918,6 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 **Code commit:** `f65b8c4600791b33176727c8120deab721062064`. **CI:** exact-head Lean run [51043351530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51043351530) passed: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This final run includes the additional negative Gazette-publication regression. Earlier attempts exposed and corrected (i) the nested disjunction projection in `WholeAct.lean` (runs 51041913066 and 51041942631), and (ii) the concrete pre-commencement regression proof (runs 51042084833, 51042289771 and 51042576922). The final run is on the corrected code commit and includes all regression examples. A5 remains PARTIAL; A1/A2, A3 section 6A commencement, external-definition version intervals and independent South African legal review remain separate gates.
 
 
-### Browser assistant preview usability correction — 22 December 2026
+### Browser assistant preview usability correction — superseded 22 December 2026
 
-User-reported behaviour: the published page surfaced the warning that the corpus was not cleared for production legal use and then appeared to return no results. Inspection of `assistant/browser/search-client.mjs` confirmed that this warning is emitted alongside search responses and does not gate retrieval. The actual coverage limitation was insufficiently prominent: the current seed contains only DVA ss 2A, 2B and 3A, not the complete Act.
-
-**Correction committed directly to main:**
-- The page now describes itself as a search over included provisions, explicitly names the three-section corpus boundary, and distinguishes the legal-governance warning from a system/search error.
-- All included provision records are displayed immediately on load, so the page is useful before a query is entered.
-- An empty result now identifies the three-provision search scope, states that the complete Act is not yet indexed, and suggests the supported section references/terms.
-- Search remains enabled. No legal-review, production-use or currentness gate was weakened or bypassed.
-- Added a static-site regression assertion for the scope notice, enabled retrieval, initial provision listing and empty-result explanation.
-
-**Files:** `assistant/site/app.mjs`, `assistant/site/index.html`, `assistant/site/styles.css`, `assistant/site/tests/test_build_site.py`, `assistant/README.md`, and this deployment/progress documentation. The GitHub Pages workflow is validating the updated main-branch artifact; the public page is not considered updated until that run deploys successfully.
-
-**Remaining corpus limitation:** retrieval relevance is bounded by the three records. Broad Act-wide questions cannot be answered until the remaining statutory provisions and relevant source/provenance records are ingested, validated and indexed. This UI correction does not claim full-Act coverage or legal approval.
-
-
-### Full-Act corpus integration and search correction — 22 December 2026
-
-**User-reported defect:** the published assistant displayed the production-clearance warning and then yielded no useful results. The warning was not the retrieval gate; the substantive defect was that the default seed contained only ss 2A, 2B and 3A. That was inadequate for the requested assistant.
-
-**Implementation now committed directly to main:**
-- Added `assistant/corpus/seed/dva-full-act-comparison.json` with 37 searchable units, covering the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: enactment particulars/long title, preamble, arrangement, all numbered sections (including inserted sections), and Schedule.
-- Retained the three separately source-collated enacted records for ss 2A, 2B and 3A, including their existing Gazette and commencement provenance.
-- Added the SAFLII comparison transcription as an explicitly secondary source record. Comparison-derived units identify the 3 April 2024 text basis, use unknown effective-date/currentness boundaries, and carry explicit limitations.
-- Changed corpus validation, deterministic build, benchmark, resolver/search tests and GitHub Pages build defaults to the full-Act seed.
-- Updated the browser interface to list the complete indexed Act units, explain the secondary comparison basis and distinguish a zero lexical match from a missing corpus. The production/legal-review warning remains; search is not disabled.
-- Updated the deployment decision, implementation plan, repository baseline and assistant README to state the new coverage and legal-source boundary.
-
-**Important qualification:** this is full searchable coverage of the repository's 3 April 2024 secondary comparison transcription, not a certified operative consolidation. The A1 master collation remains open. Amendment markup, Gazette page-image comparison and effective intervals have not been fully reconciled across the Act. The corpus remains experimental, not independently reviewed and not currentness-certified. This work does not close A1/A2 or authorise production legal reliance.
-
-**Verification pending:** exact-head CI must validate the 38-unit seed, run Python/browser search and resolver tests, compare cross-runtime responses, and build the Pages artifact. The public URL is not considered updated until deployment succeeds and the deployed corpus manifest confirms the new corpus version and count.
+The earlier usability correction documented the three-provision preview and its explicit coverage warning. That interim state was superseded by the full-Act corpus integration recorded immediately above. The legal-governance warning remains, but the default assistant corpus now contains 37 searchable units. Do not use the historical three-provision description as the current product scope.
