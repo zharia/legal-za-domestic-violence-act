@@ -69,6 +69,9 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_SPECIFICATION.md` — specification for an optional browser-local, retrieval-grounded DVA assistant; architecture only, not yet implemented.
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_IMPLEMENTATION_PLAN.md` — dependency-ordered sprint plan, deliverables, acceptance gates and initial status for implementing the browser-local assistant.
+- `docs/assistant/REPOSITORY_BASELINE.md` — bounded repository/deployment reconnaissance, source-readiness inventory and initial corpus tranche rationale.
+- `assistant/corpus/schema/corpus.schema.json` — initial versioned corpus contract; schema validity is not legal verification.
+- `assistant/corpus/seed/dva-inserted-provisions.json` — source-collated candidate records for DVA sections 2A, 2B and 3A, with explicit temporal and legal-review limitations.
 - `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
 - `.github/workflows/lean.yml` — build and executable smoke check on relevant changes.
