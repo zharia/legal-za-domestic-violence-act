@@ -4850,6 +4850,98 @@ example :
   simp [IsDvaPeaceOfficer]
 
 
+/-! ## Section 1 service-actor qualifications ↔ sections 5 and 6 -/
+
+/-- Section 5 interim service consumes the selected section 13 actor's
+qualification rather than treating the packet's aggregate actor flag as proof. -/
+example (link : Section5InterimServiceDefinitionLink)
+    (h : Section5InterimServiceDefinitionLinkedCompliant link)
+    (hSheriff : link.actorQualification.service.actor = .sheriff) :
+    IsDvaSheriff link.actorQualification.sheriffQualification :=
+  section5_interim_service_sheriff_requires_statutory_qualification
+    link h hSheriff
+
+/-- Section 5 peace-officer service requires both the incorporated CPA
+qualification and identification by the court. -/
+example (link : Section5InterimServiceDefinitionLink)
+    (h : Section5InterimServiceDefinitionLinkedCompliant link)
+    (hPeaceOfficer : link.actorQualification.service.actor = .peaceOfficer) :
+    IsDvaPeaceOfficer link.actorQualification.peaceOfficerQualification ∧
+      link.actorQualification.peaceOfficerIdentifiedByCourt :=
+  section5_interim_service_peace_officer_requires_qualification_and_court_identification
+    link h hPeaceOfficer
+
+/-- A section 5 service record cannot qualify an unappointed sheriff merely
+by selecting the sheriff actor variant. -/
+example :
+    ¬ DvaServiceActorDefinitionLinkedCompliant
+      { service := {
+          actor := .sheriff
+          place := .residence
+          documentServedOnPersonAffected := True
+          serviceImmediate := True
+          prescribedManner := True }
+        clerkQualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        sheriffQualification := {
+          appointedUnderSheriffsActSection2 := False
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerQualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
+        peaceOfficerIdentifiedByCourt := True } := by
+  simp [DvaServiceActorDefinitionLinkedCompliant,
+    Section13ServiceCompliant, IsDvaSheriff]
+
+/-- Peace-officer qualification alone does not replace the statutory
+identification-by-the-court requirement in the s 5/6 service route. -/
+example :
+    ¬ DvaServiceActorDefinitionLinkedCompliant
+      { service := {
+          actor := .peaceOfficer
+          place := .residence
+          documentServedOnPersonAffected := True
+          serviceImmediate := True
+          prescribedManner := True }
+        clerkQualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        sheriffQualification := {
+          appointedUnderSheriffsActSection2 := False
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerQualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+        peaceOfficerIdentifiedByCourt := False } := by
+  simp [DvaServiceActorDefinitionLinkedCompliant,
+    Section13ServiceCompliant, IsDvaPeaceOfficer]
+
+/-- Section 6 final-order administration cannot omit the authorised service
+actor condition when all other administration duties are satisfied. -/
+example :
+    ¬ Section6FinalOrderAdministrationCompliant
+      { finalOrderIssued := True
+        originalOrderServedOnRespondentWithin48HoursOrAsSoonAsReasonablyPossible := True
+        servedByClerkSheriffOrIdentifiedPeaceOfficer := False
+        certifiedOrderAndOriginalWarrantServedOnComplainant := True
+        orderAndWarrantForwardedImmediatelyToChosenPoliceStation := True
+        finalOrderCaptured := True
+        warrantCaptured := True
+        respondentServiceReturnCaptured := True
+        complainantServiceReturnsCaptured := True } := by
+  simp [Section6FinalOrderAdministrationCompliant]
+
+/-- Section 6 keeps respondent and complainant service events distinct and
+requires the selected actor for each to meet its own statutory qualification. -/
+example (link : Section6FinalOrderServiceDefinitionLink)
+    (h : Section6FinalOrderServiceDefinitionLinkedCompliant link)
+    (hPeaceOfficer :
+      link.complainantServiceActor.service.actor = .peaceOfficer) :
+    IsDvaPeaceOfficer link.complainantServiceActor.peaceOfficerQualification ∧
+      link.complainantServiceActor.peaceOfficerIdentifiedByCourt :=
+  section6_final_order_service_complainant_peace_officer_qualified_and_identified
+    link h hPeaceOfficer
+
+
 /-! ## Section 1 electronic-disclosure definition ↔ section 5B gateway -/
 
 /-- A send by means of a qualifying electronic communications service is
