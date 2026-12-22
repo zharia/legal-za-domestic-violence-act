@@ -80,3 +80,22 @@ Record each finding with: device/browser, viewport, steps to reproduce, expected
 - **P3:** cosmetic inconsistency or minor refinement.
 
 A successful automated run establishes only that the tested UI paths and technical controls work against the current experimental corpus. It does not establish legal correctness or user satisfaction. Human usability feedback remains a separate acceptance input.
+
+
+## Search-result granularity correction — 22 December 2026
+
+The first human product walkthrough identified a core UX defect: a query such as `Harassment` was presented as a ranked list of whole provisions, with no visible term highlighting. That is insufficient for legal research because the user must locate the relevant definition or nested paragraph manually.
+
+The search-result renderer has now been changed to surface pinpoint statutory passages before offering the complete provision:
+
+- Quoted statutory definitions whose defined term matches the query are extracted through the next defined-term boundary, preserving their internal paragraph and subparagraph text.
+- Numbered clauses containing the query are extracted with their nested text, using the next same-level or higher-level marker as the boundary.
+- Query terms are highlighted in the extracted passage using DOM text nodes and `<mark>`, not interpolated HTML.
+- The full canonical provision remains available through a separate “Open full provision” action.
+- For a harassment query, the result set separately surfaces provisions that refer to “domestic violence”, because section 1 includes harassment within that defined category. These are explicitly labelled as general framework provisions and are not represented as express harassment clauses. The UI explains that applicability depends on wording, facts and legal interpretation.
+
+The new browser regression checks that the exact harassment definition is displayed, including representative internal limbs, that the term is highlighted, that section 1 clauses (f) and 1(2)(a) are surfaced, and that broader domestic-violence provisions are clearly distinguished from express harassment references.
+
+**Important limitation:** this is a first structural extraction pass over the repository's current provision text. The source corpus stores sections as whole provision units rather than a separately adjudicated hierarchy of subsections and paragraphs. Clause boundaries are therefore inferred from the transcribed numbering. The extraction must be tested against irregular numbering, amendment notes, tables and other statutory layouts before being treated as a general-purpose clause parser. The framework expansion is retrieval assistance, not a legal relevance determination.
+
+**Verification status:** implementation and browser regression are committed; the exact-head Pages workflow result is pending. Do not treat the new behaviour as deployed until the workflow passes and Pages deployment completes.
