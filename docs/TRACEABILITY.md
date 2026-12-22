@@ -1292,3 +1292,13 @@ The complete twelve-subsection insertion enacted by Act 14/2021 s 8 is collated 
 ## Section 6 source traceability — 20 December 2026
 
 DVA s 6 is linked to `source/section-6-exact-gazette-collation.md`: Act 14 of 2021 s 11, GG 45824 printed pp. 40 and 42, effective 14 April 2023. The collation distinguishes the s 5(3) prima-facie no-appearance route from the s 5(4) balance-of-probabilities hearing route, the separate complainant non-appearance paths, the protected-questioning conditions, service/repository duties and service-based effectiveness. It preserves the duplicated inner paragraph labels in s 6(3)(b) because they appear in the Gazette. This establishes source provenance and transcription fidelity for the provision; it does not certify complete semantic coverage of `DomesticViolence/FinalOrders.lean` or independent legal review.
+
+
+## A5 — s 13 sheriff and peace-officer actor qualification links (22 December 2026)
+
+| DVA provision | Section 1 definition | Lean qualification | Operative consumer link | Regression evidence |
+|---|---|---|---|---|
+| s 13(1)(a), sheriff service alternative | “sheriff” | `IsDvaSheriff` (`SheriffQualification`) | `Section13SheriffDefinitionLink`; `Section13SheriffDefinitionLinkedCompliant` in `WholeAct.lean` | `Verification.lean`: qualification projection; unappointed sheriff rejected; acting-sheriff appointment accepted |
+| s 13(1)(a), peace-officer service alternative | “peace officer” | `IsDvaPeaceOfficer` (`PeaceOfficerQualification`) | `Section13PeaceOfficerDefinitionLink`; `Section13PeaceOfficerDefinitionLinkedCompliant` in `WholeAct.lean` | `Verification.lean`: qualification projection; unqualified actor rejected |
+
+The links apply the defined-term qualification only when the corresponding actor is selected. They leave the clerk and other service alternatives distinct and retain the independent s 13 service conditions. External Act qualification predicates remain evidence inputs; no E2 external-law formalisation is claimed.
