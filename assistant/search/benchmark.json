@@ -26,6 +26,13 @@
       "query": "private residence",
       "expected_top": "DVA-116-1998-s3A-v2023-04-14",
       "class": "lexical"
+    },
+    {
+      "id": "negative-unrelated-domain",
+      "query": "quantum entanglement",
+      "expected_top": null,
+      "expected_empty": true,
+      "class": "negative"
     }
   ]
 }
