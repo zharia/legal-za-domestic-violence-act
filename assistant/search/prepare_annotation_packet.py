@@ -29,6 +29,9 @@ def build_packet(reviewer_id, source=None):
             "language": case["language"],
             "query_text": query,
             "query_text_sha256": sha256_text(query),
+            "reviewed_query_text": "",
+            "reviewed_query_text_sha256": "",
+            "language_review_status": "pending" if case["language"] in {"af", "zu"} else "not_required",
             "annotation_status": "pending",
             "relevant_provisions": [],
             "temporal_as_of": None,
@@ -108,8 +111,15 @@ def validate_packet(packet, source=POOL):
                 errors.append(f"{cid}: rationale is required")
             if item.get("relevance_grade", 0) > 0 and not item.get("source_locator", "").strip():
                 errors.append(f"{cid}: source_locator required for relevant provision")
-        if case.get("language") in {"af", "zu"} and case.get("language") not in reviewer.get("language_competence", []):
-            errors.append(f"{cid}: reviewer competence for {case.get('language')} must be recorded")
+        if case.get("language") in {"af", "zu"}:
+            if case.get("language") not in reviewer.get("language_competence", []):
+                errors.append(f"{cid}: reviewer competence for {case.get('language')} must be recorded")
+            if case.get("language_review_status") not in {"reviewed_no_change", "revised"}:
+                errors.append(f"{cid}: multilingual wording review must be completed")
+            if not case.get("reviewed_query_text", "").strip():
+                errors.append(f"{cid}: reviewed_query_text is required for multilingual cases")
+            if case.get("reviewed_query_text_sha256") != sha256_text(case.get("reviewed_query_text", "")):
+                errors.append(f"{cid}: reviewed query text hash mismatch")
         if source_case and source_case["id"].startswith("temporal-"):
             if not case.get("temporal_as_of") or not case.get("applicable_version"):
                 errors.append(f"{cid}: temporal_as_of and applicable_version are required")
