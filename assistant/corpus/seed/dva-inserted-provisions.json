@@ -1,0 +1,183 @@
+{
+  "corpus_version": "0.1.0",
+  "corpus_status": "experimental_seed",
+  "review_cutoff": "2026-12-20",
+  "currentness_certified": false,
+  "legal_review_status": "not_independently_reviewed",
+  "sources": [
+    {
+      "id": "DVA-AA-14-2021",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2a-2b-exact-gazette-collation.md; source/section-3a-exact-gazette-collation.md",
+      "locator": "Section 4, printed pages 18 and 20 (DVA ss 2A and 2B); section 6, printed page 22 (DVA s 3A)",
+      "notes": "The repository collation records inspection of the official Gazette text and printed page images. The source instrument is an amending Act, not a consolidated principal Act."
+    },
+    {
+      "id": "DVA-PROC-R117-2023",
+      "instrument_title": "Proclamation R.117 of 2023 — commencement of Domestic Violence Amendment Act 14 of 2021",
+      "instrument_type": "commencement_proclamation",
+      "instrument_number": "R.117 of 2023",
+      "published_on": "2023-04-14",
+      "gazette": "Government Gazette 48419",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-19",
+      "repository_evidence_path": "source/SOURCE_CURRENCY_AUDIT_2026-12-19.md",
+      "locator": "Proclamation R.117 of 2023; commencement provision",
+      "notes": "The proclamation commenced the 2021 Amendment Act on 14 April 2023 except section 12 (DVA s 6A). The seed provisions here were inserted by sections 4 and 6, not the excluded section 12."
+    }
+  ],
+  "provisions": [
+    {
+      "id": "DVA-116-1998-s2A-v2023-04-14",
+      "logical_id": "DVA-116-1998-s2A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": ["section 2A"],
+      "heading": "Obligations of functionaries relating to domestic violence",
+      "provision_kind": "section",
+      "text": "2A. (1) The Minister may, by notice in the Gazette, designate any other person—\n\n(a) belonging to a class or category of persons; or\n\n(b) who is in the employ of any class or category of entities,\n\nas a functionary.\n\n(2) A functionary, who in the course of the performance of their duties or the exercise of their functions obtains information which, after evaluation by them, causes them to believe or suspect on reasonable grounds, that a child, a person with a disability or an older person, may be a complainant as contemplated in section 1—\n\n(a) must without delay—\n\n(i) complete a report in the prescribed form setting out the reasons for such belief or suspicion; and\n\n(ii) in the prescribed manner submit the report to—\n\n(aa) a social worker; or\n\n(bb) a member of the South African Police Service;\n\n(b) must conduct a risk assessment as contemplated in section 18B; and\n\n(c) may, after the evaluation of the risk assessment referred to in paragraph (b), provide or refer the complainant for further services as contemplated in section 18B.\n\n(3) A functionary referred to in subsection (2)—\n\n(a) who makes the report, referred to in subsection (2)(a), in good faith, is not liable to civil, criminal or disciplinary action on the basis of the report, despite any law, policy or code of conduct prohibiting the disclosure of personal information; and\n\n(b) is entitled to have their identity kept confidential, unless the interests of justice require otherwise.",
+      "source_ids": ["DVA-AA-14-2021", "DVA-PROC-R117-2023"],
+      "source_locator": "GG 45824, printed page 18, Act 14 of 2021 section 4; commencement by Proc R.117/2023, GG 48419",
+      "repository_evidence_path": "source/sections-2a-2b-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021",
+        "effective_from": "2023-04-14"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Commencement is source-supported. This tranche does not establish a complete later amendment/supersession history or certify current force after the commencement date."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact enacted wording is source-collated, but this is not independent South African legal review.",
+        "Prescribed-form details and section 18B instruments are not included in this seed record.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s2B-v2023-04-14",
+      "logical_id": "DVA-116-1998-s2B",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": ["section 2B"],
+      "heading": "Obligation to report domestic violence and to provide information",
+      "provision_kind": "section",
+      "text": "2B. (1) In circumstances, other than those contemplated in section 2A(2), an adult person who knows, or believes or suspects on reasonable grounds, that an act of domestic violence has been committed against a child, a person with a disability or an older person, must report such knowledge, belief or suspicion as soon as possible, to a social worker or the South African Police Service.\n\n(2) The report referred to in subsection (1) must—\n\n(a) be made in the prescribed form;\n\n(b) set out the reasons for such knowledge, belief or suspicion; and\n\n(c) in the prescribed manner be submitted to a social worker or a member of the South African Police Service.\n\n(3) A person referred to in subsection (1)—\n\n(a) who makes the report in good faith, is not liable to civil, criminal or disciplinary action on the basis of the report, despite any law, policy or code of conduct prohibiting the disclosure of personal information; and\n\n(b) is entitled to have their identity kept confidential, unless the interests of justice require otherwise.\n\n(4) A person who fails to comply with subsection (1), is guilty of an offence.",
+      "source_ids": ["DVA-AA-14-2021", "DVA-PROC-R117-2023"],
+      "source_locator": "GG 45824, printed page 20, Act 14 of 2021 section 4; commencement by Proc R.117/2023, GG 48419",
+      "repository_evidence_path": "source/sections-2a-2b-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021",
+        "effective_from": "2023-04-14"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Commencement is source-supported. This tranche does not establish a complete later amendment/supersession history or certify current force after the commencement date."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact enacted wording is source-collated, but this is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s3A-v2023-04-14",
+      "logical_id": "DVA-116-1998-s3A",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": ["section 3A"],
+      "heading": "Entering of private residence for purposes of obtaining evidence",
+      "provision_kind": "section",
+      "text": "3A. (1) If a member of the South African Police Service—\n\n(a) receives a report that an offence containing an element of physical violence has allegedly been committed during an incident of domestic violence; and\n\n(b) reasonably suspects that a person who may furnish information regarding that alleged offence is in any private residence,\n\nthat member may, notwithstanding the proviso to section 26 of the Criminal Procedure Act, 1977, without a warrant, enter that residence for the purposes of interrogating that person and obtaining a statement from them.\n\n(2) Any member referred to in subsection (1)—\n\n(a) must audibly demand admission to the residence and notify of the purpose for which the member seeks to enter that residence; and\n\n(b) may, if an occupier of the residence does not provide admission to the residence, use such force as may be reasonably necessary to overcome any resistance against entry to the residence, including the breaking of any door or window of that residence.",
+      "source_ids": ["DVA-AA-14-2021", "DVA-PROC-R117-2023"],
+      "source_locator": "GG 45824, printed page 22, Act 14 of 2021 section 6; commencement by Proc R.117/2023, GG 48419",
+      "repository_evidence_path": "source/section-3a-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021",
+        "effective_from": "2023-04-14"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Commencement is source-supported. This tranche does not establish a complete later amendment/supersession history or certify current force after the commencement date."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact enacted wording is source-collated, but this is not independent South African legal review.",
+        "The Criminal Procedure Act reference is retained as a narrow statutory cross-reference; no general external-statute text is imported.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    }
+  ],
+  "legal_events": [
+    {
+      "id": "DVA-EVENT-S2A-INSERT-2023-04-14",
+      "provision_id": "DVA-116-1998-s2A-v2023-04-14",
+      "event_type": "insertion",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-AA-14-2021",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Act 14 of 2021 section 4 inserted DVA section 2A; the insertion commenced on 14 April 2023 under Proclamation R.117 of 2023."
+    },
+    {
+      "id": "DVA-EVENT-S2B-INSERT-2023-04-14",
+      "provision_id": "DVA-116-1998-s2B-v2023-04-14",
+      "event_type": "insertion",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-AA-14-2021",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Act 14 of 2021 section 4 inserted DVA section 2B; the insertion commenced on 14 April 2023 under Proclamation R.117 of 2023."
+    },
+    {
+      "id": "DVA-EVENT-S3A-INSERT-2023-04-14",
+      "provision_id": "DVA-116-1998-s3A-v2023-04-14",
+      "event_type": "insertion",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-AA-14-2021",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Act 14 of 2021 section 6 inserted DVA section 3A; the insertion commenced on 14 April 2023 under Proclamation R.117 of 2023."
+    },
+    {
+      "id": "DVA-EVENT-S2A-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s2A-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Proclamation R.117 of 2023 brought the section 4 insertion of DVA section 2A into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S2B-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s2B-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Proclamation R.117 of 2023 brought the section 4 insertion of DVA section 2B into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S3A-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s3A-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021",
+      "description": "Proclamation R.117 of 2023 brought the section 6 insertion of DVA section 3A into force on 14 April 2023."
+    }
+  ]
+}
