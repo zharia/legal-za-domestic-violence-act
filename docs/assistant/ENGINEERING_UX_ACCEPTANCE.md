@@ -156,3 +156,20 @@ Implemented a first curated question route for questions such as **“What do I 
 **Architectural boundary:** this is a curated first route, not a general-purpose legal chatbot and not an LLM-generated answer. Unsupported question types continue to use deterministic statutory search. Further routes should be added only with explicit provision maps, source-backed wording, negative cases and tests; a language model must not be allowed to invent legal relationships.
 
 **Verification:** code and documentation are committed to `main`. Exact-head CI and Pages deployment are required before calling this increment live; no passing result is claimed in this entry.
+
+
+### Exact-head verification and deployment — 22 December 2026
+
+The first browser run exposed a stale accessibility-label selector after the search field was renamed. The implementation itself passed the unit and static build checks; the browser test was corrected to use the new user-facing label and the exact-head workflow was rerun.
+
+Pages workflow [51169102062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169102062) passed on commit `1f974371c2d0bee71cebd9acec2e6c51cb836b60` and deployment completed successfully.
+
+- Ten Chromium end-to-end checks passed, including the new ordinary-language harassment question and the existing concept-search, exact-section, offline, failure-recovery and mobile cases.
+- Four axe-core WCAG 2.1 A/AA scans passed with zero violations.
+- The new question-answer acceptance verifies four explanatory stages, citations to DVA ss 1, 2, 4, 5, 6, 7 and 8, practical next steps, the reliability qualification, collapsed evidence disclosure and navigation to exact section 4.
+- Corpus, search, resolver, browser parity and benchmark checks passed; static build and asset checks include `legal-guidance.mjs`.
+- Desktop ready: 708.51 ms; exact-section search: 84.54 ms.
+- Screenshots and JSON report: [acceptance artefact 17594158158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169102062/artifacts/17594158158).
+- Published application: https://zharia.github.io/legal-za-domestic-violence-act/
+
+This verifies the bounded harassment question route only. It does not establish that arbitrary natural-language legal questions are answered, nor does it close source collation, currentness or independent legal review.
