@@ -6457,6 +6457,15 @@ example :
     assessment.Compliant := by
   simp [Section2AssistanceAssessment.Compliant, ReasonablenessAssessment.Determined]
 
+/-- Section 2 compliance necessarily includes both completed
+reasonableness assessments, independently of whether the conclusions are
+positive or negative. -/
+example (a : Section2AssistanceAssessment) (h : a.Compliant) :
+    a.noticeReasonablenessAssessment.assessmentMade ∧
+      a.explanationReasonablenessAssessment.assessmentMade :=
+  ⟨section2_compliance_requires_notice_assessment_made a h,
+    section2_compliance_requires_explanation_assessment_made a h⟩
+
 example :
     ¬ (Section2AssistanceAssessment.EvidenceBacked
       { responseTimingSatisfied := True
