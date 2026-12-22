@@ -86,3 +86,12 @@ Verification proves the qualification projections and rejects an unqualified per
 **DVA anchors:** s 1(1) “peace officer”; s 3(1)–(3).  
 **Checklist:** A5.  
 **Boundary:** this closes the identified section 3 uses only. It does not establish the currency of the incorporated CPA definition or complete the whole-Act peace-officer use audit. Exact-head CI status is recorded in docs/COMPLETION_PROGRESS.md.
+
+
+## Section 3 peace-officer definition-use links — 22 December 2026
+
+The section 1 definition of “peace officer” incorporates the Criminal Procedure Act 1977 s 1 qualification. Its use in DVA s 3 was represented by a role proposition in the arrest and assistance facts, but was not yet connected to that qualification. `Section3ArrestDefinitionLink` now connects the same attending officer to the qualification for both s 3(1) discretionary arrest and s 3(2) mandatory arrest; the linked predicates preserve the distinct reasonable-suspicion and reasonable-grounds-belief thresholds. `Section3AssistanceDefinitionLink` connects the responding non-SAPS officer under s 3(3) to the same incorporated qualification while retaining the response and non-SAPS conditions.
+
+`Verification.lean` proves all three qualification projections and rejects an unqualified officer for both arrest and assistance routes. The same-person correspondence is an explicit evidence input; the model does not infer CPA qualification from the arrest facts. No general CPA formalisation is undertaken.
+
+**DVA anchors:** s 1(1) “peace officer”; s 3(1)–(3). **Checklist:** A5. **Boundary:** these are the identified s 3 uses only; other peace-officer occurrences and CPA effective-version currency remain open. Exact-head CI passed in run 51037319113 for corrected commit `477a4bde49641df934e74ec792cfab76c4f1e171`.
