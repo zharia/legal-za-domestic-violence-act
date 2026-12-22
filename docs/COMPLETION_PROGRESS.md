@@ -3021,3 +3021,8 @@ Implemented the next Phase 1 tranche described in [docs/assistant/KNOWLEDGE_BUIL
 **Deployment:** Pages validation on the same implementation revision passed corpus, search, site, browser, SLM, parity, benchmark, deterministic asset-build and manifest-integrity stages. Pages validation and deployment both passed on implementation commit `82eeb5dad5183341ddfd357e4fd9e032fa506b7d` in [run 51149354426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51149354426). The manifest-addressed MiniSearch asset was verified before Pages publication.
 
 **Workflow decision:** the existing `actions/upload-pages-artifact` / `actions/deploy-pages` two-job hand-off already fulfils the workflow-artifact requirement. A redundant generic artifact transfer has not been added.
+
+
+### MiniSearch serialisation round-trip verification — 22 December 2026
+
+Added a build-time round-trip check: the generated MiniSearch JSON is reloaded with the same index options and must report all 37 documents and return a real search hit before the asset is emitted. This verifies actual reusability, not merely JSON serialisability. The exact-head corpus workflow passed in [run 51150616463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616463), including the round-trip, deterministic double-generation and expanded retrieval evaluation. Results remained BM25F Recall@1/Recall@5/MRR 0.8571; MiniSearch exact 0.8571, prefix 0.9048, fuzzy 0.9524 and prefix+fuzzy 1.0000; all tested configurations had zero false positives and passed the temporal exclusion checks. The 77,832-byte experimental index remains non-production. Pages deployment for this final round-trip-hardened revision is being verified separately.
