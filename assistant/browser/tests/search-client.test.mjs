@@ -34,6 +34,14 @@ test("browser lexical search and explanations are deterministic", async () => {
   assert.ok(first.results[0].explanation.length > 0);
 });
 
+test("browser historical date rejects non-canonical and impossible dates", async () => {
+  for (const as_of of ["20240101", "2024-1-01", "2024-02-30"]) {
+    await assert.rejects(client.search({
+      contract_version: "1.0.0", request_id: "bad-date", query: "section 2A", as_of,
+    }), /as_of/);
+  }
+});
+
 test("browser search preserves legal status and temporal warnings", async () => {
   const response = await client.search({
     contract_version: "1.0.0", request_id: "historic", query: "section 2A", as_of: "2024-01-01",
