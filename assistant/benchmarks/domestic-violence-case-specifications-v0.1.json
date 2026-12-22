@@ -54,6 +54,20 @@
       "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
       "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
       "source_status": "official_departmental_guidance_secondary_to_legislation"
+    },
+    {
+      "source_id": "DOJ-SERVICE-DV",
+      "instrument": "Department of Justice and Constitutional Development, Domestic Violence Protection Order service page",
+      "locator": "Official service description: cost, service standard and application process",
+      "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+      "source_status": "official_departmental_service_guidance_secondary_to_legislation"
+    },
+    {
+      "source_id": "FCA-60-2000",
+      "instrument": "Firearms Control Act 60 of 2000",
+      "locator": "Section 102, declaration of person as unfit to possess firearm",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf",
+      "source_status": "official_statute"
     }
   ],
   "case_count": 60,
@@ -1575,7 +1589,10 @@
         },
         {
           "locator": "Official service information: cost and service standard",
-          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html"
+          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+          "source_id": "DOJ-SERVICE-DV",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence Protection Order service page",
+          "source_status": "official_departmental_service_guidance_secondary_to_legislation"
         }
       ],
       "boundary_tests": [
@@ -2448,7 +2465,10 @@
         },
         {
           "locator": "Firearms Control Act 60 of 2000, section 102",
-          "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf"
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf",
+          "source_id": "FCA-60-2000",
+          "instrument": "Firearms Control Act 60 of 2000",
+          "source_status": "official_statute"
         }
       ],
       "boundary_tests": [
