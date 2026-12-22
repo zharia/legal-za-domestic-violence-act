@@ -71,6 +71,22 @@ Immediate-danger questions must receive proportionate emergency/safety handling 
 
 These sources support topic selection and issue coverage, not statistical frequency. The operative Act, commencement status, regulations, current prescribed forms and applicable external legislation control answer validation.
 
+## Expected-answer rubric contract
+
+The first rubric contract is [`domestic-violence-answer-rubric-v0.1.json`](./domestic-violence-answer-rubric-v0.1.json), with its [JSON Schema](./schema/domestic-violence-answer-rubric.schema.json).
+
+Version 0.1.0 maps all 400 canonical IDs to 20 reusable category-level legal-route profiles. Each profile records a route rule, provisional statutory anchors, essential answer behaviour, prohibited shortcuts and clarification/escalation conditions. The contract also defines weighted scoring dimensions and critical-failure gates. It is deliberately separate from the question corpus.
+
+**Important maturity boundary:** all 400 cases are currently mapped to category profiles, not individually answer-keyed. Every case retains `question_specific_review: required`; every profile is marked as not reviewed by a South African legal practitioner. Do not use the draft as a gold-standard answer key or claim legal correctness from a score. A question-by-question authority and expected-elements review is the next task.
+
+### Legal-currentness register
+
+The rubric records the Domestic Violence Act consolidation updated to 3 April 2024 and separately records the official regulation amendments:
+- [GN R.5966, GG 52228 (7 March 2025)](https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf): regulation 7 and replacement Forms 6/6A, including the rule that Form 6A personal information is not served on the respondent.
+- [GN R.7372, GG 54519 (17 April 2026)](https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf): inserts the regulation 1 definition of “sign”/“signed”, including a signature comprising an intended initial or name and an advanced electronic signature under ECTA.
+
+The 2026 amendment is material to digital application/signature questions. The consolidated Act and the regulations must be checked as separate source layers; this register is not a certification that every later instrument or commencement event has been found.
+
 ## Future extensions
 
 Workplace/education, sexual/reproductive abuse, cross-border mobility, property-specific disputes, family-law interfaces and institutional complaint pathways remain candidate specialist suites. They should be added as distinct, versioned expansions if empirical evidence or evaluation failures justify them.
