@@ -133,8 +133,8 @@ def main() -> int:
     print("PASS: scoring weights total 100; legal-review gates remain explicit.")
     require(case_specs.get("version") == "0.6.0", "individual specification version must be 0.6.0")
     require("PHA-17-2011-CONSOLIDATED" in authority_ids, "Protection from Harassment Act authority must be declared")
-    print("PASS: rubric and one-hundred-forty-case specification schemas are valid JSON with aligned fixed-count constraints.")
-    print("PASS: DVAQ-001–DVAQ-140 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")
+    print("PASS: rubric and one-hundred-eighty-case specification schemas are valid JSON with aligned fixed-count constraints.")
+    print("PASS: DVAQ-001–DVAQ-180 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")
     print("NOTE: this structural validator does not validate legal correctness or fully implement JSON Schema.")
     return 0
 
