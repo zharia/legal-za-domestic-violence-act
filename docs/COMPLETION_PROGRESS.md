@@ -3119,3 +3119,23 @@ The first exact-head executable inventory after introducing the five departmenta
 ### End-to-end Section 18B route fixtures — 22 December 2026
 
 Expanded the verification suite beyond constructor-level mapping checks. A reusable fully qualified fixture now drives five independent end-to-end compliance examples, one for each Section 18B departmental Director-General reporting office. Each example exercises the same initial failure-report and Parliament-determined continuing-report conditions through `Section19A18BReportingDefinitionLinkedCompliant`. The existing cross-department substitution negative case remains. This closes the previously listed coverage gap in the test source; acceptance still depends on the exact-head workflow completing both the Lean build and executable model inventory.
+
+
+## Legal assistant — pre-annotation engineering and UI/UX acceptance (22 December 2026)
+
+Advanced the static research UI from source-level/static-artifact checks to real-browser acceptance:
+
+- Added `assistant/site/tests/browser-acceptance.mjs`, a Playwright/Chromium end-to-end suite against the exact built Pages artifact.
+- The suite verifies 37-unit corpus startup, desktop rendering, exact section search, canonical provision text/source navigation, offline search after initial asset load, no-results recovery, historical filtering, mobile layout, keyboard navigation and graceful failure of the optional local SLM runtime.
+- Added axe-core WCAG 2.1 A/AA scans for desktop landing, desktop result/detail and mobile detail states.
+- Added checks that the deterministic search path emits no third-party requests and no uncaught browser exceptions or unexpected console errors.
+- Added screenshot and JSON-report artefact upload, including on failure. The artefact is retained for 14 days.
+- Pinned the Pages browser job to Ubuntu 24.04 after `ubuntu-latest` moved to Ubuntu 26.04, which the pinned Playwright version did not support.
+- Improved muted text, editorial accent and focus-indicator contrast in `assistant/site/styles.css`.
+- Added `docs/assistant/ENGINEERING_UX_ACCEPTANCE.md` with the automated gate, performance-baseline policy, manual walkthrough and defect severity scheme.
+
+**Verification:** Pages workflow [51157498389](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51157498389) completed successfully, including deployment. All eight Chromium end-to-end checks passed. axe-core reported zero WCAG 2.1 A/AA violations in the three scanned UI states. No unexpected external requests, console errors or uncaught exceptions were recorded. The first hosted-runner baseline was 636 ms to ready and 63 ms for exact section search; treat these as a single CI reference, not a universal device guarantee. Screenshots and the JSON report are available in [the acceptance artefact](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51157498389/artifacts/17589083863).
+
+The historical-date test was corrected to check the true contract: section 2A itself is excluded before its known commencement, while other provisions with uncertain temporal boundaries may remain as candidates with explicit warnings. No legal relevance or currentness conclusions were inferred from these UI tests.
+
+**Still outstanding:** human usability feedback on real desktop/mobile devices, direct testing of actual SLM model download/inference on representative WebGPU and WASM devices, and the separate independent legal annotation/adjudication gate. Engineering acceptance does not certify legal correctness. BM25F remains production-authoritative and MiniSearch experimental.
