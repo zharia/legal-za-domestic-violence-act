@@ -64,3 +64,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-033 | Connect the section 1 clerk qualification to the DVA s 8(3) further-warrant issuer only when the prescribed statutory trigger is met. | Section 8(3) requires the prescribed affidavit stating the warrant is needed for protection and an existing warrant that was executed/cancelled or lost/destroyed. The appointed assistant-clerk route is included; no clerk qualification condition is imposed when the trigger is absent. | DomesticViolence/WholeAct.lean; Section8ReplacementWarrantClerkDefinitionLink; regressions in Verification.lean (22 December 2026). |
+
+
+| DEC-034 | Connect the DVA section 1 clerk qualification to the clerk-specific disciplinary route in R.3282 directive 9, implementing s 18A(3), without qualifying the other three directive 9 roles as clerks. | Keep the same-person identity correspondence explicit; preserve the directive's misconduct and disciplinary-framework consequence; do not infer R.3282 legal effect from Gazette publication because s 18A(2) prior parliamentary submission remains separately evidenced. | `DomesticViolence/ClerkDirectives.lean`; `R3282ClerkDisciplinaryDefinitionLink`; regressions in `Verification.lean` (22 December 2026). |
