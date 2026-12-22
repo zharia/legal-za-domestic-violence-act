@@ -774,4 +774,4 @@ Regressions reject an unqualified Minister and a missing subsequent report where
 
 
 - [ ] **Section 19A corrected exact-head CI:** rerun the full workflow after replacing the three invalid shorthand office constructors in the verification file and adding the all-five positive qualification regression; require the executable model inventory to pass.
-- [ ] **Section 19A linked-route coverage:** consider adding five independent end-to-end link fixtures, one per departmental Director-General route, after the corrected mapping suite passes.
+- [x] **Section 19A linked-route coverage:** added five independent end-to-end compliance fixtures, one per departmental Director-General route, each exercising initial and continuing report duties. Exact-head CI remains the acceptance gate.
