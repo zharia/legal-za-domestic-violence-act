@@ -1467,3 +1467,8 @@ The expiry-report facts now carry a closed `Section4AExpiryReportSubmitter` role
 ## Section 4A(8) prescribed service manner — F-19
 
 The notice-service predicate now separately requires service in the prescribed manner, in addition to service on both the station commander and respondent. The annexure remains prohibited from disclosure to the respondent. A theorem projects the prescribed-manner condition; positive and negative regressions cover compliant service, improper manner and annexure disclosure. Code commits: `9de4094c80418f69928245772be1b72d8c6d3b85`, `2aec1163ebec8c88b486731dbfb915968e5ed687`. Exact-head CI [run 51173410131](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173410131) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. Source: DVA s 4A(8), Act 14 of 2021 s 8; see `source/section-4a-exact-gazette-collation.md`.
+
+
+## Section 8(6) conditional simultaneous-charge information — F-20
+
+When a warrant is handed to a SAPS member, the complainant-information duty activates. The explanation of the right to lay a simultaneous criminal charge and the method of doing so are now required only if such a charge is applicable. Regressions cover inapplicability, full compliance when applicable, and omission of the method explanation. Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80`, `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572`, `ba8bed9285b780a70b2793c04a07f796d74a3ad8`. Exact-head CI pending. Source: DVA s 8(6), Act 14 of 2021 s 14(c); see `source/section-8-exact-gazette-collation.md`.
