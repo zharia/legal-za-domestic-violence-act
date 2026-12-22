@@ -19,26 +19,46 @@ function element(tag, className, text) {
   return node;
 }
 
+function corpusWarnings() {
+  const sections = corpus.provisions.map((item) => item.provision_path.join(" "));
+  return [
+    "Research preview only: this corpus is not cleared for production legal use. This is a legal-status warning, not a search-system error; retrieval remains enabled.",
+    "Coverage is limited to " + sections.join(", ") + ". This is not the complete Domestic Violence Act.",
+    "The corpus has not received independent legal review and its currentness is not certified."
+  ];
+}
+
 function renderWarnings(messages) {
   warnings.replaceChildren();
-  for (const message of messages) warnings.append(element("p", "warning", message));
+  for (const message of [...new Set(messages)]) warnings.append(element("p", "warning", message));
 }
 
 function renderResults(response) {
   results.replaceChildren();
-  renderWarnings(response.warnings);
+  renderWarnings([...corpusWarnings(), ...response.warnings]);
   if (!response.results.length) {
-    results.append(element("p", "metadata", "No matching provisions were found in this limited corpus."));
+    const sections = corpus.provisions.map((item) => item.provision_path.join(" "));
+    results.append(element(
+      "p",
+      "no-results",
+      "No match was found in this " + corpus.provisions.length +
+      "-provision research corpus (" + sections.join(", ") +
+      "). The complete Act is not yet indexed. Try one of those section references or a phrase used in the included provisions."
+    ));
     return;
   }
   for (const hit of response.results) {
     const provision = corpus.provisions.find((item) => item.id === hit.provision_id);
     if (!provision) continue;
     const card = element("article", "result");
-    card.append(element("span", "tag", provision.legal_review_status.replaceAll("_", " ")));
+    card.append(element("span", "tag", hit.is_browse
+      ? "Included provision"
+      : provision.legal_review_status.replaceAll("_", " ")));
     card.append(element("h3", "", provision.provision_path.join(" · ") + " — " + provision.heading));
     card.append(element("p", "", provision.temporal_status.currentness_note));
-    card.append(element("p", "metadata", "Matched: " + hit.matched_fields.join(", ") + " · Score: " + hit.score));
+    if (!hit.is_browse) {
+      card.append(element("p", "metadata", "Matched: " + hit.matched_fields.join(", ") + " · Score: " + hit.score));
+    }
     const open = element("button", "", "View exact provision and sources");
     open.type = "button";
     open.addEventListener("click", () => showProvision(hit.provision_id));
@@ -108,8 +128,8 @@ form.addEventListener("submit", async (event) => {
     const response = await client.search(request);
     renderResults(response);
     status.textContent = response.results.length
-      ? response.results.length + " result(s) from corpus " + response.corpus_version + "."
-      : "No results in corpus " + response.corpus_version + ".";
+      ? response.results.length + " matching provision(s) in the current " + corpus.provisions.length + "-provision corpus."
+      : "Search completed: no match in the current " + corpus.provisions.length + "-provision corpus.";
   } catch (error) {
     status.textContent = "Search could not be completed: " + error.message;
   }
@@ -123,7 +143,16 @@ try {
   if (!corpusResponse.ok) throw new Error("unable to load canonical corpus");
   corpus = await corpusResponse.json();
   byId("corpus-version").textContent = "Corpus " + corpus.corpus_version + " · " + corpus.provisions.length + " provisions";
-  status.textContent = "Ready. Search runs locally in this browser.";
+  renderResults({
+    results: corpus.provisions.map((provision) => ({
+      provision_id: provision.id,
+      is_browse: true,
+      matched_fields: [],
+      score: 0
+    })),
+    warnings: []
+  });
+  status.textContent = "Ready. Showing all " + corpus.provisions.length + " included provisions. Search runs locally in this browser.";
 } catch (error) {
   status.textContent = "The assistant is unavailable: " + error.message;
   form.querySelector("button").disabled = true;
