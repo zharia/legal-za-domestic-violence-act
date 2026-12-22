@@ -501,7 +501,7 @@ Hosted inference; accounts/cloud history/synchronisation; fine-tuning on the Act
 
 ## 20. Current implementation status
 
-No assistant implementation is claimed. The existing web application and deployment structure must be inspected before concrete integration paths are selected. The legal corpus is not release-ready until source currency, provision-level provenance and legal review requirements are satisfied.
+No assistant UI or inference implementation is claimed. A bounded repository audit on 22 December 2026 inspected the README, Lake manifest, toolchain, Makefile, Lean workflow and relevant source records; it found no existing frontend/build/deployment entry point in the inspected configuration or indexed searches. A complete recursive tree confirmation remains outstanding before frontend files are introduced. See [the repository/source baseline](assistant/REPOSITORY_BASELINE.md). The legal corpus is not release-ready until source currency, provision-level provenance and legal review requirements are satisfied.
 
 **Specification acceptance:** this document defines the target architecture and gates. It does not certify the corpus, model, retrieval quality, runtime compatibility, safety contacts, legal correctness or production readiness.
 
