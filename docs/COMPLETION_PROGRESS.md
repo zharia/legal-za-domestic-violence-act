@@ -3187,3 +3187,19 @@ The audit also records open limitations: descriptive ActRule strings and invento
 
 
 **Section 2 reasonableness audit — final exact-head check:** made the consumer invariant explicit with projections proving that any `Section2AssistanceAssessment.Compliant` record includes completed notice and explanation assessments. Added the regression projection from the full compliance predicate. Code head `e8f63b382c061e9da5ad5598ebe7c0b48f3a324c` passed [CI run 51161904709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51161904709), including the executable model inventory. This supersedes the earlier intermediate model-only failure and confirms the full correction.
+
+
+### Final harassment-search UI/UX acceptance and deployment — 22 December 2026
+
+The final post-visual-review build passed in [Pages workflow 51162299693](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51162299693), and GitHub Pages reported successful deployment of commit `cfe643e38098feddd0229eb8b41dac9c2eac6ec2`.
+
+- Nine Chromium browser checks passed, including the dedicated harassment concept-search regression.
+- The exact “harassment” statutory definition is the first direct extract; related definitions that refer to harassment are separately surfaced; numbered limbs and the section 1(2)(a) relief cross-reference are extracted; matching terms are highlighted.
+- A false association between a match inside a quoted definition and an unrelated preceding numbered clause was corrected. The related domestic-violence definition now yields its own clause (f) and (fA) extracts within scoped boundaries.
+- Broader domestic-violence framework provisions are grouped separately and collapsed by default; the disclosure is keyboard-operable.
+- Three axe-core WCAG 2.1 A/AA scans passed with zero violations.
+- Hosted-runner baseline: 650 ms to ready; 72 ms for exact-section search.
+- Final browser evidence: [artifact 17590682313](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51162299693/artifacts/17590682313).
+- Live research edition: https://zharia.github.io/legal-za-domestic-violence-act/
+
+The extraction is still a structural heuristic over the transcribed provision text, not a canonical clause database or an independently adjudicated relevance graph. The general framework group is retrieval assistance, not a legal conclusion. Independent legal annotation/adjudication and source/currentness review remain outstanding.
