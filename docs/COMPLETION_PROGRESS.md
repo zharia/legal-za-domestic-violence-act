@@ -3237,3 +3237,18 @@ The first answer-oriented interaction has been implemented after review showed t
 - The local SLM remains optional and secondary. The first route is curated and deterministic, not a claim that the small model can safely answer arbitrary legal questions.
 
 **Outstanding:** broader intent coverage, a machine-readable legal relationship graph, and independent legal/source review. The current route is a bounded first increment; it must not be represented as a general-purpose legal advice system. Exact-head CI and Pages deployment are pending.
+
+
+### Legal-assistant synthesis — exact-head verification and deployment
+
+The first browser run failed because an acceptance selector still referenced the old search-field label. The selector was corrected; no implementation rollback was needed. The rerun passed all checks.
+
+- Pages workflow [51169102062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169102062) completed successfully and deployed commit `1f974371c2d0bee71cebd9acec2e6c51cb836b60`.
+- Ten Chromium acceptance checks passed; four axe-core WCAG 2.1 A/AA scans reported zero violations.
+- The natural-language question test verifies the four-stage harassment route, seven linked statutory provisions, next steps, scope/reliability notice, evidence disclosure and exact provision navigation.
+- Corpus integrity, search/resolver regressions, browser tests, SLM contracts, cross-runtime parity, benchmark, static build and deployed asset checks passed.
+- Desktop ready 708.51 ms; exact-section search 84.54 ms.
+- Evidence artefact: [17594158158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169102062/artifacts/17594158158).
+- Live Pages application: https://zharia.github.io/legal-za-domestic-violence-act/
+
+The delivered functionality is intentionally bounded to a curated harassment-help question route. General natural-language coverage, broader legal relationship mapping, source collation, currentness certification and independent South African legal review remain outstanding.
