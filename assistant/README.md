@@ -41,11 +41,13 @@ From the repository root, with Python 3.12 and the pinned requirements installed
     python assistant/corpus/build_corpus.py --output assistant/corpus/build
     python -m unittest discover -s assistant/corpus/tests -v
 
-The builder emits three files:
+The builder emits three primary files plus two immutable copies under `releases/<corpus-sha256>/`:
 
 - corpus.json: canonical JSON corpus with SHA-256 for every provision text.
 - search-index.json: deterministic Unicode-aware, lowercased lexical inverted index. Terms are sorted; postings are sorted by provision ID and field.
-- manifest.json: input schema/seed hashes, output hashes, builder version, source revision, record counts and versioned asset descriptors.\n- releases/<corpus-sha256>/corpus.json and search-index.json: immutable, content-addressed copies referenced by the manifest.
+- manifest.json: input schema/seed hashes, output hashes, builder version, source revision, record counts and versioned asset descriptors.
+- releases/<corpus-sha256>/corpus.json and search-index.json: immutable, content-addressed copies referenced by the manifest.
+- releases/<corpus-sha256>/corpus.json and search-index.json: immutable, content-addressed copies referenced by the manifest.
 
 The builder has no network dependency, clock dependency, random IDs or environment-dependent ordering. The shared analyser uses Unicode lowercase normalisation (not full Unicode case-folding) so the Python builder, Python search engine and browser JavaScript client use the same defined operation. Historical request dates must use the exact YYYY-MM-DD calendar-date form in both runtimes. It does not mutate the seed. Repeating a build with identical inputs and --source-revision yields byte-identical artifacts. The source revision is supplied explicitly for release builds; working-tree is a local-development label, not a commit claim.
 
@@ -67,7 +69,8 @@ The first search-only engine is in assistant/search/search_engine.py. It consume
 Build and query from the repository root:
 
     python assistant/corpus/build_corpus.py --output assistant/corpus/build
-    printf '%s\n' '{"contract_version":"1.0.0","request_id":"local-1","query":"section 2A","limit":5}' | python assistant/search/search_engine.py
+    printf '%s
+' '{"contract_version":"1.0.0","request_id":"local-1","query":"section 2A","limit":5}' | python assistant/search/search_engine.py
 
 The request and response use the versioned JSON contracts above. Results include matched fields and explicit score-contribution explanations. Before searching, the engine rejects mismatched corpus/index versions, provision sets, text hashes, logical IDs, review/temporal metadata and dangling postings. It also reconstructs the complete token-frequency projection from the canonical heading, provision path and body text, rejecting omitted, duplicate, inflated or fabricated postings. The baseline ranking is intentionally transparent: heading term frequency is weighted 4, provision-path frequency 3, body-text frequency 1, and an exact section-reference match adds 100. An exact full-heading phrase adds 20. Ties are resolved by stable provision-version ID. These are baseline weights, not empirically optimised relevance parameters.
 
