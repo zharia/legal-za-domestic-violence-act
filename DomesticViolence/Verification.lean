@@ -41,13 +41,58 @@ example : scheduleAmendments.length = 4 := schedule_amendments_count
 /-- The source's external-law dependencies are enumerated. -/
 example : externalStatuteDependencies.length > 20 := by decide
 
-/-- Section 3A safeguards are conjunctive. -/
+/-- Whole-Act evidence-entry compliance reuses the operative section 3A
+gateway and procedure, including the conditional force rule. -/
 example (e : EvidenceEntryAssessment) (h : EvidenceEntryCompliant e) :
-    e.reportedPhysicalViolenceOffence ∧ e.reasonableSuspicionAssessment.Determined ∧
+    e.sapsMember ∧ e.reportReceived ∧
+    e.allegedOffenceContainsPhysicalViolenceElement ∧
+    e.domesticViolenceIncident ∧
+    e.personWhoMayFurnishInformationInPrivateResidence ∧
+    e.reasonableSuspicionAssessment.Determined ∧
     e.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
-    e.audibleDemandMade ∧ e.purposeAnnounced ∧
-    e.forceNecessityAssessment.Determined ∧
-    e.forceNecessityAssessment.decisionMaker = .sapsMember := h
+    e.warrantlessEntry ∧ e.purposeIsInterrogationAndStatement ∧
+    e.audibleDemandForAdmission ∧ e.purposeOfEntryNotified := by
+  rcases h with ⟨hEntry, hProcedure⟩
+  rcases hEntry with
+    ⟨member, report, offence, incident, personInResidence,
+      suspicion, actor, warrantless, purpose⟩
+  exact ⟨member, report, offence, incident, personInResidence,
+    suspicion, actor, warrantless, purpose, hProcedure.1, hProcedure.2.1⟩
+
+/-- A compliant entry without force does not require an artificial
+necessity finding or an occupier-refusal/resistance event. -/
+example :
+    EvidenceEntryCompliant
+      { sapsMember := True
+        reportReceived := True
+        allegedOffenceContainsPhysicalViolenceElement := True
+        domesticViolenceIncident := True
+        personWhoMayFurnishInformationInPrivateResidence := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          reasonableSuspicionFound := True }
+        warrantlessEntry := True
+        purposeIsInterrogationAndStatement := True
+        audibleDemandForAdmission := True
+        purposeOfEntryNotified := True
+        occupierRefusedAdmission := False
+        resistanceAgainstEntry := False
+        forceUsed := False
+        forceNecessityAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .applicant
+          necessityDetermined := False } } := by
+  simp [EvidenceEntryCompliant, Section3AMayEnter,
+    Section3AEntryProcedureCompliant, ReasonableSuspicionAssessment.Determined]
 
 /-- Section 2A functionary and section 2B adult reports have separate triggers. -/
 example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
@@ -290,9 +335,19 @@ example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
 reasonable suspicion of an information-holder in a private residence. -/
 example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement ∧
-    (f.reasonableSuspicionAssessment.Determined ∧
-      f.reasonableSuspicionAssessment.decisionMaker = .sapsMember) :=
-  ⟨h.2.1,h.2.2.1,⟨h.2.2.2.2.1,h.2.2.2.2.2.1⟩⟩
+    f.personWhoMayFurnishInformationInPrivateResidence ∧
+    f.reasonableSuspicionAssessment.Determined ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
+/-- Regression: the section 3A entry gateway cannot be satisfied
+without the person-who-may-furnish-information being in a private residence. -/
+example (f : Section3AEntryFacts)
+    (notInResidence : ¬ f.personWhoMayFurnishInformationInPrivateResidence) :
+    ¬ Section3AMayEnter f := by
+  intro entered
+  exact notInResidence
+    (section3a_entry_requires_information_holder_in_private_residence f entered)
 
 /-- Section 3A requires an audible demand and notice of purpose. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f) :
