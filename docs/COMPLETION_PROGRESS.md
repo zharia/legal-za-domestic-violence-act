@@ -3222,3 +3222,18 @@ Reviewed the electronic-communications-service-provider offence route against th
 
 
 **Section 17(3) exact-head verification:** the actor-indexed provider/employee penalty model and its positive regressions passed the pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory in [run 51168353561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168353561) for code head `c35d8aee490f915c891d822b471ab3635ca12dc2`. The initial attempt failed only in two compound proof scripts; those were corrected after log inspection. F-08 is closed for this actor/penalty mapping.
+
+
+
+## Legal-assistant question synthesis increment — 22 December 2026
+
+The first answer-oriented interaction has been implemented after review showed that improved keyword extracts still did not answer ordinary-language questions.
+
+- New `assistant/site/legal-guidance.mjs` recognises a natural-language harassment-help question and assembles a curated route from the existing corpus using stable logical provision identifiers.
+- The route synthesises DVA ss 1, 2, 4, 5, 6, 7 and 8 into readable explanatory stages, distinguishes the DVA route from the third-party Protection from Harassment Act route, and separates practical evidence-preservation suggestions from statutory requirements.
+- The UI presents the synthesis first, with stage-level provision links, a practical next-steps list, an explicit reliability qualification and a collapsed supporting-evidence register. The exact statutory reader remains one click away.
+- Keyword-only “Harassment” continues to use the concept-search interface; the new route is triggered by natural-language help questions rather than by the mere presence of a keyword.
+- The Pages builder and workflow now include/check the new module. Added browser acceptance and focused route/evidence unit tests.
+- The local SLM remains optional and secondary. The first route is curated and deterministic, not a claim that the small model can safely answer arbitrary legal questions.
+
+**Outstanding:** broader intent coverage, a machine-readable legal relationship graph, and independent legal/source review. The current route is a bounded first increment; it must not be represented as a general-purpose legal advice system. Exact-head CI and Pages deployment are pending.
