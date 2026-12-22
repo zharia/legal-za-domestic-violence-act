@@ -3735,3 +3735,8 @@ Expanded the individual specification set from 300 to **340 of 400 cases (85%)**
 Added 40 individual specifications with expected-answer propositions, required elements, authority locators, boundary tests, clarifying facts and failure modes. Added authority records for the Criminal Procedure Act, NPA Act, Constitution, POPIA, PAIA and the DVA s6A commencement proclamation. Updated the schema, validator, benchmark README and this progress ledger to version 0.10.0 and exact count 340.
 
 **Maturity:** 340/400 individually specified (85%); 60 remain category-profile-only. Independent South African legal-practitioner review remains outstanding; structural validation is not legal certification.
+
+
+### Targeted statutory precision pass — DVAQ-314–315 and DVAQ-325–327
+
+A post-integration check against the DVA Amendment Act and current consolidated text made two refinements. First, the s17(1)(a) breach penalty is now stated precisely: first conviction, a fine or imprisonment up to five years or both; second or subsequent conviction, a fine or imprisonment up to 10 years. These are statutory maxima, not predictions of sentence. Secondly, DVA ss2A(3)(b) and 2B(3)(b) expressly entitle qualifying functionaries and adult reporters to identity confidentiality unless the interests of justice require otherwise. The corresponding good-faith protections in ss2A(3)(a) and 2B(3)(a) protect against civil, criminal or disciplinary action on the basis of the report. DVAQ-325–327 now distinguish these express reporter protections from s11's party-publication restriction and from absolute anonymity. Source check: official DVA text and Amendment Act. These refinements do not change the 340-case count or provisional review status.
