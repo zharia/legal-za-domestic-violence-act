@@ -69,14 +69,14 @@ The initial static application is in `assistant/site/`:
 The first deployment additionally requires the repository's Pages publishing source to be set to **GitHub Actions**. A successful workflow run is required before claiming that the public site is deployed. The application remains a search-and-source interface; it is not a generative legal chatbot.
 
 
-## Browser preview scope and empty-result behaviour (22 December 2026)
+## Browser preview scope and empty-result behaviour — superseded 22 December 2026
 
-The current public seed contains only three provision records: DVA sections 2A, 2B and 3A. It is not a full-Act corpus. The interface must state that coverage boundary before search, list all included provisions on initial load, and explain that a zero-match response means no match in this three-provision tranche—not that the corpus is unavailable. The message that the corpus is not cleared for production legal use is a governance warning; it must never be used as a retrieval-disable condition. Search remains available in this research preview while legal review and currentness certification remain outstanding.
+The initial three-provision preview was an interim implementation and was not adequate for the intended assistant. It has been superseded by the full-Act comparison corpus described below. The production-clearance message remains a governance warning, not a retrieval-disable condition.
 
 
 ## Full-Act comparison corpus integration — 22 December 2026
 
-The site build now defaults to `assistant/corpus/seed/dva-full-act-comparison.json`, containing 38 searchable units: enactment particulars/long title, preamble, arrangement of sections, all numbered sections in the 3 April 2024 SAFLII comparison (including inserted sections), and the Schedule. Sections 2A, 2B and 3A retain their separately source-collated enacted wording and commencement records; the 34 units are represented from the secondary comparison transcription.
+The site build now defaults to `assistant/corpus/seed/dva-full-act-comparison.json`, containing 37 searchable units: enactment particulars/long title, preamble, arrangement of sections, all numbered sections in the 3 April 2024 SAFLII comparison (including inserted sections), and the Schedule. Sections 2A, 2B and 3A retain their separately source-collated enacted wording and commencement records; 34 units are represented from the secondary comparison transcription and explicitly typed as secondary-consolidation records..
 
 The UI no longer describes the preview as a three-provision tranche. Initial load lists the Act units; a zero-hit message says that no lexical match was found in the indexed Act corpus. The production-clearance message remains visible but does not disable search.
 
