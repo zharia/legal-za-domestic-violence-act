@@ -143,3 +143,16 @@ Exact-head CI is pending. F-07 is not closed until the final code head passes bo
 ### F-07 verification result
 
 The final corrected code/regression head `8b99342c446b34dfe92c09639a6697a7c87b3398` passed full CI in [run 51166669733](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51166669733). The pinned Lean setup, whitespace gate, proof-hole scan, Lake resolution, full aggregate build and executable model inventory all passed. The preceding intermediate runs failed the executable inventory because the new section 3A conjunction had not yet been fully reflected in the projection fixture; the projection was corrected and the subsequent exact-head run passed. F-07 is closed for this model consolidation and gateway. F2 remains open for the wider repository.
+
+
+## Finding F-08 — section 17(3) actor-specific penalty was not connected to the actor
+
+**Severity: Medium — corrected in code and regression suite; exact-head CI pending.**
+
+The section 17(3) model distinguished service-provider and employee actors in the offence facts, while the penalty was held in two disconnected constants. The offence predicate itself correctly applies the common section 5B(11)(a)–(d) offence routes to either actor class: section 17(3) differentiates the penalty, not the underlying offence elements. The defect was that no actor-indexed penalty function tied the selected actor to the correct statutory consequence.
+
+**Correction:** introduced Section17ECSPPenalty and Section17_3PenaltyForActor. The provider route now carries a R10 000 fine maximum and no imprisonment under this subsection; the employee route carries a maximum six-month imprisonment term and permits a fine, imprisonment, or both. An absent numeric fine ceiling for the employee route is represented as none and expressly documented as “not specified here”, not as an assertion of an unlimited fine. The existing provider and employee penalty constants are retained as projections for compatibility. Added regressions for both actor routes and the employee compatibility projection.
+
+**Primary source:** Act 14 of 2021, s 22 substituting DVA s 17(3), official Government Gazette 45824, p 56 ([Justice-hosted Gazette PDF](https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=28)). The same actor split appears in the official Justice consolidation.
+
+Code change: pending commit. Exact-head CI is pending; F-08 remains open until the complete Lean build and executable inventory pass.
