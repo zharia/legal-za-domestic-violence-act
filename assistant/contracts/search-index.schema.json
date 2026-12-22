@@ -30,7 +30,25 @@
               "effective_to": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
               "effective_to_status": {"enum": ["known", "not_established", "not_applicable"]},
               "currentness_note": {"type": "string", "minLength": 1}
-            }
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"effective_from": {"type": "null"}}, "required": ["effective_from"]},
+                "then": {"properties": {"effective_from_status": {"enum": ["unknown", "not_applicable"]}}}
+              },
+              {
+                "if": {"properties": {"effective_from": {"type": "string"}}, "required": ["effective_from"]},
+                "then": {"properties": {"effective_from_status": {"const": "known"}}}
+              },
+              {
+                "if": {"properties": {"effective_to": {"type": "null"}}, "required": ["effective_to"]},
+                "then": {"properties": {"effective_to_status": {"enum": ["not_established", "not_applicable"]}}}
+              },
+              {
+                "if": {"properties": {"effective_to": {"type": "string"}}, "required": ["effective_to"]},
+                "then": {"properties": {"effective_to_status": {"const": "known"}}}
+              }
+            ]
           }
         }
       }
