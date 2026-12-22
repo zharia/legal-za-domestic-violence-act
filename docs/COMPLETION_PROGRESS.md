@@ -2601,3 +2601,8 @@ Created source/section-1-new-definitions-capture-through-controlling-behaviour-e
 
 
 **Search regression correction (22 December 2026):** the initial search CI run [51024588210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51024588210) passed all corpus tests and six of seven search tests, but one test used “reporting” although the baseline analyser intentionally does not stem tokens and the seed contains “report”. The engine correctly returned no match under its documented exact-token analyser; the fixture was corrected to query “report” in commit `1d2efc0ec2f2af3d176cca1e1fdd4eb97f8a352a`. Stemming remains deferred pending legal-language precision evaluation. The corrective CI run is pending; no passing claim is made yet.
+
+
+## A1 source-collation increment — five further new section 1 definitions (22 December 2026)
+
+Created source/section-1-new-definitions-disclosure-through-electronic-identity-number-exact-collation.md. Compared the enacted Act 14 of 2021 s 2 wording with the current transcription for “disclose by means of an electronic communications service”, “Director-General”, “disability”, “electronic communication” and “electronic communications identity number”. All five match, including the separate direct-send, stored-content and link disclosure routes and their conditional accessibility requirements. No correction was required. The existing Gazette page-image register is relied upon; no fresh visual inspection is claimed. Dedicated new-definition exact-text coverage is now 12/31; historical original-definition collation remains 24/24. No Lean source, ontology, executable code or tests changed.
