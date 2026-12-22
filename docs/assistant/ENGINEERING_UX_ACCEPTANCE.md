@@ -34,6 +34,22 @@ Proposed gates after the baseline is observed:
 
 The SLM has a separate first-run cost: the browser downloads its runtime and model weights, then performs inference locally. Measure first download, cached startup, WebGPU inference and WASM fallback independently. Do not bundle those costs into deterministic-search performance.
 
+
+## First automated acceptance result
+
+The first complete Chromium acceptance run passed on 22 December 2026:
+
+- [Pages workflow run 51157498389](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51157498389) completed successfully, including deployment.
+- Eight end-to-end checks passed: boot/corpus integrity; desktop accessibility; exact section search and provision reader; offline deterministic search; graceful SLM runtime failure; no-results recovery; historical filtering; and mobile responsive/keyboard navigation.
+- axe-core reported zero WCAG 2.1 A/AA violations in all three scanned states: desktop landing, desktop provision detail/search results, and mobile provision detail.
+- No uncaught browser exceptions or unexpected console errors were recorded. The deterministic path made no third-party requests.
+- Hosted Chromium baseline: 636 ms to ready after navigation and 63 ms for the exact section search. These are one-run CI observations, not universal device guarantees.
+- The downloadable screenshots and JSON report are attached to the workflow as artifact `legal-assistant-ui-acceptance`, retained for 14 days: [download acceptance evidence](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51157498389/artifacts/17589083863).
+
+The workflow pins its browser job to Ubuntu 24.04. GitHub's `ubuntu-latest` had moved to Ubuntu 26.04, which the pinned Playwright release did not support. The runner pin avoids a moving platform dependency.
+
+The first two browser runs were useful failures, not product regressions: one exposed the collapsed date disclosure in the test itself; the next exposed an over-strong assertion that historical filtering must return no results at all. The corrected test verifies the actual invariant: the section 2A version with known 2023 commencement is excluded from a 2020 search, while related provisions with uncertain temporal boundaries may remain only with warnings.
+
 ## Manual product walkthrough
 
 Run the published research edition at:
