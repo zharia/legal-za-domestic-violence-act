@@ -95,8 +95,8 @@
             <div><p class="kicker">OPTIONAL LOCAL INFERENCE</p><h2 id="slm-title">Ask the research assistant</h2></div>
             <span class="local-label"><span class="local-indicator"></span> On-device SLM</span>
           </div>
-          <p class="slm-explainer">Generate a research summary from the current search results. The small language model runs in this browser; its weights are downloaded on first use and cached by the browser. Your question and the Act passages are not sent to an inference service.</p>
-          <button id="ask-slm" type="button" disabled>Generate sourced summary</button>
+          <p class="slm-explainer">The small language model first re-ranks up to 20 lexical search candidates, then drafts a source-linked summary from the four strongest passages. It runs in this browser; its weights are downloaded on first use and cached by the browser. Your question and the Act passages are not sent to an inference service.</p>
+          <button id="ask-slm" type="button" disabled>Refine and summarise locally</button>
           <p id="slm-status" class="status" role="status" aria-live="polite">Search for a topic first. Local model inference is optional.</p>
           <div id="slm-answer" class="slm-answer" aria-live="polite" hidden></div>
         </section>

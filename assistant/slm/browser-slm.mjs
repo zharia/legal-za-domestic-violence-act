@@ -41,6 +41,55 @@ export function buildGroundedMessages(question, records) {
   ];
 }
 
+export function buildRerankMessages(question, records) {
+  if (typeof question !== "string" || !question.trim() || question.length > 2000) {
+    throw new TypeError("question must contain 1 to 2000 characters");
+  }
+  if (!Array.isArray(records) || records.length < 1 || records.length > 20) {
+    throw new TypeError("one to twenty resolved candidate records are required");
+  }
+  const candidates = records.map((record) => {
+    const provision = record?.provision;
+    if (!provision || typeof provision.id !== "string" || typeof provision.text !== "string") {
+      throw new TypeError("each candidate must contain an exact resolved provision");
+    }
+    return {
+      provision_id: provision.id,
+      path: provision.provision_path,
+      heading: provision.heading,
+      text_excerpt: provision.text.slice(0, 3000),
+      legal_review_status: provision.legal_review_status,
+      temporal_status: provision.temporal_status,
+    };
+  });
+  return [
+    {
+      role: "system",
+      content: "You are a retrieval relevance ranker. Rank only the supplied statutory provision candidates for relevance to the user's question. Do not answer the legal question or assess legal correctness. Return one JSON object with ranked_provision_ids, containing every supplied provision_id exactly once, in descending relevance order. Never invent, omit or duplicate an ID.",
+    },
+    { role: "user", content: JSON.stringify({ question, candidates }) },
+  ];
+}
+
+export function parseRerankOrder(raw, allowedProvisionIds) {
+  if (typeof raw !== "string") throw new TypeError("SLM rerank response must be text");
+  const cleaned = raw.replace(/^\\s*\\x60\\x60\\x60(?:json)?\\s*/i, "").replace(/\\s*\\x60\\x60\\x60\\s*$/, "").trim();
+  const first = cleaned.indexOf("{");
+  const last = cleaned.lastIndexOf("}");
+  if (first < 0 || last <= first) throw new Error("SLM did not return a rerank JSON object");
+  let value;
+  try { value = JSON.parse(cleaned.slice(first, last + 1)); }
+  catch { throw new Error("SLM returned malformed rerank JSON"); }
+  if (!Array.isArray(value.ranked_provision_ids)) throw new Error("SLM rerank response has no ranked_provision_ids array");
+  const allowed = [...allowedProvisionIds];
+  const ranked = value.ranked_provision_ids;
+  if (ranked.length !== allowed.length || new Set(ranked).size !== ranked.length ||
+      ranked.some((id) => typeof id !== "string" || !allowed.includes(id))) {
+    throw new Error("SLM rerank order must be an exact permutation of supplied candidate IDs");
+  }
+  return { ranked_provision_ids: ranked };
+}
+
 function extractGeneratedText(output) {
   const generated = output?.[0]?.generated_text;
   if (typeof generated === "string") return generated;
@@ -84,6 +133,11 @@ export async function createLocalSlm({
   });
   return Object.freeze({
     modelId,
+    async rerank(question, records) {
+      const messages = buildRerankMessages(question, records);
+      const output = await generator(messages, { max_new_tokens: 160, do_sample: false, return_full_text: false });
+      return parseRerankOrder(extractGeneratedText(output), records.map((record) => record.provision.id));
+    },
     async answer(question, records) {
       const messages = buildGroundedMessages(question, records);
       const output = await generator(messages, { max_new_tokens: 480, do_sample: false, return_full_text: false });

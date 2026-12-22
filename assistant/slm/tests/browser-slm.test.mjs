@@ -22,9 +22,16 @@ test("local SLM requires WebGPU and uses quantized local inference", async () =>
   let pipelineOptions;
   const runtime = { env: {}, pipeline: async (_task, _model, options) => {
     pipelineOptions = options;
-    return async (messages) => [{ generated_text: [...messages, { role: "assistant", content: JSON.stringify({ answer: "Supported draft.", citations: ["DVA-test-s2A"], insufficient_evidence: false }) }] }];
+    return async (messages) => {
+      const content = messages[0].content.includes("retrieval relevance ranker")
+        ? JSON.stringify({ ranked_provision_ids: ["DVA-test-s2A"] })
+        : JSON.stringify({ answer: "Supported draft.", citations: ["DVA-test-s2A"], insufficient_evidence: false });
+      return [{ generated_text: [...messages, { role: "assistant", content }] }];
+    };
   } };
   const model = await createLocalSlm({ webgpuAvailable: true, runtimeLoader: async () => runtime });
+  const rerank = await model.rerank("Explain section 2A", [record]);
+  assert.deepEqual(rerank.ranked_provision_ids, ["DVA-test-s2A"]);
   const answer = await model.answer("Explain section 2A", [record]);
   assert.equal(pipelineOptions.device, "webgpu");
   assert.equal(pipelineOptions.dtype, "q4");

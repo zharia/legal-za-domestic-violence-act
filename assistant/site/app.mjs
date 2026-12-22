@@ -218,6 +218,16 @@ byId("ask-slm").addEventListener("click", async () => {
         },
       });
     }
+    const candidates = lastSearchResponse.results.slice(0, 20)
+      .map((hit) => client.resolveProvision(hit.provision_id));
+    const reranked = await localSlm.rerank(queryInput.value, candidates);
+    const hitsById = new Map(lastSearchResponse.results.map((hit) => [hit.provision_id, hit]));
+    const refinedResponse = {
+      ...lastSearchResponse,
+      results: reranked.ranked_provision_ids.map((provisionId) => hitsById.get(provisionId)),
+    };
+    renderResults(refinedResponse);
+    statusNode.textContent = "Local SLM re-ranked " + candidates.length + " lexical candidates. Preparing a sourced draft…";
     const evidence = lastSearchResponse.results.slice(0, 4)
       .map((hit) => client.resolveProvision(hit.provision_id));
     const generated = await localSlm.answer(queryInput.value, evidence);
