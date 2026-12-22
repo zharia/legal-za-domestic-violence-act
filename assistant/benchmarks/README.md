@@ -142,3 +142,18 @@ The specifications use the DVA Amendment Act 14 of 2021 as the primary statutory
 **Maturity:** 60/400 individually specified; 340 remain category-profile-only. All 60 remain provisional and require independent South African legal-practitioner review. The validator enforces exact 60-case coverage and structure, not legal correctness. In particular, court timing, operational police response, cost administration and local filing arrangements must not be represented as guaranteed outcomes.
 
 The current production authoring increment is 40 individual question specifications per tranche, subject to source coverage and validation capacity.
+
+
+## Individual expected-answer specifications — v0.4.0
+
+The individual specification set now covers **DVAQ-001–DVAQ-100 (100 cases)**. The DVAQ-061–DVAQ-100 tranche covers evidence and proof; electronic messages, photographs, medical records, recordings and safe preservation; children, vulnerable people and reporting; shared housing, economic abuse, emergency monetary relief and maintenance; DVA/PHA and criminal remedies; variation, appeals, complaints and support.
+
+### Additional source-currentness findings
+
+- **17 April 2026 Regulations amendment:** GN R.7372, GG 54519 inserted a definition of “sign” into regulation 1. It includes a signature comprising the person's initial or name, in any font, style or size, where intended to serve as a signature, and an advanced electronic signature under ECTA. DVAQ-038 has been updated to reflect this current regulation. This is distinct from the 2025 Form 6/Form 6A amendment.
+- **Electronic evidence:** ECTA section 15 prevents a data message being denied admissibility merely because it is electronic and requires due evidential weight based on reliability, integrity and origin. It does not make every screenshot authentic or conclusive.
+- **Recordings:** RICA section 4 is not a blanket permission to record all conversations. Participant status, the offence-purpose exception and other statutory contexts matter.
+- **Vulnerable-person reporting:** DVA sections 2A and 2B are distinct. Children's Act section 110 has its own listed-professional and abuse-category threshold. The currently operative Older Persons Act section 26 must be distinguished from Older Persons Amendment Act 1 of 2025, which official sources still identify as awaiting proclamation on 22 December 2026.
+- **Financial relief:** DVA section 7(3) rent/mortgage obligations linked to shared-residence exclusion are distinguished from section 7(4) emergency monetary relief and its limited interim maintenance component pending Maintenance Act proceedings.
+
+Every case remains provisional and requires independent South African legal-practitioner review. The remaining 300 cases are category-profile mappings only. Structural validation is not legal validation.
