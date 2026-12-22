@@ -172,7 +172,7 @@ Code commits:
 - 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376 — operative predicate and fact.
 - 5afa30c9a7a60ab398eda7e132bcc25a7e660a78 — positive and negative regression cases.
 
-F-09 remains pending until the exact final code/regression head passes the full CI workflow.
+F-09 is closed for this notice-timing condition; the exact code/regression head passed full CI in run 51169497702.
 
 
 ## Finding F-09 — section 4A(9) repository capture required records that may not exist
@@ -204,4 +204,12 @@ Code commits:
 - bc6a7da31dd7bd17d95a6ad6c539aff99d7b1ff8 — execution facts and predicate.
 - 8aea7510a97717cb1c4131188a12744cdf72c29c — positive and negative regression cases.
 
-F-10 remains pending until exact-head CI passes. This is a correction to the section 4A execution gateway, not a claim that all section 4A processing, service, evidence or monitoring duties are fully audited.
+F-10 is closed for this conditional-entry execution gateway; the exact code/regression head passed full CI in run 51169660584. This is a correction to the section 4A execution gateway, not a claim that all section 4A processing, service, evidence or monitoring duties are fully audited.
+
+
+### F-09 and F-10 exact-head verification
+
+- **F-09:** code/regression head `5afa30c9a7a60ab398eda7e132bcc25a7e660a78` passed [CI run 51169497702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169497702). Pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed.
+- **F-10:** code/regression head `8aea7510a97717cb1c4131188a12744cdf72c29c` passed [CI run 51169660584](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169660584). Pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed.
+
+These closures are scoped to the defects described in F-09 and F-10. They do not close the remaining section 8 or section 4A review, nor the wider F-02 through F-05 assurance limitations.
