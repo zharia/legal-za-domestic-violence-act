@@ -9296,6 +9296,18 @@ example :
     Section19AInitialFailureReportCompliant,
     Section19AContinuingReportsCompliant]
 
+/-- The regulation-scope projection retains the entire alternative:
+timely submission, or the initial failure report plus any later reports at
+intervals Parliament has determined. -/
+example (facts : Section19ARegulationScopeFacts)
+    (h : Section19ARegulationDutySatisfied facts)
+    (scope : facts.regulationNecessaryOrRequiredForImplementation) :
+    facts.submittedToParliamentWithinTwelveMonths ∨
+      (facts.failureAndReasonsReportedByDeadline ∧
+        (facts.laterReportIntervalsDeterminedByParliament →
+          facts.reportsAtEachParliamentDeterminedIntervalSubmitted)) :=
+  section19a_regulation_reporting_is_scope_conditioned facts h scope
+
 /-! ## Section 19A(2): Ministerial regulation-reporting regressions -/
 
 /-- The s 19A(2) reporting actor must satisfy the section 1 Minister
