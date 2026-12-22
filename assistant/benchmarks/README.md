@@ -79,6 +79,8 @@ Run the standard-library structural validator from the repository root:
 python3 assistant/benchmarks/validate_benchmark.py
 ```
 
+The same command runs in the GitHub Pages validation workflow on every relevant `main` push and manual dispatch. A failure blocks the Pages build/deployment. This CI step verifies structural consistency only; it is not a legal review and does not score generated answers.
+
 It checks canonical IDs/counts, duplicate question text, category balance, rubric mapping coverage, profile references, scoring-weight total and schema fixed-count constraints. It explicitly does not claim legal validation or full JSON Schema implementation.
 
 ## Expected-answer rubric contract
