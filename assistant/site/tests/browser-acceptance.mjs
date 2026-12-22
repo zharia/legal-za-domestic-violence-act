@@ -101,7 +101,7 @@ try {
 
   await check("exact section search and source-backed provision reader", async () => {
     const started = performance.now();
-    await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("section 2A");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     report.timings_ms.exact_search = Number((performance.now() - started).toFixed(2));
@@ -116,7 +116,7 @@ try {
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
-    await page.getByLabel("Search by section, phrase or subject").fill("Harassment");
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("Harassment");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     const first = page.locator("#results .result").first();
@@ -180,7 +180,7 @@ try {
 
   await check("deterministic search continues offline after initial load", async () => {
     await page.context().setOffline(true);
-    await page.getByLabel("Search by section, phrase or subject").fill("protection order");
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("protection order");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     assert.ok(await page.locator("#results .result").count() > 0);
@@ -198,20 +198,20 @@ try {
     assert.match(await page.locator("#slm-status").innerText(), /Deterministic search remains available/);
     assert.ok(report.model_runtime_requests.some((url) => url.includes("cdn.jsdelivr.net")));
     await page.unroute("https://cdn.jsdelivr.net/**");
-    await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("section 2A");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
   });
 
   await check("no-results recovery", async () => {
-    await page.getByLabel("Search by section, phrase or subject").fill("zzzxqv-unmatchable-phrase");
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("zzzxqv-unmatchable-phrase");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .no-results").waitFor();
     assert.match(await page.locator("#status").innerText(), /No matching unit/);
   });
 
   await check("historical-date filtering and uncertainty notice", async () => {
-    await page.getByLabel("Search by section, phrase or subject").fill("section 2A");
+    await page.getByLabel("Ask in ordinary language, or enter a section or phrase").fill("section 2A");
     await page.locator(".date-filter summary").click();
     await page.locator("#as-of").fill("2020-01-01");
     await page.getByRole("button", { name: /^Search/ }).click();
