@@ -4809,6 +4809,47 @@ example :
   simp [IsDvaClerkOfCourt]
 
 
+/-! ## Section 1 sheriff and peace-officer qualifications ↔ section 13 service -/
+
+/-- A section 13 sheriff service route preserves the statutory sheriff
+qualification, including an acting sheriff appointed under section 5. -/
+example (link : Section13SheriffDefinitionLink)
+    (h : Section13SheriffDefinitionLinkedCompliant link)
+    (hSheriff : link.service.actor = .sheriff) :
+    IsDvaSheriff link.qualification :=
+  section13_sheriff_route_requires_statutory_qualification link h hSheriff
+
+/-- An unappointed person cannot satisfy the section 13 sheriff route merely
+because the service record labels that person a sheriff. -/
+example :
+    ¬ IsDvaSheriff
+      { appointedUnderSheriffsActSection2 := False
+        actingSheriffAppointedUnderSection5 := False } := by
+  simp [IsDvaSheriff]
+
+/-- An acting sheriff appointed under the statutory route remains qualified. -/
+example :
+    IsDvaSheriff
+      { appointedUnderSheriffsActSection2 := False
+        actingSheriffAppointedUnderSection5 := True } := by
+  simp [IsDvaSheriff]
+
+/-- A section 13 peace-officer service route preserves the incorporated CPA
+qualification. -/
+example (link : Section13PeaceOfficerDefinitionLink)
+    (h : Section13PeaceOfficerDefinitionLinkedCompliant link)
+    (hPeaceOfficer : link.service.actor = .peaceOfficer) :
+    IsDvaPeaceOfficer link.qualification :=
+  section13_peace_officer_route_requires_statutory_qualification
+    link h hPeaceOfficer
+
+/-- An unqualified person cannot satisfy the section 13 peace-officer route. -/
+example :
+    ¬ IsDvaPeaceOfficer
+      { qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False } := by
+  simp [IsDvaPeaceOfficer]
+
+
 /-! ## Section 1 electronic-disclosure definition ↔ section 5B gateway -/
 
 /-- A send by means of a qualifying electronic communications service is
