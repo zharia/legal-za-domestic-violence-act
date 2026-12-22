@@ -300,16 +300,23 @@ the respondent. -/
 structure Section4ANoticeServiceFacts where
   servedOnStationCommander : Prop
   servedOnRespondent : Prop
+  servedInPrescribedManner : Prop
   annexureDisclosedToRespondent : Prop
 
 def Section4ANoticeServiceCompliant (f : Section4ANoticeServiceFacts) : Prop :=
   f.servedOnStationCommander ∧ f.servedOnRespondent ∧
+    f.servedInPrescribedManner ∧
     ¬ f.annexureDisclosedToRespondent
+
+theorem section4a_service_requires_prescribed_manner
+    (f : Section4ANoticeServiceFacts)
+    (h : Section4ANoticeServiceCompliant f) :
+    f.servedInPrescribedManner := h.2.2.1
 
 theorem section4a_annexure_must_remain_withheld_from_respondent
     (f : Section4ANoticeServiceFacts)
     (h : Section4ANoticeServiceCompliant f) :
-    ¬ f.annexureDisclosedToRespondent := h.2.2
+    ¬ f.annexureDisclosedToRespondent := h.2.2.2.2
 
 /-- Section 4A(9): complainant notification of the outcome is mandatory;
 after notice service/return, further notification and a certified copy are
