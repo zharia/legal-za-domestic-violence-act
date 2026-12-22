@@ -16,7 +16,7 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertEqual(manifest["source_revision"], "test-revision")
             for relative in (
                 ".nojekyll", "index.html", "app.mjs", "styles.css", "search-client.mjs",
-                "slm/browser-slm.mjs", "data/corpus.json", "data/search-index.json", "data/manifest.json",
+                "slm/browser-slm.mjs", "legal-extracts.mjs", "legal-guidance.mjs", "data/corpus.json", "data/search-index.json", "data/manifest.json",
             ):
                 self.assertTrue((output / relative).is_file(), relative)
                 self.assertGreater((output / relative).stat().st_size, 0, relative)
@@ -104,7 +104,7 @@ class StaticSiteBuildTests(unittest.TestCase):
             "not an authoritative consolidation",
         ):
             self.assertIn(required, html)
-        for required in ("renderContents", "showProvision", "resolveProvision", "data-query", "createLocalSlm", "lastSearchResponse"):
+        for required in ("renderContents", "showProvision", "resolveProvision", "data-query", "createLocalSlm", "lastSearchResponse", "buildLegalGuidance", "renderLegalGuidance"):
             self.assertIn(required, app)
         for token in ("--forest:", "--brass:", ".contents", ".provision-text", "@media"):
             self.assertIn(token, css)
