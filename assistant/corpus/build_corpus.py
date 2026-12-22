@@ -102,7 +102,7 @@ def build_artifacts(corpus: dict[str, Any], schema: dict[str, Any], source_revis
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--schema", type=Path, default=Path(__file__).parent / "schema" / "corpus.schema.json")
-    parser.add_argument("--seed", type=Path, default=Path(__file__).parent / "seed" / "dva-inserted-provisions.json")
+    parser.add_argument("--seed", type=Path, default=Path(__file__).parent / "seed" / "dva-full-act-comparison.json")
     parser.add_argument("--output", type=Path, default=Path(__file__).parent / "build")
     parser.add_argument("--source-revision", default="working-tree")
     args = parser.parse_args()
