@@ -1340,3 +1340,12 @@ The links use an explicit same-person correspondence input. They do not treat th
 | DVA s 1(1) “clerk of the court”; s 18A(3); R.3282 directive 9(1)–(2) | `ClerkQualification` / `IsDvaClerkOfCourt` in `Definitions.lean`; `R3282DisciplinaryFacts` and `R3282DisciplinaryConsequence` in `ClerkDirectives.lean`; new `R3282ClerkDisciplinaryDefinitionLink` and `R3282ClerkDisciplinaryDefinitionLinkedCompliant`. | Rejects unappointed clerk; preserves appointed assistant clerk; does not apply clerk qualification to court-manager, office-manager or supervisor. Same-actor identity remains an explicit evidence input. |
 
 Exact-head Lean CI passed in [run 51040302207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51040302207) for code commit `f60009a1e60442c1f3d381ee99bd57646a553c0f`. The link does not establish R.3282's legal effect; the s 18A(2) prior-parliamentary-submission record remains outstanding under U-015.
+
+
+## Section 1 Director-General → section 18A(1) / R.3282 issuer — 22 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “Director-General”; s 18A(1)–(2) | `DirectorGeneralQualification` / `IsDvaDirectorGeneral` in `Definitions.lean`; `R3282InstrumentStatus`; new `R3282IssuerDefinitionLink` and `R3282InstrumentIssuerDefinitionLinkedCompliant` in `ClerkDirectives.lean`. | When issuance by the Director-General is asserted, the same office-holder must satisfy the section 1 qualification. A negative case rejects a non-holder. Publication and prior parliamentary submission remain separate effect conditions. |
+
+Exact-head CI for code commit `1438832d55e781bf833d71ce5b0b2382ff78f1bc` is pending. U-015 remains open; the model does not infer prior parliamentary submission from Gazette publication.
