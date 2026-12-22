@@ -1,9 +1,9 @@
 # Section 1 statutory text collation — 1998 baseline to 2021 replacement
 
-**Review date:** 20 December 2026  
+**Review date:** 22 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; all 31 new 2021 definitions now have dedicated exact-text collation records. The dedicated new-definition record set is complete, the complete current s 1(2) token-level check, the Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
+**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; all 31 new 2021 definitions now have dedicated exact-text collation records. The dedicated new-definition record set is complete. The complete current s 1(1) token-level verification, s 1(2) comparison, Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
 
 ## Controlling sources and method
 
