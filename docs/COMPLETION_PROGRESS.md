@@ -3398,3 +3398,25 @@ The validator now checks exact ten-case coverage, non-empty individual specifica
 The exact-head Pages workflow for benchmark-validator integration (51174460937) completed with failure, although the benchmark validator and all earlier test stages passed. The failure was isolated to the Chromium acceptance assertion for a duplicated provision heading: the detail view rendered the provision path and heading separately even though provisionTitle() already normalises that presentation. Updated assistant/site/app.mjs to use the existing normalisation helper. This is a narrowly scoped presentation fix; it does not alter legal corpus data or answer synthesis. Exact-head CI must be checked before claiming the regression closed or deployment successful.
 
 **Current benchmark status:** 10/400 individually specified; 390/400 remain profile-only. All ten are marked provisional_primary_source_checked_legal_review_required; none is represented as independently legally reviewed. The source-currentness caveat remains in force.
+
+
+## 22 December 2026 — Relationship eligibility tranche DVAQ-011–DVAQ-020
+
+Expanded the individual expected-answer specification set from ten to twenty cases (document version 0.2.0). The new ten cases cover former partners; dating without marriage; unmarried cohabitation; family members; parents and persons with parental responsibility; former co-residents and the close-relationship test; same-sex relationships; unrelated persons and the Protection from Harassment Act route; abuse carried out through a third-party actor; and relationships that have ended.
+
+### Primary-source findings formalised
+
+- DVA section 1(1)(a)–(f) contains six distinct relationship routes. The former/current wording matters: the provision expressly covers people who are or were married, lived together in a relationship in the nature of marriage, or were in engagement/dating/customary relationships; it also covers parents/persons with parental responsibility and family members related by consanguinity, affinity or adoption.
+- Section 1(1)(f) is not a generic former-housemate rule. It requires a close relationship and shared or former shared residence. The close-relationship definition directs the court to consider trust, dependence/commitment, duration, frequency of contact and intimacy. The specifications preserve this as a fact-sensitive test.
+- The same-sex/opposite-sex wording in section 1(1)(b) is express; the dating route in paragraph (e) is also framed without a sex limitation.
+- The third-party actor provisions are material and were added as their own route: section 1(1) defines respondent and third party actor; section 1(2)(c) attributes the actor's domestic-violence act to the respondent who used them. Section 1(2)(a)–(b) preserves a possible Protection from Harassment Act application against the actor where its own harassment requirements are met, including a simultaneous application with DVA section 4 relief.
+- The Protection from Harassment Act 17 of 2011 is not merely a fallback that becomes available only when the DVA fails. Its section 1(2) expressly says the Act does not prevent a person who may apply under the DVA from also applying under the PHA. The benchmark therefore tests route selection without asserting mutual exclusivity.
+
+### Files and validation
+
+- Expanded assistant/benchmarks/domestic-violence-case-specifications-v0.1.json to 20 cases and document version 0.2.0.
+- Expanded its JSON Schema to require exactly 20 cases and constrain IDs through DVAQ-020.
+- Updated assistant/benchmarks/validate_benchmark.py to require the first 20 canonical IDs, all case-specific fields, declared HTTPS authority records, the PHA primary-source record and continued legal-review gates.
+- Updated the benchmark README with coverage and maturity limitations.
+
+**Status:** 20/400 individually specified; 380/400 remain category-profile-only. The new ten are marked provisional_primary_source_checked_legal_review_required. The close-relationship limb, particularly former co-residence after a relationship has ended, is deliberately not treated as settled by a simplistic rule. No independent legal-practitioner review is claimed.
