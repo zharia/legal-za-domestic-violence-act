@@ -308,4 +308,35 @@ theorem section19a_late_regulations_may_be_made_after_submission
     (h : f.laterSubmittedToParliament ∧ f.thereafterMade) :
     f.laterSubmittedToParliament ∧ f.thereafterMade := h
 
+
+/-- Section 19A(1)(b) assigns the failure-report duty for section 18A
+directives to the Director-General responsible for issuing them. The
+responsible office-holder is linked to the DVA section 1 definition; the
+model does not infer identity from an office label alone. -/
+structure Section19A18AReportingDefinitionLink where
+  qualification : DirectorGeneralQualification
+  facts : Section19AFailureReportFacts
+  sameDirectorGeneralAsResponsibleOffice : Prop
+
+def Section19A18AReportingDefinitionLinkedCompliant
+    (link : Section19A18AReportingDefinitionLink) : Prop :=
+  Section19AInitialFailureReportCompliant link.facts ∧
+    (link.facts.office = .directorGeneralJustice18A →
+      (link.sameDirectorGeneralAsResponsibleOffice ∧
+        IsDvaDirectorGeneral link.qualification))
+
+theorem section19a_18a_failure_report_requires_statutory_director_general
+    (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (hOffice : link.facts.office = .directorGeneralJustice18A) :
+    IsDvaDirectorGeneral link.qualification :=
+  (h.2 hOffice).2
+
+theorem section19a_18a_reporting_link_preserves_initial_report_duty
+    (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
+    link.facts.reportOfFailureAndReasonsSubmittedBy28February2023 :=
+  h.1 missed
+
 end DomesticViolenceAct
