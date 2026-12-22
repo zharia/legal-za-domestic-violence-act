@@ -61,4 +61,4 @@ The s 1 definitions of “sheriff” and “peace officer” were already repres
 
 **DVA anchor:** s 1(1) definitions of “sheriff” and “peace officer”; s 13(1)(a).  
 **Checklist:** A5.  
-**Boundary:** this closes the s 13 actor-qualification link for these two roles only. It does not claim every sheriff/peace-officer occurrence elsewhere in the Act has been reconciled, nor does it close E2 external-version currency. Exact-head CI must be checked on the resulting commit before the increment is described as verified.
+**Boundary:** this closes the s 13 actor-qualification link for these two roles only. It does not claim every sheriff/peace-officer occurrence elsewhere in the Act has been reconciled, nor does it close E2 external-version currency. Exact code-head CI passed in run 51035192475 for commit `35422f47373708c5cc707c883f4b098934ee07bd` (build, proof-hole scan, whitespace, Lake resolution and executable inventory). Subsequent documentation-only commits do not alter the verified Lean source.
