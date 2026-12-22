@@ -158,21 +158,24 @@ The section 17(3) model distinguished service-provider and employee actors in th
 Code commits: `06cf67d619dc4d463211c85f3fb34ba8edd4d2a4` (actor-indexed penalty model), `d634e613378fc66e40939938be203f4413d3e0eb` (regressions), and `c35d8aee490f915c891d822b471ab3635ca12dc2` (proof-tactic correction). The first exact-head attempt [51168134200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168134200) exposed two proof-script failures in the new compound assertions; the underlying Offences module and aggregate build succeeded. Replaced reflexivity with simplification for the compound propositions. The corrected exact-head run [51168353561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51168353561) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. F-08 is closed for the actor-specific penalty mapping.
 
 
-## Finding F-09 — section 8 fallback omitted immediate notice delivery (22 December 2026)
+## Finding F-11 — section 8 breach response lacked a complete, actor-safe route model (22 December 2026)
 
 **Severity: Medium — corrected in code and regression coverage; exact-head CI verification pending.**
 
-Section 8(4)(c) requires the SAPS member, where there are insufficient grounds for arrest, to **immediately** hand the prescribed written notice to the respondent. The former Section8BreachResponseCompliant predicate required that the prescribed notice was handed to the respondent, but did not encode the statutory timing condition. A late handoff could therefore satisfy the fallback route.
+Section 8(4)(c) requires the SAPS member, where there are insufficient grounds for arrest, to **immediately** hand the prescribed written notice to the respondent. The initial model omitted this timing condition. Further review then found that the broader breach-response model also needed to bind the suspicion to the statutory subject (harm to the complainant as a result of the alleged breach), attribute both arrest and insufficient-grounds decisions to a SAPS member, make the notice content explicit, and prevent simultaneous execution of the arrest and notice alternatives.
 
-**Correction:** added prescribedWrittenNoticeImmediatelyHandedToRespondent to Section8BreachAssessmentFacts and made it a necessary conjunct of the insufficient-grounds notice route. Added a positive fallback regression and a negative regression in which the notice is handed over but not immediately.
+**Correction:** added prescribedWrittenNoticeImmediatelyHandedToRespondent to Section8BreachAssessmentFacts and made it a necessary conjunct of the insufficient-grounds notice route. The subsequent expansion introduced Section8HarmSuspicionAssessment, whose subject is explicitly complainant harm caused by the alleged breach and whose decision-maker is the SAPS member; added a supported-evidence-basis validity predicate; attributed the insufficient-grounds opinion to a SAPS member; modelled prescribed form, respondent name/residential and work addresses/occupation or status, court and appearance date/time, the section 17(1)(a) charge, the member's signed certificate, and immediate duplicate-original forwarding; and enforced the exclusive arrest-versus-notice route, including rejection of a notice in the arrest route. Added positive and negative regressions for immediate handoff, wrong decision-maker, targeted suspicion, notice particulars and route exclusivity.
 
 **Primary source:** official Justice consolidated Domestic Violence Act, s 8(4)(c), which expressly requires immediate handoff: https://www.justice.gov.za/legislation/acts/1998-116.pdf, lines 659–670 in the accessible text. This correction is limited to the notice timing condition; the other section 8 assessment and fallback conditions remain subject to the broader semantic audit.
 
 Code commits:
-- 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376 — operative predicate and fact.
-- 5afa30c9a7a60ab398eda7e132bcc25a7e660a78 — positive and negative regression cases.
+- 1bf2489ddd5ce9c2d30ec59e1e3ab9c6b8c0c376 — immediate-handoff predicate and fact.
+- 5afa30c9a7a60ab398eda7e132bcc25a7e660a78 — immediate-handoff regressions.
+- 5dc05ae40a23630377fca7ff01287af4acb69971 — targeted harm assessment and SAPS decision attribution.
+- d709e0a3dce67e598ca31c31d6e906695d24dc90 — complete notice particulars and exclusive route conditions.
+- 248c8c9fc6572108112fe8cc06fee0045a28fc93 — targeted-harm, actor, notice-content and exclusive-path regressions.
 
-F-09 is closed for this notice-timing condition; the exact code/regression head passed full CI in run 51169497702.
+The initial immediate-handoff correction passed exact-head CI in run 51169497702. The subsequent F-11 expansion below remains pending exact-head CI.
 
 
 ## Finding F-09 — section 4A(9) repository capture required records that may not exist
@@ -185,7 +188,7 @@ The former `Section4AClerkAdministrationCompliant` predicate required a notice r
 
 **Regressions:** added a compliant no-notice-issued case with no fictitious notice/return records; a negative case rejecting an issued notice whose notice record is missing; and a positive case requiring capture of both received returns and complainant notification.
 
-Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7` (predicate) and `cc63b85e292027924e4bd1138fd8f661ed0ed03a` (regressions). The exact-head workflow is [run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354); status was queued/in progress at the time this entry was written. The preceding predicate-only run [51169437035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169437035) had passed the Lean build and was executing the model inventory. Do not treat F-09 as CI-closed until the exact-head run passes.
+Code commits: `9f5a0ffbb3b4049cd645ecaf5a49f7eda4b5e7f7` (predicate) and `cc63b85e292027924e4bd1138fd8f661ed0ed03a` (regressions). The exact-head workflow [run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354) passed the pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-09 is closed for conditional repository capture.
 
 **Source:** DVA s 4A(9), inserted by Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; see `source/section-4a-exact-gazette-collation.md`. This is a scoped model correction, not an Act-wide source or legal review.
 
@@ -209,7 +212,8 @@ F-10 is closed for this conditional-entry execution gateway; the exact code/regr
 
 ### F-09 and F-10 exact-head verification
 
-- **F-09:** code/regression head `5afa30c9a7a60ab398eda7e132bcc25a7e660a78` passed [CI run 51169497702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169497702). Pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed.
+- **F-09:** conditional section 4A(9) repository-capture head `cc63b85e292027924e4bd1138fd8f661ed0ed03a` passed [CI run 51169466354](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169466354). Pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed.
 - **F-10:** code/regression head `8aea7510a97717cb1c4131188a12744cdf72c29c` passed [CI run 51169660584](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169660584). Pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed.
+- **F-11:** the initial immediate-handoff sub-correction passed [CI run 51169497702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169497702). The expanded head `248c8c9fc6572108112fe8cc06fee0045a28fc93` is pending [CI run 51169968544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169968544).
 
-These closures are scoped to the defects described in F-09 and F-10. They do not close the remaining section 8 or section 4A review, nor the wider F-02 through F-05 assurance limitations.
+F-09 and F-10 are closed for their scoped defects. F-11's expanded code is pending exact-head verification. These closures do not close the remaining section 8/4A review or F-02 through F-05. They do not close the remaining section 8 or section 4A review, nor the wider F-02 through F-05 assurance limitations.
