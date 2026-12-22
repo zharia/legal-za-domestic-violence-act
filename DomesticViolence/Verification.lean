@@ -9835,31 +9835,35 @@ example :
   simp [Section4AClerkAdministrationCompliant]
 
 
+
 /-- Section 8(4)(b): the arrest branch is driven by a SAPS-member suspicion
 specifically concerning harm to the complainant caused by the alleged breach. -/
 example :
     Section8BreachResponseCompliant
       { warrantAndPrescribedBreachAffidavitPresented := True
-  reasonableSuspicionAssessment := {
-    basis := {
-      evidenceSourceIdentified := True
-      factsAvailableAtDecision := True
-      relevantFactorsConsidered := True
-      reasonsRecorded := True }
-    decisionMaker := .sapsMember
-    complainantHarmAsResultOfAllegedBreachReasonablySuspected := True }
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          complainantHarmAsResultOfAllegedBreachReasonablySuspected := True }
         riskToSafetyHealthWellbeingOrPropertyConsidered := True
-  seriousnessOfAllegedBreachConsidered := True
-  timeSinceAllegedBreachConsidered := True
-  priorHarmInDomesticRelationshipConsidered := True
-  memberImmediatelyArrestsRespondent := True
-  insufficientGroundsForArrest := False
-  insufficientGroundsDecisionMaker := .sapsMember
-  prescribedWrittenNoticeHandedToRespondent := False
-  prescribedWrittenNoticeImmediatelyHandedToRespondent := False
-  respondentIdentityAndAppearanceParticularsIncluded := False
-  noticeImportExplainedAndCertified := False
-  duplicateOriginalImmediatelyForwardedToClerk := False } := by
+        seriousnessOfAllegedBreachConsidered := True
+        timeSinceAllegedBreachConsidered := True
+        priorHarmInDomesticRelationshipConsidered := True
+        memberImmediatelyArrestsRespondent := True
+        insufficientGroundsForArrest := False
+        insufficientGroundsDecisionMaker := .sapsMember
+        prescribedWrittenNoticeHandedToRespondent := False
+        prescribedWrittenNoticeImmediatelyHandedToRespondent := False
+        writtenNoticeInPrescribedForm := False
+        respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := False
+        courtAndAppearanceDateAndTimeSpecified := False
+        section17_1_aChargeSpecified := False
+        memberSignedCertificateOfHandingAndExplanation := False
+        duplicateOriginalImmediatelyForwardedToClerk := False } := by
   simp [Section8BreachResponseCompliant,
     Section8HarmSuspicionAssessment.SAPSMemberDetermined]
 
@@ -9885,8 +9889,11 @@ example :
         insufficientGroundsDecisionMaker := .applicant
         prescribedWrittenNoticeHandedToRespondent := True
         prescribedWrittenNoticeImmediatelyHandedToRespondent := True
-        respondentIdentityAndAppearanceParticularsIncluded := True
-        noticeImportExplainedAndCertified := True
+        writtenNoticeInPrescribedForm := True
+        respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := True
+        courtAndAppearanceDateAndTimeSpecified := True
+        section17_1_aChargeSpecified := True
+        memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
     Section8HarmSuspicionAssessment.SAPSMemberDetermined]
@@ -9913,9 +9920,43 @@ example :
         insufficientGroundsDecisionMaker := .sapsMember
         prescribedWrittenNoticeHandedToRespondent := False
         prescribedWrittenNoticeImmediatelyHandedToRespondent := False
-        respondentIdentityAndAppearanceParticularsIncluded := False
-        noticeImportExplainedAndCertified := False
+        writtenNoticeInPrescribedForm := False
+        respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := False
+        courtAndAppearanceDateAndTimeSpecified := False
+        section17_1_aChargeSpecified := False
+        memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+
+/-- Section 8(4): the arrest and written-notice fallback paths cannot both
+be executed for the same assessment. -/
+example :
+    ¬ Section8BreachResponseCompliant
+      { warrantAndPrescribedBreachAffidavitPresented := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .sapsMember
+          complainantHarmAsResultOfAllegedBreachReasonablySuspected := True }
+        riskToSafetyHealthWellbeingOrPropertyConsidered := True
+        seriousnessOfAllegedBreachConsidered := True
+        timeSinceAllegedBreachConsidered := True
+        priorHarmInDomesticRelationshipConsidered := True
+        memberImmediatelyArrestsRespondent := True
+        insufficientGroundsForArrest := False
+        insufficientGroundsDecisionMaker := .sapsMember
+        prescribedWrittenNoticeHandedToRespondent := True
+        prescribedWrittenNoticeImmediatelyHandedToRespondent := True
+        writtenNoticeInPrescribedForm := True
+        respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := True
+        courtAndAppearanceDateAndTimeSpecified := True
+        section17_1_aChargeSpecified := True
+        memberSignedCertificateOfHandingAndExplanation := True
+        duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
     Section8HarmSuspicionAssessment.SAPSMemberDetermined]
 
