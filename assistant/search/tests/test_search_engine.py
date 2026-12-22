@@ -30,8 +30,11 @@ class SearchEngineTests(unittest.TestCase):
                     "query": case["query"],
                     "limit": 5,
                 })
-                self.assertTrue(response["results"])
-                self.assertEqual(response["results"][0]["provision_id"], case["expected_top"])
+                if case.get("expected_empty", False):
+                    self.assertEqual(response["results"], [])
+                else:
+                    self.assertTrue(response["results"])
+                    self.assertEqual(response["results"][0]["provision_id"], case["expected_top"])
 
     def test_reference_lookup_is_deterministic_and_explainable(self):
         request = {"contract_version": "1.0.0", "request_id": "ref", "query": "section 2A"}
