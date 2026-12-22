@@ -343,7 +343,7 @@ At sprint close, record status (not started / in progress / blocked / complete),
 | Sprint | Status | Reason |
 |---|---|---|
 | 0 — Repository and delivery reconnaissance | Complete (bounded evidence) | Inspected README, Lake manifest, toolchain, Makefile, Lean workflow, scope controls and source records. No frontend/deployment entry point surfaced; recursive tree confirmation remains an explicit limitation. See `docs/assistant/REPOSITORY_BASELINE.md`. |
-| 1 — Corpus contract and legal-source tranche | In progress | Initial JSON Schema, source-collated candidate seed and automated schema/referential-integrity validator exist; corpus CI passed in run 51020494635. Independent legal review and later-version/currentness certification remain open. |
+| 1 — Corpus contract and legal-source tranche | In progress | JSON Schema, source-collated candidate seed and semantic integrity validator are implemented; 12 tests (including Gazette-text matching and unknown-commencement cases) and corpus validation passed in run 51021158009. Independent legal review and later-version/currentness certification remain open. |
 | 2 — Corpus build and integrity tooling | Not started | No assistant corpus builder is claimed. |
 | 3 — Search-only retrieval | Not started | No assistant retrieval/UI implementation is claimed. |
 | 4 — Browser inference proof | Not started | No runtime/device benchmark or model selection is claimed. |
