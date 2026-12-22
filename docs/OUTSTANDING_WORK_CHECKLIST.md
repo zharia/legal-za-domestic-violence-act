@@ -754,3 +754,10 @@ The s 19A(1)(a) deadline is 25 January 2023. The statutory reporting formulation
 Section19A18AReportingDefinitionLinkedCompliant now consumes both the initial failure-report condition and the continuing-report condition. Where Parliament has determined intervals, the linked section 18A Justice Director-General route requires reports at those intervals. Regressions reject a case in which the initial report exists but a later report is absent after an interval has been determined.
 
 The bounded public-source search is recorded in source/section-19a-parliamentary-record-search-2026-12-22.md. It confirms the official R. 3282 publication but did not locate the primary parliamentary submission record/date, an initial failure report, or any Parliament-determined later reporting intervals. Absence from the searched/indexed material is not proof of non-existence or breach. Section 18A(2) and section 19A(1)(a) remain separate requirements. C6 remains open.
+
+
+### A5 — Section 19A(2) Ministerial regulation-reporting link
+
+The s 19A(2) regulation model now represents the conditional initial failure-and-reasons report and subsequent reports at intervals Parliament determines. Section19ARegulationReportingDefinitionLink connects the responsible reporting Minister to the section 1 Minister qualification and explicit same-person correspondence. The compliance duty remains conditional on regulations being necessary or required for proper implementation and administration; it does not assume every regulation-making power must be exercised.
+
+Regressions reject an unqualified Minister and a missing subsequent report where Parliament has determined intervals. Exact-head CI is pending. C6 remains open for primary parliamentary submission/report records and any later interval determinations.
