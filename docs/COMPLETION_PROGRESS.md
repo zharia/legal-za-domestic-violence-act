@@ -3165,3 +3165,12 @@ The next Chromium run reached the application successfully and passed desktop bo
 
 
 **Verification completed:** the corrected exact-head Pages build and Chromium job passed in [workflow 51160633256](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256). All nine browser checks passed, including the new harassment concept-search regression; all three axe-core WCAG 2.1 A/AA scans reported zero violations. Hosted-runner baseline: 698 ms to ready and 87 ms for exact-section search. Screenshots and JSON report are in [acceptance artefact 17590319337](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256/artifacts/17590319337). The Pages deployment subsequently completed successfully for commit `d8fa875b3f77f0eeb7716af978fc6759667f7007`; the live research edition is https://zharia.github.io/legal-za-domestic-violence-act/.
+
+
+### Post-deployment visual review refinement — 22 December 2026
+
+Inspection of the successful harassment-result screenshot exposed two quality issues not caught by the first regression: a literal match inside the “communication” defined term could be attached to a preceding unrelated numbered paragraph, and the wider domestic-violence framework made the full result page excessively long.
+
+Corrected the extraction model to treat each quoted defined term as an atomic legal unit. It now surfaces both the exact “harassment” definition and related definitions whose text refers to harassment (including “domestic violence” and “communication”), and excludes occurrences inside defined-term spans from numbered-clause association. Exact statutory definitions are prioritised before related definitions and standalone clauses. The wider framework is now a separately labelled, collapsed disclosure rather than an enormous default-expanded list.
+
+Expanded the browser regression to reject the false clause association, require both related definitions, assert the exact definition appears first, and verify the framework is collapsed by default while remaining available. This refinement is a new code change after the successful deployment above; its own Pages CI and deployment are pending.
