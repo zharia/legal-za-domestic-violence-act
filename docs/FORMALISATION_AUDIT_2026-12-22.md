@@ -20,7 +20,7 @@ Checked the import/build path, executable regression coverage, proof-hole gate, 
 
 ## Finding F-01 — reasonableness could be treated as assessed without an assessment
 
-**Severity: High — corrected in code; exact-head CI pending.**
+**Severity: High — corrected in code and exact-head CI-verified.**
 
 Before correction, `ReasonablenessAssessment.Determined` checked only that the decision-maker was one of the permitted actors. It did not require that the actor had actually made the assessment. The section 2 compliance predicate relies on this value before applying the conditional notice and explanation duties. Consequently, a record could name an authorised actor, set `reasonablyPossible := False`, and pass the compliance gate without representing a completed reasonableness assessment.
 
@@ -114,3 +114,8 @@ Code commits:
 - `491402d6fa5972277e92c3fae289536733141289` — positive/negative regression suite.
 
 The exact-code CI result is pending. This is a scoped correction to the section 3A force-authorisation model, not a general conclusion about force under other legal powers. F-02 through F-05 remain open.
+
+
+### F-06 verification result
+
+The exact code/regression head `491402d6fa5972277e92c3fae289536733141289` passed full CI in [run 51166065220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51166065220). Pinned Lean setup, whitespace gate, proof-hole scan, Lake resolution, aggregate formalisation build and executable model inventory all completed successfully. F-06 is closed for the section 3A force predicate. This does not close the wider F2 semantic-vacuity audit.
