@@ -141,6 +141,11 @@ try {
     assert.ok(await framework.count() === 1, "broader framework must be grouped separately");
     assert.equal(await framework.evaluate(node => node.open), false, "broader framework should be collapsed by default");
     assert.ok(await framework.locator(".framework-card").count() > 0);
+    await framework.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await framework.evaluate(node => node.open), true, "framework disclosure must be keyboard-operable");
+    await page.keyboard.press("Enter");
+    assert.equal(await framework.evaluate(node => node.open), false);
     await page.screenshot({ path: path.join(reportDir, "harassment-concept-results.png"), fullPage: true });
   });
 
