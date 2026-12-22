@@ -15,7 +15,10 @@ let client;
 let corpus;
 let activeProvisionId = null;
 let lastSearchResponse = null;
+let lastSearchQuery = null;
+let lastSearchAsOf = "";
 let localSlm = null;
+let slmBusy = false;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -66,9 +69,15 @@ function setActiveProvision(provisionId) {
   }
 }
 
+function syncSlmButton() {
+  const queryMatches = lastSearchQuery !== null && queryInput.value === lastSearchQuery;
+  const dateMatches = dateInput.value === lastSearchAsOf;
+  byId("ask-slm").disabled = slmBusy || !lastSearchResponse?.results.length || !queryMatches || !dateMatches;
+}
+
 function renderResults(response) {
   lastSearchResponse = response;
-  byId("ask-slm").disabled = response.results.length === 0;
+  syncSlmButton();
   results.replaceChildren();
   renderWarnings(response.warnings);
   const count = response.results.length;
@@ -163,7 +172,9 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!client) return;
   lastSearchResponse = null;
-  byId("ask-slm").disabled = true;
+  lastSearchQuery = null;
+  lastSearchAsOf = "";
+  syncSlmButton();
   status.textContent = "Searching locally…";
   results.replaceChildren();
   detail.hidden = true;
@@ -176,6 +187,8 @@ form.addEventListener("submit", async (event) => {
     };
     if (dateInput.value) request.as_of = dateInput.value;
     const response = await client.search(request);
+    lastSearchQuery = request.query;
+    lastSearchAsOf = request.as_of ?? "";
     renderResults(response);
     byId("slm-answer").hidden = true;
     byId("slm-status").textContent = "Search complete. The SLM is optional and runs locally when invoked.";
@@ -186,6 +199,9 @@ form.addEventListener("submit", async (event) => {
     status.textContent = "Search could not be completed: " + error.message;
   }
 });
+
+queryInput.addEventListener("input", syncSlmButton);
+dateInput.addEventListener("change", syncSlmButton);
 
 for (const button of document.querySelectorAll("[data-query]")) {
   button.addEventListener("click", () => {
@@ -204,6 +220,7 @@ byId("ask-slm").addEventListener("click", async () => {
   const statusNode = byId("slm-status");
   const answerNode = byId("slm-answer");
   const searchButton = form.querySelector('button[type="submit"]');
+  slmBusy = true;
   button.disabled = true;
   queryInput.disabled = true;
   dateInput.disabled = true;
@@ -234,7 +251,7 @@ byId("ask-slm").addEventListener("click", async () => {
     statusNode.textContent = "Local SLM re-ranked " + candidates.length + " lexical candidates. Preparing a sourced draft…";
     const evidence = lastSearchResponse.results.slice(0, 4)
       .map((hit) => client.resolveProvision(hit.provision_id));
-    const generated = await localSlm.answer(queryInput.value, evidence);
+    const generated = await localSlm.answer(queryInput.value, evidence, dateInput.value || null);
     answerNode.replaceChildren();
     answerNode.append(element("h3", "", "Research draft"));
     answerNode.append(element("p", "slm-draft", generated.answer));
@@ -259,7 +276,11 @@ byId("ask-slm").addEventListener("click", async () => {
   } catch (error) {
     statusNode.textContent = "Local SLM unavailable: " + error.message + " Deterministic search remains available.";
   } finally {
-    button.disabled = !lastSearchResponse?.results.length;
+    slmBusy = false;
+    queryInput.disabled = false;
+    dateInput.disabled = false;
+    searchButton.disabled = false;
+    syncSlmButton();
   }
 });
 
