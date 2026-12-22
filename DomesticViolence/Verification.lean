@@ -5462,6 +5462,37 @@ example (link : R3282IssuerDefinitionLink)
     IsDvaDirectorGeneral link.qualification :=
   r3282_issuer_requires_statutory_director_general link h hIssuer
 
+/-- The section 18A(2) Minister qualification projects from the
+R.3282 parliamentary-submission link. -/
+example (link : R3282MinisterialSubmissionDefinitionLink)
+    (h : R3282MinisterialSubmissionDefinitionLinkedCompliant link) :
+    IsDvaMinister link.qualification :=
+  r3282_submission_requires_statutory_minister link h
+
+/-- A submission represented as made by someone other than the statutory
+Minister cannot satisfy the section 18A(2) effect gate. -/
+example (s : R3282InstrumentStatus)
+    (hNoMinister : ¬ s.submittedByMinister) :
+    ¬ R3282MayTakeEffect s := by
+  intro hEffect
+  exact hNoMinister hEffect.2.2.2
+
+/-- An unqualified submitting office-holder cannot satisfy the linked
+section 18A(2) Minister identity requirement. -/
+example :
+    ¬ R3282MinisterialSubmissionDefinitionLinkedCompliant
+      { qualification := {
+          cabinetMemberResponsibleForAdministrationOfJustice := False }
+        status := {
+          issuedByDirectorGeneralJustice := True
+          publishedInGazette48419 := True
+          publicationDateIs14April2023 := True
+          submittedToParliamentBeforeEffect := True
+          submittedByMinister := True }
+        sameMinisterAsSubmittingMinister := True } := by
+  simp [R3282MinisterialSubmissionDefinitionLinkedCompliant,
+    R3282MayTakeEffect, IsDvaMinister]
+
 /-- An instrument cannot satisfy the linked issuer condition when its
 represented Director-General does not hold the section 1 office. -/
 example :
@@ -5472,7 +5503,8 @@ example :
           issuedByDirectorGeneralJustice := True
           publishedInGazette48419 := True
           publicationDateIs14April2023 := True
-          submittedToParliamentBeforeEffect := True }
+          submittedToParliamentBeforeEffect := True
+          submittedByMinister := True }
         sameDirectorGeneralAsIssuer := True } := by
   simp [R3282InstrumentIssuerDefinitionLinkedCompliant,
     R3282MayTakeEffect, IsDvaDirectorGeneral]
