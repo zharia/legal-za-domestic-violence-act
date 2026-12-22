@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experimental, browser-local search over a source-linked Domestic Violence Act corpus.">
+  <meta name="theme-color" content="#102b46">
+  <title>Ask the Act — Domestic Violence Act</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="Ask the Act home">ASK THE ACT</a>
+    <span class="header-note">South African Domestic Violence Act</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">BROWSER-LOCAL LEGAL RESEARCH</p>
+      <h1>Find the provision.<br><em>Follow its sources.</em></h1>
+      <p class="lede">Search the available statutory material and inspect its source and review history. Queries remain in this browser.</p>
+    </section>
+    <section class="notice" aria-labelledby="notice-title">
+      <strong id="notice-title">Experimental corpus — not legal advice</strong>
+      <p>This limited corpus is not independently legally reviewed and its currentness is not certified. Search results do not establish that a provision is currently in force. Do not rely on this tool for an urgent safety decision or as a substitute for qualified legal assistance.</p>
+    </section>
+    <section class="search-panel" aria-labelledby="search-title">
+      <h2 id="search-title">Search the Act</h2>
+      <form id="search-form">
+        <label for="query">Provision, phrase or topic</label>
+        <div class="search-row">
+          <input id="query" name="query" type="search" maxlength="2000" placeholder="e.g. section 2A, reporting, private residence" autocomplete="off" required>
+          <button type="submit">Search</button>
+        </div>
+        <details class="date-filter">
+          <summary>Historical date (optional)</summary>
+          <label for="as-of">Find provisions relevant to a date</label>
+          <input id="as-of" name="as-of" type="date">
+        </details>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Loading the verified local corpus…</p>
+      <div id="warnings" class="warnings" aria-live="polite"></div>
+      <div id="results" class="results" aria-label="Search results"></div>
+    </section>
+    <section id="detail" class="detail" aria-live="polite" hidden>
+      <div class="detail-heading">
+        <p class="eyebrow">CANONICAL PROVISION RECORD</p>
+        <button id="close-detail" class="quiet-button" type="button">Close</button>
+      </div>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+  <footer>
+    <span>Static site · Local search · No account or query upload</span>
+    <span id="corpus-version"></span>
+  </footer>
+</body>
+</html>
