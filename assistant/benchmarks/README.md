@@ -162,3 +162,32 @@ Every case remains provisional and requires independent South African legal-prac
 ### Complaint-routing correction — DVAQ-098
 
 The individual specification now reflects the official IPID Complaints Procedure: IPID does **not** handle ordinary SAPS non-compliance with the Domestic Violence Act; those complaints are referred to the Secretariat of Police. SAPS service-delivery complaints such as failure to assist, investigate or provide feedback are handled by the police inspectorate in the offices of SAPS Provincial Commissioners. IPID's role is confined to matters within its statutory mandate. Complaints about court-clerk administration should be escalated through the court manager/senior clerk and Department of Justice channels. This distinction prevents a misdirected complaint.
+
+
+## Individual expected-answer specifications — v0.5.0
+
+The individual specification set now covers **DVAQ-001–DVAQ-140 (140 cases, 35% of the corpus)**. The DVAQ-101–DVAQ-140 tranche formalises recognition and scope, domestic-relationship eligibility, immediate police response and protection-order application/access. The remaining 260 cases (DVAQ-141–DVAQ-400) remain category-profile mappings only.
+
+### DVAQ-101–DVAQ-140 scope
+
+- **101–110:** threats not carried out; deprivation of liberty; monitoring/tracking; threats involving children; humiliation; financial control; medication interference; threats to disclose private information; child exposure; related-person abuse.
+- **111–120:** engagement and former spouses; adult children and grandparents; siblings and in-laws; caregivers; domestic workers/employees; shared-parenthood; uncertain relationship eligibility.
+- **121–130:** emergency contacts; immediate threats at the home; police accompaniment for belongings; police scene duties; mandatory incident recording without a criminal charge; private statements; rights notices and complaints; female officer/interpreter requests; firearms; shelter assistance.
+- **131–140:** DVA court jurisdiction; workplace-based jurisdiction; Form 1/Form 6 distinction; current Form 6 and Form 6A; unknown respondent address; alternative service; online and email filing; incomplete forms; language and interpreter assistance.
+
+### Material source and interpretation findings
+
+- **DVA court definition:** the current Act defines “court” as a magistrate’s court for a district. The DOJ general protection-order service page, last updated 6 July 2011, mentions the High Court. This conflicts with the amended Act's express definition. DVAQ-131 follows the current statutory definition for the DVA route and records the legacy webpage as an unresolved source inconsistency; it does not purport to decide separate High Court constitutional or inherent jurisdiction.
+- **Jurisdiction:** DVA section 12 permits a court within the area where the complainant or respondent permanently or temporarily resides, studies, carries on business or is employed, or where the cause of action arose. No specific minimum period is required for the residence/employment/business/study connections.
+- **Current forms:** Form 6 is the application, updated 7 March 2025. The 2025 amendment created Form 6A for personal information and prohibits service of Form 6A on the respondent. The official Form 6 PDF includes both forms.
+- **Form-number discrepancy:** the DOJ forms index lists Form 1 as the police notice and Form 8 as the information notice for an unrepresented complainant. The 2023 section 18A Directives refer to Form 1 as the information notice. DVAQ-133 records this apparent numbering inconsistency and distinguishes documents by function rather than silently reproducing the conflicting label.
+- **2026 signature amendment:** GN R.7372 of 17 April 2026 inserted a regulation 1 definition of “sign”. It includes an initial or name intended to function as a signature and an advanced electronic signature under ECTA. It does not dispense with other affidavit, oath or commissioning requirements.
+- **Police records:** SAPS National Instruction 7/1999 requires every reported domestic-violence incident to be entered in the Domestic Violence Register (SAPS 508(b)) and requires the SAPS 508(a) incident report regardless of whether a criminal offence has been committed. A criminal charge is not a prerequisite to a protection-order application.
+- **Police complaints:** DVA s18(4) treats SAPS failure to comply with DVA duties or national instructions as misconduct and requires the Civilian Secretariat for Police Service to be informed of a reported failure. This is not an ordinary IPID referral.
+- **Language assistance:** the section 18A Directives require an interpreter to be arranged for a person who needs one when applying for a protection order or during a hearing. Female-officer requests are presented as official service guidance, not an unconditional statutory entitlement in the DVA.
+
+### New authority records
+
+The authority register now includes the official SAPS National Instruction 7/1999 (current published V04.00), the 2023 section 18A Directives, the 2025 and 2026 Regulations amendments, the current Form 6/Form 6A PDF, DOJ forms index, SAPS 10111 emergency service and GBV Command Centre information. The legacy DOJ page mentioning High Court is retained explicitly as a conflicting, dated source—not as controlling statutory authority.
+
+All 140 specifications remain provisional and require independent South African legal-practitioner review. The validator checks structure, identifiers, mappings and source references, not legal correctness. The benchmark is not a gold-standard answer key.
