@@ -321,16 +321,15 @@ structure Section19A18AReportingDefinitionLink where
 def Section19A18AReportingDefinitionLinkedCompliant
     (link : Section19A18AReportingDefinitionLink) : Prop :=
   Section19AInitialFailureReportCompliant link.facts ∧
-    (link.facts.office = .directorGeneralJustice18A →
-      (link.sameDirectorGeneralAsResponsibleOffice ∧
-        IsDvaDirectorGeneral link.qualification))
+    link.facts.office = .directorGeneralJustice18A ∧
+    link.sameDirectorGeneralAsResponsibleOffice ∧
+    IsDvaDirectorGeneral link.qualification
 
 theorem section19a_18a_failure_report_requires_statutory_director_general
     (link : Section19A18AReportingDefinitionLink)
-    (h : Section19A18AReportingDefinitionLinkedCompliant link)
-    (hOffice : link.facts.office = .directorGeneralJustice18A) :
+    (h : Section19A18AReportingDefinitionLinkedCompliant link) :
     IsDvaDirectorGeneral link.qualification :=
-  (h.2 hOffice).2
+  h.2.2.2
 
 theorem section19a_18a_reporting_link_preserves_initial_report_duty
     (link : Section19A18AReportingDefinitionLink)
