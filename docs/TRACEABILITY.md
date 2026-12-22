@@ -1339,4 +1339,4 @@ The links use an explicit same-person correspondence input. They do not treat th
 |---|---|---|
 | DVA s 1(1) “clerk of the court”; s 18A(3); R.3282 directive 9(1)–(2) | `ClerkQualification` / `IsDvaClerkOfCourt` in `Definitions.lean`; `R3282DisciplinaryFacts` and `R3282DisciplinaryConsequence` in `ClerkDirectives.lean`; new `R3282ClerkDisciplinaryDefinitionLink` and `R3282ClerkDisciplinaryDefinitionLinkedCompliant`. | Rejects unappointed clerk; preserves appointed assistant clerk; does not apply clerk qualification to court-manager, office-manager or supervisor. Same-actor identity remains an explicit evidence input. |
 
-Exact-head CI for code commit `f60009a1e60442c1f3d381ee99bd57646a553c0f` is pending. The link does not establish R.3282's legal effect; the s 18A(2) prior-parliamentary-submission record remains outstanding under U-015.
+Exact-head Lean CI passed in [run 51040302207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51040302207) for code commit `f60009a1e60442c1f3d381ee99bd57646a553c0f`. The link does not establish R.3282's legal effect; the s 18A(2) prior-parliamentary-submission record remains outstanding under U-015.
