@@ -49,23 +49,48 @@ function clausePassages(text, query, definitionSpans) {
   if (!tokens.length) return [];
   const pattern = new RegExp(tokens.map(escapeRegExp).join("[^\\p{L}\\p{N}]+"), "giu");
   const clauses = numberedClauses(text);
+  const clausesOutsideDefinitions = clauses.filter(clause =>
+    !definitionSpans.some(span => clause.start >= span.start && clause.start < span.spanEnd)
+  );
   const output = [];
   for (const match of text.matchAll(pattern)) {
     const pos = match.index;
-    // Quoted defined terms are atomic legal units. Never attach a match inside
-    // one definition to a preceding, unrelated numbered clause.
-    if (definitionSpans.some(item => pos >= item.start && pos < item.spanEnd)) continue;
+    const containingDefinition = definitionSpans.find(span => pos >= span.start && pos < span.spanEnd);
+    let candidateClauses = clausesOutsideDefinitions;
+    let boundaryEnd = text.length;
+    if (containingDefinition) {
+      // A related definition can itself contain a numbered limb that
+      // establishes the legal relationship (e.g. domestic violence (f)).
+      // Do not mine the exact target definition this way; it is already
+      // returned intact as a complete statutory definition.
+      if (containingDefinition.kind !== "related-definition") continue;
+      candidateClauses = clauses.filter(clause =>
+        clause.start >= containingDefinition.start && clause.start < containingDefinition.spanEnd
+      );
+      boundaryEnd = containingDefinition.spanEnd;
+    }
     let parent = null;
-    for (const clause of clauses) { if (clause.start > pos) break; parent = clause; }
+    for (const clause of candidateClauses) {
+      if (clause.start > pos) break;
+      parent = clause;
+    }
     if (!parent) continue;
-    const next = clauses.find(item => item.start > parent.start && item.depth <= parent.depth);
-    const end = next?.start ?? text.length;
+    const next = candidateClauses.find(item => item.start > parent.start && item.depth <= parent.depth);
+    const end = Math.min(next?.start ?? boundaryEnd, boundaryEnd);
     if (!output.some(item => item.start === parent.start)) {
-      output.push({ kind: "clause", label: "Numbered statutory clause " + parent.label, clause: parent.label, text: text.slice(parent.start, end).trim(), start: parent.start, priority: 3 });
+      output.push({
+        kind: "clause",
+        label: "Numbered statutory clause " + parent.label,
+        clause: parent.label,
+        text: text.slice(parent.start, end).trim(),
+        start: parent.start,
+        priority: 3,
+      });
     }
   }
   return output;
 }
+
 export function extractLegalPassages(provision, query) {
   const definitions = definitionPassages(provision.text, query);
   const all = [...definitions, ...clausePassages(provision.text, query, definitions)];
