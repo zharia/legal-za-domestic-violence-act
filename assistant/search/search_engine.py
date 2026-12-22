@@ -25,7 +25,7 @@ def section_reference(query: str) -> str | None:
     match = re.search(r"\b(?:section\s*)?(\d+[a-z]?)\b", query, re.IGNORECASE)
     if not match:
         return None
-    return "section " + match.group(1).lower()
+    return match.group(1).lower()
 
 
 def temporal_decision(provision: dict[str, Any], as_of: str | None) -> tuple[bool, str | None]:
@@ -160,8 +160,9 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
 
     if reference:
         for pid, provision in provisions.items():
-            path = " ".join(tokenize(" ".join(provision["provision_path"])))
-            if reference in path:
+            path = tokenize(" ".join(provision["provision_path"]))
+            section_label = path[1] if path and path[0] == "section" and len(path) > 1 else (path[0] if path else "")
+            if section_label == reference:
                 scores[pid] = scores.get(pid, 0.0) + 100.0
                 matched.setdefault(pid, set()).add("path")
                 explanations.setdefault(pid, []).append("exact-section-reference (+100.00)")
