@@ -1302,3 +1302,13 @@ DVA s 6 is linked to `source/section-6-exact-gazette-collation.md`: Act 14 of 20
 | s 13(1)(a), peace-officer service alternative | “peace officer” | `IsDvaPeaceOfficer` (`PeaceOfficerQualification`) | `Section13PeaceOfficerDefinitionLink`; `Section13PeaceOfficerDefinitionLinkedCompliant` in `WholeAct.lean` | `Verification.lean`: qualification projection; unqualified actor rejected |
 
 The links apply the defined-term qualification only when the corresponding actor is selected. They leave the clerk and other service alternatives distinct and retain the independent s 13 service conditions. External Act qualification predicates remain evidence inputs; no E2 external-law formalisation is claimed.
+
+
+### Section 1 actor definitions → sections 5 and 6 service events — 22 December 2026
+
+| DVA provision | Source-to-consumer connection | Lean model | Regression coverage |
+|---|---|---|---|
+| s 1(1) “clerk of the court”, “sheriff”, “peace officer”; s 5(3)(a); s 13(1)(a) | Selected actor for the respondent's interim-order service is qualified under its incorporated definition; peace-officer route additionally requires court identification. Typed service facts carry the s 13 place, immediate-service, affected-person and prescribed-manner conditions. | DvaServiceActorDefinitionLink; Section5InterimServiceDefinitionLink; Section5InterimServiceDefinitionLinkedCompliant in WholeAct.lean | Sheriff qualification projection; unappointed sheriff rejected; peace-officer qualification and court-identification projection. |
+| s 1(1) same definitions; s 6(5); s 13(1)(a) | Respondent and complainant service are separate typed events; each selected actor is independently linked to the relevant section 1 qualification. The administration predicate now requires the statutory authorised-actor condition. | Section6FinalOrderServiceDefinitionLink; Section6FinalOrderServiceDefinitionLinkedCompliant in WholeAct.lean; Section6FinalOrderAdministrationCompliant in FinalOrders.lean | Missing authorised-actor condition rejected; complainant peace-officer qualification/identification projection. |
+
+The link records include explicit event-correspondence propositions because a role label or aggregate “served by authorised actor” flag is not itself evidence of which actor performed which service event. The model treats the statutory qualifications as evidenced inputs; it does not import the external Acts' substantive appointment/qualification law.
