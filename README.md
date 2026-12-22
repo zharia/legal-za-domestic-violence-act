@@ -68,6 +68,9 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `source/prosecutorial-directives-and-18b-status-2026-12-19.md` — section 18/18B instrument evidence, formalisation scope and unresolved primary-source gaps.
 - `docs/COMPLETION_SPECIFICATION.md` — controlling specification for the remaining source audit, semantic formalisation, corrections, verification, traceability and documentation work.
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_SPECIFICATION.md` — specification for an optional browser-local, retrieval-grounded DVA assistant; architecture only, not yet implemented.
+- `assistant/README.md` — versioned search exchange contracts, deterministic corpus/index build commands, manifest semantics and legal-status promotion boundary.
+- `assistant/contracts/` — JSON Schema contracts for search requests, search responses and the generated lexical index.
+- `assistant/corpus/build_corpus.py` — deterministic canonical corpus, text-hash, lexical index and integrity-manifest builder.
 - `docs/BROWSER_BASED_LEGAL_ASSISTANT_IMPLEMENTATION_PLAN.md` — dependency-ordered sprint plan, deliverables, acceptance gates and initial status for implementing the browser-local assistant.
 - `docs/assistant/REPOSITORY_BASELINE.md` — bounded repository/deployment reconnaissance, source-readiness inventory and initial corpus tranche rationale.
 - `docs/assistant/LEGAL_REVIEW_PROTOCOL.md` — independent reviewer criteria, provision-level review record, decision semantics and the open review queue for the candidate seed.
