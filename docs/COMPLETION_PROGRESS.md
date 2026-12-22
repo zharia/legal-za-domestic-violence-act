@@ -2782,3 +2782,26 @@ Implemented a canonical provision-detail resolver alongside (not inside) the com
 **Exact-head CI:** Assistant corpus validation run [51038374709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51038374709) completed the corpus integrity/build tests, Python search/resolver tests, browser search/resolver tests, six-case cross-runtime search parity, labelled retrieval benchmark, seed validation and deterministic two-build comparison successfully. All test and build steps passed. The corpus remains experimental, not independently reviewed and not currentness-certified.
 
 **Documentation:** `assistant/README.md` now documents the detail resolver and contract; the browser-assistant implementation plan records provenance resolution as a Sprint 3 task/deliverable. This is not a UI integration or public-release milestone. The actual hosting/frontend integration point remains unselected, and the corpus has only three inserted provisions.
+
+
+## A5 section 9 clerk-use reconciliation — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “clerk of the court”; s 9(2) and s 9(4)(a). **Primary source:** Act 14 of 2021 s 15, GG 45824, printed pp. 50–52; effective 14 April 2023 under Proclamation R.117 of 2023. The section 9 exact collation is recorded in source/section-9-exact-gazette-collation.md.
+
+The existing s 9 custody model represented record transmission but did not distinguish the court's direction to the clerk from the clerk's referral. The final-order model represented timeliness but omitted the prescribed-manner condition. Neither clerk action consumed the s 1 qualification.
+
+Implemented in DomesticViolence/ProtectionOrders.lean:
+- Section9CustodyFacts now separately represents the court's direction to refer the evidentiary record and the clerk's referral to the station commander. The paragraph (a) weapon branch requires both, while the other-weapon branch retains its distinct marking, court-determined custody period and court-order return rules.
+- Section9FinalOrderFirearmReview now separately records timely notification and notification in the prescribed manner; both are required after a final protection order.
+
+Implemented in DomesticViolence/WholeAct.lean:
+- Section9CustodyClerkDefinitionLink connects the s 9(2) referral actor to ClerkQualification / IsDvaClerkOfCourt, conditionally for the paragraph (a) weapon class.
+- Section9FinalOrderClerkDefinitionLink connects the s 9(4)(a) notifier to the same statutory qualification, conditionally on a final protection order.
+
+DomesticViolence/Verification.lean adds qualification projections, an unappointed-referrer negative case, an assistant-clerk positive case, a boundary case for other weapons, a missing-prescribed-manner negative case, and a no-final-order boundary case.
+
+**Code commits:** 6b45d465beaab1427b4bd4dd6c013e9bca6f6a3d (s 9(2)/9(4) duty detail); 6fc4b0dc7db7544400e8ce211c53981f680706ed (section 1 clerk links); 2612a5b80dde939d50f4d8947253a5340944e7b0 (regressions).
+
+**CI:** exact-head Lean run pending at documentation time; update this entry after it completes. Do not infer verification from the prior s 3 or s 5/6 runs.
+
+**Boundary:** this is limited to the DVA's s 9 clerk duties. It does not formalise the Firearms Control Act s 102, firearm-fitness decisions, SAPS instructions or the external appointment law for clerks. A5 remains PARTIAL; A1 source reconstruction, A3 s 6A commencement evidence, E2 currency and independent South African legal review remain separate open gates.
