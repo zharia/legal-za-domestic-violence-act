@@ -34,7 +34,7 @@ class CorpusBuildTests(unittest.TestCase):
         self.assertTrue(all(len(item["text_sha256"]) == 64 for item in built["provisions"]))
         self.assertEqual(manifest["provision_count"], len(CORPUS["provisions"]))
         self.assertEqual(manifest["source_revision"], "test-revision")
-        self.assertEqual(manifest["manifest_version"], "1.1.0")
+        self.assertEqual(manifest["manifest_version"], "1.2.0")
         self.assertEqual(artifacts[manifest["assets"]["corpus"]["path"]], artifacts["corpus.json"])
         self.assertEqual(artifacts[manifest["assets"]["search_index"]["path"]], artifacts["search-index.json"])
         self.assertEqual(manifest["assets"]["corpus"]["size_bytes"], len(artifacts["corpus.json"]))
