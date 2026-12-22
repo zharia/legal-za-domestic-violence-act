@@ -57,7 +57,7 @@ async function validatePair(corpus, index) {
     }
     for (const entry of entries) {
       if (!provisions.has(entry.document_id)) throw new Error(`search index posting references missing provision: ${entry.document_id}`);
-      if (!(entry.field in FIELD_WEIGHTS)) throw new Error(`search index contains unsupported field: ${entry.field}`);
+      if (!Object.hasOwn(FIELD_WEIGHTS, entry.field)) throw new Error(`search index contains unsupported field: ${entry.field}`);
       if (!Number.isSafeInteger(entry.frequency) || entry.frequency < 1) throw new Error("search index posting frequency must be a positive integer");
     }
   }
@@ -165,6 +165,10 @@ export async function createSearchClient(corpus, index) {
 export async function loadSearchClient({ baseUrl, fetchImpl = globalThis.fetch }) {
   if (typeof fetchImpl !== "function") throw new TypeError("fetch implementation is required");
   const base = new URL(baseUrl, globalThis.location?.href ?? "http://localhost/");
+  if (globalThis.location && base.origin !== globalThis.location.origin) {
+    throw new Error("corpus assets must be loaded from the application origin");
+  }
+  if (!base.pathname.endsWith("/")) base.pathname += "/";
   const [corpusResponse, indexResponse] = await Promise.all([
     fetchImpl(new URL("corpus.json", base), { credentials: "same-origin" }),
     fetchImpl(new URL("search-index.json", base), { credentials: "same-origin" }),
