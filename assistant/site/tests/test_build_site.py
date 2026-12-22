@@ -20,6 +20,12 @@ class StaticSiteBuildTests(unittest.TestCase):
                 self.assertGreater((output / relative).stat().st_size, 0, relative)
             corpus = json.loads((output / "data/corpus.json").read_text())
             self.assertEqual(manifest["provision_count"], len(corpus["provisions"]))
+            self.assertEqual(manifest["provision_count"], 38)
+            headings = {item["heading"] for item in corpus["provisions"]}
+            self.assertIn("1. Definitions", headings)
+            self.assertIn("22. Short title and commencement", headings)
+            self.assertIn("Schedule", headings)
+            self.assertTrue(any(item["logical_id"] == "DVA-116-1998-s2A" for item in corpus["provisions"]))
 
     def test_asset_references_are_relative_for_pages_project_prefix(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
@@ -33,13 +39,14 @@ class StaticSiteBuildTests(unittest.TestCase):
         deployed_module = "https://zharia.github.io/legal-za-domestic-violence-act/app.mjs"
         self.assertEqual(urljoin(deployed_module, "./data/"), "https://zharia.github.io/legal-za-domestic-violence-act/data/")
 
-    def test_preview_scope_and_empty_search_are_explained_not_blocked(self):
+    def test_full_act_scope_and_empty_search_are_explained_not_blocked(self):
         root = Path(__file__).resolve().parents[1]
         html = (root / "index.html").read_text()
         app = (root / "app.mjs").read_text()
-        self.assertIn("only sections 2A, 2B and 3A", html)
+        self.assertIn("complete-Act comparison corpus", html)
+        self.assertIn("sections 1–22", html)
         self.assertIn("retrieval remains enabled", app)
-        self.assertIn("The complete Act is not yet indexed", app)
+        self.assertIn("complete-Act comparison corpus", app)
         self.assertIn("corpus.provisions.map", app)
 
 
