@@ -20,6 +20,10 @@ class StaticSiteBuildTests(unittest.TestCase):
                 self.assertTrue((output / relative).is_file(), relative)
                 self.assertGreater((output / relative).stat().st_size, 0, relative)
             corpus = json.loads((output / "data/corpus.json").read_text())
+            for asset in manifest["assets"].values():
+                path = output / "data" / asset["path"]
+                self.assertTrue(path.is_file(), asset["path"])
+                self.assertEqual(path.stat().st_size, asset["size_bytes"])
             self.assertEqual(manifest["provision_count"], len(corpus["provisions"]))
             self.assertEqual(manifest["provision_count"], 37)
             headings = {item["heading"] for item in corpus["provisions"]}
