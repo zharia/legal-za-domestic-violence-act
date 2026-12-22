@@ -150,6 +150,7 @@ def Section6FinalOrderAdministrationCompliant
     (f : Section6FinalOrderAdministration) : Prop :=
   f.finalOrderIssued →
     (f.originalOrderServedOnRespondentWithin48HoursOrAsSoonAsReasonablyPossible ∧
+      f.servedByClerkSheriffOrIdentifiedPeaceOfficer ∧
       f.certifiedOrderAndOriginalWarrantServedOnComplainant ∧
       f.orderAndWarrantForwardedImmediatelyToChosenPoliceStation ∧
       f.finalOrderCaptured ∧ f.warrantCaptured ∧
