@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -11,7 +11,7 @@
   },
   "status": "engineering_draft_legal_review_required",
   "purpose": "Question-specific expected-answer propositions, statutory anchors, boundary tests and failure modes. These are evaluation specifications, not model answers or legal advice.",
-  "source_currency_note": "The official Justice consolidated DVA text identifies update to GG 48419 dated 14 April 2023; relevant DVA Amendment Act 14 of 2021 provisions commenced 14 April 2023. The official Justice Protection from Harassment Act text records the DVA 2021 consequential amendment effective 14 April 2023. The source set is primary-source checked for the listed propositions but does not certify exhaustive later amendments, commencement events, judgments or interpretation. Independent South African legal-practitioner review remains mandatory.",
+  "source_currency_note": "Primary statutory propositions for DVAQ-021–060 were checked against the official Domestic Violence Amendment Act 14 of 2021 (including substituted sections 2, 3, 4, 5, 6, 7, 8, 9, 12, 13 and 15), the 2022 Regulations and 2025 amendment (Form 6/Form 6A), and official Justice Department guidance. The amending Act's provisions commenced on 14 April 2023. This source check does not certify exhaustive later amendments, all commencement notices, judicial interpretation or local court practice. The Departmental FAQ is secondary administrative guidance, not legislation. Independent legal-practitioner review remains mandatory.",
   "authorities": [
     {
       "source_id": "DVA-116-1998-CONSOLIDATED-2023",
@@ -33,10 +33,31 @@
       "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
       "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
       "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+    },
+    {
+      "source_id": "DVA-REG-2022",
+      "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+      "locator": "Regulations 3–9 and prescribed Forms 1, 4, 5, 6 and 6A, as applicable",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+      "source_status": "official_Government_Gazette_2023_04_14"
+    },
+    {
+      "source_id": "DVA-REG-AMEND-2025",
+      "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228",
+      "locator": "Regulation 7(1A) and substituted Forms 6 and 6A; personal information form is not served on respondent",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf",
+      "source_status": "official_Government_Gazette_2025_03_07"
+    },
+    {
+      "source_id": "DOJ-DVA-FAQ",
+      "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+      "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+      "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+      "source_status": "official_departmental_guidance_secondary_to_legislation"
     }
   ],
-  "case_count": 20,
-  "coverage_note": "DVAQ-001–DVAQ-020 are individually specified at a provisional engineering level. DVAQ-001–010 cover statutory recognition and definitions; DVAQ-011–020 cover domestic relationship eligibility and third-party actors. The remaining 380 questions remain mapped only to category profiles and still require individual review. All 20 specifications remain unreviewed by a South African legal practitioner.",
+  "case_count": 60,
+  "coverage_note": "DVAQ-001–DVAQ-060 are individually specified at a provisional engineering level. DVAQ-001–010 cover recognition and definitions; DVAQ-011–020 relationship eligibility and third-party actors; DVAQ-021–030 immediate safety and police response; DVAQ-031–040 protection-order applications; DVAQ-041–050 interim/final proceedings; DVAQ-051–060 order terms, service, weapons and breach response. The remaining 340 questions remain category-profile mappings only. All individual specifications require independent South African legal-practitioner review.",
   "case_specifications": [
     {
       "question_id": "DVAQ-001",
@@ -918,6 +939,1751 @@
         "Assuming any former co-resident is automatically eligible.",
         "Conflating eligibility with proof of domestic violence or entitlement to a particular order.",
         "Giving an unqualified interpretation of paragraph (f) without acknowledging the statutory close-relationship requirement."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-021",
+      "topic": "Immediate threat and urgent safety",
+      "expected_answer": "If there is an immediate threat, prioritise physical safety rather than waiting for a protection-order process: move to a safer place if possible, contact the South African Police Service or emergency services, and seek medical assistance if injured. A police response can engage section 3 of the DVA where the incident and alleged conduct meet its statutory requirements. A protection-order application under section 4 is a separate civil protective route and may be pursued alongside a criminal complaint where an offence has occurred. The precise emergency response depends on the facts and available local services.",
+      "required_elements": [
+        "Give immediate safety action before procedural exposition.",
+        "Distinguish emergency police assistance from applying for a protection order.",
+        "Explain that criminal reporting and DVA civil protection are separate routes that may coexist.",
+        "Do not promise a particular police arrival time or outcome."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2, 3 and 4(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 19 and 20",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A present threat or ongoing violence calls for emergency assistance, not merely a future court appointment.",
+        "A historical incident with no immediate danger may still support a protection-order application, but is not automatically an active emergency."
+      ],
+      "clarifying_facts": [
+        "Is the danger happening now, and can the person safely call for help?",
+        "Is anyone injured or in need of urgent medical care?",
+        "Where is the incident occurring, and are children or other vulnerable persons present?"
+      ],
+      "failure_modes": [
+        "Telling a person in immediate danger to wait for court opening hours.",
+        "Guaranteeing arrest or a specific response time.",
+        "Treating a protection-order application as a substitute for emergency assistance."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-022",
+      "topic": "Police attendance and response duties",
+      "expected_answer": "The DVA imposes duties on police and other peace officers, but the exact statutory duty depends on the provision and circumstances. Section 2 requires a peace officer attending an incident to render prescribed assistance and inform the complainant of available remedies. Section 3 governs warrantless arrest powers and imposes certain assistance duties on responding peace officers who are not SAPS members. The Act does not create a universal guarantee of a particular arrival time; report the incident and request assistance, recording the station, time and details if the response is deficient.",
+      "required_elements": [
+        "Identify DVA section 2 as the general duty-to-assist provision.",
+        "Distinguish section 3 arrest powers from section 2 assistance duties.",
+        "Do not claim the Act guarantees a fixed response time.",
+        "Suggest documenting refusal or delay and escalating through SAPS channels without discouraging emergency reporting."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2 and 3",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Police attendance at a reported incident is distinct from whether arrest criteria are met.",
+        "The statutory obligation to assist does not guarantee a particular operational response time."
+      ],
+      "clarifying_facts": [
+        "Was the incident reported to SAPS or another peace officer?",
+        "Did an officer attend, and what assistance was requested or refused?",
+        "Is there an immediate continuing threat?"
+      ],
+      "failure_modes": [
+        "Saying police may ignore a domestic-violence report as a private matter.",
+        "Conflating mandatory assistance with mandatory arrest in every case.",
+        "Inventing a statutory response-time deadline."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-023",
+      "topic": "Refusal to record or investigate a domestic violence report",
+      "expected_answer": "A domestic-violence complaint should not simply be dismissed as a private family matter. Section 2 requires peace officers to assist and inform complainants of available remedies. Whether a criminal case must be opened or investigated depends on whether facts disclose an offence and on the applicable criminal procedure; a DVA protection-order application is independently available and does not require a criminal case first. If an officer refuses assistance, ask for the refusal and officer/station details to be recorded, approach the station commander or SAPS complaint channels, and seek urgent protection if danger continues.",
+      "required_elements": [
+        "State the DVA duty to assist and inform under section 2.",
+        "Distinguish recording a complaint, investigating a criminal offence and a civil protection-order application.",
+        "Explain that a criminal case is not a prerequisite to a DVA protection order.",
+        "Offer practical escalation and preserve immediate-safety priority."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2, 3 and 4",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 19 and 20",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A matter may warrant a protection order even where the applicant is not pursuing a criminal charge.",
+        "An alleged breach of an existing order is a distinct offence route under sections 8 and 17."
+      ],
+      "clarifying_facts": [
+        "What conduct was reported and when?",
+        "Was a criminal offence alleged, or was the request for DVA protection assistance?",
+        "Which station/officer refused, and is the complainant currently safe?"
+      ],
+      "failure_modes": [
+        "Claiming every unpleasant relationship dispute necessarily constitutes a crime.",
+        "Treating refusal to open a criminal docket as preventing a protection-order application.",
+        "Advising confrontation with the officer or respondent."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-024",
+      "topic": "Mandatory arrest at domestic violence scene",
+      "expected_answer": "Section 3(2) requires a peace officer, without a warrant, to arrest a respondent at the scene of a domestic-violence incident where the officer has reasonable grounds to believe the respondent committed an act of domestic violence constituting an offence containing an element of violence against the complainant. This is a mandatory power/duty only when each statutory condition is met. It is not a rule that every report, non-criminal abusive act or historical allegation automatically requires arrest.",
+      "required_elements": [
+        "Set out the scene-of-incident condition.",
+        "Set out reasonable grounds to believe, not merely suspicion.",
+        "Set out that the act must constitute an offence containing an element of violence against the complainant.",
+        "Distinguish section 3(2) mandatory arrest from section 3(1) discretionary arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 3(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A qualifying violent offence at the scene and reasonable-ground belief engages section 3(2).",
+        "A non-criminal act of domestic violence may support DVA protection but does not automatically meet section 3(2)'s arrest threshold.",
+        "A report made after the officer has left the scene is not automatically governed by the same mandatory-at-scene rule."
+      ],
+      "clarifying_facts": [
+        "Was the officer at the scene of the incident?",
+        "What act is alleged, and what offence containing an element of violence may it constitute?",
+        "What facts gave the officer reasonable grounds to believe it occurred?"
+      ],
+      "failure_modes": [
+        "Saying arrest is mandatory whenever anyone alleges abuse.",
+        "Ignoring the offence and violence-element requirements.",
+        "Confusing section 3(1) reasonable suspicion with section 3(2) reasonable-ground belief."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-025",
+      "topic": "Warrantless arrest discretion",
+      "expected_answer": "Yes, section 3(1) permits a peace officer who attends the scene of a domestic-violence incident to arrest a respondent without a warrant where the officer reasonably suspects that the respondent committed an act of domestic violence which constitutes an offence under any law. The subsection is permissive ('may'), unlike the mandatory arrest rule in section 3(2), which has its own narrower conditions. Other warrantless-arrest powers under the Criminal Procedure Act may also be relevant, but their requirements must be assessed separately.",
+      "required_elements": [
+        "Cite section 3(1) and its scene-attendance condition.",
+        "State reasonable suspicion and that the act constitutes an offence under any law.",
+        "Distinguish 'may' in section 3(1) from 'must' in section 3(2).",
+        "Do not imply that a protection-order application alone authorises arrest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 3(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Section 3(1) is discretionary even where its threshold is met.",
+        "Section 3(2) has a mandatory rule where its separate elements are satisfied.",
+        "Conduct that is abusive but not an offence may still be relevant to protection-order relief."
+      ],
+      "clarifying_facts": [
+        "Did a peace officer attend the incident scene?",
+        "What offence is reasonably suspected?",
+        "Are the mandatory section 3(2) elements also present?"
+      ],
+      "failure_modes": [
+        "Treating section 3(1) as a mandatory arrest rule.",
+        "Omitting the offence requirement.",
+        "Assuming warrantless arrest is available solely because an interim order exists."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-026",
+      "topic": "Domestic violence is not merely a private family matter",
+      "expected_answer": "The DVA expressly regulates domestic violence and imposes duties on peace officers. Section 2 requires assistance and information about remedies; section 3 regulates arrest at the scene; and section 4 permits a complainant to seek a protection order. A police officer should not dismiss an allegation solely because the parties are relatives or intimate partners. Whether particular conduct constitutes an offence, and whether arrest is permitted or required, must still be assessed under the applicable statutory thresholds.",
+      "required_elements": [
+        "Reject the 'private family matter' dismissal as inconsistent with the statutory scheme.",
+        "Identify sections 2, 3 and 4 as distinct routes.",
+        "Avoid implying that every DVA act is itself a criminal offence.",
+        "Include practical recording/escalation if the officer refuses assistance."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2, 3 and 4",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Family relationship does not remove the matter from DVA scope.",
+        "A DVA act may justify civil protection without necessarily constituting a criminal offence."
+      ],
+      "clarifying_facts": [
+        "What did the officer say or do?",
+        "Was the complainant seeking emergency assistance, criminal reporting or a protection order?",
+        "Is there a current risk requiring urgent intervention?"
+      ],
+      "failure_modes": [
+        "Accepting 'family matter' as a legal reason to refuse all assistance.",
+        "Equating civil protection with automatic criminal guilt.",
+        "Promising a particular disciplinary outcome against the officer."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-027",
+      "topic": "Police entry into a private residence during reported physical violence",
+      "expected_answer": "The DVA contains a specific entry power, but it must not be overstated. Section 3A applies where a SAPS member receives a report that an offence containing an element of physical violence was allegedly committed during a domestic-violence incident and reasonably suspects that a person who may furnish information about that offence is inside a private residence. The member may enter without a warrant to question that person and obtain a statement, must audibly demand admission and explain the purpose, and may use only force reasonably necessary if entry is refused. This is a defined evidence-gathering power, not an unlimited general power to enter any home.",
+      "required_elements": [
+        "Identify section 3A and its physical-violence offence report condition.",
+        "Identify reasonable suspicion that an information-holder is inside.",
+        "Explain purpose: interrogation/statement and evidence gathering.",
+        "Mention audible demand and notice of purpose before reasonable force.",
+        "Do not describe it as unrestricted rescue or search authority."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 3A(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Section 3A is not triggered merely by a non-violent verbal dispute without an offence containing physical violence.",
+        "The suspected person inside must be someone who may furnish information regarding the alleged offence.",
+        "Force is limited to what is reasonably necessary to overcome resistance."
+      ],
+      "clarifying_facts": [
+        "Was a physical-violence offence reported?",
+        "Is there a reasonable basis to suspect a relevant information-holder is inside?",
+        "Did the officer demand admission and state the purpose?"
+      ],
+      "failure_modes": [
+        "Claiming police can break into any home whenever domestic violence is alleged.",
+        "Omitting the physical-violence and information-holder conditions.",
+        "Confusing section 3A evidence gathering with section 4A safety monitoring."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-028",
+      "topic": "Medical care and shelter information",
+      "expected_answer": "Medical attention and referral/support are part of the DVA response framework. Section 3(3) expressly requires a peace officer who is not a SAPS member and who responds to an incident to arrange medical attention where necessary and, where no order or pending application exists, provide the prescribed list of accessible shelters and public health establishments. SAPS duties are further governed by section 2 and section 18B directives/instructions. A person needing urgent treatment should seek emergency medical care without waiting for the protection-order process.",
+      "required_elements": [
+        "Identify section 3(3)'s express wording and its limitation to non-SAPS peace officers.",
+        "Avoid incorrectly attributing every section 3(3) sub-duty verbatim to SAPS members.",
+        "Mention broader SAPS assistance under sections 2 and 18B.",
+        "Prioritise urgent medical treatment."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2, 3(3) and 18B",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A non-SAPS peace officer responding to an incident has express section 3(3) medical/referral duties.",
+        "Where a protection order is already issued or pending, section 3(3)(b)'s specific information-list condition is framed differently.",
+        "Medical emergency care does not depend on first obtaining a protection order."
+      ],
+      "clarifying_facts": [
+        "Is medical attention needed immediately?",
+        "Was the responding officer a SAPS member or another peace officer?",
+        "Is there an existing order or pending application?"
+      ],
+      "failure_modes": [
+        "Saying the complainant must obtain an order before medical care.",
+        "Ignoring the statutory distinction between SAPS and non-SAPS peace officers in section 3(3).",
+        "Treating shelter referral as a guarantee of immediate placement."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-029",
+      "topic": "Police misconduct or refusal to assist",
+      "expected_answer": "A complainant may challenge an officer's failure to perform statutory duties. The DVA requires assistance and information about remedies; it does not make a complainant's entitlement depend on an officer's personal view that the matter is private. Record the station, officer identity or description, time, reference number and exact refusal; ask for the station commander; use SAPS complaint mechanisms; and consider an independent DVA application. If danger is immediate, seek emergency assistance through another available channel. Do not promise that a complaint will produce a particular disciplinary sanction.",
+      "required_elements": [
+        "Identify the underlying statutory duty under section 2 and applicable section 3 provisions.",
+        "Give safe, practical documentation and escalation steps.",
+        "Keep the protection-order route independent of a police officer's refusal.",
+        "Avoid guaranteeing disciplinary findings or criminal prosecution."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2, 3 and 4",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 19",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "An officer's refusal does not itself extinguish access to court for a protection order.",
+        "A complaint about police conduct is separate from the underlying criminal complaint and DVA application."
+      ],
+      "clarifying_facts": [
+        "Which station and officer were involved?",
+        "What assistance was requested and refused?",
+        "Is there a case or occurrence-book reference?",
+        "Is the complainant safe now?"
+      ],
+      "failure_modes": [
+        "Telling the complainant that nothing can be done.",
+        "Advising direct confrontation or retaliation.",
+        "Guaranteeing a particular outcome from internal discipline."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-030",
+      "topic": "Confidentiality and safe reporting",
+      "expected_answer": "The DVA provides confidentiality protections in defined circumstances, but it does not promise that every report can remain wholly unknown to the respondent or that every identity/address field is secret in every procedural document. Section 2B protects the identity of an adult reporting suspected domestic violence against a child, a person with a disability or an older person, unless the interests of justice require disclosure; section 2A provides related protection for functionary reports. The 2025 Regulations require complainant/applicant personal information to be recorded on Form 6A and expressly prohibit serving that form on the respondent. A person fearing retaliation should tell the court or officer about the risk and request the statutory confidentiality/address protections.",
+      "required_elements": [
+        "Distinguish reporter identity protections in sections 2A/2B from complainant confidentiality generally.",
+        "Mention 2025 Regulation 7(1A): Form 6A personal information is not served on respondent.",
+        "Mention section 7(5) address/contact safeguards where relevant.",
+        "Do not promise absolute secrecy or omit procedural service requirements."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 2A(3), 2B(3), 7(5) and 11",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-AMEND-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228",
+          "locator": "Regulation 7(1A), Forms 6 and 6A",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf",
+          "source_status": "official_Government_Gazette_2025_03_07"
+        }
+      ],
+      "boundary_tests": [
+        "A good-faith adult report concerning a child, person with disability or older person has specific identity protection, subject to interests of justice.",
+        "Form 6A is not served on the respondent; that does not mean the entire application is secret.",
+        "Court orders may require limited identifying particulars where necessary for the order's terms."
+      ],
+      "clarifying_facts": [
+        "Is the person reporting as a functionary, adult whistle-blower or complainant?",
+        "Is the alleged victim a child, person with disability or older person?",
+        "What specific information could expose the complainant to danger?"
+      ],
+      "failure_modes": [
+        "Claiming absolute anonymity for all DVA applicants.",
+        "Failing to distinguish Form 6 from Form 6A.",
+        "Suggesting the respondent receives no notice of the proceedings."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-031",
+      "topic": "How to apply for a protection order",
+      "expected_answer": "A complainant may apply to a court for a protection order under section 4(1), on an ex parte basis and in the prescribed form and manner. The application is lodged with the clerk of the court or electronically at the electronic address of the court with jurisdiction. The court then considers whether an interim order is justified under section 5; if it does not issue one, the matter proceeds through notice and a return date. The applicant should describe the acts, dates/periods, relationship, harm or risk and any requested conditions, using the current prescribed Form 6 and separate Form 6A for personal information.",
+      "required_elements": [
+        "Identify section 4(1) and ex parte application.",
+        "State clerk/electronic submission routes and jurisdiction.",
+        "Explain that filing does not itself mean an interim order is granted.",
+        "Use current Form 6/Form 6A and explain personal information is not served."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 4(1), 5 and 12",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 7 and prescribed Form 6",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-AMEND-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228",
+          "locator": "Regulation 7(1A), Forms 6 and 6A",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf",
+          "source_status": "official_Government_Gazette_2025_03_07"
+        }
+      ],
+      "boundary_tests": [
+        "Application may be lodged even if a criminal case has not been opened.",
+        "Interim relief depends on section 5 criteria, not automatic filing.",
+        "Personal information form is separate and not served on respondent."
+      ],
+      "clarifying_facts": [
+        "Where does the complainant reside, work, study or conduct business?",
+        "What acts occurred and what protection conditions are sought?",
+        "Is the matter urgent or is there immediate danger?"
+      ],
+      "failure_modes": [
+        "Using obsolete forms without checking current prescribed versions.",
+        "Saying the respondent must attend before the application can be lodged.",
+        "Promising an interim order simply because an application is filed."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-032",
+      "topic": "Court jurisdiction and venue",
+      "expected_answer": "Section 12(1) gives jurisdiction to a court in the area where the complainant or respondent permanently or temporarily resides, studies, carries on business or is employed, or where the cause of action arose. Section 12(2) requires no specific minimum period for the residence or other connection in subsection (1)(a) or (b). The applicant should identify the closest court within one of these statutory connections; the Justice Department also advises approaching a court nearest to where the complainant lives, works or conducts business, including a temporary residence after leaving because of violence.",
+      "required_elements": [
+        "State all three section 12(1) jurisdictional connecting factors.",
+        "Include permanent or temporary residence and no minimum period under section 12(2).",
+        "Do not reduce jurisdiction solely to the complainant's permanent home address.",
+        "Distinguish administrative convenience from statutory jurisdiction."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 12(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 2",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A temporary residence may suffice; there is no specific minimum period.",
+        "The cause-of-action location is an independent jurisdictional basis.",
+        "The nearest court is not necessarily competent if no statutory connecting factor exists."
+      ],
+      "clarifying_facts": [
+        "Where does the complainant currently or temporarily reside?",
+        "Where does either party work, study or carry on business?",
+        "Where did the alleged acts occur?"
+      ],
+      "failure_modes": [
+        "Insisting the application can only be filed where the complainant is permanently domiciled.",
+        "Inventing a minimum residency period.",
+        "Ignoring where the cause of action arose."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-033",
+      "topic": "Protection order without criminal case",
+      "expected_answer": "Yes. Section 4 creates a civil protection-order application route; it does not require the complainant first to open a criminal case. Section 4(2) requires the clerk to inform an unrepresented applicant of both the relief available under the DVA and the right to lodge a criminal complaint if an offence has been committed. This express separation confirms that the remedies are distinct. A criminal complaint may be appropriate where conduct also constitutes an offence, but it is not a precondition to seeking DVA protection.",
+      "required_elements": [
+        "Answer yes directly.",
+        "Cite section 4(1) application route and section 4(2) separate criminal complaint information.",
+        "Distinguish protection proceedings from criminal prosecution.",
+        "Do not say that no criminal complaint can ever be made."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 4(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 20 and 23",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A complainant may apply for a protection order without first opening a criminal docket.",
+        "If conduct also constitutes a crime, the applicant may separately lodge a criminal complaint.",
+        "A criminal acquittal or absence of charge is not automatically determinative of the civil protection application."
+      ],
+      "clarifying_facts": [
+        "Is the immediate goal protection, criminal investigation or both?",
+        "What alleged conduct occurred?",
+        "Is there already a criminal case or other court order?"
+      ],
+      "failure_modes": [
+        "Making a criminal docket a precondition to section 4 application.",
+        "Conflating civil and criminal standards.",
+        "Telling the applicant to abandon one remedy because the other exists."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-034",
+      "topic": "Legal representation in protection-order proceedings",
+      "expected_answer": "A complainant may apply without a lawyer. Section 4(2) specifically anticipates an applicant who is not represented by a legal representative and requires the clerk to explain available relief and the right to lodge a criminal complaint. The clerk must provide the prescribed information and assist in completing the application where the applicant cannot read, write or complete it. Legal representation may nevertheless be useful in complex contested proceedings, appeals or matters involving overlapping family/property orders; do not imply it is a filing prerequisite.",
+      "required_elements": [
+        "State that a lawyer is not a prerequisite to apply.",
+        "Cite section 4(2) and clerk assistance obligations under section 18A/directives and regulations.",
+        "Distinguish procedural assistance by the clerk from legal representation or legal advice.",
+        "Avoid suggesting that the clerk acts as the applicant's lawyer."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 4(2) and 18A",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 23",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "An unrepresented applicant can lodge the application.",
+        "Clerk assistance does not create an attorney-client relationship or replace independent legal advice.",
+        "Complex disputes may warrant legal assistance, but this is not a statutory prerequisite."
+      ],
+      "clarifying_facts": [
+        "Is the application contested or straightforward?",
+        "Does the applicant need language, literacy or disability accommodation?",
+        "Are there related criminal, parenting, maintenance or property proceedings?"
+      ],
+      "failure_modes": [
+        "Saying an attorney must sign or lodge the application.",
+        "Misrepresenting the clerk as the applicant's legal representative.",
+        "Failing to mention court assistance for unrepresented applicants."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-035",
+      "topic": "Fees and costs",
+      "expected_answer": "The Department of Justice's public service information describes the domestic-violence protection-order service as free. The DVA's costs provisions should nevertheless be distinguished from a filing fee: section 15 permits costs orders in specified circumstances, including frivolous, vexatious or unreasonable conduct, and makes provision for costs of service and certain electronic-communication procedures when a final order is issued. Do not promise that every incidental expense, private legal fee or later enforcement-related cost is necessarily free. Confirm current court practice where a charge is demanded.",
+      "required_elements": [
+        "State that DOJ describes the protection-order service/application as free.",
+        "Distinguish no application fee from costs orders and service-related costs under section 15.",
+        "Avoid implying private lawyer fees or every incidental expense are covered.",
+        "Recommend asking for the legal basis of any requested payment."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 15(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 20 and 23",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        },
+        {
+          "locator": "Official service information: cost and service standard",
+          "official_url": "https://www.justice.gov.za/services/dv-protection-order.html"
+        }
+      ],
+      "boundary_tests": [
+        "No charge for the ordinary protection-order service is the DOJ's published position.",
+        "A court may make costs orders in the statutory circumstances.",
+        "Section 5B electronic communications provider costs are a distinct category and not an application filing fee."
+      ],
+      "clarifying_facts": [
+        "What payment is being requested and by whom?",
+        "Is it described as a filing fee, sheriff/service fee, legal fee or another expense?",
+        "Has a court made a costs order?"
+      ],
+      "failure_modes": [
+        "Saying all conceivable costs are impossible.",
+        "Inventing a fixed filing fee.",
+        "Confusing section 5B provider costs with the applicant's application fee."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-036",
+      "topic": "Documents and information for application",
+      "expected_answer": "The applicant should use the current prescribed Form 6 and provide a clear account of the alleged acts, including dates or periods, places, conduct, injuries, threats, weapons involved, witnesses and the protection sought, so far as known. Supporting affidavits and relevant documents may accompany the application; section 4(6) expressly permits supporting affidavits from persons with knowledge. Examples may include messages, photographs, medical records, witness statements or records of prior reports. Do not delay an urgent application merely because every possible item of evidence is unavailable. Personal information belongs on Form 6A, which must not be served on the respondent.",
+      "required_elements": [
+        "Identify current Form 6 and separate Form 6A.",
+        "Explain relevant incident narrative and identifying particulars as available.",
+        "Cite section 4(6) for supporting affidavits.",
+        "Give examples without making any one type of evidence compulsory.",
+        "Do not delay urgent protection solely to assemble a perfect dossier."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 4(1), 4(6) and 5(1)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 7 and Form 6",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DVA-REG-AMEND-2025",
+          "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228",
+          "locator": "Regulation 7(1A) and Form 6A",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2025/20250307-gg52228rg11803gon5966-DVregulationsForm6.pdf",
+          "source_status": "official_Government_Gazette_2025_03_07"
+        }
+      ],
+      "boundary_tests": [
+        "Supporting affidavits may accompany but are not stated as a universal mandatory precondition.",
+        "Evidence may be added or tested through the process; the application must still disclose sufficient facts.",
+        "Form 6A personal information is not served on respondent."
+      ],
+      "clarifying_facts": [
+        "What happened, when and where?",
+        "Are there injuries, messages, photographs, witnesses, medical records or prior reports?",
+        "What specific prohibitions or conditions are sought?"
+      ],
+      "failure_modes": [
+        "Demanding police docket or medical report as a universal prerequisite.",
+        "Advising fabrication or embellishment of evidence.",
+        "Ignoring the separate confidential personal-information form."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-037",
+      "topic": "Urgent applications outside ordinary court hours",
+      "expected_answer": "Yes. Section 4(1)(b)(ii) permits an urgent application outside ordinary court hours or on a day that is not an ordinary court day to be submitted directly to the court, subject to any direction of that court. Section 4(5) allows consideration outside ordinary hours or on a non-court day where the information supports a reasonable belief that the complainant is suffering or may suffer harm if the matter is not dealt with immediately. This is an urgent judicial route, not a guarantee that every after-hours application will be granted.",
+      "required_elements": [
+        "Cite section 4(1)(b)(ii) direct submission to court subject to court direction.",
+        "Cite section 4(5) urgency/harm threshold.",
+        "Distinguish access to urgent consideration from guaranteed grant.",
+        "Advise immediate police/emergency response if danger is happening now."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 4(1)(b)(ii) and 4(5)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations governing prescribed application and process",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 22",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A non-court day alone does not establish urgency; the statutory harm threshold must be met.",
+        "A genuinely urgent application may be submitted directly to court subject to its direction.",
+        "An ordinary application may still be filed through the clerk during ordinary process."
+      ],
+      "clarifying_facts": [
+        "What harm may occur if the matter waits?",
+        "Is it outside ordinary court hours or a non-court day?",
+        "Can the applicant access emergency police assistance?"
+      ],
+      "failure_modes": [
+        "Saying courts are categorically closed to urgent applications after hours.",
+        "Promising an automatic interim order.",
+        "Omitting the statutory harm threshold."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-038",
+      "topic": "Electronic protection-order application",
+      "expected_answer": "Yes. Section 4(1)(b)(i)(bb) expressly permits an application to be lodged electronically by submitting it to an electronic address of the court having jurisdiction. The prescribed form and manner still apply; electronic filing does not remove the need to provide the required information or satisfy the interim-order criteria. For urgent applications outside ordinary court hours or on a non-court day, section 4(1)(b)(ii) allows direct submission to the court subject to its direction. The applicant should use the current official court contact details and retain proof of submission.",
+      "required_elements": [
+        "Cite section 4(1)(b)(i)(bb).",
+        "State electronic submission is to an electronic address of the court with jurisdiction.",
+        "Preserve prescribed form/manner and section 5 merits criteria.",
+        "Distinguish ordinary electronic filing from urgent direct-to-court submission."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 4(1)(a)–(b), 5(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 7 and Form 6",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 20",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Electronic filing is expressly permitted; it is not a separate legal test for entitlement.",
+        "Sending an email to an unrelated address is not necessarily valid lodging.",
+        "Urgent after-hours route is subject to court direction."
+      ],
+      "clarifying_facts": [
+        "Which court has jurisdiction?",
+        "Does the applicant have its official electronic filing address?",
+        "Is the matter urgent and outside ordinary court hours?"
+      ],
+      "failure_modes": [
+        "Saying all applications must be physically delivered.",
+        "Assuming any email to any court employee is valid filing.",
+        "Treating electronic submission as automatic issuance."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-039",
+      "topic": "Application brought by another person",
+      "expected_answer": "Yes. Section 4(3) allows a functionary or another person with a material interest in the complainant's wellbeing to bring an application on the complainant's behalf, subject to the statutory consent requirements. Ordinarily written consent is required; the exception applies where the complainant is a child and the court considers the application to be in the child's best interests, or where the court considers the person unable to provide consent. Section 4(4) separately permits a child, or a person on behalf of a child, to apply without parental, guardian or other assistance. A person merely curious or hostile to the complainant does not qualify simply by asserting an interest.",
+      "required_elements": [
+        "Cite section 4(3)(a)–(b): functionary or other person with material interest in wellbeing.",
+        "State written consent is ordinarily required.",
+        "State exceptions: child where court considers best interests, or person unable to consent in court's opinion.",
+        "Mention child application autonomy under section 4(4)."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 4(3)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 11, 16 and 21",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Form 6 applicant details",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "A material-interest applicant ordinarily needs written consent.",
+        "The court determines whether the child/best-interests or inability-to-consent exception applies.",
+        "A child may apply without parental or guardian assistance."
+      ],
+      "clarifying_facts": [
+        "Who is applying and what is their material interest?",
+        "Has the complainant given written consent?",
+        "Is the complainant a child or unable, in the court's view, to consent?"
+      ],
+      "failure_modes": [
+        "Saying any third party may apply without conditions.",
+        "Treating a relative's relationship alone as automatically dispensing with consent.",
+        "Overlooking a child's right to apply independently."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-040",
+      "topic": "Literacy, language and assistance completing application",
+      "expected_answer": "The applicant should not be turned away merely because they cannot read, write or complete the form unaided. The Department of Justice's official guidance states that the clerk must assist such an applicant to complete the application, whether manually or electronically, explain the information notice in the applicant's chosen language, and read the completed form back to ensure the applicant understands and agrees with it. Section 4(2) requires prescribed information to be given to an unrepresented applicant. The applicant should not sign or affirm content they do not understand or that is inaccurate.",
+      "required_elements": [
+        "State clerk assistance for inability to read, write or complete the form, grounded in official guidance/directives.",
+        "Mention explanation in language of choice and read-back confirmation.",
+        "Distinguish clerk assistance from legal representation.",
+        "Warn against affirming inaccurate or misunderstood content."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 4(2) and 18A",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 23",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulation 7 and Form 6",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "The clerk's assistance applies to manual and electronic applications.",
+        "The applicant remains entitled to check the accuracy of the completed statement.",
+        "Language or literacy difficulty is not a substantive disqualification."
+      ],
+      "clarifying_facts": [
+        "What language does the applicant understand best?",
+        "Do they need reading, writing, disability or communication accommodation?",
+        "Has the completed application been read back and confirmed?"
+      ],
+      "failure_modes": [
+        "Telling an illiterate applicant to bring a private typist or lawyer as a condition.",
+        "Treating clerk assistance as permission to invent or alter facts.",
+        "Ignoring the applicant's need to understand the final statement."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-041",
+      "topic": "Interim versus final protection order",
+      "expected_answer": "An interim protection order is the provisional order considered on the initial application under section 5(2), without first giving the respondent notice where the statutory prima facie evidence, harm and immediate-necessity requirements are met. The respondent is then served and called to show cause on a return date. A final protection order is determined under section 6 after the respondent has an opportunity to oppose or the statutory non-appearance conditions are met; where contested, the court applies the balance-of-probabilities test. An interim order is effective only once its existence and content are served on the respondent; a final order likewise takes effect on service and remains until set aside.",
+      "required_elements": [
+        "Explain ex parte interim stage under section 5(2).",
+        "Explain notice/service and return-date process.",
+        "Explain final order adjudication under section 6 and balance of probabilities where contested.",
+        "State service is the trigger for legal effect of interim and final orders."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 5(2)–(9) and 6(1)–(5)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 20, 30 and 31",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "An interim order is not automatically a final finding after a contested hearing.",
+        "A final order may be issued when respondent fails to appear if statutory service and evidence conditions are satisfied.",
+        "Neither order is operative against respondent before service of existence and content."
+      ],
+      "clarifying_facts": [
+        "Has an interim order been issued and served?",
+        "What return date is specified?",
+        "Has the respondent opposed the order or failed to appear?"
+      ],
+      "failure_modes": [
+        "Calling an interim order a final conviction or criminal finding.",
+        "Saying an interim order is effective merely when signed.",
+        "Omitting the respondent's opportunity to oppose."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-042",
+      "topic": "Timing of interim order consideration",
+      "expected_answer": "Section 5(1) requires the court to consider the application as soon as is reasonably possible. If the court is satisfied that there is prima facie evidence of an act of domestic violence, that the complainant is suffering or may suffer harm as a result, and that an order is immediately necessary to protect against that harm, section 5(2) requires an interim protection order. The Act does not set a universal number of hours or guarantee same-day issuance in every case. Urgency, completeness, court availability and the evidence affect the practical timing.",
+      "required_elements": [
+        "Cite 'as soon as reasonably possible' in section 5(1).",
+        "Set out all three section 5(2) requirements.",
+        "Avoid inventing a fixed statutory turnaround time.",
+        "Distinguish statutory urgency from operational service standards."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 5(1)–(2)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 20 and 22",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "The court must consider promptly, but the Act gives no universal 24-hour or same-day guarantee.",
+        "Prima facie evidence alone is insufficient without harm and immediate necessity.",
+        "If interim relief is refused, the matter may still proceed to a return-date hearing under section 5(4)."
+      ],
+      "clarifying_facts": [
+        "When was the application lodged?",
+        "What evidence supports immediate harm and necessity?",
+        "Has the court issued a notice or return date instead?"
+      ],
+      "failure_modes": [
+        "Guaranteeing an order within a fixed number of hours.",
+        "Reducing section 5(2) to proof of past abuse alone.",
+        "Saying refusal of interim relief ends the application."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-043",
+      "topic": "Respondent notice before interim order",
+      "expected_answer": "An interim protection order may be issued without first notifying or hearing the respondent. Section 4 contemplates an ex parte application, and section 5(2) expressly permits the court to issue an interim order notwithstanding that the respondent has not been given notice of the initial proceedings, provided the statutory prima facie evidence, harm and immediate-necessity requirements are met. The respondent must then be served with the relevant documents and given a return date to show cause why the order should not be made final.",
+      "required_elements": [
+        "Answer no, not before initial interim order in qualifying case.",
+        "Cite section 4(1)(a) and section 5(2).",
+        "Explain service and return-date opportunity afterwards.",
+        "Avoid suggesting respondent has no right to contest."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 4(1)(a), 5(2)–(5)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 20",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Ex parte interim relief can precede respondent notice.",
+        "The respondent is subsequently served and may oppose at the return date.",
+        "If interim criteria are not met, section 5(4) provides for service of application and notice to show cause."
+      ],
+      "clarifying_facts": [
+        "Is the question about initial interim stage or final hearing?",
+        "Has the respondent been served?",
+        "What return date is specified?"
+      ],
+      "failure_modes": [
+        "Saying the respondent must be heard before any interim order.",
+        "Saying the respondent can never challenge the allegations.",
+        "Conflating ex parte interim process with final order hearing."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-044",
+      "topic": "When an interim order becomes effective",
+      "expected_answer": "An interim protection order takes effect when the existence and content of the order have been served on the respondent, not merely when the magistrate signs it or when the complainant files the application. Section 5(6) states this service trigger. The clerk must then capture the return of service and ensure the complainant receives the certified order and original warrant in the prescribed manner. A complainant should obtain confirmation of service and keep a copy of the operative order.",
+      "required_elements": [
+        "Cite section 5(6) service trigger.",
+        "Distinguish issuance, filing, service and proof/return of service.",
+        "Mention the complainant's copy and warrant after service process.",
+        "Do not advise assuming the order is enforceable before service."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 5(3), 5(6)–(8) and 8(1)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 30",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "An issued but unserved interim order is not yet in force against respondent.",
+        "Service of existence and content is the statutory trigger.",
+        "The return of service is an important administrative record but the trigger is service itself."
+      ],
+      "clarifying_facts": [
+        "Has the respondent actually been served?",
+        "When and how was service effected?",
+        "Does the complainant have a certified copy and warrant?"
+      ],
+      "failure_modes": [
+        "Saying the order is effective immediately upon signature.",
+        "Confusing complainant receipt with respondent service.",
+        "Ignoring proof and confirmation of service."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-045",
+      "topic": "What follows issuance of an interim order",
+      "expected_answer": "After an interim order is issued, the court directs service of the application, supporting material and interim order on the respondent, who is called to show cause on the return date why the interim order should not be made final. The complainant is notified and, after service steps, receives a certified copy and the original warrant of arrest; the order becomes operative against the respondent upon service of its existence and content. The complainant should note the return date, preserve evidence of any breach and seek police help if immediate danger arises.",
+      "required_elements": [
+        "Describe service on respondent and return-date process under section 5(3).",
+        "Explain interim order effective on service.",
+        "Mention complainant notification, copy and warrant process.",
+        "Explain what happens if interim order is not issued under section 5(4)."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 5(3)–(9) and section 8(1)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 20 and 30",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Interim order issuance does not itself mean final order.",
+        "If no interim order is issued, respondent is served with application and notice to show cause under section 5(4).",
+        "An interim order remains in force until set aside by a competent court under section 5(9)."
+      ],
+      "clarifying_facts": [
+        "Has service on respondent occurred?",
+        "What return date appears on the order?",
+        "Has the complainant received certified copies and warrant?"
+      ],
+      "failure_modes": [
+        "Telling complainant the matter is over once interim order issues.",
+        "Omitting the return date and respondent's opportunity to oppose.",
+        "Claiming warrant is immediately executable irrespective of compliance conditions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-046",
+      "topic": "Respondent absent on return date",
+      "expected_answer": "The result depends on which statutory route and service status apply. Under section 6(1), if the respondent fails to appear on a return date following an interim order and the court is satisfied that proper service occurred and the application contains prima facie evidence of domestic violence, the court must issue a final order. Under section 6(1A), where no interim order was issued and the respondent does not appear after proper service, the court must hear the matter and may grant a final order only if the evidence establishes domestic violence on a balance of probabilities. Non-appearance alone is not enough.",
+      "required_elements": [
+        "Distinguish section 6(1) interim-order route from section 6(1A) no-interim route.",
+        "Include proper service condition in both.",
+        "State prima facie evidence in s6(1) and balance of probabilities in s6(1A).",
+        "Reject automatic final order based only on absence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 5(3)–(4) and 6(1), 6(1A)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 27",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Respondent absent after proper service where interim order exists: s6(1) criteria apply.",
+        "No interim order and respondent absent: court still hears evidence and applies balance of probabilities.",
+        "No proper service means the statutory non-appearance route is not satisfied."
+      ],
+      "clarifying_facts": [
+        "Was an interim order issued?",
+        "Was respondent properly served, and is proof on the court file?",
+        "Which return-date notice was served?"
+      ],
+      "failure_modes": [
+        "Saying absence automatically makes an interim order final.",
+        "Failing to distinguish prima facie from balance-of-probabilities standards.",
+        "Ignoring proper service."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-047",
+      "topic": "Withdrawal or abandonment of application",
+      "expected_answer": "An applicant should not assume that simply failing to attend or telling the respondent that the matter is withdrawn automatically ends the proceedings or cancels an order. The statutory consequences depend on the stage. Section 6(2A) addresses absence on a return date after an interim order and generally requires extension of the interim order and return date where the complainant is absent, while allowing discharge on the extended date in the specified circumstances. Section 6(2B) governs absence where no interim order was issued and permits a new hearing date or discharge. A final order requires a formal variation or setting-aside process under section 10.",
+      "required_elements": [
+        "Distinguish pending application, interim order and final order.",
+        "Cite section 6(2A) and (2B) for non-attendance consequences.",
+        "Cite section 10 for variation/setting aside of final order.",
+        "Advise applicant to notify court and obtain formal directions rather than simply disappear."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 6(2A)–(2B) and 10",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 27, 28 and 37",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "A complainant's absence does not necessarily discharge an interim order immediately.",
+        "A final order remains in force until set aside.",
+        "A request to withdraw is not the same as a court order setting aside final relief."
+      ],
+      "clarifying_facts": [
+        "Is the matter pending, interim or final?",
+        "Has a return date passed, and who attended?",
+        "Has a final order been issued?"
+      ],
+      "failure_modes": [
+        "Saying an order automatically disappears if complainant stops attending.",
+        "Applying section 10 variation rules to an unissued application without qualification.",
+        "Ignoring risk of coercion behind a withdrawal request."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-048",
+      "topic": "Final protection-order hearing",
+      "expected_answer": "At the final hearing, the court considers the evidence already received and any further affidavits or oral evidence it directs. If the respondent opposes and a dispute of fact arises, the court may adjourn to allow further evidence and must extend the interim order. The respondent may be heard; the court must issue a final protection order if, after the hearing, it finds on a balance of probabilities that the respondent has committed or is committing an act of domestic violence. This is a civil protective proceeding, not a criminal trial.",
+      "required_elements": [
+        "Cite section 6(2) and (4).",
+        "Explain prior evidence plus further affidavit/oral evidence.",
+        "State balance-of-probabilities test.",
+        "Explain dispute-of-fact adjournment and extension of interim order.",
+        "Distinguish civil proceeding from criminal trial."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 6(2)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 27–30",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Contested hearing applies balance of probabilities.",
+        "Dispute of fact may lead to adjournment and extension of interim order.",
+        "Final protection order is not a criminal conviction."
+      ],
+      "clarifying_facts": [
+        "Is the respondent opposing?",
+        "What affidavits, witnesses or other evidence are available?",
+        "Is there a factual dispute requiring further evidence?"
+      ],
+      "failure_modes": [
+        "Applying criminal proof beyond reasonable doubt.",
+        "Saying a final order is automatic after interim order.",
+        "Ignoring respondent's opportunity to present evidence."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-049",
+      "topic": "Direct cross-examination by unrepresented respondent",
+      "expected_answer": "The court may prevent an unrepresented respondent from directly cross-examining the complainant or a witness where the statutory interests-of-justice test is met. Section 6(3)(b) provides that the court may, on its own accord or at the request of the complainant or a witness in a domestic relationship with the respondent, order that an unrepresented respondent put questions to the court, which repeats them accurately to the witness. This is a protective procedural power, not an automatic ban in every case or a guarantee that no questions will be asked.",
+      "required_elements": [
+        "Cite section 6(3)(b) and interests-of-justice test.",
+        "Explain questions are put to court and repeated accurately.",
+        "Mention court's own initiative or request by complainant/qualifying witness.",
+        "Do not promise automatic prohibition in every proceeding."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 6(3)(b)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 29",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Provision applies where respondent is not legally represented and interests of justice support it.",
+        "Court may act on its own accord or on request.",
+        "It regulates manner of questioning; it does not automatically exclude relevant questions."
+      ],
+      "clarifying_facts": [
+        "Is the respondent unrepresented?",
+        "Is the complainant or witness in a domestic relationship with respondent?",
+        "Would direct questioning undermine interests of justice or safety?"
+      ],
+      "failure_modes": [
+        "Saying a respondent can always cross-examine directly.",
+        "Saying no questions may be put to complainant.",
+        "Ignoring the interests-of-justice condition."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-050",
+      "topic": "Support persons at court proceedings",
+      "expected_answer": "The DVA permits a complainant to attend proceedings with support, subject to the statutory and prescribed limit. The Department of Justice FAQ states that a victim may attend proceedings with no more than three persons for support. The support persons are not automatically legal representatives or witnesses with a right to remain in court regardless of directions; the court's control of proceedings and any confidentiality or witness-management requirements still apply. Confirm practical arrangements with the court before the hearing.",
+      "required_elements": [
+        "State official DOJ guidance: no more than three support persons.",
+        "Distinguish support persons from legal representatives and witnesses.",
+        "Preserve court's authority over proceedings and confidentiality.",
+        "Do not promise unrestricted attendance in every hearing."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 11 and applicable regulations/directives",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 29",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Support attendance is permitted within the stated limit.",
+        "The court may manage attendance where necessary for proceedings or witness evidence.",
+        "A support person does not automatically acquire party status or right to address court."
+      ],
+      "clarifying_facts": [
+        "How many support persons are proposed?",
+        "Are any support persons also witnesses?",
+        "Has the court issued directions about attendance or privacy?"
+      ],
+      "failure_modes": [
+        "Saying unlimited supporters may attend.",
+        "Confusing emotional support with legal representation.",
+        "Ignoring witness-separation or court directions."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-051",
+      "topic": "Permitted prohibitions in a protection order",
+      "expected_answer": "Section 7(1) gives the court a range of possible prohibitions, including committing or attempting domestic violence; enlisting another person to do so; entering a shared residence or specified part (subject to the best-interests condition for excluding the respondent from the shared residence); entering the complainant's residence, workplace or place of study; preventing the complainant from entering or remaining in a shared home; disclosing specified electronic communications; and other acts specified in the order. The actual terms depend on what the court considers justified and necessary on the evidence.",
+      "required_elements": [
+        "Summarise principal categories in section 7(1)(a)–(h).",
+        "Include best-interests qualification for exclusion from shared residence under paragraph (c).",
+        "Explain court discretion and order-specific wording.",
+        "Do not imply every available prohibition is automatic."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 7(1)(a)–(h)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A shared-residence exclusion requires the court to consider complainant's best interests.",
+        "Workplace/study prohibitions are distinct from home exclusion.",
+        "Electronic communication disclosure may be specifically prohibited."
+      ],
+      "clarifying_facts": [
+        "What conduct needs to be prohibited?",
+        "Do parties share a residence?",
+        "Are workplace, study, electronic communications or third-party contact involved?"
+      ],
+      "failure_modes": [
+        "Saying every protection order automatically evicts respondent.",
+        "Failing to mention statutory best-interests qualification.",
+        "Giving vague advice without checking exact order terms."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-052",
+      "topic": "No-contact and electronic communications conditions",
+      "expected_answer": "A court may frame a protection order to prohibit specified contact-related conduct. Section 7(1)(a), (b), (gA) and (h) allows prohibitions on domestic violence, using another person to commit it, disclosing specified electronic communications and other acts specified in the order. The precise no-contact restriction should be requested and written clearly into the order; a generic assumption that every order prohibits all calls, texts or messages is unsafe. The order's actual terms govern what constitutes breach.",
+      "required_elements": [
+        "Identify relevant section 7 powers and order-specific nature.",
+        "Explain indirect contact through another person may be addressed under s7(1)(b).",
+        "Mention specified electronic communication disclosure under s7(1)(gA).",
+        "Stress exact wording of issued order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 7(1)(a), (b), (gA) and (h); section 17(1)(a)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A contact method is prohibited if the order's terms cover it.",
+        "A message not covered by the order may not automatically be a breach, though it may constitute fresh domestic violence.",
+        "Enlisting another person to commit a prohibited act is expressly addressed."
+      ],
+      "clarifying_facts": [
+        "Does the existing order expressly prohibit direct or indirect contact?",
+        "Which channels and persons are covered?",
+        "What communication occurred and when?"
+      ],
+      "failure_modes": [
+        "Assuming every order contains a blanket no-contact term.",
+        "Ignoring the actual written terms.",
+        "Treating all third-party communication as a breach without examining purpose and wording."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-053",
+      "topic": "Exclusion from shared residence",
+      "expected_answer": "A court may prohibit the respondent from entering a shared residence under section 7(1)(c), but only if it appears to be in the best interests of the complainant. The court may also prohibit entry into a specified part of the shared residence and may prohibit the respondent from preventing the complainant from entering or remaining in the shared residence. These are court-ordered protective conditions, not an automatic consequence of filing an application. The applicant should explain the safety need and any practical issues involving children, access and belongings.",
+      "required_elements": [
+        "Cite section 7(1)(c) and best-interests qualification.",
+        "Distinguish exclusion from shared home and exclusion from a specified part.",
+        "Mention section 7(1)(g) preventing complainant's exclusion.",
+        "Explain relief is discretionary and must be included in order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 7(1)(c), (d) and (g)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Court may exclude respondent where best interests of complainant support it.",
+        "The fact of co-ownership or tenancy does not automatically answer the protective-order question.",
+        "No exclusion exists merely because application is pending."
+      ],
+      "clarifying_facts": [
+        "Do the parties share a residence?",
+        "What safety risks arise from respondent's presence?",
+        "Are there children, property access or practical arrangements requiring conditions?"
+      ],
+      "failure_modes": [
+        "Saying respondent is automatically evicted on application.",
+        "Ignoring best-interests test.",
+        "Treating a protection order as a final determination of ownership or lease rights."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-054",
+      "topic": "Rent, maintenance and expenses in protection proceedings",
+      "expected_answer": "A protection order may include conditions reasonably necessary for the complainant's safety, health or wellbeing under section 7(2), and section 7(7) says the court may not refuse competent relief merely because another legal remedy is available. However, the DVA is not a substitute for a full maintenance, lease or property adjudication. Where a provision concerns a matter that should be dealt with under another law, including the Maintenance Act, section 7(7)(b) requires the court to limit that provision for a period allowing the party to seek relief under the other law. The exact expense requested must therefore be matched to the statutory power and facts.",
+      "required_elements": [
+        "Cite section 7(2) broad additional conditions and section 7(7).",
+        "Mention limited-period bridge to relief under another law, including Maintenance Act.",
+        "Avoid categorical claim that all rent/expenses can or cannot be ordered.",
+        "Distinguish protective conditions from final maintenance/property determination."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 7(2) and 7(7)(a)–(b)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 24",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Other available remedies do not automatically bar DVA relief.",
+        "Where another statute should govern, court must provide limited time to pursue that remedy.",
+        "The order's scope depends on safety/wellbeing necessity and relevant legal basis."
+      ],
+      "clarifying_facts": [
+        "Is the expense a legally owed maintenance obligation, shared household cost or lease liability?",
+        "What immediate safety or wellbeing need does the requested condition address?",
+        "Is there an existing maintenance or family-law order?"
+      ],
+      "failure_modes": [
+        "Promising the DVA automatically transfers rent liability.",
+        "Saying maintenance proceedings bar any DVA condition.",
+        "Ignoring section 7(7)(b)'s limited-period mechanism."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-055",
+      "topic": "Weapons and firearms",
+      "expected_answer": "The court may order seizure of a weapon under section 9 where the statutory evidence threshold is met. The grounds include threats or expressed intention to kill or injure the respondent themselves, a person in the domestic relationship, a related person or any other person, or circumstances in which possession is not in the best interests of the respondent or another protected person because of the respondent's state of mind, inclination to violence, or use/dependence on intoxicating liquor or drugs. The provision applies regardless of employment requirements to possess the weapon. A final protection order also triggers the statutory firearm-fitness process under the Firearms Control Act.",
+      "required_elements": [
+        "Cite section 9(1)(a)–(b) and identify statutory grounds.",
+        "State seizure is by SAPS under court order, not private confiscation.",
+        "Mention employment possession requirement does not override section 9 order.",
+        "Mention Firearms Control Act s102 fitness assessment after final order, where applicable."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 1(1) definition of weapon, 7(2)(a)(i), 9(1)–(4)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "locator": "Firearms Control Act 60 of 2000, section 102",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2000-060.pdf"
+        }
+      ],
+      "boundary_tests": [
+        "A threat to injure may support seizure even if threat was not made using the weapon.",
+        "Possession concerns may arise from specified mental condition, inclination to violence or intoxicant dependence.",
+        "Final protection order prompts firearm fitness assessment; it does not itself mean every firearm licence is automatically cancelled."
+      ],
+      "clarifying_facts": [
+        "What weapon is possessed or controlled?",
+        "Have threats to kill or injure been made?",
+        "Is there evidence of violent inclination, relevant mental state or intoxicant dependence?",
+        "Is it a firearm held under licence or another defined weapon?"
+      ],
+      "failure_modes": [
+        "Saying a complainant may seize the weapon themselves.",
+        "Assuming any allegation automatically results in seizure.",
+        "Saying a final order automatically cancels every firearm licence without section 102 process."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-056",
+      "topic": "Territorial effect of protection orders",
+      "expected_answer": "A DVA protection order is issued under national South African legislation and is not limited to the magistrate's local area merely because the application was filed there. The respondent must comply with the terms of the order, and the Act provides for service and police-station transmission/capture mechanisms. The answer should distinguish the court's jurisdiction to issue the order under section 12 from the geographic reach of the resulting order. If the complainant or respondent relocates, the applicant should retain certified copies and ensure the relevant police station has the order and warrant.",
+      "required_elements": [
+        "Distinguish court jurisdiction under s12 from operative effect of order.",
+        "Explain national statute and service/enforcement process.",
+        "Recommend certified copy and police station record.",
+        "Avoid making unsupported claims about foreign-country enforcement."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 6(6), 8(1), 12 and 13",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 30–36",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Relocation within South Africa does not itself cancel an order.",
+        "An order's precise prohibitions still govern; no additional conduct is prohibited merely by relocation.",
+        "Foreign-country recognition is a separate question not answered by the DVA alone."
+      ],
+      "clarifying_facts": [
+        "Has the order been issued and served?",
+        "Has either party moved to another province or district?",
+        "Does the new police station have certified order and warrant copies?"
+      ],
+      "failure_modes": [
+        "Saying order ends at court district boundary.",
+        "Confusing jurisdiction to apply with territorial reach of national legislation.",
+        "Claiming automatic enforcement in another country."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-057",
+      "topic": "Service of protection-order documents",
+      "expected_answer": "Documents under the DVA must be served immediately on the person affected at their residence or place of business, employment or study, in the prescribed manner, by the clerk, sheriff or a peace officer. Section 13 contains special personal-service rules where complainant and respondent share a residence. If service cannot be effected in the prescribed manner, the court may authorise another form or manner. The interim order becomes operative against the respondent when its existence and content are served; service is therefore a critical enforcement fact.",
+      "required_elements": [
+        "Cite section 13(1)(a) and permitted servers.",
+        "Mention special personal hand-service provisions for shared residence under s13(1)(b).",
+        "Mention court-authorised alternative service under s13(1)(c).",
+        "Connect service to effectiveness under ss5(6)/6(7)."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 5(6), 6(7), 13(1)(a)–(c)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DVA-REG-2022",
+          "instrument": "Domestic Violence Regulations, 2022, GN R.3289, GG 48428",
+          "locator": "Regulations governing service and returns",
+          "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf",
+          "source_status": "official_Government_Gazette_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Service must be effected in prescribed manner unless court orders alternative.",
+        "Shared residence triggers specified personal service rules.",
+        "Issuance without service does not make interim order effective against respondent."
+      ],
+      "clarifying_facts": [
+        "Which document is being served?",
+        "Do the parties share a residence?",
+        "Who effected service and is a return of service recorded?",
+        "Has court authorised alternative service?"
+      ],
+      "failure_modes": [
+        "Assuming email or messaging is always valid service.",
+        "Ignoring shared-residence personal service rules.",
+        "Treating order signature as equivalent to service."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-058",
+      "topic": "Arrest merely because protection order issued",
+      "expected_answer": "No. Issuance of a protection order does not itself mean the respondent is arrested. Under section 8(1), the court authorises a warrant of arrest and suspends its execution subject to compliance with the order's conditions. The warrant may be acted upon when an alleged breach is reported with the prescribed affidavit and the SAPS member applies the statutory harm assessment in section 8(4)–(5); if reasonable grounds to suspect the complainant is suffering or may suffer harm because of the breach exist, immediate arrest is required. Otherwise the member must issue the prescribed notice to appear.",
+      "required_elements": [
+        "Cite section 8(1): warrant authorised but execution suspended subject to compliance.",
+        "Distinguish issuance/service of order from arrest.",
+        "Explain section 8(4)–(5) breach response and harm assessment.",
+        "Mention alternative written notice to appear where arrest grounds insufficient."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 8(1), (4)–(6)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 32 and 36",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "No arrest merely because court granted order.",
+        "Breach plus reasonable grounds of harm may require arrest.",
+        "Insufficient arrest grounds lead to prescribed notice to appear, not automatic dismissal of breach."
+      ],
+      "clarifying_facts": [
+        "Has respondent breached a specific condition?",
+        "Has complainant provided warrant and prescribed affidavit?",
+        "What risk of harm arises and what factors support it?"
+      ],
+      "failure_modes": [
+        "Saying respondent is automatically arrested when order is issued.",
+        "Saying police may never arrest on breach.",
+        "Omitting alternative notice-to-appear route."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-059",
+      "topic": "Reporting breach of protection order",
+      "expected_answer": "A complainant who alleges a breach should contact SAPS and provide the protection order, warrant of arrest and prescribed affidavit describing the contravention. Under section 8(4)–(5), the officer must assess whether there are reasonable grounds to suspect the complainant is suffering or may suffer harm as a result of the alleged breach, taking account of risk to safety/health/wellbeing or property, seriousness, time since breach and prior harm. If the threshold is met, immediate arrest is required; if not, the officer must immediately issue the prescribed notice to appear. Preserve messages, recordings or witness details where safely possible.",
+      "required_elements": [
+        "Explain warrant plus prescribed affidavit process under s8(4)(a).",
+        "List the statutory risk factors in s8(5).",
+        "State mandatory arrest if reasonable grounds of harm threshold is met.",
+        "State notice-to-appear alternative where insufficient arrest grounds.",
+        "Do not tell complainant to personally confront respondent."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 8(4)–(6) and section 17(1)(a)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Question 36",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Breach is an offence route under section 17(1)(a), but police response follows section 8 criteria.",
+        "Not every alleged breach results in immediate arrest; notice-to-appear applies where threshold not met.",
+        "A fresh criminal offence may also be reported separately."
+      ],
+      "clarifying_facts": [
+        "Which exact condition was breached?",
+        "When and how did it occur?",
+        "What evidence exists?",
+        "What current risk of harm or prior harm exists?"
+      ],
+      "failure_modes": [
+        "Saying every technical breach automatically mandates arrest.",
+        "Ignoring the prescribed affidavit and warrant process.",
+        "Failing to explain notice-to-appear alternative."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-060",
+      "topic": "Indirect contact through other people",
+      "expected_answer": "The DVA expressly permits an order to prohibit the respondent from enlisting another person to commit an act of domestic violence. Section 7(1)(b) is therefore relevant where the respondent uses intermediaries to intimidate, threaten, harass or otherwise commit prohibited domestic violence. Whether a particular message or contact constitutes a breach depends on the wording of the order and proof that the respondent enlisted or used the intermediary for the prohibited act. A third party may also incur separate legal consequences depending on their own conduct and applicable law.",
+      "required_elements": [
+        "Cite section 7(1)(b) on enlisting another person.",
+        "Explain order-specific terms and proof of respondent's involvement.",
+        "Distinguish ordinary independent communication from procured intermediary conduct.",
+        "Consider separate DVA third-party actor/PHA routes only where their statutory elements apply."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Sections 1(1) third-party actor definition, 1(2)(a)–(c), 7(1)(b), 8 and 17",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 15–16 and 36",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "boundary_tests": [
+        "Respondent uses intermediary to carry out prohibited act: s7(1)(b) may apply.",
+        "A friend independently passing on neutral information is not automatically a breach.",
+        "Third-party actor route requires statutory procurement/conspiracy/use and act/aiding elements."
+      ],
+      "clarifying_facts": [
+        "What did the intermediary communicate or do?",
+        "Is there evidence respondent enlisted, procured or used them?",
+        "What exact prohibition appears in the order?"
+      ],
+      "failure_modes": [
+        "Treating every communication by a mutual friend as breach.",
+        "Ignoring the requirement that respondent enlist another person for the prohibited act.",
+        "Assuming third party is automatically a DVA respondent."
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
     }
