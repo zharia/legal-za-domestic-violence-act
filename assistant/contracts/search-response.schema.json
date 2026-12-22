@@ -19,7 +19,17 @@
           "score": {"type": "number", "minimum": 0},
           "matched_fields": {"type": "array", "items": {"enum": ["heading", "path", "text"]}, "uniqueItems": true},
           "legal_review_status": {"enum": ["not_independently_reviewed", "in_review", "reviewed_with_reservations", "approved"]},
-          "temporal_status": {"type": "object"}
+          "temporal_status": {
+            "type": "object", "additionalProperties": false,
+            "required": ["effective_from", "effective_from_status", "effective_to", "effective_to_status", "currentness_note"],
+            "properties": {
+              "effective_from": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+              "effective_from_status": {"enum": ["known", "unknown", "not_applicable"]},
+              "effective_to": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+              "effective_to_status": {"enum": ["known", "not_established", "not_applicable"]},
+              "currentness_note": {"type": "string", "minLength": 1}
+            }
+          }
         }
       }
     },
