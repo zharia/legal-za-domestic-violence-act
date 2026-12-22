@@ -331,6 +331,76 @@ theorem section2a_linked_compliance_preserves_coherence
     (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification) :=
   h.1
 
+/-- The s 2A(1) designation route is reserved for an "other person":
+it is not a substitute for one of the directly enumerated functionary
+classes in s 1(1)(a). -/
+def Section2AOtherPersonNotOtherwiseEnumerated
+    (q : FunctionaryQualification) : Prop :=
+  ¬ (q.registeredMedicalPractitioner ∨
+    q.qualifiesAsSocialWorker ∨
+    q.educator ∨
+    q.careGiver ∨
+    (q.healthCarePersonnelUnderNationalHealthAct ∧
+      q.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B) ∨
+    (q.employedByPublicHealthEstablishment ∧
+      q.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B))
+
+/-- Section 2A(1) Ministerial designation is tied to the section 1
+Minister definition and to the effective-dated ministerial portfolio. The
+same office-holder must issue the Gazette notice, and the same designated
+person must be represented in the section 1 functionary qualification.
+The two statutory designation alternatives remain distinct evidence inputs. -/
+structure Section2AMinisterialDesignationDefinitionLink where
+  minister : MinisterQualification
+  designationDate : ResponsibilityDate
+  ministerialPortfolio : DomesticViolenceActMinister
+  functionary : FunctionaryQualification
+  noticeIssuedByMinister : Prop
+  noticePublishedInGazette : Prop
+  sameMinisterAsIssuer : Prop
+  sameDesignatedPersonAsFunctionary : Prop
+  personBelongsToDesignatedClassOrCategory : Prop
+  personEmployedByDesignatedClassOrCategoryOfEntities : Prop
+
+def Section2AMinisterialDesignationDefinitionLinked
+    (link : Section2AMinisterialDesignationDefinitionLink) : Prop :=
+  IsDvaMinister link.minister ∧
+  20230414 ≤ link.designationDate.code ∧
+  link.ministerialPortfolio = ministerResponsibleOn link.designationDate ∧
+  link.noticeIssuedByMinister ∧
+  link.noticePublishedInGazette ∧
+  link.sameMinisterAsIssuer ∧
+  link.sameDesignatedPersonAsFunctionary ∧
+  (link.personBelongsToDesignatedClassOrCategory ↔
+    link.functionary.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1) ∧
+  (link.personEmployedByDesignatedClassOrCategoryOfEntities ↔
+    link.functionary.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) ∧
+  (link.personBelongsToDesignatedClassOrCategory ∨
+    link.personEmployedByDesignatedClassOrCategoryOfEntities) ∧
+  Section2AOtherPersonNotOtherwiseEnumerated link.functionary
+
+theorem section2a_ministerial_designation_requires_statutory_minister
+    (link : Section2AMinisterialDesignationDefinitionLink)
+    (h : Section2AMinisterialDesignationDefinitionLinked link) :
+    IsDvaMinister link.minister :=
+  h.1
+
+theorem section2a_ministerial_designation_respects_effective_dated_portfolio
+    (link : Section2AMinisterialDesignationDefinitionLink)
+    (h : Section2AMinisterialDesignationDefinitionLinked link) :
+    link.ministerialPortfolio = ministerResponsibleOn link.designationDate :=
+  h.2.2.1
+
+theorem section2a_ministerial_designation_yields_functionary
+    (link : Section2AMinisterialDesignationDefinitionLink)
+    (h : Section2AMinisterialDesignationDefinitionLinked link) :
+    IsFunctionary link.functionary := by
+  rcases h with ⟨_, _, _, _, _, _, _, hClass, hEmployment, hRoute, _⟩
+  unfold IsFunctionary
+  rcases hRoute with hPerson | hEmployee
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (hClass.mp hPerson)))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (hEmployment.mp hEmployee))))))
+
 
 /-- Section 4 clerk duties are attributable only to a person satisfying
 the Act's incorporated clerk/assistant-clerk definition. -/
