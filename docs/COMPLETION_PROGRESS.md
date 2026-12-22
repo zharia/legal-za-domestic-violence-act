@@ -3641,3 +3641,12 @@ The authority register now records Proclamation R.42 and the commencement caveat
 ### Specification release version correction — 0.7.1
 
 The commencement audit correction is recorded as specification release 0.7.1. The validator's exact-version gate has been advanced from 0.7.0 to 0.7.1 so the CI check matches the committed specification data. The 220-case count, canonical ordering, 400-question corpus and 400 rubric mappings are unchanged.
+
+
+## Individual expected-answer specifications — DVAQ-221–DVAQ-260
+
+Expanded the individual specification set from 220 to **260 of 400 cases (65%)**, version **0.8.0**. The 40-case tranche covers DVAQ-221–240 (firearms and dangerous weapons) and DVAQ-241–260 (court administration, accessibility, language and procedural access).
+
+Material distinctions: DVA s9(1)'s two alternative evidence-based grounds; different firearm (s9(2)) and dangerous-weapon (s9(3)) custody/return/forfeiture rules; final-order notification and separate FCA s102 fitness process; limited SAPS scene powers under FCA s110(1) and National Instruction 7/1999; section 18A clerk/interpreter assistance; electronic filing and after-hours routes; narrow Form 6A non-service protection; and administrative complaint escalation distinct from appeal/review.
+
+The schema and validator now require exactly 260 ordered specifications while preserving the 400-question corpus and 400 rubric mappings. All 260 remain provisional and require independent South African legal-practitioner review. Structural validation does not establish legal correctness or certify source currency.
