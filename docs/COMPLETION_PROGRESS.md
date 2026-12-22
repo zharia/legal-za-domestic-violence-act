@@ -2901,3 +2901,18 @@ The hosting target is now fixed as GitHub Pages, using a static project site. Th
 **Code commits:** `294383332a72e655d5d4d624a672ddc6b3a5b694` (typed link); `1438832d55e781bf833d71ce5b0b2382ff78f1bc` (regression). **CI:** exact-head Lean formalisation run [51040846452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51040846452) passed for code commit `1438832d55e781bf833d71ce5b0b2382ff78f1bc`. Whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed.
 
 **Boundary:** this connects the defined issuer identity only; it does not prove the incumbent office-holder at a historical date or independently verify the issue instrument's authority. U-015 remains open because Gazette publication does not establish prior parliamentary submission under s 18A(2). A5 remains PARTIAL; A1/A2, A3 s 6A commencement, E2 currency and independent South African legal review remain separate gates.
+
+
+## A5 section 1 Minister → section 2A(1) designation issuer — 22 December 2026
+
+**DVA anchors:** s 1(1) definition of “Minister”; s 2A(1), inserted by Act 14 of 2021 ss 2 and 4. **Source:** Government Gazette 45824, 28 January 2022, printed pp. 14 (Minister definition) and 18 (s 2A(1)); section 2A commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419. Official sources: https://www.justice.gov.za/legislation/acts/2021-014.pdf and https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf.
+
+**Gap:** `MinisterQualification` / `IsDvaMinister` existed, and `FunctionaryQualification` already represented the two s 2A(1) Gazette-designation routes. However, no typed consumer connected the defined Minister to the issuer of the notice, or connected the designation to the effective-dated ministerial portfolio.
+
+**Implementation:** `DomesticViolence/WholeAct.lean` adds `Section2AOtherPersonNotOtherwiseEnumerated` and `Section2AMinisterialDesignationDefinitionLink`. The linked predicate requires the section 1 Minister qualification; a designation date on/after s 2A commencement; portfolio agreement with `ministerResponsibleOn`; Gazette notice and issuer facts; same-Minister and same-designated-person correspondence; and coherence between each statutory designation alternative and the corresponding `FunctionaryQualification` field. It preserves the distinction between a person belonging to a designated class/category and a person employed by a designated class/category of entities. The “other person” condition excludes the directly enumerated s 1(a) functionary routes from being relabelled as s 1(b) designees. A theorem projects a valid linked designation to `IsFunctionary`.
+
+**Regressions:** `DomesticViolence/Verification.lean` includes both positive designation routes, the functionary projection, and negative/boundary cases for non-Minister, pre-commencement date, directly enumerated person and missing same-person correspondence.
+
+**Evidence boundary:** the existing bounded official-index search in `source/delegated-instrument-register-2026-12-19.md` did not locate a distinct s 2A(1) designation notice. This is not proof that no notice exists. The model formalises the statutory proof obligations only; it does not invent or instantiate a real designation or its class scope. No delegated instrument content was expanded.
+
+**Code commit:** `d4ff5a66544f639c4e1e3455c5cb1540cfc4a407`. **CI:** exact-head run pending at time of this record. A5 remains PARTIAL; A1/A2, A3 section 6A commencement, external-definition version intervals and independent South African legal review remain separate gates.
