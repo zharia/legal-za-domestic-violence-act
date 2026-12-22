@@ -96,3 +96,8 @@ The “clerk of the court” use in s 9(2) and s 9(4)(a) is now connected to the
 ## Clerk definition: section 8(3) operative-use disposition — 22 December 2026
 
 The s 8(3) clerk who issues a second or further warrant is now connected to the section 1 qualification through Section8ReplacementWarrantClerkDefinitionLink. The gate activates only when the prescribed affidavit, protective-need statement and executed/cancelled or lost/destroyed existing-warrant condition are met. The appointed assistant-clerk route is retained. This closes the s 8(3) use only, not the Act-wide clerk or 52-term consumer audit.
+
+
+## Minister — section 2A(1) operative-use disposition — 22 December 2026
+
+The s 2A(1) “Minister” reference is an operative statutory power, not merely an ordinary-language hit: the defined office-holder may designate additional functionaries by Gazette notice through either the person-class/category route or the employment-by-entity-class/category route. The actor is linked to `MinisterQualification` / `IsDvaMinister` and the effective-dated portfolio history by `Section2AMinisterialDesignationDefinitionLink` in `WholeAct.lean`. Verification preserves both alternatives, the “other person” boundary, s 2A commencement and same-actor identity. The underlying Gazette notice, if any, remains unlocated in the bounded search; this link does not instantiate an actual designation. A5 remains partial.
