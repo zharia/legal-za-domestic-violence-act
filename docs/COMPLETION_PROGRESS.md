@@ -3340,3 +3340,8 @@ No answer key or legal scoring rubric has been invented. The next step is a sepa
 ## 22 December 2026 — F-17 section 4A(11) typed expiry-report submitter
 
 Replaced the generic actor boolean with a closed submitter type limited to the station commander or a station-commander delegate. Report filing is now a separate fact, required with prescribed information and manner when the monitoring period expires. Added positive cases for both permitted submitters and a negative no-report case. Code commits: `9c6fa18d1b0f1c2df5a130738e11e96e9f78d06d`, `da8b8b0df95d8c8280aab0ae4ee7ee94cffdece3`, and comment consolidation `2261056bd59726d198f6f2c5c479d63b5ea3f8e4`. Exact-head CI [51172459776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51172459776) passed all configured checks, including the full build and executable inventory. An initial adjacent-comment parser error was corrected before the final run.
+
+
+## 22 December 2026 — F-18 section 4A(7) station-command relationship
+
+The monitoring terms now require the directed SAPS member to be under the command of the station commander serving the complainant's area. Added a projection theorem and positive/negative regressions. Existing entry and force proofs were updated for the additional condition. Code commits: `77283faa2a591096021150dafb6f51fe959fe298`, `9e0ea0c454b03973dd47e914f7e15e517d725c9b`, `316c5602bb67defccfe12f9cbfc4146e162b9c4c`. Exact-head CI pending.
