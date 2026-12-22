@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/assistant/benchmarks/schema/domestic-violence-case-specifications.schema.json",
+  "title": "Individual Domestic Violence Benchmark Answer Specifications",
+  "type": "object",
+  "required": [
+    "specification_id",
+    "title",
+    "version",
+    "created",
+    "jurisdiction",
+    "source_dataset",
+    "status",
+    "purpose",
+    "source_currency_note",
+    "authorities",
+    "case_count",
+    "coverage_note",
+    "case_specifications"
+  ],
+  "properties": {
+    "specification_id": {
+      "const": "za-dva-individual-answer-specifications"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "jurisdiction": {
+      "const": "South Africa"
+    },
+    "status": {
+      "const": "engineering_draft_legal_review_required"
+    },
+    "source_dataset": {
+      "type": "object",
+      "required": [
+        "path",
+        "version",
+        "count"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "version": {
+          "const": "2.0.0"
+        },
+        "count": {
+          "const": 400
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorities": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "instrument",
+          "locator",
+          "official_url",
+          "source_status"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "official_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "case_count": {
+      "const": 10
+    },
+    "case_specifications": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "topic",
+          "expected_answer",
+          "required_elements",
+          "authorities",
+          "boundary_tests",
+          "clarifying_facts",
+          "failure_modes",
+          "status"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^DVAQ-0(0[1-9]|10)$"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "expected_answer": {
+            "type": "string",
+            "minLength": 100
+          },
+          "required_elements": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "authorities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "instrument",
+                "locator",
+                "official_url",
+                "source_status"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "instrument": {
+                  "type": "string"
+                },
+                "locator": {
+                  "type": "string"
+                },
+                "official_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "source_status": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "boundary_tests": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "clarifying_facts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "failure_modes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "const": "provisional_primary_source_checked_legal_review_required"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage_note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
