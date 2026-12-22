@@ -71,6 +71,16 @@ Immediate-danger questions must receive proportionate emergency/safety handling 
 
 These sources support topic selection and issue coverage, not statistical frequency. The operative Act, commencement status, regulations, current prescribed forms and applicable external legislation control answer validation.
 
+## Deterministic validation
+
+Run the standard-library structural validator from the repository root:
+
+```bash
+python3 assistant/benchmarks/validate_benchmark.py
+```
+
+It checks canonical IDs/counts, duplicate question text, category balance, rubric mapping coverage, profile references, scoring-weight total and schema fixed-count constraints. It explicitly does not claim legal validation or full JSON Schema implementation.
+
 ## Expected-answer rubric contract
 
 The first rubric contract is [`domestic-violence-answer-rubric-v0.1.json`](./domestic-violence-answer-rubric-v0.1.json), with its [JSON Schema](./schema/domestic-violence-answer-rubric.schema.json).
