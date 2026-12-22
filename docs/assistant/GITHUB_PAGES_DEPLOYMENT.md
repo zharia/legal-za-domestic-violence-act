@@ -67,3 +67,8 @@ The initial static application is in `assistant/site/`:
 - `.github/workflows/assistant-pages.yml` runs corpus, search/resolver, static artifact, browser, parity and benchmark gates before deploying the artifact.
 
 The first deployment additionally requires the repository's Pages publishing source to be set to **GitHub Actions**. A successful workflow run is required before claiming that the public site is deployed. The application remains a search-and-source interface; it is not a generative legal chatbot.
+
+
+## Browser preview scope and empty-result behaviour (22 December 2026)
+
+The current public seed contains only three provision records: DVA sections 2A, 2B and 3A. It is not a full-Act corpus. The interface must state that coverage boundary before search, list all included provisions on initial load, and explain that a zero-match response means no match in this three-provision tranche—not that the corpus is unavailable. The message that the corpus is not cleared for production legal use is a governance warning; it must never be used as a retrieval-disable condition. Search remains available in this research preview while legal review and currentness certification remain outstanding.
