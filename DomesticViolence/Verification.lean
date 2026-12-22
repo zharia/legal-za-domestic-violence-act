@@ -5021,6 +5021,15 @@ example (link : Section2AMinisterialDesignationDefinitionLink)
     IsFunctionary link.functionary :=
   section2a_ministerial_designation_yields_functionary link h
 
+/-- A section 2A(1) designation without Gazette publication cannot
+satisfy the statutory designation route. -/
+example (link : Section2AMinisterialDesignationDefinitionLink)
+    (hNoGazette : ¬ link.noticePublishedInGazette) :
+    ¬ Section2AMinisterialDesignationDefinitionLinked link := by
+  intro hLinked
+  exact hNoGazette
+    (section2a_ministerial_designation_requires_gazette_notice link hLinked)
+
 /-- A designation cannot be attributed to a person who does not satisfy
 the section 1 Minister definition. -/
 example :
