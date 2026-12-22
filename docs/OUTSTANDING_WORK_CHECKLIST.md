@@ -766,3 +766,8 @@ Regressions reject an unqualified Minister and a missing subsequent report where
 - [ ] **Section 19A(2) corrected exact-head verification:** rerun CI after correcting the scope-conditioned theorem projection and adding the regression that preserves the complete reporting alternative; confirm both formalisation build and executable model inventory.
 - [ ] **Section 19A(1), s 18B responsible-office qualification:** model the five departmental Directors-General as distinct responsible offices. Do not reuse `IsDvaDirectorGeneral`, whose section 1 meaning is specifically the Justice and Constitutional Development Director-General. Preserve same-person correspondence and the conditional initial/continuing report duties.
 - [ ] **Section 19A primary parliamentary records:** obtain primary evidence for directive/regulation submissions, failure-and-reasons reports and any Parliament-determined subsequent intervals. Non-discovery in public indexed sources is not proof of non-existence or breach.
+
+
+- [ ] **Section 19A exact-head CI:** confirm the corrected regulation projection and new section 18B departmental-Director-General link both build and the executable model inventory completes.
+- [ ] **Section 19A(1)(b) departmental actor coverage:** add positive qualification regressions for each of the five section 18B offices, not only the Health representative case currently present.
+- [ ] **Section 19A primary parliamentary records:** obtain primary evidence for directive/regulation submissions, failure-and-reasons reports and any Parliament-determined subsequent intervals. Non-discovery in public indexed sources is not proof of non-existence or breach.
