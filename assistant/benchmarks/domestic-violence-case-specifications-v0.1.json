@@ -208,6 +208,20 @@
       "locator": "Legacy page last updated 6 July 2011; High Court reference conflicts with current DVA definition of court; retained only to document inconsistency",
       "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
       "source_status": "official_but_legacy_page_updated_2011_conflicts_with_current_statutory_definition"
+    },
+    {
+      "source_id": "SAPS-MOBILE-112",
+      "instrument": "South African Police Service, Crime Prevention Tips",
+      "locator": "Official SAPS contact table lists 10111 as SAPS emergency number and 112 as mobile phone emergency number",
+      "official_url": "https://www.saps.gov.za/resource_centre/publications/pamphlets/documents/crime_prevention_tips.pdf",
+      "source_status": "official_SAPS_public_information_checked_2026_12_22"
+    },
+    {
+      "source_id": "CSP-GBV-GUIDANCE",
+      "instrument": "Civilian Secretariat for Police Service, Know Your Rights — Stop Domestic Violence",
+      "locator": "Official public guidance states that a woman victim should be attended by a female police officer; treated as service guidance, not an express DVA statutory entitlement",
+      "official_url": "https://www.policesecretariat.gov.za/sites/default/files/publications/Know%20your%20rights.pdf",
+      "source_status": "official_Civilian_Secretariat_public_guidance"
     }
   ],
   "case_count": 140,
@@ -5337,6 +5351,13 @@
           "locator": "24-hour GBV Command Centre 0800 428 428; USSD *120*7867#; SMS 31531 for persons with disabilities",
           "official_url": "https://justice.gov.za/vg/GBV.html",
           "source_status": "official_government_support_service_page_checked_2026_12_22"
+        },
+        {
+          "source_id": "SAPS-MOBILE-112",
+          "instrument": "South African Police Service, Crime Prevention Tips",
+          "locator": "Official SAPS contact table lists 10111 as SAPS emergency number and 112 as mobile phone emergency number",
+          "official_url": "https://www.saps.gov.za/resource_centre/publications/pamphlets/documents/crime_prevention_tips.pdf",
+          "source_status": "official_SAPS_public_information_checked_2026_12_22"
         }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
@@ -5380,6 +5401,13 @@
           "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
           "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
           "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "SAPS-MOBILE-112",
+          "instrument": "South African Police Service, Crime Prevention Tips",
+          "locator": "Official SAPS contact table lists 10111 as SAPS emergency number and 112 as mobile phone emergency number",
+          "official_url": "https://www.saps.gov.za/resource_centre/publications/pamphlets/documents/crime_prevention_tips.pdf",
+          "source_status": "official_SAPS_public_information_checked_2026_12_22"
         }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
@@ -5666,6 +5694,13 @@
           "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
           "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
           "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CSP-GBV-GUIDANCE",
+          "instrument": "Civilian Secretariat for Police Service, Know Your Rights — Stop Domestic Violence",
+          "locator": "Official public guidance states that a woman victim should be attended by a female police officer; treated as service guidance, not an express DVA statutory entitlement",
+          "official_url": "https://www.policesecretariat.gov.za/sites/default/files/publications/Know%20your%20rights.pdf",
+          "source_status": "official_Civilian_Secretariat_public_guidance"
         }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
