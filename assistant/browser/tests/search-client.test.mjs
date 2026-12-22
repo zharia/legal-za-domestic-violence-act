@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test, before } from "node:test";
+import { createSearchClient, loadSearchClient } from "../search-client.mjs";
+
+let corpus;
+let index;
+let client;
+
+before(async () => {
+  const directory = process.env.CORPUS_BUILD_DIR ?? "/tmp/corpus-build-a";
+  corpus = JSON.parse(await readFile(new URL(`file://${directory}/corpus.json`), "utf8"));
+  index = JSON.parse(await readFile(new URL(`file://${directory}/search-index.json`), "utf8"));
+  client = await createSearchClient(corpus, index);
+});
+
+test("browser client resolves exact section references", async () => {
+  for (const [query, expected] of [
+    ["section 2A", "DVA-116-1998-s2A-v2023-04-14"],
+    ["section 2B", "DVA-116-1998-s2B-v2023-04-14"],
+    ["section 3A", "DVA-116-1998-s3A-v2023-04-14"],
+  ]) {
+    const response = await client.search({ contract_version: "1.0.0", request_id: query, query });
+    assert.equal(response.results[0].provision_id, expected);
+  }
+});
+
+test("browser lexical search and explanations are deterministic", async () => {
+  const request = { contract_version: "1.0.0", request_id: "lexical", query: "private residence" };
+  const first = await client.search(request);
+  const second = await client.search(request);
+  assert.deepEqual(first, second);
+  assert.equal(first.results[0].provision_id, "DVA-116-1998-s3A-v2023-04-14");
+  assert.ok(first.results[0].explanation.length > 0);
+});
+
+test("browser search preserves legal status and temporal warnings", async () => {
+  const response = await client.search({
+    contract_version: "1.0.0", request_id: "historic", query: "section 2A", as_of: "2024-01-01",
+  });
+  assert.equal(response.results[0].legal_review_status, "not_independently_reviewed");
+  assert.ok(response.warnings.some((item) => item.includes("Effective-to boundary is not established")));
+  assert.ok(response.warnings.some((item) => item.includes("Independent legal review is outstanding")));
+});
+
+test("browser historical filter excludes pre-commencement provisions", async () => {
+  const response = await client.search({
+    contract_version: "1.0.0", request_id: "before", query: "section 2A", as_of: "2020-01-01",
+  });
+  assert.deepEqual(response.results, []);
+});
+
+test("browser client rejects stale and tampered indexes", async () => {
+  const stale = structuredClone(index);
+  stale.corpus_version = "99.0.0";
+  await assert.rejects(() => createSearchClient(corpus, stale), /versions do not match/);
+  const tampered = structuredClone(index);
+  tampered.documents[0].text_sha256 = "0".repeat(64);
+  await assert.rejects(() => createSearchClient(corpus, tampered), /text hash/);
+});
+
+test("browser client validates request limits and dates", async () => {
+  await assert.rejects(() => client.search({ contract_version: "1.0.0", request_id: "", query: "x" }), /request_id/);
+  await assert.rejects(() => client.search({ contract_version: "1.0.0", request_id: "x", query: "x", limit: 0 }), /limit/);
+  await assert.rejects(() => client.search({ contract_version: "1.0.0", request_id: "x", query: "x", as_of: "2024-02-31" }), /calendar date/);
+});
+
+test("asset loader fetches only same-origin corpus and index assets", async () => {
+  const urls = [];
+  const fakeFetch = async (url) => {
+    urls.push(String(url));
+    const value = String(url).endsWith("corpus.json") ? corpus : index;
+    return { ok: true, json: async () => value };
+  };
+  const loaded = await loadSearchClient({ baseUrl: "https://example.test/legal/assets", fetchImpl: fakeFetch });
+  const response = await loaded.search({ contract_version: "1.0.0", request_id: "load", query: "section 3A" });
+  assert.equal(response.results[0].provision_id, "DVA-116-1998-s3A-v2023-04-14");
+  assert.equal(urls.length, 2);
+  assert.ok(urls.every((url) => url.startsWith("https://example.test/legal/assets/")));
+  assert.ok(urls.every((url) => !url.includes("section%203A")));
+});
