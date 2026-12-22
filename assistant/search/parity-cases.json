@@ -1,0 +1,44 @@
+{
+  "fixture_version": "1.0.0",
+  "purpose": "Shared cross-runtime conformance requests. Responses are compared from identical built corpus/index assets; this is not a legal or relevance benchmark.",
+  "requests": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-ref-2a",
+      "query": "section 2A",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-lex-private",
+      "query": "private residence",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-lex-report",
+      "query": "report",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-historic-before",
+      "query": "section 2A",
+      "as_of": "2020-01-01",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-historic-after",
+      "query": "section 2B",
+      "as_of": "2024-01-01",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-negative",
+      "query": "quantum entanglement",
+      "limit": 5
+    }
+  ]
+}
