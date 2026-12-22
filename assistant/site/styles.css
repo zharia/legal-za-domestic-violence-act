@@ -30,3 +30,11 @@
 .passage-text { margin: 0; color: #283b40; font-family: Georgia, "Times New Roman", serif; font-size: .88rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .search-highlight { padding: 0 1px; color: #172f3b; background: #f1d98d; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @media(max-width:650px) { .match-passage { padding: 10px; } .passage-text { font-size: .84rem; } }
+
+
+.framework-results { margin-top: 24px; padding-top: 18px; border-top: 2px solid #d9d0bd; }
+.framework-results > h3 { margin: 0 0 5px; color: #233d46; font-size: 1.25rem; }
+.framework-note { max-width: 850px; margin: 0 0 13px; color: #5c6868; font-size: .73rem; line-height: 1.6; }
+.framework-card { padding: 14px 2px; border-top: 1px solid #e7e4dc; }
+.framework-card h4 { margin: 0 0 9px; color: #233d46; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-weight: 600; }
+.framework-excerpt { margin: 7px 0; padding: 9px 12px; background: #f8f7f2; border-left: 2px solid #8b9b91; }
