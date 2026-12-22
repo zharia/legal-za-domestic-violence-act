@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -45,17 +46,46 @@ def temporal_decision(provision: dict[str, Any], as_of: str | None) -> tuple[boo
     return True, None
 
 
+def validate_pair(corpus: dict[str, Any], index: dict[str, Any]) -> None:
+    """Reject stale or mismatched corpus/index pairs before retrieval."""
+    if index.get("index_format_version") != "1.0.0":
+        raise ValueError("unsupported search-index format version")
+    if index.get("corpus_version") != corpus.get("corpus_version"):
+        raise ValueError("search index and corpus versions do not match")
+    provisions = {item["id"]: item for item in corpus["provisions"]}
+    documents = {item["id"]: item for item in index["documents"]}
+    if set(provisions) != set(documents):
+        raise ValueError("search index document set does not match corpus provisions")
+    for pid, provision in provisions.items():
+        document = documents[pid]
+        digest = hashlib.sha256(provision["text"].encode("utf-8")).hexdigest()
+        if document["text_sha256"] != digest:
+            raise ValueError(f"search index text hash does not match corpus provision: {pid}")
+        if document["logical_id"] != provision["logical_id"]:
+            raise ValueError(f"search index logical ID does not match corpus provision: {pid}")
+        if document["legal_review_status"] != provision["legal_review_status"]:
+            raise ValueError(f"search index legal-review status does not match corpus provision: {pid}")
+        if document["temporal_status"] != provision["temporal_status"]:
+            raise ValueError(f"search index temporal status does not match corpus provision: {pid}")
+
+
 def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
+    validate_pair(corpus, index)
     if request.get("contract_version") != "1.0.0":
         raise ValueError("unsupported search contract version")
+    request_id = request.get("request_id")
+    if not isinstance(request_id, str) or not 1 <= len(request_id) <= 128:
+        raise ValueError("request_id must be a string from 1 to 128 characters")
     query = request.get("query", "")
-    if not isinstance(query, str) or not query.strip():
-        raise ValueError("query must be a non-empty string")
+    if not isinstance(query, str) or not query.strip() or len(query) > 2000:
+        raise ValueError("query must contain 1 to 2000 characters")
     limit = request.get("limit", 10)
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 50:
         raise ValueError("limit must be an integer from 1 to 50")
     as_of = request.get("as_of")
     if as_of is not None:
+        if not isinstance(as_of, str):
+            raise ValueError("as_of must be an ISO date string")
         date.fromisoformat(as_of)
 
     provisions = {item["id"]: item for item in corpus["provisions"]}
@@ -125,7 +155,7 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
     results.sort(key=lambda item: (-item["score"], item["provision_id"]))
     return {
         "contract_version": "1.0.0",
-        "request_id": request.get("request_id", "local-search"),
+        "request_id": request_id,
         "corpus_version": corpus["corpus_version"],
         "results": results[:limit],
         "warnings": sorted(set(warnings)),
