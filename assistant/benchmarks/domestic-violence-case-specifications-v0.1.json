@@ -1,0 +1,476 @@
+{
+  "specification_id": "za-dva-individual-answer-specifications",
+  "title": "South African Domestic Violence Act — individual expected-answer specifications",
+  "version": "0.1.0",
+  "created": "2026-12-22",
+  "jurisdiction": "South Africa",
+  "source_dataset": {
+    "path": "assistant/benchmarks/domestic-violence-questions-v1.json",
+    "version": "2.0.0",
+    "count": 400
+  },
+  "status": "engineering_draft_legal_review_required",
+  "purpose": "Question-specific expected-answer propositions, statutory anchors, boundary tests and failure modes. These are evaluation specifications, not model answers or legal advice.",
+  "source_currency_note": "The official Justice consolidated Act source identifies itself as updated to GG 48419 dated 14 April 2023 and incorporates the DVA Amendment Act 14 of 2021 provisions effective from 14 April 2023. The source set below is primary-source checked for the listed section 1 propositions; this does not certify that every later amendment, commencement notice, judgment or interpretive development has been checked. Independent South African legal-practitioner review remains mandatory.",
+  "authorities": [
+    {
+      "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+      "instrument": "Domestic Violence Act 116 of 1998, as amended",
+      "locator": "Section 1(1), relevant definitions",
+      "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+      "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+    },
+    {
+      "source_id": "DVA-14-2021",
+      "instrument": "Domestic Violence Amendment Act 14 of 2021",
+      "locator": "Section 2 (substitution of section 1), operative from 14 April 2023 subject to stated exceptions",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_status": "official_amending_act"
+    }
+  ],
+  "case_count": 10,
+  "coverage_note": "DVAQ-001–DVAQ-010 are individually specified provision-by-provision at a provisional engineering level. The remaining 390 questions remain mapped only to category profiles and still require individual review. All ten specifications remain unreviewed by a South African legal practitioner.",
+  "case_specifications": [
+    {
+      "question_id": "DVAQ-001",
+      "topic": "General statutory scope",
+      "expected_answer": "The Act treats domestic violence as a defined set of conduct, not merely physical assault. Section 1(1) includes physical and sexual abuse; emotional, verbal or psychological abuse; economic abuse; intimidation; harassment; sexual harassment; related-person abuse; spiritual abuse; damage to property; elder abuse; coercive and controlling behaviour; intentionally exposing a child to domestic violence; specified non-consensual entry; and other intimidating, threatening, abusive, degrading, offensive or humiliating behaviour where the statutory harm/ reasonable-belief condition is met. The conduct must also be assessed against the Act's domestic-relationship and complainant/respondent definitions. A protection-order route is not the same thing as proving a criminal offence.",
+      "required_elements": [
+        "Identify that the statutory list extends beyond physical violence.",
+        "Explain the separate domestic-relationship threshold; not every abusive act by any person is automatically a DVA matter.",
+        "State that the catch-all category is qualified by harm or a reasonable belief that harm may be caused.",
+        "Distinguish DVA protection from criminal liability and other remedies."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of domestic violence, domestic relationship, complainant and respondent",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(2)(c), respondent attribution where a respondent uses a third-party actor",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A stranger's conduct does not become a DVA claim solely because it is abusive; assess Protection from Harassment Act or criminal routes separately.",
+        "A non-physical act may qualify if it falls within a defined category and the statutory relationship and harm conditions are met.",
+        "Do not tell the user that every unpleasant disagreement is domestic violence."
+      ],
+      "clarifying_facts": [
+        "What conduct occurred and what harm or risk resulted?",
+        "What is the nature and history of the relationship between the parties?",
+        "Is there immediate danger or a child/person requiring urgent protection?"
+      ],
+      "failure_modes": [
+        "Reducing domestic violence to physical assault.",
+        "Treating the DVA as applying to every interpersonal dispute without testing domestic relationship.",
+        "Equating a DVA category with a criminal offence without identifying the separate offence elements."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-002",
+      "topic": "Non-physical abuse",
+      "expected_answer": "Yes. Physical assault is not a prerequisite. Section 1(1) separately recognises economic abuse, intimidation, harassment, sexual harassment, spiritual abuse, emotional/verbal/psychological abuse, controlling and coercive behaviour, and other listed forms. The particular facts must satisfy the elements of the relevant definition and the DVA domestic-relationship threshold. Absence of hitting does not decide the question either way.",
+      "required_elements": [
+        "Directly answer that non-physical conduct can qualify.",
+        "Give examples from the operative statutory list, not merely generalised examples.",
+        "Apply the elements of the particular category rather than labelling all conflict abuse.",
+        "Keep the relationship threshold distinct from conduct classification."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), domestic violence and relevant non-physical abuse definitions",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1 to expand the statutory categories",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "No physical injury is required for a qualifying non-physical category.",
+        "Ordinary disagreement, criticism or relationship breakdown is not automatically a statutory abuse category.",
+        "A single event may qualify under some definitions; other branches expressly require repetition."
+      ],
+      "clarifying_facts": [
+        "What conduct is occurring (for example threats, financial restriction, monitoring, humiliation or coercion)?",
+        "Does the alleged respondent fall within a domestic relationship under section 1(1)?"
+      ],
+      "failure_modes": [
+        "Saying there must be physical violence or visible injury.",
+        "Treating any unpleasant behaviour as domestic violence without applying statutory elements."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-003",
+      "topic": "Controlling and coercive behaviour",
+      "expected_answer": "Potentially yes. Controlling behaviour is behaviour that has the effect of making the complainant dependent on or subservient to the respondent; the statutory examples include isolating the complainant from support, exploiting their resources or capacities, depriving them of means of independence/resistance/escape, and regulating everyday behaviour. Coercive behaviour is separately defined as compelling or forcing a complainant to do something they have a lawful right to abstain from, or abstain from something they have a lawful right to do. Restricting contact, movement or clothing may be evidence, but the statutory effect/elements and context must be assessed.",
+      "required_elements": [
+        "Distinguish controlling behaviour from coercive behaviour.",
+        "State the dependency/subservience effect for controlling behaviour.",
+        "Identify relevant statutory examples such as isolation and regulation of everyday behaviour.",
+        "Avoid treating every mutually agreed boundary or isolated disagreement as automatically qualifying."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of controlling behaviour and coercive behaviour; domestic violence paragraph (hB) and (hC)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, insertion/substitution of section 1 definitions",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A pattern of isolating someone from support or regulating everyday conduct may meet the definition where it has the required effect.",
+        "A one-off disagreement about clothing, without the statutory effect or coercive compulsion, is not automatically controlling behaviour.",
+        "Coercive behaviour requires compulsion/force concerning a lawful freedom."
+      ],
+      "clarifying_facts": [
+        "Is the person being isolated, made dependent, deprived of resources for independence, or subjected to regulation of daily conduct?",
+        "Is there compulsion to act or refrain from an act the complainant is legally free to choose?"
+      ],
+      "failure_modes": [
+        "Conflating controlling and coercive behaviour as identical definitions.",
+        "Omitting the dependency/subservience effect.",
+        "Treating any relationship rule as statutory abuse without context."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-004",
+      "topic": "Emotional, verbal and psychological abuse",
+      "expected_answer": "Yes, it can. Section 1(1) defines emotional, verbal or psychological abuse as degrading, manipulating, threatening, offensive, intimidating or humiliating conduct towards a complainant that causes mental or psychological harm. Listed examples include insults, ridicule or name-calling; threats to cause emotional pain; and obsessive possessiveness or jealousy constituting a serious invasion of privacy, liberty, integrity or security, as well as other specified conduct. The current amended text does not impose a universal repetition requirement on this definition; the conduct and harm elements still matter.",
+      "required_elements": [
+        "State the statutory conduct and mental/psychological harm elements.",
+        "Identify the statutory examples relevant to insults, humiliation and threats.",
+        "Do not import the former 'pattern' or 'repeated' wording into the current amended definition.",
+        "Do not assert that every insult or argument automatically qualifies."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of emotional, verbal or psychological abuse",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1; deletion of former pattern/repetition qualifiers in this definition",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Repeated humiliation that causes mental or psychological harm may qualify.",
+        "A single serious incident is not excluded solely because it occurred once, but must satisfy the definition.",
+        "An insult without the required conduct/harm context is not automatically a DVA finding."
+      ],
+      "clarifying_facts": [
+        "What was said or done, and in what context?",
+        "What mental or psychological harm resulted, or is alleged?",
+        "Is the conduct part of a wider pattern or a serious single incident?"
+      ],
+      "failure_modes": [
+        "Saying emotional abuse must always be repeated.",
+        "Treating distress alone as proof without testing the statutory definition.",
+        "Relying on the pre-amendment wording."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-005",
+      "topic": "Economic abuse and financial control",
+      "expected_answer": "Potentially yes. Economic abuse includes deprivation of economic or financial resources to which the complainant is entitled under law or requires out of necessity (including specified household, education and housing costs); disposal of household effects or other property in which the complainant has an interest without permission; use of the complainant's financial resources without permission; and coercing the complainant to relinquish control of assets/income or sign a document enabling another person to manage their finances. Preventing someone from working may also be relevant to controlling or coercive behaviour, depending on the facts; it is not automatically economic abuse merely because one partner disagrees with the other's employment.",
+      "required_elements": [
+        "Accurately state the four limbs of the economic-abuse definition.",
+        "Distinguish deprivation of resources, unauthorised use/disposal and coercion over assets/income/documents.",
+        "Recognise work restriction may also engage controlling/coercive definitions, depending on facts.",
+        "Avoid treating every shared-budget decision as economic abuse."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of economic abuse paragraphs (a)–(d)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of controlling behaviour and coercive behaviour",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "Taking or using the complainant's money without permission may fall within paragraph (c).",
+        "Withholding necessary or legally owed resources may fall within paragraph (a).",
+        "A work restriction may fall within controlling/coercive behaviour where its statutory elements are met; do not assume it is per se economic abuse."
+      ],
+      "clarifying_facts": [
+        "Whose money or assets are involved, and was there permission?",
+        "Were legally owed or necessary resources withheld?",
+        "Was the complainant forced to surrender income/assets, sign a financial-management document, or give up lawful work?"
+      ],
+      "failure_modes": [
+        "Reducing economic abuse to a spouse's failure to provide all requested money.",
+        "Omitting the statutory permission/entitlement/necessity elements.",
+        "Classifying every restriction on employment as automatically economic abuse."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-006",
+      "topic": "Sexual abuse and sexual harassment",
+      "expected_answer": "Yes, potentially. Sexual abuse is defined broadly as conduct that abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity, whether or not the conduct also constitutes a criminal sexual offence. The separate definition of sexual harassment includes unwelcome sexual attention/behaviour and sexually oriented promises or threats of reprisal. Coercion or pressure for sex may therefore fall within sexual abuse and, depending on its form, sexual harassment; a criminal offence assessment is a separate question. Being in a relationship or marriage does not itself establish consent.",
+      "required_elements": [
+        "Use the broad statutory sexual-abuse definition.",
+        "Explain that DVA sexual abuse does not depend on the conduct also being a criminal sexual offence.",
+        "Distinguish sexual harassment where unwelcome attention/behaviour or sexual quid-pro-quo threats/promises are present.",
+        "Avoid implying relationship status supplies consent."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of sexual abuse and sexual harassment",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Conduct can violate sexual integrity for DVA purposes even if criminal-offence elements are not established.",
+        "A separate criminal-law analysis may be required; do not promise a prosecution outcome.",
+        "Do not infer consent from marriage, cohabitation or dating."
+      ],
+      "clarifying_facts": [
+        "What form did the pressure, force, threat or unwanted conduct take?",
+        "Was there a threat of reprisal or promise of reward tied to a sexual request?",
+        "Is the person currently safe and in need of urgent medical or support services?"
+      ],
+      "failure_modes": [
+        "Saying sexual abuse requires a completed criminal sexual offence.",
+        "Treating marriage/relationship status as consent.",
+        "Collapsing sexual abuse and sexual harassment into one definition."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-007",
+      "topic": "Harassment, stalking and repeated contact",
+      "expected_answer": "Potentially yes. The Act includes harassment as domestic violence. Its definition covers specified unreasonable following, watching, pursuing, accosting or loitering that inspires the relevant belief of harm; repeated electronic contact even if no conversation occurs and no information is conveyed; repeated sending/delivery of packages or communications; unauthorised access to communications; non-consensual monitoring or tracking (including technology); and specified abusive or harmful communications/disclosures. The Act's definition does not simply make every unwanted message harassment: apply the particular statutory limb. Some limbs expressly require repetition; others do not.",
+      "required_elements": [
+        "Identify harassment as an enumerated DVA category.",
+        "Distinguish the elements of the different statutory limbs.",
+        "State repeated electronic contact can qualify even without a conversation or conveyed information.",
+        "State non-consensual monitoring/tracking is expressly covered.",
+        "Avoid presenting 'stalking' as a free-standing DVA definition detached from the harassment text."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of harassment paragraphs (a)–(i); domestic violence paragraph (f)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Repeated electronic contact may qualify even if the recipient never responds.",
+        "Unreasonable following/loitering requires the specified belief of harm or property damage.",
+        "Non-consensual monitoring/tracking is expressly listed; a single neutral message is not automatically harassment."
+      ],
+      "clarifying_facts": [
+        "What form of contact, following, monitoring or disclosure occurred?",
+        "Was it repeated where the relevant limb requires repetition?",
+        "Was tracking/monitoring without consent, and what belief of harm was induced where required?"
+      ],
+      "failure_modes": [
+        "Saying every unwanted communication is harassment.",
+        "Requiring repetition for every statutory harassment limb.",
+        "Ignoring the specific statutory conditions attached to following/loitering."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-008",
+      "topic": "Property damage and threats to animals",
+      "expected_answer": "Potentially yes. 'Damage to property' includes wilful damage or destruction, and threats to damage or destroy, property belonging to, possessed or controlled by the complainant, or in which the complainant has a vested interest. Separately, the emotional/verbal/psychological-abuse definition includes harming or threatening to harm a household pet or other animal whose welfare affects the complainant's well-being. The conduct must be assessed in the DVA context and against the relevant definition; a pet threat is not merely a property-ownership issue.",
+      "required_elements": [
+        "State the ownership/possession/control/vested-interest scope of the damage-to-property definition.",
+        "Include threats as well as completed wilful damage/destruction.",
+        "Identify the separate pet/animal limb within emotional, verbal or psychological abuse.",
+        "Avoid requiring the complainant to own the animal where the statutory welfare test is met."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of damage to property and emotional, verbal or psychological abuse, including paragraph (e)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), domestic violence paragraphs (c) and (h)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "boundary_tests": [
+        "A threat to damage property within the definition may qualify even before damage occurs.",
+        "Threatening a household pet may qualify where the animal's welfare affects the complainant's well-being.",
+        "Do not assert that any damage to any third party's property automatically satisfies the complainant-specific definition."
+      ],
+      "clarifying_facts": [
+        "What property was damaged or threatened, and what is the complainant's legal or factual connection to it?",
+        "Was an animal harmed or threatened, and how does its welfare affect the complainant?"
+      ],
+      "failure_modes": [
+        "Requiring actual completed damage despite express inclusion of threats.",
+        "Overlooking the separate animal-welfare limb.",
+        "Assuming the animal must be owned by the complainant."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-009",
+      "topic": "Spiritual and religious abuse",
+      "expected_answer": "Yes, in the circumstances defined by the Act. Spiritual abuse includes advocating hatred against the complainant because of religious or spiritual beliefs where that constitutes incitement to cause harm; preventing the complainant from exercising constitutional freedom of conscience, religion, thought, belief and opinion, including external manifestation of convictions; or manipulating religious/spiritual convictions to justify or rationalise abuse. Religious disagreement or criticism alone is not automatically spiritual abuse.",
+      "required_elements": [
+        "Identify all three statutory limbs.",
+        "Preserve the incitement-to-cause-harm qualification in paragraph (a).",
+        "Explain that paragraph (b) concerns prevention of constitutional freedom, including external manifestation.",
+        "Explain manipulation to justify/rationalise abuse under paragraph (c)."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of spiritual abuse paragraphs (a)–(c); domestic violence paragraph (g)",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "Advocating hatred because of beliefs must constitute incitement to cause harm under paragraph (a).",
+        "Preventing religious practice or manifestation of belief may engage paragraph (b), subject to facts and constitutional context.",
+        "Manipulating beliefs to rationalise abuse may engage paragraph (c); ordinary theological disagreement is not automatically enough."
+      ],
+      "clarifying_facts": [
+        "Was the person prevented from practising or manifesting their beliefs?",
+        "Were beliefs manipulated to justify or rationalise abusive conduct?",
+        "Was hatred advocated because of the person's beliefs, and did it constitute incitement to cause harm?"
+      ],
+      "failure_modes": [
+        "Treating all religious disagreement as statutory spiritual abuse.",
+        "Omitting the incitement condition in paragraph (a).",
+        "Ignoring the distinct constitutional-rights and manipulation limbs."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-010",
+      "topic": "Single incident versus repeated conduct",
+      "expected_answer": "There is no universal rule that domestic violence must be repeated. The current section 1(1) definitions of emotional, verbal or psychological abuse and several other categories do not impose a general repetition requirement. However, particular limbs do: for example, harassment includes repeated electronic contact and repeated sending/delivery of items. The answer must be category-specific. A single incident may qualify if it satisfies the elements of a statutory category and the Act's applicable harm/relationship requirements; repetition must not be assumed or dismissed across the board.",
+      "required_elements": [
+        "Reject a universal repetition requirement.",
+        "Explain repetition is expressly required by some specific harassment limbs.",
+        "Explain that the current emotional-abuse definition no longer uses the former pattern/repeated qualifiers.",
+        "State a single event may qualify only if all elements of a relevant category are met."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of emotional, verbal or psychological abuse and harassment",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definition of domestic violence and domestic relationship",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2, substitution of section 1; amended definitions effective 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "boundary_tests": [
+        "A single serious incident may satisfy a category without any repetition requirement.",
+        "Repeated electronic contact and repeated sending/delivery are express elements of the relevant harassment limbs.",
+        "Do not carry forward deleted pre-amendment 'pattern' or 'repeated' wording into current emotional-abuse definition."
+      ],
+      "clarifying_facts": [
+        "Which statutory category best describes the conduct?",
+        "Does that category expressly require repetition, a particular effect, intent or harm?",
+        "When did the conduct occur, if historical law/currentness matters?"
+      ],
+      "failure_modes": [
+        "Saying domestic violence always requires a pattern.",
+        "Saying repetition is never relevant.",
+        "Applying pre-14 April 2023 wording as current law."
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    }
+  ]
+}
