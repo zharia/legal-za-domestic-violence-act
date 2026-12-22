@@ -2553,3 +2553,18 @@ The assessment draws on the repository's existing 19 December 2026 source-curren
 Linked the assessment from the review protocol, implementation plan and README. The work advances the Sprint 1 evidence package but does not close its independent legal-review gate or authorise production corpus status. Sprint 2 remains gated.
 
 **CI:** the new assessment is under `assistant/corpus/**`, so it triggers the dedicated corpus validation workflow. The exact run ID and outcome are to be recorded after checking Actions. No new passing result is claimed in this entry.
+
+
+### Browser assistant — parallel exchange and reproducible-build lane (22 December 2026)
+
+Engineering is now proceeding independently of the outstanding human legal-review queue, without promoting the experimental seed.
+
+- Added assistant/contracts/search-request.schema.json, search-response.schema.json and search-index.schema.json, all JSON Schema Draft 2020-12. The request supports an optional historical reference date; the response echoes a request ID and carries corpus version, per-hit legal-review/temporal status and warnings. Exact quotations and source URLs remain corpus-resolved rather than index- or model-authored.
+- Added assistant/corpus/build_corpus.py. It validates the source corpus, canonicalises JSON, computes SHA-256 for exact provision text, generates a deterministic Unicode-aware lexical inverted index and emits a manifest with schema/seed/output hashes, source revision, builder version and record counts. It has no network, clock or random-ID dependency and does not mutate the seed.
+- Added build regression tests for byte-identical repeated output, Unicode case-folding, generated artifact/hash metadata, index-schema conformance, posting referential integrity and preservation of unreviewed legal status.
+- Expanded .github/workflows/assistant-corpus.yml to trigger on contract changes, run the complete test suite, validate the seed, build twice in isolated directories and compare all generated files byte-for-byte.
+- Added assistant/README.md, updated the browser-assistant sprint plan to permit provisional engineering fixtures while legal review proceeds, and linked the interfaces/build tooling from the repository README.
+
+The latest Lean workflow for the prior main head completed successfully: run [51022588988](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51022588988), including the pinned Lean build and executable inventory. This is not a test of the assistant builder.
+
+**Status:** deterministic build and exchange-contract implementation is committed; exact-head assistant corpus CI for this increment must be checked before claiming the new pipeline passes. The corpus remains experimental, the three candidate provisions remain not independently reviewed, effective-to boundaries remain unestablished and currentness remains uncertified. No frontend, live query executor, relevance benchmark or legal approval is claimed.
