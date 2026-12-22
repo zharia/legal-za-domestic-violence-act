@@ -116,3 +116,18 @@ The first question-specific specification increment is [domestic-violence-case-s
 - The remaining **390** cases are still category-profile mappings only. Do not treat them as individually answer-keyed.
 
 The structural validator now requires exactly these ten individually specified IDs, non-empty answer/rubric fields, declared primary-source references and explicit legal-review gates. It does not assess whether a legal proposition is correct.
+
+
+## Individual expected-answer specifications — v0.2.0
+
+The current individual specification set is [domestic-violence-case-specifications-v0.1.json](./domestic-violence-case-specifications-v0.1.json) (document version **0.2.0**), governed by [domestic-violence-case-specifications.schema.json](./schema/domestic-violence-case-specifications.schema.json).
+
+- Individually specified: **DVAQ-001–DVAQ-020**.
+- DVAQ-001–010 address statutory conduct categories and scope.
+- DVAQ-011–020 address former relationships, dating, unmarried cohabitation, family, parental responsibility, close co-residence, same-sex relationships, unrelated persons, third-party actors and ended relationships.
+- Each case has a provisional expected-answer synthesis, mandatory propositions, section/subsection locators, official source records, boundary tests, clarification facts and failure modes.
+- Primary source records include the Justice consolidated DVA text (updated to GG 48419, 14 April 2023), the DVA Amendment Act 14 of 2021, and the Justice text of the Protection from Harassment Act 17 of 2011 (including its consequential amendment effective 14 April 2023).
+- **Maturity:** provision-level primary-source checked, but not reviewed by a South African legal practitioner. The close-relationship/shared-residence limb and its application to former co-residents is expressly left fact-sensitive rather than converted into a categorical rule.
+- The remaining **380** cases are category-profile mappings only and must not be treated as individually answer-keyed.
+
+The structural validator requires exactly DVAQ-001–DVAQ-020 in canonical order, non-empty case-specific fields, declared HTTPS primary-source records, and explicit legal-review gates. It also requires the Protection from Harassment Act source record because the benchmark now tests alternative and concurrent remedy selection. This is structural validation, not legal validation.
