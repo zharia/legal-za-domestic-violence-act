@@ -3497,3 +3497,8 @@ A follow-up source check identified that the initial DVAQ-098 draft was too broa
 ### Authority URL correction — Older Persons Act source
 
 Verified the exact official Gazette attachment for the Older Persons Act 13 of 2006 and corrected its source URL in the authority registry to `https://www.gov.za/sites/default/files/gcis_document/201409/a13-062.pdf`. The prior URL omitted the final “2” in the Gazette filename. The separate 2025 amending Act remains recorded as uncommenced, not silently merged into the operative text.
+
+
+### Authority URL correction — ECTA
+
+Replaced the earlier departmental-hosted ECTA URL with the exact official Government of South Africa statute attachment (`a25-02.pdf`). The Government page records the Act's amendments, but the registry does not claim a fully consolidated amendment review; the relevant ECTA sections remain subject to legal-practitioner currency review.
