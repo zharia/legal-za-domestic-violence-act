@@ -51,6 +51,42 @@
       "request_id": "parity-incidental-number",
       "query": "within 2 days",
       "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-ref-symbol",
+      "query": "§ 2A",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-ref-bare",
+      "query": "2A",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-ref-6a",
+      "query": "s 6A",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-prefix-private-residence",
+      "query": "priv resi",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-fuzzy-private-residence",
+      "query": "prvate residnce",
+      "limit": 5
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "parity-fuzzy-residence-typo",
+      "query": "prvate residense",
+      "limit": 5
     }
   ]
 }
