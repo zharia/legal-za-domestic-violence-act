@@ -247,6 +247,7 @@ subordinate member for a specified period and subject to specified conditions.
 Each listed action is separately selectable. -/
 structure Section4AMonitoringTerms where
   stationCommanderServesComplainantArea : Prop
+  memberUnderStationCommand : Prop
   periodSpecified : Prop
   conditionsSpecified : Prop
   electronicWellbeingContactsOrdered : Prop
@@ -258,8 +259,8 @@ structure Section4AMonitoringTerms where
   forceWithinReasonableNecessity : Prop
 
 def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
-  f.stationCommanderServesComplainantArea ∧ f.periodSpecified ∧
-    f.conditionsSpecified ∧
+  f.stationCommanderServesComplainantArea ∧ f.memberUnderStationCommand ∧
+    f.periodSpecified ∧ f.conditionsSpecified ∧
     (f.electronicWellbeingContactsOrdered ∨
       f.regularResidenceVisitsAndPrivateCommunicationOrdered ∨
       f.entryActionIncludedInNotice) ∧
