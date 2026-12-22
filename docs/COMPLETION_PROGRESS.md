@@ -2542,3 +2542,14 @@ Updated the implementation plan to correct its stale “implementation not yet s
 **Current Lean CI:** latest main-head documentation commit before this increment, `9ae70e6026a5029d67ba626c9213da35b4af86de`, passed Lean workflow [51021378993](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021378993). The assistant corpus CI's last evidenced pass remains [51021158009](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51021158009), with all 12 tests and seed validation successful. The new protocol and documentation changes do not alter corpus code or Lean code; their own exact-head workflow status is to be checked after this update.
 
 **Sprint disposition:** Sprint 1 remains in progress, not closed. The legal-review protocol deliverable is now present, but the independent reviewer sign-offs, later-version/currentness assessment and any resulting corrections are not. Sprint 2 remains gated; no deterministic corpus builder or production corpus is claimed.
+
+
+### Browser assistant — Sprint 1 provision-history assessment (22 December 2026)
+
+Added `assistant/corpus/seed/PROVISION_HISTORY_ASSESSMENT.md` in commit `46b40bfefb5a28c684bab9b1b6afaef7e8aa6686`. This project-prepared research note assembles the known insertion and commencement chain for DVA ss 2A, 2B and 3A; identifies the later Judicial Matters Amendment Act 15 of 2023 s 19 amendment as a change to DVA s 17(1)(d), not a direct amendment to these three candidate provisions; and records their relevant dependencies on s 18B directives, prescribed reporting instruments and the Criminal Procedure Act cross-reference. It distinguishes “no direct amendment identified in the bounded record” from a claim that no later instrument exists.
+
+The assessment draws on the repository's existing 19 December 2026 source-currency audit and the official Gazette instruments. It does not represent independent legal review. It explicitly requires the independent reviewer to inspect the primary instruments, expand the later-Gazette search, assess delegated dependencies and sign a provision-level decision. Seed status is unchanged: all three provisions remain not_independently_reviewed; effective-to remains not_established; currentness_certified remains false.
+
+Linked the assessment from the review protocol, implementation plan and README. The work advances the Sprint 1 evidence package but does not close its independent legal-review gate or authorise production corpus status. Sprint 2 remains gated.
+
+**CI:** the new assessment is under `assistant/corpus/**`, so it triggers the dedicated corpus validation workflow. The exact run ID and outcome are to be recorded after checking Actions. No new passing result is claimed in this entry.
