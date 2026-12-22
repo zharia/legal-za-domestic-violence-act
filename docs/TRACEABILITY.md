@@ -1349,3 +1349,12 @@ Exact-head Lean CI passed in [run 51040302207](https://github.com/zharia/legal-z
 | s 1(1) “Director-General”; s 18A(1)–(2) | `DirectorGeneralQualification` / `IsDvaDirectorGeneral` in `Definitions.lean`; `R3282InstrumentStatus`; new `R3282IssuerDefinitionLink` and `R3282InstrumentIssuerDefinitionLinkedCompliant` in `ClerkDirectives.lean`. | When issuance by the Director-General is asserted, the same office-holder must satisfy the section 1 qualification. A negative case rejects a non-holder. Publication and prior parliamentary submission remain separate effect conditions. |
 
 Exact-head Lean CI passed in [run 51040846452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51040846452) for code commit `1438832d55e781bf833d71ce5b0b2382ff78f1bc`. U-015 remains open; the model does not infer prior parliamentary submission from Gazette publication.
+
+
+## Section 1 Minister → section 2A(1) designation issuer — 22 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “Minister”; s 2A(1) | `MinisterQualification` / `IsDvaMinister` in `Definitions.lean`; `ministerResponsibleOn` in `Institutions.lean`; `Section2AMinisterialDesignationDefinitionLink`, `Section2AMinisterialDesignationDefinitionLinked` and `Section2AOtherPersonNotOtherwiseEnumerated` in `WholeAct.lean`. | Both Gazette-designation alternatives; same Minister and same designated person; portfolio effective on designation date; s 2A commencement gate; rejection of non-Minister, pre-commencement use and direct-enumerated person misuse. No actual notice is asserted. |
+
+Code commit `d4ff5a66544f639c4e1e3455c5cb1540cfc4a407`; exact-head CI pending. Source: Act 14 of 2021 s 2 (Minister definition) and s 4 (s 2A(1)), GG 45824, 28 January 2022, printed pp. 14 and 18; Proclamation R.117 of 2023, GG 48419, 14 April 2023.
