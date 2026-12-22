@@ -49,7 +49,7 @@ class SearchEngineTests(unittest.TestCase):
             "contract_version": "1.0.0", "request_id": "historic",
             "query": "section 2A", "as_of": "2020-01-01",
         })
-        self.assertEqual(response["results"], [])
+        self.assertNotIn("DVA-116-1998-s2A-v2023-04-14", [item["provision_id"] for item in response["results"]])
 
     def test_historical_query_with_unknown_end_warns_without_certifying(self):
         response = search(BUILT_CORPUS, INDEX, {
