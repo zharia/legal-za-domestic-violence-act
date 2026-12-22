@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "corpus"))
 sys.path.insert(0, str(ROOT / "search"))
 
 from build_corpus import build_artifacts
-from search_engine import search
+from search_engine import search, tokenize
 from jsonschema import Draft202012Validator, FormatChecker
 
 CORPUS = json.loads((ROOT / "corpus" / "seed" / "dva-inserted-provisions.json").read_text(encoding="utf-8"))
@@ -106,6 +106,19 @@ class SearchEngineTests(unittest.TestCase):
             search(BUILT_CORPUS, broken, {
                 "contract_version": "1.0.0", "request_id": "dangling", "query": "section 2A",
             })
+
+    def test_unicode_lowercase_normalisation_matches_browser_contract(self):
+        # Unicode lowercase preserves ß; full case-folding would expand it to "ss".
+        self.assertEqual(tokenize("Straße STRASSE"), ["straße", "strasse"])
+
+    def test_historical_date_requires_canonical_iso_calendar_form(self):
+        for invalid in ("20240101", "2024-1-01", "2024-02-30"):
+            with self.subTest(value=invalid):
+                with self.assertRaisesRegex(ValueError, "as_of"):
+                    search(BUILT_CORPUS, INDEX, {
+                        "contract_version": "1.0.0", "request_id": "bad-date",
+                        "query": "section 2A", "as_of": invalid,
+                    })
 
     def test_request_limits_and_date_type_are_checked(self):
         with self.assertRaisesRegex(ValueError, "request_id"):
