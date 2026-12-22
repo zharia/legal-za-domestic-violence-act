@@ -117,3 +117,10 @@ The corrected search UI passed the exact-head Chromium suite in Pages workflow [
 The build, browser-acceptance job and Pages deployment all completed successfully. GitHub Pages reported deployment success for commit `d8fa875b3f77f0eeb7716af978fc6759667f7007`; the published URL is https://zharia.github.io/legal-za-domestic-violence-act/.
 
 Manual walkthrough now includes the harassment concept-search case. Search for Harassment and check that the exact definition is the first direct result, its internal limbs remain intact, and broader framework material is visibly distinguished from express harassment clauses.
+
+
+### Visual-review refinement after first deployment
+
+A visual inspection of the full-page harassment screenshot identified an extraction-boundary defect: a match inside the quoted “communication” definition could inherit an unrelated preceding clause marker. The extraction now recognises all quoted defined-term spans, surfaces definitions that refer to the query as related definitions, and prevents matches inside those spans from being attached to unrelated numbered clauses. The exact term definition is ordered first. The wider framework is collapsed by default to avoid overwhelming the primary search result.
+
+The expanded regression now checks the parent “domestic violence” definition, the “communication” cross-definition, the absence of the false clause association, and the collapsed framework disclosure. This refinement follows the first successful deployment and requires its own passing Pages run before it is considered live.
