@@ -90,12 +90,12 @@
       }
     },
     "case_count": {
-      "const": 380
+      "const": 400
     },
     "case_specifications": {
       "type": "array",
-      "minItems": 380,
-      "maxItems": 380,
+      "minItems": 400,
+      "maxItems": 400,
       "items": {
         "type": "object",
         "required": [
@@ -112,7 +112,7 @@
         "properties": {
           "question_id": {
             "type": "string",
-            "pattern": "^DVAQ-(00[1-9]|0[1-9][0-9]|[12][0-9][0-9]|3[0-7][0-9]|380)$"
+            "pattern": "^DVAQ-(00[1-9]|0[1-9][0-9]|[12][0-9][0-9]|3[0-9][0-9]|400)$"
           },
           "topic": {
             "type": "string"
