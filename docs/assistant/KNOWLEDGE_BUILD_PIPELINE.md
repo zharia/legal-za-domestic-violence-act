@@ -1,6 +1,6 @@
 # Assistant knowledge-build pipeline milestone
 
-**Status:** Phase 0 complete; Phase 1 lexical bundle foundation implemented and deployed. Remaining Phase 1 work: serialised MiniSearch experiment asset and broader evaluation.  
+**Status:** Phase 0 complete; Phase 1 lexical bundle foundation and optional serialised MiniSearch experiment asset implemented. Deployment/evaluation verification for the latest fixture revision is in progress.  
 **Scope:** The browser-local Domestic Violence Act research assistant, its corpus-derived assets, retrieval evaluation and GitHub Actions delivery.  
 **Non-goal:** This milestone does not formalise statutory meaning, certify the corpus as current law, or replace legal source review.
 
@@ -112,10 +112,10 @@ Prefer a small number of coherent jobs and reusable workflows where they remove 
 
 - [x] Add content-addressed immutable asset paths and manifest descriptors.
 - [x] Make the browser loader resolve assets through the manifest and verify declared hashes.
-- [ ] Generate an optional serialised MiniSearch index in the build pipeline and publish it as experimental only.
+- [x] Generate an optional serialised MiniSearch index in the build pipeline and publish it as experimental only.
 - [x] Add bundle/manifest schema and corruption/compatibility tests.
 - [ ] Separate build/validation output from Pages deployment using workflow artifacts where useful.
-- [ ] Expand retrieval labels and adversarial/temporal fixtures.
+- [x] Expand the targeted retrieval fixture to cover statutory references, heading retrieval, fuzzy/prefix queries, negative domains and temporal exclusions. Independent legal relevance labelling remains outstanding.
 - [ ] Benchmark embedding models and chunking only after Phase 1 acceptance.
 - [ ] Add provenance-bearing cross-reference/definition/amendment graph artefacts after Phase 2 design is settled.
 - [ ] Add content-addressed incremental reuse and browser IndexedDB caching only when justified by measurements.
@@ -137,3 +137,18 @@ Implemented and deployed the lexical bundle foundation:
 - BM25F remains the live production retriever. MiniSearch remains CI-only and is not yet included as a runtime asset.
 
 Exact-head Assistant corpus validation passed in [run 51147372665](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372665), including corpus integrity/build tests (20), search/resolver regressions (24), browser tests, SLM contract tests, MiniSearch evaluation, Python/JavaScript response parity, benchmark evaluation and deterministic double-build. Exact-head Pages validation and deployment passed in [run 51147372663](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51147372663). The published Pages artifact includes the manifest-addressed immutable corpus/index assets. These are engineering checks only; they do not upgrade legal review, source authority or currentness status.
+
+
+## Phase 1 MiniSearch asset and evaluation increment — 22 December 2026
+
+Implemented:
+
+- Added `assistant/search/build_minisearch_asset.mjs`, pinned to MiniSearch 7.2.0. It builds a deterministic serialised index from the exact corpus build, with explicit fields, boosts, Unicode tokenisation, prefix/fuzzy configuration, corpus version, provision count and non-production status.
+- Extended manifest to 1.2.0 and its schema with an optional `experimental_minisearch` asset descriptor. The descriptor includes immutable content-addressed path, byte length, SHA-256, corpus version, engine/version, experimental status and configuration hash.
+- Pages CI installs the pinned package, builds the serialised asset twice and byte-compares the results, then packages it under the same immutable corpus release directory. It verifies the deployed bytes against the manifest. The browser loader accepts manifest 1.2.0 but deliberately does not load or invoke the experimental MiniSearch index.
+- Added site-build tests for asset packaging, descriptor integrity and rejection of corpus-incompatible indexes.
+- Expanded the MiniSearch fixture from 10 to 25 cases, adding provision-heading retrieval across the Act, multiple negative domains and existing exact-reference/fuzzy/prefix/temporal classes.
+
+An earlier run on the expanded 25-case fixture (before the last two query refinements) showed BM25F Recall@1 0.8095, Recall@5 0.8571 and MRR 0.8333; MiniSearch prefix+fuzzy reached 1.0000 on all three ranking measures. Both had a 0.3333 false-positive rate on the three negative cases, while temporal exclusion passed. This is a useful signal, not a promotion result: the negative fixture exposed a false positive and the evaluation set remains small and hand-labelled. The fixture was refined to make one witness query more discriminative and replace an overlapping negative query; rerun metrics are required before drawing further conclusions.
+
+MiniSearch remains a published experimental asset, not a production retrieval engine. The exact-reference resolver, temporal handling, BM25F path and SLM contract are unchanged. No semantic embeddings, vector database, or derived legal-knowledge graph have been introduced.
