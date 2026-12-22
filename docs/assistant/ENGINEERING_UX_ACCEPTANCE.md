@@ -102,3 +102,18 @@ The new browser regression checks that the exact harassment definition is displa
 
 
 **First CI correction:** the first Pages run of the new UI failed at application startup because the static-site builder copied the entry-point module but omitted the newly imported `legal-extracts.mjs`. The browser evidence showed a same-origin 404 and the readiness timeout. The builder now copies the helper into the published artifact, and the workflow explicitly checks that the file exists. Definition-bearing results are also prioritised ahead of incidental textual matches, so the definition is the first result when present. The corrected exact-head run is pending.
+
+
+## Pinpoint legal-search acceptance — 22 December 2026
+
+The corrected search UI passed the exact-head Chromium suite in Pages workflow [51160633256](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256):
+
+- Nine end-to-end checks passed, including the dedicated “Harassment” concept-search regression.
+- The regression verifies that the first direct result surfaces the statutory definition, that the extract includes representative definition limbs, that matching text is highlighted, that section 1 clause (f) and section 1(2)(a) are surfaced, and that broader domestic-violence framework provisions are separately labelled.
+- All three axe-core WCAG 2.1 A/AA scans passed with zero violations.
+- Desktop ready: 698 ms; exact-section search: 87 ms on this hosted runner.
+- The browser evidence artefact is [available here](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51160633256/artifacts/17590319337).
+
+The run's build and browser-acceptance job succeeded. The separate Pages deployment job was still queued when this documentation update was prepared; the live site must not be assumed updated until deployment completes.
+
+Manual walkthrough now includes the harassment concept-search case. Search for Harassment and check that the exact definition is the first direct result, its internal limbs remain intact, and broader framework material is visibly distinguished from express harassment clauses.
