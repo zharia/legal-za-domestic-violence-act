@@ -176,3 +176,6 @@ The existing workflow already transfers the validated site using `actions/upload
 ### Serialisation round-trip hardening
 
 The MiniSearch build script now rehydrates its serialised `toJSON()` payload using `MiniSearch.loadJSON` with the same field, tokeniser, term-processing and search options, then verifies document count and a real query before emitting the asset. The exact-head corpus workflow passed this check, deterministic double-generation, the 25-case retrieval experiment and all existing assistant tests in [run 51150616463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616463). This closes the gap between proving that JSON output is deterministic and proving that the published index is actually reloadable and searchable.
+
+
+The round-trip-hardened build was also published successfully: [Pages run 51150616578](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51150616578), built from implementation commit `07811429a70c0167c142150543eb94fc2359d459`. Both validation and the separate Pages deployment job completed successfully.
