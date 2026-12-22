@@ -53,9 +53,21 @@ def validate_pair(corpus: dict[str, Any], index: dict[str, Any]) -> None:
     if index.get("corpus_version") != corpus.get("corpus_version"):
         raise ValueError("search index and corpus versions do not match")
     provisions = {item["id"]: item for item in corpus["provisions"]}
-    documents = {item["id"]: item for item in index["documents"]}
-    if set(provisions) != set(documents):
+    documents_list = index["documents"]
+    documents = {item["id"]: item for item in documents_list}
+    if len(documents) != len(documents_list) or set(provisions) != set(documents):
         raise ValueError("search index document set does not match corpus provisions")
+    for token, entries in index["postings"].items():
+        if not token or token != token.casefold():
+            raise ValueError("search index contains a non-canonical token")
+        for entry in entries:
+            if entry["document_id"] not in provisions:
+                raise ValueError(f"search index posting references missing provision: {entry['document_id']}")
+            if entry["field"] not in FIELD_WEIGHTS:
+                raise ValueError(f"search index contains unsupported field: {entry['field']}")
+            frequency = entry["frequency"]
+            if not isinstance(frequency, int) or isinstance(frequency, bool) or frequency < 1:
+                raise ValueError("search index posting frequency must be a positive integer")
     for pid, provision in provisions.items():
         document = documents[pid]
         digest = hashlib.sha256(provision["text"].encode("utf-8")).hexdigest()
