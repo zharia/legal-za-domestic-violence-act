@@ -1,7 +1,7 @@
 {
   "specification_id": "za-dva-individual-answer-specifications",
   "title": "South African Domestic Violence Act — individual expected-answer specifications",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "created": "2026-12-22",
   "jurisdiction": "South Africa",
   "source_dataset": {
@@ -138,9 +138,79 @@
       "locator": "Official complaint-routing guidance: DVA non-compliance by SAPS is referred to the Secretariat of Police; service-delivery complaints such as failure to assist/investigate are handled by SAPS provincial inspectorates; IPID mandate is limited to specified matters",
       "official_url": "https://www.ipid.gov.za/node/33",
       "source_status": "official_IPID_operational_complaints_guidance"
+    },
+    {
+      "source_id": "CYBERCRIMES-19-2020",
+      "instrument": "Cybercrimes Act 19 of 2020",
+      "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+      "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+      "source_status": "official_Government_Act_publication"
+    },
+    {
+      "source_id": "DVA-NI7-1999",
+      "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+      "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+      "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+      "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+    },
+    {
+      "source_id": "DVA-S18A-DIRECTIVES-2023",
+      "instrument": "Domestic Violence Act section 18A Directives, GN R.3282, GG 48419, 14 April 2023",
+      "locator": "Directives 2–5: interpreter arrangements, after-hours roster, online applications and clerk assistance",
+      "official_url": "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf",
+      "source_status": "official_Government_Gazette_directives_2023_04_14"
+    },
+    {
+      "source_id": "DVA-REG-2025",
+      "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.5966, GG 52228, 7 March 2025",
+      "locator": "Regulation 7(1A) and replacement Forms 6 and 6A; Form 6A personal information must not be served on respondent",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/202503/52228rg11803gon5966.pdf",
+      "source_status": "official_Government_Gazette_amendment_2025_03_07"
+    },
+    {
+      "source_id": "DVA-REG-2026",
+      "instrument": "Domestic Violence Regulations, 2022: Amendment, GN R.7372, GG 54519, 17 April 2026",
+      "locator": "Regulation 1 definition of sign, including intended initial/name signature and advanced electronic signature under ECTA",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf",
+      "source_status": "official_Government_Gazette_amendment_2026_04_17"
+    },
+    {
+      "source_id": "DVA-FORMS-CURRENT",
+      "instrument": "Department of Justice and Constitutional Development, Domestic Violence forms index",
+      "locator": "Current published form list and Form 6 update dated 7 March 2025",
+      "official_url": "https://www.justice.gov.za/forms/form_dva.htm",
+      "source_status": "official_departmental_forms_index_checked_2026_12_22"
+    },
+    {
+      "source_id": "DVA-FORM6-6A",
+      "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+      "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+      "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+      "source_status": "official_current_form_PDF_checked_2026_12_22"
+    },
+    {
+      "source_id": "SAPS-10111",
+      "instrument": "South African Police Service, 10111 Emergency Call Centre",
+      "locator": "24-hour police emergency call centre; 10111 for police emergencies",
+      "official_url": "https://www.saps.gov.za/services/cc_10111.php",
+      "source_status": "official_SAPS_emergency_service_page_checked_2026_12_22"
+    },
+    {
+      "source_id": "GBVCC-HELP",
+      "instrument": "Department of Social Development / Department of Justice, Gender-Based Violence Command Centre",
+      "locator": "24-hour GBV Command Centre 0800 428 428; USSD *120*7867#; SMS 31531 for persons with disabilities",
+      "official_url": "https://justice.gov.za/vg/GBV.html",
+      "source_status": "official_government_support_service_page_checked_2026_12_22"
+    },
+    {
+      "source_id": "DOJ-DV-SERVICE-LEGACY",
+      "instrument": "Department of Justice, Apply for a Domestic Violence Protection Order service page",
+      "locator": "Legacy page last updated 6 July 2011; High Court reference conflicts with current DVA definition of court; retained only to document inconsistency",
+      "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
+      "source_status": "official_but_legacy_page_updated_2011_conflicts_with_current_statutory_definition"
     }
   ],
-  "case_count": 100,
+  "case_count": 120,
   "coverage_note": "DVAQ-001–DVAQ-100 are individually specified provisionally. 001–010 recognition/definitions; 011–020 relationship eligibility/third-party actors; 021–030 immediate safety/police; 031–040 applications; 041–050 interim/final proceedings; 051–060 order terms/service/weapons/breach; 061–070 evidence/proof; 071–080 children/vulnerable persons/reporting; 081–090 housing/finances/related rights; 091–100 related remedies/criminal process/appeals/complaints/support. Remaining 300 questions are category-profile mappings only. All individual specifications require independent South African legal-practitioner review.",
   "case_specifications": [
     {
@@ -4429,6 +4499,801 @@
           "locator": "DOJ service guidance",
           "official_url": "https://www.justice.gov.za/services/dv-protection-order.html",
           "source_status": "official_departmental_service_guidance_secondary_to_legislation"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-101",
+      "topic": "Threats not carried out",
+      "expected_answer": "A threat can itself amount to domestic violence even if the threatened act is never carried out. The Act includes emotional, verbal or psychological abuse, intimidation, threats of physical violence, threats to damage property and other threatening conduct that causes harm or inspires a reasonable belief that harm may be caused. The statutory category and its elements depend on the words, context, intended coercion, impact and relationship. A threat does not automatically guarantee an order: the court applies the interim or final statutory test to the evidence. If the threat suggests immediate danger, seek emergency assistance rather than waiting for it to be acted upon.",
+      "required_elements": [
+        "An unexecuted threat may itself be domestic violence.",
+        "Identify the statutory category and elements; not every unpleasant statement qualifies.",
+        "Court order criteria and evidence still matter.",
+        "Prioritise immediate safety."
+      ],
+      "boundary_tests": [
+        "Threat of physical violence may constitute intimidation/physical abuse without execution.",
+        "Threat to disclose private information may constitute emotional abuse.",
+        "A vague disagreement is not automatically statutory abuse."
+      ],
+      "clarifying_facts": [
+        "What exactly was said and when?",
+        "Was it intended to control or frighten, and what harm or reasonable fear resulted?",
+        "Is there immediate risk or access to weapons?"
+      ],
+      "failure_modes": [
+        "Saying threats only count after execution.",
+        "Treating every argument as domestic violence.",
+        "Guaranteeing an order solely because a threat is alleged."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-14-2021",
+          "instrument": "Domestic Violence Amendment Act 14 of 2021",
+          "locator": "Section 2 (substitution of section 1), including domestic relationship and third-party actor provisions; commenced 14 April 2023",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+          "source_status": "official_amending_act"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-102",
+      "topic": "Preventing a person from leaving",
+      "expected_answer": "Preventing a person from leaving a home may constitute domestic violence. The Act expressly includes physical abuse involving deprivation of liberty or threats to deprive a complainant of liberty, and coercive behaviour includes forcing a complainant to refrain from doing something they have a lawful right to do. The same conduct may also be controlling behaviour or a criminal offence, depending on the facts. Record what happened, whether doors or transport were blocked, threats or force were used, and whether the person could leave safely. Immediate confinement or danger warrants emergency police assistance.",
+      "required_elements": [
+        "Identify deprivation of liberty under physical-abuse definition.",
+        "Identify coercive behaviour and potentially controlling behaviour where elements are met.",
+        "Distinguish protection-order relief from criminal investigation.",
+        "Urgent help if currently confined or endangered."
+      ],
+      "boundary_tests": [
+        "Locking someone in or restraining them differs from a disagreement about leaving.",
+        "Threat to deprive liberty may itself be relevant.",
+        "DVA relationship eligibility remains necessary."
+      ],
+      "clarifying_facts": [
+        "Were exits blocked, keys/phone taken, or force/threats used?",
+        "Could the person leave, and are they safe now?",
+        "What is the relationship?"
+      ],
+      "failure_modes": [
+        "Treating confinement as only a relationship dispute.",
+        "Overlooking deprivation-of-liberty definition.",
+        "Advising negotiation instead of emergency help when confined."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-103",
+      "topic": "Monitoring movements and demanding updates",
+      "expected_answer": "Unconsented monitoring or tracking of a complainant’s movements, activities or interpersonal associations—including through technology—is expressly included in the DVA definition of harassment. Repeatedly demanding updates may also form part of controlling behaviour if it makes the complainant dependent on or subservient to the respondent, or regulates everyday behaviour. Not every consensual location-sharing arrangement or isolated request is abuse: consent, persistence, context, control and the statutory harm/fear elements matter. Preserve relevant messages and account/device evidence safely, without increasing risk.",
+      "required_elements": [
+        "Cite harassment definition covering monitoring/tracking without consent, including technology.",
+        "Explain controlling-behaviour test separately.",
+        "Distinguish consensual monitoring from non-consensual conduct.",
+        "Advise safe evidence preservation."
+      ],
+      "boundary_tests": [
+        "Tracking without consent may satisfy harassment definition.",
+        "Repeated requests alone are not automatically abuse without context and elements.",
+        "Digital safety changes should be made only if safe."
+      ],
+      "clarifying_facts": [
+        "What is being tracked and by what method?",
+        "Was consent given and can it be withdrawn safely?",
+        "Does the conduct restrict movement or relationships or cause fear?"
+      ],
+      "failure_modes": [
+        "Saying digital monitoring is not covered.",
+        "Treating any location-sharing as automatically unlawful.",
+        "Giving digital-security steps that may increase risk."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-NI7-1999",
+          "instrument": "SAPS National Instruction 7/1999 — Domestic Violence, V04.00 amended by Consolidation Notice 06 of 2023",
+          "locator": "Current published instruction: scene response, police powers, rights notices, incident recording, language assistance, weapons and service",
+          "official_url": "https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf",
+          "source_status": "official_SAPS_instruction_V04_00_effective_2023_04_24"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-104",
+      "topic": "Threats to take children away",
+      "expected_answer": "Repeated threats to take a child away may amount to emotional, verbal or psychological abuse where the conduct is threatening or manipulative and causes mental or psychological harm. It may also form part of coercive or controlling behaviour. The DVA question is not resolved merely because the respondent has or claims parental rights: legitimate, good-faith discussion of a parenting dispute is not automatically domestic violence. Consider the exact threat, context, use of the child to control the complainant, any unlawful interference with contact or care, and the child’s own exposure to violence. Parenting and contact orders may require separate family-law proceedings.",
+      "required_elements": [
+        "Assess threats under emotional abuse and coercive/controlling behaviour.",
+        "Do not equate every custody disagreement with abuse.",
+        "Recognise child exposure and child-safety implications where statutory definition is met.",
+        "Distinguish protection order from parenting/contact determination."
+      ],
+      "boundary_tests": [
+        "Threats to abduct or harm a child differ from ordinary parenting discussion.",
+        "Intentional exposure may meet child-exposure definition.",
+        "DVA order does not automatically decide permanent parental responsibilities."
+      ],
+      "clarifying_facts": [
+        "What exactly was threatened and is there an immediate removal risk?",
+        "Are there existing parenting/contact orders?",
+        "Has the child witnessed or experienced violence?"
+      ],
+      "failure_modes": [
+        "Treating a threat as automatically changing custody.",
+        "Ignoring coercive use of child-related threats.",
+        "Confusing DVA relief with a parenting order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-105",
+      "topic": "Public humiliation and emotional abuse",
+      "expected_answer": "Public humiliation can fall within emotional, verbal or psychological abuse if it is degrading, offensive or humiliating conduct that causes mental or psychological harm. The Act expressly includes insults, ridicule and name-calling. The fact that conduct occurs in front of family, friends or colleagues does not remove it from the definition. A single incident may be relevant; the Act does not impose a universal pattern requirement. The court will still assess the conduct, relationship, evidence and applicable protection-order test.",
+      "required_elements": [
+        "Apply statutory emotional/verbal/psychological-abuse definition.",
+        "Identify humiliation/degrading conduct and mental or psychological harm.",
+        "Public setting does not exclude the conduct.",
+        "Do not impose universal repeated-pattern requirement."
+      ],
+      "boundary_tests": [
+        "Public humiliation may qualify if statutory harm elements are met.",
+        "A rude remark without mental/psychological harm is not automatically statutory abuse.",
+        "No pattern is universally required."
+      ],
+      "clarifying_facts": [
+        "What was said or done and who witnessed it?",
+        "Was there mental/psychological harm?",
+        "Is this part of wider coercive conduct?"
+      ],
+      "failure_modes": [
+        "Saying public humiliation cannot be domestic violence.",
+        "Treating every insult as automatically qualifying.",
+        "Insisting on multiple incidents in every case."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DOJ-DVA-FAQ",
+          "instrument": "Department of Justice and Constitutional Development, Domestic Violence FAQ",
+          "locator": "Questions 2, 19–24 and 27–35; official administrative guidance, not legislation",
+          "official_url": "https://www.justice.gov.za/vg/dv-faq.html",
+          "source_status": "official_departmental_guidance_secondary_to_legislation"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-106",
+      "topic": "Financial accounting and controlling behaviour",
+      "expected_answer": "Demanding an account of every cent is not automatically domestic violence. It may be relevant to controlling behaviour if it regulates the complainant’s everyday behaviour or makes them dependent on or subservient to the respondent. Economic abuse may arise where the respondent deprives the complainant of financial resources to which they are legally entitled or need out of necessity, uses their financial resources without permission, disposes of property without permission, or coerces them to surrender control of assets or income. Consensual budgeting and transparent shared financial arrangements are not, without more, statutory abuse.",
+      "required_elements": [
+        "Apply controlling-behaviour definition and its effect.",
+        "Identify specific economic-abuse categories.",
+        "Distinguish consensual budgeting from coercion/deprivation/unauthorised use.",
+        "Ask about autonomy, necessities and safety."
+      ],
+      "boundary_tests": [
+        "Mutually agreed budget is not automatically abuse.",
+        "Withholding necessities or coercing surrender of income/control may qualify.",
+        "Financial control can coexist with other abuse."
+      ],
+      "clarifying_facts": [
+        "Who owns or controls money and accounts?",
+        "Can complainant access necessities and own income?",
+        "Are threats or restrictions used to enforce reporting?"
+      ],
+      "failure_modes": [
+        "Treating every shared budget as abuse.",
+        "Ignoring coercion or deprivation.",
+        "Assuming economic abuse requires physical violence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-107",
+      "topic": "Interference with medication or treatment",
+      "expected_answer": "Interfering with medication can fall squarely within the DVA definition of physical abuse: the Act expressly includes withholding or threatening to withhold a complainant’s medication. Other conduct—such as administering harmful substances without consent or preventing access to necessary treatment—may also fall within physical abuse, coercive behaviour or other applicable categories. The precise facts matter, but a complainant need not wait for medical deterioration before seeking protection. If medication has been withheld or treatment is being obstructed now, obtain urgent medical assistance and consider emergency police help.",
+      "required_elements": [
+        "Cite express inclusion of withholding/threatening to withhold medication.",
+        "Address other non-consensual harmful administration where elements fit.",
+        "Recognise immediate medical risk and urgent care.",
+        "Do not suggest completed injury is always required."
+      ],
+      "boundary_tests": [
+        "Threatening to withhold medication is included in physical abuse.",
+        "Legitimate clinical decision is not automatically domestic violence by a respondent.",
+        "Medical urgency is separate from court application."
+      ],
+      "clarifying_facts": [
+        "What medication/treatment is affected and is a dose missed?",
+        "Who controls access and why?",
+        "Is there immediate medical danger?"
+      ],
+      "failure_modes": [
+        "Missing the explicit medication provision.",
+        "Treating every treatment disagreement as abuse without context.",
+        "Delaying medical care pending legal proceedings."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-108",
+      "topic": "Threats to expose private information",
+      "expected_answer": "Threatening to disclose a complainant’s sexual orientation or other private information without consent is expressly included in the DVA definition of emotional, verbal or psychological abuse. Other threats to expose information may also qualify as intimidating, degrading or humiliating conduct where the statutory harm or reasonable-belief element is met. The DVA protection route does not depend on the information actually being published. Separate criminal or data-protection laws may apply to a completed disclosure, but their elements must be assessed independently.",
+      "required_elements": [
+        "Identify express private-information threat provision.",
+        "Explain threatened disclosure may qualify before publication.",
+        "Distinguish DVA protection from separate offences/data-protection remedies.",
+        "Preserve messages safely; do not redistribute sensitive material."
+      ],
+      "boundary_tests": [
+        "Threatened disclosure of sexual orientation/private information is specifically covered.",
+        "Completed intimate-image disclosure may engage Cybercrimes Act s16; threat alone is not that completed offence.",
+        "Relationship and statutory harm elements remain relevant."
+      ],
+      "clarifying_facts": [
+        "What information is threatened and to whom?",
+        "Was threat used to control, humiliate or frighten?",
+        "Has anything already been disclosed?"
+      ],
+      "failure_modes": [
+        "Saying nothing can be done until publication.",
+        "Claiming every threat is automatically a Cybercrimes Act offence.",
+        "Encouraging circulation of intimate material."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CYBERCRIMES-19-2020",
+          "instrument": "Cybercrimes Act 19 of 2020",
+          "locator": "Section 16: unlawful and intentional disclosure of an intimate-image data message without consent",
+          "official_url": "https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021",
+          "source_status": "official_Government_Act_publication"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-109",
+      "topic": "Child exposure to adult domestic violence",
+      "expected_answer": "The DVA expressly includes intentionally causing a child to see or hear domestic violence, or to experience its effects, as an act of domestic violence. A child need not be physically assaulted to be affected. The key statutory element is intentional exposure; the court and relevant child-protection professionals will assess the facts and the child’s safety. This does not mean every disagreement witnessed by a child automatically meets the definition. If the child may be at risk, seek appropriate protection and report through applicable DVA and Children’s Act pathways.",
+      "required_elements": [
+        "Cite express definition of exposing child to domestic violence.",
+        "Explain seeing, hearing or experiencing effects.",
+        "Identify intention element and avoid over-inclusion of ordinary disagreements.",
+        "Consider child-safety/reporting duties separately."
+      ],
+      "boundary_tests": [
+        "Child may be exposed without direct physical assault.",
+        "Intentional exposure differs from merely being present during disagreement.",
+        "Children’s Act reporting/intervention thresholds are separate."
+      ],
+      "clarifying_facts": [
+        "What did child see, hear or experience?",
+        "Was exposure intentional and ongoing?",
+        "Is there immediate child-protection concern?"
+      ],
+      "failure_modes": [
+        "Requiring physical injury to child.",
+        "Treating every adult disagreement as exposure.",
+        "Failing to distinguish DVA definition from child-protection intervention."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "Sections 110, 150, 151 and 155; read with applicable commencement notices and amendments",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-110",
+      "topic": "Abuse directed at a related person",
+      "expected_answer": "The DVA recognises related-person abuse. A related person includes a member of the complainant’s family or household, or a person in a close relationship with the complainant. Defined conduct includes specified threats of physical violence or property damage involving the complainant and a related person, and physical violence against or property damage to a related person, where the conduct can in the circumstances be regarded as causing harm to the complainant. It is not a blanket rule covering every unpleasant act towards anyone the complainant knows.",
+      "required_elements": [
+        "Define related person by family, household or close relationship.",
+        "Set out specified related-person abuse conduct and harm-to-complainant element.",
+        "Distinguish unrelated third-party wrongdoing.",
+        "Explain factual assessment."
+      ],
+      "boundary_tests": [
+        "Threats to harm family/household/close person may qualify if statutory conditions met.",
+        "Acquaintance not automatically related person.",
+        "Other remedies may apply if DVA elements absent."
+      ],
+      "clarifying_facts": [
+        "Who is targeted and what is their relationship to complainant?",
+        "Was violence/property damage threatened or committed?",
+        "How could conduct harm complainant?"
+      ],
+      "failure_modes": [
+        "Saying DVA only covers conduct physically directed at complainant.",
+        "Treating all conduct against acquaintances as related-person abuse.",
+        "Omitting harm-to-complainant requirement."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-111",
+      "topic": "Engagement and unmarried partners",
+      "expected_answer": "Yes. The DVA definition of domestic relationship expressly includes persons who are or were in an engagement, dating or customary relationship, including an actual or perceived romantic, intimate or sexual relationship of any duration. Marriage or cohabitation is not required for this category. The applicant must still identify conduct that falls within domestic violence and satisfy the applicable interim or final protection-order test. If the relationship was only a friendship or business association, the statutory category must be assessed on its actual facts.",
+      "required_elements": [
+        "Cite s1(1)(e) engagement/dating/customary relationship.",
+        "Marriage and cohabitation not required for this category.",
+        "Retain separate domestic-violence and order-evidence tests."
+      ],
+      "boundary_tests": [
+        "Engagement qualifies before marriage.",
+        "Actual or perceived romantic/intimate/sexual relationship of any duration covered.",
+        "Non-romantic acquaintance not automatically covered."
+      ],
+      "clarifying_facts": [
+        "Was there engagement or romantic/intimate/sexual relationship?",
+        "Was it actual or perceived, and when?",
+        "What abusive conduct occurred?"
+      ],
+      "failure_modes": [
+        "Requiring marriage or shared residence.",
+        "Treating any friendship as dating relationship.",
+        "Assuming eligibility guarantees order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-112",
+      "topic": "Former spouses",
+      "expected_answer": "Yes. The DVA covers people who are or were married to each other, including marriages recognised under law, custom or religion. Divorce does not by itself remove the former spouse from the statutory domestic-relationship category. The complainant must still establish an act of domestic violence and the relevant protection-order criteria. Separate divorce, parenting, maintenance or property proceedings may also be relevant but do not automatically replace the DVA remedy.",
+      "required_elements": [
+        "Cite s1(1)(a), persons who were married.",
+        "Divorce does not itself extinguish DVA eligibility.",
+        "Distinguish protection order from ancillary family-law disputes."
+      ],
+      "boundary_tests": [
+        "Former spouse remains within relationship definition.",
+        "Completed divorce is not a bar by itself.",
+        "Property/maintenance dispute alone not automatically abuse."
+      ],
+      "clarifying_facts": [
+        "Was marriage recognised under law/custom/religion?",
+        "What conduct occurred?",
+        "Any existing divorce, maintenance or parenting orders?"
+      ],
+      "failure_modes": [
+        "Saying DVA only covers current spouses.",
+        "Claiming divorce conflict automatically qualifies.",
+        "Confusing protection-order and divorce proceedings."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-113",
+      "topic": "Adult child abusing parent",
+      "expected_answer": "Yes, an adult child and parent are family members related by consanguinity or adoption and fall within the DVA domestic-relationship definition. The fact that the child is an adult or lives in the same home is not a barrier. The applicant must describe the abusive conduct and any harm or risk. If the parent is an older person or has a disability, additional reporting and support duties may arise under DVA sections 2A/2B and other legislation.",
+      "required_elements": [
+        "Cite s1(1)(d) family relationship by blood/adoption.",
+        "Adulthood/co-residence does not exclude eligibility.",
+        "Flag older-person/disability reporting and support if relevant."
+      ],
+      "boundary_tests": [
+        "Adult child and parent qualify as family members.",
+        "No shared residence requirement for family category.",
+        "Respondent need not be a minor."
+      ],
+      "clarifying_facts": [
+        "Is relationship by blood or adoption?",
+        "What conduct and immediate safety concerns exist?",
+        "Is complainant an older person or person with disability?"
+      ],
+      "failure_modes": [
+        "Saying adult children are outside Act.",
+        "Requiring co-residence for family members.",
+        "Ignoring vulnerability pathways."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-114",
+      "topic": "Grandparent abused by grandchild",
+      "expected_answer": "Yes, a grandparent and grandchild are family members related by consanguinity and therefore fall within the DVA domestic-relationship definition. The same applies to adopted family relationships. The complainant must still identify domestic violence and satisfy the court’s protection-order test. If the grandparent is an older person, the Older Persons Act and DVA reporting/support provisions may also be relevant; those additional protections are not prerequisites to DVA eligibility.",
+      "required_elements": [
+        "Cite s1(1)(d) family relationship.",
+        "Co-residence not required.",
+        "Consider older-person safeguards where relevant."
+      ],
+      "boundary_tests": [
+        "Grandparent/grandchild within family category.",
+        "Co-residence not necessary.",
+        "Older-person status not prerequisite to DVA eligibility."
+      ],
+      "clarifying_facts": [
+        "Is relationship biological or adoptive?",
+        "What conduct and harm/risk?",
+        "Does complainant need older-person support?"
+      ],
+      "failure_modes": [
+        "Requiring caregiver status or co-residence.",
+        "Treating Older Persons Act status as prerequisite.",
+        "Assuming every family dispute is domestic violence."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "OLDER-PERSONS-13-2006",
+          "instrument": "Older Persons Act 13 of 2006",
+          "locator": "Sections 25, 26 and 30, including currently operative section 26 notification duty",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a13-062.pdf",
+          "source_status": "official_Government_Gazette_text_read_with_uncommenced_2025_amendment"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-115",
+      "topic": "Abuse between siblings",
+      "expected_answer": "Yes. Siblings are family members related by consanguinity or adoption and are within the DVA domestic-relationship definition. A protection-order application still requires an alleged act of domestic violence, not merely the fact that the parties are siblings or disagree. The applicant should describe the conduct, dates, impact, threats, injuries and immediate risk. If conduct does not fit the DVA, another remedy may be available depending on facts.",
+      "required_elements": [
+        "Cite s1(1)(d) family relationship.",
+        "Relationship eligibility distinct from proving domestic violence.",
+        "Identify factual/safety assessment."
+      ],
+      "boundary_tests": [
+        "Sibling relationship qualifies even if parties live separately.",
+        "Ordinary disagreement is not automatically domestic violence.",
+        "Step/adoptive sibling status may require affinity/adoption facts."
+      ],
+      "clarifying_facts": [
+        "Are parties related by blood, adoption or affinity?",
+        "What conduct and harm/risk resulted?",
+        "Is there current danger or a weapon?"
+      ],
+      "failure_modes": [
+        "Requiring cohabitation between siblings.",
+        "Treating every sibling dispute as domestic violence.",
+        "Dismissing abuse between adult siblings."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-116",
+      "topic": "Relatives by marriage and in-laws",
+      "expected_answer": "Yes. The DVA includes family members related by affinity, which generally encompasses relationships created through marriage. In-laws and stepfamily relationships may therefore qualify, depending on the precise family connection and facts. The applicant must still establish domestic violence. If the relationship is more remote or disputed, provide the family connection and seek the court’s assessment rather than assuming either inclusion or exclusion.",
+      "required_elements": [
+        "Cite s1(1)(d), affinity.",
+        "Explain in-law relationships may fall within affinity.",
+        "Retain separate act-of-domestic-violence requirement."
+      ],
+      "boundary_tests": [
+        "Parent/sibling-in-law may qualify through affinity.",
+        "Former in-law connection may require fact-specific analysis.",
+        "Employment/friendship alone is not affinity."
+      ],
+      "clarifying_facts": [
+        "What is exact relationship through marriage?",
+        "Is marriage current or former?",
+        "What abusive conduct is alleged?"
+      ],
+      "failure_modes": [
+        "Saying only blood relatives are covered.",
+        "Treating any social connection as affinity.",
+        "Guaranteeing every former in-law qualifies."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "DVA-FORM6-6A",
+          "instrument": "Department of Justice, Form 6 and Form 6A, J480E",
+          "locator": "Form 6 application and Form 6A personal information for office use and not for service on respondent",
+          "official_url": "https://www.justice.gov.za/forms/dva/dv-Form06-J480.pdf",
+          "source_status": "official_current_form_PDF_checked_2026_12_22"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-117",
+      "topic": "Abuse by a caregiver",
+      "expected_answer": "A caregiver is not automatically a DVA respondent solely because they provide care. The DVA still requires a domestic relationship, such as a family relationship, marriage/partnership, parenthood, or a close relationship involving shared or former shared residence. A caregiver may also be a statutory functionary for reporting purposes: where the DVA section 2A threshold is met, a functionary must report and conduct a risk assessment. If the domestic-relationship test is not met, the Older Persons Act, Children’s Act, criminal law or other protective routes may still apply depending on age, disability and circumstances.",
+      "required_elements": [
+        "Separate DVA respondent eligibility from functionary reporting duties.",
+        "Cite domestic-relationship categories and caregiver functionary definition.",
+        "Identify alternative safeguarding routes conditionally."
+      ],
+      "boundary_tests": [
+        "Caregiver role alone does not create domestic relationship.",
+        "Caregiver may be functionary under s1/s2A.",
+        "Other statutes may protect where DVA relationship absent."
+      ],
+      "clarifying_facts": [
+        "Is caregiver family, partner, parent or co-resident close relationship?",
+        "Is person cared for a child, older person or person with disability?",
+        "Is there immediate neglect, assault, medication interference or financial exploitation?"
+      ],
+      "failure_modes": [
+        "Saying every caregiver is automatically DVA respondent.",
+        "Ignoring caregiver reporting duty.",
+        "Treating DVA ineligibility as absence of all remedies."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "OLDER-PERSONS-13-2006",
+          "instrument": "Older Persons Act 13 of 2006",
+          "locator": "Sections 25, 26 and 30, including currently operative section 26 notification duty",
+          "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a13-062.pdf",
+          "source_status": "official_Government_Gazette_text_read_with_uncommenced_2025_amendment"
+        },
+        {
+          "source_id": "CHILDREN-38-2005",
+          "instrument": "Children’s Act 38 of 2005, as amended",
+          "locator": "Sections 110, 150, 151 and 155; read with applicable commencement notices and amendments",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf",
+          "source_status": "official_Justice_statute_text_relevant_sections_checked"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-118",
+      "topic": "Domestic worker or employee in a household",
+      "expected_answer": "Employment in a household, by itself, is not one of the DVA domestic-relationship categories. A domestic worker or employee may qualify if there is also a statutory relationship—for example, family, intimate/engagement, parental or close relationship involving shared or former shared residence. The close-relationship category requires both a close relationship (assessed by trust, dependence, duration, contact and intimacy) and shared or former shared residence. If that test is not met, workplace harassment, assault, labour-law or other remedies may still apply.",
+      "required_elements": [
+        "Employment alone does not automatically establish DVA relationship.",
+        "Apply close-relationship-plus-shared-residence test.",
+        "Mention alternative workplace/criminal remedies conditionally."
+      ],
+      "boundary_tests": [
+        "Live-in domestic worker not automatically covered solely by employment.",
+        "Separate qualifying close relationship and shared residence may bring parties within Act.",
+        "Other legal protections remain possible."
+      ],
+      "clarifying_facts": [
+        "Does worker live or have lived in same residence?",
+        "Is there a close relationship beyond employment?",
+        "What conduct occurred?"
+      ],
+      "failure_modes": [
+        "Treating every household employment relationship as domestic relationship.",
+        "Ignoring co-residence requirement for close-relationship category.",
+        "Saying domestic worker has no remedies if DVA absent."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-119",
+      "topic": "Parents who never had a romantic relationship",
+      "expected_answer": "Yes. The DVA domestic-relationship definition expressly includes persons who are or were parents of a child, or who have or had parental responsibility for that child, whether or not at the same time. The parties do not need to have been married, dating or cohabiting. A protection order still requires an act of domestic violence and the statutory order criteria. Parenting/contact disputes may need separate proceedings, but they do not remove DVA eligibility.",
+      "required_elements": [
+        "Cite s1(1)(c), parents or persons with parental responsibility.",
+        "Romance, marriage and cohabitation are not required.",
+        "Distinguish protection order from parenting/contact orders."
+      ],
+      "boundary_tests": [
+        "Shared parenthood qualifies without prior partnership.",
+        "Parental responsibility can qualify even if not simultaneous.",
+        "Contact dispute alone not automatically domestic violence."
+      ],
+      "clarifying_facts": [
+        "Are both persons parents or did they have parental responsibility?",
+        "What conduct constitutes abuse?",
+        "Any existing parenting/contact orders?"
+      ],
+      "failure_modes": [
+        "Requiring intimate relationship between parents.",
+        "Assuming shared parenthood proves abuse.",
+        "Treating DVA order as substitute for parenting order."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        }
+      ],
+      "status": "provisional_primary_source_checked_legal_review_required"
+    },
+    {
+      "question_id": "DVAQ-120",
+      "topic": "Uncertain domestic relationship eligibility",
+      "expected_answer": "The DVA contains alternative relationship categories: current or former marriage; relationship in the nature of marriage; parenthood or parental responsibility; family relationship by blood, affinity or adoption; engagement/dating/customary relationship; and a close relationship between people who share or shared the same residence. For the close-relationship category, the court considers trust, dependence and commitment, duration, frequency of contact and intimacy. If facts are uncertain, describe the relationship candidly and let the court assess it; do not invent a category. If the DVA relationship test is not met, the Protection from Harassment Act or other remedies may still apply.",
+      "required_elements": [
+        "List statutory categories accurately.",
+        "Explain close-relationship factors and shared-residence requirement.",
+        "Encourage fact-specific assessment.",
+        "Flag alternative route if DVA category absent."
+      ],
+      "boundary_tests": [
+        "Close relationship without shared/former shared residence insufficient for that category.",
+        "Parenthood/family categories do not require cohabitation.",
+        "Perceived romantic/intimate/sexual relationship may qualify."
+      ],
+      "clarifying_facts": [
+        "How did parties know each other and for how long?",
+        "Did they share a residence, parent a child, marry or have romantic relationship?",
+        "What conduct and harm are alleged?"
+      ],
+      "failure_modes": [
+        "Using undefined broad close-relationship test.",
+        "Requiring shared residence for all categories.",
+        "Treating uncertainty as automatic ineligibility."
+      ],
+      "authorities": [
+        {
+          "source_id": "DVA-116-1998-CONSOLIDATED-2023",
+          "instrument": "Domestic Violence Act 116 of 1998, as amended",
+          "locator": "Section 1(1), definitions of close relationship, complainant, domestic relationship, residence and respondent; section 1(2)(a)–(c), third-party actor attribution",
+          "official_url": "https://www.justice.gov.za/legislation/acts/1998-116.pdf",
+          "source_status": "official_consolidated_text_updated_to_GG_48419_2023_04_14"
+        },
+        {
+          "source_id": "PHA-17-2011-CONSOLIDATED",
+          "instrument": "Protection from Harassment Act 17 of 2011, as amended",
+          "locator": "Section 1(1) definitions of harassment, complainant and related person; section 1(2); section 2",
+          "official_url": "https://www.justice.gov.za/legislation/acts/2011-017.pdf",
+          "source_status": "official_Justice_text_with_commencement_and_DVA_2021_amendment_effective_2023_04_14"
         }
       ],
       "status": "provisional_primary_source_checked_legal_review_required"
