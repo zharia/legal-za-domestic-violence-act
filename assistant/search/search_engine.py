@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Deterministic, explainable lexical search over a built DVA corpus."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+REFERENCE_RE = re.compile(r"\b(?:section\s*)?([0-9]+[a-z]?)\b", re.IGNORECASE)
+FIELD_WEIGHTS = {"heading": 4.0, "path": 3.0, "text": 1.0}
+
+
+def tokenize(value: str) -> list[str]:
+    return [match.group(0).casefold() for match in TOKEN_RE.finditer(value)]
+
+
+def section_reference(query: str) -> str | None:
+    match = re.search(r"\b(?:section\s*)?(\d+[a-z]?)\b", query, re.IGNORECASE)
+    if not match:
+        return None
+    return "section " + match.group(1).casefold()
+
+
+def temporal_decision(provision: dict[str, Any], as_of: str | None) -> tuple[bool, str | None]:
+    if as_of is None:
+        return True, None
+    query_date = date.fromisoformat(as_of)
+    temporal = provision["temporal_status"]
+    start = temporal["effective_from"]
+    end = temporal["effective_to"]
+    if start is None:
+        return True, "Effective-from date is unknown; historical applicability cannot be determined."
+    if query_date < date.fromisoformat(start):
+        return False, None
+    if end is None:
+        return True, "Effective-to boundary is not established; retrieval does not confirm that this version remained in force on the requested date."
+    if query_date >= date.fromisoformat(end):
+        return False, None
+    return True, None
+
+
+def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
+    if request.get("contract_version") != "1.0.0":
+        raise ValueError("unsupported search contract version")
+    query = request.get("query", "")
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("query must be a non-empty string")
+    limit = request.get("limit", 10)
+    if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 50:
+        raise ValueError("limit must be an integer from 1 to 50")
+    as_of = request.get("as_of")
+    if as_of is not None:
+        date.fromisoformat(as_of)
+
+    provisions = {item["id"]: item for item in corpus["provisions"]}
+    query_tokens = list(dict.fromkeys(tokenize(query)))
+    reference = section_reference(query)
+    scores: dict[str, float] = {}
+    matched: dict[str, set[str]] = {}
+    explanations: dict[str, list[str]] = {}
+
+    for token in query_tokens:
+        for posting in index["postings"].get(token, []):
+            pid = posting["document_id"]
+            if pid not in provisions:
+                raise ValueError(f"index references missing provision: {pid}")
+            field = posting["field"]
+            contribution = FIELD_WEIGHTS[field] * posting["frequency"]
+            scores[pid] = scores.get(pid, 0.0) + contribution
+            matched.setdefault(pid, set()).add(field)
+            explanations.setdefault(pid, []).append(
+                f"{field}:{token} x{posting['frequency']} (+{contribution:.2f})"
+            )
+
+    if reference:
+        for pid, provision in provisions.items():
+            path = " ".join(tokenize(" ".join(provision["provision_path"])))
+            if reference in path:
+                scores[pid] = scores.get(pid, 0.0) + 100.0
+                matched.setdefault(pid, set()).add("path")
+                explanations.setdefault(pid, []).append("exact-section-reference (+100.00)")
+
+    query_phrase = " ".join(query_tokens)
+    for pid, provision in provisions.items():
+        heading = " ".join(tokenize(provision["heading"]))
+        if query_phrase and query_phrase == heading:
+            scores[pid] = scores.get(pid, 0.0) + 20.0
+            matched.setdefault(pid, set()).add("heading")
+            explanations.setdefault(pid, []).append("exact-heading (+20.00)")
+
+    warnings: list[str] = []
+    if corpus.get("corpus_status") != "production":
+        warnings.append("Experimental corpus: records are not cleared for production legal use.")
+    if corpus.get("legal_review_status") != "approved":
+        warnings.append("Independent legal review is outstanding.")
+    if not corpus.get("currentness_certified", False):
+        warnings.append("Corpus currentness is not certified.")
+    if as_of is not None:
+        warnings.append("Historical date is a retrieval constraint, not a legal opinion on applicability.")
+
+    results = []
+    for pid, score in scores.items():
+        provision = provisions[pid]
+        include, temporal_warning = temporal_decision(provision, as_of)
+        if not include:
+            continue
+        if temporal_warning:
+            warnings.append(f"{provision['logical_id']}: {temporal_warning}")
+        results.append({
+            "provision_id": pid,
+            "logical_id": provision["logical_id"],
+            "score": round(score, 6),
+            "matched_fields": sorted(matched[pid]),
+            "legal_review_status": provision["legal_review_status"],
+            "temporal_status": provision["temporal_status"],
+            "explanation": explanations[pid],
+        })
+
+    results.sort(key=lambda item: (-item["score"], item["provision_id"]))
+    return {
+        "contract_version": "1.0.0",
+        "request_id": request.get("request_id", "local-search"),
+        "corpus_version": corpus["corpus_version"],
+        "results": results[:limit],
+        "warnings": sorted(set(warnings)),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--corpus", type=Path, default=Path("assistant/corpus/build/corpus.json"))
+    parser.add_argument("--index", type=Path, default=Path("assistant/corpus/build/search-index.json"))
+    parser.add_argument("--request", type=Path, help="JSON request file; stdin is used when omitted")
+    args = parser.parse_args()
+    try:
+        corpus = json.loads(args.corpus.read_text(encoding="utf-8"))
+        index = json.loads(args.index.read_text(encoding="utf-8"))
+        raw_request = args.request.read_text(encoding="utf-8") if args.request else sys.stdin.read()
+        request = json.loads(raw_request)
+        response = search(corpus, index, request)
+    except (OSError, json.JSONDecodeError, ValueError, KeyError) as exc:
+        print(f"Search failed: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
