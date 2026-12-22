@@ -3763,3 +3763,20 @@ Completed the final 20 individual specifications, expanding the set from 380 to 
 Added 20 individual specifications and two authority-register entries: Judicial Matters Amendment Act 15 of 2023 and Legal Aid South Africa Regulations GN R.745/2017. Updated the schema and validator to require exactly 400 ordered specifications, version 0.12.0. Updated this README and completion ledger.
 
 **Corpus completion:** 400/400 individually specified (100%). All cases retain provisional primary-source-checked/legal-review-required status. This completes the engineering specification coverage, not independent legal review or certification.
+
+
+## Post-completion cross-corpus consistency audit
+
+After completing all 400 individual specifications, a cross-corpus audit rechecked the 400 canonical IDs, individual case mappings, category-profile references, authority-register references, provisional review status and high-risk legal propositions.
+
+The audit identified one stale **authority locator** in DVAQ-292: its expected answer correctly stated the current Rule 51(3) 20-day alternatives and rejected the superseded "whichever period is longer" wording, but the embedded Rules authority locator still repeated the obsolete phrase. The locator has now been corrected and the current Magistrates' Courts Rules authority explicitly attached to DVAQ-292. The substantive expected answer was already correct; this closes the source-traceability inconsistency.
+
+A second source-traceability refinement was made in DVAQ-340: its DVA authority locator now expressly identifies section 6A as excluded from commencement by Proclamation R.117 of 2023, consistent with the expected answer's treatment of the proposed integrated repository.
+
+The final respondent tranche also received a targeted fairness refinement in DVAQ-386: section 6(3)'s court-mediated questioning safeguard for an unrepresented respondent is now expressly recorded, subject to Magistrates' Courts Act sections 51A and 51C. This is not described as removing the respondent's ability to challenge evidence or present a defence.
+
+### Audit scope and limitations
+
+The structural audit confirmed 400 unique, ordered specifications; 400 unique canonical questions; 400 rubric mappings; 20 reusable category profiles; no unresolved case-to-authority references; HTTPS authority URLs; and explicit provisional legal-review status throughout. It also checked for selected known regression risks, including the old Rule 51 wording, premature treatment of DVA s6A as operative, automatic-arrest overstatement, uncommenced Older Persons Amendment Act provisions and exclusion of respondents from legal aid.
+
+This is a targeted engineering/source-consistency audit, not a complete line-by-line legal opinion. The benchmark remains an engineering draft pending independent South African legal-practitioner review.
