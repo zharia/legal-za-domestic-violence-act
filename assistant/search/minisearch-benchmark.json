@@ -1,6 +1,6 @@
 {
-  "benchmark_version": "1.0.0",
-  "purpose": "Exploratory MiniSearch lexical retrieval fixture. This extends, but does not replace, the canonical regression benchmark and is not a representative relevance study.",
+  "benchmark_version": "1.1.0",
+  "purpose": "Expanded exploratory MiniSearch fixture covering statutory-reference syntax, provision-heading retrieval, terminology, prefix/fuzzy errors, negative domains and temporal exclusions. This remains a targeted engineering fixture, not an independently labelled or representative legal relevance study.",
   "corpus_version": "0.2.0",
   "cases": [
     {
@@ -66,6 +66,96 @@
       "expected_top": null,
       "expected_empty": true,
       "class": "negative"
+    },
+    {
+      "id": "witness-subpoena",
+      "query": "subpoena witness proceedings",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s5A-comparison-2024-04-03"
+    },
+    {
+      "id": "electronic-communications-particulars",
+      "query": "electronic communications service provider particulars",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s5B-comparison-2024-04-03"
+    },
+    {
+      "id": "reciprocal-orders",
+      "query": "existing reciprocal protection orders",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s5C-comparison-2024-04-03"
+    },
+    {
+      "id": "electronic-repository",
+      "query": "integrated electronic repository",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s6A-comparison-2024-04-03"
+    },
+    {
+      "id": "court-prohibitions",
+      "query": "court powers prohibit respondent entering residence",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s7-comparison-2024-04-03"
+    },
+    {
+      "id": "weapon-seizure",
+      "query": "seizure weapons respondent",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s9-comparison-2024-04-03"
+    },
+    {
+      "id": "vary-protection-order",
+      "query": "variation setting aside protection order",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s10-comparison-2024-04-03"
+    },
+    {
+      "id": "court-jurisdiction",
+      "query": "court jurisdiction complainant respondent resides",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s12-comparison-2024-04-03"
+    },
+    {
+      "id": "service-documents",
+      "query": "service documents sheriff peace officer",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s13-comparison-2024-04-03"
+    },
+    {
+      "id": "appeal-review",
+      "query": "appeal review magistrates superior courts",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s16-comparison-2024-04-03"
+    },
+    {
+      "id": "prosecuting-directives",
+      "query": "directives clerks court minister parliament",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s18A-comparison-2024-04-03"
+    },
+    {
+      "id": "submission-deadline",
+      "query": "period directives regulations submitted parliament",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-s19A-comparison-2024-04-03"
+    },
+    {
+      "id": "schedule-amendment",
+      "query": "laws amended criminal procedure act schedule",
+      "class": "heading_retrieval",
+      "expected_top": "DVA-116-1998-schedule-comparison-2024-04-03"
+    },
+    {
+      "id": "negative-vehicle-finance",
+      "query": "vehicle finance repayment interest rate",
+      "class": "negative",
+      "expected_empty": true
+    },
+    {
+      "id": "negative-astronomy",
+      "query": "exoplanet orbital resonance spectroscopy",
+      "class": "negative",
+      "expected_empty": true
     }
   ]
 }
