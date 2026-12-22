@@ -3,7 +3,7 @@
 **Review date:** 22 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status (22 December 2026):** all 24 original definition identities have historical exact-text collation records; all 31 new 2021 definitions now have dedicated exact-text collation records. The dedicated new-definition record set is complete. The complete current s 1(1) token-level verification, s 1(2) comparison, Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
+**Status (22 December 2026):** all 24 original definition identities and all 31 new 2021 definitions have dedicated exact-text collation records. The separate exact-text collation of s 1(2)(a)–(c) is also complete in `source/section-1-this-act-and-subsection-2-exact-collation.md`; its Gazette wording matches the working transcription. The remaining section 1 source work is the complete current s 1(1) reconciliation (including the introductory text and full definition sequence), not a repeat of the completed s 1(2) comparison. The Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
 
 ## Controlling sources and method
 
@@ -125,7 +125,7 @@ Do **not** “correct” the enacted “education psychological services” to t
 
 1. Inspect every Gazette page of Act 14 of 2021 s 2, including all underlining/bracket markup, against the current repository text; this pass has visually checked the pages containing the identified discrepancies and representative material changes, not every character on every page.
 2. Obtain the 2008 Act and Proclamation R.41 page images and retain the intermediate court definition as a separate version.
-3. Compare all 52 current definitions and new s 1(2)(a)–(c) against the ontology and Lean semantics; this document identifies source operations but does not close A5.
+3. Complete the source-to-model semantic and cross-reference reconciliation for all 52 current definitions and s 1(2)(a)–(c). The exact enacted wording of s 1(2)(a)–(c) is already collated; the remaining question is model/interface completeness, not statutory transcription.
 4. Search for any official erratum or later amending instrument affecting the identified consolidation discrepancies. Absence from the bounded search is not proof that none exists.
 5. Reconcile the full Act, not only s 1, provision by provision and paragraph by paragraph for A1/A2 gate exit.
 6. Add source-to-model regressions only after exact wording and effective intervals are fixed; no historical selector is authorised by this audit.
