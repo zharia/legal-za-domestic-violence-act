@@ -35,3 +35,10 @@ The section 18A(2) pre-effect submission condition and section 19A(1)(a) 12-mont
 - Department of Justice, 2023 Gazette notices index: https://justice.gov.za/legislation/notices/notice2023.html
 - Department of Justice, R. 3282 section 18A directives: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571gon3282-DVAA-Directives-S18A.pdf
 - Parliament's public website: https://www.parliament.gov.za/
+
+
+## Model extension — section 19A(2) regulation reporting
+
+The Lean model now carries the continuing-report condition for the Minister's s 19A(2) route as well as the s 19A(1) directive route. A regulation must first fall within the statutory necessity/implementation scope. If its 12-month submission deadline is missed, the model requires the initial failure-and-reasons report and, where Parliament determines later intervals, reports at each such interval. The new Minister identity link is implemented in Sanctions.lean and verified by regression cases.
+
+This model extension does not establish that any particular regulation was necessary, that the Minister missed the deadline, or that a report was filed or omitted. The bounded public parliamentary evidence search remains as described above.
