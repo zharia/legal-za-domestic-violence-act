@@ -3565,3 +3565,8 @@ Added official source records for the SAPS mobile emergency number 112 and the C
 Run 208 subsequently completed the full `validate-and-build` job successfully, including headless Chromium installation, browser-native tests, browser-local SLM contract tests, cross-runtime parity comparison, labelled retrieval evaluation, production artifact/provenance checks and exercising the built site in Chromium. No step failed. Its separate Pages deployment job remained queued when last checked.
 
 The follow-up source anchoring for SAPS 112 and Civilian Secretariat female-officer guidance, together with the validator diagnostic correction, is included in the later integrated Pages run 211. That run was pending behind run 208's deployment/concurrency group at the time of this update. Accordingly, the browser acceptance result is confirmed for run 208's integrated 140-case tranche; final CI for the latest source-registry refinements and deployment remains pending.
+
+
+### Latest follow-up run — source refinements
+
+Pages run 211, on the integrated authority-register update (commit `50125f883a6455c86bad58ed24f658e76fd4c03f`), has now passed the benchmark validator, corpus integrity/deterministic-build tests, search/resolver/benchmark regression tests, static Pages tests and deterministic guidance-route tests. At last inspection it was installing the pinned MiniSearch build dependency; browser-native tests, parity checks, production artifact checks and deployment were still pending. Run 208 completed successfully, including browser acceptance and deployment, for the immediately preceding integrated tranche commit. The latest source refinements are therefore validator-verified, while their full browser/deployment run remains in progress.
