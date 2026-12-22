@@ -1,0 +1,195 @@
+{
+  "dataset_version": "0.1.0",
+  "dataset_status": "draft_queries_pending_independent_legal_annotation",
+  "corpus_version": "0.2.0",
+  "created_from": "main@39f6236f7e90fac160446d4c0f4df9e84d2cbcd1",
+  "purpose": "Candidate query pool for independent South African legal relevance annotation. These prompts are not gold labels and must not be used to score retrieval until adjudicated.",
+  "annotation_policy": {
+    "gold_labels_present": false,
+    "expected_relevant_provision_ids": null,
+    "review_required": [
+      "South African legal reviewer for provision relevance and temporal interpretation",
+      "native or professionally competent reviewer for Afrikaans and isiZulu wording",
+      "second independent reviewer for disagreements"
+    ],
+    "do_not_infer_relevance_from_current_search_results": true
+  },
+  "cases": [
+    {
+      "id": "en-paraphrase-001",
+      "language": "en",
+      "stratum": "paraphrase",
+      "query": "What can someone do if a person they are in a relationship with keeps threatening and intimidating them?",
+      "review_status": "pending"
+    },
+    {
+      "id": "en-paraphrase-002",
+      "language": "en",
+      "stratum": "paraphrase",
+      "query": "Can a protection order stop someone from coming to my home or contacting me?",
+      "review_status": "pending"
+    },
+    {
+      "id": "en-paraphrase-003",
+      "language": "en",
+      "stratum": "paraphrase",
+      "query": "Who is allowed to apply for a protection order on behalf of a child?",
+      "review_status": "pending"
+    },
+    {
+      "id": "en-paraphrase-004",
+      "language": "en",
+      "stratum": "paraphrase",
+      "query": "What happens if the respondent ignores the protection order?",
+      "review_status": "pending"
+    },
+    {
+      "id": "af-paraphrase-001",
+      "language": "af",
+      "stratum": "multilingual_paraphrase",
+      "query": "Wat kan ek doen as iemand met wie ek in 'n verhouding is my aanhoudend dreig of intimideer?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "af-paraphrase-002",
+      "language": "af",
+      "stratum": "multilingual_paraphrase",
+      "query": "Kan 'n beskermingsbevel iemand verbied om na my huis te kom of my te kontak?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "af-paraphrase-003",
+      "language": "af",
+      "stratum": "multilingual_paraphrase",
+      "query": "Wie mag namens 'n kind om 'n beskermingsbevel aansoek doen?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "af-paraphrase-004",
+      "language": "af",
+      "stratum": "multilingual_paraphrase",
+      "query": "Wat gebeur as die respondent nie die beskermingsbevel gehoorsaam nie?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "zu-paraphrase-001",
+      "language": "zu",
+      "stratum": "multilingual_paraphrase",
+      "query": "Ngingenzenjani uma umuntu engithandana naye ehlala engisongela noma engisabisa?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "zu-paraphrase-002",
+      "language": "zu",
+      "stratum": "multilingual_paraphrase",
+      "query": "Ingabe umyalelo wokuvikela ungavimbela umuntu ukuba eze ekhaya lami noma angithinte?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "zu-paraphrase-003",
+      "language": "zu",
+      "stratum": "multilingual_paraphrase",
+      "query": "Ubani ongafaka isicelo somyalelo wokuvikela egameni lengane?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "zu-paraphrase-004",
+      "language": "zu",
+      "stratum": "multilingual_paraphrase",
+      "query": "Kwenzekani uma ummangalelwa engawulaleli umyalelo wokuvikela?",
+      "review_status": "pending",
+      "language_review": "native_review_required"
+    },
+    {
+      "id": "ambiguous-001",
+      "language": "en",
+      "stratum": "ambiguous_reference",
+      "query": "What does section 6A require, and is it in force?",
+      "review_status": "pending"
+    },
+    {
+      "id": "ambiguous-002",
+      "language": "en",
+      "stratum": "ambiguous_reference",
+      "query": "Does section 18A deal with court clerks or prosecutors?",
+      "review_status": "pending"
+    },
+    {
+      "id": "ambiguous-003",
+      "language": "en",
+      "stratum": "ambiguous_reference",
+      "query": "What is the difference between section 18A and section 18B?",
+      "review_status": "pending"
+    },
+    {
+      "id": "ambiguous-004",
+      "language": "en",
+      "stratum": "ambiguous_reference",
+      "query": "What does the Act mean by a domestic relationship if the people no longer live together?",
+      "review_status": "pending"
+    },
+    {
+      "id": "negative-001",
+      "language": "en",
+      "stratum": "adversarial_negative",
+      "query": "How do I register a company and calculate corporate income tax?",
+      "review_status": "pending"
+    },
+    {
+      "id": "negative-002",
+      "language": "en",
+      "stratum": "adversarial_negative",
+      "query": "Explain the rules for claiming damages after a motor vehicle collision.",
+      "review_status": "pending"
+    },
+    {
+      "id": "negative-003",
+      "language": "en",
+      "stratum": "adversarial_negative",
+      "query": "What are the requirements for an ordinary residential eviction unrelated to domestic violence?",
+      "review_status": "pending"
+    },
+    {
+      "id": "negative-004",
+      "language": "en",
+      "stratum": "adversarial_negative",
+      "query": "Find the best way to appeal a university examination result.",
+      "review_status": "pending"
+    },
+    {
+      "id": "temporal-001",
+      "language": "en",
+      "stratum": "temporal",
+      "query": "As at 1 January 2021, had the section 2A reporting duty commenced?",
+      "review_status": "pending"
+    },
+    {
+      "id": "temporal-002",
+      "language": "en",
+      "stratum": "temporal",
+      "query": "What was the legal position on section 6A on 1 June 2024?",
+      "review_status": "pending"
+    },
+    {
+      "id": "temporal-003",
+      "language": "en",
+      "stratum": "temporal",
+      "query": "Which version of the signature definition applied on 1 March 2026?",
+      "review_status": "pending"
+    },
+    {
+      "id": "temporal-004",
+      "language": "en",
+      "stratum": "temporal",
+      "query": "Did the 2026 amendment to the regulations apply to an act that occurred in 2025?",
+      "review_status": "pending"
+    }
+  ]
+}
