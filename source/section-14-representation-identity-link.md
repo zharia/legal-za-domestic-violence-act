@@ -2,7 +2,7 @@
 
 **Date:** 23 December 2026  
 **Branch:** `main`  
-**Status:** Implemented; exact-head Lean CI pending.
+**Status:** Implemented; included in successful exact-head Lean CI run [51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633), against main/code head `dc0172f7a271eb1d2675cc1d71d848a068ab6273`. This verifies compilation and configured regressions, not full legal/source closure of s 14. The remaining qualification-source boundary is still open.nted; exact-head Lean CI pending.
 
 ## Rule
 
