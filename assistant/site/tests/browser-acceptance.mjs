@@ -235,6 +235,74 @@ try {
     }
   });
 
+  await check("section 8 exposes separate amended and retained subsection histories", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 8");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /8\(1\).*mandatory warrant/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    let detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s8-1-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 section 14\(a\)/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 8(2)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /8\(2\).*duration of warrant/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s8-2-v1999-12-15/);
+    assert.match(detail, /Effective from: 1999-12-15.*known/i);
+    assert.match(detail, /remains in force unless the protection order is set aside/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 8(3)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /8\(3\).*second or further warrant/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s8-3-v1999-12-15/);
+    assert.match(detail, /her or his protection/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 8(4)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /8\(4\).*breach response/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s8-4-5-v2023-04-14/);
+    assert.match(detail, /must immediately arrest the respondent/i);
+    assert.doesNotMatch(detail, /imminent harm/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 8(6)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /8\(6\).*right to lay a charge/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s8-6-v2023-04-14/);
+    assert.match(detail, /lay a charge/i);
+    assert.doesNotMatch(detail, /lay a criminal charge/i);
+    await scanAccessibility(page, "section 8 subsection detail history");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 9 exposes its complete 2023 whole-section substitution", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 9");
     await page.getByRole("button", { name: /^Search/ }).click();
