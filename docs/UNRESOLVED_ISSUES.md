@@ -351,3 +351,16 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Implemented:** `FunctionaryEducatorRouteCoherent` requires the typed educator qualification whenever the educator branch is asserted. `Section2AFunctionaryEducatorDefinitionLink` and `Section4RepresentativeEducatorDefinitionLink` carry that condition through the two consumers. Regressions cover positive/negative route qualification and both consumer projections. Source: `source/section-1-educator-functionary-consumer-link.md`.
 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head CI passed in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609) for regression commit `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`, including the full executable model inventory. The technical-verification subtask is closed. Institution and activity facts remain evidence inputs; the external education statutes are not formalised generally. This issue does not close A5 or E2.
+
+
+## U-068 — Care-giver functionary route must consume the defined age and care/contact test — 23 December 2026
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definitions of “care giver” and “functionary”; ss 2A(2) and 4(3).
+
+**Prior gap:** `IsCareGiver` represented the strict over-eighteen threshold and alternative daily-needs/substantial-contact limbs, but `FunctionaryQualification.careGiver` was a bare proposition. The aggregate functionary links did not bind the direct care-giver branch to that typed qualification.
+
+**Implemented:** added `CareGiverQualification` / `IsDvaCareGiver`, reusing `IsCareGiver`; added `FunctionaryCareGiverRouteCoherent`, `Section2AFunctionaryCareGiverDefinitionLink` and `Section4RepresentativeCareGiverDefinitionLink`. Regressions cover a qualifying adult, age-18 rejection and both consumers. Source: `source/section-1-care-giver-functionary-consumer-link.md`.
+
+**Disposition:** implementation recorded; exact-head CI pending for regression commit `8b6c17f351b38eacceb480e3088dd51f77a3ca70`. Do not mark technical verification closed until that exact head passes. Factual age, care and contact evidence remain external inputs. This issue does not close A5 or E2.
