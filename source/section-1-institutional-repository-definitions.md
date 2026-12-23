@@ -169,3 +169,9 @@ The s 2A/s 2B social-worker and SAPS-member recipient routes are now linked thro
 The section 1 social-worker and SAPS-member qualifications are now linked to the alternative recipients permitted by ss 2A(2)(a)(ii), 2B(1) and 2B(2)(c). `ReportRecipientDefinitionLink` requires the recipient class and qualification constructor to match, requires `IsDvaSocialWorker` or `IsDvaSAPSMember`, and correlates the qualification identity with the optional identity recorded on the report facts. The section 2A and 2B linked wrappers preserve their distinct underlying duties. Exact-head CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act).
 
 The identity token is a formal correlation input, not authentication. Actual registration, SAPS membership and recipient identity evidence remain external.
+
+## Section 8(6) SAPS-member warrant recipient — 23 December 2026
+
+The section 1 SAPS-member qualification is now linked to the member who receives the warrant under s 8(4)(a) and performs the s 8(6) information duty. `Section8SAPSMemberDefinitionLink` requires `IsDvaSAPSMember` and same-identity correspondence on the handover facts. It activates on handover, independently of whether a simultaneous charge is applicable; no-handover cases do not force an actor qualification. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
+
+The s 8(4) arrest/notice actor, s 8(5) harm-assessment actor and s 9 seizure actor remain separate A5 uses; this increment does not close them.
