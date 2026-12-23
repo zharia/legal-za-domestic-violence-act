@@ -1507,3 +1507,18 @@ Source: `source/section-4a-exact-gazette-collation.md`, printed p. 26.
 Source: `source/section-4a-exact-gazette-collation.md`. Exact-head code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544).
 
 **Residual link:** section 4A clerk-administration propositions are not yet bound to a typed identity for the same person who satisfies the section 1 clerk qualification; `WholeAct.Section4ClerkDefinitionLink` still consumes only the section 4A processing record. This remains open under F2.
+
+
+## F-21 — section 8(4)(b)–(c) unified SAPS assessment outcome
+s 8(4)(b)–(c), read with s 8(5) → `Section8HarmAssessmentOutcome`, `Section8HarmSuspicionAssessment` and `Section8BreachResponseCompliant` in `ProtectionOrders.lean`. One SAPS-member outcome selects immediate arrest or insufficient-grounds notice; all four risk factors remain mandatory. Regressions cover both positive routes, wrong actors, missing immediate handoff and incompatible simultaneous actions.
+
+## F-22 — section 4A(1) complainant applicant and conditional form
+s 4A(1)(a)–(b) → `Section4AApplicationFacts`, `Section4AFormAndMannerSatisfied` and `Section4AApplicationPermitted` in `Application.lean`. Applicant must be the complainant; prescribed form/manner applies only to subsection (1)(b) while an interim/final order is in force.
+
+## F-23 — section 4A(7)(c)(ii) actual resistance before force
+s 4A(7)(c)(i)–(ii) → `Section4AMonitoringTerms` and `Section4AMonitoringTermsCompliant`. If force is used, actual resistance, the conditional entry authority and reasonable necessity are required.
+
+## F-24 — section 4A(6)–(11) connected notice lifecycle
+s 4A(6)–(11) → `Section4ANoticeLifecycleFacts` and `Section4ANoticeLifecycleCompliant`. An issued notice must pass the court gateway and prescribed service; clerk issue/service/return records, optional monitoring/execution and expiry reporting are linked. The no-issue route creates no fictitious records.
+
+Final code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed exact-head [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544). Residual: section 4A clerk-administration facts are not yet tied to a typed identity for the same person who satisfies the section 1 clerk qualification; `WholeAct.Section4ClerkDefinitionLink` still consumes only section 4A processing.
