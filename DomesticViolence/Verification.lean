@@ -9819,9 +9819,10 @@ example : Section19AInstrument.section18ADirectives.responsibleOffice =
 /-- The section 18A responsible Director-General must satisfy the section 1
 office qualification when the s 19A(1)(b) reporting link is used. -/
 example (link : Section19A18AReportingDefinitionLink)
-    (h : Section19A18AReportingDefinitionLinkedCompliant link) :
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
     IsDvaDirectorGeneral link.qualification :=
-  section19a_18a_failure_report_requires_statutory_director_general link h
+  section19a_18a_failure_report_requires_statutory_director_general link h missed
 
 /-- A qualified section 18A Director-General with the same operation-record
 identity satisfies the linked reporting route. -/
@@ -10120,9 +10121,10 @@ example :
 /-- The s 19A(2) reporting actor must satisfy the section 1 Minister
 qualification. -/
 example (link : Section19ARegulationReportingDefinitionLink)
-    (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link)
+    (scope : link.facts.regulationNecessaryOrRequiredForImplementation) :
     IsDvaMinister link.qualification :=
-  section19a_regulation_reporting_requires_statutory_minister link h
+  section19a_regulation_reporting_requires_statutory_minister link h scope
 
 /-- A qualified Minister and the same reporting-actor identity satisfy
 the section 19A(2) linked route where a regulation was submitted in time. -/
@@ -10248,6 +10250,69 @@ example :
           thereafterMade := True } } := by
   simp [Section19ARegulationReportingDefinitionLinkedCompliant,
     Section19ARegulationDutySatisfied, IsDvaMinister]
+
+
+/-! ## Section 19A actor-link activation boundaries -/
+
+/-- Section 19A(1)(b): where the twelve-month deadline was met, no failure
+report is due and the model must not demand a reporting-actor identity join. -/
+example : Section19A18AReportingDefinitionLinkedCompliant
+    { qualification := {
+        holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := False }
+      qualificationIdentity := 1
+      facts := {
+        office := .directorGeneralHealth18B
+        reportingDirectorGeneralIdentity := 2
+        failedToSubmitWithinTwelveMonths := False
+        reportOfFailureAndReasonsSubmittedBy28February2023 := False
+        laterReportIntervalsDeterminedByParliament := False
+        reportsAtEachParliamentDeterminedIntervalSubmitted := False
+        instrumentLaterSubmitted := False
+        instrumentThereafterIssuedOrMade := False } } := by
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
+
+/-- Section 19A(1)(b): the section 18B identity and office qualification
+gates are inactive when the initial twelve-month deadline was met. -/
+example : Section19A18BReportingDefinitionLinkedCompliant
+    { qualification := {
+        isDirectorGeneralHealth := False
+        isDirectorGeneralSocialDevelopment := False
+        isDirectorGeneralBasicEducation := False
+        isDirectorGeneralHigherEducationAndTraining := False
+        isDirectorGeneralCommunicationsAndDigitalTechnologies := False }
+      qualificationIdentity := 1
+      facts := {
+        office := .directorGeneralJustice18A
+        reportingDirectorGeneralIdentity := 2
+        failedToSubmitWithinTwelveMonths := False
+        reportOfFailureAndReasonsSubmittedBy28February2023 := False
+        laterReportIntervalsDeterminedByParliament := False
+        reportsAtEachParliamentDeterminedIntervalSubmitted := False
+        instrumentLaterSubmitted := False
+        instrumentThereafterIssuedOrMade := False } } := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
+
+/-- Section 19A(2): where no regulation was necessary or required, the
+conditional Minister reporting and identity gates are inactive. -/
+example : Section19ARegulationReportingDefinitionLinkedCompliant
+    { qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False }
+      ministerIdentity := 1
+      facts := {
+        responsibleMinisterIdentity := 2
+        regulationNecessaryOrRequiredForImplementation := False
+        submittedToParliamentWithinTwelveMonths := False
+        failureAndReasonsReportedByDeadline := False
+        laterReportIntervalsDeterminedByParliament := False
+        reportsAtEachParliamentDeterminedIntervalSubmitted := False
+        laterSubmittedToParliament := False
+        thereafterMade := False } } := by
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied]
 
 /-- Section 4A(9): an application with no safety-monitoring notice issued
 does not require fictitious notice or service-return repository records. -/
