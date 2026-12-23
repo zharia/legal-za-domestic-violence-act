@@ -141,3 +141,7 @@ The existing model note is `source/section-6-final-protection-order.md`; the pri
 No Lean code, ontology or tests were changed in this source-collation increment. No independent South African legal opinion is claimed.
 
 **Result:** the Act 14/2021 s 11 replacement of DVA s 6 is closed for this bounded source-text collation. A1 remains open for the remaining amendment and retained-text units, historical version collation, complete discrepancy disposition and independent South African legal review.
+
+## Sections 6(2A)(a) and 6(2B)(a)–(b) — clerk notice formalisation (23 December 2026)
+
+The formalisation now distinguishes the two non-appearance pathways. Under s 6(2A)(a), absence of the complainant on the s 5(3) return date triggers mandatory extension of the interim order and return date, notification to the complainant, and notification to the respondent where both parties were absent; notification must be in the prescribed form and manner. Under s 6(2B)(a)–(b), after due consideration of previously received evidence, the court retains discretion to set a new date for oral evidence or discharge the matter. The clerk-notification duty is conditional on the new-date choice and requires notice to both parties in the prescribed form and manner. The two routes are represented separately in `FinalOrders.lean`; their clerk actors are linked to the section 1 qualification in `WholeAct.lean`. Exact-head CI is pending.
