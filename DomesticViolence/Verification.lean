@@ -3086,14 +3086,16 @@ example (f : Section19RegulationMakingFacts)
         f.financeCabinetMemberConsulted) :=
   h hMade
 
-/-- Section 21(2): a legacy application is deemed to be made under the
-Domestic Violence Act only when it originated under the predecessor Act. -/
+/-- Section 21(2): a legacy application is deemed under the DVA only
+when it originated under the predecessor Act and remained pending at DVA
+commencement. -/
 example (f : Section21TransitionSavingsFacts)
     (hLegacy : f.matter = .application ∧
       f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (hPending : f.pendingAtCommencementOfDomesticViolenceAct)
     (h : Section21TransitionSavingsRule f) :
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  h hLegacy.2
+  h ⟨hLegacy.2, hPending⟩
 
 /-- Section 17 penalty ceilings remain maxima and preserve the first versus
 subsequent conviction distinction for section 17(1)(a). -/
