@@ -3642,7 +3642,7 @@ example :
       penalty := ⟨48,true,true,true⟩ } := by
   decide
 
-/-- Original s 17(1)(d) is limited to the s 8(4)(a) affidavit route and
+/-- Original paragraph (d) of the unnumbered s 17 is limited to the s 8(4)(a) affidavit route and
 retains the materiality and wilfulness requirements. -/
 example (f : Section17OriginalFalseStatementFacts)
     (hDate : f.conductDate = ⟨2023,4,13⟩)
