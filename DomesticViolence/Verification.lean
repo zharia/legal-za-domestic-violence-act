@@ -1325,7 +1325,7 @@ example :
             respondentServiceReturnCaptured := False
             complainantServiceReturnsCaptured := False }
         qualificationClerkIdentity := 1
-         forwardingActorClerkIdentity := 2 } := by
+        forwardingActorClerkIdentity := 2 } := by
   simp [Section6ClerkForwardingDefinitionLinkedCompliant,
     Section6FinalOrderAdministrationCompliant, IsDvaClerkOfCourt]
 
@@ -1462,7 +1462,7 @@ example :
           respondentNotifiedOfNewDate := True
           noticeInPrescribedFormAndManner := True }
         qualificationClerkIdentity := 7
-         notificationActorClerkIdentity := 7 } := by
+        notificationActorClerkIdentity := 7 } := by
   simp [Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant,
     Section6DiscretionaryNewDateNoticeCompliant, IsDvaClerkOfCourt]
 
@@ -1547,7 +1547,7 @@ example :
           existingWarrantLostOrDestroyed := False
           clerkIssuesFurtherWarrant := True }
         qualificationClerkIdentity := 7
-         replacementWarrantIssuerClerkIdentity := 7 } := by
+        replacementWarrantIssuerClerkIdentity := 7 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
 
@@ -1565,7 +1565,7 @@ example :
           existingWarrantLostOrDestroyed := True
           clerkIssuesFurtherWarrant := True }
         qualificationClerkIdentity := 7
-         replacementWarrantIssuerClerkIdentity := 7 } := by
+        replacementWarrantIssuerClerkIdentity := 7 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
 
@@ -1583,7 +1583,7 @@ example :
           existingWarrantLostOrDestroyed := False
           clerkIssuesFurtherWarrant := False }
         qualificationClerkIdentity := 1
-         replacementWarrantIssuerClerkIdentity := 2 } := by
+        replacementWarrantIssuerClerkIdentity := 2 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty]
 
@@ -1651,7 +1651,7 @@ example :
           custodyPeriodDeterminedByCourt := False
           returnOnlyByCourtOrder := False }
         qualificationClerkIdentity := 7
-         section9ReferralClerkIdentity := 7 } := by
+        section9ReferralClerkIdentity := 7 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant, IsDvaClerkOfCourt]
 
@@ -1672,7 +1672,7 @@ example :
           custodyPeriodDeterminedByCourt := True
           returnOnlyByCourtOrder := True }
         qualificationClerkIdentity := 1
-         section9ReferralClerkIdentity := 2 } := by
+        section9ReferralClerkIdentity := 2 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant]
 
@@ -1693,7 +1693,7 @@ example :
           custodyPeriodDeterminedByCourt := False
           returnOnlyByCourtOrder := False }
         qualificationClerkIdentity := 7
-         section9ReferralClerkIdentity := 7 } := by
+        section9ReferralClerkIdentity := 7 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant, IsDvaClerkOfCourt]
 
@@ -1721,7 +1721,7 @@ example :
           stationCommanderDeterminesFitnessUnderSection102 := True
           decisionSentToNationalCommissioner := True }
         qualificationClerkIdentity := 7
-         section9NotifierClerkIdentity := 7 } := by
+        section9NotifierClerkIdentity := 7 } := by
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
@@ -1740,7 +1740,7 @@ example :
           stationCommanderDeterminesFitnessUnderSection102 := False
           decisionSentToNationalCommissioner := False }
         qualificationClerkIdentity := 1
-         section9NotifierClerkIdentity := 2 } := by
+        section9NotifierClerkIdentity := 2 } := by
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
