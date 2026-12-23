@@ -190,6 +190,7 @@ structure Section8ReplacementWarrantFacts where
   existingWarrantExecutedAndCancelled : Prop
   existingWarrantLostOrDestroyed : Prop
   clerkIssuesFurtherWarrant : Prop
+  issuerClerkIdentity : Nat
 
 def Section8ReplacementWarrantDuty
     (f : Section8ReplacementWarrantFacts) : Prop :=
@@ -326,6 +327,7 @@ structure Section9CustodyFacts where
   distinctiveIdentificationMarkApplied : Prop
   custodyPeriodDeterminedByCourt : Prop
   returnOnlyByCourtOrder : Prop
+  referralClerkIdentity : Nat
 
 def Section9CustodyCompliant (f : Section9CustodyFacts) : Prop :=
   match f.weaponClass with
@@ -364,6 +366,7 @@ structure Section9FinalOrderFirearmReview where
   stationCommanderDeterminesFirearmAuthorisation : Prop
   stationCommanderDeterminesFitnessUnderSection102 : Prop
   decisionSentToNationalCommissioner : Prop
+  notifierClerkIdentity : Nat
 
 def Section9FinalOrderFirearmReviewDuty
     (f : Section9FinalOrderFirearmReview) : Prop :=
