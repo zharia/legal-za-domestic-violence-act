@@ -512,3 +512,24 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Next action:** obtain independent South African legal interpretation of the enacted cross-reference; then decide whether the model should preserve two literal reference labels, map the costs to the apparent intended operations, or represent both the enacted reference and interpretive mapping as separate data. Do not change the enacted source transcription before that disposition.
 
 **Sources:** source/section-15-exact-gazette-collation.md; source/sections-5b-5c-electronic-communications.md; official Act 14/2021 PDF pp. 34–38 and 54.
+
+
+## U-077 — Section 17(3) cross-reference to section 5B(1)(a)–(d) does not identify the offence paragraphs — OPEN
+
+**Severity:** High  
+**Category:** A1 source discrepancy / B2 cross-provision semantic traceability  
+**Anchors:** DVA s 17(3), substituted by Act 14 of 2021 s 22, GG 45824 printed folio 56; DVA s 5B(1) and s 5B(11), inserted by Act 14 of 2021 s 8, GG 45824 printed pp. 34–38; effective 14 April 2023 under Proclamation R.117 of 2023.
+
+**Observed source facts:**
+- The enacted s 17(3) wording in Act 14/2021 s 22 refers to an offence “referred to in section 5B(1)(a), (b), (c) or (d)”.
+- The official consolidated DVA text updated to GG 48419 reproduces that same s 5B(1) cross-reference.
+- Section 5B(1)(a)–(d) contains the gateway/direction information categories; it does not create the four provider offences.
+- The four electronic communications service provider/employee offences are created by s 5B(11)(a)–(d).
+
+**Issue:** the s 17(3) penalty provision appears to cross-refer to the wrong subsection. The apparent intended target may be s 5B(11)(a)–(d), but that is an interpretation, not the enacted wording. Do not silently substitute s 5B(11) for s 5B(1).
+
+**Formalisation disposition:** `Section17ECSPEnactedReference` records the literal s 17(3) reference to s 5B(1)(a)–(d); `Section5BProviderOffenceReference` separately records the actual offence-creating s 5B(11)(a)–(d) paragraphs. `Section17ECSPOffenceFacts` continues to model the four offence elements by reference to their offence-creating s 5B(11) substance, but the s 17(3) penalty consequence is not asserted to apply automatically across the mismatch. This is an explicit source/interpretation boundary, not a correction.
+
+**Required closure:** independent South African legal interpretation of the enacted cross-reference, with a reasoned determination whether the textual reference is a drafting error, whether a court may read it as s 5B(11), and the consequence for prosecution/penalty application. Preserve both the original Gazette text and the interpreted position if resolved.
+
+**Sources:** `source/section-17-exact-gazette-collation.md`; Act 14/2021 s 8 and s 22, GG 45824; official consolidated DVA s 17(3): https://www.justice.gov.za/legislation/acts/1998-116.pdf.
