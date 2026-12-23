@@ -910,3 +910,6 @@ Added `Section6ReturnDateTrack` to `FinalOrders.lean`; the mandatory-extension f
 ## A1 bounded source-collation closure — section 5(1A) (23 December 2026)
 
 The exact Gazette collation for DVA s 5(1A) is complete as a bounded A1 subtask. `source/section-5-1a-exact-gazette-collation.md` compares Act 55 of 2003 s 19 (GG 26206, printed folio 16), Act 14 of 2021 s 9 (GG 45824, printed folio 28), commencement intervals and the current working transcription. The 2021 whole-section substitution's deletion/insertion boundary is recorded; no discrepancy was found in the current subsection text. This does not close A1, the wider s 5 redline, or the semantic formalisation of the two investigation routes. No Lean code changed.
+
+
+**A1 exact collation increment — s 17(1)(d), Act 15/2023 (23 December 2026):** completed a fresh image-level inspection of GG 50430 printed p. 22 and an exact comparison of Act 15 s 19 with the current DVA s 17(1)(d) transcription. The amendment is paragraph-only; the underlined declaration route is inserted, while the affidavit route and wilfulness/material-respect elements remain. The current text and terminal comma match; effective date is 3 April 2024. See `source/section-17-1d-act15-exact-gazette-collation.md`. This bounded source unit is closed. No Lean code changed; A1 remains open.
