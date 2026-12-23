@@ -440,7 +440,7 @@ try {
     assert.match(detail, /DVA-116-1998-s8-6-v2023-04-14/);
     const enactedText = await page.locator("#detail-content .provision-text").innerText();
     assert.match(enactedText, /lay\s+a charge/i);
-    assert.doesNotMatch(enactedText, /lay a criminal charge/i);
+    assert.equal(enactedText.replace(/\\s+/g, " ").trim(), "(6) Whenever a warrant of arrest is handed to a member of the South African Police Service in terms of subsection (4)(a), the member must inform the complainant of their right to simultaneously lay a charge against the respondent, if applicable, and explain to the complainant how to lay such a charge.");
     await scanAccessibility(page, "section 8 subsection detail history");
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
