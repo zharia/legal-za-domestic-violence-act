@@ -4287,3 +4287,10 @@ No new answer route or FAQ was added. The work is limited to query recognition a
 **Commits:** `ced8bc55d23f1d42ae13f780c12a66bfe7762fce`, `844b7bc7a96bab902dcce9a4c7c2b496bb291620`, `68bc5973670870c45d480911d8bcd0e6d12ae2f3`, `2bfa26d4ce15a7a0e2896b47ccca8ba2bf7a67ac`, `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`.
 
 **Verification:** exact-head Lean workflow [51282263150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282263150) passed on code head `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`: pinned toolchain installation, whitespace validation, proof-hole scan, Lake resolution, full aggregate build and executable model inventory.
+
+
+## Legal-agent site — first-person no-contact breach intent (23 December 2026)
+
+Extended the existing section 8/17 breach route for a first-person account that expressly identifies a no-contact restriction: “My ex keeps contacting me even though the order says no contact.” Added a negative boundary so “My ex keeps contacting me.” alone does not trigger a breach answer. The existing grounded route and its statutory citations are reused; no new route or legal proposition was added.
+
+Commits: `5a8f612936f206627983ecb99199bb6e52023a2a`, `422dff3a2594ce9397a04ecb5219fb34d7c9b02d`, `04e29b0185d9d44ffcbbfba14bdd0cd50492cef4`, `3ee8868bcf808e9f841caaecb0aa5456b3ccf6b0`. Exact-head Pages run [51283684496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283684496) was queued when this note was written; deployment is not claimed until its final result is confirmed. Full details are in [the site progress record](assistant/SITE_PROGRESS_2026-12-23.md).
