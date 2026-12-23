@@ -1469,11 +1469,11 @@ example (application : Section4AApplicationFacts)
   refine ⟨hApplication, ?_⟩
   exact ⟨
     { id := 51, kind := .house, usedAsNaturalPersonResidence := True },
-    rfl, True,
+    rfl, True.intro,
     { complainant := 11, respondent := 22, residenceId := 51,
       shared := True, complainantUsesResidence := True,
       complainantExclusivePart := False },
-    rfl, rfl, rfl, rfl, True⟩
+    rfl, rfl, rfl, rfl, True.intro⟩
 
 example (application : Section4AApplicationFacts) :
     ¬ Section4AResidenceDefinitionLinkedCompliant
