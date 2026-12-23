@@ -232,7 +232,7 @@ export async function createSearchClient(corpus, index) {
         for (const [id, provision] of provisions) {
           const exactReference = reference.includes("(")
             ? provisionReferenceLabels(provision).has(reference)
-            : provision.logical_id.endsWith(`-s${reference}`);
+            : provision.logical_id.toLowerCase().endsWith(`-s${reference}`);
           if (exactReference) add(id, "path", 100, "exact-section-reference (+100.00)");
         }
       }
