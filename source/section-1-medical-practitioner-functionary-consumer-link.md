@@ -37,4 +37,4 @@ The existing social-worker, educator, care-giver, health-care-personnel, public-
 
 Registration, identity and occupational facts remain evidence inputs. The model does not establish that a real person is registered, nor does it formalise the Health Professions Act generally. This closes one A5 definition-to-use gap only; the 52-term consumer reconciliation, incorporated-enactment version intervals, historical definitions, A1/A2 source work and A3 commencement qualification remain open.
 
-Exact-head CI: pending for regression commit `c735be88764742b738b4855c5f85fd62bde9d533`.
+Initial exact-head run 51370672968 reached the executable Verification build but exposed a namespace-closure error in the newly appended regression block; the Lean build stopped at Verification. The regression block was placed inside the intended namespace and the corrected code head is `4149c0e8eea8491f93d6d745e4d88a77c5005f8d`. Exact-head CI is pending.
