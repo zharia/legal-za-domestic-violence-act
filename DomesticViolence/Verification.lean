@@ -2751,6 +2751,31 @@ example :
         attendeeExcludedByCourtInInterestsOfJustice := False } := by
   simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
 
+/-- Section 11(1)(a) negative: a purported complainant support attendee
+cannot be counted as a support person when the attendance record contains
+zero complainant support persons. The attendee is part of the capped set. -/
+example :
+    ¬ Section11AttendancePermitted
+      { attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := some .complainant
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False } := by
+  simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
+
+/-- Section 11(1)(a) negative: the same non-empty-set boundary applies to
+the respondent's support-person allowance. -/
+example :
+    ¬ Section11AttendancePermitted
+      { attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := some .respondent
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False } := by
+  simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
+
 /-- Section 11(1)(b): subsection (1)(a) does not limit an independently
 existing power to hear proceedings in camera. -/
 example :
