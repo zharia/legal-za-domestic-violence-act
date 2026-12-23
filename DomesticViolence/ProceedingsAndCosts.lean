@@ -298,4 +298,97 @@ theorem section13_financial_assistance_requires_both_party_classes
     f.complainantWithoutMeansCoveredForAnyActService ∧
       f.respondentWithoutMeansCoveredForAnyActService := h
 
+
+/-! ## Section 12 — territorial jurisdiction and national enforceability
+
+The statutory jurisdictional gateways are modelled as alternative territorial
+connections, not cumulative requirements. The duration of a connection is
+recorded so that the express absence of a minimum period is testable; it is
+deliberately not used as a jurisdictional threshold.
+-/
+
+/-- The territorial bases expressly listed in section 12(1)(a) and (b). -/
+inductive Section12TerritorialBasis
+  | residencePermanent
+  | residenceTemporary
+  | study
+  | carriesOnBusiness
+  | employment
+  deriving DecidableEq, Repr
+
+/-- The party whose territorial connection supplies the jurisdictional
+gateway. The cause-of-action gateway is represented separately. -/
+inductive Section12ConnectedParty
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+abbrev Section12Area := Nat
+
+structure Section12TerritorialConnection where
+  party : Section12ConnectedParty
+  basis : Section12TerritorialBasis
+  area : Section12Area
+  durationDays : Nat
+  deriving DecidableEq, Repr
+
+structure Section12JurisdictionFacts where
+  courtArea : Section12Area
+  territorialConnections : List Section12TerritorialConnection
+  causeOfActionArea : Section12Area
+
+/-- Section 12(1): a court has jurisdiction if its area is the area of at
+least one listed complainant/respondent connection, or the cause of action
+arose there. These are alternative, not cumulative, gateways. -/
+def Section12HasTerritorialJurisdiction
+    (f : Section12JurisdictionFacts) : Prop :=
+  (∃ connection, connection ∈ f.territorialConnections ∧
+    connection.area = f.courtArea) ∨
+  f.causeOfActionArea = f.courtArea
+
+theorem section12_connection_gateway_suffices
+    (f : Section12JurisdictionFacts)
+    (connection : Section12TerritorialConnection)
+    (hMember : connection ∈ f.territorialConnections)
+    (hArea : connection.area = f.courtArea) :
+    Section12HasTerritorialJurisdiction f :=
+  Or.inl ⟨connection, hMember, hArea⟩
+
+theorem section12_cause_of_action_gateway_suffices
+    (f : Section12JurisdictionFacts)
+    (hArea : f.causeOfActionArea = f.courtArea) :
+    Section12HasTerritorialJurisdiction f :=
+  Or.inr hArea
+
+/-- Section 12(2): no minimum period is required for the subsection (1)(a)
+or (b) connections. In particular, a connection recorded with zero elapsed
+days remains a qualifying territorial gateway. -/
+theorem section12_no_minimum_period
+    (f : Section12JurisdictionFacts)
+    (connection : Section12TerritorialConnection)
+    (hMember : connection ∈ f.territorialConnections)
+    (hZeroDuration : connection.durationDays = 0)
+    (hArea : connection.area = f.courtArea) :
+    Section12HasTerritorialJurisdiction f := by
+  exact section12_connection_gateway_suffices f connection hMember hArea
+
+/-- Section 12(3): a protection order granted under the Act is enforceable
+throughout the Republic. This nationwide enforcement rule is distinct from
+the territorial jurisdictional test for the court that grants the order. -/
+structure Section12NationalEnforceabilityFacts where
+  protectionOrderGrantedUnderAct : Prop
+  enforceableThroughoutRepublic : Prop
+
+def Section12NationalEnforceabilityDuty
+    (f : Section12NationalEnforceabilityFacts) : Prop :=
+  f.protectionOrderGrantedUnderAct →
+    f.enforceableThroughoutRepublic
+
+theorem section12_order_is_nationally_enforceable
+    (f : Section12NationalEnforceabilityFacts)
+    (h : Section12NationalEnforceabilityDuty f)
+    (hGranted : f.protectionOrderGrantedUnderAct) :
+    f.enforceableThroughoutRepublic :=
+  h hGranted
+
 end DomesticViolenceAct
