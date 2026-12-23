@@ -136,3 +136,8 @@ The new pending-at-commencement condition required updating every legacy regress
 ### Section 21/22 verification closure for this increment
 
 The corrected code head `453ef51d753d3fab57f4875a773ac75e8c5f2542` passed exact-head workflow [51394740990](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51394740990), including Lean build and executable inventory. Section 21(2) now has both predecessor-Act origin and pending-at-commencement conditions; tests cover each saved class and both negative boundaries. Section 22's short title and commencement gateway branches are tested. The s 21/22 narrow code increment is verified; full source and legal review remain open.
+
+
+## B1 nested-source-unit extraction — 23 December 2026
+
+The first B1 snapshot (589 labelled candidates, no hierarchy) is now supplemented by `source/b1-nested-source-unit-register-2026-12-23.md`. A fresh pass over the current 3 April 2024 comparison transcription identifies 35 Act components, 52 section 1 definition parents and 590 labelled source-unit candidates; three compound cross-reference continuations are excluded. Provisional parent locators are generated and ten repeated candidate-path groups are explicitly flagged for manual hierarchy review. The 589-to-590 difference against the earlier snapshot is unresolved and must be reconciled. Preamble unnumbered clauses and Schedule table rows still need explicit source units. **B1 remains OPEN:** no legal-effect disposition, authoritative paragraph locator, semantic model, test or review status is inferred from this structural extraction.
