@@ -6,6 +6,18 @@ namespace DomesticViolenceAct
 def IsCareGiver (ageInYears : Nat) (meetsDailyNeeds substantialContact : Prop) : Prop :=
   18 < ageInYears ∧ (meetsDailyNeeds ∨ substantialContact)
 
+
+/-- Typed evidence for the DVA care-giver definition, preserving the
+strictly-over-eighteen threshold and alternative care/contact limbs. -/
+structure CareGiverQualification where
+  ageInYears : Nat
+  responsibleForDailyNeeds : Prop
+  substantialContactWithProtectedPerson : Prop
+
+def IsDvaCareGiver (c : CareGiverQualification) : Prop :=
+  IsCareGiver c.ageInYears
+    c.responsibleForDailyNeeds c.substantialContactWithProtectedPerson
+
 /-- The Act imports the definition of older person from external legislation. -/
 structure OlderPersonStatus where
   qualifiesUnderOlderPersonsAct : Prop
