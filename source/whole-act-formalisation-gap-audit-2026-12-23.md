@@ -156,3 +156,8 @@ The B1 unnumbered-unit pass exposed a stray standalone “S” between the Pream
 ### B1 unnumbered Preamble and Schedule units identified — 23 December 2026
 
 Added `source/b1-preamble-and-schedule-source-units-2026-12-23.md`: 17 long-title/Preamble/enacting units (6 recognitions, 2 constitutional regards, 4 international regards, 3 purposes, long title and enacting formula), the Arrangement of Sections index as non-operative structure, four Schedule parent enactment rows and five operative Schedule amendment units. Candidate Lean anchors map to `Preamble.lean` and the five Schedule interfaces. The stray standalone “S” between Preamble and purpose in the comparison text was identified from the original Gazette image as marginal line number 5 and removed; all B1 line locators were regenerated. This closes structural identification only; primary-source/legal-effect review remains open.
+
+
+## B2 declaration-level mapping increment — 23 December 2026
+
+The B2 crosswalk has been rebuilt from the exact 93 entries in `DomesticViolence/WholeAct.lean`, correcting an ordinal shift that had omitted s 6A(1) and s 6A(2)–(3) at the AR-048/049 positions. The current register maps AR-001–AR-074 to candidate declarations/proofs, with AR-004 and AR-006 explicitly partial because report-specific actor/identity links remain absent; AR-075–AR-093 remain unassessed. The B1 source-unit ID join is still open. The s 17(4) offence identity correction (AR-007) passed exact-head CI run 51400283767 for code head `d340bcafb434ad9edf373dc670d746c1d23685ae`. See `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
