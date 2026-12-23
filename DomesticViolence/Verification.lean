@@ -1359,7 +1359,7 @@ example :
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := False
         noticeInPrescribedFormAndManner := True
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1373,7 +1373,7 @@ example :
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := True
         noticeInPrescribedFormAndManner := True
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1388,7 +1388,7 @@ example :
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := False
         noticeInPrescribedFormAndManner := True
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1403,7 +1403,7 @@ example :
         complainantNotifiedOfExtendedDate := False
         respondentNotifiedOfExtendedDate := False
         noticeInPrescribedFormAndManner := False
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1427,7 +1427,7 @@ example :
         complainantNotifiedOfNewDate := True
         respondentNotifiedOfNewDate := True
         noticeInPrescribedFormAndManner := True
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
@@ -1442,7 +1442,7 @@ example :
         complainantNotifiedOfNewDate := False
         respondentNotifiedOfNewDate := False
         noticeInPrescribedFormAndManner := False
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
@@ -1456,7 +1456,7 @@ example :
         complainantNotifiedOfNewDate := True
         respondentNotifiedOfNewDate := False
         noticeInPrescribedFormAndManner := True
-         notificationClerkIdentity := 0
+        notificationClerkIdentity := 0
       } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
