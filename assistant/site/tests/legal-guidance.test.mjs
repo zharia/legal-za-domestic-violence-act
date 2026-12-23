@@ -20,6 +20,8 @@ test("missed court-date questions receive urgent triage and role-specific DVA re
     "I forgot my court date for a protection order hearing.",
     "I could not attend the return date for my domestic violence protection order.",
     "What happens if I did not attend court on the return date?",
+    "What happens if I don't attend court?",
+    "I don't know if I missed my court date.",
     "I am the respondent and missed the protection order hearing.",
     "I am the complainant and missed my court date.",
     "Both of us missed the return date for the protection order.",
@@ -49,6 +51,7 @@ test("future or explicitly negated court-date concerns do not trigger missed-dat
     "I don't want to miss my court date. What should I bring?",
     "I have not missed my court date; what should I bring?",
     "I didn't miss my court date.",
+    "I never want to miss my court date.",
     "How can I avoid missing my court hearing?",
   ]) {
     assert.equal(buildLegalGuidance(question, corpus), null, question);
