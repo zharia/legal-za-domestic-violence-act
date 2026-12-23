@@ -226,3 +226,7 @@ Chromium acceptance checks the distinction between a primary-official source cla
 ## Provision-level source navigation
 
 The provision reader presents a provision-specific Gazette/instrument locator separately from the linked instrument records and makes recorded repository evidence paths directly navigable. Instrument-level evidence paths are also linked individually. Missing metadata remains explicit. These links expose existing corpus records; they do not certify source completeness, legal correctness or currentness.
+
+## Temporal-boundary visibility
+
+The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, only 3 of 37 provision units have a known effective-from date and none has an established effective-to date. This is not a currentness certification.
