@@ -10580,6 +10580,12 @@ example (f : ScheduleFirearmsDisqualificationFacts)
     (h : ScheduleFirearmsDisqualificationGround f) :
     f.orderIssuedAgainstPerson := h
 
+/-- FCA Schedule 2 item 7(e): no order against the person means this
+Schedule disqualification ground is not established. -/
+example (f : ScheduleFirearmsDisqualificationFacts)
+    (hNoOrder : ¬ f.orderIssuedAgainstPerson) :
+    ¬ ScheduleFirearmsDisqualificationGround f := hNoOrder
+
 /-- FCA Schedule 2 item 7(e): the model admits only the two order sources
 named by the DVA Schedule. -/
 example (f : ScheduleFirearmsDisqualificationFacts) :
@@ -10595,6 +10601,14 @@ example (f : ScheduleCPASection40Facts)
     ¬ ScheduleCPASection40Ground f := by
   intro h
   exact hWrongActor h.2.1
+
+/-- CPA s 40(1)(q): an unmade or unsupported reasonable-suspicion
+determination cannot satisfy the amended arrest ground. -/
+example (f : ScheduleCPASection40Facts)
+    (hNoDetermination : ¬ f.reasonableSuspicionAssessment.Determined) :
+    ¬ ScheduleCPASection40Ground f := by
+  intro h
+  exact hNoDetermination h.1
 
 /-- CPA s 40(1)(q): a suspected act outside the DVA definition cannot
 satisfy the Schedule ground, even if it is an offence. -/
@@ -10680,6 +10694,15 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
     ¬ ScheduleSuperiorCourtsActProceedingPermitted f := by
   intro h
   exact hNotDVA (h.1 hProcess)
+
+/-- Superior Courts Act s 47(1): serving a civil subpoena on a judge without
+the specified consent cannot satisfy the Schedule interface. -/
+example (f : ScheduleSuperiorCourtsActSection47Facts)
+    (hNoConsent : ¬ f.requiredHeadOfCourtOrChiefJusticeConsentObtained)
+    (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge) :
+    ¬ ScheduleSuperiorCourtsActProceedingPermitted f := by
+  intro h
+  exact hNoConsent (h.2 hSubpoena)
 
 end DomesticViolenceAct
 
