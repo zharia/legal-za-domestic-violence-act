@@ -237,5 +237,40 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_sections_18a_and_18b_have_insertion_and_commencement_links(self):
+        for suffix in ("18A", "18B"):
+            with self.subTest(section=suffix):
+                provision = next(
+                    item for item in CORPUS["provisions"]
+                    if item["logical_id"].endswith("s" + suffix)
+                )
+                self.assertEqual(
+                    provision["id"],
+                    "DVA-116-1998-s" + suffix + "-v2023-04-14",
+                )
+                self.assertEqual(
+                    provision["legal_operation"]["authority_source_id"],
+                    "DVA-AA-14-2021-S24",
+                )
+                self.assertEqual(
+                    provision["temporal_status"]["effective_from"],
+                    "2023-04-14",
+                )
+                event = next(
+                    event for event in CORPUS["legal_events"]
+                    if event["provision_id"] == provision["id"]
+                )
+                self.assertEqual(event["event_type"], "commencement")
+                self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+                self.assertTrue(any("secondary consolidated transcription" in note
+                                    for note in provision["limitations"]))
+        source = next(
+            item for item in CORPUS["sources"]
+            if item["id"] == "DVA-AA-14-2021-S24"
+        )
+        self.assertEqual(source["source_review_status"], "source_text_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
