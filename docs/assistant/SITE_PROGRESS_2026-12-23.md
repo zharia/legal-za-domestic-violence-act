@@ -510,3 +510,11 @@ Browser acceptance now checks the section 2A source record's primary-official cl
 - `3cda1927ef64433628b750886593d02f6fc59c96` — Chromium assertions for distinct authority, review status and locator visibility.
 
 The exact-head Pages workflow for these commits must pass validation/build, Chromium acceptance and Pages deployment before this increment is called deployed. The corpus remains experimental, not independently legally reviewed and not certified as current. No Lean formalisation or legal source-reconciliation artefacts were changed.
+
+### Follow-up edge-case correction
+
+A final branch review found that a provision with declared source IDs but zero resolvable source records entered the existing “no linked source” branch before the unresolved-reference count was shown. The reader now reports both facts: no source record is available, and the declared references could not be resolved. The mixed case (some resolved, some unresolved) continues to show the unresolved count alongside the available records.
+
+- `2c5b563780752681dbc3989b5319abb6e78aa469` — cover the zero-resolved-source edge case.
+
+This correction is included in the exact-head CI gate; no deployment claim is made until that gate succeeds.
