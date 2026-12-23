@@ -90,6 +90,61 @@ class CorpusValidationTests(unittest.TestCase):
             for error in validate_data(SCHEMA, corpus)
         ))
 
+    def test_publication_commencement_is_supported(self):
+        corpus = copy.deepcopy(CORPUS)
+        provision = next(
+            item for item in corpus["provisions"]
+            if item["logical_id"].endswith("s19A")
+        )
+        provision["legal_operation"] = {
+            "operation": "insert",
+            "authority_source_id": "DVA-AA-14-2021",
+            "effective_from": "2022-01-28",
+            "effective_from_status": "known",
+        }
+        provision["source_ids"].append("DVA-AA-14-2021")
+        provision["temporal_status"]["effective_from"] = "2022-01-28"
+        provision["temporal_status"]["effective_from_status"] = "known"
+        corpus["legal_events"].append({
+            "id": "DVA-EVENT-S19A-PUBLICATION-2022-01-28",
+            "provision_id": provision["id"],
+            "event_type": "publication_commencement",
+            "effective_on": "2022-01-28",
+            "authority_source_id": "DVA-AA-14-2021",
+            "enacted_source_id": "DVA-AA-14-2021",
+            "description": "Act 14 of 2021 section 28(2) brought section 19A into force on publication.",
+        })
+        self.assertEqual(validate_data(SCHEMA, corpus), [])
+
+    def test_publication_commencement_must_match_publication_date(self):
+        corpus = copy.deepcopy(CORPUS)
+        provision = next(
+            item for item in corpus["provisions"]
+            if item["logical_id"].endswith("s19A")
+        )
+        provision["legal_operation"] = {
+            "operation": "insert",
+            "authority_source_id": "DVA-AA-14-2021",
+            "effective_from": "2022-01-29",
+            "effective_from_status": "known",
+        }
+        provision["source_ids"].append("DVA-AA-14-2021")
+        provision["temporal_status"]["effective_from"] = "2022-01-29"
+        provision["temporal_status"]["effective_from_status"] = "known"
+        corpus["legal_events"].append({
+            "id": "DVA-EVENT-S19A-PUBLICATION-INVALID",
+            "provision_id": provision["id"],
+            "event_type": "publication_commencement",
+            "effective_on": "2022-01-29",
+            "authority_source_id": "DVA-AA-14-2021",
+            "enacted_source_id": "DVA-AA-14-2021",
+            "description": "Invalid date must be rejected.",
+        })
+        self.assertTrue(any(
+            "publication commencement date must match" in error
+            for error in validate_data(SCHEMA, corpus)
+        ))
+
     def test_commencement_event_must_match_effective_date(self):
         corpus = copy.deepcopy(CORPUS)
         corpus["legal_events"][0]["effective_on"] = "2024-01-01"
