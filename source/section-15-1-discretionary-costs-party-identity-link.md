@@ -2,7 +2,7 @@
 
 **Date:** 23 December 2026  
 **Branch:** `main`  
-**Status:** Implemented; exact-head Lean CI pending at time of this record.
+**Status:** Implemented; included in successful exact-head Lean CI run [51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633), against main/code head `dc0172f7a271eb1d2675cc1d71d848a068ab6273`. Earlier CI failures were caused by a separate s 13(2) beneficiary proof; the corrected proof passed in this exact-head run. This does not close all of s 15 or resolve U-076.nted; exact-head Lean CI pending at time of this record.
 
 ## Statutory rule modelled
 
