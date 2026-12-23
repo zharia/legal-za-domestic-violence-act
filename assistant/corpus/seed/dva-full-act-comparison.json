@@ -1813,6 +1813,15 @@
       "authority_source_id": "DVA-PROC-97",
       "enacted_source_id": "DVA-116-1998-S10-3",
       "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 10(3), into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S10-1-2-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s10-1-2-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S16",
+      "description": "Proclamation R.117 of 2023 brought the section 16 substitution of DVA section 10(1) and (2) into force on 14 April 2023."
     }
   ]
 }
