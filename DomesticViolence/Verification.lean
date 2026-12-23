@@ -5636,8 +5636,8 @@ example :
 
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
-  simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
+  unfold Section8BreachResponseCompliant
+  simp [OpenTexturedDecisionMaker, Section8HarmAssessmentOutcome]
 
 /-- Section 8(4)(c) negative regression: handing over the prescribed
 notice without doing so immediately is not compliant. -/
@@ -9983,7 +9983,6 @@ example :
         section17_1_aChargeSpecified := False
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
-  by
   intro hCompliant
   have hActor : OpenTexturedDecisionMaker.applicant =
       OpenTexturedDecisionMaker.sapsMember :=
