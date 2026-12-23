@@ -642,3 +642,8 @@ A review of the existing A1 master collation ledger and `source/sections-18a-18b
 ## Section 15 source-linked version added — 23 December 2026
 
 DVA s 15 is now represented as a whole-section substitution under Act 14 of 2021 s 20, with a provision-specific version ID, primary insertion authority, separate Proclamation R.117 commencement event (14 April 2023), and source locator to printed folio 54. The corpus links the existing `source/section-15-exact-gazette-collation.md`, which checks the complete replacement wording against the official Gazette text and current transcription and finds no operative-wording discrepancy. That collation relies on existing page-image coverage and does not claim fresh page-image inspection. Added corpus and browser acceptance tests for source, temporal and reader presentation. The corpus now has eleven provision-specific commencement records; 26 of 37 units remain unknown/not-applicable (one descriptive unit, s 6A, and 24 other substantive/structural units).
+
+
+### Section 15 test assertion correction
+
+The first corpus validation run for the section 15 version failed only because the new test expected the phrase “no fresh page-image inspection”, while the actual limitation correctly states “does not claim fresh page-image inspection”. The corpus wording was retained; the corpus and browser assertions were aligned to the explicit wording. No source or legal-event data changed.
