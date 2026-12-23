@@ -388,6 +388,10 @@ try {
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     assert.deepEqual(await page.locator("#results .result h3").allInnerTexts(), firstIds);
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("a the an and of");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .no-results").waitFor();
+    assert.match(await page.locator("#warnings").innerText(), /only common words/i);
   });
 
   await check("deterministic search continues offline after initial load", async () => {
