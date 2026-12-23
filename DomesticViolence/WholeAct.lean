@@ -503,7 +503,8 @@ def Section5ClerkDefinitionLinkedCompliant
   Section5PostRespondentServiceCompliant link.respondentService ∧
   Section5PoliceForwardingCompliant link.policeForwarding
 
-/-- Section 8(3): the clerk who issues a second or further warrant
+/-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
+Section 8(3): the clerk who issues a second or further warrant
 must satisfy the section 1 clerk/assistant-clerk definition. The identity
 gate activates only when the prescribed affidavit and protective-need
 statement are filed and the existing warrant has been executed and
@@ -511,7 +512,8 @@ cancelled, or lost or destroyed. -/
 structure Section8ReplacementWarrantClerkDefinitionLink where
   qualification : ClerkQualification
   facts : Section8ReplacementWarrantFacts
-  sameClerkAsSection8_3Issuer : Prop
+  qualificationClerkIdentity : Nat
+  replacementWarrantIssuerClerkIdentity : Nat
 
 def Section8ReplacementWarrantClerkDefinitionLinkedCompliant
     (link : Section8ReplacementWarrantClerkDefinitionLink) : Prop :=
@@ -520,7 +522,7 @@ def Section8ReplacementWarrantClerkDefinitionLinkedCompliant
       link.facts.statesWarrantRequiredForProtection ∧
       (link.facts.existingWarrantExecutedAndCancelled ∨
         link.facts.existingWarrantLostOrDestroyed)) →
-      (link.sameClerkAsSection8_3Issuer ∧
+      (link.qualificationClerkIdentity = link.replacementWarrantIssuerClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section8_replacement_warrant_requires_statutory_clerk
@@ -535,7 +537,8 @@ theorem section8_replacement_warrant_requires_statutory_clerk
   (h.2 hTrigger).2
 
 
-/-- Section 9(2): for a weapon within paragraph (a) of the statutory
+/-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
+Section 9(2): for a weapon within paragraph (a) of the statutory
 weapon definition, the court directs the clerk to refer the evidentiary
 record to the station commander. The actor link is conditional on that
 weapon class; it does not impose the firearm/arm referral route on other
@@ -543,30 +546,33 @@ weapons. -/
 structure Section9CustodyClerkDefinitionLink where
   qualification : ClerkQualification
   custody : Section9CustodyFacts
-  sameClerkAsSection9_2Referral : Prop
+  qualificationClerkIdentity : Nat
+  section9ReferralClerkIdentity : Nat
 
 def Section9CustodyClerkDefinitionLinkedCompliant
     (link : Section9CustodyClerkDefinitionLink) : Prop :=
   Section9CustodyCompliant link.custody ∧
     match link.custody.weaponClass with
     | .firearmOrArmUnderFirearmsControlAct =>
-        link.sameClerkAsSection9_2Referral ∧
+        link.qualificationClerkIdentity = link.section9ReferralClerkIdentity ∧
           IsDvaClerkOfCourt link.qualification
     | .otherWeapon => True
 
-/-- Section 9(4)(a): after a final protection order, the clerk's notice to
+/-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
+Section 9(4)(a): after a final protection order, the clerk's notice to
 the station commander and National Commissioner must be both timely and in
 the prescribed manner, and attributable to a qualified statutory clerk. -/
 structure Section9FinalOrderClerkDefinitionLink where
   qualification : ClerkQualification
   review : Section9FinalOrderFirearmReview
-  sameClerkAsSection9_4Notifier : Prop
+  qualificationClerkIdentity : Nat
+  section9NotifierClerkIdentity : Nat
 
 def Section9FinalOrderClerkDefinitionLinkedCompliant
     (link : Section9FinalOrderClerkDefinitionLink) : Prop :=
   Section9FinalOrderFirearmReviewDuty link.review ∧
     (link.review.finalProtectionOrderIssued →
-      (link.sameClerkAsSection9_4Notifier ∧
+      (link.qualificationClerkIdentity = link.section9NotifierClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section9_custody_clerk_route_requires_statutory_qualification
@@ -578,7 +584,7 @@ theorem section9_custody_clerk_route_requires_statutory_qualification
   cases hClass : link.custody.weaponClass with
   | firearmOrArmUnderFirearmsControlAct =>
       have hQualified :
-          link.sameClerkAsSection9_2Referral ∧
+          link.qualificationClerkIdentity = link.section9ReferralClerkIdentity ∧
             IsDvaClerkOfCourt link.qualification := by
         simpa [hClass] using h.2
       exact hQualified.2
@@ -838,7 +844,8 @@ theorem section6_final_order_service_complainant_peace_officer_qualified_and_ide
   h.2.2.2.2.2.2.2 hPeaceOfficer
 
 
-/-- Section 6(6)(a): the clerk responsible for immediately forwarding
+/-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
+Section 6(6)(a): the clerk responsible for immediately forwarding
 certified copies of the final order and original warrant to the complainant's
 chosen police station must satisfy the section 1 clerk/assistant-clerk
 qualification. This is distinct from party service and from repository
@@ -846,13 +853,14 @@ capture under s 6(6)(b). -/
 structure Section6ClerkForwardingDefinitionLink where
   qualification : ClerkQualification
   administration : Section6FinalOrderAdministration
-  sameQualifiedClerkPerformsForwarding : Prop
+  qualificationClerkIdentity : Nat
+  forwardingActorClerkIdentity : Nat
 
 def Section6ClerkForwardingDefinitionLinkedCompliant
     (link : Section6ClerkForwardingDefinitionLink) : Prop :=
   Section6FinalOrderAdministrationCompliant link.administration ∧
     (link.administration.finalOrderIssued →
-      (link.sameQualifiedClerkPerformsForwarding ∧
+      (link.qualificationClerkIdentity = link.forwardingActorClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification ∧
         link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation))
 
@@ -867,24 +875,26 @@ theorem section6_clerk_forwarding_is_linked_to_issued_final_order
     (link : Section6ClerkForwardingDefinitionLink)
     (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
     (hIssued : link.administration.finalOrderIssued) :
-    link.sameQualifiedClerkPerformsForwarding ∧
+    link.qualificationClerkIdentity = link.forwardingActorClerkIdentity ∧
       link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
   ⟨(h.2 hIssued).1, (h.2 hIssued).2.2⟩
 
 
-/-- Section 6(2A)(a): the clerk who notifies the complainant
+/-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
+Section 6(2A)(a): the clerk who notifies the complainant
 (and, where both parties were absent, the respondent) of the extended
 interim-order return date must satisfy the section 1 clerk definition. -/
 structure Section6MandatoryExtensionClerkDefinitionLink where
   qualification : ClerkQualification
   facts : Section6MandatoryExtensionNoticeFacts
-  sameQualifiedClerkPerformsNotification : Prop
+  qualificationClerkIdentity : Nat
+  notificationActorClerkIdentity : Nat
 
 def Section6MandatoryExtensionClerkDefinitionLinkedCompliant
     (link : Section6MandatoryExtensionClerkDefinitionLink) : Prop :=
   Section6MandatoryExtensionNoticeCompliant link.facts ∧
     (¬ link.facts.complainantAppeared →
-      (link.sameQualifiedClerkPerformsNotification ∧
+      (link.qualificationClerkIdentity = link.notificationActorClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section6_mandatory_extension_notice_requires_qualified_clerk
@@ -900,13 +910,14 @@ No clerk-notification gate is imposed on the discharge branch. -/
 structure Section6DiscretionaryNewDateClerkDefinitionLink where
   qualification : ClerkQualification
   facts : Section6DiscretionaryNewDateNoticeFacts
-  sameQualifiedClerkPerformsNotification : Prop
+  qualificationClerkIdentity : Nat
+  notificationActorClerkIdentity : Nat
 
 def Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant
     (link : Section6DiscretionaryNewDateClerkDefinitionLink) : Prop :=
   Section6DiscretionaryNewDateNoticeCompliant link.facts ∧
     (link.facts.disposition = some .newReturnDateForOralEvidence →
-      (link.sameQualifiedClerkPerformsNotification ∧
+      (link.qualificationClerkIdentity = link.notificationActorClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section6_new_return_date_notice_requires_qualified_clerk
