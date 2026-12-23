@@ -147,3 +147,11 @@ The recipient alternatives in s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c) are operati
 The new `ReportRecipientQualification` sum requires either `SocialWorkerQualification` / `IsDvaSocialWorker` or `SAPSMemberQualification` / `IsDvaSAPSMember`, matching the selected recipient constructor. `ReportRecipientDefinitionLink` requires an explicit identity token equal to the optional recipient identity on the facts. `Section2ARecipientDefinitionLinkedCompliant` and `Section2BRecipientDefinitionLinkedCompliant` preserve their separate base reporting predicates and add the recipient qualification link. Missing identity evidence cannot pass.
 
 Exact-head CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act). Regressions cover both valid recipient classes, unqualified alternatives, mismatched constructor, identity mismatch and missing identity. This is not proof of actual recipient identity, professional registration or SAPS membership; those remain evidence inputs.
+
+## Member of the South African Police Service — section 8(6) warrant recipient — 23 December 2026
+
+Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member receiving the warrant under s 8(4)(a) to inform the complainant of the right to lay a charge, if applicable, and explain how to do so. This is a defined-term actor use, distinct from the report-recipient alternatives in ss 2A and 2B.
+
+`Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
+
+**Residual uses:** this link does not close the separate SAPS-member roles in s 8(4)–(5), s 9 or other provisions. Actual SAPS membership and the handover identity remain evidence inputs.
