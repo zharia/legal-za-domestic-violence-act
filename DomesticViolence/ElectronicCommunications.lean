@@ -179,7 +179,8 @@ structure Section5BRespondentNotification where
 
 def Section5BRespondentNotificationCompliant
     (f : Section5BRespondentNotification) : Prop :=
-  f.respondentNotifiedAtHour ≤ f.informationFurnishedToCourtAtHour + 48 ∧
+  f.informationFurnishedToCourtAtHour ≤ f.respondentNotifiedAtHour ∧
+    f.respondentNotifiedAtHour ≤ f.informationFurnishedToCourtAtHour + 48 ∧
     f.electronicCommunicationUsed ∧
     f.informationProvidedToCourtDisclosed ∧
     f.directionReferenceNumberIncluded ∧ f.issuingCourtAddressIncluded
