@@ -1490,3 +1490,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “residence” consumer increment — s 4A (23 Dec 2026):** added `Section4AResidenceDefinitionLink` for the application and `Section4ANoticeResidenceDefinitionLink` for the court's notice gateway. Both require typed qualifying residence evidence and the same complainant/respondent relation; the notice link is tied to the sworn-information record. s 3A and the s 1 domestic-relationship shared/formerly-shared-residence consumer remain open. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. Exact-head CI pending.
+
+
+**A5 “residence” consumer increment — s 3A (23 Dec 2026):** the s 3A(1) private-residence gateway now requires evidence of (i) a place qualifying under s 1 “residence”, (ii) the distinct private-residence character, and (iii) the potential information-holder at that same place. A defined residence is not presumed private. Positive and negative regressions added; exact-head CI pending. See `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. Other definition consumers and the Act-wide A5 reconciliation remain open.
