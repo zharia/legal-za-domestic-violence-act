@@ -1517,3 +1517,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **Section 10 applicant-role consistency (23 Dec 2026):** the role in the written s 10(1) application is now linked to the s 10(2) merits flag. This preserves the complainant-only free-and-voluntary proviso and prevents either evasion or over-imposition on a respondent applicant. Positive complainant/respondent cases and mismatch rejection passed exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812). See source/section-10-application-merits-role-link-2026-12-23.md.
+
+
+**A5 “court” definition increment — s 12 (23 Dec 2026):** added district identity to the defined court qualification and linked it to s 12 territorial jurisdiction. A valid Magistrates' Court for the same district is required; wrong-district and non-Magistrates' Court cases are rejected. Exact-head CI passed [51420705037](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51420705037). This closes s 12 only; other judicial decision/power consumers remain open.
