@@ -562,22 +562,21 @@ theorem section11_amended_direction_covers_nonfurther_information
     (hDirection : f.courtDirectionProhibitsInformation)
     (hInterests : f.interestsOfJustice)
     (hPublication : f.publicationOccurs)
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
     (hNotExempt : ¬ (f.bonaFideLawReport ∧
       ¬ f.lawReportIdentifiesPartyOrWitness)) :
-    Section11VersionedPublicationProhibited f := by
+    Section11VersionedPublicationProhibited f ∧
+      ¬ f.informationIsFurtherToIdentityProhibition := by
   have hNotBefore : ¬ Section11DateBefore f.publicationDate ⟨2023,4,14⟩ := by
     unfold Section11DateBefore
     rw [hDate]
     decide
-  exact Or.inr ⟨hDirection, hInterests, hPublication, hNotExempt,
-    Or.inl hNotBefore⟩
+  exact ⟨Or.inr ⟨hDirection, hInterests, hPublication, hNotExempt,
+    Or.inl hNotBefore⟩, hNotFurther⟩
 
 theorem section11_bona_fide_nonidentifying_law_report_exception_preserved
     (f : Section11VersionedPublicationFacts)
     (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
-    (hDirection : f.courtDirectionProhibitsInformation)
-    (hInterests : f.interestsOfJustice)
-    (hPublication : f.publicationOccurs)
     (hBonaFide : f.bonaFideLawReport)
     (hNoIdentities : ¬ f.lawReportIdentifiesPartyOrWitness) :
     ¬ Section11VersionedPublicationProhibited f := by
