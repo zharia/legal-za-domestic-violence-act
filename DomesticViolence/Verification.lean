@@ -3152,10 +3152,10 @@ This records the mismatch without substituting s 5B(7). -/
 example :
     Section15CostHeadLiteralCrossReference
         .providingInformationReferencedTo5B6 = some .subsection6 ∧
-      Section15CostHeadDescribedSubject
-        .providingInformationReferencedTo5B6 = some .providerInformationToCourt ∧
-      Section5BEnactedSubsectionSubject .subsection6 =
-        .providerRemovalOrDisablingOrder :=
+      Section15CostHeadDescribedOperation
+        .providingInformationReferencedTo5B6 = some .informationProvision ∧
+      Section5BSubsectionEnactedOperation .subsection6 =
+        .removalOrDisabling :=
   section15_2c_literal_reference_is_5b6_but_description_is_information
 
 /-- U-076: s 15(2)(d) is formally preserved as a literal s 5B(7)
@@ -3163,28 +3163,28 @@ reference, while the enacted s 5B(7) subject is respondent notification. -/
 example :
     Section15CostHeadLiteralCrossReference
         .removalReferencedTo5B7 = some .subsection7 ∧
-      Section15CostHeadDescribedSubject
-        .removalReferencedTo5B7 = some .providerRemovalOrDisablingOrder ∧
-      Section5BEnactedSubsectionSubject .subsection7 =
-        .providerNotificationToRespondent :=
+      Section15CostHeadDescribedOperation
+        .removalReferencedTo5B7 = some .removalOrDisabling ∧
+      Section5BSubsectionEnactedOperation .subsection7 =
+        .respondentNotification :=
   section15_2d_literal_reference_is_5b7_but_description_is_removal
 
 /-- The two s 15(2) subject/reference mismatches are explicit proof
 results, not a silent repair or an inferred legal interpretation. -/
 example :
-    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+    ¬ Section15CostHeadReferenceMatchesDescribedOperation
       .providingInformationReferencedTo5B6 :=
   section15_2c_reference_description_mismatch
 
 example :
-    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+    ¬ Section15CostHeadReferenceMatchesDescribedOperation
       .removalReferencedTo5B7 :=
   section15_2d_reference_description_mismatch
 
 /-- The s 15(2)(b) reference to s 5B(1)(b) does match the information-to-
 court subject matter and is not part of U-076. -/
 example :
-    Section15CostHeadReferenceMatchesDescribedSubject
+    Section15CostHeadReferenceMatchesDescribedOperation
       .obtainingInformationUnder5B1B :=
   section15_2b_reference_matches_information_subject
 
