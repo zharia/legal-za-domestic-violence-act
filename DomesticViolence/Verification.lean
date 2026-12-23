@@ -275,6 +275,7 @@ assessment, not a reporter's or another actor's conclusion. -/
 example :
     ¬ Section3MayArrest
       { peaceOfficer := True
+        peaceOfficerIdentity := 1
         attendsSceneOfDomesticViolence := True
         respondentAtScene := False
         reasonableSuspicionAssessment := {
@@ -5625,9 +5626,9 @@ example (facts : Section3ArrestFacts) (hActor : facts.peaceOfficer) :
       { facts := facts
         qualification := {
           qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
-        samePeaceOfficerAsArrestFacts := True } := by
+        qualificationIdentity := 1 } := by
   intro h
-  exact h.2 True.intro
+  exact (by simpa [IsDvaPeaceOfficer] using (h hActor).2)
 
 /-- Section 3(3)'s non-SAPS assistance route also consumes the defined
 peace-officer qualification for the responding officer. -/
@@ -5643,10 +5644,43 @@ example (facts : Section3AssistanceFacts) (hActor : facts.peaceOfficer) :
       { facts := facts
         qualification := {
           qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
-        samePeaceOfficerAsAssistanceFacts := True } := by
+        qualificationIdentity := 1 } := by
   intro h
-  exact h.2.2 True.intro
+  exact (by simpa [IsDvaPeaceOfficer] using (h.2 hActor).2)
 
+
+
+/-- Section 3(1)-(2): a qualified peace officer still cannot satisfy the
+arrest link when the operation record identifies a different person. -/
+example (facts : Section3ArrestFacts) (hActor : facts.peaceOfficer)
+    (hMismatch : 1 ≠ facts.peaceOfficerIdentity) :
+    ¬ Section3ArrestDefinitionLinkedCompliant
+      { facts := facts
+        qualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+        qualificationIdentity := 1 } := by
+  intro h
+  exact hMismatch ((h hActor).1)
+
+/-- Section 3(3): a qualified responding peace officer cannot satisfy the
+assistance link with a different operation-record identity token. -/
+example (facts : Section3AssistanceFacts)
+    (hMismatch : 1 ≠ facts.peaceOfficerIdentity) :
+    ¬ Section3AssistanceDefinitionLinkedCompliant
+      { facts := facts
+        qualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+        qualificationIdentity := 1 } := by
+  intro h
+  exact hMismatch ((h.2 h.1.1).1)
+
+/-- The section 3(3) positive projection exposes both the identity join and
+the incorporated peace-officer qualification from the full compliance link. -/
+example (link : Section3AssistanceDefinitionLink)
+    (h : Section3AssistanceDefinitionLinkedCompliant link) :
+    link.qualificationIdentity = link.facts.peaceOfficerIdentity ∧
+      IsDvaPeaceOfficer link.qualification :=
+  section3_assistance_requires_same_qualified_peace_officer_identity link h
 
 /-! ## Section 1 service-actor qualifications ↔ sections 5 and 6 -/
 
