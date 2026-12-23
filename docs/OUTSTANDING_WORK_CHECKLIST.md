@@ -1642,3 +1642,14 @@ The five statutory departments must be represented exactly once; each issuer mus
 \`Section18BInstrumentLifecycleEstablished\` no longer treats duplicated aggregate consultation flags or post-issuance audit review as statutory validity conditions. Explicit consultation records prove consultation; \`Section18BPostIssuanceAuditReviewed\` is separate audit evidence.
 
 Exact-head full CI passed [51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670), code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`. Source note: \`source/section-18b-integrated-directive-compliance-2026-12-24.md\`. Fourteen B1 s 18B units checked against Act 14/2021 s 24, GG 45824, pp. 58–60. U-003 actual directive and lifecycle evidence remains open.
+
+
+## Latest verified increment — section 19 versioned regulation power (24 December 2026)
+
+The original s 19(1) power and Act 14/2021 s 25 substituted power are modelled separately, with the 14 April 2023 commencement boundary. The substituted subject set includes financial assistance to complainants/respondents without means for an Act service fee and to witnesses attending Act proceedings; State-funded legal aid in appropriate cases after Legal Aid South Africa consultation for the five statutory recipient classes; prescribed forms/matters; and necessary/expedient matters. The model does not treat the regulation-making power as an automatic benefit entitlement.
+
+\`Section19FullRegulationCompliant\` binds subject scope and s 19(2) procedure to the same regulation date and Minister designation. Regressions cover version boundary, recipient/means/fee/attendance conditions, legal-aid scope, prior parliamentary submission, conditional Finance consultation, offence creation and one-year penalty ceiling.
+
+Exact-head full CI [51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) passed, code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`. Twelve s 19 B1 statutory units checked against Act 116/1998 GG 19537 p. 20 and Act 14/2021 s 25, GG 45824 pp. 60–62. Source note: \`source/section-19-versioned-regulation-power-2026-12-24.md\`.
+
+AR-089 remains partial pending full delegated-instrument source/version/effect assessment, B1/B2 closure and independent legal review.
