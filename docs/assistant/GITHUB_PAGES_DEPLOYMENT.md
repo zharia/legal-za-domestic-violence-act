@@ -91,3 +91,8 @@ Pages workflow [51047112168](https://github.com/zharia/legal-za-domestic-violenc
 ## Current deployment — 23 December 2026
 
 Exact-head Pages workflow [51349410962](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51349410962) completed successfully from `main`, source revision `715e988f5b7b22e9c8d80252b926cdf7343711f5`. Corpus validation passed; the browser suite passed all 26 Chromium acceptance checks; the Pages deployment job succeeded. The deployed corpus contains 38 provision-version units, 13 source records and 14 legal events. This deployment includes the section 15 and 16 whole-section substitution versions, the section 17 base/paragraph overlay split, and the corrected 18A/18B collation provenance. It does not certify the full Act, currentness, or independent legal review.
+
+
+## Current deployment — 23 December 2026 (section 10 lineage)
+
+Exact-head Pages workflow [51350657314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51350657314) completed successfully from `main`, source revision `9430aeed3d54b241c1b282f3062189cb980cbf34`. Corpus validation passed; all 27 Chromium acceptance checks passed; the Pages deployment job succeeded. The deployed corpus contains 39 provision-version units, 16 source records and 16 legal events. This increment splits section 10(1)–(2), substituted by Act 14 of 2021 section 16 and commenced 14 April 2023, from retained section 10(3), text-checked against the original Act and effective from 15 December 1999 under Proclamation 97. It retains the separate section 17 base/paragraph overlay versions and prior source-provenance improvements. This is not a certification of the entire Act's currentness or independent legal review.
