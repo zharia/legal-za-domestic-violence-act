@@ -64,3 +64,7 @@ No Lean predicate was changed by this source-collation task. It closes only the 
 - Working comparison: `source/domestic-violence-act-116-of-1998.md`, s 5(1A).
 
 The full Act-wide retained-text redline, remaining amendment-unit comparisons, complete discrepancy disposition and independent South African legal review remain open. This subsection-level result does not close A1.
+
+## 7. Subsequent A5 semantic consumer link — section 1 social worker / section 5(1A)(b)
+
+The A1 source-collation finding above remains unchanged: the 2003 insertion and 2021 whole-section substitution, current wording and commencement intervals were checked against the enacted sources. A separate A5 semantic increment was added on 23 December 2026. The designated-social-worker route now requires both the section 1 DVA definition (registration under Social Service Professions Act s 17) and the distinct designation contemplated by Children's Act s 47, with same-person correlation. See `Section5DesignatedSocialWorkerDefinitionLink` in `DomesticViolence/InterimOrders.lean` and the section 1 textual-use inventory. Exact-head Lean CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act). The external Acts remain qualification evidence inputs; no general external-Act formalisation is claimed.
