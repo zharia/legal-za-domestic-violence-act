@@ -559,16 +559,19 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 **B1 Preamble/Schedule structural increment:** the long title, Preamble units, Arrangement of Sections index and five Schedule amendment limbs now have explicit source-unit IDs and candidate Lean anchors. The spurious “S” OCR character was removed after image confirmation as marginal line number 5. See [Preamble and Schedule source-unit register](source/b1-preamble-and-schedule-source-units-2026-12-23.md). Gazette/legal-effect review remains open.
 
 
-**B2 first semantic tranche:** AR-001–AR-007 now have exact declaration/test mappings; s 17(4) was strengthened to reuse the full s 2B failure predicate. AR-004/AR-006 remain partial, and AR-008–AR-093 remain unassessed. See [section 2B / 17(4) link](source/section-2b-17-4-offence-link.md).
+**B2 first semantic tranche:** AR-001–AR-007 have declaration/test mappings; s 17(4) reuses the full s 2B failure predicate. AR-004/AR-006 have since been closed at the identity-link level, with exact-head CI and mismatch regressions (run 51407503998).
 
 
-**B2 crosswalk progress:** exact declaration/proof mappings now cover AR-001–AR-074 of the 93 ActRule catalogue entries. AR-004/006 remain partial; AR-075–AR-093 and the B1 exact source-unit join remain open. The s 17(4) offence identity link passed exact-head CI [51400283767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51400283767). See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
+**B2 crosswalk progress:** all 93 ActRule entries now have declaration/proof mappings. AR-004/006 are linked to their originating report and reporter identities and passed exact-head CI [51407503998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407503998). The exact B1 source-unit join and per-unit legal-effect review remain open. See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
 
 
 **New verified models:** s 18(3)–(5) national instructions, SAPS accountability and parliamentary reporting, plus s 18A clerk-directive lifecycle, are now modelled and exact-head CI-verified (runs [51402859086](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51402859086) and [51403008586](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51403008586)). See [s 18(3)–(5) formalisation](source/sections-18-3-to-5-formalisation-2026-12-23.md) and [s 18A formalisation](source/section-18a-act-level-formalisation-2026-12-23.md).
 
 
-**B2 declaration map:** all 93 ActRule entries now have candidate Lean declaration/proof mappings. AR-004 and AR-006 remain partial; exact B1 source-unit joins and element-by-element legal review remain open. The new s 18(3)–(5) and s 18A models passed exact-head CI (51402859086; 51403008586). See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
+**B2 declaration map:** all 93 ActRule entries have candidate Lean declaration/proof mappings. AR-004 and AR-006 now require matching report and reporter identities and passed exact-head CI with negative mismatch tests (51407503998). Exact B1 source-unit joins, per-unit element/exception/version review and independent legal review remain open. See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
 
 
 **Further operative formalisation:** section 12 now has an area-specific jurisdiction model and separate national-enforcement consequence, with positive/negative regressions and a dedicated source record. Sections 2A(3) and 2B(3) now bind confidentiality/immunity protection to the same report and reporter identity; their B2 crosswalk entries have been updated. Section 12 passed exact-head CI at commit `070d2243d39b24f9ab3c3dfdc4369097337e6328` (run 51407180087). The base report/protection identity links also passed that build; added reporter-mismatch regressions await a fresh exact-head run.
+
+
+**Current B1 structural position:** 589 labelled units across 35 components and 52 section 1 defined-term parents; four compound cross-reference continuations excluded; zero duplicate candidate paths after explicit nesting for ss 6, 11 and 17. Preamble and Schedule unnumbered units are separately inventoried. These remain provisional source locators pending Gazette canonicalisation and source-unit-to-rule joins. The Act is not yet fully formalised.
