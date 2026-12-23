@@ -12382,6 +12382,7 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     section8TestSAPSArrestResponse := by
   simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
     Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
     section8TestSAPSArrestResponse]
 
 /-- The insufficient-grounds notice branch under s 8(5) uses the same
@@ -12390,6 +12391,7 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     section8TestSAPSNoticeResponse := by
   simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
     Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
     section8TestSAPSNoticeResponse]
 
 /-- An unqualified actor cannot carry out the s 8(4)-(5) breach response. -/
@@ -12398,6 +12400,7 @@ example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
   simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
     Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
     section8TestSAPSArrestResponse]
 
 /-- A different SAPS member cannot be substituted for the member recorded
@@ -12406,6 +12409,7 @@ example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSArrestResponse with qualificationIdentity := 806 } := by
   simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
     Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
     section8TestSAPSArrestResponse]
 
 /-- Missing identity evidence cannot satisfy the triggered s 8(4)-(5)
@@ -12416,6 +12420,7 @@ example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
         sapsMemberIdentity := none } } := by
   simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
     Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
     section8TestSAPSArrestResponse]
 
 /-- Without a presented breach affidavit, the conditional link does not
