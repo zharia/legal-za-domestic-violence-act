@@ -4112,3 +4112,15 @@ Exact-head Pages workflow [run 51264704356](https://github.com/zharia/legal-za-d
 
 The third-party and child application answer is now live at https://zharia.github.io/legal-za-domestic-violence-act/. Workflow evidence: [run 51264704356](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264704356).
 
+## Respondent notice / return-date answer — 23 December 2026
+
+A user query — “What do I do if I receive a notice to respond to a protection order?” — exposed a material gap in the public answer routes. The generic application answer was complainant-facing and did not explain what a respondent should do after service. Added a dedicated `respondent-received-protection-order-notice` route ahead of the generic application route.
+
+The answer distinguishes the two section 5 procedures: (1) service of an interim protection order and the application material under s 5(3); and (2) where no interim order was issued, service of the application/affidavits with a notice to show cause under s 5(4). It explains attendance and opposition on the return date, further affidavits/oral evidence under s 6(2), adjournment where facts are disputed, representation under s 14, service under s 13, and the different consequences of non-appearance under ss 6(1) and 6(1A).
+
+A key precision safeguard is explicit: the 10-day provision in s 5(5) is a minimum interval between service and the return date, not a universal deadline to file a written opposing affidavit. The answer also explains that an interim order takes effect when its existence and content are served (s 5(6)); it does not conflate a notice to show cause with an interim or final order.
+
+Added unit coverage for the user's exact query and two alternative phrasings, checking both procedural branches, the return-date rule, the 10-day distinction, the effective-on-service rule and evidence links. Added Chromium acceptance for the exact user query, all four answer sections, citations to ss 5, 6, 13 and 14, full-provision navigation and accessibility. The section 6(1A) non-appearance consequence was tightened to reflect the statutory “must hear” and “must issue if satisfied on a balance of probabilities” language.
+
+Commits: `8bf8afa351981712029a9ffea1394b07da749ed4` (answer route), `c2a8ca876e3ee96e26e46d64985b9d74ea97651d` (unit tests), `459c793b5297ddf761f4a0856d16436b1a314dc0` (Chromium acceptance), `6362382c133777a6719f8314812280651a6a708f` (section 6(1A) precision). Exact-head CI and deployment are pending.
+
