@@ -537,7 +537,7 @@ theorem section8_breach_response_requires_qualified_saps_member
     (h : Section8BreachSAPSMemberDefinitionLinkedCompliant link)
     (hPresented : link.facts.warrantAndPrescribedBreachAffidavitPresented) :
     IsDvaSAPSMember link.qualification :=
-  (h.2 hPresented).2
+  (h.2.1 hPresented).2
 
 theorem section8_breach_response_requires_same_member_identity
     (link : Section8BreachSAPSMemberDefinitionLink)
