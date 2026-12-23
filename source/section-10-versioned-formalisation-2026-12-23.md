@@ -24,7 +24,8 @@ The original text is located in the official Act 116/1998 PDF at the heading “
 `DomesticViolence/ProceedingsAndCosts.lean` now distinguishes:
 - `Section10VersionedOppositionFacts` / `Section10VersionedOppositionCompliant`: the express ten-day opposition procedure applies only from 14 April 2023; it is not backdated to the original version. Positive and negative theorems cover both notice destinations (the **court** and the other party).
 - `Section10VersionedMeritsFacts` / `Section10VersionedOrderPermitted`: the original version requires court-determined good cause and, for a complainant applicant, the free-and-voluntary condition. The substituted version additionally requires material change and proper service on the respondent.
-- The existing current-version application/merits identity link remains in place. The versioned model uses the typed `GoodCauseAssessment.CourtDetermined` predicate rather than a bare applicant assertion.
+- `Section10ApplicationOrderIdentityLink` / `Section10ApplicationOrderIdentityLinkedCompliant` now binds the application to an issued final order under s 6, identifies the applicant as the corresponding complainant/respondent, and binds notice to the other party and the court that issued the order. Positive complainant/respondent cases and negative wrong-recipient/interim-order regressions are in `Verification.lean`.
+- The existing current-version application/merits role link remains in place. The versioned model uses the typed `GoodCauseAssessment.CourtDetermined` predicate rather than a bare applicant assertion.
 
 The s 10(1)(b) recipient correction is material: the Gazette says “the other party and the court”. An earlier increment mistakenly modelled “the clerk and the other party”. That model and its verification were corrected; the earlier passing run for the mistaken recipient is not counted as verification of the correction.
 
@@ -48,6 +49,6 @@ B1 candidates for s 10 are:
 
 The Gazette substitution boundary is confirmed against Act 14/2021 s 16. B1 line IDs remain snapshot navigation IDs, not a replacement for the primary-source folio locator. AR-062–065 remain **partial** until all subunits are semantically audited and source/version joins are reconciled. This note does not claim a complete legal review of all section 10 procedural details or regulations.
 
-## 5. Verification status
+## 5. Verification
 
-The section 10 correction and versioned additions require exact-head full CI. Record the eventual code SHA and run here; do not count any of the failed intermediate proof attempts as passes.
+**Verified code head:** `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`. Exact-head full CI [run 51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227) passed, including pinned Lean toolchain, full module build, proof-hole scan and executable model inventory. Earlier failed intermediate proof attempts are retained as debugging history and are not counted as passes.
