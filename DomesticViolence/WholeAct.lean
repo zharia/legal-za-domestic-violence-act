@@ -465,14 +465,20 @@ def Section4AClerkContinuityLinkedCompliant
 theorem section4a_continuity_requires_same_qualified_clerk
     (link : Section4AClerkContinuityLink)
     (h : Section4AClerkContinuityLinkedCompliant link) :
-    IsDvaClerkOfCourt link.section4Clerk.qualification ∧
+    IsDvaClerkOfCourt
+        link.noticeLifecycle.lifecycle.clerkAdministration.qualification ∧
+      link.noticeLifecycle.lifecycle.clerkAdministration.qualification =
+        link.section4Clerk.qualification ∧
       link.processing.clerkIdentity =
         link.noticeLifecycle.lifecycle.clerkAdministration.clerkIdentity := by
   rcases h with
     ⟨hSection4, _, hLifecycle, hQualificationSame, _, hIdentitySame⟩
-  rcases hLifecycle with ⟨_, hLifecycleQualified, hLifecycleQualificationSame,
+  rcases hLifecycle with ⟨_, _, hLifecycleQualificationSame,
     hLifecycleIdentitySame⟩
-  exact ⟨hSection4.1, hIdentitySame.trans hLifecycleIdentitySame⟩
+  refine ⟨?_, hLifecycleQualificationSame.trans hQualificationSame,
+    hIdentitySame.trans hLifecycleIdentitySame.symm⟩
+  rw [hLifecycleQualificationSame, hQualificationSame]
+  exact hSection4.1
 
 theorem section4a_continuity_rejects_different_clerk_identity
     (link : Section4AClerkContinuityLink)
