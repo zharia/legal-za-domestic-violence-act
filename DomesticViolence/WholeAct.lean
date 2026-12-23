@@ -418,6 +418,29 @@ def Section4ClerkDefinitionLinkedCompliant
   Section4ImmediateSubmissionCompliant link.immediateSubmission ∧
   (link.section4AProcessing.elim True Section4AProcessingCompliant)
 
+/-- Section 4A(6)-(11): the notice lifecycle is consumed by the Whole-Act
+actor map. The clerk identity and qualification are repeated at the link
+boundary and must equal those carried by the lifecycle administration
+record; this prevents a qualified but unrelated clerk from satisfying it. -/
+structure Section4ANoticeLifecycleClerkDefinitionLink where
+  qualification : ClerkQualification
+  clerkIdentity : Nat
+  lifecycle : Section4ANoticeLifecycleFacts
+
+def Section4ANoticeLifecycleClerkDefinitionLinkedCompliant
+    (link : Section4ANoticeLifecycleClerkDefinitionLink) : Prop :=
+  Section4ANoticeLifecycleCompliant link.lifecycle ∧
+    IsDvaClerkOfCourt link.qualification ∧
+    link.lifecycle.clerkAdministration.qualification = link.qualification ∧
+    link.lifecycle.clerkAdministration.clerkIdentity = link.clerkIdentity
+
+theorem section4a_notice_lifecycle_requires_qualified_identified_clerk
+    (link : Section4ANoticeLifecycleClerkDefinitionLink)
+    (h : Section4ANoticeLifecycleClerkDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.lifecycle.clerkAdministration.qualification ∧
+      link.lifecycle.clerkAdministration.clerkIdentity = link.clerkIdentity := by
+  exact ⟨by simpa [h.2.2.1] using h.2.1.2, h.2.2.2⟩
+
 /-- Sections 5(7)-(8): the clerk's post-service capture, notification,
 complainant service and police-forwarding duties retain the s 1 actor
 qualification, including the assistant-clerk alternative. -/
