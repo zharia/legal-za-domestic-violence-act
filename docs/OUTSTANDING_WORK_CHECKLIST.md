@@ -1508,3 +1508,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **Section 13(1)(c) judicial finding (23 Dec 2026):** alternative service now requires a supported evidence basis and a finding by the court itself when an alternative order is made. Regressions reject an applicant's purported finding and an unsupported evidence basis; no-order case remains conditional. Exact-head CI passed [51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028). See `source/section-13-alternative-service-judicial-assessment-2026-12-23.md`.
+
+
+**Section 15(2) costs recipient identity (23 Dec 2026):** the mandatory respondent costs order is now tied to the same respondent identity named in the final protection order. Positive, wrong-respondent and missing-identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). See `source/section-15-mandatory-costs-respondent-identity-link-2026-12-23.md`.
