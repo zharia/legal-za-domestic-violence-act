@@ -235,6 +235,28 @@ try {
     }
   });
 
+  await check("section 6 exposes its complete 2023 whole-section substitution", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 6");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /^6\. Issuing of final protection order/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    const detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s6-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 s 11.*printed pages 40 and 42/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    const enactedText = await page.locator("#detail-content .provision-text").innerText();
+    assert.match(enactedText, /must extend the interim protection order/i);
+    assert.match(enactedText, /may, after due consideration/i);
+    assert.match(enactedText, /is not entitled to cross-examine directly/i);
+    assert.match(enactedText, /must put any question/i);
+    assert.doesNotMatch(enactedText, /Duplication of numbering/);
+    await scanAccessibility(page, "section 6 full substitution detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 7 exposes its amended and retained subsection histories", async () => {
     const cases = [
       ["section 7", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /disclosing any electronic communication/i],
