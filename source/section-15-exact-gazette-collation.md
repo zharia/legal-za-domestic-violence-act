@@ -54,3 +54,16 @@ This is a bounded whole-section substitution collation, not a complete token-lev
 ## Section 15(2) respondent identity link — 23 December 2026
 
 The mandatory respondent costs order is now correlated to the respondent named in the final protection order through `Section15MandatoryCostsRespondentLink`. When a final order is issued, the costs-order recipient identity must match. Positive, wrong-respondent and missing-identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). The four cost-head trigger/inclusion rules remain unchanged. Detailed note: `source/section-15-mandatory-costs-respondent-identity-link-2026-12-23.md`.
+
+
+## Internal cross-reference anomaly — section 15(2) to section 5B — 23 December 2026
+
+The enacted text of DVA s 15(2), substituted by Act 14 of 2021 s 20, refers in paragraph (c) to “providing of the information referred to in section 5B(6)” and in paragraph (d) to removal/disabling access “contemplated in section 5B(7)”. The same amending Act, in s 10, inserts the section 5B sequence in which:
+- s 5B(6) is the protection-order-triggered order to the provider to remove or disable access; and
+- s 5B(7) is the provider's 48-hour electronic notification to the respondent.
+
+The two s 15(2) references therefore appear inconsistent with the subject matter of the referenced s 5B subsections: paragraph (c)'s “providing information” appears to point to the s 5B(7) notification duty, while paragraph (d)'s removal/disabling description appears to point to s 5B(6)(a). Both cross-references are reproduced as enacted in Act 14/2021 s 20; the model retains the literal _6ReferencedCosts and _7ReferencedCosts fields and does not silently transpose them.
+
+**Disposition:** source discrepancy recorded; legal interpretation/correction is unresolved. Do not alter the enacted transcription or assume that a court may correct the cross-reference without an authoritative legal basis. See U-076 in docs/UNRESOLVED_ISSUES.md.
+
+**Primary sources:** Act 14 of 2021, s 10 (insertion of s 5B) and s 20 (substitution of s 15), Government Gazette 45824, printed pp. 34–38 and 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=19 and https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27. The current Justice consolidation reproduces the same s 15 references and the s 5B subsection sequence: https://www.justice.gov.za/legislation/acts/1998-116.pdf.
