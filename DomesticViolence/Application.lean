@@ -211,6 +211,10 @@ def Section4ASupportingEvidencePermitted (f : Section4ASupportingEvidence) : Pro
 required as soon as reasonably possible. The court may receive further
 evidence, including oral evidence or affidavits, which enters the record. -/
 structure Section4AProcessingFacts where
+  /-- Opaque in-model correlation token for the clerk who performs the
+  subsection (4) submission; linked to the later notice-administration
+  clerk where both stages are represented. -/
+  clerkIdentity : Nat
   applicationLodged : Prop
   clerkSubmitsAsSoonAsReasonablyPossible : Prop
   courtConsidersAsSoonAsReasonablyPossible : Prop
