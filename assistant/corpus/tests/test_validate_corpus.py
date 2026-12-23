@@ -510,6 +510,31 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_2_retained_paragraphs_and_substituted_paragraph_c_are_separate(self):
+        cases = [
+            ("DVA-116-1998-s2-a-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S2-A"),
+            ("DVA-116-1998-s2-b-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S2-B"),
+            ("DVA-116-1998-s2-c-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S3"),
+        ]
+        for provision_id, operation, effective_from, authority_id in cases:
+            with self.subTest(provision=provision_id):
+                provision = next(item for item in CORPUS["provisions"] if item["id"] == provision_id)
+                self.assertEqual(provision["legal_operation"]["operation"], operation)
+                self.assertEqual(provision["legal_operation"]["authority_source_id"], authority_id)
+                self.assertEqual(provision["temporal_status"]["effective_from"], effective_from)
+                event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision_id)
+                self.assertEqual(event["effective_on"], effective_from)
+        s2a = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s2-a-v1999-12-15")
+        self.assertIn("suitable shelter", s2a["text"])
+        s2b = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s2-b-v1999-12-15")
+        self.assertIn("official language of the complainant’s choice", s2b["text"])
+        s2c = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s2-c-v2023-04-14")
+        self.assertIn("remedies at their disposal", s2c["text"])
+        self.assertNotIn("his or her", s2c["text"])
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S3")
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
     def test_section_6_whole_section_substitution_has_primary_source_and_commencement(self):
         provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s6-v2023-04-14")
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
