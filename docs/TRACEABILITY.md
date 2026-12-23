@@ -1824,3 +1824,8 @@ The previous s 17(4) model accepted disconnected `section2BTriggerApplies` and `
 ## B2 ActRule mapping status — 23 December 2026
 
 The 93-rule catalogue has been rebuilt from the exact Lean `wholeActRules` inventory. AR-001–AR-074 now have declaration/proof mappings; AR-004 and AR-006 remain partial, AR-075–AR-093 remain unassessed, and the exact B1 source-unit join remains open. The AR-048/049 ordinal correction restores s 6A to the right positions. See `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
+
+
+## Sections 18(3)–(5) and 18A — exact Lean links
+
+New models now cover s 18(3) national instructions/member compliance; s 18(4) misconduct, immediate Secretariat notice and disciplinary action; s 18(5) Parliament submissions and six-monthly reports; and s 18A(1)–(4) clerk-directive issuance, Gazette publication, prior Parliamentary submission, disciplinary content and like-manner amendment/withdrawal. Exact-head CI passed in runs 51402859086 and 51403008586. The concrete R.3282 directive remains separately evidenced. See the two source formalisation notes.
