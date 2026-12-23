@@ -5725,7 +5725,8 @@ example :
         finalOrderCaptured := True
         warrantCaptured := True
         respondentServiceReturnCaptured := True
-        complainantServiceReturnsCaptured := True } := by
+        complainantServiceReturnsCaptured := True
+        forwardingClerkIdentity := 1 } := by
   simp [Section6FinalOrderAdministrationCompliant]
 
 /-- Section 6 keeps respondent and complainant service events distinct and
