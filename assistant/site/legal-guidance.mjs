@@ -56,12 +56,12 @@ const ROUTES = [{
   id: "harassment-protection",
   matches: /(?:what (?:do|can|should) i do if|what can i do when|if someone is|someone is|being)\s+(?:someone\s+)?(?:harass(?:ing|es|ed)|stalk(?:ing|s)?)/i,
   title: "What can I do if someone is harassing me?",
-  introduction: "The Domestic Violence Act may provide a protection-order route where the conduct falls within its definition of domestic violence and the parties have a qualifying domestic relationship. The correct route depends first on who is responsible and the relationship between you.",
+  introduction: "The Domestic Violence Act (DVA) may provide a protection-order route where the conduct falls within its definition of domestic violence and the parties have a qualifying domestic relationship. The correct route depends first on who is responsible and the full relationship between you. Do not decide from a label alone: a neighbour, colleague, landlord or stranger is not automatically inside or outside the statutory definition. If the DVA relationship requirement is not met, the Protection from Harassment Act may provide a separate route, subject to its own requirements.",
   sections: [
     {
       title: "1. Identify the applicable legal route",
       body: [
-        "The Act's definition of domestic violence includes harassment. That does not mean every unwanted or unpleasant interaction automatically qualifies: the statutory definition and the facts must be considered.",
+        "The Act's definition of domestic violence includes harassment. That does not mean every unwanted or unpleasant interaction automatically qualifies: the statutory definition and the facts must be considered. Equally, do not assume that a person is outside the DVA merely because they are described as a neighbour, colleague or another non-family contact; assess the actual relationship against section 1.",
         "If the person is not someone against whom the DVA route applies, section 1(2)(a) preserves a possible application under the Protection from Harassment Act 17 of 2011, where its own requirements are met. Section 1(2)(b) permits that application to be made at the same time as a DVA section 4 application."
       ],
       provisions: ["DVA-116-1998-s1"]
@@ -103,7 +103,7 @@ const ROUTES = [{
   id: "third-party-protection-application",
   matches: /\bcan (?:someone|anyone|a person) apply for (?:a )?protection order on (?:my|their|someone's) behalf\b|\b(?:apply|application) for (?:a )?protection order on (?:my|their|someone's|a child's) behalf\b|\bcan (?:a )?child apply for (?:a )?protection order\b|\bcan i (?:apply for|get) (?:a )?(?:domestic violence )?protection order for (?:my|a|the) child\b/i,
   title: "Can someone apply for a protection order on another person's behalf?",
-  introduction: "Section 4 allows a functionary or another person with a material interest in the complainant's wellbeing to bring an application on the complainant's behalf, subject to consent rules and specific exceptions. Children have an express route of their own.",
+  introduction: "This answer explains who may apply under section 4 of the Domestic Violence Act (DVA); it does not establish that the DVA applies to the underlying conduct or relationship. The Act's section 1 definitions still govern whether a DVA protection-order application is available. Where it does apply, a functionary or another person with a material interest in the complainant's wellbeing may apply on the complainant's behalf, subject to consent rules and specific exceptions. Children have an express route of their own.",
   sections: [
     {
       title: "1. A person with a material interest may apply on the complainant's behalf",
@@ -188,7 +188,7 @@ const ROUTES = [{
   id: "protection-order-application",
   matches: /^(?!.*\b(?:change|changed|vary|varied|set aside|cancel|cancelled|remove|removed|where i (?:live|work|study)|where (?:the )?respondent lives|where (?:the )?incident happened|in a different (?:town|area|province))\b).*?\b(?:(?:how\s+(?:do|can)\s+i\s+)?(?:apply\s+for|get|obtain|make\s+an?\s+application\s+for|need|want)\s+(?:a\s+)?(?:domestic\s+violence\s+)?(?:protection|restraining)\s+order|process\s+for\s+(?:a\s+)?(?:protection|restraining)\s+order)\b/i,
   title: "How do I apply for a protection order?",
-  introduction: "The Domestic Violence Act provides a court application process for a person who meets its requirements. In South African DVA terminology, the remedy is a protection order; if you use “restraining order” colloquially, this route explains the DVA process rather than deciding whether another remedy is appropriate. The key questions are whether the relationship falls within the Act, which court has jurisdiction, and what protection is justified by the circumstances.",
+  introduction: "This answer explains the Domestic Violence Act (DVA) application process only; it does not establish that the Act applies to your circumstances. The DVA route requires conduct within the Act and a qualifying domestic relationship under section 1. In South African DVA terminology, the remedy is a protection order; if you use “restraining order” colloquially, this route does not decide whether a different remedy is appropriate. The key questions are whether the relationship falls within the Act, which court has jurisdiction, and what protection is justified by the circumstances.",
   sections: [
     {
       title: "1. Check whether the Act applies to the relationship",
