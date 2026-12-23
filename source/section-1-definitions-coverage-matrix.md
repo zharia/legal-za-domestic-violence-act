@@ -48,7 +48,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | protection order | `IsDvaProtectionOrder` |
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
-| residence | `Residence`; `IsDvaResidence`; `ResidenceRelation`; section 3A private-residence entry, section 4A joint-residence application/notice, section 7 protection orders, section 13 service and section 1 domestic-relationship route |
+| residence | **Consumer links covered for all identified snapshot hits:** `Residence`; `IsDvaResidence`; `ResidenceRelation`; s 3A private-residence evidence; s 4A application, notice and execution; s 7 residence prohibitions; s 13(1)(a) ordinary service and s 13(1)(b) shared-residence hand service; s 1 close-relationship/shared-or-formerly-shared route. See the dated consumer-closure note in the textual-use inventory. |
 | respondent | `RespondentDefinitionAssessment.Qualifies` |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
@@ -97,3 +97,6 @@ The section 1 “residence” consumer audit has since advanced beyond the earli
 
 
 **Section 13(1)(b) shared-residence service consumer (23 Dec 2026):** added `Section13SharedResidenceDefinitionLink`. The personal-hand-service branches now require a qualifying s 1 residence and a same-party shared-residence relation; the no-shared-residence branch remains outside the extra evidence requirement. Positive, wrong-respondent and boundary regressions passed exact-head CI [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). Detailed note: `source/section-13-shared-residence-service-definition-link-2026-12-23.md`.
+
+
+**Term-level A5 disposition — “residence” (23 Dec 2026):** all identified uses in the 3 April 2024 comparison snapshot (ss 3A, 4A, 7 and 13) now have typed definition/consumer links, including the section 4A execution-to-notice/residence join and the section 13 shared-residence hand-service join. The section 1 close-relationship route also consumes the defined residence predicate. Verification: s 3A run 51413162856; s 4A application/notice run 51412644023; s 4A execution run 51414443607; s 13(1)(b) run 51415179515. This closes the identified “residence” consumer tranche only. A5 remains open for the other 51 terms, full source-unit classification and version-aware reconciliation.
