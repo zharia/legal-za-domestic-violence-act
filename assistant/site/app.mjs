@@ -243,13 +243,28 @@ function renderLegalGuidance(guidance) {
   results.append(article);
 }
 
+let detailReturnFocus = null;
+
+function closeProvisionDetail() {
+  if (detail.hidden) return;
+  detail.hidden = true;
+  setActiveProvision(null);
+  const returnTarget = detailReturnFocus;
+  detailReturnFocus = null;
+  if (returnTarget?.isConnected && !returnTarget.disabled) returnTarget.focus();
+}
+
 function showProvision(provisionId) {
   const resolved = client.resolveProvision(provisionId);
   const provision = resolved.provision;
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && !detail.contains(active)) detailReturnFocus = active;
   setActiveProvision(provisionId);
   detailContent.replaceChildren();
 
-  detailContent.append(element("h2", "", provisionTitle(provision)));
+  const heading = element("h2", "", provisionTitle(provision));
+  heading.tabIndex = -1;
+  detailContent.append(heading);
   detailContent.append(element("p", "metadata", "Version: " + provision.id + " · Corpus: " + resolved.corpus_version));
   detailContent.append(element("p", "metadata", "Legal review: " + provision.legal_review_status.replaceAll("_", " ")));
   detailContent.append(element("p", "metadata", provision.temporal_status.currentness_note));
@@ -300,6 +315,7 @@ function showProvision(provisionId) {
   }
 
   detail.hidden = false;
+  heading.focus({ preventScroll: true });
   detail.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -346,9 +362,12 @@ for (const button of document.querySelectorAll("[data-query]")) {
     form.requestSubmit();
   });
 }
-byId("close-detail").addEventListener("click", () => {
-  detail.hidden = true;
-  setActiveProvision(null);
+byId("close-detail").addEventListener("click", closeProvisionDetail);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !detail.hidden) {
+    event.preventDefault();
+    closeProvisionDetail();
+  }
 });
 
 byId("ask-slm").addEventListener("click", async () => {
