@@ -1814,3 +1814,8 @@ The close-relationship route deliberately does not require shared residence. The
 
 
 The s 1 "related person" definition now has verified consumer links in s 1 harassment/related-person abuse, s 7(5), s 8(5)(a)/(d), s 9(1)(a)/(b) and s 18(1). These links are bounded to the cited operative routes; they do not close the full 52-term reconciliation or external-definition effective-date work.
+
+
+## Section 2B(4) / section 17(4) exact offence link — 23 December 2026
+
+The previous s 17(4) model accepted disconnected `section2BTriggerApplies` and `reportOmitted` propositions. It now stores the complete `Section2BReportFacts` and defines `Section17AdultReportingOffenceCommitted` as the existing `Section2BFailureOffence`. Proofs establish definitional identity and projection; regressions reject absence of the epistemic trigger and a report made as soon as possible. The three-month/fine/both penalty profile remains separate from the offence predicate. See `source/section-2b-17-4-offence-link.md`. Exact-head CI is pending.
