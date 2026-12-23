@@ -95,3 +95,7 @@ The project is **partially complete**. The following material gaps remain and mu
 - The external dependency register now includes the ECT Act 25 of 2002 (25 entries total), but the dependencies and Schedule amendments remain registers/interfaces, not complete formal models.
 - Section 6A remains marked as awaiting proclamation. A bounded official Justice constitutional-amendments index and Gazette search through 19 December 2026 located no later commencement proclamation; this is not proof that no instrument exists outside the searched sources.
 - Legal review of interpretive choices has not been recorded as complete.
+
+### Section 4A notice lifecycle — clerk attribution
+
+The section 4A(6)–(11) notice administration record now includes a stable clerk identity and a `ClerkQualification`. `Section4AClerkAdministrationCompliant` requires the section 1 clerk definition, including the assistant-clerk alternative. `Section4ANoticeLifecycleClerkDefinitionLink` consumes the lifecycle in the Whole-Act layer and binds the qualification and identity to the same administration record. This is an actor-attribution improvement, not a complete identity model for all court personnel or all clerk duties. The remaining s 4A(4)-to-notice same-person link and broader clerk-use audit remain open.
