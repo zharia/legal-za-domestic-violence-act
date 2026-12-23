@@ -1358,7 +1358,8 @@ example :
         returnDateExtended := True
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := False
-        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := True
+         notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1371,7 +1372,8 @@ example :
         returnDateExtended := True
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := True
-        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := True
+         notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1385,7 +1387,8 @@ example :
         returnDateExtended := True
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := False
-        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := True
+         notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1399,7 +1402,8 @@ example :
         returnDateExtended := False
         complainantNotifiedOfExtendedDate := False
         respondentNotifiedOfExtendedDate := False
-        noticeInPrescribedFormAndManner := False notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := False
+         notificationClerkIdentity := 0
       } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
@@ -1422,7 +1426,8 @@ example :
         previouslyReceivedEvidenceConsidered := True
         complainantNotifiedOfNewDate := True
         respondentNotifiedOfNewDate := True
-        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := True
+         notificationClerkIdentity := 0
       } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
@@ -1436,7 +1441,8 @@ example :
         previouslyReceivedEvidenceConsidered := True
         complainantNotifiedOfNewDate := False
         respondentNotifiedOfNewDate := False
-        noticeInPrescribedFormAndManner := False notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := False
+         notificationClerkIdentity := 0
       } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
@@ -1449,7 +1455,8 @@ example :
         previouslyReceivedEvidenceConsidered := True
         complainantNotifiedOfNewDate := True
         respondentNotifiedOfNewDate := False
-        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+        noticeInPrescribedFormAndManner := True
+         notificationClerkIdentity := 0
       } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
