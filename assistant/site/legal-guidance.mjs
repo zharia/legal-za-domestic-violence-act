@@ -294,7 +294,7 @@ const ROUTES = [{
   qualification: "This is a general map of powers described in the repository's experimental comparison text. It does not predict which conditions a court will impose. The text is not independently legally reviewed or certified as current; verify the operative law and procedure before relying on it."
 }, {
   id: "protection-order-breach",
-  matches: /\b(?:what happens if|what can i do if|what should i do if)\s+(?:the\s+)?(?:respondent|someone|they)\s+(?:breach(?:es|ed)?|contraven(?:es|ed)|breaks?)\s+(?:(?:the|a)\s+)?(?:protection order|order)\b/i,
+  matches: /\b(?:what happens (?:if|when)|what can i do if|what should i do if)\s+(?:(?:the|a)\s+)?(?:respondent|someone|they)\s+(?:breach(?:es|ed)?|contraven(?:es|ed)|breaks?)\s+(?:(?:the|a)\s+)?(?:protection order|order)\b/i,
   title: "What happens if a protection order is breached?",
   introduction: "A breach of a prohibition, condition, obligation or order in section 7 is an offence. Section 8 sets out a specific process for taking the warrant and a prescribed affidavit to the police; the Act distinguishes the circumstances for arrest from those for a notice to appear.",
   sections: [
