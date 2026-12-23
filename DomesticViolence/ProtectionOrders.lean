@@ -18,6 +18,8 @@ inductive Section7Prohibition
   deriving DecidableEq, Repr
 
 structure Section7ProhibitionFacts where
+  complainantIdentity : Person := 0
+  respondentIdentity : Person := 0
   prohibition : Section7Prohibition
   bestInterestsOfComplainant : Prop
 
@@ -34,8 +36,6 @@ shared route, while the complainant-residence route requires the complainant's
 own residential use. -/
 structure Section7ResidenceDefinitionLink where
   facts : Section7ProhibitionFacts
-  complainantIdentity : Person
-  respondentIdentity : Person
   residenceEvidence : Option Residence
   relationEvidence : Option ResidenceRelation
 
@@ -45,8 +45,8 @@ def Section7SharedResidenceDefinitionLinked
     IsDvaResidence residence ∧
     ∃ relation, link.relationEvidence = some relation ∧
       relation.residenceId = residence.id ∧
-      relation.complainant = link.complainantIdentity ∧
-      relation.respondent = link.respondentIdentity ∧
+      relation.complainant = link.facts.complainantIdentity ∧
+      relation.respondent = link.facts.respondentIdentity ∧
       relation.shared
 
 def Section7ComplainantResidenceDefinitionLinked
@@ -55,7 +55,7 @@ def Section7ComplainantResidenceDefinitionLinked
     IsDvaResidence residence ∧
     ∃ relation, link.relationEvidence = some relation ∧
       relation.residenceId = residence.id ∧
-      relation.complainant = link.complainantIdentity ∧
+      relation.complainant = link.facts.complainantIdentity ∧
       relation.complainantUsesResidence
 
 def Section7ResidenceDefinitionLinkedCompliant
