@@ -575,3 +575,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **Current B1 structural position:** 589 labelled units across 35 components and 52 section 1 defined-term parents; four compound cross-reference continuations excluded; zero duplicate candidate paths after explicit nesting for ss 6, 11 and 17. Preamble and Schedule unnumbered units are separately inventoried. These remain provisional source locators pending Gazette canonicalisation and source-unit-to-rule joins. The Act is not yet fully formalised.
+
+
+**Source discrepancy under review:** DVA s 15(2)(c)–(d) appears to transpose the subject-matter references to s 5B(6) and (7). The enacted text and model labels are preserved verbatim pending authoritative legal interpretation. See U-076 and the section 15 source collation.
