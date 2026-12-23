@@ -55,6 +55,27 @@ theorem section4_application_applicant_meets_complainant_definition
     link.applicantIdentity = link.complainantAssessment.person ∧
       link.complainantAssessment.Qualifies := h.2
 
+/-- Section 4(4): a child may apply personally, or another person may
+apply on the child's behalf. This is a capacity gateway only; the statute
+does not make parental, guardian or other-person consent or assistance a
+precondition, so no such fields are introduced here. -/
+structure Section4ChildApplicationCapacityFacts where
+  applicantIdentity : Person
+  childIdentity : Person
+  childAgeInYears : Nat
+  applicantActsOnBehalfOfChild : Prop
+
+def Section4ChildApplicationCapacityAvailable
+    (f : Section4ChildApplicationCapacityFacts) : Prop :=
+  IsChild f.childAgeInYears ∧
+    (f.applicantIdentity = f.childIdentity ∨
+      f.applicantActsOnBehalfOfChild)
+
+theorem section4_child_application_capacity_requires_under_eighteen
+    (f : Section4ChildApplicationCapacityFacts)
+    (h : Section4ChildApplicationCapacityAvailable f) :
+    IsChild f.childAgeInYears := h.1
+
 
 theorem section4_application_requires_ex_parte_and_prescribed_process
     (f : Section4ApplicationFacts) (h : Section4ApplicationPermitted f) :
