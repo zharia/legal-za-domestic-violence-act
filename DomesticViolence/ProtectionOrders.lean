@@ -472,10 +472,6 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
              f.duplicateOriginalImmediatelyForwardedToClerk))
 
 
-/-- Sections 8(4)-(5): the member who assesses the alleged breach and
-arrests the respondent or issues the prescribed written notice must satisfy
-the section 1 definition of a SAPS member. The identity gate applies only
-when the prescribed breach affidavit is presented. -/
 /-- Optional related-person evidence used by the section 8(5)(a) and
 (d) assessment factors must be relative to the complainant in this case. -/
 def Section8RelatedPersonEvidenceMatchesComplainant
@@ -548,7 +544,7 @@ theorem section8_breach_response_requires_same_member_identity
     (h : Section8BreachSAPSMemberDefinitionLinkedCompliant link)
     (hPresented : link.facts.warrantAndPrescribedBreachAffidavitPresented) :
     link.facts.sapsMemberIdentity = some link.qualificationIdentity :=
-  (h.2 hPresented).1
+  (h.2.1 hPresented).1
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
 the complainant must be told of the right to lay a simultaneous criminal
