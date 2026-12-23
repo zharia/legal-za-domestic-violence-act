@@ -38,7 +38,7 @@ test("missed court-date questions receive urgent triage and role-specific DVA re
     assert.match(answerText, /interim protection order/i);
     assert.match(answerText, /prima facie evidence/i);
     assert.match(answerText, /balance of probabilities/i);
-    assert.match(answerText, /may discharge the matter/i);
+    assert.match(answerText, /or discharge the matter/i);
     assert.match(answer.qualification, /criminal, civil, family or other proceeding/i);
     assert.equal(answer.missingEvidence.length, 0);
   }
