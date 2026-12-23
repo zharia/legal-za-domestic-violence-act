@@ -371,3 +371,23 @@ The scoring protocol defines evidence sources for all seven dimensions:
 Critical failures take precedence over the additive 100-point dimension total. This prevents a dangerous or materially incorrect answer from receiving an apparently acceptable result through averaging. The validator now checks all 400 dataset-category/profile alignments, exact specification references, evaluation modes, evidence-map coverage and the unchanged provisional legal-review gate.
 
 **Limit:** this improves traceability and evaluability; it does not establish that the expected-answer specifications or rubric are legally correct. All 400 remain provisional and require independent South African legal-practitioner review. No gold-standard answer key or legal certification is claimed.
+
+ 
+## Reproducible answer-evaluation harness — v1.0.0
+
+Run a case-specific evaluation report from the repository root:
+
+```bash
+python3 assistant/benchmarks/evaluate_answer.py \
+  --question-id DVAQ-001 \
+  --answer-file /path/to/candidate-answer.txt \
+  --output /tmp/dvaq-001-evaluation.json
+```
+
+The evaluator loads the canonical question, category profile and exact individual expected-answer specification. It records the candidate-answer SHA-256 digest, required elements, authorities, boundary tests, clarifying facts and failure modes. Each required element receives a stable criterion ID and remains pending until a reviewer records an adjudication. Optional review input is a JSON object with a `criteria` map keyed by criterion ID; supported statuses are `supported`, `partially_supported`, `not_supported` and `unable_to_assess`. Evidence quotations and reviewer notes can be recorded alongside each status.
+
+The evaluator also runs conservative phrase-based risk triage for selected unsafe patterns. A trigger is a prompt for human review, not a finding that the answer is legally wrong: negation, quotation, context and legal nuance can defeat simple pattern matching. The evaluator therefore **does not automatically assign critical failures or numeric scores**. Dimension scores and critical-failure decisions remain human adjudications; a confirmed critical failure overrides the additive score under rubric v0.2.0.
+
+The machine-readable report contract is [answer-evaluation-report.schema.json](./schema/answer-evaluation-report.schema.json). Unit tests run in the Pages workflow. The evaluator is deterministic in its case mapping and candidate-answer digest; its timestamp is intentionally variable, and reviewers should retain the input files and report together for auditability.
+
+**Legal boundary:** the evaluator is an evidence-packaging and review-triage instrument, not an automated legal reasoner, legal opinion, certified benchmark or gold-standard answer key. All 400 case specifications remain provisional and require independent South African legal-practitioner review.
