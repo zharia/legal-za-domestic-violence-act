@@ -1,0 +1,146 @@
+# Active execution handoff — complete formalisation of the Domestic Violence Act
+
+**Last reconciled:** 23 December 2026  
+**Repository:** `zharia/legal-za-domestic-violence-act`  
+**Branch:** `main` only. Do not create branches or pull requests.  
+**Current main/code head:** `dc0172f7a271eb1d2675cc1d71d848a068ab6273`  
+**Exact-head CI:** [run 51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633) — completed, **success**, same SHA as main.  
+**Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
+
+## 1. Exact task
+
+Continue the substantive formalisation of the entire South African Domestic Violence Act 116 of 1998. For each operative provision and legally meaningful sub-provision:
+
+1. Identify the governing enacted wording and its applicable amendment/version/commencement state using the existing primary-source corpus and discrepancy records.
+2. Identify the corresponding B1 source-unit ID(s), not merely a heading or comparison-transcription line.
+3. Translate the statutory rule into typed Lean structures/predicates and functions that express its actual actors, triggering facts, conditions, exceptions, discretion, consequences and temporal operation.
+4. Link identities across connected legal events (application, report, notice, service, order, recipient, actor, costs, etc.) where the statute requires the same person/event/document/place. Do not add identity conditions where the text does not support them.
+5. Add positive, negative, boundary and exception regressions. Include counterexamples to over-broad or under-specified predicates.
+6. Build with the repository's pinned Lean toolchain; run the complete CI workflow. A commit is verified only when an exact-head run for that code head succeeds.
+7. Update the B2 crosswalk from candidate pointers to assessed semantic coverage, and update the source/version/definition-use records.
+8. Record the implementation, source anchor, tests, CI run and remaining limitations in the progress documents.
+9. Move to the next uncovered legal unit. Continue until every source unit has been assessed and every operative rule is represented and tested.
+
+A descriptive `ActRule`, inventory row, candidate module pointer, passing parser/build or prose note is not itself substantive formalisation. Never mark a provision complete merely because it has a declaration or a test with no statutory semantics.
+
+## 2. Operating constraints
+
+- Work directly on `main`; no unsolicited branches, PRs or branch churn.
+- Do actual repository work. Do not ask the user to repeat the task or give a status-only answer in lieu of continuing.
+- Do not claim the Act is complete until the whole-Act acceptance criteria in section 8 are demonstrably satisfied.
+- Preserve enacted wording where a source anomaly exists. Record the discrepancy; do not silently repair legislation.
+- Do not propose character-by-character comparison of every statutory paragraph/Gazette page. Use proportionate source verification, existing section-level audits, source-operation lineage and targeted Gazette checks for discrepancies/version boundaries.
+- Distinguish statutory requirements from repository auditability conveniences. Do not promote evidence-record fields into statutory elements without textual authority.
+- Do not broaden the project into formalising unrelated Acts. Model external law only to the extent a DVA provision depends on a defined external qualification, process or instrument.
+- Keep all documentation current and make the next task explicit at the end of each handoff.
+
+## 3. Exact current verified state
+
+At main head `dc0172f7a271eb1d2675cc1d71d848a068ab6273`, exact-head CI run 51424260633 passed. This is the first successful exact-head run after the recent section 13 proof corrections and includes the current section 14 and section 15 code/regression commits.
+
+Recent operative increments recorded in the repository:
+
+### Section 12
+- Replaced a weak catalogue sketch with area-specific territorial jurisdiction.
+- Models complainant/respondent residence, study, business or employment connections to the court's area, plus an independent cause-of-action location gateway.
+- No invented minimum residence duration.
+- Nationwide enforceability separated from the jurisdiction of the issuing court.
+- Section 1 Magistrates' Court definition linked to matching district identity.
+- Exact-head passing runs recorded: 51407180087 and 51420705037.
+
+### Section 1 residence consumers / section 4A and 13
+- Residence definition linked to s 13 service, s 7 residence-related prohibitions, s 4A joint-residence applications/notice/execution and the close-relationship route.
+- Section 4A(10) execution bound to the same notice and joint residence; substituted notice/residence IDs rejected.
+- Section 13(1)(a) served recipient linked to the affected person; missing/mismatched identities rejected.
+- Section 13(1)(b) hand-service linked to qualifying shared residence and correct complainant/respondent pair.
+- Section 13(1)(c) alternative service requires the court's own supported finding; the decision-maker is linked to the section 1 DVA court definition. Applicant assertion cannot substitute for court finding. No-order boundary retained.
+- Relevant passing runs recorded in prior progress entries: 51412644023, 51414443607, 51415179515, 51416087730, 51416606028, 51422529786.
+
+### Section 13(2) State fee-bearing service assistance
+- Facts identify beneficiary class (complainant/respondent), service under the Act, beneficiary lack of means and State bearing of the service fee.
+- Scheme-to-beneficiary join distinguishes complainant and respondent coverage; no invented monetary threshold or means-test procedure.
+- Recent proof failure history: initial theorem proof treated the scheme conjunction as if it were a direct fact. A follow-up proof still failed because the coverage branches had to be split by the beneficiary constructor. Current proof now performs that case split and selects the matching scheme conjunct.
+- The correction commit is `dc0172f7a271eb1d2675cc1d71d848a068ab6273`; exact-head CI run 51424260633 passes. Do not reopen this unless a new failure or substantive statutory gap is found.
+
+### Section 14 representation
+- `Section14RepresentationIdentityLink` records proceeding-party identity, represented-party identity, representative identity and an explicit legal-representative qualification predicate.
+- Entitlement requires the represented party to be the party to the DVA proceeding and the representative to satisfy that qualification.
+- Positive projection plus negative regressions reject substituted party and unqualified representative.
+- Entitlement remains permissive, not compulsory.
+- The DVA does not supply a complete definition of “legal representative”; qualification remains an explicit input. Do not invent or import a comprehensive external professional-regulation regime.
+- Model commit: `6bab9b4ae72dbbb623c0a74ae69505cad47ff578`.
+- Regression commit: `91bff88c3e3198e2277f63fc18793b12922ffac3`.
+- Source note: `source/section-14-representation-identity-link.md`.
+- B2 crosswalk was updated in commit `e3a4437eee7b5678a3c1bf19b84f2ad37479ef91`.
+- Earlier runs failed while unrelated section 13 verification proofs were being corrected. Current exact-head CI 51424260633 passes, so this code is now build-verified.
+
+### Section 15
+- Existing s 15(2) mandatory respondent costs recipient identity link is recorded in the checklist; passing run 51417201081.
+- New s 15(1) discretionary costs refinement links the party whose conduct was assessed to the party targeted by the costs order; positive projection and mismatch rejection.
+- Model commit `a31dcb71f39e5db921862fd12171e6868bb2e582`; regression commit `b4590a82c2cf92b97e9b0baa6dbfea32345ee23d`.
+- Source note: `source/section-15-1-discretionary-costs-party-identity-link.md`.
+- B2 crosswalk update commit `424361ff07c8c0157b922efc4c58b48df02dfc92`.
+- Note: progress records created before the successful final run may still describe CI as pending. Reconcile those stale statuses to run 51424260633.
+
+### Section 10 and 11
+- Section 10 written-application role linked to merits assessment role; complainant-only free-and-voluntary proviso neither bypassed nor wrongly imposed on respondent applicants. Passing run 51418944812.
+- Section 11(2)(b) discretionary publication restriction linked to qualified DVA court and interests-of-justice condition; unconditional s 11(2)(a) identification ban remains independent. Passing run 51421322164.
+
+### Earlier verified whole-Act increments
+- Preamble and s 21/s 22 transition/commencement model.
+- Schedule amended-provision interfaces and boundary regressions.
+- Sections 18(3)–(5) and 18A Act-level models; passing runs 51402859086 and 51403008586.
+- Sections 2A(3) and 2B(3) report/protection identity links; passing run 51407503998.
+- See `docs/COMPLETION_PROGRESS.md` and `source/whole-act-formalisation-gap-audit-2026-12-23.md` for detailed history.
+
+## 4. Source and traceability position — still open
+
+- A1 source/version reconciliation remains open. The current 35-component source crosswalk and discrepancy register are navigation/control artefacts, not proof of authoritative completeness.
+- B1 source-unit register currently has 589 labelled candidates across 35 components and 52 section 1 definition parents, with four cross-reference continuations excluded and zero repeated candidate paths after hierarchy corrections. These are still provisional comparison-transcription locators, not Gazette-verified canonical IDs.
+- B1 must connect each source unit to authoritative enacted/amending instrument, Gazette locator, effective interval, legal-effect classification and Lean anchor. Target discrepancies and commencement-sensitive provisions; do not perform indiscriminate character-by-character comparison.
+- B2 has 93 ActRule entries with declaration/proof candidate mappings, but source-unit joins and per-unit semantic assessment remain incomplete. A candidate declaration mapping is not closure.
+- A3 commencement chronology remains open, particularly provisions with separate commencement and s 6A commencement evidence.
+- A5 definition-use reconciliation remains partial. The 52 definition parents require systematic source-unit joins and consumer review.
+- B3–B10 substantive model audits remain partial; consult the current checklist and gap audit rather than assuming any category closed.
+- Independent South African legal review remains outstanding.
+
+## 5. Known unresolved legal/source issues
+
+1. **U-076, s 15(2)(c)–(d) cross-reference anomaly:** enacted s 15(2)(c) refers to s 5B(6), while s 15(2)(d) refers to removal/disabling under s 5B(7); enacted s 5B(6) is the removal-order provision and s 5B(7) the respondent notification duty. Preserve the enacted references and field labels. Do not silently transpose. Requires authoritative legal interpretation.
+2. **Section 14 “legal representative”:** qualification predicate is explicit but its external legal definition is not yet source-anchored. Determine only the minimum authoritative dependency needed; do not formalise the entire legal profession regime.
+3. **Section 13(2):** do not add a monetary means threshold or administrative test not stated in the subsection.
+4. **Section 6A:** commencement evidence remains unresolved; keep all operative consequences conditional on verified commencement.
+5. **Consolidated Act/Schedule publication discrepancy:** an apparent wrong Act-number label in a DOJ consolidated PDF has been recorded; do not silently normalize it. Consult A1 discrepancy register.
+
+## 6. Immediate next actions — begin here
+
+Do not spend the next turn merely restating this handoff. First:
+
+1. Fetch current `main`, confirm it is still `dc0172f7a271eb1d2675cc1d71d848a068ab6273` or reconcile any later commits.
+2. Reconcile the stale “CI pending” entries for s 14 and s 15(1) in `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` against successful exact-head run 51424260633. Ensure the source notes also reflect verified status.
+3. Inspect the complete s 14 and s 15 Lean models and the 93-row B2 crosswalk. Check whether their crosswalk entries actually identify the correct rule rows and source units; correct only grounded errors.
+4. Then select the next highest-value uncovered operative subsection from the existing B2/gap audit. Prefer a provision with a short existing model and clear statutory trigger/actor/consequence, likely in ss 13–16, but choose based on the actual audit rather than guessing.
+5. Implement a real statutory predicate/identity/exception/temporal relation—not merely another wrapper that restates an existing proposition. Add positive, negative and boundary regressions.
+6. Run exact-head CI; fix real failures; update the provision source note, B2 crosswalk, progress, checklist and this handoff with the new exact state.
+7. Continue iteratively.
+
+## 7. Suggested investigation for next substantive provision
+
+Inspect `DomesticViolence/ProceedingsAndCosts.lean` in full, especially sections 13–16, and compare each model to the corresponding B2 ActRule rows and enacted source text. Identify which statutory actor/event/condition is currently missing. Do not assume that adding a new identity wrapper is always the best next task; avoid redundant theorem-only additions.
+
+## 8. Whole-Act completion gate
+
+Do not declare completion until all of the following are true:
+
+- Every operative statutory source unit, including inserted provisions and Schedule amendments, has an authoritative source/version/commencement record.
+- Every source unit has a disposition: operative rule formalised, non-operative/structural text explained, repeal/savings/commencement handled, or explicitly justified non-applicability.
+- All 93 ActRule entries are assessed against exact B1 source units; no “candidate only” or “not assessed” rows remain.
+- Each operative rule has a Lean semantic representation of its material actors, triggers, elements, exceptions, discretion, consequences and temporal conditions.
+- Definition-use audit covers all defined terms and their operative consumers.
+- Positive, negative, boundary and exception regressions cover the substantive predicates; no admitted proof shortcuts or proof holes.
+- Exact-head full Lean CI passes after the final code and documentation updates.
+- Source anomalies and unresolved legal interpretation points are explicitly isolated; no silent statutory repair.
+- Documentation accurately reports all closed and open gates.
+- Independent legal review status is disclosed; do not imply that Lean proof alone is legal validation.
+
+**The target is the whole Act, not a growing pile of partial increments. Keep working until this gate is met.**
