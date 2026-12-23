@@ -27,7 +27,7 @@ The qualification and same-instruction checks are conditional on an instruction 
 
 ## Verification
 
-Exact-head full CI for the new link and regressions is pending. Record the successful code SHA and workflow run before treating this increment as verified.
+Exact-head full CI passed [run 51448795951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448795951) against code head `419145be4233532564f57ada8ff14fe32dddeb9f`, including the positive same-instruction case, wrong-instruction/issuer/member rejections, no-application boundary, full Lean build and executable model inventory.
 
 ## Limits
 
