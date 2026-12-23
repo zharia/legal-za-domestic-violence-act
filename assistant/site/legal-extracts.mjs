@@ -94,6 +94,47 @@ function clausePassages(text, query, definitionSpans) {
   return output;
 }
 
+/**
+ * Select a short, source-faithful fallback excerpt around the first query-term
+ * occurrence when no statutory definition or numbered clause can be isolated.
+ * If the hit is only in a heading/path, return the provision opening without
+ * pretending that the body contains the matched term.
+ */
+export function fallbackPassage(text, query, maxLength = 420) {
+  const source = String(text ?? "");
+  if (!Number.isSafeInteger(maxLength) || maxLength < 80) {
+    throw new RangeError("maxLength must be an integer of at least 80 characters");
+  }
+  if (source.length <= maxLength) {
+    const found = queryTokens(query).some((token) =>
+      new RegExp("(?<![\\\\p{L}\\\\p{N}])" + escapeRegExp(token) + "(?![\\\\p{L}\\\\p{N}])", "iu").test(source)
+    );
+    return { text: source, matched: found };
+  }
+  const positions = queryTokens(query).flatMap((token) => {
+    const match = new RegExp("(?<![\\\\p{L}\\\\p{N}])" + escapeRegExp(token) + "(?![\\\\p{L}\\\\p{N}])", "iu").exec(source);
+    return match ? [match.index] : [];
+  });
+  if (!positions.length) {
+    return { text: source.slice(0, maxLength).trimEnd() + "…", matched: false };
+  }
+  const position = Math.min(...positions);
+  let start = Math.max(0, position - Math.floor(maxLength * 0.32));
+  let end = Math.min(source.length, start + maxLength);
+  if (start > 0) {
+    const boundary = source.indexOf(" ", start);
+    if (boundary >= 0 && boundary < position) start = boundary + 1;
+  }
+  if (end < source.length) {
+    const boundary = source.lastIndexOf(" ", end);
+    if (boundary > position) end = boundary;
+  }
+  return {
+    text: (start > 0 ? "…" : "") + source.slice(start, end).trim() + (end < source.length ? "…" : ""),
+    matched: true,
+  };
+}
+
 export function extractLegalPassages(provision, query) {
   const definitions = definitionPassages(provision.text, query);
   const all = [...definitions, ...clausePassages(provision.text, query, definitions)];
