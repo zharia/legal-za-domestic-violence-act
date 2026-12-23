@@ -1712,3 +1712,12 @@ The FCA itself is not modelled. The six-category classification, actual weapon i
 ## Section 1 “related person” → section 18(1) aggravated target traceability — 23 December 2026
 
 DVA s 18(1), as amended by Act 14 of 2021 s 23(a), identifies the complainant or a related person as the target of grievous bodily harm, a dangerous wound or a weapon threat. The section 1 “related person” definition is now consumed directly by the s 18(1) model. `Section18AggravatingFacts` separates complainant-targeted facts from typed related-person evidence for all three aggravating routes. `Section18ProtectedProsecution.RelatedPersonTargetsQualified` requires the related person's evidence to identify the same complainant as the prosecution record and satisfy `IsRelatedPersonByStatutoryDefinition`. Regressions accept the family-member route and reject a target with no statutory route or a relationship tied to a different complainant. The complainant-only weapon route and independent s 17(1)(a) route remain intact. Source: `source/section-18-exact-gazette-collation.md`; section 1 definition source: `source/section-1-related-person-definition-audit.md`. Exact-head CI is pending.
+
+
+## Section 1 complainant / child → section 4(1)(a) applicant traceability — 23 December 2026
+
+Source: DVA s 1(1), “complainant” and “child”; s 4(1)(a), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; commencement 14 April 2023 under Proclamation R.117/2023.
+
+Model: ComplainantDefinitionAssessment.Qualifies now requires the applicant either to be the principal complainant or to be a child in that person's care who is under eighteen. In both cases, the principal complainant must satisfy the domestic-relationship and subjected/allegedly-subjected limbs. The shared IsChild predicate is located in Model.lean so this definition can consume it without a dependency cycle. Section4ComplainantDefinitionLinkedCompliant connects the identified s 4(1) applicant to the assessed complainant identity and retains the ordinary s 4(1) application conditions.
+
+Regressions: principal complainant accepted; 17-year-old child in care accepted; mismatched applicant identity rejected; 18-year-old care-dependent rejected; child-in-care route rejected when the principal complainant lacks the required domestic-violence status. Evidence of age, care, identity and the underlying allegation remains an input, not a fact proved by Lean.
