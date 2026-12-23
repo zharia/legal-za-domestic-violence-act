@@ -180,3 +180,10 @@ Section 12's earlier catalogue sketch was removed and replaced by substantive pr
 Sections 2A(3) and 2B(3) now require protection records to match the nonempty report and reporter keys in the originating report. AR-004 and AR-006 crosswalk descriptions now reflect these identity links and their negative regressions.
 
 **Verification status:** section 12 passed exact-head CI at `070d2243d39b24f9ab3c1dfdc4369097337e6328` (run 51407180087). The base report/protection identity-link implementation also passed that build. Additional reporter-mismatch regressions were added afterwards and passed exact-head CI in run 51407503998. Earlier failed runs exposed stale tests and proof-orientation errors; those were corrected rather than suppressed. The entire Act remains incomplete; B1 nested-source-unit reconciliation and per-unit legal-effect review remain open.
+
+
+## Superseding B1/B2 reconciliation — 23 December 2026
+
+The corrected B1 register now reports 589 labelled candidates across 35 components, 52 s 1 definition parents, four excluded cross-reference continuations and zero repeated candidate paths after contextual hierarchy corrections for ss 6, 11 and 17. Preamble and Schedule units are separately inventoried. Section 17 penalty branches are corrected to the sibling hierarchy beneath s 17(1). These remain provisional comparison-transcription locators, not Gazette-verified canonical IDs.
+
+B2 now maps all 93 ActRule entries. AR-004 and AR-006 are no longer partial at the declaration/identity-link level: both require matching nonempty report and reporter/functionary IDs, with positive, mismatch and missing-key tests. Exact-head CI passed in run 51407503998. s 6A remains commencement-conditional. The B1 source-unit join, per-unit legal-effect/exception/version audit, remaining uncovered semantics and independent legal review remain open. Earlier AR-004/006 partial statements are historical checkpoints superseded by the current B2 crosswalk.
