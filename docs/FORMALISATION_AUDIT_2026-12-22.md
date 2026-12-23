@@ -56,7 +56,7 @@ Some assessment types add evidence-basis structures and separate evidence-backed
 
 **Severity: Medium — partially corrected for section 19A; broader assurance remains open.**
 
-The section 19A reporting links have now been strengthened: the s 19A(1)(b) section 18A and section 18B Director-General routes, and the s 19A(2) Minister route, no longer rely on free-standing same-office-holder propositions. Each operation record carries an opaque identity token and the relevant qualification link requires explicit equality with that token. Positive and deliberate-mismatch regressions cover the three routes; all five departmental section 18B qualification routes remain exercised.
+The section 19A reporting links and the section 3 peace-officer actor links have now been strengthened. The s 19A(1)(b) section 18A and section 18B Director-General routes, the s 19A(2) Minister route, and the section 3 arrest and non-SAPS assistance routes no longer rely on free-standing same-person propositions. Each operation record carries an opaque identity token and the relevant qualification link requires explicit equality with that token. Positive and deliberate-mismatch regressions cover these routes; all five departmental section 18B qualification routes remain exercised.
 
 This is a machine-checkable identity join within the model, not proof that the token was correctly assigned to a real person or that the person held the relevant office on the operative date. The tokens are not credentials, evidence of appointment, or an authenticated personnel register. Other identity/provenance assumptions elsewhere in the model and the evidence needed to ground identifiers in real-world office-holders remain open.
 
@@ -453,3 +453,12 @@ Added three explicit no-trigger regressions with deliberately unqualified/mismat
 The intermediate Sanctions-only change failed because Verification still used the old unconditional theorem signatures. Updated Verification and the exact-head run [51275146377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275146377) passed the pinned Lean toolchain, whitespace, proof-hole scan, Lake resolution, full aggregate build and executable inventory on code head `4877ee6df0cc30efff58c0c1d310169d6b2b2d77`. Inventory: 35 Act components, 37 regulations and 43 prescribed forms including 2025 Form 6A.
 
 **Disposition:** this closes only the identified Section 19A trigger-overreach. F2 remains open across other operative predicates and consumers. The identity tokens remain model-level correlation identifiers; F3 evidence provenance and dated office-appointment proof remain separate open matters. A1/A3/A5, delegated instruments, parliamentary evidence and independent legal review are not closed by Lean CI.
+
+
+### F-04 — Section 3 peace-officer operation identity — 23 December 2026
+
+The section 3(1)–(2) arrest facts and section 3(3) assistance facts now carry the peace-officer identity token on the underlying operation record. `Section3ArrestDefinitionLink` and `Section3AssistanceDefinitionLink` carry the qualification-side token and require explicit equality with the corresponding facts token, together with the incorporated section 1 peace-officer qualification. The gate is conditional on the peace-officer actor being represented; the section 3 arrest thresholds and section 3(3) assistance predicate retain their own statutory peace-officer requirements.
+
+Added projection theorems for the qualification/identity join and deliberate-mismatch regressions for both the arrest and assistance routes. The existing negative qualification regressions remain. Exact-head CI [51276120496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51276120496) passed the pinned Lean toolchain, whitespace, proof-hole scan, Lake resolution, full aggregate build and executable model inventory on code head `28bef4fd209a7c53bcd8f1e8c3e8085631071b1c`. Inventory: 35 Act components, 37 regulations and 43 prescribed forms including 2025 Form 6A.
+
+**Disposition:** F-04 is partially corrected for the section 3 peace-officer and section 19A office-holder links. Token assignment, real-world identity/appointment evidence and any remaining actor-identity gaps remain open. F2 semantic-vacuity and F3 evidence-provenance work continue separately.
