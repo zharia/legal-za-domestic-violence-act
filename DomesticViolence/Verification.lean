@@ -8676,7 +8676,7 @@ def section18bTestMissingDepartment :
       section18bTestIssuer .health 1810,
       section18bTestIssuer .socialDevelopment 1811,
       section18bTestIssuer .basicEducation 1812,
-      section18bTestIssuer .higherEducation 1813] }
+      section18bTestIssuer .higherEducationAndTraining 1813] }
 
 example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
     section18bTestMissingDepartment := by
