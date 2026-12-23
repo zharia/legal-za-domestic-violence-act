@@ -468,6 +468,50 @@ theorem section13_financial_assistance_requires_both_party_classes
     f.complainantWithoutMeansCoveredForAnyActService ∧
       f.respondentWithoutMeansCoveredForAnyActService := h
 
+/-- Section 13(2): the State-bearing obligation is triggered by an actual
+service under the Act for a party who lacks means. The party class is explicit;
+the model does not invent a monetary threshold or administrative means test. -/
+inductive Section13FeeBeneficiary
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+structure Section13ServiceFeeAssistanceFacts where
+  beneficiary : Section13FeeBeneficiary
+  serviceUnderAct : Prop
+  beneficiaryLacksMeans : Prop
+  stateBearsServiceFee : Prop
+
+def Section13StateFeeBearingRequired
+    (f : Section13ServiceFeeAssistanceFacts) : Prop :=
+  (f.serviceUnderAct ∧ f.beneficiaryLacksMeans) →
+    f.stateBearsServiceFee
+
+theorem section13_state_must_bear_fee_when_triggered
+    (f : Section13ServiceFeeAssistanceFacts)
+    (h : Section13StateFeeBearingRequired f)
+    (hService : f.serviceUnderAct)
+    (hNoMeans : f.beneficiaryLacksMeans) :
+    f.stateBearsServiceFee :=
+  h ⟨hService, hNoMeans⟩
+
+/-- The prescribed regulatory scheme's party-class coverage must correspond
+to the class of the person receiving the service. -/
+def Section13FeeAssistanceSchemeCovers
+    (scheme : Section13FinancialAssistanceScheme)
+    (facts : Section13ServiceFeeAssistanceFacts) : Prop :=
+  match facts.beneficiary with
+  | .complainant => scheme.complainantWithoutMeansCoveredForAnyActService
+  | .respondent => scheme.respondentWithoutMeansCoveredForAnyActService
+
+def Section13FeeAssistanceOperationallyCompliant
+    (scheme : Section13FinancialAssistanceScheme)
+    (facts : Section13ServiceFeeAssistanceFacts) : Prop :=
+  Section13FinancialAssistanceProvisionRequired scheme ∧
+    (facts.serviceUnderAct ∧ facts.beneficiaryLacksMeans →
+      (Section13FeeAssistanceSchemeCovers scheme facts ∧
+        Section13StateFeeBearingRequired facts))
+
 
 /-! ## Section 12 — territorial jurisdiction and national enforceability
 
