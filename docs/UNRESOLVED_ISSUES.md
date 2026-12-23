@@ -282,3 +282,18 @@ Regressions: child aged 17 applying personally and another person acting on beha
 Exact-head Lean CI passed in [run 51354970097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354970097) for code head `04df62a5ab808621a7ee9e07f18f90ce2d430a25`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable inventory.
 
 Boundary: this resolves the s 4(4) capacity link only, not the full application procedure or the wider A5 consumer/version audit.
+
+
+## U-058 — Section 1 weapon definition / section 9 custody consumer correspondence (23 December 2026)
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definition of “weapon”; ss 9(2)–(3), as substituted by Act 14 of 2021 ss 2 and 15, effective 14 April 2023.
+
+**Prior gap:** the definition predicate `IsDvaWeapon` represented the two statutory qualification routes, and the section 9 custody model represented two custody classes, but no explicit consumer link required the same item to satisfy the definition and follow the corresponding custody regime.
+
+**Implemented:** `Section9CustodyClassForWeapon` maps the six FCA-referenced paragraph (a) categories to the s 9(2) route and the residual-object paragraph (b) category to the s 9(3) route. `Section9WeaponDefinitionLink` requires definition qualification, same-item identity and the matching custody class. Positive and negative regressions are recorded in `DomesticViolence/Verification.lean`.
+
+**Source:** `source/section-1-weapon-definition-section-9-consumer-link.md`, read with `source/section-9-exact-gazette-collation.md` and the section 1 omission/definition collation.
+
+**Disposition:** resolved narrowly at the model/traceability level; not a closure of A5, E2 or the general Firearms Control Act interface. Exact-head CI for regression commit `740fe15b37cf8b8bde154da9e3bf03579b4a4d96` has not been returned by the workflow lookup. Keep technical verification pending; do not describe the increment as CI-verified.
