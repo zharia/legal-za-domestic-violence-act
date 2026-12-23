@@ -518,3 +518,17 @@ A final branch review found that a provision with declared source IDs but zero r
 - `2c5b563780752681dbc3989b5319abb6e78aa469` — cover the zero-resolved-source edge case.
 
 This correction is included in the exact-head CI gate; no deployment claim is made until that gate succeeds.
+
+
+## Provision-level source navigation — 23 December 2026
+
+### Finding
+The source reader already separated source authority from source review status and displayed instrument-level locators. The corpus also carries a distinct provision-level source locator and repository evidence path, but the reader did not surface those fields. Visitors therefore had to infer the provision-to-Gazette relationship from the broader instrument record.
+
+### Change
+The provision reader now displays its own Gazette/instrument locator in a dedicated section and turns its recorded repository evidence path into a direct GitHub link. Instrument-level repository evidence paths are also navigable links; semicolon-separated paths are rendered individually. Missing locators and evidence paths are stated neutrally rather than silently omitted. Links are constructed only from repository paths already recorded in the corpus and open in a separate tab with noopener/noreferrer protection.
+
+### Regression coverage
+The Chromium source-backed provision-reader test now asserts the distinct provision locator, its exact repository evidence destination, and the continued visibility of the instrument-level locator. Existing assertions continue to distinguish authority classification, source review status and the official instrument URL.
+
+This is a navigation improvement, not additional source verification. A repository evidence link proves only that a recorded repository artefact can be opened; it does not establish that the artefact is complete, correct or legally authoritative. The corpus remains experimental, not independently legally reviewed and not certified as current.
