@@ -248,6 +248,29 @@ try {
     await scanAccessibility(page, "protection-order terms answer");
   });
 
+  await check("third-party and child protection-order applications explain consent rules", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Can someone apply for a protection order on my behalf?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /someone apply for a protection order/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 3);
+    assert.ok(steps.some(value => /material interest/i.test(value)));
+    assert.ok(steps.some(value => /child may apply/i.test(value)));
+    assert.ok(steps.some(value => /clerk has information duties/i.test(value)));
+    const answerText = await answer.innerText();
+    assert.match(answerText, /written consent/i);
+    assert.match(answerText, /best interests/i);
+    assert.match(answerText, /without the consent or assistance of a parent/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("4. Application for protection order")));
+    await answer.locator(".answer-citations button").filter({ hasText: "4. Application for protection order" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Application for protection order/i);
+    await scanAccessibility(page, "third-party protection application answer");
+  });
+
   await check("protection-order variation question explains the court process", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Can a protection order be changed or set aside?");
     await page.getByRole("button", { name: /^Search/ }).click();
