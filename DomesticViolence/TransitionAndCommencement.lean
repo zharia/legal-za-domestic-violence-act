@@ -38,28 +38,28 @@ inductive Section21SavedMatter
 def section21SavedMatterClasses : List Section21SavedMatter :=
   [ .application, .institutedProceedings, .grantedInterdict ]
 
-structure Section21SavingsFacts where
+structure Section21TransitionSavingsFacts where
   matter : Section21SavedMatter
   madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct : Prop
   deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct : Prop
 
 /-- The deeming rule applies to each of the three enumerated classes only
 when the matter was made, instituted or granted under the predecessor Act. -/
-def Section21SavingsRule (f : Section21SavingsFacts) : Prop :=
+def Section21TransitionSavingsRule (f : Section21TransitionSavingsFacts) : Prop :=
   f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct →
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct
 
 theorem section21_savings_requires_predecessor_act_origin
-    (f : Section21SavingsFacts) (h : Section21SavingsRule f)
+    (f : Section21TransitionSavingsFacts) (h : Section21TransitionSavingsRule f)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
   h hOrigin
 
 theorem section21_savings_does_not_deem_unrelated_matter
-    (f : Section21SavingsFacts)
+    (f : Section21TransitionSavingsFacts)
     (hNotOrigin :
       ¬ f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
-    Section21SavingsRule f :=
+    Section21TransitionSavingsRule f :=
   fun hOrigin => False.elim (hNotOrigin hOrigin)
 
 /-- Section 22's short title is fixed by the Act. -/
