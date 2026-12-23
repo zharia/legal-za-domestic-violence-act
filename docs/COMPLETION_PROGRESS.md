@@ -5009,3 +5009,10 @@ The discretionary power to prohibit publication of other information now consume
 ### Section 13(2) — operational State fee-bearing trigger — 23 December 2026
 
 Expanded the earlier scheme-level coverage model. `Section13ServiceFeeAssistanceFacts` now identifies the beneficiary class (complainant or respondent), whether the service is a service under the Act, whether that beneficiary lacks means, and whether the State bears the service fee. The operative rule requires State bearing when (and only when) both statutory trigger facts are established. A scheme-to-beneficiary join ensures the complainant and respondent coverage limbs are not conflated. Positive and negative Lean regressions cover the trigger, each absent-trigger case, and the respondent branch. This does not invent a monetary threshold or a means-test procedure absent from the subsection. Code commits: 777d5dcc4337993a4f35e73bde1c86edd86ec22d and f05ddff00c4e96103507fb944b1d77cffba8d299. Exact-head CI verification is pending; do not treat the increment as verified until the workflow completes.
+
+
+## Section 15(1) discretionary costs — assessed-party identity (23 December 2026)
+
+Added an identity-linked model for the discretionary costs power. The court's section 15(1) conduct assessment is associated with a specific party identity; where the court makes the costs order, the order target must be that same party. A positive projection theorem and a negative mismatch regression were added. This does not add evidence sufficiency as a new statutory element: the existing distinction between the court's satisfaction and the separate evidence-audit record is preserved.
+
+**Code commits:** `a31dcb71f39e5db921862fd12171e6868bb2e582` (model) and `b4590a82c2cf92b97e9b0baa6dbfea32345ee23d` (regressions). Source note: `source/section-15-1-discretionary-costs-party-identity-link.md`. Exact-head CI run [51422825116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422825116) was queued at the time of this update; verification remains pending until completion. Section 15 and the Act remain incomplete.
