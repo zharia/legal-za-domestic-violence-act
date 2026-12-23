@@ -165,5 +165,22 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertTrue(any("commencement authority must be a commencement proclamation" in error for error in validate_data(SCHEMA, corpus)))
 
 
+    def test_section_6a_is_enacted_but_has_no_commencement_event(self):
+        provision = next(
+            item for item in CORPUS["provisions"]
+            if item["logical_id"].endswith("s6A")
+        )
+        self.assertEqual(provision["legal_operation"]["operation"], "insert")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S12")
+        self.assertIsNone(provision["temporal_status"]["effective_from"])
+        self.assertEqual(provision["temporal_status"]["effective_from_status"], "unknown")
+        self.assertFalse(any(
+            event["provision_id"] == provision["id"]
+            and event["event_type"] in ("commencement", "publication_commencement")
+            for event in CORPUS["legal_events"]
+        ))
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
