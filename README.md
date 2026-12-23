@@ -497,3 +497,8 @@ The s 1 “medical practitioner” definition is now connected to the direct med
 ### A5 increment — social-worker functionary route (23 December 2026)
 
 The s 1 “social worker” definition is now connected to the direct social-worker branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The route requires registration under s 17 of the Social Service Professions Act; an unsupported registration assertion is rejected. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-social-worker-functionary-consumer-link.md`. Exact-head CI passed for regression head `ec2764228e05c3aea83db557c8242898647a89d1` in [run 51371759766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371759766); A5 remains partial.
+
+
+### A5 increment — educator functionary route (23 December 2026)
+
+The s 1 “educator” definition is now connected to the direct educator branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The route must satisfy the typed institutional and educational-activity qualification, including the enacted professional-therapy and educational-psychological-services inclusions. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-educator-functionary-consumer-link.md`. Exact-head CI is pending for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`; A5 remains partial.
