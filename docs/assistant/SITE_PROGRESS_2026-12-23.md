@@ -325,3 +325,32 @@ A second inspection of the completed workflow logs confirmed the detailed browse
 - The deploy job reported Pages deployment success and resolved the environment URL to https://zharia.github.io/legal-za-domestic-violence-act/.
 
 The Pages deployment payload identifies `b792c51d2e42ffbac255b9d9028e7aabaec2f144` as the deployed build version. This closes the previously pending deployment gate. The artifact's successful engineering checks do not elevate the corpus to independently reviewed or certified-current legal content. Public-site scope only; no formalisation artefacts were changed.
+
+## Prospective and hypothetical court-attendance intent boundary — 23 December 2026
+
+### Defect found during route audit
+
+The missed-date matcher recognised past absence, but its broad miss vocabulary could also capture a prospective question such as “I don't want to miss my court date. What should I bring?” That would present post-absence triage to someone preparing for a future hearing. The same audit found that hypothetical phrasing such as “What happens if I did not attend court?” was not consistently recognised, and an anchoring change briefly broke role-prefixed wording such as “I am the respondent and missed the protection order hearing.”
+
+### Change
+
+- Added whole-query negative guards for prospective/preventive wording and explicit negation, so future attendance concerns fall back to ordinary deterministic search rather than receiving post-absence guidance.
+- Preserved embedded phrase matching, including role-prefixed descriptions; the matcher does not require the missed-attendance phrase to begin the query.
+- Added coverage for hypothetical non-attendance with “do not”, “don't”, “did not”, “didn't”, “couldn't” and inability-to-attend wording.
+- Preserved uncertainty wording (“I don't know if I missed my court date”) as a post-absence query rather than incorrectly treating it as an explicit denial.
+- Added both unit and Chromium regression coverage for the negative future-intent boundary and positive hypothetical phrasing.
+
+### Verification and deployment
+
+Exact-head Pages workflow [51322823024](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51322823024) passed both jobs and deployed successfully. Its deployed build version is 1d13101a9a387f557d6508573da167f555de16e6.
+
+- Legal-guidance route suite: 23 passed, 0 failed.
+- Chromium site acceptance: 21 checks passed; 13 accessibility states exercised.
+- The missed-court-date Chromium scenario passed, including the prospective-query fallback and hypothetical non-attendance phrasing.
+- Reviewer workbench browser acceptance passed all 400 cases, including the case contract, seven dimensions, weighted score and JSON export.
+- All 14 cross-runtime parity requests passed.
+- Retrieval benchmark: Recall@1 1.0, MRR 1.0.
+- Production artifact/provenance checks, artifact upload and Pages deployment passed.
+- Browser timing: desktop ready 664.79 ms; exact search 91.19 ms.
+
+The deployed site remains https://zharia.github.io/legal-za-domestic-violence-act/. This is an intent-matching refinement, not a change to statutory interpretation or the underlying missed-date answer. It does not certify the corpus as independently reviewed or current. Work remained confined to the public site; no Lean/formalisation artefacts were modified.
