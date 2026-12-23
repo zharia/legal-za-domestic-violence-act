@@ -4651,6 +4651,6 @@ The combined source, traceability, checklist, unresolved-issue and README record
 
 **Code commits:** `b1032e1886c881124837063d67d705fb6b08ad27` (s 2A typed route); `0d150e3cfa9fb81d399dba1ac9f150534f758c95` (s 4(3) consumer); `c735be88764742b738b4855c5f85fd62bde9d533` (regressions).
 
-**Verification:** exact-head CI pending for regression head `c735be88764742b738b4855c5f85fd62bde9d533`. Do not treat the intermediate commit runs as verification of the final regression head.
+**Verification:** initial regression run [51370672968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51370672968) failed in Verification because the appended examples were outside `DomesticViolenceAct`; the aggregate build before Verification succeeded. The regression block was wrapped in the intended namespace. Corrected code head `4149c0e8eea8491f93d6d745e4d88a77c5005f8d` passed exact-head CI in [run 51371084253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371084253): pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded. The intermediate commit runs are not treated as verification of the final regression head.
 
 **Boundary:** registration and identity remain evidence inputs. This does not formalise the Health Professions Act generally, prove an individual's real-world registration, or close A5. The 52-term consumer reconciliation, incorporated-enactment version intervals, historical definitions and A1/A2/A3 dependencies remain open.
