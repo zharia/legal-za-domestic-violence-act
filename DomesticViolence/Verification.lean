@@ -9788,8 +9788,7 @@ example :
 
 /-- The defined-provider qualification does not replace the court's
 separate belief that the provider can furnish the required particulars. -/
-example (p : ElectronicCommunicationsProviderQualification)
-    (h : IsDvaElectronicCommunicationsServiceProvider p) :
+example (p : ElectronicCommunicationsProviderQualification) :
     ¬ Section5BProviderDefinitionLinkedDirectionPermitted
       { provider := p
         directionGateway := {
