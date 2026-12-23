@@ -13643,8 +13643,7 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
           closeRelationshipAssessment := some
             { evidence :=
                 { trustEvidence := False
-                  dependenceEvidence := False
-                  commitmentEvidence := False
+                  dependenceOrCommitmentEvidence := False
                   durationEvidence := False
                   contactFrequencyEvidence := False
                   intimacyEvidence := False }
