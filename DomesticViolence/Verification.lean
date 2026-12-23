@@ -12678,7 +12678,7 @@ example : ¬
     ({ section18TestWeaponThreat with
         aggravating := {
           section18TestWeaponThreat.aggravating with
-          complainantOrRelatedPersonThreatenedWithWeapon := False } }).Qualifies := by
+          complainantThreatenedWithWeapon := False } }).Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
     Section18AggravatingFacts.WeaponThreatDefinitionLinked,
     section18TestWeaponThreat]
