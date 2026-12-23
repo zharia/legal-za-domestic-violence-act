@@ -13250,7 +13250,8 @@ example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
     Section4ANoticeIssuanceGateway,
     Section4ASAPSMemberDefinitionLinkedCompliant,
     Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
-    IsDvaSAPSMember, ReasonableBeliefAssessment.CourtDetermined,
+    IsDvaSAPSMember, IsDvaResidence,
+    ReasonableBeliefAssessment.CourtDetermined,
     ReasonableSuspicionAssessment.CourtDetermined,
     section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
 
@@ -13266,7 +13267,8 @@ example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
     Section4ANoticeIssuanceGateway,
     Section4ASAPSMemberDefinitionLinkedCompliant,
     Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
-    IsDvaSAPSMember, ReasonableBeliefAssessment.CourtDetermined,
+    IsDvaSAPSMember, IsDvaResidence,
+    ReasonableBeliefAssessment.CourtDetermined,
     ReasonableSuspicionAssessment.CourtDetermined,
     section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
 
