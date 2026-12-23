@@ -13,6 +13,9 @@ service and legal effectiveness remain distinct.
 namespace DomesticViolenceAct
 
 abbrev Person := Nat
+
+/-- Statutory child threshold: a person under eighteen. -/
+def IsChild (ageInYears : Nat) : Prop := ageInYears < 18
 abbrev Court := Nat
 abbrev ApplicationId := Nat
 abbrev OrderId := Nat
@@ -1050,6 +1053,7 @@ have been in a domestic relationship with the complainant. -/
 
 structure ComplainantDefinitionAssessment where
   person : Person
+  personAgeInYears : Nat
   principalComplainant : Person
   principalRelationship : DomesticRelationship
   principalSubjectedOrAllegedlySubjected : Prop
@@ -1059,7 +1063,7 @@ def ComplainantDefinitionAssessment.Qualifies
     (a : ComplainantDefinitionAssessment) : Prop :=
   a.principalComplainant = a.principalRelationship.complainant ∧
   (a.person = a.principalComplainant ∨
-    a.personIsChildInCareOfPrincipal) ∧
+    (a.personIsChildInCareOfPrincipal ∧ IsChild a.personAgeInYears)) ∧
   a.principalSubjectedOrAllegedlySubjected
 
 structure RespondentDefinitionAssessment where
@@ -1086,11 +1090,14 @@ def ThirdPartyActorDefinitionAssessment.Qualifies
   a.conspiredOrProcuredOrUsedByRespondent ∧
   a.committedOrAllegedlyCommittedOrAidedAct
 
-theorem complainant_definition_includes_child_in_care
+theorem complainant_definition_includes_qualifying_child_in_care
     (a : ComplainantDefinitionAssessment)
-    (hChild : a.personIsChildInCareOfPrincipal) :
-    a.person = a.principalComplainant ∨
-      a.personIsChildInCareOfPrincipal := Or.inr hChild
+    (h : a.Qualifies)
+    (hNotPrincipal : a.person ≠ a.principalComplainant) :
+    a.personIsChildInCareOfPrincipal ∧ IsChild a.personAgeInYears := by
+  rcases h.2.1 with hPrincipal | hChild
+  · exact False.elim (hNotPrincipal hPrincipal)
+  · exact hChild
 
 theorem complainant_definition_requires_principal_allegation
     (a : ComplainantDefinitionAssessment)
