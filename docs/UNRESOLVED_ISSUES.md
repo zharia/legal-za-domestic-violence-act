@@ -252,3 +252,18 @@ The previous `Section18AggravatingFacts` used undifferentiated propositions for 
 **Regressions:** positive examples exercise each of the three related-person target routes (grievous bodily harm, dangerous wound and weapon threat); negative examples reject a target with no qualifying statutory relationship and a target whose relationship evidence refers to another complainant. Exact-head CI passed in [run 51349118350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51349118350) for code head `3a6fd479f63ed3a0e0b5566ed4023c9e831bbf14`.
 
 **Remaining boundary:** this resolves only the s 18(1) consumer link. It does not establish the underlying relationship facts, authenticate identity tokens, complete all s 18(1) proof/authorisation semantics, or close the wider A5 52-term use audit. No Firearms Control Act formalisation or other adjacent-statute expansion is undertaken.
+
+
+## U-062 — Section 1 child-in-care complainant extension lacked age qualification / s 4(1) consumer link — RESOLVED NARROWLY (23 December 2026)
+
+Anchors: DVA s 1(1), “complainant” and “child”; s 4(1)(a), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; commencement 14 April 2023 under Proclamation R.117/2023.
+
+Finding: ComplainantDefinitionAssessment previously accepted personIsChildInCareOfPrincipal without consuming the section 1 under-eighteen child threshold. Separately, s 4(1)(a)'s “any complainant” applicant condition was represented by a Boolean and was not connected to the section 1 definition.
+
+Resolution: IsChild is now a shared core predicate in Model.lean. ComplainantDefinitionAssessment carries the assessed person's age and requires under-eighteen status for the child-in-care alternative; the principal complainant's domestic relationship and subjected/allegedly-subjected status remain necessary. Section4ComplainantDefinitionLinkedCompliant binds the identified applicant to the assessed complainant and retains the complete s 4(1) application conditions.
+
+Regressions: principal complainant and 17-year-old child-in-care positive cases; wrong-applicant identity, age-18 and missing principal status negative cases.
+
+Verification: exact-head CI pending. This entry must be updated only after the final exact-head workflow result is available.
+
+Boundary: this resolves only the s 4(1)(a) definition-use link and the child-in-care age condition. It does not close the s 4(3) representative route, s 4(4) independent child route, historical section 1 versions or the complete A5 consumer audit.
