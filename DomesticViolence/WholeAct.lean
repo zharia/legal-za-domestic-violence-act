@@ -388,6 +388,30 @@ theorem section4_functionary_applicant_requires_same_identity
     link.facts.applicantFunctionaryIdentity = some link.qualificationIdentity :=
   (h.2 hFunctionary).1
 
+
+/-- Section 4(3) representative-applicant linkage with the imported
+medical-practitioner definition applied whenever that is the functionary
+route relied upon. The material-interest alternative remains unaffected. -/
+structure Section4RepresentativeMedicalPractitionerDefinitionLink where
+  functionaryLink : Section4RepresentativeFunctionaryDefinitionLink
+  medicalPractitioner : MedicalPractitionerQualification
+
+def Section4RepresentativeMedicalPractitionerDefinitionLinkedCompliant
+    (link : Section4RepresentativeMedicalPractitionerDefinitionLink) : Prop :=
+  Section4RepresentativeFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  (link.functionaryLink.facts.applicantIsFunctionary →
+    FunctionaryMedicalPractitionerRouteCoherent
+      link.functionaryLink.qualification link.medicalPractitioner)
+
+theorem section4_medical_practitioner_functionary_requires_hpa_registration
+    (link : Section4RepresentativeMedicalPractitionerDefinitionLink)
+    (h : Section4RepresentativeMedicalPractitionerDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hMedicalRoute :
+      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+    IsDvaMedicalPractitioner link.medicalPractitioner :=
+  h.2 hFunctionary hMedicalRoute
+
 /-- The s 2A(1) designation route is reserved for an "other person":
 it is not a substitute for one of the directly enumerated functionary
 classes in s 1(1)(a). -/
