@@ -146,3 +146,8 @@ The first B1 snapshot (589 labelled candidates, no hierarchy) is now supplemente
 ## B1 nested-source-unit hierarchy correction — 23 December 2026
 
 The first hierarchy extraction exposed false repeated paths because Roman numeral labels were ordered after alphabetic labels and two provisions contain nested lists that repeat paragraph letters. The parser was corrected: Roman numerals are recognised before single letters, the s 1 “domestic violence” and “harassment” lists receive context-specific treatment, s 6(3)(b)'s nested (a)/(b) list is placed beneath that paragraph, and s 11(1)(a)'s attendance list is nested beneath its opening paragraph. Four compound/reference continuations are excluded as cross-reference fragments. The corrected register now reconciles exactly to **589 labelled candidates**, plus 52 s 1 defined-term parent nodes and 35 Act components, with **zero repeated candidate paths**. This is still provisional structural hierarchy from a comparison transcription, not Gazette-verified legal disposition; B1 remains open.
+
+
+### Original Preamble folio artefact — corrected 23 December 2026
+
+The B1 unnumbered-unit pass exposed a stray standalone “S” between the Preamble regard clause and purpose clause. Direct inspection of original Act 116/1998, GG 19537, printed folio 5 (PDF page index 1), confirms that this is the page number printed in the side column, not statutory text. It has been removed from the working transcription. Source-line IDs in the B1 nested ledger and Preamble/Schedule supplement have been regenerated. The Preamble wording itself is unchanged.
