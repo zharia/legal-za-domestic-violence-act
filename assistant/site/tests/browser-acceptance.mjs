@@ -245,7 +245,7 @@ try {
     let detail = await page.locator("#detail-content").innerText();
     assert.match(detail, /DVA-116-1998-s11-2-v2023-04-14/);
     assert.match(detail, /Act 14 of 2021 section 17.*printed folio 52/i);
-    assert.match(detail, /identity of the complainant or respondent/i);
+    assert.match(detail, /identity of any party to the proceedings/i);
     assert.match(detail, /commencement · 2023-04-14/i);
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
