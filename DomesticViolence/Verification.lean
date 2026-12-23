@@ -2885,6 +2885,62 @@ example (f : Section11PublicationFacts)
     Section11PublicationProhibited f :=
   Or.inl ⟨hIdentity, hPublished⟩
 
+/-- Original s 11(2)(b): a court direction could reach further
+information, subject to interests of justice and the law-report exception. -/
+example (f : Section11VersionedPublicationFacts)
+    (hDate : f.publicationDate = ⟨2023,4,13⟩)
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hFurther : f.informationIsFurtherToIdentityProhibition)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hNotExempt : ¬ (f.bonaFideLawReport ∧
+      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    Section11VersionedPublicationProhibited f :=
+  section11_original_direction_requires_further_information
+    f hDate hDirection hFurther hInterests hPublication hNotExempt
+
+/-- Before the 2021 amendment commenced, a non-identifying publication
+that is not “further information” is outside the old direction power. -/
+example (f : Section11VersionedPublicationFacts)
+    (hDate : f.publicationDate = ⟨2023,4,13⟩)
+    (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
+    (hNotExempt : ¬ (f.bonaFideLawReport ∧
+      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    ¬ Section11VersionedPublicationProhibited f :=
+  section11_original_direction_does_not_reach_nonfurther_information
+    f hDate hNoIdentity hDirection hInterests hPublication hNotFurther hNotExempt
+
+/-- From 14 April 2023, the substituted s 11(2)(b) no longer requires
+the restricted information to be “further” information. -/
+example (f : Section11VersionedPublicationFacts)
+    (hDate : f.publicationDate = ⟨2023,4,14⟩)
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
+    (hNotExempt : ¬ (f.bonaFideLawReport ∧
+      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    Section11VersionedPublicationProhibited f :=
+  section11_amended_direction_covers_nonfurther_information
+    f hDate hDirection hInterests hPublication hNotFurther hNotExempt
+
+/-- The bona fide law-report exception remains effective for a
+non-identifying report, including under the substituted wording. -/
+example (f : Section11VersionedPublicationFacts)
+    (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hBonaFide : f.bonaFideLawReport)
+    (hNoIdentities : ¬ f.lawReportIdentifiesPartyOrWitness) :
+    ¬ Section11VersionedPublicationProhibited f :=
+  section11_bona_fide_nonidentifying_law_report_exception_preserved
+    f hNoIdentity hDirection hInterests hPublication hBonaFide hNoIdentities
+
 /-- Section 11(1)(a): a complainant support person is permitted when
 the complainant's own support-person count does not exceed three; the
 respondent's separate count is irrelevant to this branch. -/
