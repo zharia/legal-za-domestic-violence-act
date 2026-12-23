@@ -115,6 +115,15 @@ try {
     assert.equal(await page.getByRole("region", { name: /2A/i }).count(), 1,
       "the provision reader must expose a named landmark using its current provision heading");
     assert.notEqual(await page.locator("#detail-content .provision-text").innerText(), "");
+    const sourceDetail = page.locator("#detail-content .source-list").first();
+    assert.match(await sourceDetail.locator(".source-authority").first().innerText(), /Authority classification: Primary official source/i);
+    assert.match(await sourceDetail.locator(".source-review").first().innerText(), /Source review status: source image checked/i,
+      "authority and review status must be displayed as separate facts");
+    assert.match(await sourceDetail.locator(".source-locator").first().innerText(), /printed page 18/i,
+      "the exact source locator must be visible in the provision reader");
+    assert.equal(await sourceDetail.getByRole("link", { name: "Open recorded source" }).first().getAttribute("href"),
+      "https://www.justice.gov.za/legislation/acts/2021-014.pdf");
+    assert.match(await sourceDetail.innerText(), /Repository evidence reference:/i);
     assert.equal(await page.locator("#ask-slm").isEnabled(), true);
     assert.equal(await page.locator("#detail-content h2").evaluate(node => node === document.activeElement), true,
       "opening a provision must move keyboard focus to its heading");
