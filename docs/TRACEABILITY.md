@@ -1675,3 +1675,12 @@ Sections 18(3) and 18B(2)(d)–(e) are retained as class-level instruction/direc
 
 
 Section 18B(2)(d)–(e) is a class-level directive-content use, not an individual appointment or event actor: the directives must address assistance by SAPS members attending incidents and identify complaint institutions for complaints against SAPS members. `Section18BSceneAssistance` and `Section18BPublicEducation` preserve these subject matters. The section 1 definition is therefore not attached to a fictitious person identity at the directive-content layer. Actual individual members are qualified at the operative event provisions when an identified member acts.
+
+
+## Section 1 functionary definition → section 4(3) representative applicant — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “functionary”; s 4(3)–(4) | Act 14 of 2021 s 6, GG 45824 printed pp. 34–36; `Section4RepresentativeFunctionaryDefinitionLink` in `WholeAct.lean`, using `FunctionaryQualification` / `IsFunctionary`. | Functionary route requires statutory qualification and same applicant identity; independent material-interest route remains available. Positive, unqualified, mismatch and material-interest-alternative regressions. Exact-head CI run 51337315433. |
+
+The functionary and material-interest eligibility routes remain alternatives; the section 4 consent/exception rules are unchanged. Identity and occupational qualification remain evidence inputs.

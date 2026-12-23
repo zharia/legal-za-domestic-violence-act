@@ -53,3 +53,8 @@ The DVA s 1 definition of “Minister” is “the Cabinet member responsible fo
 `Verification.lean` covers both designation alternatives, projects the result to `IsFunctionary`, rejects a non-Minister, rejects a pre-commencement designation, rejects relabelling an already enumerated functionary as an “other person”, and rejects a missing same-person correspondence and a designation without Gazette publication. Exact-head Lean CI passed in [run 51043351530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51043351530) for code commit `f65b8c4600791b33176727c8120deab721062064`.
 
 **Evidence boundary:** the model defines the statutory proof obligations; it does not assert that a particular designation notice exists or that any real class/person has been designated. The existing bounded official-index search in `source/delegated-instrument-register-2026-12-19.md` did not locate a distinct s 2A(1) designation notice. That is not proof that no notice exists. No notice text or delegated instrument has been invented or formalised in this increment.
+
+
+## Section 4(3) representative-applicant consumer
+
+The section 1 `FunctionaryQualification` / `IsFunctionary` predicate is now connected to the s 4(3) route for a functionary applying on behalf of a complainant. `Section4RepresentativeFunctionaryDefinitionLink` in `WholeAct.lean` preserves the separate alternative for another person with a material interest and the existing consent/exception rules. Where the functionary route is relied upon, the applicant identity must match the qualified functionary record. Positive, unqualified, identity-mismatch and material-interest-alternative regressions pass in exact-head Lean CI run 51337315433.

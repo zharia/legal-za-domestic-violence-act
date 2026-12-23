@@ -4515,3 +4515,16 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **Verification:** initial exact-head run 51335626359 failed in the boundary fixture because the test incorrectly removed the qualification of the member still assigned to the notice. The first correction retained that assigned member but the simplifier left the qualification predicate opaque; the second correction unfolded `IsDvaSAPSMember`. Exact-head run [51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) passed pinned Lean 4.19.0, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Code head: `f879d46e15c5851888a9d9949ca2783f85dc4cd9`.
 
 **Boundary:** identity equality is a model correlation, not proof of actual identity or authentication. B5's wider application, notice, service, monitoring, expiry and National Instruction work remains partial.
+
+
+## A5 — Section 1 functionary definition → section 4(3) representative applicant — 23 December 2026
+
+**Finding:** `RepresentativeApplicationPermitted` already distinguished the functionary applicant from the alternative person with a material interest and preserved the separate consent/exception rules. However, `applicantIsFunctionary` was an unqualified proposition, so the section 1 occupational definition was not connected to this use. The existing section 1/functionary link covered s 2A reporting only.
+
+**Implementation:** added `applicantFunctionaryIdentity` to `RepresentativeApplicationFacts` and introduced `Section4RepresentativeFunctionaryDefinitionLink` in `WholeAct.lean`. When functionary status is relied upon, the applicant must satisfy `IsFunctionary` and the identity must match the applicant record. The independent material-interest route remains available without a functionary qualification or identity.
+
+**Regressions:** qualified same-identity functionary accepted; unsupported qualification rejected; identity mismatch rejected; material-interest alternative accepted without invented functionary status.
+
+**Verification:** exact-head Lean CI [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51337315433) passed pinned Lean 4.19.0, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Code head: `90e12c446b42f53dc9c4057398e054b08d118775`.
+
+**Boundary:** the identity token is a model correlation, not proof of actual registration, occupational status or identity. The section 2A reporter-status link remains distinct. The wider section 4 application and A5 52-term reconciliation remain partial.

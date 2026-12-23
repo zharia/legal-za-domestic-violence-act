@@ -234,3 +234,14 @@ Regressions cover qualified/unqualified arrest actor, identity mismatch and no-a
 Regressions cover notification, proceedings, the directed-otherwise exception, unqualified member, identity mismatch, missing identity, report-without-allegation rejection and the no-allegation boundary. Exact-head Lean CI passed in [run 51335217245](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5653adaac449d1b940540340f96a3ada92a3dcf3`, including the full 74-target build and executable inventory.
 
 **Class-level dispositions:** s 18(3) makes National Instructions binding on SAPS members as a class; s 18B(2)(d)–(e) requires departmental directives to address assistance/complaint/discipline content for member classes. These are instruction/directive audience descriptions, not individual actor events. Task-specific actor links in ss 3A, 4A, 8 and 9 qualify members when an individual performs the corresponding operational function.
+
+
+## Section 1 “functionary” — section 4(3) representative-applicant use — 23 December 2026
+
+Section 4(3) permits a functionary or another person with a material interest in the complainant's wellbeing to apply on the complainant's behalf, subject to the separate consent/exception rules. The existing `RepresentativeApplicationPermitted` predicate represented the two eligibility routes but treated `applicantIsFunctionary` as an unqualified proposition. The section 1 occupational definition was linked to s 2A reporter status, but not to the separate s 4(3) representative-applicant route.
+
+`RepresentativeApplicationFacts` now carries `applicantFunctionaryIdentity`. `Section4RepresentativeFunctionaryDefinitionLink` in `WholeAct.lean` preserves the full representative-application predicate and, only when the applicant relies on functionary status, requires the applicant's identity to match a `FunctionaryQualification` satisfying `IsFunctionary`. The material-interest alternative remains independent and does not require a fabricated functionary qualification or identity.
+
+Regressions accept a qualified same-identity functionary, reject an unsupported occupational qualification and identity substitution, and preserve the non-functionary material-interest route. Exact-head Lean CI passed in [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51337315433) for code head `90e12c446b42f53dc9c4057398e054b08d118775`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable model inventory.
+
+**Boundary:** the identity token is a model correlation, not proof of real-world identity, registration or professional status. The separate s 2A functionary reporting/risk-assessment route and the s 4(3) representative-applicant route remain distinct; the full 52-term reconciliation and B5 application requirements remain open.

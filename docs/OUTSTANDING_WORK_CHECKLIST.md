@@ -1191,15 +1191,13 @@ The provider-application decision model previously required notification of the 
 **Status:** code commits d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74; exact-head CI passed in [run 51316065504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316065504) for code head 68cacad131def7e2afe794b5484cd82f6a2ced74. The subsequent documentation head passed in [run 51316208005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316208005). This closes only the omitted outcome-notification manner limb. The provider application/decision lifecycle is not yet correlated to one direction/service record; application-kind/outcome typing, additional-evidence provenance and cancellation/extension outcome correlation remain open.
 
 
-## A5 actor-link tranche reconciliation — 23 December 2026
 
-The individual SAPS-member actor uses identified in the current bounded inventory are now dispositioned as follows:
+### A5 — Section 1 functionary definition → section 4(3) representative applicant
 
-- **s 3A(1):** warrantless-entry actor linked to the section 1 SAPS-member qualification and same identity; exact-head CI run 51331689330.
-- **ss 4A(6)–(7), 4A(10):** assigned monitoring member qualified; directed visit/entry must be performed by that same member. Exact-head CI runs 51332682491 and 51336319599.
-- **ss 8(4)–(5):** breach-response member linked to the section 1 qualification and same identity; arrest/notice alternatives and four statutory factors retained. Exact-head CI run 51332388061.
-- **s 9(1):** mandatory seizure actor linked; exact-head CI run 51330103939.
-- **s 18(4)(a)–(b):** misconduct subject linked on allegation/report, with immediate-notification and disciplinary-proceedings alternatives preserved. Exact-head CI run 51335217245.
-- **s 18(3) and s 18B(2)(d)–(e):** class-level National Instruction/directive audience or content requirements, not individual event actors. No artificial individual identity link is added.
+**DVA anchors:** s 1(1) “functionary”; s 4(3)–(4), Act 14 of 2021 s 6, GG 45824 printed pp. 34–36; effective 14 April 2023 under Proclamation R.117/2023.
 
-The section 3 peace-officer routes and s 7(2)(a)(ii) optional accompaniment actor are separately linked. This closes the identified individual SAPS-member actor-link tranche, not A5. Remaining A5 acceptance work is the paragraph-level reconciliation of all 52 defined terms against every operative Act/Schedule/delegated-instrument use, incorporated-definition version intervals, historical definitions, source discrepancies and remaining unlinked consumers. Model identity tokens remain correlations, not real-world authentication. The current section 1 textual-use inventory and traceability register are the detailed supporting records.
+`RepresentativeApplicationFacts` now records `applicantFunctionaryIdentity`. `Section4RepresentativeFunctionaryDefinitionLink` in `WholeAct.lean` preserves `RepresentativeApplicationPermitted` and, when the applicant relies on functionary status, requires the applicant to satisfy `IsFunctionary` and match the same identity. The alternative route for another person with a material interest remains independent; the consent, child-best-interests and inability-to-consent exceptions are unchanged.
+
+Regressions accept a qualified same-identity functionary, reject an unsupported functionary qualification and identity substitution, and preserve the material-interest route without inventing a functionary identity. Exact-head Lean CI passed in [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act) for code head `90e12c446b42f53dc9c4057398e054b08d118775`, including the full build and executable model inventory.
+
+**Boundary:** model identity is not proof of actual registration/status or identity. This closes only the s 4(3) functionary definition-use link; B5 remains partial.

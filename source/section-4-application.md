@@ -63,3 +63,10 @@ The identifier is an opaque model correlation token, not real-world identity or 
 Positive and negative regressions cover a qualified same-identity member, an unqualified person, identity mismatch and missing identity. Exact-head CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`.
 
 This is an A5 actor-definition link only. It does not close B5's broader s 4A application, notice, service, monitoring or National Instruction work and does not prove actual SAPS membership or assignment.
+
+
+## Section 4(3) — section 1 functionary qualification for representative applicants
+
+`RepresentativeApplicationFacts` now records `applicantFunctionaryIdentity`. `Section4RepresentativeFunctionaryDefinitionLink` in `DomesticViolence/WholeAct.lean` requires a functionary representative to satisfy `IsFunctionary` and match the identity on the application, while retaining the independent material-interest route and the existing consent/exception predicate. Exact-head Lean CI passed in [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act) for code head `90e12c446b42f53dc9c4057398e054b08d118775`.
+
+The link does not establish actual occupational registration or identity. It closes this definition-to-use connection only; the broader s 4 application model remains within B5 and is not declared complete.
