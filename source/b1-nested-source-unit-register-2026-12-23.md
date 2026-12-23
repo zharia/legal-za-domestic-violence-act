@@ -817,3 +817,19 @@ The s 11(1) candidate hierarchy is confirmed against Act 116/1998, GG 19537, pri
 | `DVA:s-11:L1788:b` | s 11(1)(b) | Act 116/1998, GG 19537, printed p. 16 | Separate non-derogation rule preserving other court powers to hear in camera or exclude persons. |
 
 The source hierarchy rule is contextual: the (a)–(h) attendee list is nested under the opening s 11(1)(a), not treated as siblings of the later s 11(1)(b). This matches the original Gazette layout and syntax. The current Lean models for the attendance cap, interests-of-justice exclusion and s 11(1)(b) preservation remain distinct. This validates the s 11(1) source slice only; AR-066 remains partial pending full subunit/semantic review.
+
+
+## Bounded primary-authority validation — section 12 (23 December 2026)
+
+The s 12 B1 candidate hierarchy is checked against Act 116/1998, GG 19537, printed p. 16, and Act 14/2021 s 18, GG 45824, printed p. 54. Act 14/2021 s 18 substitutes subsections (1) and (2) only, effective 14 April 2023 under Proclamation R.117, GG 48419; subsection (3) remains the original Act text.
+
+| B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / legal-effect class |
+|---|---|---|---|
+| `DVA:s-12:L1804:1` | s 12(1) | Act 14/2021 s 18, GG 45824, printed p. 54 | Substituted from 14 Apr 2023; territorial jurisdiction parent. |
+| `DVA:s-12:L1806:a` | s 12(1)(a) | Act 14/2021 s 18, GG 45824, printed p. 54 | Complainant connections: permanent/temporary residence, study, business, employment. |
+| `DVA:s-12:L1809:b` | s 12(1)(b) | Act 14/2021 s 18, GG 45824, printed p. 54 | Respondent connections: permanent/temporary residence, study, business, employment. |
+| `DVA:s-12:L1812:c` | s 12(1)(c) | Act 14/2021 s 18, GG 45824, printed p. 54 | Cause-of-action location gateway, retained in substituted subsection. |
+| `DVA:s-12:L1817:2` | s 12(2) | Act 14/2021 s 18, GG 45824, printed p. 54 | Substituted from 14 Apr 2023; no specific minimum period for both (1)(a) and (b). Original rule applied only to (1)(a). |
+| `DVA:s-12:L1820:3` | s 12(3) | Act 116/1998, GG 19537, printed p. 16 | Original subsection from 15 Dec 1999; retained by Act 14/2021 s 18; Republic-wide enforceability distinct from issuing-court territorial jurisdiction. |
+
+The original version is checked against the principal Act: no study gateway, and the no-minimum-period rule only for complainant connections under (1)(a). The substituted version adds study for both parties and extends the no-minimum-period rule to both (1)(a) and (b). This B1 validation does not close all section 12 source units or B2 semantic acceptance. Source note: source/section-12-versioned-jurisdiction-formalisation-2026-12-23.md.
