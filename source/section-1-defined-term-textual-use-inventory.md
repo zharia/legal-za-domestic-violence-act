@@ -69,6 +69,20 @@ A textual hit is **not** automatically a legally operative use of the defined te
 | this Act | 2 (1); 3 (1); 4 (1); 5A (2); 6A (2); 11 (2); 12 (1); 13 (2); 14 (1); 16 (1); 17 (1); 18 (3); 18A (1); 18B (2); 19 (6); 19A (1); 21 (1); 22 (1); Schedule (2) |
 | weapon | 7 (1); 9 (13); 18 (1) |
 
+## Term-level consumer closure — “residence” (23 December 2026)
+
+The 3 April 2024 comparison snapshot records “residence” occurrences in ss 3A, 4A, 7 and 13. The following operative consumer joins are now represented and regression-tested:
+
+- **s 3A(1):** the private-residence place must separately satisfy the s 1 natural-person residential-use definition, the private-character fact and information-holder-at-that-place fact. Exact-head CI: [51413162856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51413162856).
+- **s 4A(1), (5)–(6):** application and notice joint-residence facts are bound to a qualifying place and the same complainant/respondent identities. Exact-head CI: [51412644023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51412644023).
+- **s 4A(10):** directed execution is tied to the same issued notice and same qualifying joint-residence ID, in addition to same qualified member. Exact-head CI: [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607).
+- **s 7(1)(c)–(e):** shared-residence/part prohibitions and complainant-residence prohibition consume the defined residence evidence and the appropriate same-party relation. Exact-head CI: [51409803123](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51409803123).
+- **s 13(1)(a):** the residence service-place alternative requires qualifying s 1 residence evidence. Exact-head CI: [51409803123](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51409803123).
+- **s 13(1)(b):** the shared-residence hand-service branches are bound to the qualifying residence and same complainant/respondent pair. Exact-head CI: [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515).
+- **s 1 domestic-relationship route:** the close-relationship/shared-or-formerly-shared-residence route consumes the residence definition and same-party relation; it is part of the s 4A exact-head build [51412644023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51412644023).
+
+This closes the identified residence-consumer tranche for the current comparison snapshot. It does **not** close A5: all other defined terms still require hit classification and consumer reconciliation, and the residence joins still require final source-version/canonical-unit reconciliation under A1/B1.
+
 ## Reconciliation disposition
 
 This tranche establishes a reproducible location index for all 52 defined-term labels across the comparison text. It does **not** close A5. The next pass must:
