@@ -9865,7 +9865,7 @@ example :
         respondentReturnOfServiceCaptured := False
         stationCommanderReturnOfServiceCaptured := False
         otherPrescribedInformationCaptured := True } := by
-  simp [Section4AClerkAdministrationCompliant]
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 /-- Section 4A(9): once a notice is issued, both the notice record and the
 certified copy to the complainant are required. -/
@@ -9887,7 +9887,7 @@ example :
         respondentReturnOfServiceCaptured := False
         stationCommanderReturnOfServiceCaptured := False
         otherPrescribedInformationCaptured := True } := by
-  simp [Section4AClerkAdministrationCompliant]
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 /-- Section 4A(9): receipt of each service return independently triggers
 capture of that return; complainant notification follows respondent service
@@ -9910,7 +9910,7 @@ example :
         respondentReturnOfServiceCaptured := True
         stationCommanderReturnOfServiceCaptured := True
         otherPrescribedInformationCaptured := True } := by
-  simp [Section4AClerkAdministrationCompliant]
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 
 
