@@ -91,7 +91,7 @@ No Mathlib dependency is required. The model uses Lean's standard library and is
 - `assistant/corpus/validate_corpus.py` and `assistant/corpus/tests/` — schema and cross-record integrity validator with negative tests.
 - `assistant/corpus/requirements.txt` — pinned build-time JSON Schema validation dependency.
 - `.github/workflows/assistant-corpus.yml` — independent CI validation for assistant corpus changes.
-- `assistant/corpus/seed/dva-full-act-comparison.json` — default full-Act comparison corpus (38 searchable provision-version units), retaining the exact source-collated ss 2A, 2B and 3A records and explicitly labelling the 34 secondary-consolidation units.
+- `assistant/corpus/seed/dva-full-act-comparison.json` — default full-Act corpus (38 searchable provision-version units): 23 comparison-only records, 11 insertion records and 4 substitution records, with temporal status and provenance carried on each unit.
 - `docs/COMPLETION_PROGRESS.md` — living completion ledger separating implemented, verified, partially complete and outstanding work.
 - `Makefile` — convenient setup, build, run and verification targets.
 - `.github/workflows/lean.yml` — build and executable smoke check on relevant changes.
