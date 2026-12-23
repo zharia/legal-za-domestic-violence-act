@@ -4847,3 +4847,10 @@ The audit reconfirmed that `WholeAct.lean`'s 35 component labels and subsection 
 ### Section 21 semantic consolidation (23 December 2026)
 
 The duplicate section 21 abstraction was resolved properly rather than retained under two names. The generic `Section21SavingsFacts` / `Section21SavingsApplies` declaration was removed from `Offences.lean`; its regression now uses the typed transition model with distinct saved-matter class and predecessor-Act origin. Commits `c033adae3511ee08959b0ab7e5e4d058ef2d1524` and `d0f8884816f36e0e05b8e25ab0433ed01108f03d` are on `main`. Exact-head CI run [51392034655](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51392034655) is queued. The 93-rule and paragraph-level audit remains outstanding; this narrow fix does not close B1/B2 or complete the Act.
+
+
+## Execution progress — provision ledgers and Schedule inventory (23 December 2026)
+
+Created two concrete reconciliation work products on `main`: (1) a B1 source-unit locator baseline with 624 rows (35 whole-provision headings and 589 parenthesised-label candidates) from the repository's SAFLII 3 April 2024 comparison transcription; every row remains unassessed and the file documents extraction limits; (2) a B2 crosswalk assigning stable IDs to all 93 `wholeActRules` entries, retaining their statutory anchors and marking every row as catalogue-only pending semantic reconciliation. The two ledgers are worklists, not evidence of closure.
+
+The Schedule's previous wording conflated four amended enactments with five amended provisions. The code now proves five distinct Schedule target provisions, while retaining the four enactment-level groupings. Verification asserts both counts. Code commits: `cd5e5e56d9acee800526e91675089c36ddd6b39d`, `14b31d939c45419f21c35f1c35ce2996857ad6f3`. CI for this later revision is pending.
