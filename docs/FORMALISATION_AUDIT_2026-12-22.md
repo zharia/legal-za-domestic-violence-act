@@ -565,3 +565,10 @@ Reviewed the live source records for DVA ss 7–9 and reconciled their amendment
 This does not certify a single exhaustive historical token redline, completeness beyond the identified instrument corpus, universal source currency, legal interpretation, or independent legal review. The semantic reconciliation of the corresponding Lean models remains separate. No Lean source changed.
 
 **CI boundary:** the prior final-head run [51307588678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51307588678) passed on `e8b0870f92f7e49ab543772fe7bcf625ea6c84a5`. The present documentation commits are later than that SHA; their triggered workflow must be checked before claiming exact-head CI verification of this increment.
+
+
+## A1 source-lineage consolidation — sections 10–14 (23 December 2026)
+
+The exact amendment records for DVA ss 10(1)–(2), 11(2), 12(1)–(2) and 13(1) were reconciled with the retained-text evidence for s 10(3), s 11(1), s 12(3), s 13(2) and s 14. The new `source/sections-10-to-14-combined-source-status.md` maps every current subsection unit in ss 10–13 to its amendment or retained-text evidence and records all of s 14 as retained. The master ledger and outstanding-work checklist now reflect bounded subsection-level source collation completion for ss 10–14 within the identified instrument corpus. The notes' qualifications about reliance on the existing Gazette page-image register, rather than a newly captured image in each collation pass, are preserved.
+
+This is not a complete Act-wide historical token redline, universal currency certification, delegated-instrument audit, semantic model sign-off or independent South African legal review. No Lean source changed.
