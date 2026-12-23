@@ -237,6 +237,30 @@
       "query": "section 6",
       "expected_top": "DVA-116-1998-s6-v2023-04-14",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-2",
+      "query": "section 2",
+      "expected_top": "DVA-116-1998-s2-a-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-2-a",
+      "query": "section 2(a)",
+      "expected_top": "DVA-116-1998-s2-a-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-2-b",
+      "query": "section 2(b)",
+      "expected_top": "DVA-116-1998-s2-b-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-2-c",
+      "query": "section 2(c)",
+      "expected_top": "DVA-116-1998-s2-c-v2023-04-14",
+      "class": "exact_reference"
     }
   ]
 }
