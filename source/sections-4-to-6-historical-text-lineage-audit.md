@@ -144,3 +144,10 @@ Workflow [51291813880](https://github.com/zharia/legal-za-domestic-violence-act/
 ## A1 source collation — DVA s 5 printed folio 28 — 23 December 2026
 
 Added `section-5-2021-p28-exact-gazette-collation.md`. Act 14/2021 s 9's whole-section substitution was compared at printed p. 28 against current s 5(1), s 5(2) and s 5(3)–(9). The interim-order gateway, amended s 4(1)(b) cross-reference, paragraph restructuring, service/notice/capture sequence, return-date requirements and order-effectiveness trigger match the enacted operative text. No substantive discrepancy was identified. The Gazette's former/new wording markup was considered. Two typographic normalisations are explicitly logged: the cross-reference spacing in s 5(2)(b) and the straight apostrophe in s 5(5)(a). The separate s 5(1A) record and p. 30 continuation note remain applicable. This closes the bounded p. 28 text comparison, not the integrated A1 version/retained-text gate.
+
+
+## Superseding A1 source/version reconciliation — sections 5–5C (23 December 2026)
+
+The earlier residual statements in this audit that s 5 p. 28 text remained open and that the ss 5A–5C amendment/version evidence still required consolidation are superseded by `source/sections-5-to-5c-combined-source-status.md`. That record links the p. 28 s 5(1), (2), (3)–(9) comparison; the separate s 5(1A) historical collation; the p. 30 continuation; the pp. 32–38 image/current-text comparison for ss 5A–5C; Act 14/2021 ss 9–10 operation boundaries; and their commencement intervals. The interval register now links those records directly.
+
+**Current disposition:** bounded source-to-current-text and version collation is complete for the current s 5 and inserted ss 5A–5C, and the former 2003 s 5(1A) version is historically collated. The remaining A1 gap is the Act-wide retained-text/amendment redline and global discrepancy/source-currency disposition—not a generic outstanding task to recollate s 5 p. 28 or ss 5A–5C. The two disclosed typographic normalisations on p. 28 remain editorial-policy items. No Lean source changed.
