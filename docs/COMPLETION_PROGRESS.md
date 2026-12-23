@@ -4427,3 +4427,18 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Related audit correction:** the apparent s 2A/s 2B social-worker/SAPS-member recipient gap was already implemented by `ReportRecipientDefinitionLink` and had exact-head pass in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51327129600). A duplicate attempt was removed; the pre-existing model was restored, and cleanup head `7bc156a96a2e4e876d9d879b903f2c2e7435893c` passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51328278670). No duplicate recipient model remains.
 
 **Boundary:** identity tokens are model correlations, not proof of actual identity or appointment. The R.3281/R.3283 source-currency checks are bounded. The s 19(1) link does not establish that any particular regulation was made. A5 remains partial.
+
+
+## A5 — Section 9(1) SAPS-member seizure-actor definition-use link — 23 December 2026
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 9(1), substituted in full by Act 14 of 2021 s 15, GG 45824 printed pp. 50 and 52; effective 14 April 2023 under Proclamation R.117/2023. The existing exact Gazette collation was reused; no new transcription or page-image pass was undertaken.
+
+**Finding:** `Section9SeizureGrounds` / `Section9SeizureDuty` represented the mandatory court order and the two alternative evidentiary grounds, but the member who must execute the seizure was only represented as a generic SAPS duty. The section 1 definition was not connected to that selected actor.
+
+**Implementation:** `Section9SeizureGrounds` now carries `sapsMemberIdentity : Option Nat`. `Section9SAPSMemberDefinitionLink` joins the ordered seizure event to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the qualification identity to match the member identity recorded on the seizure facts. The gate activates only when a SAPS seizure order is made. The underlying mandatory duty and employment-possession override are unchanged; post-seizure custody/forfeiture routes remain separate.
+
+**Regressions:** qualified same-identity member; unqualified person; different identity; missing identity; no-order boundary.
+
+**Verification:** exact-head Lean workflow [51330103939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51330103939) passed for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory remained 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations, 43 prescribed forms and 25 external statutory dependencies.
+
+**Boundary:** the identity token is a model correlation, not proof of actual SAPS membership or identity. The external SAPS Act qualification remains an evidence input. Other section 1 SAPS-member consumers in ss 3A, 4A, 8(4)–(5), 18 and 18B remain separate A5 tasks.

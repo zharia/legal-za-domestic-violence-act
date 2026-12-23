@@ -181,3 +181,12 @@ The s 8(4) arrest/notice actor, s 8(5) harm-assessment actor and s 9 seizure act
 The section 1 Minister qualification is connected to the s 9(3)(b)(i) R.3283 weapon-value determination and the s 19(1) regulation-maker. Both links require the same-person identity and the portfolio responsible on the relevant date. Section 9 also requires Gazette publication and the exact R200 determination; section 19(1) activates only when the discretionary regulation-making power is exercised. Explicit positive and negative regressions passed exact-head CI in [run 51329373385](https://github.com/zharia/legal-za-domestic-violence-act).
 
 The s 5B(9) tariff-notice actor link is present in the separate B8 model and is not extended by this A5 increment. Section 9's SAPS-member seizure actor and s 19(2)'s parliamentary/finance conditions remain separate.
+
+
+## Section 9(1) SAPS-member seizure actor — 23 December 2026
+
+`Section9SAPSMemberDefinitionLink` in `DomesticViolence/ProtectionOrders.lean` connects the member ordered to seize a weapon to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the same identity as the member recorded on the seizure-order facts. The link activates only when the order is made; the mandatory seizure trigger and employment-possession override remain unchanged.
+
+Verification rejects an unqualified person, mismatched identity and missing identity, and preserves the no-order boundary. Exact-head Lean CI passed in [run 51330103939](https://github.com/zharia/legal-za-domestic-violence-act) for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`.
+
+The South African Police Service Act s 1 qualification and actual identity remain evidenced inputs. This closes only the s 9(1) seizure-actor link; other SAPS-member uses remain separate.

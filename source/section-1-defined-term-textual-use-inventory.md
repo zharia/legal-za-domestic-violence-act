@@ -154,7 +154,7 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Residual uses:** this link does not close the separate SAPS-member roles in s 8(4)–(5), s 9 or other provisions. Actual SAPS membership and the handover identity remain evidence inputs.
+**Residual uses:** s 9(1) now has a separate seizure-actor link; this s 8(6) link does not close the separate SAPS-member roles in s 8(4)–(5), s 3A, s 4A, s 18 or s 18B. Actual SAPS membership and handover identity remain evidence inputs.
 
 
 ## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
@@ -166,3 +166,14 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 Regressions cover qualified/unqualified actors, identity and portfolio mismatch, Gazette-publication failures, the R.3281 schedule, R.3283 amount/date, the s 19(1) no-exercise boundary and a post-transfer 2026 portfolio. Exact-head Lean CI passed in [run 51329373385](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51329373385) for code head `491ac0224a8f344344ab5e854b145ae12ed5656b`: pinned toolchain, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory. The inventory reported 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations, 43 forms, 25 external dependencies, three R.3281 tariff events and the R200 R.3283 threshold.
 
 **Boundary:** identity values are model correlation tokens, not real-world authentication. R.3281/R.3283 currency searches are bounded. The s 19(1) link does not prove that any particular regulation was made. A5 remains partial.
+
+
+## SAPS member — section 9(1) mandatory weapon-seizure actor — 23 December 2026
+
+Section 9(1), as substituted by Act 14 of 2021 s 15, requires the court to order a member of the South African Police Service to seize the specified weapon when either evidentiary ground is satisfied. The existing `Section9SeizureGrounds` / `Section9SeizureDuty` model retained the mandatory order and employment-possession override but did not identify or qualify the SAPS member who performs the seizure.
+
+`Section9SeizureGrounds` now carries an optional `sapsMemberIdentity`, and `Section9SAPSMemberDefinitionLink` connects an ordered seizure to `SAPSMemberQualification` / `IsDvaSAPSMember` and the same member identity. The actor qualification activates only when a SAPS seizure order is made. The underlying two alternative grounds, evidence-before-court requirement and mandatory seizure duty remain unchanged.
+
+Regressions cover a qualified same-identity member, unqualified actor, identity substitution, missing identity and the no-seizure-order boundary. Exact-head Lean CI passed in [run 51330103939](https://github.com/zharia/legal-za-domestic-violence-act) for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`, including the full 74-target build and executable model inventory.
+
+**Boundary:** the identity token is a model correlation, not proof of actual SAPS membership or identity. Section 9(1)'s seizure grounds and the distinct post-seizure custody/forfeiture rules remain separate.

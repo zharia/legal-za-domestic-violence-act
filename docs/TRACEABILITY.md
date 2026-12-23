@@ -1625,3 +1625,12 @@ The link is confined to the s 8(6) recipient of the warrant. The s 8(4) arrest/n
 | s 1(1) “Minister”; s 19(1) | `Section19MinisterRegulationDefinitionLink` / `Section19MinisterialRegulationMakerFacts` in `Instruments.lean`. | Qualification, same maker identity and effective-dated portfolio apply only if the discretionary power is exercised. Section 19(2) remains separate. |
 
 Exact-head Lean CI passed in run 51329373385 for code head `491ac0224a8f344344ab5e854b145ae12ed5656b`. Identity tokens correlate model records; they do not authenticate a real-world office-holder or prove that a notice/regulation was issued.
+
+
+## Section 1 SAPS-member definition → section 9(1) mandatory seizure actor — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “member of the South African Police Service”; s 9(1) | Act 14 of 2021 s 15, GG 45824 printed pp. 50 and 52; `Section9SAPSMemberDefinitionLink` in `ProtectionOrders.lean`. | When a seizure order is made, the named member must satisfy `IsDvaSAPSMember` and match the identity recorded on the seizure facts. Positive, unqualified, mismatch, missing-identity and no-order regressions. Existing mandatory seizure trigger and post-seizure custody/forfeiture rules are preserved. Exact-head CI passed in run 51330103939. |
+
+The model identity token does not establish real-world membership or identity. The South African Police Service Act qualification remains an external evidence input.

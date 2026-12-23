@@ -800,6 +800,17 @@ Regressions cover a qualified same-identity member, an unqualified actor, identi
 
 This closes the s 8(6) warrant-recipient actor link only. It does not close the separate SAPS-member roles in s 8(4)–(5), s 9 and other provisions, nor prove actual membership or identity. A5 remains partial.
 
+
+### A5 — Section 9(1) SAPS-member seizure-actor definition-use link
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 9(1), whole-section substitution by Act 14 of 2021 s 15, GG 45824 printed pp. 50 and 52; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section9SeizureGrounds` now records the identity of the SAPS member named to perform the seizure. `Section9SAPSMemberDefinitionLink` connects the ordered seizure to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the qualification identity to match the same member. The qualification gate activates only when a SAPS seizure order is made. The existing mandatory order, two alternative evidentiary grounds and override of employment-related possession requirements remain intact.
+
+Regressions cover qualified same-identity member, unqualified person, identity mismatch, missing identity and no-order boundary. Exact-head Lean CI passed in [run 51330103939](https://github.com/zharia/legal-za-domestic-violence-act) for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`, including the full build and executable model inventory.
+
+**Boundary:** identity is a model token, not actual membership evidence. Firearm/other-weapon custody, clerk referral and discretionary forfeiture remain separate post-seizure rules. Other SAPS-member consumers in s 3A, s 4A, s 8(4)–(5), s 18 and s 18B remain open for their own dispositions.
+
 ### A5 — Section 18(2) Minister consultation definition-use link
 
 **DVA anchors:** s 1(1) “Minister”; s 18(2), as substituted by Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.
