@@ -180,6 +180,8 @@ try {
     await answer.waitFor();
     assert.match(await page.locator("#results-title").innerText(), /Research answer/);
     assert.match(await answer.locator(".answer-introduction").innerText(), /qualifying domestic relationship/i);
+    assert.match(await answer.locator(".answer-introduction").innerText(), /neighbour, colleague, landlord or stranger/i);
+    assert.match(await answer.locator(".answer-introduction").innerText(), /Protection from Harassment Act/i);
     const steps = await answer.locator(".answer-step h3").allInnerTexts();
     assert.equal(steps.length, 4);
     assert.ok(steps.some(value => /applicable legal route/i.test(value)));
@@ -317,11 +319,13 @@ try {
     await page.locator("#results .legal-answer").waitFor();
     assert.equal(await page.locator(".answer-title").innerText(), "How do I apply for a protection order?");
     assert.match(await page.locator(".answer-introduction").innerText(), /South African DVA terminology/i);
+    assert.match(await page.locator(".answer-introduction").innerText(), /does not establish that the Act applies/i);
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Can I apply for a protection order for my child?");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .legal-answer").waitFor();
     assert.equal(await page.locator(".answer-title").innerText(), "Can someone apply for a protection order on another person's behalf?");
     assert.match(await page.locator(".answer-introduction").innerText(), /Children have an express route of their own/i);
+    assert.match(await page.locator(".answer-introduction").innerText(), /does not establish that the DVA applies/i);
   });
 
   await check("jurisdiction, order-terms and breach questions select their specific answers", async () => {
