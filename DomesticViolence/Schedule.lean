@@ -120,4 +120,9 @@ def allScheduleAmendmentTargets : List ScheduleAmendmentTarget :=
 theorem schedule_amendment_target_inventory_count :
     allScheduleAmendmentTargets.length = 5 := by decide
 
+/-- The five Schedule amendment provisions are distinct even though they
+affect only four external enactments. -/
+theorem schedule_amendment_targets_are_distinct :
+    allScheduleAmendmentTargets.eraseDups.length = 5 := by decide
+
 end DomesticViolenceAct
