@@ -60,7 +60,7 @@ DVA s 4A is now represented as a versioned insertion effective 14 April 2023. Th
 
 ## Current count after the s 4A, s 19A and s 6A increments
 
-The 37-unit site corpus now has ten provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 18A, 18B and 19A) and 27 units with unknown/not-applicable effective-from metadata. The 27 comprise one descriptive enactment/long-title unit, one enacted-but-not-commenced unit (s 6A), and 25 remaining substantive/structural units requiring primary-source event linkage and/or finer provision-version granularity. Sections 4A, 5A–5C and 19A have provision-specific source records with bounded collation; ss 18A and 18B have primary insertion/commencement links but their displayed wording remains a secondary consolidated transcription pending exact provision-level collation. The 6A record has an insertion authority but deliberately no commencement event.
+The 37-unit site corpus now has ten provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 18A, 18B and 19A) and 27 units with unknown/not-applicable effective-from metadata. The 27 comprise one descriptive enactment/long-title unit, one enacted-but-not-commenced unit (s 6A), and 25 remaining substantive/structural units requiring primary-source event linkage and/or finer provision-version granularity. Sections 4A, 5A–5C and 19A have provision-specific source records with bounded collation; ss 18A and 18B have primary insertion/commencement links and a bounded provision-specific Gazette text-layer collation; existing page-image coverage is relied upon, without a claim of fresh image inspection. The 6A record has an insertion authority but deliberately no commencement event.
 
 
 ## Implementation update — sections 5A–5C
