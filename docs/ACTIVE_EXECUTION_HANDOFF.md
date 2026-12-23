@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current main documentation head at handoff update:** `75f569e9c8975c17dc8e472e47cfa141ac6d2c4f` (documentation-only commits after the verified code head). **Current verified code head:** `dc0172f7a271eb1d2675cc1d71d848a068ab6273`  
-**Exact-head CI for code:** [run 51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633) — completed, **success**, exact match to the verified code head. Subsequent commits are documentation-only.  
+**Current main documentation head before this handoff refresh:** `9631f6e2d6096e8bec762287e71098fab57b7677` (this handoff refresh is documentation-only). **Current verified code head:** `b5be079c43eab634a6ae69329b71a12f6f6bb96a`  
+**Exact-head CI for code:** [run 51425699968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51425699968) — completed, **success**, exact match to the verified code head. Subsequent commits are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -36,7 +36,7 @@ A descriptive `ActRule`, inventory row, candidate module pointer, passing parser
 
 ## 3. Exact current verified state
 
-At main head `dc0172f7a271eb1d2675cc1d71d848a068ab6273`, exact-head CI run 51424260633 passed. This is the first successful exact-head run after the recent section 13 proof corrections and includes the current section 14 and section 15 code/regression commits.
+At code head `b5be079c43eab634a6ae69329b71a12f6f6bb96a`, exact-head CI run 51425699968 passed. This includes the section 11(1)(a) support-person count correction and zero-count regressions, as well as the preceding verified section 13–15 increments. The immediately preceding verified code head `dc0172f7a271eb1d2675cc1d71d848a068ab6273` passed run 51424260633.
 
 Recent operative increments recorded in the repository:
 
@@ -82,6 +82,14 @@ Recent operative increments recorded in the repository:
 - B2 crosswalk update commit `424361ff07c8c0157b922efc4c58b48df02dfc92`.
 - Note: progress records created before the successful final run may still describe CI as pending. Reconcile those stale statuses to run 51424260633.
 
+### Section 11(1)(a) support-person count boundary
+- The support-person route now requires the attending support person to be included in the corresponding party's count: 1–3 complainant support persons or 1–3 respondent support persons.
+- The complainant and respondent counts remain independent; no combined cap is imposed.
+- Existing positive three-person and negative four-person regressions remain; new zero-count negative regressions reject both party routes.
+- Model commit `5419c887ecd99b206ea03ffc0544705b881b3b32`; regression commit `b5be079c43eab634a6ae69329b71a12f6f6bb96a`.
+- Source note `source/section-11-support-person-count-boundary-2026-12-23.md`; B2 AR-066 crosswalk updated.
+- Exact-head CI run 51425699968 passed against code head `b5be079c43eab634a6ae69329b71a12f6f6bb96a`.
+
 ### Section 10 and 11
 - Section 10 written-application role linked to merits assessment role; complainant-only free-and-voluntary proviso neither bypassed nor wrongly imposed on respondent applicants. Passing run 51418944812.
 - Section 11(2)(b) discretionary publication restriction linked to qualified DVA court and interests-of-justice condition; unconditional s 11(2)(a) identification ban remains independent. Passing run 51421322164.
@@ -120,7 +128,7 @@ Do not spend the next turn merely restating this handoff. First:
 2. Reconcile the stale “CI pending” entries for s 14 and s 15(1) in `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` against successful exact-head run 51424260633. Ensure the source notes also reflect verified status.
 3. Inspect the complete s 14 and s 15 Lean models and the 93-row B2 crosswalk. Check whether their crosswalk entries actually identify the correct rule rows and source units; correct only grounded errors.
 4. Then select the next highest-value uncovered operative subsection from the existing B2/gap audit. Prefer a provision with a short existing model and clear statutory trigger/actor/consequence, likely in ss 13–16, but choose based on the actual audit rather than guessing.
-5. Implement a real statutory predicate/identity/exception/temporal relation—not merely another wrapper that restates an existing proposition. Add positive, negative and boundary regressions.
+5. Implement a real statutory predicate/identity/exception/temporal relation—not merely another wrapper that restates an existing proposition. Add positive, negative and boundary regressions. The section 11 support-count correction is now verified; do not repeat it. Continue the B8 semantic audit beyond the bounded section 11 improvement.
 6. Run exact-head CI; fix real failures; update the provision source note, B2 crosswalk, progress, checklist and this handoff with the new exact state.
 7. Continue iteratively.
 
