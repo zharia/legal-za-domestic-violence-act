@@ -841,10 +841,14 @@ inductive Section5BSubsectionReference
   | subsection7
   deriving DecidableEq, Repr
 
-inductive Section5BSubsectionOperation
-  | informationProvision
-  | removalOrDisabling
-  deriving DecidableEq, Repr
+def Section15CostHeadLiteralCrossReference
+    (head : Section15MandatoryCostHead) :
+    Option Section5BSubsectionReference :=
+  match head with
+  | .serviceOfProcess => none
+  | .obtainingInformationUnder5B1B => some .subsection1b
+  | .providingInformationReferencedTo5B6 => some .subsection6
+  | .removalReferencedTo5B7 => some .subsection7
 
 inductive Section5BSubsectionOperation
   | informationProvision
