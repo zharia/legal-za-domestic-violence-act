@@ -4880,3 +4880,8 @@ Added `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`, mappin
 ### A1 source crosswalk and discrepancy consolidation — 23 December 2026
 
 Created a 35/35 current-component source crosswalk and a consolidated register of known transcription defects, PDF/OCR artefacts, publication variances, typographic normalisations and the open s 1 issue U-053. A stale section 3 collation quotation was corrected to “whom they”; the earlier paragraph-boundary correction is now recorded consistently. The section 9 duplicate “be” is resolved as a PDF text-layer artefact by printed-image evidence. A1 remains open; no blanket character-by-character redline is required.
+
+
+### Official source currency refresh — 23 December 2026
+
+The official Government DVA page still lists the same five principal-Act amending Acts; the 2026 R.7372 notice is a Regulations amendment, not an Act amendment. The Justice consolidation remains updated to GG 48419 (2023); the 2024 s 17(1)(d) amendment remains separately sourced. The 2025 Justice Ministerial reply identifies s 6A as not yet operationalised, and no later commencement proclamation was found in this bounded refresh. See `source/primary-act-currency-review-2026-12-23.md`. A1/A3 remain open for the specific gaps listed in the checklist.
