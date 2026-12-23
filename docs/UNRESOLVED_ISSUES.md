@@ -264,6 +264,6 @@ Resolution: IsChild is now a shared core predicate in Model.lean. ComplainantDef
 
 Regressions: principal complainant and 17-year-old child-in-care positive cases; wrong-applicant identity, age-18 and missing principal status negative cases.
 
-Verification: exact-head CI pending. This entry must be updated only after the final exact-head workflow result is available.
+Verification: exact-head CI passed in [run 51354414540](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354414540) for code head `b55dd85c8074430a0b5010a9c43a9c48e9d9cfb8`; pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable inventory all succeeded. The earlier run 51353909478 exposed two unexpanded `IsChild 17` simplification goals; the regression proofs were corrected without weakening the statutory predicate.
 
 Boundary: this resolves only the s 4(1)(a) definition-use link and the child-in-care age condition. It does not close the s 4(3) representative route, s 4(4) independent child route, historical section 1 versions or the complete A5 consumer audit.
