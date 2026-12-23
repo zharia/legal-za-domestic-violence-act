@@ -367,7 +367,7 @@ theorem section12_no_minimum_period
     (f : Section12JurisdictionFacts)
     (connection : Section12TerritorialConnection)
     (hMember : connection ∈ f.territorialConnections)
-    (hZeroDuration : connection.durationDays = 0)
+    (_hZeroDuration : connection.durationDays = 0)
     (hArea : connection.area = f.courtArea) :
     Section12HasTerritorialJurisdiction f := by
   exact section12_connection_gateway_suffices f connection hMember hArea
