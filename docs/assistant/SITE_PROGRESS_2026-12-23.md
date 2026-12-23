@@ -682,3 +682,8 @@ Section 17 is now represented as a base whole-section substitution under Act 14 
 ### Corpus-size guard update after section 17 version split
 
 The section 17 temporal split added a separate paragraph 17(1)(d) version record, increasing the corpus from 37 to 38 provision-version units. Updated the MiniSearch asset-count workflow assertion, site-build manifest fixtures, browser contents-count acceptance, repository README and deployment/implementation documentation to the new count. The asset builder remains data-driven; the failure was a stale hard-coded test expectation, not a build or retrieval defect.
+
+
+## Section 17 split and 38-unit Pages deployment — 23 December 2026
+
+The section 17 temporal model now separates the Act 14 of 2021 s 22 whole-section replacement (14 April 2023 to 2 April 2024) from the Act 15 of 2023 s 19 paragraph 17(1)(d) overlay (publication commencement, 3 April 2024). The latter links its exact Gazette collation and fresh printed-page-22 image inspection. Corpus validation passed with 38 provision-version units, 13 sources and 14 legal events. The MiniSearch and site-build/browser count guards were updated from 37 to 38 after the added paragraph record. Exact-head Pages workflow [51349410962](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51349410962), source revision `715e988f5b7b22e9c8d80252b926cdf7343711f5`, passed all 26 Chromium acceptance checks and deployed successfully. No branch or PR was created; changes were made directly on `main`.
