@@ -4368,3 +4368,17 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Verification:** exact-head Lean workflow [51324490475](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51324490475) passed for code head `952caa87528bda1cfeda626f53e53de523b2ddc5`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory remains 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations and 43 prescribed forms.
 
 **Documentation:** updated the A5 checklist, README summary, traceability, section 1 defined-term inventory, institutional-definition audit and section 7 source collation. The s 18B(2)(d)–(e) references remain a directive-subject/evidence boundary; actual directive content is not inferred. A5 remains partial.
+
+## A5 — Section 5(1A)(b) designated social-worker definition-use link — 23 December 2026
+
+**DVA anchors:** s 1(1) “social worker”; s 5(1A)(b), as substituted by Act 14 of 2021 ss 2 and 9, GG 45824; effective 14 April 2023 under Proclamation R.117/2023. The existing A1 source collations were reused; no new Gazette transcription or image-inspection pass was undertaken.
+
+**Finding:** the section 1 “social worker” definition had not been connected to the person selected for the s 5(1A)(b) investigation. That subsection adds a distinct designation under Children's Act s 47; DVA s 1 separately requires registration under Social Service Professions Act s 17.
+
+**Implementation:** `Section5DesignatedSocialWorkerInvestigationFacts` records the Children's Act s 47 designation and selected-person identity. `Section5DesignatedSocialWorkerDefinitionLink` joins that identity to `SocialWorkerQualification` / `IsDvaSocialWorker`. The investigation remains discretionary and retains the circumstances-permit, child-involved/affected, care-and-protection and contextual-application conditions. No general Children's Act or Social Service Professions Act model was introduced.
+
+**Regressions:** positive qualified/designated same-identity case; negative missing registration; negative missing Children's Act designation; negative identity substitution; positive no-investigation boundary without fictional qualification or designation.
+
+**Verification:** exact-head Lean workflow [51325640047](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51325640047) passed for code head `c444f05014d438bffb0cf5fb6b166ba4fb8b67f1`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory remains 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations and 43 prescribed forms.
+
+**Remaining A5 use gap:** the s 2A(2) and s 2B(1)–(2) social-worker recipient routes remain separate and unlinked to the section 1 qualification. This s 5 increment does not close them. A5 remains partial.
