@@ -581,7 +581,7 @@ theorem section9_custody_clerk_route_requires_statutory_qualification
   cases hClass : link.custody.weaponClass with
   | firearmOrArmUnderFirearmsControlAct =>
       have hQualified :
-          link.qualificationClerkIdentity = link.section9ReferralClerkIdentity ∧
+          link.qualificationClerkIdentity = link.custody.referralClerkIdentity ∧
             IsDvaClerkOfCourt link.qualification := by
         simpa [hClass] using h.2
       exact hQualified.2
@@ -871,7 +871,7 @@ theorem section6_clerk_forwarding_is_linked_to_issued_final_order
     (link : Section6ClerkForwardingDefinitionLink)
     (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
     (hIssued : link.administration.finalOrderIssued) :
-    link.qualificationClerkIdentity = link.forwardingActorClerkIdentity ∧
+    link.qualificationClerkIdentity = link.administration.forwardingClerkIdentity ∧
       link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
   ⟨(h.2 hIssued).1, (h.2 hIssued).2.2⟩
 
@@ -906,13 +906,12 @@ structure Section6DiscretionaryNewDateClerkDefinitionLink where
   qualification : ClerkQualification
   facts : Section6DiscretionaryNewDateNoticeFacts
   qualificationClerkIdentity : Nat
-  notificationActorClerkIdentity : Nat
 
 def Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant
     (link : Section6DiscretionaryNewDateClerkDefinitionLink) : Prop :=
   Section6DiscretionaryNewDateNoticeCompliant link.facts ∧
     (link.facts.disposition = some .newReturnDateForOralEvidence →
-      (link.qualificationClerkIdentity = link.notificationActorClerkIdentity ∧
+      (link.qualificationClerkIdentity = link.facts.notificationClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section6_new_return_date_notice_requires_qualified_clerk
