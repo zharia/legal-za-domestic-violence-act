@@ -951,3 +951,8 @@ The subsection-level source evidence for ss 7–9 has been consolidated in `sour
 ## A1 clarification — sections 10–14 source coverage (23 December 2026)
 
 The combined source record `source/sections-10-to-14-combined-source-status.md` now reconciles the exact amendment collations for ss 10(1)–(2), 11(2), 12(1)–(2) and 13(1) with the retained-text collation for s 10(3), s 11(1), s 12(3), s 13(2) and s 14. This accounts for all current subsection units in ss 10–13 and all of s 14 within the identified instrument corpus. Do not carry forward a generic task to collate those same units. The wider Act-wide historical token redline, complete discrepancy/source-currency disposition and independent legal review remain open; A1 is not closed.
+
+
+## A1 clarification — sections 15–17 source coverage (23 December 2026)
+
+The combined source record `source/sections-15-to-17-combined-source-status.md` consolidates the exact Gazette collations for the 2021 whole-section substitutions of ss 15, 16 and 17, plus the 2024 paragraph-only substitution of s 17(1)(d). The bounded amendment-text collation is complete for these units within the identified instrument corpus. The 2021 page-image evidence relies on the A1 coverage register; the 2024 overlay has its own fresh p. 22 image-level check. Do not retain a generic outstanding task to collate these same replacement units. The wider Act-wide retained-text/version redline, full discrepancy/source-currency disposition and independent legal review remain open.
