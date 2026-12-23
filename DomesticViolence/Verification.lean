@@ -927,7 +927,7 @@ example (p : Section18ProtectedProsecution) :
 /-- The section 17(1)(a) limb is independently protected without importing
 the aggravating alternatives that qualify the other-offence limb. -/
 def section18TestAggravatingNone : Section18AggravatingFacts :=
-  ⟨False, False, False⟩
+  ⟨False, False, False, none⟩
 
 def section18TestS17Offence : Section18ProtectedProsecution :=
   ⟨.contraventionOfSection17_1_a, False, section18TestAggravatingNone⟩
@@ -939,7 +939,7 @@ example : section18TestS17Offence.Qualifies := by
 brought within section 18(1) merely by an aggravating fact. -/
 def section18TestUnrelatedOffence : Section18ProtectedProsecution :=
   ⟨.otherOffenceAgainstPersonInDomesticRelationship, False,
-    ⟨True, False, False⟩⟩
+    ⟨True, False, False, none⟩⟩
 
 example : ¬ section18TestUnrelatedOffence.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
@@ -949,7 +949,7 @@ example : ¬ section18TestUnrelatedOffence.Qualifies := by
 the complainant or related person is threatened with a weapon. -/
 def section18TestWeaponThreat : Section18ProtectedProsecution :=
   ⟨.otherOffenceAgainstPersonInDomesticRelationship, True,
-    ⟨False, False, True⟩⟩
+    ⟨False, False, True, some .airgun⟩⟩
 
 example : section18TestWeaponThreat.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
@@ -12568,3 +12568,37 @@ example :
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
 end DomesticViolenceAct
+
+
+/-- Section 18(1)'s weapon-threat aggravator must be supported by one of
+the closed section 1 weapon classes. -/
+example : section18TestWeaponThreat.aggravating.weaponClassThreatenedWith =
+    some .airgun := rfl
+
+/-- A weapon-threat assertion without a defined weapon class cannot satisfy
+the section 18(1) aggravating route. -/
+example : ¬
+    ({ section18TestWeaponThreat with
+        aggravating := {
+          section18TestWeaponThreat.aggravating with
+          weaponClassThreatenedWith := none } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    section18TestWeaponThreat]
+
+/-- A typed weapon cannot be attached where the model denies that a weapon
+threat occurred; the two representations must remain coherent. -/
+example : ¬
+    ({ section18TestWeaponThreat with
+        aggravating := {
+          section18TestWeaponThreat.aggravating with
+          complainantOrRelatedPersonThreatenedWithWeapon := False } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    section18TestWeaponThreat]
+
+/-- The independent section 17(1)(a) offence class remains protected
+without importing the aggravating-feature/weapon-class requirements. -/
+example : section18TestS17Offence.Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    section18TestS17Offence]
