@@ -557,3 +557,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **B1 Preamble/Schedule structural increment:** the long title, Preamble units, Arrangement of Sections index and five Schedule amendment limbs now have explicit source-unit IDs and candidate Lean anchors. The spurious “S” OCR character was removed after image confirmation as marginal line number 5. See [Preamble and Schedule source-unit register](source/b1-preamble-and-schedule-source-units-2026-12-23.md). Gazette/legal-effect review remains open.
+
+
+**B2 first semantic tranche:** AR-001–AR-007 now have exact declaration/test mappings; s 17(4) was strengthened to reuse the full s 2B failure predicate. AR-004/AR-006 remain partial, and AR-008–AR-093 remain unassessed. See [section 2B / 17(4) link](source/section-2b-17-4-offence-link.md).
