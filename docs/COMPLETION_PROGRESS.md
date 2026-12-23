@@ -3780,3 +3780,26 @@ The final respondent tranche also received a targeted fairness refinement in DVA
 The structural audit confirmed 400 unique, ordered specifications; 400 unique canonical questions; 400 rubric mappings; 20 reusable category profiles; no unresolved case-to-authority references; HTTPS authority URLs; and explicit provisional legal-review status throughout. It also checked for selected known regression risks, including the old Rule 51 wording, premature treatment of DVA s6A as operative, automatic-arrest overstatement, uncommenced Older Persons Amendment Act provisions and exclusion of respondents from legal aid.
 
 This is a targeted engineering/source-consistency audit, not a complete line-by-line legal opinion. The benchmark remains an engineering draft pending independent South African legal-practitioner review.
+
+ 
+## Individualised rubric-to-specification alignment — 23 December 2026
+
+**Status: implemented in rubric v0.2.0; 400/400 mappings now bind to individual specifications.**
+
+The previous rubric mapped each question only to a reusable category profile, despite the existence of 400 individual expected-answer specifications. That left a material evaluation-design gap: the evaluator could confirm category-level route behaviour without an explicit machine-readable instruction to score the question-specific expected elements, authority references, boundary tests, clarifying facts and failure modes.
+
+### Changes
+
+- Added an explicit individual-specification source declaration (version 0.12.0; 400 cases) to the rubric.
+- Added `specification_id` and `evaluation_mode` to all 400 rubric mappings. Each case now requires both its category profile and its exact individual specification.
+- Updated mapping status to `mapped_to_category_profile_and_individual_specification`; preserved `question_specific_review: required`.
+- Added an evidence map for all seven scoring dimensions, linking each dimension to case-specific question/specification evidence.
+- Defined critical-failure precedence: an applicable critical failure overrides the additive score and cannot be averaged away.
+- Extended the JSON Schema and standard-library validator to check category/profile alignment, exact specification references, evaluation mode, scoring-dimension evidence coverage, source version/count and the legal-review gate.
+- Updated benchmark README and this completion ledger.
+
+### Validation boundary
+
+These checks prove structural linkage and enforce a reproducible evaluation contract. They do not decide whether a proposition is legally correct, whether an authority is current, or whether a generated answer satisfies the law. All 400 specifications remain provisional pending independent South African legal-practitioner review. No legally reviewed gold-standard answer key is claimed.
+
+**Next milestone:** build a deterministic answer-evaluation harness that consumes the question, category profile, individual specification and a candidate answer; records criterion-level evidence and critical failures; and emits a reproducible machine-readable report. Human/legal review must remain distinct from automated structural and lexical checks.
