@@ -4900,3 +4900,8 @@ Corrected the provisional hierarchy extraction after review of repeated labels. 
 ### Original Preamble marginal-line-number OCR artefact — 23 December 2026
 
 Removed a stray “S” from the comparison transcription after the original Gazette image confirmed it was the marginal line number 5 in the side column. The Preamble text itself is unchanged. B1 source-line locators were regenerated.
+
+
+### B1 Preamble and Schedule unit register — 23 December 2026
+
+The Preamble's 6/2/4/3 inventory, long title, enacting formula, Arrangement of Sections index, four Schedule parent rows and five operative amendment limbs now have explicit source-unit IDs and candidate Lean anchors. A stray “S” in the working transcription was confirmed against the original Gazette image as marginal line number 5 and removed; the nested B1 source-line ledger was regenerated. See `source/b1-preamble-and-schedule-source-units-2026-12-23.md`. Structural source identification is not primary-source/legal closure.
