@@ -263,6 +263,7 @@ function showProvision(provisionId) {
   detailContent.replaceChildren();
 
   const heading = element("h2", "", provisionTitle(provision));
+  heading.id = "detail-heading";
   heading.tabIndex = -1;
   detailContent.append(heading);
   detailContent.append(element("p", "metadata", "Version: " + provision.id + " · Corpus: " + resolved.corpus_version));
