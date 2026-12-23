@@ -1233,3 +1233,12 @@ The generic Section18BSubject.adequateDisciplinarySteps constructor has been rep
 Regressions reject missing evidence, contradictory threat/evidence, unsupported FCA classification and a residual object lacking the statutory likelihood condition; a qualifying residual object and the independent s 17(1)(a) branch are retained. Exact-head CI passed in [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act) for the same source tree as code head `72c04995ab9bd6f21483a24272e5150078bdd0fb`.
 
 **Boundary:** FCA classification, actual weapon identity and the underlying threat remain external evidence inputs. This does not formalise the FCA or close the separate s 18 related-person target issue.
+
+
+### A5 — Medical-practitioner registration consumed by functionary routes — 23 December 2026
+
+The DVA s 1(1) “medical practitioner” definition requires registration under the Health Professions Act 1974. The typed `MedicalPractitionerQualification` / `IsDvaMedicalPractitioner` predicate existed, but the direct medical-practitioner branch of `FunctionaryQualification` remained a bare proposition. The aggregate functionary bridges at s 2A(2) and s 4(3) therefore did not, by themselves, bind that particular branch to its imported registration condition.
+
+Implemented `FunctionaryMedicalPractitionerRouteCoherent` and consumer wrappers `Section2AFunctionaryMedicalPractitionerDefinitionLink` and `Section4RepresentativeMedicalPractitionerDefinitionLink` in `WholeAct.lean`. Whenever the medical-practitioner branch is asserted, the typed registration qualification must hold. Other functionary routes and the s 4(3) material-interest alternative remain independent. Regressions cover the positive projection, rejection of an unsupported unregistered route, and both operative consumers. Source: `source/section-1-medical-practitioner-functionary-consumer-link.md`; enacted definition source: Act 14 of 2021 s 2, GG 45824 printed p. 14; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Status:** implementation and regression code committed; exact-head CI pending. This is a bounded A5 definition-use closure only. A5 remains partial pending the complete 52-term consumer reconciliation, incorporated-enactment version intervals, historical definitions and source dependencies A1/A2/A3.
