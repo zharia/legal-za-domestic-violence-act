@@ -14607,7 +14607,7 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     have hSome : (some 201 : Option Nat) = some identity :=
       hReportId.symm.trans hReport
     injection hSome with hIdentity
-    exact hIdentity
+    exact hIdentity.symm
   have hProtectionIdentity : 202 = identity :=
     hProtectionId.symm.trans hProtection
   have hImpossible : 202 = 201 :=
