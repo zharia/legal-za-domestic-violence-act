@@ -1499,11 +1499,11 @@ example (notice : Section4ANoticeIssuanceFacts)
   · exact hNotice.2.1.symm
   · exact ⟨
       { id := 61, kind := .room, usedAsNaturalPersonResidence := True },
-      rfl, True,
-      { complainant := 11, respondent := 22, residenceId := 61,
+      rfl, True.intro,
+      { complainant := notice.complainantIdentity, respondent := notice.respondentIdentity, residenceId := 61,
         shared := True, complainantUsesResidence := True,
         complainantExclusivePart := False },
-      rfl, rfl, rfl, rfl, True⟩
+      rfl, rfl, rfl, rfl, True.intro⟩
 
 /-- Section 4A(6): both court findings must be traceable to the same
 information record given on oath or affirmation. -/
