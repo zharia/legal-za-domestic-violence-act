@@ -327,4 +327,56 @@ theorem r3282_no_specific_time_limit_requires_no_delay
     (hno : f.noSpecificTimeLimit) :
     f.servedOrForwardedWithoutDelay := (h.2.1 hno)
 
+
+/- The Act-level s 18A duties are kept distinct from the evidence about the
+particular R.3282 instrument modelled above. -/
+
+/-- Section 18A(1)–(4): statutory lifecycle for clerk-of-court directives. -/
+structure Section18AClerkDirectiveFacts where
+  directorGeneralIssued : Prop
+  directiveCoversClerkFunctions : Prop
+  publishedInGazette : Prop
+  ministerSubmittedToParliament : Prop
+  submittedBeforeTakingEffect : Prop
+  adequateDisciplinaryStepsSpecified : Prop
+  amendedOrWithdrawn : Prop
+  amendedOrWithdrawnInLikeManner : Prop
+
+def Section18AClerkDirectivesCompliant
+    (f : Section18AClerkDirectiveFacts) : Prop :=
+  f.directorGeneralIssued ∧
+    f.directiveCoversClerkFunctions ∧
+    f.publishedInGazette ∧
+    f.ministerSubmittedToParliament ∧
+    f.submittedBeforeTakingEffect ∧
+    f.adequateDisciplinaryStepsSpecified ∧
+    (f.amendedOrWithdrawn → f.amendedOrWithdrawnInLikeManner)
+
+theorem section18a_directives_require_director_general
+    (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f) :
+    f.directorGeneralIssued := h.1
+
+theorem section18a_directives_require_gazette_publication
+    (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f) :
+    f.publishedInGazette := h.2.2.1
+
+theorem section18a_directives_require_prior_parliamentary_submission
+    (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f) :
+    f.ministerSubmittedToParliament ∧ f.submittedBeforeTakingEffect :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
+theorem section18a_directives_require_disciplinary_steps
+    (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f) :
+    f.adequateDisciplinaryStepsSpecified := h.2.2.2.2.2.1
+
+theorem section18a_amendment_withdrawal_requires_like_manner
+    (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f)
+    (hChanged : f.amendedOrWithdrawn) :
+    f.amendedOrWithdrawnInLikeManner := h.2.2.2.2.2.2 hChanged
+
 end DomesticViolenceAct
