@@ -12437,7 +12437,8 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
         warrantAndPrescribedBreachAffidavitPresented := False
         sapsMemberIdentity := none } } := by
   simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
-    Section8BreachResponseCompliant, IsDvaSAPSMember]
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant]
 
 end DomesticViolenceAct
 
