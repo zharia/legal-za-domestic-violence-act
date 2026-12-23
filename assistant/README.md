@@ -269,4 +269,4 @@ DVA ss 5A–5C are represented as separate insertions under Act 14 of 2021 s 10,
 
 ### Sections 18A and 18B source/commencement links
 
-DVA ss 18A and 18B are represented as Act 14 of 2021 s 24 insertions, effective 14 April 2023 under Proclamation R.117 of 2023. Their source record is text-checked but does not claim provision-specific page-image collation; the displayed text remains the secondary consolidated transcription pending that work. The provision reader exposes this limitation.
+DVA ss 18A and 18B are represented as Act 14 of 2021 s 24 insertions, effective 14 April 2023 under Proclamation R.117 of 2023. Their source record links the bounded text-layer collation in `source/sections-18a-18b-exact-gazette-collation.md`, which checks the inserted wording against the current transcription and records the s 18B(2)(e) correction. It relies on existing page-image coverage and does not claim fresh page-image inspection. The 2024 consolidated text remains linked as comparison evidence.
