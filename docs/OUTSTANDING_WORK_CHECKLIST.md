@@ -921,3 +921,8 @@ The exact Gazette collation for DVA s 5(1A) is complete as a bounded A1 subtask.
 ### A1 bounded source-collation closure — ss 2–3 (23 December 2026)
 
 The older residual “full s 2–3 redline remains open” is superseded by `source/section-2-exact-gazette-collation.md` and `source/section-3-exact-gazette-collation.md`. Both provisions now have their original text, exact amendment operation, current text and transcription disposition reconciled; the relevant Gazette page images are recorded as inspected. Section 2's paragraph (c)-only operation and section 3's whole-section substitution are separately preserved. Bounded textual collation for ss 2–3 is closed. A1 remains open for other Act units and the Act-wide retained-text redline.
+
+
+### A1 provision-level status refinement — sections 4–6 (23 December 2026)
+
+The A1 ledger now distinguishes completed bounded source units from the remaining section 5 work. Exact source collation is complete for s 4, s 4A, s 5(1A), and s 6. The complete s 5 replacement outside s 5(1A), and inserted ss 5A–5C, remain open. The Act-wide retained-text/version redline remains open. This is a status refinement based on existing exact-collation records; it does not claim a new source comparison or close A1.
