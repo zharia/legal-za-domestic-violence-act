@@ -6324,9 +6324,6 @@ must bear the service fee; scheme coverage is not merely a paper category. -/
 example (scheme : Section13FinancialAssistanceScheme)
     (facts : Section13ServiceFeeAssistanceFacts)
     (hScheme : Section13FinancialAssistanceProvisionRequired scheme)
-    (hService : facts.serviceUnderAct)
-    (hFeeCharged : facts.serviceFeeCharged)
-    (hNoMeans : facts.beneficiaryLacksMeans)
     (hState : Section13StateFeeBearingRequired facts) :
     Section13FeeAssistanceOperationallyCompliant scheme facts := by
   refine ⟨hScheme, ?_⟩
@@ -6361,7 +6358,7 @@ example (facts : Section13ServiceFeeAssistanceFacts)
     (hHasMeans : ¬ facts.beneficiaryLacksMeans) :
     Section13StateFeeBearingRequired facts := by
   intro h
-  exact False.elim (hHasMeans h.2.2)
+  exact False.elim (hHasMeans h.2.2.2)
 
 /-- The respondent branch is independently represented, not inferred from
 the complainant branch. -/
