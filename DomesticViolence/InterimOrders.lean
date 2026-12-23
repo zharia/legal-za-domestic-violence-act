@@ -212,15 +212,37 @@ def Section5ASubpoenaPermitted (f : Section5ASubpoenaFacts) : Prop :=
   f.personOrMaterialEvidence ∧ f.appearsEssentialToJustDecision ∧
     f.courtIssuesSubpoena
 
-/-- Sections 5A(2)-(3): attendance/continued attendance and production
-duties attach to subpoena or judicial warning; failure of a specified duty
-is the statutory offence predicate. -/
+/-- Sections 5A(2)-(3): the offence requires a person subpoenaed under
+subsection (1), or warned under subsection (2), and at least one of the
+four separately enacted failures in subsection (3)(a)-(d). -/
 structure Section5AWitnessDutyFacts where
-  subpoenaedOrWarnedToRemain : Prop
-  failsToAttendOrRemainOrProduceAsRequired : Prop
+  personSubpoenaedUnderSubsection1 : Prop
+  personWarnedUnderSubsection2 : Prop
+  failsToAttendOrRemainAtProceedings : Prop
+  failsToAppearAtAdjournedProceedings : Prop
+  failsToRemainAtAdjournedProceedings : Prop
+  failsToProduceSpecifiedSubpoenaedMaterial : Prop
 
 def Section5AWitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
-  f.subpoenaedOrWarnedToRemain ∧
-    f.failsToAttendOrRemainOrProduceAsRequired
+  (f.personSubpoenaedUnderSubsection1 ∨ f.personWarnedUnderSubsection2) ∧
+    (f.failsToAttendOrRemainAtProceedings ∨
+      f.failsToAppearAtAdjournedProceedings ∨
+      f.failsToRemainAtAdjournedProceedings ∨
+      f.failsToProduceSpecifiedSubpoenaedMaterial)
+
+theorem section5a_witness_offence_requires_subpoena_or_warning
+    (f : Section5AWitnessDutyFacts)
+    (h : Section5AWitnessOffence f) :
+    f.personSubpoenaedUnderSubsection1 ∨ f.personWarnedUnderSubsection2 :=
+  h.1
+
+theorem section5a_witness_offence_requires_enumerated_failure
+    (f : Section5AWitnessDutyFacts)
+    (h : Section5AWitnessOffence f) :
+    f.failsToAttendOrRemainAtProceedings ∨
+      f.failsToAppearAtAdjournedProceedings ∨
+      f.failsToRemainAtAdjournedProceedings ∨
+      f.failsToProduceSpecifiedSubpoenaedMaterial :=
+  h.2
 
 end DomesticViolenceAct
