@@ -1002,3 +1002,10 @@ Refined `Section5ASubpoenaFacts` and `Section5ASubpoenaPermitted` to require tha
 - **s 5B(7) notification chronology:** combined head `7f81c9a7df1e08ef10574940bee6f22f16a9c067` passed [run 51312453409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312453409). Notification must occur after furnishing and within 48 hours.
 
 The model-only commits preceding the matching Verification commits each triggered a CI failure because Verification still referenced the prior structure/predicate shape. The subsequent combined code/Verification heads passed; these intermediate failures are retained as part of the audit trail. The broader A5 semantic and scenario audit remains open.
+
+
+## A1 acceptance-method correction — proportionate source verification (23 December 2026)
+
+The A1 master ledger now expressly rejects a blanket character-by-character redline of every statutory paragraph and a fresh image inspection of every Gazette page. The controlling method is provision-level source/version mapping, exact collation of amended and inserted operative units, targeted retained-text checks at partial-amendment boundaries, image inspection where text is ambiguous or OCR-sensitive, and explicit discrepancy/version disposition. Completed section audits are reused rather than repeated.
+
+**Remaining:** final current-Act-to-ledger coverage crosswalk, any actual uncovered retained fragment/source ambiguity, consolidated discrepancy and bounded currency disposition, and independent South African legal review. This does not lower the accuracy standard or close A1 prematurely.
