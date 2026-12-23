@@ -169,6 +169,36 @@
       "repository_evidence_path": "source/section-16-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 section 21, substitution of DVA section 16 in full; Government Gazette 45824, printed folio 54.",
       "notes": "The provision-specific collation checks the complete replacement wording against the official Gazette text and current transcription. It records the correction of the Magistrates' Courts Act citation to include '(Act 32 of 1944)' and the Superior Courts Act citation to read '(Act No. 10 of 2013)', and notes the variance in the Department of Justice consolidated PDF. It relies on existing page-image coverage and does not claim fresh page-image inspection. Commencement is separately established by Proclamation R.117."
+    },
+    {
+      "id": "DVA-AA-14-2021-S22",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 22 substitution of DVA section 17",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 22",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=28",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-17-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 22, substitution of DVA section 17 in full; Government Gazette 45824, printed folio 56.",
+      "notes": "The bounded section 17 collation checks the full replacement wording against the official Gazette text and the current transcription, distinguishing the 2023 affidavit-only paragraph 17(1)(d) from the later 2024 paragraph amendment. It relies on existing page-image coverage and does not claim fresh image inspection. Commencement of the 2021 replacement is separately established by Proclamation R.117."
+    },
+    {
+      "id": "DVA-JMA-15-2023-S19",
+      "instrument_title": "Judicial Matters Amendment Act 15 of 2023 — section 19 substitution of DVA section 17(1)(d)",
+      "instrument_type": "amending_act",
+      "instrument_number": "15 of 2023, section 19",
+      "published_on": "2024-04-03",
+      "gazette": "Government Gazette 50430",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf#page=22",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-23",
+      "repository_evidence_path": "source/section-17-1d-act15-exact-gazette-collation.md",
+      "locator": "Act 15 of 2023 section 19, substitution of DVA section 17(1)(d), Government Gazette 50430, printed page 22; page image freshly inspected.",
+      "notes": "The dedicated collation records fresh inspection of the official printed page image and exact amendment clause, including the underlined declaration route, retained affidavit route, punctuation and paragraph-only operation. Effective on publication, 3 April 2024."
     }
   ],
   "provisions": [
@@ -1155,7 +1185,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s17-comparison-2024-04-03",
+      "id": "DVA-116-1998-s17-v2023-04-14",
       "logical_id": "DVA-116-1998-s17",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1163,31 +1193,32 @@
       ],
       "heading": "17. Offences",
       "provision_kind": "section",
-      "text": "(1)   Notwithstanding the provisions of any other law, any person who—  \n\n(a)    contravenes any prohibition, condition, obligation or order imposed in terms of section 7;  \n\n(b)    contravenes the provisions of section 11(2)(a);  \n\n(c)    fails to comply with any direction in terms of the provisions of section 11(2)(b); or  \n\n(d)    in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application  \ncontemplated in this Act, wilfully makes a false statement in a material respect,  \n> [S 17(1)(d) substituted by s 19 of Act 15 of 2023 with effect from 3 April 2024.]\n\nis guilty of an offence and liable on conviction—  \n\n(i)    in the case of an offence referred to in paragraph (a)—  \n\n(aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding five  \nyears or to both such fine and such imprisonment; or  \n\n(bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not  \nexceeding 10 years; and  \n\n(ii)   in the case of an offence contemplated in paragraph (b), (c), or (d)—  \n\n(aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding two  \nyears or to both such fine and such imprisonment; or  \n\n(bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not  \nexceeding four years or to both such fine and such imprisonment.  \n\n(2)   Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to  \na fine or imprisonment for a period not exceeding six months or to both such fine and such  \nimprisonment.  \n\n(3)   Any electronic communications service provider or employee of an electronic communications  \nservice provider, who is convicted of an offence referred to in section 5B(11)(a), (b), (c) or (d), is  \nliable on conviction, in the case of—  \n\n(a)     an electronic communications service provider, to a fine not exceeding R10 000; or  \n\n(b)     an employee of an electronic communications service provider, to a fine or imprisonment  \nfor a period not exceeding six months or to both a fine and such imprisonment.  \n\n(4)   A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a  \nfine or to imprisonment for a period not exceeding three months or to both a fine and such  \nimprisonment.  \n> [S 17 substituted by s 22 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "(1)   Notwithstanding the provisions of any other law, any person who—  \n\n(a)    contravenes any prohibition, condition, obligation or order imposed in terms of section 7;  \n\n(b)    contravenes the provisions of section 11(2)(a);  \n\n(c)    fails to comply with any direction in terms of the provisions of section 11(2)(b); or  \n\n(d)    in an affidavit referred to in section 8(4)(a), wilfully makes a false statement in a material respect,\n\nis guilty of an offence and liable on conviction—  \n\n(i)    in the case of an offence referred to in paragraph (a)—  \n\n(aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding five  \nyears or to both such fine and such imprisonment; or  \n\n(bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not  \nexceeding 10 years; and  \n\n(ii)   in the case of an offence contemplated in paragraph (b), (c), or (d)—  \n\n(aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding two  \nyears or to both such fine and such imprisonment; or  \n\n(bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not  \nexceeding four years or to both such fine and such imprisonment.  \n\n(2)   Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to  \na fine or imprisonment for a period not exceeding six months or to both such fine and such  \nimprisonment.  \n\n(3)   Any electronic communications service provider or employee of an electronic communications  \nservice provider, who is convicted of an offence referred to in section 5B(11)(a), (b), (c) or (d), is  \nliable on conviction, in the case of—  \n\n(a)     an electronic communications service provider, to a fine not exceeding R10 000; or  \n\n(b)     an employee of an electronic communications service provider, to a fine or imprisonment  \nfor a period not exceeding six months or to both a fine and such imprisonment.  \n\n(4)   A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a  \nfine or to imprisonment for a period not exceeding three months or to both a fine and such  \nimprisonment.",
       "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
+        "DVA-AA-14-2021-S22",
+        "DVA-PROC-R117-2023"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 17. Offences",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 22 substitutes DVA section 17 in full; GG 45824, printed folio 56; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419. The 2024 paragraph 17(1)(d) overlay is represented separately.",
+      "repository_evidence_path": "source/section-17-exact-gazette-collation.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S22",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": "2024-04-03",
+        "effective_to_status": "known",
+        "currentness_note": "This is the full section 17 replacement enacted by Act 14 of 2021 section 22, effective 14 April 2023. Its paragraph 17(1)(d) ended when Act 15 of 2023 section 19 substituted that paragraph on 3 April 2024; the later paragraph is represented as a separate version record. The bounded collation relies on existing page-image coverage and does not claim fresh image inspection. This record is not the post-3-April-2024 section 17 text and does not certify later history or independent legal review."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "This record represents the Act 14 of 2021 section 22 whole-section replacement as it stood from 14 April 2023 to 2 April 2024; the 2024 paragraph 17(1)(d) overlay is a separate record.",
+        "The bounded collation relies on existing page-image coverage and does not claim fresh image inspection.",
+        "The collation does not constitute a complete token-level redline of all retained text in the principal Act or independent South African legal review.",
+        "The known effective-to date marks the later paragraph substitution; it is not a repeal of section 17."
       ]
     },
     {
@@ -1518,6 +1549,45 @@
         "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
         "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s17-1d-v2024-04-03",
+      "logical_id": "DVA-116-1998-s17-1d",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "17. Offences",
+        "17(1)",
+        "17(1)(d)"
+      ],
+      "heading": "17(1)(d). False statement in affidavit or declaration",
+      "provision_kind": "paragraph",
+      "text": "(d) in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application contemplated in this Act, wilfully makes a false statement in a material respect,",
+      "source_ids": [
+        "DVA-JMA-15-2023-S19",
+        "DVA-AA-14-2021-S22"
+      ],
+      "source_locator": "Act 15 of 2023 section 19 substitutes only DVA section 17(1)(d); GG 50430, printed page 22; effective on publication, 3 April 2024.",
+      "repository_evidence_path": "source/section-17-1d-act15-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-JMA-15-2023-S19",
+        "effective_from": "2024-04-03",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2024-04-03",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This paragraph-only substitution under Act 15 of 2023 section 19 commenced on publication, 3 April 2024. It adds a declaration relating to any application under the Act as an alternative to the affidavit route. The exact amendment clause and printed page image were freshly checked; later amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The exact paragraph-only amendment clause and printed page 22 image were freshly inspected and collated in source/section-17-1d-act15-exact-gazette-collation.md.",
+        "This is the paragraph overlay only; it must be read with the other provisions of the section 17 version applicable to the relevant date.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -1628,6 +1698,24 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S21",
       "description": "Proclamation R.117 of 2023 brought the section 21 substitution of DVA section 16 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S17-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s17-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S22",
+      "description": "Proclamation R.117 of 2023 brought the section 22 substitution of DVA section 17 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S17-1D-PUB-COMMENCE-2024-04-03",
+      "provision_id": "DVA-116-1998-s17-1d-v2024-04-03",
+      "event_type": "publication_commencement",
+      "effective_on": "2024-04-03",
+      "authority_source_id": "DVA-JMA-15-2023-S19",
+      "enacted_source_id": "DVA-JMA-15-2023-S19",
+      "description": "Act 15 of 2023 section 19 substituted DVA section 17(1)(d) on publication, 3 April 2024."
     }
   ]
 }
