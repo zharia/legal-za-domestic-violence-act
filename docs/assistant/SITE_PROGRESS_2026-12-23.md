@@ -677,3 +677,8 @@ The first Chromium run reached the new section 15 detail successfully but failed
 ## Section 17 historical version split added — 23 December 2026
 
 Section 17 is now represented as a base whole-section substitution under Act 14 of 2021 s 22, effective 14 April 2023 through 2 April 2024, plus a separate paragraph 17(1)(d) overlay under Act 15 of 2023 s 19, effective on publication on 3 April 2024. The base record restores the 2023 affidavit-only wording; the overlay separately carries the added declaration route. The Act 15 source record is `source/section-17-1d-act15-exact-gazette-collation.md`, with fresh printed-page-22 image inspection. The publication commencement event is linked to Act 15 itself, not Proclamation R.117. Added corpus tests, Chromium acceptance and exact-reference benchmark cases for both versions. The corpus now has 38 units; fourteen have known effective-from dates and 24 remain unknown/not-applicable (one descriptive unit, s 6A, and 22 other substantive/structural units).
+
+
+### Corpus-size guard update after section 17 version split
+
+The section 17 temporal split added a separate paragraph 17(1)(d) version record, increasing the corpus from 37 to 38 provision-version units. Updated the MiniSearch asset-count workflow assertion, site-build manifest fixtures, browser contents-count acceptance, repository README and deployment/implementation documentation to the new count. The asset builder remains data-driven; the failure was a stale hard-coded test expectation, not a build or retrieval defect.
