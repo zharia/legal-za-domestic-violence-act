@@ -71,6 +71,8 @@ def Regulation3Compliant (e : Regulation3Explanation) : Prop :=
 electronically to one of the two statutory recipients. -/
 structure Regulation4FunctionaryReport where
   reasonableGroundsAssessment : ReasonableGroundsAssessment
+  /-- Correlation token for the functionary who makes the regulation 4 report. -/
+  functionaryIdentity : Option Nat := none
   reportPrepared : Prop
   reportCorrespondsSubstantiallyWithForm2 : Prop
   reportSignedByFunctionary : Prop
