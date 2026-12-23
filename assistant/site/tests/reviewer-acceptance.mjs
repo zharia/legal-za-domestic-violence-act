@@ -29,7 +29,8 @@ try {
   if (await page.locator("#case-select option").count() !== 400) throw new Error("Expected all 400 cases");
   if (!(await page.locator("#criteria .criterion").count())) throw new Error("No required-element criteria rendered");
   if (await page.locator("#dimensions .dimension").count() !== 7) throw new Error("Expected seven scoring dimensions");
-  await page.locator("#answer").fill("A protection order is guaranteed. This candidate response tests risk triage.");\n  await page.locator("#risk-disposition").fill("Reviewed in context; test flag recorded for reviewer disposition.");
+  await page.locator("#answer").fill("A protection order is guaranteed. This candidate response tests risk triage.");
+  await page.locator("#risk-disposition").fill("Reviewed in context; test flag recorded for reviewer disposition.");
   for (const id of ["route","authority","completeness","safety","uncertainty","clarity","privacy"]) {
     await page.locator(`[data-s="${id}"]`).fill("80");
   }
