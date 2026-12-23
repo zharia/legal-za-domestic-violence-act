@@ -131,3 +131,8 @@ The first B1/B2 source-to-rule pass exposed a substantive omission in the transi
 ### Section 21 regression integration status
 
 The new pending-at-commencement condition required updating every legacy regression. CI found one remaining stale example in the executable Verification module; it was corrected in `453ef51d753d3fab57f4875a773ac75e8c5f2542`. Intermediate runs 51394497858 and 51394550838 failed on that stale example after the Lean build had passed. Corrected exact-head run 51394740990 is in progress. No pass is claimed yet.
+
+
+### Section 21/22 verification closure for this increment
+
+The corrected code head `453ef51d753d3fab57f4875a773ac75e8c5f2542` passed exact-head workflow [51394740990](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51394740990), including Lean build and executable inventory. Section 21(2) now has both predecessor-Act origin and pending-at-commencement conditions; tests cover each saved class and both negative boundaries. Section 22's short title and commencement gateway branches are tested. The s 21/22 narrow code increment is verified; full source and legal review remain open.
