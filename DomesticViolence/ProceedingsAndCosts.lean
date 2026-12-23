@@ -976,6 +976,86 @@ def Section16ExternalProcedureInterface
       f.superiorCourtsActAppealReviewProvisionsApply)
 
 
+/-! ## Section 16 — source-versioned external appeal/review references
+
+Act 14 of 2021 s 21 substituted the reference to the Supreme Court Act,
+1959 with the Superior Courts Act, 2013. The Magistrates' Courts Act
+reference remains. The statutory reference changes on 14 April 2023; the
+external appeal/review procedure itself remains a bounded dependency. -/
+
+structure Section16EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def Section16DateBefore
+    (left right : Section16EffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+structure Section16VersionedAppealReviewFacts where
+  date : Section16EffectiveDate
+  proceedingUnderDomesticViolenceAct : Prop
+  magistratesCourtsActAppealReviewProvisionsApply : Prop
+  supremeCourtAct1959AppealReviewProvisionsApply : Prop
+  superiorCourtsAct2013AppealReviewProvisionsApply : Prop
+
+def Section16VersionedExternalProcedureInterface
+    (f : Section16VersionedAppealReviewFacts) : Prop :=
+  f.proceedingUnderDomesticViolenceAct →
+    (f.magistratesCourtsActAppealReviewProvisionsApply ∧
+      ((Section16DateBefore f.date ⟨2023,4,14⟩ ∧
+        f.supremeCourtAct1959AppealReviewProvisionsApply) ∨
+       (¬ Section16DateBefore f.date ⟨2023,4,14⟩ ∧
+        f.superiorCourtsAct2013AppealReviewProvisionsApply)))
+
+theorem section16_original_version_references_supreme_court_act
+    (f : Section16VersionedAppealReviewFacts)
+    (hDate : f.date = ⟨2023,4,13⟩)
+    (hProceeding : f.proceedingUnderDomesticViolenceAct)
+    (hMagistrates : f.magistratesCourtsActAppealReviewProvisionsApply)
+    (hSupreme : f.supremeCourtAct1959AppealReviewProvisionsApply) :
+    Section16VersionedExternalProcedureInterface f := by
+  have hBefore : Section16DateBefore f.date ⟨2023,4,14⟩ := by
+    unfold Section16DateBefore
+    rw [hDate]
+    decide
+  intro _
+  exact ⟨hMagistrates, Or.inl ⟨hBefore, hSupreme⟩⟩
+
+theorem section16_amended_version_references_superior_courts_act
+    (f : Section16VersionedAppealReviewFacts)
+    (hDate : f.date = ⟨2023,4,14⟩)
+    (hProceeding : f.proceedingUnderDomesticViolenceAct)
+    (hMagistrates : f.magistratesCourtsActAppealReviewProvisionsApply)
+    (hSuperior : f.superiorCourtsAct2013AppealReviewProvisionsApply) :
+    Section16VersionedExternalProcedureInterface f := by
+  have hNotBefore : ¬ Section16DateBefore f.date ⟨2023,4,14⟩ := by
+    unfold Section16DateBefore
+    rw [hDate]
+    decide
+  intro _
+  exact ⟨hMagistrates, Or.inr ⟨hNotBefore, hSuperior⟩⟩
+
+theorem section16_amended_version_requires_superior_courts_reference
+    (f : Section16VersionedAppealReviewFacts)
+    (hDate : f.date = ⟨2023,4,14⟩)
+    (hProceeding : f.proceedingUnderDomesticViolenceAct)
+    (hNoSuperior : ¬ f.superiorCourtsAct2013AppealReviewProvisionsApply) :
+    ¬ Section16VersionedExternalProcedureInterface f := by
+  have hNotBefore : ¬ Section16DateBefore f.date ⟨2023,4,14⟩ := by
+    unfold Section16DateBefore
+    rw [hDate]
+    decide
+  intro h
+  have hApplied := h hProceeding
+  rcases hApplied.2 with hOld | hNew
+  · exact False.elim (hNotBefore hOld.1)
+  · exact hNoSuperior hNew.2
+
+
 /-- Section 11(1)(b): the closed-attendance rule does not derogate from
 other powers of the court to hear proceedings in camera or exclude any
 person. This is a preservation rule, not a new source of those powers. -/
