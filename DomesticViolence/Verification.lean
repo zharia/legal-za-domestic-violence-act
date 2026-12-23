@@ -1180,6 +1180,7 @@ example :
       applicantIdentity := 1
       complainantAssessment := {
         person := 1
+        personAgeInYears := 30
         principalComplainant := 1
         principalRelationship := {
           complainant := 1
@@ -1204,6 +1205,7 @@ example :
       applicantIdentity := 3
       complainantAssessment := {
         person := 3
+        personAgeInYears := 17
         principalComplainant := 1
         principalRelationship := {
           complainant := 1
@@ -1227,6 +1229,7 @@ example :
       applicantIdentity := 9
       complainantAssessment := {
         person := 1
+        personAgeInYears := 30
         principalComplainant := 1
         principalRelationship := {
           complainant := 1
@@ -1236,6 +1239,31 @@ example :
         personIsChildInCareOfPrincipal := False } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+
+/-- A person aged eighteen is not a "child" for the section 1
+child-in-care extension, even where the care relationship exists. -/
+example :
+    ¬ Section4ComplainantDefinitionLinkedCompliant {
+      application := {
+        applicantIsComplainant := True
+        exParte := True
+        prescribedForm := True
+        prescribedManner := True
+        courtHasJurisdiction := True }
+      applicantIdentity := 3
+      complainantAssessment := {
+        person := 3
+        personAgeInYears := 18
+        principalComplainant := 1
+        principalRelationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        principalSubjectedOrAllegedlySubjected := True
+        personIsChildInCareOfPrincipal := True } } := by
+  simp [Section4ComplainantDefinitionLinkedCompliant,
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies,
+    IsChild]
 
 /-- A child-in-care route still depends on the principal complainant's
 domestic-violence status; care alone is insufficient. -/
@@ -1250,6 +1278,7 @@ example :
       applicantIdentity := 3
       complainantAssessment := {
         person := 3
+        personAgeInYears := 17
         principalComplainant := 1
         principalRelationship := {
           complainant := 1
@@ -7639,6 +7668,7 @@ example :
       { complainant := 1, respondent := 2, basis := .marriage }
     let childAssessment : ComplainantDefinitionAssessment :=
       { person := 3
+        personAgeInYears := 17
         principalComplainant := 1
         principalRelationship := relationship
         principalSubjectedOrAllegedlySubjected := True
