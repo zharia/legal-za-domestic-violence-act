@@ -12,7 +12,7 @@ The current Act 15/2023 model previously represented affidavit and declaration r
 
 Regressions cover the 14 April 2023 affidavit route, rejection of declaration-only conduct on 2 April 2024, acceptance of the declaration route on 3 April 2024, and exclusion of the pre-Act-14 interval from this bounded version model. Source note: `source/section-17-1d-versioned-document-route-2026-12-23.md`. B2 AR-078 is now marked partial rather than complete pending exact B1 source-unit validation and the original historical version audit.
 
-**Code head:** `229abc06062708004832e805651aef015d8a81b0`. Exact-head workflow [51431760701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51431760701) still records failure in the executable model inventory because the negative regression initially projected the declaration conjunction incorrectly. The correction is committed after that run; the new exact-head workflow must be checked before calling this increment verified. Earlier failed CI attempts are retained as genuine proof/debug history, not counted as passes.
+**Code head:** `229abc06062708004832e805651aef015d8a81b0`. Exact-head workflow [51431760701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51431760701) completed successfully, including pinned Lean toolchain, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. Earlier failed CI attempts are retained as genuine proof/debug history, not counted as passes.
 
 
 **Audit records:** [Completion specification](COMPLETION_SPECIFICATION.md) · [Unresolved issues](UNRESOLVED_ISSUES.md) · [Decisions](DECISIONS.md) · [Traceability](TRACEABILITY.md)
