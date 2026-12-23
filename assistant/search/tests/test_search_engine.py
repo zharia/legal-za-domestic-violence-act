@@ -65,6 +65,10 @@ class SearchEngineTests(unittest.TestCase):
 
     def test_section_and_subsection_references_resolve_to_the_exact_version(self):
         cases = [
+            ("section 2", "DVA-116-1998-s2-a-v1999-12-15"),
+            ("section 2(a)", "DVA-116-1998-s2-a-v1999-12-15"),
+            ("section 2(b)", "DVA-116-1998-s2-b-v1999-12-15"),
+            ("section 2(c)", "DVA-116-1998-s2-c-v2023-04-14"),
             ("section 8", "DVA-116-1998-s8-1-v2023-04-14"),
             ("section 8(2)", "DVA-116-1998-s8-2-v1999-12-15"),
             ("section 8(4)", "DVA-116-1998-s8-4-5-v2023-04-14"),
