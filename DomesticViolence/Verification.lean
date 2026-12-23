@@ -12417,4 +12417,154 @@ example : Section4RepresentativeFunctionaryDefinitionLinkedCompliant
   simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
     RepresentativeApplicationPermitted, MaterialInterestAssessment.Determined]
 
+
+/-! ## A5: regulation 4(1) functionary qualification and identity link -/
+
+/-- A qualified functionary making the regulation 4 report is accepted when
+the qualification and reporting record carry the same identity. -/
+example :
+    Regulation4FunctionaryDefinitionLinkedCompliant
+      { report := {
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .functionary
+            beliefOnReasonableGrounds := True
+            suspicionOnReasonableGrounds := False }
+          functionaryIdentity := some 41
+          reportPrepared := True
+          reportCorrespondsSubstantiallyWithForm2 := True
+          reportSignedByFunctionary := True
+          recipient := .socialWorker
+          channel := .byHand }
+        qualification := {
+          registeredMedicalPractitioner := True
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        qualificationIdentity := 41 } := by
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined,
+    IsFunctionary]
+
+/-- Regulation 4 rejects a reporter whose asserted functionary status has
+no qualifying section 1 route. -/
+example :
+    ¬ Regulation4FunctionaryDefinitionLinkedCompliant
+      { report := {
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .functionary
+            beliefOnReasonableGrounds := True
+            suspicionOnReasonableGrounds := False }
+          functionaryIdentity := some 41
+          reportPrepared := True
+          reportCorrespondsSubstantiallyWithForm2 := True
+          reportSignedByFunctionary := True
+          recipient := .socialWorker
+          channel := .byHand }
+        qualification := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        qualificationIdentity := 41 } := by
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined,
+    IsFunctionary]
+
+/-- Regulation 4 rejects a qualification belonging to a different person
+from the functionary represented by the report. -/
+example :
+    ¬ Regulation4FunctionaryDefinitionLinkedCompliant
+      { report := {
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := True
+              factsAvailableAtDecision := True
+              relevantFactorsConsidered := True
+              reasonsRecorded := True }
+            decisionMaker := .functionary
+            beliefOnReasonableGrounds := True
+            suspicionOnReasonableGrounds := False }
+          functionaryIdentity := some 42
+          reportPrepared := True
+          reportCorrespondsSubstantiallyWithForm2 := True
+          reportSignedByFunctionary := True
+          recipient := .socialWorker
+          channel := .byHand }
+        qualification := {
+          registeredMedicalPractitioner := True
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        qualificationIdentity := 41 } := by
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined,
+    IsFunctionary]
+
+/-- If the regulation 4 assessment trigger is absent, the linked qualification
+is not activated and no functionary identity is fabricated. -/
+example :
+    Regulation4FunctionaryDefinitionLinkedCompliant
+      { report := {
+          reasonableGroundsAssessment := {
+            basis := {
+              evidenceSourceIdentified := False
+              factsAvailableAtDecision := False
+              relevantFactorsConsidered := False
+              reasonsRecorded := False }
+            decisionMaker := .adultReporter
+            beliefOnReasonableGrounds := False
+            suspicionOnReasonableGrounds := False }
+          functionaryIdentity := none
+          reportPrepared := False
+          reportCorrespondsSubstantiallyWithForm2 := False
+          reportSignedByFunctionary := False
+          recipient := .socialWorker
+          channel := .byHand }
+        qualification := {
+          registeredMedicalPractitioner := False
+          qualifiesAsSocialWorker := False
+          educator := False
+          careGiver := False
+          healthCarePersonnelUnderNationalHealthAct := False
+          healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+          employedByPublicHealthEstablishment := False
+          publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+          otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+          otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+        qualificationIdentity := 0 } := by
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
 end DomesticViolenceAct
