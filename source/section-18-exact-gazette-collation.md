@@ -5,7 +5,7 @@
 ## Sources and effective versions
 
 - Principal Act: Domestic Violence Act 116 of 1998, section 18.
-- Earlier amendment: Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, amendment item 1, Government Gazette 34298, 16 May 2011, printed folios 34–36; effective 1 April 2012 under Proclamation R.3, Government Gazette 35018.
+- Earlier amendment: Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, amendment item 1, Government Gazette 34298, 16 May 2011, printed pp. 34 and 36; effective 1 April 2012 under Proclamation R.3, Government Gazette 35018.
 - Later amendment: Domestic Violence Amendment Act 14 of 2021, section 23, Government Gazette 45824, 28 January 2022, printed folios 56–58; effective 14 April 2023 under Proclamation R.117, Government Gazette 48419.
 - Section 23(a) amends subsections (1) and (2), and section 23(b) substitutes paragraph (a) of subsection (4). It does not replace section 18 in full.
 
@@ -67,6 +67,6 @@ The official Gazette text locators are Act 14/2021 printed folios 56–58 and Ac
 ## Authorities
 
 - Domestic Violence Amendment Act 14 of 2021, s 23, GG 45824, printed pp. 56–58: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=29
-- Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34–36: https://www.ipid.gov.za/sites/default/files/IPID%20Act.pdf#page=18
+- Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34 and 36: https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf#page=18 (printed p. 34) and #page=19 (printed p. 36)
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Proclamation R.3, GG 35018, 10 February 2012: https://www.gov.za/documents/independent-police-investigative-directorate-act-1-2011-16-may-2011
