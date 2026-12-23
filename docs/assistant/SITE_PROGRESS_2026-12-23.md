@@ -573,3 +573,10 @@ Extended the public-site corpus schema with a distinct `publication_commencement
 
 The seed corpus has deliberately **not** been assigned a new s 19A commencement date in this increment. Its current provision text remains sourced from a secondary consolidated comparison; promoting it to an Act 14 enacted-text record without a corresponding source collation would overstate the evidence. The new test demonstrates the supported representation once that primary-text collation and event linkage are ready.
 
+
+
+## Section 19A primary-source version added — 23 December 2026
+
+The site corpus now represents DVA s 19A as a versioned insertion, `DVA-116-1998-s19A-v2022-01-28`, rather than as an undated 2024 secondary-consolidation snapshot. Its authority is a provision-specific source record for Act 14 of 2021 s 26 (printed folio 62, GG 45824); the linked `publication_commencement` event records Act s 28(2) and the effective date 28 January 2022. The separate source record is deliberately classified `source_text_checked`, not `source_image_checked`: the bounded repository collation says the Gazette text layer was checked and that the inserted wording matches the working transcription, but expressly says the folio image was not freshly inspected in that tranche. The secondary consolidation remains linked as comparison evidence, not as legal authority.
+
+The 19A browser acceptance test now opens the provision and checks the version identifier, known effective-from date, folio locator, publication event, source review status and explicit page-image limitation. The corpus remains experimental and not independently legally reviewed; this one provision's commencement is now source-linked, but its continuing force is not certified.
