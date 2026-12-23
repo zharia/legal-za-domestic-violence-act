@@ -8640,11 +8640,13 @@ def section18bTestLifecycleWithoutAuditReview : Section18BInstrumentEvidence :=
 
 example : Section18BInstrumentLifecycleEstablished
     section18bTestLifecycleWithoutAuditReview := by
-  decide
+  simp [Section18BInstrumentLifecycleEstablished,
+    section18bTestLifecycleWithoutAuditReview]
 
 example : ¬ Section18BPostIssuanceAuditReviewed
     section18bTestLifecycleWithoutAuditReview := by
-  decide
+  simp [Section18BPostIssuanceAuditReviewed,
+    section18bTestLifecycleWithoutAuditReview]
 
 
 /- Section 18B(1): consultation coverage is identity-bearing and covers
