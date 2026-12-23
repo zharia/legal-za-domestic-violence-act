@@ -1772,3 +1772,10 @@ Adversarial review found that the first medical-practitioner, social-worker, edu
 | s 1(1), “emergency monetary relief”; s 7(4) | EmergencyMonetaryReliefKind, QualifiesAsEmergencyMonetaryRelief, Section7EmergencyReliefDefinitionLink and Section7EmergencyReliefDefinitionLinkedCompliant in Definitions.lean / ProtectionOrders.lean | source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md | Both compensation and maintenance branches are accepted only when ordered relief satisfies the defined qualification; missing/invalid category evidence is rejected; no-order discretion remains. Exact-head CI pending. |
 
 The link preserves s 7(4)'s independent financial-needs/resources consideration and civil-judgment effect conditions. It does not determine quantum or prove the underlying monetary loss, care relationship, duty of care or pending maintenance proceedings.
+
+
+### Section 1 child definition → section 7(5)(c) address-protection link
+
+| DVA source | Lean consumer | Source record | Verification |
+|---|---|---|---|
+| s 1(1), “child”; s 7(5)(a)–(c) | IsChild; Section7AddressProtectionDefinitionLink; Section7AddressProtectionDefinitionLinkedCompliant in Model.lean / ProtectionOrders.lean | source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md | Requires under-eighteen typed age and same protected-subject correlation when the child route is asserted; preserves all existing s 7(5) safeguards. Exact-head CI pending. |

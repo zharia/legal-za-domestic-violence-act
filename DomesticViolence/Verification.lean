@@ -13484,4 +13484,82 @@ example : Section7EmergencyReliefDefinitionLinkedCompliant
     Section7EmergencyReliefPermitted]
 
 
+/-! ## Section 1 child definition consumed by section 7(5)(c) -/
+
+example : Section7AddressProtectionDefinitionLinkedCompliant
+    { facts :=
+        { natureOfOrderNecessitatesDisclosure := False
+          addressOrContactDetailsIncluded := False
+          safetyDirectionsNeeded := False
+          safetyDirectionIssuedWhereNeeded := False
+          complainantOrRelatedPersonIsChild := True
+          childrensCourtInquiryHeld := True
+          childPhysicalHomeOrWorkAddressDisclosed := True }
+      childAgeInYears := some 17
+      childSubjectIdentity := 71
+      protectedAddressSubjectIdentity := 71 } := by
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild]
+
+example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
+    { facts :=
+        { natureOfOrderNecessitatesDisclosure := False
+          addressOrContactDetailsIncluded := False
+          safetyDirectionsNeeded := False
+          safetyDirectionIssuedWhereNeeded := False
+          complainantOrRelatedPersonIsChild := True
+          childrensCourtInquiryHeld := False
+          childPhysicalHomeOrWorkAddressDisclosed := False }
+      childAgeInYears := some 18
+      childSubjectIdentity := 72
+      protectedAddressSubjectIdentity := 72 } := by
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild]
+
+example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
+    { facts :=
+        { natureOfOrderNecessitatesDisclosure := False
+          addressOrContactDetailsIncluded := False
+          safetyDirectionsNeeded := False
+          safetyDirectionIssuedWhereNeeded := False
+          complainantOrRelatedPersonIsChild := True
+          childrensCourtInquiryHeld := True
+          childPhysicalHomeOrWorkAddressDisclosed := True }
+      childAgeInYears := some 17
+      childSubjectIdentity := 73
+      protectedAddressSubjectIdentity := 74 } := by
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild]
+
+example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
+    { facts :=
+        { natureOfOrderNecessitatesDisclosure := False
+          addressOrContactDetailsIncluded := False
+          safetyDirectionsNeeded := False
+          safetyDirectionIssuedWhereNeeded := False
+          complainantOrRelatedPersonIsChild := True
+          childrensCourtInquiryHeld := False
+          childPhysicalHomeOrWorkAddressDisclosed := False }
+      childAgeInYears := none
+      childSubjectIdentity := 75
+      protectedAddressSubjectIdentity := 75 } := by
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
+
+example : Section7AddressProtectionDefinitionLinkedCompliant
+    { facts :=
+        { natureOfOrderNecessitatesDisclosure := False
+          addressOrContactDetailsIncluded := False
+          safetyDirectionsNeeded := False
+          safetyDirectionIssuedWhereNeeded := False
+          complainantOrRelatedPersonIsChild := False
+          childrensCourtInquiryHeld := False
+          childPhysicalHomeOrWorkAddressDisclosed := False }
+      childAgeInYears := none
+      childSubjectIdentity := 76
+      protectedAddressSubjectIdentity := 76 } := by
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
+
+
 end DomesticViolenceAct
