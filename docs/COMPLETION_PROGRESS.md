@@ -20,7 +20,7 @@ The repository is not legally or semantically complete. Recent changes add dedic
 
 Linked the two s 1 communication definitions to the alternatives in s 7(1)(gA). The electronic-communication route consumes `IsDvaElectronicCommunication`; the general communication route consumes `IsDvaCommunication`, preserving its exclusion of electronic communications. The protection order must specify the communication and the identity token must match the evidence. Regressions accept both routes and reject an unspecified item, mismatched identity, electronic content misclassified as general communication and evidence attached to a different s 7 prohibition. Source mapping: `source/section-1-communication-definition-section-7-consumer-link.md`.
 
-**Code commits:** `7026d5d4e94778a4bed5e587af84b7f6f00c9e4c` (model) and `05792992103152b655c55ac837314307dd71b885` (regressions), committed directly to `main`. Exact-head CI is pending and will be recorded after the workflow completes. This is a narrow A5 link, not closure of the 52-term audit, A1/A2 or A3.
+**Code commits:** `7026d5d4e94778a4bed5e587af84b7f6f00c9e4c` (model) and `05792992103152b655c55ac837314307dd71b885` (regressions), committed directly to `main`. Exact-head Lean CI passed in [run 51367606350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51367606350) for regression commit `05792992103152b655c55ac837314307dd71b885`. Pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. This is a narrow A5 link, not closure of the 52-term audit, A1/A2 or A3.
 
 ## A5 definition-to-consumer increment — weapon custody (23 December 2026)
 
