@@ -18,6 +18,7 @@ import DomesticViolence.ProtectionOrders
 import DomesticViolence.ProceedingsAndCosts
 import DomesticViolence.Offences
 import DomesticViolence.ElectronicCommunications
+import DomesticViolence.Section5BServiceTiming
 import DomesticViolence.Repository
 import DomesticViolence.NationalInstruction
 import DomesticViolence.NationalInstructionFrontMatter
