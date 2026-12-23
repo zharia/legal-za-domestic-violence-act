@@ -4133,3 +4133,12 @@ A live user query, “what happens when a respondent breaches a protection order
 Expanded the deterministic route matcher to accept both “if” and “when”, with optional “a” or “the” before respondent. Added unit coverage for the exact user query and closely related formulations, plus a Chromium acceptance check that submits the exact “when a respondent” wording and verifies that the breach-specific answer is rendered.
 
 The existing answer route covers the section 8 warrant/affidavit police process, risk-based arrest versus prescribed notice to appear, the section 17 criminal offence and stated conviction penalties, and practical reporting steps. This increment fixes the demonstrated query-routing gap; it does not by itself establish that every breach-related natural-language formulation is covered. Exact-head CI and deployment verification remain outstanding.
+
+
+## Stop-word filtering across search and highlighting — 23 December 2026
+
+A search-quality defect was identified: common English function words (including “a”, “an”, “the”, “and”, “of”, “to”, “is”, “what” and “when”) were being treated as retrieval terms and highlighted as if they carried legal relevance.
+
+Added a shared browser query-term normaliser and applied it consistently to BM25F query scoring, exact-heading matching, legal passage extraction and result highlighting. Corpus/index construction and integrity validation remain unchanged: the complete statutory text is retained, while stop words are excluded at query time. Explicit section references remain recognised independently, so filtering “section” does not break queries such as “section 2A”. Queries containing only stop words now return no matches and a useful prompt to add a substantive term.
+
+Added regression coverage confirming that “what is a protection order” produces the same ranked retrieval as “protection order”, that stop-word-only queries do not retrieve results, and that existing section-reference tests continue to exercise the special reference path. Exact-head CI and browser verification remain outstanding.
