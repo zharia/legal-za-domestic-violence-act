@@ -832,3 +832,8 @@ Section 3 is now represented by the complete Act 14 of 2021 s 5 substitution, ef
 ### Section 3 enacted-pronoun assertion correction
 
 The first section 3 corpus test failed on an assertion that paraphrased the enacted phrase as “who they”. The current working transcription, consistent with the collation's quoted wording, says “whom they”. The corpus was correct; the corpus and browser assertions now test the exact enacted pronoun rather than imposing a grammatical rewrite.
+
+
+### Section 3 non-SAPS qualification line-wrap correction
+
+The next section 3 corpus run reached the subsection (3) actor qualification and exposed another Gazette transcription line break: “South African” and “Police Service” are separated by a printed line boundary. The text remains unchanged; the corpus and browser assertions now allow that line break.
