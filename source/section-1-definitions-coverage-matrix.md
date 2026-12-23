@@ -80,3 +80,6 @@ The section 1 “residence” definition now has an operative `IsDvaResidence` p
 
 
 **Section 7 residence consumer link (23 Dec 2026):** the three residence prohibitions in s 7(1)(c)–(e) now consume `IsDvaResidence` evidence. Shared-residence/part prohibitions require a matching place ID and same complainant/respondent relation; the complainant-residence route requires complainant use but does not import shared occupancy. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. The s 3A, s 4A and s 1 domestic-relationship residence consumers remain open; A5 remains partial. Exact-head CI passed in run [51409803123](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51409803123).
+
+
+**Section 4A residence consumer increment (23 Dec 2026):** the joint-residence application route now requires a qualifying `IsDvaResidence` and a matching relation for the same complainant/respondent; the court's s 4A(5)–(6) notice route binds typed residence evidence to the same sworn-information assessment record. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. The s 3A and s 1 domestic-relationship residence consumers remain open. Exact-head CI pending.
