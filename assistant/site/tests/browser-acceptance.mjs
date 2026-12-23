@@ -235,6 +235,37 @@ try {
     }
   });
 
+  await check("section 11 separates retained attendance rule from 2023 publication prohibition", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 11");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /11\(2\).*prohibition of publication/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    let detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s11-2-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 section 17.*printed folio 52/i);
+    assert.match(detail, /identity of the complainant or respondent/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 11(1)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /11\(1\).*attendance of proceedings/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s11-1-v1999-12-15/);
+    assert.match(detail, /Effective from: 1999-12-15.*known/i);
+    assert.match(detail, /No person may be present/i);
+    assert.match(detail, /commencement · 1999-12-15/i);
+    await scanAccessibility(page, "section 11 retained attendance rule detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("sections 12 and 13 distinguish substituted and retained subsections", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 12");
     await page.getByRole("button", { name: /^Search/ }).click();
