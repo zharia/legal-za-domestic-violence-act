@@ -11664,3 +11664,66 @@ example : Section19MinisterRegulationDefinitionLinked
 
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 SAPS-member definition ↔ section 9(1) weapon seizure actor -/
+
+def section9TestSAPSSeizureLink : Section9SAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 901
+    facts := {
+      evidenceBeforeCourt := True
+      seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+      respondentThreatenedOrExpressedIntentToKillOrInjure := True
+      possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+      courtOrdersSAPSSeizure := True
+      sapsMemberIdentity := some 901 } }
+
+/-- A section 9(1) seizure order is linked to a qualified SAPS member and
+the same identity recorded on the seizure-order facts. -/
+example : Section9SAPSMemberDefinitionLinkedCompliant
+    section9TestSAPSSeizureLink := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- An unqualified person cannot satisfy the SAPS seizure actor route. -/
+example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
+    { section9TestSAPSSeizureLink with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- A different SAPS member cannot be substituted for the member named on
+the seizure-order facts. -/
+example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
+    { section9TestSAPSSeizureLink with qualificationIdentity := 902 } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- Missing identity evidence cannot satisfy a section 9(1) seizure-order
+actor link. -/
+example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
+    { section9TestSAPSSeizureLink with
+      facts := { section9TestSAPSSeizureLink.facts with
+        sapsMemberIdentity := none } } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- Without a seizure order, the conditional link does not invent a SAPS
+member, qualification or identity requirement. -/
+example : Section9SAPSMemberDefinitionLinkedCompliant
+    { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+      qualificationIdentity := 903
+      facts := {
+        evidenceBeforeCourt := False
+        seizureOrderedRegardlessOfEmploymentPossessionRequirements := False
+        respondentThreatenedOrExpressedIntentToKillOrInjure := False
+        possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+        courtOrdersSAPSSeizure := False
+        sapsMemberIdentity := none } } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember]
+
+end DomesticViolenceAct

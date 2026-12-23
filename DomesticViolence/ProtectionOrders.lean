@@ -391,6 +391,8 @@ structure Section9SeizureGrounds where
   respondentThreatenedOrExpressedIntentToKillOrInjure : Prop
   possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants : Prop
   courtOrdersSAPSSeizure : Prop
+  /-- Identity of the SAPS member named to perform the seizure, when ordered. -/
+  sapsMemberIdentity : Option Nat := none
 
 def Section9SeizureDuty (f : Section9SeizureGrounds) : Prop :=
   (f.evidenceBeforeCourt ∧
@@ -398,6 +400,37 @@ def Section9SeizureDuty (f : Section9SeizureGrounds) : Prop :=
       f.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants)) →
       (f.courtOrdersSAPSSeizure ∧
         f.seizureOrderedRegardlessOfEmploymentPossessionRequirements)
+
+
+/-- Section 9(1): the member of the South African Police Service who is
+ordered to seize the weapon must satisfy the section 1 definition. The
+qualification is correlated to the member identified on the seizure-order
+facts and is required only when a SAPS seizure order is made. -/
+structure Section9SAPSMemberDefinitionLink where
+  qualification : SAPSMemberQualification
+  qualificationIdentity : Nat
+  facts : Section9SeizureGrounds
+
+def Section9SAPSMemberDefinitionLinkedCompliant
+    (link : Section9SAPSMemberDefinitionLink) : Prop :=
+  Section9SeizureDuty link.facts ∧
+    (link.facts.courtOrdersSAPSSeizure →
+      (link.facts.sapsMemberIdentity = some link.qualificationIdentity ∧
+        IsDvaSAPSMember link.qualification))
+
+theorem section9_saps_seizure_requires_qualified_member
+    (link : Section9SAPSMemberDefinitionLink)
+    (h : Section9SAPSMemberDefinitionLinkedCompliant link)
+    (hOrder : link.facts.courtOrdersSAPSSeizure) :
+    IsDvaSAPSMember link.qualification :=
+  (h.2 hOrder).2
+
+theorem section9_saps_seizure_requires_same_member_identity
+    (link : Section9SAPSMemberDefinitionLink)
+    (h : Section9SAPSMemberDefinitionLinkedCompliant link)
+    (hOrder : link.facts.courtOrdersSAPSSeizure) :
+    link.facts.sapsMemberIdentity = some link.qualificationIdentity :=
+  (h.2 hOrder).1
 
 /-- The post-seizure custody rules differ for firearms/arms and other
 weapons. -/
