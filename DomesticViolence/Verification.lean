@@ -11394,8 +11394,11 @@ def section2ATestSocialWorkerRecipient : Section2ARecipientDefinitionLink :=
       obtainedInCourseOfDuties := True
       informationEvaluated := True
       reasonableGroundsBeliefOrSuspicion := {
-        basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-          relevantFactorsConsidered := True, reasonsRecorded := True }
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
         decisionMaker := .functionary
         beliefOnReasonableGrounds := True
         suspicionOnReasonableGrounds := False }
@@ -11427,8 +11430,11 @@ def section2BTestSocialWorkerRecipient : Section2BRecipientDefinitionLink :=
       protectedClass := .olderPerson
       knows := True
       reasonableGroundsAssessment := {
-        basis := { evidenceSourceIdentified := True, factsAvailableAtDecision := True,
-          relevantFactorsConsidered := True, reasonsRecorded := True }
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
         decisionMaker := .adultReporter
         beliefOnReasonableGrounds := False
         suspicionOnReasonableGrounds := False }
