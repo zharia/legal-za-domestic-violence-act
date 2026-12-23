@@ -48,3 +48,9 @@ The module `DomesticViolence/Application.lean` is imported by the aggregate libr
 The notice-lifecycle administration record now carries a stable clerk identifier and the section 1 `ClerkQualification`. Compliance requires the appointed-clerk or appointed-assistant-clerk route. The Whole-Act link binds the same identifier and qualification evidence to the lifecycle record; regressions reject an unappointed actor and preserve the assistant-clerk alternative. Exact code-head CI passed in [run 51258801858](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51258801858) for `f5fe671310a60bfa837ff6c9dd5c04880339ae9e`.
 
 The identifier is an opaque in-model correlation token, not proof of real-world identity, uniqueness or authentication. The same-person connection from the earlier s 4A(4) clerk submission to the later notice lifecycle remains open; see U-059.
+
+### Section 4A(4)–(11) same-clerk continuity (23 December 2026)
+
+The subsection (4) processing facts now carry a clerk correlation identifier. `Section4AClerkContinuityLink` in `WholeAct.lean` binds that exact processing record to the section 4 clerk actor link and the later notice-lifecycle actor link. It requires the same section 1 clerk qualification and equal clerk identifiers across processing and notice administration. The projection and mismatch-rejection theorems are recorded in `WholeAct.lean`. Exact-head CI [run 51259590363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51259590363) was queued at documentation time.
+
+The identifier is an opaque model correlation token, not real-world identity or authentication proof. The wider clerk-use audit remains open.
