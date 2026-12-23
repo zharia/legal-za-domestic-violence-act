@@ -729,6 +729,6 @@ These context-specific rules prevent repeated labels from being collapsed into o
 This register supplies provisional nested-parent candidates, 52 definition parents, 589 labelled candidates and an explicit exclusion record for four cross-reference continuations. The repeated-path check yields **0** duplicate candidate paths after contextual nesting rules. It does **not** close B1: no row is yet marked source-reconciled, legally dispositioned, semantically implemented, tested, reviewed or complete.
 
 
-## Source-line refresh after Preamble page-number correction — 23 December 2026
+## Source-line refresh after Preamble marginal line-number correction — 23 December 2026
 
-The original Act Gazette page image shows that the standalone “S” previously present between the Preamble regard clause and purpose clause was the printed page number 5 in the side column, not statutory text. The working transcription now omits that artefact. All source-line IDs in this register were regenerated against the corrected 2,228-line transcription; Preamble and Schedule line references are updated in `b1-preamble-and-schedule-source-units-2026-12-23.md`.
+The original Act Gazette page image shows that the standalone “S” previously present between the Preamble regard clause and purpose clause was the marginal line number 5 in the side column, not statutory text. The working transcription now omits that artefact. All source-line IDs in this register were regenerated against the corrected 2,228-line transcription; Preamble and Schedule line references are updated in `b1-preamble-and-schedule-source-units-2026-12-23.md`.
