@@ -242,6 +242,11 @@ try {
     await page.locator("#results .legal-answer").waitFor();
     assert.equal(await page.locator(".answer-title").innerText(), "How do I apply for a protection order?");
     assert.match(await page.locator(".answer-introduction").innerText(), /South African DVA terminology/i);
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Can I apply for a protection order for my child?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .legal-answer").waitFor();
+    assert.equal(await page.locator(".answer-title").innerText(), "Can someone apply for a protection order on another person's behalf?");
+    assert.match(await page.locator(".answer-introduction").innerText(), /Children have an express route of their own/i);
   });
 
   await check("domestic-violence definition question explains the statutory scope", async () => {
