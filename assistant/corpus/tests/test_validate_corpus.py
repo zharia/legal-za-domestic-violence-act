@@ -521,7 +521,7 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertIn("may without a warrant", provision["text"])
         self.assertIn("must, without a warrant", provision["text"])
         self.assertIn("whom they on reasonable grounds believe", provision["text"])
-        self.assertRegex(provision["text"], r"who is not a member of the South African\\s+Police Service")
+        self.assertRegex(provision["text"], r"who is not a member of the South African\s+Police Service")
         self.assertNotIn("[S 3 substituted", provision["text"])
         source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S5")
         self.assertEqual(source["source_review_status"], "source_image_checked")
