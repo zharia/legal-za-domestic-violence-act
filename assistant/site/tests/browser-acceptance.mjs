@@ -248,7 +248,7 @@ try {
     assert.match(text, /section 6\(2A\)/i);
     assert.match(text, /section 6\(2B\)/i);
     assert.match(text, /section 6\(1A\)/i);
-    assert.match(text, /may discharge the matter/i);
+    assert.match(text, /or discharge the matter/i);
     assert.match(text, /not certified as current/i);
     const citations = await answer.locator(".answer-citations button").allInnerTexts();
     assert.ok(citations.some(value => value.includes("5. Consideration of application")));
