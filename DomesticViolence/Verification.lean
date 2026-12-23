@@ -116,6 +116,22 @@ example (f : Section22CommencementFacts)
     ¬ Section22CommencementAuthorised f :=
   section22_no_proclamation_no_authorised_commencement f h
 
+/-- Section 22: a proclamation not published in the Gazette cannot
+satisfy the commencement gateway. -/
+example (f : Section22CommencementFacts)
+    (hNoGazette : ¬ f.proclamationPublishedInGazette) :
+    ¬ Section22CommencementAuthorised f := by
+  intro h
+  exact hNoGazette h.2.1
+
+/-- Section 22: an unidentified commencement date cannot satisfy the
+commencement gateway. -/
+example (f : Section22CommencementFacts)
+    (hNoDate : ¬ f.commencementDateIdentified) :
+    ¬ Section22CommencementAuthorised f := by
+  intro h
+  exact hNoDate h.2.2
+
 /-- Four enactments are affected through five separately identified
 Schedule amendment provisions. -/
 example : scheduleAmendments.length = 4 := schedule_amendments_count
