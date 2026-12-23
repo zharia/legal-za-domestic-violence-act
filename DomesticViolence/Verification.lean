@@ -12314,6 +12314,7 @@ example : Section4AExecutionMemberContinuityCompliant
         memberExecutesInPrescribedManner := False } } := by
   simp [Section4AExecutionMemberContinuityCompliant,
     Section4ASAPSMemberDefinitionLinkedCompliant,
-    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant]
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember]
 
 end DomesticViolenceAct
