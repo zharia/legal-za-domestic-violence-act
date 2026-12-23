@@ -163,7 +163,7 @@ The targeted review found no later section 6A commencement proclamation or DVA R
 - Checked the current Justice Department forms index. It distinguishes Forms 1–6 from selected forms issued by court officials. This corrects the assumption that all integers 1–42 should be modelled as applicant-completed forms. U-021 records the need to classify the actual extant forms before field-level modelling.
 - Added U-020 and U-021 to the unresolved issues register. Updated the README and traceability status.
 - **CI:** run 50405441109 passed on the initial ministerial-responsibility model commit. Runs for the subsequent correction/test commits are still in progress/queued at the time of this ledger update; do not treat them as green until GitHub reports success.
-- **Status remains PARTIALLY COMPLETE.** The source audit is targeted, not a complete Gazette review. Section 18B directives, section 19A reports, full source reconciliation, remaining form schemas, full National Instruction semantics, the 92-rule semantic conversion, complete traceability and independent legal review remain open.
+- **Status remains PARTIALLY COMPLETE.** The source audit is targeted, not a complete Gazette review. Section 18B directives, section 19A reports, full source reconciliation, remaining form schemas, full National Instruction semantics, the 93-rule semantic conversion, complete traceability and independent legal review remain open.
 
 
 ## Additional verified work — 19 December 2026
