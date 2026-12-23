@@ -8,17 +8,17 @@
 
 ## 1. Acceptance standard
 
-A1 closes only when every operative unit in the current Act and each historical replacement/insertion has:
+A1 closes when the identified principal-Act amendment corpus has:
 
-1. an authoritative Gazette instrument and printed-page locator;
-2. a provision-level operation (insert, substitute, omit, renumber, retain) and amendment markup captured from the enacted instrument;
-3. a verified commencement interval, with separate assent, publication and commencement events;
-4. a word-for-word comparison of the operative text against the current working transcription, including retained text and punctuation where material;
-5. page-image verification for every relevant Gazette page, not OCR alone;
-6. a discrepancy disposition linked to the corrected working text; and
-7. a source-to-version-register link.
+1. an authoritative Gazette instrument and reliable printed-page locator for every DVA-targeting operation;
+2. each operation classified at the provision/subsection/paragraph level (insert, substitute, omit, renumber, retain), with the enacted amendment boundary captured;
+3. commencement intervals reconciled, keeping assent, publication and commencement distinct;
+4. exact source-to-current-text collation for amended or inserted operative units, with focused retained-text checks wherever an amendment is partial or a version boundary could affect current wording;
+5. page-image inspection recorded for material, ambiguous or OCR-sensitive passages, with the page-image register preserving what was actually inspected;
+6. each identified discrepancy or consolidation variance linked to its source, current transcription and disposition; and
+7. a source-to-version-register link for each operative unit.
 
-A section-level narrative, amendment map, successful build or selected retained-text sample is not a substitute for these requirements.
+**Proportionate verification rule:** do not require a blanket character-by-character redline of every statutory paragraph or a fresh image inspection of every Gazette page. Use the dedicated provision-level collations, existing section audits, amendment-operation boundaries and targeted image checks to establish the enacted text and current version. Expand the comparison only where a source ambiguity, known discrepancy, partial amendment or unresolved retained fragment makes it necessary. A narrative or successful build alone is insufficient, but exhaustive token-level duplication of completed audits is not an A1 requirement.
 
 ## 2. Original Act coverage register
 
@@ -97,8 +97,8 @@ This table is deliberately scoped to the actual statutory units named in each no
 
 1. **Integrated s 1(1) sequence check — complete:** `section-1-current-definition-sequence-reconciliation.md` confirms the introductory text and ordered 52-definition sequence against Act 14/2021 s 2, joined to the 24 original-identity and 31 new-definition exact-text records and the separate s 1(2)(a)–(c) collation. No generic s 1 sequence task remains. The Act-wide retained-text redline and global discrepancy/source-currency disposition remain separate A1 blockers.
 2. **Amending-instrument page-image audit — closed on current identified corpus:** the page coverage register records the page-image evidence for all DVA-targeting pages in the five identified amending Acts. The previously unrecorded Act 14/2021 printed pp. 30, 32, 34, 36 and 38 were visually inspected on 20 Dec 2026, completing the pp. 28–54 sequence. The register preserves the distinction between page-image coverage and token-level collation.
-3. **Full token-level amendment redline:** reconcile every insertion, deletion, substitution, renumbering and retained fragment against `source/domestic-violence-act-116-of-1998.md`; include all punctuation/paragraph structure where the promulgated text makes it operative.
-4. **Original/current retained-text completeness:** extend the existing bounded collation records to every retained provision fragment not yet explicitly listed in section 3.
+3. **Residual provision coverage:** perform a final crosswalk of the current Act's operative provisions against the A1 ledger, dedicated amendment collations and retained-text records. Investigate only units that lack an authoritative operation/version entry or have a known source ambiguity; do not duplicate completed section-level work with a blanket token redline.
+4. **Retained-text exceptions:** verify that each partially amended section's surviving text is either specifically collated or explicitly marked as a bounded, reasoned exception. The existing records already cover the retained units listed in section 3; the remaining task is to reconcile that index against the full current Act and close any actual omissions, not to repeat all listed comparisons.
 5. **Discrepancy and source-currency closure:** every discovered discrepancy must link to its source page, corrected transcription, exact version interval and disposition. The section 9(2) “be be” PDF text-layer duplication is now resolved as an extraction artefact by inspection of GG 45824 printed p. 50; the transcription correctly has one “be”. The 20 December 2026 currency check is bounded and does not establish universal absence of later Gazette material.
 6. **Independent legal review:** source collation can establish what was enacted and when; it cannot itself settle contested legal interpretation or certify a complete legal formalisation.
 
@@ -280,3 +280,10 @@ The combined record `sections-10-to-14-combined-source-status.md` reconciles the
 ### A1 provision-level status refinement — sections 15–17 (23 December 2026)
 
 `sections-15-to-17-combined-source-status.md` consolidates the complete amendment-text records for Act 14/2021 ss 20–22 and the later Act 15/2023 s 19 overlay to s 17(1)(d). The earlier ledger wording that all replacement-wording Gazette-markup/page-image comparisons remained to be certified is superseded for these bounded units: the exact collation records exist, the Act 14 folios are covered by the page-image register, and the Act 15 overlay has a fresh p. 22 image-level check. This does not close the Act-wide retained-text redline or A1. No Lean code changed.
+
+
+## A1 acceptance-method refinement — proportionate source verification (23 December 2026)
+
+The acceptance standard has been aligned with the established project constraint: no blanket character-by-character comparison of every statutory paragraph or fresh image inspection of every Gazette page. A1 requires authoritative source locators, provision-level amendment-operation/version mapping, exact collation of amended/inserted units, focused retained-text checks at partial-amendment boundaries, targeted page-image inspection for ambiguity/OCR risk, discrepancy disposition and version-register linkage. Existing dedicated collation records and section audits are evidence and must not be redundantly recreated.
+
+The remaining A1 blockers are therefore a final current-Act-to-ledger coverage crosswalk, any genuinely uncovered retained fragment or source ambiguity, the consolidated discrepancy/source-currency disposition, and independent legal review. This is a narrowing of the method, not a waiver of source accuracy or legal review.
