@@ -364,3 +364,62 @@ The former `Section8ComplainantInformationDuty` required the member to explain t
 **Primary source:** DVA s 8(6), substituted by Act 14 of 2021 s 14(c), GG 45824, printed pp. 48 and 50; see [official consolidated Act, s 8(6)](https://www.justice.gov.za/legislation/acts/1998-116.pdf#page=9).
 
 Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80` (conditional predicate), `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572` (projection theorem) and `ba8bed9285b780a70b2793c04a07f796d74a3ad8` (regressions). The final code/regression head `ba8bed9285b780a70b2793c04a07f796d74a3ad8` passed [CI run 51173836255](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173836255), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. F-20 is closed for the conditional charge-information defect.
+
+
+## Finding F-21 — section 8(4)(b)–(c) used independent decision propositions
+
+**Severity: High — corrected, regression-tested and exact-head CI-verified.**
+
+The previous response predicate represented the reasonable-suspicion conclusion and the insufficient-grounds opinion as separate propositions. Mutual exclusion and an at-least-one condition constrained their combination but did not make them a single statutory assessment result.
+
+**Correction:** introduced `Section8HarmAssessmentOutcome` with the two mutually exclusive outcomes. The response predicate branches directly on that outcome, while retaining SAPS-member attribution, all four section 8(5) factors and the complete notice handoff/content obligations.
+
+**Regressions:** compliant arrest; compliant insufficient-grounds notice; wrong actor for each assessment route; non-immediate notice handoff; and simultaneous incompatible actions.
+
+**Primary source:** DVA s 8(4)(b)–(d) and s 8(5), Act 14 of 2021 s 14(b); `source/section-8-exact-gazette-collation.md`.
+
+Final code/regression head [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed exact-head [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544). F-21 is closed for the independent-outcome defect.
+
+## Finding F-22 — section 4A(1) over-applied the prescribed-form requirement
+
+**Severity: Medium — corrected, regression-tested and exact-head CI-verified.**
+
+The previous application predicate required prescribed form and manner for all three timing windows. The enacted text places that condition only in subsection (1)(b), where an interim or final protection order is in force. It also identifies the applicant as the complainant, which was not explicit in the former facts record.
+
+**Correction:** added `applicantIsComplainant` and `Section4AFormAndMannerSatisfied`. The two paragraph (a) routes do not acquire the paragraph (b) form condition.
+
+**Regressions:** non-complainant rejection; both paragraph (a) windows without an added form condition; and rejection of a paragraph (b) application lacking prescribed form/manner.
+
+**Primary source:** DVA s 4A(1), Act 14 of 2021 s 8, GG 45824, printed p. 24; `source/section-4a-exact-gazette-collation.md`.
+
+Final code/regression head [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed exact-head [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544). F-22 is closed for this route/form defect.
+
+## Finding F-23 — section 4A(7)(c)(ii) did not require actual resistance before force
+
+**Severity: Medium — corrected, regression-tested and exact-head CI-verified.**
+
+The former monitoring-terms predicate required force to be reasonably necessary but did not separately require resistance against the entry that the force was said to overcome.
+
+**Correction:** added `resistanceAgainstEntry` and made it a necessary condition whenever force is used. The existing entry direction, prevention-of-access and reasonable-necessity conditions remain.
+
+**Regressions:** positive force-with-resistance case and negative case where reasonable extent is asserted but no resistance exists.
+
+**Primary source:** DVA s 4A(7)(c)(i)–(ii), Act 14 of 2021 s 8, GG 45824, printed p. 26; `source/section-4a-exact-gazette-collation.md`.
+
+Final code/regression head [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed exact-head [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544). F-23 is closed for this force-condition defect.
+
+## Finding F-24 — section 4A issuance and downstream administration were disconnected
+
+**Severity: High — connected lifecycle predicate added, regression-tested and exact-head CI-verified.**
+
+The court's section 4A(6) issuance gateway, the section 4A(8) service predicate and the section 4A(9) clerk-administration predicate existed separately. A compliant clerk record could therefore be assessed without a shared fact connecting actual notice issuance to the court's statutory gateway and subsequent service.
+
+**Correction:** added `Section4ANoticeLifecycleFacts` and `Section4ANoticeLifecycleCompliant`. An actual issue event now requires the court gateway and prescribed service; the same issue/service facts are tied to clerk administration and returns. Optional monitoring terms and execution are checked when supplied, and expiry reporting is linked to an issued notice.
+
+**Discretion boundary:** the court may decline to issue a notice even when the gateway is satisfied. Where no notice is issued, the lifecycle does not require a notice record, service or service returns and prohibits a fictitious clerk issue record.
+
+**Primary source:** DVA s 4A(6)–(11), Act 14 of 2021 s 8, GG 45824, printed pp. 24 and 26; `source/section-4a-exact-gazette-collation.md`.
+
+Final code/regression head [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed exact-head [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544). F-24 is closed for the issue-to-service/administration lifecycle connection.
+
+**Residual F2 boundary:** `Section4AClerkAdministrationFacts` still lacks typed identity evidence tying the acting clerk to the section 1 clerk qualification. `WholeAct.Section4ClerkDefinitionLink` currently consumes section 4A processing, not the new notice lifecycle. This remains open; the targeted lifecycle correction does not close the whole semantic-vacuity or actor-identity audit.
