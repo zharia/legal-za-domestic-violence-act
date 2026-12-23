@@ -11859,4 +11859,46 @@ example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
     section3ATestSAPSMemberLink]
 
+
+/-- Section 2B's initial institutional recipient and prescribed-submission
+member recipient are separate statutory stages. This positive case uses the
+SAPS institution initially and a distinct, identified SAPS member for the
+prescribed submission; no same-person condition is imposed. -/
+def section2BTestDistinctRecipientStages : Section2BRecipientDefinitionLink :=
+  { facts := {
+      notSection2AFunctionaryCircumstances := True
+      reporterIsAdult := True
+      protectedClass := .child
+      knows := True
+      reasonableGroundsAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .adultReporter
+        beliefOnReasonableGrounds := False
+        suspicionOnReasonableGrounds := False }
+      reportMadeAsSoonAsPossible := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      initialRecipient := .southAfricanPoliceService
+      initialRecipientIdentity := none
+      submissionRecipient := .sapsMember
+      submissionRecipientIdentity := some 212
+      submittedInPrescribedManner := True }
+    initialRecipientEvidence := .southAfricanPoliceService
+    submissionRecipientLink := {
+      qualificationIdentity := 212
+      qualification := .sapsMember {
+        qualifiesAsMemberUnderSAPSActSection1 := True } } }
+
+example : Section2BRecipientDefinitionLinkedCompliant
+    section2BTestDistinctRecipientStages := by
+  simp [Section2BRecipientDefinitionLinkedCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    Section2BInitialRecipientDefinitionLinked,
+    ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSAPSMember, section2BTestDistinctRecipientStages]
+
 end DomesticViolenceAct
