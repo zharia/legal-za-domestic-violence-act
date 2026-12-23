@@ -17,7 +17,7 @@ class ProvisionResolverTests(unittest.TestCase):
         detail = resolve_provision(CORPUS, "DVA-116-1998-s2A-v2023-04-14")
         provision = detail["provision"]
         self.assertEqual(provision["text"], next(p for p in CORPUS["provisions"] if p["id"] == provision["id"])["text"])
-        self.assertEqual({s["id"] for s in detail["sources"]}, set(provision["source_ids"]))
+        self.assertEqual([s["id"] for s in detail["sources"]], provision["source_ids"])
         self.assertTrue(all(event["provision_id"] == provision["id"] for event in detail["legal_events"]))
         self.assertEqual(detail["sources"][0]["official_url"].split(":")[0], "https")
 
