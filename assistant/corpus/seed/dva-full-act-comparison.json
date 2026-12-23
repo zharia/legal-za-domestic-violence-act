@@ -544,6 +544,21 @@
       "repository_evidence_path": "source/section-3-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 s 5; complete DVA s 3 substitution, printed pages 20–22.",
       "notes": "The section-specific collation records the original and replacement text, the Gazette amendment markup, the page-image evidence and the current operative wording after omission spans are applied. The unusual enacted wording in subsection (2) is preserved rather than editorially corrected."
+    },
+    {
+      "id": "DVA-AA-14-2021-S7",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 7 substitution of DVA section 4",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 7",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-4-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 s 7; complete DVA s 4 substitution, printed pages 22–24.",
+      "notes": "The section-specific collation records the original and replacement text, the Gazette amendment markup, and visual inspection of the official page images. The full replacement includes the electronic filing, representative-application, child-application and urgent-consideration routes."
     }
   ],
   "provisions": [
@@ -777,42 +792,6 @@
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 1. Definitions",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s4-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s4",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "4. Application for protection order"
-      ],
-      "heading": "4. Application for protection order",
-      "provision_kind": "section",
-      "text": "(1)  \n(a)   Any complainant may, on an ex parte basis, in the prescribed form and manner, apply to  \nthe court for a protection order.  \n\n(b)  \n(i)    Subject to subparagraph (ii), the application referred to in paragraph (a) must be  \nlodged—  \n\n(aa)   with the clerk of the court; or  \n\n(bb)   electronically, by submitting the application to an electronic address,  \n\nof the court having jurisdiction.  \n\n(ii)   In the case of an urgent application outside ordinary court hours or on a day which  \nis not an ordinary court day, the application may, subject to any direction of the court,  \nbe submitted directly to the court.  \n\n(2)   If the complainant or a person referred to in subsection (3) is not represented by a legal  \nrepresentative, the clerk of the court must inform the complainant or person, in the prescribed  \nmanner of—  \n\n(a)   the relief available in terms of this Act; and  \n\n(b)    the right to also lodge a criminal complaint against the respondent, if a criminal offence  \nhas been committed by the respondent.  \n\n(3)  \n(a)   Notwithstanding the provisions of any other law, the application for a protection order may,  \nsubject to paragraph (b), be brought on behalf of the complainant by a functionary or  \nanother person who has a material interest in the wellbeing of the complainant.  \n\n(b)   An application referred to in paragraph (a) must be brought with the written consent of the  \ncomplainant, except in circumstances where the complainant is—  \n\n(i)    a child and the court considers the application to be in the best interests of that child;  \nor  \n\n(ii)      a person who, in the opinion of the court, is unable to provide the required consent.  \n\n(4)   Notwithstanding the provisions of any other law, any child, or any person on behalf of a child,  \nmay apply to the court for a protection order without the consent or assistance of a parent,  \nguardian or any other person.  \n\n(5)   The application referred to in subsection (1) may be considered by the court, outside ordinary  \ncourt hours or on a day which is not an ordinary court day, if the court is satisfied, from information  \nprovided in the application, that a reasonable belief exists, that the complainant is suffering or  \nmay suffer harm, if the application is not dealt with immediately.  \n\n(6)   Supporting affidavits by persons who have knowledge of the matter concerned may accompany  \nthe application.  \n\n(7)  \n(a)   The clerk of the court must capture all applications referred to in subsection (1)(b), any  \nsupporting affidavit and such other information as may be prescribed in the integrated  \nelectronic repository.  \n\n(b)   The clerk of the court must immediately submit an application referred to in subsection  \n(1)(b)(i) and supporting affidavits to the court.  \n> [S 4 substituted by s 7 of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 4. Application for protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
         "operation": "consolidated_comparison",
@@ -2592,6 +2571,45 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s4-v2023-04-14",
+      "logical_id": "DVA-116-1998-s4",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "4. Application for protection order",
+        "4"
+      ],
+      "heading": "4. Application for protection order",
+      "provision_kind": "section",
+      "text": "(1)  \n(a)   Any complainant may, on an ex parte basis, in the prescribed form and manner, apply to  \nthe court for a protection order.  \n\n(b)  \n(i)    Subject to subparagraph (ii), the application referred to in paragraph (a) must be  \nlodged—  \n\n(aa)   with the clerk of the court; or  \n\n(bb)   electronically, by submitting the application to an electronic address,  \n\nof the court having jurisdiction.  \n\n(ii)   In the case of an urgent application outside ordinary court hours or on a day which  \nis not an ordinary court day, the application may, subject to any direction of the court,  \nbe submitted directly to the court.  \n\n(2)   If the complainant or a person referred to in subsection (3) is not represented by a legal  \nrepresentative, the clerk of the court must inform the complainant or person, in the prescribed  \nmanner of—  \n\n(a)   the relief available in terms of this Act; and  \n\n(b)    the right to also lodge a criminal complaint against the respondent, if a criminal offence  \nhas been committed by the respondent.  \n\n(3)  \n(a)   Notwithstanding the provisions of any other law, the application for a protection order may,  \nsubject to paragraph (b), be brought on behalf of the complainant by a functionary or  \nanother person who has a material interest in the wellbeing of the complainant.  \n\n(b)   An application referred to in paragraph (a) must be brought with the written consent of the  \ncomplainant, except in circumstances where the complainant is—  \n\n(i)    a child and the court considers the application to be in the best interests of that child;  \nor  \n\n(ii)      a person who, in the opinion of the court, is unable to provide the required consent.  \n\n(4)   Notwithstanding the provisions of any other law, any child, or any person on behalf of a child,  \nmay apply to the court for a protection order without the consent or assistance of a parent,  \nguardian or any other person.  \n\n(5)   The application referred to in subsection (1) may be considered by the court, outside ordinary  \ncourt hours or on a day which is not an ordinary court day, if the court is satisfied, from information  \nprovided in the application, that a reasonable belief exists, that the complainant is suffering or  \nmay suffer harm, if the application is not dealt with immediately.  \n\n(6)   Supporting affidavits by persons who have knowledge of the matter concerned may accompany  \nthe application.  \n\n(7)  \n(a)   The clerk of the court must capture all applications referred to in subsection (1)(b), any  \nsupporting affidavit and such other information as may be prescribed in the integrated  \nelectronic repository.  \n\n(b)   The clerk of the court must immediately submit an application referred to in subsection  \n(1)(b)(i) and supporting affidavits to the court.",
+      "source_ids": [
+        "DVA-AA-14-2021-S7",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 7 substitutes the whole of DVA s 4; GG 45824, printed pages 22–24; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-4-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S7",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is the whole-section replacement made by Act 14 of 2021 s 7, effective 14 April 2023 under Proclamation R.117. The bounded collation records the original and replacement Gazette page-image evidence, including filing, representative-application, child-application and urgent-consideration changes. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record represents the whole-section substitution made by Act 14 of 2021 s 7; the original section 4 wording is historical and is not represented as current.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2963,6 +2981,15 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S5",
       "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 5 for DVA section 3 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S4-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s4-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S7",
+      "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 7 for DVA section 4 into force on 14 April 2023."
     }
   ]
 }
