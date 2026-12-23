@@ -180,6 +180,30 @@ try {
     await page.screenshot({ path: path.join(reportDir, "harassment-question-answer.png"), fullPage: true });
   });
 
+  await check("protection-order application question produces a practical answer with statutory citations", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("How do I apply for a protection order?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /apply for a protection order/i);
+    assert.match(await answer.locator(".answer-introduction").innerText(), /court application process/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 4);
+    assert.ok(steps.some(value => /relationship/i.test(value)));
+    assert.ok(steps.some(value => /make an application/i.test(value)));
+    assert.ok(steps.some(value => /interim order/i.test(value)));
+    assert.ok(steps.some(value => /final order/i.test(value)));
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    for (const required of ["1. Definitions", "2. Duty to assist", "4. Application", "5. Consideration", "6. Issuing", "7. Court"]) {
+      assert.ok(citations.some(value => value.includes(required)), "missing application-route citation: " + required);
+    }
+    assert.match(await answer.locator(".answer-next").innerText(), /clerk of a court/i);
+    await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Application/i);
+    await scanAccessibility(page, "protection-order application answer");
+  });
+
   await check("deterministic search continues offline after initial load", async () => {
     await page.context().setOffline(true);
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("protection order");
