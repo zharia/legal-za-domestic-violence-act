@@ -4915,3 +4915,8 @@ Mapped the first seven catalogue rules to exact Lean declarations and Verificati
 ### B2 declaration-level map — AR-001 to AR-074
 
 Rebuilt the crosswalk from the exact 93-row Lean inventory and corrected the two omitted s 6A rows at AR-048/049. Declaration/proof mappings now cover AR-001–AR-074; AR-004 and AR-006 remain partial because the reporting-protection predicates are not yet linked to the same report/actor record; AR-075–AR-093 remain unassessed. The B1 source-unit ID join is still open. The s 17(4) offence-identity code change passed exact-head CI run 51400283767. This is not whole-Act completion.
+
+
+### Sections 18(3)–(5) and 18A — code increments verified
+
+Added the previously missing Act-level models for SAPS national instructions, member compliance, misconduct, immediate Secretariat notification, discipline, Parliament submission deadlines and six-monthly reporting; also added the s 18A Director-General/Gazette/Minister/disciplinary-content/amendment lifecycle. Exact-head CI passed in runs 51402859086 and 51403008586 respectively. The existing R.3282 instrument model remains separate. These are bounded code closures, not legal sign-off or whole-Act completion.
