@@ -114,11 +114,12 @@ theorem section5B_provider_offences_are_section5B_11 :
     section5BProviderOffenceReferences =
       [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d] := rfl
 
-theorem section17_3_textual_and_offence_locators_are_distinct :
-    (Section17ECSPEnactedReference.section5B_1_a !=
-      Section17ECSPEnactedReference.section5B_1_b) ∧
-    (Section5BProviderOffenceReference.section5B_11_a !=
-      Section5BProviderOffenceReference.section5B_11_b) := by
+theorem section17_3_enacted_reference_has_four_paragraphs :
+    section17_3EnactedCrossReferences.length = 4 := by
+  decide
+
+theorem section5B_provider_offence_reference_has_four_paragraphs :
+    section5BProviderOffenceReferences.length = 4 := by
   decide
 
 structure Section17ECSPOffenceFacts where
