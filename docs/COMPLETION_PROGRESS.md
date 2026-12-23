@@ -4045,3 +4045,11 @@ Added deterministic unit coverage for route selection, evidence mapping, arrest 
 
 The CI logs also show non-blocking upstream action/runtime deprecation warnings (Node.js 20 action compatibility notices and Node package deprecations). They did not fail the workflow and are not a reason to delay the public search increment; action-version maintenance can be handled separately.
 
+### Breach-answer CI corrections and deployment — 23 December 2026
+
+The first breach-route CI attempt exposed a malformed array insertion in `legal-guidance.mjs`; the subsequent syntax correction exposed a matcher gap because the natural-language question includes the article “a” in “a protection order”. Corrected the route boundary and regex, retaining the intended question wording rather than weakening the test. The initial failed runs were inspected from their job logs; no production deployment was made from either failed run.
+
+Exact-head Pages workflow [run 51262261822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51262261822) passed on `8717816186d2322e3f70813ee30a2b807a0e1070`. The deterministic legal-guidance suite passed all seven tests. Production build, asset provenance, cross-runtime parity and retrieval benchmark passed. Chromium passed all 14 acceptance checks, including the new protection-order breach answer, with eight accessibility states scanned and no reported violations. The reviewer acceptance smoke test also passed; both UI and Pages artifacts uploaded. The deployment job reported success for the tested commit.
+
+The new breach answer is now live at https://zharia.github.io/legal-za-domestic-violence-act/. Workflow evidence: [run 51262261822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51262261822). Browser acceptance artifact: https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51262261822/artifacts/17632427818.
+
