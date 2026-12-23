@@ -4540,6 +4540,6 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 
 **Code commits:** model 44289f47b490a0ae47c1fd0477b356fab0bbcb96; Verification 4b1cca412a0a01c772db4ef0d7fa5c764bea25da.
 
-**Verification status:** workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) is running. Pinned Lean setup, whitespace check, proof-hole scan, Lake resolution and the full formalisation build have passed; the executable model inventory is still running. Do not mark this increment complete until that final gate succeeds.
+**Verification:** exact-head Lean workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) passed: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. The regulation 4(1) increment is verified on code head 4b1cca412a0a01c772db4ef0d7fa5c764bea25da.
 
 **Boundary:** the identity token is a model correlation, not proof of actual identity, registration or occupational status. This closes only the identified regulation 4(1) definition-use gap; A5's 52-term paragraph-level reconciliation and external/historical version work remain open.
