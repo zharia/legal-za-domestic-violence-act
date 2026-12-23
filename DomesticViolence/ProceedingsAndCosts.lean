@@ -626,4 +626,28 @@ theorem section12_order_is_nationally_enforceable
     f.enforceableThroughoutRepublic :=
   h hGranted
 
+
+/-- Section 15(1): where the court exercises its discretionary costs power
+because a party acted frivolously, vexatiously or unreasonably, the order
+must be directed against the party whose conduct supplied that statutory
+ground. The assessment and costs recipient are therefore identity-linked;
+an unrelated party cannot be substituted after the finding. -/
+structure Section15DiscretionaryCostsPartyLink where
+  facts : Section15DiscretionaryCostsFacts
+  assessedParty : Person
+  costsOrderTarget : Option Person
+
+def Section15DiscretionaryCostsPartyLinkedPermitted
+    (link : Section15DiscretionaryCostsPartyLink) : Prop :=
+  Section15DiscretionaryCostsPermitted link.facts ∧
+    (link.facts.costsOrderedAgainstParty →
+      link.costsOrderTarget = some link.assessedParty)
+
+theorem section15_discretionary_costs_target_assessed_party
+    (link : Section15DiscretionaryCostsPartyLink)
+    (h : Section15DiscretionaryCostsPartyLinkedPermitted link)
+    (hOrdered : link.facts.costsOrderedAgainstParty) :
+    link.costsOrderTarget = some link.assessedParty :=
+  h.2 hOrdered
+
 end DomesticViolenceAct
