@@ -388,8 +388,19 @@ The breach matcher now has a whole-query negative guard for explicit bail, relea
 
 The matcher was syntax-checked and exercised directly against positive and negative examples after the grouping correction. An intermediate CI run on commit `f66484f5eeb23f125f033be2217a3870aaf0e4c3` exposed an unmatched-group syntax error. The matcher grouping was corrected in commit `1cc3bf67b440f71b6cafa5a719fa075201e54e85`; the direct check then confirmed both established DVA positives still match and both explicit criminal-context examples are excluded.
 
-### CI status
+### Verification and deployment
 
-Exact-head workflow [51324896023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51324896023) was running against code commit `1cc3bf67b440f71b6cafa5a719fa075201e54e85` when this entry was prepared. Its final route, Chromium, build and deployment outcomes must be checked before this increment is described as verified or deployed. The subsequent documentation commit will also trigger a fresh exact-head Pages workflow.
+Exact-head Pages workflow [51324896023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51324896023), on code commit `1cc3bf67b440f71b6cafa5a719fa075201e54e85`, completed successfully. Both `validate-and-build` and `deploy` passed.
+
+The completed validation log confirms:
+- 24 legal-guidance route tests passed, with zero failures;
+- the positive DVA breach and existing first-person no-contact routes remained covered;
+- Chromium site acceptance passed all 21 checks and exercised 13 accessibility states, including the bail-context negative assertion within the breach scenario;
+- all 14 cross-runtime parity requests passed;
+- retrieval benchmark Recall@1 1.0 and MRR 1.0;
+- the 400-case reviewer workbench acceptance passed, including the case contract, seven dimensions, weighted score and JSON export;
+- production artifact/provenance checks, Pages artifact upload and deployment passed.
+
+The deployed build identifies source revision `1cc3bf67b440f71b6cafa5a719fa075201e54e85`. The later documentation-only commits do not change the tested application code; a fresh exact-head Pages run is triggered by the documentation updates.
 
 This remains a conservative query-routing boundary, not a determination of whether any conduct constitutes an offence or breach. The public corpus remains experimental, not independently legally reviewed and not certified as current. All work described here is confined to the public GitHub Pages site; no Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
