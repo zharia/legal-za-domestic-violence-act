@@ -88,7 +88,7 @@ The original Act and the relevant 2021 amending provisions for DVA ss 2–3 have
 - Inspected Act 14 of 2021, printed p. 22 (PDF page 11). The image confirms s 6 inserts new DVA s 3A after s 3, with its report/physical-violence and information-holder conditions, audible demand/purpose notice, and reasonably-necessary-force limitation.
 - The initial structural page-image pass did not identify a discrepancy. A subsequent focused word-and-paragraph comparison identified two s 3 transcription defects, both corrected and detailed below. The amendment and commencement conclusions remain unchanged: Act 14 ss 3, 5 and 6 commenced on 14 April 2023; the s 6A exception does not defer them.
 
-**Verification boundary:** targeted visual verification of the specified original and amendment pages, not a complete character-level redline of ss 2–3 or the entire Act. No Lean, ontology or tests changed. No new build is claimed. The previous exact-head CI run 1985 passed for parent commit 65104907c06c5de86be1511f0929b7dad662cbec; it does not verify this documentation-only increment. A1/A2 remain open.
+**Verification boundary (superseded 23 December 2026):** the earlier statement that the full s 2–3 redline remained open is superseded by the dedicated exact-collation records `section-2-exact-gazette-collation.md` and `section-3-exact-gazette-collation.md`. Those records reconcile the original text, exact amendment operation, complete current provision text and current transcription; the relevant Gazette page images are recorded as inspected. This closes bounded textual collation for ss 2–3, not the Act-wide retained-text redline, legal interpretation or independent review. No Lean code changed in this source increment.
 
 ## Source locators and inspected images
 
@@ -104,3 +104,8 @@ The targeted page-image comparison identified and corrected two defects in `sour
 2. **s 3(3)(b)(iii) and (c):** the Gazette sets the final words of paragraph (b)(iii) as “if applicable; and” and begins a separate paragraph (c), “provide such further assistance as contemplated in section 18B”. The working transcription had run “(c)” into the end of paragraph (b)(iii). The paragraph break and separate (c) label are now restored.
 
 These are transcription and paragraph-structure corrections only. They do not alter the existing interpretation of the discretionary/mandatory arrest distinction or the non-SAPS assistance duty. Source: Act 14 of 2021, GG 45824, printed p. 20, PDF page 10, https://www.justice.gov.za/legislation/acts/2021-014.pdf. The full s 2–3 redline remains open.
+
+
+## Superseding disposition — 23 December 2026
+
+The earlier “full s 2–3 redline remains open” statement is superseded. Dedicated exact collation records now provide the complete original/current text and amendment operation for s 2 and the original/full replacement/current text for s 3. The source image checks and transcription corrections are recorded. The bounded ss 2–3 textual collation is closed; A1 remains open for the other Act units and the global retained-text redline.
