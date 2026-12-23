@@ -5893,6 +5893,85 @@ example :
         memberExecutesInPrescribedManner := True } := by
   simp [Section4AExecutionCompliant]
 
+
+/-! ## Clerk identity correlation: deliberate mismatch rejection -/
+
+/-- Section 6(6)(a): a forwarding actor with a different correlation token
+cannot satisfy the qualified-clerk link. -/
+example (link : Section6ClerkForwardingDefinitionLink)
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hIssued : link.administration.finalOrderIssued)
+    (hMismatch :
+      link.qualificationClerkIdentity ≠ link.forwardingActorClerkIdentity) :
+    False :=
+  hMismatch ((h.2 hIssued).1)
+
+/-- Section 6(2A)(a): a different notification actor token is rejected when
+the complainant-absence trigger activates the clerk duty. -/
+example (link : Section6MandatoryExtensionClerkDefinitionLink)
+    (h : Section6MandatoryExtensionClerkDefinitionLinkedCompliant link)
+    (hTriggered : ¬ link.facts.complainantAppeared)
+    (hMismatch :
+      link.qualificationClerkIdentity ≠ link.notificationActorClerkIdentity) :
+    False :=
+  hMismatch ((h.2 hTriggered).1)
+
+/-- Section 6(2B)(b): a different notification actor token is rejected only
+on the new-return-date branch. -/
+example (link : Section6DiscretionaryNewDateClerkDefinitionLink)
+    (h : Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant link)
+    (hNewDate :
+      link.facts.disposition = some .newReturnDateForOralEvidence)
+    (hMismatch :
+      link.qualificationClerkIdentity ≠ link.notificationActorClerkIdentity) :
+    False :=
+  hMismatch ((h.2 hNewDate).1)
+
+/-- Section 8(3): a replacement-warrant issuer with a different token is
+not the clerk whose qualification is linked to the statutory duty. -/
+example (link : Section8ReplacementWarrantClerkDefinitionLink)
+    (h : Section8ReplacementWarrantClerkDefinitionLinkedCompliant link)
+    (hTrigger :
+      link.facts.prescribedAffidavitFiled ∧
+      link.facts.statesWarrantRequiredForProtection ∧
+      (link.facts.existingWarrantExecutedAndCancelled ∨
+        link.facts.existingWarrantLostOrDestroyed))
+    (hMismatch :
+      link.qualificationClerkIdentity ≠
+        link.replacementWarrantIssuerClerkIdentity) :
+    False :=
+  hMismatch ((h.2 hTrigger).1)
+
+/-- Section 9(2): a different referral-actor token is rejected for the
+firearm/arm route. -/
+example (link : Section9CustodyClerkDefinitionLink)
+    (h : Section9CustodyClerkDefinitionLinkedCompliant link)
+    (hFirearm :
+      link.custody.weaponClass = .firearmOrArmUnderFirearmsControlAct)
+    (hMismatch :
+      link.qualificationClerkIdentity ≠ link.section9ReferralClerkIdentity) :
+    False := by
+  cases hClass : link.custody.weaponClass with
+  | firearmOrArmUnderFirearmsControlAct =>
+      have hLinked :
+          link.qualificationClerkIdentity = link.section9ReferralClerkIdentity ∧
+            IsDvaClerkOfCourt link.qualification := by
+        simpa [hClass] using h.2
+      exact hMismatch hLinked.1
+  | otherWeapon =>
+      simp [hClass] at hFirearm
+
+/-- Section 9(4)(a): a different notifier token is rejected after a final
+protection order. -/
+example (link : Section9FinalOrderClerkDefinitionLink)
+    (h : Section9FinalOrderClerkDefinitionLinkedCompliant link)
+    (hFinal : link.review.finalProtectionOrderIssued)
+    (hMismatch :
+      link.qualificationClerkIdentity ≠ link.section9NotifierClerkIdentity) :
+    False :=
+  hMismatch ((h.2 hFinal).1)
+
+
 end DomesticViolenceAct
 
 
