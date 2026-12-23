@@ -143,7 +143,7 @@ const ROUTES = [{
   ],
   qualification: "This is a general map of powers described in the repository's experimental comparison text. It does not predict which conditions a court will impose. The text is not independently legally reviewed or certified as current; verify the operative law and procedure before relying on it."
 }
-}];
+];
 
 export function buildLegalGuidance(question, corpus) {
   if (typeof question !== "string" || !question.trim() || !corpus || !Array.isArray(corpus.provisions)) return null;
