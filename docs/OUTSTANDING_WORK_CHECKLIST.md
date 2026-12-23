@@ -789,6 +789,17 @@ Regressions cover the qualified same-identity route, unqualified actor, identity
 
 This closes the section 1 actor-definition link for s 7(2)(a)(ii) only. Actual performance of an accompaniment order is not modelled by this A5 link. The separate s 18B(2)(d)–(e) references remain a directive-subject/evidence boundary; do not infer the content of unavailable directives. A5 remains partial.
 
+
+### A5 — Section 8(6) warrant-recipient SAPS-member definition-use link
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 8(6), substituted by Act 14 of 2021 s 14(c), GG 45824, printed pp. 48–50; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section8ComplainantInformationFacts` now carries an optional identity for the SAPS member to whom the warrant is handed. `Section8SAPSMemberDefinitionLink` joins that handover event to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the qualification identity to match the handover identity. The gate activates on the warrant-handover event, not on whether a simultaneous charge is applicable; the underlying information duty remains conditional on charge applicability.
+
+Regressions cover a qualified same-identity member, an unqualified actor, identity substitution, missing identity and the no-handover boundary. Exact-head Lean CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51328278670) for code head `7bc156a96a2e4e876d9d879b903f2c2e7435893c`, including the full aggregate build and executable model inventory.
+
+This closes the s 8(6) warrant-recipient actor link only. It does not close the separate SAPS-member roles in s 8(4)–(5), s 9 and other provisions, nor prove actual membership or identity. A5 remains partial.
+
 ### A5 — Section 18(2) Minister consultation definition-use link
 
 **DVA anchors:** s 1(1) “Minister”; s 18(2), as substituted by Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.
