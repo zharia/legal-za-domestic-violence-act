@@ -245,3 +245,8 @@ The corpus supports `publication_commencement` events separately from proclamati
 ### Section 19A provision version
 
 DVA section 19A is represented as a versioned insertion under Act 14 of 2021 section 26, with a separate publication-commencement event on 28 January 2022 under section 28(2). Its provision-specific source record is text-checked at printed folio 62; the source collation does not claim a fresh page-image inspection. The 2024 consolidation is retained only as comparison evidence. The version's later history and continuing force remain uncertified.
+
+
+### Section 6A — enacted but not commenced
+
+The site represents DVA s 6A as inserted by Act 14 of 2021 s 12, but with `effective_from` unknown and no commencement event. Proclamation R.117/2023 expressly excluded it. The bounded official-source review did not locate a later commencement proclamation; that is not proof none exists. The provision wording remains a secondary consolidated transcription pending provision-specific Gazette collation. Do not treat repository implementation progress as commencement.
