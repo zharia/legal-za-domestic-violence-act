@@ -4024,3 +4024,9 @@ Inspected the complete failed job log for [Pages run 322](https://github.com/zha
 Corrected the browser assertion to test the complete qualification wording. The same inspection found an inconsistent expectation in the protection-order-terms browser scenario: it required a section 9 citation although the deterministic answer unit test correctly reports section 9 as unavailable in the published 37-provision corpus. The browser test now asserts that no section 9 citation is fabricated; section 7 remains the grounded cited provision. The answer may describe the section 7 cross-reference, but the UI must not create a link to missing evidence.
 
 These are acceptance-test corrections; no change was made to weaken the legal qualification or fabricate statutory evidence. Commit: `86dfaf0b833c25d3e4fc93d00c09801950e83966`. Await exact-head Chromium and Pages deployment verification.
+
+### Evidence-fixture distinction corrected
+
+A follow-up inspection of the actual production seed corpus established that section 9 **is present** (`DVA-116-1998-s9`, heading `9. Seizure of weapons`). Its absence is specific to the deliberately reduced unit-test fixture used to verify graceful missing-evidence handling. The previous run-322 follow-up incorrectly extrapolated that fixture limitation to the published corpus. Corrected the Chromium acceptance test to require the section 9 citation in the production answer and to navigate to the full section 9 provision. The unit test continues to assert graceful omission when a reduced corpus genuinely lacks section 9. This preserves both behaviours: no fabricated evidence in partial corpora, and complete evidence links when the full source corpus contains the provision.
+
+Correction committed as `73aa5d0280460b0253e1a2d243c1ff927e914966`; exact-head CI pending.
