@@ -51,7 +51,7 @@ const ROUTES = [{
 
 }, {
   id: "third-party-protection-application",
-  matches: /\bcan (?:someone|anyone|a person) apply for (?:a )?protection order on (?:my|their|someone's) behalf\b|\b(?:apply|application) for (?:a )?protection order on (?:my|their|someone's|a child's) behalf\b|\bcan (?:a )?child apply for (?:a )?protection order\b/i,
+  matches: /\bcan (?:someone|anyone|a person) apply for (?:a )?protection order on (?:my|their|someone's) behalf\b|\b(?:apply|application) for (?:a )?protection order on (?:my|their|someone's|a child's) behalf\b|\bcan (?:a )?child apply for (?:a )?protection order\b|\bcan i (?:apply for|get) (?:a )?(?:domestic violence )?protection order for (?:my|a|the) child\b/i,
   title: "Can someone apply for a protection order on another person's behalf?",
   introduction: "Section 4 allows a functionary or another person with a material interest in the complainant's wellbeing to bring an application on the complainant's behalf, subject to consent rules and specific exceptions. Children have an express route of their own.",
   sections: [
