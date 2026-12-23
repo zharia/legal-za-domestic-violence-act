@@ -1,4 +1,4 @@
-/** Extract statutory definitions, related defined terms and numbered clauses. */
+/** Extract statutory definitions, related defined terms and numbered clauses. */\nimport { queryTokens } from "../browser/search-terms.mjs";
 const WORD = /[\p{L}\p{N}]+/gu;
 function normalise(value) { return String(value ?? "").normalize("NFKC").toLocaleLowerCase().trim(); }
 function escapeRegExp(value) { return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -13,7 +13,7 @@ function numberedClauses(text) {
 }
 function definitionPassages(text, query) {
   const term = normalise(query).replace(/[^\p{L}\p{N} ]/gu, "").trim();
-  const tokens = [...term.matchAll(WORD)].map(match => match[0]);
+  const tokens = queryTokens(term);
   if (!tokens.length) return [];
   const queryPattern = new RegExp(tokens.map(escapeRegExp).join("[^\\p{L}\\p{N}]+"), "iu");
   const matches = [...text.matchAll(/[“"]([^”"]+)[”"]\s+means(?:—|-)?/gu)];
@@ -28,10 +28,10 @@ function definitionPassages(text, query) {
     const end = subsectionEnd > 0 ? start + subsectionEnd : rawEnd;
     const body = text.slice(start, end);
     const name = match[1];
-    const nameMatches = normalise(name).includes(term);
+    const nameTokens = queryTokens(name).join(" ");\n    const queryTerms = tokens.join(" ");\n    const nameMatches = queryTerms.length > 0 && nameTokens.includes(queryTerms);
     const bodyMatches = queryPattern.test(body);
     if (!nameMatches && !bodyMatches) continue;
-    const exactName = normalise(name) === term;
+    const exactName = nameTokens === queryTerms;
     output.push({
       kind: nameMatches ? "definition" : "related-definition",
       label: (nameMatches ? "Statutory definition — " : "Related defined term — ") + name,
@@ -45,7 +45,7 @@ function definitionPassages(text, query) {
   return output;
 }
 function clausePassages(text, query, definitionSpans) {
-  const tokens = [...normalise(query).matchAll(WORD)].map(match => match[0]);
+  const tokens = queryTokens(query);
   if (!tokens.length) return [];
   const pattern = new RegExp(tokens.map(escapeRegExp).join("[^\\p{L}\\p{N}]+"), "giu");
   const clauses = numberedClauses(text);
@@ -99,7 +99,7 @@ export function extractLegalPassages(provision, query) {
   return [...unique.values()].sort((a,b) => a.priority - b.priority || a.start - b.start);
 }
 export function appendHighlightedText(container, text, query) {
-  const tokens = [...normalise(query).matchAll(WORD)].map(match => match[0]).filter(Boolean);
+  const tokens = queryTokens(query);
   if (!tokens.length) { container.append(document.createTextNode(text)); return; }
   const pattern = new RegExp("(" + tokens.map(escapeRegExp).join("|") + ")", "giu");
   let cursor = 0;
