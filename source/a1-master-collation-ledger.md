@@ -287,3 +287,8 @@ The combined record `sections-10-to-14-combined-source-status.md` reconciles the
 The acceptance standard has been aligned with the established project constraint: no blanket character-by-character comparison of every statutory paragraph or fresh image inspection of every Gazette page. A1 requires authoritative source locators, provision-level amendment-operation/version mapping, exact collation of amended/inserted units, focused retained-text checks at partial-amendment boundaries, targeted page-image inspection for ambiguity/OCR risk, discrepancy disposition and version-register linkage. Existing dedicated collation records and section audits are evidence and must not be redundantly recreated.
 
 The remaining A1 blockers are therefore a final current-Act-to-ledger coverage crosswalk, any genuinely uncovered retained fragment or source ambiguity, the consolidated discrepancy/source-currency disposition, and independent legal review. This is a narrowing of the method, not a waiver of source accuracy or legal review.
+
+
+### A1 crosswalk increment — 23 December 2026
+
+The 35-component current Act-to-source-register crosswalk is now recorded in `a1-current-act-to-source-register-crosswalk-2026-12-23.md`. Each component is linked to the identified amendment operation, version interval and existing Gazette/source-collation record, including the section 6A commencement exception and section 17(1)(d) 2024 overlay. This closes the navigation crosswalk only. It does not claim that every nested paragraph has a legal disposition, that the five-instrument search is exhaustive, or that independent legal review has occurred. The next gate is to reconcile the 624-row B1 snapshot to true nested provision identifiers and legal-effect classes.
