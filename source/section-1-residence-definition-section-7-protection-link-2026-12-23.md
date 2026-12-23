@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Source:** DVA s 1(1) definition of “residence”; s 7(1)(c)–(e).  
 **Lean:** `Definitions.lean` — `Residence`, `ResidenceRelation`, `IsDvaResidence`; `ProtectionOrders.lean` — `Section7ResidenceDefinitionLink`, `Section7SharedResidenceDefinitionLinked`, `Section7ComplainantResidenceDefinitionLinked`, `Section7ResidenceDefinitionLinkedCompliant`.  
-**Status:** bounded consumer model and regressions implemented; exact-head CI pending.
+**Status:** bounded consumer model and regressions implemented and exact-head CI-verified at code commit `4846b448ffc91178acc4025d1e83d6381cd4fd84` (run [51409803123](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51409803123)).
 
 ## 1. Operative uses
 
