@@ -28,7 +28,7 @@ Act 14/2021 s 5 substitutes the whole section 3. The enacted replacement, includ
 >
 > **3.** (1) A peace officer who attends the scene of an incident of domestic violence, may without a warrant, arrest any respondent [at the scene of an incident of domestic violence whom he or she] who such peace officer reasonably suspects of having committed [an offence containing an element of violence against a complainant] an act of domestic violence which constitutes an offence in terms of any law.
 >
-> (2) A peace officer must, without a warrant, arrest any respondent at the scene of an incident of domestic violence who they on reasonable grounds believe of having committed an act of domestic violence which constitutes an offence containing an element of violence against a complainant.
+> (2) A peace officer must, without a warrant, arrest any respondent at the scene of an incident of domestic violence whom they on reasonable grounds believe of having committed an act of domestic violence which constitutes an offence containing an element of violence against a complainant.
 >
 > (3) A peace officer contemplated in subsection (1) or (2), who is not a member of the South African Police Service, who responds to an incident of domestic violence, must—
 >
@@ -80,9 +80,9 @@ The working transcription in `source/domestic-violence-act-116-of-1998.md` repro
 - the paragraph (3)(b) condition concerning the absence of an issued protection order and pending application;
 - the cross-reference to s 18B.
 
-The Gazette's subsection (2) uses the wording “who they on reasonable grounds believe of having committed”. Although grammatically unusual, that is the enacted text shown in the official Gazette. It is retained as a source transcription, not silently corrected by editorial conjecture.
+The Gazette's subsection (2) uses the wording “whom they on reasonable grounds believe of having committed”. Although grammatically unusual, that is the enacted text shown in the official Gazette. It is retained as a source transcription, not silently corrected by editorial conjecture.
 
-No discrepancy was identified in this tranche and no working-text correction was required.
+The current transcription now matches the Gazette. The focused comparison identified and corrected two prior defects in s 3: “who they” was corrected to “whom they” in subsection (2), and the separate paragraph (c) boundary was restored after s 3(3)(b)(iii). Both corrections are recorded in `sections-2-and-3-historical-text-lineage-audit.md`; this exact-collation record now reflects that disposition.
 
 ## 6. Version register and boundary
 
