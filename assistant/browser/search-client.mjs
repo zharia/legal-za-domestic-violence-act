@@ -10,16 +10,16 @@ function tokenize(value) {
 }
 
 function sectionReference(query) {
-  const match = query.match(/(?:\b(?:sections?|ss?)\s*|§\s*)(\d+[a-z]?(?:\(\d+[a-z]?\))*)/i);
+  const match = query.match(/(?:\b(?:sections?|ss?)\s*|§\s*)(\d+[a-z]?(?:\(\d+[a-z]?\)|\([a-z]\))*)/i);
   if (match) return match[1].toLowerCase();
-  const bare = query.trim().match(/^(\d+[a-z]?(?:\(\d+[a-z]?\))*)$/i);
+  const bare = query.trim().match(/^(\d+[a-z]?(?:\(\d+[a-z]?\)|\([a-z]\))*)$/i);
   return bare ? bare[1].toLowerCase() : null;
 }
 
 function provisionReferenceLabels(provision) {
   const labels = new Set();
   for (const segment of provision.provision_path) {
-    const match = segment.match(/^\s*(\d+[a-z]?(?:\(\d+[a-z]?\))*)/i);
+    const match = segment.match(/^\s*(\d+[a-z]?(?:\(\d+[a-z]?\)|\([a-z]\))*)/i);
     if (match) labels.add(match[1].toLowerCase());
   }
   return labels;
