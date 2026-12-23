@@ -175,3 +175,9 @@ The identity token is a formal correlation input, not authentication. Actual reg
 The section 1 SAPS-member qualification is now linked to the member who receives the warrant under s 8(4)(a) and performs the s 8(6) information duty. `Section8SAPSMemberDefinitionLink` requires `IsDvaSAPSMember` and same-identity correspondence on the handover facts. It activates on handover, independently of whether a simultaneous charge is applicable; no-handover cases do not force an actor qualification. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
 The s 8(4) arrest/notice actor, s 8(5) harm-assessment actor and s 9 seizure actor remain separate A5 uses; this increment does not close them.
+
+## Sections 9(3)(b)(i) and 19(1) Minister actor links — 23 December 2026
+
+The section 1 Minister qualification is connected to the s 9(3)(b)(i) R.3283 weapon-value determination and the s 19(1) regulation-maker. Both links require the same-person identity and the portfolio responsible on the relevant date. Section 9 also requires Gazette publication and the exact R200 determination; section 19(1) activates only when the discretionary regulation-making power is exercised. Explicit positive and negative regressions passed exact-head CI in [run 51329373385](https://github.com/zharia/legal-za-domestic-violence-act).
+
+The s 5B(9) tariff-notice actor link is present in the separate B8 model and is not extended by this A5 increment. Section 9's SAPS-member seizure actor and s 19(2)'s parliamentary/finance conditions remain separate.
