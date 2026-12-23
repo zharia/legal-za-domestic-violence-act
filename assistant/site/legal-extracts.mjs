@@ -107,12 +107,12 @@ export function fallbackPassage(text, query, maxLength = 420) {
   }
   if (source.length <= maxLength) {
     const found = queryTokens(query).some((token) =>
-      new RegExp("(?<![\\\\p{L}\\\\p{N}])" + escapeRegExp(token) + "(?![\\\\p{L}\\\\p{N}])", "iu").test(source)
+      new RegExp("(?<![\\p{L}\\p{N}])" + escapeRegExp(token) + "(?![\\p{L}\\p{N}])", "iu").test(source)
     );
     return { text: source, matched: found };
   }
   const positions = queryTokens(query).flatMap((token) => {
-    const match = new RegExp("(?<![\\\\p{L}\\\\p{N}])" + escapeRegExp(token) + "(?![\\\\p{L}\\\\p{N}])", "iu").exec(source);
+    const match = new RegExp("(?<![\\p{L}\\p{N}])" + escapeRegExp(token) + "(?![\\p{L}\\p{N}])", "iu").exec(source);
     return match ? [match.index] : [];
   });
   if (!positions.length) {
