@@ -246,7 +246,7 @@ def wholeActRules : List ActRule :=
   ⟨.minister,.power,.regulations,"forms, financial assistance, legal aid and matters necessary to Act's objects","may make regulations subject to parliamentary submission and finance consultation where expenditure results; regulation may create offence within one-year ceiling","s 19"⟩,
   ⟨.directorGeneralJustice,.duty,.parliamentaryReporting,"directive or regulation submission timetable","submit within 12 months of assent; report failure and reasons; late submission does not invalidate later instruments","s 19A"⟩,
   ⟨.parliament,.entitlement,.consequentialAmendment,"Schedule identifies consequential amendments","amendments to listed Acts take effect to stated extent","s 20; Schedule"⟩,
-  ⟨.parliament,.duty,.repealAndSavings,"commencement of repeal provision","repeal specified sections of Prevention of Family Violence Act; deem pending applications, proceedings and interdicts under this Act","s 21"⟩,
+  ⟨.parliament,.duty,.repealAndSavings,"application made, proceedings instituted or interdict granted under the predecessor Act and pending when the DVA commenced","repeal the five specified predecessor-Act provisions; deem only the three specified classes of predecessor-Act matter pending at DVA commencement to have been made, instituted or granted under this Act","s 21"⟩,
   ⟨.minister,.power,.commencement,"date fixed by President by Gazette proclamation","short title is Domestic Violence Act, 1998; Act commences on proclaimed date","s 22"⟩
   ]
 
