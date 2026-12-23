@@ -4094,3 +4094,6 @@ Exact-head Pages workflow [run 51263670411](https://github.com/zharia/legal-za-d
 
 The variation answer is live at https://zharia.github.io/legal-za-domestic-violence-act/. Workflow evidence: [run 51263670411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51263670411).
 
+
+
+**Verification closure for the section 10(3) and section 6(6)(a) actor-trigger corrections — 23 December 2026:** the first section 6 executable-inventory attempt exposed an incomplete negative-test fixture and stale projection expectations; these were corrected. Exact-head CI [run 51264143412](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264143412) passed for final code head `58d281f2f2c3b2fedbd4b8b16effc9597d7a8fa8`: whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all succeeded. The run reports 35 Act components, 93 Whole-Act statutory rules, 37 regulations and 43 prescribed forms. The two bounded activation-boundary defects are resolved; the Act-wide clerk-use inventory, remaining proposition-valued actor identity assertions, broader semantic-vacuity audit, source-authority gate and independent legal review remain open.
