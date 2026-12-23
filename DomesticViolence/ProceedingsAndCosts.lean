@@ -35,6 +35,61 @@ def Section10OppositionCompliant (f : Section10OppositionFacts) : Prop :=
       f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty ∧
       f.groundsAndFactsSetOut)
 
+
+/-- The express ten-day opposition procedure in s 10(1)(b) was inserted
+by Act 14 of 2021 s 16 and commenced on 14 April 2023. Before that date,
+the substituted paragraph (b) did not yet govern. -/
+structure Section10VersionedOppositionFacts where
+  conductDate : Section10EffectiveDate
+  applicationNoticeServed : Prop
+  opposingPartyOpposes : Prop
+  daysFromService : Nat
+  writtenNoticeToCourt : Prop
+  writtenNoticeToOtherParty : Prop
+  groundsAndFactsSetOut : Prop
+
+def Section10VersionedOppositionCompliant
+    (f : Section10VersionedOppositionFacts) : Prop :=
+  ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ →
+    (f.opposingPartyOpposes →
+      (f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
+        f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty ∧
+        f.groundsAndFactsSetOut))
+
+theorem section10_pre_act14_opposition_rule_not_backdated
+    (f : Section10VersionedOppositionFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩) :
+    Section10VersionedOppositionCompliant f := by
+  have hBefore : Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  simp [Section10VersionedOppositionCompliant, hBefore]
+
+theorem section10_act14_opposition_requires_both_destinations
+    (f : Section10VersionedOppositionFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hOpposes : f.opposingPartyOpposes)
+    (h : Section10VersionedOppositionCompliant f) :
+    f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty := by
+  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  exact ⟨(h hNotBefore hOpposes).2.2.1,
+    (h hNotBefore hOpposes).2.2.2.1⟩
+
+theorem section10_act14_opposition_rejects_missing_court_notice
+    (f : Section10VersionedOppositionFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hOpposes : f.opposingPartyOpposes)
+    (hNoCourt : ¬ f.writtenNoticeToCourt) :
+    ¬ Section10VersionedOppositionCompliant f := by
+  intro h
+  exact hNoCourt
+    (section10_act14_opposition_requires_both_destinations
+      f hDate hOpposes h).1
+
 theorem section10_opposition_requires_notice_to_court_and_other_party
     (f : Section10OppositionFacts)
     (hOpposes : f.opposingPartyOpposes)
