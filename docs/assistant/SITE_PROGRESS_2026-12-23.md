@@ -565,3 +565,11 @@ The 34 undated records were classified rather than mechanically assigned dates. 
 Added a corpus-validator rule rejecting any dated `effective_from` for a `consolidated_comparison` operation, plus a regression test attempting the invalid assignment. This is a deliberate provenance guard, not a legal-currentness certification. The seed remains experimental and the 34 records remain undated until their source/event graph and provision-version granularity are improved.
 
 Detailed classification and next implementation increment: `docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md`.
+
+
+## Publication-based commencement support — 23 December 2026
+
+Extended the public-site corpus schema with a distinct `publication_commencement` legal-event type. The validator now treats both proclamation and publication events as commencement boundaries, while enforcing different authority rules: a proclamation event must be supported by a commencement proclamation; a publication event must be supported by an amending Act, must use that same Act as the enacted instrument, and its effective date must equal the Act's recorded publication date. Added positive and negative regression tests using the documented Act 14/2021 s 28(2) publication commencement for s 19A (28 January 2022).
+
+The seed corpus has deliberately **not** been assigned a new s 19A commencement date in this increment. Its current provision text remains sourced from a secondary consolidated comparison; promoting it to an Act 14 enacted-text record without a corresponding source collation would overstate the evidence. The new test demonstrates the supported representation once that primary-text collation and event linkage are ready.
+
