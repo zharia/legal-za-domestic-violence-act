@@ -4939,3 +4939,10 @@ Corrected the protection-record key types and linked the s 2A/s 2B protections t
 ### Exact-head verification of section 12 and report-protection linkage
 
 The section 12 implementation and section 2A/2B report-protection identity model, including the newly added mismatched reporter-ID negative regressions, passed the full Lean CI build. Relevant exact-head runs: [51407180087](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407180087) and [51407503998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407503998). The later build includes the reporter-mismatch tests. This closes these bounded code/test increments only; it does not close A1/A3, B1, B2 as a whole or the Act.
+
+
+### Superseding B1/B2 position — 23 December 2026
+
+The corrected B1 nested-source register now reconciles to 589 labelled units across 35 components and 52 section 1 definition parents; four cross-reference continuations are excluded, and contextual nesting removes the earlier duplicate-path flags. Preamble and Schedule unnumbered source units are separately inventoried. Section 17(1)(i)/(ii) penalty branches are corrected to sibling branches beneath subsection (1), with (aa)/(bb) nested under each. This is still a provisional comparison-transcription hierarchy pending Gazette-level canonical locator review.
+
+The B2 crosswalk now maps all 93 ActRule rows. AR-004 and AR-006 report/protection identity links have been implemented and exact-head CI-verified, including mismatched report ID, mismatched reporter ID and missing-ID regressions (run 51407503998). s 6A remains commencement-conditional. The exact B1 source-unit-to-rule join, per-unit legal-effect/exception/version reconciliation, uncovered semantics and independent legal review remain open. Earlier notes marking AR-004/006 partial or AR-075–093 unassessed are historical checkpoints, superseded by the current crosswalk.
