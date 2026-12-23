@@ -4569,3 +4569,20 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **Verification:** exact-head CI [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51339565025) passed pinned Lean 4.19.0, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. The workflow head `9b9f1de0bfe040d871c671e6fc4ea7bcb0055d6c` has the same source tree as code head `72c04995ab9bd6f21483a24272e5150078bdd0fb` (no file differences in the GitHub comparison). Early exact-head runs exposed test-only namespace and proof-simplification defects in the new regressions; the failures were traced to the fixture/proof scripts, corrected, and followed by this passing run. No admitted proof shortcuts were introduced.
 
 **Boundary:** the FCA category classification, actual weapon identity and threat facts are evidence inputs. The FCA is not formalised. The separate related-person target issue and wider s 18(1) factual/legal assessment remain open.
+
+
+## A5 — Section 18(1) related-person target qualification — 23 December 2026
+
+**DVA anchors:** s 1(1), definition of “related person”; s 18(1), aggravated offence against a complainant or related person. The operative s 18(1) text is the Act 14 of 2021 s 23(a) amendment, GG 45824, printed pp. 56–58, effective 14 April 2023 under Proclamation R.117. The section 1 definition was inserted by Act 14 of 2021 s 2, GG 45824, printed pp. 8–16, effective 14 April 2023.
+
+**Finding:** the existing section 1 `RelatedPersonDefinitionEvidence` / `IsRelatedPersonByStatutoryDefinition` model was not consumed by the s 18(1) aggravator. The previous injury and weapon-threat propositions conflated complainant and related-person targets, so an arbitrary target could satisfy the “related person” limb without proving the statutory relationship to the complainant.
+
+**Implementation:** `Section18AggravatingFacts` now separates complainant-targeted facts from three typed related-person target routes: grievous bodily harm, dangerous wound and weapon threat. Each related-person route carries `RelatedPersonDefinitionEvidence`. `Section18ProtectedProsecution` now records the complainant identity, and `RelatedPersonTargetsQualified` requires each supplied related-person target to (i) be assessed relative to that same complainant and (ii) satisfy one of the statutory family, household or court-assessed close-relationship routes. The weapon-threat coherence and section 1 weapon-class qualification remain in force. The independent s 17(1)(a) prosecution class and complainant-targeted aggravators remain available without importing a related-person test.
+
+**Regressions:** a qualifying family-member target is accepted; a target satisfying none of the three section 1 routes is rejected; a family relationship to a different complainant is rejected; the complainant-only weapon-threat route remains accepted; the unrelated-offence domestic-relationship boundary and independent s 17(1)(a) branch remain covered.
+
+**Code commits:** `f6a433dc9dcd301aba01fe99abde43a413e5f5cf` (Prosecution); `e3d3acc8cbdcfa1f0cdcafa9a97faf8bf66c72e4` (Verification).
+
+**Verification:** exact-head CI is pending; no passing result is claimed until the final source-and-documentation head completes.
+
+**Boundary:** the identity token is an in-model correlation, not authentication of a real-world person or proof of the underlying family/household/close-relationship facts. The court-assessed close-relationship route remains an evidential/judicial input. A5 remains partial; the wider 52-term consumer reconciliation and incorporated-definition version intervals remain open.
