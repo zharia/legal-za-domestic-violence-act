@@ -627,3 +627,8 @@ The first source-order fix covered the Python resolver used by corpus/search too
 DVA ss 18A and 18B are now represented as separate insertions under Act 14 of 2021 s 24, each effective 14 April 2023 under Proclamation R.117 of 2023. Their dedicated source record is intentionally `source_text_checked`, not `source_image_checked`, and points to the Act 14 sections 19–28 amendment audit. The site still displays the 3 April 2024 secondary consolidated wording; the provision reader explicitly states that a provision-specific exact Gazette text collation remains outstanding. This preserves the distinction between primary insertion/commencement authority and the current secondary text basis.
 
 Added corpus and Chromium acceptance coverage for both versions, their commencement events, source review status and exact-collation limitation. The corpus now has ten provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A–5C, 18A, 18B and 19A); 27 of 37 units remain unknown/not-applicable (one descriptive record, s 6A, and 25 other substantive/structural units).
+
+
+### Section 18A/18B regression alignment
+
+The first corpus test run caught a mismatch between the test's expected limitation phrase and the actual corpus wording (`secondary consolidation`); the assertion has been aligned to the recorded limitation. The search benchmark also retained the former comparison-record ID for its `ref-18b` case; updated it to the new version ID. The subsequent exact-head corpus validation passed, including the 18A/18B source and commencement checks.
