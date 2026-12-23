@@ -128,3 +128,14 @@ No additional transcription defect was identified in this targeted visual pass. 
 ## A1 provision-level closure refinement — 23 December 2026
 
 The grouped ss 4–6 lineage entry is now disaggregated in the A1 master ledger. Bounded textual collation is complete for s 4, inserted s 4A, s 5(1A), and s 6, each on the evidence described in its dedicated exact-collation record. This does not certify the entire s 5 replacement: its other subsections and inserted ss 5A–5C still require exact source-to-current-text reconciliation. The earlier broad “ss 4–6 full redline open” label is therefore retained only for those outstanding units, not applied to already collated provisions. A1 remains open.
+
+
+## A1 status correction — s 5 continuation and ss 5A–5C — 23 December 2026
+
+The earlier grouped status treated all of s 5 outside s 5(1A), and all of ss 5A–5C, as uncollated. The dedicated page-image record narrows that gap. It records direct Gazette-image inspection of Act 14/2021 GG 45824 printed pp. 30, 32, 34, 36 and 38. The p. 30 continuation of substituted s 5 and the complete current ss 5A–5C text blocks were compared with the visible enacted text, including nested paragraph sequence and the corrected s 5B(10)(b)(ii) phrase. No additional discrepancy was found in that bounded tranche.
+
+The p. 28 part of substituted s 5 outside s 5(1A) remains open; s 5(1A) is separately covered by `section-5-1a-exact-gazette-collation.md`. The p. 30–38 image comparison does not by itself complete the full A1 record for ss 5A–5C: the Act 14/2021 s 10 amendment operation, commencement/version-register linkage and all A1 acceptance fields must be consolidated. Accordingly, the accurate status is **bounded page-image/current-text comparison complete for the p. 30 continuation and ss 5A–5C; full A1 evidence package still open**. No Lean code changed.
+
+## Exact-head CI review — 23 December 2026
+
+Workflow [51291813880](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51291813880) completed successfully against `main` head `bdeecb392bdd95c68256504be0455f1854b5ae93`. Its sole `build` job passed. The decoded log confirms checkout of that exact SHA, Lean 4.19.0 installation, `git diff --check`, the configured proof-hole token scan, `lake update`, full `lake build`, and `lake exe dvaFormalisation`. The executable inventory completed (35 Act components, 35 subsection registers, 93 Whole-Act statutory rules, 37 regulations and 43 prescribed forms, including Form 6A). These are inventory counts, not a completeness metric. The run log contains no Lean unused-variable warnings. This is build/verification evidence, not legal review or proof of source completeness.
