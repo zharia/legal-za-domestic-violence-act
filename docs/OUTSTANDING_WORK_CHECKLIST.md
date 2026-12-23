@@ -1369,3 +1369,12 @@ The live `main` head was reconciled and the repository-level gap audit was recor
 **No completion status changes:** A1 remains open; A3 and A5 remain partial; B1 remains open; B2 remains open; B3–B10 remain partial. The successful CI run `51386712122` belongs to the pre-audit head `a802344e47663f9f5e4f8bc9f045796de1d3ec71`; it is not verification of a legal-completeness claim and is not CI for the new documentation commit.
 
 **Next mandatory tranche:** build a paragraph-level B1 ledger for the Preamble, every section and inserted section, and the Schedule; map every ActRule record to its source unit; identify unmapped source units and catalogue-only rules; then execute B2 semantic remediation in dependency order. The ledger must record source/version, legal effect, all elements and exceptions, Lean anchor or reasoned non-mechanisable disposition, positive/negative/boundary tests, unresolved assumptions, reviewer and exact-head CI. No B1/B2 item may be marked complete by counting entries or relying on compilation.
+
+### B1/B2 — Section 20 and Schedule semantic coverage tranche — 23 December 2026
+
+Added an explicit five-target Schedule amendment inventory in `DomesticViolence/Schedule.lean` and a source audit mapping each target to its existing semantic model. The inventory distinguishes the CPA s 40(1)(q), FCA Schedule 2 item 7(e), PHA s 1(2), PHA s 10(5)(a), and Superior Courts Act s 47(1) limbs. The first draft's tautological helper propositions were removed; the retained theorem proves only the five-entry inventory count.
+
+Source audit: `source/section-20-schedule-formalisation-audit-2026-12-23.md`.
+
+**Status remains partial.** This does not establish paragraph-level source fidelity, full regression coverage, or formalisation of the external Acts. Exact-head CI is pending and must be checked against the final code head. Whole-Act B1/B2 remain open.
+
