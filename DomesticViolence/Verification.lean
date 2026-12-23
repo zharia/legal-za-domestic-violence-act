@@ -6065,6 +6065,8 @@ example (scheme : Section13FinancialAssistanceScheme)
     (hState : Section13StateFeeBearingRequired facts) :
     Section13FeeAssistanceOperationallyCompliant scheme facts := by
   refine ⟨hScheme, ?_⟩
+  intro hTrigger
+  rcases hTrigger with ⟨hService, hNoMeans⟩
   exact ⟨Section13FeeAssistanceSchemeCovers scheme facts,
     hState ⟨hService, hNoMeans⟩⟩
 
