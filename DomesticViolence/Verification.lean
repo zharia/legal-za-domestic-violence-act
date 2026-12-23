@@ -1354,7 +1354,8 @@ example (link : Section6ClerkForwardingDefinitionLink)
 not, the complainant is notified; the respondent is not added to the notice. -/
 example :
     Section6MandatoryExtensionNoticeCompliant
-      { complainantAppeared := False
+      { returnDateTrack := .interimOrderUnderSection5Subsection3
+        complainantAppeared := False
         respondentAppeared := True
         interimOrderExtended := True
         returnDateExtended := True
@@ -1368,7 +1369,8 @@ example :
 /-- Section 6(2A)(a): where both parties are absent, both must be notified. -/
 example :
     Section6MandatoryExtensionNoticeCompliant
-      { complainantAppeared := False
+      { returnDateTrack := .interimOrderUnderSection5Subsection3
+        complainantAppeared := False
         respondentAppeared := False
         interimOrderExtended := True
         returnDateExtended := True
@@ -1383,7 +1385,8 @@ example :
 notification is non-compliant. -/
 example :
     ¬ Section6MandatoryExtensionNoticeCompliant
-      { complainantAppeared := False
+      { returnDateTrack := .interimOrderUnderSection5Subsection3
+        complainantAppeared := False
         respondentAppeared := False
         interimOrderExtended := True
         returnDateExtended := True
@@ -1398,7 +1401,8 @@ example :
 activated when the complainant appears on the return date. -/
 example :
     Section6MandatoryExtensionNoticeCompliant
-      { complainantAppeared := True
+      { returnDateTrack := .interimOrderUnderSection5Subsection3
+        complainantAppeared := True
         respondentAppeared := False
         interimOrderExtended := False
         returnDateExtended := False
@@ -1422,7 +1426,8 @@ example (link : Section6MandatoryExtensionClerkDefinitionLink)
 previous evidence and prescribed notice to both parties. -/
 example :
     Section6DiscretionaryNewDateNoticeCompliant
-      { complainantAppeared := False
+      { returnDateTrack := .noInterimOrderUnderSection5Subsection4
+        complainantAppeared := False
         respondentAppeared := True
         disposition := some .newReturnDateForOralEvidence
         previouslyReceivedEvidenceConsidered := True
@@ -1437,7 +1442,8 @@ example :
 fictional new-date notification duty. -/
 example :
     Section6DiscretionaryNewDateNoticeCompliant
-      { complainantAppeared := False
+      { returnDateTrack := .noInterimOrderUnderSection5Subsection4
+        complainantAppeared := False
         respondentAppeared := False
         disposition := some .matterDischarged
         previouslyReceivedEvidenceConsidered := True
@@ -1451,7 +1457,8 @@ example :
 /-- Section 6(2B): a new date without notification to both parties fails. -/
 example :
     ¬ Section6DiscretionaryNewDateNoticeCompliant
-      { complainantAppeared := False
+      { returnDateTrack := .noInterimOrderUnderSection5Subsection4
+        complainantAppeared := False
         respondentAppeared := False
         disposition := some .newReturnDateForOralEvidence
         previouslyReceivedEvidenceConsidered := True
@@ -1470,6 +1477,7 @@ example :
           appointedUnderMagistratesCourtsActSection13 := False
           isAssistantClerkSoAppointed := True }
         facts := {
+          returnDateTrack := .noInterimOrderUnderSection5Subsection4
           complainantAppeared := False
           respondentAppeared := False
           disposition := some .newReturnDateForOralEvidence
@@ -1491,6 +1499,37 @@ example (link : Section6DiscretionaryNewDateClerkDefinitionLink)
   hUnqualified
     (section6_new_return_date_notice_requires_qualified_clerk link h hNewDate)
 
+
+
+/-- Section 6(2A) cannot be used for the s 5(4) no-interim-order track,
+even if all extension and notice actions are asserted. -/
+example :
+    ¬ Section6MandatoryExtensionNoticeCompliant
+      { returnDateTrack := .noInterimOrderUnderSection5Subsection4
+        complainantAppeared := False
+        respondentAppeared := False
+        interimOrderExtended := True
+        returnDateExtended := True
+        complainantNotifiedOfExtendedDate := True
+        respondentNotifiedOfExtendedDate := True
+        noticeInPrescribedFormAndManner := True
+        notificationClerkIdentity := 0 } := by
+  simp [Section6MandatoryExtensionNoticeCompliant]
+
+/-- Section 6(2B) cannot be used for the s 5(3) interim-order track,
+even if the discretionary outcome and both notices are asserted. -/
+example :
+    ¬ Section6DiscretionaryNewDateNoticeCompliant
+      { returnDateTrack := .interimOrderUnderSection5Subsection3
+        complainantAppeared := False
+        respondentAppeared := False
+        disposition := some .newReturnDateForOralEvidence
+        previouslyReceivedEvidenceConsidered := True
+        complainantNotifiedOfNewDate := True
+        respondentNotifiedOfNewDate := True
+        noticeInPrescribedFormAndManner := True
+        notificationClerkIdentity := 0 } := by
+  simp [Section6DiscretionaryNewDateNoticeCompliant]
 
 /-- Section 7(1)(c): a shared-residence exclusion is available only if
 the court finds it to be in the complainant's best interests. -/
