@@ -11383,3 +11383,161 @@ end DomesticViolenceAct
 
 
 
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 Minister definition ↔ ss 5B(9), 9(3)(b)(i) and 19(1) -/
+
+def section5BTestMinisterialTariffLink :
+    Section5BMinisterialTariffDefinitionLink :=
+  { qualification := {
+      cabinetMemberResponsibleForAdministrationOfJustice := True }
+    ministerIdentity := 501
+    noticeIssuerIdentity := 501
+    noticeDate := ⟨2023,3,31⟩
+    ministerialPortfolio := .justiceAndCorrectionalServices
+    noticePublishedInGazette := True
+    tariffsAreReasonable := True
+    schedule := ecspTariffSchedule }
+
+def section9TestMinisterialWeaponValueLink :
+    Section9MinisterWeaponValueDefinitionLink :=
+  { qualification := {
+      cabinetMemberResponsibleForAdministrationOfJustice := True }
+    ministerIdentity := 901
+    determinationIssuerIdentity := 901
+    determinationDate := ⟨2023,3,31⟩
+    ministerialPortfolio := .justiceAndCorrectionalServices
+    determinationPublishedInGazette := True
+    determination := r3283WeaponValueDetermination }
+
+def section19TestMinisterialRegulationLink :
+    Section19MinisterRegulationDefinitionLink :=
+  { qualification := {
+      cabinetMemberResponsibleForAdministrationOfJustice := True }
+    qualificationIdentity := 1901
+    facts := {
+      regulationMadeUnderSection19_1 := True
+      regulationMakerIdentity := some 1901
+      regulationDate := ⟨2023,3,31⟩
+      ministerialPortfolio := .justiceAndCorrectionalServices
+      matter := .prescribedForm } }
+
+/-- Section 5B(9): the R.3281 tariff notice is linked to a qualified
+Minister, the same issuer identity, Gazette publication and the recorded
+three-event schedule. Reasonableness remains an explicit assessment. -/
+example : Section5BMinisterialTariffDefinitionLinked
+    section5BTestMinisterialTariffLink := by
+  simp [Section5BMinisterialTariffDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section5BTestMinisterialTariffLink]
+
+/-- An unqualified office-holder cannot issue the section 5B(9) tariff notice. -/
+example : ¬ Section5BMinisterialTariffDefinitionLinked
+    { section5BTestMinisterialTariffLink with
+      qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
+  simp [Section5BMinisterialTariffDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section5BTestMinisterialTariffLink]
+
+/-- A tariff notice cannot be attributed to a different Minister identity. -/
+example : ¬ Section5BMinisterialTariffDefinitionLinked
+    { section5BTestMinisterialTariffLink with noticeIssuerIdentity := 502 } := by
+  simp [Section5BMinisterialTariffDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section5BTestMinisterialTariffLink]
+
+/-- Section 9(3)(b)(i): the R.3283 R200 determination is linked to the
+qualified Minister and same issuer identity. -/
+example : Section9MinisterWeaponValueDefinitionLinked
+    section9TestMinisterialWeaponValueLink := by
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
+
+/-- A non-Minister cannot supply the section 9(3)(b)(i) threshold. -/
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterialWeaponValueLink with
+      qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
+
+/-- A weapon-value determination cannot be substituted from a different
+Ministerial identity or an unpromulgated notice. -/
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterialWeaponValueLink with
+      determinationIssuerIdentity := 902 } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
+
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterialWeaponValueLink with
+      determinationPublishedInGazette := False } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
+
+/-- Section 19(1) is a power, not a duty to make every possible regulation.
+Where the power is exercised, the maker must be the defined Minister and
+match the effective-dated portfolio. -/
+example : Section19MinisterRegulationDefinitionLinked
+    section19TestMinisterialRegulationLink := by
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterialRegulationLink]
+
+/-- Section 19(1) rejects a regulation-making record attributed to an
+unqualified Minister. -/
+example : ¬ Section19MinisterRegulationDefinitionLinked
+    { section19TestMinisterialRegulationLink with
+      qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterialRegulationLink]
+
+/-- A section 19(1) regulation cannot be attributed to a different maker. -/
+example : ¬ Section19MinisterRegulationDefinitionLinked
+    { section19TestMinisterialRegulationLink with
+      facts := { section19TestMinisterialRegulationLink.facts with
+        regulationMakerIdentity := some 1902 } } := by
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterialRegulationLink]
+
+/-- When no regulation is made under section 19(1), the actor link imposes
+no fictitious exercise or identity requirement. -/
+example : Section19MinisterRegulationDefinitionLinked
+    { qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False }
+      qualificationIdentity := 1903
+      facts := {
+        regulationMadeUnderSection19_1 := False
+        regulationMakerIdentity := none
+        regulationDate := ⟨2023,3,31⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        matter := .otherNecessaryOrExpedientMatter } } := by
+  simp [Section19MinisterRegulationDefinitionLinked]
+
+/-- The post-transfer section 19 maker is attributed to the Justice and
+Constitutional Development portfolio from 19 June 2024. -/
+example : Section19MinisterRegulationDefinitionLinked
+    { qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := True }
+      qualificationIdentity := 1904
+      facts := {
+        regulationMadeUnderSection19_1 := True
+        regulationMakerIdentity := some 1904
+        regulationDate := ⟨2026,4,10⟩
+        ministerialPortfolio := .justiceAndConstitutionalDevelopment
+        matter := .otherNecessaryOrExpedientMatter } } := by
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate]
+
+end DomesticViolenceAct
