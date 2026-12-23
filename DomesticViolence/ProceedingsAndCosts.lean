@@ -233,6 +233,41 @@ def Section13AlternativeServicePermitted
     (f.courtSatisfiedPrescribedServiceCannotBeEffected ∧
       f.alternativeFormOrMannerSpecified)
 
+
+/-- Section 13(1)(c): the court's satisfaction that prescribed service
+cannot be effected is an open-textured judicial finding. Evidence provenance
+is recorded without inventing a closed statutory checklist. -/
+structure Section13AlternativeServiceAssessment where
+  basis : OpenTexturedEvidenceBasis
+  decisionMaker : OpenTexturedDecisionMaker
+  prescribedServiceCannotBeEffectedDetermined : Prop
+
+def Section13AlternativeServiceAssessment.CourtDetermined
+    (a : Section13AlternativeServiceAssessment) : Prop :=
+  a.decisionMaker = .court ∧
+    a.prescribedServiceCannotBeEffectedDetermined ∧
+    a.basis.Supported
+
+/-- The alternative-service order is linked to the court's own supported
+finding. The finding is required only when the court actually orders the
+alternative service route. -/
+structure Section13AlternativeServiceJudicialLink where
+  facts : Section13AlternativeServiceFacts
+  assessment : Section13AlternativeServiceAssessment
+
+def Section13AlternativeServiceJudiciallyLinkedPermitted
+    (link : Section13AlternativeServiceJudicialLink) : Prop :=
+  Section13AlternativeServicePermitted link.facts ∧
+    (link.facts.courtOrdersAlternativeService →
+      Section13AlternativeServiceAssessment.CourtDetermined link.assessment)
+
+theorem section13_alternative_service_requires_supported_court_finding
+    (link : Section13AlternativeServiceJudicialLink)
+    (h : Section13AlternativeServiceJudiciallyLinkedPermitted link)
+    (hOrdered : link.facts.courtOrdersAlternativeService) :
+    Section13AlternativeServiceAssessment.CourtDetermined link.assessment :=
+  h.2 hOrdered
+
 /-- Section 14: any party may be represented by a legal representative. -/
 structure Section14RepresentationFacts where
   partyToProceedings : Prop
