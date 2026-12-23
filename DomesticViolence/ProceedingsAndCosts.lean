@@ -167,15 +167,15 @@ structure Section10VersionedMeritsFacts where
 def Section10VersionedOrderPermitted
     (f : Section10VersionedMeritsFacts) : Prop :=
   f.courtGrantsVariationOrSetAside →
-    if Section10DateBefore f.conductDate ⟨2023,4,14⟩ then
+    (Section10DateBefore f.conductDate ⟨2023,4,14⟩ →
       (f.goodCauseAssessment.CourtDetermined ∧
         (f.applicant = .complainant →
-          f.complainantApplicationFreeAndVoluntary))
-    else
+          f.complainantApplicationFreeAndVoluntary))) ∧
+    (¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ →
       (f.materialChangeSinceOriginalOrder ∧ f.goodCauseAssessment.CourtDetermined ∧
         f.properServiceOnRespondent ∧
         (f.applicant = .complainant →
-          f.complainantApplicationFreeAndVoluntary))
+          f.complainantApplicationFreeAndVoluntary)))
 
 theorem section10_original_version_does_not_add_material_change_or_proper_service
     (f : Section10VersionedMeritsFacts)
@@ -190,8 +190,11 @@ theorem section10_original_version_does_not_add_material_change_or_proper_servic
     rw [hDate]
     decide
   unfold Section10VersionedOrderPermitted
-  rw [hGrant, if_pos hBefore]
-  exact ⟨hGoodCause, hComplainantVoluntary⟩
+  constructor
+  · intro _
+    exact ⟨hGoodCause, hComplainantVoluntary⟩
+  · intro hNotBefore
+    exact False.elim (hNotBefore hBefore)
 
 theorem section10_substituted_version_requires_material_change_and_proper_service
     (f : Section10VersionedMeritsFacts)
@@ -207,8 +210,13 @@ theorem section10_substituted_version_requires_material_change_and_proper_servic
     unfold Section10DateBefore
     rw [hDate]
     decide
-  rw [Section10VersionedOrderPermitted, hGrant, if_neg hNotBefore]
-  exact ⟨hMaterialChange, hGoodCause, hProperService, hComplainantVoluntary⟩
+  unfold Section10VersionedOrderPermitted
+  constructor
+  · intro hBefore
+    exact False.elim (hNotBefore hBefore)
+  · intro _
+    exact ⟨hMaterialChange, hGoodCause, hProperService,
+      hComplainantVoluntary⟩
 
 theorem section10_original_version_rejects_missing_good_cause
     (f : Section10VersionedMeritsFacts)
@@ -221,9 +229,7 @@ theorem section10_original_version_rejects_missing_good_cause
     rw [hDate]
     decide
   intro h
-  have hPermitted := h hGrant
-  rw [if_pos hBefore] at hPermitted
-  exact hNoGoodCause hPermitted.1
+  exact hNoGoodCause ((h hGrant).1 hBefore).1
 
 theorem section10_substituted_version_rejects_missing_proper_service
     (f : Section10VersionedMeritsFacts)
@@ -236,9 +242,7 @@ theorem section10_substituted_version_rejects_missing_proper_service
     rw [hDate]
     decide
   intro h
-  have hPermitted := h hGrant
-  rw [if_neg hNotBefore] at hPermitted
-  exact hNoProperService hPermitted.2.2.1
+  exact hNoProperService ((h hGrant).2 hNotBefore).2.2.1
 
 theorem section10_substituted_version_rejects_missing_material_change
     (f : Section10VersionedMeritsFacts)
@@ -251,9 +255,7 @@ theorem section10_substituted_version_rejects_missing_material_change
     rw [hDate]
     decide
   intro h
-  have hPermitted := h hGrant
-  rw [if_neg hNotBefore] at hPermitted
-  exact hNoMaterialChange hPermitted.1
+  exact hNoMaterialChange ((h hGrant).2 hNotBefore).1
 
 /-- Section 10(1)-(2): the applicant role recorded on the prescribed
 application must be the same role used by the court's merits assessment.
