@@ -231,6 +231,47 @@ try {
     await page.screenshot({ path: path.join(reportDir, "respondent-notice-return-date-answer.png"), fullPage: true });
   });
 
+  await check("missed court-date question gives immediate triage and distinguishes both DVA parties", async () => {
+    const ask = page.getByLabel("Ask a question, or search by section, topic or phrase");
+    const answer = page.locator("#results .legal-answer");
+    await ask.fill("I missed my court date to appear in court, what can I do?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.equal(await answer.locator(".answer-title").innerText(), "I missed a court date — what should I do?");
+    const text = await answer.innerText();
+    assert.match(text, /contact the clerk or court office/i);
+    assert.match(text, /whether an order, warrant or judgment was made/i);
+    assert.match(text, /If you are an accused person/i);
+    assert.match(text, /only if this was a protection-order proceeding/i);
+    assert.match(text, /complainant\/applicant/i);
+    assert.match(text, /respondent/i);
+    assert.match(text, /section 6\(2A\)/i);
+    assert.match(text, /section 6\(2B\)/i);
+    assert.match(text, /section 6\(1A\)/i);
+    assert.match(text, /may discharge the matter/i);
+    assert.match(text, /not certified as current/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("5. Consideration of application")));
+    assert.ok(citations.some(value => value.includes("6. Issuing of final protection order")));
+    assert.equal(await answer.locator(".answer-citations button").count(), 2);
+    await answer.locator(".answer-citations button").filter({ hasText: "6. Issuing of final protection order" }).click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Issuing of final protection order/i);
+    await scanAccessibility(page, "missed court-date and return-date answer");
+
+    await ask.fill("I am the complainant and missed my protection order return date.");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.match(await answer.innerText(), /must extend the interim protection order and the return date/i);
+
+    await ask.fill("I am the respondent and missed the return date for my protection order.");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.match(await answer.innerText(), /must issue a final protection order if it is satisfied/i);
+    assert.match(await answer.innerText(), /properly served/i);
+    await page.screenshot({ path: path.join(reportDir, "missed-court-date-answer.png"), fullPage: true });
+  });
+
   await check("protection-order application question produces a practical answer with statutory citations", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("How do I apply for a protection order?");
     await page.getByRole("button", { name: /^Search/ }).click();
