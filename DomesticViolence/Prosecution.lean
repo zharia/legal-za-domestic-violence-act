@@ -355,7 +355,8 @@ structure Section18SAPSNonComplianceFacts where
   failureOfNationalInstruction : Prop
   failureReportedToSAPS : Prop
   secretariatInformedImmediately : Prop
-  allegedFailure : Prop
+  allegedFailureOfActObligation : Prop
+  allegedFailureOfNationalInstruction : Prop
   secretariatDirectedOtherwise : Prop
   disciplinaryProceedingsInstituted : Prop
 
@@ -368,7 +369,9 @@ def Section18SAPSNonComplianceCompliant
     (f : Section18SAPSNonComplianceFacts) : Prop :=
   (Section18SAPSFailureIsMisconduct f →
     f.failureReportedToSAPS → f.secretariatInformedImmediately) ∧
-  (f.memberIsSAPS ∧ f.allegedFailure →
+  (f.memberIsSAPS ∧
+    (f.allegedFailureOfActObligation ∨
+      f.allegedFailureOfNationalInstruction) →
     (f.secretariatDirectedOtherwise ∨ f.disciplinaryProceedingsInstituted))
 
 theorem section18_4_failure_is_misconduct
@@ -388,7 +391,8 @@ theorem section18_4_alleged_failure_requires_discipline_unless_secretariat_direc
     (f : Section18SAPSNonComplianceFacts)
     (h : Section18SAPSNonComplianceCompliant f)
     (hMember : f.memberIsSAPS)
-    (hAlleged : f.allegedFailure) :
+    (hAlleged : f.allegedFailureOfActObligation ∨
+      f.allegedFailureOfNationalInstruction) :
     f.secretariatDirectedOtherwise ∨ f.disciplinaryProceedingsInstituted :=
   h.2 ⟨hMember, hAlleged⟩
 
@@ -417,9 +421,9 @@ def Section18SAPSFailureIdentityLinkedCompliant
       link.facts.failureReportedToSAPS) →
       (link.memberIdentity = link.referralMemberIdentity ∧
         link.failureIdentity = link.reportedFailureIdentity)) ∧
-    ((link.facts.memberIsSAPS ∧ link.facts.allegedFailure ∧
-      (link.facts.failureOfActObligation ∨
-        link.facts.failureOfNationalInstruction)) →
+    ((link.facts.memberIsSAPS ∧
+      (link.facts.allegedFailureOfActObligation ∨
+        link.facts.allegedFailureOfNationalInstruction)) →
       (link.memberIdentity = link.disciplinaryMemberIdentity ∧
         link.failureIdentity = link.disciplinaryFailureIdentity))
 
@@ -436,9 +440,8 @@ theorem section18_4_disciplinary_process_preserves_member_and_failure
     (link : Section18SAPSFailureIdentityLink)
     (h : Section18SAPSFailureIdentityLinkedCompliant link)
     (hMember : link.facts.memberIsSAPS)
-    (hAlleged : link.facts.allegedFailure)
-    (hObligation : link.facts.failureOfActObligation ∨
-      link.facts.failureOfNationalInstruction) :
+    (hAlleged : link.facts.allegedFailureOfActObligation ∨
+      link.facts.allegedFailureOfNationalInstruction) :
     link.memberIdentity = link.disciplinaryMemberIdentity ∧
       link.failureIdentity = link.disciplinaryFailureIdentity :=
   h.2.2 ⟨hMember, hAlleged, hObligation⟩
