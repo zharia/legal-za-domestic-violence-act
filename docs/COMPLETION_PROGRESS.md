@@ -4991,3 +4991,6 @@ Source reconciliation identified an apparent internal numbering mismatch in the 
 ### Section 10(1)–(2) applicant-role consistency — 23 December 2026
 
 Added Section10ApplicationMeritsLink to ensure the applicant role recorded on the written application is the same role used by the court's merits assessment. The complainant-only free-and-voluntary proviso therefore follows the actual application role. Positive complainant/respondent and mismatched-role regressions passed exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812).
+
+
+**Section 10 applicant/merits role join (23 Dec 2026):** the prescribed application role is now logically linked to the merits assessment role. The complainant-only free-and-voluntary proviso cannot be bypassed or imposed on a respondent application. Exact-head CI passed [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812). See source/section-10-application-merits-role-link-2026-12-23.md.
