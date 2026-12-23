@@ -449,5 +449,29 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_11_retained_attendance_and_substituted_publication_rule_are_separate(self):
+        retained = next(
+            item for item in CORPUS["provisions"]
+            if item["id"] == "DVA-116-1998-s11-1-v1999-12-15"
+        )
+        substituted = next(
+            item for item in CORPUS["provisions"]
+            if item["id"] == "DVA-116-1998-s11-2-v2023-04-14"
+        )
+        self.assertEqual(retained["legal_operation"]["operation"], "original_enactment")
+        self.assertEqual(retained["temporal_status"]["effective_from"], "1999-12-15")
+        self.assertIn("No person may be present", retained["text"])
+        self.assertEqual(substituted["legal_operation"]["operation"], "substitute")
+        self.assertEqual(substituted["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S17")
+        self.assertEqual(substituted["temporal_status"]["effective_from"], "2023-04-14")
+        self.assertIn("identity of the complainant or respondent", substituted["text"])
+        self.assertNotIn("No person may be present", substituted["text"])
+        retained_event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == retained["id"])
+        substituted_event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == substituted["id"])
+        self.assertEqual(retained_event["authority_source_id"], "DVA-PROC-97")
+        self.assertEqual(substituted_event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
