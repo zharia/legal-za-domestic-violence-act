@@ -13171,6 +13171,8 @@ def section4ATestExecutionContinuity : Section4AExecutionMemberContinuityLink :=
       noticeDirectsEntryUnderSection4A7c := True
       memberActuallyEntersJointResidence := True
       memberIdentity := some 410
+      noticeIdentity := some 900
+      residenceIdentity := some 51
       memberPreventedFromSeeingComplainant := True
       memberExecutesInPrescribedManner := True } }
 
@@ -13181,6 +13183,91 @@ example : Section4AExecutionMemberContinuityCompliant
     Section4ASAPSMemberDefinitionLinkedCompliant,
     Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
     IsDvaSAPSMember, section4ATestExecutionContinuity]
+
+/-- Section 4A(10): the execution record is tied to the same issued
+notice and to the exact qualifying joint residence in that notice's
+sworn-information assessment. -/
+def section4ATestExecutionResidenceLink :
+    Section4AExecutionResidenceDefinitionLink :=
+  { execution := section4ATestExecutionContinuity
+    noticeResidence := {
+      notice := {
+        complainantIdentity := 11
+        respondentIdentity := 22
+        noticeIdentity := some 900
+        informationOnOathOrAffirmation := True
+        swornInformationRecordId := 42
+        jointResidenceAssessmentRecordId := 42
+        personalSafetyAssessmentRecordId := 42
+        reasonableGroundsJointResidence := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableBeliefFound := True }
+        reasonableGroundsToSuspectPersonalSafetyThreat := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := True }
+          decisionMaker := .court
+          reasonableSuspicionFound := True } }
+      jointResidenceEvidenceRecordId := 42
+      residenceEvidence := some {
+        id := 51, kind := .house, usedAsNaturalPersonResidence := True }
+      relationEvidence := some {
+        complainant := 11, respondent := 22, residenceId := 51,
+        shared := True, complainantUsesResidence := True,
+        complainantExclusivePart := False } } }
+
+/-- Positive: the directed visit/entry uses the notice's own identity and
+the same place established as a qualifying shared residence. -/
+example : Section4AExecutionResidenceDefinitionLinkedCompliant
+    section4ATestExecutionResidenceLink := by
+  simp [Section4AExecutionResidenceDefinitionLinkedCompliant,
+    Section4AExecutionMemberContinuityCompliant,
+    Section4ANoticeResidenceDefinitionLinkedCompliant,
+    Section4ANoticeIssuanceGateway,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined,
+    section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
+
+/-- Negative: execution cannot be attributed to another issued notice. -/
+example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
+    { section4ATestExecutionResidenceLink with
+      execution := { section4ATestExecutionResidenceLink.execution with
+        execution := { section4ATestExecutionResidenceLink.execution.execution with
+          noticeIdentity := some 901 } } } := by
+  simp [Section4AExecutionResidenceDefinitionLinkedCompliant,
+    Section4AExecutionMemberContinuityCompliant,
+    Section4ANoticeResidenceDefinitionLinkedCompliant,
+    Section4ANoticeIssuanceGateway,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined,
+    section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
+
+/-- Negative: execution cannot be attributed to a different residence. -/
+example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
+    { section4ATestExecutionResidenceLink with
+      execution := { section4ATestExecutionResidenceLink.execution with
+        execution := { section4ATestExecutionResidenceLink.execution.execution with
+          residenceIdentity := some 52 } } } := by
+  simp [Section4AExecutionResidenceDefinitionLinkedCompliant,
+    Section4AExecutionMemberContinuityCompliant,
+    Section4ANoticeResidenceDefinitionLinkedCompliant,
+    Section4ANoticeIssuanceGateway,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined,
+    section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
 
 /-- A different executing member cannot be substituted for the assigned member. -/
 example : ¬ Section4AExecutionMemberContinuityCompliant
