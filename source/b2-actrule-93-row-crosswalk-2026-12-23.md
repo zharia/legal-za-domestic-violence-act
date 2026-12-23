@@ -228,11 +228,11 @@ The next B1/B2 pass must:
 
 ### AR-004 — s 2A(3) reporting protections
 
-`ReportingProtectionFacts`, `GoodFaithReportingImmunity` and `ReportingIdentityConfidentialityCompliant` model good-faith immunity and the interests-of-justice confidentiality exception. The protection facts are not yet linked to the same s 2A report record and actor. The report/identity/actor relationship remains a semantic gap.
+**Identity linkage implemented and CI-verified.** `Section2AReportingProtectionLinked` now requires the same nonempty report ID and functionary ID in the s 2A report record and its protection record. `Section2AReportingProtectionImmunity` and `Section2AReportingIdentityConfidentialityCompliant` consume that link, so generic good-faith/confidentiality facts cannot be detached from the report/functionary to which s 2A(3) applies. Positive, mismatched-report-ID, mismatched-functionary-ID and missing-ID regressions are in `Verification.lean`. Exact-head CI passed in run [51407503998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407503998).
 
 ### AR-006 — s 2B(3) reporting protections
 
-The same generic protection predicates exist, but the s 2B adult-report record and actor are not yet linked to the same protection record. This is not closed by the shared predicate's existence.
+**Identity linkage implemented and CI-verified.** `Section2BReportingProtectionLinked` requires the same nonempty adult-report ID and adult-reporter ID in the s 2B report record and protection record. The good-faith/confidentiality consequences consume that link. Positive, mismatched-report-ID, mismatched-adult-reporter-ID and missing-ID regressions are in `Verification.lean`. Exact-head CI passed in run [51407503998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407503998).
 
 ### AR-007 — s 2B(4) / s 17(4)
 
@@ -248,7 +248,7 @@ The first declaration-level pass mistakenly started the s 7 rows at AR-048 and o
 
 ## 7. Acceptance criteria
 
-B2 cannot close until all 93 rules have exact source-unit joins, every operative unit has a legal-effect disposition, every substantive model is linked to all relevant statutory units, all missing semantics are implemented or reasoned as non-mechanisable, and positive/negative/boundary regressions are verified. Independent South African legal review remains required. The current 74-row declaration map is an intermediate control, not the acceptance certificate.
+B2 cannot close until all 93 rules have exact source-unit joins, every operative unit has a legal-effect disposition, every substantive model is linked to all relevant statutory units, all missing semantics are implemented or reasoned as non-mechanisable, and positive/negative/boundary regressions are verified. Independent South African legal review remains required. The current 93-row declaration map is an intermediate control, not the acceptance certificate.
 
 
 ### B2 declaration-level tranche 11 — AR-075 to AR-093
@@ -263,4 +263,4 @@ The new s 18(3)–(5) models and regressions passed exact-head CI [51402859086](
 
 ### Final declaration-map status — 23 December 2026
 
-AR-001–AR-093 now all have candidate declaration/proof mappings. Two rows remain explicitly partial: AR-004 (s 2A(3)) and AR-006 (s 2B(3)), because the shared good-faith/confidentiality predicates are not tied to the same report/actor record. The new s 18(3)–(5) and s 18A code increments passed exact-head CI in runs 51402859086 and 51403008586. This closes the declaration-level mapping worklist only; the exact B1 source-unit ID join, per-unit legal-effect reconciliation, and independent South African legal review remain open.
+AR-001–AR-093 now all have candidate declaration/proof mappings. AR-004 and AR-006 are no longer partial at the declaration/identity-link level: both now require matching report and reporter identities and have positive/negative/missing-key regressions. The new identity-link regression set passed exact-head CI in run 51407503998. The new s 18(3)–(5) and s 18A code increments passed exact-head CI in runs 51402859086 and 51403008586. This closes the declaration-level mapping worklist only; the exact B1 source-unit ID join, per-unit legal-effect reconciliation, and independent South African legal review remain open.
