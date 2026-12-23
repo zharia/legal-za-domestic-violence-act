@@ -35,3 +35,6 @@ Verification.lean covers:
 This is a definition-to-consumer link only. It does not determine whether disclosure is necessary under paragraph (a), whether a safety direction is required under paragraph (b), or whether a children's court inquiry has actually occurred. Age and identity remain supplied evidence. A5, the historical definition/version audit and A1/A2/A3 remain open.
 
 **Status:** implementation and regressions added; exact-head CI pending.
+
+
+**Verification:** exact-head Lean CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701) for code head 55b1ba173dda7b2d43233b5328dcc182c8ce19aa. Pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake workspace resolution, full 74-target formalisation build and executable model inventory all passed.

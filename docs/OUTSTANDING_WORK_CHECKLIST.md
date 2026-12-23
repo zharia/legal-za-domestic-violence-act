@@ -1307,4 +1307,4 @@ Added Section7AddressProtectionDefinitionLink / Section7AddressProtectionDefinit
 
 Regressions: age 17 positive; age 18 negative; wrong protected-subject identity negative; missing age evidence negative; and no-child/no-age-evidence boundary positive. Source: source/section-1-child-definition-section-7-address-protection-link.md and source/section-7-exact-gazette-collation.md.
 
-**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial.
+**Status:** verified. Code head 55b1ba173dda7b2d43233b5328dcc182c8ce19aa; exact-head Lean CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full 74-target build and executable model inventory. A5 remains partial.

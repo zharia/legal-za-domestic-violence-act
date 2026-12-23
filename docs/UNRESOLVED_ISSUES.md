@@ -407,7 +407,7 @@ Regressions cover age 17, rejection at age 18, identity mismatch, missing age ev
 Code head: pending. Exact-head CI: pending. A5 remains partial; this is one bounded definition-use increment only.
 
 
-## U-071 — Section 7(5)(c) child-address safeguard did not consume section 1 child qualification — OPEN IMPLEMENTATION / VERIFICATION PENDING (23 December 2026)
+## U-071 — Section 7(5)(c) child-address safeguard did not consume section 1 child qualification — RESOLVED NARROWLY (23 December 2026)
 
 Severity: Medium  
 Category: A5 definition-to-use traceability  
@@ -421,4 +421,4 @@ Regressions added: age 17 positive; age 18 negative; identity mismatch negative;
 
 Source: source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md.
 
-Disposition: implementation drafted; exact-head Lean CI pending. Do not treat as resolved until the full pinned Lean workflow and executable inventory pass on the exact code head. A5 and A1/A2/A3 remain open.
+Disposition: resolved narrowly at model/consumer/verification level. Exact-head CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701) for code head 55b1ba173dda7b2d43233b5328dcc182c8ce19aa, including the full pinned Lean workflow and executable model inventory. The model's identity values are correlation tokens, not proof of real-world identity; age and inquiry facts remain evidence inputs. This does not close A5, the wider 52-term audit or A1/A2/A3.

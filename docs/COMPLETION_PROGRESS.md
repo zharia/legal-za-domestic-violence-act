@@ -4742,3 +4742,14 @@ Code head: 35de430956d93198f1e84fd9e703c9bd6a352ca1. The first exact-head run 51
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
 | s 1(1), “child”; s 7(5)(a)–(c) | IsChild; Section7AddressProtectionDefinitionLink; Section7AddressProtectionDefinitionLinkedCompliant in Model.lean / ProtectionOrders.lean | source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md | Requires under-eighteen typed age and same protected-subject correlation when the child route is asserted; preserves all existing s 7(5) safeguards. Exact-head CI pending. |
+
+
+## A5 — Section 1 child definition consumed by section 7(5)(c) address protection — 23 December 2026
+
+The section 7(5) model already preserved the address omission/necessity rule, safety-direction condition and stronger child-address non-disclosure rule pending a children's court inquiry. However, the child-status proposition was not bound to the section 1 under-eighteen predicate or to the identity of the person whose address was protected.
+
+Added Section7AddressProtectionDefinitionLink and Section7AddressProtectionDefinitionLinkedCompliant. When the child route is asserted, a typed age must satisfy IsChild and its subject-correlation token must match the protected address subject. The existing section 7(5) conditions remain unchanged. The evidence is optional where no child route is asserted.
+
+Regressions cover age 17, rejection at age 18, identity mismatch, missing age evidence and the no-child boundary. Source record: source/section-1-child-definition-section-7-address-protection-link.md; primary amendment locator: Act 14 of 2021 s 13(c), GG 45824 printed p. 48; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+Code head: 55b1ba173dda7b2d43233b5328dcc182c8ce19aa. Exact-head CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701): pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake workspace resolution, full 74-target formalisation build and executable model inventory all succeeded. A5 remains partial; this increment closes one definition-use connection only.
