@@ -771,7 +771,7 @@ inductive Section19RegulationMatter
   | otherNecessaryOrExpedientMatter
   deriving DecidableEq, Repr
 
-structure Section19RegulationMakingFacts where
+structure Section19MinisterialRegulationMakerFacts where
   regulationMadeUnderSection19_1 : Prop
   regulationMakerIdentity : Option Nat
   regulationDate : ResponsibilityDate
@@ -781,7 +781,7 @@ structure Section19RegulationMakingFacts where
 structure Section19MinisterRegulationDefinitionLink where
   qualification : MinisterQualification
   qualificationIdentity : Nat
-  facts : Section19RegulationMakingFacts
+  facts : Section19MinisterialRegulationMakerFacts
 
 def Section19MinisterRegulationDefinitionLinked
     (link : Section19MinisterRegulationDefinitionLink) : Prop :=
