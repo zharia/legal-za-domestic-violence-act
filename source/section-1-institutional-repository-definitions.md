@@ -146,3 +146,6 @@ The Whole-Act clerk-definition wrapper now follows the statutory trigger: the se
 ## Section 6(6)(a) conditional clerk-use boundary — 23 December 2026
 
 The section 6(6)(a) forwarding link now activates clerk qualification and same-clerk attribution only after a final protection order has issued. The no-final-order case does not require fictional clerk appointment or forwarding evidence; the triggered branch retains the mandatory immediate-forwarding duty and statutory qualification. Exact-head CI pending. This is a bounded trigger correction, not completion of the Act-wide clerk-use inventory.
+
+
+**Verification update — 23 December 2026:** exact-head Lean CI [51264143412](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264143412) passed on code head `58d281f2f2c3b2fedbd4b8b16effc9597d7a8fa8`, including the full build and executable model inventory. This verifies the section 6(6)(a) and section 10(3) trigger-boundary changes and regressions. The wider definition-use inventory remains partial.
