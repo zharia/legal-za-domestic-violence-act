@@ -445,7 +445,7 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertNotIn("[forthwith]", s13["text"])
         self.assertNotIn("(2)", s13["text"])
         s13_retained = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s13-2-v1999-12-15")
-        self.assertRegex(s13_retained["text"], r"financial assistance by the\\s+State")
+        self.assertRegex(s13_retained["text"], r"financial assistance by the\s+State")
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
