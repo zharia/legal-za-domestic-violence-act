@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `9dff84b12aa4c29073d9dd7439a949e35c9211cc`  
-**Exact-head CI for code:** [run 51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `0a2f1202d5525ac32edeace4bbde762234ceafdd`  
+**Exact-head CI for code:** [run 51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -150,29 +150,26 @@ Recent operative increments recorded in the repository:
 
 Do not restart the audit or merely restate this handoff. First:
 
-1. Fetch current `main` and reconcile it with verified code head `9dff84b12aa4c29073d9dd7439a949e35c9211cc`; the subsequent commits in this turn are documentation/crosswalk only.
-2. Check the documentation-triggered CI runs for the latest progress, checklist, B2 crosswalk and handoff commits. Keep the last verified code SHA/run distinct from the current documentation tip.
-3. **Next substantive audit: section 13(2) fee trigger.** Inspect the existing `Section13ServiceFeeAssistanceFacts` and every regression. The statutory phrase is assistance to a complainant/respondent without means to pay fees charged for a service under the Act. Check whether the current trigger improperly requires State fee-bearing even when no fee is charged. If so, add an explicit fee-charged fact, make it part of the trigger, and add positive/negative boundary tests (including no fee charged). Do not invent a monetary means threshold or administrative means-test procedure.
-4. Reconcile AR-070 against the exact B1 source units and Act 116/1998 / amendment history. Keep scheme-level coverage of both beneficiary classes distinct from the individual fee-bearing trigger.
-5. Continue B1/B2 source-unit validation beyond s 13(2): for each chosen unit, establish the controlling instrument, hierarchy, Gazette locator, effective interval, legal-effect class and corresponding Lean semantic coverage. Do not merely add more catalogue rows.
-6. Continue the definition-use and commencement audits, including the outstanding A1/A3 and B3–B10 controls. Preserve unresolved legal issues (including U-076 and s 6A commencement) without silently repairing enacted text.
-7. Run exact-head full CI after every code tranche. Update the source note, B2 row, completion ledger, checklist and this handoff with the exact code SHA and successful run.
+1. Fetch current `main` and reconcile it with verified code head `0a2f1202d5525ac32edeace4bbde762234ceafdd`; subsequent commits are documentation/crosswalk only.
+2. Check documentation-triggered CI for the latest progress, checklist, crosswalk, README and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
+3. **Next source/legal audit: U-076, s 15(2)(c)–(d).** Re-open the enacted s 15(2) and s 5B wording, the relevant amendment operations and the source discrepancy register. The current text appears to cross-reference s 5B(6) for a cost item whose subject may be elsewhere, and s 5B(7) for removal/disabling while the enacted subsection numbers those duties differently. Preserve the enacted cross-references and existing field labels. Do not transpose or silently correct them. Establish the exact source/version operation and document the minimum legal interpretation still required.
+4. Check whether the s 15(2) Lean model preserves the exact enacted cross-reference targets and whether it accidentally normalises the apparent anomaly. Add a literal source-mapping assertion or regression if needed; do not invent the intended legal effect.
+5. Continue B1/B2 source-unit validation for s 15(2) and then other uncovered operative units. Each unit needs controlling instrument, parent/child hierarchy, Gazette locator, effective interval, legal-effect class and Lean semantic coverage.
+6. Continue A1/A3 and definition-use audits; retain s 6A commencement as conditional until authoritative commencement evidence exists. Keep external-law interfaces limited to named DVA dependencies.
+7. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and handoff with the exact code SHA and successful run.
 
-The s 10 temporal/application increment and s 11(2) temporal publication increment are verified, but AR-062–067 remain partial pending their full source-unit and legal-semantic audits. The whole Act remains incomplete.
+The s 10, s 11(2) and s 13(2) increments are verified. Their corresponding B2 rows remain partial pending complete source-unit and legal-semantic review. The whole Act remains incomplete.
 
-## 7. Latest verified source-version work
+## 7. Latest verified source-version and trigger work
 
 ### Section 10
-Act 14/2021 s 16 substitutes s 10(1) and (2), effective 14 April 2023; s 10(3) is retained. The model now:
-- corrects the s 10(1)(b) recipient to **the court and the other party**, not the clerk;
-- versions the ten-day opposition procedure so it is not backdated;
-- binds the s 10(1)(a) application to an issued final s 6 order, applicant identity, other-party recipient and court;
-- distinguishes original s 10(2) good cause/complainant voluntariness from the amended material-change and proper-service conditions.
-
-Code head before the next documentation-only commits: `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`; exact-head full CI [51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227) passed. Source note: `source/section-10-versioned-formalisation-2026-12-23.md`.
+Act 14/2021 s 16 substitutes s 10(1) and (2), effective 14 April 2023; s 10(3) is retained. The model corrects the s 10(1)(b) recipient to **the court and the other party**, versions the ten-day opposition procedure, links the application to an issued final s 6 order and binds applicant/notice identities. Original s 10(2) good-cause/complainant-voluntariness conditions are distinguished from the amended material-change/proper-service conditions. Code head `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`; exact-head CI [51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227) passed. Source note: `source/section-10-versioned-formalisation-2026-12-23.md`.
 
 ### Section 11(2)
-Act 14/2021 s 17 removes “further” from the court's discretionary publication-direction power, effective 14 April 2023. The versioned model retains the absolute identity-publication prohibition, interests-of-justice condition, DVA court qualification and bona fide non-identifying law-report exception. Code head `9dff84b12aa4c29073d9dd7439a949e35c9211cc`; exact-head full CI [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) passed. Source note: `source/section-11-versioned-publication-formalisation-2026-12-23.md`.
+Act 14/2021 s 17 removes “further” from the court's discretionary publication-direction power, effective 14 April 2023. The versioned model retains the absolute identity-publication prohibition, interests-of-justice condition, DVA court qualification and bona fide non-identifying law-report exception. Code head `9dff84b12aa4c29073d9dd7439a949e35c9211cc`; exact-head CI [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) passed. Source note: `source/section-11-versioned-publication-formalisation-2026-12-23.md`.
+
+### Section 13(2)
+The individual State fee-bearing trigger now requires an Act service, a fee charged for that service, and beneficiary lack of means. Scheme-level coverage of complainants and respondents remains separate. Code head `0a2f1202d5525ac32edeace4bbde762234ceafdd`; exact-head CI [51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558) passed. Source note: `source/section-13-2-fee-charged-trigger-2026-12-23.md`.
 
 ## 8. Whole-Act completion gate
 
