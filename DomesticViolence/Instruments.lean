@@ -618,6 +618,78 @@ theorem compliant_saps_response_preserves_each_required_step
 
 
 
+/-- Fully enumerated R.3281 tariff rows. The complainant is initially
+liable under s 5B(10)(a); this is distinct from the court's later power to
+order State payment after an inquiry and to direct refund of State-paid costs. -/
+inductive ECSPTariffPayer
+  | complainantInitially
+  | stateIfCourtOrdersUnderSection5B10c
+  deriving DecidableEq, Repr
+
+structure ECSPTariffEntry where
+  event : ECSPTariffEvent
+  enablingParagraph : String
+  amountRand : Nat
+  includesVAT : Bool
+  effectiveFrom : StatutoryCalendarDate
+  initialPayer : ECSPTariffPayer
+  deriving Repr
+
+def ecspTariffSchedule : List ECSPTariffEntry :=
+  [ ⟨.informationToCourt,"s 5B(1)(b)",150,true,⟨2023,4,14⟩,.complainantInitially⟩
+  , ⟨.informationToRespondent,"s 5B(7)",150,true,⟨2023,4,14⟩,.complainantInitially⟩
+  , ⟨.removeOrDisableAccess,"s 5B(6)(a)",150,true,⟨2023,4,14⟩,.complainantInitially⟩
+  ]
+
+theorem r3281_schedule_has_three_distinct_events :
+    ecspTariffSchedule.length = 3 := by decide
+
+theorem r3281_all_entries_are_150_rand_including_vat :
+    ecspTariffSchedule.all
+      (fun entry => entry.amountRand == 150 && entry.includesVAT) = true := by decide
+
+theorem r3281_all_entries_initially_charge_complainant :
+    ecspTariffSchedule.all
+      (fun entry => entry.initialPayer == .complainantInitially) = true := by decide
+
+/-- Section 5B(10)(b)–(d): State payment and refund are judicially
+determined after an inquiry; neither is an automatic consequence of the
+tariff schedule. -/
+structure ECSPCostAllocationFacts where
+  complainantMeansAndCircumstancesInquiredInto : Prop
+  courtOrdersStatePaymentWithinAvailableResources : Prop
+  courtDirectsWhoMustRefundStatePaidCosts : Prop
+
+def ECSPStateCostAllocationValid
+    (f : ECSPCostAllocationFacts) : Prop :=
+  f.complainantMeansAndCircumstancesInquiredInto →
+    (f.courtOrdersStatePaymentWithinAvailableResources →
+      f.courtDirectsWhoMustRefundStatePaidCosts)
+
+theorem ecsp_state_refund_direction_follows_state_payment
+    (f : ECSPCostAllocationFacts)
+    (h : ECSPStateCostAllocationValid f)
+    (inquiry : f.complainantMeansAndCircumstancesInquiredInto)
+    (statePayment : f.courtOrdersStatePaymentWithinAvailableResources) :
+    f.courtDirectsWhoMustRefundStatePaidCosts :=
+  h inquiry statePayment
+
+/-- R.3283 is a dated ministerial determination, not a timeless literal.
+The Gazette sets R200 from the commencement/effective date recorded here;
+later supersession must be checked separately. -/
+structure WeaponValueDetermination where
+  amountRand : Nat
+  effectiveFrom : StatutoryCalendarDate
+  enablingParagraph : String
+  deriving Repr
+
+def r3283WeaponValueDetermination : WeaponValueDetermination :=
+  ⟨200,⟨2023,4,14⟩,"s 9(3), proviso (i)"⟩
+
+theorem r3283_determination_value_and_effective_date :
+    r3283WeaponValueDetermination.amountRand = 200 ∧
+    r3283WeaponValueDetermination.effectiveFrom = ⟨2023,4,14⟩ := by decide
+
 /-- Section 5B(9): the reasonable compensation tariff notice must be
 attributable to the section 1 Minister. The R.3281 schedule is kept as the
 dated instrument payload; reasonableness remains an explicit assessment
@@ -732,77 +804,5 @@ theorem section19_regulation_making_requires_same_minister_identity
     (hMade : link.facts.regulationMadeUnderSection19_1) :
     link.facts.regulationMakerIdentity = some link.qualificationIdentity :=
   (h hMade).1
-
-/-- Fully enumerated R.3281 tariff rows. The complainant is initially
-liable under s 5B(10)(a); this is distinct from the court's later power to
-order State payment after an inquiry and to direct refund of State-paid costs. -/
-inductive ECSPTariffPayer
-  | complainantInitially
-  | stateIfCourtOrdersUnderSection5B10c
-  deriving DecidableEq, Repr
-
-structure ECSPTariffEntry where
-  event : ECSPTariffEvent
-  enablingParagraph : String
-  amountRand : Nat
-  includesVAT : Bool
-  effectiveFrom : StatutoryCalendarDate
-  initialPayer : ECSPTariffPayer
-  deriving Repr
-
-def ecspTariffSchedule : List ECSPTariffEntry :=
-  [ ⟨.informationToCourt,"s 5B(1)(b)",150,true,⟨2023,4,14⟩,.complainantInitially⟩
-  , ⟨.informationToRespondent,"s 5B(7)",150,true,⟨2023,4,14⟩,.complainantInitially⟩
-  , ⟨.removeOrDisableAccess,"s 5B(6)(a)",150,true,⟨2023,4,14⟩,.complainantInitially⟩
-  ]
-
-theorem r3281_schedule_has_three_distinct_events :
-    ecspTariffSchedule.length = 3 := by decide
-
-theorem r3281_all_entries_are_150_rand_including_vat :
-    ecspTariffSchedule.all
-      (fun entry => entry.amountRand == 150 && entry.includesVAT) = true := by decide
-
-theorem r3281_all_entries_initially_charge_complainant :
-    ecspTariffSchedule.all
-      (fun entry => entry.initialPayer == .complainantInitially) = true := by decide
-
-/-- Section 5B(10)(b)–(d): State payment and refund are judicially
-determined after an inquiry; neither is an automatic consequence of the
-tariff schedule. -/
-structure ECSPCostAllocationFacts where
-  complainantMeansAndCircumstancesInquiredInto : Prop
-  courtOrdersStatePaymentWithinAvailableResources : Prop
-  courtDirectsWhoMustRefundStatePaidCosts : Prop
-
-def ECSPStateCostAllocationValid
-    (f : ECSPCostAllocationFacts) : Prop :=
-  f.complainantMeansAndCircumstancesInquiredInto →
-    (f.courtOrdersStatePaymentWithinAvailableResources →
-      f.courtDirectsWhoMustRefundStatePaidCosts)
-
-theorem ecsp_state_refund_direction_follows_state_payment
-    (f : ECSPCostAllocationFacts)
-    (h : ECSPStateCostAllocationValid f)
-    (inquiry : f.complainantMeansAndCircumstancesInquiredInto)
-    (statePayment : f.courtOrdersStatePaymentWithinAvailableResources) :
-    f.courtDirectsWhoMustRefundStatePaidCosts :=
-  h inquiry statePayment
-
-/-- R.3283 is a dated ministerial determination, not a timeless literal.
-The Gazette sets R200 from the commencement/effective date recorded here;
-later supersession must be checked separately. -/
-structure WeaponValueDetermination where
-  amountRand : Nat
-  effectiveFrom : StatutoryCalendarDate
-  enablingParagraph : String
-  deriving Repr
-
-def r3283WeaponValueDetermination : WeaponValueDetermination :=
-  ⟨200,⟨2023,4,14⟩,"s 9(3), proviso (i)"⟩
-
-theorem r3283_determination_value_and_effective_date :
-    r3283WeaponValueDetermination.amountRand = 200 ∧
-    r3283WeaponValueDetermination.effectiveFrom = ⟨2023,4,14⟩ := by decide
 
 end DomesticViolenceAct
