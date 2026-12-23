@@ -820,6 +820,101 @@ structure Section15MandatoryFinalOrderCosts where
   section5B_7ReferencedCostsIncurred : Prop
   section5B_7ReferencedCostsIncluded : Prop
 
+
+/-! ## Section 15(2)(c)-(d) — explicit enacted cross-reference map
+
+The enacted cost-head descriptions and their literal section 5B references
+are represented independently from the actual subject matter of s 5B(6)
+and (7). This records the mismatch without transposing either reference or
+deciding what a court should do with it. -/
+
+inductive Section15MandatoryCostHead
+  | serviceOfProcess
+  | obtainingInformationUnder5B1B
+  | providingInformationReferencedTo5B6
+  | removalReferencedTo5B7
+  deriving DecidableEq, Repr
+
+inductive Section5BSubsectionReference
+  | subsection1b
+  | subsection6
+  | subsection7
+  deriving DecidableEq, Repr
+
+inductive Section5BSubsectionSubject
+  | providerInformationToCourt
+  | providerRemovalOrDisablingOrder
+  | providerNotificationToRespondent
+  deriving DecidableEq, Repr
+
+def Section15CostHeadLiteralCrossReference
+    (head : Section15MandatoryCostHead) :
+    Option Section5BSubsectionReference :=
+  match head with
+  | .serviceOfProcess => none
+  | .obtainingInformationUnder5B1B => some .subsection1b
+  | .providingInformationReferencedTo5B6 => some .subsection6
+  | .removalReferencedTo5B7 => some .subsection7
+
+def Section15CostHeadDescribedSubject
+    (head : Section15MandatoryCostHead) :
+    Option Section5BSubsectionSubject :=
+  match head with
+  | .serviceOfProcess => none
+  | .obtainingInformationUnder5B1B => some .providerInformationToCourt
+  | .providingInformationReferencedTo5B6 => some .providerInformationToCourt
+  | .removalReferencedTo5B7 => some .providerRemovalOrDisablingOrder
+
+def Section5BEnactedSubsectionSubject
+    (reference : Section5BSubsectionReference) :
+    Section5BSubsectionSubject :=
+  match reference with
+  | .subsection1b => .providerInformationToCourt
+  | .subsection6 => .providerRemovalOrDisablingOrder
+  | .subsection7 => .providerNotificationToRespondent
+
+def Section15CostHeadReferenceMatchesDescribedSubject
+    (head : Section15MandatoryCostHead) : Prop :=
+  match Section15CostHeadLiteralCrossReference head,
+      Section15CostHeadDescribedSubject head with
+  | some reference, some describedSubject =>
+      Section5BEnactedSubsectionSubject reference = describedSubject
+  | none, none => True
+  | _, _ => False
+
+theorem section15_2c_literal_reference_is_5b6_but_description_is_information :
+    Section15CostHeadLiteralCrossReference
+      .providingInformationReferencedTo5B6 = some .subsection6 ∧
+    Section15CostHeadDescribedSubject
+      .providingInformationReferencedTo5B6 = some .providerInformationToCourt ∧
+    Section5BEnactedSubsectionSubject .subsection6 =
+      .providerRemovalOrDisablingOrder := by
+  decide
+
+theorem section15_2d_literal_reference_is_5b7_but_description_is_removal :
+    Section15CostHeadLiteralCrossReference
+      .removalReferencedTo5B7 = some .subsection7 ∧
+    Section15CostHeadDescribedSubject
+      .removalReferencedTo5B7 = some .providerRemovalOrDisablingOrder ∧
+    Section5BEnactedSubsectionSubject .subsection7 =
+      .providerNotificationToRespondent := by
+  decide
+
+theorem section15_2c_reference_description_mismatch :
+    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+      .providingInformationReferencedTo5B6 := by
+  decide
+
+theorem section15_2d_reference_description_mismatch :
+    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+      .removalReferencedTo5B7 := by
+  decide
+
+theorem section15_2b_reference_matches_information_subject :
+    Section15CostHeadReferenceMatchesDescribedSubject
+      .obtainingInformationUnder5B1B := by
+  decide
+
 def Section15MandatoryCostsDuty
     (f : Section15MandatoryFinalOrderCosts) : Prop :=
   f.finalProtectionOrderIssued →
