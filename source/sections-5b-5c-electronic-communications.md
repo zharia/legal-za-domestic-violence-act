@@ -21,3 +21,14 @@ The model requires the court to establish whether relevant prior orders exist be
 The actual ECSP list, provider operational records, complete prescribed affidavit/forms, proof of service, data provenance and detailed costs inquiry are not populated from live provider records. The existing R.3281 tariffs are represented in `Instruments.lean` but require ongoing currency verification. The model does not establish that any provider can furnish a particular requested item or remove/disable a specific communication. Sections 5B/5C remain partial pending scenario and source-to-Lean audits.
 
 Regression examples are in `DomesticViolence/Verification.lean`; exact-code CI is pending.
+
+
+## A5 refinement — section 5B(7) notification chronology (23 December 2026)
+
+The first `Section5BRespondentNotificationCompliant` predicate enforced the 48-hour upper bound and required electronic notification with the prescribed contents, but did not enforce the statutory sequence: notification must occur **after** the provider furnishes the information to the court. A timestamp earlier than the furnishing event could therefore satisfy the old predicate.
+
+The predicate now requires both:
+- information-furnishing time ≤ respondent-notification time; and
+- respondent-notification time ≤ furnishing time + 48 hours.
+
+Verification adds a negative regression rejecting notification before furnishing. The model uses a shared relative-hour axis; it does not model calendar/time-zone conversion or prove the factual timestamps. Exact-head CI is pending.
