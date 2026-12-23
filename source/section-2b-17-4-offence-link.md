@@ -1,0 +1,35 @@
+# Section 2B(4) / section 17(4) offence identity link — 23 December 2026
+
+**Source units:** s 2B(1), (4); s 17(4).  
+**B1 source locators:** see `b1-nested-source-unit-register-2026-12-23.md` for the current nested source-unit candidates; s 17(4) and s 2B(4) are separate provisions connected by an express penalty reference.  
+**Lean:** `DomesticViolence/Reporting.lean`, `DomesticViolence/Offences.lean`, `DomesticViolence/Verification.lean`.
+
+## Defect in the previous model
+
+The previous `Section17AdultReportingOffenceFacts` stored only two disconnected propositions:
+
+- `section2BTriggerApplies`;
+- `reportOmitted`.
+
+That interface was weaker than the enacted cross-reference. It did not require the full s 2B failure predicate, including the adult reporter, the residual route outside s 2A functionary circumstances, the knowledge/belief/suspicion trigger, and failure to report as soon as possible. It therefore allowed a s 17(4) offence interface to be populated without the complete s 2B(1) facts.
+
+## Correction
+
+`Section17AdultReportingOffenceFacts` now contains the complete `Section2BReportFacts` as `reportingFacts`. The offence predicate is definitionally:
+
+`Section17AdultReportingOffenceCommitted f = Section2BFailureOffence f.reportingFacts`.
+
+This reuses the operative s 2B predicate rather than duplicating a weaker trigger/omission abstraction. The statutory penalty remains the separate `Section17_4Penalty` profile. The model records the offence conditions; it does not infer guilt, conviction or sentence in an individual case.
+
+## Proof and regression coverage
+
+- `section17_4_offence_projects_to_section2b_failure` proves that every s 17(4) offence instance satisfies the complete s 2B failure predicate.
+- `section17_4_offence_is_exact_section2b_failure` proves definitional identity, not merely implication.
+- A negative regression rejects an offence where the s 2B epistemic trigger is absent.
+- A negative regression rejects an offence where the adult report was made as soon as possible.
+- Existing `section2b_failure_offence_requires_trigger_and_omission` continues to expose the adult/residual/epistemic/omission conditions.
+- Existing `Section17_4Penalty` remains a maximum of three months' imprisonment or a fine or both, as represented by the penalty profile.
+
+## Scope boundary and remaining review
+
+This closes a narrow cross-section semantic identity defect between s 2B(4) and s 17(4). It does not close s 2B's recipient/form instrument dependencies, independent legal review, or the B2 crosswalk as a whole. Exact-head CI for the integrated code revision must pass before this increment is marked verified.
