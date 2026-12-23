@@ -335,8 +335,8 @@ def Section4ANoticeResidenceDefinitionLinkedCompliant
       IsDvaResidence residence ∧
       ∃ relation, link.relationEvidence = some relation ∧
         relation.residenceId = residence.id ∧
-        relation.complainant = link.application.complainantIdentity ∧
-        relation.respondent = link.application.respondentIdentity ∧
+        relation.complainant = link.notice.complainantIdentity ∧
+        relation.respondent = link.notice.respondentIdentity ∧
         relation.shared
 
 
