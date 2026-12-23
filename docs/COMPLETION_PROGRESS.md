@@ -4801,3 +4801,12 @@ Verification now exercises related-person following/loitering, complainant-only 
 Primary source: Act 14 of 2021 s 2, GG 45824 printed folios 6–8; effective 14 April 2023 under Proclamation R.117 of 2023. Source record: `source/section-1-related-person-definition-harassment-abuse-link.md`.
 
 **Verification:** exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020) for code head `f7d7e6af14a99ac5efe661036111ffb515c9550a`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. CI exposed missing fixture fields and a duplicated target-field insertion in the pre-existing harassment regressions; these were corrected before the passing run. The model does not decide underlying family/household facts or the court's close-relationship assessment. A5, the 52-term reconciliation and A1/A2/A3 remain open.
+
+
+## Whole-Act coverage audit — 23 December 2026
+
+A live-head audit was recorded at `source/whole-act-formalisation-gap-audit-2026-12-23.md`. It verifies that the repository has a 35-component Preamble/Act/Schedule inventory, 93 registered ActRule records and model anchors for all 52 defined terms in current s 1. It also confirms that these are not, by themselves, evidence that every operative paragraph has been source-reconciled, legally classified, semantically implemented and regression-tested.
+
+The audit therefore preserves the controlling status: A1 open; A3/A5 partial; B1 open; B2 open; B3–B10 partial. No legal coverage or completion claim has been inflated. The current live branch at the start of this audit was `a802344e47663f9f5e4f8bc9f045796de1d3ec71`; its exact-head documentation CI run `51386712122` passed, but that run predates the audit documentation commit and does not establish whole-Act completeness.
+
+The next execution target is a paragraph-level B1 ledger covering the Preamble, all sections (including inserted sections) and the Schedule, followed by a source-unit-to-ActRule mapping and B2 semantic gap analysis. The audit defines the required evidence fields and completion rule. The documentation updates are recorded in commit `07bc756d12698eff4ebf5d740c5a4ff96ee34ab9` (audit record), followed by the checklist update; this progress entry is a further documentation-only update.
