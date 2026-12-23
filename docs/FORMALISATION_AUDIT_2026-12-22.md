@@ -462,3 +462,12 @@ The section 3(1)–(2) arrest facts and section 3(3) assistance facts now carry 
 Added projection theorems for the qualification/identity join and deliberate-mismatch regressions for both the arrest and assistance routes. The existing negative qualification regressions remain. Exact-head CI [51276120496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51276120496) passed the pinned Lean toolchain, whitespace, proof-hole scan, Lake resolution, full aggregate build and executable model inventory on code head `28bef4fd209a7c53bcd8f1e8c3e8085631071b1c`. Inventory: 35 Act components, 37 regulations and 43 prescribed forms including 2025 Form 6A.
 
 **Disposition:** F-04 is partially corrected for the section 3 peace-officer and section 19A office-holder links. Token assignment, real-world identity/appointment evidence and any remaining actor-identity gaps remain open. F2 semantic-vacuity and F3 evidence-provenance work continue separately.
+
+
+## Finding F-25 — section 6 notice routes were not bound to their originating s 5 return-date track (23 December 2026)
+
+The s 6(2A) and s 6(2B) notice predicates distinguished their consequences but did not encode the procedural track that activates each subsection. The statutory structure is not interchangeable: s 6(2A) concerns the s 5(3) interim-order return date; s 6(2B) concerns the s 5(4) no-interim-order return date. Without an explicit track, the model admitted cross-track combinations.
+
+**Correction:** `Section6ReturnDateTrack` now distinguishes those two routes. Each notice predicate requires its matching constructor. Two negative regressions reject otherwise-complete cross-track cases. Existing conditionality and clerk qualification/identity links are preserved.
+
+**Verification:** exact-head workflow 51282263150 was queued/running at the time of this entry. F-25 remains **verification-pending** until that run completes. The finding is bounded to this missing route association; the wider F2 audit remains open.
