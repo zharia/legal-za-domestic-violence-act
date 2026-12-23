@@ -857,3 +857,8 @@ The section 4 whole-section substitution is live. Exact-head Pages workflow [513
 ## Section 5 whole-section version history — 23 December 2026
 
 Section 5 is now represented by the complete Act 14 of 2021 s 9 substitution, effective 14 April 2023 under Proclamation R.117. The source linkage covers the replacement text at printed page 28, the continuation at page 30 and the separate subsection (1A) lineage. The temporal note distinguishes the 2003 intermediate subsection from its 2023 replacement. Added one provision-specific source record, one commencement event, corpus and browser tests, and an exact-reference benchmark case. The corpus remains at 54 units; 42 have known effective-from dates and 12 remain unknown/not-applicable (one descriptive unit, s 6A, and 10 other substantive/structural units).
+
+
+### Section 8(6) browser assertion tightened
+
+The browser acceptance assertion used a broad negative phrase search over the rendered text, which proved brittle despite the corpus text being correct. It now checks the complete normalized subsection wording against the audited transcription, directly proving the phrase is “lay a charge” and not an expanded paraphrase. The corpus validation run passed; Pages browser acceptance is being rerun against this exact wording check.
