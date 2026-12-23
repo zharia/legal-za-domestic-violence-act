@@ -6084,6 +6084,49 @@ example :
         prescribedManner := True } := by
   simp [Section13ServiceCompliant]
 
+/-- Section 13(1)(a): the service record identifies the person affected
+by the document and records service on that same person. -/
+example : Section13ServiceRecipientIdentityLinkedCompliant
+    { service := {
+        actor := .clerkOfCourt
+        place := .placeOfStudy
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
+        prescribedManner := True }
+      personAffectedIdentity := 101
+      servedPersonIdentity := some 101 } := by
+  simp [Section13ServiceRecipientIdentityLinkedCompliant,
+    Section13ServiceCompliant]
+
+/-- A service event cannot be credited to a different person from the one
+affected by the document. -/
+example : ¬ Section13ServiceRecipientIdentityLinkedCompliant
+    { service := {
+        actor := .peaceOfficer
+        place := .placeOfBusiness
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
+        prescribedManner := True }
+      personAffectedIdentity := 101
+      servedPersonIdentity := some 102 } := by
+  simp [Section13ServiceRecipientIdentityLinkedCompliant,
+    Section13ServiceCompliant]
+
+/-- Missing recipient identity cannot prove service on the person affected. -/
+example : ¬ Section13ServiceRecipientIdentityLinkedCompliant
+    { service := {
+        actor := .sheriff
+        place := .residence
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
+        prescribedManner := True
+        residenceEvidence := some {
+          id := 91, kind := .house, usedAsNaturalPersonResidence := True } }
+      personAffectedIdentity := 101
+      servedPersonIdentity := none } := by
+  simp [Section13ServiceRecipientIdentityLinkedCompliant,
+    Section13ServiceCompliant, IsDvaResidence]
+
 /-- Shared-residence respondent documents require personal hand service. -/
 example :
     ¬ Section13SharedResidenceServiceCompliant
