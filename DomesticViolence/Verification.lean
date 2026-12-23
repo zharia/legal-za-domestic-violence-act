@@ -11318,3 +11318,122 @@ example (link : Section2BRecipientDefinitionLink)
 
 
 end DomesticViolenceAct
+
+
+/-! ## Section 1 social-worker definition ↔ ss 2A/2B report-recipient routes -/
+
+def section2ATestSocialWorkerRecipient :
+    Section2ASocialWorkerRecipientDefinitionLink :=
+  { report := {
+      protectedClass := .child
+      reporterIsFunctionary := True
+      obtainedInCourseOfDuties := True
+      informationEvaluated := True
+      reasonableGroundsBeliefOrSuspicion := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .functionary
+        beliefOnReasonableGrounds := True
+        suspicionOnReasonableGrounds := False }
+      reportCompletedWithoutDelay := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      recipient := .socialWorker
+      submittedInPrescribedManner := True
+      riskAssessmentConducted := True }
+    recipientIdentity := 81
+    qualification := { registeredUnderSocialServiceProfessionsActSection17 := True }
+    qualificationIdentity := 81 }
+
+def section2BTestSocialWorkerRecipient :
+    Section2BSocialWorkerRecipientDefinitionLink :=
+  { report := {
+      notSection2AFunctionaryCircumstances := True
+      reporterIsAdult := True
+      protectedClass := .olderPerson
+      knows := True
+      reasonableGroundsAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .adultReporter
+        beliefOnReasonableGrounds := False
+        suspicionOnReasonableGrounds := False }
+      reportMadeAsSoonAsPossible := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      recipient := .socialWorker
+      submittedInPrescribedManner := True }
+    recipientIdentity := 82
+    qualification := { registeredUnderSocialServiceProfessionsActSection17 := True }
+    qualificationIdentity := 82 }
+
+/-- A section 2A report to a registered social worker is accepted. -/
+example : Section2ASocialWorkerRecipientDefinitionLinkedCompliant
+    section2ATestSocialWorkerRecipient := by
+  simp [Section2ASocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2ACompliant, IsDvaSocialWorker, section2ATestSocialWorkerRecipient]
+
+/-- Section 2A rejects a recipient who is not registered under the defined
+Social Service Professions Act qualification. -/
+example : ¬ Section2ASocialWorkerRecipientDefinitionLinkedCompliant
+    { section2ATestSocialWorkerRecipient with
+      qualification := { registeredUnderSocialServiceProfessionsActSection17 := False } } := by
+  simp [Section2ASocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2ACompliant, IsDvaSocialWorker, section2ATestSocialWorkerRecipient]
+
+/-- Section 2A rejects a qualification record for a different recipient. -/
+example : ¬ Section2ASocialWorkerRecipientDefinitionLinkedCompliant
+    { section2ATestSocialWorkerRecipient with qualificationIdentity := 80 } := by
+  simp [Section2ASocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2ACompliant, IsDvaSocialWorker, section2ATestSocialWorkerRecipient]
+
+/-- The alternative SAPS recipient route is not burdened with a social-worker
+qualification. This does not establish the separate SAPS member definition link. -/
+example : Section2ASocialWorkerRecipientDefinitionLinkedCompliant
+    { section2ATestSocialWorkerRecipient with
+      report := { section2ATestSocialWorkerRecipient.report with recipient := .sapsMember }
+      qualification := { registeredUnderSocialServiceProfessionsActSection17 := False }
+      recipientIdentity := 9
+      qualificationIdentity := 10 } := by
+  simp [Section2ASocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2ACompliant, IsDvaSocialWorker, section2ATestSocialWorkerRecipient]
+
+/-- A section 2B adult report to a registered social worker is accepted. -/
+example : Section2BSocialWorkerRecipientDefinitionLinkedCompliant
+    section2BTestSocialWorkerRecipient := by
+  simp [Section2BSocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2BCompliant, Section2BReportingEpistemicTrigger,
+    IsDvaSocialWorker, section2BTestSocialWorkerRecipient]
+
+/-- Section 2B rejects an unregistered social-worker recipient. -/
+example : ¬ Section2BSocialWorkerRecipientDefinitionLinkedCompliant
+    { section2BTestSocialWorkerRecipient with
+      qualification := { registeredUnderSocialServiceProfessionsActSection17 := False } } := by
+  simp [Section2BSocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2BCompliant, Section2BReportingEpistemicTrigger,
+    IsDvaSocialWorker, section2BTestSocialWorkerRecipient]
+
+/-- Section 2B rejects a mismatched recipient-qualification identity. -/
+example : ¬ Section2BSocialWorkerRecipientDefinitionLinkedCompliant
+    { section2BTestSocialWorkerRecipient with qualificationIdentity := 83 } := by
+  simp [Section2BSocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2BCompliant, Section2BReportingEpistemicTrigger,
+    IsDvaSocialWorker, section2BTestSocialWorkerRecipient]
+
+/-- The SAPS alternative in section 2B remains available without satisfying
+the social-worker qualification predicate. -/
+example : Section2BSocialWorkerRecipientDefinitionLinkedCompliant
+    { section2BTestSocialWorkerRecipient with
+      report := { section2BTestSocialWorkerRecipient.report with recipient := .sapsMember }
+      qualification := { registeredUnderSocialServiceProfessionsActSection17 := False }
+      recipientIdentity := 9
+      qualificationIdentity := 10 } := by
+  simp [Section2BSocialWorkerRecipientDefinitionLinkedCompliant,
+    Section2BCompliant, Section2BReportingEpistemicTrigger,
+    IsDvaSocialWorker, section2BTestSocialWorkerRecipient]

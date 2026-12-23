@@ -1,3 +1,4 @@
+import DomesticViolence.Definitions
 import DomesticViolence.Model
 import DomesticViolence.Definitions
 
@@ -110,6 +111,65 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     (f : Section2BReportFacts) (h : Section2BCompliant f) :
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+/-- Section 2A(2)(a)(i): where a functionary selects a social worker as
+report recipient, the recipient must satisfy the section 1 definition. The
+alternative SAPS-member recipient remains a separate route. -/
+structure Section2ASocialWorkerRecipientDefinitionLink where
+  report : Section2AReportFacts
+  recipientIdentity : Nat
+  qualification : SocialWorkerQualification
+  qualificationIdentity : Nat
+
+def Section2ASocialWorkerRecipientDefinitionLinkedCompliant
+    (link : Section2ASocialWorkerRecipientDefinitionLink) : Prop :=
+  Section2ACompliant link.report ∧
+    (link.report.recipient = .socialWorker →
+      (link.recipientIdentity = link.qualificationIdentity ∧
+        IsDvaSocialWorker link.qualification))
+
+theorem section2a_social_worker_recipient_requires_qualification
+    (link : Section2ASocialWorkerRecipientDefinitionLink)
+    (h : Section2ASocialWorkerRecipientDefinitionLinkedCompliant link)
+    (hSocialWorker : link.report.recipient = .socialWorker) :
+    IsDvaSocialWorker link.qualification :=
+  (h.2 hSocialWorker).2
+
+theorem section2a_social_worker_recipient_requires_same_identity
+    (link : Section2ASocialWorkerRecipientDefinitionLink)
+    (h : Section2ASocialWorkerRecipientDefinitionLinkedCompliant link)
+    (hSocialWorker : link.report.recipient = .socialWorker) :
+    link.recipientIdentity = link.qualificationIdentity :=
+  (h.2 hSocialWorker).1
+
+/-- Section 2B(1) and (2)(c): where the adult reporter selects a social
+worker recipient, that recipient must satisfy the section 1 definition. -/
+structure Section2BSocialWorkerRecipientDefinitionLink where
+  report : Section2BReportFacts
+  recipientIdentity : Nat
+  qualification : SocialWorkerQualification
+  qualificationIdentity : Nat
+
+def Section2BSocialWorkerRecipientDefinitionLinkedCompliant
+    (link : Section2BSocialWorkerRecipientDefinitionLink) : Prop :=
+  Section2BCompliant link.report ∧
+    (link.report.recipient = .socialWorker →
+      (link.recipientIdentity = link.qualificationIdentity ∧
+        IsDvaSocialWorker link.qualification))
+
+theorem section2b_social_worker_recipient_requires_qualification
+    (link : Section2BSocialWorkerRecipientDefinitionLink)
+    (h : Section2BSocialWorkerRecipientDefinitionLinkedCompliant link)
+    (hSocialWorker : link.report.recipient = .socialWorker) :
+    IsDvaSocialWorker link.qualification :=
+  (h.2 hSocialWorker).2
+
+theorem section2b_social_worker_recipient_requires_same_identity
+    (link : Section2BSocialWorkerRecipientDefinitionLink)
+    (h : Section2BSocialWorkerRecipientDefinitionLinkedCompliant link)
+    (hSocialWorker : link.report.recipient = .socialWorker) :
+    link.recipientIdentity = link.qualificationIdentity :=
+  (h.2 hSocialWorker).1
 
 /-- The recipient alternatives in ss 2A(2) and 2B(1)-(2) are defined DVA
 classes, not free labels. The qualification sum keeps the social-worker and
