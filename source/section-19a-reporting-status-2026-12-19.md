@@ -142,3 +142,16 @@ The new verification cases preserve the 25 January 2023 submission deadline and 
 The reporting date field's 28 February 2023 value is a calendar boundary representation only. The statutory words are “before the end of the month”; operational compliance is tested against the instant before 1 March 2023, not by treating the whole of 28 February as an automatically compliant reporting window.
 
 This does not establish actual submission, non-submission, an initial failure report, or any subsequent Parliament-determined reporting interval. C6 remains open until primary records are located for each relevant office.
+
+
+## 8. Section 19A(1)(b) — distinct section 18B departmental office qualification
+
+The five Directors-General responsible for section 18B directives are not the section 1-defined “Director-General”, whose definition is specifically the Director-General: Justice and Constitutional Development. The model therefore uses \`Section18BDepartmentalDirectorGeneralQualification\` and \`Section19A18BReportingDefinitionLink\` rather than reusing \`IsDvaDirectorGeneral\`. The selected reporting office must match its own Health, Social Development, Basic Education, Higher Education and Training, or Communications and Digital Technologies qualification. Same-office-holder correlation is explicit. The initial and Parliament-determined continuing reporting duties remain conditional on the statutory missed-submission trigger.
+
+Verification includes a positive end-to-end linked-compliance fixture for each of the five office constructors, a mapping equality for each qualification field, and a negative cross-department substitution case. Exact-head CI passed in [run 51275146377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275146377), including the executable model inventory.
+
+## 9. Section 19A(2) — section 1 Minister definition-use link
+
+\`Section19ARegulationReportingDefinitionLink\` connects the responsible reporting Minister to \`MinisterQualification\` / \`IsDvaMinister\` and the same responsible-Minister identity recorded on the reporting facts. The identity and qualification gates activate only where regulations are necessary or required for proper implementation and administration. The projection preserves the full statutory alternative: timely submission, or (after failure) the initial failure-and-reasons report and continuing reports at intervals Parliament has determined.
+
+Exact-head CI passed in [run 51275146377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275146377). The later aggregate Lean run [51321763182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51321763182) also passed on a later Lean code tree. These results verify compilation and configured model regressions only; they do not establish that a submission or report was actually made. The primary-record search boundary and outstanding evidence are unchanged; see C6 and the preceding source-search sections.

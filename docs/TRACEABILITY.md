@@ -1400,16 +1400,16 @@ This links only the Justice Director-General's s 18A reporting route. The five s
 
 | DVA anchor | Source → Lean | Regression / evidence boundary |
 |---|---|---|
-| s 1(1) “Minister”; s 19A(2)(a)–(c), read with s 19(2) | MinisterQualification / IsDvaMinister; Section19ARegulationReportingDefinitionLink and Section19ARegulationReportingDefinitionLinkedCompliant in Sanctions.lean. | Duty applies only where regulations are necessary or required for proper implementation/administration. A missed deadline requires initial failure-and-reasons reporting and reports at Parliament-determined intervals. Actual submissions/reports remain unverified. |
+| s 1(1) “Minister”; s 19A(2)(a)–(c), read with s 19(2) | MinisterQualification / IsDvaMinister; Section19ARegulationReportingDefinitionLink and Section19ARegulationReportingDefinitionLinkedCompliant in Sanctions.lean. | Duty applies only where regulations are necessary or required for proper implementation/administration. The linked route requires the same Minister identity and statutory qualification when the scope trigger is active. A missed deadline requires initial failure-and-reasons reporting and reports at Parliament-determined intervals. Actual submissions/reports remain unverified. Exact-head CI: run 51275146377; later aggregate Lean run 51321763182. |
 
 
 ## Section 19A(2) reporting projection correction — 22 December 2026
 
 | DVA anchor | Source → Lean | Regression / boundary |
 |---|---|---|
-| s 19A(2)(a)–(c) | `Section19ARegulationDutySatisfied` and `section19a_regulation_reporting_is_scope_conditioned` in `Sanctions.lean`; verification now asserts the full projection. | The projected result retains timely submission OR failure-and-reasons reporting together with the conditional duty to report at every Parliament-determined interval. This corrects a theorem-result omission without changing or weakening the underlying compliance predicate. Exact-head CI after the correction is pending. |
+| s 19A(2)(a)–(c) | `Section19ARegulationDutySatisfied` and `section19a_regulation_reporting_is_scope_conditioned` in `Sanctions.lean`; verification asserts the complete projection. | The projected result retains timely submission OR failure-and-reasons reporting together with the conditional duty to report at every Parliament-determined interval. This corrects a theorem-result omission without changing or weakening the underlying compliance predicate. Exact-head CI passed in run 51275146377; the later aggregate Lean run 51321763182 also passed. |
 
-The five s 18B departmental Directors-General are not modelled as the section 1 defined “Director-General”, which is specifically the Director-General: Justice and Constitutional Development. A separate qualification type is required before linking those five s 19A(1)(b) reporting routes.
+The five s 18B departmental Directors-General are not modelled as the section 1 defined “Director-General”, which is specifically the Director-General: Justice and Constitutional Development. Their separate qualification type and s 19A(1)(b) reporting link are now implemented below.
 
 
 ## Section 1 departmental office-holders → section 19A(1)(b) reporting duty for section 18B directives
@@ -1418,7 +1418,7 @@ The five s 18B departmental Directors-General are not modelled as the section 1 
 |---|---|---|
 | s 18B(1), read with s 19A(1)(b) | `Section18BDepartmentalDirectorGeneralQualification`, `Section19A18BReportingDefinitionLink` and `Section19A18BReportingDefinitionLinkedCompliant` in `Sanctions.lean`. | The selected Health, Social Development, Basic Education, Higher Education and Training, or Communications and Digital Technologies reporting office must match its own departmental qualification and same-office-holder correspondence. Initial and Parliament-determined continuing report conditions are retained. Positive Health and negative cross-department substitution regressions are present. |
 
-The five s 18B Directors-General are kept distinct from the s 1 defined “Director-General” (Justice and Constitutional Development). The model does not incorrectly reuse the Justice qualification for the five departmental offices. Exact-head CI remains pending.
+The five s 18B Directors-General are kept distinct from the s 1 defined “Director-General” (Justice and Constitutional Development). The model does not incorrectly reuse the Justice qualification for the five departmental offices. Positive end-to-end fixtures exercise all five offices; mismatched departmental qualification is rejected. Exact-head CI passed in run 51275146377, and the later aggregate Lean run 51321763182 passed the current Lean code tree.
 
 
 ## Section 18B reporting-office regression correction — 22 December 2026

@@ -760,20 +760,20 @@ The bounded public-source search is recorded in source/section-19a-parliamentary
 
 The s 19A(2) regulation model now represents the conditional initial failure-and-reasons report and subsequent reports at intervals Parliament determines. Section19ARegulationReportingDefinitionLink connects the responsible reporting Minister to the section 1 Minister qualification and explicit same-person correspondence. The compliance duty remains conditional on regulations being necessary or required for proper implementation and administration; it does not assume every regulation-making power must be exercised.
 
-Regressions reject an unqualified Minister and a missing subsequent report where Parliament has determined intervals. Exact-head CI is pending. C6 remains open for primary parliamentary submission/report records and any later interval determinations.
+Regressions reject an unqualified Minister and a missing subsequent report where Parliament has determined intervals. The scope-conditioned theorem projection and reporting-alternative regression passed exact-head Lean CI in [run 51275146377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275146377) for code head `4877ee6df0cc30efff58c0c1d310169d6b2b2d77`. A later aggregate Lean run [51321763182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51321763182) also passed on `2e76b8a09c65bf616eb10847f75788f950faef8a`; subsequent commits through current main changed only assistant-site files. C6 remains open for primary parliamentary submission/report records and any later interval determinations.
 
 
-- [ ] **Section 19A(2) corrected exact-head verification:** rerun CI after correcting the scope-conditioned theorem projection and adding the regression that preserves the complete reporting alternative; confirm both formalisation build and executable model inventory.
-- [ ] **Section 19A(1), s 18B responsible-office qualification:** model the five departmental Directors-General as distinct responsible offices. Do not reuse `IsDvaDirectorGeneral`, whose section 1 meaning is specifically the Justice and Constitutional Development Director-General. Preserve same-person correspondence and the conditional initial/continuing report duties.
+- [x] **Section 19A(2) corrected exact-head verification:** the scope-conditioned theorem projection and complete reporting-alternative regression pass the full Lean workflow and executable model inventory (run 51275146377; later aggregate Lean run 51321763182).
+- [x] **Section 19A(1), s 18B responsible-office qualification:** the five departmental Directors-General are represented as distinct responsible offices and mapped to their own qualification fields. The section 1 `IsDvaDirectorGeneral` remains reserved for the Justice and Constitutional Development Director-General. Same-person correlation and conditional initial/continuing report duties are verified (runs 51274494185 and 51275146377).
 - [ ] **Section 19A primary parliamentary records:** obtain primary evidence for directive/regulation submissions, failure-and-reasons reports and any Parliament-determined subsequent intervals. Non-discovery in public indexed sources is not proof of non-existence or breach.
 
 
-- [ ] **Section 19A exact-head CI:** confirm the corrected regulation projection and new section 18B departmental-Director-General link both build and the executable model inventory completes.
-- [ ] **Section 19A(1)(b) departmental actor coverage:** add positive qualification regressions for each of the five section 18B offices, not only the Health representative case currently present.
+- [x] **Section 19A exact-head CI:** corrected regulation projection and section 18B departmental-Director-General link both pass the full Lean workflow and executable model inventory (run 51275146377).
+- [x] **Section 19A(1)(b) departmental actor coverage:** positive end-to-end linked-compliance fixtures exercise each of the five section 18B offices; exact-head CI passed in run 51275146377.
 - [ ] **Section 19A primary parliamentary records:** obtain primary evidence for directive/regulation submissions, failure-and-reasons reports and any Parliament-determined subsequent intervals. Non-discovery in public indexed sources is not proof of non-existence or breach.
 
 
-- [ ] **Section 19A corrected exact-head CI:** rerun the full workflow after replacing the three invalid shorthand office constructors in the verification file and adding the all-five positive qualification regression; require the executable model inventory to pass.
+- [x] **Section 19A corrected exact-head CI:** the invalid shorthand office constructors were replaced, the all-five positive qualification regressions were added, and the full workflow including executable model inventory passed in run 51275146377.
 - [x] **Section 19A linked-route coverage:** added five independent end-to-end compliance fixtures, one per departmental Director-General route, each exercising initial and continuing report duties. Exact-head CI remains the acceptance gate.
 
 
