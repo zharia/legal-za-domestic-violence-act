@@ -4905,3 +4905,8 @@ Removed a stray “S” from the comparison transcription after the original Gaz
 ### B1 Preamble and Schedule unit register — 23 December 2026
 
 The Preamble's 6/2/4/3 inventory, long title, enacting formula, Arrangement of Sections index, four Schedule parent rows and five operative amendment limbs now have explicit source-unit IDs and candidate Lean anchors. A stray “S” in the working transcription was confirmed against the original Gazette image as marginal line number 5 and removed; the nested B1 source-line ledger was regenerated. See `source/b1-preamble-and-schedule-source-units-2026-12-23.md`. Structural source identification is not primary-source/legal closure.
+
+
+### B2 declaration-level tranche 1 — AR-001 to AR-007
+
+Mapped the first seven catalogue rules to exact Lean declarations and Verification examples. Corrected a substantive gap in s 17(4): the offence model now reuses the full s 2B failure facts/predicate rather than two disconnected trigger/omission flags. Positive projection and negative trigger/completed-report regressions were added. AR-004 and AR-006 remain partial pending report-specific identity/actor links. Exact-head CI pending; AR-008–AR-093 remain unassessed.
