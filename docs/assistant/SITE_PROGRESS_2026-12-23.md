@@ -827,3 +827,8 @@ The section 2 paragraph split and alphabetic paragraph-reference search are now 
 ## Section 3 whole-section version history — 23 December 2026
 
 Section 3 is now represented by the complete Act 14 of 2021 s 5 substitution, effective 14 April 2023 under Proclamation R.117. The section-specific Gazette collation records the replacement heading, amendment markup, current operative wording and page-image evidence at printed pages 20–22. The corpus preserves the discretionary arrest power in subsection (1), mandatory arrest duty in subsection (2), and distinct non-SAPS assistance obligations in subsection (3). Added one provision-specific source record, one commencement event, corpus and browser tests, and an exact-reference benchmark case. The corpus remains at 54 units; 40 have known effective-from dates and 14 remain unknown/not-applicable (one descriptive unit, s 6A, and 12 other substantive/structural units).
+
+
+### Section 3 enacted-pronoun assertion correction
+
+The first section 3 corpus test failed on an assertion that paraphrased the enacted phrase as “who they”. The current working transcription, consistent with the collation's quoted wording, says “whom they”. The corpus was correct; the corpus and browser assertions now test the exact enacted pronoun rather than imposing a grammatical rewrite.
