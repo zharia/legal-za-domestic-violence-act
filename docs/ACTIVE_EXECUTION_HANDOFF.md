@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current main/code head:** `dc0172f7a271eb1d2675cc1d71d848a068ab6273`  
-**Exact-head CI:** [run 51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633) — completed, **success**, same SHA as main.  
+**Current main documentation head at handoff update:** `75f569e9c8975c17dc8e472e47cfa141ac6d2c4f` (documentation-only commits after the verified code head). **Current verified code head:** `dc0172f7a271eb1d2675cc1d71d848a068ab6273`  
+**Exact-head CI for code:** [run 51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633) — completed, **success**, exact match to the verified code head. Subsequent commits are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -144,3 +144,10 @@ Do not declare completion until all of the following are true:
 - Independent legal review status is disclosed; do not imply that Lean proof alone is legal validation.
 
 **The target is the whole Act, not a growing pile of partial increments. Keep working until this gate is met.**
+
+
+## 9. Latest handoff maintenance
+
+The handoff itself is linked from README. `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` now point to this file and supersede the stale CI-pending statements for s 14 and s 15(1). Their source notes also now record successful exact-head CI 51424260633. The current main tip may therefore be a later documentation-only commit; preserve the distinction between current main tip and the last verified code head above.
+
+**Immediate starting point remains:** reconcile current main, inspect B2/gap audit for the next uncovered operative subsection, then implement and verify that subsection. Do not spend the next turn merely describing this handoff.
