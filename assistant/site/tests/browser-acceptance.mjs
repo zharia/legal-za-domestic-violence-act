@@ -235,6 +235,38 @@ try {
     }
   });
 
+  await check("section 17 paragraph overlay preserves separate 2023 and 2024 versions", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 17");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /17.*offences/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    let detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s17-v2023-04-14/);
+    assert.match(detail, /Effective to: 2024-04-03.*known/i);
+    assert.match(detail, /in an affidavit referred to in section 8\(4\)\(a\)/i);
+    assert.doesNotMatch(detail, /declaration relating to any application/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 17(1)(d) declaration");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /17\(1\)\(d\)/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s17-1d-v2024-04-03/);
+    assert.match(detail, /Act 15 of 2023 section 19.*printed page 22/i);
+    assert.match(detail, /source image checked/i);
+    assert.match(detail, /declaration relating to any application contemplated in this Act/i);
+    assert.match(detail, /publication commencement · 2024-04-03/i);
+    await scanAccessibility(page, "section 17 paragraph overlay detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 16 exposes enacted statutory citations and consolidated-source variance", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 16");
     await page.getByRole("button", { name: /^Search/ }).click();
