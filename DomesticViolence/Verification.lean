@@ -2129,6 +2129,68 @@ example : ¬ Section7PeaceOfficerAccompanimentConditionPermitted
       peaceOfficerIdentity := 73 } := by
   simp [Section7PeaceOfficerAccompanimentConditionPermitted]
 
+/- Section 1 domestic-relationship paragraph (f): the close-relationship
+route must be tied to a qualifying place and the same parties' shared or
+formerly shared residence. -/
+
+example :
+    DomesticRelationshipResidenceDefinitionLinked
+      { evidence := {
+          complainantIdentity := 11
+          respondentIdentity := 22
+          route := .closeRelationshipAndSharedResidence
+          marriedUnderLawCustomOrReligion := False
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := True
+          sharedOrFormerlySharedResidence := True }
+        residenceEvidence := some {
+          id := 71, kind := .caravan, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 71,
+          shared := False, sharedOrFormerlyShared := True,
+          complainantUsesResidence := True, complainantExclusivePart := False } } := by
+  simp [DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, IsDvaResidence]
+
+example :
+    ¬ DomesticRelationshipResidenceDefinitionLinked
+      { evidence := {
+          complainantIdentity := 11
+          respondentIdentity := 22
+          route := .closeRelationshipAndSharedResidence
+          marriedUnderLawCustomOrReligion := False
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := True
+          sharedOrFormerlySharedResidence := True }
+        residenceEvidence := none
+        relationEvidence := none } := by
+  simp [DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, IsDvaResidence]
+
+example :
+    DomesticRelationshipResidenceDefinitionLinked
+      { evidence := {
+          complainantIdentity := 11
+          respondentIdentity := 22
+          route := .marriedUnderLawCustomOrReligion
+          marriedUnderLawCustomOrReligion := True
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := False
+          sharedOrFormerlySharedResidence := False }
+        residenceEvidence := none
+        relationEvidence := none } := by
+  simp [DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished]
+
 /- Section 7(1)(c)-(e): each residence prohibition consumes the
 section 1 natural-person-use definition and the relevant complainant/
 respondent place relation. -/
