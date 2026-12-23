@@ -379,7 +379,7 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Disposition:** resolved narrowly at canonical model/consumer level. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`, including the full executable model inventory. This closes only the bypass for the four direct occupational/care routes. It does not close A5, external-enactment version work or A1/A2/A3.
 
 
-## U-070 — Emergency monetary relief definition not consumed by section 7(4) — OPEN IMPLEMENTATION / VERIFICATION PENDING (23 December 2026)
+## U-070 — Emergency monetary relief definition not consumed by section 7(4) — RESOLVED NARROWLY (23 December 2026)
 
 Severity: Medium  
 Category: A5 definition-to-use traceability  
@@ -393,4 +393,4 @@ Regressions added: both positive branches; compensation causation failure; maint
 
 Source records: source/section-1-electronic-disclosure-emergency-relief-audit.md; source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md.
 
-Disposition: implementation drafted; exact-head Lean CI not yet run. Do not treat as resolved until the full pinned Lean workflow and executable inventory pass on the exact code head. The Maintenance Act remains an external evidence/version dependency; no general Maintenance Act formalisation is implied.
+Disposition: resolved narrowly at model/consumer/verification level. Corrected exact-head CI passed in [run 51377000145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51377000145) for code head 35de430956d93198f1e84fd9e703c9bd6a352ca1, including the full pinned Lean workflow and executable model inventory. The initial run 51376893928 caught an incorrect compensation constructor in the new regression fixture; the fixture was corrected before the passing run. The Maintenance Act remains an external evidence/version dependency; no general Maintenance Act formalisation is implied. This does not close A5, the wider 52-term audit or A1/A2/A3.

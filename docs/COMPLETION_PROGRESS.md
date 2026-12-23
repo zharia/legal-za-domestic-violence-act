@@ -4734,4 +4734,4 @@ Regressions: positive compensation and maintenance cases; negative compensation 
 
 Primary sources: Act 14 of 2021 s 2, GG 45824 printed folios 10–11 (definition substitution); original Act 116 of 1998 s 7(4), GG 19537 printed folio 10; Proclamation R.117 of 2023, effective 14 April 2023. Section 7(4) was not amended by Act 14/2021 s 13.
 
-Code commit: pending. Exact-head CI: pending. A5 remains partial; this increment closes one defined-term consumer connection only.
+Code head: 35de430956d93198f1e84fd9e703c9bd6a352ca1. The first exact-head run 51376893928 caught an incorrect compensation constructor in the new Verification fixture; the constructor was corrected. Exact-head CI then passed in [run 51377000145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51377000145): pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake workspace resolution, full 74-target build and executable model inventory all succeeded. A5 remains partial; this increment closes one defined-term consumer connection only.
