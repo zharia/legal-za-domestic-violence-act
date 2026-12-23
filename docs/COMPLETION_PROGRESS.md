@@ -4668,6 +4668,6 @@ The combined source, traceability, checklist, unresolved-issue and README record
 
 **Code commits:** `7911e5845fc7a6e1731ebbe4e499316ec0e01e97` (consumer predicates and projections); `ec2764228e05c3aea83db557c8242898647a89d1` (regressions).
 
-**Verification:** exact-head CI pending for regression head `ec2764228e05c3aea83db557c8242898647a89d1`.
+**Verification:** exact-head CI passed in [run 51371759766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371759766) for regression head `ec2764228e05c3aea83db557c8242898647a89d1`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
 
 **Boundary:** registration and identity remain evidence inputs. This does not formalise the Social Service Professions Act generally or close A5; incorporated-enactment version intervals, historical definitions, the 52-term consumer reconciliation and A1/A2/A3 dependencies remain open.
