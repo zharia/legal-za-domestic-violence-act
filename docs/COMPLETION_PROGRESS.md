@@ -4671,3 +4671,20 @@ The combined source, traceability, checklist, unresolved-issue and README record
 **Verification:** exact-head CI passed in [run 51371759766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371759766) for regression head `ec2764228e05c3aea83db557c8242898647a89d1`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
 
 **Boundary:** registration and identity remain evidence inputs. This does not formalise the Social Service Professions Act generally or close A5; incorporated-enactment version intervals, historical definitions, the 52-term consumer reconciliation and A1/A2/A3 dependencies remain open.
+
+
+## A5 — Educator qualification consumed by functionary routes — 23 December 2026
+
+**Gap:** the DVA educator definition already had a typed institution/activity model, but `FunctionaryQualification.educator` remained a bare proposition. The aggregate functionary bridges at ss 2A(2) and 4(3) did not require that direct route to satisfy the typed educator definition.
+
+**Implementation:** added `FunctionaryEducatorRouteCoherent`, `Section2AFunctionaryEducatorDefinitionLink` and `Section4RepresentativeEducatorDefinitionLink` in `WholeAct.lean`. When the educator route is asserted, the evidence must satisfy `IsDvaEducator`, preserving the existing statutory institution and activity constraints. The s 4(3) material-interest alternative and other functionary routes remain independent.
+
+**Regressions:** positive route projection; negative unsupported educator route where the typed activity predicate fails; projections through both section 2A and section 4(3) consumers.
+
+**Source:** `source/section-1-educator-functionary-consumer-link.md`; underlying semantic audit `source/section-1-educator-electronic-communications-audit.md`.
+
+**Code commits:** `939ef13810fb6e46baae44f6160631f49f28eb58` (consumer predicates and projections); `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4` (regressions).
+
+**Verification:** exact-head CI pending for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`.
+
+**Boundary:** institution and activity facts remain evidence inputs. This does not formalise the education statutes or close A5; incorporated-enactment versions, historical definitions, wider cross-section reconciliation and A1/A2/A3 dependencies remain open.
