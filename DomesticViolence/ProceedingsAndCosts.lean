@@ -189,8 +189,8 @@ theorem section10_original_version_does_not_add_material_change_or_proper_servic
     unfold Section10DateBefore
     rw [hDate]
     decide
-  have hPermitted := h hGrant
-  rw [if_pos hBefore]
+  unfold Section10VersionedOrderPermitted
+  rw [hGrant, if_pos hBefore]
   exact ⟨hGoodCause, hComplainantVoluntary⟩
 
 theorem section10_substituted_version_requires_material_change_and_proper_service
