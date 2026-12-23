@@ -510,6 +510,23 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_3_whole_section_substitution_has_distinct_arrest_standards(self):
+        provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s3-v2023-04-14")
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S5")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(event["enacted_source_id"], "DVA-AA-14-2021-S5")
+        self.assertIn("may without a warrant", provision["text"])
+        self.assertIn("must, without a warrant", provision["text"])
+        self.assertIn("who they on reasonable grounds believe", provision["text"])
+        self.assertIn("who is not a member of the South African Police Service", provision["text"])
+        self.assertNotIn("[S 3 substituted", provision["text"])
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S5")
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
     def test_section_2_retained_paragraphs_and_substituted_paragraph_c_are_separate(self):
         cases = [
             ("DVA-116-1998-s2-a-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S2-A"),
