@@ -1009,3 +1009,17 @@ The model-only commits preceding the matching Verification commits each triggere
 The A1 master ledger now expressly rejects a blanket character-by-character redline of every statutory paragraph and a fresh image inspection of every Gazette page. The controlling method is provision-level source/version mapping, exact collation of amended and inserted operative units, targeted retained-text checks at partial-amendment boundaries, image inspection where text is ambiguous or OCR-sensitive, and explicit discrepancy/version disposition. Completed section audits are reused rather than repeated.
 
 **Remaining:** final current-Act-to-ledger coverage crosswalk, any actual uncovered retained fragment/source ambiguity, consolidated discrepancy and bounded currency disposition, and independent South African legal review. This does not lower the accuracy standard or close A1 prematurely.
+
+
+## A5 — Section 5B service completion and response-clock linkage (23 December 2026)
+
+**DVA anchors:** ss 5B(2), 5B(3)(a)–(b), with downstream relevance to s 5B(4) and (11).  
+**Source:** Act 14 of 2021 s 10, GG 45824, printed pp. 34–38; operative from 14 April 2023 under Proclamation R.117/2023. See source/sections-5b-5c-electronic-communications.md and source/sections-5-to-5c-combined-source-status.md.
+
+**Residual acceptance criterion addressed:** the response-period model previously recorded elapsed ordinary court days “from service” without making completed lawful service a formal precondition. It also did not represent the statutory alternative-service satisfaction/order/effectuation sequence as a complete clock-start route.
+
+**Implementation:** added DomesticViolence/Section5BServiceTiming.lean, imported by DomesticViolence.lean. Section5BDirectionServed requires issue and either (i) actual prescribed service where that route is available, or (ii) the court's satisfaction that prescribed service cannot be effected, a court order specifying the alternative form, and actual completion of that alternative service. Service-linked default, extension and cancellation predicates require completed service. The extension/cancellation wrapper also requires an application by affidavit, in the prescribed form and manner.
+
+**Regression coverage:** direct prescribed service; issued-but-unserved direction; alternative service with all statutory gates; missing court satisfaction; incomplete alternative service; and absent prescribed-form affidavit application. The existing base predicates remain available as component abstractions; the new linked predicates are the service-aware compliance route.
+
+**Status:** implementation committed; exact-head CI pending. This closes only the identified service-to-clock linkage defect. It does not close A5 or U-028. Remaining work includes end-to-end provider application/decision linkage, downstream use of the service-completion gate, service/offence scenario tests, s 5B(4) prescribed-form-and-manner outcome communication, all remaining s 5B subparagraphs, s 5C scenarios, A1/A3 dependencies and independent legal review.
