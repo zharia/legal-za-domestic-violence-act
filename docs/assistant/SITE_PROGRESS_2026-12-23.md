@@ -532,3 +532,7 @@ The provision reader now displays its own Gazette/instrument locator in a dedica
 The Chromium source-backed provision-reader test now asserts the distinct provision locator, its exact repository evidence destination, and the continued visibility of the instrument-level locator. Existing assertions continue to distinguish authority classification, source review status and the official instrument URL.
 
 This is a navigation improvement, not additional source verification. A repository evidence link proves only that a recorded repository artefact can be opened; it does not establish that the artefact is complete, correct or legally authoritative. The corpus remains experimental, not independently legally reviewed and not certified as current.
+
+
+### Acceptance-test correction — 23 December 2026
+The first exact-head browser run for this increment failed on an incorrect test expectation, not on rendering or navigation. The instrument-level record correctly says “printed pages 18 and 20” because it covers multiple inserted provisions; the assertion incorrectly expected the singular phrase “printed page 18”. The test now checks the complete recorded page range. No application behaviour was changed in this correction. The corrected exact-head workflow must still pass Chromium and Pages deployment before this increment is considered deployed.
