@@ -3953,3 +3953,14 @@ The three existing section 4A clerk-administration regressions were updated with
 The reviewer workbench now labels its dynamically generated criterion, evidence, score and rationale controls for assistive technology. A dedicated axe-core WCAG 2.1 A/AA check was added to the Chromium browser acceptance suite. **GitHub Actions run 307 (run ID 51258178789) passed**: the complete validate/build job succeeded, the 140-evaluation cross-category pilot passed, the browser acceptance suite passed case loading, criterion rendering, seven weighted scores, risk-flag evidence/disposition, JSON export and import, and the axe accessibility scan reported no violations in the tested workbench state. The Pages deployment job also succeeded. This is an automated accessibility baseline, not a substitute for manual keyboard and screen-reader testing.
 
 The current reviewer page is published at https://zharia.github.io/legal-za-domestic-violence-act/reviewer.html. Legal review remains deliberately deferred until reviewers use the interface; no legal approval is inferred from engineering CI.
+
+
+## Search-and-answer interface priority reset — 23 December 2026
+
+The product scope has been explicitly narrowed by the user. The governing engineering objective is now the public search-and-answer experience: a beautiful, clear, easy-to-understand interface for ordinary-language questions and statutory search, useful answers, pinpoint supporting provisions, exact text and source navigation. Reviewer-management infrastructure is not a prerequisite and is not the next milestone.
+
+**Implemented in this increment:** the landing page now leads with the search task, uses plain-language prompts and popular searches, removes the reviewer workbench link from primary navigation, gives the answer/results panel clearer prominence, and places optional experimental SLM refinement behind a collapsed disclosure. Responsive layout refinements improve the search workspace on tablet and mobile. `AGENTS.md` and `docs/assistant/ENGINEERING_UX_ACCEPTANCE.md` now record the scope boundary and acceptance criteria.
+
+**Next engineering target:** improve the breadth and quality of useful search answers and the pinpoint result experience, then validate the actual public journey in Chromium. Legal review remains a separate subsequent activity; it does not gate these engineering tasks.
+
+**Verification:** this commit is an implementation/documentation increment. Exact-head Pages build, browser acceptance, accessibility and deployment must be checked before claiming the interface update is live.
