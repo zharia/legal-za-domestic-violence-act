@@ -44,6 +44,17 @@ test("missed court-date questions receive urgent triage and role-specific DVA re
   }
 });
 
+test("future or explicitly negated court-date concerns do not trigger missed-date guidance", () => {
+  for (const question of [
+    "I don't want to miss my court date. What should I bring?",
+    "I have not missed my court date; what should I bring?",
+    "I didn't miss my court date.",
+    "How can I avoid missing my court hearing?",
+  ]) {
+    assert.equal(buildLegalGuidance(question, corpus), null, question);
+  }
+});
+
 test("missed court-date route does not replace the distinct respondent-notice route", () => {
   const answer = buildLegalGuidance("I have received an interim protection order. What must I do?", corpus);
   assert.ok(answer);
