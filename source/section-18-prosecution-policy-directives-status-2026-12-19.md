@@ -34,7 +34,7 @@ No directive paragraphs are inferred from the stated policy objective. A ministe
 
 ## 3. Formal model
 
-- `DomesticViolence/Prosecution.lean` models the section 18(2) duty: NDPP determination, Minister consultation, consultation with Directors of Public Prosecutions, issuance, and coverage of any offence arising from a domestic-violence incident.
+- `DomesticViolence/Prosecution.lean` models the section 18(2) duty: NDPP determination, Minister consultation, consultation with Directors of Public Prosecutions, issuance, and coverage of any offence arising from a domestic-violence incident. `Section18MinisterConsultationDefinitionLink` now connects the Minister consultation event to the section 1 Minister qualification and same-identity token.
 - The same module now has `Section18PolicyInstrumentEvidence`, which keeps NDPP issue, both consultation stages, complete text, official tabling record, tabling date and amendment/current-version review as distinct evidence requirements.
 - `DomesticViolence/Instruments.lean` records the six-month first-submission deadline of 15 June 2000.
 - The actual Part 28 paragraph-level semantic model remains blocked on obtaining the text.
@@ -108,3 +108,14 @@ https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wgbmnqipla5yuvb2h
 
 Official correction, ATC No. 68–2026:
 https://www.parliament.gov.za/storage/app/media/Docs/atc/01ls62wghxhbaiuiisinaycpyfjmcjeozt.pdf
+
+## 6. Section 1 Minister definition-use link — 23 December 2026
+
+Section 18(2), as substituted by Act 14 of 2021 s 23(a), uses the defined office “Minister” in the NDPP's mandatory consultation duty. The amendment is recorded in the exact Gazette collation at `source/section-18-exact-gazette-collation.md`: GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.
+
+The operative facts now carry `ministerConsultationMinisterIdentity` on the consultation event. `Section18MinisterConsultationDefinitionLink` connects that token to a `MinisterQualification` record and requires `IsDvaMinister`. The linked predicate also requires the complete section 18(2) duty, preserving the separate prior consultation with the Directors of Public Prosecutions.
+
+Verification includes a positive qualified same-identity case and negative cases for an unqualified consultee, identity mismatch and omitted Minister consultation. Exact-head CI passed in [run 51323642304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323642304) for code head `f7dacd90b6a3073b5f0eee60d239dd966f44a80d`.
+
+This is a section 1 actor-definition link only. It does not establish that the Minister was in fact consulted, nor that the NDPP issued the Part 28 directive or submitted it to Parliament. C7 remains open for the complete directive, NDPP issue and consultation records, exact parliamentary tabling record and historical first-submission evidence.
+

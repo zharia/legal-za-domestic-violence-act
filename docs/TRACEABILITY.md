@@ -1380,6 +1380,15 @@ The link is limited to the clerk's forwarding duty to the complainant's chosen p
 The statutory Ministerial submission actor is now distinct from the Director-General issuer under s 18A(1). The s 19A(1)(a) 12-month deadline and s 19A(1)(b) failure-report duty remain separate temporal obligations and are not discharged by this actor link.
 
 
+
+## Section 1 Minister → section 18(2) consultation actor — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / evidence boundary |
+|---|---|---|
+| s 1(1) “Minister”; s 18(2) | Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; `MinisterQualification` / `IsDvaMinister` in `Definitions.lean`; `Section18PolicyDirectiveFacts.ministerConsultationMinisterIdentity` and `Section18MinisterConsultationDefinitionLink` / `Section18MinisterConsultationDefinitionLinkedCompliant` in `Prosecution.lean`. | The consultation actor must satisfy the section 1 Minister qualification and match the identity recorded on the consultation facts. The complete NDPP policy/directive duty remains required, including the separate DPP consultation. Regressions reject an unqualified consultee, identity mismatch and missing Minister consultation. Exact-head CI passed in run 51323642304. |
+
+The amendment and commencement boundary are established by the section 18 Gazette collation: Act 14 of 2021 s 23(a), effective 14 April 2023 under Proclamation R.117/2023. This link models the statutory office identity; it does not prove actual consultation, NDPP issuance, the Part 28 text or parliamentary tabling. Those remain open under C7.
+
 ## Section 1 Director-General → section 19A(1)(b) failure-report duty
 
 | DVA anchor | Source → Lean | Regression / boundary |

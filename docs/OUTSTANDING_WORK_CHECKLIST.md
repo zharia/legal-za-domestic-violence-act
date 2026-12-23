@@ -756,6 +756,17 @@ Section19A18AReportingDefinitionLinkedCompliant now consumes both the initial fa
 The bounded public-source search is recorded in source/section-19a-parliamentary-record-search-2026-12-22.md. It confirms the official R. 3282 publication but did not locate the primary parliamentary submission record/date, an initial failure report, or any Parliament-determined later reporting intervals. Absence from the searched/indexed material is not proof of non-existence or breach. Section 18A(2) and section 19A(1)(a) remain separate requirements. C6 remains open.
 
 
+
+### A5 — Section 18(2) Minister consultation definition-use link
+
+**DVA anchors:** s 1(1) “Minister”; s 18(2), as substituted by Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section18PolicyDirectiveFacts` now carries an identity token on the Minister-consultation event. `Section18MinisterConsultationDefinitionLink` connects that event to `MinisterQualification` / `IsDvaMinister` and requires the qualification identity to match the identity on the consultation facts. The link retains the full s 18(2) NDPP policy/directive duty and the separate consultation with Directors of Public Prosecutions.
+
+Positive, negative and boundary regressions cover a qualified same-identity Minister, an unqualified consultee, an identity mismatch and omitted Minister consultation. Exact-head Lean CI passed in [run 51323642304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323642304) for code head `f7dacd90b6a3073b5f0eee60d239dd966f44a80d`, including the full aggregate build and executable inventory.
+
+This closes only the section 1 Minister-to-s 18(2) consultation actor link. It does not establish that a particular consultation occurred or that the Part 28 directive text and official tabling record have been obtained. C7 remains open for those records; A5 remains partial.
+
 ### A5 — Section 19A(2) Ministerial regulation-reporting link
 
 The s 19A(2) regulation model now represents the conditional initial failure-and-reasons report and subsequent reports at intervals Parliament determines. Section19ARegulationReportingDefinitionLink connects the responsible reporting Minister to the section 1 Minister qualification and explicit same-person correspondence. The compliance duty remains conditional on regulations being necessary or required for proper implementation and administration; it does not assume every regulation-making power must be exercised.
