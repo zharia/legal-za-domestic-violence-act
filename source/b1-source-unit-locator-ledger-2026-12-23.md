@@ -57,7 +57,7 @@ All rows are initially **Unassessed**. No model, test or theorem is inferred mer
 
 ## Ledger
 
-| Stable candidate ID | Locator label | Source line | Source excerpt (abbreviated) | B1 disposition | Lean anchor | Verification |
+| Snapshot candidate ID | Locator label | Source line | Source excerpt (abbreviated) | B1 disposition | Lean anchor | Verification |
 |---|---|---:|---|---|---|---|
 | `DVA:preamble:whole` | whole provision | 37 | ## Preamble | **Unassessed** | — | — |
 | `DVA:1-definitions:whole` | whole provision | 100 | ## 1. Definitions | **Unassessed** | — | — |
@@ -698,3 +698,6 @@ All rows are initially **Unassessed**. No model, test or theorem is inferred mer
 ## Provisional join result — 23 December 2026
 
 The 93 ActRule statutory anchors were mechanically joined to the section/label candidates in the B1 ledger. All 93/93 have at least one coarse candidate match; the detailed mapping is recorded in [the B2 crosswalk](b2-actrule-93-row-crosswalk-2026-12-23.md). This join checks only section/label presence in the comparison transcription. It does not establish full nested locators, source authority, full paragraph extent, or semantic coverage. Every B1 row remains Unassessed.
+
+
+**Identifier stability clarification:** the `DVA:...:L<line>:<marker>` identifiers are deterministic snapshot locators for this exact Markdown transcription, not durable legal provision identifiers. They may change if source formatting or preceding lines change. The canonical identifier must ultimately be a normalized statutory locator (for example, `DVA:s4(2)(a)(i)`) linked to Gazette page/paragraph evidence.
