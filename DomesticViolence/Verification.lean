@@ -17201,4 +17201,86 @@ example : ¬ RegulationSocialMediaCompliant
       usersCreateOnlineCommunities := False } := by
   simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
 
+
+/-! ## Regulation 7 — R.5966 Form 6A version and identity regressions -/
+
+def regulation7TestBaseApplication : Regulation7Application :=
+  { formCorrespondsSubstantiallyWithForm6 := True
+    channel := .byHand
+    affidavitStatesUnderlyingFacts := True
+    affidavitStatesNatureOfOrder := True
+    affidavitStatesPoliceStationForLikelyBreachReport := True
+    affidavitStatesPreferredOrAttendableCourt := True
+    madeByRepresentative := False
+    representativeStatesMaterialInterestGrounds := False
+    representativeStatesOccupationAndCapacity := False
+    statutoryConsentExceptionApplies := False
+    proofOfWrittenConsentIncluded := False
+    consentFormCorrespondsSubstantiallyWithForm7 := False
+    supportingAffidavitSubmitted := True }
+
+def regulation7TestForm6AHandling : Form6InformationHandling :=
+  { personalParticularsRecordedOnForm6A := True
+    form6AKeptForOfficeUse := True
+    form6AServedOnRespondent := False }
+
+def regulation7TestCurrentForm6AApplication :
+    Regulation7VersionedApplicationFacts :=
+  { applicationDate := ⟨2025,3,7⟩
+    applicationIdentity := 7001
+    form6AApplicationIdentity := 7001
+    application := regulation7TestBaseApplication
+    personalInformationBelongsToComplainantOrApplicant := True
+    form6ACorrespondsSubstantiallyWithPrescribedForm := True
+    form6AHandling := regulation7TestForm6AHandling }
+
+example : Regulation7VersionedApplicationCompliant
+    regulation7TestCurrentForm6AApplication := by
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
+
+/-- R.5966's new Form 6A obligation is not backdated to 6 March 2025. -/
+example : Regulation7VersionedApplicationCompliant
+    { regulation7TestCurrentForm6AApplication with
+      applicationDate := ⟨2025,3,6⟩
+      form6AApplicationIdentity := 7999
+      personalInformationBelongsToComplainantOrApplicant := False
+      form6ACorrespondsSubstantiallyWithPrescribedForm := False
+      form6AHandling := {
+        personalParticularsRecordedOnForm6A := False
+        form6AKeptForOfficeUse := False
+        form6AServedOnRespondent := True } } := by
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
+
+example : ¬ Regulation7VersionedApplicationCompliant
+    { regulation7TestCurrentForm6AApplication with
+      form6AApplicationIdentity := 7002 } := by
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
+
+example : ¬ Regulation7VersionedApplicationCompliant
+    { regulation7TestCurrentForm6AApplication with
+      form6AHandling := {
+        regulation7TestForm6AHandling with
+        form6AServedOnRespondent := True } } := by
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
+
+example : ¬ Regulation7VersionedApplicationCompliant
+    { regulation7TestCurrentForm6AApplication with
+      form6ACorrespondsSubstantiallyWithPrescribedForm := False } := by
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
+
 end DomesticViolenceAct
