@@ -6055,6 +6055,45 @@ example :
         respondentWithoutMeansCoveredForAnyActService := False } := by
   simp [Section13FinancialAssistanceProvisionRequired]
 
+/-- Where a complainant lacks means and an Act service is provided, the State
+must bear the service fee; scheme coverage is not merely a paper category. -/
+example (scheme : Section13FinancialAssistanceScheme)
+    (facts : Section13ServiceFeeAssistanceFacts)
+    (hScheme : Section13FinancialAssistanceProvisionRequired scheme)
+    (hService : facts.serviceUnderAct)
+    (hNoMeans : facts.beneficiaryLacksMeans)
+    (hState : Section13StateFeeBearingRequired facts) :
+    Section13FeeAssistanceOperationallyCompliant scheme facts := by
+  refine ⟨hScheme, ?_⟩
+  exact ⟨Section13FeeAssistanceSchemeCovers scheme facts,
+    hState ⟨hService, hNoMeans⟩⟩
+
+/-- The State-bearing rule is not triggered merely because a person lacks
+means when no service under the Act is being provided. -/
+example (facts : Section13ServiceFeeAssistanceFacts)
+    (hNoService : ¬ facts.serviceUnderAct) :
+    Section13StateFeeBearingRequired facts := by
+  intro h
+  exact False.elim (hNoService h.1)
+
+/-- The State-bearing rule is not triggered merely by an Act service where
+the beneficiary does not lack means. -/
+example (facts : Section13ServiceFeeAssistanceFacts)
+    (hHasMeans : ¬ facts.beneficiaryLacksMeans) :
+    Section13StateFeeBearingRequired facts := by
+  intro h
+  exact False.elim (hHasMeans h.2)
+
+/-- The respondent branch is independently represented, not inferred from
+the complainant branch. -/
+example (scheme : Section13FinancialAssistanceScheme)
+    (facts : Section13ServiceFeeAssistanceFacts)
+    (hRespondent : facts.beneficiary = .respondent)
+    (hCovered : Section13FeeAssistanceSchemeCovers scheme facts) :
+    scheme.respondentWithoutMeansCoveredForAnyActService := by
+  simp [Section13FeeAssistanceSchemeCovers, hRespondent] at hCovered
+  exact hCovered
+
 /-- Section 14's entitlement is available to any party, not only the
 complainant. -/
 example (f : Section14RepresentationFacts) (h : Section14RepresentationEntitlement f) :
