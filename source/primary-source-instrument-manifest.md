@@ -70,3 +70,8 @@ The earlier A2-open sentence in section 5 was superseded by completion of the do
 ## A1 discrepancy-register update — 23 December 2026
 
 Known transcription defects, PDF/OCR artefacts, secondary-publication variances, disclosed typographic normalisations and the open s 1 source question U-053 are consolidated in `source/a1-consolidated-discrepancy-and-publication-variance-register-2026-12-23.md`. This replaces scattered discovery as the navigation point; it does not close U-053 or certify universal source completeness.
+
+
+## Official currency refresh — 23 December 2026
+
+The South African Government's official DVA Act record was refreshed on 23 December 2026 and still lists the same five principal-Act amending Acts: 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023. No sixth principal-Act amending Act was listed. GN R.7372, GG 54519 (17 April 2026), remains a regulation amendment under DVA s 19(1), not an amendment to Act 116/1998. The Department of Justice consolidated PDF still identifies its update boundary as GG 48419 (14 April 2023) and does not include the 2024 s 17(1)(d) overlay; the separate Act 15/2023 collation remains controlling for that paragraph. The 3 December 2025 Justice Ministerial reply identifies s 6A as the one section not yet operationalised; no later s 6A commencement proclamation was located in this targeted refresh. The 29 September 2026 general implementation speech does not provide a s 6A commencement date. Full record: `primary-act-currency-review-2026-12-23.md`. This is a bounded official-index check, not universal absence proof.
