@@ -860,7 +860,7 @@ Source audit: `source/act31-2008-dva-court-definition-audit.md`. No separate DVA
 | DVA anchor | Amending provision | Effective interval / boundary | Source-to-model consequence | Status |
 |---|---|---|---|---|
 | s 5(1A) | Act 55 of 2003 s 19, GG 26206, printed folio 16 | 31 Mar 2005 to 14 Apr 2023; whole s 5 substituted by Act 14 of 2021 s 9 | Conditional discretionary Family Advocate investigation for welfare of affected minor/dependent child; preserve as historical version only. | Primary wording and commencement verified; full semantic/code audit open. |
-| s 18(4)(a) | Act 1 of 2011 Sch 1 item 1(a), GG 34298, printed folios 36–38 | 1 Apr 2012 to 14 Apr 2023; amended by Act 14 of 2021 s 23(b) | Secretariat notified of reported SAPS non-compliance; 2021 amendment updates enabling Act year and “forthwith” to “immediately”. | Primary wording/commencement verified; model reconciliation open. |
+| s 18(4)(a) | Act 1 of 2011 Sch 1 item 1(a), GG 34298, printed pp. 34 and 36 | 1 Apr 2012 to 14 Apr 2023; amended by Act 14 of 2021 s 23(b) | Secretariat notified of reported SAPS non-compliance; 2021 amendment updates enabling Act year and “forthwith” to “immediately”. | Primary wording/commencement verified; model reconciliation open. |
 | s 18(4)(b) | Act 1 of 2011 Sch 1 item 1(a) | From 1 Apr 2012; not replaced by Act 14 of 2021 s 23(b) | SAPS must institute disciplinary proceedings unless Secretariat directs otherwise in a specific case. | Primary wording/commencement verified; surviving current paragraph identified. |
 | s 18(5)(c)–(d) | Act 1 of 2011 Sch 1 item 1(b) | From 1 Apr 2012; not replaced by Act 14 of 2021 s 23 | Six-monthly Secretariat and National Commissioner reporting. Paragraph (d) is substituted as a whole; use the exact replacement, not an assumed carry-over. | Primary wording/commencement verified; paragraph-level semantic audit open. |
 
@@ -1181,7 +1181,7 @@ The source-to-model boundary for the two s 11 publication offences is now explic
 
 ## DVA s 18(5)(d) — corrected statutory text and lineage
 
-Act 1 of 2011 Schedule 1 item 1(b), GG 34298 printed folios 36 and 38, substitutes paragraphs (c) and (d) of DVA s 18(5). The replacement paragraph (d) contains only subparagraph (iii): the National Commissioner's six-monthly report on steps taken as a result of Secretariat recommendations. The original paragraph (d)(i) and (ii) are not reproduced in the replacement and have been removed from the working consolidated transcription. The prior retained-text treatment was incorrect. The source audit and historical lineage record have been corrected. Full evidence: `source/section-18-5d-gazette-substitution-correction.md`.
+Act 1 of 2011 Schedule 1 item 1(b), GG 34298 printed pp. 34 and 36, substitutes paragraphs (c) and (d) of DVA s 18(5). The replacement paragraph (d) contains only subparagraph (iii): the National Commissioner's six-monthly report on steps taken as a result of Secretariat recommendations. The original paragraph (d)(i) and (ii) are not reproduced in the replacement and have been removed from the working consolidated transcription. The prior retained-text treatment was incorrect. The source audit and historical lineage record have been corrected. Full evidence: `source/section-18-5d-gazette-substitution-correction.md`.
 
 
 ## DVA s 1 enacted-text discrepancies — official-copy/corrigendum disposition (A1/A2)
