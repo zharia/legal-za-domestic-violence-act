@@ -4870,3 +4870,8 @@ The earlier typed model omitted the express statutory condition that the predece
 
 
 **Section 21 CI correction record:** the first implementation of the pending-at-commencement condition exposed an additional stale Verification example. Runs 51394497858 and 51394550838 failed at the executable verification stage with the expected type mismatch: the old test supplied only predecessor-Act origin. The example was corrected in `453ef51d753d3fab57f4875a773ac75e8c5f2542`. Exact-head run 51394740990 passed; full build and executable model inventory are green for this bounded revision.
+
+
+### A1 current-component source crosswalk — 23 December 2026
+
+Added `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`, mapping 35/35 current Act components to source-operation and version evidence. The crosswalk reuses existing exact-collation records and avoids a blanket character-by-character comparison. It is not A1 closure: remaining source-currency/discrepancy questions, nested B1 provision hierarchy, B2 semantic reconciliation and independent legal review remain open.
