@@ -6705,6 +6705,84 @@ example :
     ministerResponsibleOn, ResponsibilityDate.code,
     ministerialTransferEffectiveDate]
 
+/-- Section 10(1)-(2): complainant application status is carried
+consistently into the merits assessment and the free-and-voluntary gate. -/
+example : Section10ApplicationMeritsLinkedPermitted
+    { application := {
+        applicant := .complainant
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      merits := {
+        materialChangeSinceOriginalOrder := True
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          goodCauseFound := True }
+        properServiceOnRespondent := True
+        applicantIsComplainant := True
+        complainantApplicationFreeAndVoluntary := True
+        courtGrantsVariationOrSetAside := True } } := by
+  simp [Section10ApplicationMeritsLinkedPermitted,
+    Section10ApplicationCompliant, Section10OrderPermitted,
+    GoodCauseAssessment.CourtDetermined]
+
+/-- A respondent application is not reclassified as a complainant
+application in the court's merits assessment. -/
+example : Section10ApplicationMeritsLinkedPermitted
+    { application := {
+        applicant := .respondent
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      merits := {
+        materialChangeSinceOriginalOrder := True
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          goodCauseFound := True }
+        properServiceOnRespondent := True
+        applicantIsComplainant := False
+        complainantApplicationFreeAndVoluntary := False
+        courtGrantsVariationOrSetAside := True } } := by
+  simp [Section10ApplicationMeritsLinkedPermitted,
+    Section10ApplicationCompliant, Section10OrderPermitted,
+    GoodCauseAssessment.CourtDetermined]
+
+/-- A mismatch between the prescribed applicant and merits role is
+rejected even if the standalone merits predicate is otherwise satisfied. -/
+example : ¬ Section10ApplicationMeritsLinkedPermitted
+    { application := {
+        applicant := .complainant
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      merits := {
+        materialChangeSinceOriginalOrder := True
+        goodCauseAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .court
+          goodCauseFound := True }
+        properServiceOnRespondent := True
+        applicantIsComplainant := False
+        complainantApplicationFreeAndVoluntary := False
+        courtGrantsVariationOrSetAside := True } } := by
+  simp [Section10ApplicationMeritsLinkedPermitted,
+    Section10ApplicationCompliant, Section10OrderPermitted,
+    GoodCauseAssessment.CourtDetermined]
+
 /-! ## Section 1 clerk definition ↔ operative clerk duties -/
 
 /-- A clerk appointed under the Magistrates' Courts Act qualifies for the
