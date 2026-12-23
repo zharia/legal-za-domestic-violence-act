@@ -93,3 +93,8 @@ This is a bounded whole-section collation and temporal overlay, not a complete t
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 22, printed p. 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=28
 - Judicial Matters Amendment Act 15 of 2023, GG 50430, s 19, printed p. 22: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf#page=22
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+
+## Act 15/2023 paragraph (1)(d) image-level verification — 23 December 2026
+
+The exact s 19 amendment clause and the printed p. 22 Gazette image were freshly inspected. The dedicated comparison is `source/section-17-1d-act15-exact-gazette-collation.md`. It confirms the paragraph-only substitution, underlined declaration insertion, retained affidavit route, cumulative wilfulness/material-respect language, terminal comma and 3 April 2024 effective boundary. The current transcription matches. This upgrades the evidence from reliance on the previous page-image coverage note to a fresh image-level check; no Lean code changed.
