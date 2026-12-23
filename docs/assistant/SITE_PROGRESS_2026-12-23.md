@@ -479,3 +479,34 @@ The next provenance audit found that source authority was already represented in
 Search result cards now expose the recorded source-class mix and number of linked records before the visitor opens the provision. The wording expressly says this is classification only and does not establish legal correctness. Missing/unrecognised provenance fails to a neutral “classification unavailable” message. The full provision reader remains the place to inspect individual source instruments, review statuses, locators and links.
 
 Chromium regression coverage checks a primary-only provision (section 2A) and a mixed primary/secondary provision (section 1). It also verifies that a secondary comparison is not described as an official source. This is a user-interface provenance improvement, not a source-reconciliation exercise or legal verification. The corpus remains experimental, not independently reviewed and not certified current.
+
+## Provision-reader source evidence presentation — 23 December 2026
+
+### Verification of preceding provenance increment
+
+The Pages workflow [51333654542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51333654542), triggered by the search-card provenance change, completed successfully. Both `validate-and-build` and `deploy` passed. This confirms deployment of the search-card classification indicator at its triggering commit.
+
+The later README-triggered workflow [51333679206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51333679206) was still running when this entry was prepared. The exact-head gate for the subsequent provision-reader changes is therefore tracked separately below.
+
+### Reader audit and changes
+
+The provision reader previously combined Gazette, locator and source-review status into one metadata line. That obscured a material distinction: source authority classification describes the type of record, whereas review status describes what has actually been done with that record.
+
+The reader now displays these separately for each linked source:
+- authority classification (primary official, secondary comparison, or not classified), expressly described as classification rather than legal correctness;
+- source review status, with a neutral “not recorded” fallback;
+- the source locator, with an explicit missing-locator fallback;
+- Gazette, publication date and source-review date where recorded;
+- repository evidence reference where recorded;
+- the recorded source URL, or an explicit notice where no URL exists.
+
+If a provision declares source IDs that cannot be resolved in the corpus, the reader now displays a warning that the source evidence is incomplete. A provision with no linked source records continues to display the existing no-source notice.
+
+Browser acceptance now checks the section 2A source record's primary-official classification, image-review status, printed-page locator, exact official source URL and repository evidence reference. This specifically tests that authority and review are not conflated.
+
+### Commits and exact-head verification
+
+- `a22bd4a1250cd83d6a9526e6ed68caea5a205be3` — reader source evidence presentation.
+- `3cda1927ef64433628b750886593d02f6fc59c96` — Chromium assertions for distinct authority, review status and locator visibility.
+
+The exact-head Pages workflow for these commits must pass validation/build, Chromium acceptance and Pages deployment before this increment is called deployed. The corpus remains experimental, not independently legally reviewed and not certified as current. No Lean formalisation or legal source-reconciliation artefacts were changed.
