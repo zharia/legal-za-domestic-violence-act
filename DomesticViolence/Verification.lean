@@ -12318,3 +12318,103 @@ example : Section4AExecutionMemberContinuityCompliant
     IsDvaSAPSMember]
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 functionary definition ↔ section 4(3) representative applicant -/
+
+def section4TestFunctionaryRepresentative :
+    Section4RepresentativeFunctionaryDefinitionLink :=
+  { qualification := {
+      registeredMedicalPractitioner := False
+      qualifiesAsSocialWorker := True
+      educator := False
+      careGiver := False
+      healthCarePersonnelUnderNationalHealthAct := False
+      healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+      employedByPublicHealthEstablishment := False
+      publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+      otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+      otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+    qualificationIdentity := 403
+    facts := {
+      applicantIsFunctionary := True
+      applicantFunctionaryIdentity := some 403
+      applicantMaterialInterestAssessment := none
+      writtenConsentOfComplainant := True
+      complainantIsChild := False
+      childBestInterestsAssessment := none
+      inabilityToConsentJudicialOpinion := none } }
+
+/-- A functionary representative must satisfy the section 1 qualification
+and match the identity recorded on the representative application. -/
+example : Section4RepresentativeFunctionaryDefinitionLinkedCompliant
+    section4TestFunctionaryRepresentative := by
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, IsFunctionary,
+    section4TestFunctionaryRepresentative]
+
+/-- An applicant cannot be treated as a functionary on an unsupported
+occupational qualification. -/
+example : ¬ Section4RepresentativeFunctionaryDefinitionLinkedCompliant
+    { section4TestFunctionaryRepresentative with
+      qualification := {
+        registeredMedicalPractitioner := False
+        qualifiesAsSocialWorker := False
+        educator := False
+        careGiver := False
+        healthCarePersonnelUnderNationalHealthAct := False
+        healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+        employedByPublicHealthEstablishment := False
+        publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+        otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+        otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } } := by
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, IsFunctionary,
+    section4TestFunctionaryRepresentative]
+
+/-- The qualification cannot be detached from the functionary applicant's
+identity. -/
+example : ¬ Section4RepresentativeFunctionaryDefinitionLinkedCompliant
+    { section4TestFunctionaryRepresentative with
+      qualificationIdentity := 404 } := by
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, IsFunctionary,
+    section4TestFunctionaryRepresentative]
+
+/-- The alternative material-interest applicant route remains available
+without fabricating a functionary qualification or identity. -/
+example : Section4RepresentativeFunctionaryDefinitionLinkedCompliant
+    { qualification := {
+        registeredMedicalPractitioner := False
+        qualifiesAsSocialWorker := False
+        educator := False
+        careGiver := False
+        healthCarePersonnelUnderNationalHealthAct := False
+        healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+        employedByPublicHealthEstablishment := False
+        publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+        otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+        otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+      qualificationIdentity := 405
+      facts := {
+        applicantIsFunctionary := False
+        applicantFunctionaryIdentity := none
+        applicantMaterialInterestAssessment := some {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          assessedBy := .applicant
+          interestRelatesToComplainantWellbeing := True
+          assessmentConcludesMaterialInterest := True }
+        writtenConsentOfComplainant := True
+        complainantIsChild := False
+        childBestInterestsAssessment := none
+        inabilityToConsentJudicialOpinion := none } } := by
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, MaterialInterestAssessment.Determined]
+
+end DomesticViolenceAct

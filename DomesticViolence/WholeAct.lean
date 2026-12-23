@@ -325,6 +325,38 @@ theorem section2a_linked_compliance_preserves_coherence
     (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification) :=
   h.1
 
+
+/-- Section 4(3): where the representative applicant relies on being a
+functionary, that status must satisfy the section 1 qualification and match
+the applicant identity recorded on the application. The alternative
+material-interest route remains independent and does not invent a
+functionary qualification. -/
+structure Section4RepresentativeFunctionaryDefinitionLink where
+  qualification : FunctionaryQualification
+  qualificationIdentity : Nat
+  facts : RepresentativeApplicationFacts
+
+def Section4RepresentativeFunctionaryDefinitionLinkedCompliant
+    (link : Section4RepresentativeFunctionaryDefinitionLink) : Prop :=
+  RepresentativeApplicationPermitted link.facts ∧
+    (link.facts.applicantIsFunctionary →
+      (link.facts.applicantFunctionaryIdentity = some link.qualificationIdentity ∧
+        IsFunctionary link.qualification))
+
+theorem section4_functionary_applicant_requires_statutory_qualification
+    (link : Section4RepresentativeFunctionaryDefinitionLink)
+    (h : Section4RepresentativeFunctionaryDefinitionLinkedCompliant link)
+    (hFunctionary : link.facts.applicantIsFunctionary) :
+    IsFunctionary link.qualification :=
+  (h.2 hFunctionary).2
+
+theorem section4_functionary_applicant_requires_same_identity
+    (link : Section4RepresentativeFunctionaryDefinitionLink)
+    (h : Section4RepresentativeFunctionaryDefinitionLinkedCompliant link)
+    (hFunctionary : link.facts.applicantIsFunctionary) :
+    link.facts.applicantFunctionaryIdentity = some link.qualificationIdentity :=
+  (h.2 hFunctionary).1
+
 /-- The s 2A(1) designation route is reserved for an "other person":
 it is not a substitute for one of the directly enumerated functionary
 classes in s 1(1)(a). -/

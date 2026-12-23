@@ -442,6 +442,8 @@ be in the best interests of a child, or the court is of the opinion that the
 complainant cannot provide the required consent. -/
 structure RepresentativeApplicationFacts where
   applicantIsFunctionary : Prop
+  /-- Identity of the applicant where the functionary route is relied upon. -/
+  applicantFunctionaryIdentity : Option Nat := none
   applicantMaterialInterestAssessment : Option MaterialInterestAssessment
   writtenConsentOfComplainant : Prop
   complainantIsChild : Prop
