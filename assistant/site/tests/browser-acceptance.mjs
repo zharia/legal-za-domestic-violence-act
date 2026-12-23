@@ -254,7 +254,7 @@ try {
     assert.ok(citations.some(value => value.includes("5. Consideration of application")));
     assert.ok(citations.some(value => value.includes("6. Issuing of final protection order")));
     assert.ok(await answer.locator(".answer-citations button").count() >= 2, "expected section-level citations for sections 5 and 6");
-    await answer.locator(".answer-citations button").filter({ hasText: "6. Issuing of final protection order" }).click();
+    await answer.locator(".answer-citations button").filter({ hasText: "6. Issuing of final protection order" }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Issuing of final protection order/i);
     await scanAccessibility(page, "missed court-date and return-date answer");
