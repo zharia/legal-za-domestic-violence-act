@@ -1221,7 +1221,7 @@ Corrected NIComplaintIntakeDispatchCompliant in DomesticViolence/NationalInstruc
 Added NIReportingSubmissionRoute with four permitted combinations: hand to social worker, hand to police official, electronic to social worker, electronic to police official. Form 2 and Form 3 implementation records carry this typed route, preserving the statutory reporting triggers in Reporting.lean as the canonical semantics. Positive regressions exercise distinct routes and assert the four-case inventory. The official V04.00 source states a five-year imprisonment exposure in topic 8(5)(b); Act s 17(4) provides a maximum of three months. This remains a recorded legal discrepancy, not a penalty adopted from the subordinate instruction. Sources: https://www.saps.gov.za/resource_centre/policies/ni-1999-dv.pdf#page=20 and Act s 17(4). Code commits: 3cf65e8e2823e1763ecde2e7fa53d52076c892ab, e781acdeb98ed54e2b42f4a514d4f393b3e65a3d. Exact-head CI pending.
 
 
-**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. The base identity-link implementation passed run 51407180087; newly added reporter-mismatch regressions await exact-head CI.
+**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. The base identity-link implementation passed run 51407180087; reporter-mismatch regressions also passed exact-head CI in run [51407503998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407503998).
 
 
 ## Topic 8(6)–(10) — reception, dispatch and complainant-at-CSC branches
@@ -4934,3 +4934,8 @@ Replaced the descriptive section 12 sketch with a substantive area-specific pred
 ### Sections 2A(3) and 2B(3) report/protection identity
 
 Corrected the protection-record key types and linked the s 2A/s 2B protections to the same report and reporter identities. The report record must carry nonempty optional keys; the protection record carries concrete numeric keys. Added positive, mismatched-key and missing-key regressions. The B2 crosswalk now maps AR-004 and AR-006 to these linked predicates. Exact-head CI is pending.
+
+
+### Exact-head verification of section 12 and report-protection linkage
+
+The section 12 implementation and section 2A/2B report-protection identity model, including the newly added mismatched reporter-ID negative regressions, passed the full Lean CI build. Relevant exact-head runs: [51407180087](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407180087) and [51407503998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407503998). The later build includes the reporter-mismatch tests. This closes these bounded code/test increments only; it does not close A1/A3, B1, B2 as a whole or the Act.
