@@ -28,6 +28,35 @@ structure Section3ArrestFacts where
   offenceUnderAnyLaw : Prop
   offenceContainsElementOfViolenceAgainstComplainant : Prop
 
+
+/-- Section 3(1)-(2): when either arrest route is exercised, the peace
+officer must satisfy the section 1 definition and the qualification must
+match the identity recorded on the arrest facts. -/
+structure Section3PeaceOfficerArrestDefinitionLink where
+  qualification : PeaceOfficerQualification
+  qualificationIdentity : Nat
+  facts : Section3ArrestFacts
+
+def Section3PeaceOfficerArrestDefinitionLinked
+    (link : Section3PeaceOfficerArrestDefinitionLink) : Prop :=
+  (Section3MayArrest link.facts ∨ Section3MustArrest link.facts) →
+    (link.facts.peaceOfficerIdentity = link.qualificationIdentity ∧
+      IsDvaPeaceOfficer link.qualification)
+
+theorem section3_arrest_requires_qualified_peace_officer
+    (link : Section3PeaceOfficerArrestDefinitionLink)
+    (h : Section3PeaceOfficerArrestDefinitionLinked link)
+    (hArrest : Section3MayArrest link.facts ∨ Section3MustArrest link.facts) :
+    IsDvaPeaceOfficer link.qualification :=
+  (h hArrest).2
+
+theorem section3_arrest_requires_same_peace_officer_identity
+    (link : Section3PeaceOfficerArrestDefinitionLink)
+    (h : Section3PeaceOfficerArrestDefinitionLinked link)
+    (hArrest : Section3MayArrest link.facts ∨ Section3MustArrest link.facts) :
+    link.facts.peaceOfficerIdentity = link.qualificationIdentity :=
+  (h hArrest).1
+
 /-- Section 3(1): discretionary arrest. The statutory scene and reasonable
 suspicion conditions apply; the offence need only be one under any law. -/
 def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
@@ -92,6 +121,33 @@ def Section3AssistanceCompliant (f : Section3AssistanceFacts) : Prop :=
     (f.reasonablyPossibleToExplainNotice →
       f.noticeExplainedIncludingRemediesAndCriminalComplaintRight)) ∧
   f.furtherSection18BAssistanceProvided
+
+
+/-- Section 3(3): the non-SAPS peace officer who responds to a domestic
+violence incident and owes the assistance duties must satisfy the section 1
+definition, with the same identity recorded on the response facts. -/
+structure Section3PeaceOfficerAssistanceDefinitionLink where
+  qualification : PeaceOfficerQualification
+  qualificationIdentity : Nat
+  facts : Section3AssistanceFacts
+
+def Section3PeaceOfficerAssistanceDefinitionLinked
+    (link : Section3PeaceOfficerAssistanceDefinitionLink) : Prop :=
+  Section3AssistanceCompliant link.facts ∧
+    link.facts.peaceOfficerIdentity = link.qualificationIdentity ∧
+    IsDvaPeaceOfficer link.qualification
+
+theorem section3_assistance_requires_qualified_peace_officer
+    (link : Section3PeaceOfficerAssistanceDefinitionLink)
+    (h : Section3PeaceOfficerAssistanceDefinitionLinked link) :
+    IsDvaPeaceOfficer link.qualification :=
+  h.2.2
+
+theorem section3_assistance_requires_same_peace_officer_identity
+    (link : Section3PeaceOfficerAssistanceDefinitionLink)
+    (h : Section3PeaceOfficerAssistanceDefinitionLinked link) :
+    link.facts.peaceOfficerIdentity = link.qualificationIdentity :=
+  h.2.1
 
 theorem section3_non_saps_medical_duty_is_conditional
     (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
