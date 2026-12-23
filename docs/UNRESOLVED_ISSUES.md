@@ -201,3 +201,14 @@ The working consolidated text retained original s 18(5)(d)(i) and (ii) (complain
 **Disposition:** the identified transcription discrepancy is resolved. A1/A2 remain open for the wider source reconciliation and historical-version map.
 
 Sources: Act 1 of 2011, GG 34298, Schedule 1 item 1(b), https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf ; `source/section-18-5d-gazette-substitution-correction.md`.
+
+## U-059 — Section 4A(4) to section 4A(6)–(11) same-clerk attribution (23 December 2026)
+
+**Severity:** Medium  
+**Category:** Actor identity / cross-provision linkage
+
+The section 4A(6)–(11) notice lifecycle now carries a stable clerk identity and `ClerkQualification`, and its Whole-Act link requires both values to match the lifecycle administration record. The s 1 appointed-clerk/assistant-clerk qualification is therefore no longer a detached proposition for this lifecycle.
+
+**Remaining boundary:** the current model does not yet establish that the same individual performed the earlier s 4A(4) submission/processing duty. `Section4ClerkDefinitionLink.section4AProcessing` remains a separate optional processing record without an actor identity. Extend that link only after preserving the distinct statutory timing obligations and checking all existing consumers. The broader clerk-use inventory across the Act and delegated instruments also remains open.
+
+**Evidence:** `Application.lean` (`Section4AClerkAdministrationFacts`, `Section4ANoticeLifecycleCompliant`); `WholeAct.lean` (`Section4ANoticeLifecycleClerkDefinitionLink`). Exact-head CI pending at this entry.
