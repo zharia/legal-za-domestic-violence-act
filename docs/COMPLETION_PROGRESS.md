@@ -4206,3 +4206,14 @@ Code commits: `3339e9b079f494d76a556086ed97bd2da58b3957` (result rendering), `78
 The first integrated run [51270122898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270122898) caught a source-tree import gap: the Pages builder copied `search-terms.mjs` into the built site, but direct Node tests had no module at the source path. Added the test-only adapter; no production asset-path change was required. Corrected exact-head Pages run [51270358148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270358148) passed all validation/build steps, all 19 Chromium checks, 12 accessibility states, and GitHub Pages deployment. Timings: desktop ready 703.49 ms; exact search 99.41 ms. Fourteen cross-runtime parity requests passed; the 10-case retrieval benchmark reported recall@1 1.0, MRR 1.0 and zero false positives.
 
 **Status:** this search-result clarity increment is deployed at https://zharia.github.io/legal-za-domestic-violence-act/. It improves excerpt usefulness and explains ranking; it does not establish legal relevance or legal correctness. No additional answer routes or FAQ corpus were added.
+
+
+## Ordinary-language protection-order query coverage — 23 December 2026
+
+Broadened the existing protection-order application route's intent matcher without adding another answer route or FAQ corpus. It now recognises “I need a protection order”, “Can I get a protection order?” and “How do I get a restraining order?” alongside the existing “How do I apply for a protection order?” wording. The answer explicitly states that the South African DVA uses the term “protection order”; “restraining order” is accepted only as a colloquial search synonym, not treated as a separate legal remedy.
+
+Added four-formulation unit coverage and a Chromium scenario for the restraining-order phrasing. The answer remains evidence-bounded and does not decide whether the DVA relationship test is met.
+
+Code commits: `e5ac2ffb96afa063d8316acbfb833db63c68b34b` (existing route matcher and terminology), `eab5d9890a1680c703604e116e5cc3db9c8a32d4` (unit tests), `1ddc4dca95eeb725a4025f30ed7d23c6d9e8f29f` (Chromium acceptance). Exact-head Pages workflow [51270984375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270984375) passed the full validate/build suite, 19 Chromium checks, 12 accessibility states, cross-runtime parity and the 10-case retrieval benchmark; Pages deployment succeeded. Desktop ready: 650.11 ms; exact search: 78.08 ms; recall@1 1.0, MRR 1.0, zero false positives.
+
+**Status:** deployed at https://zharia.github.io/legal-za-domestic-violence-act/. This improves recognition of ordinary phrasing without broadening the answer catalogue.
