@@ -141,6 +141,42 @@
       "query": "section 9",
       "expected_top": "DVA-116-1998-s9-v2023-04-14",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-8",
+      "query": "section 8",
+      "expected_top": "DVA-116-1998-s8-1-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-8-2",
+      "query": "section 8(2)",
+      "expected_top": "DVA-116-1998-s8-2-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-8-3",
+      "query": "section 8(3)",
+      "expected_top": "DVA-116-1998-s8-3-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-8-4",
+      "query": "section 8(4)",
+      "expected_top": "DVA-116-1998-s8-4-5-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-8-5",
+      "query": "section 8(5)",
+      "expected_top": "DVA-116-1998-s8-4-5-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-8-6",
+      "query": "section 8(6)",
+      "expected_top": "DVA-116-1998-s8-6-v2023-04-14",
+      "class": "exact_reference"
     }
   ]
 }
