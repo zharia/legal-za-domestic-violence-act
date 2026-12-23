@@ -18,6 +18,8 @@ inductive ArrestOffenceScope
 
 structure Section3ArrestFacts where
   peaceOfficer : Prop
+  /-- Correlation token for the peace officer represented by the arrest event. -/
+  peaceOfficerIdentity : Nat
   attendsSceneOfDomesticViolence : Prop
   respondentAtScene : Prop
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
@@ -59,6 +61,8 @@ theorem section3_mandatory_arrest_requires_violence_offence
 
 structure Section3AssistanceFacts where
   peaceOfficer : Prop
+  /-- Correlation token for the responding peace officer represented by this assistance event. -/
+  peaceOfficerIdentity : Nat
   respondsToDomesticViolenceIncident : Prop
   isNotSapsMember : Prop
   medicalAttentionNecessary : Prop
