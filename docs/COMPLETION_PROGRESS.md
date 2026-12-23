@@ -4396,3 +4396,19 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Verification:** exact-head Lean workflow [51327129600](https://github.com/zharia/legal-za-domestic-violence-act) passed for code head `464930238b60ad0cc2482a993ea4a507a8bdc71f`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory.
 
 **Boundary:** the qualification and identity tokens are formal inputs, not proof of actual registration, SAPS membership or recipient identity. The prescribed-form schemas, risk-assessment methodology, operational reporting process and external registration/membership evidence remain separate work. A5 remains partial.
+
+## A5 — Section 8(6) SAPS-member warrant-recipient definition-use link — 23 December 2026
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 8(6), substituted by Act 14 of 2021 s 14(c), GG 45824 printed pp. 48–50; effective 14 April 2023 under Proclamation R.117/2023. The exact source wording was reused from `source/section-8-exact-gazette-collation.md`; no new Gazette transcription or image-inspection pass was undertaken.
+
+**Finding:** the section 8(6) duty was modelled as a warrant-handover event and conditional charge-information duty, but the receiving SAPS member was not linked to the section 1/SAPS Act qualification or an identity on that event.
+
+**Implementation:** `Section8ComplainantInformationFacts` now carries `sapsMemberIdentity : Option Nat`. `Section8SAPSMemberDefinitionLink` joins the member qualification to that handover event and requires `IsDvaSAPSMember` and same-identity correlation when handover occurs. The base charge-information duty remains triggered only where a charge is applicable; the actor qualification applies to the handover event itself.
+
+**Regressions:** qualified same-identity member; unqualified actor; identity mismatch; missing identity; no-handover boundary.
+
+**Verification:** exact-head Lean workflow [51328278670](https://github.com/zharia/legal-za-domestic-violence-act) passed for code head `7bc156a96a2e4e876d9d879b903f2c2e7435893c`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory: 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations and 43 prescribed forms.
+
+**CI reconciliation:** intermediate runs 51327567655 and 51327846667/51327897662/51328024537 failed on transient competing/duplicate Reporting and Verification blocks. The final mainline cleanup removed the redundant malformed test block and duplicate import while retaining the single typed recipient-link implementation and its regressions. The current exact-head run 51328278670 is green.
+
+**Boundary:** this closes s 8(6) only. The s 8(4)–(5) SAPS-member actors, s 9 seizure actor and other defined-term consumers remain open. A5 remains partial.
