@@ -52,6 +52,10 @@ B1 unnumbered candidate `DVA:component:s-14` is validated against Act 116/1998, 
 
 The versioned model distinguishes original s 12(1) (no study gateway) from the Act 14/2021 s 18 replacement (study added for both parties), and original s 12(2) (no-minimum-period only for complainant connections) from the replacement (complainant and respondent). The cause-of-action gateway and s 12(3) nationwide enforceability remain separate. B1 hierarchy validated for six candidate units. Exact-head full CI passed in [run 51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612), code head `94f1069d160de1b1c88b0107d0effa644dac8caa`. Source note: `source/section-12-versioned-jurisdiction-formalisation-2026-12-23.md`. AR-068 remains partial pending full semantic review.
 
+## Latest verified increment — section 16 versioned appeal/review references (23 December 2026)
+
+Section 16 now distinguishes the original Supreme Court Act 1959 reference from the Superior Courts Act 2013 reference substituted by Act 14/2021 s 21 from 14 April 2023. The Magistrates' Courts Act reference remains; external procedural rules are not imported. B1 candidate `DVA:component:s-16` validated against original Act p.18 and Act14/2021 s21 p.54. Exact-head full CI passed in [run 51443625486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51443625486), code head `1661711995bbfad18b9e13a5e68b38e6a8be27cf`. Source note: `source/section-16-versioned-appeal-review-formalisation-2026-12-23.md`. AR-074 remains partial pending full source/semantic review.
+
 ## Milestone plan audit and active gate — 19 December 2026
 
 **Audit result:** The A–F milestone structure is sound, but execution was not consistently dependency-ordered: substantial B/C/D/E work was added while A1–A3 remained open. That downstream work is retained as partial implementation; it does not satisfy or supersede the source-authority gate. The checklist remains controlling and the programme is not complete.
