@@ -1,5 +1,4 @@
 import DomesticViolence.ProceedingsAndCosts
-import DomesticViolence.AmendmentChronology
 import DomesticViolence.Reporting
 
 namespace DomesticViolenceAct
@@ -218,16 +217,22 @@ publication on 3 April 2024. This temporal interface deliberately starts
 at the 2021 replacement; it does not purport to restate the original
 pre-14-April-2023 paragraph. -/
 
-def LegalDateBefore (left right : LegalDate) : Prop :=
+structure Section17EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def LegalDateBefore (left right : Section17EffectiveDate) : Prop :=
   left.year < right.year ∨
     (left.year = right.year ∧ left.month < right.month) ∨
     (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
 
-def LegalDateOnOrAfter (date boundary : LegalDate) : Prop :=
+def LegalDateOnOrAfter (date boundary : Section17EffectiveDate) : Prop :=
   ¬ LegalDateBefore date boundary
 
 structure Section17FalseStatementVersionedFacts where
-  conductDate : LegalDate
+  conductDate : Section17EffectiveDate
   affidavitUnderSection8_4_a : Prop
   declarationRelatingToAnyActApplication : Prop
   falseInMaterialRespect : Prop
