@@ -261,6 +261,12 @@
       "query": "section 2(c)",
       "expected_top": "DVA-116-1998-s2-c-v2023-04-14",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-3",
+      "query": "section 3",
+      "expected_top": "DVA-116-1998-s3-v2023-04-14",
+      "class": "exact_reference"
     }
   ]
 }
