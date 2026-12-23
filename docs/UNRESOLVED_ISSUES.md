@@ -267,3 +267,18 @@ Regressions: principal complainant and 17-year-old child-in-care positive cases;
 Verification: exact-head CI passed in [run 51354414540](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354414540) for code head `b55dd85c8074430a0b5010a9c43a9c48e9d9cfb8`; pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable inventory all succeeded. The earlier run 51353909478 exposed two unexpanded `IsChild 17` simplification goals; the regression proofs were corrected without weakening the statutory predicate.
 
 Boundary: this resolves only the s 4(1)(a) definition-use link and the child-in-care age condition. It does not close the s 4(3) representative route, s 4(4) independent child route, historical section 1 versions or the complete A5 consumer audit.
+
+
+## U-063 — Section 1 child definition not consumed by s 4(4) independent application capacity — RESOLVED NARROWLY (23 December 2026)
+
+Anchors: DVA s 1(1), “child”; s 4(4), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; commencement 14 April 2023 under Proclamation R.117/2023.
+
+Finding: the s 4 source collation recorded the independent child-application route, but no dedicated capacity predicate connected the defined under-eighteen child class to either permitted applicant route.
+
+Resolution: Section4ChildApplicationCapacityAvailable requires the child to be under eighteen and the applicant either to be the child or to act on the child's behalf. The predicate does not make parental, guardian or other-person consent/assistance a precondition. It remains separate from s 4(1)(a) complainant status and s 4(3) representative eligibility.
+
+Regressions: child aged 17 applying personally and another person acting on behalf are accepted; age 18 and an adult not acting on behalf are rejected.
+
+Verification: exact-head CI pending; update only after the final code-and-documentation head completes successfully.
+
+Boundary: this resolves the s 4(4) capacity link only, not the full application procedure or the wider A5 consumer/version audit.
