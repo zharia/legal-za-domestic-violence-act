@@ -153,24 +153,6 @@ qualification evidence as explicit external inputs. Each consultation
 record must identify the responsible officeholder and the person actually
 consulted as the same person. -/
 
-inductive Section18BCabinetPortfolio
-  | health
-  | socialDevelopment
-  | basicEducation
-  | higherEducationAndTraining
-  | scienceAndInnovation
-  | police
-  | communicationsAndDigitalTechnologies
-  deriving DecidableEq, Repr
-
-def section18BRequiredCabinetPortfolios : List Section18BCabinetPortfolio :=
-  [.health, .socialDevelopment, .basicEducation, .higherEducationAndTraining,
-    .scienceAndInnovation, .police, .communicationsAndDigitalTechnologies]
-
-theorem section18b_requires_seven_cabinet_portfolios :
-    section18BRequiredCabinetPortfolios.length = 7 := by
-  decide
-
 structure Section18BCabinetConsultationRecord where
   portfolio : Section18BCabinetPortfolio
   responsibleCabinetMemberIdentity : Person
