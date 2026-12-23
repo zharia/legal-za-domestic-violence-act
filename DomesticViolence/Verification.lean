@@ -13233,3 +13233,46 @@ example (link : Section4RepresentativeSocialWorkerDefinitionLink)
     link h hFunctionary hRoute
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 educator definition → functionary consumers -/
+
+/-- An asserted educator functionary route must satisfy the DVA's typed
+institution and activity qualification. -/
+example (q : FunctionaryQualification) (e : EducatorQualification)
+    (hRoute : q.educator)
+    (h : FunctionaryEducatorRouteCoherent q e) :
+    IsDvaEducator e :=
+  h hRoute
+
+/-- An educator route with no qualifying statutory educational activity
+cannot be supported by the functionary route flag. -/
+example (q : FunctionaryQualification) (e : EducatorQualification)
+    (hRoute : q.educator)
+    (hNoActivity : ¬ IsDvaEducator e) :
+    ¬ FunctionaryEducatorRouteCoherent q e := by
+  intro hCoherent
+  exact hNoActivity (hCoherent hRoute)
+
+/-- Section 2A's functionary reporter route preserves the educator
+definition. -/
+example (link : Section2AFunctionaryEducatorDefinitionLink)
+    (h : Section2AFunctionaryEducatorDefinitionLinkedCompliant link)
+    (hRoute : link.functionaryLink.qualification.educator) :
+    IsDvaEducator link.educator :=
+  section2a_educator_functionary_requires_statutory_qualification
+    link h hRoute
+
+/-- Section 4(3)'s functionary representative route preserves the educator
+definition; the material-interest alternative remains independent. -/
+example (link : Section4RepresentativeEducatorDefinitionLink)
+    (h : Section4RepresentativeEducatorDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hRoute : link.functionaryLink.qualification.educator) :
+    IsDvaEducator link.educator :=
+  section4_educator_functionary_requires_statutory_qualification
+    link h hFunctionary hRoute
+
+end DomesticViolenceAct
