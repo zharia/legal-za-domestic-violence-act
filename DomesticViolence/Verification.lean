@@ -60,7 +60,7 @@ example : section21SavedMatterClasses.length = 3 := by decide
 
 /-- Section 21(2): an application originating under the predecessor Act
 must be deemed an application under the DVA. -/
-example (f : Section21SavingsFacts) (h : Section21SavingsRule f)
+example (f : Section21TransitionSavingsFacts) (h : Section21TransitionSavingsRule f)
     (hOrigin : f.matter = .application ∧
       f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
@@ -68,9 +68,9 @@ example (f : Section21SavingsFacts) (h : Section21SavingsRule f)
 
 /-- Section 21 savings does not manufacture a deeming result for unrelated
 matters. -/
-example (f : Section21SavingsFacts)
+example (f : Section21TransitionSavingsFacts)
     (h : ¬ f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
-    Section21SavingsRule f :=
+    Section21TransitionSavingsRule f :=
   section21_savings_does_not_deem_unrelated_matter f h
 
 /-- Section 22: commencement requires presidential proclamation,
