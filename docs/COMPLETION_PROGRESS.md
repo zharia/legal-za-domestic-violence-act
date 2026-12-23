@@ -4753,3 +4753,16 @@ Added Section7AddressProtectionDefinitionLink and Section7AddressProtectionDefin
 Regressions cover age 17, rejection at age 18, identity mismatch, missing age evidence and the no-child boundary. Source record: source/section-1-child-definition-section-7-address-protection-link.md; primary amendment locator: Act 14 of 2021 s 13(c), GG 45824 printed p. 48; commencement 14 April 2023 under Proclamation R.117 of 2023.
 
 Code head: 55b1ba173dda7b2d43233b5328dcc182c8ce19aa. Exact-head CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701): pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake workspace resolution, full 74-target formalisation build and executable model inventory all succeeded. A5 remains partial; this increment closes one definition-use connection only.
+
+
+## A5 — Related-person definition consumed by section 7(5) address protection — 23 December 2026
+
+The s 7(5)(a)–(c) protection applies to the complainant or related person to whom the order relates. The existing privacy model encoded the safeguards but did not require the related-person branch to satisfy the s 1 definition for the actual person whose address was protected.
+
+Added `Section7RelatedPersonAddressProtectionDefinitionLink` and `Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant` in `DomesticViolence/ProtectionOrders.lean`. A related-person subject now requires typed s 1 evidence tied to the same complainant and address subject; the complainant branch instead requires direct identity correspondence and no related-person evidence. The link composes with the existing child-age link and matches the protected-subject identity. No shared-residence condition is added to the related-person close-relationship alternative.
+
+Regressions cover the family, household and court-assessed close-relationship alternatives, missing evidence, mismatched complainant, mismatched related person, complainant-address positive boundary and complainant identity mismatch. A related child fixture also verifies the same-subject correlation across related-person and child evidence.
+
+Primary source: Act 14 of 2021 s 13(c), GG 45824 printed p. 48, effective 14 April 2023 under Proclamation R.117 of 2023; see `source/section-7-exact-gazette-collation.md` §2.3 and `source/section-1-related-person-definition-audit.md`. Source record: `source/section-1-related-person-definition-section-7-address-protection-link.md`.
+
+**Verification:** pending exact-head CI. This is one bounded A5 consumer link; related-person uses in ss 8, 9 and 18, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.

@@ -291,6 +291,41 @@ theorem section7_child_address_requires_defined_child
       IsChild age :=
   h.2 hChild
 
+/-- Section 1 "related person" qualification for the related-person
+address subject protected by section 7(5)(a)–(c). The complainant and
+address subject are explicit, and the related-person evidence must concern
+that exact pair. The complainant branch does not require related-person
+evidence. -/
+structure Section7RelatedPersonAddressProtectionDefinitionLink where
+  addressProtection : Section7AddressProtectionDefinitionLink
+  complainantIdentity : Person
+  addressSubjectIdentity : Person
+  addressSubjectIsRelatedPerson : Prop
+  relatedPersonEvidence : Option RelatedPersonDefinitionEvidence
+
+def Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    (link : Section7RelatedPersonAddressProtectionDefinitionLink) : Prop :=
+  Section7AddressProtectionDefinitionLinkedCompliant link.addressProtection ∧
+    link.addressProtection.protectedAddressSubjectIdentity =
+      link.addressSubjectIdentity ∧
+    (link.addressSubjectIsRelatedPerson →
+      ∃ evidence, link.relatedPersonEvidence = some evidence ∧
+        evidence.complainant = link.complainantIdentity ∧
+        evidence.person = link.addressSubjectIdentity ∧
+        IsRelatedPersonByStatutoryDefinition evidence) ∧
+    (¬ link.addressSubjectIsRelatedPerson →
+      link.addressSubjectIdentity = link.complainantIdentity)
+
+theorem section7_related_person_address_requires_defined_related_person
+    (link : Section7RelatedPersonAddressProtectionDefinitionLink)
+    (h : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant link)
+    (hRelated : link.addressSubjectIsRelatedPerson) :
+    ∃ evidence, link.relatedPersonEvidence = some evidence ∧
+      evidence.complainant = link.complainantIdentity ∧
+      evidence.person = link.addressSubjectIdentity ∧
+      IsRelatedPersonByStatutoryDefinition evidence :=
+  h.2.2.1 hRelated
+
 /-- Section 7(6): child-contact decisions are conditioned on the court's
 best-interests finding. -/
 structure Section7ChildContactFacts where
