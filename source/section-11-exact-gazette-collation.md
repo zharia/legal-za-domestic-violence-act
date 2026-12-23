@@ -48,3 +48,8 @@ Independent South African legal review remains outstanding. A1 remains open for 
 - Act 14 of 2021, GG 45824, s 17, printed p. 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=26
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+
+
+## Section 11(2)(b) court-definition consumer link — 23 December 2026
+
+The discretionary power to prohibit publication of other information is now linked to the section 1 definition of “court” through `Section11CourtRestrictionDefinitionLink`. A direction requires both the interests-of-justice condition and a qualifying Magistrates' Court. The unconditional s 11(2)(a) identification prohibition remains separate and does not require a discretionary direction. Exact-head CI passed [51421322164](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51421322164). See `source/section-1-court-definition-section-11-publication-link-2026-12-23.md`.
