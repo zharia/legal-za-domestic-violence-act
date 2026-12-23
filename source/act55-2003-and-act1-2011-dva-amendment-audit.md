@@ -80,7 +80,7 @@ No Lean code changed in this increment. In particular, this audit does not certi
 
 ## 4. Verification limits and remaining acceptance work
 
-The English Gazette text was inspected at the printed page-image level for Act 55 of 2003 s 19 (printed folio 16) and Act 1 of 2011 Schedule 1 (printed pp. 34 and 36). Commencement dates were checked against the relevant proclamation/official government record.
+The English Gazette text was inspected at the printed page-image level for Act 55 of 2003 s 19 (printed folio 16). The Act 1 of 2011 DVA Schedule entry is on printed pp. 34 and 36; both page images were freshly inspected on 23 December 2026. Printed p. 38 begins the following RICA amendment. Commencement dates were checked against the relevant proclamation/official government record.
 
 This is a bounded amendment audit, not a full redline of either amending Act, a legal opinion on the external statutory references, or a certification that no later amendment affects these DVA provisions. A1/A2 remain open.
 
@@ -101,6 +101,13 @@ Detailed record: `source/section-18-5d-gazette-substitution-correction.md`.
 The DVA s 5(1A) lineage has now been checked directly against Act 55 of 2003 s 19, GG 26206 printed folio 16, and Act 14 of 2021 s 9, GG 45824 printed folio 28. The 2003 insertion is recorded as a historical version effective 31 March 2005; the 2021 whole-section substitution removes the separate Family Advocate availability and prescribed-circumstances conditions, changes the child-welfare wording and adds the designated-social-worker route. The current working transcription matches the enacted 2021 structure in this bounded comparison. See `source/section-5-1a-exact-gazette-collation.md` for the source chain, locators, operative intervals and limitations.
 
 This closes the exact-text collation for s 5(1A) only. No Lean code changed; A1 and the substantive s 5(1A) semantic audit remain open.
+
+
+## 7. Gazette locator correction and fresh image collation — 23 December 2026
+
+The earlier printed-page locator “36–38” for the Act 1/2011 Schedule 1 DVA s 18 amendment was incorrect. The official South African Government English-language PDF contains the relevant DVA amendment on printed p. 34 (s 18(4)(a)) and printed p. 36 (continuation: s 18(4)(b), s 18(5)(c)–(d)). Printed p. 38 begins the next Schedule row for the Regulation of Interception of Communications and Provision of Communication-Related Information Act 70 of 2002. The odd-numbered Afrikaans pages are omitted from this English-only PDF.
+
+Both relevant English page images were freshly inspected on 23 December 2026. The exact amendment operation and current working text are recorded in `source/section-18-act1-2011-exact-gazette-collation.md`. This supersedes the former 36–38 locator and closes the bounded exact-text/image comparison for the 2011 DVA s 18 amendment units. It does not close A1 or the full retained-text redline.
 
 
 ## 7. Gazette locator correction and fresh image collation — 23 December 2026
