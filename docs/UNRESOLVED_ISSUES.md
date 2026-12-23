@@ -220,7 +220,7 @@ The former gap between a response-period value and the service event has been ad
 
 **Resolved narrowly:** service completion as a precondition to the modelled response clock.
 
-**Still open under U-028:** the provider application and court-decision lifecycle is not yet fully correlated to the same direction/service record; the base component predicates remain independently expressible; ordinary-court-day arithmetic is not implemented; the downstream offence route must consume the service-linked clock; prescribed form/manner for the subsection (4) outcome notice needs explicit treatment; and the complete subsection/form/provider-list/service/costs scenario audit remains open. Exact-head CI passed in [run 51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for `475431e47e4b16b054d8600e7c1d5bb00305bc2a`.
+**Still open under U-028:** the provider application and court-decision lifecycle is not yet fully correlated to the same direction/service record; the base component predicates remain independently expressible; ordinary-court-day arithmetic is not implemented; the downstream offence route must consume the service-linked clock; same-direction application/decision correlation and typed outcome handling under subsection (4) remain open; and the complete subsection/form/provider-list/service/costs scenario audit remains open. Exact-head CI passed in [run 51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for `475431e47e4b16b054d8600e7c1d5bb00305bc2a`.
 
 
 ## U-028 follow-up — section 5B(11)(a) offence consumer linkage (23 December 2026)

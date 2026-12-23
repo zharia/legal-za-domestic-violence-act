@@ -69,6 +69,6 @@ The court's duty after receiving a provider application is to inform the electro
 
 Added the providerInformedOfOutcomeInPrescribedManner field to Section5BProviderApplicationDecision and made it a mandatory part of Section5BProviderApplicationDecisionCompliant whenever an application is received. Positive projection and negative omission regressions are in DomesticViolence/Section5BServiceTiming.lean.
 
-Code commits: d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74. Exact-head CI is pending at documentation time; no verification claim is made until the executable inventory completes.
+Code commits: d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74. Exact-head Lean workflow [51316065504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316065504) passed for code head 68cacad131def7e2afe794b5484cd82f6a2ced74, including pinned Lean setup, whitespace validation, proof-hole scan, aggregate build and executable inventory. Documentation head 714049394d53fe5b410322857eb3ec1d2ea44dbe also passed in [run 51316208005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316208005).
 
 **Residual:** this closes only the missing prescribed-manner limb. The same-direction correlation of application, additional evidence, decision outcome and cancellation/extension state remains open.
