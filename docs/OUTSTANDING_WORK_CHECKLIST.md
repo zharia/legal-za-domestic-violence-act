@@ -1493,3 +1493,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “residence” consumer increment — s 3A (23 Dec 2026):** the s 3A(1) private-residence gateway now requires evidence of (i) a place qualifying under s 1 “residence”, (ii) the distinct private-residence character, and (iii) the potential information-holder at that same place. A defined residence is not presumed private. Positive and negative regressions added; exact-head CI passed in run [51413162856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51413162856). See `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. Other definition consumers and the Act-wide A5 reconciliation remain open.
+
+
+**Section 4A(10) execution residence continuity (23 Dec 2026):** directed visit/entry now requires the execution record to match both the issued notice ID and the qualifying joint-residence ID already established by the notice's sworn-information assessment, in addition to same qualified SAPS member and prescribed manner. Positive, wrong-notice and wrong-residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607). See `source/section-4a-execution-notice-residence-continuity-2026-12-23.md`.
