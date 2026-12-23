@@ -129,6 +129,12 @@
       "query": "section 11(2)",
       "expected_top": "DVA-116-1998-s11-2-v2023-04-14",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-14",
+      "query": "section 14",
+      "expected_top": "DVA-116-1998-s14-v1999-12-15",
+      "class": "exact_reference"
     }
   ]
 }
