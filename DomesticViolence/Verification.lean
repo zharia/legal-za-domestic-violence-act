@@ -5636,7 +5636,7 @@ example :
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 /-- Section 8(4)(c) negative regression: handing over the prescribed
 notice without doing so immediately is not compliant. -/
@@ -5669,7 +5669,7 @@ example :
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 
 /-! ## Section 4A(7)(c) and (10): conditional residence entry -/
@@ -9925,7 +9925,7 @@ example :
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
   simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 /-- Section 8(4)(c): the insufficient-grounds opinion belongs to the SAPS
 member; an applicant's or other actor's view cannot activate the notice path. -/
@@ -9954,7 +9954,7 @@ example :
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 /-- Section 8(4)(b): a suspicion attributed to an unrelated actor cannot
 satisfy the SAPS member's statutory arrest assessment. -/
@@ -9983,7 +9983,7 @@ example :
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
   simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 /-- Section 8(4): the arrest and written-notice fallback paths cannot both
 be executed for the same assessment. -/
@@ -10012,7 +10012,7 @@ example :
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
   simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberDetermined]
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 
 
