@@ -36,7 +36,7 @@ The following subsection is not replaced by Act 14/2021 s 16 and remains part of
 
 **(3)** The clerk of the court must forward a notice as prescribed to the complainant and the respondent if the protection order is varied or set aside as contemplated in subsection (1).
 
-The retained subsection is included here to make the amendment boundary explicit. This tranche confirms its presence and continuity in the consolidated text; it does not claim a separate historical word-for-word collation of the retained subsection against every earlier source.
+The retained subsection is included here to make the amendment boundary explicit. Its original text is also present in Act 116/1998, GG 19537, printed p. 16. The current s 10(3) recipient rule is therefore treated as retained across the 2021 substitution, not as part of the replacement.
 
 ## 4. Amendment operations and textual checks
 
@@ -64,11 +64,11 @@ The official Gazette text layer locates the amendment at printed p. 52. The PDF 
 
 ## 6. Version interval and scope
 
-The former versions of DVA s 10(1) and (2) end, and the Act 14/2021 substituted versions begin, on **14 April 2023** under Proclamation R.117 of 2023. Subsection (3) remains continuous across that date within the reviewed amendment corpus.
+The former versions of DVA s 10(1) and (2) end, and the Act 14/2021 substituted versions begin, on **14 April 2023** under Proclamation R.117 of 2023. The original Act 116/1998, GG 19537, printed p. 16, has now been checked for the original s 10 text: original s 10(1) conferred the same basic application entitlement on either party with notice to the other party and court; original s 10(2) required good cause and retained the complainant free-and-voluntary proviso, but did not yet impose the later material-change and proper-service conditions and had no express paragraph (1)(b) ten-day opposition procedure. Subsection (3) remains continuous across that date.
 
 This closes the bounded source-text collation of the two operations in Act 14/2021 s 16. It does not certify the entire historical lineage of retained subsection (3), the whole Act redline, the procedural rules made under the Act, or the application of the section in a particular proceeding. Independent South African legal review remains outstanding. **A1 remains OPEN.**
 
-No Lean source, ontology or tests were changed.
+Lean source and regression work is recorded separately in `section-10-versioned-formalisation-2026-12-23.md`.
 
 
 ## Section 10 application/merits applicant-role link — 23 December 2026
