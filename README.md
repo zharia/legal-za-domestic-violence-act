@@ -12,6 +12,10 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
+## Whole-Act completion status — 23 December 2026
+
+A repository-wide coverage audit has confirmed that the structural inventories and definition anchors are not equivalent to complete paragraph-level legal formalisation. **The Act is not yet fully formalised.** A1 and B1/B2 remain open; A3/A5 and B3–B10 remain partial. The required paragraph-level ledger and source-unit-to-semantic-rule reconciliation are now the next controlling tasks. See [the whole-Act formalisation gap audit](source/whole-act-formalisation-gap-audit-2026-12-23.md) and [the controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md).
+
 ## Active execution priority — 20–23 December 2026
 
 The active priority is **A5: section 1 definitions and interpretation**, with A1/A2 source reconstruction and A3 commencement qualification treated as explicit dependencies. A2 now has a bounded transitional/savings register distinguishing DVA s 21, the Act 31/2008 court transition, the Act 1/2011 institutional handover, DVA s 5C coordination and later version boundaries; A1/A2 remain partial. Do not resume character-level/token-level redlines or transcription passes unless expressly reauthorised. A bounded user-directed F2 semantic audit was also completed for DVA s 8(4)–(6), followed by s 4A. This is cross-cutting verification/documentation, not a reopening or expansion of B8 implementation and not a change to the A1/A2/A3 source boundary.
