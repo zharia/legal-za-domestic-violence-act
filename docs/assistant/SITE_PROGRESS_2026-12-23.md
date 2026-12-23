@@ -757,3 +757,8 @@ DVA s 9 is now represented as the complete substitution made by Act 14 of 2021 s
 ### Section 9 related-person assertion correction
 
 The first section 9 corpus test failed because the Gazette transcription wraps “any person” across a line boundary. The underlying operative text was correct and the source collation records the visually inspected page image. Updated corpus and browser assertions to allow that printed line wrap while retaining the full phrase check.
+
+
+## Section 9 source-linked substitution deployed — 23 December 2026
+
+Section 9 is now live as the complete substitution made by Act 14 of 2021 s 15, effective 14 April 2023 under Proclamation R.117. Exact-head Pages workflow [51356929851](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51356929851), source revision `effb22a7163464b840d730bbec03a524e74001d0`, passed corpus validation and all 31 Chromium acceptance checks, then deployed successfully. The final corpus has 42 provision-version units, 24 source records and 24 legal events. The amended Gazette page images were visually checked in the bounded sections 7–9 audit; section 9(1)(a)–(b) now correctly retains the distinct related-person category. No branch or PR was created; changes remain directly on `main`.
