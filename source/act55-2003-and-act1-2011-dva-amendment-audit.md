@@ -94,3 +94,10 @@ The official Gazette page image was inspected. The working consolidated text has
 This finding corrects the previous statement in this audit that subparagraphs (i) and (ii) survived. It also corrects the corresponding over-inclusive text in the working consolidation. The source discrepancy is closed on the face of the enacted replacement; the consequences for any historical report already due or submitted are outside this textual collation and require legal analysis if material.
 
 Detailed record: `source/section-18-5d-gazette-substitution-correction.md`.
+
+
+## 6. Section 5(1A) exact Gazette collation — 23 December 2026
+
+The DVA s 5(1A) lineage has now been checked directly against Act 55 of 2003 s 19, GG 26206 printed folio 16, and Act 14 of 2021 s 9, GG 45824 printed folio 28. The 2003 insertion is recorded as a historical version effective 31 March 2005; the 2021 whole-section substitution removes the separate Family Advocate availability and prescribed-circumstances conditions, changes the child-welfare wording and adds the designated-social-worker route. The current working transcription matches the enacted 2021 structure in this bounded comparison. See `source/section-5-1a-exact-gazette-collation.md` for the source chain, locators, operative intervals and limitations.
+
+This closes the exact-text collation for s 5(1A) only. No Lean code changed; A1 and the substantive s 5(1A) semantic audit remain open.
