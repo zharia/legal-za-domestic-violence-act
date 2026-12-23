@@ -64,6 +64,15 @@ The enacted text of DVA s 15(2), substituted by Act 14 of 2021 s 20, refers in p
 
 The two s 15(2) references therefore appear inconsistent with the subject matter of the referenced s 5B subsections: paragraph (c)'s “providing information” appears to point to the s 5B(7) notification duty, while paragraph (d)'s removal/disabling description appears to point to s 5B(6)(a). Both cross-references are reproduced as enacted in Act 14/2021 s 20; the model retains the literal _6ReferencedCosts and _7ReferencedCosts fields and does not silently transpose them.
 
+## Formalised literal-reference and enacted-operation map — 23 December 2026
+
+The Lean model now represents the cost-head text, the literal enacted cross-reference and the enacted subject matter of each referenced s 5B subsection as separate typed values:
+- s 15(2)(b) retains its s 5B(1)(b) reference and the information-provision operation matches;
+- s 15(2)(c) retains its s 5B(6) reference and its textual description of providing information, while the enacted s 5B(6) operation is removal/disabling;
+- s 15(2)(d) retains its s 5B(7) reference and its textual description of removal/disabling, while the enacted s 5B(7) operation is respondent notification.
+
+Lean declarations: `Section15MandatoryCostHead`, `Section5BSubsectionReference`, `Section5BSubsectionOperation`, `Section15CostHeadLiteralCrossReference`, `Section15CostHeadDescribedOperation`, `Section5BSubsectionEnactedOperation`, and `Section15CostHeadReferenceMatchesDescribedOperation`. Positive/negative proofs establish the s 15(2)(b) match and the two s 15(2)(c)–(d) mismatches. The model records the anomaly without selecting a corrected cross-reference, inferring the intended legal effect, or altering the existing literal cost-head fields.
+
 **Disposition:** source discrepancy recorded; legal interpretation/correction is unresolved. Do not alter the enacted transcription or assume that a court may correct the cross-reference without an authoritative legal basis. See U-076 in docs/UNRESOLVED_ISSUES.md.
 
 **Primary sources:** Act 14 of 2021, s 10 (insertion of s 5B) and s 20 (substitution of s 15), Government Gazette 45824, printed pp. 34–38 and 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=19 and https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27. The current Justice consolidation reproduces the same s 15 references and the s 5B subsection sequence: https://www.justice.gov.za/legislation/acts/1998-116.pdf.
