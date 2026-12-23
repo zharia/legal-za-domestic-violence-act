@@ -236,3 +236,37 @@ The provision reader was a visually distinct section but did not expose an expli
 The previous keyboard-navigation increment was verified and deployed by Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313159198), which passed both jobs. This named-landmark increment is newer; its exact-head workflow must pass Chromium acceptance and Pages deployment before it is called verified or live.
 
 This remains public-site accessibility work only. It changes neither statutory text, legal guidance, corpus content nor retrieval ranking, and does not touch formalisation artefacts.
+
+## Missed court-date and return-date guidance — 23 December 2026
+
+### User-reported defect
+A direct test question — “I missed my court date to appear in court, what can I do?” — produced an unsatisfactory search result rather than useful immediate guidance. The existing site explained what a respondent should do before a protection-order return date, but it did not address absence after the date had already passed, did not distinguish the complainant/applicant from the respondent, and did not explain the amended section 6 outcomes when one or both parties fail to appear.
+
+### Change
+Added a dedicated deterministic route, missed-court-date, ahead of the more general routes. It recognises ordinary-language variants including missed/forgotten court dates, inability to attend, failure to appear and missed return dates.
+
+The answer now:
+- Leads with practical triage for any court matter: contact the court promptly using the case number; establish the recorded outcome, whether an order/warrant/judgment was made, and the next date; contact legal representation; preserve evidence explaining the absence.
+- Flags criminal accused/bail/warrant situations as urgent without pretending that DVA rules govern criminal procedure.
+- Clearly limits the statutory analysis to Domestic Violence Act protection-order proceedings.
+- Distinguishes a complainant/applicant's absence from a respondent's absence, and explains the separate outcomes where an interim protection order existed or did not exist.
+- Covers both parties' absence and the possible discharge of an interim order after a complainant misses the extended date.
+- Links directly to sections 5 and 6 and retains the corpus's experimental/currentness qualification.
+
+The role-specific outcomes follow the substituted section 6 in the Domestic Violence Amendment Act 14 of 2021, including subsections 6(1), 6(1A), 6(2A) and 6(2B). Official source: [Domestic Violence Amendment Act 14 of 2021, section 11 (substitution of section 6)](https://www.justice.gov.za/legislation/acts/2021-014.pdf); see also the Department of Justice [Domestic Violence FAQ, questions 27–28](https://justice.gov.za/vg/dv-faq.html).
+
+### Regression coverage
+- Unit tests cover the exact reported question and paraphrases for missed/forgotten dates, inability to attend, complainant absence, respondent absence and both parties' absence.
+- The existing respondent-notice route remains distinct and is explicitly regression-tested.
+- Chromium acceptance checks the exact reported question, immediate practical steps, the criminal-proceeding scope boundary, each relevant section 6 branch, statutory citations and provision-reader navigation.
+
+### Commits
+- Route: 4ed15194cbc3112a0096e1ef237b8b31423d6b12
+- Unit tests: 7362600150b918a9cd32ed1372037825d9a6742c
+- Browser acceptance: e0f18521c69143ec87c86820ac187ed02ada7cd6
+- Matcher escaping correction: 651117a9b6baca52f9315bd1911f854061c1f01a
+
+### Verification status
+The route and regression tests are committed to main. Exact-head Pages CI, including unit tests, Chromium acceptance, production artifact checks and deployment, is pending. Do not describe the change as deployed until that workflow passes.
+
+This is public GitHub Pages site work only. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed. The route is a triage and statutory-procedure explanation, not an individual legal assessment; the corpus remains experimental, independently unreviewed and not certified as current.
