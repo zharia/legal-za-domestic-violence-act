@@ -13191,3 +13191,45 @@ example (link : Section4RepresentativeMedicalPractitionerDefinitionLink)
 
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 social-worker definition → functionary consumers -/
+
+/-- An asserted social-worker functionary route must carry the DVA's
+registration qualification under Social Service Professions Act s 17. -/
+example (q : FunctionaryQualification) (s : SocialWorkerQualification)
+    (hRoute : q.qualifiesAsSocialWorker)
+    (h : FunctionarySocialWorkerRouteCoherent q s) :
+    IsDvaSocialWorker s :=
+  h hRoute
+
+/-- An unregistered person cannot satisfy the direct social-worker
+functionary route merely because its route flag is asserted. -/
+example (q : FunctionaryQualification) (s : SocialWorkerQualification)
+    (hRoute : q.qualifiesAsSocialWorker)
+    (hNotRegistered : ¬ s.registeredUnderSocialServiceProfessionsActSection17) :
+    ¬ FunctionarySocialWorkerRouteCoherent q s := by
+  intro hCoherent
+  exact hNotRegistered (hCoherent hRoute)
+
+/-- Section 2A's functionary reporter route preserves the social-worker
+registration requirement. -/
+example (link : Section2AFunctionarySocialWorkerDefinitionLink)
+    (h : Section2AFunctionarySocialWorkerDefinitionLinkedCompliant link)
+    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    IsDvaSocialWorker link.socialWorker :=
+  section2a_social_worker_functionary_requires_registration link h hRoute
+
+/-- Section 4(3)'s functionary representative route preserves social-worker
+registration; the separate material-interest alternative is unchanged. -/
+example (link : Section4RepresentativeSocialWorkerDefinitionLink)
+    (h : Section4RepresentativeSocialWorkerDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    IsDvaSocialWorker link.socialWorker :=
+  section4_social_worker_functionary_requires_registration
+    link h hFunctionary hRoute
+
+end DomesticViolenceAct
