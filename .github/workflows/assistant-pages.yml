@@ -138,6 +138,10 @@ jobs:
           PAGES_SITE_DIR: /tmp/pages-site
           UI_TEST_REPORT_DIR: /tmp/ui-acceptance
         run: node assistant/site/tests/browser-acceptance.mjs
+      - name: Run reviewer workbench browser acceptance tests
+        env:
+          PAGES_SITE_DIR: /tmp/pages-site
+        run: node assistant/site/tests/reviewer-acceptance.mjs
       - name: Upload browser screenshots and acceptance report
         if: always()
         uses: actions/upload-artifact@v4
