@@ -238,4 +238,4 @@ The provider-decision predicate now requires both prescribed form and prescribed
 
 **Resolved narrowly:** omission of the prescribed-manner limb from the s 5B(4) provider outcome notice predicate.
 
-**Still open:** correlation of the provider application, additional affidavit evidence, court decision, extension/cancellation outcome and service/direction record; typed application-kind and outcome; factual proof of service/non-furnishing; ordinary-court-day arithmetic; and equivalent s 5B(11)(b)–(d) audits. Exact-head CI pending.
+**Still open:** correlation of the provider application, additional affidavit evidence, court decision, extension/cancellation outcome and service/direction record; typed application-kind and outcome; factual proof of service/non-furnishing; ordinary-court-day arithmetic; and equivalent s 5B(11)(b)–(d) audits. Exact-head code CI passed in [run 51316065504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316065504); documentation-head CI passed in [run 51316208005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316208005).
