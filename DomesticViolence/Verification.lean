@@ -11788,3 +11788,90 @@ example : Section9SAPSMemberDefinitionLinkedCompliant
 
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 SAPS-member definition ↔ section 3A warrantless-entry actor -/
+
+def section3ATestSAPSMemberLink : Section3ASAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 301
+    facts := {
+      sapsMember := True
+      reportReceived := True
+      allegedOffenceContainsPhysicalViolenceElement := True
+      domesticViolenceIncident := True
+      personWhoMayFurnishInformationInPrivateResidence := True
+      reasonableSuspicionAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .sapsMember
+        reasonableSuspicionFound := True }
+      warrantlessEntry := True
+      purposeIsInterrogationAndStatement := True
+      audibleDemandForAdmission := True
+      purposeOfEntryNotified := True
+      occupierRefusedAdmission := False
+      resistanceAgainstEntry := False
+      forceUsed := False
+      forceNecessityAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .sapsMember
+        necessityDetermined := False }
+      sapsMemberIdentity := some 301 } }
+
+/-- A lawful section 3A entry is linked to a qualified SAPS member and the
+same member identity recorded on the entry facts. -/
+example : Section3ASAPSMemberDefinitionLinkedCompliant
+    section3ATestSAPSMemberLink := by
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
+
+/-- An unqualified person cannot exercise the section 3A entry power. -/
+example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
+    { section3ATestSAPSMemberLink with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
+
+/-- A different SAPS member cannot be substituted for the member who
+exercised the section 3A entry power. -/
+example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
+    { section3ATestSAPSMemberLink with qualificationIdentity := 302 } := by
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
+
+/-- Missing member identity cannot satisfy the section 3A actor link. -/
+example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
+    { section3ATestSAPSMemberLink with
+      facts := { section3ATestSAPSMemberLink.facts with
+        sapsMemberIdentity := none } } := by
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
+
+/-- The link cannot convert a non-SAPS actor into a section 3A member. -/
+example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
+    { section3ATestSAPSMemberLink with
+      facts := { section3ATestSAPSMemberLink.facts with sapsMember := False } } := by
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
+
+end DomesticViolenceAct

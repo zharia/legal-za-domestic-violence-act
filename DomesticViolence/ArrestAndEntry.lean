@@ -1,4 +1,5 @@
 import DomesticViolence.Model
+import DomesticViolence.Definitions
 
 /-!
 # Sections 3 and 3A — warrantless arrest, complainant assistance and evidence entry
@@ -130,6 +131,8 @@ structure Section3AEntryFacts where
   resistanceAgainstEntry : Prop
   forceUsed : Prop
   forceNecessityAssessment : NecessityAssessment
+  /-- Identity of the SAPS member exercising the section 3A entry power. -/
+  sapsMemberIdentity : Option Nat := none
 
 /-- Section 3A(1): the warrantless entry power is limited to an SAPS member,
 a report of the specified alleged offence, reasonable suspicion that a
@@ -153,6 +156,34 @@ def Section3AEntryProcedureCompliant (f : Section3AEntryFacts) : Prop :=
       f.resistanceAgainstEntry ∧
       f.forceNecessityAssessment.Determined ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember))
+
+
+/-- Section 3A(1): an officer exercising the warrantless entry power must
+satisfy the section 1 definition of a SAPS member. The identity token links
+the qualification to the member recorded on the entry facts. -/
+structure Section3ASAPSMemberDefinitionLink where
+  qualification : SAPSMemberQualification
+  qualificationIdentity : Nat
+  facts : Section3AEntryFacts
+
+def Section3ASAPSMemberDefinitionLinkedCompliant
+    (link : Section3ASAPSMemberDefinitionLink) : Prop :=
+  Section3AMayEnter link.facts ∧
+    Section3AEntryProcedureCompliant link.facts ∧
+    link.facts.sapsMemberIdentity = some link.qualificationIdentity ∧
+    IsDvaSAPSMember link.qualification
+
+theorem section3a_entry_requires_qualified_saps_member
+    (link : Section3ASAPSMemberDefinitionLink)
+    (h : Section3ASAPSMemberDefinitionLinkedCompliant link) :
+    IsDvaSAPSMember link.qualification :=
+  h.2.2.2
+
+theorem section3a_entry_requires_same_saps_member_identity
+    (link : Section3ASAPSMemberDefinitionLink)
+    (h : Section3ASAPSMemberDefinitionLinkedCompliant link) :
+    link.facts.sapsMemberIdentity = some link.qualificationIdentity :=
+  h.2.2.1
 
 theorem section3a_entry_requires_report_and_physical_violence_offence
     (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
