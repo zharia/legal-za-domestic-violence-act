@@ -732,3 +732,8 @@ The section 11 corpus test failed only because its assertion paraphrased the ena
 ### Section 11 reference-ranking correction
 
 The section 11 benchmark showed that an unqualified “section 11” query correctly ranks the retained subsection 11(1) first, rather than the amended 11(2) record. Updated the benchmark to reflect that observed exact-reference ranking and made the browser test use the explicit “section 11(2)” reference when testing the publication prohibition. Added a dedicated benchmark case for 11(2); no retrieval algorithm change was needed.
+
+
+## Section 11 lineage deployed — 23 December 2026
+
+The section 11 split is now live. Exact-head Pages workflow [51353399050](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51353399050), source revision `f9512103cfe134f02faebe4d8e3cd5bca022ef8`, passed corpus validation and all 29 Chromium acceptance checks, then deployed successfully. The final corpus has 42 provision-version units, 22 source records and 22 legal events. Section 11(1), the retained attendance rule, is linked to the original Act and Proclamation 97; section 11(2), the amended publication prohibition, is linked to Act 14 of 2021 s 17 and Proclamation R.117. The unqualified section 11 reference intentionally ranks the retained subsection 11(1) first; explicit 11(2) queries resolve to the amended version. No branch or PR was created; changes remain directly on `main`.
