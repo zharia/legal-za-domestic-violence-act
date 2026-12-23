@@ -235,6 +235,24 @@ try {
     }
   });
 
+  await check("section 14 exposes its original wording and commencement provenance", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 14");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /14.*legal representation/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    const detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s14-v1999-12-15/);
+    assert.match(detail, /GG 19537.*printed folio 18/i);
+    assert.match(detail, /Any party to proceedings in terms of this Act may be represented by a legal representative/i);
+    assert.match(detail, /Effective from: 1999-12-15.*known/i);
+    assert.match(detail, /commencement · 1999-12-15/i);
+    await scanAccessibility(page, "section 14 original provision detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 11 separates retained attendance rule from 2023 publication prohibition", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 11(2)");
     await page.getByRole("button", { name: /^Search/ }).click();
