@@ -54,3 +54,6 @@ This is a provision-level collation of the substituted subsection, not a complet
 ## Section 13(1)(a) recipient identity link — 23 December 2026
 
 `Section13ServiceRecipientIdentityLink` now requires the identity recorded as served to equal the identity of the person affected by the document. It composes with the complete ordinary service predicate and remains neutral about whether the intended recipient is the complainant, respondent or another person affected by that particular document. Positive, mismatched-recipient and missing-recipient regressions passed exact-head CI [51416087730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416087730). Detailed note: `source/section-13-affected-recipient-identity-link-2026-12-23.md`.
+
+
+**Section 13(1)(c) court-definition link — 23 December 2026:** an alternative-service order now requires the supported judicial finding and a court satisfying the section 1 “court” definition (`IsDvaCourt`). The qualification is conditional on an alternative order; the no-order boundary does not fabricate a court qualification requirement. Positive, wrong-decision-maker, unsupported-evidence, non-Magistrates' Court and no-order regressions passed exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act).
