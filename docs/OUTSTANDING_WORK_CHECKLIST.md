@@ -1260,3 +1260,12 @@ The typed `EducatorQualification` / `IsDvaEducator` model already preserves the 
 Implemented `FunctionaryEducatorRouteCoherent`, `Section2AFunctionaryEducatorDefinitionLink` and `Section4RepresentativeEducatorDefinitionLink` in `WholeAct.lean`. Whenever the educator functionary branch is asserted, the typed educator qualification must hold. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions cover positive projection, rejection of an unsupported educator route and both consumers. Source: `source/section-1-educator-functionary-consumer-link.md`; underlying definition: `source/section-1-educator-electronic-communications-audit.md`.
 
 **Status:** implementation and regressions verified. Exact-head CI passed in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609) for `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`, including the full executable model inventory. This is a bounded A5 definition-use increment; incorporated education-statute version intervals, historical definitions, wider cross-section reconciliation and A1/A2/A3 dependencies remain open.
+
+
+### A5 — Care-giver qualification consumed by functionary routes — 23 December 2026
+
+The existing `IsCareGiver` predicate already represented the strict over-eighteen threshold and the alternative daily-needs/substantial-contact limbs. However, `FunctionaryQualification.careGiver` remained a bare proposition, so the aggregate functionary bridges at ss 2A(2) and 4(3) did not bind that direct branch to the defined qualification.
+
+Added typed `CareGiverQualification` / `IsDvaCareGiver` in `Definitions.lean`, reusing `IsCareGiver`. Added `FunctionaryCareGiverRouteCoherent`, `Section2AFunctionaryCareGiverDefinitionLink` and `Section4RepresentativeCareGiverDefinitionLink` in `WholeAct.lean`. Whenever the care-giver branch is asserted, the typed age and care/contact qualification must hold. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions cover a qualifying adult, the age-18 boundary and both consumers. Source: `source/section-1-care-giver-functionary-consumer-link.md`.
+
+**Status:** implementation and regressions committed; exact-head CI pending for `8b6c17f351b38eacceb480e3088dd51f77a3ca70`. This is a bounded A5 definition-use increment; wider cross-section reconciliation, historical/included enactment versions and A1/A2/A3 dependencies remain open.
