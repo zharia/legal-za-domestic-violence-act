@@ -270,6 +270,10 @@ try {
     assert.match(await answer.innerText(), /must issue a final protection order if it is satisfied/i);
     assert.match(await answer.innerText(), /properly served/i);
     await page.screenshot({ path: path.join(reportDir, "missed-court-date-answer.png"), fullPage: true });
+
+    await ask.fill("I don't want to miss my court date. What should I bring?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    assert.equal(await answer.count(), 0, "a future attendance concern must not receive post-absence missed-date guidance");
   });
 
   await check("protection-order application question produces a practical answer with statutory citations", async () => {
