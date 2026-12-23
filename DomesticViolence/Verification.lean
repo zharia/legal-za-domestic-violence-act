@@ -10600,6 +10600,29 @@ example (f : SchedulePHASection10Facts)
       ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy :=
   h ⟨Or.inr hNotApplying, hOtherRemedy⟩
 
+/-- PHA s 10(5)(a): the special refusal restriction is not triggered
+when the complainant both has a DVA harassment order and is not in the
+statutory non-application alternative. -/
+example :
+    SchedulePHARefusalProhibited
+      { notInPossessionOfDVAHarassmentOrder := False
+        notInProcessOfApplyingForDVAHarassmentOrder := False
+        otherLegalRemedyAvailable := True
+        protectionOrderRefusedSolelyBecauseOtherRemedy := True
+        conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
+  simp [SchedulePHARefusalProhibited]
+
+/-- PHA s 10(5)(a): the proviso does not apply where no other legal remedy
+is available. -/
+example :
+    SchedulePHARefusalProhibited
+      { notInPossessionOfDVAHarassmentOrder := True
+        notInProcessOfApplyingForDVAHarassmentOrder := False
+        otherLegalRemedyAvailable := False
+        protectionOrderRefusedSolelyBecauseOtherRemedy := True
+        conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
+  simp [SchedulePHARefusalProhibited]
+
 /-- Superior Courts Act s 47(1): a civil summons or notice of motion against
 a judge is permitted only on the DVA-application exception. -/
 example (f : ScheduleSuperiorCourtsActSection47Facts)
