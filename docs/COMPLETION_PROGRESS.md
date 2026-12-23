@@ -4835,3 +4835,10 @@ The DVA Schedule models for the two PHA amendment limbs were tightened after sou
 
 The initial CI failures were caused by duplicate imports of new modules through both the root aggregate and WholeAct. Direct duplicate imports were removed. Exact-head CI is pending; these changes are not yet marked verified. Whole-Act B1/B2 remain open.
 
+
+
+## Whole-Act integration correction and B1/B2 audit update (23 December 2026)
+
+The exact-head run `51391117705` failed at the executable inventory after the Lean build passed. The failure was a duplicate declaration: `Section21SavingsFacts` existed in both `DomesticViolence/Offences.lean` and `DomesticViolence/TransitionAndCommencement.lean`. The transition-specific structure and rule have been renamed to `Section21TransitionSavingsFacts` and `Section21TransitionSavingsRule`; the new regression examples were updated. Commits `521eb62d4c62d89e65f4cc994d728509782f9376` and `c4ff076a6927f970efdd420ca8fbc0203b610041` are directly on `main`. Exact-head CI run [51391861428](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51391861428) was queued at the time of this update; its result is pending.
+
+The audit reconfirmed that `WholeAct.lean`'s 35 component labels and subsection register are not a paragraph-level legal disposition ledger, and the 93 ActRule entries remain descriptive. B1 and B2 remain open. The next formalisation work is to map each exact statutory paragraph/subparagraph to source authority and version interval, legal effect, Lean implementation or reasoned non-mechanisable disposition, regression evidence and reviewer status; then reconcile all 93 ActRule records against that ledger. No Act-wide completion claim is made. A1/A3 source and commencement gates and independent South African legal review also remain open.
