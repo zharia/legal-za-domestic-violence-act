@@ -133,6 +133,32 @@ def Section11PublicationProhibited (f : Section11PublicationFacts) : Prop :=
       f.publicationOccurs ∧
       ¬ (f.bonaFideLawReport ∧ ¬ f.lawReportIdentifiesPartyOrWitness))
 
+
+/-- Section 11(2)(b): the discretionary court direction restricting
+publication of other information is available only in the interests of
+justice, and only to a court satisfying the section 1 definition. The
+absolute prohibition on identifying parties under s 11(2)(a) is separate. -/
+def Section11CourtRestrictionPermitted
+    (f : Section11PublicationFacts) : Prop :=
+  f.courtDirectionProhibitsOtherInformation → f.interestsOfJustice
+
+structure Section11CourtRestrictionDefinitionLink where
+  facts : Section11PublicationFacts
+  courtQualification : CourtQualification
+
+def Section11CourtRestrictionDefinitionLinkedPermitted
+    (link : Section11CourtRestrictionDefinitionLink) : Prop :=
+  Section11CourtRestrictionPermitted link.facts ∧
+    (link.facts.courtDirectionProhibitsOtherInformation →
+      IsDvaCourt link.courtQualification)
+
+theorem section11_discretionary_publication_direction_requires_defined_court
+    (link : Section11CourtRestrictionDefinitionLink)
+    (h : Section11CourtRestrictionDefinitionLinkedPermitted link)
+    (hDirection : link.facts.courtDirectionProhibitsOtherInformation) :
+    IsDvaCourt link.courtQualification :=
+  h.2 hDirection
+
 /-- Section 13(1)(a): service is immediate, at a listed place, in prescribed
 manner, by an authorised service actor. -/
 inductive Section13ServiceActor
