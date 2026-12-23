@@ -841,77 +841,73 @@ inductive Section5BSubsectionReference
   | subsection7
   deriving DecidableEq, Repr
 
-inductive Section5BSubsectionSubject
-  | providerInformationToCourt
-  | providerRemovalOrDisablingOrder
-  | providerNotificationToRespondent
+inductive Section15CostHeadTextualOperation
+  | informationProvision
+  | removalOrDisabling
   deriving DecidableEq, Repr
 
-def Section15CostHeadLiteralCrossReference
+inductive Section5BSubsectionOperation
+  | informationProvision
+  | removalOrDisabling
+  | respondentNotification
+  deriving DecidableEq, Repr
+
+def Section15CostHeadDescribedOperation
     (head : Section15MandatoryCostHead) :
-    Option Section5BSubsectionReference :=
+    Option Section15CostHeadTextualOperation :=
   match head with
   | .serviceOfProcess => none
-  | .obtainingInformationUnder5B1B => some .subsection1b
-  | .providingInformationReferencedTo5B6 => some .subsection6
-  | .removalReferencedTo5B7 => some .subsection7
+  | .obtainingInformationUnder5B1B => some .informationProvision
+  | .providingInformationReferencedTo5B6 => some .informationProvision
+  | .removalReferencedTo5B7 => some .removalOrDisabling
 
-def Section15CostHeadDescribedSubject
-    (head : Section15MandatoryCostHead) :
-    Option Section5BSubsectionSubject :=
-  match head with
-  | .serviceOfProcess => none
-  | .obtainingInformationUnder5B1B => some .providerInformationToCourt
-  | .providingInformationReferencedTo5B6 => some .providerInformationToCourt
-  | .removalReferencedTo5B7 => some .providerRemovalOrDisablingOrder
-
-def Section5BEnactedSubsectionSubject
+def Section5BSubsectionEnactedOperation
     (reference : Section5BSubsectionReference) :
-    Section5BSubsectionSubject :=
+    Section5BSubsectionOperation :=
   match reference with
-  | .subsection1b => .providerInformationToCourt
-  | .subsection6 => .providerRemovalOrDisablingOrder
-  | .subsection7 => .providerNotificationToRespondent
+  | .subsection1b => .informationProvision
+  | .subsection6 => .removalOrDisabling
+  | .subsection7 => .respondentNotification
 
-def Section15CostHeadReferenceMatchesDescribedSubject
+def Section15CostHeadReferenceMatchesDescribedOperation
     (head : Section15MandatoryCostHead) : Prop :=
   match Section15CostHeadLiteralCrossReference head,
-      Section15CostHeadDescribedSubject head with
-  | some reference, some describedSubject =>
-      Section5BEnactedSubsectionSubject reference = describedSubject
+      Section15CostHeadDescribedOperation head with
+  | some reference, some describedOperation =>
+      Section5BSubsectionEnactedOperation reference = describedOperation
   | none, none => True
   | _, _ => False
 
 theorem section15_2c_literal_reference_is_5b6_but_description_is_information :
     Section15CostHeadLiteralCrossReference
       .providingInformationReferencedTo5B6 = some .subsection6 ∧
-    Section15CostHeadDescribedSubject
-      .providingInformationReferencedTo5B6 = some .providerInformationToCourt ∧
-    Section5BEnactedSubsectionSubject .subsection6 =
-      .providerRemovalOrDisablingOrder := by
+    Section15CostHeadDescribedOperation
+      .providingInformationReferencedTo5B6 = some .informationProvision ∧
+    Section5BSubsectionEnactedOperation .subsection6 =
+      .removalOrDisabling := by
   decide
 
 theorem section15_2d_literal_reference_is_5b7_but_description_is_removal :
     Section15CostHeadLiteralCrossReference
       .removalReferencedTo5B7 = some .subsection7 ∧
-    Section15CostHeadDescribedSubject
-      .removalReferencedTo5B7 = some .providerRemovalOrDisablingOrder ∧
-    Section5BEnactedSubsectionSubject .subsection7 =
-      .providerNotificationToRespondent := by
+    Section15CostHeadDescribedOperation
+      .removalReferencedTo5B7 = some .removalOrDisabling ∧
+    Section5BSubsectionEnactedOperation .subsection7 =
+      .respondentNotification := by
   decide
 
 theorem section15_2c_reference_description_mismatch :
-    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+    ¬ Section15CostHeadReferenceMatchesDescribedOperation
       .providingInformationReferencedTo5B6 := by
   decide
 
 theorem section15_2d_reference_description_mismatch :
-    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+    ¬ Section15CostHeadReferenceMatchesDescribedOperation
       .removalReferencedTo5B7 := by
   decide
 
 theorem section15_2b_reference_matches_information_subject :
-    Section15CostHeadReferenceMatchesDescribedSubject
+    Section15CostHeadReferenceMatchesDescribedOperation
       .obtainingInformationUnder5B1B := by
   decide
 
