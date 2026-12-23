@@ -136,9 +136,9 @@
       "source_authority": "primary_official_source",
       "source_review_status": "source_text_checked",
       "reviewed_on": "2026-12-20",
-      "repository_evidence_path": "source/act14-2021-sections-19-to-28-amendment-audit.md",
-      "locator": "Act 14 of 2021 section 24, insertion of DVA sections 18A and 18B; Government Gazette 45824.",
-      "notes": "The repository's targeted Act 14 sections 19–28 audit identifies section 24 as the insertion authority and records the directive regimes. This source record establishes the statutory insertion and commencement link, but it is not a provision-specific exact-text Gazette collation; the site wording remains a secondary consolidated transcription pending that work."
+      "repository_evidence_path": "source/sections-18a-18b-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 24, insertion of DVA sections 18A and 18B; Government Gazette 45824, printed folios 58–60.",
+      "notes": "The provision-specific collation in source/sections-18a-18b-exact-gazette-collation.md checks the complete inserted wording against the official Gazette text layer and the current transcription, and records the correction of 'South African Police Services' to 'South African Police Service' in s 18B(2)(e). It relies on existing page-image coverage and does not claim fresh page-image inspection. This source record establishes the insertion authority; commencement is separately linked to Proclamation R.117."
     }
   ],
   "provisions": [
@@ -1206,8 +1206,8 @@
         "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "Act 14 of 2021 section 24 inserts DVA section 18A; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
-      "repository_evidence_path": "source/act14-2021-sections-19-to-28-amendment-audit.md",
+      "source_locator": "Act 14 of 2021 section 24 inserts DVA section 18A; GG 45824, printed folios 58–60; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/sections-18a-18b-exact-gazette-collation.md",
       "legal_operation": {
         "operation": "insert",
         "authority_source_id": "DVA-AA-14-2021-S24",
@@ -1219,12 +1219,12 @@
         "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "The insertion and commencement date are source-supported by Act 14 of 2021 section 24 and Proclamation R.117 of 2023. The site text remains a secondary consolidated transcription; this record does not certify exact Gazette text collation, later amendment history or current force."
+        "currentness_note": "The insertion wording has a bounded Gazette text-layer collation against the current transcription; the collation relies on existing page-image coverage and does not claim fresh page-image inspection. The insertion and commencement dates are source-supported. Later amendment history, current force and independent legal review are not certified."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "The Act 14 section 24 insertion authority and commencement are linked to primary instrument records; the displayed wording remains transcribed from the 3 April 2024 secondary consolidation.",
-        "No provision-specific exact Gazette text collation is recorded for this section in the current site corpus.",
+        "The complete inserted provision has a bounded text-layer collation against the official Gazette and current transcription in source/sections-18a-18b-exact-gazette-collation.md; no fresh page-image inspection is claimed.",
+        "The collation is bounded to the inserted provisions and does not certify every retained fragment of the principal Act or subsequent amendment history.",
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
@@ -1244,8 +1244,8 @@
         "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "Act 14 of 2021 section 24 inserts DVA section 18B; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
-      "repository_evidence_path": "source/act14-2021-sections-19-to-28-amendment-audit.md",
+      "source_locator": "Act 14 of 2021 section 24 inserts DVA section 18B; GG 45824, printed folios 58–60; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/sections-18a-18b-exact-gazette-collation.md",
       "legal_operation": {
         "operation": "insert",
         "authority_source_id": "DVA-AA-14-2021-S24",
@@ -1257,12 +1257,12 @@
         "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "The insertion and commencement date are source-supported by Act 14 of 2021 section 24 and Proclamation R.117 of 2023. The site text remains a secondary consolidated transcription; this record does not certify exact Gazette text collation, later amendment history or current force."
+        "currentness_note": "The insertion wording has a bounded Gazette text-layer collation against the current transcription; the collation relies on existing page-image coverage and does not claim fresh page-image inspection. The insertion and commencement dates are source-supported. Later amendment history, current force and independent legal review are not certified."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "The Act 14 section 24 insertion authority and commencement are linked to primary instrument records; the displayed wording remains transcribed from the 3 April 2024 secondary consolidation.",
-        "No provision-specific exact Gazette text collation is recorded for this section in the current site corpus.",
+        "The complete inserted provision has a bounded text-layer collation against the official Gazette and current transcription in source/sections-18a-18b-exact-gazette-collation.md; no fresh page-image inspection is claimed.",
+        "The collation is bounded to the inserted provisions and does not certify every retained fragment of the principal Act or subsequent amendment history.",
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
