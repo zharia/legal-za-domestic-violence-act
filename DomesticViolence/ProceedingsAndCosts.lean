@@ -336,6 +336,27 @@ def Section15MandatoryCostsDuty
       (f.section5B_7ReferencedCostsIncurred →
         f.section5B_7ReferencedCostsIncluded))
 
+
+/-- Section 15(2): the mandatory costs order is against the respondent
+named in the final protection order, not an uncorrelated respondent label. -/
+structure Section15MandatoryCostsRespondentLink where
+  facts : Section15MandatoryFinalOrderCosts
+  finalOrderRespondentIdentity : Person
+  costsOrderRespondentIdentity : Option Person
+
+def Section15MandatoryCostsRespondentLinkedCompliant
+    (link : Section15MandatoryCostsRespondentLink) : Prop :=
+  Section15MandatoryCostsDuty link.facts ∧
+    (link.facts.finalProtectionOrderIssued →
+      link.costsOrderRespondentIdentity = some link.finalOrderRespondentIdentity)
+
+theorem section15_mandatory_costs_order_targets_final_order_respondent
+    (link : Section15MandatoryCostsRespondentLink)
+    (h : Section15MandatoryCostsRespondentLinkedCompliant link)
+    (hFinal : link.facts.finalProtectionOrderIssued) :
+    link.costsOrderRespondentIdentity = some link.finalOrderRespondentIdentity :=
+  h.2 hFinal
+
 /-- Section 16: the appeal/review provisions contemplated in both the
 Magistrates' Courts Act and Superior Courts Act apply to proceedings under
 the DVA. This records statutory applicability, not that an appeal has
