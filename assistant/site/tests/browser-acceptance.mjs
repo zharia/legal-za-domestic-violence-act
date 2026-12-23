@@ -296,7 +296,7 @@ try {
     await page.locator("#detail").waitFor({ state: "visible" });
     detail = await page.locator("#detail-content").innerText();
     assert.match(detail, /DVA-116-1998-s8-6-v2023-04-14/);
-    assert.match(detail, /lay a charge/i);
+    assert.match(detail, /lay\\s+a charge/i);
     assert.doesNotMatch(detail, /lay a criminal charge/i);
     await scanAccessibility(page, "section 8 subsection detail history");
     await page.keyboard.press("Escape");
