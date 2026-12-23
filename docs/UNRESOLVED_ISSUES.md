@@ -221,3 +221,12 @@ The former gap between a response-period value and the service event has been ad
 **Resolved narrowly:** service completion as a precondition to the modelled response clock.
 
 **Still open under U-028:** the provider application and court-decision lifecycle is not yet fully correlated to the same direction/service record; the base component predicates remain independently expressible; ordinary-court-day arithmetic is not implemented; the downstream offence route must consume the service-linked clock; prescribed form/manner for the subsection (4) outcome notice needs explicit treatment; and the complete subsection/form/provider-list/service/costs scenario audit remains open. Exact-head CI passed in [run 51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for `475431e47e4b16b054d8600e7c1d5bb00305bc2a`.
+
+
+## U-028 follow-up — section 5B(11)(a) offence consumer linkage (23 December 2026)
+
+The service-linked response model now has a bounded s 5B(11)(a) failure-to-furnish route that projects into the existing s 17(3) provider/employee offence interface. It distinguishes the five-ordinary-court-day default from a valid further five-day extension and excludes a direction cancelled by the court or information already furnished.
+
+**Resolved narrowly:** model-level connection of completed service, response-period expiry and the s 5B(11)(a) offence branch.
+
+**Still open:** correlation of provider extension/cancellation applications and court decisions to the same direction/service record; evidence provenance for service and non-furnishing; ordinary-court-day arithmetic; equivalent semantic/scenario audits for s 5B(11)(b)–(d); prescribed-form/manner outcome notices under s 5B(4); and the wider U-028 source/form/provider-list/service/costs audit. The exact-head aggregate build passed for b6620db; the executable inventory was still running in workflow 51315251205 at documentation time.
