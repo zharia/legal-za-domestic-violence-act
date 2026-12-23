@@ -1468,7 +1468,8 @@ example (application : Section4AApplicationFacts)
   exact ⟨
     { id := 51, kind := .house, usedAsNaturalPersonResidence := True },
     rfl, True.intro,
-    { complainant := 11, respondent := 22, residenceId := 51,
+    { complainant := application.complainantIdentity,
+      respondent := application.respondentIdentity, residenceId := 51,
       shared := True, complainantUsesResidence := True,
       complainantExclusivePart := False },
     rfl, rfl, rfl, rfl, True.intro⟩
