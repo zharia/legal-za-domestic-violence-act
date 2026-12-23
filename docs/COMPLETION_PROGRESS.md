@@ -4620,3 +4620,8 @@ Code commits: 38f854a6884b2a51da2ae7fb818891a95da7e2bb (capacity model); 04df62a
 Exact-head Lean CI passed in [run 51354970097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354970097) for code head `04df62a5ab808621a7ee9e07f18f90ce2d430a25`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable inventory.
 
 Boundary: this closes the s 4(4) child-definition capacity link only. It does not model the full s 4(4) application process, s 4(3) representative-applicant rules, or the wider A5 52-term reconciliation and incorporated/historical definition versions.
+
+
+## A5 s 4(1) and s 4(4) documentation synchronization verification — 23 December 2026
+
+The combined source, traceability, checklist, unresolved-issue and README records for the s 4(1)(a) complainant link and s 4(4) child-capacity link were present on documentation head 0128553f8b1bd4d847800c2be1a434ab2084e9a0. The full Lean workflow passed in [run 51355428580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51355428580), including pinned Lean 4.19.0, whitespace and proof-hole checks, full 74-target build and executable inventory. The two code increments retain their own exact-head results: s 4(1)(a), run 51354414540; s 4(4), run 51354970097.
