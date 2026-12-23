@@ -303,12 +303,14 @@ alternative service route. -/
 structure Section13AlternativeServiceJudicialLink where
   facts : Section13AlternativeServiceFacts
   assessment : Section13AlternativeServiceAssessment
+  courtQualification : CourtQualification
 
 def Section13AlternativeServiceJudiciallyLinkedPermitted
     (link : Section13AlternativeServiceJudicialLink) : Prop :=
   Section13AlternativeServicePermitted link.facts ∧
     (link.facts.courtOrdersAlternativeService →
-      Section13AlternativeServiceAssessment.CourtDetermined link.assessment)
+      (Section13AlternativeServiceAssessment.CourtDetermined link.assessment ∧
+        IsDvaCourt link.courtQualification))
 
 theorem section13_alternative_service_requires_supported_court_finding
     (link : Section13AlternativeServiceJudicialLink)
