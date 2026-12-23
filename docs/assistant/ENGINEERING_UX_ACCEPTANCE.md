@@ -250,4 +250,4 @@ Acceptance requirements added:
 - vague or unrelated queries do not receive a falsely specific answer (including keyword-only “Protection order”, “Can I get an order?”, and unrelated breach/date/police questions);
 - Chromium checks the visible answer title and its child-route explanation.
 
-The matcher and tests are committed on `main`. Exact-head workflow [51272849051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51272849051) has passed unit and static validation; the full Chromium acceptance and deployment stages are still pending. This increment is not considered complete until that run finishes successfully.
+The matcher and tests are committed on `main`. Exact-head workflow [51272849051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51272849051) passed unit and static validation, all 19 Chromium acceptance checks, 12 accessibility states, reviewer-workbench browser acceptance, production asset provenance and deployment. Desktop readiness was 648.36 ms; exact search was 72.79 ms. The 10-case benchmark reported recall@1 1.0, MRR 1.0 and zero false positives.
