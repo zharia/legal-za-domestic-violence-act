@@ -8499,6 +8499,109 @@ example (f : Section18BVulnerablePersonServices)
       f.protectiveMannerForThoseComplainantsSpecified :=
   h
 
+/- Section 18B: all five qualified departmental issuers must contribute
+to the same joint directive set; a generic five-Boolean assertion is not
+enough to establish issuer identity or jointness. -/
+
+def section18bTestIssuer
+    (department : Section18BDepartment) (identity : Person) :
+    Section18BDepartmentalIssuerRecord :=
+  { department := department
+    directorGeneralIdentity := identity
+    issuingPersonIdentity := identity
+    qualifiesAsDirectorGeneralForDepartment := True
+    jointDirectiveSetIdentity := 1800
+    issuedAsPartOfJointDirectiveSet := True }
+
+def section18bTestJointIssuanceIdentityLink :
+    Section18BJointIssuanceIdentityLink :=
+  { lifecycleEvidence := {
+      healthDirectorGeneralIssued := True
+      socialDevelopmentDirectorGeneralIssued := True
+      basicEducationDirectorGeneralIssued := True
+      higherEducationAndTrainingDirectorGeneralIssued := True
+      communicationsAndDigitalTechnologiesDirectorGeneralIssued := True
+      allRequiredCabinetConsultationsCompleted := True
+      justiceDirectorGeneralConsulted := True
+      nationalDirectorPublicProsecutionsConsulted := True
+      sapsNationalCommissionerConsulted := True
+      publishedInGovernmentGazette := True
+      submittedToParliamentBeforeTakingEffect := True
+      effectiveDateEstablished := True
+      laterAmendmentOrWithdrawalChecked := True }
+    jointDirectiveSetIdentity := 1800
+    departmentalIssuers := [
+      section18bTestIssuer .health 1810,
+      section18bTestIssuer .socialDevelopment 1811,
+      section18bTestIssuer .basicEducation 1812,
+      section18bTestIssuer .higherEducationAndTraining 1813,
+      section18bTestIssuer .communicationsAndDigitalTechnologies 1814] }
+
+example : Section18BJointIssuanceIdentityLinkedCompliant
+    section18bTestJointIssuanceIdentityLink := by
+  simp [Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    section18BJointIssuingDepartments,
+    section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
+
+def section18bTestMissingDepartment :
+    Section18BJointIssuanceIdentityLink :=
+  { section18bTestJointIssuanceIdentityLink with
+    departmentalIssuers := [
+      section18bTestIssuer .health 1810,
+      section18bTestIssuer .socialDevelopment 1811,
+      section18bTestIssuer .basicEducation 1812,
+      section18bTestIssuer .higherEducationAndTraining 1813] }
+
+example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
+    section18bTestMissingDepartment := by
+  simp [Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    section18BJointIssuingDepartments,
+    section18bTestMissingDepartment, section18bTestJointIssuanceIdentityLink,
+    section18bTestIssuer]
+
+def section18bTestWrongDepartmentalIssuer :
+    Section18BJointIssuanceIdentityLink :=
+  { section18bTestJointIssuanceIdentityLink with
+    departmentalIssuers :=
+      (section18bTestJointIssuanceIdentityLink.departmentalIssuers.map
+        fun issuer =>
+          if issuer.department = .health then
+            { issuer with issuingPersonIdentity := 1899 }
+          else issuer) }
+
+example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
+    section18bTestWrongDepartmentalIssuer := by
+  simp [Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    section18bJointIssuingDepartments,
+    section18bTestWrongDepartmentalIssuer,
+    section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
+
+def section18bTestDifferentJointSet :
+    Section18BJointIssuanceIdentityLink :=
+  { section18bTestJointIssuanceIdentityLink with
+    departmentalIssuers :=
+      (section18bTestJointIssuanceIdentityLink.departmentalIssuers.map
+        fun issuer =>
+          if issuer.department = .health then
+            { issuer with jointDirectiveSetIdentity := 1801 }
+          else issuer) }
+
+example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
+    section18bTestDifferentJointSet := by
+  simp [Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    section18bJointIssuingDepartments,
+    section18bTestDifferentJointSet,
+    section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
+
+
 example (f : Section18BPublicEducation)
     (h : Section18BPublicEducationComplete f) :
     f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
