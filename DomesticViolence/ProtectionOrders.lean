@@ -26,6 +26,67 @@ def Section7ProhibitionPermitted (f : Section7ProhibitionFacts) : Prop :=
     f.prohibition = .enteringSpecifiedPartOfSharedResidence) →
     f.bestInterestsOfComplainant
 
+
+/-- Section 1 residence-definition evidence for the three s 7 prohibitions
+that name a residence. The relation record binds the place to the same
+complainant/respondent pair; a shared-residence prohibition requires the
+shared route, while the complainant-residence route requires the complainant's
+own residential use. -/
+structure Section7ResidenceDefinitionLink where
+  facts : Section7ProhibitionFacts
+  complainantIdentity : Person
+  respondentIdentity : Person
+  residenceEvidence : Option Residence
+  relationEvidence : Option ResidenceRelation
+
+def Section7SharedResidenceDefinitionLinked
+    (link : Section7ResidenceDefinitionLink) : Prop :=
+  ∃ residence, link.residenceEvidence = some residence ∧
+    IsDvaResidence residence ∧
+    ∃ relation, link.relationEvidence = some relation ∧
+      relation.residenceId = residence.id ∧
+      relation.complainant = link.complainantIdentity ∧
+      relation.respondent = link.respondentIdentity ∧
+      relation.shared
+
+def Section7ComplainantResidenceDefinitionLinked
+    (link : Section7ResidenceDefinitionLink) : Prop :=
+  ∃ residence, link.residenceEvidence = some residence ∧
+    IsDvaResidence residence ∧
+    ∃ relation, link.relationEvidence = some relation ∧
+      relation.residenceId = residence.id ∧
+      relation.complainant = link.complainantIdentity ∧
+      relation.complainantUsesResidence
+
+def Section7ResidenceDefinitionLinkedCompliant
+    (link : Section7ResidenceDefinitionLink) : Prop :=
+  Section7ProhibitionPermitted link.facts ∧
+    (match link.facts.prohibition with
+     | .enteringSharedResidence | .enteringSpecifiedPartOfSharedResidence =>
+         Section7SharedResidenceDefinitionLinked link
+     | .enteringComplainantResidence =>
+         Section7ComplainantResidenceDefinitionLinked link
+     | _ => True)
+
+theorem section7_shared_residence_prohibition_requires_defined_shared_place
+    (link : Section7ResidenceDefinitionLink)
+    (h : Section7ResidenceDefinitionLinkedCompliant link)
+    (hShared : link.facts.prohibition = .enteringSharedResidence ∨
+      link.facts.prohibition = .enteringSpecifiedPartOfSharedResidence) :
+    Section7SharedResidenceDefinitionLinked link := by
+  cases hProhibition : link.facts.prohibition <;>
+    simp [Section7ResidenceDefinitionLinkedCompliant, hProhibition] at h ⊢
+  · exact h.2
+  · exact h.2
+
+theorem section7_complainant_residence_prohibition_requires_defined_place
+    (link : Section7ResidenceDefinitionLink)
+    (h : Section7ResidenceDefinitionLinkedCompliant link)
+    (hComplainant : link.facts.prohibition = .enteringComplainantResidence) :
+    Section7ComplainantResidenceDefinitionLinked link := by
+  simp [Section7ResidenceDefinitionLinkedCompliant, hComplainant] at h
+  exact h.2
+
 /-- The two distinct communication objects named by s 7(1)(gA):
 an electronic communication, or a non-electronic communication made
 available under the order. The second route consumes the DVA's general
