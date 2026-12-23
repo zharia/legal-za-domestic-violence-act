@@ -288,6 +288,26 @@ function showProvision(provisionId) {
   detailContent.append(element("p", "metadata", provision.temporal_status.currentness_note));
   detailContent.append(element("pre", "provision-text", provision.text));
 
+  detailContent.append(element("h3", "", "Provision-specific source locator"));
+  detailContent.append(element("p", "metadata provision-source-locator",
+    provision.source_locator || "No provision-specific Gazette or instrument locator is recorded."));
+  const provisionEvidencePaths = (provision.repository_evidence_path || "").split(";").map(path => path.trim()).filter(Boolean);
+  if (provisionEvidencePaths.length) {
+    const evidenceLinks = element("ul", "source-evidence-links");
+    for (const path of provisionEvidencePaths) {
+      const item = element("li");
+      const link = element("a", "", "Open repository evidence: " + path);
+      link.href = "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/" + path.split("/").map(encodeURIComponent).join("/");
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      item.append(link);
+      evidenceLinks.append(item);
+    }
+    detailContent.append(evidenceLinks);
+  } else {
+    detailContent.append(element("p", "metadata", "No repository evidence path is recorded for this provision."));
+  }
+
   detailContent.append(element("h3", "", "Source instruments"));
   const declaredSourceIds = Array.isArray(provision.source_ids) ? provision.source_ids : [];
   const unresolvedSourceIds = declaredSourceIds.length - resolved.sources.length;
@@ -325,8 +345,18 @@ function showProvision(provisionId) {
         source.reviewed_on ? "Source reviewed: " + source.reviewed_on : null
       ].filter(Boolean).join(" · ") || "Publication and review dates are not recorded."));
       if (source.repository_evidence_path) {
-        item.append(element("p", "metadata source-evidence",
-          "Repository evidence reference: " + source.repository_evidence_path));
+        const evidencePaths = source.repository_evidence_path.split(";").map(path => path.trim()).filter(Boolean);
+        const evidenceLinks = element("ul", "source-evidence-links");
+        for (const path of evidencePaths) {
+          const evidenceItem = element("li");
+          const evidenceLink = element("a", "source-evidence", "Open repository evidence: " + path);
+          evidenceLink.href = "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/" + path.split("/").map(encodeURIComponent).join("/");
+          evidenceLink.target = "_blank";
+          evidenceLink.rel = "noopener noreferrer";
+          evidenceItem.append(evidenceLink);
+          evidenceLinks.append(evidenceItem);
+        }
+        item.append(evidenceLinks);
       }
       if (source.official_url) {
         const link = element("a", "", "Open recorded source");
