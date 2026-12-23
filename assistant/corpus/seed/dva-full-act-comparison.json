@@ -64,6 +64,21 @@
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "locator": "Complete 58-page consolidated comparison transcription; heading-level units",
       "notes": "Secondary comparison source used to provide complete searchable Act coverage. It is not a primary promulgated instrument or certified consolidation. The repository's A1 master collation remains open."
+    },
+    {
+      "id": "DVA-AA-14-2021-S26",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 26 insertion of DVA section 19A",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 26",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-19-19a-exact-gazette-collation.md",
+      "locator": "Printed folio 62, Act 14 of 2021 section 26; DVA section 19A insertion and section 28(2) publication commencement.",
+      "notes": "Provision-specific source record. The bounded collation reports that the Gazette text layer was checked and the inserted wording matches the working transcription. It expressly records that printed-page image inspection was not freshly performed in that tranche; this record does not claim image-level verification."
     }
   ],
   "provisions": [
@@ -1229,14 +1244,14 @@
       "provision_kind": "section",
       "text": "(1)  \n(a)   The directives referred to in sections 18A and 18B must be submitted to Parliament within  \n12 months from the date of assent of the Domestic Violence Amendment Act, 2021.  \n\n(b)   A Director-General who is in terms of section 18A or 18B, responsible for the issuing of  \ndirectives must, in the event of a failure to submit the directives to Parliament, within 12  \nmonths from the date of assent of the Domestic Violence Amendment Act, 2021, report  \nsuch failure and the reasons for such failure to Parliament before the end of the month  \n\nfollowing upon the month during which the 12-month period expires and thereafter at such  \nintervals as Parliament may determine.  \n\n(c)   The failure to submit the directives referred to in paragraph (a) to Parliament within 12  \nmonths from the date of assent of the Domestic Violence Amendment Act, 2021, does not  \naffect the validity of any such directives that are submitted to Parliament after the expiration  \nof the said period and thereafter issued.  \n\n(2)  \n(a)   The Minister must, in terms of section 19(2) submit regulations that are necessary or  \nrequired to be made for the proper implementation and administration of this Act to  \nParliament within 12 months from the date of assent of the Domestic Violence Amendment  \nAct, 2021.  \n\n(b)   The Minister must, in the event of a failure to submit the regulations referred to in  \nparagraph (a) to Parliament, within 12 months from the date of assent of the Domestic  \nViolence Amendment Act, 2021, report such failure and the reasons for such failure to  \nParliament before the end of the month following upon the month during which the 12-  \nmonth period expires and thereafter at such intervals as Parliament may determine.  \n\n(c)   The failure to submit the regulations referred to in paragraph (a) to Parliament within 12  \nmonths from the date of assent of the Domestic Violence Amendment Act, 2021, does not  \naffect the validity of any such regulations that are submitted to Parliament after the  \nexpiration of the said period and made thereafter.  ",
       "source_ids": [
-        "DVA-AA-14-2021",
+        "DVA-AA-14-2021-S26",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
       "source_locator": "Government Gazette 45824, printed folio 62; Act 14 of 2021 section 26 inserts DVA section 19A. Section 28(2) brings it into operation on publication, 28 January 2022.",
       "repository_evidence_path": "source/sections-19-19a-exact-gazette-collation.md",
       "legal_operation": {
         "operation": "insert",
-        "authority_source_id": "DVA-AA-14-2021",
+        "authority_source_id": "DVA-AA-14-2021-S26",
         "effective_from": "2022-01-28",
         "effective_from_status": "known"
       },
@@ -1433,8 +1448,8 @@
       "provision_id": "DVA-116-1998-s19A-v2022-01-28",
       "event_type": "publication_commencement",
       "effective_on": "2022-01-28",
-      "authority_source_id": "DVA-AA-14-2021",
-      "enacted_source_id": "DVA-AA-14-2021",
+      "authority_source_id": "DVA-AA-14-2021-S26",
+      "enacted_source_id": "DVA-AA-14-2021-S26",
       "description": "Act 14 of 2021 section 26 inserts DVA section 19A; section 28(2) brings it into operation on publication, 28 January 2022."
     }
   ]
