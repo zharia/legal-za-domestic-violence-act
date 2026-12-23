@@ -94,6 +94,55 @@ const ROUTES = [{
     "Write down the incidents in date order and retain relevant messages, records and witness details that may assist the application."
   ],
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
+, {
+  id: "domestic-violence-definition",
+  matches: /\\b(?:what (?:counts as|is) domestic violence|define domestic violence|meaning of domestic violence|examples of domestic violence)\\b/i,
+  title: "What counts as domestic violence?",
+  introduction: "The Act uses a broad definition. It covers specified forms of abuse and other conduct, but the DVA protection-order route also depends on the relationship between the complainant and respondent.",
+  sections: [
+    { title: "1. The Act lists several forms of abuse and harmful conduct", body: [
+      "Section 1 includes physical abuse, sexual abuse, emotional, verbal or psychological abuse, economic abuse, intimidation, harassment, sexual harassment, related-person abuse, spiritual abuse, damage to property, elder abuse, coercive behaviour, controlling behaviour and exposing a child to domestic violence.",
+      "The definition also addresses certain non-consensual entry into a complainant's residence, workplace or place of study where the parties do not share that place, and other intimidating, threatening, abusive, degrading, offensive or humiliating behaviour."
+    ], provisions: ["DVA-116-1998-s1"] },
+    { title: "2. The conduct must meet the definition's harm requirement", body: [
+      "The listed conduct is framed by the concluding requirement in section 1: it must harm the complainant or inspire the reasonable belief that harm may be caused to the complainant. The label alone does not decide whether particular facts meet the statutory definition."
+    ], provisions: ["DVA-116-1998-s1"] },
+    { title: "3. The DVA route depends on a domestic relationship", body: [
+      "Section 1 defines domestic relationship through several categories, including present or former marriage, certain cohabiting relationships, parenthood or parental responsibility, family relationships, engagement or dating relationships, and qualifying close relationships involving a shared residence.",
+      "The Act's complainant and respondent definitions connect the protection-order route to that domestic relationship. A person outside the definition may need to consider another legal route."
+    ], provisions: ["DVA-116-1998-s1", "DVA-116-1998-s4"] }
+  ],
+  nextSteps: [
+    "Identify the conduct and compare it with the categories and harm requirement in section 1.",
+    "Check the relationship against the statutory definition of domestic relationship.",
+    "If both appear relevant, read section 4 on applying for a protection order and seek help from the clerk of a court with jurisdiction."
+  ],
+  qualification: "This is a structured explanation of the repository's experimental comparison text, not a finding that particular conduct is domestic violence or that a protection order will be granted. The corpus is not independently legally reviewed or certified as current. Verify the operative law with a South African legal practitioner or court official."
+}, {
+  id: "protection-order-terms",
+  matches: /\\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say)|what can (?:the )?court (?:order|prohibit)|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide))\\b/i,
+  title: "What can a protection order include?",
+  introduction: "Section 7 describes prohibitions and additional conditions a court may include in a protection order. The terms depend on the statutory powers, the evidence and the circumstances of the case.",
+  sections: [
+    { title: "1. The order can prohibit domestic violence and specified conduct", body: [
+      "Section 7(1) allows the court to prohibit the respondent from committing or attempting domestic violence, or getting another person to do so. It also lists restrictions concerning entry into shared or specified residences, the complainant's residence, workplace or place of study, and disclosure of specified communications.",
+      "The court may also prohibit another act specified in the order. Some residence-related prohibitions have additional statutory conditions."
+    ], provisions: ["DVA-116-1998-s7"] },
+    { title: "2. The court may add conditions needed for safety and wellbeing", body: [
+      "Under section 7(2), the court may impose additional conditions it considers reasonably necessary for the complainant's protection, safety, health or wellbeing. The section gives examples, including seizure of a weapon under section 9 and police assistance when collecting personal property."
+    ], provisions: ["DVA-116-1998-s7", "DVA-116-1998-s9"] },
+    { title: "3. Other forms of relief may be available", body: [
+      "Section 7 also addresses rent or mortgage obligations in a specified shared-residence situation, emergency monetary relief, and matters concerning a child's contact with the respondent. It contains safeguards concerning disclosure of the complainant's or a related person's address and contact details.",
+      "These are powers the court may exercise under the section; they are not automatic terms in every protection order."
+    ], provisions: ["DVA-116-1998-s7"] }
+  ],
+  nextSteps: [
+    "Write down the specific conduct or risk that the order needs to address.",
+    "When applying under section 4, explain the protection sought and the facts supporting it.",
+    "Ask the clerk of the court or a legal practitioner about the relevant section 7 powers and any supporting evidence."
+  ],
+  qualification: "This is a general map of powers described in the repository's experimental comparison text. It does not predict which conditions a court will impose. The text is not independently legally reviewed or certified as current; verify the operative law and procedure before relying on it."
+}
 }];
 
 export function buildLegalGuidance(question, corpus) {
