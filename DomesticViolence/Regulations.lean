@@ -256,7 +256,97 @@ def IsOlderPersonUnderRegulations (sex : RegulatorySex) (age : Nat) : Prop :=
 /-- Regulation 1: electronic service channels are explicitly enumerated. -/
 inductive ElectronicServiceChannel
   | facsimile | email | sms | mms | socialMedia
+  | otherElectronicMedium
   deriving DecidableEq, Repr
+
+
+/-! Regulation 1(1) defined terms. The Gazette's “including” language is
+kept open where it is non-exhaustive; the official-language list is closed
+because the regulation enumerates all eleven languages. -/
+
+/-- Regulation 1(1): ICMS is the integrated case management system. -/
+inductive RegulationDefinedSystem
+  | integratedCaseManagementSystem
+  deriving DecidableEq, Repr
+
+def RegulationICMS : RegulationDefinedSystem :=
+  .integratedCaseManagementSystem
+
+/-- Regulation 1(1): the defined Act is Act 116 of 1998. -/
+inductive RegulationDefinedAct
+  | domesticViolenceAct116Of1998
+  deriving DecidableEq, Repr
+
+def RegulationTheAct : RegulationDefinedAct :=
+  .domesticViolenceAct116Of1998
+
+/-- Regulation 1(1): the prescribed official-language list. -/
+inductive RegulationOfficialLanguage
+  | sepedi | sesotho | setswana | siSwati | tshivenda | xitsonga
+  | afrikaans | english | isiNdebele | isiXhosa | isiZulu
+  deriving DecidableEq, Repr
+
+def regulationOfficialLanguages : List RegulationOfficialLanguage :=
+  [ .sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .itsonga,
+    .afrikaans, .english, .isiNdebele, .isiXhosa, .isiZulu ]
+
+theorem regulation_official_language_count :
+    regulationOfficialLanguages.length = 11 := by decide
+
+theorem every_regulation_official_language_is_listed
+    (language : RegulationOfficialLanguage) :
+    language ∈ regulationOfficialLanguages := by
+  cases language <;> simp [regulationOfficialLanguages]
+
+/-- Regulation 1(1): material interest includes an interest in any of the
+six listed dimensions of a person's wellbeing. The “includes” wording is
+not treated as a closed statutory definition. -/
+inductive RegulationMaterialInterestDimension
+  | economic | financial | physical | psychological | medical | emotional
+  | other
+  deriving DecidableEq, Repr
+
+structure RegulationMaterialInterest where
+  dimension : RegulationMaterialInterestDimension
+  interestInWellbeing : Prop
+
+def IsMaterialInterestUnderRegulation1
+    (interest : RegulationMaterialInterest) : Prop :=
+  interest.interestInWellbeing
+
+/-- Regulation 1(1): online portal requires a web-based platform specially
+designed as an entryway for a complainant or any other person to apply for
+a DVA protection order and access related information and documents. -/
+structure RegulationOnlinePortalFacts where
+  webBasedPlatform : Prop
+  speciallyDesignedForDVAAccess : Prop
+  complainantOrAnyPersonCanEnter : Prop
+  applicationForProtectionOrderAccessible : Prop
+  relatedInformationAccessible : Prop
+  relatedDocumentsAccessible : Prop
+
+def RegulationOnlinePortalCompliant
+    (portal : RegulationOnlinePortalFacts) : Prop :=
+  portal.webBasedPlatform ∧ portal.speciallyDesignedForDVAAccess ∧
+    portal.complainantOrAnyPersonCanEnter ∧
+    portal.applicationForProtectionOrderAccessible ∧
+    portal.relatedInformationAccessible ∧
+    portal.relatedDocumentsAccessible
+
+/-- Regulation 1(1): social media is an open class of internet-based
+technology/tools/forms through which users create online communities to
+share information, ideas, personal messages or other content. -/
+structure RegulationSocialMediaFacts where
+  internetBased : Prop
+  onlineTechnologyToolOrForm : Prop
+  usersCreateOnlineCommunities : Prop
+  supportsSharingInformationIdeasMessagesOrOtherContent : Prop
+
+def RegulationSocialMediaCompliant
+    (platform : RegulationSocialMediaFacts) : Prop :=
+  platform.internetBased ∧ platform.onlineTechnologyToolOrForm ∧
+    platform.usersCreateOnlineCommunities ∧
+    platform.supportsSharingInformationIdeasMessagesOrOtherContent
 
 /-- The 2025 amendment separates sensitive applicant identity particulars
 from the application served on the respondent. -/
