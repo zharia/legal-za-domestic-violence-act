@@ -22,13 +22,13 @@
 
 The same implementation file also contains a separate section 4A model:
 
-- The complainant and respondent must share a joint residence. The three statutory timing windows are distinct: simultaneous with the section 4 application; before final order/discharge where no interim order has issued; or while an interim/final order is in force.
+- The applicant must be the complainant and the complainant and respondent must share a joint residence. The three statutory timing windows are distinct: simultaneous with the section 4 application; before final order/discharge where no interim order has issued; or while an interim/final order is in force. The prescribed-form-and-manner condition applies only to the subsection (1)(b) route while an interim/final order is in force.
 - Filing is with the clerk or electronically to the court. Supporting affidavits from knowledgeable persons may accompany the application but are not made universally mandatory.
 - The clerk submits and the court considers the application as soon as reasonably possible. Additional evidence may be received and forms part of the record.
 - The discretionary notice-issuing gateway requires sworn/affirmed information supporting both reasonable grounds to believe the parties share a joint residence and reasonable grounds to suspect a threat to personal safety. Both are now represented as court-attributed assessments: `ReasonableBeliefAssessment.CourtDetermined` for joint residence and `ReasonableSuspicionAssessment.CourtDetermined` for the personal-safety threat.
-- Monitoring terms preserve a specified period and conditions, distinguish electronic contacts and residence visits, and require private access if the member is prevented from seeing the complainant. Force is not treated as mandatory: if force is used to overcome resistance, it must be reasonably necessary.
+- Monitoring terms preserve a specified period and conditions, distinguish electronic contacts and residence visits, and require private access if the member is prevented from seeing the complainant. Force is not treated as mandatory: if used to overcome resistance against entry, actual resistance and reasonable necessity are both required.
 - The notice is served on the station commander and respondent, while the electronic-contact annexure is withheld from the respondent.
-- Clerk notification of the outcome, certified-copy delivery on issue, separate notification after service/return, and repository records are separately represented. The certified-copy duty is not incorrectly conditioned on respondent service. At expiry, the station commander or delegate must file the prescribed report. The National Commissioner consultation/issuance duty is also represented.
+- `Section4ANoticeLifecycleFacts` connects the court's discretionary issue gateway to prescribed service, optional monitoring terms/execution, clerk notification/certified-copy/repository/return duties and the expiry report. It preserves the no-issue path: a satisfied gateway does not compel issue, and no notice/service records may be invented when the court declines.
 
 ## Important boundaries
 
@@ -37,8 +37,8 @@ The same implementation file also contains a separate section 4A model:
 - The section 4(5) reasonable belief is an explicit evidentiary input, not an automated finding by the model.
 - Supporting affidavits are permitted; section 4(6) does not make them a universal condition of a valid application.
 - The model does not determine which court has jurisdiction, whether a prescribed form is substantively complete, or whether the factual belief of harm is objectively justified. Those are external legal/factual determinations.
-- The section 4A model covers its principal statutory gateways and administration and now records the court as decision-maker for both open-textured grounds. It does not yet validate all prescribed form fields, implement every detailed SAPS national instruction, or decide whether the underlying factual standards are substantively justified.
+- The section 4A model covers its principal statutory gateways and the connected notice lifecycle, but does not validate every prescribed-form field or implement every detailed SAPS National Instruction. `Section4AClerkAdministrationFacts` also remains proposition-valued and is not yet tied to typed same-person evidence for the section 1 clerk qualification; the Whole-Act clerk link still consumes section 4A processing rather than the notice lifecycle.
 
 ## Verification
 
-The new module `DomesticViolence/Application.lean` is imported by the aggregate library and Main's verification entry point. Compile-time regression examples cover the ex parte/prescribed-process conditions, both clerk explanations, urgent consideration evidence, the permissive affidavit character and immediate submission. Exact-commit CI is required before this increment is accepted.
+The module `DomesticViolence/Application.lean` is imported by the aggregate library and Main's verification entry point. Compile-time regressions cover section 4 processing and the section 4A eligibility, route/form boundary, force/resistance, court gateway, service, clerk administration and connected notice lifecycle. Exact-head CI passed on code commit `12198e8cf1ed83f07cddd81698c6c669473f4573` in [run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544).
