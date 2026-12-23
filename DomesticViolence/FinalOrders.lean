@@ -204,6 +204,7 @@ structure Section6MandatoryExtensionNoticeFacts where
   complainantNotifiedOfExtendedDate : Prop
   respondentNotifiedOfExtendedDate : Prop
   noticeInPrescribedFormAndManner : Prop
+  notificationClerkIdentity : Nat
 
 def Section6MandatoryExtensionNoticeCompliant
     (f : Section6MandatoryExtensionNoticeFacts) : Prop :=
