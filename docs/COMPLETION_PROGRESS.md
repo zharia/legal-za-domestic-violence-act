@@ -4059,3 +4059,11 @@ Added a deterministic `court-jurisdiction` answer for ordinary questions such as
 
 Added unit coverage for each jurisdictional connection, the minimum-period rule and nationwide enforceability, plus Chromium acceptance for answer rendering, section 12 citation/full-provision navigation and accessibility. Commits: `f4357fe41cd93f8833030f3d8c8cc6a3152dbe30` (answer route), `94a58f37286f285bf21733c6759280f65a4685e6` (unit test), `b95d98d5d83696d2ad9dbeee6c15b52f9a24e431` (browser acceptance). Exact-head CI and deployment are pending.
 
+### Court-jurisdiction browser acceptance correction and deployment — 23 December 2026
+
+The first Chromium run for the jurisdiction answer reached the new answer but failed because the browser assertion expected the phrase “territorial connections” in a step heading, while the authored heading correctly reads “A court may have jurisdiction through either party or the events”. The answer content and the eight unit tests passed; this was a mismatch in the acceptance assertion. Updated the assertion to match the actual authored heading rather than changing the answer.
+
+Exact-head Pages workflow [run 51263203121](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51263203121) passed on `4a8443342a6defdc9d1d9e90bff7e0c2a232462f`. The complete legal-guidance unit suite passed all eight tests. Chromium passed all 15 acceptance checks, including the jurisdiction answer, full section 12 navigation, and accessibility; nine accessibility states were scanned with no reported violations. Production build, asset provenance, parity, retrieval benchmark, reviewer acceptance smoke test, artifact uploads and Pages deployment all succeeded.
+
+The jurisdiction answer is live alongside the breach answer at https://zharia.github.io/legal-za-domestic-violence-act/. Workflow evidence: [run 51263203121](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51263203121). Browser acceptance artifact: https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51263203121/artifacts/17632259715.
+
