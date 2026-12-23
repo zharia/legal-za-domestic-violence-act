@@ -32,3 +32,8 @@ The predicate now requires both:
 - respondent-notification time ≤ furnishing time + 48 hours.
 
 Verification adds a negative regression rejecting notification before furnishing. The model uses a shared relative-hour axis; it does not model calendar/time-zone conversion or prove the factual timestamps. Exact-head CI is pending.
+
+
+## Exact-head verification — section 5B(7) notification sequence (23 December 2026)
+
+The temporal-order refinement and its negative premature-notification regression passed the full pinned workflow, including `DomesticViolence.Verification` and the executable inventory, in [run 51312453409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312453409) on combined code/Verification head `7f81c9a7df1e08ef10574940bee6f22f16a9c067`. The preceding model-only commit's workflow failed because Verification still projected the former predicate shape; the subsequent Verification commit resolved that mismatch and passed. This intermediate failure remains recorded.
