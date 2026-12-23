@@ -3602,6 +3602,19 @@ example :
   decide
 
 
+/-- Section 17(3)'s enacted Gazette reference is recorded as s 5B(1)(a)-(d). -/
+example :
+    section17_3EnactedCrossReferences =
+      [.section5B_1_a, .section5B_1_b, .section5B_1_c, .section5B_1_d] :=
+  section17_3_enacted_reference_is_section5B_1
+
+/-- The offence-creating paragraphs are separately located at s 5B(11)(a)-(d);
+the model does not silently rewrite the s 17(3) reference. -/
+example :
+    section5BProviderOffenceReferences =
+      [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d] :=
+  section5B_provider_offences_are_section5B_11
+
 /-- Original s 17(1)(a) had a single five-year maximum, without the
 later first/repeat conviction distinction. -/
 example :
