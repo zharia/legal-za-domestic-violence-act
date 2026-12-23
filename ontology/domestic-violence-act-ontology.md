@@ -1008,3 +1008,7 @@ The clerk's duty to forward the certified final protection order and original wa
 ### Section 4A notice administration actor attribution
 
 The s 4A(6)–(11) notice lifecycle now records a clerk correlation identifier and section 1 clerk qualification. The Whole-Act link requires the identifier and qualification evidence to match the lifecycle administration record, and regressions preserve both appointed-clerk and appointed-assistant-clerk routes while rejecting an unappointed actor. The identifier is a model-level correlation token only; it does not authenticate a real person. The earlier s 4A(4) processing-to-notice same-person link and wider clerk-use reconciliation remain open.
+
+### Section 6 non-appearance return-date notice actors
+
+The model distinguishes the mandatory s 6(2A)(a) extension route from the discretionary s 6(2B)(a)–(b) route. Under s 6(2A), complainant absence triggers extension of the interim order and return date plus prescribed notice to the complainant; where both parties were absent, the respondent must also be notified. Under s 6(2B), the court may, after considering previously received evidence, set a new oral-evidence date or discharge the matter. Only the new-date outcome triggers prescribed notice to both parties. `Section6MandatoryExtensionClerkDefinitionLink` and `Section6DiscretionaryNewDateClerkDefinitionLink` require the responsible clerk to meet the section 1 qualification when the respective notice duty activates. Exact-head CI passed in run 51260201173.
