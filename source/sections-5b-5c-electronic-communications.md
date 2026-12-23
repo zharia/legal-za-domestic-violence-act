@@ -72,3 +72,12 @@ Added the providerInformedOfOutcomeInPrescribedManner field to Section5BProvider
 Code commits: d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74. Exact-head Lean workflow [51316065504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316065504) passed for code head 68cacad131def7e2afe794b5484cd82f6a2ced74, including pinned Lean setup, whitespace validation, proof-hole scan, aggregate build and executable inventory. Documentation head 714049394d53fe5b410322857eb3ec1d2ea44dbe also passed in [run 51316208005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316208005).
 
 **Residual:** this closes only the missing prescribed-manner limb. The same-direction correlation of application, additional evidence, decision outcome and cancellation/extension state remains open.
+
+
+## Section 15(2) cross-reference comparison — 23 December 2026
+
+The current s 5B numbering is:
+- **s 5B(6):** the protection-order-triggered provider order to remove or disable access to the electronic communication;
+- **s 5B(7):** the provider's electronic notification to the respondent within 48 hours after furnishing information to the court.
+
+Compare the s 15(2)(c) reference to “providing of the information referred to in section 5B(6)” and s 15(2)(d) reference to removal/disabling “contemplated in section 5B(7)”. The enacted s 15 references appear reversed relative to the subject matter of s 5B(6) and (7). The mismatch is recorded in source/section-15-exact-gazette-collation.md and U-076. The source text and model labels remain literal; no silent correction is made.
