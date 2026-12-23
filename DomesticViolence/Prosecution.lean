@@ -444,7 +444,7 @@ theorem section18_4_disciplinary_process_preserves_member_and_failure
       link.facts.allegedFailureOfNationalInstruction) :
     link.memberIdentity = link.disciplinaryMemberIdentity ∧
       link.failureIdentity = link.disciplinaryFailureIdentity :=
-  h.2.2 ⟨hMember, hAlleged, hObligation⟩
+  h.2.2 ⟨hMember, hAlleged⟩
 
 theorem section18_4_rejects_wrong_secretariat_member
     (link : Section18SAPSFailureIdentityLink)
@@ -460,13 +460,12 @@ theorem section18_4_rejects_wrong_disciplinary_failure
     (link : Section18SAPSFailureIdentityLink)
     (h : Section18SAPSFailureIdentityLinkedCompliant link)
     (hMember : link.facts.memberIsSAPS)
-    (hAlleged : link.facts.allegedFailure)
-    (hObligation : link.facts.failureOfActObligation ∨
-      link.facts.failureOfNationalInstruction)
+    (hAlleged : link.facts.allegedFailureOfActObligation ∨
+      link.facts.allegedFailureOfNationalInstruction)
     (hMismatch : link.failureIdentity ≠ link.disciplinaryFailureIdentity) :
     False :=
   hMismatch (section18_4_disciplinary_process_preserves_member_and_failure
-    link h hMember hAlleged hObligation).2
+    link h hMember hAlleged).2
 
 /- Section 18(5)(a)–(b): parliamentary submission of policies and instructions. -/
 
