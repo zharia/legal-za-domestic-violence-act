@@ -134,6 +134,13 @@ try {
     assert.ok(relatedText.some(value => /“domestic violence” means/i.test(value)), "the parent domestic-violence definition must be surfaced");
     assert.ok(relatedText.some(value => /“communication”/i.test(value)), "the communication cross-definition must be surfaced");
     assert.ok(await first.locator("mark.search-highlight").count() > 0, "matching term must be highlighted");
+    const resultMetadata = await first.locator(".metadata").allInnerTexts();
+    assert.ok(resultMetadata.some(value => /matched in provision text/i.test(value)),
+      "the result should explain where the match was found in plain language");
+    assert.ok(resultMetadata.some(value => /ranked by text similarity, not legal relevance/i.test(value)),
+      "ranking must be explained without presenting a raw score as legal relevance");
+    assert.ok(!resultMetadata.some(value => /retrieval score/i.test(value)),
+      "raw retrieval scores must not be exposed as if they were user-facing relevance");
     const clauseLabels = await first.locator(".match-passage.clause .passage-label").allInnerTexts();
     assert.ok(clauseLabels.some(label => /clause \(f\)/i.test(label)), "domestic violence definition clause (f) must be surfaced");
     assert.ok(clauseLabels.some(label => /clause \(a\)/i.test(label)), "third-party harassment relief clause must be surfaced");
