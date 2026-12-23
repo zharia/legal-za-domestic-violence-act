@@ -7359,6 +7359,80 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     hProtectionIdentity.trans hReportIdentity
   cases hImpossible
 
+/-! ## Section 11(2)(b) court-definition link verification -/
+
+/-- A defined Magistrates' Court may issue the additional publication
+restriction when it is in the interests of justice. -/
+example : Section11CourtRestrictionDefinitionLinkedPermitted
+    { facts := {
+        publicationMayIdentifyParty := False
+        publicationOccurs := False
+        courtDirectionProhibitsOtherInformation := True
+        interestsOfJustice := True
+        bonaFideLawReport := False
+        lawReportIdentifiesPartyOrWitness := False }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 7 } } := by
+  simp [Section11CourtRestrictionDefinitionLinkedPermitted,
+    Section11CourtRestrictionPermitted, IsDvaCourt]
+
+/-- A discretionary restriction is not available where the interests of
+justice condition is absent. -/
+example : ¬ Section11CourtRestrictionDefinitionLinkedPermitted
+    { facts := {
+        publicationMayIdentifyParty := False
+        publicationOccurs := False
+        courtDirectionProhibitsOtherInformation := True
+        interestsOfJustice := False
+        bonaFideLawReport := False
+        lawReportIdentifiesPartyOrWitness := False }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 7 } } := by
+  simp [Section11CourtRestrictionDefinitionLinkedPermitted,
+    Section11CourtRestrictionPermitted, IsDvaCourt]
+
+/-- A non-Magistrates' Court cannot exercise the DVA-specific additional
+publication-restriction power. -/
+example : ¬ Section11CourtRestrictionDefinitionLinkedPermitted
+    { facts := {
+        publicationMayIdentifyParty := False
+        publicationOccurs := False
+        courtDirectionProhibitsOtherInformation := True
+        interestsOfJustice := True
+        bonaFideLawReport := False
+        lawReportIdentifiesPartyOrWitness := False }
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 7 } } := by
+  simp [Section11CourtRestrictionDefinitionLinkedPermitted,
+    Section11CourtRestrictionPermitted, IsDvaCourt]
+
+/-- The unconditional identification prohibition is independent of the
+court's discretionary s 11(2)(b) direction power. -/
+example : Section11CourtRestrictionDefinitionLinkedPermitted
+    { facts := {
+        publicationMayIdentifyParty := True
+        publicationOccurs := True
+        courtDirectionProhibitsOtherInformation := False
+        interestsOfJustice := False
+        bonaFideLawReport := False
+        lawReportIdentifiesPartyOrWitness := False }
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := False
+        contemplatedByMagistratesCourtsAct := False
+        districtIdentity := 0 } } := by
+  simp [Section11CourtRestrictionDefinitionLinkedPermitted,
+    Section11CourtRestrictionPermitted, IsDvaCourt]
+
 /-! ## Section 12 verification:
 /-- Section 12 consumes the section 1 court definition and binds the
 qualified Magistrates' Court to the same district as the territorial test. -/
