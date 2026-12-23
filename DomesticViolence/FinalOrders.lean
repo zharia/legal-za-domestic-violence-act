@@ -191,4 +191,57 @@ theorem section6_appeal_alone_is_not_a_stay
   intro h
   exact hNoStay (h hAppeal)
 
+/-- Section 6(2A)(a): when the complainant is absent on the
+section 5(3) return date, the court must extend the interim order and return
+date. The clerk notifies the complainant, and also notifies the respondent
+when both parties were absent, in the prescribed form and manner. -/
+structure Section6MandatoryExtensionNoticeFacts where
+  complainantAppeared : Prop
+  respondentAppeared : Prop
+  interimOrderExtended : Prop
+  returnDateExtended : Prop
+  complainantNotifiedOfExtendedDate : Prop
+  respondentNotifiedOfExtendedDate : Prop
+  noticeInPrescribedFormAndManner : Prop
+
+def Section6MandatoryExtensionNoticeCompliant
+    (f : Section6MandatoryExtensionNoticeFacts) : Prop :=
+  ¬ f.complainantAppeared →
+    (f.interimOrderExtended ∧
+      f.returnDateExtended ∧
+      f.complainantNotifiedOfExtendedDate ∧
+      (¬ f.respondentAppeared → f.respondentNotifiedOfExtendedDate) ∧
+      f.noticeInPrescribedFormAndManner)
+
+/-- Section 6(2B)(a): after due consideration of previously received
+evidence, the court may set a new date for oral evidence or discharge the
+matter. The option type preserves the court's discretion not to exercise
+either power. -/
+inductive Section6NonAppearanceDisposition
+  | newReturnDateForOralEvidence
+  | matterDischarged
+  deriving DecidableEq, Repr
+
+/-- Section 6(2B)(b): the clerk's prescribed notice is required only when
+the court chooses the new-return-date branch, not when it discharges the
+matter or declines to exercise the subsection (2B) power. -/
+structure Section6DiscretionaryNewDateNoticeFacts where
+  complainantAppeared : Prop
+  respondentAppeared : Prop
+  disposition : Option Section6NonAppearanceDisposition
+  previouslyReceivedEvidenceConsidered : Prop
+  complainantNotifiedOfNewDate : Prop
+  respondentNotifiedOfNewDate : Prop
+  noticeInPrescribedFormAndManner : Prop
+
+def Section6DiscretionaryNewDateNoticeCompliant
+    (f : Section6DiscretionaryNewDateNoticeFacts) : Prop :=
+  (f.disposition.isSome →
+    (¬ f.complainantAppeared ∧
+      f.previouslyReceivedEvidenceConsidered)) ∧
+  (f.disposition = some .newReturnDateForOralEvidence →
+    (f.complainantNotifiedOfNewDate ∧
+      f.respondentNotifiedOfNewDate ∧
+      f.noticeInPrescribedFormAndManner))
+
 end DomesticViolenceAct
