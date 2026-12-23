@@ -9041,6 +9041,196 @@ end DomesticViolenceAct
 
 namespace DomesticViolenceAct
 
+/-! ## Section 19 — versioned regulation power and procedure regressions -/
+
+def section19TestOriginalFormPower : Section19VersionedRegulationScopeFacts :=
+  { regulationDate := ⟨2023,4,13⟩
+    ministerDesignation := .ministerOfJustice
+    subject := .original (.prescribedForm True) }
+
+example : Section19VersionedRegulationScopeWithinPower
+    section19TestOriginalFormPower := by
+  simp [Section19VersionedRegulationScopeWithinPower,
+    Section19OriginalRegulationSubjectWithinPower,
+    section19TestOriginalFormPower, LegalDateBefore]
+
+/-- The original s 19 power is not silently backdated with the 2021
+financial-assistance and legal-aid additions. -/
+example : ¬ Section19VersionedRegulationScopeWithinPower
+    { section19TestOriginalFormPower with
+      regulationDate := ⟨2023,4,14⟩ } := by
+  simp [Section19VersionedRegulationScopeWithinPower,
+    Section19OriginalRegulationSubjectWithinPower,
+    section19TestOriginalFormPower, LegalDateBefore]
+
+def section19TestWitnessFinancialAssistance :
+    Section19FinancialAssistanceScopeFacts :=
+  { recipient := .witnessAttendingProceedings
+    serviceUnderAct := False
+    lacksMeansToPayServiceFees := False
+    attendsProceedingsUnderAct := True }
+
+example : Section19FinancialAssistanceWithinPower
+    section19TestWitnessFinancialAssistance := by
+  simp [Section19FinancialAssistanceWithinPower,
+    section19TestWitnessFinancialAssistance]
+
+/-- A witness's attendance route has no invented means-test condition. -/
+example : Section19SubstitutedRegulationSubjectWithinPower
+    (.stateFinancialAssistance section19TestWitnessFinancialAssistance) := by
+  simp [Section19SubstitutedRegulationSubjectWithinPower,
+    Section19FinancialAssistanceWithinPower,
+    section19TestWitnessFinancialAssistance]
+
+def section19TestComplainantFinancialAssistance :
+    Section19FinancialAssistanceScopeFacts :=
+  { recipient := .complainantWithoutMeans
+    serviceUnderAct := True
+    lacksMeansToPayServiceFees := True
+    attendsProceedingsUnderAct := False }
+
+example : Section19FinancialAssistanceWithinPower
+    section19TestComplainantFinancialAssistance := by
+  simp [Section19FinancialAssistanceWithinPower,
+    section19TestComplainantFinancialAssistance]
+
+example : ¬ Section19FinancialAssistanceWithinPower
+    { section19TestComplainantFinancialAssistance with
+      lacksMeansToPayServiceFees := False } := by
+  simp [Section19FinancialAssistanceWithinPower,
+    section19TestComplainantFinancialAssistance]
+
+example : ¬ Section19FinancialAssistanceWithinPower
+    { section19TestWitnessFinancialAssistance with
+      attendsProceedingsUnderAct := False } := by
+  simp [Section19FinancialAssistanceWithinPower,
+    section19TestWitnessFinancialAssistance]
+
+def section19TestChildLegalAid : Section19LegalAidScopeFacts :=
+  { recipient := .child
+    appropriateCase := True
+    legalAidAtStateExpense := True
+    consultationWithLegalAidSouthAfrica := True
+    assistsWithProtectionOrderApplication := True }
+
+example : Section19LegalAidWithinPower section19TestChildLegalAid := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : Section19SubstitutedRegulationSubjectWithinPower
+    (.stateLegalAid section19TestChildLegalAid) := by
+  simp [Section19SubstitutedRegulationSubjectWithinPower,
+    Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestChildLegalAid with
+      consultationWithLegalAidSouthAfrica := False } := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestChildLegalAid with
+      assistsWithProtectionOrderApplication := False } := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+def section19TestAmendedWitnessPower : Section19VersionedRegulationScopeFacts :=
+  { regulationDate := ⟨2023,4,14⟩
+    ministerDesignation := .ministerUnderAct
+    subject := .substituted
+      (.stateFinancialAssistance section19TestWitnessFinancialAssistance) }
+
+example : Section19VersionedRegulationScopeWithinPower
+    section19TestAmendedWitnessPower := by
+  simp [Section19VersionedRegulationScopeWithinPower,
+    Section19SubstitutedRegulationSubjectWithinPower,
+    Section19FinancialAssistanceWithinPower,
+    section19TestAmendedWitnessPower,
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
+
+/-- The amended scope does not apply before its commencement date. -/
+example : ¬ Section19VersionedRegulationScopeWithinPower
+    { section19TestAmendedWitnessPower with
+      regulationDate := ⟨2023,4,13⟩ } := by
+  simp [Section19VersionedRegulationScopeWithinPower,
+    Section19SubstitutedRegulationSubjectWithinPower,
+    Section19FinancialAssistanceWithinPower,
+    section19TestAmendedWitnessPower,
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
+
+def section19TestOriginalProcedure : Section19VersionedRegulationProcedureFacts :=
+  { regulationDate := ⟨2023,4,13⟩
+    ministerDesignation := .ministerOfJustice
+    regulationMade := True
+    gazettePublicationOccurs := True
+    submittedToParliamentBeforeGazettePublication := True
+    mayResultInStateExpenditure := True
+    financeConsultationOffice := .ministerOfFinance
+    financeConsultationOccurredBeforeMaking := True }
+
+example : Section19VersionedRegulationProcedureCompliant
+    section19TestOriginalProcedure := by
+  simp [Section19VersionedRegulationProcedureCompliant,
+    section19TestOriginalProcedure, LegalDateBefore]
+
+def section19TestAmendedProcedure : Section19VersionedRegulationProcedureFacts :=
+  { regulationDate := ⟨2023,4,14⟩
+    ministerDesignation := .ministerUnderAct
+    regulationMade := True
+    gazettePublicationOccurs := True
+    submittedToParliamentBeforeGazettePublication := True
+    mayResultInStateExpenditure := True
+    financeConsultationOffice := .cabinetMemberResponsibleForFinance
+    financeConsultationOccurredBeforeMaking := True }
+
+example : Section19VersionedRegulationProcedureCompliant
+    section19TestAmendedProcedure := by
+  simp [Section19VersionedRegulationProcedureCompliant,
+    section19TestAmendedProcedure, LegalDateBefore]
+
+example : ¬ Section19VersionedRegulationProcedureCompliant
+    { section19TestAmendedProcedure with
+      submittedToParliamentBeforeGazettePublication := False } := by
+  simp [Section19VersionedRegulationProcedureCompliant,
+    section19TestAmendedProcedure, LegalDateBefore]
+
+/-- No Finance consultation is required by s 19(2)(b) if the regulation
+will not result in State expenditure. -/
+example : Section19VersionedRegulationProcedureCompliant
+    { section19TestAmendedProcedure with
+      gazettePublicationOccurs := False
+      submittedToParliamentBeforeGazettePublication := False
+      mayResultInStateExpenditure := False
+      financeConsultationOccurredBeforeMaking := False } := by
+  simp [Section19VersionedRegulationProcedureCompliant,
+    section19TestAmendedProcedure, LegalDateBefore]
+
+example : ¬ Section19RegulationOffenceCommitted
+    { regulationExpresslyCreatesOffence := False
+      personContravenesProvisionOrFailsToComply := True } := by
+  simp [Section19RegulationOffenceCommitted]
+
+example : ¬ Section19RegulationOffenceCommitted
+    { regulationExpresslyCreatesOffence := True
+      personContravenesProvisionOrFailsToComply := False } := by
+  simp [Section19RegulationOffenceCommitted]
+
+def section19TestRegulationOffencePenalty : Section19RegulationOffencePenaltyFacts :=
+  { offenceFacts := {
+      regulationExpresslyCreatesOffence := True
+      personContravenesProvisionOrFailsToComply := True }
+    imposedPenalty := ⟨12,true,true,false⟩ }
+
+example : Section19RegulationOffencePenaltyWithinCeiling
+    section19TestRegulationOffencePenalty := by
+  simp [Section19RegulationOffencePenaltyWithinCeiling,
+    Section19RegulationOffenceCommitted,
+    section19TestRegulationOffencePenalty]
+
+example : ¬ Section19RegulationOffencePenaltyWithinCeiling
+    { section19TestRegulationOffencePenalty with
+      imposedPenalty := ⟨13,true,true,false⟩ } := by
+  simp [Section19RegulationOffencePenaltyWithinCeiling,
+    Section19RegulationOffenceCommitted,
+    section19TestRegulationOffencePenalty]
+
 /-! ## Section 19A reporting regressions -/
 
 /-- The reporting office inventory and deadline gates are source-derived. -/
