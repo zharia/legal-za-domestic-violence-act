@@ -174,6 +174,75 @@ theorem section18_authority_requires_written_dpp_designation
   · exact hSenior.2
 
 
+/-! ## Section 18(1) — authorisation identity and written-designation continuity
+
+The DPP route and senior-member route must bind the prosecutor taking the
+action to the person who holds the relevant authority. For the senior-member
+route, the written designation must identify that same senior member and
+must originate from the same DPP whose statutory authority is invoked. -/
+
+structure Section18AuthorisationIdentityLink where
+  authorisation : Section18Authorisation
+  prosecutorIdentity : Person
+  dppIdentity : Person
+  designatedSeniorIdentity : Person
+  designationDPPIdentity : Person
+  designationSeniorIdentity : Person
+
+def Section18AuthorisationIdentityLinkedValid
+    (link : Section18AuthorisationIdentityLink) : Prop :=
+  link.authorisation.Valid ∧
+    (match link.authorisation.office with
+     | .directorOfPublicProsecutions =>
+         link.prosecutorIdentity = link.dppIdentity
+     | .seniorMemberDesignatedInWritingByDPP =>
+         link.prosecutorIdentity = link.designatedSeniorIdentity ∧
+           link.dppIdentity = link.designationDPPIdentity ∧
+           link.designatedSeniorIdentity = link.designationSeniorIdentity)
+
+theorem section18_1_dpp_authorisation_binds_same_prosecutor
+    (link : Section18AuthorisationIdentityLink)
+    (h : Section18AuthorisationIdentityLinkedValid link)
+    (hOffice : link.authorisation.office = .directorOfPublicProsecutions) :
+    link.prosecutorIdentity = link.dppIdentity := by
+  simpa [Section18AuthorisationIdentityLinkedValid, hOffice] using h.2
+
+theorem section18_1_senior_member_authorisation_binds_same_person_and_dpp
+    (link : Section18AuthorisationIdentityLink)
+    (h : Section18AuthorisationIdentityLinkedValid link)
+    (hOffice :
+      link.authorisation.office = .seniorMemberDesignatedInWritingByDPP) :
+    link.prosecutorIdentity = link.designatedSeniorIdentity ∧
+      link.dppIdentity = link.designationDPPIdentity ∧
+      link.designatedSeniorIdentity = link.designationSeniorIdentity := by
+  simpa [Section18AuthorisationIdentityLinkedValid, hOffice] using h.2
+
+theorem section18_1_rejects_substituted_designated_senior_member
+    (link : Section18AuthorisationIdentityLink)
+    (h : Section18AuthorisationIdentityLinkedValid link)
+    (hOffice :
+      link.authorisation.office = .seniorMemberDesignatedInWritingByDPP)
+    (hMismatch :
+      link.prosecutorIdentity ≠ link.designationSeniorIdentity) :
+    False :=
+  hMismatch
+    ((section18_1_senior_member_authorisation_binds_same_person_and_dpp
+      link h hOffice).1.trans
+        (section18_1_senior_member_authorisation_binds_same_person_and_dpp
+          link h hOffice).2.2)
+
+theorem section18_1_rejects_substituted_designating_dpp
+    (link : Section18AuthorisationIdentityLink)
+    (h : Section18AuthorisationIdentityLinkedValid link)
+    (hOffice :
+      link.authorisation.office = .seniorMemberDesignatedInWritingByDPP)
+    (hMismatch : link.dppIdentity ≠ link.designationDPPIdentity) :
+    False :=
+  hMismatch
+    (section18_1_senior_member_authorisation_binds_same_person_and_dpp
+      link h hOffice).2.1
+
+
 /-- Section 18(2) is an NDPP duty to determine policy and issue directives.
 Consultation with the Minister and prior consultation with the Directors of
 Public Prosecutions are separate mandatory conditions. This models the
