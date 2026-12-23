@@ -12,7 +12,7 @@
     "review":{"type":"object"},
     "criterion_results":{"type":"array","items":{"type":"object","required":["criterion_id","status"]}},
     "dimension_results":{"type":"array","items":{"type":"object","required":["dimension_id","score","assessment_status"],"properties":{"score":{"type":["number","null"],"minimum":0,"maximum":100}}}},
-    "critical_risk_triage":{"type":"object","required":["flags","human_disposition_required","critical_failure_status"]},
+    "critical_risk_triage":{"type":"object","required":["flags","human_disposition_required","human_disposition","critical_failure_status"]},
     "critical_failure":{"type":"object","required":["confirmed","rationale"],"properties":{"confirmed":{"type":"boolean"},"rationale":{"type":"string"}}},
     "scoring":{"type":"object","required":["status","score","maximum","critical_failure_override"],"properties":{"score":{"type":["number","null"]},"maximum":{"const":100}}},
     "reproducibility":{"type":"object"}
