@@ -209,6 +209,13 @@ Chromium acceptance now verifies that focus enters the provision heading, Escape
 **Commits:** app `7494bbaa2e962ed06a4786fa870d4c8f7bf02076`; browser acceptance `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5`.
 
 ### Verification status
-Workflow [51313082310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313082310), for browser-test commit `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5`, was cancelled before any job started. The current `main` head is documentation commit `94320cb5c5b56d44c713c09d56d3e86256fceb3e`; exact-head Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313159198) is pending in the Actions queue. Do not treat this increment as verified or deployed until validation/build, Chromium acceptance and Pages deployment are confirmed green.
+Workflow [51313082310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313082310), for browser-test commit `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5`, was cancelled before any job started. The follow-up exact-head Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313159198), on documentation head `94320cb5c5b56d44c713c09d56d3e86256fceb3e`, subsequently completed successfully: validation/build and deployment both passed.
 
 The change is confined to the public site and its browser acceptance. No Lean source, formalisation model, legal-source ledger or formalisation milestone was modified.
+### Exact-head verification result — 23 December 2026
+
+Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313159198) completed successfully for head `94320cb5c5b56d44c713c09d56d3e86256fceb3e`. Both `validate-and-build` and `deploy` jobs passed. The browser acceptance run exercised the new provision-reader focus behaviour, Escape close and focus restoration, and the explicit Close path; the containing exact-section/provision-reader acceptance check passed.
+
+Recorded results: 20 Chromium checks passed; 12 accessibility states exercised; desktop readiness 704.47 ms; exact section search 104.28 ms; all 14 cross-runtime parity requests passed; retrieval Recall@1 1.0 and MRR 1.0; reviewer-workbench acceptance passed across 400 cases. Browser-native, SLM-contract, production asset/provenance, artifact-upload and deployment steps all succeeded.
+
+The keyboard-navigation increment is now verified and deployed. The browser test and app commits remain `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5` and `7494bbaa2e962ed06a4786fa870d4c8f7bf02076`. No legal answer text, corpus data, retrieval ranking or Lean/formalisation artefacts were changed.
