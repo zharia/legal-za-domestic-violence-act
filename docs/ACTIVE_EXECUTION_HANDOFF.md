@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current main documentation head before this handoff refresh:** `e93058fad2714208ece0c7b8ccdf3c340715470b` (this handoff refresh is documentation-only). **Current verified code head:** `b5be079c43eab634a6ae69329b71a12f6f6bb96a`  
-**Exact-head CI for code:** [run 51425699968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51425699968) — completed, **success**, exact match to the verified code head. Subsequent commits are documentation-only.  
+**Current verified code head:** `229abc06062708004832e805651aef015d8a81b0`  
+**Exact-head CI for code:** [run 51431760701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51431760701) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -33,6 +33,14 @@ A descriptive `ActRule`, inventory row, candidate module pointer, passing parser
 - Distinguish statutory requirements from repository auditability conveniences. Do not promote evidence-record fields into statutory elements without textual authority.
 - Do not broaden the project into formalising unrelated Acts. Model external law only to the extent a DVA provision depends on a defined external qualification, process or instrument.
 - Keep all documentation current and make the next task explicit at the end of each handoff.
+
+## Latest verified increment — section 17(1)(d) temporal document routes
+
+Code head `229abc06062708004832e805651aef015d8a81b0`; exact-head full CI [51431760701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51431760701) passed, including the executable model inventory.
+
+`DomesticViolence/Offences.lean` now includes a versioned s 17(1)(d) predicate. The affidavit route applies from the Act 14/2021 general commencement date (14 April 2023); the declaration route added by Act 15/2023 s 19 is admitted only from its publication/commencement date (3 April 2024). Material falsity and wilfulness remain cumulative. Regressions cover the 14 April 2023 affidavit route, declaration-only rejection on 2 April 2024, declaration acceptance on 3 April 2024, and the bounded model's pre-14-April-2023 scope exclusion. The model deliberately does not restate the original pre-Act-14 paragraph.
+
+Source note: `source/section-17-1d-versioned-document-route-2026-12-23.md`. B2 AR-078 is marked partial pending authoritative B1 source-unit/version reconciliation and a separate disposition of the original historical wording. This increment does not close s 17 or the whole Act.
 
 ## 3. Exact current verified state
 
@@ -130,7 +138,7 @@ Recent operative increments recorded in the repository:
 
 Do not spend the next turn merely restating this handoff. First:
 
-1. Fetch current `main`, confirm it is still `dc0172f7a271eb1d2675cc1d71d848a068ab6273` or reconcile any later commits.
+1. Fetch current `main` and reconcile it with verified code head `229abc06062708004832e805651aef015d8a81b0`; the subsequent commits in this turn are documentation-only.
 2. Reconcile the stale “CI pending” entries for s 14 and s 15(1) in `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` against successful exact-head run 51424260633. Ensure the source notes also reflect verified status.
 3. Inspect the complete s 14 and s 15 Lean models and the 93-row B2 crosswalk. Check whether their crosswalk entries actually identify the correct rule rows and source units; correct only grounded errors.
 4. Then select the next highest-value uncovered operative subsection from the existing B2/gap audit. Prefer a provision with a short existing model and clear statutory trigger/actor/consequence, likely in ss 13–16, but choose based on the actual audit rather than guessing.
