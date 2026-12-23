@@ -937,3 +937,7 @@ Do not carry forward the overbroad status that all of ss 5A–5C lack textual co
 - **Acceptance caution:** the page-image comparison is a bounded source check, not A1 closure for the complete insertion/version evidence package.
 
 Evidence: `source/section-5-1a-exact-gazette-collation.md` and `source/section-5a-5c-gazette-page-image-collation.md`. The controlling master ledger has been corrected accordingly.
+
+### A1 update — s 5 printed folio 28 (23 December 2026)
+
+The p. 28 portion of substituted s 5 outside s 5(1A) has now received a bounded Gazette-to-current-text comparison: s 5(1), s 5(2) and s 5(3)–(9). See `source/section-5-2021-p28-exact-gazette-collation.md`. No substantive discrepancy was identified. Two typographic normalisations are logged for editorial disposition. Remove the p. 28 text comparison from the outstanding list; retain the integrated s 5 amendment/commencement/version evidence and Act-wide retained-text redline as open A1 work.
