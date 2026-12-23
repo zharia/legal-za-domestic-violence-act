@@ -27,14 +27,23 @@ def tokenize(value: str) -> list[str]:
 def section_reference(query: str) -> str | None:
     """Recognise explicit statutory references, never incidental numbers."""
     match = re.search(
-        r"(?:\b(?:sections?|ss?)\s*|§\s*)([0-9]+[a-z]?)(?:\([0-9]+[a-z]?\))*",
+        r"(?:\b(?:sections?|ss?)\s*|§\s*)([0-9]+[a-z]?(?:\([0-9]+[a-z]?\))*)",
         query,
         re.IGNORECASE,
     )
     if match:
         return match.group(1).lower()
-    bare = re.fullmatch(r"\s*([0-9]+[a-z]?)\s*", query, re.IGNORECASE)
+    bare = re.fullmatch(r"\s*([0-9]+[a-z]?(?:\([0-9]+[a-z]?\))*)\s*", query, re.IGNORECASE)
     return bare.group(1).lower() if bare else None
+
+
+def provision_reference_labels(provision: dict[str, Any]) -> set[str]:
+    labels: set[str] = set()
+    for segment in provision.get("provision_path", []):
+        match = re.match(r"\s*([0-9]+[a-z]?(?:\([0-9]+[a-z]?\))*)", segment, re.IGNORECASE)
+        if match:
+            labels.add(match.group(1).lower())
+    return labels
 
 
 def temporal_decision(provision: dict[str, Any], as_of: str | None) -> tuple[bool, str | None]:
@@ -194,9 +203,11 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
 
     if reference:
         for pid, provision in provisions.items():
-            path = tokenize(" ".join(provision["provision_path"]))
-            section_label = path[1] if path and path[0] == "section" and len(path) > 1 else (path[0] if path else "")
-            if section_label == reference:
+            if "(" in reference:
+                exact_reference = reference in provision_reference_labels(provision)
+            else:
+                exact_reference = provision["logical_id"].endswith(f"-s{reference}")
+            if exact_reference:
                 scores[pid] = scores.get(pid, 0.0) + 100.0
                 matched.setdefault(pid, set()).add("path")
                 explanations.setdefault(pid, []).append("exact-section-reference (+100.00)")
