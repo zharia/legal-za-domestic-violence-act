@@ -193,6 +193,21 @@ try {
     await scanAccessibility(page, "section 6A enacted-uncommenced provision detail");
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 4A");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /4A/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content .metadata").first().innerText(), /DVA-116-1998-s4A-v2023-04-14/);
+    assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2023-04-14.*known/i);
+    assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /printed pages 24 and 26/i);
+    assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source image checked/i);
+    assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
+    await scanAccessibility(page, "section 4A primary-source provision detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
