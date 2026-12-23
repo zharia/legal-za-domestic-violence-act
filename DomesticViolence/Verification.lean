@@ -6137,6 +6137,86 @@ example :
         complainantServedPersonallyByHand := False } := by
   simp [Section13SharedResidenceServiceCompliant]
 
+/-- Section 13(1)(c): an alternative-service order is linked to a
+supported finding made by the court itself. -/
+example : Section13AlternativeServiceJudiciallyLinkedPermitted
+    { facts := {
+        courtSatisfiedPrescribedServiceCannotBeEffected := True
+        courtOrdersAlternativeService := True
+        alternativeFormOrMannerSpecified := True }
+      assessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := False }
+        decisionMaker := .court
+        prescribedServiceCannotBeEffectedDetermined := True } } := by
+  simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
+    Section13AlternativeServicePermitted,
+    Section13AlternativeServiceAssessment.CourtDetermined,
+    OpenTexturedEvidenceBasis.Supported]
+
+/-- A service alternative cannot be ordered on a purported finding made by
+an applicant rather than the court. -/
+example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
+    { facts := {
+        courtSatisfiedPrescribedServiceCannotBeEffected := True
+        courtOrdersAlternativeService := True
+        alternativeFormOrMannerSpecified := True }
+      assessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := False }
+        decisionMaker := .applicant
+        prescribedServiceCannotBeEffectedDetermined := True } } := by
+  simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
+    Section13AlternativeServicePermitted,
+    Section13AlternativeServiceAssessment.CourtDetermined,
+    OpenTexturedEvidenceBasis.Supported]
+
+/-- The evidence basis cannot be empty merely because the court-order flag
+is asserted. -/
+example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
+    { facts := {
+        courtSatisfiedPrescribedServiceCannotBeEffected := True
+        courtOrdersAlternativeService := True
+        alternativeFormOrMannerSpecified := True }
+      assessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .court
+        prescribedServiceCannotBeEffectedDetermined := True } } := by
+  simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
+    Section13AlternativeServicePermitted,
+    Section13AlternativeServiceAssessment.CourtDetermined,
+    OpenTexturedEvidenceBasis.Supported]
+
+/-- If no alternative order is made, this link does not fabricate a court
+assessment or evidence precondition. -/
+example : Section13AlternativeServiceJudiciallyLinkedPermitted
+    { facts := {
+        courtSatisfiedPrescribedServiceCannotBeEffected := False
+        courtOrdersAlternativeService := False
+        alternativeFormOrMannerSpecified := False }
+      assessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .applicant
+        prescribedServiceCannotBeEffectedDetermined := False } } := by
+  simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
+    Section13AlternativeServicePermitted,
+    Section13AlternativeServiceAssessment.CourtDetermined,
+    OpenTexturedEvidenceBasis.Supported]
+
 /-- Section 13(1)(b): both personal-hand-service branches are tied
 to the same qualifying residence and same complainant/respondent pair. -/
 example : Section13SharedResidenceDefinitionLinkedCompliant
