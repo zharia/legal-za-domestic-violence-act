@@ -1,7 +1,7 @@
 # B2 ActRule-to-semantic-model crosswalk — 23 December 2026
 
 **Source catalogue:** `DomesticViolence/WholeAct.lean` — `wholeActRules` (93 entries).  
-**Source-unit worklist:** `b1-nested-source-unit-register-2026-12-23.md` (589 labelled candidates, 52 definition parents, 35 components) and `b1-preamble-and-schedule-source-units-2026-12-23.md`.  
+**Source-unit worklist:** `b1-nested-source-unit-register-2026-12-23.md` (589 labelled candidates, 52 definition parents, 35 components), `b1-preamble-and-schedule-source-units-2026-12-23.md`, and candidate join `b1-b2-candidate-source-unit-id-join-2026-12-23.md`.  
 **Status:** declaration-level mapping now covers AR-001–AR-093, with two explicitly partial rules (AR-004 and AR-006). The B1 source-unit ID join, element-by-element semantic audit and independent legal review remain open.
 
 ## 1. Current disposition
@@ -212,15 +212,17 @@ The descriptor column is copied from the exact `wholeActRules` row; the last quo
 | AR-092 | s 21 | `TransitionAndCommencement.lean`, `Verification.lean` | s 21: `TransitionAndCommencement.lean` — `section21RepealedProvisions`, `Section21SavedMatterClasses`, `Section21TransitionSavingsFacts`, `Section21TransitionSavingsRule`; proofs require predecessor-Act origin and pending-at-commencement status, and prove the five repeal targets/three savings classes distinct. Exact-head verification in run 51394740990 for the s 21/22 code head. |
 | AR-093 | s 22 | `TransitionAndCommencement.lean`, `Verification.lean` | s 22: `TransitionAndCommencement.lean` — `section22ShortTitle`, `Section22CommencementFacts`, `Section22CommencementAuthorised`; proofs require presidential proclamation, Gazette publication and identified date. Regressions in `Verification.lean` reject each missing gateway limb. Exact-head verification in run 51394740990 for the s 21/22 code head. |
 
-## 4. B1 source-unit join — still outstanding
+## 4. B1 source-unit ID join — candidate mapping generated; legal assessment outstanding
 
-The B1 nested source-unit register now has confirmed structural counts and provisional candidate parent paths, but the 93 ActRule anchors have **not yet been joined to exact B1 source-unit IDs**. The statutory anchor column above is only an anchor-level join. It must not be mistaken for a paragraph-level source trace.
+The new `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md` expands the 93 current ActRule anchors into **458 distinct candidate B1 source-unit IDs**. All 93 AR entries have at least one candidate ID; 19 candidate IDs are shared across more than one AR entry. The join records the source-unit IDs explicitly rather than relying only on section labels. It is generated from the current 3 April 2024 comparison transcription and the corrected B1 parent/child candidate paths.
+
+This is a material traceability increment, not legal closure. The candidate IDs remain snapshot locators; the B1 hierarchy has not yet been fully Gazette-validated, and the join does not prove semantic coverage. Section 1 definition parents, Preamble and Schedule unnumbered units remain in their separate source registers and require separate A5/B1 disposition.
 
 The next B1/B2 pass must:
-1. expand each rule anchor to the exact nested provision units it covers;
-2. identify units that support multiple ActRules and ActRules that span multiple units;
-3. assign effective-version intervals and source Gazette locators to each joined unit;
-4. identify unnumbered Preamble and Schedule units through their dedicated supplement;
+1. validate the parent/child hierarchy and each joined source unit against its controlling enacted instrument and version interval;
+2. identify units that support multiple ActRules and ActRules that span multiple units, resolving any false-positive or missing joins;
+3. assign Gazette folio/paragraph source locators and effective-version intervals to each joined unit;
+4. identify unnumbered Preamble, Arrangement and Schedule units through their dedicated supplement;
 5. compare each joined unit's legal-effect class with the Lean predicate, including actors, triggers, thresholds, exceptions, discretion, deadlines and consequences;
 6. mark each link as exact, partial, absent, non-mechanisable with reason, or awaiting legal review.
 
@@ -264,3 +266,8 @@ The new s 18(3)–(5) models and regressions passed exact-head CI [51402859086](
 ### Final declaration-map status — 23 December 2026
 
 AR-001–AR-093 now all have candidate declaration/proof mappings. AR-004 and AR-006 are no longer partial at the declaration/identity-link level: both now require matching report and reporter identities and have positive/negative/missing-key regressions. The new identity-link regression set passed exact-head CI in run 51407503998. The new s 18(3)–(5) and s 18A code increments passed exact-head CI in runs 51402859086 and 51403008586. This closes the declaration-level mapping worklist only; the exact B1 source-unit ID join, per-unit legal-effect reconciliation, and independent South African legal review remain open.
+
+
+### B1/B2 candidate source-unit ID join — 23 December 2026
+
+Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. All 93 ActRule anchors now have at least one candidate B1 source-unit ID; 458 distinct IDs are linked, with 19 IDs shared by multiple AR entries. The mapping is deliberately marked as a candidate join: source IDs remain snapshot locators, nested hierarchy and Gazette authority still require validation, and no semantic closure is inferred. Section 1 definition parents and unnumbered Preamble/Schedule units remain separate A5/B1 work.
