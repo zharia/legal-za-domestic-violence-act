@@ -145,3 +145,23 @@ The successful workflow still emits dependency/runtime warnings: the Actions run
 5. Keep the corpus limitations visible: experimental, not independently legally reviewed and not certified as current.
 
 This increment changes only the public GitHub Pages site, its browser acceptance tests and site-progress documentation.
+
+
+## First-person no-contact breach phrasing — 23 December 2026
+
+### Finding
+The existing section 8/17 breach route covered explicit formulations such as “the respondent breaches the order” and “my ex ignores the protection order”, but did not recognise a first-person description of repeated prohibited contact: “My ex keeps contacting me even though the order says no contact.” This is a meaningful query-intent gap because visitors commonly describe the conduct and the condition rather than use the legal term “breach”.
+
+### Change
+Extended the existing breach matcher to recognise first-person contact, messaging, calling or approaching by a partner/ex where the query also expressly identifies a no-contact condition or contact ban. The existing sections 8/17 answer is reused; no new answer route or statutory interpretation was added.
+
+The boundary is deliberate: “My ex keeps contacting me.” alone does not trigger the breach answer. The query must identify the order's no-contact restriction, avoiding an inference that unwanted contact necessarily contravenes an order whose terms are unknown.
+
+### Regression coverage and verification
+- Unit positive case: “My ex keeps contacting me even though the order says no contact.”
+- Unit negative case: “My ex keeps contacting me.” remains ordinary search.
+- Chromium acceptance exercises the positive first-person query and checks that the existing breach answer, arrest explanation and statutory route render.
+- Code commits: `5a8f612936f206627983ecb99199bb6e52023a2a` (matcher), `422dff3a2594ce9397a04ecb5219fb34d7c9b02d` (unit coverage), `04e29b0185d9d44ffcbbfba14bdd0cd50492cef4` (browser acceptance), `3ee8868bcf808e9f841caaecb0aa5456b3ccf6b0` (matcher escaping correction).
+- Exact-head Pages workflow: [51283684496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283684496), head `3ee8868bcf808e9f841caaecb0aa5456b3ccf6b0`. Status at documentation time: queued; final outcome must be checked before calling this increment verified or deployed.
+
+This remains a query-recognition change, not a determination that a particular act breached an actual order. The visitor journey remains deterministic and evidence-bounded; the experimental corpus is not independently legally reviewed or certified as current.
