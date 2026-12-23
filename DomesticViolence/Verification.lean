@@ -5636,8 +5636,11 @@ example :
 
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
-  unfold Section8BreachResponseCompliant
-  simp [OpenTexturedDecisionMaker, Section8HarmAssessmentOutcome]
+  change True → _
+  intro _
+  refine ⟨rfl, True.intro, True.intro, True.intro, True.intro, ?_⟩
+  change (¬ False ∧ True ∧ True ∧ True ∧ True ∧ True ∧ True ∧ True ∧ True)
+  simp
 
 /-- Section 8(4)(c) negative regression: handing over the prescribed
 notice without doing so immediately is not compliant. -/
@@ -9984,9 +9987,10 @@ example :
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
   intro hCompliant
+  change True → _ at hCompliant
   have hActor : OpenTexturedDecisionMaker.applicant =
       OpenTexturedDecisionMaker.sapsMember :=
-    (hCompliant True).1
+    (hCompliant True.intro).1
   cases hActor
 
 /-- Section 8(4): the arrest and written-notice fallback paths cannot both
