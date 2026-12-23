@@ -2680,6 +2680,114 @@ example (f : Section10VersionedOppositionFacts)
   section10_act14_opposition_rejects_missing_court_notice
     f hDate hOpposes hNoCourt
 
+/-- Section 10(1)(a): a complainant's application is linked to the
+complainant/respondent identities and court on the same issued final order. -/
+example :
+    let order : ProtectionOrder := {
+      id := 10
+      kind := .final
+      complainant := 1
+      respondent := 2
+      court := 3
+      terms := []
+      issued := True
+      respondentServed := True }
+    let link : Section10ApplicationOrderIdentityLink := {
+      application := {
+        applicant := .complainant
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      order := order
+      applicantIdentity := 1
+      otherPartyNoticeRecipient := some 2
+      courtNoticeRecipient := some 3 }
+    Section10ApplicationOrderIdentityLinkedCompliant link := by
+  simp [Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant]
+
+/-- Section 10(1)(a): a respondent applicant is linked to the respondent
+identity and the complainant is the other party receiving notice. -/
+example :
+    let order : ProtectionOrder := {
+      id := 11
+      kind := .final
+      complainant := 1
+      respondent := 2
+      court := 3
+      terms := []
+      issued := True
+      respondentServed := True }
+    let link : Section10ApplicationOrderIdentityLink := {
+      application := {
+        applicant := .respondent
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      order := order
+      applicantIdentity := 2
+      otherPartyNoticeRecipient := some 1
+      courtNoticeRecipient := some 3 }
+    Section10ApplicationOrderIdentityLinkedCompliant link := by
+  simp [Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant]
+
+/-- A notice sent to someone other than the other party to the final order
+does not satisfy s 10(1)(a). -/
+example :
+    let order : ProtectionOrder := {
+      id := 12
+      kind := .final
+      complainant := 1
+      respondent := 2
+      court := 3
+      terms := []
+      issued := True
+      respondentServed := True }
+    let link : Section10ApplicationOrderIdentityLink := {
+      application := {
+        applicant := .complainant
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      order := order
+      applicantIdentity := 1
+      otherPartyNoticeRecipient := some 99
+      courtNoticeRecipient := some 3 }
+    ¬ Section10ApplicationOrderIdentityLinkedCompliant link := by
+  simp [Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant]
+
+/-- An interim order is not a section 6 final protection order target for
+a section 10 variation/set-aside application. -/
+example :
+    let order : ProtectionOrder := {
+      id := 13
+      kind := .interim
+      complainant := 1
+      respondent := 2
+      court := 3
+      terms := []
+      issued := True
+      respondentServed := True }
+    let link : Section10ApplicationOrderIdentityLink := {
+      application := {
+        applicant := .respondent
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      order := order
+      applicantIdentity := 2
+      otherPartyNoticeRecipient := some 1
+      courtNoticeRecipient := some 3 }
+    ¬ Section10ApplicationOrderIdentityLinkedCompliant link := by
+  simp [Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant]
+
 /-- Section 10(2): a complainant's variation application must be free and
 voluntary before the court may grant it. -/
 example (f : Section10MeritsFacts)
