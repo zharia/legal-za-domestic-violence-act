@@ -12618,6 +12618,8 @@ example : section18TestS17Offence.Qualifies := by
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-- A Firearms Control Act category must be supported by the external
 section 1 FCA classification input. -/
 example : ¬
@@ -12659,3 +12661,6 @@ example : Section18AggravatingFacts.WeaponThreatEvidenceQualified
   simp [Section18AggravatingFacts.WeaponThreatEvidenceQualified,
     IsDvaWeapon]
 
+
+
+end DomesticViolenceAct
