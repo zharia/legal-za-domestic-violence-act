@@ -221,3 +221,8 @@ Search result cards display the number and recorded authority classes of linked 
 The provision reader presents each linked source's **authority classification** separately from its **source review status**. It also exposes the recorded locator, Gazette/publication and review dates, repository evidence reference and source URL where available. Missing classification, review status, locator or URL is stated neutrally; unresolved declared source IDs produce an explicit incomplete-evidence warning. These fields describe recorded provenance and review activity, not legal correctness or independent legal approval.
 
 Chromium acceptance checks the distinction between a primary-official source classification and its image-review status, as well as the exact locator and recorded source URL. This UI improvement does not certify the corpus as current or independently legally reviewed.
+
+
+## Provision-level source navigation
+
+The provision reader presents a provision-specific Gazette/instrument locator separately from the linked instrument records and makes recorded repository evidence paths directly navigable. Instrument-level evidence paths are also linked individually. Missing metadata remains explicit. These links expose existing corpus records; they do not certify source completeness, legal correctness or currentness.
