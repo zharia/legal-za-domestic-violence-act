@@ -36,7 +36,7 @@ The link does not treat a designation of one senior member as authority for a di
 
 ## Verification
 
-Exact-head full CI for this identity increment is pending. Record the successful code SHA and run before treating it as verified.
+Exact-head full CI passed [run 51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686) against code head `99d7dcaf90b3903a93f9582ad9e8a6613ae1b7ed`, including the DPP and senior-member identity cases, wrong-designation regressions, full Lean build and executable model inventory.
 
 ## Limits
 
