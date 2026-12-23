@@ -87,6 +87,51 @@ def Section10OutcomeAdministrationDuty
     (f.prescribedNoticeForwardedToComplainant ∧
       f.prescribedNoticeForwardedToRespondent)
 
+
+/-- Section 10(3): the clerk's notices must reach the complainant and
+respondent who are parties to the order that was varied or set aside. A
+generic assertion that notices were sent is insufficient if either
+recipient is a substituted person. -/
+structure Section10OutcomeNoticeRecipientLink where
+  administration : Section10OutcomeAdministration
+  orderComplainantIdentity : Person
+  orderRespondentIdentity : Person
+  complainantNoticeRecipient : Option Person
+  respondentNoticeRecipient : Option Person
+
+def Section10OutcomeNoticeRecipientsLinkedCompliant
+    (link : Section10OutcomeNoticeRecipientLink) : Prop :=
+  Section10OutcomeAdministrationDuty link.administration ∧
+    (link.administration.orderVariedOrSetAside →
+      (link.complainantNoticeRecipient = some link.orderComplainantIdentity ∧
+        link.respondentNoticeRecipient = some link.orderRespondentIdentity))
+
+theorem section10_outcome_notices_reach_both_order_parties
+    (link : Section10OutcomeNoticeRecipientLink)
+    (h : Section10OutcomeNoticeRecipientsLinkedCompliant link)
+    (hOrder : link.administration.orderVariedOrSetAside) :
+    link.complainantNoticeRecipient = some link.orderComplainantIdentity ∧
+      link.respondentNoticeRecipient = some link.orderRespondentIdentity :=
+  h.2 hOrder
+
+theorem section10_substituted_complainant_notice_recipient_rejected
+    (link : Section10OutcomeNoticeRecipientLink)
+    (hOrder : link.administration.orderVariedOrSetAside)
+    (hMismatch : link.complainantNoticeRecipient ≠ some link.orderComplainantIdentity) :
+    ¬ Section10OutcomeNoticeRecipientsLinkedCompliant link := by
+  intro h
+  exact hMismatch (section10_outcome_notices_reach_both_order_parties
+    link h hOrder).1
+
+theorem section10_substituted_respondent_notice_recipient_rejected
+    (link : Section10OutcomeNoticeRecipientLink)
+    (hOrder : link.administration.orderVariedOrSetAside)
+    (hMismatch : link.respondentNoticeRecipient ≠ some link.orderRespondentIdentity) :
+    ¬ Section10OutcomeNoticeRecipientsLinkedCompliant link := by
+  intro h
+  exact hMismatch (section10_outcome_notices_reach_both_order_parties
+    link h hOrder).2
+
 /-- Section 11(1): only the listed participants, up to three support
 persons per party, and persons permitted by the court may attend, subject
 to the court's interests-of-justice exclusion power. -/
