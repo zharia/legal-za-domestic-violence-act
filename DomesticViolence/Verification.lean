@@ -6747,6 +6747,46 @@ example (link : Section9FinalOrderClerkDefinitionLink)
 
 
 
+/- Section 2A(3): a matching report ID does not cure a mismatched
+functionary identity. -/
+example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
+    (hReportId : report.reportIdentity = some 101)
+    (hProtectionId : protection.reportIdentity = 101)
+    (hReporterId : report.reporterIdentity = some 7)
+    (hProtectionReporterId : protection.reporterIdentity = 8) :
+    ¬ Section2AReportingProtectionLinked ⟨report, protection⟩ := by
+  intro h
+  rcases h.2.1 with ⟨identity, hReport, hProtection⟩
+  have hSome : (some 7 : Option Nat) = some identity :=
+    hReporterId.symm.trans hReport
+  have hReportIdentity : identity = 7 :=
+    (Option.some.inj hSome).symm
+  have hProtectionIdentity : 8 = identity :=
+    hProtectionReporterId.symm.trans hProtection
+  have hImpossible : 8 = 7 :=
+    hProtectionIdentity.trans hReportIdentity
+  cases hImpossible
+
+/- Section 2B(3): a matching adult-report ID does not cure a mismatched
+adult-reporter identity. -/
+example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
+    (hReportId : report.reportIdentity = some 201)
+    (hProtectionId : protection.reportIdentity = 201)
+    (hReporterId : report.reporterIdentity = some 9)
+    (hProtectionReporterId : protection.reporterIdentity = 10) :
+    ¬ Section2BReportingProtectionLinked ⟨report, protection⟩ := by
+  intro h
+  rcases h.2.1 with ⟨identity, hReport, hProtection⟩
+  have hSome : (some 9 : Option Nat) = some identity :=
+    hReporterId.symm.trans hReport
+  have hReportIdentity : identity = 9 :=
+    (Option.some.inj hSome).symm
+  have hProtectionIdentity : 10 = identity :=
+    hProtectionReporterId.symm.trans hProtection
+  have hImpossible : 10 = 9 :=
+    hProtectionIdentity.trans hReportIdentity
+  cases hImpossible
+
 /-! ## Section 12 verification: each territorial gateway is alternative,
 zero-duration connections are not excluded, and national enforceability is
 separate from the granting court's territorial jurisdiction. -/
