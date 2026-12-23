@@ -119,8 +119,13 @@ try {
     assert.match(await sourceDetail.locator(".source-authority").first().innerText(), /Authority classification: Primary official source/i);
     assert.match(await sourceDetail.locator(".source-review").first().innerText(), /Source review status: source image checked/i,
       "authority and review status must be displayed as separate facts");
+    assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /GG 45824, printed page 18/i,
+      "the provision-specific Gazette locator must be visible separately from instrument metadata");
+    assert.equal(await page.locator("#detail-content > .source-evidence-links a").first().getAttribute("href"),
+      "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/source/sections-2a-2b-exact-gazette-collation.md",
+      "the provision-level evidence path must open the corresponding repository record");
     assert.match(await sourceDetail.locator(".source-locator").first().innerText(), /printed page 18/i,
-      "the exact source locator must be visible in the provision reader");
+      "the instrument-level source locator must remain visible");
     assert.equal(await sourceDetail.getByRole("link", { name: "Open recorded source" }).first().getAttribute("href"),
       "https://www.justice.gov.za/legislation/acts/2021-014.pdf");
     assert.match(await sourceDetail.innerText(), /Repository evidence reference:/i);
