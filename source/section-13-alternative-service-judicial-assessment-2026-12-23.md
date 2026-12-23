@@ -33,3 +33,8 @@ Its `CourtDetermined` predicate requires a court decision, the relevant determin
 ## 4. Limits
 
 The evidence fields are a formal representation of support/provenance, not a substitute for judicial evaluation or a finding about a real service attempt. The exact alternative form/manner, service execution and proof-of-service record remain separate. The model does not treat the court's power as a general alternative-service discretion detached from inability to effect prescribed service.
+
+
+## Additional section 1 court-definition link — 23 December 2026
+
+The judicial assessment link has since been strengthened: when an alternative-service order is made, the decision-maker must also satisfy the section 1 definition of “court” through `IsDvaCourt`. The qualification is conditional on the alternative order being exercised. The no-order boundary uses an unqualified court record and remains valid. Regressions reject a non-Magistrates' Court and preserve the no-order case. Exact-head CI passed [51422529786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422529786), code head `dc3b192a65081dfb1c0e34a2661c99535f5ec169`.
