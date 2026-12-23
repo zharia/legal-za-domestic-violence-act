@@ -66,6 +66,14 @@ B1 candidates for s 12(1)–(3) have been checked against Act 116/1998, GG 19537
 
 **Verified code head:** `94f1069d160de1b1c88b0107d0effa644dac8caa`. Exact-head full CI [51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612) passed, including executable model inventory.
 
+## Section 16 — source-versioned appeal/review references (23 December 2026)
+
+The original s 16 incorporated the Magistrates' Courts Act 1944 and Supreme Court Act 1959. Act 14/2021 s 21 substitutes the Superior Courts Act 2013 reference while retaining the Magistrates' Courts Act reference, effective 14 April 2023. Added `Section16VersionedAppealReviewFacts` and `Section16VersionedExternalProcedureInterface`; the historical and current reference sets are distinguished without importing external procedural rules. B1 candidate `DVA:component:s-16` is validated as an unnumbered section body against Act 116/1998 p.18 and Act14/2021 s21 p.54. B2 AR-074 remains partial pending full source/semantic review.
+
+Source note: `source/section-16-versioned-appeal-review-formalisation-2026-12-23.md`.
+
+**Verified code head:** `1661711995bbfad18b9e13a5e68b38e6a8be27cf`. Exact-head full CI [51443625486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51443625486) passed, including executable model inventory.
+
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
 The current Act 15/2023 model previously represented affidavit and declaration routes but did not constrain the declaration route by its 3 April 2024 commencement date. Added `Section17EffectiveDate`, `LegalDateBefore`, `LegalDateOnOrAfter` and `Section17FalseStatementVersionedOffenceCommitted` in `DomesticViolence/Offences.lean`. The versioned rule covers the Act 14/2021 affidavit-only version from 14 April 2023, then admits the declaration route only from 3 April 2024. Material falsity and wilfulness remain cumulative. The interface expressly does not purport to restate the original pre-14-April-2023 paragraph.
