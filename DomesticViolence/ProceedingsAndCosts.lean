@@ -79,6 +79,118 @@ def Section10OrderPermitted (f : Section10MeritsFacts) : Prop :=
         f.complainantApplicationFreeAndVoluntary))
 
 
+/-! ## Section 10(2) — historical and substituted versions
+
+Act 14 of 2021 s 16 substituted only subsections (1) and (2), effective
+14 April 2023. The original s 10(2) required good cause and retained the
+complainant free-and-voluntary proviso; the substituted subsection added
+material change and proper service as cumulative conditions. This model
+keeps the two legal versions distinct. -/
+
+structure Section10EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def Section10DateBefore
+    (left right : Section10EffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+structure Section10VersionedMeritsFacts where
+  conductDate : Section10EffectiveDate
+  applicant : Section10Applicant
+  goodCauseShown : Prop
+  materialChangeSinceOriginalOrder : Prop
+  properServiceOnRespondent : Prop
+  complainantApplicationFreeAndVoluntary : Prop
+  courtGrantsVariationOrSetAside : Prop
+
+def Section10VersionedOrderPermitted
+    (f : Section10VersionedMeritsFacts) : Prop :=
+  f.courtGrantsVariationOrSetAside →
+    if Section10DateBefore f.conductDate ⟨2023,4,14⟩ then
+      (f.goodCauseShown ∧
+        (f.applicant = .complainant →
+          f.complainantApplicationFreeAndVoluntary))
+    else
+      (f.materialChangeSinceOriginalOrder ∧ f.goodCauseShown ∧
+        f.properServiceOnRespondent ∧
+        (f.applicant = .complainant →
+          f.complainantApplicationFreeAndVoluntary))
+
+theorem section10_original_version_does_not_add_material_change_or_proper_service
+    (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hGoodCause : f.goodCauseShown)
+    (hComplainantVoluntary :
+      f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    Section10VersionedOrderPermitted f := by
+  have hBefore : Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  simp [Section10VersionedOrderPermitted, hGrant, hBefore,
+    hGoodCause, hComplainantVoluntary]
+
+theorem section10_substituted_version_requires_material_change_and_proper_service
+    (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hGoodCause : f.goodCauseShown)
+    (hMaterialChange : f.materialChangeSinceOriginalOrder)
+    (hProperService : f.properServiceOnRespondent)
+    (hComplainantVoluntary :
+      f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    Section10VersionedOrderPermitted f := by
+  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  simp [Section10VersionedOrderPermitted, hGrant, hNotBefore,
+    hMaterialChange, hGoodCause, hProperService, hComplainantVoluntary]
+
+theorem section10_original_version_rejects_missing_good_cause
+    (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hNoGoodCause : ¬ f.goodCauseShown)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    ¬ Section10VersionedOrderPermitted f := by
+  have hBefore : Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  simp [Section10VersionedOrderPermitted, hGrant, hBefore, hNoGoodCause]
+
+theorem section10_substituted_version_rejects_missing_proper_service
+    (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hNoProperService : ¬ f.properServiceOnRespondent)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    ¬ Section10VersionedOrderPermitted f := by
+  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  simp [Section10VersionedOrderPermitted, hGrant, hNotBefore, hNoProperService]
+
+theorem section10_substituted_version_rejects_missing_material_change
+    (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hNoMaterialChange : ¬ f.materialChangeSinceOriginalOrder)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    ¬ Section10VersionedOrderPermitted f := by
+  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold Section10DateBefore
+    rw [hDate]
+    decide
+  simp [Section10VersionedOrderPermitted, hGrant, hNotBefore,
+    hNoMaterialChange]
+
+
 /-- Section 10(1)-(2): the applicant role recorded on the prescribed
 application must be the same role used by the court's merits assessment.
 This prevents a respondent application from inheriting the complainant-only
