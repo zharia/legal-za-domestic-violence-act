@@ -220,21 +220,26 @@ test("protection-order breach question explains the police process and offence",
     "My ex keeps contacting me even though the order says no contact.",
   ]) {
     const answer = buildLegalGuidance(question, breachCorpus);
-  assert.ok(answer);
-  assert.equal(answer.id, "protection-order-breach");
-  assert.equal(answer.sections.length, 3);
-  assert.deepEqual(answer.evidence.map(item => item.logical_id), [
-    "DVA-116-1998-s8", "DVA-116-1998-s17"
-  ]);
-  assert.match(answer.sections[1].body.join(" "), /must immediately arrest/i);
-  assert.match(answer.sections[1].body.join(" "), /notice to appear/i);
-  assert.match(answer.sections[2].body.join(" "), /up to five years/i);
-  assert.match(answer.sections[2].body.join(" "), /up to 10 years/i);
-  assert.match(answer.sections[2].body.join(" "), /right to lay a charge/i);
-  assert.equal(answer.missingEvidence.length, 0);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "protection-order-breach");
+    assert.equal(answer.sections.length, 3);
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), [
+      "DVA-116-1998-s8", "DVA-116-1998-s17"
+    ]);
+    assert.match(answer.sections[1].body.join(" "), /must immediately arrest/i);
+    assert.match(answer.sections[1].body.join(" "), /notice to appear/i);
+    assert.match(answer.sections[2].body.join(" "), /up to five years/i);
+    assert.match(answer.sections[2].body.join(" "), /up to 10 years/i);
+    assert.match(answer.sections[2].body.join(" "), /right to lay a charge/i);
+    assert.equal(answer.missingEvidence.length, 0);
   }
-});
 
+  // Do not infer breach merely from unwanted contact: the order's terms matter.
+  assert.equal(
+    buildLegalGuidance("My ex keeps contacting me.", breachCorpus),
+    null,
+  );
+});
 test("court-jurisdiction question explains the alternative territorial connections", () => {
   const jurisdictionCorpus = { provisions: [
     ...corpus.provisions,
