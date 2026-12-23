@@ -542,3 +542,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **A1 source-control increment:** 35/35 current Act components now have source-operation/version crosswalk entries. Known defects and publication variances are consolidated in the [A1 discrepancy register](source/a1-consolidated-discrepancy-and-publication-variance-register-2026-12-23.md). A1 remains open for the explicitly listed unresolved source/currency items.
+
+
+**Official source refresh (23 December 2026):** the Government's DVA Act record still lists the same five principal-Act amending Acts; the 2026 R.7372 notice is a Regulations amendment, and s 6A still lacks verified commencement evidence. See [currency review](source/primary-act-currency-review-2026-12-23.md). A1/A3 remain open for the listed unresolved matters.
