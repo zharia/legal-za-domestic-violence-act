@@ -50,3 +50,10 @@ The first model represented the offence trigger as one generic “fails to atten
 - Verification now contains negative regressions rejecting an unbound attendee and a bound person for whom none of the four failures occurred.
 
 This narrows the offence predicate and makes the enacted alternatives auditable. It does not determine whether a person has a lawful excuse or decide factual guilt; s 5A(3) itself contains no “without sufficient cause” qualifier. Exact-head CI is required before this model change is treated as verified. The broader subpoena power's prescribed manner and all s 5A hearing scenarios remain for further review.
+
+
+## A5 refinement — section 5A(1) subpoena scope and manner (23 December 2026)
+
+The original subpoena predicate checked essentiality and issuance but did not make two express statutory limits visible: the power is exercised in proceedings under the Domestic Violence Act, and the subpoena must be caused to be issued in the prescribed manner. Added both conditions to `Section5ASubpoenaFacts` and `Section5ASubpoenaPermitted`. Verification now projects both requirements and includes negative regressions rejecting (i) a subpoena outside DVA proceedings and (ii) a subpoena not issued in the prescribed manner.
+
+The predicate continues to treat essentiality to a just decision as an explicit court assessment, not an automated merits conclusion. The model does not prescribe the content of the procedural rules beyond the statutory cross-reference.
