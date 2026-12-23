@@ -10,6 +10,8 @@ const corpus = { provisions: [
   { id: "s6", logical_id: "DVA-116-1998-s6", heading: "Final order", provision_path: ["6. Final"], legal_review_status: "not_independently_reviewed", temporal_status: { currentness_note: "Uncertified" } },
   { id: "s7", logical_id: "DVA-116-1998-s7", heading: "Court powers", provision_path: ["7. Powers"], legal_review_status: "not_independently_reviewed", temporal_status: { currentness_note: "Uncertified" } },
   { id: "s8", logical_id: "DVA-116-1998-s8", heading: "Warrant", provision_path: ["8. Warrant"], legal_review_status: "not_independently_reviewed", temporal_status: { currentness_note: "Uncertified" } },
+  { id: "s13", logical_id: "DVA-116-1998-s13", heading: "Service of documents", provision_path: ["13. Service"], legal_review_status: "not_independently_reviewed", temporal_status: { currentness_note: "Uncertified" } },
+  { id: "s14", logical_id: "DVA-116-1998-s14", heading: "Legal representation", provision_path: ["14. Legal representation"], legal_review_status: "not_independently_reviewed", temporal_status: { currentness_note: "Uncertified" } },
 ] };
 
 test("natural-language harassment question assembles the connected legal route", () => {
@@ -21,6 +23,31 @@ test("natural-language harassment question assembles the connected legal route",
   assert.match(answer.qualification, /independent legal review/i);
 });
 
+
+test("respondent notice question explains both section 5 service routes and the return-date procedure", () => {
+  for (const question of [
+    "What do I do if I receive a notice to respond to a protection order?",
+    "I have been served with a notice to show cause about a protection order. What should I do?",
+    "How do I oppose a protection order?",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer);
+    assert.equal(answer.id, "respondent-received-protection-order-notice");
+    assert.equal(answer.sections.length, 4);
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), [
+      "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s13", "DVA-116-1998-s14"
+    ]);
+    const text = answer.sections.flatMap(section => section.body).join(" ");
+    assert.match(text, /no interim order/i);
+    assert.match(text, /interim protection order/i);
+    assert.match(text, /return date/i);
+    assert.match(text, /not less than 10 days after service/i);
+    assert.match(text, /not a universal 10-day filing deadline/i);
+    assert.match(text, /balance of probabilities/i);
+    assert.match(text, /takes effect when its existence and content have been served/i);
+    assert.equal(answer.missingEvidence.length, 0);
+  }
+});
 
 test("protection-order application question assembles a practical, source-linked route", () => {
   const answer = buildLegalGuidance("How do I apply for a protection order?", corpus);
