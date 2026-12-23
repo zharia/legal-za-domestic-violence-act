@@ -6855,6 +6855,56 @@ example (link : Section9FinalOrderClerkDefinitionLink)
   hMismatch ((h.2 hFinal).1)
 
 
+
+/-! ## Section 12 verification: each territorial gateway is alternative,
+zero-duration connections are not excluded, and national enforceability is
+separate from the granting court's territorial jurisdiction. -/
+
+example (basis : Section12TerritorialBasis)
+    (party : Section12ConnectedParty) :
+    Section12HasTerritorialJurisdiction
+      { courtArea := 7
+        territorialConnections := [
+          { party := party, basis := basis, area := 7, durationDays := 0 }]
+        causeOfActionArea := 9 } := by
+  simp [Section12HasTerritorialJurisdiction]
+
+example :
+    Section12HasTerritorialJurisdiction
+      { courtArea := 7
+        territorialConnections := []
+        causeOfActionArea := 7 } := by
+  simp [Section12HasTerritorialJurisdiction]
+
+example :
+    ¬ Section12HasTerritorialJurisdiction
+      { courtArea := 7
+        territorialConnections := [
+          { party := .complainant, basis := .residenceTemporary,
+            area := 6, durationDays := 90 }]
+        causeOfActionArea := 8 } := by
+  simp [Section12HasTerritorialJurisdiction]
+
+example (f : Section12JurisdictionFacts)
+    (connection : Section12TerritorialConnection)
+    (hMember : connection ∈ f.territorialConnections)
+    (hZero : connection.durationDays = 0)
+    (hArea : connection.area = f.courtArea) :
+    Section12HasTerritorialJurisdiction f :=
+  section12_no_minimum_period f connection hMember hZero hArea
+
+example (f : Section12NationalEnforceabilityFacts)
+    (h : Section12NationalEnforceabilityDuty f)
+    (hGranted : f.protectionOrderGrantedUnderAct) :
+    f.enforceableThroughoutRepublic :=
+  section12_order_is_nationally_enforceable f h hGranted
+
+example :
+    ¬ Section12NationalEnforceabilityDuty
+      { protectionOrderGrantedUnderAct := True
+        enforceableThroughoutRepublic := False } := by
+  simp [Section12NationalEnforceabilityDuty]
+
 end DomesticViolenceAct
 
 
