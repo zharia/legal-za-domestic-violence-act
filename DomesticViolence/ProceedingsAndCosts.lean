@@ -154,6 +154,26 @@ theorem section13_residence_service_requires_defined_residence
       IsDvaResidence residence :=
   h.2.2.2 hResidence
 
+
+/-- Section 13(1)(a): service must reach the very person affected by the
+document. This identity link keeps the intended recipient distinct from the
+actor, place and document-prescribed-manner conditions. -/
+structure Section13ServiceRecipientIdentityLink where
+  service : Section13ServiceFacts
+  personAffectedIdentity : Person
+  servedPersonIdentity : Option Person
+
+def Section13ServiceRecipientIdentityLinkedCompliant
+    (link : Section13ServiceRecipientIdentityLink) : Prop :=
+  Section13ServiceCompliant link.service ∧
+    link.servedPersonIdentity = some link.personAffectedIdentity
+
+theorem section13_service_requires_same_affected_recipient
+    (link : Section13ServiceRecipientIdentityLink)
+    (h : Section13ServiceRecipientIdentityLinkedCompliant link) :
+    link.servedPersonIdentity = some link.personAffectedIdentity :=
+  h.2
+
 /-- Section 13(1)(b): when parties share a residence, specified respondent
 and complainant document sets must be served personally by hand. -/
 structure Section13SharedResidenceService where
