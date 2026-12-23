@@ -84,6 +84,8 @@ relationship exists. These explicit factual propositions represent the
 route-specific legal facts, with the close-relationship assessment retained
 as a court evaluation rather than a numeric formula. -/
 structure DomesticRelationshipEvidence where
+  complainantIdentity : Person := 0
+  respondentIdentity : Person := 0
   route : DomesticRelationshipRoute
   marriedUnderLawCustomOrReligion : Prop
   cohabitedInNatureOfMarriage : Prop
@@ -595,8 +597,33 @@ structure ResidenceRelation where
   respondent : Person
   residenceId : Nat := 0
   shared : Prop
+  sharedOrFormerlyShared : Prop := False
   complainantUsesResidence : Prop := False
   complainantExclusivePart : Prop
+
+/-- Section 1 domestic-relationship route (f) uses the defined term
+"residence". The close-relationship route is linked to a qualifying place
+and a same-party shared-or-formerly-shared relation. Other relationship
+routes do not acquire a residence requirement. -/
+structure DomesticRelationshipResidenceDefinitionLink where
+  evidence : DomesticRelationshipEvidence
+  residenceEvidence : Option Residence
+  relationEvidence : Option ResidenceRelation
+
+def DomesticRelationshipResidenceDefinitionLinked
+    (link : DomesticRelationshipResidenceDefinitionLink) : Prop :=
+  DomesticRelationshipEstablished link.evidence ∧
+    (match link.evidence.route with
+     | .closeRelationshipAndSharedResidence =>
+         ∃ residence, link.residenceEvidence = some residence ∧
+           IsDvaResidence residence ∧
+           ∃ relation, link.relationEvidence = some relation ∧
+             relation.residenceId = residence.id ∧
+             relation.complainant = link.evidence.complainantIdentity ∧
+             relation.respondent = link.evidence.respondentIdentity ∧
+             relation.sharedOrFormerlyShared
+     | _ => True)
+
 
 inductive PropertyInterest
   | ownership
