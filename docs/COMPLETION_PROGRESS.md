@@ -4986,3 +4986,8 @@ Added `Section15MandatoryCostsRespondentLink` so the mandatory costs order recip
 ### Section 15(2) ↔ section 5B cross-reference anomaly — 23 December 2026
 
 Source reconciliation identified an apparent internal numbering mismatch in the enacted Act 14/2021 text: s 15(2)(c) references s 5B(6) for providing information, while s 15(2)(d) references s 5B(7) for removal/disabling; the inserted s 5B(6) is the removal order and s 5B(7) is respondent notification. The model preserves literal references. Added U-076 and DEC-032; independent legal interpretation remains open. No transcription or legal text was silently corrected.
+
+
+### Section 10(1)–(2) applicant-role consistency — 23 December 2026
+
+Added Section10ApplicationMeritsLink to ensure the applicant role recorded on the written application is the same role used by the court's merits assessment. The complainant-only free-and-voluntary proviso therefore follows the actual application role. Positive complainant/respondent and mismatched-role regressions passed exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812).
