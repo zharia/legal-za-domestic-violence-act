@@ -123,3 +123,8 @@ The earlier audit relied on extracted Gazette text for this tranche. That limita
 No additional transcription defect was identified in this targeted visual pass. In particular, the image review corroborates rather than changes the prior lineage conclusions: Act 55 s 19 inserted former s 5(1A); Act 14 s 9 expressly substitutes the whole section 5, displacing that former subsection; Act 14 s 11 substitutes the whole section 6 and separates the two respondent non-appearance routes.
 
 **Coverage qualification:** the selected images verify the cited operative replacement/insertion pages; this is not a claim that every page of the Act 14/2021 ss 8–10 insertions (including every line of ss 4A and 5A–5C) has been independently inspected. The whole-Act retained-text redline, all transitional/savings effects and discrepancy disposition remain open under A1/A2. No Lean declarations, ontology entries or tests changed.
+
+
+## A1 provision-level closure refinement — 23 December 2026
+
+The grouped ss 4–6 lineage entry is now disaggregated in the A1 master ledger. Bounded textual collation is complete for s 4, inserted s 4A, s 5(1A), and s 6, each on the evidence described in its dedicated exact-collation record. This does not certify the entire s 5 replacement: its other subsections and inserted ss 5A–5C still require exact source-to-current-text reconciliation. The earlier broad “ss 4–6 full redline open” label is therefore retained only for those outstanding units, not applied to already collated provisions. A1 remains open.
