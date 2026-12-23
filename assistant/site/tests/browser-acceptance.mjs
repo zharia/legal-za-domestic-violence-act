@@ -176,6 +176,23 @@ try {
     await scanAccessibility(page, "section 19A primary-source provision detail");
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 6A");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /6A/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content .metadata").first().innerText(), /enacted-not-commenced/);
+    assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /not established \(status: unknown\)/i);
+    assert.match(await page.locator("#detail-content .source-list").first().innerText(), /Act 14 of 2021 — section 12/i);
+    assert.match(await page.locator("#detail-content").innerText(), /expressly excluded/i);
+    assert.match(await page.locator("#detail-content").innerText(), /not proof that none exists/i);
+    assert.equal(await page.locator("#detail-content h3").filter({ hasText: "Recorded legal events" }).count(), 0,
+      "section 6A must not display a commencement event without an identified proclamation");
+    await scanAccessibility(page, "section 6A enacted-uncommenced provision detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
