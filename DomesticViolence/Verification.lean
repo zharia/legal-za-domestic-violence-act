@@ -2915,24 +2915,23 @@ example (f : Section11VersionedPublicationFacts)
     (hDirection : f.courtDirectionProhibitsInformation)
     (hInterests : f.interestsOfJustice)
     (hPublication : f.publicationOccurs)
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
     (hNotExempt : ¬ (f.bonaFideLawReport ∧
       ¬ f.lawReportIdentifiesPartyOrWitness)) :
-    Section11VersionedPublicationProhibited f :=
+    Section11VersionedPublicationProhibited f ∧
+      ¬ f.informationIsFurtherToIdentityProhibition :=
   section11_amended_direction_covers_nonfurther_information
-    f hDate hDirection hInterests hPublication hNotExempt
+    f hDate hDirection hInterests hPublication hNotFurther hNotExempt
 
 /-- The bona fide law-report exception remains effective for a
 non-identifying report, including under the substituted wording. -/
 example (f : Section11VersionedPublicationFacts)
     (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
-    (hDirection : f.courtDirectionProhibitsInformation)
-    (hInterests : f.interestsOfJustice)
-    (hPublication : f.publicationOccurs)
     (hBonaFide : f.bonaFideLawReport)
     (hNoIdentities : ¬ f.lawReportIdentifiesPartyOrWitness) :
     ¬ Section11VersionedPublicationProhibited f :=
   section11_bona_fide_nonidentifying_law_report_exception_preserved
-    f hNoIdentity hDirection hInterests hPublication hBonaFide hNoIdentities
+    f hNoIdentity hBonaFide hNoIdentities
 
 /-- Section 11(1)(a): a complainant support person is permitted when
 the complainant's own support-person count does not exceed three; the
