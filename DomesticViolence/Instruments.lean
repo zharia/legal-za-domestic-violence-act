@@ -609,7 +609,7 @@ inductive Section18BSubject
   | designationOfAccreditedShelters
   | minimumStandardsForAccreditedShelters
   | riskAssessmentAndReferralMethod
-  | adequateDisciplinarySteps
+  | functionaryNonComplianceDisciplinarySteps
   deriving DecidableEq, Repr
 
 def section18BRequiredSubjects : List Section18BSubject :=
@@ -621,10 +621,17 @@ def section18BRequiredSubjects : List Section18BSubject :=
   , .designationOfAccreditedShelters
   , .minimumStandardsForAccreditedShelters
   , .riskAssessmentAndReferralMethod
-  , .adequateDisciplinarySteps ]
+  , .functionaryNonComplianceDisciplinarySteps ]
 
 theorem section18b_subjects_count :
     section18BRequiredSubjects.length = 9 := by decide
+
+/-- Section 18B(3)'s disciplinary subject is specifically a functionary
+who fails to comply with the Act or the directives, not an unspecified
+class of disciplinary subjects. -/
+theorem section18b_requires_functionary_noncompliance_subject :
+    .functionaryNonComplianceDisciplinarySteps ∈ section18BRequiredSubjects := by
+  simp [section18BRequiredSubjects]
 
 /-- The actual directive text must cover every statutory subject area.
 This is deliberately separate from the issuance/consultation conditions. -/
