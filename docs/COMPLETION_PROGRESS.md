@@ -3973,3 +3973,6 @@ Added a second curated, deterministic answer route for the common question **“
 Added unit coverage for route selection, evidence mapping, missing evidence and key process statements. Added a Chromium browser acceptance scenario that checks the answer content, all six statutory citations, navigation to the full section 4 text and accessibility. The search-first UI refinement also updates the browser test's accessible search-field label.
 
 **Verification status:** exact-head Pages workflow for the interface and answer-route changes is pending. The public deployment is not claimed until the workflow's browser, accessibility and deployment jobs pass.
+
+
+**Presentation refinement:** the long landing-page corpus caveat has been reduced to a short, plain-language qualification. The reviewer workbench link is absent from the main navigation; the optional local model is behind a collapsed disclosure. Its browser acceptance test now opens that disclosure before testing model failure handling. The public task remains search first, answer second, source detail on demand.
