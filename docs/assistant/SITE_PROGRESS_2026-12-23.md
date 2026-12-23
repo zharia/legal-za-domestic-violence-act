@@ -97,3 +97,51 @@ The site now has explicit end-to-end browser coverage for the three query classe
 2. Improve the primary visitor journey from natural-language question to grounded answer, visible supporting provisions and exact source navigation.
 3. Keep deterministic search fully usable offline and when the optional SLM is unavailable.
 4. Keep the limitations notice concise and accurate; do not imply independent legal review or certified currentness.
+
+## Evidence-complete guidance and exact breach-query acceptance — 23 December 2026
+
+### Defect identified
+
+A curated route could previously be rendered even when one or more of its declared supporting provisions were absent from the loaded corpus. The builder recorded the missing IDs, but removed the unsupported answer sections and continued rendering the remainder. That made a partial route look like a complete structured answer. The protection-order terms route exposed this clearly: it cites sections 7 and 9, but an older test fixture contained section 7 only.
+
+### Change made
+
+buildLegalGuidance now fails closed: if any declared supporting provision is missing, it returns null. The existing UI then falls back to ordinary corpus search instead of presenting a partial curated answer. No unsupported section is silently omitted, and no substitute provision is invented.
+
+Regression coverage now:
+- supplies both sections 7 and 9 when testing the complete protection-order-terms route;
+- expects the harassment route to fall back when its required section 5 record is absent;
+- exercises the exact ordinary-language query “What happens when a respondent breaches a protection order?” in route tests and Chromium acceptance;
+- retains checks for the breach route's sections 8 and 17 citations, police arrest/notice distinction and criminal penalties.
+
+### CI regression and final verification
+
+The first two Pages runs after the fail-closed change exposed stale test expectations that explicitly expected incomplete guidance to be returned:
+- [51282041866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282041866) failed the route tests because the old terms fixture omitted section 9 and the old missing-provision test expected a partial answer.
+- [51282056900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282056900) confirmed those same expectations remained in the test suite.
+
+The fixtures and assertions were corrected rather than weakening the fail-closed behaviour. Exact-head workflow [51282158505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282158505), on code/test commit 8be590e4b5f99b12827900b77ff0ed7dbd6657e3, passed validation and deployed successfully.
+
+A further browser-acceptance increment replaced the prior breach paraphrase in the multi-intent Chromium journey with the exact query above. Exact-head workflow [51282354746](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282354746), on commit 57a61ef07b3932f56071182386c31acca280265f, passed both validation/build and Pages deployment. The final CI log confirms:
+
+- all 20 Chromium acceptance checks passed, with 12 accessibility states exercised;
+- the exact respondent-breach query selected the intended structured answer and its supporting provisions;
+- desktop-ready: 650.67 ms; exact search: 74.41 ms;
+- all 14 Python/browser cross-runtime parity requests passed;
+- the 10-case retrieval benchmark reported Recall@1 1.0, MRR 1.0 and zero false positives;
+- corpus integrity, route tests, search/resolver tests, browser-native tests, optional-SLM contract tests, production artifact/provenance checks and reviewer-workbench acceptance all passed;
+- the Pages deployment job completed successfully.
+
+### Non-blocking CI maintenance warnings
+
+The successful workflow still emits dependency/runtime warnings: the Actions runner warns that several pinned actions target deprecated Node.js 20, and Node emits url.parse() and punycode deprecation notices. These did not fail validation or deployment. They remain CI maintenance items; no action-version upgrade was attempted without first checking compatibility.
+
+### Remaining public-site work
+
+1. Continue improving the visitor journey from ordinary-language questions to complete, evidence-backed answers and exact provision/source navigation.
+2. Add intent coverage only where real queries or observed retrieval behaviour demonstrate a gap; preserve negative tests against false-specific routing.
+3. Keep curated guidance fail-closed and deterministic search available as the fallback.
+4. Keep the optional browser-local SLM experimental and non-essential to the deterministic search path.
+5. Keep the corpus limitations visible: experimental, not independently legally reviewed and not certified as current.
+
+This increment changes only the public GitHub Pages site, its browser acceptance tests and site-progress documentation.
