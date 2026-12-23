@@ -469,6 +469,21 @@
       "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
       "locator": "GG 19537, printed folio 12; section 7(6)(a)–(b)",
       "notes": "Section-specific retained-text collation compared this unit with the original Act and checked that Act 14 of 2021 s 13 did not amend it. Retained child-contact discretion. No discrepancy identified within the bounded collation."
+    },
+    {
+      "id": "DVA-AA-14-2021-S11",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 11 substitution of DVA section 6",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 11",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-6-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 s 11; DVA s 6 replacement, printed pages 40 and 42.",
+      "notes": "The section-specific collation records direct inspection of the official Gazette page images and comparison of the complete replacement text with the current working transcription. The duplicate internal paragraph labels in s 6(3)(b) are retained as enacted; the editorial numbering note is not part of the provision text."
     }
   ],
   "provisions": [
@@ -1013,42 +1028,6 @@
         "The bounded Gazette collation reports page-image comparison of the inserted text and no discrepancy; section 5B(10)(b)(ii)'s corrected wording is confirmed.",
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s6-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s6",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "6. Issuing of final protection order"
-      ],
-      "heading": "6. Issuing of final protection order",
-      "provision_kind": "section",
-      "text": "(1)   If the respondent does not appear on a return date contemplated in section 5(3), and if the court  \nis satisfied that—  \n\n(a)   proper service has been effected on the respondent; and  \n\n(b)   the application contains prima facie evidence that the respondent has committed or is  \ncommitting an act of domestic violence,  \n\nthe court must issue a final protection order in the prescribed form.  \n\n(1A) If the respondent does not appear on a return date contemplated in section 5(4), and if the court  \nis satisfied that proper service has been effected on the respondent, the court must proceed to  \nhear the matter and if the court after considering—  \n\n(a)   any evidence previously received in terms of section 5(1); and  \n\n(b)   such further affidavits or oral evidence as it may direct, that was adduced during the  \nhearing, which must form part of the record of the proceedings,  \n\nfinds, on a balance of probabilities, that the respondent has committed or is committing an act of  \ndomestic violence, the court must issue a final protection order in the prescribed form.  \n\n(2)    If the respondent appears on the return date contemplated in section 5(3) or (4), in order to  \noppose the issuing of a protection order, the court must proceed to hear the matter and—  \n\n(a)   consider any evidence previously received in terms of section 5(1);  \n\n(b)   consider such further affidavits or oral evidence as it may direct, which must form part of  \nthe record of the proceedings; and  \n\n(c)    if there is a dispute of fact, the court—  \n\n(i)    may on application of the complainant or the respondent adjourn the proceedings  \nto any time and date on the terms and conditions which the court deems appropriate  \nin order to afford the party concerned the opportunity to adduce further evidence;  \nand  \n\n(ii)   must extend the interim protection order.  \n\n(2A)  \n(a)   If the respondent appears but the complainant does not appear, or where both the  \nrespondent and the complainant do not appear, on the return date referred to in section  \n5(3), the court must extend the interim protection order and the return date, and the clerk  \nof the court must notify—  \n\n(i)    the complainant; or  \n\n(ii)   the complainant and the respondent, where both did not appear,  \n\nin the prescribed form and manner of the extended date.  \n\n(b)   The court may discharge the interim protection order if the complainant does not appear  \non the extended date.  \n\n(2B)  \n(a)   If the respondent appears but the complainant does not appear, or where both the  \nrespondent and the complainant do not appear, on the return date referred to in section  \n5(4), the court may, after due consideration of any evidence previously received in terms  \nof section 5(1) —  \n\n(i)    set a new return date for the hearing of oral evidence; or  \n\n(ii)   discharge the matter.  \n\n(b)   The clerk of the court must, in the prescribed form and manner, notify the parties of the  \nextended date in terms of paragraph (a)(i).  \n\n(3)  \n(a)   Sections 51A and 51C of the Magistrates' Courts Act, 1944, apply to a hearing  \ncontemplated in subsection (2).  \n\n(b)   In instances where paragraph (a) does not apply, the court may, of its own accord or at  \nthe request of the complainant or a witness who is in a domestic relationship with the  \nrespondent, and if it is in the interests of justice to do so, order that in the examination of  \nthe complainant or a witness, a respondent who is not represented by a legal  \nrepresentative—  \n\n(a)    is not entitled to cross-examine directly the complainant or such a witness; and  \n\n(b)    must put any question to the complainant or such a witness by stating the question  \nto the court, and the court is to repeat the question accurately to the complainant or  \nwitness.  \n[Duplication of numbering (b) as published in Act 14 of 2021.]  \n\n(4)   The court must, after a hearing as contemplated in subsection (2), issue a final protection order  \nin the prescribed form if it finds, on a balance of probabilities, that the respondent has committed  \nor is committing an act of domestic violence.  \n\n(5)   On the issuing of a final protection order the court must direct that—  \n\n(a)   the original of such order must be served on the respondent within 48 hours or as soon as  \nreasonably possible; and  \n\n(b)   a certified copy of such order, and the original warrant of arrest contemplated in section  \n8(1)(a), must be served on the complainant,  \n\nin the prescribed manner by the clerk of the court, sheriff or peace officer identified by the court.  \n\n(6)  \n(a)   The clerk of the court must immediately, in the prescribed manner, forward certified copies  \nof any protection order and of the warrant of arrest contemplated in section 8(1)(a) to the  \npolice station of the complainant's choice.  \n\n(b)   The clerk of the court must capture—  \n\n(i)     the final protection order;  \n\n(ii)    the warrant of arrest contemplated in section 8(1)(a); and  \n\n(iii)   the return of service of—  \n\n(aa)   the original final protection order on the respondent; and  \n\n(bb)   a copy of the final protection order and warrant of arrest on the complainant,  \n\non the integrated electronic repository.  \n\n(7)   Subject to the provisions of sections 5C(3)(c) and 7(7)(b), a final protection order issued in terms  \nof this section—  \n\n(a)   is of force and effect from the time that the existence and content of the order have been  \nserved on the respondent; and  \n\n(b)   remains in force until it is set aside, and the execution of such order is not automatically  \nsuspended upon the noting of an appeal.  \n> [S 6 substituted by s 11 of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 6. Issuing of final protection order",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
       ]
     },
     {
@@ -2430,6 +2409,45 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s6-v2023-04-14",
+      "logical_id": "DVA-116-1998-s6",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "6. Issuing of final protection order",
+        "6"
+      ],
+      "heading": "6. Issuing of final protection order",
+      "provision_kind": "section",
+      "text": "(1)   If the respondent does not appear on a return date contemplated in section 5(3), and if the court  \nis satisfied that—  \n\n(a)   proper service has been effected on the respondent; and  \n\n(b)   the application contains prima facie evidence that the respondent has committed or is  \ncommitting an act of domestic violence,  \n\nthe court must issue a final protection order in the prescribed form.  \n\n(1A) If the respondent does not appear on a return date contemplated in section 5(4), and if the court  \nis satisfied that proper service has been effected on the respondent, the court must proceed to  \nhear the matter and if the court after considering—  \n\n(a)   any evidence previously received in terms of section 5(1); and  \n\n(b)   such further affidavits or oral evidence as it may direct, that was adduced during the  \nhearing, which must form part of the record of the proceedings,  \n\nfinds, on a balance of probabilities, that the respondent has committed or is committing an act of  \ndomestic violence, the court must issue a final protection order in the prescribed form.  \n\n(2)    If the respondent appears on the return date contemplated in section 5(3) or (4), in order to  \noppose the issuing of a protection order, the court must proceed to hear the matter and—  \n\n(a)   consider any evidence previously received in terms of section 5(1);  \n\n(b)   consider such further affidavits or oral evidence as it may direct, which must form part of  \nthe record of the proceedings; and  \n\n(c)    if there is a dispute of fact, the court—  \n\n(i)    may on application of the complainant or the respondent adjourn the proceedings  \nto any time and date on the terms and conditions which the court deems appropriate  \nin order to afford the party concerned the opportunity to adduce further evidence;  \nand  \n\n(ii)   must extend the interim protection order.  \n\n(2A)  \n(a)   If the respondent appears but the complainant does not appear, or where both the  \nrespondent and the complainant do not appear, on the return date referred to in section  \n5(3), the court must extend the interim protection order and the return date, and the clerk  \nof the court must notify—  \n\n(i)    the complainant; or  \n\n(ii)   the complainant and the respondent, where both did not appear,  \n\nin the prescribed form and manner of the extended date.  \n\n(b)   The court may discharge the interim protection order if the complainant does not appear  \non the extended date.  \n\n(2B)  \n(a)   If the respondent appears but the complainant does not appear, or where both the  \nrespondent and the complainant do not appear, on the return date referred to in section  \n5(4), the court may, after due consideration of any evidence previously received in terms  \nof section 5(1) —  \n\n(i)    set a new return date for the hearing of oral evidence; or  \n\n(ii)   discharge the matter.  \n\n(b)   The clerk of the court must, in the prescribed form and manner, notify the parties of the  \nextended date in terms of paragraph (a)(i).  \n\n(3)  \n(a)   Sections 51A and 51C of the Magistrates' Courts Act, 1944, apply to a hearing  \ncontemplated in subsection (2).  \n\n(b)   In instances where paragraph (a) does not apply, the court may, of its own accord or at  \nthe request of the complainant or a witness who is in a domestic relationship with the  \nrespondent, and if it is in the interests of justice to do so, order that in the examination of  \nthe complainant or a witness, a respondent who is not represented by a legal  \nrepresentative—  \n\n(a)    is not entitled to cross-examine directly the complainant or such a witness; and  \n\n(b)    must put any question to the complainant or such a witness by stating the question  \nto the court, and the court is to repeat the question accurately to the complainant or  \nwitness.  \n\n(4)   The court must, after a hearing as contemplated in subsection (2), issue a final protection order  \nin the prescribed form if it finds, on a balance of probabilities, that the respondent has committed  \nor is committing an act of domestic violence.  \n\n(5)   On the issuing of a final protection order the court must direct that—  \n\n(a)   the original of such order must be served on the respondent within 48 hours or as soon as  \nreasonably possible; and  \n\n(b)   a certified copy of such order, and the original warrant of arrest contemplated in section  \n8(1)(a), must be served on the complainant,  \n\nin the prescribed manner by the clerk of the court, sheriff or peace officer identified by the court.  \n\n(6)  \n(a)   The clerk of the court must immediately, in the prescribed manner, forward certified copies  \nof any protection order and of the warrant of arrest contemplated in section 8(1)(a) to the  \npolice station of the complainant's choice.  \n\n(b)   The clerk of the court must capture—  \n\n(i)     the final protection order;  \n\n(ii)    the warrant of arrest contemplated in section 8(1)(a); and  \n\n(iii)   the return of service of—  \n\n(aa)   the original final protection order on the respondent; and  \n\n(bb)   a copy of the final protection order and warrant of arrest on the complainant,  \n\non the integrated electronic repository.  \n\n(7)   Subject to the provisions of sections 5C(3)(c) and 7(7)(b), a final protection order issued in terms  \nof this section—  \n\n(a)   is of force and effect from the time that the existence and content of the order have been  \nserved on the respondent; and  \n\n(b)   remains in force until it is set aside, and the execution of such order is not automatically  \nsuspended upon the noting of an appeal.",
+      "source_ids": [
+        "DVA-AA-14-2021-S11",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 11 substitutes the whole of DVA s 6; GG 45824, printed pages 40 and 42; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-6-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S11",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is the complete section 6 replacement made by Act 14 of 2021 s 11, effective 14 April 2023 under Proclamation R.117. The bounded collation records page-image inspection and preserves the duplicated internal paragraph labels printed in s 6(3)(b). No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The text represents the whole-section substitution made by Act 14 of 2021 s 11; it is not a complete historical version sequence for every prior section 6 provision.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2756,6 +2774,15 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S13",
       "description": "Act 14 of 2021 section 13(d) substituted DVA section 7(7); Proclamation R.117 brought the replacement into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S6-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s6-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S11",
+      "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 11 for DVA section 6 into force on 14 April 2023."
     }
   ]
 }
