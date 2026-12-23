@@ -251,9 +251,9 @@ structure Section2AReportingProtectionLink where
 def Section2AReportingProtectionLinked
     (link : Section2AReportingProtectionLink) : Prop :=
   (∃ identity, link.reportFacts.reportIdentity = some identity ∧
-    link.protectionFacts.reportIdentity = some identity) ∧
+    link.protectionFacts.reportIdentity = identity) ∧
   (∃ identity, link.reportFacts.reporterIdentity = some identity ∧
-    link.protectionFacts.reporterIdentity = some identity) ∧
+    link.protectionFacts.reporterIdentity = identity) ∧
   (link.reportFacts.reportCompletedWithoutDelay →
     link.protectionFacts.reportMade)
 
@@ -271,13 +271,13 @@ theorem section2a_reporting_protection_requires_same_report
     (link : Section2AReportingProtectionLink)
     (h : Section2AReportingProtectionLinked link) :
     ∃ identity, link.reportFacts.reportIdentity = some identity ∧
-      link.protectionFacts.reportIdentity = some identity := h.1
+      link.protectionFacts.reportIdentity = identity := h.1
 
 theorem section2a_reporting_protection_requires_same_reporter
     (link : Section2AReportingProtectionLink)
     (h : Section2AReportingProtectionLinked link) :
     ∃ identity, link.reportFacts.reporterIdentity = some identity ∧
-      link.protectionFacts.reporterIdentity = some identity := h.2.1
+      link.protectionFacts.reporterIdentity = identity := h.2.1
 
 theorem section2a_completed_report_is_protected_report
     (link : Section2AReportingProtectionLink)
@@ -294,9 +294,9 @@ structure Section2BReportingProtectionLink where
 def Section2BReportingProtectionLinked
     (link : Section2BReportingProtectionLink) : Prop :=
   (∃ identity, link.reportFacts.reportIdentity = some identity ∧
-    link.protectionFacts.reportIdentity = some identity) ∧
+    link.protectionFacts.reportIdentity = identity) ∧
   (∃ identity, link.reportFacts.reporterIdentity = some identity ∧
-    link.protectionFacts.reporterIdentity = some identity) ∧
+    link.protectionFacts.reporterIdentity = identity) ∧
   (link.reportFacts.reportMadeAsSoonAsPossible →
     link.protectionFacts.reportMade)
 
@@ -314,13 +314,13 @@ theorem section2b_reporting_protection_requires_same_report
     (link : Section2BReportingProtectionLink)
     (h : Section2BReportingProtectionLinked link) :
     ∃ identity, link.reportFacts.reportIdentity = some identity ∧
-      link.protectionFacts.reportIdentity = some identity := h.1
+      link.protectionFacts.reportIdentity = identity := h.1
 
 theorem section2b_reporting_protection_requires_same_reporter
     (link : Section2BReportingProtectionLink)
     (h : Section2BReportingProtectionLinked link) :
     ∃ identity, link.reportFacts.reporterIdentity = some identity ∧
-      link.protectionFacts.reporterIdentity = some identity := h.2.1
+      link.protectionFacts.reporterIdentity = identity := h.2.1
 
 theorem section2b_timely_report_is_protected_report
     (link : Section2BReportingProtectionLink)
