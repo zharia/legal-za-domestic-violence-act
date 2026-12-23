@@ -833,3 +833,8 @@ The s 12 B1 candidate hierarchy is checked against Act 116/1998, GG 19537, print
 | `DVA:s-12:L1820:3` | s 12(3) | Act 116/1998, GG 19537, printed p. 16 | Original subsection from 15 Dec 1999; retained by Act 14/2021 s 18; Republic-wide enforceability distinct from issuing-court territorial jurisdiction. |
 
 The original version is checked against the principal Act: no study gateway, and the no-minimum-period rule only for complainant connections under (1)(a). The substituted version adds study for both parties and extends the no-minimum-period rule to both (1)(a) and (b). This B1 validation does not close all section 12 source units or B2 semantic acceptance. Source note: source/section-12-versioned-jurisdiction-formalisation-2026-12-23.md.
+
+
+## Bounded primary-authority validation — section 16 (23 December 2026)
+
+B1 candidate `DVA:component:s-16` is confirmed as an unnumbered section body. Original DVA s 16 appears in Act 116/1998, GG 19537, printed p. 18, and refers to the Magistrates' Courts Act 1944 and Supreme Court Act 1959. Act 14/2021 s 21, GG 45824, printed p. 54, substitutes the Superior Courts Act 2013 reference while retaining the Magistrates' Courts Act reference. The substitution commenced on 14 April 2023 under Proclamation R.117, GG 48419. Legal-effect class: external appeal/review procedure incorporation by reference. The external procedures themselves remain bounded dependencies. Source note: source/section-16-versioned-appeal-review-formalisation-2026-12-23.md.
