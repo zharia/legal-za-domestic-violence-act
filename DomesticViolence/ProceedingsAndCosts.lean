@@ -131,6 +131,9 @@ structure Section13ServiceFacts where
   documentServedOnPersonAffected : Prop
   serviceImmediate : Prop
   prescribedManner : Prop
+  /-- Required only for the residence service route; this is the place
+  occupied by the person affected, not an arbitrary location label. -/
+  residenceEvidence : Option Residence := none
 
 /-- Section 13(1)(a): service must be effected immediately, on the person
 affected, at one of the four statutorily listed places, by one of the three
@@ -138,7 +141,18 @@ listed service actors, and in the prescribed manner. The actor and place
 types make the closed statutory lists explicit rather than accepting an
 unrestricted person or location. -/
 def Section13ServiceCompliant (f : Section13ServiceFacts) : Prop :=
-  f.documentServedOnPersonAffected ∧ f.serviceImmediate ∧ f.prescribedManner
+  f.documentServedOnPersonAffected ∧ f.serviceImmediate ∧ f.prescribedManner ∧
+    (f.place = .residence →
+      ∃ residence, f.residenceEvidence = some residence ∧
+        IsDvaResidence residence)
+
+theorem section13_residence_service_requires_defined_residence
+    (f : Section13ServiceFacts)
+    (h : Section13ServiceCompliant f)
+    (hResidence : f.place = .residence) :
+    ∃ residence, f.residenceEvidence = some residence ∧
+      IsDvaResidence residence :=
+  h.2.2.2 hResidence
 
 /-- Section 13(1)(b): when parties share a residence, specified respondent
 and complainant document sets must be served personally by hand. -/
