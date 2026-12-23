@@ -166,7 +166,7 @@ The s 2A/s 2B social-worker and SAPS-member recipient routes are now linked thro
 
 ## Sections 2A and 2B report-recipient qualifications — 23 December 2026
 
-The section 1 social-worker and SAPS-member qualifications are now linked to the alternative recipients permitted by ss 2A(2)(a)(ii), 2B(1) and 2B(2)(c). `ReportRecipientDefinitionLink` requires the recipient class and qualification constructor to match, requires `IsDvaSocialWorker` or `IsDvaSAPSMember`, and correlates the qualification identity with the optional identity recorded on the report facts. The section 2A and 2B linked wrappers preserve their distinct underlying duties. Exact-head CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act).
+The recipient stages are distinct. Section 2A(2)(a)(ii) and section 2B(2)(c) use an individual social worker or SAPS member, linked through `ReportRecipientDefinitionLink` to the matching section 1 qualification and identity. Section 2B(1) permits an initial report to a social worker or the SAPS institution; `Section2BInitialRecipientDefinitionLinked` qualifies only the individual social-worker branch and does not misclassify the institution as a member. The initial and prescribed-submission recipients need not be the same person. Exact-head CI passed in [run 51331990804](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51331990804).
 
 The identity token is a formal correlation input, not authentication. Actual registration, SAPS membership and recipient identity evidence remain external.
 
