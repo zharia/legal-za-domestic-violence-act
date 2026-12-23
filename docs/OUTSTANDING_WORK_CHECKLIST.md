@@ -40,6 +40,10 @@ The Act 14/2021 s 17 substitution removes “further” from s 11(2)(b), broaden
 
 The individual State fee-bearing trigger now requires (1) a service under the Act, (2) a fee charged for that service, and (3) beneficiary lack of means. No State fee-bearing is inferred where no fee is charged. Scheme-level coverage of both complainants and respondents remains independently required. No monetary threshold or administrative means test was invented. Exact-head full CI passed in [run 51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558), code head `0a2f1202d5525ac32edeace4bbde762234ceafdd`. Source note: `source/section-13-2-fee-charged-trigger-2026-12-23.md`. B2 AR-070 remains partial pending complete B1/source and semantic review.
 
+## Latest verified increment — section 15(2) U-076 typed source map (23 December 2026)
+
+The model now formally separates the literal enacted s 15(2)(c)–(d) references from the actual s 5B subsection operations. It proves the apparent information-provision/s 5B(6) and removal/s 5B(7) mismatches, while confirming s 15(2)(b)/s 5B(1)(b) alignment. No enacted reference was changed and no intended correction was selected. Exact-head full CI passed in [run 51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392), code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`. U-076 remains open pending independent legal interpretation. Source: `source/section-15-exact-gazette-collation.md`.
+
 ## Milestone plan audit and active gate — 19 December 2026
 
 **Audit result:** The A–F milestone structure is sound, but execution was not consistently dependency-ordered: substantial B/C/D/E work was added while A1–A3 remained open. That downstream work is retained as partial implementation; it does not satisfy or supersede the source-authority gate. The checklist remains controlling and the programme is not complete.
