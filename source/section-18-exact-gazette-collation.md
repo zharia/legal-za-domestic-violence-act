@@ -62,7 +62,7 @@ The amended wording matches the enacted operations. No transcription correction 
 
 ## Page-image evidence and limits
 
-The official Gazette text locators are Act 14/2021 printed folios 56–58 and Act 1/2011 printed folios 34–36. This collation relies on the official Gazette text-layer content and existing source locators; it does not claim fresh page-image inspection. The wider retained-text history of subsections not changed by Act 14/2021 is not closed by this collation.
+The official Gazette text locators are Act 14/2021 printed folios 56–58 and Act 1/2011 printed folios 34–36. The official English Gazette page images at printed pp. 34 and 36 were freshly inspected on 23 December 2026. They were compared with the text-layer rendering and the current working transcription. Printed p. 38 is the next Schedule row, not part of the DVA amendment. The wider retained-text history of subsections not changed by Act 14/2021 is not closed by this collation.
 
 ## Authorities
 
