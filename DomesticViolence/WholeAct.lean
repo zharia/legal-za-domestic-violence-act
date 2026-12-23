@@ -1283,7 +1283,7 @@ def AttendancePermitted (a : AttendanceAssessment) : Prop :=
   (a.supportPersonForRespondent ∧ a.respondentSupportCount ≤ 3) ∨
   a.specificallyPermittedByCourt
 
-/-- Section 12's operative territorial and national-enforcement
+/- Section 12's operative territorial and national-enforcement
 predicates are defined in ProceedingsAndCosts.lean. The earlier catalogue
 sketch is intentionally removed so the whole-Act namespace cannot expose a
 weaker duplicate jurisdiction test. -/
