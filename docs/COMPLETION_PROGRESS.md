@@ -4976,3 +4976,8 @@ Added `Section13ServiceRecipientIdentityLink` to require that the person served 
 ### Section 13(1)(c) alternative-service judicial assessment — 23 December 2026
 
 Added `Section13AlternativeServiceJudicialLink`: an alternative-service order now consumes a court-made, evidence-supported finding that prescribed service cannot be effected. The assessment is conditional on an order being made; it does not fabricate a judicial decision where the alternative route is unused. Positive, wrong-decision-maker, unsupported-basis and no-order regressions passed exact-head CI [51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028).
+
+
+### Section 15(2) respondent identity — 23 December 2026
+
+Added `Section15MandatoryCostsRespondentLink` so the mandatory costs order recipient must match the respondent named in the final protection order. Positive, wrong-respondent and missing-identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). The four statutory cost heads and their conditional incurred-cost rules remain intact.
