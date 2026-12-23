@@ -4265,3 +4265,12 @@ The added tests exposed a genuine precedence defect: “get a protection order r
 Code commits: df5ede6c9cb4ac68633d1f27e0e390a6404c3633 (phrase coverage and tests), 437192a9aea1ed15f3d5e32329fe1ce981014720 (variation precedence), aa906fc98d6305333c9b3d748f86f522dd89176a and d2ca4390dddbcdd543bc88bba40a767a6c01837d (matcher corrections). Exact-head Pages workflow [51277329365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51277329365) passed legal-guidance route tests, deterministic corpus/resolver/benchmark checks, static artifact validation, Chromium acceptance and reviewer-workbench browser acceptance, and deployed successfully.
 
 **Boundary:** this is query routing and intent precedence only. It does not determine whether a protection order should be granted, whether statutory grounds for variation/set-aside are met, or whether any order is operative. The source-currentness and independent legal-review gates remain open.
+
+
+## Legal-agent query coverage — jurisdiction, order terms and breach (23 December 2026)
+
+Extended the existing section 12 jurisdiction route for ordinary questions about applying where the complainant works or lives, where the incident occurred, and whether the respondent's area is compulsory. Extended the section 7/9 order-terms route for conditions, contact restrictions and court-imposed prohibitions. Extended the section 8/17 breach route for an ex-partner ignoring an order, non-compliance and direct police-response questions. Added unit positive/negative cases and Chromium checks for route selection and visible statutory citations.
+
+The regression work exposed and corrected two defects: the generic application route could capture a jurisdiction question, and the first court-prohibition formulation was not covered by the terms matcher. Exact-head Pages workflow [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593) passed all validation/build and deployment jobs. It recorded 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests, recall@1 1.0, desktop-ready 675.61 ms and exact search 80.88 ms. Code commits: 5581849b4693bdbefde448e888e5dde207bae7a4, d1de643f7301c7e92cdc6556de844151e1906558, 1a7af9c16ee307ccc39f485ed39da07a5eacbcb3.
+
+No new answer route or FAQ was added. The work is limited to query recognition and route precedence; it does not certify the legal explanation, operative source wording or currentness.

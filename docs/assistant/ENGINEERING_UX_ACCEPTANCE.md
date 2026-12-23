@@ -260,3 +260,10 @@ The existing respondent-notice route now accepts direct formulations such as “
 A route-precedence regression was found and corrected: generic application wording (“get a protection order”) must not swallow a query whose operative intent is to remove or vary an existing order. Conversely, the guard must not suppress ordinary prefixed application wording such as “I need a protection order”. Both sides are covered by unit regressions.
 
 Exact-head Pages workflow [51277329365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51277329365) passed legal-guidance route tests, corpus/resolver/benchmark checks, static artifact tests, Chromium acceptance, reviewer-workbench browser acceptance, and deployment. No new route, FAQ corpus, or legal interpretation was added.
+
+
+## Jurisdiction, order-terms and breach query coverage — 23 December 2026
+
+Added real-world question variants to the existing section 12 territorial-jurisdiction route, section 7/9 order-terms route, and section 8/17 breach/police-response route. The tests verify that questions about where the complainant works or where the incident occurred do not fall through to the generic application route; that conditions and contact restrictions resolve to the order-terms answer; and that an ex-partner ignoring an order resolves to the statutory breach/police explanation.
+
+The first CI runs caught two genuine matcher gaps, which were corrected before the successful exact-head run. Workflow [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593) passed all route tests and Chromium acceptance (20 checks, 12 accessibility states), parity (14 shared requests), retrieval benchmark (recall@1 1.0), reviewer-workbench acceptance and Pages deployment. No new answer route or FAQ was created.

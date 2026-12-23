@@ -76,3 +76,24 @@ Both exact-head jobs are now green: validation/build and Pages deployment. Workf
 5. Keep the public-site limitations concise and accurate: the corpus remains experimental, unreviewed and not certified as current.
 
 The reviewer workbench remains secondary to the public search-and-answer experience. No formalisation task is included in this remaining-work list.
+
+## Jurisdiction, order-terms and breach intent coverage — 23 December 2026
+
+The next intent-coverage increment extended the existing deterministic routes without adding answer templates or expanding the FAQ corpus:
+
+- **Territorial jurisdiction (section 12):** recognises applications where the complainant works or lives, where the incident occurred, and in another town/area/province; also recognises questions about whether the respondent's area is compulsory.
+- **Order terms (sections 7 and 9):** recognises practical questions about available conditions, contact restrictions and court-imposed prohibitions. The answer continues to distinguish discretionary statutory powers from automatic terms and exposes the section 9 evidence when available.
+- **Breach and police response (sections 8 and 17):** recognises an ex-partner ignoring an order, an order not being obeyed, and direct questions about the police response. The answer retains the statutory distinction between the arrest test and a notice to appear.
+
+A route-precedence collision was identified: “Can I apply for a protection order where I work?” initially matched the generic application route before jurisdiction could be selected. The generic application matcher now yields to the explicit jurisdiction phrases. A court-prohibition formulation was also added after the first unit run showed it was not yet covered. Both defects were corrected before final verification.
+
+**Regression record:** workflow [51279616383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279616383) exposed the missing court-prohibition wording and jurisdiction precedence issue. Workflow [51279666226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279666226) confirmed the remaining precedence failure. The final exact-head workflow [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593), on code commit 1a7af9c16ee307ccc39f485ed39da07a5eacbcb3, passed all validation/build and deployment jobs. It passed the legal-guidance route tests, static artifact checks, deterministic corpus/search/resolver tests, browser-native and SLM contract tests, all 14 cross-runtime parity requests, the labelled retrieval benchmark (recall@1 1.0), 20 Chromium checks, 12 accessibility states, reviewer-workbench browser acceptance, production artifact provenance and Pages deployment. Chromium timings: desktop ready 675.61 ms; exact search 80.88 ms.
+
+The site now has explicit end-to-end browser coverage for the three query classes, including visible answer selection and citations to sections 7, 9, 8 and 17. The public interface remains experimental: the corpus is unreviewed and not certified as current. Passing CI confirms engineering behaviour, not legal correctness or source currentness.
+
+## Remaining site work
+
+1. Continue only where observed user wording or search behaviour demonstrates an intent-coverage gap; retain negative tests against falsely specific answers.
+2. Improve the primary visitor journey from natural-language question to grounded answer, visible supporting provisions and exact source navigation.
+3. Keep deterministic search fully usable offline and when the optional SLM is unavailable.
+4. Keep the limitations notice concise and accurate; do not imply independent legal review or certified currentness.

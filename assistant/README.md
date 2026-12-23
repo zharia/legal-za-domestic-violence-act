@@ -161,3 +161,10 @@ undefined
 ## Latest site-development progress — 23 December 2026
 
 The current public-site development record is maintained in [the GitHub Pages legal-agent site progress note](../docs/assistant/SITE_PROGRESS_2026-12-23.md). It records the latest Pages CI review, the respondent/application/variation intent boundary, exact commits and remaining website-only tasks. The Lean formalisation stream is outside this site-development scope.
+
+
+### Latest query-intent increment — 23 December 2026
+
+The existing deterministic answer routes now recognise broader ordinary-language queries about territorial jurisdiction (section 12), available protection-order terms (sections 7/9), and breach/police response (sections 8/17). Positive/negative unit tests and browser acceptance cover the new phrasings and verify visible statutory citations. A route-precedence defect that sent workplace-jurisdiction questions to the generic application answer was corrected.
+
+Exact-head Pages workflow [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593) passed and deployed: 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests and retrieval recall@1 of 1.0. See [site progress](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the regression record and remaining tasks.
