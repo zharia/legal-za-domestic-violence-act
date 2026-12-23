@@ -12757,7 +12757,7 @@ example : Section4RepresentativeFunctionaryDefinitionLinkedCompliant
     section4TestFunctionaryRepresentative := by
   simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
     RepresentativeApplicationPermitted, IsFunctionary,
-    section4TestFunctionaryRepresentative]
+    IsDvaSocialWorker, section4TestFunctionaryRepresentative]
 
 /-- An applicant cannot be treated as a functionary on an unsupported
 occupational qualification. -/
@@ -12861,7 +12861,7 @@ example :
   simp [Regulation4FunctionaryDefinitionLinkedCompliant,
     Regulation4Compliant, Regulation4ReportingTrigger,
     ReasonableGroundsAssessment.FunctionaryDetermined,
-    IsFunctionary]
+    IsFunctionary, IsDvaMedicalPractitioner]
 
 /-- Regulation 4 rejects a reporter whose asserted functionary status has
 no qualifying section 1 route. -/
