@@ -535,3 +535,8 @@ Reconciled the historical s 2–3 audit against the dedicated exact-collation re
 ### CI hygiene increment — unused proof binders (23 December 2026)
 
 The latest exact-head workflow [51291084219](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51291084219) passed all configured checks and executable inventory, but emitted two unused-variable warnings. Removed the unused `hFailure` binder from the R.3282 clerk-qualification projection theorem and the unused provider-qualification binder from the section 5B negative regression. These are proof-interface/test hygiene changes only; no predicate or statutory condition was weakened. Exact-head CI is required before treating the warning cleanup as verified.
+
+
+### A1 status refinement — sections 4–6 (23 December 2026)
+
+Reconciled the grouped ss 4–6 source status against the provision-level records. Bounded exact collation is already complete for s 4, inserted s 4A, s 5(1A) and s 6. The remaining A1 work in this group is the rest of the s 5 replacement and inserted ss 5A–5C; the Act-wide retained-text redline remains open. This prevents completed units being counted as outstanding while preserving the actual gaps. No source text or Lean code changed in this status refinement.
