@@ -285,7 +285,17 @@ function showProvision(provisionId) {
   detailContent.append(heading);
   detailContent.append(element("p", "metadata", "Version: " + provision.id + " · Corpus: " + resolved.corpus_version));
   detailContent.append(element("p", "metadata", "Legal review: " + provision.legal_review_status.replaceAll("_", " ")));
-  detailContent.append(element("p", "metadata", provision.temporal_status.currentness_note));
+  const temporal = provision.temporal_status || {};
+  detailContent.append(element("p", "metadata", temporal.currentness_note || "No currentness note is recorded."));
+  detailContent.append(element("h3", "", "Recorded temporal boundaries"));
+  const startBoundary = temporal.effective_from
+    ? temporal.effective_from + " (status: " + (temporal.effective_from_status || "not recorded") + ")"
+    : "Not established (status: " + (temporal.effective_from_status || "not recorded") + ")";
+  const endBoundary = temporal.effective_to
+    ? temporal.effective_to + " (status: " + (temporal.effective_to_status || "not recorded") + ")"
+    : "Not established (status: " + (temporal.effective_to_status || "not recorded") + "); this does not establish continuing force.";
+  detailContent.append(element("p", "metadata temporal-effective-from", "Effective from: " + startBoundary));
+  detailContent.append(element("p", "metadata temporal-effective-to", "Effective to: " + endBoundary));
   detailContent.append(element("pre", "provision-text", provision.text));
 
   detailContent.append(element("h3", "", "Provision-specific source locator"));
