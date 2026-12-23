@@ -89,8 +89,8 @@ try {
     await page.goto(origin, { waitUntil: "networkidle" });
     await page.locator("#status").filter({ hasText: "Ready." }).waitFor();
     report.timings_ms.desktop_ready = Number((performance.now() - started).toFixed(2));
-    assert.equal(await page.locator("#contents-count").innerText(), "39");
-    assert.equal(await page.locator("#contents-list .contents-item").count(), 39);
+    assert.equal(await page.locator("#contents-count").innerText(), "41");
+    assert.equal(await page.locator("#contents-list .contents-item").count(), 41);
     assert.match(await page.locator("#corpus-version").innerText(), /Corpus 0\.2\.0/);
   });
 
