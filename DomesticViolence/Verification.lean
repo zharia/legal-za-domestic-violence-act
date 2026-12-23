@@ -1189,7 +1189,7 @@ example :
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := False } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
 /-- Section 1's child-in-care extension permits the child to be the
 identified complainant-applicant without requiring the child independently
@@ -1214,7 +1214,7 @@ example :
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := True } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
 /-- A different person's complainant assessment cannot qualify the
 identified section 4(1) applicant. -/
@@ -1238,7 +1238,7 @@ example :
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := False } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
 /-- A person aged eighteen is not a "child" for the section 1
 child-in-care extension, even where the care relationship exists. -/
@@ -1287,7 +1287,7 @@ example :
         principalSubjectedOrAllegedlySubjected := False
         personIsChildInCareOfPrincipal := True } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
 /-- Section 4(2): both available relief and the criminal-complaint right
 must be explained to the unrepresented applicant. -/
@@ -7674,7 +7674,7 @@ example :
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := True }
     childAssessment.Qualifies := by
-  simp [ComplainantDefinitionAssessment.Qualifies]
+  simp [ComplainantDefinitionAssessment.Qualifies, IsChild]
 
 example :
     let relationship : DomesticRelationship :=
