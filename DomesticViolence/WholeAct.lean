@@ -867,6 +867,51 @@ theorem section6_clerk_forwarding_is_linked_to_issued_final_order
   h.2.2 hIssued
 
 
+/-- Section 6(2A)(a): the clerk who notifies the complainant
+(and, where both parties were absent, the respondent) of the extended
+interim-order return date must satisfy the section 1 clerk definition. -/
+structure Section6MandatoryExtensionClerkDefinitionLink where
+  qualification : ClerkQualification
+  facts : Section6MandatoryExtensionNoticeFacts
+  sameQualifiedClerkPerformsNotification : Prop
+
+def Section6MandatoryExtensionClerkDefinitionLinkedCompliant
+    (link : Section6MandatoryExtensionClerkDefinitionLink) : Prop :=
+  Section6MandatoryExtensionNoticeCompliant link.facts ∧
+    (¬ link.facts.complainantAppeared →
+      (link.sameQualifiedClerkPerformsNotification ∧
+        IsDvaClerkOfCourt link.qualification))
+
+theorem section6_mandatory_extension_notice_requires_qualified_clerk
+    (link : Section6MandatoryExtensionClerkDefinitionLink)
+    (h : Section6MandatoryExtensionClerkDefinitionLinkedCompliant link)
+    (hTriggered : ¬ link.facts.complainantAppeared) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hTriggered).2
+
+/-- Section 6(2B)(b): the clerk who notifies both parties of a new
+return date for oral evidence must satisfy the section 1 clerk definition.
+No clerk-notification gate is imposed on the discharge branch. -/
+structure Section6DiscretionaryNewDateClerkDefinitionLink where
+  qualification : ClerkQualification
+  facts : Section6DiscretionaryNewDateNoticeFacts
+  sameQualifiedClerkPerformsNotification : Prop
+
+def Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant
+    (link : Section6DiscretionaryNewDateClerkDefinitionLink) : Prop :=
+  Section6DiscretionaryNewDateNoticeCompliant link.facts ∧
+    (link.facts.disposition = some .newReturnDateForOralEvidence →
+      (link.sameQualifiedClerkPerformsNotification ∧
+        IsDvaClerkOfCourt link.qualification))
+
+theorem section6_new_return_date_notice_requires_qualified_clerk
+    (link : Section6DiscretionaryNewDateClerkDefinitionLink)
+    (h : Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant link)
+    (hNewDate :
+      link.facts.disposition = some .newReturnDateForOralEvidence) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hNewDate).2
+
 /-- Section 5B(1): the statutory “disclose by means of an electronic
 communications service” definition is linked to the electronic communication
 whose disclosure the court is empowered to investigate. -/
