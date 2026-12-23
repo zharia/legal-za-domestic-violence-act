@@ -10557,28 +10557,32 @@ example (f : ScheduleFirearmsDisqualificationFacts)
     (h : ScheduleFirearmsDisqualificationGround f) :
     f.orderIssuedAgainstPerson := h
 
-/-- PHA s 1(2): DVA eligibility preserves, rather than displaces, the
-concurrent PHA application route. -/
+/-- PHA s 1(2): DVA eligibility preserves the right to apply under
+the PHA; it does not require an actual second application. -/
 example (f : SchedulePHASection1Facts)
     (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
     (h : SchedulePHAConcurrentApplicationPermitted f) :
-    f.mayApplyForReliefUnderPHA := h hDVA
+    f.notBarredFromApplyingForReliefUnderPHA := h hDVA
 
-/-- PHA s 10(5)(a): the statutory non-possession/non-application condition
-and availability of another remedy prohibit refusal solely on that basis. -/
+/-- PHA s 10(5)(a): the non-possession route prohibits refusal both to issue
+a protection order and to impose a condition or other order solely because
+another legal remedy is available. -/
 example (f : SchedulePHASection10Facts)
     (h : SchedulePHARefusalProhibited f)
     (hNoDVAOrder : f.notInPossessionOfDVAHarassmentOrder)
     (hOtherRemedy : f.otherLegalRemedyAvailable) :
-    ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
+    ¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
+      ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy :=
   h ⟨Or.inl hNoDVAOrder, hOtherRemedy⟩
 
-/-- PHA s 10(5)(a): the independent non-application route is also covered. -/
+/-- PHA s 10(5)(a): the separate non-application route has the same two
+protected refusal outcomes. -/
 example (f : SchedulePHASection10Facts)
     (h : SchedulePHARefusalProhibited f)
     (hNotApplying : f.notInProcessOfApplyingForDVAHarassmentOrder)
     (hOtherRemedy : f.otherLegalRemedyAvailable) :
-    ¬ f.reliefRefusedSolelyBecauseOtherRemedy :=
+    ¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
+      ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy :=
   h ⟨Or.inr hNotApplying, hOtherRemedy⟩
 
 /-- Superior Courts Act s 47(1): a civil summons or notice of motion against
