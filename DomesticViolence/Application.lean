@@ -592,7 +592,12 @@ theorem section4a_execution_requires_same_notice_and_defined_residence
       (∃ residence,
         link.noticeResidence.residenceEvidence = some residence ∧
         link.execution.execution.residenceIdentity = some residence.id) :=
-  h.2 hDirected
+by
+  rcases h.2 hDirected with
+    ⟨hNotice, noticeId, hExecutionNoticeId, hNoticeId,
+      residence, hResidence, hExecutionResidenceId⟩
+  exact ⟨hNotice, ⟨noticeId, hExecutionNoticeId, hNoticeId⟩,
+    ⟨residence, hResidence, hExecutionResidenceId⟩⟩
 
 /-- Section 4A(11): at expiry, the station commander or a delegate
 must file the prescribed report with the clerk in the prescribed manner.
