@@ -536,3 +536,6 @@ The s 1 “care giver” definition is now connected to the direct care-giver br
 ### A5 increment — canonical functionary routes require typed evidence (23 December 2026)
 
 The medical-practitioner, social-worker, educator and care-giver branches of `IsFunctionary` now require matching typed section 1 qualification evidence; a bare route flag is insufficient. This is enforced in the canonical predicate used by the existing s 2A, s 4(3) and regulation 4 consumers, not merely by optional wrappers. Four negative regressions reject unsupported direct-route flags. The NHA / DG Health, public-health-official and Ministerial designation routes remain distinct. Source: `source/section-1-functionary-canonical-typed-route-evidence.md`. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`; A5 remains partial.
+
+
+**A1 source crosswalk increment (23 December 2026):** 35/35 current Act components are now mapped to source-operation, version and collation records in [the current Act-to-source crosswalk](source/a1-current-act-to-source-register-crosswalk-2026-12-23.md). This is a navigation milestone only; A1/B1/B2 remain open.
