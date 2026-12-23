@@ -6067,8 +6067,11 @@ example (scheme : Section13FinancialAssistanceScheme)
   refine ⟨hScheme, ?_⟩
   intro hTrigger
   rcases hTrigger with ⟨hService, hNoMeans⟩
-  exact ⟨Section13FeeAssistanceSchemeCovers scheme facts,
-    hState ⟨hService, hNoMeans⟩⟩
+  cases hBeneficiary : facts.beneficiary with
+  | complainant =>
+      exact ⟨hScheme.1, hState ⟨hService, hNoMeans⟩⟩
+  | respondent =>
+      exact ⟨hScheme.2, hState ⟨hService, hNoMeans⟩⟩
 
 /-- The State-bearing rule is not triggered merely because a person lacks
 means when no service under the Act is being provided. -/
