@@ -4827,3 +4827,11 @@ Focused regressions in `DomesticViolence/Verification.lean` cover the enumerated
 
 Source record: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`. Primary text: Department of Justice consolidated Act updated to GG 48419 and original GG 19537. This increment does not model the predecessor Act's substantive law and does not close whole-Act formalisation. Exact-head CI is pending.
 
+## Preamble and Schedule semantic refinements — 23 December 2026
+
+The Preamble now has a typed interpretive-context module, preserving its recognition, constitutional regard, international regard and purpose groups separately. The representation expressly avoids treating recitals as independent procedural rules. Source record: `source/preamble-interpretive-context-formalisation-2026-12-23.md`.
+
+The DVA Schedule models for the two PHA amendment limbs were tightened after source comparison. Section 1(2) represents a non-barred concurrent application entitlement rather than a mandatory actual second application. Section 10(5)(a) now separately protects both issuance of a protection order and imposition of a condition or other order against refusal based merely on other available legal remedies. Focused regressions cover both outcomes. Source record: `source/section-20-schedule-formalisation-audit-2026-12-23.md`.
+
+The initial CI failures were caused by duplicate imports of new modules through both the root aggregate and WholeAct. Direct duplicate imports were removed. Exact-head CI is pending; these changes are not yet marked verified. Whole-Act B1/B2 remain open.
+
