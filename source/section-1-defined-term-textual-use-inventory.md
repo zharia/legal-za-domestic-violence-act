@@ -138,4 +138,12 @@ The s 5(1A)(b) occurrence is an operative actor use of the section 1 defined ter
 
 `Section5DesignatedSocialWorkerInvestigationFacts` records the Children's Act designation and identity of the selected person. `Section5DesignatedSocialWorkerDefinitionLink` joins that identity to `SocialWorkerQualification` / `IsDvaSocialWorker`. The model preserves the court's discretion and does not require the investigation where the court does not order it. Exact-head CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Remaining uses:** the s 2A(2) and s 2B(1)–(2) social-worker recipient routes are not yet connected to the section 1 qualification. They are distinct from the designated-investigation actor in s 5(1A)(b) and remain open for a separate A5 pass.
+**Recipient routes:** the s 2A(2) and s 2B(1)–(2) social-worker/SAPS-member alternatives are now connected to their section 1 qualification routes through `ReportRecipientDefinitionLink`. They remain distinct from the designated-investigation actor in s 5(1A)(b); actual identity/registration/membership evidence remains external.
+
+## Social worker and SAPS member — sections 2A and 2B recipient uses — 23 December 2026
+
+The recipient alternatives in s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c) are operative uses of the section 1 “social worker” and “member of the South African Police Service” definitions. The previous `ReportRecipient` enum identified the selected class but did not prove that the selected person met the corresponding definition or correlate the qualification to that recipient.
+
+The new `ReportRecipientQualification` sum requires either `SocialWorkerQualification` / `IsDvaSocialWorker` or `SAPSMemberQualification` / `IsDvaSAPSMember`, matching the selected recipient constructor. `ReportRecipientDefinitionLink` requires an explicit identity token equal to the optional recipient identity on the facts. `Section2ARecipientDefinitionLinkedCompliant` and `Section2BRecipientDefinitionLinkedCompliant` preserve their separate base reporting predicates and add the recipient qualification link. Missing identity evidence cannot pass.
+
+Exact-head CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act). Regressions cover both valid recipient classes, unqualified alternatives, mismatched constructor, identity mismatch and missing identity. This is not proof of actual recipient identity, professional registration or SAPS membership; those remain evidence inputs.
