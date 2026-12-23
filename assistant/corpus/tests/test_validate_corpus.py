@@ -510,5 +510,39 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_8_amended_and_retained_subsections_have_distinct_versions(self):
+        cases = [
+            ("DVA-116-1998-s8-1-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S14"),
+            ("DVA-116-1998-s8-2-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S8-2"),
+            ("DVA-116-1998-s8-3-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S8-3"),
+            ("DVA-116-1998-s8-4-5-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S14"),
+            ("DVA-116-1998-s8-6-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S14"),
+        ]
+        for provision_id, operation, effective_from, authority_id in cases:
+            with self.subTest(provision=provision_id):
+                provision = next(item for item in CORPUS["provisions"] if item["id"] == provision_id)
+                self.assertEqual(provision["legal_operation"]["operation"], operation)
+                self.assertEqual(provision["legal_operation"]["authority_source_id"], authority_id)
+                self.assertEqual(provision["temporal_status"]["effective_from"], effective_from)
+                event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision_id)
+                self.assertEqual(event["effective_on"], effective_from)
+        s8_1 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-1-v2023-04-14")
+        self.assertIn("suspending the execution of such warrant", s8_1["text"])
+        s8_2 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-2-v1999-12-15")
+        self.assertIn("remains in force unless the protection order is set aside", s8_2["text"])
+        s8_3 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-3-v1999-12-15")
+        self.assertIn("her or his protection", s8_3["text"])
+        s8_45 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-4-5-v2023-04-14")
+        self.assertIn("must immediately arrest the respondent", s8_45["text"])
+        self.assertNotIn("imminent harm", s8_45["text"])
+        self.assertIn("related person.", s8_45["text"])
+        s8_6 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-6-v2023-04-14")
+        self.assertIn("lay a charge", s8_6["text"])
+        self.assertNotIn("lay a criminal charge", s8_6["text"])
+        act_source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S14")
+        self.assertEqual(act_source["source_review_status"], "source_image_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
