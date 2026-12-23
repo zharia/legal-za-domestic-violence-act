@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Source:** DVA s 13(1)(c), substituted by Domestic Violence Amendment Act 14 of 2021 s 19, Government Gazette 45824, printed folio 54; effective 14 April 2023 under Proclamation R.117 of 2023, Government Gazette 48419. Exact collation: `source/section-13-exact-gazette-collation.md`.  
 **Lean:** `ProceedingsAndCosts.lean` — `Section13AlternativeServiceAssessment`, `Section13AlternativeServiceAssessment.CourtDetermined`, `Section13AlternativeServiceJudicialLink`, `Section13AlternativeServiceJudiciallyLinkedPermitted`; `Verification.lean` — positive, wrong-decision-maker, unsupported-evidence and no-order regressions.  
-**Status:** implementation committed; exact-head CI pending.
+**Status:** exact-head CI passed in [run 51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028), code head `ca3d6d4e6f3796c6e07d3435df68229240bdd7de`.
 
 ## 1. Statutory gateway
 
