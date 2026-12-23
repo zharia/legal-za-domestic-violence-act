@@ -847,3 +847,8 @@ Section 4 is now represented by the complete Act 14 of 2021 s 7 substitution, ef
 ### Section 4 repository phrase line-wrap assertion correction
 
 The first section 4 corpus run passed the source and commencement checks but found that the consolidated transcription wraps “integrated electronic repository” across a line boundary. The statutory text remains unchanged; the corpus and browser assertions now allow the transcription's line break.
+
+
+## Section 4 version deployed — 23 December 2026
+
+The section 4 whole-section substitution is live. Exact-head Pages workflow [51377931497](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51377931497), on code head `cc0fcf9ad2270183160c818213a1b6912a31ede9`, passed corpus validation, search/resolver and benchmark regressions, all 37 Chromium acceptance checks, 35 accessibility states, 400-case reviewer-workbench acceptance, artifact provenance and Pages deployment. The deployed corpus contains 54 provision-version units, 37 source records and 42 legal events; 41 units have known effective-from dates. Section 4 is linked to Act 14 of 2021 s 7 and Proclamation R.117, effective 14 April 2023. The provision reader exposes its ex parte/electronic filing route, representative/child application rules, urgent-consideration threshold and repository duties. Whole-section provision paths for sections 3, 4 and 6 were also corrected to avoid duplicate section labels in citation headings. The corpus remains experimental, unreviewed and not currentness-certified.
