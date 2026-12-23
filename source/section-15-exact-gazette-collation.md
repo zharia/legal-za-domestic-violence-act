@@ -49,3 +49,8 @@ This is a bounded whole-section substitution collation, not a complete token-lev
 - Act 14 of 2021, GG 45824, s 20, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+
+
+## Section 15(2) respondent identity link — 23 December 2026
+
+The mandatory respondent costs order is now correlated to the respondent named in the final protection order through `Section15MandatoryCostsRespondentLink`. When a final order is issued, the costs-order recipient identity must match. Positive, wrong-respondent and missing-identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). The four cost-head trigger/inclusion rules remain unchanged. Detailed note: `source/section-15-mandatory-costs-respondent-identity-link-2026-12-23.md`.
