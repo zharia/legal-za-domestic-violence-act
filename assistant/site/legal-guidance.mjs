@@ -95,6 +95,42 @@ const ROUTES = [{
   ],
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
 }, {
+  id: "third-party-protection-application",
+  matches: /\bcan (?:someone|anyone|a person) apply for (?:a )?protection order on (?:my|their|someone's) behalf\b|\b(?:apply|application) for (?:a )?protection order on (?:my|their|someone's|a child's) behalf\b|\bcan (?:a )?child apply for (?:a )?protection order\b/i,
+  title: "Can someone apply for a protection order on another person's behalf?",
+  introduction: "Section 4 allows a functionary or another person with a material interest in the complainant's wellbeing to bring an application on the complainant's behalf, subject to consent rules and specific exceptions. Children have an express route of their own.",
+  sections: [
+    {
+      title: "1. A person with a material interest may apply on the complainant's behalf",
+      body: [
+        "Under section 4(3), a functionary or another person who has a material interest in the complainant's wellbeing may bring a protection-order application on the complainant's behalf.",
+        "The application ordinarily requires the complainant's written consent. The consent requirement does not apply where the complainant is a child and the court considers the application to be in that child's best interests, or where the court considers the complainant unable to provide the required consent."
+      ],
+      provisions: ["DVA-116-1998-s4"]
+    },
+    {
+      title: "2. A child may apply without parental consent or assistance",
+      body: [
+        "Section 4(4) provides that any child, or any person on behalf of a child, may apply to the court for a protection order without the consent or assistance of a parent, guardian or any other person.",
+        "This is a distinct statutory route; it does not require the child to first obtain a parent's permission."
+      ],
+      provisions: ["DVA-116-1998-s4"]
+    },
+    {
+      title: "3. The clerk has information duties where the applicant is unrepresented",
+      body: [
+        "Under section 4(2), if the complainant or a person applying under subsection (3) is not represented by a legal practitioner, the clerk of the court must explain the relief available under the Act and the right to lodge a criminal complaint if an offence has been committed."
+      ],
+      provisions: ["DVA-116-1998-s4"]
+    }
+  ],
+  nextSteps: [
+    "If you are applying for another person, identify your role and the material interest you have in their wellbeing.",
+    "Obtain the complainant's written consent unless one of the statutory exceptions applies; the court decides whether the child-best-interests or inability-to-consent exception is met.",
+    "For a child, section 4(4) allows the child or another person on the child's behalf to apply without parental or guardian consent or assistance."
+  ],
+  qualification: "This explains the application routes in section 4; it does not determine whether a particular person qualifies to apply or whether a court will grant an order. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the prescribed process with the clerk of the court or a South African legal practitioner."
+}, {
   id: "protection-order-variation",
   matches: /\b(?:can i|how can i|how do i)\s+(?:change|vary|set aside|cancel)(?: or (?:change|vary|set aside|cancel))?\s+(?:a|the)\s+protection order\b|\bcan (?:a|the) protection order be (?:changed|varied|set aside|cancelled)(?: or (?:changed|varied|set aside|cancelled))?\b|\b(?:variation|varying|setting aside|cancelling|cancellation) of (?:a|the) protection order\b/i,
   title: "Can a protection order be changed or set aside?",
