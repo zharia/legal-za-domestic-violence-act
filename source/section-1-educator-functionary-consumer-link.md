@@ -28,4 +28,4 @@ The existing `IsDvaEducator` definition is reused; no parallel educator ontology
 
 The institutional type and activity qualification are model inputs; they do not prove an individual's employment, appointment, activities or institutional status. The incorporated education statutes' current versions remain within E1–E2. This closes one A5 definition-to-use gap only; the wider 52-term consumer reconciliation and A1/A2/A3 dependencies remain open.
 
-Exact-head CI pending for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`.
+Exact-head CI passed for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4` in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609): pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
