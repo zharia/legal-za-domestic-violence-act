@@ -3947,3 +3947,9 @@ The section 4A(6)–(11) administration record now carries a stable clerk identi
 The three existing section 4A clerk-administration regressions were updated with explicit qualified-clerk fixtures. The pinned Lean workflow is running against code head `eccda3b6b9d1065af3ae3070162211e2d846a5ba` in [run 51258430385](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51258430385); no pass is claimed until the aggregate build and executable inventory both succeed.
 
 **Residual:** this does not yet bind the same person to the earlier s 4A(4) processing duty. That remains U-059, together with the wider clerk-use audit.
+
+### Accessibility refinement and final deployment — 23 December 2026
+
+The reviewer workbench now labels its dynamically generated criterion, evidence, score and rationale controls for assistive technology. A dedicated axe-core WCAG 2.1 A/AA check was added to the Chromium browser acceptance suite. **GitHub Actions run 307 (run ID 51258178789) passed**: the complete validate/build job succeeded, the 140-evaluation cross-category pilot passed, the browser acceptance suite passed case loading, criterion rendering, seven weighted scores, risk-flag evidence/disposition, JSON export and import, and the axe accessibility scan reported no violations in the tested workbench state. The Pages deployment job also succeeded. This is an automated accessibility baseline, not a substitute for manual keyboard and screen-reader testing.
+
+The current reviewer page is published at https://zharia.github.io/legal-za-domestic-violence-act/reviewer.html. Legal review remains deliberately deferred until reviewers use the interface; no legal approval is inferred from engineering CI.
