@@ -235,3 +235,8 @@ The provision reader displays effective-from and effective-to dates alongside th
 ## Public-site temporal metadata guard
 
 A provision's legal commencement date must come from an authoritative commencement instrument or publication-commencement clause, not from the date printed on a secondary consolidated comparison. The corpus validator rejects a dated `consolidated_comparison` operation. The remaining 34 undated searchable units are being reconciled to the bounded provision-version interval register; dates will be added only with primary-source/event links and explicit treatment of the 28 January 2022 publication commencement and the still-uncommenced s 6A. See [the temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+
+
+### Publication commencement
+
+The corpus supports `publication_commencement` events separately from proclamation-based commencement. A publication event must cite an amending Act, identify that same Act as the enacted instrument, and match its recorded publication date. This is required for Act 14 of 2021 section 28(2), under which DVA section 19A commenced on publication (28 January 2022). The current secondary-consolidation seed record remains undated until its enacted text is independently source-linked; see the site progress record.
