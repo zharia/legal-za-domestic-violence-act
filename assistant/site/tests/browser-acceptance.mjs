@@ -282,7 +282,7 @@ try {
     await page.locator("#detail").waitFor({ state: "visible" });
     detail = await page.locator("#detail-content").innerText();
     assert.match(detail, /DVA-116-1998-s8-4-5-v2023-04-14/);
-    assert.match(detail, /must immediately\\s+arrest the respondent/i);
+    assert.match(detail, /must immediately\s+arrest the respondent/i);
     assert.doesNotMatch(detail, /imminent harm/i);
     assert.match(detail, /commencement · 2023-04-14/i);
     await page.keyboard.press("Escape");
