@@ -4885,3 +4885,8 @@ Created a 35/35 current-component source crosswalk and a consolidated register o
 ### Official source currency refresh — 23 December 2026
 
 The official Government DVA page still lists the same five principal-Act amending Acts; the 2026 R.7372 notice is a Regulations amendment, not an Act amendment. The Justice consolidation remains updated to GG 48419 (2023); the 2024 s 17(1)(d) amendment remains separately sourced. The 2025 Justice Ministerial reply identifies s 6A as not yet operationalised, and no later commencement proclamation was found in this bounded refresh. See `source/primary-act-currency-review-2026-12-23.md`. A1/A3 remain open for the specific gaps listed in the checklist.
+
+
+### B1 nested source-unit extraction — 23 December 2026
+
+Created a second-generation B1 register with 35 current components, 52 section 1 definition parents and 590 labelled source-unit candidates, with provisional nested-parent paths. Three compound references are excluded from the label count; ten repeated locator paths and the one-row delta from the earlier 589-row snapshot are flagged for manual review. The Preamble's unnumbered clauses and Schedule rows still require explicit units. This does not close B1 or B2.
