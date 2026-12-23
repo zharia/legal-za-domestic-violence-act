@@ -1429,3 +1429,6 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 
 
 **Section 21 regression integration:** CI run 51394497858 and its descendant 51394550838 failed in the executable verification build because a second, older section 21 regression still passed predecessor-Act origin without pending-at-commencement. This was a stale test, not a Lean build failure. The remaining example was corrected in `453ef51d753d3fab57f4875a773ac75e8c5f2542`. Exact-head run 51394740990 is in progress; do not mark the correction verified until it passes.
+
+
+**Section 21/22 verification update:** corrected exact-head run 51394740990 passed for code head `453ef51d753d3fab57f4875a773ac75e8c5f2542`. It includes the newly required pending-at-commencement condition, all three saved matter classes, negative non-pending/non-originating cases, distinct repeal/savings inventories, and s 22 short-title/commencement boundary tests. The earlier intermediate failures were stale regression references and are retained in the audit record. Section 21/22 code verification is now green; B1/B2 and A1/A3 remain open.
