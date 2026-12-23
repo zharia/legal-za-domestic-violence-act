@@ -93,3 +93,10 @@ The amendments in Act 14 ss 13–15 commenced 14 April 2023. Gazette image locat
 ## Sections 10–12 focused retained-text cross-check — 20 December 2026
 
 The working transcription for DVA ss 10–12 was rechecked against the Act 14/2021 Gazette images: printed p. 52 (s 10(1)–(2) and s 11(2)) and printed p. 54 (s 12(1)–(2)). The substituted 10-day opposition period, cumulative material-change/good-cause/proper-service conditions, complainant free-and-voluntary proviso, publication prohibition/discretion and bona fide law-report exception, expanded jurisdictional connections, and no-minimum-period rule are present in the working text. No additional transcription defect was identified in this targeted comparison. Original s 11(1) and s 12(3) remain unchanged in the checked amendment operation. This is not a complete character-level redline of all retained text; A1/A2 remain open.
+
+
+## A1 subsection-level source status consolidation — sections 7–9 (23 December 2026)
+
+The amendment and retained-text evidence for ss 7–9 is now consolidated in `sections-7-to-9-combined-source-status.md`. The records collectively account for all current s 7 and s 8 subsection units: Act 14/2021 substituted/inserted text is covered by the dedicated s 7/s 8 collations, while unamended s 7(3), (4), (6)(a)–(b) and s 8(2)–(3) are separately compared with the original Gazette. Section 9 is a whole-section substitution and its complete operative replacement is collated. The targeted corrections in s 7(1)(c), s 7(5)(a), (c), s 8(4)(c), s 9(1)(a)–(b), and the s 9 text-layer artefact disposition are recorded in the dedicated transcription audit and s 9 collation.
+
+This supports bounded subsection-level source collation closure for ss 7–9 within the identified instrument corpus. It does not turn the wider s 7–12 historical lineage note into a full token-level redline, nor close A1 or semantic model review. The earlier general statement that all s 7–12 models still await subsection-level source reconciliation should be read subject to this more precise s 7–9 status; the wider semantic reconciliation remains outstanding. No Lean code changed.
