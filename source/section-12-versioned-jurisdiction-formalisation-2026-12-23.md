@@ -47,4 +47,4 @@ Act 14/2021 s 18, GG 45824, printed p. 54, confirms the substitution of (1) and 
 
 ## 5. Verification
 
-Exact-head full CI is pending for the temporal model and regressions. Record the successful code SHA and workflow run before treating this increment as verified.
+**Verified code head:** `94f1069d160de1b1c88b0107d0effa644dac8caa`. Exact-head full CI [run 51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612) passed, including pinned Lean toolchain, full formalisation build, proof-hole scan and executable model inventory. Earlier failed proof attempts were corrected before this exact-head run.
