@@ -4920,3 +4920,8 @@ Rebuilt the crosswalk from the exact 93-row Lean inventory and corrected the two
 ### Sections 18(3)–(5) and 18A — code increments verified
 
 Added the previously missing Act-level models for SAPS national instructions, member compliance, misconduct, immediate Secretariat notification, discipline, Parliament submission deadlines and six-monthly reporting; also added the s 18A Director-General/Gazette/Minister/disciplinary-content/amendment lifecycle. Exact-head CI passed in runs 51402859086 and 51403008586 respectively. The existing R.3282 instrument model remains separate. These are bounded code closures, not legal sign-off or whole-Act completion.
+
+
+### B2 declaration-level mapping reaches all 93 catalogue entries
+
+Rebuilt the B2 crosswalk from the exact 93-row Lean catalogue. All 93 entries now have candidate Lean declarations and proof/test locations; AR-004 and AR-006 remain partial due to missing same-report/actor links in the shared reporting-protection model. The remaining 91 have substantive or commencement-conditional model mappings. The exact B1 source-unit join and provision-by-provision legal-effect audit remain open. s 18(3)–(5) and s 18A code increments passed exact-head CI runs 51402859086 and 51403008586.
