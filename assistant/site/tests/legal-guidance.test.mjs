@@ -52,18 +52,26 @@ test("respondent notice question explains both section 5 service routes and the 
   }
 });
 
-test("protection-order application question assembles a practical, source-linked route", () => {
-  const answer = buildLegalGuidance("How do I apply for a protection order?", corpus);
-  assert.ok(answer);
-  assert.equal(answer.id, "protection-order-application");
-  assert.equal(answer.sections.length, 4);
-  assert.deepEqual(answer.evidence.map(item => item.logical_id), [
-    "DVA-116-1998-s1", "DVA-116-1998-s4", "DVA-116-1998-s2",
-    "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s7"
-  ]);
-  assert.equal(answer.missingEvidence.length, 0);
-  assert.match(answer.sections[1].body.join(" "), /ex parte/i);
-  assert.match(answer.nextSteps.join(" "), /clerk of a court/i);
+test("protection-order application question recognises ordinary-language paraphrases", () => {
+  for (const question of [
+    "How do I apply for a protection order?",
+    "I need a protection order.",
+    "How do I get a restraining order?",
+    "Can I get a protection order?",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "protection-order-application");
+    assert.equal(answer.sections.length, 4);
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), [
+      "DVA-116-1998-s1", "DVA-116-1998-s4", "DVA-116-1998-s2",
+      "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s7"
+    ]);
+    assert.equal(answer.missingEvidence.length, 0);
+    assert.match(answer.sections[1].body.join(" "), /ex parte/i);
+    assert.match(answer.nextSteps.join(" "), /clerk of a court/i);
+    assert.match(answer.introduction, /South African DVA terminology/i);
+  }
 });
 
 test("keyword-only harassment searches remain statutory search, not a falsely personalised answer", () => {
