@@ -990,7 +990,8 @@ def section18TestMinisterConsultationLink :
 example : Section18MinisterConsultationDefinitionLinkedCompliant
     section18TestMinisterConsultationLink := by
   simp [Section18MinisterConsultationDefinitionLinkedCompliant,
-    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestMinisterConsultationLink]
 
 example (link : Section18MinisterConsultationDefinitionLink)
     (h : Section18MinisterConsultationDefinitionLinkedCompliant link) :
@@ -1003,14 +1004,16 @@ example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
       qualification := {
         cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
   simp [Section18MinisterConsultationDefinitionLinkedCompliant,
-    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestMinisterConsultationLink]
 
 /-- A different identity token cannot be substituted for the consulted Minister. -/
 example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
     { section18TestMinisterConsultationLink with
       qualificationIdentity := 41 } := by
   simp [Section18MinisterConsultationDefinitionLinkedCompliant,
-    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestMinisterConsultationLink]
 
 /-- The linked route does not excuse omission of the statutory consultation. -/
 example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
@@ -1018,7 +1021,8 @@ example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
       facts := { section18TestMinisterConsultationLink.facts with
         ministerConsulted := False } } := by
   simp [Section18MinisterConsultationDefinitionLinkedCompliant,
-    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestMinisterConsultationLink]
 
 
 /-- Section 4(1): an application is ex parte and follows the prescribed
