@@ -3995,3 +3995,18 @@ A further clerk-use audit identified two notification duties not yet represented
 `Section6MandatoryExtensionClerkDefinitionLink` and `Section6DiscretionaryNewDateClerkDefinitionLink` connect the respective notice duties to the section 1 qualified-clerk definition. Regressions cover respondent-present versus both-absent notification, no-trigger boundary, omitted respondent notification, new-date notice to both parties, discharge without fictitious notice, and the appointed-assistant-clerk route. Source: `source/section-6-exact-gazette-collation.md`, s 6(2A)(a) and (2B)(a)–(b).
 
 Code commits: `eb248d83436722db83f4644c2ae05aca52dcfbed` (statutory facts/predicates), `f80bf5200fd3b866d26ab086fe6a231c3851ac6a` (Whole-Act clerk links), `339e459de8a9ebbe7bc213c1f0046f0ac7317a15` (regressions). Exact-head CI passed in [run 51260201173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51260201173) for code head `339e459de8a9ebbe7bc213c1f0046f0ac7317a15`: whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all succeeded.
+
+## Public answer coverage expansion and Chromium selector correction — 23 December 2026
+
+The CI log for Pages run 317 was inspected in full. The corpus validator, deterministic evaluator, search/resolver regressions, static build, asset-provenance checks, route unit tests, browser-native tests, local-SLM contract tests, 14-request cross-runtime parity comparison and 10-case retrieval benchmark all passed. The built site was valid. Chromium then reached the protection-order application answer but failed when the test attempted to click section 4: that provision appears in two separate answer stages, and the locator was still ambiguous. The Pages deployment job was skipped as a consequence. This was a test-selector defect, not an answer-rendering failure.
+
+The browser test now explicitly selects the first matching section 4 citation, while still verifying that navigation opens the exact section 4 provision. The prior selector change had not been present in the tested file version; this entry records the actual CI evidence rather than assuming the earlier correction worked.
+
+Two additional deterministic answer routes have been added:
+
+- **What counts as domestic violence?** explains the categories in section 1, its harm requirement, and the domestic-relationship boundary relevant to the DVA route. It links sections 1 and 4.
+- **What can a protection order include?** explains the prohibitions and discretionary additional conditions in section 7, including relevant cross-reference to section 9. It expressly distinguishes available court powers from automatic terms.
+
+Both routes resolve evidence by stable provision IDs and omit unavailable evidence rather than fabricate citations. Unit tests cover route selection, answer structure, evidence mapping and the missing-section-9 case. Chromium acceptance now exercises both answers, checks their statutory citations, navigates to the full provision text and scans the resulting UI with axe-core.
+
+**Verification:** these changes are committed to main. The next exact-head CI run must pass the full Chromium suite and Pages deployment before this increment is described as live.
