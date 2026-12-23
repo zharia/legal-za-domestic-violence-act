@@ -577,6 +577,18 @@ structure Residence where
   kind : ResidenceKind
   usedAsNaturalPersonResidence : Prop
 
+/-- Section 1(1) "residence": a listed or residual part/place qualifies
+when it is used as a place of residence by a natural person. The type does
+not impose exclusive occupancy; the statutory definition expressly applies
+irrespective of whether other persons also occupy the structure. -/
+def IsDvaResidence (r : Residence) : Prop :=
+  r.usedAsNaturalPersonResidence
+
+theorem dva_residence_requires_natural_person_residential_use
+    (r : Residence) (h : IsDvaResidence r) :
+    r.usedAsNaturalPersonResidence := h
+
+
 structure ResidenceRelation where
   complainant : Person
   respondent : Person
