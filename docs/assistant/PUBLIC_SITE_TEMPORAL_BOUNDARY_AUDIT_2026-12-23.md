@@ -2,7 +2,7 @@
 
 ## Scope and finding
 
-This audit concerns only the public browser assistant's 37 searchable units in `assistant/corpus/seed/dva-full-act-comparison.json`. It does not alter or reopen the separate legal-source formalisation work.
+This audit concerns only the public browser assistant's 38 searchable provision-version units in `assistant/corpus/seed/dva-full-act-comparison.json`. It does not alter or reopen the separate legal-source formalisation work.
 
 Fourteen units now have provision-specific commencement records: sections 2A, 2B, 3A, 4A, 5A, 5B, 5C, 15, 16, 17, 18A and 18B (each effective 14 April 2023 under Proclamation R.117 of 2023), section 19A (effective on publication, 28 January 2022 under Act 14 of 2021 section 28(2)), and the paragraph 17(1)(d) overlay (effective on publication, 3 April 2024 under Act 15 of 2023 section 19). The remaining 24 units are not one homogeneous class of missing dates.
 
