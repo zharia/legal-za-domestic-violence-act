@@ -758,6 +758,17 @@ The bounded public-source search is recorded in source/section-19a-parliamentary
 
 
 
+
+### A5 — Section 5(1A)(b) designated social-worker definition-use link
+
+**DVA anchors:** s 1(1) “social worker”; s 5(1A)(b), as substituted by Act 14 of 2021 ss 2 and 9, GG 45824, effective 14 April 2023 under Proclamation R.117/2023. The s 5(1A) amendment operation is recorded in `source/section-5-1a-exact-gazette-collation.md`; the s 1 “social worker” definition is collated in `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`.
+
+`Section5DesignatedSocialWorkerInvestigationFacts` separately records the Children's Act s 47 designation and the selected social worker identity. `Section5DesignatedSocialWorkerDefinitionLink` connects that same person to `SocialWorkerQualification` / `IsDvaSocialWorker`, requiring registration under s 17 of the Social Service Professions Act. The two statutory gates are cumulative, not interchangeable. The investigation remains discretionary and conditional on circumstances permitting it and the child appearing to need care and protection.
+
+Regressions cover a qualified and designated same-identity worker, unregistered worker, missing Children's Act designation, identity substitution, and the no-investigation discretionary boundary. Exact-head Lean CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51325640047) for code head `c444f05014d438bffb0cf5fb6b166ba4fb8b67f1`, including the full build and executable model inventory.
+
+This closes the s 5(1A)(b) social-worker actor link only. The separate s 2A/s 2B social-worker recipient uses remain to be reconciled. No general Children's Act or Social Service Professions Act model is introduced; actual appointment/designation and registration remain evidence inputs.
+
 ### A5 — Section 7(2)(a)(ii) peace-officer accompaniment definition-use link
 
 **DVA anchors:** s 1(1) “peace officer”; s 7(2)(a)(ii), as substituted by Act 14 of 2021 s 13(a), GG 45824, printed pp. 44–48; effective 14 April 2023 under Proclamation R.117/2023. The exact amendment operation is recorded in `source/section-7-exact-gazette-collation.md`.
