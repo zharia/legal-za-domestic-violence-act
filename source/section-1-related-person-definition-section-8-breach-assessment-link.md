@@ -25,4 +25,4 @@ Positive cases cover a family-member risk target under paragraph (a) and a house
 
 This link concerns only the related-person definition-use in s 8(5)(a) and (d). It does not determine whether the member's assessment is reasonable, whether harm occurred, or whether the evidence is sufficient. It does not alter s 8(4)'s arrest/notice alternatives, the member's statutory qualification, or the other s 8 procedures. A5 and A1/A2/A3 remain partial.
 
-**Status:** implementation and regressions added; exact-head CI pending.
+**Status:** verified. Exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264) for code head `a83c616cb154d3ae1ca37b556475b00e094f8ef1`, including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory.

@@ -4787,4 +4787,4 @@ Regressions accept a family-member risk target and household-member prior-harm t
 
 Primary source: Act 14 of 2021 s 14(c), GG 45824 printed pp. 48–50, effective 14 April 2023 under Proclamation R.117 of 2023. Source record: `source/section-1-related-person-definition-section-8-breach-assessment-link.md`.
 
-**Verification:** pending exact-head CI. This is one bounded A5 consumer link; the 52-term reconciliation and A1/A2/A3 remain open.
+**Verification:** exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264) for code head `a83c616cb154d3ae1ca37b556475b00e094f8ef1`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. CI initially caught a misplaced doc-comment boundary, a changed conjunction projection, and missing simplification of the no-related-person `none` evidence boundary; all were corrected before this passing run. This is one bounded A5 consumer link; the 52-term reconciliation and A1/A2/A3 remain open.

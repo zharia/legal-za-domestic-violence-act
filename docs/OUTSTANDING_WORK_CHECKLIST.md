@@ -1346,4 +1346,4 @@ Regressions accept family-member risk and household-member prior-harm routes; re
 
 Source: source/section-1-related-person-definition-section-8-breach-assessment-link.md and source/section-8-exact-gazette-collation.md.
 
-**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial; the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+**Status:** verified. Code head `a83c616cb154d3ae1ca37b556475b00e094f8ef1`; exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; the full 52-term reconciliation and A1/A2/A3 dependencies remain open.

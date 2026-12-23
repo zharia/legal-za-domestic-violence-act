@@ -458,7 +458,7 @@ Source: source/section-1-related-person-definition-section-9-seizure-link.md; so
 Disposition: resolved narrowly. Exact-head CI passed in [run 51382450022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51382450022) for `1a46510fc3649ffbe533904eeb97f596ba039a4f`, including the full executable model inventory. This resolves only s 9(1), not s 8(5), the wider A5 audit or A1/A2/A3.
 
 
-## U-074 — Section 8(5) related-person assessment targets not linked to section 1 definition — OPEN PENDING CI (23 December 2026)
+## U-074 — Section 8(5) related-person assessment targets not linked to section 1 definition — RESOLVED NARROWLY (23 December 2026)
 
 Severity: Medium  
 Category: A5 definition-to-use traceability  
@@ -472,4 +472,4 @@ Regressions: positive family-member risk and household-member prior-harm; negati
 
 Source: source/section-1-related-person-definition-section-8-breach-assessment-link.md; source/section-8-exact-gazette-collation.md.
 
-Disposition: implementation and regression declarations added; exact-head CI pending. This resolves only s 8(5)(a), (d), not the wider A5/A1/A2/A3 work.
+Disposition: resolved narrowly. Exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264) for `a83c616cb154d3ae1ca37b556475b00e094f8ef1`, including the full executable model inventory. This resolves only s 8(5)(a), (d), not the wider A5/A1/A2/A3 work.

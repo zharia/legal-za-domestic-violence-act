@@ -1769,7 +1769,7 @@ Adversarial review found that the first medical-practitioner, social-worker, edu
 
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
-| s 1(1), “emergency monetary relief”; s 7(4) | EmergencyMonetaryReliefKind, QualifiesAsEmergencyMonetaryRelief, Section7EmergencyReliefDefinitionLink and Section7EmergencyReliefDefinitionLinkedCompliant in Definitions.lean / ProtectionOrders.lean | source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md | Both compensation and maintenance branches are accepted only when ordered relief satisfies the defined qualification; missing/invalid category evidence is rejected; no-order discretion remains. Exact-head CI pending. |
+| s 1(1), “emergency monetary relief”; s 7(4) | EmergencyMonetaryReliefKind, QualifiesAsEmergencyMonetaryRelief, Section7EmergencyReliefDefinitionLink and Section7EmergencyReliefDefinitionLinkedCompliant in Definitions.lean / ProtectionOrders.lean | source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md | Both compensation and maintenance branches are accepted only when ordered relief satisfies the defined qualification; missing/invalid category evidence is rejected; no-order discretion remains. Exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264) for `a83c616cb154d3ae1ca37b556475b00e094f8ef1`. |
 
 The link preserves s 7(4)'s independent financial-needs/resources consideration and civil-judgment effect conditions. It does not determine quantum or prove the underlying monetary loss, care relationship, duty of care or pending maintenance proceedings.
 
