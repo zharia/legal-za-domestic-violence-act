@@ -3692,15 +3692,22 @@ example (f : Section19RegulationOffenceFacts)
     f.regulationExpresslyCreatesOffence ∧
       f.personContravenesProvisionOrFailsToComply := h
 
-/-- Section 19(2): finance consultation is conditional on potential State
-expenditure, while prior parliamentary submission is always required. -/
+/-- Section 19(2)(a): submission is a precondition to Gazette
+publication, rather than a precondition to drafting or making alone. -/
+example (f : Section19RegulationMakingFacts)
+    (hGazette : f.gazettePublicationOccurs)
+    (h : Section19RegulationMakingCompliant f) :
+    f.regulationMade ∧ f.submittedToParliamentBeforeGazettePublication :=
+  h.1 hGazette
+
+/-- Section 19(2)(b): Finance consultation is required where a regulation
+is made and may result in State expenditure. -/
 example (f : Section19RegulationMakingFacts)
     (hMade : f.regulationMade)
+    (hExpenditure : f.mayResultInStateExpenditure)
     (h : Section19RegulationMakingCompliant f) :
-    f.submittedToParliamentBeforeGazettePublication ∧
-      (f.mayResultInStateExpenditure →
-        f.financeCabinetMemberConsulted) :=
-  h hMade
+    f.financeConsultationOccurred :=
+  h.2 ⟨hMade, hExpenditure⟩
 
 /-- Section 21(2): a legacy application is deemed under the DVA only
 when it originated under the predecessor Act and remained pending at DVA
