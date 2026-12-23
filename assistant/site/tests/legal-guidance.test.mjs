@@ -74,6 +74,31 @@ test("protection-order application question recognises ordinary-language paraphr
   }
 });
 
+test("child-beneficiary application wording routes to the third-party and child rules", () => {
+  for (const question of [
+    "Can I apply for a protection order for my child?",
+    "Can I get a protection order for the child?",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "third-party-protection-application");
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), ["DVA-116-1998-s4"]);
+    assert.match(answer.sections[1].body.join(" "), /without the consent or assistance of a parent/i);
+  }
+});
+
+test("ambiguous or unrelated legal questions do not receive a falsely specific answer route", () => {
+  for (const question of [
+    "What is the penalty for breach?",
+    "How do I change my court date?",
+    "What does the police do?",
+    "Can I get an order?",
+    "Protection order",
+  ]) {
+    assert.equal(buildLegalGuidance(question, corpus), null, question);
+  }
+});
+
 test("keyword-only harassment searches remain statutory search, not a falsely personalised answer", () => {
   assert.equal(buildLegalGuidance("Harassment", corpus), null);
   assert.equal(buildLegalGuidance("section 4 application", corpus), null);
