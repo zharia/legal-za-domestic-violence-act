@@ -4,7 +4,7 @@
  */
 const ROUTES = [{
   id: "missed-court-date",
-  matches: /\b(?:i\s+)?(?:missed|miss|forgot|forget|failed to attend|did not attend|could not attend|couldn't attend|was unable to attend|was late for)\b.{0,100}\b(?:court|hearing|appearance|return date|court date)\b|\b(?:court date|return date|court hearing)\b.{0,100}\b(?:missed|miss|forgot|failed to attend|did not attend|could not attend|couldn't attend|unable to attend)\b|\bwhat happens if i (?:do not|don't) (?:go|appear|attend) (?:in|at) court\b/i,
+  matches: /^(?!.*\b(?:do not|don't|dont|did not|didn't|didnt|have not|haven't|havent|has not|hasn't|hasnt|never)\b.{0,60}\b(?:miss|missed|forget|forgot|forgotten)\b)(?!.*\b(?:avoid|prevent)\w*\b.{0,60}\b(?:miss|missing|forget|forgetting)\b)\b(?:i\s+)?(?:missed|miss|forgot|forget|failed to attend|did not attend|could not attend|couldn't attend|was unable to attend|was late for)\b.{0,100}\b(?:court|hearing|appearance|return date|court date)\b|\b(?:court date|return date|court hearing)\b.{0,100}\b(?:missed|miss|forgot|failed to attend|did not attend|could not attend|couldn't attend|unable to attend)\b|\bwhat happens if i (?:do not|don't) (?:go|appear|attend) (?:in|at) court\b/i,
   title: "I missed a court date — what should I do?",
   introduction: "Act promptly. First contact the court that was due to hear the matter (using the case number on your papers) and ask what happened, whether an order or warrant was issued, and what date or step now applies. Do not assume the case was dismissed, automatically postponed or that nothing happened. The legal consequences depend on the type of case and your role. The Domestic Violence Act rules below apply only if this was a protection-order proceeding under that Act.",
   sections: [
