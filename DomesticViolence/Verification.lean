@@ -14555,4 +14555,43 @@ example (f : Section18NationalCommissionerSixMonthlyReportFacts)
     f.stepsTakenAsResultOfSecretariatRecommendationsIncluded :=
   section18_5d_report_includes_steps_taken_on_recommendations f h
 
+
+/- Section 18A(1)–(4): Act-level clerk-directive lifecycle regressions. -/
+
+example (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f) :
+    f.directorGeneralIssued :=
+  section18a_directives_require_director_general f h
+
+example (f : Section18AClerkDirectiveFacts)
+    (hNoGazette : ¬ f.publishedInGazette) :
+    ¬ Section18AClerkDirectivesCompliant f := by
+  intro h
+  exact hNoGazette
+    (section18a_directives_require_gazette_publication f h)
+
+example (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f) :
+    f.ministerSubmittedToParliament ∧ f.submittedBeforeTakingEffect :=
+  section18a_directives_require_prior_parliamentary_submission f h
+
+example (f : Section18AClerkDirectiveFacts)
+    (hNoPriorSubmission : ¬ f.submittedBeforeTakingEffect) :
+    ¬ Section18AClerkDirectivesCompliant f := by
+  intro h
+  exact hNoPriorSubmission
+    (section18a_directives_require_prior_parliamentary_submission f h).2
+
+example (f : Section18AClerkDirectiveFacts)
+    (h : Section18AClerkDirectivesCompliant f)
+    (hChanged : f.amendedOrWithdrawn) :
+    f.amendedOrWithdrawnInLikeManner :=
+  section18a_amendment_withdrawal_requires_like_manner f h hChanged
+
+example (f : Section18AClerkDirectiveFacts)
+    (hNoDiscipline : ¬ f.adequateDisciplinaryStepsSpecified) :
+    ¬ Section18AClerkDirectivesCompliant f := by
+  intro h
+  exact hNoDiscipline (section18a_directives_require_disciplinary_steps f h)
+
 end DomesticViolenceAct
