@@ -4,10 +4,11 @@ import DomesticViolence.Definitions
 /-!
 # Section 18 prosecutorial safeguards
 
-This module models the mandatory authorisation gate in section 18(1) of the
-Domestic Violence Act as amended by Act 14 of 2021. It does not model the
-merits of prosecution, prosecutorial discretion outside this statutory gate,
-or the content of the section 18(2) National Policy Directives.
+This module models the section 18(1) protected-prosecution gate, section 18(2)
+prosecution policy/directives, and the national-instruction, SAPS non-compliance,
+disciplinary and parliamentary-reporting duties in sections 18(3)–(5). It does
+not model the merits of prosecution or prosecutorial discretion outside the
+specific statutory gate.
 -/
 
 namespace DomesticViolenceAct
@@ -302,5 +303,205 @@ theorem section18_full_verification_requires_consultation
     e.ministerConsultationVerified ∧
       e.directorsOfPublicProsecutionsConsultationVerified :=
   ⟨h.2.1,h.2.2.1⟩
+
+
+/- Section 18(3): national instructions and member compliance. -/
+
+structure Section18NationalInstructionsFacts where
+  nationalCommissionerIssued : Prop
+  instructionsNecessaryForActFunctions : Prop
+  instructionsPublishedInGazette : Prop
+
+def Section18NationalInstructionsCompliant
+    (f : Section18NationalInstructionsFacts) : Prop :=
+  f.nationalCommissionerIssued ∧
+    f.instructionsNecessaryForActFunctions ∧
+    f.instructionsPublishedInGazette
+
+structure Section18MemberInstructionFacts where
+  instructionAppliesToMember : Prop
+  memberCompliesWithInstruction : Prop
+
+def Section18MemberInstructionCompliant
+    (f : Section18MemberInstructionFacts) : Prop :=
+  f.instructionAppliesToMember → f.memberCompliesWithInstruction
+
+theorem section18_3_requires_national_commissioner
+    (f : Section18NationalInstructionsFacts)
+    (h : Section18NationalInstructionsCompliant f) :
+    f.nationalCommissionerIssued := h.1
+
+theorem section18_3_requires_necessary_instructions
+    (f : Section18NationalInstructionsFacts)
+    (h : Section18NationalInstructionsCompliant f) :
+    f.instructionsNecessaryForActFunctions := h.2.1
+
+theorem section18_3_requires_gazette_publication
+    (f : Section18NationalInstructionsFacts)
+    (h : Section18NationalInstructionsCompliant f) :
+    f.instructionsPublishedInGazette := h.2.2
+
+theorem section18_3_members_must_comply_when_instruction_applies
+    (f : Section18MemberInstructionFacts)
+    (h : Section18MemberInstructionCompliant f)
+    (hApplies : f.instructionAppliesToMember) :
+    f.memberCompliesWithInstruction := h hApplies
+
+/- Section 18(4): misconduct, immediate Secretariat notice and discipline. -/
+
+structure Section18SAPSNonComplianceFacts where
+  memberIsSAPS : Prop
+  failureOfActObligation : Prop
+  failureOfNationalInstruction : Prop
+  failureReportedToSAPS : Prop
+  secretariatInformedImmediately : Prop
+  allegedFailure : Prop
+  secretariatDirectedOtherwise : Prop
+  disciplinaryProceedingsInstituted : Prop
+
+def Section18SAPSFailureIsMisconduct
+    (f : Section18SAPSNonComplianceFacts) : Prop :=
+  f.memberIsSAPS ∧
+    (f.failureOfActObligation ∨ f.failureOfNationalInstruction)
+
+def Section18SAPSNonComplianceCompliant
+    (f : Section18SAPSNonComplianceFacts) : Prop :=
+  (Section18SAPSFailureIsMisconduct f →
+    f.failureReportedToSAPS → f.secretariatInformedImmediately) ∧
+  (f.memberIsSAPS ∧ f.allegedFailure →
+    (f.secretariatDirectedOtherwise ∨ f.disciplinaryProceedingsInstituted))
+
+theorem section18_4_failure_is_misconduct
+    (f : Section18SAPSNonComplianceFacts)
+    (h : Section18SAPSFailureIsMisconduct f) :
+    f.memberIsSAPS ∧
+      (f.failureOfActObligation ∨ f.failureOfNationalInstruction) := h
+
+theorem section18_4_reported_failure_requires_immediate_secretariat_notice
+    (f : Section18SAPSNonComplianceFacts)
+    (h : Section18SAPSNonComplianceCompliant f)
+    (hFailure : Section18SAPSFailureIsMisconduct f)
+    (hReported : f.failureReportedToSAPS) :
+    f.secretariatInformedImmediately := h.1 hFailure hReported
+
+theorem section18_4_alleged_failure_requires_discipline_unless_secretariat_directs_otherwise
+    (f : Section18SAPSNonComplianceFacts)
+    (h : Section18SAPSNonComplianceCompliant f)
+    (hMember : f.memberIsSAPS)
+    (hAlleged : f.allegedFailure) :
+    f.secretariatDirectedOtherwise ∨ f.disciplinaryProceedingsInstituted :=
+  h.2 ⟨hMember, hAlleged⟩
+
+/- Section 18(5)(a)–(b): parliamentary submission of policies and instructions. -/
+
+inductive Section18ParliamentaryInstrument
+  | prosecutionPolicy
+  | policyDirectives
+  | nationalInstructions
+  deriving DecidableEq
+
+inductive Section18ParliamentarySubmittingOffice
+  | nationalDirectorOfPublicProsecutions
+  | nationalCommissionerOfSAPS
+  deriving DecidableEq
+
+def Section18SubmissionOfficeMatches
+    (instrument : Section18ParliamentaryInstrument)
+    (office : Section18ParliamentarySubmittingOffice) : Prop :=
+  match instrument, office with
+  | .prosecutionPolicy, .nationalDirectorOfPublicProsecutions => True
+  | .policyDirectives, .nationalDirectorOfPublicProsecutions => True
+  | .nationalInstructions, .nationalCommissionerOfSAPS => True
+  | _, _ => False
+
+structure Section18ParliamentarySubmissionFacts where
+  instrument : Section18ParliamentaryInstrument
+  office : Section18ParliamentarySubmittingOffice
+  instrumentIssued : Prop
+  submittedToParliament : Prop
+  isFirstInstrument : Prop
+  firstInstrumentSubmittedWithinSixMonthsOfCommencement : Prop
+
+def Section18ParliamentarySubmissionCompliant
+    (f : Section18ParliamentarySubmissionFacts) : Prop :=
+  Section18SubmissionOfficeMatches f.instrument f.office ∧
+    (f.instrumentIssued →
+      (f.submittedToParliament ∧
+        (f.isFirstInstrument →
+          f.firstInstrumentSubmittedWithinSixMonthsOfCommencement)))
+
+theorem section18_5_requires_correct_submitting_office
+    (f : Section18ParliamentarySubmissionFacts)
+    (h : Section18ParliamentarySubmissionCompliant f) :
+    Section18SubmissionOfficeMatches f.instrument f.office := h.1
+
+theorem section18_5_issued_instrument_must_be_submitted
+    (f : Section18ParliamentarySubmissionFacts)
+    (h : Section18ParliamentarySubmissionCompliant f)
+    (hIssued : f.instrumentIssued) :
+    f.submittedToParliament := (h.2 hIssued).1
+
+theorem section18_5_first_instrument_has_six_month_deadline
+    (f : Section18ParliamentarySubmissionFacts)
+    (h : Section18ParliamentarySubmissionCompliant f)
+    (hIssued : f.instrumentIssued)
+    (hFirst : f.isFirstInstrument) :
+    f.firstInstrumentSubmittedWithinSixMonthsOfCommencement :=
+  (h.2 hIssued).2 hFirst
+
+/- Section 18(5)(c): Secretariat's six-monthly report to Parliament. -/
+
+structure Section18SecretariatSixMonthlyReportFacts where
+  reportingIntervalMonths : Nat
+  reportSubmittedToParliament : Prop
+  numberOfReportedMattersIncluded : Prop
+  particularsOfReportedMattersIncluded : Prop
+  recommendationsIncluded : Prop
+
+def Section18SecretariatSixMonthlyReportCompliant
+    (f : Section18SecretariatSixMonthlyReportFacts) : Prop :=
+  f.reportingIntervalMonths = 6 ∧
+    f.reportSubmittedToParliament ∧
+    f.numberOfReportedMattersIncluded ∧
+    f.particularsOfReportedMattersIncluded ∧
+    f.recommendationsIncluded
+
+theorem section18_5c_secretariat_reports_every_six_months
+    (f : Section18SecretariatSixMonthlyReportFacts)
+    (h : Section18SecretariatSixMonthlyReportCompliant f) :
+    f.reportingIntervalMonths = 6 := h.1
+
+theorem section18_5c_secretariat_report_contains_required_matter
+    (f : Section18SecretariatSixMonthlyReportFacts)
+    (h : Section18SecretariatSixMonthlyReportCompliant f) :
+    f.numberOfReportedMattersIncluded ∧
+      f.particularsOfReportedMattersIncluded ∧
+      f.recommendationsIncluded :=
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/- Section 18(5)(d): National Commissioner's six-monthly report.
+The current substituted paragraph (d) contains only subparagraph (iii):
+steps taken as a result of Secretariat recommendations. -/
+
+structure Section18NationalCommissionerSixMonthlyReportFacts where
+  reportingIntervalMonths : Nat
+  reportSubmittedToParliament : Prop
+  stepsTakenAsResultOfSecretariatRecommendationsIncluded : Prop
+
+def Section18NationalCommissionerSixMonthlyReportCompliant
+    (f : Section18NationalCommissionerSixMonthlyReportFacts) : Prop :=
+  f.reportingIntervalMonths = 6 ∧
+    f.reportSubmittedToParliament ∧
+    f.stepsTakenAsResultOfSecretariatRecommendationsIncluded
+
+theorem section18_5d_national_commissioner_reports_every_six_months
+    (f : Section18NationalCommissionerSixMonthlyReportFacts)
+    (h : Section18NationalCommissionerSixMonthlyReportCompliant f) :
+    f.reportingIntervalMonths = 6 := h.1
+
+theorem section18_5d_report_includes_steps_taken_on_recommendations
+    (f : Section18NationalCommissionerSixMonthlyReportFacts)
+    (h : Section18NationalCommissionerSixMonthlyReportCompliant f) :
+    f.stepsTakenAsResultOfSecretariatRecommendationsIncluded := h.2.2
 
 end DomesticViolenceAct
