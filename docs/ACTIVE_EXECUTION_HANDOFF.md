@@ -150,17 +150,17 @@ Recent operative increments recorded in the repository:
 
 Do not spend the next turn merely restating this handoff. First:
 
-1. Fetch current `main` and reconcile it with verified code head `07838bc019bd07899b20f65481532487da7b54ab`; the subsequent commits in this turn are documentation-only.
-2. Reconcile the stale “CI pending” entries for s 14 and s 15(1) in `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` against successful exact-head run 51424260633. Ensure the source notes also reflect verified status.
-3. Inspect the complete s 14 and s 15 Lean models and the 93-row B2 crosswalk. Check whether their crosswalk entries actually identify the correct rule rows and source units; correct only grounded errors.
-4. Then select the next highest-value uncovered operative subsection from the existing B2/gap audit. Prefer a provision with a short existing model and clear statutory trigger/actor/consequence, likely in ss 13–16, but choose based on the actual audit rather than guessing.
-5. Implement a real statutory predicate/identity/exception/temporal relation—not merely another wrapper that restates an existing proposition. Add positive, negative and boundary regressions. The section 11 support-count correction is now verified; do not repeat it. Continue the B8 semantic audit beyond the bounded section 11 improvement.
-6. Run exact-head CI; fix real failures; update the provision source note, B2 crosswalk, progress, checklist and this handoff with the new exact state.
-7. Continue iteratively.
+1. Fetch current `main` and reconcile it with verified code head `07838bc019bd07899b20f65481532487da7b54ab`; the later commits are documentation/crosswalk only.
+2. Check the queued/in-progress documentation workflow runs for the latest progress, checklist and handoff commits; update the exact current-main CI state without confusing it with the last verified code head.
+3. **Complete the s 10 source/version audit before adding another s 10 wrapper.** Verify the original DVA s 10 and the Act 14 of 2021 s 16 amendment operation against the official Gazette, including commencement on 14 April 2023. Resolve the candidate B1 IDs for s 10(1)(b) and s 10(3) (`DVA:s-10:L1737:1`, `DVA:s-10:L1738:a`, `DVA:s-10:L1742:b`, `DVA:s-10:L1759:3`) to the correct nested legal units and authoritative locators. Do not treat the SAFLII line numbers as canonical source IDs.
+4. Compare the new opposition and outcome-notice identity models with the controlling s 10 version. If the amendment changes the conditions or recipients, correct the model and add regressions; otherwise record the exact source/version disposition. Update AR-062–065 with per-unit status rather than blanket completion.
+5. Continue the B1/B2 audit beyond s 10: choose the next uncovered operative source units using the source manifest, gap audit and crosswalk. Validate primary source, effective interval, legal-effect class and Lean semantic coverage. Do not simply expand the 93-row catalogue.
+6. Run exact-head full CI for every code change. Record the code SHA and successful run separately from subsequent documentation-only commits.
+7. Keep A1/A3, definition-use, B3–B10 and independent legal review open until their stated acceptance criteria are met. Continue iteratively; the whole Act remains incomplete.
 
-## 7. Suggested investigation for next substantive provision
+## 7. Immediate source audit focus
 
-Inspect `DomesticViolence/ProceedingsAndCosts.lean` in full, especially sections 13–16, and compare each model to the corresponding B2 ActRule rows and enacted source text. Identify which statutory actor/event/condition is currently missing. Do not assume that adding a new identity wrapper is always the best next task; avoid redundant theorem-only additions.
+The recent section 10 additions expose the precise next source-control task: Act 14 of 2021 s 16 amends DVA s 10, with general commencement on 14 April 2023. Confirm whether the current s 10 application/opposition/outcome model is anchored to the amended text, and establish the exact legal-unit hierarchy for the four candidate B1 IDs listed above. The identity/recipient requirements must remain conditional on the statutory trigger; do not add duties when no opposition or no variation/set-aside outcome exists.
 
 ## 8. Whole-Act completion gate
 
