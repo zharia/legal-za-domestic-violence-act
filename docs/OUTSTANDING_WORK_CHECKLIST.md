@@ -1548,3 +1548,15 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 **Commits:** `6bab9b4ae72dbbb623c0a74ae69505cad47ff578`, `91bff88c3e3198e2277f63fc18793b12922ffac3`.  
 **CI:** [51423202048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51423202048), queued when recorded.  
 **Boundary:** Qualification remains an explicit input pending a source-anchored definition; no general legal-profession regime is imported. This does not close B2 or s 14 as a whole.
+
+
+## Continuation control — exact status reconciled 23 December 2026
+
+Read `docs/ACTIVE_EXECUTION_HANDOFF.md` before undertaking further work. It is the authoritative operational handoff: exact mission, no-branch/main-only constraints, current verified SHA, exact-head CI, recent changes, known failures and their correction, unresolved gates, legal/source anomalies, whole-Act acceptance criteria and immediate next tasks.
+
+**Current verified code head:** `dc0172f7a271eb1d2675cc1d71d848a068ab6273`.  
+**Exact-head full Lean CI:** [51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633) — success, exact SHA match.
+
+The section 14 and section 15(1) entries above were written while CI was pending. Their code and regressions are included in the later successful exact-head run 51424260633. The section 13(2) proof failures were resolved by case analysis on `Section13FeeBeneficiary`, selecting the complainant or respondent scheme-coverage conjunct as appropriate. Treat the earlier “CI pending” statements as superseded, not current.
+
+**Still open:** A1 source authority/version reconciliation; A3 commencement reconstruction; A5 full definition-use audit; B1 canonical source-unit/Gazette/effective-interval joins; B2 semantic assessment of all 93 ActRule entries against exact source units; B3–B10 substantive coverage; source anomalies and independent South African legal review. No whole-Act completion claim is justified.
