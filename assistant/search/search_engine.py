@@ -206,7 +206,7 @@ def search(corpus: dict[str, Any], index: dict[str, Any], request: dict[str, Any
             if "(" in reference:
                 exact_reference = reference in provision_reference_labels(provision)
             else:
-                exact_reference = provision["logical_id"].endswith(f"-s{reference}")
+                exact_reference = provision["logical_id"].lower().endswith(f"-s{reference}")
             if exact_reference:
                 scores[pid] = scores.get(pid, 0.0) + 100.0
                 matched.setdefault(pid, set()).add("path")
