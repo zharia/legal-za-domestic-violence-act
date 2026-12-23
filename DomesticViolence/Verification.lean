@@ -15977,6 +15977,89 @@ example (f : Section18MemberInstructionFacts)
     f.memberCompliesWithInstruction :=
   section18_3_members_must_comply_when_instruction_applies f h hApplies
 
+/- Section 18(3): the same instruction must be issued, Gazette-published,
+applied to the member and complied with by a qualified SAPS member. -/
+
+def section18TestNationalInstructionIdentityLink :
+    Section18NationalInstructionIdentityLink :=
+  { issuanceFacts := {
+      nationalCommissionerIssued := True
+      instructionsNecessaryForActFunctions := True
+      instructionsPublishedInGazette := True }
+    memberFacts := {
+      instructionAppliesToMember := True
+      memberCompliesWithInstruction := True }
+    nationalCommissionerIdentity := 1831
+    issuingCommissionerIdentity := 1831
+    instructionIdentity := 1832
+    gazetteInstructionIdentity := 1832
+    appliedInstructionIdentity := 1832
+    memberIdentity := 1833
+    complianceMemberIdentity := 1833
+    memberQualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 1833 }
+
+example : Section18NationalInstructionIdentityLinkedCompliant
+    section18TestNationalInstructionIdentityLink := by
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestNationalInstructionIdentityLink]
+
+def section18TestWrongAppliedInstruction :
+    Section18NationalInstructionIdentityLink :=
+  { section18TestNationalInstructionIdentityLink with
+    appliedInstructionIdentity := 1834 }
+
+example : ¬ Section18NationalInstructionIdentityLinkedCompliant
+    section18TestWrongAppliedInstruction := by
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestWrongAppliedInstruction,
+    section18TestNationalInstructionIdentityLink]
+
+def section18TestWrongIssuingCommissioner :
+    Section18NationalInstructionIdentityLink :=
+  { section18TestNationalInstructionIdentityLink with
+    issuingCommissionerIdentity := 1835 }
+
+example : ¬ Section18NationalInstructionIdentityLinkedCompliant
+    section18TestWrongIssuingCommissioner := by
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestWrongIssuingCommissioner,
+    section18TestNationalInstructionIdentityLink]
+
+def section18TestUnqualifiedInstructionAudience :
+    Section18NationalInstructionIdentityLink :=
+  { section18TestNationalInstructionIdentityLink with
+    memberQualification := { qualifiesAsMemberUnderSAPSActSection1 := False } }
+
+example : ¬ Section18NationalInstructionIdentityLinkedCompliant
+    section18TestUnqualifiedInstructionAudience := by
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestUnqualifiedInstructionAudience,
+    section18TestNationalInstructionIdentityLink]
+
+/-- If no instruction applies to the individual, the member-definition
+link is dormant; the issuer's instruction-making duty remains independently
+enforced by the issuance facts. -/
+def section18TestNoInstructionApplies :
+    Section18NationalInstructionIdentityLink :=
+  { section18TestNationalInstructionIdentityLink with
+    memberFacts := {
+      instructionAppliesToMember := False
+      memberCompliesWithInstruction := False }
+    memberQualification := { qualifiesAsMemberUnderSAPSActSection1 := False } }
+
+example : Section18NationalInstructionIdentityLinkedCompliant
+    section18TestNoInstructionApplies := by
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestNoInstructionApplies,
+    section18TestNationalInstructionIdentityLink]
+
+
 example (f : Section18SAPSNonComplianceFacts)
     (h : Section18SAPSNonComplianceCompliant f)
     (hFailure : Section18SAPSFailureIsMisconduct f)
