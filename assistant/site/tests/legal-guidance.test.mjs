@@ -18,7 +18,10 @@ test("natural-language harassment question assembles the connected legal route",
   const answer = buildLegalGuidance("What do I do if someone is harassing me?", corpus);
   assert.ok(answer);
   assert.equal(answer.sections.length, 4);
-  assert.deepEqual(answer.evidence.map(item => item.logical_id), [\n    "DVA-116-1998-s1", "DVA-116-1998-s2", "DVA-116-1998-s4",\n    "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s7", "DVA-116-1998-s8"\n  ]);
+  assert.deepEqual(answer.evidence.map(item => item.logical_id), [
+    "DVA-116-1998-s1", "DVA-116-1998-s2", "DVA-116-1998-s4",
+    "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s7", "DVA-116-1998-s8"
+  ]);
   assert.equal(answer.missingEvidence.length, 0);
   assert.match(answer.qualification, /independent legal review/i);
 });
