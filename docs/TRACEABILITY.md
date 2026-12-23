@@ -1779,3 +1779,12 @@ The link preserves s 7(4)'s independent financial-needs/resources consideration 
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
 | s 1(1), “child”; s 7(5)(a)–(c) | IsChild; Section7AddressProtectionDefinitionLink; Section7AddressProtectionDefinitionLinkedCompliant in Model.lean / ProtectionOrders.lean | source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md | Requires under-eighteen typed age and same protected-subject correlation when the child route is asserted; preserves all existing s 7(5) safeguards. Exact-head CI pending. |
+
+
+### Section 1 related person → section 7(5) address-protection link
+
+| DVA source | Lean consumer | Source record | Verification |
+|---|---|---|---|
+| s 1(1), "related person"; s 7(5)(a)–(c) | RelatedPersonDefinitionEvidence; IsRelatedPersonByStatutoryDefinition; Section7RelatedPersonAddressProtectionDefinitionLink / Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant in Definitions.lean / ProtectionOrders.lean | source/section-1-related-person-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md | Requires definition evidence for the same complainant/address-subject pair; complainant route has its own identity boundary; composes with child-age link. Exact-head CI pending. |
+
+The close-relationship alternative deliberately has no shared-residence condition. The family, household and judicial-evaluation facts remain evidence inputs; identity values are model correlation tokens.

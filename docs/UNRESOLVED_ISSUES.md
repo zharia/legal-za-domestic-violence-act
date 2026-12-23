@@ -422,3 +422,20 @@ Regressions added: age 17 positive; age 18 negative; identity mismatch negative;
 Source: source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md.
 
 Disposition: resolved narrowly at model/consumer/verification level. Exact-head CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701) for code head 55b1ba173dda7b2d43233b5328dcc182c8ce19aa, including the full pinned Lean workflow and executable model inventory. The model's identity values are correlation tokens, not proof of real-world identity; age and inquiry facts remain evidence inputs. This does not close A5, the wider 52-term audit or A1/A2/A3.
+
+
+## U-072 — Section 7(5) related-person address subject not linked to section 1 definition — OPEN PENDING CI (23 December 2026)
+
+Severity: Medium  
+Category: A5 definition-to-use traceability  
+Anchors: DVA s 1(1), "related person"; s 7(5)(a)–(c), substituted by Act 14 of 2021 s 13(c), GG 45824 printed p. 48; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+Prior gap: the s 7(5) privacy conditions applied to the complainant or related person, but the model did not require the related-person subject to satisfy the section 1 definition or tie that evidence to the protected address subject.
+
+Implementation: Section7RelatedPersonAddressProtectionDefinitionLink requires family, household or valid court-assessed close-relationship evidence for the same complainant and address subject. The complainant branch is separate and does not require related-person evidence. The wrapper composes with the child-definition link and correlates the protected-subject identity. No shared-residence condition is added to the related-person close route.
+
+Regressions: positive family, household and court-assessed close relationship; positive related-child cross-link; negative missing evidence, wrong complainant, wrong related person and complainant/address identity mismatch.
+
+Source: source/section-1-related-person-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md; source/section-1-related-person-definition-audit.md.
+
+Disposition: implementation and regression declarations added; exact-head CI pending. This resolves only the s 7(5) consumer, not other "related person" uses in ss 8, 9 and 18 or the wider A5/A1/A2/A3 work.

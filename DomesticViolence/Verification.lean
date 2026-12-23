@@ -13562,4 +13562,219 @@ example : Section7AddressProtectionDefinitionLinkedCompliant
     Section7AddressProtectionCompliant]
 
 
+
+/-! ## Section 1 related-person definition consumed by section 7(5) -/
+
+example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := True
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := some 12
+          childSubjectIdentity := 20
+          protectedAddressSubjectIdentity := 20 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 20
+      addressSubjectIsRelatedPerson := True
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 20
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none } } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 30
+          protectedAddressSubjectIdentity := 30 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 30
+      addressSubjectIsRelatedPerson := True
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 30
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := True
+          closeRelationshipAssessment := none } } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 40
+          protectedAddressSubjectIdentity := 40 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 40
+      addressSubjectIsRelatedPerson := True
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 40
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := some
+            { evidence :=
+                { trustEvidence := False
+                  dependenceEvidence := False
+                  commitmentEvidence := False
+                  durationEvidence := False
+                  contactFrequencyEvidence := False
+                  intimacyEvidence := False }
+              trustCriterionConsidered := True
+              dependenceAndCommitmentCriterionConsidered := True
+              durationCriterionConsidered := True
+              contactFrequencyCriterionConsidered := True
+              intimacyCriterionConsidered := True
+              courtDeterminesRelationshipClose := True } } } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
+
+example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 50
+          protectedAddressSubjectIdentity := 50 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 50
+      addressSubjectIsRelatedPerson := True
+      relatedPersonEvidence := none } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
+
+example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 60
+          protectedAddressSubjectIdentity := 60 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 60
+      addressSubjectIsRelatedPerson := True
+      relatedPersonEvidence := some
+        { complainant := 11
+          person := 60
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none } } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 70
+          protectedAddressSubjectIdentity := 70 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 70
+      addressSubjectIsRelatedPerson := True
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 71
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none } } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 10
+          protectedAddressSubjectIdentity := 10 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 10
+      addressSubjectIsRelatedPerson := False
+      relatedPersonEvidence := none } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
+
+example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
+    { addressProtection :=
+        { facts :=
+            { natureOfOrderNecessitatesDisclosure := False
+              addressOrContactDetailsIncluded := False
+              safetyDirectionsNeeded := False
+              safetyDirectionIssuedWhereNeeded := False
+              complainantOrRelatedPersonIsChild := False
+              childrensCourtInquiryHeld := False
+              childPhysicalHomeOrWorkAddressDisclosed := False }
+          childAgeInYears := none
+          childSubjectIdentity := 80
+          protectedAddressSubjectIdentity := 80 }
+      complainantIdentity := 10
+      addressSubjectIdentity := 80
+      addressSubjectIsRelatedPerson := False
+      relatedPersonEvidence := none } := by
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
+
 end DomesticViolenceAct
