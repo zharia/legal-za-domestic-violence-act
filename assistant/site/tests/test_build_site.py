@@ -16,7 +16,7 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertEqual(manifest["source_revision"], "test-revision")
             for relative in (
                 ".nojekyll", "index.html", "app.mjs", "styles.css", "search-client.mjs",
-                "slm/browser-slm.mjs", "legal-extracts.mjs", "legal-guidance.mjs", "data/corpus.json", "data/search-index.json", "data/manifest.json",
+                "slm/browser-slm.mjs", "legal-extracts.mjs", "legal-guidance.mjs", "search-terms.mjs", "data/corpus.json", "data/search-index.json", "data/manifest.json",
             ):
                 self.assertTrue((output / relative).is_file(), relative)
                 self.assertGreater((output / relative).stat().st_size, 0, relative)
@@ -32,6 +32,13 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertIn("22. Short title and commencement", headings)
             self.assertIn("Schedule", headings)
             self.assertTrue(any(item["logical_id"] == "DVA-116-1998-s2A" for item in corpus["provisions"]))
+
+    def test_search_term_normaliser_is_packaged_for_both_site_consumers(self):
+        root = Path(__file__).resolve().parents[1]
+        client = (root.parent / "browser" / "search-client.mjs").read_text()
+        extracts = (root / "legal-extracts.mjs").read_text()
+        self.assertIn('from "./search-terms.mjs"', client)
+        self.assertIn('from "./search-terms.mjs"', extracts)
 
     def test_optional_minisearch_asset_is_content_addressed_and_experimental(self):
         with tempfile.TemporaryDirectory() as temporary:
