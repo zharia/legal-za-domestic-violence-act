@@ -245,3 +245,12 @@ Section 4(3) permits a functionary or another person with a material interest in
 Regressions accept a qualified same-identity functionary, reject an unsupported occupational qualification and identity substitution, and preserve the non-functionary material-interest route. Exact-head Lean CI passed in [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51337315433) for code head `90e12c446b42f53dc9c4057398e054b08d118775`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable model inventory.
 
 **Boundary:** the identity token is a model correlation, not proof of real-world identity, registration or professional status. The separate s 2A functionary reporting/risk-assessment route and the s 4(3) representative-applicant route remain distinct; the full 52-term reconciliation and B5 application requirements remain open.
+
+
+## Functionary — Regulation 4(1) Form 2 reporting actor — 23 December 2026
+
+Regulation 4(1), GN R.3289, assigns the reasonable-grounds assessment and Form 2 reporting process to a functionary. The existing Regulation4ReportingTrigger correctly required a functionary-attributed assessment, but did not connect the person making the report to the section 1 FunctionaryQualification.
+
+Regulation4FunctionaryReport now carries an optional functionaryIdentity. Regulation4FunctionaryDefinitionLink connects the report to FunctionaryQualification / IsFunctionary and requires same-identity correspondence whenever the regulation 4 trigger is active. The qualification gate is conditional: a non-triggering adult-reporter assessment does not fabricate a functionary identity or qualification requirement. Regressions cover qualified actor, unqualified actor, identity mismatch and no-trigger boundary.
+
+Code: model commit 44289f47b490a0ae47c1fd0477b356fab0bbcb96; Verification commit 4b1cca412a0a01c772db4ef0d7fa5c764bea25da. Exact-head workflow 51338117126: full Lean build passed; executable model inventory was still running at documentation time. Do not treat this increment as closed until the final workflow gate passes. Identity is a correlation token, not proof of real-world identity or registration.
