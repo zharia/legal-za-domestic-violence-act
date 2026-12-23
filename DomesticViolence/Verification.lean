@@ -11317,6 +11317,68 @@ example (link : Section2BRecipientDefinitionLink)
   section2b_recipient_link_preserves_defined_recipient link h
 
 
+
+/-! ## Section 8(6) — section 1 SAPS-member definition-use regressions -/
+
+def section8TestSAPSMemberLink : Section8SAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 81
+    facts := {
+      warrantHandedToSAPSMember := True
+      sapsMemberIdentity := some 81
+      criminalChargeApplicable := True
+      rightToLayCriminalChargeExplained := True
+      methodOfLayingChargeExplained := True } }
+
+/-- The member who receives the warrant must be a qualified SAPS member
+with the same identity recorded on the handover facts. -/
+example : Section8SAPSMemberDefinitionLinkedCompliant
+    section8TestSAPSMemberLink := by
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
+
+/-- An unqualified person cannot satisfy the section 8(6) member role. -/
+example : ¬ Section8SAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSMemberLink with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
+
+/-- A different identity cannot be substituted for the member who received
+the warrant. -/
+example : ¬ Section8SAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSMemberLink with qualificationIdentity := 82 } := by
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
+
+/-- Missing recipient identity evidence cannot pass the linked section 8(6)
+route. -/
+example : ¬ Section8SAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSMemberLink with
+      facts := { section8TestSAPSMemberLink.facts with
+        sapsMemberIdentity := none } } := by
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
+
+/-- If no warrant is handed to a SAPS member, this conditional link does
+not invent a member qualification or identity requirement. -/
+example : Section8SAPSMemberDefinitionLinkedCompliant
+    { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+      qualificationIdentity := 82
+      facts := {
+        warrantHandedToSAPSMember := False
+        sapsMemberIdentity := none
+        criminalChargeApplicable := False
+        rightToLayCriminalChargeExplained := False
+        methodOfLayingChargeExplained := False } } := by
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember]
+
+
 end DomesticViolenceAct
 
 

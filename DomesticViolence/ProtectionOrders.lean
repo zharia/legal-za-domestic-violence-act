@@ -332,6 +332,8 @@ the complainant must be told of the right to lay a simultaneous criminal
 charge, if applicable, and how to do so. -/
 structure Section8ComplainantInformationFacts where
   warrantHandedToSAPSMember : Prop
+  /-- Identity of the SAPS member to whom the warrant is handed. -/
+  sapsMemberIdentity : Option Nat := none
   criminalChargeApplicable : Prop
   rightToLayCriminalChargeExplained : Prop
   methodOfLayingChargeExplained : Prop
@@ -351,6 +353,35 @@ theorem section8_charge_information_required_when_applicable
     f.rightToLayCriminalChargeExplained ∧
       f.methodOfLayingChargeExplained :=
   hDuty hWarrant hApplicable
+
+/-- Section 8(6): the member who receives the warrant must meet the section
+1 DVA definition of a SAPS member. The qualification identity is required
+only when the statutory warrant-handover trigger occurs. -/
+structure Section8SAPSMemberDefinitionLink where
+  qualification : SAPSMemberQualification
+  qualificationIdentity : Nat
+  facts : Section8ComplainantInformationFacts
+
+def Section8SAPSMemberDefinitionLinkedCompliant
+    (link : Section8SAPSMemberDefinitionLink) : Prop :=
+  Section8ComplainantInformationDuty link.facts ∧
+    (link.facts.warrantHandedToSAPSMember →
+      (link.facts.sapsMemberIdentity = some link.qualificationIdentity ∧
+        IsDvaSAPSMember link.qualification))
+
+theorem section8_warrant_handover_requires_qualified_saps_member
+    (link : Section8SAPSMemberDefinitionLink)
+    (h : Section8SAPSMemberDefinitionLinkedCompliant link)
+    (hHandover : link.facts.warrantHandedToSAPSMember) :
+    IsDvaSAPSMember link.qualification :=
+  (h.2 hHandover).2
+
+theorem section8_warrant_handover_requires_same_member_identity
+    (link : Section8SAPSMemberDefinitionLink)
+    (h : Section8SAPSMemberDefinitionLinkedCompliant link)
+    (hHandover : link.facts.warrantHandedToSAPSMember) :
+    link.facts.sapsMemberIdentity = some link.qualificationIdentity :=
+  (h.2 hHandover).1
 
 /-- Section 9(1): weapon seizure is mandatory when either statutory
 evidentiary ground is satisfied. -/
