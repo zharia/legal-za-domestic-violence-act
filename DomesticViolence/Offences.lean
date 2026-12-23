@@ -362,8 +362,7 @@ theorem section17_1_d_act14_version_affidavit_route
 theorem section17_1_d_declaration_not_backdated_before_act15
     (f : Section17FalseStatementVersionedFacts)
     (hDate : f.conductDate = ⟨2024,4,2⟩)
-    (hNoAffidavit : ¬ f.affidavitUnderSection8_4_a)
-    (hDeclaration : f.declarationRelatingToAnyActApplication) :
+    (hNoAffidavit : ¬ f.affidavitUnderSection8_4_a) :
     ¬ Section17FalseStatementVersionedOffenceCommitted f := by
   have hNotAct15 : ¬ LegalDateOnOrAfter f.conductDate ⟨2024,4,3⟩ := by
     unfold LegalDateOnOrAfter LegalDateBefore
