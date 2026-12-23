@@ -1359,4 +1359,4 @@ Regressions cover related-person following/loitering, complainant-only harassmen
 
 Source: source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md; source/domestic-violence-act-116-of-1998.md.
 
-**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial; full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+**Status:** verified. Code head `f7d7e6af14a99ac5efe661036111ffb515c9550a`; exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; full 52-term reconciliation and A1/A2/A3 dependencies remain open.

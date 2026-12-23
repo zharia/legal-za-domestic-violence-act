@@ -4800,4 +4800,4 @@ Verification now exercises related-person following/loitering, complainant-only 
 
 Primary source: Act 14 of 2021 s 2, GG 45824 printed folios 6–8; effective 14 April 2023 under Proclamation R.117 of 2023. Source record: `source/section-1-related-person-definition-harassment-abuse-link.md`.
 
-**Verification:** pending exact-head CI. The model does not decide underlying family/household facts or the court's close-relationship assessment. A5, the 52-term reconciliation and A1/A2/A3 remain open.
+**Verification:** exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020) for code head `f7d7e6af14a99ac5efe661036111ffb515c9550a`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. CI exposed missing fixture fields and a duplicated target-field insertion in the pre-existing harassment regressions; these were corrected before the passing run. The model does not decide underlying family/household facts or the court's close-relationship assessment. A5, the 52-term reconciliation and A1/A2/A3 remain open.

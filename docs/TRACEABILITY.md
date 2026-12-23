@@ -1811,3 +1811,6 @@ The close-relationship route deliberately does not require shared residence. The
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
 | s 1(1), "harassment" and "related person abuse" | HarassmentTargetDefinitionLinked / HarassmentQualifies; RelatedPersonAbuseRoute / RelatedPersonAbuseFacts / RelatedPersonAbuseQualifies in Definitions.lean | source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md | Related-person target evidence required for harassment following/loitering and each of the four related-person-abuse routes; complainant-only alternatives preserved. Exact-head CI pending. |
+
+
+The s 1 "related person" definition now has verified consumer links in s 1 harassment/related-person abuse, s 7(5), s 8(5)(a)/(d), s 9(1)(a)/(b) and s 18(1). These links are bounded to the cited operative routes; they do not close the full 52-term reconciliation or external-definition effective-date work.

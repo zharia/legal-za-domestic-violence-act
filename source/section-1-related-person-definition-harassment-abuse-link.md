@@ -24,4 +24,4 @@ Related-person-abuse positives exercise all four statutory routes with qualifyin
 
 The model does not determine the underlying facts of family/household membership, the court's close-relationship evaluation, the reasonableness/belief thresholds, or whether the conduct is capable of harming the complainant. It formalises their typed dependencies. No shared-residence requirement is added to the related-person definition. The 52-term reconciliation and A1/A2/A3 dependencies remain open.
 
-**Status:** implementation and regressions added; exact-head CI pending.
+**Status:** verified. Exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020) for code head `f7d7e6af14a99ac5efe661036111ffb515c9550a`, including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory.

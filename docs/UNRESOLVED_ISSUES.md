@@ -475,7 +475,7 @@ Source: source/section-1-related-person-definition-section-8-breach-assessment-l
 Disposition: resolved narrowly. Exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264) for `a83c616cb154d3ae1ca37b556475b00e094f8ef1`, including the full executable model inventory. This resolves only s 8(5)(a), (d), not the wider A5/A1/A2/A3 work.
 
 
-## U-075 — Section 1 harassment and related-person-abuse targets not linked to the related-person definition — OPEN PENDING CI (23 December 2026)
+## U-075 — Section 1 harassment and related-person-abuse targets not linked to the related-person definition — RESOLVED NARROWLY (23 December 2026)
 
 Severity: Medium  
 Category: A5 definition-to-use traceability  
@@ -489,4 +489,4 @@ Regressions: positive related-person following/loitering, complainant-only haras
 
 Source: source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md; source/domestic-violence-act-116-of-1998.md.
 
-Disposition: implementation and regression declarations added; exact-head CI pending. This resolves only the s 1 harassment and related-person-abuse consumers, not the wider A5/A1/A2/A3 work.
+Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020) for `f7d7e6af14a99ac5efe661036111ffb515c9550a`, including the full executable model inventory. This resolves only the s 1 harassment and related-person-abuse consumers, not the wider A5/A1/A2/A3 work.
