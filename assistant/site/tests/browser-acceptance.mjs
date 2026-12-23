@@ -235,6 +235,26 @@ try {
     }
   });
 
+  await check("section 16 exposes enacted statutory citations and consolidated-source variance", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 16");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /16.*appeal and review/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    const detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s16-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 section 21.*printed folio 54/i);
+    assert.match(detail, /Act 32 of 1944/);
+    assert.match(detail, /Act No\. 10 of 2013/);
+    assert.match(detail, /Department of Justice consolidated PDF/i);
+    assert.match(detail, /does not claim fresh page-image inspection/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await scanAccessibility(page, "section 16 provision detail with enacted citation variance");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 15 exposes its whole-section substitution and commencement authorities", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 15");
     await page.getByRole("button", { name: /^Search/ }).click();
