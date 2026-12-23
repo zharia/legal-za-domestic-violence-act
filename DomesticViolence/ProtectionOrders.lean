@@ -290,6 +290,8 @@ def Section8HarmSuspicionAssessment.Valid
 
 structure Section8BreachAssessmentFacts where
   warrantAndPrescribedBreachAffidavitPresented : Prop
+  /-- Identity of the SAPS member who performs the s 8(4)-(5) assessment and response. -/
+  sapsMemberIdentity : Option Nat := none
   reasonableSuspicionAssessment : Section8HarmSuspicionAssessment
   riskToSafetyHealthWellbeingOrPropertyConsidered : Prop
   seriousnessOfAllegedBreachConsidered : Prop
@@ -326,6 +328,37 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
              f.section17_1_aChargeSpecified ∧
              f.memberSignedCertificateOfHandingAndExplanation ∧
              f.duplicateOriginalImmediatelyForwardedToClerk))
+
+
+/-- Sections 8(4)-(5): the member who assesses the alleged breach and
+arrests the respondent or issues the prescribed written notice must satisfy
+the section 1 definition of a SAPS member. The identity gate applies only
+when the prescribed breach affidavit is presented. -/
+structure Section8BreachSAPSMemberDefinitionLink where
+  qualification : SAPSMemberQualification
+  qualificationIdentity : Nat
+  facts : Section8BreachAssessmentFacts
+
+def Section8BreachSAPSMemberDefinitionLinkedCompliant
+    (link : Section8BreachSAPSMemberDefinitionLink) : Prop :=
+  Section8BreachResponseCompliant link.facts ∧
+    (link.facts.warrantAndPrescribedBreachAffidavitPresented →
+      (link.facts.sapsMemberIdentity = some link.qualificationIdentity ∧
+        IsDvaSAPSMember link.qualification))
+
+theorem section8_breach_response_requires_qualified_saps_member
+    (link : Section8BreachSAPSMemberDefinitionLink)
+    (h : Section8BreachSAPSMemberDefinitionLinkedCompliant link)
+    (hPresented : link.facts.warrantAndPrescribedBreachAffidavitPresented) :
+    IsDvaSAPSMember link.qualification :=
+  (h.2 hPresented).2
+
+theorem section8_breach_response_requires_same_member_identity
+    (link : Section8BreachSAPSMemberDefinitionLink)
+    (h : Section8BreachSAPSMemberDefinitionLinkedCompliant link)
+    (hPresented : link.facts.warrantAndPrescribedBreachAffidavitPresented) :
+    link.facts.sapsMemberIdentity = some link.qualificationIdentity :=
+  (h.2 hPresented).1
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
 the complainant must be told of the right to lay a simultaneous criminal

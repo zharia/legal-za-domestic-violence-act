@@ -11902,3 +11902,119 @@ example : Section2BRecipientDefinitionLinkedCompliant
     IsDvaSAPSMember, section2BTestDistinctRecipientStages]
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 SAPS-member definition ↔ sections 8(4)-(5) breach-response actor -/
+
+def section8TestSAPSArrestResponse : Section8BreachSAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 804
+    facts := {
+      warrantAndPrescribedBreachAffidavitPresented := True
+      sapsMemberIdentity := some 804
+      reasonableSuspicionAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .sapsMember
+        outcome := .reasonableGroundsToSuspectHarm }
+      riskToSafetyHealthWellbeingOrPropertyConsidered := True
+      seriousnessOfAllegedBreachConsidered := True
+      timeSinceAllegedBreachConsidered := True
+      priorHarmInDomesticRelationshipConsidered := True
+      memberImmediatelyArrestsRespondent := True
+      prescribedWrittenNoticeHandedToRespondent := False
+      prescribedWrittenNoticeImmediatelyHandedToRespondent := False
+      writtenNoticeInPrescribedForm := False
+      respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := False
+      courtAndAppearanceDateAndTimeSpecified := False
+      section17_1_aChargeSpecified := False
+      memberSignedCertificateOfHandingAndExplanation := False
+      duplicateOriginalImmediatelyForwardedToClerk := False } }
+
+def section8TestSAPSNoticeResponse : Section8BreachSAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 805
+    facts := {
+      warrantAndPrescribedBreachAffidavitPresented := True
+      sapsMemberIdentity := some 805
+      reasonableSuspicionAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .sapsMember
+        outcome := .insufficientGroundsForArrest }
+      riskToSafetyHealthWellbeingOrPropertyConsidered := True
+      seriousnessOfAllegedBreachConsidered := True
+      timeSinceAllegedBreachConsidered := True
+      priorHarmInDomesticRelationshipConsidered := True
+      memberImmediatelyArrestsRespondent := False
+      prescribedWrittenNoticeHandedToRespondent := True
+      prescribedWrittenNoticeImmediatelyHandedToRespondent := True
+      writtenNoticeInPrescribedForm := True
+      respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := True
+      courtAndAppearanceDateAndTimeSpecified := True
+      section17_1_aChargeSpecified := True
+      memberSignedCertificateOfHandingAndExplanation := True
+      duplicateOriginalImmediatelyForwardedToClerk := True } }
+
+/-- The arrest branch under s 8(4) is linked to a qualified, same-identity
+SAPS member and retains the member's risk assessment. -/
+example : Section8BreachSAPSMemberDefinitionLinkedCompliant
+    section8TestSAPSArrestResponse := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSArrestResponse]
+
+/-- The insufficient-grounds notice branch under s 8(5) uses the same
+qualified, same-identity SAPS actor. -/
+example : Section8BreachSAPSMemberDefinitionLinkedCompliant
+    section8TestSAPSNoticeResponse := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSNoticeResponse]
+
+/-- An unqualified actor cannot carry out the s 8(4)-(5) breach response. -/
+example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSArrestResponse with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSArrestResponse]
+
+/-- A different SAPS member cannot be substituted for the member recorded
+on the s 8 breach-response facts. -/
+example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSArrestResponse with qualificationIdentity := 806 } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSArrestResponse]
+
+/-- Missing identity evidence cannot satisfy the triggered s 8(4)-(5)
+member-definition link. -/
+example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSArrestResponse with
+      facts := { section8TestSAPSArrestResponse.facts with
+        sapsMemberIdentity := none } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSArrestResponse]
+
+/-- Without a presented breach affidavit, the conditional link does not
+invent a member, qualification or identity requirement. -/
+example : Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+      qualificationIdentity := 807
+      facts := { section8TestSAPSArrestResponse.facts with
+        warrantAndPrescribedBreachAffidavitPresented := False
+        sapsMemberIdentity := none } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember]
+
+end DomesticViolenceAct
