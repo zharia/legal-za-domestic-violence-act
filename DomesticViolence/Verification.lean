@@ -2407,11 +2407,21 @@ example (f : Section5BResponseTiming)
 the prescribed information must be included. -/
 example (f : Section5BRespondentNotification)
     (h : Section5BRespondentNotificationCompliant f) :
-    f.respondentNotifiedAtHour ≤
-      f.informationFurnishedToCourtAtHour + 48 ∧
+    f.informationFurnishedToCourtAtHour ≤ f.respondentNotifiedAtHour ∧
+      f.respondentNotifiedAtHour ≤
+        f.informationFurnishedToCourtAtHour + 48 ∧
       f.electronicCommunicationUsed ∧
       f.informationProvidedToCourtDisclosed ∧
       f.directionReferenceNumberIncluded ∧ f.issuingCourtAddressIncluded := h
+
+/-- Regression: notification before the provider furnishes the information
+cannot satisfy the s 5B(7) post-furnishing duty. -/
+example (f : Section5BRespondentNotification)
+    (tooEarly :
+      f.respondentNotifiedAtHour < f.informationFurnishedToCourtAtHour) :
+    ¬ Section5BRespondentNotificationCompliant f := by
+  intro h
+  exact (Nat.not_lt_of_ge h.1) tooEarly
 
 /-- Section 5B(8): provider list governance includes maintaining the list,
 its required contact/role details and prompt updates to courts. -/
