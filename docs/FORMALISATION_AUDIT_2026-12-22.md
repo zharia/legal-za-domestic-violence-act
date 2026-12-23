@@ -521,3 +521,8 @@ Completed a fresh image-level and exact-clause collation of Act 15/2023 s 19 aga
 ### A1 source-locator correction — Act 1 of 2011 / DVA s 18 (23 December 2026)
 
 Corrected a material Gazette locator error repeated across the source manifest, amendment chronology, traceability, checklist and page-image register. The DVA s 18 Schedule 1 entry in Act 1 of 2011 is on English printed pp. 34 and 36 of GG 34298. Printed p. 38 begins the next amendment row (RICA), not the DVA row. The official Government-hosted English PDF was opened and both relevant page images were inspected. The exact replacement text and current version comparison are now recorded in `source/section-18-act1-2011-exact-gazette-collation.md`. The former 36–38 locators have been superseded. This corrects source provenance; it does not change statutory text, commencement or Lean code. A1 remains open.
+
+
+### A1 section 1 integration increment — current 52-definition sequence (23 December 2026)
+
+Completed the integrated sequence check for DVA s 1(1). The current working text contains 52 unique definition headings, with no missing or duplicate heading, and the order matches Act 14/2021 s 2, including the Gazette's non-strictly-alphabetical ordering and page-break continuations. The introductory subsection lead-in was checked. This integrates the existing 24/24 original-identity and 31/31 new-definition exact-text collation records; it does not overstate the work as a fresh line-by-line redline of every definition. New evidence: `source/section-1-current-definition-sequence-reconciliation.md`. No Lean code changed. A1 remains open for the full Act-wide retained-text redline, discrepancy closure and independent legal review.
