@@ -40,7 +40,7 @@ try {
   const path=await download.path();
   const report=JSON.parse(await readFile(path,"utf8"));
   if(report.report_version!=="1.1.0" || report.scoring.score!==80 || report.case.question_id!=="DVAQ-001" || report.critical_risk_triage.flags.length!==1 || report.scoring.critical_failure_override!=="not_confirmed") throw new Error("Exported report contract mismatch");
-  if(errors.length) throw new Error("Browser errors: "+errors.join("; "));
+  await page.locator("#import-file").setInputFiles(path);\n  await page.waitForFunction(()=>document.querySelector("#save-state")?.textContent.includes("Report imported"));\n  if(errors.length) throw new Error("Browser errors: "+errors.join("; "));
   console.log("Reviewer workbench acceptance passed: 400 cases, case contract, seven dimensions, weighted score and JSON export.");
 } finally {
   await browser.close();
