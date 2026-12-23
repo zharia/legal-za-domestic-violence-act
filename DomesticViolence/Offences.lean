@@ -253,12 +253,11 @@ theorem section17_1_d_act14_version_affidavit_route
     (hFalse : f.falseInMaterialRespect)
     (hWilful : f.madeWilfully) :
     Section17FalseStatementVersionedOffenceCommitted f := by
-  cases f with
-  | mk conductDate affidavit declaration material wilful =>
-      simp only [Section17FalseStatementVersionedOffenceCommitted]
-      subst conductDate
-      exact ⟨by simp [LegalDateOnOrAfter, LegalDateBefore],
-        Or.inl hAffidavit, hFalse, hWilful⟩
+  have hStart : LegalDateOnOrAfter f.conductDate ⟨2023,4,14⟩ := by
+    unfold LegalDateOnOrAfter LegalDateBefore
+    rw [hDate]
+    decide
+  exact ⟨hStart, Or.inl hAffidavit, hFalse, hWilful⟩
 
 theorem section17_1_d_declaration_not_backdated_before_act15
     (f : Section17FalseStatementVersionedFacts)
@@ -266,15 +265,14 @@ theorem section17_1_d_declaration_not_backdated_before_act15
     (hNoAffidavit : ¬ f.affidavitUnderSection8_4_a)
     (hDeclaration : f.declarationRelatingToAnyActApplication) :
     ¬ Section17FalseStatementVersionedOffenceCommitted f := by
-  cases f with
-  | mk conductDate affidavit declaration material wilful =>
-      simp only [Section17FalseStatementVersionedOffenceCommitted]
-      subst conductDate
-      intro h
-      rcases h.2.1 with hAffidavit | hDeclarationDate
-      · exact hNoAffidavit hAffidavit
-      · exact hDeclarationDate (by
-          simp [LegalDateOnOrAfter, LegalDateBefore])
+  have hNotAct15 : ¬ LegalDateOnOrAfter f.conductDate ⟨2024,4,3⟩ := by
+    unfold LegalDateOnOrAfter LegalDateBefore
+    rw [hDate]
+    decide
+  intro h
+  rcases h.2.1 with hAffidavit | hDeclarationDate
+  · exact hNoAffidavit hAffidavit
+  · exact hNotAct15 hDeclarationDate
 
 theorem section17_1_d_act15_declaration_route
     (f : Section17FalseStatementVersionedFacts)
@@ -283,23 +281,25 @@ theorem section17_1_d_act15_declaration_route
     (hFalse : f.falseInMaterialRespect)
     (hWilful : f.madeWilfully) :
     Section17FalseStatementVersionedOffenceCommitted f := by
-  cases f with
-  | mk conductDate affidavit declaration material wilful =>
-      simp only [Section17FalseStatementVersionedOffenceCommitted]
-      subst conductDate
-      exact ⟨by simp [LegalDateOnOrAfter, LegalDateBefore],
-        Or.inr ⟨by simp [LegalDateOnOrAfter, LegalDateBefore], hDeclaration⟩,
-        hFalse, hWilful⟩
+  have hStart : LegalDateOnOrAfter f.conductDate ⟨2023,4,14⟩ := by
+    unfold LegalDateOnOrAfter LegalDateBefore
+    rw [hDate]
+    decide
+  have hAct15 : LegalDateOnOrAfter f.conductDate ⟨2024,4,3⟩ := by
+    unfold LegalDateOnOrAfter LegalDateBefore
+    rw [hDate]
+    decide
+  exact ⟨hStart, Or.inr ⟨hAct15, hDeclaration⟩, hFalse, hWilful⟩
 
 theorem section17_1_d_temporal_model_does_not_restate_pre_act14_version
     (f : Section17FalseStatementVersionedFacts)
     (hDate : f.conductDate = ⟨2023,4,13⟩) :
     ¬ Section17FalseStatementVersionedOffenceCommitted f := by
-  cases f with
-  | mk conductDate affidavit declaration material wilful =>
-      simp only [Section17FalseStatementVersionedOffenceCommitted]
-      subst conductDate
-      intro h
-      exact h.1 (by simp [LegalDateOnOrAfter, LegalDateBefore])
+  have hNotStart : ¬ LegalDateOnOrAfter f.conductDate ⟨2023,4,14⟩ := by
+    unfold LegalDateOnOrAfter LegalDateBefore
+    rw [hDate]
+    decide
+  intro h
+  exact hNotStart h.1
 
 end DomesticViolenceAct
