@@ -145,3 +145,10 @@ No Lean code, ontology or tests were changed in this source-collation increment.
 ## Sections 6(2A)(a) and 6(2B)(a)–(b) — clerk notice formalisation (23 December 2026)
 
 The formalisation now distinguishes the two non-appearance pathways. Under s 6(2A)(a), absence of the complainant on the s 5(3) return date triggers mandatory extension of the interim order and return date, notification to the complainant, and notification to the respondent where both parties were absent; notification must be in the prescribed form and manner. Under s 6(2B)(a)–(b), after due consideration of previously received evidence, the court retains discretion to set a new date for oral evidence or discharge the matter. The clerk-notification duty is conditional on the new-date choice and requires notice to both parties in the prescribed form and manner. The two routes are represented separately in `FinalOrders.lean`; their clerk actors are linked to the section 1 qualification in `WholeAct.lean`. Exact-head CI passed in [run 51260201173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51260201173) for code head `339e459de8a9ebbe7bc213c1f0046f0ac7317a15`, including the full Lean build and executable model inventory.
+
+
+## Section 6 notice model — return-date track association (23 December 2026)
+
+The s 6(2A)(a) and s 6(2B)(a)–(b) notice models now carry an explicit `Section6ReturnDateTrack`. The former is restricted to the s 5(3) interim-order return-date route; the latter is restricted to the s 5(4) no-interim-order route. This reflects the separate procedural tracks identified in the Act 14/2021 s 11 replacement and prevents the two non-appearance regimes from being cross-applied.
+
+Two negative Lean regressions reject a fully populated s 6(2A) notice on the s 5(4) track and a fully populated s 6(2B) disposition on the s 5(3) track. Existing conditional duties and clerk identity links remain separate. Exact-head verification was pending when this note was added; see the completion ledger for the final CI result.
