@@ -147,6 +147,7 @@ def Section4ALodgementCompliant (f : Section4ALodgementFacts) : Prop :=
   | .electronicCourtAddress => f.submittedToCourtElectronicAddress
 
 structure Section4AApplicationFacts where
+  applicantIsComplainant : Prop
   complainantAndRespondentShareJointResidence : Prop
   submissionWindow : Section4ASubmissionWindow
   simultaneousWithSection4Application : Prop
@@ -164,10 +165,20 @@ def Section4AWindowPermitted (f : Section4AApplicationFacts) : Prop :=
       f.noInterimOrderIssued ∧ f.beforeFinalOrderOrDischarge
   | .whileInterimOrFinalOrderInForce => f.interimOrFinalOrderInForce
 
+/-- Section 4A(1)(b), unlike the two timing routes in
+subsection (1)(a), expressly requires the prescribed form and manner. -/
+def Section4AFormAndMannerSatisfied (f : Section4AApplicationFacts) : Prop :=
+  match f.submissionWindow with
+  | .withSection4Application => True
+  | .beforeFinalOrderOrDischargeWithoutInterimOrder => True
+  | .whileInterimOrFinalOrderInForce => f.prescribedFormAndManner
+
 def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
-  f.complainantAndRespondentShareJointResidence ∧
+  f.applicantIsComplainant ∧
+    f.complainantAndRespondentShareJointResidence ∧
     Section4AWindowPermitted f ∧
-    f.prescribedFormAndManner ∧ f.courtHasJurisdiction ∧
+    Section4AFormAndMannerSatisfied f ∧
+    f.courtHasJurisdiction ∧
     Section4ALodgementCompliant f.lodgement
 
 /-- Section 4A(2): a compliant application must actually use the selected
@@ -176,12 +187,16 @@ theorem section4a_application_must_use_selected_lodgement_route
     (f : Section4AApplicationFacts)
     (h : Section4AApplicationPermitted f) :
     Section4ALodgementCompliant f.lodgement := by
-  rcases h with ⟨_, _, _, _, hLodgement⟩
+  rcases h with ⟨_, _, _, _, _, hLodgement⟩
   exact hLodgement
+
+theorem section4a_application_requires_complainant_applicant
+    (f : Section4AApplicationFacts) (h : Section4AApplicationPermitted f) :
+    f.applicantIsComplainant := h.1
 
 theorem section4a_application_requires_joint_residence
     (f : Section4AApplicationFacts) (h : Section4AApplicationPermitted f) :
-    f.complainantAndRespondentShareJointResidence := h.1
+    f.complainantAndRespondentShareJointResidence := h.2.1
 
 /-- Section 4A(3): supporting affidavits from persons with knowledge may
 accompany the application; they are not made a universal precondition. -/
@@ -255,6 +270,7 @@ structure Section4AMonitoringTerms where
   entryActionIncludedInNotice : Prop
   memberPreventedFromSeeingComplainant : Prop
   entryToSeeAndCommunicatePrivately : Prop
+  resistanceAgainstEntry : Prop
   forceUsedToOvercomeResistance : Prop
   forceWithinReasonableNecessity : Prop
 
@@ -270,6 +286,7 @@ def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
     (f.forceUsedToOvercomeResistance →
       (f.entryActionIncludedInNotice ∧
         f.memberPreventedFromSeeingComplainant ∧
+        f.resistanceAgainstEntry ∧
         f.forceWithinReasonableNecessity))
 
 theorem section4a_monitoring_member_must_be_under_station_command
@@ -291,6 +308,7 @@ theorem section4a_force_must_be_reasonably_necessary
     (h : Section4AMonitoringTermsCompliant f) :
     f.entryActionIncludedInNotice ∧
       f.memberPreventedFromSeeingComplainant ∧
+      f.resistanceAgainstEntry ∧
       f.forceWithinReasonableNecessity :=
   h.2.2.2.2.2.2 hForceUsed
 

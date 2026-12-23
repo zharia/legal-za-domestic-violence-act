@@ -10020,13 +10020,14 @@ example :
 route when the application is otherwise eligible. -/
 example :
     Section4AApplicationPermitted
-      { complainantAndRespondentShareJointResidence := True
+      { applicantIsComplainant := True
+        complainantAndRespondentShareJointResidence := True
         submissionWindow := .withSection4Application
         simultaneousWithSection4Application := True
         noInterimOrderIssued := False
         beforeFinalOrderOrDischarge := False
         interimOrFinalOrderInForce := False
-        prescribedFormAndManner := True
+        prescribedFormAndManner := False
         courtHasJurisdiction := True
         lodgement := {
           route := .withCourtClerk
@@ -10039,7 +10040,8 @@ example :
 is an independent permitted lodgement route. -/
 example :
     Section4AApplicationPermitted
-      { complainantAndRespondentShareJointResidence := True
+      { applicantIsComplainant := True
+        complainantAndRespondentShareJointResidence := True
         submissionWindow := .withSection4Application
         simultaneousWithSection4Application := True
         noInterimOrderIssued := False
@@ -10058,7 +10060,8 @@ example :
 to lodge through the selected clerk-filing route. -/
 example :
     ¬ Section4AApplicationPermitted
-      { complainantAndRespondentShareJointResidence := True
+      { applicantIsComplainant := True
+        complainantAndRespondentShareJointResidence := True
         submissionWindow := .withSection4Application
         simultaneousWithSection4Application := True
         noInterimOrderIssued := False
@@ -10071,7 +10074,67 @@ example :
           lodgedWithCourtClerk := False
           submittedToCourtElectronicAddress := True } } := by
   simp [Section4AApplicationPermitted, Section4AWindowPermitted,
-    Section4ALodgementCompliant]
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
+
+/-- Section 4A(1)(a): the no-interim-order window before final order or
+discharge does not acquire the form/manner condition found only in (1)(b). -/
+example :
+    Section4AApplicationPermitted
+      { applicantIsComplainant := True
+        complainantAndRespondentShareJointResidence := True
+        submissionWindow := .beforeFinalOrderOrDischargeWithoutInterimOrder
+        simultaneousWithSection4Application := False
+        noInterimOrderIssued := True
+        beforeFinalOrderOrDischarge := True
+        interimOrFinalOrderInForce := False
+        prescribedFormAndManner := False
+        courtHasJurisdiction := True
+        lodgement := {
+          route := .withCourtClerk
+          lodgedWithCourtClerk := True
+          submittedToCourtElectronicAddress := False } } := by
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
+
+/-- Section 4A(1)(b): an application while an interim/final order is in
+force requires the prescribed form and manner. -/
+example :
+    ¬ Section4AApplicationPermitted
+      { applicantIsComplainant := True
+        complainantAndRespondentShareJointResidence := True
+        submissionWindow := .whileInterimOrFinalOrderInForce
+        simultaneousWithSection4Application := False
+        noInterimOrderIssued := False
+        beforeFinalOrderOrDischarge := False
+        interimOrFinalOrderInForce := True
+        prescribedFormAndManner := False
+        courtHasJurisdiction := True
+        lodgement := {
+          route := .withCourtClerk
+          lodgedWithCourtClerk := True
+          submittedToCourtElectronicAddress := False } } := by
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
+
+/-- Section 4A(1): a person who is not the complainant cannot use the
+complainant-only application route. -/
+example :
+    ¬ Section4AApplicationPermitted
+      { applicantIsComplainant := False
+        complainantAndRespondentShareJointResidence := True
+        submissionWindow := .withSection4Application
+        simultaneousWithSection4Application := True
+        noInterimOrderIssued := False
+        beforeFinalOrderOrDischarge := False
+        interimOrFinalOrderInForce := False
+        prescribedFormAndManner := False
+        courtHasJurisdiction := True
+        lodgement := {
+          route := .withCourtClerk
+          lodgedWithCourtClerk := True
+          submittedToCourtElectronicAddress := False } } := by
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 
 /-- Section 4A(4)-(5): the clerk's submission precedes the court's
@@ -10175,6 +10238,7 @@ example :
         entryActionIncludedInNotice := False
         memberPreventedFromSeeingComplainant := False
         entryToSeeAndCommunicatePrivately := False
+        resistanceAgainstEntry := False
         forceUsedToOvercomeResistance := False
         forceWithinReasonableNecessity := False } := by
   simp [Section4AMonitoringTermsCompliant]
@@ -10192,8 +10256,47 @@ example :
         entryActionIncludedInNotice := False
         memberPreventedFromSeeingComplainant := False
         entryToSeeAndCommunicatePrivately := False
+        resistanceAgainstEntry := False
         forceUsedToOvercomeResistance := False
         forceWithinReasonableNecessity := False } := by
+  simp [Section4AMonitoringTermsCompliant]
+
+
+/-- Section 4A(7)(c): force may be used to overcome actual resistance
+only where the member is prevented from seeing the complainant and the
+force is no more than reasonably required. -/
+example :
+    Section4AMonitoringTermsCompliant
+      { stationCommanderServesComplainantArea := True
+        memberUnderStationCommand := True
+        periodSpecified := True
+        conditionsSpecified := True
+        electronicWellbeingContactsOrdered := False
+        regularResidenceVisitsAndPrivateCommunicationOrdered := False
+        entryActionIncludedInNotice := True
+        memberPreventedFromSeeingComplainant := True
+        entryToSeeAndCommunicatePrivately := True
+        resistanceAgainstEntry := True
+        forceUsedToOvercomeResistance := True
+        forceWithinReasonableNecessity := True } := by
+  simp [Section4AMonitoringTermsCompliant]
+
+/-- Section 4A(7)(c): force cannot be justified by reasonable extent alone
+when there is no resistance against entry to overcome. -/
+example :
+    ¬ Section4AMonitoringTermsCompliant
+      { stationCommanderServesComplainantArea := True
+        memberUnderStationCommand := True
+        periodSpecified := True
+        conditionsSpecified := True
+        electronicWellbeingContactsOrdered := False
+        regularResidenceVisitsAndPrivateCommunicationOrdered := False
+        entryActionIncludedInNotice := True
+        memberPreventedFromSeeingComplainant := True
+        entryToSeeAndCommunicatePrivately := True
+        resistanceAgainstEntry := False
+        forceUsedToOvercomeResistance := True
+        forceWithinReasonableNecessity := True } := by
   simp [Section4AMonitoringTermsCompliant]
 
 
