@@ -372,7 +372,7 @@ Positive section 10 phrasings remain supported. Unit tests cover seven negative 
 
 ### Verification and deployment
 
-Exact-head workflow [51323738957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323738957) completed successfully on code/test commit `7b2ea62acc7bfe194434f3764578bc764c26b473). Both validation/build and deployment passed. The preceding run [51323697449](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323697449) also passed its validation/build and deployment jobs. The variation boundary is therefore deployed.
+Exact-head workflow [51323738957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323738957) completed successfully on code/test commit `7b2ea62acc7bfe194434f3764578bc764c26b473`. Both validation/build and deployment passed. The preceding run [51323697449](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323697449) also passed its validation/build and deployment jobs. The variation boundary is therefore deployed.
 
 ## Criminal bail conditions excluded from DVA protection-order breach guidance — 23 December 2026
 
@@ -404,3 +404,38 @@ The completed validation log confirms:
 The deployed build identifies source revision `1cc3bf67b440f71b6cafa5a719fa075201e54e85`. The later documentation-only commits do not change the tested application code; a fresh exact-head Pages run is triggered by the documentation updates.
 
 This remains a conservative query-routing boundary, not a determination of whether any conduct constitutes an offence or breach. The public corpus remains experimental, not independently legally reviewed and not certified as current. All work described here is confined to the public GitHub Pages site; no Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
+
+## Respondent-notice route requires DVA context — 23 December 2026
+
+### Defect found during route audit
+
+The respondent-notice matcher accepted a bare “notice to show cause” and an unqualified “respondent … return date”. Those phrases can describe employment, civil and other proceedings. Routing them to DVA-specific section 5/6 guidance would be falsely specific.
+
+### Change and regression coverage
+
+The matcher now requires a Domestic Violence Act context term somewhere in the full query (protection order, domestic violence or DVA), and applies that requirement across every route alternative. The full-query guard is anchored so it still works when the DVA context appears before the notice/return-date wording.
+
+The route also recognises the ordinary phrasing “I have been served with papers for a protection order. What must I do?” Positive unit coverage includes:
+- a notice to respond to a protection order;
+- a notice to show cause about a protection order;
+- DVA context appearing before the notice phrase; and
+- service of papers for a protection order.
+
+Negative unit coverage includes an employment notice, a civil-claim notice, an unqualified respondent return date and a contract-dispute return date. Chromium acceptance additionally checks that an employment notice does not render the curated DVA respondent answer.
+
+An intermediate CI run exposed an overly narrow positive test case: “served with papers for a protection order” was not yet recognised. The matcher was extended to cover that real-world wording while retaining the DVA-context requirement. Direct matcher checks then confirmed all positive examples matched and all non-DVA examples fell back.
+
+### Verification and deployment
+
+Exact-head Pages workflow [51326249316](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51326249316) completed successfully. Both `validate-and-build` and `deploy` passed. The built artifact records application source revision `99694441dc5f714182a1e86aec550f2e54e31536`.
+
+The completed validation log confirms:
+- 25 legal-guidance route tests passed, with zero failures;
+- 16 browser-native tests passed and 5 browser-local SLM contract tests passed;
+- all 14 cross-runtime parity requests passed;
+- retrieval benchmark Recall@1 1.0 and MRR 1.0;
+- Chromium site acceptance passed all 21 checks and exercised 13 accessibility states, including the respondent-notice scenario and its unrelated-employment negative case;
+- the 400-case reviewer workbench acceptance passed, including its case contract, seven dimensions, weighted score and JSON export;
+- production artifact/provenance checks, Pages artifact upload and deployment passed.
+
+The public site is live at https://zharia.github.io/legal-za-domestic-violence-act/. This is a query-routing refinement only; it does not decide whether a particular notice is legally valid or what a court should do. The public corpus remains experimental, not independently legally reviewed and not certified as current. This increment was confined to the public GitHub Pages site; no Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
