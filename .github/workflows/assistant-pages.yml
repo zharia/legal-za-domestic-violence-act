@@ -151,3 +151,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Evaluator smoke tests are part of the benchmark validation gate.
