@@ -52,6 +52,12 @@ def Section18BInstrumentLifecycleEstablished (e : Section18BInstrumentEvidence) 
   e.publishedInGovernmentGazette ∧
   e.submittedToParliamentBeforeTakingEffect ∧ e.effectiveDateEstablished
 
+/-- Post-issuance amendment/withdrawal review is useful audit evidence,
+but is not a statutory condition for the directives' validity. -/
+def Section18BPostIssuanceAuditReviewed
+    (e : Section18BInstrumentEvidence) : Prop :=
+  e.laterAmendmentOrWithdrawalChecked
+
 theorem section18b_lifecycle_requires_all_five_dgs
     (e : Section18BInstrumentEvidence)
     (h : Section18BInstrumentLifecycleEstablished e) :
@@ -63,13 +69,13 @@ theorem section18b_lifecycle_requires_all_five_dgs
 
 theorem section18b_lifecycle_requires_prior_parliamentary_submission
     (e : Section18BInstrumentEvidence) (h : Section18BInstrumentLifecycleEstablished e) :
-    e.submittedToParliamentBeforeTakingEffect := h.2.2.2.2.2.2.2.2.2.2.1
+    e.submittedToParliamentBeforeTakingEffect := h.2.2.2.2.2.2.1
 
 theorem section18b_gazette_alone_does_not_establish_lifecycle
     (e : Section18BInstrumentEvidence) (h : ¬ e.submittedToParliamentBeforeTakingEffect) :
     ¬ Section18BInstrumentLifecycleEstablished e := by
   intro established
-  exact h established.2.2.2.2.2.2.2.2.2.2.1
+  exact h established.2.2.2.2.2.2.1
 
 
 /-! ## Section 18B — joint issuing-office identity and instrument continuity
