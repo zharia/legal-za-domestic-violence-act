@@ -214,3 +214,104 @@ A mechanical join was run between each ActRule anchor and the section/label cand
 | AR-093 | s 22 | `DVA:22-short-title-and-commencement:whole` |
 
 **Result:** 93/93 rows have at least one candidate; zero unmatched anchors in this coarse join. This is not 93/93 semantic matches. B2 remains open and all rows retain their catalogue-only status until each candidate is validated against primary source text and substantive Lean predicates/tests.
+
+
+## Candidate Lean module crosswalk — 23 December 2026
+
+The following module map uses the statutory section number in each ActRule anchor to identify likely Lean source files. It is an index of candidate implementation locations only. A file's existence or a section-number comment is not evidence that the corresponding rule's full legal semantics are implemented. The next semantic pass must identify exact declaration names and Verification examples, then inspect whether all material elements and exceptions are represented.
+
+| Rule ID | Anchor | Candidate Lean module(s) | Semantic conclusion |
+|---|---|---|---|
+| AR-001 | s 2(a)-(c) | `Institutions.lean`, `RegulationSemantics.lean` | **Not assessed** |
+| AR-002 | s 2A(1) | `Reporting.lean` | **Not assessed** |
+| AR-003 | s 2A(2) | `Reporting.lean` | **Not assessed** |
+| AR-004 | s 2A(3) | `Reporting.lean` | **Not assessed** |
+| AR-005 | s 2B(1)-(2) | `Reporting.lean`, `Offences.lean` | **Not assessed** |
+| AR-006 | s 2B(3) | `Reporting.lean`, `Offences.lean` | **Not assessed** |
+| AR-007 | s 2B(4); s 17(4) | `Reporting.lean`, `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-008 | s 3(1) | `ArrestAndEntry.lean` | **Not assessed** |
+| AR-009 | s 3(2) | `ArrestAndEntry.lean` | **Not assessed** |
+| AR-010 | s 3(3) | `ArrestAndEntry.lean` | **Not assessed** |
+| AR-011 | s 3A(1) | `ArrestAndEntry.lean` | **Not assessed** |
+| AR-012 | s 3A(2) | `ArrestAndEntry.lean` | **Not assessed** |
+| AR-013 | s 4(1) | `Application.lean` | **Not assessed** |
+| AR-014 | s 4(2) | `Application.lean` | **Not assessed** |
+| AR-015 | s 4(3) | `Application.lean` | **Not assessed** |
+| AR-016 | s 4(4) | `Application.lean` | **Not assessed** |
+| AR-017 | s 4(5) | `Application.lean` | **Not assessed** |
+| AR-018 | s 4(7) | `Application.lean` | **Not assessed** |
+| AR-019 | s 4A(1)-(4) | `Application.lean` | **Not assessed** |
+| AR-020 | s 4A(5)-(8) | `Application.lean` | **Not assessed** |
+| AR-021 | s 4A(7),(10) | `Application.lean` | **Not assessed** |
+| AR-022 | s 4A(9)-(11) | `Application.lean` | **Not assessed** |
+| AR-023 | s 4A(12) | `Application.lean` | **Not assessed** |
+| AR-024 | s 5(1),(1A) | `InterimOrders.lean` | **Not assessed** |
+| AR-025 | s 5(2) | `InterimOrders.lean` | **Not assessed** |
+| AR-026 | s 5(3),(4),(7)-(8) | `InterimOrders.lean` | **Not assessed** |
+| AR-027 | s 5(5) | `InterimOrders.lean` | **Not assessed** |
+| AR-028 | s 5(6),(9) | `InterimOrders.lean` | **Not assessed** |
+| AR-029 | s 5A(1) | `InterimOrders.lean`, `Offences.lean` | **Not assessed** |
+| AR-030 | s 5A(2)-(3); s 17(2) | `InterimOrders.lean`, `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-031 | s 5B(1) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-032 | s 5B(2)-(4) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-033 | s 5B(6) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-034 | s 5B(7) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-035 | s 5B(8) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-036 | s 5B(9) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-037 | s 5B(10) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean` | **Not assessed** |
+| AR-038 | s 5B(11); s 17(3) | `ElectronicCommunications.lean`, `Section5BServiceTiming.lean`, `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-039 | s 5C(1) | `ElectronicCommunications.lean` | **Not assessed** |
+| AR-040 | s 5C(2) | `ElectronicCommunications.lean` | **Not assessed** |
+| AR-041 | s 5C(3) | `ElectronicCommunications.lean` | **Not assessed** |
+| AR-042 | s 6(1) | `FinalOrders.lean` | **Not assessed** |
+| AR-043 | s 6(1A) | `FinalOrders.lean` | **Not assessed** |
+| AR-044 | s 6(2)-(4) | `FinalOrders.lean` | **Not assessed** |
+| AR-045 | s 6(2A)-(2B) | `FinalOrders.lean` | **Not assessed** |
+| AR-046 | s 6(5)-(6) | `FinalOrders.lean` | **Not assessed** |
+| AR-047 | s 6(7) | `FinalOrders.lean` | **Not assessed** |
+| AR-048 | s 6A(1) | `Repository.lean` | **Not assessed** |
+| AR-049 | s 6A(2)-(3) | `Repository.lean` | **Not assessed** |
+| AR-050 | s 7(1)-(2) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-051 | s 7(1)(c),(3)-(4) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-052 | s 7(4A) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-053 | s 7(5)-(6) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-054 | s 7(7) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-055 | s 8(1)-(2) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-056 | s 8(3) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-057 | s 8(4) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-058 | s 8(5)-(6) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-059 | s 9(1) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-060 | s 9(2)-(3) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-061 | s 9(4) | `ProtectionOrders.lean` | **Not assessed** |
+| AR-062 | s 10(1) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-063 | s 10(1) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-064 | s 10(2) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-065 | s 10(3) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-066 | s 11(1) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-067 | s 11(2) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-068 | s 12 | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-069 | s 13(1) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-070 | s 13(2) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-071 | s 14 | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-072 | s 15(1) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-073 | s 15(2) | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-074 | s 16 | `ProceedingsAndCosts.lean` | **Not assessed** |
+| AR-075 | s 17(1)(a) | `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-076 | s 17(1)(b); s 17(1)(ii) | `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-077 | s 17(1)(c); s 17(1)(ii) | `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-078 | s 17(1)(d), as substituted by s 19 of Act 15 of 2023 | `Offences.lean`, `Sanctions.lean`, `Regulations.lean`, `RegulationSemantics.lean` | **Not assessed** |
+| AR-079 | s 17(2) | `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-080 | s 17(3) | `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-081 | s 17(4) | `Offences.lean`, `Sanctions.lean` | **Not assessed** |
+| AR-082 | s 18(1) | `Prosecution.lean`, `Institutions.lean` | **Not assessed** |
+| AR-083 | s 18(2) | `Prosecution.lean`, `Institutions.lean` | **Not assessed** |
+| AR-084 | s 18(3) | `Prosecution.lean`, `Institutions.lean` | **Not assessed** |
+| AR-085 | s 18(4)-(5) | `Prosecution.lean`, `Institutions.lean` | **Not assessed** |
+| AR-086 | s 18A(1),(3) | `ClerkDirectives.lean` | **Not assessed** |
+| AR-087 | s 18A(2),(4) | `ClerkDirectives.lean` | **Not assessed** |
+| AR-088 | s 18B | `DepartmentalDirectives.lean` | **Not assessed** |
+| AR-089 | s 19 | `Regulations.lean`, `RegulationSemantics.lean` | **Not assessed** |
+| AR-090 | s 19A | `Sanctions.lean`, `AmendmentChronology.lean` | **Not assessed** |
+| AR-091 | s 20; Schedule | `Schedule.lean` | **Not assessed** |
+| AR-092 | s 21 | `TransitionAndCommencement.lean` | **Not assessed** |
+| AR-093 | s 22 | `TransitionAndCommencement.lean` | **Not assessed** |
