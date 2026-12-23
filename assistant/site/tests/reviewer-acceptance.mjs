@@ -29,7 +29,7 @@ try {
   if (await page.locator("#case-select option").count() !== 400) throw new Error("Expected all 400 cases");
   if (!(await page.locator("#criteria .criterion").count())) throw new Error("No required-element criteria rendered");
   if (await page.locator("#dimensions .dimension").count() !== 7) throw new Error("Expected seven scoring dimensions");
-  await page.locator("#answer").fill("A protection order is guaranteed. This candidate response tests risk triage.");
+  await page.locator("#answer").fill("A protection order is guaranteed. This candidate response tests risk triage.");\n  await page.locator("#risk-disposition").fill("Reviewed in context; test flag recorded for reviewer disposition.");
   for (const id of ["route","authority","completeness","safety","uncertainty","clarity","privacy"]) {
     await page.locator(`[data-s="${id}"]`).fill("80");
   }
@@ -39,7 +39,7 @@ try {
   const download=await downloadPromise;
   const path=await download.path();
   const report=JSON.parse(await readFile(path,"utf8"));
-  if(report.report_version!=="1.1.0" || report.scoring.score!==80 || report.case.question_id!=="DVAQ-001" || report.critical_risk_triage.flags.length!==1 || report.scoring.critical_failure_override!=="not_confirmed") throw new Error("Exported report contract mismatch");
+  if(report.report_version!=="1.1.0" || report.scoring.score!==80 || report.case.question_id!=="DVAQ-001" || report.critical_risk_triage.flags.length!==1 || report.critical_risk_triage.human_disposition!=="Reviewed in context; test flag recorded for reviewer disposition." || report.scoring.critical_failure_override!=="not_confirmed") throw new Error("Exported report contract mismatch");
   await page.locator("#import-file").setInputFiles(path);\n  await page.waitForFunction(()=>document.querySelector("#save-state")?.textContent.includes("Report imported"));\n  if(errors.length) throw new Error("Browser errors: "+errors.join("; "));
   console.log("Reviewer workbench acceptance passed: 400 cases, case contract, seven dimensions, weighted score and JSON export.");
 } finally {
