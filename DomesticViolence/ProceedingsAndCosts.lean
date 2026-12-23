@@ -650,4 +650,28 @@ theorem section15_discretionary_costs_target_assessed_party
     link.costsOrderTarget = some link.assessedParty :=
   h.2 hOrdered
 
+
+/-- Section 14: representation must be attached to the party to the DVA
+proceeding who invokes the entitlement, and the person acting must be a
+legal representative. The Act does not make representation compulsory. -/
+structure Section14RepresentationIdentityLink where
+  facts : Section14RepresentationFacts
+  partyIdentity : Person
+  proceedingPartyIdentity : Option Person
+  representativeIdentity : Person
+  representativeIsLegalRepresentative : Prop
+
+def Section14RepresentationIdentityLinkedPermitted
+    (link : Section14RepresentationIdentityLink) : Prop :=
+  Section14RepresentationEntitlement link.facts ∧
+    link.proceedingPartyIdentity = some link.partyIdentity ∧
+    link.representativeIsLegalRepresentative
+
+theorem section14_representation_attaches_to_party_and_legal_representative
+    (link : Section14RepresentationIdentityLink)
+    (h : Section14RepresentationIdentityLinkedPermitted link) :
+    link.proceedingPartyIdentity = some link.partyIdentity ∧
+      link.representativeIsLegalRepresentative :=
+  ⟨h.2.1, h.2.2⟩
+
 end DomesticViolenceAct
