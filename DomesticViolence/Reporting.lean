@@ -112,78 +112,6 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
-/-- Section 2A(2)(a)(i): where a functionary selects a social worker as
-report recipient, the recipient must satisfy the section 1 definition. The
-alternative SAPS-member recipient remains a separate route. -/
-structure Section2AReportRecipientDefinitionLink where
-  report : Section2AReportFacts
-  recipientIdentity : Nat
-  socialWorkerQualification : SocialWorkerQualification
-  socialWorkerQualificationIdentity : Nat
-  sapsMemberQualification : SAPSMemberQualification
-  sapsMemberQualificationIdentity : Nat
-
-def Section2AReportRecipientDefinitionLinkedCompliant
-    (link : Section2AReportRecipientDefinitionLink) : Prop :=
-  Section2ACompliant link.report ∧
-    ((link.report.recipient = .socialWorker →
-      (link.recipientIdentity = link.socialWorkerQualificationIdentity ∧
-        IsDvaSocialWorker link.socialWorkerQualification)) ∧
-     (link.report.recipient = .sapsMember →
-      (link.recipientIdentity = link.sapsMemberQualificationIdentity ∧
-        IsDvaSAPSMember link.sapsMemberQualification)))
-
-theorem section2a_social_worker_recipient_requires_qualification
-    (link : Section2AReportRecipientDefinitionLink)
-    (h : Section2AReportRecipientDefinitionLinkedCompliant link)
-    (hSocialWorker : link.report.recipient = .socialWorker) :
-    IsDvaSocialWorker link.socialWorkerQualification :=
-  (h.2 hSocialWorker).2
-
-theorem section2a_social_worker_recipient_requires_same_identity
-    (link : Section2AReportRecipientDefinitionLink)
-    (h : Section2AReportRecipientDefinitionLinkedCompliant link)
-    (hSocialWorker : link.report.recipient = .socialWorker) :
-    link.recipientIdentity = link.socialWorkerQualificationIdentity :=
-  (h.2 hSocialWorker).1
-
-/-- Section 2B(1) and (2)(c): where the adult reporter selects a social
-worker recipient, that recipient must satisfy the section 1 definition. -/
-structure Section2BReportRecipientDefinitionLink where
-  report : Section2BReportFacts
-  recipientIdentity : Nat
-  socialWorkerQualification : SocialWorkerQualification
-  socialWorkerQualificationIdentity : Nat
-  sapsMemberQualification : SAPSMemberQualification
-  sapsMemberQualificationIdentity : Nat
-
-def Section2BReportRecipientDefinitionLinkedCompliant
-    (link : Section2BReportRecipientDefinitionLink) : Prop :=
-  Section2BCompliant link.report ∧
-    ((link.report.recipient = .socialWorker →
-      (link.recipientIdentity = link.socialWorkerQualificationIdentity ∧
-        IsDvaSocialWorker link.socialWorkerQualification)) ∧
-     (link.report.recipient = .sapsMember →
-      (link.recipientIdentity = link.sapsMemberQualificationIdentity ∧
-        IsDvaSAPSMember link.sapsMemberQualification)))
-
-theorem section2b_social_worker_recipient_requires_qualification
-    (link : Section2BReportRecipientDefinitionLink)
-    (h : Section2BReportRecipientDefinitionLinkedCompliant link)
-    (hSocialWorker : link.report.recipient = .socialWorker) :
-    IsDvaSocialWorker link.socialWorkerQualification :=
-  (h.2 hSocialWorker).2
-
-theorem section2b_social_worker_recipient_requires_same_identity
-    (link : Section2BReportRecipientDefinitionLink)
-    (h : Section2BReportRecipientDefinitionLinkedCompliant link)
-    (hSocialWorker : link.report.recipient = .socialWorker) :
-    link.recipientIdentity = link.socialWorkerQualificationIdentity :=
-  (h.2 hSocialWorker).1
-
-/-- The recipient alternatives in ss 2A(2) and 2B(1)-(2) are defined DVA
-classes, not free labels. The qualification sum keeps the social-worker and
-SAPS-member statutory routes distinct. -/
 inductive ReportRecipientQualification
   | socialWorker (qualification : SocialWorkerQualification)
   | sapsMember (qualification : SAPSMemberQualification)
@@ -206,8 +134,8 @@ def ReportRecipientDefinitionLinked
     (recipient : ReportRecipient)
     (recipientIdentity : Option Nat)
     (link : ReportRecipientDefinitionLink) : Prop :=
-  recipientIdentity = some link.socialWorkerQualificationIdentity ∧
-    ReportRecipientQualificationMatches recipient link.socialWorkerQualification
+  recipientIdentity = some link.qualificationIdentity ∧
+    ReportRecipientQualificationMatches recipient link.qualification
 
 /-- Section 2A(2): linked compliance adds the section 1 qualification and
 same-identity check for the selected report recipient. -/
@@ -285,33 +213,5 @@ theorem section2b_failure_offence_requires_trigger_and_omission
     Section2BReportingEpistemicTrigger f ∧
     ¬ f.reportMadeAsSoonAsPossible := h
 
-
-theorem section2a_saps_recipient_requires_qualification
-    (link : Section2AReportRecipientDefinitionLink)
-    (h : Section2AReportRecipientDefinitionLinkedCompliant link)
-    (hSaps : link.report.recipient = .sapsMember) :
-    IsDvaSAPSMember link.sapsMemberQualification :=
-  (h.2.2 hSaps).2
-
-theorem section2a_saps_recipient_requires_same_identity
-    (link : Section2AReportRecipientDefinitionLink)
-    (h : Section2AReportRecipientDefinitionLinkedCompliant link)
-    (hSaps : link.report.recipient = .sapsMember) :
-    link.recipientIdentity = link.sapsMemberQualificationIdentity :=
-  (h.2.2 hSaps).1
-
-theorem section2b_saps_recipient_requires_qualification
-    (link : Section2BReportRecipientDefinitionLink)
-    (h : Section2BReportRecipientDefinitionLinkedCompliant link)
-    (hSaps : link.report.recipient = .sapsMember) :
-    IsDvaSAPSMember link.sapsMemberQualification :=
-  (h.2.2 hSaps).2
-
-theorem section2b_saps_recipient_requires_same_identity
-    (link : Section2BReportRecipientDefinitionLink)
-    (h : Section2BReportRecipientDefinitionLinkedCompliant link)
-    (hSaps : link.report.recipient = .sapsMember) :
-    link.recipientIdentity = link.sapsMemberQualificationIdentity :=
-  (h.2.2 hSaps).1
 
 end DomesticViolenceAct
