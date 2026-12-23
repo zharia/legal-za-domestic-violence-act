@@ -29,4 +29,4 @@ Projection theorems expose the registration requirement from both linked-complia
 
 Registration, identity and occupational status remain evidence inputs. The model does not prove a real person's registration and does not formalise the Social Service Professions Act generally. This closes only the social-worker branch of the functionary definition-to-use gap. Incorporated-enactment version intervals, historical definitions, the 52-term consumer reconciliation and A1/A2/A3 source/commencement dependencies remain open.
 
-Exact-head CI pending for regression head `ec2764228e05c3aea83db557c8242898647a89d1`.
+Exact-head CI passed for regression head `ec2764228e05c3aea83db557c8242898647a89d1` in [run 51371759766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371759766): pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
