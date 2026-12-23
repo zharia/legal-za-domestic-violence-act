@@ -315,3 +315,8 @@ The following module map uses the statutory section number in each ActRule ancho
 | AR-091 | s 20; Schedule | `Schedule.lean` | **Not assessed** |
 | AR-092 | s 21 | `TransitionAndCommencement.lean` | **Not assessed** |
 | AR-093 | s 22 | `TransitionAndCommencement.lean` | **Not assessed** |
+
+
+### Section 21(2) anchor refinement
+
+The `AR-092` section 21 catalogue descriptor must be read with the corrected statutory trigger: predecessor-Act origin **and** pending at DVA commencement. The implementation is in `DomesticViolence/TransitionAndCommencement.lean`; tests are in `DomesticViolence/Verification.lean`. This remains a catalogue-to-model candidate link pending complete semantic audit and source/legal review.
