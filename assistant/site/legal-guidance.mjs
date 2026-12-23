@@ -122,7 +122,7 @@ const ROUTES = [{
       title: "4. Do not disregard an interim order or the consequences of missing court",
       body: [
         "If an interim protection order has been served, section 5(6) says it takes effect when its existence and content have been served on you. Comply with its terms while it remains in force unless a court changes or sets it aside. A notice without an interim order is a different situation, but you must still take the return date seriously.",
-        "If you do not appear, the court may proceed. Under section 6(1), where an interim-order return date applies, the court must issue a final order if proper service is proved and the application contains prima facie evidence of domestic violence. Under section 6(1A), where no interim order was issued, the court hears the matter and may issue a final order if the evidence meets the balance-of-probabilities test."
+        "If you do not appear, the court may proceed. Under section 6(1), where an interim-order return date applies, the court must issue a final order if proper service is proved and the application contains prima facie evidence of domestic violence. Under section 6(1A), where no interim order was issued, the court must hear the matter and, if it finds on a balance of probabilities that domestic violence was committed or is being committed, it must issue a final order."
       ],
       provisions: ["DVA-116-1998-s5", "DVA-116-1998-s6"]
     }
