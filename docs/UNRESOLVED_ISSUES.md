@@ -473,3 +473,20 @@ Regressions: positive family-member risk and household-member prior-harm; negati
 Source: source/section-1-related-person-definition-section-8-breach-assessment-link.md; source/section-8-exact-gazette-collation.md.
 
 Disposition: resolved narrowly. Exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264) for `a83c616cb154d3ae1ca37b556475b00e094f8ef1`, including the full executable model inventory. This resolves only s 8(5)(a), (d), not the wider A5/A1/A2/A3 work.
+
+
+## U-075 — Section 1 harassment and related-person-abuse targets not linked to the related-person definition — OPEN PENDING CI (23 December 2026)
+
+Severity: Medium  
+Category: A5 definition-to-use traceability  
+Anchors: DVA s 1(1), definitions of "harassment" and "related person abuse", substituted by Act 14 of 2021 s 2, GG 45824 printed folios 6–8; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+Prior gap: HarassmentTarget admitted a related-person target without typed s 1 qualification; RelatedPersonAbuseFacts collapsed four statutory routes and did not identify or qualify the related person.
+
+Implementation: HarassmentFacts now carries complainant identity and optional typed related-person evidence, required only for the following/loitering related-person route. RelatedPersonAbuseFacts now carries one of four route constructors and mandatory typed related-person evidence relative to the complainant, alongside the complainant-harm capability condition.
+
+Regressions: positive related-person following/loitering, complainant-only harassment, all four related-person-abuse routes; negative missing/wrong complainant evidence and a target outside the statutory definition.
+
+Source: source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md; source/domestic-violence-act-116-of-1998.md.
+
+Disposition: implementation and regression declarations added; exact-head CI pending. This resolves only the s 1 harassment and related-person-abuse consumers, not the wider A5/A1/A2/A3 work.

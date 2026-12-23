@@ -752,27 +752,43 @@ represented by the corresponding mechanism constructor. -/
 structure HarassmentFacts where
   mechanism : HarassmentMechanism
   target : HarassmentTarget
+  complainantIdentity : Person
+  relatedPersonEvidence : Option RelatedPersonDefinitionEvidence
   followingOrLoiteringIsUnreasonable : Prop
   followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage : Prop
   propertyInterferenceIsUnreasonable : Prop
   disclosureEffect : Option HarassmentDisclosureEffect
 
+/-- Only the following/loitering limb permits a related-person target. When
+that route is selected, its target must satisfy the section 1 definition
+relative to the complainant. -/
+def HarassmentTargetDefinitionLinked (f : HarassmentFacts) : Prop :=
+  match f.target with
+  | .complainant => f.relatedPersonEvidence = none
+  | .relatedPerson =>
+      ∃ evidence, f.relatedPersonEvidence = some evidence ∧
+        evidence.complainant = f.complainantIdentity ∧
+        IsRelatedPersonByStatutoryDefinition evidence
+
 def HarassmentQualifies (f : HarassmentFacts) : Prop :=
   match f.mechanism with
   | .followingWatchingStalkingPursuingAccosting
   | .loiteringNearRelevantPlace =>
+      HarassmentTargetDefinitionLinked f ∧
       f.followingOrLoiteringIsUnreasonable ∧
       f.followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage
   | .interferenceWithExclusiveProperty =>
-      f.target = .complainant ∧ f.propertyInterferenceIsUnreasonable
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+        f.propertyInterferenceIsUnreasonable
   | .abusiveCommunicationToComplainant =>
-      f.target = .complainant ∧
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
         (f.disclosureEffect = some .abusiveDegradingOffensiveOrHumiliating ∨
           f.disclosureEffect = some .violatesSexualIntegrityOrDignity ∨
           f.disclosureEffect = some .inspiresBeliefOfHarmOrPropertyDamage)
   | .abusiveCommunicationMadeAvailableToAnother =>
-      f.target = .complainant ∧ f.disclosureEffect.isSome
-  | _ => f.target = .complainant
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+        f.disclosureEffect.isSome
+  | _ => f.target = .complainant ∧ f.relatedPersonEvidence = none
 
 inductive SexualHarassmentMechanism
   | unwelcomeSexualAttention
@@ -834,14 +850,28 @@ def IntimidationQualifies (f : IntimidationFacts) : Prop :=
   f.specifiedThreatOrViolenceOrLibertyDeprivation ∧
   f.intentToCompelLawfulActOrAbstention
 
-/-- Related-person abuse must be capable in context of harming the complainant. -/
+/-- The four enacted related-person-abuse routes in section 1(1). -/
+inductive RelatedPersonAbuseRoute
+  | threatenComplainantThroughRelatedPerson
+  | threatenRelatedPerson
+  | threatenRelatedPersonThroughComplainant
+  | actAgainstRelatedPerson
+  deriving DecidableEq, Repr
+
+/-- Every related-person-abuse route identifies the related person whose
+status is assessed relative to the complainant. -/
 structure RelatedPersonAbuseFacts where
-  specifiedThreatOrActAgainstRelatedPersonOrComplainant : Prop
+  complainantIdentity : Person
+  route : RelatedPersonAbuseRoute
+  relatedPersonEvidence : RelatedPersonDefinitionEvidence
+  specifiedThreatOrActForRoute : Prop
   capableInCircumstancesOfHarmingComplainant : Prop
 
 def RelatedPersonAbuseQualifies (f : RelatedPersonAbuseFacts) : Prop :=
-  f.specifiedThreatOrActAgainstRelatedPersonOrComplainant ∧
-  f.capableInCircumstancesOfHarmingComplainant
+  f.specifiedThreatOrActForRoute ∧
+  f.capableInCircumstancesOfHarmingComplainant ∧
+  f.relatedPersonEvidence.complainant = f.complainantIdentity ∧
+  IsRelatedPersonByStatutoryDefinition f.relatedPersonEvidence
 
 /-- Emotional/verbal/psychological abuse is tied to mental or psychological harm. -/
 structure EmotionalAbuseFacts where
@@ -1017,6 +1047,12 @@ theorem intimidation_requires_compulsion_intent (f : IntimidationFacts)
 
 theorem related_person_abuse_requires_complainant_harm_link
     (f : RelatedPersonAbuseFacts) (h : RelatedPersonAbuseQualifies f) :
-    f.capableInCircumstancesOfHarmingComplainant := h.2
+    f.capableInCircumstancesOfHarmingComplainant := h.2.1
+
+theorem related_person_abuse_requires_defined_related_person
+    (f : RelatedPersonAbuseFacts) (h : RelatedPersonAbuseQualifies f) :
+    f.relatedPersonEvidence.complainant = f.complainantIdentity ∧
+      IsRelatedPersonByStatutoryDefinition f.relatedPersonEvidence :=
+  ⟨h.2.2.1, h.2.2.2⟩
 
 end DomesticViolenceAct

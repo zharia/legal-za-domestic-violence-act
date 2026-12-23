@@ -14029,4 +14029,174 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     Section8RelatedPersonEvidenceMatchesComplainant,
     section8TestSAPSArrestResponse]
 
+
+/-! ## Section 1 related-person definition in harassment and related-person abuse -/
+
+example : HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      target := .relatedPerson
+      complainantIdentity := 10
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 90
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      followingOrLoiteringIsUnreasonable := True
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
+      propertyInterferenceIsUnreasonable := False
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : HarassmentQualifies
+    { mechanism := .loiteringNearRelevantPlace
+      target := .relatedPerson
+      complainantIdentity := 10
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 91
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := True
+          closeRelationshipAssessment := none }
+      followingOrLoiteringIsUnreasonable := True
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
+      propertyInterferenceIsUnreasonable := False
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : ¬ HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      target := .relatedPerson
+      complainantIdentity := 10
+      relatedPersonEvidence := none
+      followingOrLoiteringIsUnreasonable := True
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
+      propertyInterferenceIsUnreasonable := False
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked]
+
+example : ¬ HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      target := .relatedPerson
+      complainantIdentity := 10
+      relatedPersonEvidence := some
+        { complainant := 11
+          person := 92
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      followingOrLoiteringIsUnreasonable := True
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
+      propertyInterferenceIsUnreasonable := False
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      target := .complainant
+      complainantIdentity := 10
+      relatedPersonEvidence := none
+      followingOrLoiteringIsUnreasonable := True
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
+      propertyInterferenceIsUnreasonable := False
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked]
+
+example : ¬ HarassmentQualifies
+    { mechanism := .interferenceWithExclusiveProperty
+      target := .relatedPerson
+      complainantIdentity := 10
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 93
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      followingOrLoiteringIsUnreasonable := False
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False
+      propertyInterferenceIsUnreasonable := True
+      disclosureEffect := none } := by
+  simp [HarassmentQualifies]
+
+example : RelatedPersonAbuseQualifies
+    { complainantIdentity := 10
+      route := .threatenComplainantThroughRelatedPerson
+      relatedPersonEvidence :=
+        { complainant := 10
+          person := 100
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      specifiedThreatOrActForRoute := True
+      capableInCircumstancesOfHarmingComplainant := True } := by
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+
+example : RelatedPersonAbuseQualifies
+    { complainantIdentity := 10
+      route := .threatenRelatedPerson
+      relatedPersonEvidence :=
+        { complainant := 10
+          person := 101
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := True
+          closeRelationshipAssessment := none }
+      specifiedThreatOrActForRoute := True
+      capableInCircumstancesOfHarmingComplainant := True } := by
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+
+example : RelatedPersonAbuseQualifies
+    { complainantIdentity := 10
+      route := .threatenRelatedPersonThroughComplainant
+      relatedPersonEvidence :=
+        { complainant := 10
+          person := 102
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      specifiedThreatOrActForRoute := True
+      capableInCircumstancesOfHarmingComplainant := True } := by
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+
+example : RelatedPersonAbuseQualifies
+    { complainantIdentity := 10
+      route := .actAgainstRelatedPerson
+      relatedPersonEvidence :=
+        { complainant := 10
+          person := 103
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := True
+          closeRelationshipAssessment := none }
+      specifiedThreatOrActForRoute := True
+      capableInCircumstancesOfHarmingComplainant := True } := by
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+
+example : ¬ RelatedPersonAbuseQualifies
+    { complainantIdentity := 10
+      route := .actAgainstRelatedPerson
+      relatedPersonEvidence :=
+        { complainant := 11
+          person := 104
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      specifiedThreatOrActForRoute := True
+      capableInCircumstancesOfHarmingComplainant := True } := by
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+
+example : ¬ RelatedPersonAbuseQualifies
+    { complainantIdentity := 10
+      route := .actAgainstRelatedPerson
+      relatedPersonEvidence :=
+        { complainant := 10
+          person := 105
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      specifiedThreatOrActForRoute := True
+      capableInCircumstancesOfHarmingComplainant := True } := by
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+
 end DomesticViolenceAct

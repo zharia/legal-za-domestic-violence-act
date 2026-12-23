@@ -1804,3 +1804,10 @@ The close-relationship route deliberately does not require shared residence. The
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
 | s 1(1), "related person"; s 8(5)(a), (d) | Section8BreachSAPSMemberDefinitionLink and Section8RelatedPersonEvidenceMatchesComplainant in ProtectionOrders.lean | source/section-1-related-person-definition-section-8-breach-assessment-link.md; source/section-8-exact-gazette-collation.md | Separate typed targets for related-person risk and prior harm; same-complainant qualification; complainant-only branch retained. Exact-head CI pending. |
+
+
+### Section 1 related person → section 1 harassment and related-person abuse
+
+| DVA source | Lean consumer | Source record | Verification |
+|---|---|---|---|
+| s 1(1), "harassment" and "related person abuse" | HarassmentTargetDefinitionLinked / HarassmentQualifies; RelatedPersonAbuseRoute / RelatedPersonAbuseFacts / RelatedPersonAbuseQualifies in Definitions.lean | source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md | Related-person target evidence required for harassment following/loitering and each of the four related-person-abuse routes; complainant-only alternatives preserved. Exact-head CI pending. |

@@ -1347,3 +1347,16 @@ Regressions accept family-member risk and household-member prior-harm routes; re
 Source: source/section-1-related-person-definition-section-8-breach-assessment-link.md and source/section-8-exact-gazette-collation.md.
 
 **Status:** verified. Code head `a83c616cb154d3ae1ca37b556475b00e094f8ef1`; exact-head CI passed in [run 51384355264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51384355264), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+
+
+### A5 — Section 1 related-person definition → harassment and related-person abuse forms — 23 December 2026
+
+DVA anchors: s 1(1), "harassment" and "related person abuse", substituted by Act 14 of 2021 s 2, GG 45824 printed folios 6–8; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+The harassment model allowed a related-person target in its enum without requiring the target to satisfy the s 1 definition. RelatedPersonAbuseFacts collapsed the four enacted routes into a generic target assertion and did not identify or qualify the related person. Added typed complainant/related-person correlation to HarassmentFacts and explicit route constructors plus typed target evidence to RelatedPersonAbuseFacts. The harassment target link applies only to the following/loitering routes; other mechanisms remain complainant-only. All four related-person-abuse routes now require a qualified related-person target and preserve the complainant-harm capability condition.
+
+Regressions cover related-person following/loitering, complainant-only harassment, missing/wrong related-person evidence, all four related-person-abuse routes, wrong complainant and a target outside the statutory definition.
+
+Source: source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md; source/domestic-violence-act-116-of-1998.md.
+
+**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial; full 52-term reconciliation and A1/A2/A3 dependencies remain open.
