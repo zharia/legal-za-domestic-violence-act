@@ -9849,7 +9849,11 @@ example :
 does not require fictitious notice or service-return repository records. -/
 example :
     Section4AClerkAdministrationCompliant
-      { applicationOutcomeNotified := True
+      { clerkIdentity := 1
+        qualification := {
+          appointedUnderMagistratesCourtsActSection13 := True
+          isAssistantClerkSoAppointed := False }
+        applicationOutcomeNotified := True
         noticeIssued := False
         noticeServedOnRespondent := False
         respondentReturnOfServiceReceived := False
@@ -9867,7 +9871,11 @@ example :
 certified copy to the complainant are required. -/
 example :
     ¬ Section4AClerkAdministrationCompliant
-      { applicationOutcomeNotified := True
+      { clerkIdentity := 1
+        qualification := {
+          appointedUnderMagistratesCourtsActSection13 := True
+          isAssistantClerkSoAppointed := False }
+        applicationOutcomeNotified := True
         noticeIssued := True
         noticeServedOnRespondent := False
         respondentReturnOfServiceReceived := False
@@ -9886,7 +9894,11 @@ capture of that return; complainant notification follows respondent service
 or receipt of the respondent return. -/
 example :
     Section4AClerkAdministrationCompliant
-      { applicationOutcomeNotified := True
+      { clerkIdentity := 1
+        qualification := {
+          appointedUnderMagistratesCourtsActSection13 := True
+          isAssistantClerkSoAppointed := False }
+        applicationOutcomeNotified := True
         noticeIssued := True
         noticeServedOnRespondent := False
         respondentReturnOfServiceReceived := True
