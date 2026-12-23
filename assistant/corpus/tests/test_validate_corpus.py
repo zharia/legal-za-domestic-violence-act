@@ -281,5 +281,36 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_15_has_primary_substitution_and_commencement(self):
+        provision = next(
+            item for item in CORPUS["provisions"]
+            if item["logical_id"] == "DVA-116-1998-s15"
+        )
+        self.assertEqual(provision["id"], "DVA-116-1998-s15-v2023-04-14")
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(
+            provision["legal_operation"]["authority_source_id"],
+            "DVA-AA-14-2021-S20",
+        )
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == provision["id"]
+        )
+        self.assertEqual(event["event_type"], "commencement")
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(event["enacted_source_id"], "DVA-AA-14-2021-S20")
+        self.assertEqual(
+            provision["repository_evidence_path"],
+            "source/section-15-exact-gazette-collation.md",
+        )
+        self.assertTrue(any("bounded Gazette text collation" in note
+                            for note in provision["limitations"]))
+        self.assertTrue(any("no fresh page-image inspection" in note
+                            for note in provision["limitations"]))
+        self.assertNotIn("[S 15 substituted", provision["text"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
