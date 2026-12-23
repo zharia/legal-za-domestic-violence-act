@@ -4581,8 +4581,8 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 
 **Regressions:** a qualifying family-member target is accepted; a target satisfying none of the three section 1 routes is rejected; a family relationship to a different complainant is rejected; the complainant-only weapon-threat route remains accepted; the unrelated-offence domestic-relationship boundary and independent s 17(1)(a) branch remain covered.
 
-**Code commits:** `f6a433dc9dcd301aba01fe99abde43a413e5f5cf` (Prosecution); `e3d3acc8cbdcfa1f0cdcafa9a97faf8bf66c72e4` (Verification).
+**Code commits:** `f6a433dc9dcd301aba01fe99abde43a413e5f5cf` (Prosecution); `e3d3acc8cbdcfa1f0cdcafa9a97faf8bf66c72e4` (initial Verification); `1b58ef011673e77f141e7aff381e39823e984d5e` (corrected Verification regression).
 
-**Verification:** exact-head CI is pending; no passing result is claimed until the final source-and-documentation head completes.
+**CI history:** run [51348223530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51348223530) compiled the aggregate build but failed at executable Verification because one existing negative fixture still used the superseded weapon-threat field name. The fixture was corrected without changing the legal predicate. Exact-head CI then passed in [run 51348678237](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51348678237) for code head `1b58ef011673e77f141e7aff381e39823e984d5e`: pinned Lean 4.19.0, whitespace check, proof-hole scan, Lake resolution, full 74-target build and executable model inventory all succeeded.
 
 **Boundary:** the identity token is an in-model correlation, not authentication of a real-world person or proof of the underlying family/household/close-relationship facts. The court-assessed close-relationship route remains an evidential/judicial input. A5 remains partial; the wider 52-term consumer reconciliation and incorporated-definition version intervals remain open.
