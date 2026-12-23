@@ -157,3 +157,8 @@ The 11 B1 candidates for s 11(1) have been checked against Act 116/1998, GG 1953
 ## Bounded primary-source validation — section 12 (23 December 2026)
 
 The six B1 candidates for s 12(1)–(3) are checked against the original Act and Act 14/2021 s 18. The amendment substitutes only s 12(1) and (2), effective 14 April 2023; s 12(3) is retained. The exact parent/paragraph hierarchy, Gazette locators, effective intervals and legal-effect classes are recorded in the B1 register under “Bounded primary-authority validation — section 12”. This is a bounded source slice; AR-068 remains partial pending complete B1/B2 semantic review.
+
+
+## Bounded primary-source validation — section 16 (23 December 2026)
+
+The sole B1 candidate for AR-074, `DVA:component:s-16`, is confirmed as the unnumbered section body. The original reference to the Supreme Court Act 1959 is replaced by the Superior Courts Act 2013 reference by Act 14/2021 s 21, effective 14 April 2023; the Magistrates' Courts Act reference remains. Original and amended Gazette locators, effective interval and legal-effect class are recorded in the B1 register. This is a bounded source slice; AR-074 remains partial pending complete source/semantic review.
