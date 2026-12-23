@@ -4586,3 +4586,20 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **CI history:** run [51348223530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51348223530) compiled the aggregate build but failed at executable Verification because one existing negative fixture still used the superseded weapon-threat field name. The fixture was corrected without changing the legal predicate. Run [51348678237](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51348678237) then passed for code head `1b58ef011673e77f141e7aff381e39823e984d5e`. The test suite was subsequently strengthened so each of the three related-person target routes has its own positive regression. Exact-head CI [run 51349118350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51349118350) passed for code head `3a6fd479f63ed3a0e0b5566ed4023c9e831bbf14`: pinned Lean 4.19.0, whitespace check, proof-hole scan, Lake resolution, full 74-target build and executable model inventory all succeeded.
 
 **Boundary:** the identity token is an in-model correlation, not authentication of a real-world person or proof of the underlying family/household/close-relationship facts. The court-assessed close-relationship route remains an evidential/judicial input. A5 remains partial; the wider 52-term consumer reconciliation and incorporated-definition version intervals remain open.
+
+
+## A5 — Section 1 complainant/child definition consumed by s 4(1)(a) — 23 December 2026
+
+Gap found: ComplainantDefinitionAssessment represented the section 1 child-in-care extension with an unconstrained proposition. It did not consume the already-modelled under-eighteen IsChild predicate. Consequently, the model could accept an adult care-dependent as a child complainant if the proposition were asserted. In addition, s 4(1)(a)'s “any complainant” applicant gate remained a Boolean and was not connected to the statutory definition.
+
+Implementation: moved the shared IsChild predicate from Definitions.lean to Model.lean to make it available to the core complainant definition without an import cycle. ComplainantDefinitionAssessment now carries the assessed person's age and requires IsChild for the child-in-care alternative. The principal complainant's domestic relationship and subjected/allegedly-subjected condition remain necessary. Section4ComplainantDefinitionLink / Section4ComplainantDefinitionLinkedCompliant connects the identified s 4(1) applicant to the same person whose complainant status is assessed, retaining all existing s 4(1) filing conditions.
+
+Regressions: principal complainant accepted; 17-year-old child in care accepted; different applicant identity rejected; 18-year-old care-dependent rejected; child-in-care route rejected where the principal complainant does not meet the domestic-violence limb. Existing child threshold tests remain in place.
+
+Files: DomesticViolence/Model.lean; DomesticViolence/Definitions.lean; DomesticViolence/Application.lean; DomesticViolence/Verification.lean; source/section-1-child-and-caregiver-definitions.md; source/section-4-exact-gazette-collation.md; docs/TRACEABILITY.md.
+
+Code commits: bd9b79572f4262612f98e9956a600a2b929d57d5 (s 4 consumer link); d75ba56134cb7f8c09ef71dca2cb392ae1abfc7a (shared child predicate and strengthened definition); 790f144a3f97d1f5399df5e84689c63cb38e09e7 (Definitions import-site correction); 632aca6093835ed957be806fba088cb052911e8d (regression suite).
+
+Verification: exact-head CI is pending; do not treat the code as verified until the complete final code-and-documentation head passes.
+
+Boundary: this closes only the s 4(1)(a) applicant use and the age qualification of the child-in-care route. It does not formalise the s 4(3) representative applicant, the s 4(4) independent child application, or the full 52-term cross-section audit. Age, identity, care, domestic-relationship and allegation evidence remain external facts.
