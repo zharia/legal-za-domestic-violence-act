@@ -4685,6 +4685,6 @@ The combined source, traceability, checklist, unresolved-issue and README record
 
 **Code commits:** `939ef13810fb6e46baae44f6160631f49f28eb58` (consumer predicates and projections); `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4` (regressions).
 
-**Verification:** exact-head CI pending for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`.
+**Verification:** exact-head CI passed in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609) for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
 
 **Boundary:** institution and activity facts remain evidence inputs. This does not formalise the education statutes or close A5; incorporated-enactment versions, historical definitions, wider cross-section reconciliation and A1/A2/A3 dependencies remain open.
