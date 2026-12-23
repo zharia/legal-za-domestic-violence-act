@@ -63,6 +63,18 @@
       "query": "Schedule",
       "expected_top": "DVA-116-1998-schedule-comparison-2024-04-03",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-17",
+      "query": "section 17",
+      "expected_top": "DVA-116-1998-s17-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-17-1d",
+      "query": "section 17(1)(d) declaration",
+      "expected_top": "DVA-116-1998-s17-1d-v2024-04-03",
+      "class": "exact_reference"
     }
   ]
 }
