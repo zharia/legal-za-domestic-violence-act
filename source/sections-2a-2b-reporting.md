@@ -45,3 +45,9 @@ The recipient is represented by a two-constructor type (social worker or SAPS me
 ## Verification boundary
 
 Regression examples in DomesticViolence/Verification.lean prove that the encoded compliance predicates entail the mandatory conjuncts. They do not establish that any real-world person met the threshold, made a report, or committed an offence. The prescribed-form and directive details must be sourced and formalised separately.
+
+## A5 — recipient definition-use link — 23 December 2026
+
+The two-constructor recipient type is now accompanied by a qualification and identity link. `ReportRecipientQualification` distinguishes a registered social worker from a SAPS member; `ReportRecipientDefinitionLink` requires the qualification constructor to match the selected recipient, requires the section 1 qualification predicate and correlates the qualification identity with an explicit optional recipient identity on the facts. The new `Section2ARecipientDefinitionLinkedCompliant` and `Section2BRecipientDefinitionLinkedCompliant` wrappers retain the separate functionary and adult reporting duties. An absent recipient identity cannot satisfy the linked predicate.
+
+Positive and negative regressions cover both recipient alternatives, unqualified recipients, wrong qualification constructor, identity mismatch and missing identity. Exact-head CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act). These links do not prove actual recipient identity or registration/membership, and do not add a report-form schema or risk-assessment methodology.
