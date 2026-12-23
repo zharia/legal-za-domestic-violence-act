@@ -1604,3 +1604,12 @@ The section 14 and section 15(1) entries above were written while CI was pending
 
 
 **B1/B2 candidate ID join increment (23 Dec 2026):** all 93 ActRule entries now link to at least one B1 snapshot ID in `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md` (458 distinct candidate IDs; 19 IDs shared across AR entries). This is an explicit source-ID navigation join only. Validate every parent/child path, Gazette locator, version interval and legal-effect class; assess semantic coverage per unit. The 52 s 1 definition parents and unnumbered Preamble/Schedule units remain separate work. B1/B2 are not closed.
+
+
+## Latest verified increments — section 17 and section 18(4) (23 December 2026)
+
+- **Section 17 offence/penalty versioning:** original and amended s 17(1) penalty bands are keyed to offence date; s 17(1)(d) affidavit/declaration routes are versioned across Act 14/2021 and Act 15/2023; provider/employee penalty profiles remain separate. Exact-head full CI [51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659) passed for code head `f56089f29b80a037783ecbf1b11e9d60228224a0`.
+- **Section 17 B1 bounded validation:** 16 candidate source units covering s 17(1) through s 17(4), including nested penalty bands, have been checked against Act 14/2021 s 22 p. 56 and the Act 15/2023 s 19 overlay for s 17(1)(d). See `source/section-17-b1-hierarchy-validation-2026-12-23.md`. This does not close the remaining B1 register.
+- **U-077:** enacted s 17(3) cites s 5B(1)(a)–(d), while the offence-creating paragraphs are s 5B(11)(a)–(d). Both are preserved in Lean; independent legal interpretation remains open. See `docs/UNRESOLVED_ISSUES.md`.
+- **Section 18(4):** the actual-failure notification and alleged-failure discipline branches are distinguished; the allegation must concern an Act obligation or national instruction; same-member/same-failure identities are linked across referral and discipline. Exact-head full CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248) passed for code head `572dde8e10a2dd2791962c0dce7ddaf31d751269`. Source note `source/section-18-4-saps-failure-identity-link-2026-12-23.md`.
+
