@@ -3,6 +3,56 @@
  * This is an evidence-selection and presentation layer, not a legal decision engine.
  */
 const ROUTES = [{
+  id: "missed-court-date",
+  matches: /\\b(?:i\\s+)?(?:missed|miss|forgot|forget|failed to attend|did not attend|could not attend|couldn't attend|was unable to attend|was late for)\\b.{0,100}\\b(?:court|hearing|appearance|return date|court date)\\b|\\b(?:court date|return date|court hearing)\\b.{0,100}\\b(?:missed|miss|forgot|failed to attend|did not attend|could not attend|couldn't attend|unable to attend)\\b|\\bwhat happens if i (?:do not|don't) (?:go|appear|attend) (?:in|at) court\\b/i,
+  title: "I missed a court date — what should I do?",
+  introduction: "Act promptly. First contact the court that was due to hear the matter (using the case number on your papers) and ask what happened, whether an order or warrant was issued, and what date or step now applies. Do not assume the case was dismissed, automatically postponed or that nothing happened. The legal consequences depend on the type of case and your role. The Domestic Violence Act rules below apply only if this was a protection-order proceeding under that Act.",
+  sections: [
+    {
+      title: "1. Take these steps now, whatever the type of case",
+      body: [
+        "Contact the clerk or court office as soon as it opens. Give the case number, the court name, the date you missed and whether you are the complainant/applicant, respondent, accused or another party. Ask the court to confirm the recorded outcome, whether an order, warrant or judgment was made, whether a new date was allocated, and how to obtain a copy of the relevant record or order.",
+        "If you have an attorney or legal representative, contact them immediately and ask them to check the court record and advise what application or explanation is required. If you missed the date because of illness, transport failure, an emergency or another serious reason, preserve supporting proof and write down a dated account while events are fresh. Do not assume that sending an email or explanation itself restores the hearing.",
+        "If you are an accused person, were released on bail, or have reason to think a warrant may have been issued, treat this as urgent: contact your attorney and the court promptly. Do not ignore a warrant or breach any bail condition. The consequences in criminal proceedings are not determined by the Domestic Violence Act guidance on this page."
+      ],
+      provisions: []
+    },
+    {
+      title: "2. If this was a Domestic Violence Act case and you are the complainant/applicant",
+      body: [
+        "The result depends on whether an interim protection order had already been issued. If there was an interim order and you (the complainant) did not attend the return date, section 6(2A) says the court must extend the interim protection order and the return date. The clerk must notify you of the extended date. If you also missed the extended date, the court may discharge the interim order.",
+        "If no interim protection order had been issued and you did not attend the return date, section 6(2B) says the court may, after considering evidence previously received, either set a new return date for oral evidence or discharge the matter. The clerk must notify the parties if a new date is set.",
+        "Do not guess which outcome occurred. Contact the clerk of the court that issued the notice, give the case number, and ask whether the matter was postponed, discharged, or an interim order extended. Ask for the written order or notice and the next date. If the matter was discharged or the interim order was set aside, get legal advice promptly about whether a fresh application or other step is available."
+      ],
+      provisions: ["DVA-116-1998-s5", "DVA-116-1998-s6"]
+    },
+    {
+      title: "3. If this was a Domestic Violence Act case and you are the respondent",
+      body: [
+        "If an interim protection order was in force and you missed the return date, section 6(1) provides that the court must issue a final protection order if it is satisfied that you were properly served and the application contains prima facie evidence of domestic violence.",
+        "If no interim order had been issued, section 6(1A) provides for the court to hear the matter in your absence if proper service is established. If, after considering the evidence, the court finds on a balance of probabilities that domestic violence was committed or is being committed, it must issue a final protection order.",
+        "Contact the court immediately to establish whether a final order was made and obtain a copy. If an order exists, read every term and comply with it; do not contact the complainant in a way the order prohibits. Obtain legal advice urgently about the record and any lawful procedure available to address the outcome. Do not assume that explaining your absence informally cancels or suspends an order."
+      ],
+      provisions: ["DVA-116-1998-s5", "DVA-116-1998-s6"]
+    },
+    {
+      title: "4. If both parties missed a Domestic Violence Act return date",
+      body: [
+        "Where an interim protection order had been issued, section 6(2A) requires the court to extend the interim order and the return date when both parties fail to appear. The clerk must notify both parties of the extended date. The court may discharge the interim order if the complainant also fails to attend that extended date.",
+        "Where no interim order had been issued, section 6(2B) allows the court, after considering evidence previously received, to set a new date for oral evidence or discharge the matter. The clerk must notify the parties if a new date is set.",
+        "Check the court record rather than relying on an assumption that the matter remains pending. If you have not received notice of the outcome or new date, contact the clerk and ask for the recorded order and confirmation of the next step."
+      ],
+      provisions: ["DVA-116-1998-s5", "DVA-116-1998-s6"]
+    }
+  ],
+  nextSteps: [
+    "Find your case number and the court name on the notice, summons or previous order.",
+    "Contact that court immediately and ask for the recorded outcome, any order or warrant, and the next date. Request a copy of the order or notice.",
+    "Tell your attorney or legal representative what happened. Preserve evidence explaining why you were absent.",
+    "If this was a Domestic Violence Act matter, establish whether you were the complainant/applicant or respondent and whether an interim protection order had been issued; those facts change the section 6 consequences."
+  ],
+  qualification: "This is general procedural information, not a determination of what happened in your case or advice on a criminal, civil, family or other proceeding. Sections 5 and 6 discussed here concern Domestic Violence Act protection-order proceedings only. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the court record and current procedure with the clerk or a South African legal practitioner. If there may be a warrant, bail issue or final protection order, seek advice urgently."
+}, {
   id: "harassment-protection",
   matches: /(?:what (?:do|can|should) i do if|what can i do when|if someone is|someone is|being)\s+(?:someone\s+)?(?:harass(?:ing|es|ed)|stalk(?:ing|s)?)/i,
   title: "What can I do if someone is harassing me?",
