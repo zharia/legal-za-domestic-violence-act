@@ -111,6 +111,18 @@
       "query": "section 13(2)",
       "expected_top": "DVA-116-1998-s13-2-v1999-12-15",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-11",
+      "query": "section 11",
+      "expected_top": "DVA-116-1998-s11-2-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-11-1",
+      "query": "section 11(1)",
+      "expected_top": "DVA-116-1998-s11-1-v1999-12-15",
+      "class": "exact_reference"
     }
   ]
 }
