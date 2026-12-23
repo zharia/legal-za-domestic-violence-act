@@ -87,7 +87,10 @@ function renderResults(response) {
   syncSlmButton();
   results.replaceChildren();
   renderWarnings(response.warnings);
-  const guidance = buildLegalGuidance(queryInput.value, corpus);
+  // Curated routes are written against the corpus's present-day view. Until each
+  // route has an independently validated temporal model, never show one for an
+  // explicitly historical query; let date-filtered retrieval speak for itself.
+  const guidance = dateInput.value ? null : buildLegalGuidance(queryInput.value, corpus);
   if (guidance) {
     renderLegalGuidance(guidance);
     byId("results-title").textContent = "Research answer";
@@ -344,11 +347,14 @@ form.addEventListener("submit", async (event) => {
     renderResults(response);
     byId("slm-answer").hidden = true;
     byId("slm-status").textContent = "Search complete. The SLM is optional and runs locally when invoked.";
-    status.textContent = buildLegalGuidance(request.query, corpus)
-      ? "A structured legal route has been assembled from linked statutory provisions. Open any citation to inspect its exact text and recorded sources."
-      : response.results.length
-        ? response.results.length + " matching unit(s) found in the " + corpus.provisions.length + "-unit Act corpus. Select a result to inspect its exact text and sources."
-        : "Search complete. No matching unit was found in the " + corpus.provisions.length + "-unit Act corpus.";
+    const structuredGuidance = !request.as_of && buildLegalGuidance(request.query, corpus);
+    status.textContent = request.as_of
+      ? "Historical search as at " + request.as_of + ". Present-day structured guidance is withheld; results are constrained by the effective dates recorded in this experimental corpus. Unknown dates remain uncertain."
+      : structuredGuidance
+        ? "A structured legal route has been assembled from linked statutory provisions. Open any citation to inspect its exact text and recorded sources."
+        : response.results.length
+          ? response.results.length + " matching unit(s) found in the " + corpus.provisions.length + "-unit Act corpus. Select a result to inspect its exact text and sources."
+          : "Search complete. No matching unit was found in the " + corpus.provisions.length + "-unit Act corpus.";
   } catch (error) {
     status.textContent = "Search could not be completed: " + error.message;
   }
