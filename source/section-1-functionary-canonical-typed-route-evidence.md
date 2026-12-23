@@ -33,4 +33,4 @@ Because the base `Section2AFunctionaryDefinitionLinkedCompliant`, `Section4Repre
 
 The qualification structures represent legal proof obligations, not a determination that a real person is registered, employed, appointed, performing the relevant activity, caring for a protected person or has the required contact. Those facts remain evidence inputs. External enactments are not formalised generally. The other functionary routes are not broadened or collapsed.
 
-Exact-head CI pending for code head `9a59a13f65165e4cb3dba3b92b37c5b273e44d0e`.
+Exact-head CI passed for corrected code head `16c27471103dae5d06d6c647de7bb99a224b1ca3` in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843): pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded. Earlier attempts exposed and corrected declaration-order, projection and simplification issues; this is the verified final regression head.
