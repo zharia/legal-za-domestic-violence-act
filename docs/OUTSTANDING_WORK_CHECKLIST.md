@@ -941,3 +941,8 @@ Evidence: `source/section-5-1a-exact-gazette-collation.md` and `source/section-5
 ### A1 update — s 5 printed folio 28 (23 December 2026)
 
 The p. 28 portion of substituted s 5 outside s 5(1A) has now received a bounded Gazette-to-current-text comparison: s 5(1), s 5(2) and s 5(3)–(9). See `source/section-5-2021-p28-exact-gazette-collation.md`. No substantive discrepancy was identified. Two typographic normalisations are logged for editorial disposition. Remove the p. 28 text comparison from the outstanding list; retain the integrated s 5 amendment/commencement/version evidence and Act-wide retained-text redline as open A1 work.
+
+
+## A1 clarification — sections 7–9 source coverage (23 December 2026)
+
+The subsection-level source evidence for ss 7–9 has been consolidated in `source/sections-7-to-9-combined-source-status.md`. The current bounded status is that all current subsection units in ss 7 and 8 are accounted for as amended/inserted or specifically collated retained text, and s 9's complete 2021 whole-section replacement is collated. The targeted Gazette corrections and the s 9 PDF text-layer artefact disposition are included. Do not retain a generic outstanding task to collate these same subsection units. The wider Act-wide historical token redline, full source-currency/discrepancy disposition and independent legal review remain open; this does not close A1.
