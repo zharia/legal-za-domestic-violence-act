@@ -662,3 +662,8 @@ The section 15 and 18A/18B limitation records used two semantically equivalent b
 ### Section 15 assertion now aligned
 
 The last failed corpus run isolated one remaining stale assertion in the section 15 test: it still searched for “no fresh page-image inspection”, while the section 15 limitation deliberately says “does not claim fresh page-image inspection”. The assertion and matching browser check are now aligned with the actual record. The 18A/18B tests passed in that run; no source or corpus validation errors were reported.
+
+
+## Section 16 source-linked version added — 23 December 2026
+
+DVA s 16 is now represented as a whole-section substitution under Act 14 of 2021 s 21, effective 14 April 2023 under Proclamation R.117. The corpus links the existing `source/section-16-exact-gazette-collation.md`, which records two corrected statutory citation omissions and a discrepancy in the Department of Justice consolidated PDF: the enacted amendment includes “(Act 32 of 1944)” after the Magistrates’ Courts Act reference, whereas the consolidated PDF omits it. The versioned corpus follows the enacted amending text. The collation relies on existing page-image coverage and does not claim fresh image inspection. Added corpus and browser acceptance coverage. The corpus now has twelve provision-specific commencement records; 25 of 37 units remain unknown/not-applicable (one descriptive unit, s 6A, and 23 other substantive/structural units).
