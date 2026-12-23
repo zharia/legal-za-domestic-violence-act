@@ -14,7 +14,7 @@
 
 ## What is not yet traceable
 
-The current string anchor does not uniquely identify a source paragraph version, Gazette page, effective interval or conversion provenance. The 92 records are not all substantive legal predicates. A source-to-Lean traceability claim cannot be made merely because an anchor string exists.
+The current string anchor does not uniquely identify a source paragraph version, Gazette page, effective interval or conversion provenance. The 93 records are not all substantive legal predicates. A source-to-Lean traceability claim cannot be made merely because an anchor string exists.
 
 ## Required traceability record
 
