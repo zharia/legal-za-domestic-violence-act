@@ -309,7 +309,6 @@ def R3282ClerkDisciplinaryDefinitionLinkedCompliant
 theorem r3282_clerk_disciplinary_route_requires_statutory_qualification
     (link : R3282ClerkDisciplinaryDefinitionLink)
     (h : R3282ClerkDisciplinaryDefinitionLinkedCompliant link)
-    (hFailure : link.facts.failedToComplyWithDirective)
     (hClerk : link.facts.role = .clerkOfCourt) :
     IsDvaClerkOfCourt link.qualification :=
   (h.2 hClerk).2
