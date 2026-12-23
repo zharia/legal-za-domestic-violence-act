@@ -36,9 +36,9 @@ The rows below account for every numbered DVA section in the original Act and ev
 | s 3A | [14 Apr 2023, current) | Inserted by Act 14 s 6. | sections-2-and-3-historical-text-lineage-audit.md |
 | s 4 | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 7 substitutes the whole section. | sections-4-to-6-historical-text-lineage-audit.md |
 | s 4A | [14 Apr 2023, current) | Inserted by Act 14 s 8. | sections-4-to-6-historical-text-lineage-audit.md |
-| s 5, excluding former (1A) | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 9 substitutes the whole section. | sections-4-to-6-historical-text-lineage-audit.md |
-| former s 5(1A) | [31 Mar 2005, 14 Apr 2023) | Inserted by Act 55 s 19; displaced when Act 14 s 9 substituted the whole section. No separate saving identified. | sections-4-to-6-historical-text-lineage-audit.md; act55-2003-and-act1-2011-dva-amendment-audit.md |
-| ss 5A–5C | [14 Apr 2023, current) | Inserted by Act 14 s 10. | sections-4-to-6-historical-text-lineage-audit.md |
+| s 5, excluding former (1A) | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 9 substitutes the whole section. | section-5-2021-p28-exact-gazette-collation.md; section-5a-5c-gazette-page-image-collation.md; sections-5-to-5c-combined-source-status.md |
+| former s 5(1A) | [31 Mar 2005, 14 Apr 2023) | Inserted by Act 55 s 19; displaced when Act 14 s 9 substituted the whole section. No separate saving identified. | section-5-1a-exact-gazette-collation.md; sections-5-to-5c-combined-source-status.md |
+| ss 5A–5C | [14 Apr 2023, current) | Inserted by Act 14 s 10; page-image/current-text collation completed for printed pp. 32–38. | section-5a-5c-gazette-page-image-collation.md; sections-5-to-5c-combined-source-status.md |
 | s 6 | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 11 substitutes the whole section. | `section-6-exact-gazette-collation.md`; sections-4-to-6-historical-text-lineage-audit.md |
 | s 6A | Enacted by Act 14 s 12; commencement interval not yet opened | Proclamation R.117 expressly excepts s 6A. No verified subsequent commencement proclamation located in bounded source review. Do not assign an operative-from date. | primary-source manifest; currency review; Act 14 commencement audit. |
 | s 7(1)–(2) | Original: [15 Dec 1999, 14 Apr 2023); substituted: [14 Apr 2023, current) | Act 14 s 13(a) substitutes both subsections. | sections-7-to-12-historical-text-lineage-audit.md |
@@ -186,3 +186,8 @@ Act 14/2021 s 25 substitutes DVA s 19 in full, effective 14 April 2023 under Pro
 ### A1 source-collation link — DVA s 20 and Schedule (20 December 2026)
 
 Act 14/2021 s 27 substitutes DVA s 20 and inserts the Schedule, effective 14 April 2023 under Proclamation R.117 of 2023. The bounded collation records the s 20 cross-reference and five consequential amendment units across four Acts: Criminal Procedure Act s 40(1)(q), Firearms Control Act Schedule 2 Item 7(e), Protection from Harassment Act ss 1(2) and 10(5)(a), and Superior Courts Act s 47(1). All five units match the enacted substantive wording in the current DVA transcription. A malformed Schedule column heading was corrected as a structural transcription issue. See `section-20-schedule-exact-gazette-collation.md`. This source-collation link does not certify the full current wording or subsequent amendment histories of the external Acts, and does not close the complete retained-text redline.
+
+
+## A1 source-evidence linkage — sections 5–5C (23 December 2026)
+
+The provision rows for s 5, former s 5(1A), and inserted ss 5A–5C now link directly to the consolidated source/version record `sections-5-to-5c-combined-source-status.md` and the underlying exact-collation notes. This is a documentary linkage update, not a change to effective intervals: the former s 5(1A) interval remains 31 March 2005 to 14 April 2023; current s 5 and inserted ss 5A–5C remain effective from 14 April 2023. The 2021 whole-section substitution and separate ss 5A–5C insertion are not conflated.
