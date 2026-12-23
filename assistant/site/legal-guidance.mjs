@@ -95,6 +95,42 @@ const ROUTES = [{
   ],
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
 }, {
+  id: "protection-order-variation",
+  matches: /\b(?:can i|how can i|how do i)\s+(?:change|vary|set aside|cancel)(?: or (?:change|vary|set aside|cancel))?\s+(?:a|the)\s+protection order\b|\b(?:variation|varying|setting aside|cancelling|cancellation) of (?:a|the) protection order\b/i,
+  title: "Can a protection order be changed or set aside?",
+  introduction: "Section 10 provides a court process for a complainant or respondent to apply to vary or set aside a final protection order. The other party must receive written notice, and the court must be satisfied that the statutory grounds are met.",
+  sections: [
+    {
+      title: "1. Either party may apply to the court",
+      body: [
+        "Under section 10(1), a complainant or respondent may apply in the prescribed manner for the variation or setting aside of a protection order issued under section 6. The applicant must give written notice to the other party and the court concerned.",
+        "If the other party opposes the application, they must give written notice within 10 days after service of the application notice, setting out the grounds and facts relied on."
+      ],
+      provisions: ["DVA-116-1998-s10"]
+    },
+    {
+      title: "2. The court must consider the statutory grounds",
+      body: [
+        "Section 10(2) allows the court to grant the application if it is satisfied that circumstances have changed materially since the original order, good cause has been shown, and proper service has been effected on the respondent.",
+        "Where the complainant applies to vary or set aside the order, the court may not grant the application unless satisfied that it is made freely and voluntarily."
+      ],
+      provisions: ["DVA-116-1998-s10"]
+    },
+    {
+      title: "3. The parties must be notified of the result",
+      body: [
+        "If the protection order is varied or set aside, section 10(3) requires the clerk of the court to forward the prescribed notice to both the complainant and the respondent."
+      ],
+      provisions: ["DVA-116-1998-s10"]
+    }
+  ],
+  nextSteps: [
+    "Approach the court concerned and ask for the prescribed section 10 process for varying or setting aside a final protection order.",
+    "Give written notice to the other party and the court, and set out the material change in circumstances and the reasons supporting the application.",
+    "If you are the complainant, ensure that any application to set aside or vary the order is made freely and voluntarily; the court must be satisfied of this."
+  ],
+  qualification: "This is a general explanation of the section 10 procedure, not a prediction that the court will vary or set aside a particular order. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the prescribed process and current law with the court or a South African legal practitioner."
+}, {
   id: "court-jurisdiction",
   matches: /\b(?:(?:which|what) court (?:can i apply to|has jurisdiction)|where can i apply for (?:a )?protection order|do i have to apply where (?:the )?respondent lives)\b/i,
   title: "Which court can I apply to?",
