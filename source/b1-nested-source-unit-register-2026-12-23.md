@@ -806,14 +806,14 @@ The s 11(1) candidate hierarchy is confirmed against Act 116/1998, GG 19537, pri
 |---|---|---|---|
 | `DVA:s-11:L1764:1` | s 11(1) | Act 116/1998, GG 19537, printed p. 16 | Subsection parent; closed-attendance prohibition with statutory exceptions and proviso. |
 | `DVA:s-11:L1765:a` | s 11(1)(a) | Act 116/1998, GG 19537, printed p. 16 | Opening exception clause; parent of the nested permitted-attendee list (a)–(h). |
-| `DVA:s-11:L1767:a` | s 11(1)(a)(i.e. first list item) | Act 116/1998, GG 19537, printed p. 16 | Court officers permitted to attend. |
-| `DVA:s-11:L1769:b` | s 11(1)(a)(ii. second list item) | Act 116/1998, GG 19537, printed p. 16 | Parties permitted to attend. |
-| `DVA:s-11:L1771:c` | s 11(1)(a)(iii. third list item) | Act 116/1998, GG 19537, printed p. 16 | Person bringing an application on behalf of complainant under s 4(3). |
-| `DVA:s-11:L1774:d` | s 11(1)(a)(iv. fourth list item) | Act 116/1998, GG 19537, printed p. 16 | Legal representative permitted to attend. |
-| `DVA:s-11:L1776:e` | s 11(1)(a)(v. fifth list item) | Act 116/1998, GG 19537, printed p. 16 | Witnesses permitted to attend. |
-| `DVA:s-11:L1778:f` | s 11(1)(a)(vi. sixth list item) | Act 116/1998, GG 19537, printed p. 16 | Up to three complainant support persons. |
-| `DVA:s-11:L1780:g` | s 11(1)(a)(vii. seventh list item) | Act 116/1998, GG 19537, printed p. 16 | Up to three respondent support persons. |
-| `DVA:s-11:L1783:h` | s 11(1)(a)(viii. eighth list item) | Act 116/1998, GG 19537, printed p. 16 | Any other person whom the court permits; followed by interests-of-justice exclusion proviso. |
+| `DVA:s-11:L1767:a` | s 11(1)(a), nested list item (a) | Act 116/1998, GG 19537, printed p. 16 | Court officers permitted to attend. |
+| `DVA:s-11:L1769:b` | s 11(1)(a), nested list item (b) | Act 116/1998, GG 19537, printed p. 16 | Parties permitted to attend. |
+| `DVA:s-11:L1771:c` | s 11(1)(a), nested list item (c) | Act 116/1998, GG 19537, printed p. 16 | Person bringing an application on behalf of complainant under s 4(3). |
+| `DVA:s-11:L1774:d` | s 11(1)(a), nested list item (d) | Act 116/1998, GG 19537, printed p. 16 | Legal representative permitted to attend. |
+| `DVA:s-11:L1776:e` | s 11(1)(a), nested list item (e) | Act 116/1998, GG 19537, printed p. 16 | Witnesses permitted to attend. |
+| `DVA:s-11:L1778:f` | s 11(1)(a), nested list item (f) | Act 116/1998, GG 19537, printed p. 16 | Up to three complainant support persons. |
+| `DVA:s-11:L1780:g` | s 11(1)(a), nested list item (g) | Act 116/1998, GG 19537, printed p. 16 | Up to three respondent support persons. |
+| `DVA:s-11:L1783:h` | s 11(1)(a), nested list item (h) | Act 116/1998, GG 19537, printed p. 16 | Any other person whom the court permits; followed by interests-of-justice exclusion proviso. |
 | `DVA:s-11:L1788:b` | s 11(1)(b) | Act 116/1998, GG 19537, printed p. 16 | Separate non-derogation rule preserving other court powers to hear in camera or exclude persons. |
 
 The source hierarchy rule is contextual: the (a)–(h) attendee list is nested under the opening s 11(1)(a), not treated as siblings of the later s 11(1)(b). This matches the original Gazette layout and syntax. The current Lean models for the attendance cap, interests-of-justice exclusion and s 11(1)(b) preservation remain distinct. This validates the s 11(1) source slice only; AR-066 remains partial pending full subunit/semantic review.
