@@ -963,3 +963,12 @@ The combined source record `source/sections-15-to-17-combined-source-status.md` 
 Added `source/sections-18-to-22-combined-source-status.md` and reconciled the A1 master ledger against the existing exact amendment and retained-text records. The consolidated coverage now distinguishes: the multiple 2011/2021 version layers within s 18; inserted ss 18A–18B; the whole-section s 19 replacement; the separate publication commencement and assent-based clock in s 19A; the s 20/Schedule substitution; and retained ss 21–22. The 2011 s 18 Gazette locator correction (printed pp. 34 and 36) and the Schedule OCR correction (CPA paragraph (q), not (g)) are retained as source evidence.
 
 **Disposition:** bounded source collation for these units is reconciled within the identified instrument corpus. This does not close A1: the integrated Act-wide retained-text/amendment redline, complete discrepancy disposition and historical source-currency review remain open. Delegated-instrument compliance, external-statute histories and independent South African legal review remain separate. No Lean code changed.
+
+
+## A1 source reconciliation — sections 1 and 5–5C (23 December 2026)
+
+**Section 1:** the integrated introductory-text and ordered 52-definition check in `source/section-1-current-definition-sequence-reconciliation.md` is complete and linked in the master ledger. Together with the 24 original-identity and 31 new-definition exact-text records and the separate s 1(2)(a)–(c) collation, there is no remaining generic s 1 sequence/identity task. Act-wide retained-text and discrepancy work remains separate.
+
+**Sections 5–5C:** added `source/sections-5-to-5c-combined-source-status.md` and linked it from the A1 master ledger and provision-version interval register. This reconciles the original s 5, 2003 s 5(1A) insertion, 2021 whole-s 5 replacement, and Act 14 s 10 insertion of ss 5A–5C, with the page-image/current-text comparisons and distinct commencement intervals. The p. 28 comparison and s 10/version linkage are no longer outstanding. Two p. 28 typographic normalisations remain disclosed; no substantive mismatch was identified.
+
+**Remaining A1 blockers:** the integrated Act-wide retained-text/amendment redline, global discrepancy disposition and bounded source-currency review. No Lean code changed. The s 5C transitional-application question remains reserved for legal interpretation; it is not resolved by the source collation.
