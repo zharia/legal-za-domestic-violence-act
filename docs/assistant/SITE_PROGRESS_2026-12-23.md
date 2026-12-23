@@ -697,3 +697,8 @@ Section 10 is now represented by two version units: subsections (1) and (2), sub
 ### Section 10 commencement-event correction
 
 The first section 10 corpus run correctly rejected the new 10(1)–(2) version because its known 14 April 2023 effective-from date lacked its own commencement event. The retained 10(3) event was already present. Added the missing separate event linking Act 14 of 2021 s 16 as the enacted source and Proclamation R.117 as the commencement authority. This keeps the two temporal lineages distinct and satisfies the validator's one-event-per-known-start invariant.
+
+
+## Section 10 lineage deployment — 23 December 2026
+
+The section 10 split is now deployed. Exact-head Pages workflow [51350657314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51350657314), source revision `9430aeed3d54b241c1b282f3062189cb980cbf34`, passed corpus validation and all 27 Chromium acceptance checks, then deployed successfully. The final corpus has 39 provision-version units, 16 source records and 16 legal events. The new records distinguish the Act 14 of 2021 section 16 substitution of subsections 10(1)–(2), effective 14 April 2023, from retained subsection 10(3), whose original Act wording was text-checked against GG 19537 and whose effective date is 15 December 1999 under Proclamation 97. The deployment also carries the separate section 17 base and paragraph overlay versions. No branch or PR was created; changes remain directly on `main`.
