@@ -123,7 +123,7 @@ A minimal static application now lives in `assistant/site/`. It uses the existin
 
 ## Current browser preview coverage
 
-The browser research preview now indexes the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: long-title/enactment particulars, preamble, arrangement, ss 1–22 (including inserted sections), and Schedule, as 39 searchable provision-version units. The corpus seed is `assistant/corpus/seed/dva-full-act-comparison.json`; the former three-provision seed remains as historical source-collation evidence, not the site default. 34 units originated as transcriptions from the SAFLII secondary comparison updated 3 April 2024; a growing subset now has provision-specific primary-source version and commencement records. This is complete searchable coverage of the source transcription, not an authoritative or certified consolidation. The A1 master collation remains open. The production-clearance warning is a governance warning and does not disable retrieval. The corpus remains unreviewed and currentness-uncertified; do not rely on it as operative law or legal advice.
+The browser research preview now indexes the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: long-title/enactment particulars, preamble, arrangement, ss 1–22 (including inserted sections), and Schedule, as 41 searchable provision-version units. The corpus seed is `assistant/corpus/seed/dva-full-act-comparison.json`; the former three-provision seed remains as historical source-collation evidence, not the site default. 34 units originated as transcriptions from the SAFLII secondary comparison updated 3 April 2024; a growing subset now has provision-specific primary-source version and commencement records. This is complete searchable coverage of the source transcription, not an authoritative or certified consolidation. The A1 master collation remains open. The production-clearance warning is a governance warning and does not disable retrieval. The corpus remains unreviewed and currentness-uncertified; do not rely on it as operative law or legal advice.
 
 
 **Current Pages deployment:** exact-head workflow [51350657314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51350657314) deployed source revision `9430aeed3d54b241c1b282f3062189cb980cbf34` to GitHub Pages. Corpus validation and all 27 Chromium acceptance checks passed; deployment succeeded. The artifact contains 39 provision-version units, 16 source records and 16 legal events. The site now separates section 10(1)–(2) (the 2023 substitution) from retained section 10(3) (original commencement in 1999), and section 17's 2023 whole-section replacement from the 2024 paragraph 17(1)(d) overlay. It also exposes the section 15 and 16 substitutions and the corrected source collation disclosures for sections 18A and 18B. These are provenance/versioning improvements, not independent legal review or a currentness certification. Public site: https://zharia.github.io/legal-za-domestic-violence-act/ .
@@ -229,7 +229,7 @@ The provision reader presents a provision-specific Gazette/instrument locator se
 
 ## Temporal-boundary visibility
 
-The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 16 of 39 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
+The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 20 of 41 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
 
 
 ## Public-site temporal metadata guard
@@ -259,7 +259,7 @@ DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 20
 
 ### Current temporal coverage snapshot
 
-Of the 39 searchable provision-version units, sixteen have provision-specific known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 10(3), 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 21 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+Of the 41 searchable provision-version units, twenty have provision-specific known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 10(3), 12(1)–(2), 12(3), 13(1), 13(2), 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 19 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
 
 
 ### Sections 5A–5C source-linked versions
@@ -290,3 +290,8 @@ Section 17 is now represented as two distinct temporal units: the Act 14 of 2021
 ### Section 10 subsection-level lineage
 
 Section 10 is now split into the Act 14 of 2021 section 16 substitutions of subsections (1) and (2), effective 14 April 2023, and the original subsection (3), retained and text-checked against the original Act from 15 December 1999. The reader no longer assigns one date to the whole section. The retained subsection has its own original-Act and Proclamation 97 commencement links; the substituted subsections link Act 14 section 16 and Proclamation R.117.
+
+
+### Sections 12 and 13 subsection-level lineage
+
+Section 12 is now split between the 2023 substitution of subsections (1)–(2) and the retained original subsection (3), Republic-wide enforceability. Section 13 is split between the 2023 substitution of subsection (1) and the retained original subsection (2), the State financial-assistance regulation requirement. The retained subsections have separate original-Act and Proclamation 97 links; the substituted text has separate Act 14 and Proclamation R.117 links. Section 13's versioned operative text omits the bracketed “forthwith” deletion markup and preserves “must be effected immediately”.
