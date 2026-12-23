@@ -407,6 +407,8 @@ structure CourtQualification where
   isMagistratesCourt : Prop
   isForDistrict : Prop
   contemplatedByMagistratesCourtsAct : Prop
+  /-- District identity of the magistrates' court, correlated by s 12. -/
+  districtIdentity : Nat
 
 def IsDvaCourt (c : CourtQualification) : Prop :=
   c.isMagistratesCourt ∧ c.isForDistrict ∧
