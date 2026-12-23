@@ -481,7 +481,7 @@ The section 1 “related person” definition is now connected to the s 18(1) ag
 
 ### A5 increment — complainant and child definition in s 4(1)(a) (23 December 2026)
 
-The s 1 “complainant” definition is now consumed by the s 4(1)(a) applicant route. The child-in-care alternative explicitly applies the under-eighteen threshold, and the identified applicant must match the person whose complainant status is assessed. Positive and negative regressions cover the principal complainant, a child in care, identity mismatch, age 18 and the principal complainant's qualifying status. A5 remains partial; the s 4(3)/s 4(4) routes and wider definition-use/version reconciliation remain open. Exact-head CI pending.
+The s 1 “complainant” definition is now consumed by the s 4(1)(a) applicant route. The child-in-care alternative explicitly applies the under-eighteen threshold, and the identified applicant must match the person whose complainant status is assessed. Positive and negative regressions cover the principal complainant, a child in care, identity mismatch, age 18 and the principal complainant's qualifying status. A5 remains partial; s 4(3) and wider definition-use/version reconciliation remain open. The s 4(1)(a) code passed in run 51354414540, and the synchronized documentation head passed in run 51355428580.
 
 
 ### A5 increment — s 4(4) independent child-application capacity (23 December 2026)
