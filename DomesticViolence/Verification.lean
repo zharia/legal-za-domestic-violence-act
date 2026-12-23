@@ -10580,6 +10580,31 @@ example (f : ScheduleFirearmsDisqualificationFacts)
     (h : ScheduleFirearmsDisqualificationGround f) :
     f.orderIssuedAgainstPerson := h
 
+/-- FCA Schedule 2 item 7(e): the model admits only the two order sources
+named by the DVA Schedule. -/
+example (f : ScheduleFirearmsDisqualificationFacts) :
+    f.orderBasis = .domesticViolenceAct ∨
+      f.orderBasis = .protectionFromHarassmentAct := by
+  cases f.orderBasis <;> simp
+
+/-- CPA s 40(1)(q): a suspicion assessment by an actor other than a peace
+officer cannot satisfy the Schedule's amended arrest ground. -/
+example (f : ScheduleCPASection40Facts)
+    (hWrongActor :
+      f.reasonableSuspicionAssessment.decisionMaker ≠ .peaceOfficer) :
+    ¬ ScheduleCPASection40Ground f := by
+  intro h
+  exact hWrongActor h.2.1
+
+/-- CPA s 40(1)(q): a suspected act outside the DVA definition cannot
+satisfy the Schedule ground, even if it is an offence. -/
+example (f : ScheduleCPASection40Facts)
+    (hNotDVAAct : ¬ f.actContemplatedInSection1OfDomesticViolenceAct) :
+    ¬ ScheduleCPASection40Ground f := by
+  intro h
+  exact hNotDVAAct h.2.2.1
+
+
 /-- PHA s 1(2): DVA eligibility preserves the right to apply under
 the PHA; it does not require an actual second application. -/
 example (f : SchedulePHASection1Facts)
@@ -10646,6 +10671,15 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
     (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge) :
     f.requiredHeadOfCourtOrChiefJusticeConsentObtained :=
   h.2 hSubpoena
+
+/-- Superior Courts Act s 47(1): the DVA exception cannot be invoked for a
+non-DVA civil summons or notice of motion against a judge. -/
+example (f : ScheduleSuperiorCourtsActSection47Facts)
+    (hNotDVA : ¬ f.proceedingIsDomesticViolenceActApplication)
+    (hProcess : f.civilSummonsOrNoticeOfMotionAgainstJudge) :
+    ¬ ScheduleSuperiorCourtsActProceedingPermitted f := by
+  intro h
+  exact hNotDVA (h.1 hProcess)
 
 end DomesticViolenceAct
 
