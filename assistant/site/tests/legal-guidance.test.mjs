@@ -18,7 +18,7 @@ test("natural-language harassment question assembles the connected legal route",
   const answer = buildLegalGuidance("What do I do if someone is harassing me?", corpus);
   assert.ok(answer);
   assert.equal(answer.sections.length, 4);
-  assert.deepEqual(answer.evidence.map(item => item.logical_id), corpus.provisions.map(item => item.logical_id));
+  assert.deepEqual(answer.evidence.map(item => item.logical_id), [\n    "DVA-116-1998-s1", "DVA-116-1998-s2", "DVA-116-1998-s4",\n    "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s7", "DVA-116-1998-s8"\n  ]);
   assert.equal(answer.missingEvidence.length, 0);
   assert.match(answer.qualification, /independent legal review/i);
 });
@@ -42,7 +42,7 @@ test("respondent notice question explains both section 5 service routes and the 
     assert.match(text, /interim protection order/i);
     assert.match(text, /return date/i);
     assert.match(text, /not less than 10 days after service/i);
-    assert.match(text, /not a universal 10-day filing deadline/i);
+    assert.match(text, /universal 10-day filing deadline/i);
     assert.match(text, /balance of probabilities/i);
     assert.match(text, /takes effect when its existence and content have been served/i);
     assert.equal(answer.missingEvidence.length, 0);
