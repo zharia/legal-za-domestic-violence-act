@@ -349,6 +349,21 @@
       "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
       "locator": "DVA section 14, original Act 116 of 1998, GG 19537, printed folio 18; exact sentence retained in the bounded five-Act amendment review.",
       "notes": "The retained-text collation checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus. No substitution of section 14 appears in that amendment map. The effective interval is anchored to the principal Act's commencement under Proclamation 97; this does not certify later or unindexed amendment history."
+    },
+    {
+      "id": "DVA-AA-14-2021-S15",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 15 substitution of DVA section 9",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 15",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=25",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-9-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 15 substitutes DVA section 9 in full; GG 45824, printed pages 50–52.",
+      "notes": "The complete replacement heading and operative text were collated against the official Gazette. The targeted sections 7–9 transcription audit records fresh visual inspection of the amended Gazette page images and corrections to s 9(1)(a)–(b), restoring the enacted coordination and the distinct related-person category. The whole-section substitution commenced 14 April 2023 under Proclamation R.117."
     }
   ],
   "provisions": [
@@ -1042,7 +1057,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s9-comparison-2024-04-03",
+      "id": "DVA-116-1998-s9-v2023-04-14",
       "logical_id": "DVA-116-1998-s9",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1050,31 +1065,33 @@
       ],
       "heading": "9. Seizure of weapons",
       "provision_kind": "section",
-      "text": "(1)   The court must order a member of the South African Police Service to seize any weapon in the  \npossession or under the control of a respondent as specified in that order, regardless of the  \nrequirements of the respondent’s employment to possess such weapon, if the court is satisfied  \non the evidence placed before it, including any affidavits supporting an application referred to in  \nsection 4(1), that—  \n\n(a)   the respondent has threatened or expressed the intention to kill or injure themselves, any  \nperson in the domestic relationship or a related person, or any other person, whether or not  \nby means of such weapon; or  \n\n(b)   the possession of such weapon is not in the best interests of the respondent or any other  \nperson in a domestic relationship or a related person, as a result of the respondent’s—  \n\n(i)     state of mind or mental condition;  \n\n(ii)    inclination to violence; or  \n\n(iii)   use of or dependence on intoxicating liquor or drugs.  \n\n(2)   Any weapon contemplated in paragraph (a) of the definition of “weapon” seized in terms of  \nsubsection (1) must be kept by the South African Police Service and the court must direct the  \nclerk of the court to refer a copy of the record of the evidence concerned to the relevant station  \ncommander for consideration in terms of section 102 of the Firearms Control Act, 2000, and a  \ncopy of the record must be submitted to the National Commissioner of the South African Police  \nService.  \n\n(3)   Any weapon contemplated in paragraph (b) of the definition of “weapon” seized in terms of  \nsubsection (1)—  \n\n(a)     must be given a distinctive identification mark and retained in police custody for such  \nperiod of time as the court may determine; and  \n\n(b)     may only be returned to the respondent or, if the respondent is not the owner of the  \nweapon, to the owner thereof, by order of the court and on such conditions as the court  \nmay determine:  \n\nProvided that—  \n\n(i)     if, in the opinion of the court, the value of the weapon so seized is below the amount  \ndetermined by the Minister in the Gazette from time to time;  \n\n(ii)    if the return of the weapon has not been ordered within 12 months after it had been so  \nseized; or  \n\n(iii)   if the court is satisfied that it is in the interest of the safety of any person concerned,  \n\nthe court may order that the weapon be forfeited to the State.  \n\n(4)  \n(a)     When a final protection order has been issued against the respondent in terms of section  \n6, the clerk of the court must as soon as reasonably possible, in the prescribed manner,  \ninform the relevant station commander and National Commissioner of the South African  \nPolice Service thereof.  \n\n(b)     The relevant station commander must, on receipt of the information contemplated in  \nparagraph (a)—  \n\n(i)     determine whether the respondent holds a licence, permit, competency certificate  \nor other authorisation in terms of the Firearms Control Act, 2000, for any firearm;  \n\n(ii)    in terms of section 102 of the Firearms Control Act, 2000, determine whether the  \nperson is unfit to possess a firearm; and  \n\n(iii)   inform the National Commissioner of the South African Police Service of their  \ndecision regarding the fitness of the person to possess a firearm.  \n> [S 9 substituted by s 15 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "(1)   The court must order a member of the South African Police Service to seize any weapon in the  \npossession or under the control of a respondent as specified in that order, regardless of the  \nrequirements of the respondent’s employment to possess such weapon, if the court is satisfied  \non the evidence placed before it, including any affidavits supporting an application referred to in  \nsection 4(1), that—  \n\n(a)   the respondent has threatened or expressed the intention to kill or injure themselves, any  \nperson in the domestic relationship or a related person, or any other person, whether or not  \nby means of such weapon; or  \n\n(b)   the possession of such weapon is not in the best interests of the respondent or any other  \nperson in a domestic relationship or a related person, as a result of the respondent’s—  \n\n(i)     state of mind or mental condition;  \n\n(ii)    inclination to violence; or  \n\n(iii)   use of or dependence on intoxicating liquor or drugs.  \n\n(2)   Any weapon contemplated in paragraph (a) of the definition of “weapon” seized in terms of  \nsubsection (1) must be kept by the South African Police Service and the court must direct the  \nclerk of the court to refer a copy of the record of the evidence concerned to the relevant station  \ncommander for consideration in terms of section 102 of the Firearms Control Act, 2000, and a  \ncopy of the record must be submitted to the National Commissioner of the South African Police  \nService.  \n\n(3)   Any weapon contemplated in paragraph (b) of the definition of “weapon” seized in terms of  \nsubsection (1)—  \n\n(a)     must be given a distinctive identification mark and retained in police custody for such  \nperiod of time as the court may determine; and  \n\n(b)     may only be returned to the respondent or, if the respondent is not the owner of the  \nweapon, to the owner thereof, by order of the court and on such conditions as the court  \nmay determine:  \n\nProvided that—  \n\n(i)     if, in the opinion of the court, the value of the weapon so seized is below the amount  \ndetermined by the Minister in the Gazette from time to time;  \n\n(ii)    if the return of the weapon has not been ordered within 12 months after it had been so  \nseized; or  \n\n(iii)   if the court is satisfied that it is in the interest of the safety of any person concerned,  \n\nthe court may order that the weapon be forfeited to the State.  \n\n(4)  \n(a)     When a final protection order has been issued against the respondent in terms of section  \n6, the clerk of the court must as soon as reasonably possible, in the prescribed manner,  \ninform the relevant station commander and National Commissioner of the South African  \nPolice Service thereof.  \n\n(b)     The relevant station commander must, on receipt of the information contemplated in  \nparagraph (a)—  \n\n(i)     determine whether the respondent holds a licence, permit, competency certificate  \nor other authorisation in terms of the Firearms Control Act, 2000, for any firearm;  \n\n(ii)    in terms of section 102 of the Firearms Control Act, 2000, determine whether the  \nperson is unfit to possess a firearm; and  \n\n(iii)   inform the National Commissioner of the South African Police Service of their  \ndecision regarding the fitness of the person to possess a firearm.  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S15",
+        "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 9. Seizure of weapons",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 15 substitutes DVA section 9 in full; GG 45824, printed pages 50–52; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/section-9-exact-gazette-collation.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S15",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "Section 9 was substituted in full by Act 14 of 2021 section 15, effective 14 April 2023 under Proclamation R.117. The complete replacement is collated against the official Gazette; the amended page images were visually inspected in the bounded sections 7–9 transcription audit. Later amendment history and current force are not certified."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The complete section 9 substitution and heading are collated against Act 14 of 2021 section 15, Government Gazette 45824, printed pages 50–52.",
+        "The targeted transcription audit visually inspected the amended page images and corrected the operative wording of section 9(1)(a)–(b); this does not amount to a complete character-level redline of the principal Act.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
@@ -2119,6 +2136,15 @@
       "authority_source_id": "DVA-PROC-97",
       "enacted_source_id": "DVA-116-1998-S14",
       "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 14, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S9-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s9-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S15",
+      "description": "Proclamation R.117 of 2023 brought the section 15 whole-section substitution of DVA section 9 into force on 14 April 2023."
     }
   ]
 }
