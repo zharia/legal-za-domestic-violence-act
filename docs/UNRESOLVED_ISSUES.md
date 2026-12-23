@@ -312,3 +312,16 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Source:** `source/section-1-communication-definition-section-7-consumer-link.md`, read with the exact s 1 definition collation and `source/section-7-exact-gazette-collation.md`.
 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head Lean CI passed in [run 51367606350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51367606350) for regression commit `05792992103152b655c55ac837314307dd71b885`. Pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. The technical-verification subtask is closed; the substantive gap is resolved narrowly. This does not close A5, A1/A2/A3 or the ECA interface. This does not close A5, A1/A2/A3 or the ECA interface.
+
+
+## U-065 — Medical-practitioner functionary route must consume HPA registration — 23 December 2026
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definitions of “medical practitioner” and “functionary”; s 2A(2); s 4(3). Act 14 of 2021 s 2, GG 45824 printed p. 14; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Prior gap:** `MedicalPractitionerQualification` / `IsDvaMedicalPractitioner` represented the incorporated Health Professions Act registration condition, but `FunctionaryQualification.registeredMedicalPractitioner` was a bare proposition. Existing aggregate functionary links at ss 2A(2) and 4(3) did not bind that specific direct route to the typed registration predicate.
+
+**Implemented:** `FunctionaryMedicalPractitionerRouteCoherent` requires the typed medical-practitioner qualification whenever the corresponding functionary route is asserted. `Section2AFunctionaryMedicalPractitionerDefinitionLink` and `Section4RepresentativeMedicalPractitionerDefinitionLink` carry this condition through the two existing consumers. Positive and negative regressions are in `DomesticViolence/Verification.lean`. Source note: `source/section-1-medical-practitioner-functionary-consumer-link.md`.
+
+**Disposition:** implementation recorded; exact-head CI pending for regression commit `c735be88764742b738b4855c5f85fd62bde9d533`. Do not mark the technical-verification subtask closed until that exact head passes. Registration and identity remain evidence inputs; the Health Professions Act is not formalised generally. This issue does not close A5 or E2.
