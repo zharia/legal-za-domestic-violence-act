@@ -796,3 +796,24 @@ This is a bounded primary-authority validation for these 18 source units. It doe
 ## Bounded primary-authority validation — section 14 (23 December 2026)
 
 B1 candidate `DVA:component:s-14` is confirmed as an unnumbered section body. The original Act 116/1998, GG 19537, printed p. 18, provides the one-sentence permissive entitlement for any party to proceedings under the Act to be represented by a legal representative. The A1 instrument manifest records no amendment operation to s 14 in the currently mapped amending instruments; the provision remains in the current consolidated text. Effective from the principal Act commencement on 15 December 1999. Legal-effect class: permissive procedural entitlement. The term “legal representative” is not defined in s 14; its qualification boundary remains an explicit external legal interface, not a closed class inferred by the B1 locator. Source note: source/section-14-representation-identity-link.md. Current verified code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`; exact-head CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed the identity/qualification model and regressions.
+
+
+## Bounded primary-authority validation — section 11(1) (23 December 2026)
+
+The s 11(1) candidate hierarchy is confirmed against Act 116/1998, GG 19537, printed p. 16. Act 14/2021 s 17 substitutes s 11(2) only; s 11(1) is not substituted by that operation and remains the original subsection, effective from principal Act commencement on 15 December 1999.
+
+| B1 candidate ID | Confirmed statutory unit | Primary source locator | Hierarchy / legal-effect class |
+|---|---|---|---|
+| `DVA:s-11:L1764:1` | s 11(1) | Act 116/1998, GG 19537, printed p. 16 | Subsection parent; closed-attendance prohibition with statutory exceptions and proviso. |
+| `DVA:s-11:L1765:a` | s 11(1)(a) | Act 116/1998, GG 19537, printed p. 16 | Opening exception clause; parent of the nested permitted-attendee list (a)–(h). |
+| `DVA:s-11:L1767:a` | s 11(1)(a)(i.e. first list item) | Act 116/1998, GG 19537, printed p. 16 | Court officers permitted to attend. |
+| `DVA:s-11:L1769:b` | s 11(1)(a)(ii. second list item) | Act 116/1998, GG 19537, printed p. 16 | Parties permitted to attend. |
+| `DVA:s-11:L1771:c` | s 11(1)(a)(iii. third list item) | Act 116/1998, GG 19537, printed p. 16 | Person bringing an application on behalf of complainant under s 4(3). |
+| `DVA:s-11:L1774:d` | s 11(1)(a)(iv. fourth list item) | Act 116/1998, GG 19537, printed p. 16 | Legal representative permitted to attend. |
+| `DVA:s-11:L1776:e` | s 11(1)(a)(v. fifth list item) | Act 116/1998, GG 19537, printed p. 16 | Witnesses permitted to attend. |
+| `DVA:s-11:L1778:f` | s 11(1)(a)(vi. sixth list item) | Act 116/1998, GG 19537, printed p. 16 | Up to three complainant support persons. |
+| `DVA:s-11:L1780:g` | s 11(1)(a)(vii. seventh list item) | Act 116/1998, GG 19537, printed p. 16 | Up to three respondent support persons. |
+| `DVA:s-11:L1783:h` | s 11(1)(a)(viii. eighth list item) | Act 116/1998, GG 19537, printed p. 16 | Any other person whom the court permits; followed by interests-of-justice exclusion proviso. |
+| `DVA:s-11:L1788:b` | s 11(1)(b) | Act 116/1998, GG 19537, printed p. 16 | Separate non-derogation rule preserving other court powers to hear in camera or exclude persons. |
+
+The source hierarchy rule is contextual: the (a)–(h) attendee list is nested under the opening s 11(1)(a), not treated as siblings of the later s 11(1)(b). This matches the original Gazette layout and syntax. The current Lean models for the attendance cap, interests-of-justice exclusion and s 11(1)(b) preservation remain distinct. This validates the s 11(1) source slice only; AR-066 remains partial pending full subunit/semantic review.
