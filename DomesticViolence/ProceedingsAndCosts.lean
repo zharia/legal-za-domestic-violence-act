@@ -841,7 +841,7 @@ inductive Section5BSubsectionReference
   | subsection7
   deriving DecidableEq, Repr
 
-inductive Section15CostHeadTextualOperation
+inductive Section5BSubsectionOperation
   | informationProvision
   | removalOrDisabling
   deriving DecidableEq, Repr
@@ -854,7 +854,7 @@ inductive Section5BSubsectionOperation
 
 def Section15CostHeadDescribedOperation
     (head : Section15MandatoryCostHead) :
-    Option Section15CostHeadTextualOperation :=
+    Option Section5BSubsectionOperation :=
   match head with
   | .serviceOfProcess => none
   | .obtainingInformationUnder5B1B => some .informationProvision
