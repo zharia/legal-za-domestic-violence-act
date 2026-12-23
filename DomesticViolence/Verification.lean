@@ -961,10 +961,16 @@ def section18TestWeaponThreat : Section18ProtectedProsecution :=
       residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False }⟩⟩
 
 example : section18TestWeaponThreat.Qualifies := by
-  simp [Section18ProtectedProsecution.Qualifies,
-    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
-    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
-    IsDvaWeapon, section18TestWeaponThreat]
+  unfold Section18ProtectedProsecution.Qualifies
+  right
+  refine ⟨rfl, True.intro, ?_, ?_, ?_⟩
+  · simp [Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+      section18TestWeaponThreat]
+  · intro evidence hEvidence
+    simp [section18TestWeaponThreat] at hEvidence
+    subst evidence
+    simp [IsDvaWeapon]
+  · exact Or.inr (Or.inr True.intro)
 
 
 /-- Section 18(2): the NDPP's directive duty requires both consultation
