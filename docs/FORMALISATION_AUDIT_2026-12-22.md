@@ -572,3 +572,8 @@ This does not certify a single exhaustive historical token redline, completeness
 The exact amendment records for DVA ss 10(1)–(2), 11(2), 12(1)–(2) and 13(1) were reconciled with the retained-text evidence for s 10(3), s 11(1), s 12(3), s 13(2) and s 14. The new `source/sections-10-to-14-combined-source-status.md` maps every current subsection unit in ss 10–13 to its amendment or retained-text evidence and records all of s 14 as retained. The master ledger and outstanding-work checklist now reflect bounded subsection-level source collation completion for ss 10–14 within the identified instrument corpus. The notes' qualifications about reliance on the existing Gazette page-image register, rather than a newly captured image in each collation pass, are preserved.
 
 This is not a complete Act-wide historical token redline, universal currency certification, delegated-instrument audit, semantic model sign-off or independent South African legal review. No Lean source changed.
+
+
+## A1 source-lineage consolidation — sections 15–17 (23 December 2026)
+
+The dedicated collations for DVA ss 15 and 16 (complete 2021 whole-section substitutions) and s 17 (complete 2021 whole-section substitution plus the later Act 15/2023 s 19 paragraph substitution of s 17(1)(d)) have been consolidated in `source/sections-15-to-17-combined-source-status.md`. The master ledger and outstanding-work checklist now identify these bounded amendment-text units as complete within the identified instrument corpus. The evidence boundary distinguishes Act 14 Gazette page-image coverage recorded in the A1 register from the fresh image-level inspection of Act 15/2023 printed p. 22. The Act-wide retained-text/version redline and independent legal review remain open. No Lean code changed.
