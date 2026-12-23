@@ -4705,3 +4705,20 @@ The combined source, traceability, checklist, unresolved-issue and README record
 **Verification:** exact-head CI passed in [run 51372834955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372834955) for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
 
 **Boundary:** age, care responsibility, substantial contact and identity remain evidence inputs. This does not close A5, the 52-term consumer reconciliation, historical definitions, incorporated-enactment versions or A1/A2/A3 dependencies.
+
+
+## A5 — Canonical functionary direct routes enforce typed definition evidence — 23 December 2026
+
+**Adversarial finding:** the first medical-practitioner, social-worker, educator and care-giver route wrappers were optional overlays. The original `IsFunctionary` predicate still accepted the corresponding direct route flags as bare propositions. A caller using the generic section 2A, section 4(3) or regulation 4 link could therefore bypass those wrappers. That was not sufficient closure.
+
+**Correction:** moved `FunctionaryQualification` below the underlying typed qualification declarations and added optional embedded evidence for medical practitioners, social workers, educators and care givers. `IsFunctionary` now requires the route flag, matching embedded evidence and the corresponding `IsDva...` qualification predicate for each of those four direct branches. The section 2A, section 4(3) and regulation 4 consumers all use `IsFunctionary`, so the invariant now applies through the original generic links. Route-specific wrappers additionally require equality between their evidence argument and the evidence embedded in `FunctionaryQualification`. The health-care personnel, public-health official and Ministerial Gazette routes remain unchanged.
+
+**Regressions:** four explicit negative examples reject a bare route flag without evidence for each of the four direct branches. Existing positive evidence cases remain for social-worker representative applicants and medical-practitioner regulation 4 reporters; route-specific section 2A and section 4(3) projections remain covered. The health-care personnel designation theorem was updated to distinguish typed direct routes from the separate designated route.
+
+**Code commits:** `58c9d3aedfff0ceb2dabb67484eba52498943f32` (canonical evidence fields and predicate); `52e363d4e09780448f7ba334a57e431409fff721` (declaration dependency order); `e7d4f16061dcb4ff6ecbeb101bff9c148a3466f7` (route-wrapper evidence identity); `43dd8b4b63700c29ed83a79762021ef928de3861` (no-bypass regressions); `16c27471103dae5d06d6c647de7bb99a224b1ca3` (final regression proof corrections).
+
+**Verification:** exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded. Earlier intermediate runs exposed declaration-order, projection and simplification defects; these were corrected before the passing exact-head run.
+
+**Source:** `source/section-1-functionary-canonical-typed-route-evidence.md`.
+
+**Boundary:** typed qualifications remain evidence inputs and do not prove real-world registration, employment, appointment, activity, care or contact. This closes the canonical direct-route bypass only; A5, the wider 52-term reconciliation, incorporated-enactment versions, historical definitions and A1/A2/A3 remain open.
