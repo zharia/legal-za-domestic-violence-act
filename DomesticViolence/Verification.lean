@@ -9983,7 +9983,12 @@ example :
         section17_1_aChargeSpecified := False
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
-  decide
+  by
+  intro hCompliant
+  have hActor : OpenTexturedDecisionMaker.applicant =
+      OpenTexturedDecisionMaker.sapsMember :=
+    (hCompliant True).1
+  cases hActor
 
 /-- Section 8(4): the arrest and written-notice fallback paths cannot both
 be executed for the same assessment. -/
