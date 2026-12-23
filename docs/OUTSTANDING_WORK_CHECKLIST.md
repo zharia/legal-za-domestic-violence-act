@@ -1446,3 +1446,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **B1 nested source-unit extraction (23 Dec 2026):** added `source/b1-nested-source-unit-register-2026-12-23.md`. The current comparison transcription yields 35 components, 52 s 1 defined-term parents and 590 labelled candidates, excluding three compound cross-reference continuations. Provisional parent paths are supplied; ten repeated paths and the 589-to-590 delta are flagged for manual reconciliation. Preamble recital clauses and Schedule table rows remain to be added. This is structural progress only; B1/B2 remain open.
+
+
+**B1 hierarchy correction (23 Dec 2026):** the first automated pass produced false duplicate paths because Roman numerals were treated as letters and two provisions contain nested repeated-letter lists. Those rules are corrected. The current nested register now has 35 components, 52 definition parents, 589 labelled candidates, four excluded cross-reference continuations and zero repeated candidate paths. It remains provisional pending primary-source validation, legal-effect classification and semantic/test links. B1 remains open.
