@@ -1022,7 +1022,7 @@ The A1 master ledger now expressly rejects a blanket character-by-character redl
 
 **Regression coverage:** direct prescribed service; issued-but-unserved direction; alternative service with all statutory gates; missing court satisfaction; incomplete alternative service; and absent prescribed-form affidavit application. The existing base predicates remain available as component abstractions; the new linked predicates are the service-aware compliance route.
 
-**Status:** implementation and regressions committed; exact-head CI passed in [run 51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for final documented head `475431e47e4b16b054d8600e7c1d5bb00305bc2a`. This closes only the identified service-to-clock linkage defect. It does not close A5 or U-028. Remaining work includes end-to-end provider application/decision linkage, downstream use of the service-completion gate, service/offence scenario tests, s 5B(4) prescribed-form-and-manner outcome communication, all remaining s 5B subparagraphs, s 5C scenarios, A1/A3 dependencies and independent legal review.
+**Status:** implementation and regressions committed; exact-head CI passed in [run 51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for final documented head `475431e47e4b16b054d8600e7c1d5bb00305bc2a`. This closes only the identified service-to-clock linkage defect. It does not close A5 or U-028. Remaining work includes end-to-end provider application/decision linkage, downstream use of the service-completion gate, service/offence scenario tests, s 5B(4) same-direction provider application/decision correlation, all remaining s 5B subparagraphs, s 5C scenarios, A1/A3 dependencies and independent legal review.
 
 
 ## A5 — Section 5B(11)(a) failure-to-furnish consumer link (23 December 2026)
@@ -1037,3 +1037,13 @@ The A1 master ledger now expressly rejects a blanket character-by-character redl
 **Status:** code committed in b6620db6d7dd026efb75788c45def36cf5605041; aggregate Lean build passed. Exact-head workflow [51315251205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315251205) passed for b6620db6d7dd026efb75788c45def36cf5605041, including the executable inventory. The preceding attempt [51315028626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315028626) failed in Verification compilation because of an incorrect cancellation tuple projection; the corrected exact-head run passed.
 
 **Residual:** service-to-offence link does not yet correlate the cancellation decision to the exact provider application/direction record; ordinary court days remain externally supplied; the other s 5B(11)(b)–(d) offence branches need equivalent source-to-consumer scenario audits.
+
+
+## A5 — Section 5B(4) prescribed-form and prescribed-manner outcome notice (23 December 2026)
+
+**DVA anchor:** s 5B(4)(a)–(d).  
+**Source:** Act 14 of 2021 s 10, GG 45824, printed p. 34.
+
+The provider-application decision model previously required notification of the outcome in the prescribed form but omitted the separate statutory requirement that the provider be informed in the prescribed manner. Added the missing field to Section5BProviderApplicationDecision and made it mandatory in Section5BProviderApplicationDecisionCompliant when an application is received. Positive projection and negative omission regressions were added.
+
+**Status:** code commits d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74; exact-head CI pending. This closes only the omitted outcome-notification manner limb. The provider application/decision lifecycle is not yet correlated to one direction/service record; application-kind/outcome typing, additional-evidence provenance and cancellation/extension outcome correlation remain open.

@@ -1566,3 +1566,10 @@ Final code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://
 | DVA provision | Source → model | Consumer / regression | Boundary |
 |---|---|---|---|
 | ss 5B(3)(a)–(b), 5B(11)(a); s 17(3) | Act 14/2021 s 10, GG 45824, printed pp. 34–38; Section5BFailureToFurnishAssessment / Section5BFailureToFurnishInTime in DomesticViolence/Section5BServiceTiming.lean | Projects to Section17ECSPOffenceFacts / Section17ECSPOffenceCommitted; day-five/day-six and day-ten/day-eleven boundaries, valid/invalid extension, cancellation and furnishing cases | Consumes completed service and explicit cancellation/non-furnishing facts. Ordinary-court-day count and factual findings remain inputs. Initial CI attempt failed on a tuple projection; corrected exact head b6620db6d7dd026efb75788c45def36cf5605041 passed all configured checks, including executable inventory, in run 51315251205. |
+
+
+## Section 5B(4) provider outcome communication — 23 December 2026
+
+| DVA provision | Source → model | Consumer / regression | Boundary |
+|---|---|---|---|
+| s 5B(4)(a)–(d) | Act 14/2021 s 10, GG 45824, printed p. 34; Section5BProviderApplicationDecision.providerInformedOfOutcomeInPrescribedManner in ElectronicCommunications.lean | Section5BProviderApplicationDecisionCompliant now requires both prescribed form and prescribed manner; positive projection and negative omission regression in Section5BServiceTiming.lean | Closes only the missing manner limb. Same-direction application/decision correlation remains open. Exact-head CI pending. |

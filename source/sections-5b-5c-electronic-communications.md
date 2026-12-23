@@ -61,3 +61,14 @@ Scenario regressions cover the day-five boundary, failure after day five without
 **Verification:** the first attempt [51315028626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315028626) exposed a tuple-projection error in the cancellation regression; it failed during Verification compilation, while the aggregate build had passed. The projection was corrected in commit b6620db6d7dd026efb75788c45def36cf5605041. Exact-head workflow [51315251205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315251205) passed for code head b6620db6d7dd026efb75788c45def36cf5605041. Pinned Lean setup, whitespace validation, proof-hole scan, aggregate build and executable inventory all completed successfully. The earlier tuple-projection failure in run 51315028626 was corrected before this exact-head pass.
 
 **Boundary:** ordinary-court-day arithmetic remains an abstract elapsed-day input; the model does not decide criminal liability or prove the factual failure. The direction-cancellation fact is an explicit input pending full provider application/decision lifecycle correlation.
+
+
+## A5 refinement — section 5B(4) outcome notice form and manner (23 December 2026)
+
+The court's duty after receiving a provider application is to inform the electronic communications service provider of the outcome **in the prescribed form and in the prescribed manner**. The prior model required only the prescribed form and therefore left the separate manner requirement unrepresented.
+
+Added the providerInformedOfOutcomeInPrescribedManner field to Section5BProviderApplicationDecision and made it a mandatory part of Section5BProviderApplicationDecisionCompliant whenever an application is received. Positive projection and negative omission regressions are in DomesticViolence/Section5BServiceTiming.lean.
+
+Code commits: d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74. Exact-head CI is pending at documentation time; no verification claim is made until the executable inventory completes.
+
+**Residual:** this closes only the missing prescribed-manner limb. The same-direction correlation of application, additional evidence, decision outcome and cancellation/extension state remains open.

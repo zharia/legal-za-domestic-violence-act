@@ -229,4 +229,13 @@ The service-linked response model now has a bounded s 5B(11)(a) failure-to-furni
 
 **Resolved narrowly:** model-level connection of completed service, response-period expiry and the s 5B(11)(a) offence branch.
 
-**Still open:** correlation of provider extension/cancellation applications and court decisions to the same direction/service record; evidence provenance for service and non-furnishing; ordinary-court-day arithmetic; equivalent semantic/scenario audits for s 5B(11)(b)–(d); prescribed-form/manner outcome notices under s 5B(4); and the wider U-028 source/form/provider-list/service/costs audit. Exact-head workflow 51315251205 passed for b6620db6d7dd026efb75788c45def36cf5605041, including the executable inventory. The preceding tuple-projection failure was corrected.
+**Still open:** correlation of provider extension/cancellation applications and court decisions to the same direction/service record; evidence provenance for service and non-furnishing; ordinary-court-day arithmetic; equivalent semantic/scenario audits for s 5B(11)(b)–(d); same-direction application/decision correlation under s 5B(4); and the wider U-028 source/form/provider-list/service/costs audit. Exact-head workflow 51315251205 passed for b6620db6d7dd026efb75788c45def36cf5605041, including the executable inventory. The preceding tuple-projection failure was corrected.
+
+
+## U-028 follow-up — section 5B(4) outcome notice manner (23 December 2026)
+
+The provider-decision predicate now requires both prescribed form and prescribed manner when the court communicates the outcome of an application under s 5B(3)(b). A negative regression rejects form-compliant but manner-deficient notification.
+
+**Resolved narrowly:** omission of the prescribed-manner limb from the s 5B(4) provider outcome notice predicate.
+
+**Still open:** correlation of the provider application, additional affidavit evidence, court decision, extension/cancellation outcome and service/direction record; typed application-kind and outcome; factual proof of service/non-furnishing; ordinary-court-day arithmetic; and equivalent s 5B(11)(b)–(d) audits. Exact-head CI pending.

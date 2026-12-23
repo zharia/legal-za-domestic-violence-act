@@ -4318,3 +4318,10 @@ Scenario regressions cover day five, day six without extension, day ten with a v
 **CI history:** run [51315028626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315028626) failed during Verification compilation due to an incorrect tuple projection in the cancellation-application negative regression; the aggregate build itself passed. Corrected in commit b6620db6d7dd026efb75788c45def36cf5605041. Exact-head run [51315251205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315251205) passed pinned Lean setup, whitespace validation, proof-hole scan, Lake resolution, full aggregate build and executable inventory for b6620db6d7dd026efb75788c45def36cf5605041. The earlier tuple-projection failure in run 51315028626 was corrected before this pass.
 
 **Boundary:** the model receives elapsed ordinary court days and the court-cancellation fact as explicit inputs. It does not calculate court calendars, establish factual non-furnishing, or determine criminal guilt. Next: correlate provider extension/cancellation applications and court decisions to the same service/direction record, then audit s 5B(11)(b)–(d).
+
+
+## 23 December 2026 — A5 section 5B(4) outcome notification manner
+
+Corrected a narrow omission in Section5BProviderApplicationDecision: the model previously required the court to inform the provider of its application outcome in the prescribed form, but did not separately require the prescribed manner. Added providerInformedOfOutcomeInPrescribedManner and included it in Section5BProviderApplicationDecisionCompliant. Added a positive projection and a negative regression rejecting an outcome notice that satisfies the form requirement but omits the manner requirement.
+
+Code commits: d7fb3068757507a46e478a603eea6ec85dd4025b and 68cacad131def7e2afe794b5484cd82f6a2ced74. Exact-head CI is pending; no pass is claimed yet. This closes only the subsection (4) notification-manner omission, not the full provider application/decision lifecycle.
