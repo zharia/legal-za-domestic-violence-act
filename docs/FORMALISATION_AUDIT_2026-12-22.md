@@ -516,3 +516,8 @@ Completed a bounded Gazette-to-working-text collation for s 5(1A), added as `sou
 ### A1 source-collation increment — DVA s 17(1)(d), Act 15/2023 (23 December 2026)
 
 Completed a fresh image-level and exact-clause collation of Act 15/2023 s 19 against the current DVA transcription. The Gazette page image at GG 50430 printed p. 22 was inspected; the operation substitutes only s 17(1)(d), and the underlined insertion is the declaration route. The affidavit route and wilfulness/material-falsity requirements remain; the current paragraph and terminal comma match. The 3 April 2024 commencement boundary is recorded separately from the 2021 section 17 replacement. Evidence: `source/section-17-1d-act15-exact-gazette-collation.md`. No Lean code changed. A1 remains open for the remaining Act 15 and Act-wide retained-text/redline work.
+
+
+### A1 source-locator correction — Act 1 of 2011 / DVA s 18 (23 December 2026)
+
+Corrected a material Gazette locator error repeated across the source manifest, amendment chronology, traceability, checklist and page-image register. The DVA s 18 Schedule 1 entry in Act 1 of 2011 is on English printed pp. 34 and 36 of GG 34298. Printed p. 38 begins the next amendment row (RICA), not the DVA row. The official Government-hosted English PDF was opened and both relevant page images were inspected. The exact replacement text and current version comparison are now recorded in `source/section-18-act1-2011-exact-gazette-collation.md`. The former 36–38 locators have been superseded. This corrects source provenance; it does not change statutory text, commencement or Lean code. A1 remains open.
