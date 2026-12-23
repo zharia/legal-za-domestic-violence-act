@@ -125,6 +125,25 @@ test("protection-order variation question explains notice, grounds and voluntari
   }
 });
 
+test("third-party and child protection-order applications explain the consent rules", () => {
+  for (const question of [
+    "Can someone apply for a protection order on my behalf?",
+    "Can a child apply for a protection order?",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer);
+    assert.equal(answer.id, "third-party-protection-application");
+    assert.equal(answer.sections.length, 3);
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), ["DVA-116-1998-s4"]);
+    assert.match(answer.sections[0].body.join(" "), /material interest/i);
+    assert.match(answer.sections[0].body.join(" "), /written consent/i);
+    assert.match(answer.sections[0].body.join(" "), /unable to provide the required consent/i);
+    assert.match(answer.sections[1].body.join(" "), /without the consent or assistance of a parent/i);
+    assert.match(answer.sections[2].body.join(" "), /clerk of the court must explain/i);
+    assert.equal(answer.missingEvidence.length, 0);
+  }
+});
+
 test("missing corpus provisions are reported rather than fabricated", () => {
   const partial = { provisions: corpus.provisions.filter(item => item.logical_id !== "DVA-116-1998-s5") };
   const answer = buildLegalGuidance("What can I do if someone is harassing me?", partial);
