@@ -529,7 +529,7 @@ class CorpusValidationTests(unittest.TestCase):
         s8_1 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-1-v2023-04-14")
         self.assertIn("suspending the execution of such warrant", s8_1["text"])
         s8_2 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-2-v1999-12-15")
-        self.assertIn("remains in force unless the protection order is set aside", s8_2["text"])
+        self.assertRegex(s8_2["text"], r"remains in force unless the protection order is set\\s+aside")
         s8_3 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-3-v1999-12-15")
         self.assertIn("her or his protection", s8_3["text"])
         s8_45 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-4-5-v2023-04-14")
