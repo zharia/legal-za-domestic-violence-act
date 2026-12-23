@@ -303,6 +303,7 @@ made by the attending peace officer. -/
 example :
     ¬ Section3MustArrest
       { peaceOfficer := True
+        peaceOfficerIdentity := 1
         attendsSceneOfDomesticViolence := True
         respondentAtScene := True
         reasonableSuspicionAssessment := {
