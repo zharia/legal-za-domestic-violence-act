@@ -409,6 +409,66 @@
       "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
       "locator": "DVA section 8(3)(a)–(b), original Act 116 of 1998, GG 19537, printed folio 14; retained by Act 14 of 2021 section 14.",
       "notes": "The retained-text collation compares the complete subsection against the original Act and records no discrepancy, including the enacted “her or his” wording. Act 14 of 2021 section 14 amends subsections (1), (4)–(5) and (6), not subsection (3). The original Act commenced 15 December 1999 under Proclamation 97."
+    },
+    {
+      "id": "DVA-AA-14-2021-S13",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 13 amendment of DVA section 7",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 13",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-7-exact-gazette-collation.md; source/sections-7-to-9-gazette-transcription-audit.md",
+      "locator": "Act 14 of 2021 s 13(a)–(d), printed folios 44–48; DVA s 7(1)–(2), (4A), (5) and (7).",
+      "notes": "The section-specific collation records visual inspection of the official Gazette page images and comparison with the current working transcription. The amended units are distinct from retained subsections 7(3), 7(4) and 7(6)."
+    },
+    {
+      "id": "DVA-116-1998-S7-3",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — section 7(3)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, s 7(3)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "locator": "GG 19537, printed folio 12; section 7(3)",
+      "notes": "Section-specific retained-text collation compared this unit with the original Act and checked that Act 14 of 2021 s 13 did not amend it. Retained rent/mortgage-payment power. No discrepancy identified within the bounded collation."
+    },
+    {
+      "id": "DVA-116-1998-S7-4",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — section 7(4)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, s 7(4)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "locator": "GG 19537, printed folio 12; section 7(4)",
+      "notes": "Section-specific retained-text collation compared this unit with the original Act and checked that Act 14 of 2021 s 13 did not amend it. Retained emergency monetary-relief power and civil-judgment effect. No discrepancy identified within the bounded collation."
+    },
+    {
+      "id": "DVA-116-1998-S7-6",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — section 7(6)(a)–(b)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, s 7(6)(a)–(b)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "locator": "GG 19537, printed folio 12; section 7(6)(a)–(b)",
+      "notes": "Section-specific retained-text collation compared this unit with the original Act and checked that Act 14 of 2021 s 13 did not amend it. Retained child-contact discretion. No discrepancy identified within the bounded collation."
     }
   ],
   "provisions": [
@@ -1027,42 +1087,6 @@
         "A bounded official-source review did not locate a later commencement proclamation; this negative search is not proof that none exists.",
         "Do not infer commencement from repository development, administrator recruitment or other implementation milestones.",
         "Independent South African legal review has not been performed."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s7-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s7",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "7. Court’s powers in respect of protection order"
-      ],
-      "heading": "7. Court’s powers in respect of protection order",
-      "provision_kind": "section",
-      "text": "(1)   The court may, by means of a protection order referred to in section 5 or 6, prohibit the respondent  \nfrom—  \n\n(a)   committing or attempting to commit any act of domestic violence;  \n\n(b)   enlisting the help of another person to commit any such act;  \n\n(c)   entering a residence shared by the complainant and the respondent: Provided that the  \ncourt may impose this prohibition only if it appears to be in the best interests of the  \ncomplainant;  \n\n(d)   entering a specified part of such a shared residence;  \n\n(e)   entering the complainant’s residence;  \n\n(f)   entering the complainant’s workplace or place of studies;  \n\n(g)   preventing the complainant who ordinarily lives or lived in a shared residence as  \ncontemplated in paragraph (c) from entering or remaining in the shared residence or a  \nspecified part of the shared residence;  \n\n(gA) disclosing any electronic communication or making available any communication, as may  \nbe specified in the protection order; or  \n\n(h)   committing any other act as specified in the protection order.  \n> [S 7(1) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)    The court may impose any additional conditions which it deems reasonably necessary to protect  \nand provide for the safety, health or wellbeing of the complainant, including—  \n\n(a)   an order—  \n\n(i)    to seize any weapon in the possession or under the control of the respondent, as  \ncontemplated in section 9; and  \n\n(ii)   that a peace officer must accompany the complainant to a specified place to assist  \nwith arrangements regarding the collection of personal property;  \n\n(b)   the making of a recommendation that the complainant should approach the relevant police  \nstation to investigate the matter with the view to institute a criminal prosecution against the  \nrespondent.  \n> [S 7(2) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(3)    In ordering a prohibition contemplated in subsection (1)(c), the court may impose on the  \nrespondent obligations as to the discharge of rent or mortgage payments having regard to the  \nfinancial needs and resources of the complainant and the respondent.  \n\n(4)    The court may order the respondent to pay emergency monetary relief having regard to the  \nfinancial needs and resources of the complainant and the respondent, and such order has the  \neffect of a civil judgment of a magistrate’s court.  \n\n(4A)  \n(a)   If the court is satisfied, from evidence adduced at a hearing in terms of section 6, that the  \nrespondent is probably a person contemplated in section 33(1) of the Prevention of and  \nTreatment for Substance Abuse Act, 2008 (Act 70 of 2008), the court may order the  \nrespondent to appear before a specified magistrate’s court having jurisdiction on a  \n\nspecified date and time in connection with an enquiry in terms of section 35 of the  \nPrevention of and Treatment for Substance Abuse Act, 2008.  \n\n(b)   Where the respondent concerned fails to appear at the place and on the date and at the  \ntime referred to in paragraph (a), a magistrate of the relevant court may, at the request of  \na prosecutor attached to the court, issue a warrant referred to in section 33(3) of the  \nPrevention of and Treatment for Substance Abuse Act, 2008, directing that the respondent  \nconcerned must be apprehended and be brought before the magistrate.  \n\n(c)   A prosecutor attached to the relevant court must obtain a report referred to in section 33(4)  \nof the Prevention of and Treatment for Substance Abuse Act, 2008.  \n\n(d)   Section 35 of the Prevention of and Treatment for Substance Abuse Act, 2008, applies,  \nwith the necessary changes required by the context, in respect of a respondent who  \nappears before a magistrate, in pursuance of an order made under paragraph (a), as if  \nthey were a person brought before the said magistrate in terms of section 33 of that Act  \nand as if the report obtained in terms of paragraph (c) were a report obtained in terms of  \nsection 33(4) of that Act.  \n\n(e)   A copy of the record of the hearing in terms of section 6, certified or purporting to be  \ncertified by the clerk of the court or, in the case where the proceedings were recorded by  \nelectronic means, by the person who transcribed the proceedings, as a true copy of such  \nrecord may, subject to subsection (5) and any direction of the court referred to in paragraph  \n(a), be produced at the said enquiry as evidence.  \n> [S 7(4A) inserted by s 13(b) of Act 14 of 2021 with effect from 14 April 2023.]\n(5)  \n(a)   The physical, home, study and work address and contact details of the complainant or  \nrelated person to whom the protection order relates must be omitted from the protection  \norder, unless the nature of the terms of the order necessitates the inclusion of such  \nparticulars.  \n\n(b)   The court may issue any directions to ensure that the complainant’s or related person’s  \nphysical, home, study and work address and contact details are not disclosed in any  \nmanner which may endanger the safety, health or wellbeing of the complainant or related  \nperson.  \n\n(c)   Where the complainant or related person is a child, the physical, home and work addresses  \nof the complainant or related person shall not be disclosed until a children’s court inquiry  \ninto the matter has been held.  \n> [S 7(5) substituted by s 13(c) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(6)   If the court is satisfied that it is in the best interests of any child it may—  \n\n(a)    refuse the respondent contact with such child; or  \n\n(b)    order contact with such child on such conditions as it may consider appropriate.  \n\n(7)  \n(a)    The court may not refuse—  \n\n(i)       to issue a protection order; or  \n\n(ii)      to impose any condition or make any order which it is competent to impose or make  \nunder this section,  \n\nmerely on the grounds that other legal remedies are available to the complainant.  \n\n(b)    If the court is of the opinion that any provision of a protection order deals with a matter that  \nshould, in the interests of justice, be dealt with further in terms of any other relevant law,  \nincluding the Maintenance Act, 1998, the court must order that such a provision must be  \nin force for such limited period as the court determines, in order to afford the party  \nconcerned the opportunity to seek appropriate relief in terms of such law.  \n> [S 7(7) substituted by s 13(d) of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 7. Court’s powers in respect of protection order",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
       ]
     },
     {
@@ -2132,6 +2156,280 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s7-1-2-v2023-04-14",
+      "logical_id": "DVA-116-1998-s7",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(1)",
+        "7(2)"
+      ],
+      "heading": "7(1)–(2). Prohibitions and additional conditions",
+      "provision_kind": "subsection",
+      "text": "(1)   The court may, by means of a protection order referred to in section 5 or 6, prohibit the respondent  \nfrom—  \n\n(a)   committing or attempting to commit any act of domestic violence;  \n\n(b)   enlisting the help of another person to commit any such act;  \n\n(c)   entering a residence shared by the complainant and the respondent: Provided that the  \ncourt may impose this prohibition only if it appears to be in the best interests of the  \ncomplainant;  \n\n(d)   entering a specified part of such a shared residence;  \n\n(e)   entering the complainant’s residence;  \n\n(f)   entering the complainant’s workplace or place of studies;  \n\n(g)   preventing the complainant who ordinarily lives or lived in a shared residence as  \ncontemplated in paragraph (c) from entering or remaining in the shared residence or a  \nspecified part of the shared residence;  \n\n(gA) disclosing any electronic communication or making available any communication, as may  \nbe specified in the protection order; or  \n\n(h)   committing any other act as specified in the protection order.  \n\n(2)    The court may impose any additional conditions which it deems reasonably necessary to protect  \nand provide for the safety, health or wellbeing of the complainant, including—  \n\n(a)   an order—  \n\n(i)    to seize any weapon in the possession or under the control of the respondent, as  \ncontemplated in section 9; and  \n\n(ii)   that a peace officer must accompany the complainant to a specified place to assist  \nwith arrangements regarding the collection of personal property;  \n\n(b)   the making of a recommendation that the complainant should approach the relevant police  \nstation to investigate the matter with the view to institute a criminal prosecution against the  \nrespondent.",
+      "source_ids": [
+        "DVA-AA-14-2021-S13",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 13(a), printed folios 44–46; DVA s 7(1)–(2).",
+      "repository_evidence_path": "source/section-7-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S13",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection version reflects the identified Act 14 of 2021 operation, effective 14 April 2023 under Proclamation R.117. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-3-v1999-12-15",
+      "logical_id": "DVA-116-1998-s7-3",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(3)"
+      ],
+      "heading": "7(3). Rent or mortgage payments",
+      "provision_kind": "subsection",
+      "text": "(3)    In ordering a prohibition contemplated in subsection (1)(c), the court may impose on the  \nrespondent obligations as to the discharge of rent or mortgage payments having regard to the  \nfinancial needs and resources of the complainant and the respondent.",
+      "source_ids": [
+        "DVA-116-1998-S7-3",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original Act 116 of 1998, GG 19537, printed folio 12; DVA s 7(3).",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S7-3",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection is retained from the original Act; the bounded source collation found no amendment to it in Act 14 of 2021. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-4-v1999-12-15",
+      "logical_id": "DVA-116-1998-s7-4",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(4)"
+      ],
+      "heading": "7(4). Emergency monetary relief",
+      "provision_kind": "subsection",
+      "text": "(4)    The court may order the respondent to pay emergency monetary relief having regard to the  \nfinancial needs and resources of the complainant and the respondent, and such order has the  \neffect of a civil judgment of a magistrate’s court.",
+      "source_ids": [
+        "DVA-116-1998-S7-4",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original Act 116 of 1998, GG 19537, printed folio 12; DVA s 7(4).",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S7-4",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection is retained from the original Act; the bounded source collation found no amendment to it in Act 14 of 2021. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-4a-v2023-04-14",
+      "logical_id": "DVA-116-1998-s7-4a",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(4A)"
+      ],
+      "heading": "7(4A). Substance-abuse enquiry referral",
+      "provision_kind": "subsection",
+      "text": "(4A)  \n(a)   If the court is satisfied, from evidence adduced at a hearing in terms of section 6, that the  \nrespondent is probably a person contemplated in section 33(1) of the Prevention of and  \nTreatment for Substance Abuse Act, 2008 (Act 70 of 2008), the court may order the  \nrespondent to appear before a specified magistrate’s court having jurisdiction on a  \n\nspecified date and time in connection with an enquiry in terms of section 35 of the  \nPrevention of and Treatment for Substance Abuse Act, 2008.  \n\n(b)   Where the respondent concerned fails to appear at the place and on the date and at the  \ntime referred to in paragraph (a), a magistrate of the relevant court may, at the request of  \na prosecutor attached to the court, issue a warrant referred to in section 33(3) of the  \nPrevention of and Treatment for Substance Abuse Act, 2008, directing that the respondent  \nconcerned must be apprehended and be brought before the magistrate.  \n\n(c)   A prosecutor attached to the relevant court must obtain a report referred to in section 33(4)  \nof the Prevention of and Treatment for Substance Abuse Act, 2008.  \n\n(d)   Section 35 of the Prevention of and Treatment for Substance Abuse Act, 2008, applies,  \nwith the necessary changes required by the context, in respect of a respondent who  \nappears before a magistrate, in pursuance of an order made under paragraph (a), as if  \nthey were a person brought before the said magistrate in terms of section 33 of that Act  \nand as if the report obtained in terms of paragraph (c) were a report obtained in terms of  \nsection 33(4) of that Act.  \n\n(e)   A copy of the record of the hearing in terms of section 6, certified or purporting to be  \ncertified by the clerk of the court or, in the case where the proceedings were recorded by  \nelectronic means, by the person who transcribed the proceedings, as a true copy of such  \nrecord may, subject to subsection (5) and any direction of the court referred to in paragraph  \n(a), be produced at the said enquiry as evidence.",
+      "source_ids": [
+        "DVA-AA-14-2021-S13",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 13(b), printed folio 46; DVA s 7(4A).",
+      "repository_evidence_path": "source/section-7-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021-S13",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection version reflects the identified Act 14 of 2021 operation, effective 14 April 2023 under Proclamation R.117. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-5-v2023-04-14",
+      "logical_id": "DVA-116-1998-s7-5",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(5)"
+      ],
+      "heading": "7(5). Protection of addresses and contact details",
+      "provision_kind": "subsection",
+      "text": "(5)  \n(a)   The physical, home, study and work address and contact details of the complainant or  \nrelated person to whom the protection order relates must be omitted from the protection  \norder, unless the nature of the terms of the order necessitates the inclusion of such  \nparticulars.  \n\n(b)   The court may issue any directions to ensure that the complainant’s or related person’s  \nphysical, home, study and work address and contact details are not disclosed in any  \nmanner which may endanger the safety, health or wellbeing of the complainant or related  \nperson.  \n\n(c)   Where the complainant or related person is a child, the physical, home and work addresses  \nof the complainant or related person shall not be disclosed until a children’s court inquiry  \ninto the matter has been held.",
+      "source_ids": [
+        "DVA-AA-14-2021-S13",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 13(c), printed folios 46–48; DVA s 7(5).",
+      "repository_evidence_path": "source/section-7-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S13",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection version reflects the identified Act 14 of 2021 operation, effective 14 April 2023 under Proclamation R.117. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-6-v1999-12-15",
+      "logical_id": "DVA-116-1998-s7-6",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(6)"
+      ],
+      "heading": "7(6). Contact with a child",
+      "provision_kind": "subsection",
+      "text": "(6)   If the court is satisfied that it is in the best interests of any child it may—  \n\n(a)    refuse the respondent contact with such child; or  \n\n(b)    order contact with such child on such conditions as it may consider appropriate.",
+      "source_ids": [
+        "DVA-116-1998-S7-6",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original Act 116 of 1998, GG 19537, printed folio 12; DVA s 7(6)(a)–(b).",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S7-6",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection is retained from the original Act; the bounded source collation found no amendment to it in Act 14 of 2021. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s7-7-v2023-04-14",
+      "logical_id": "DVA-116-1998-s7-7",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "7. Court’s powers in respect of protection order",
+        "7(7)"
+      ],
+      "heading": "7(7). Other legal remedies",
+      "provision_kind": "subsection",
+      "text": "(7)  \n(a)    The court may not refuse—  \n\n(i)       to issue a protection order; or  \n\n(ii)      to impose any condition or make any order which it is competent to impose or make  \nunder this section,  \n\nmerely on the grounds that other legal remedies are available to the complainant.  \n\n(b)    If the court is of the opinion that any provision of a protection order deals with a matter that  \nshould, in the interests of justice, be dealt with further in terms of any other relevant law,  \nincluding the Maintenance Act, 1998, the court must order that such a provision must be  \nin force for such limited period as the court determines, in order to afford the party  \nconcerned the opportunity to seek appropriate relief in terms of such law.",
+      "source_ids": [
+        "DVA-AA-14-2021-S13",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 13(d), printed folio 48; DVA s 7(7).",
+      "repository_evidence_path": "source/section-7-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S13",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection version reflects the identified Act 14 of 2021 operation, effective 14 April 2023 under Proclamation R.117. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This provision-version record is limited to the identified subsection or grouped amendment operation; other section 7 units have separate records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2395,6 +2693,69 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S14",
       "description": "Proclamation R.117 of 2023 brought the relevant Act 14 of 2021 section 14 amendment operation for 8(6). Information about right to lay a charge into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-1-2-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s7-1-2-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S13",
+      "description": "Act 14 of 2021 section 13(a) substituted DVA section 7(1) and (2); Proclamation R.117 brought those changes into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-3-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s7-3-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S7-3",
+      "description": "Proclamation 97 of 1999 brought original DVA section 7(3), rent or mortgage payments, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-4-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s7-4-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S7-4",
+      "description": "Proclamation 97 of 1999 brought original DVA section 7(4), emergency monetary relief, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-4A-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s7-4a-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S13",
+      "description": "Act 14 of 2021 section 13(b) inserted DVA section 7(4A); Proclamation R.117 brought the insertion into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-5-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s7-5-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S13",
+      "description": "Act 14 of 2021 section 13(c) substituted DVA section 7(5); Proclamation R.117 brought the replacement into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-6-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s7-6-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S7-6",
+      "description": "Proclamation 97 of 1999 brought original DVA section 7(6), child-contact discretion, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-7-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s7-7-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S13",
+      "description": "Act 14 of 2021 section 13(d) substituted DVA section 7(7); Proclamation R.117 brought the replacement into force on 14 April 2023."
     }
   ]
 }
