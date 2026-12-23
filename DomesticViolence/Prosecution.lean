@@ -18,20 +18,35 @@ inductive Section18OffenceClass
   | otherOffenceAgainstPersonInDomesticRelationship
   deriving DecidableEq, Repr
 
-/-- The aggravating factual alternatives in section 18(1)(i) and (ii). -/
+/-- The aggravating factual alternatives in section 18(1)(i) and (ii).
+Each "related person" branch carries the person and complainant to whom the
+section 1 definition is relative. Complainant-targeted branches remain
+independent of that definition. -/
 structure Section18AggravatingFacts where
-  grievousBodilyHarmInflictedOnComplainantOrRelatedPerson : Prop
-  dangerousWoundInflictedOnComplainantOrRelatedPerson : Prop
-  complainantOrRelatedPersonThreatenedWithWeapon : Prop
+  grievousBodilyHarmInflictedOnComplainant : Prop
+  grievousBodilyHarmInflictedOnRelatedPerson : Option RelatedPersonDefinitionEvidence
+  dangerousWoundInflictedOnComplainant : Prop
+  dangerousWoundInflictedOnRelatedPerson : Option RelatedPersonDefinitionEvidence
+  complainantThreatenedWithWeapon : Prop
+  relatedPersonThreatenedWithWeapon : Option RelatedPersonDefinitionEvidence
   /-- Statutory section 1 weapon class relied upon for a weapon-threat limb. -/
   weaponThreatEvidence : Option WeaponDefinitionEvidence
 
-/-- A qualifying incident is one of the listed offence classes and has at
-least one of the statutory aggravating features. The second offence class is
-expressly limited to an offence against a person in a domestic relationship. -/
+def Section18AggravatingFacts.HasAggravatingFeature
+    (f : Section18AggravatingFacts) : Prop :=
+  f.grievousBodilyHarmInflictedOnComplainant ∨
+  f.grievousBodilyHarmInflictedOnRelatedPerson.isSome ∨
+  f.dangerousWoundInflictedOnComplainant ∨
+  f.dangerousWoundInflictedOnRelatedPerson.isSome ∨
+  f.complainantThreatenedWithWeapon ∨
+  f.relatedPersonThreatenedWithWeapon.isSome
+
+/-- A weapon threat is tied to typed weapon evidence whether the target is
+the complainant or a statutorily qualified related person. -/
 def Section18AggravatingFacts.WeaponThreatDefinitionLinked
     (f : Section18AggravatingFacts) : Prop :=
-  f.complainantOrRelatedPersonThreatenedWithWeapon ↔
+  (f.complainantThreatenedWithWeapon ∨
+    f.relatedPersonThreatenedWithWeapon.isSome) ↔
     f.weaponThreatEvidence.isSome
 
 def Section18AggravatingFacts.WeaponThreatEvidenceQualified
@@ -40,19 +55,38 @@ def Section18AggravatingFacts.WeaponThreatEvidenceQualified
 
 structure Section18ProtectedProsecution where
   offenceClass : Section18OffenceClass
+  /-- Identity of the complainant against whom the related-person definition
+  is evaluated. -/
+  complainantIdentity : Person
   offenceAgainstPersonInDomesticRelationship : Prop
   aggravating : Section18AggravatingFacts
+
+/-- Every related-person aggravator must identify a person who satisfies
+section 1's definition relative to this prosecution's complainant. -/
+def Section18ProtectedProsecution.RelatedPersonTargetsQualified
+    (p : Section18ProtectedProsecution) : Prop :=
+  (∀ evidence,
+    p.aggravating.grievousBodilyHarmInflictedOnRelatedPerson = some evidence →
+      evidence.complainant = p.complainantIdentity ∧
+        IsRelatedPersonByStatutoryDefinition evidence) ∧
+  (∀ evidence,
+    p.aggravating.dangerousWoundInflictedOnRelatedPerson = some evidence →
+      evidence.complainant = p.complainantIdentity ∧
+        IsRelatedPersonByStatutoryDefinition evidence) ∧
+  (∀ evidence,
+    p.aggravating.relatedPersonThreatenedWithWeapon = some evidence →
+      evidence.complainant = p.complainantIdentity ∧
+        IsRelatedPersonByStatutoryDefinition evidence)
 
 def Section18ProtectedProsecution.Qualifies
     (p : Section18ProtectedProsecution) : Prop :=
   (p.offenceClass = .contraventionOfSection17_1_a ∨
     (p.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
       p.offenceAgainstPersonInDomesticRelationship ∧
+      p.RelatedPersonTargetsQualified ∧
       p.aggravating.WeaponThreatDefinitionLinked ∧
       p.aggravating.WeaponThreatEvidenceQualified ∧
-      (p.aggravating.grievousBodilyHarmInflictedOnComplainantOrRelatedPerson ∨
-       p.aggravating.dangerousWoundInflictedOnComplainantOrRelatedPerson ∨
-       p.aggravating.complainantOrRelatedPersonThreatenedWithWeapon)))
+      p.aggravating.HasAggravatingFeature))
 
 /-- Section 18(1) recognises authority from a DPP, or from a senior
 prosecutorial-authority member designated in writing by a DPP. -/
