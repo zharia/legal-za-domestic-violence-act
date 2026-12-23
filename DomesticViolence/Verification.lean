@@ -11726,4 +11726,65 @@ example : Section9SAPSMemberDefinitionLinkedCompliant
   simp [Section9SAPSMemberDefinitionLinkedCompliant,
     Section9SeizureDuty, IsDvaSAPSMember]
 
+
+/-! ## Section 9(1) — section 1 SAPS-member seizure-actor regressions -/
+
+def section9TestSAPSSeizureLink : Section9SAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 911
+    facts := {
+      evidenceBeforeCourt := True
+      seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+      respondentThreatenedOrExpressedIntentToKillOrInjure := True
+      possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+      courtOrdersSAPSSeizure := True
+      sapsMemberIdentity := some 911 } }
+
+/-- A court-ordered seizure must identify a qualified SAPS member, with
+the same identity on the order facts and the section 1 qualification. -/
+example : Section9SAPSMemberDefinitionLinkedCompliant
+    section9TestSAPSSeizureLink := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
+    IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- An unqualified person cannot satisfy the section 9(1) seizure-member
+role. -/
+example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
+    { section9TestSAPSSeizureLink with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
+    IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- The seizure-member qualification must belong to the member identified
+on the court's order facts. -/
+example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
+    { section9TestSAPSSeizureLink with qualificationIdentity := 912 } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
+    IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- Missing identity evidence cannot pass the section 9(1) linked actor
+route. -/
+example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
+    { section9TestSAPSSeizureLink with
+      facts := { section9TestSAPSSeizureLink.facts with
+        sapsMemberIdentity := none } } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
+    IsDvaSAPSMember, section9TestSAPSSeizureLink]
+
+/-- Where the evidentiary grounds do not trigger a seizure order, the
+conditional link does not invent a SAPS member or qualification. -/
+example : Section9SAPSMemberDefinitionLinkedCompliant
+    { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+      qualificationIdentity := 912
+      facts := {
+        evidenceBeforeCourt := False
+        seizureOrderedRegardlessOfEmploymentPossessionRequirements := False
+        respondentThreatenedOrExpressedIntentToKillOrInjure := False
+        possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+        courtOrdersSAPSSeizure := False
+        sapsMemberIdentity := none } } := by
+  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
+    IsDvaSAPSMember]
+
+
 end DomesticViolenceAct
