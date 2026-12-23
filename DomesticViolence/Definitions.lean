@@ -593,7 +593,9 @@ theorem dva_residence_requires_natural_person_residential_use
 structure ResidenceRelation where
   complainant : Person
   respondent : Person
+  residenceId : Nat := 0
   shared : Prop
+  complainantUsesResidence : Prop := False
   complainantExclusivePart : Prop
 
 inductive PropertyInterest
