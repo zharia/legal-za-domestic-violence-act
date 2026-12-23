@@ -230,6 +230,8 @@ theorem section19a_seven_reporting_offices_including_minister :
 
 structure Section19AFailureReportFacts where
   office : Section19AReportingOffice
+  /-- Correlation token for the Director-General who performs the report duty. -/
+  reportingDirectorGeneralIdentity : Nat
   failedToSubmitWithinTwelveMonths : Prop
   reportOfFailureAndReasonsSubmittedBy28February2023 : Prop
   laterReportIntervalsDeterminedByParliament : Prop
@@ -283,6 +285,8 @@ theorem section19a_reporting_dates_are_28_february_2023 :
 implementation and administration; the model does not assume every power
 to make regulations necessarily had to be exercised. -/
 structure Section19ARegulationScopeFacts where
+  /-- Correlation token for the Minister responsible for the regulation report. -/
+  responsibleMinisterIdentity : Nat
   regulationNecessaryOrRequiredForImplementation : Prop
   submittedToParliamentWithinTwelveMonths : Prop
   failureAndReasonsReportedByDeadline : Prop
@@ -319,13 +323,13 @@ in section 1; the represented Minister must be the same office-holder as the
 person responsible for the report. -/
 structure Section19ARegulationReportingDefinitionLink where
   qualification : MinisterQualification
+  ministerIdentity : Nat
   facts : Section19ARegulationScopeFacts
-  sameMinisterAsResponsibleMinister : Prop
 
 def Section19ARegulationReportingDefinitionLinkedCompliant
     (link : Section19ARegulationReportingDefinitionLink) : Prop :=
   Section19ARegulationDutySatisfied link.facts ∧
-    link.sameMinisterAsResponsibleMinister ∧
+    link.ministerIdentity = link.facts.responsibleMinisterIdentity ∧
     IsDvaMinister link.qualification
 
 theorem section19a_regulation_reporting_requires_statutory_minister
@@ -333,6 +337,19 @@ theorem section19a_regulation_reporting_requires_statutory_minister
     (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
     IsDvaMinister link.qualification :=
   h.2.2
+
+theorem section19a_regulation_reporting_requires_same_minister_identity
+    (link : Section19ARegulationReportingDefinitionLink)
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
+    link.ministerIdentity = link.facts.responsibleMinisterIdentity :=
+  h.2.1
+
+theorem section19a_regulation_reporting_rejects_identity_mismatch
+    (link : Section19ARegulationReportingDefinitionLink)
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link)
+    (hMismatch :
+      link.ministerIdentity ≠ link.facts.responsibleMinisterIdentity) : False :=
+  hMismatch (section19a_regulation_reporting_requires_same_minister_identity link h)
 
 theorem section19a_regulation_reporting_preserves_continuing_reports
     (link : Section19ARegulationReportingDefinitionLink)
@@ -350,15 +367,15 @@ responsible office-holder is linked to the DVA section 1 definition; the
 model does not infer identity from an office label alone. -/
 structure Section19A18AReportingDefinitionLink where
   qualification : DirectorGeneralQualification
+  qualificationIdentity : Nat
   facts : Section19AFailureReportFacts
-  sameDirectorGeneralAsResponsibleOffice : Prop
 
 def Section19A18AReportingDefinitionLinkedCompliant
     (link : Section19A18AReportingDefinitionLink) : Prop :=
   Section19AInitialFailureReportCompliant link.facts ∧
     Section19AContinuingReportsCompliant link.facts ∧
     link.facts.office = .directorGeneralJustice18A ∧
-    link.sameDirectorGeneralAsResponsibleOffice ∧
+    link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity ∧
     IsDvaDirectorGeneral link.qualification
 
 theorem section19a_18a_failure_report_requires_statutory_director_general
@@ -366,6 +383,19 @@ theorem section19a_18a_failure_report_requires_statutory_director_general
     (h : Section19A18AReportingDefinitionLinkedCompliant link) :
     IsDvaDirectorGeneral link.qualification :=
   h.2.2.2.2
+
+theorem section19a_18a_reporting_requires_same_director_general_identity
+    (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link) :
+    link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity :=
+  h.2.2.2.1
+
+theorem section19a_18a_reporting_rejects_identity_mismatch
+    (link : Section19A18AReportingDefinitionLink)
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (hMismatch :
+      link.qualificationIdentity ≠ link.facts.reportingDirectorGeneralIdentity) : False :=
+  hMismatch (section19a_18a_reporting_requires_same_director_general_identity link h)
 
 theorem section19a_18a_reporting_link_preserves_initial_report_duty
     (link : Section19A18AReportingDefinitionLink)
@@ -443,14 +473,14 @@ The initial and Parliament-determined continuing reporting conditions remain
 those defined for section 19A(1)(b). -/
 structure Section19A18BReportingDefinitionLink where
   qualification : Section18BDepartmentalDirectorGeneralQualification
+  qualificationIdentity : Nat
   facts : Section19AFailureReportFacts
-  sameDirectorGeneralAsResponsibleOffice : Prop
 
 def Section19A18BReportingDefinitionLinkedCompliant
     (link : Section19A18BReportingDefinitionLink) : Prop :=
   Section19AInitialFailureReportCompliant link.facts ∧
     Section19AContinuingReportsCompliant link.facts ∧
-    link.sameDirectorGeneralAsResponsibleOffice ∧
+    link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity ∧
     Section19A18BOfficeQualificationMatches
       link.qualification link.facts.office
 
@@ -460,6 +490,19 @@ theorem section19a_18b_reporting_requires_matching_departmental_director_general
     Section19A18BOfficeQualificationMatches
       link.qualification link.facts.office :=
   h.2.2.2
+
+theorem section19a_18b_reporting_requires_same_director_general_identity
+    (link : Section19A18BReportingDefinitionLink)
+    (h : Section19A18BReportingDefinitionLinkedCompliant link) :
+    link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity :=
+  h.2.2.2.1
+
+theorem section19a_18b_reporting_rejects_identity_mismatch
+    (link : Section19A18BReportingDefinitionLink)
+    (h : Section19A18BReportingDefinitionLinkedCompliant link)
+    (hMismatch :
+      link.qualificationIdentity ≠ link.facts.reportingDirectorGeneralIdentity) : False :=
+  hMismatch (section19a_18b_reporting_requires_same_director_general_identity link h)
 
 theorem section19a_18b_reporting_link_preserves_initial_report_duty
     (link : Section19A18BReportingDefinitionLink)
