@@ -1360,3 +1360,12 @@ Regressions cover related-person following/loitering, complainant-only harassmen
 Source: source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md; source/domestic-violence-act-116-of-1998.md.
 
 **Status:** verified. Code head `f7d7e6af14a99ac5efe661036111ffb515c9550a`; exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+
+
+## Whole-Act formalisation gap audit — 23 December 2026
+
+The live `main` head was reconciled and the repository-level gap audit was recorded in `source/whole-act-formalisation-gap-audit-2026-12-23.md`. The audit confirms the 35-component structural inventory, 93 registered ActRule records and 52 section 1 definition anchors, but expressly distinguishes these inventories from paragraph-level legal disposition and substantive semantic implementation. The exact-head documentation commit is `07bc756d12698eff4ebf5d740c5a4ff96ee34ab9`.
+
+**No completion status changes:** A1 remains open; A3 and A5 remain partial; B1 remains open; B2 remains open; B3–B10 remain partial. The successful CI run `51386712122` belongs to the pre-audit head `a802344e47663f9f5e4f8bc9f045796de1d3ec71`; it is not verification of a legal-completeness claim and is not CI for the new documentation commit.
+
+**Next mandatory tranche:** build a paragraph-level B1 ledger for the Preamble, every section and inserted section, and the Schedule; map every ActRule record to its source unit; identify unmapped source units and catalogue-only rules; then execute B2 semantic remediation in dependency order. The ledger must record source/version, legal effect, all elements and exceptions, Lean anchor or reasoned non-mechanisable disposition, positive/negative/boundary tests, unresolved assumptions, reviewer and exact-head CI. No B1/B2 item may be marked complete by counting entries or relying on compilation.
