@@ -3146,6 +3146,48 @@ example :
   simp [Section15DiscretionaryCostsPermitted,
     Section15ConductAssessment.Determined]
 
+/-- U-076: s 15(2)(c) is formally preserved as a literal s 5B(6)
+reference, while the enacted s 5B(6) subject is the removal/disabling order.
+This records the mismatch without substituting s 5B(7). -/
+example :
+    Section15CostHeadLiteralCrossReference
+        .providingInformationReferencedTo5B6 = some .subsection6 ∧
+      Section15CostHeadDescribedSubject
+        .providingInformationReferencedTo5B6 = some .providerInformationToCourt ∧
+      Section5BEnactedSubsectionSubject .subsection6 =
+        .providerRemovalOrDisablingOrder :=
+  section15_2c_literal_reference_is_5b6_but_description_is_information
+
+/-- U-076: s 15(2)(d) is formally preserved as a literal s 5B(7)
+reference, while the enacted s 5B(7) subject is respondent notification. -/
+example :
+    Section15CostHeadLiteralCrossReference
+        .removalReferencedTo5B7 = some .subsection7 ∧
+      Section15CostHeadDescribedSubject
+        .removalReferencedTo5B7 = some .providerRemovalOrDisablingOrder ∧
+      Section5BEnactedSubsectionSubject .subsection7 =
+        .providerNotificationToRespondent :=
+  section15_2d_literal_reference_is_5b7_but_description_is_removal
+
+/-- The two s 15(2) subject/reference mismatches are explicit proof
+results, not a silent repair or an inferred legal interpretation. -/
+example :
+    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+      .providingInformationReferencedTo5B6 :=
+  section15_2c_reference_description_mismatch
+
+example :
+    ¬ Section15CostHeadReferenceMatchesDescribedSubject
+      .removalReferencedTo5B7 :=
+  section15_2d_reference_description_mismatch
+
+/-- The s 15(2)(b) reference to s 5B(1)(b) does match the information-to-
+court subject matter and is not part of U-076. -/
+example :
+    Section15CostHeadReferenceMatchesDescribedSubject
+      .obtainingInformationUnder5B1B :=
+  section15_2b_reference_matches_information_subject
+
 /-- Section 15(2): a final order always requires a respondent costs
 order, while each enumerated head is included when costs under that head
 were incurred. -/
