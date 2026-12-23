@@ -4543,3 +4543,16 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **Verification:** exact-head Lean workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) passed: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. The regulation 4(1) increment is verified on code head 4b1cca412a0a01c772db4ef0d7fa5c764bea25da.
 
 **Boundary:** the identity token is a model correlation, not proof of actual identity, registration or occupational status. This closes only the identified regulation 4(1) definition-use gap; A5's 52-term paragraph-level reconciliation and external/historical version work remain open.
+
+
+## A5 — Section 18B(3) functionary disciplinary subject classification — 23 December 2026
+
+**Finding:** the section 18B subject register represented subsection (3)'s disciplinary safeguard as the generic subject adequateDisciplinarySteps. That label did not identify the statutory class of person to whom the safeguard relates.
+
+**Implementation:** renamed the subject constructor to functionaryNonComplianceDisciplinarySteps and added section18b_requires_functionary_noncompliance_subject, proving that the subject is included in the required nine-part register. Added a Verification regression. The overall subject count remains nine; no extra subject or broader disciplinary power was invented.
+
+**Code commits:** Instruments.lean b99f7cd3c8a7de9f3cc36bb0f58b1da376092225; Verification.lean f4e518add08cf3968693d5a02fc7b5fc2692c17d.
+
+**Verification:** exact-head Lean workflow [51338783174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338783174) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory.
+
+**Boundary:** this is a class-level directive-content requirement, not an individual misconduct finding or proof that any of the five departments has issued compliant directives. Actual directive acquisition/content and parliamentary-submission evidence remain separate C4/C5 tasks; A5 remains partial.
