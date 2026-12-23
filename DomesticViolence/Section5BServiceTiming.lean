@@ -272,4 +272,25 @@ example :
     Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
     Section5BExtensionPermitted]
 
+
+/-- Section 5B(4): after a provider application is received, the court must
+communicate its decision in both the prescribed form and prescribed manner. -/
+example (f : Section5BProviderApplicationDecision)
+    (h : Section5BProviderApplicationDecisionCompliant f)
+    (received : f.providerApplicationReceived) :
+    f.providerInformedOfOutcomeInPrescribedForm ∧
+      f.providerInformedOfOutcomeInPrescribedManner := by
+  rcases h received with ⟨_, _, form, manner, _⟩
+  exact ⟨form, manner⟩
+
+/-- Section 5B(4): a prescribed-form outcome notice does not satisfy the
+separate prescribed-manner requirement. -/
+example (f : Section5BProviderApplicationDecision)
+    (received : f.providerApplicationReceived)
+    (missingManner : ¬ f.providerInformedOfOutcomeInPrescribedManner) :
+    ¬ Section5BProviderApplicationDecisionCompliant f := by
+  intro h
+  rcases h received with ⟨_, _, _, manner, _⟩
+  exact missingManner manner
+
 end DomesticViolenceAct
