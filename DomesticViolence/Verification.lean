@@ -58,39 +58,53 @@ example : section21RepealedProvisions.length = 5 :=
 /-- Section 21(2): the savings model retains all three distinct classes. -/
 example : section21SavedMatterClasses.length = 3 := by decide
 
-/-- Section 21(2): an application originating under the predecessor Act
-must be deemed an application under the DVA. -/
+/-- Section 21(2): an application is deemed under the DVA only when it
+originated under the predecessor Act and remained pending at commencement. -/
 example (f : Section21TransitionSavingsFacts) (h : Section21TransitionSavingsRule f)
-    (hOrigin : f.matter = .application ∧
-      f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
-    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  section21_savings_requires_predecessor_act_origin f h hOrigin.2
+    (hClass : f.matter = .application)
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (hPending : f.pendingAtCommencementOfDomesticViolenceAct) :
+    f.matter = .application ∧
+      f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  ⟨hClass, section21_savings_requires_predecessor_origin_and_pending_at_commencement
+    f h hOrigin hPending⟩
 
-/-- Section 21 savings does not manufacture a deeming result for unrelated
-matters. -/
+/-- Section 21 savings does not deem unrelated predecessor matters. -/
 example (f : Section21TransitionSavingsFacts)
     (h : ¬ f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
     Section21TransitionSavingsRule f :=
   section21_savings_does_not_deem_unrelated_matter f h
 
-/-- Section 21(2): instituted predecessor-Act proceedings retain their
-distinct statutory matter class and are deemed under the DVA. -/
+/-- Section 21 savings excludes predecessor-Act matters that were not
+pending when the DVA commenced. -/
+example (f : Section21TransitionSavingsFacts)
+    (h : ¬ f.pendingAtCommencementOfDomesticViolenceAct) :
+    Section21TransitionSavingsRule f :=
+  section21_savings_does_not_deem_matter_not_pending_at_commencement f h
+
+/-- Section 21(2): instituted proceedings are preserved only with both
+predecessor-Act origin and pending status at commencement. -/
 example (f : Section21TransitionSavingsFacts)
     (hClass : f.matter = .institutedProceedings)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (hPending : f.pendingAtCommencementOfDomesticViolenceAct)
     (h : Section21TransitionSavingsRule f) :
     f.matter = .institutedProceedings ∧
       f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  ⟨hClass, h hOrigin⟩
+  ⟨hClass, section21_savings_requires_predecessor_origin_and_pending_at_commencement
+    f h hOrigin hPending⟩
 
-/-- Section 21(2): a predecessor-Act interdict is separately preserved. -/
+/-- Section 21(2): a predecessor-Act interdict is separately preserved,
+subject to the same commencement-pending condition. -/
 example (f : Section21TransitionSavingsFacts)
     (hClass : f.matter = .grantedInterdict)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (hPending : f.pendingAtCommencementOfDomesticViolenceAct)
     (h : Section21TransitionSavingsRule f) :
     f.matter = .grantedInterdict ∧
       f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  ⟨hClass, h hOrigin⟩
+  ⟨hClass, section21_savings_requires_predecessor_origin_and_pending_at_commencement
+    f h hOrigin hPending⟩
 
 example : section21SavedMatterClasses.eraseDups.length = 3 :=
   section21_saved_matter_classes_are_distinct
