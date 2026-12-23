@@ -292,3 +292,8 @@ The remaining A1 blockers are therefore a final current-Act-to-ledger coverage c
 ### A1 crosswalk increment — 23 December 2026
 
 The 35-component current Act-to-source-register crosswalk is now recorded in `a1-current-act-to-source-register-crosswalk-2026-12-23.md`. Each component is linked to the identified amendment operation, version interval and existing Gazette/source-collation record, including the section 6A commencement exception and section 17(1)(d) 2024 overlay. This closes the navigation crosswalk only. It does not claim that every nested paragraph has a legal disposition, that the five-instrument search is exhaustive, or that independent legal review has occurred. The next gate is to reconcile the 624-row B1 snapshot to true nested provision identifiers and legal-effect classes.
+
+
+### Consolidated discrepancy register and current-component crosswalk — 23 December 2026
+
+Added `a1-current-act-to-source-register-crosswalk-2026-12-23.md` (35/35 components linked) and `a1-consolidated-discrepancy-and-publication-variance-register-2026-12-23.md`. The latter distinguishes corrected working-text defects, PDF/OCR artefacts, publication variances, disclosed typographic normalisations and the open U-053 source question. It also records that the s 3 exact-collation note was stale (“who they”); that note has been corrected to the enacted “whom they” and the two previously corrected s 3 defects. The older s 9 unresolved image entry is superseded by the later printed-image check showing a single “be”. A1 remains open for U-053, bounded currency confirmation, any specifically uncovered fragment and independent legal review. No blanket character-level redline is required.
