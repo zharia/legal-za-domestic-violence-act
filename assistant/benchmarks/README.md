@@ -396,3 +396,11 @@ The machine-readable report contract is [answer-evaluation-report.schema.json](.
 ### Evaluator pilot regression cases
 
 The CI unit suite includes representative candidate-answer fragments for: a normal answer with no automated score, an emergency-help discouragement trigger, an overconfident guaranteed-outcome claim, a human criterion adjudication, case-specific authority/boundary loading and an unknown case ID. These are harness behaviour tests, not assertions that any legal answer is correct. Wrong-route and nuanced legal propositions remain matters for criterion-level human review.
+
+## Reviewer workbench — engineering release
+
+A browser-based, local-first review interface is available at the published site path **/reviewer.html**. It loads the canonical 400-question corpus, 20 category profiles and 400 individual case specifications. Reviewers can filter/select cases, inspect the complete case contract, enter a candidate answer, adjudicate each required element with evidence and notes, assess the seven rubric dimensions, independently record a critical-failure decision, identify their role, set a legal-review state, and import/export JSON review reports. Candidate-answer SHA-256 is recorded on export.
+
+The workbench does not auto-score, auto-approve or turn lexical risk flags into legal findings. Dimension scores are reviewer-entered. Reports are downloaded locally; there is no authentication, central repository, multi-reviewer workflow or server-side persistence. Do not place confidential or identifiable case material in this static tool.
+
+See [LEGAL_REVIEW_PROTOCOL.md](./LEGAL_REVIEW_PROTOCOL.md) for reviewer competence, evidence, approval scope, review-state and release requirements. Legal review is intentionally deferred until reviewers can use the interface; engineering implementation and validation continue independently. All 400 specifications remain provisional until review is actually completed.
