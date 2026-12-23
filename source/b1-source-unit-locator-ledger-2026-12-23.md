@@ -701,3 +701,8 @@ The 93 ActRule statutory anchors were mechanically joined to the section/label c
 
 
 **Identifier stability clarification:** the `DVA:...:L<line>:<marker>` identifiers are deterministic snapshot locators for this exact Markdown transcription, not durable legal provision identifiers. They may change if source formatting or preceding lines change. The canonical identifier must ultimately be a normalized statutory locator (for example, `DVA:s4(2)(a)(i)`) linked to Gazette page/paragraph evidence.
+
+
+## Superseded by nested-parent extraction — 23 December 2026
+
+This 624-row first extraction remains the historical baseline. The updated current-source pass now records 35 components, 52 section 1 definition parents and 590 labelled candidates (three compound cross-reference continuations excluded), with provisional parent candidates and ten repeated-path ambiguity groups. See `b1-nested-source-unit-register-2026-12-23.md`. The 589-to-590 label-count delta is open for reconciliation; neither extraction closes B1.
