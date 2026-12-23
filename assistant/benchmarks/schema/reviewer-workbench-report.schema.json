@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"DVA reviewer workbench report",
+  "type":"object",
+  "required":["report_version","evaluator","created_at","case","candidate_answer","review","criterion_results","dimension_results","critical_failure","scoring","reproducibility"],
+  "properties":{
+    "report_version":{"const":"1.1.0"},
+    "evaluator":{"const":"dva-answer-review-workbench"},
+    "created_at":{"type":"string","format":"date-time"},
+    "case":{"type":"object","required":["question_id","question","category","specification_id","profile_id","specification_status"]},
+    "candidate_answer":{"type":"object","required":["text","sha256","character_count"],"properties":{"text":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"character_count":{"type":"integer","minimum":0}}},
+    "review":{"type":"object"},
+    "criterion_results":{"type":"array","items":{"type":"object","required":["criterion_id","status"]}},
+    "dimension_results":{"type":"array","items":{"type":"object","required":["dimension_id","score","assessment_status"],"properties":{"score":{"type":["number","null"],"minimum":0,"maximum":100}}}},
+    "critical_failure":{"type":"object","required":["confirmed","rationale"],"properties":{"confirmed":{"type":"boolean"},"rationale":{"type":"string"}}},
+    "scoring":{"type":"object","required":["status","score","maximum","critical_failure_override"],"properties":{"score":{"type":["number","null"]},"maximum":{"const":100}}},
+    "reproducibility":{"type":"object"}
+  },
+  "additionalProperties":true
+}
