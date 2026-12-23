@@ -972,3 +972,10 @@ Added `source/sections-18-to-22-combined-source-status.md` and reconciled the A1
 **Sections 5–5C:** added `source/sections-5-to-5c-combined-source-status.md` and linked it from the A1 master ledger and provision-version interval register. This reconciles the original s 5, 2003 s 5(1A) insertion, 2021 whole-s 5 replacement, and Act 14 s 10 insertion of ss 5A–5C, with the page-image/current-text comparisons and distinct commencement intervals. The p. 28 comparison and s 10/version linkage are no longer outstanding. Two p. 28 typographic normalisations remain disclosed; no substantive mismatch was identified.
 
 **Remaining A1 blockers:** the integrated Act-wide retained-text/amendment redline, global discrepancy disposition and bounded source-currency review. No Lean code changed. The s 5C transitional-application question remains reserved for legal interpretation; it is not resolved by the source collation.
+
+
+## A5 — Section 5A(3) witness-offence boundary refinement (23 December 2026)
+
+Refined `Section5AWitnessDutyFacts` and `Section5AWitnessOffence` in `DomesticViolence/InterimOrders.lean`. The former generic failure flag is replaced with (i) distinct subpoena-under-s 5A(1) and warning-under-s 5A(2) gateways and (ii) the four separate s 5A(3)(a)–(d) failure alternatives. Added projection theorems and negative regressions rejecting an unbound attendee and a bound person with no enumerated failure. The source text contains no “without sufficient cause” qualification; none has been invented in the predicate.
+
+**Status:** implementation committed; exact-head CI pending. This closes only the offence-trigger granularity defect. Prescribed subpoena manner, fuller hearing scenarios and the wider A5 semantic audit remain open.
