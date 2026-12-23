@@ -6,6 +6,12 @@
 
 ## Current result
 
+## Section 10(1)(b) — opposition notice destinations (23 December 2026)
+
+The opposition model previously contained one undifferentiated `writtenNoticeOfOpposition` fact. It now requires separate written notice to the clerk and the other party, in addition to service of the application notice, opposition, the ten-day limit and grounds/facts. Positive projection and negative missing-recipient regressions reject omission of either statutory destination. Source note: `source/section-10-1b-opposition-notice-destinations-2026-12-23.md`. B1 candidates: `DVA:s-10:L1737:1`, `DVA:s-10:L1738:a`, `DVA:s-10:L1742:b`; canonical hierarchy/version validation remains open. B2 AR-063 remains partial.
+
+**Code head:** `07838bc019bd07899b20f65481532487da7b54ab`. Exact-head full CI [51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776) passed, including executable model inventory.
+
 ## Section 10(3) — outcome notice recipient identity linkage (23 December 2026)
 
 Added `Section10OutcomeNoticeRecipientLink` and `Section10OutcomeNoticeRecipientsLinkedCompliant` to `DomesticViolence/ProceedingsAndCosts.lean`. When a protection order is varied or set aside, the clerk's notices must be addressed to the complainant and respondent who are parties to that order; substituted recipients are rejected independently for each party. The duty remains conditional on the variation/set-aside outcome. Positive projection and negative mismatch theorems are included in the module.
