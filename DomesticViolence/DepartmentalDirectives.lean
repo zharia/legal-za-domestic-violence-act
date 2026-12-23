@@ -143,6 +143,128 @@ theorem section18b_joint_issuance_requires_qualified_same_issuer
   ⟨(h.2.2 issuer hIssuer).2.1,
     (h.2.2 issuer hIssuer).2.2.1⟩
 
+
+/-! ## Section 18B(1) — consultation identity and complete portfolio coverage
+
+The Act specifies seven Cabinet portfolios for consultation and three
+additional offices. The model records the portfolio set from the enacted
+text, but leaves the identity of each current officeholder and the
+qualification evidence as explicit external inputs. Each consultation
+record must identify the responsible officeholder and the person actually
+consulted as the same person. -/
+
+inductive Section18BCabinetPortfolio
+  | health
+  | socialDevelopment
+  | basicEducation
+  | higherEducationAndTraining
+  | scienceAndInnovation
+  | police
+  | communicationsAndDigitalTechnologies
+  deriving DecidableEq, Repr
+
+def section18BRequiredCabinetPortfolios : List Section18BCabinetPortfolio :=
+  [.health, .socialDevelopment, .basicEducation, .higherEducationAndTraining,
+    .scienceAndInnovation, .police, .communicationsAndDigitalTechnologies]
+
+theorem section18b_requires_seven_cabinet_portfolios :
+    section18BRequiredCabinetPortfolios.length = 7 := by
+  decide
+
+structure Section18BCabinetConsultationRecord where
+  portfolio : Section18BCabinetPortfolio
+  responsibleCabinetMemberIdentity : Person
+  consultedPersonIdentity : Person
+  qualifiesAsResponsibleCabinetMemberForPortfolio : Prop
+  consultationOccurred : Prop
+
+def Section18BCabinetConsultationCoverageComplete
+    (records : List Section18BCabinetConsultationRecord) : Prop :=
+  List.Perm (records.map Section18BCabinetConsultationRecord.portfolio)
+      section18BRequiredCabinetPortfolios ∧
+    ∀ record, record ∈ records →
+      (record.qualifiesAsResponsibleCabinetMemberForPortfolio ∧
+        record.consultationOccurred ∧
+        record.responsibleCabinetMemberIdentity =
+          record.consultedPersonIdentity)
+
+inductive Section18BAdditionalConsultedOffice
+  | justiceDirectorGeneral
+  | nationalDirectorOfPublicProsecutions
+  | nationalCommissionerOfSAPS
+  deriving DecidableEq, Repr
+
+def section18BRequiredAdditionalConsultedOffices :
+    List Section18BAdditionalConsultedOffice :=
+  [.justiceDirectorGeneral, .nationalDirectorOfPublicProsecutions,
+    .nationalCommissionerOfSAPS]
+
+structure Section18BAdditionalOfficeConsultationRecord where
+  office : Section18BAdditionalConsultedOffice
+  requiredOfficeholderIdentity : Person
+  consultedPersonIdentity : Person
+  qualifiesAsRequiredOfficeholder : Prop
+  consultationOccurred : Prop
+
+def Section18BAdditionalOfficeConsultationCoverageComplete
+    (records : List Section18BAdditionalOfficeConsultationRecord) : Prop :=
+  List.Perm (records.map Section18BAdditionalOfficeConsultationRecord.office)
+      section18BRequiredAdditionalConsultedOffices ∧
+    ∀ record, record ∈ records →
+      (record.qualifiesAsRequiredOfficeholder ∧
+        record.consultationOccurred ∧
+        record.requiredOfficeholderIdentity =
+          record.consultedPersonIdentity)
+
+structure Section18BConsultationIdentityLink where
+  instrumentEvidence : Section18BInstrumentEvidence
+  cabinetConsultations : List Section18BCabinetConsultationRecord
+  additionalOfficeConsultations :
+    List Section18BAdditionalOfficeConsultationRecord
+
+def Section18BConsultationIdentityLinkedCompliant
+    (link : Section18BConsultationIdentityLink) : Prop :=
+  Section18BInstrumentLifecycleEstablished link.instrumentEvidence ∧
+    Section18BCabinetConsultationCoverageComplete
+      link.cabinetConsultations ∧
+    Section18BAdditionalOfficeConsultationCoverageComplete
+      link.additionalOfficeConsultations
+
+theorem section18b_consultation_requires_all_seven_cabinet_portfolios
+    (link : Section18BConsultationIdentityLink)
+    (h : Section18BConsultationIdentityLinkedCompliant link) :
+    List.Perm
+      (link.cabinetConsultations.map
+        Section18BCabinetConsultationRecord.portfolio)
+      section18BRequiredCabinetPortfolios :=
+  h.2.1.1
+
+theorem section18b_consultation_requires_all_three_additional_offices
+    (link : Section18BConsultationIdentityLink)
+    (h : Section18BConsultationIdentityLinkedCompliant link) :
+    List.Perm
+      (link.additionalOfficeConsultations.map
+        Section18BAdditionalOfficeConsultationRecord.office)
+      section18BRequiredAdditionalConsultedOffices :=
+  h.2.2.1
+
+theorem section18b_cabinet_consultation_binds_same_identity
+    (link : Section18BConsultationIdentityLink)
+    (h : Section18BConsultationIdentityLinkedCompliant link)
+    (record : Section18BCabinetConsultationRecord)
+    (hRecord : record ∈ link.cabinetConsultations) :
+    record.responsibleCabinetMemberIdentity =
+      record.consultedPersonIdentity :=
+  (h.2.1.2 record hRecord).2.2
+
+theorem section18b_additional_office_consultation_binds_same_identity
+    (link : Section18BConsultationIdentityLink)
+    (h : Section18BConsultationIdentityLinkedCompliant link)
+    (record : Section18BAdditionalOfficeConsultationRecord)
+    (hRecord : record ∈ link.additionalOfficeConsultations) :
+    record.requiredOfficeholderIdentity = record.consultedPersonIdentity :=
+  (h.2.2.2 record hRecord).2.2
+
 /-- Section 18B(2)(a)–(b): services for each named protected class and the
 manner in which functionaries must deal with those complainants to protect
 them against further domestic violence. -/
