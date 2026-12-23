@@ -4925,3 +4925,12 @@ Added the previously missing Act-level models for SAPS national instructions, me
 ### B2 declaration-level mapping reaches all 93 catalogue entries
 
 Rebuilt the B2 crosswalk from the exact 93-row Lean catalogue. All 93 entries now have candidate Lean declarations and proof/test locations; AR-004 and AR-006 remain partial due to missing same-report/actor links in the shared reporting-protection model. The remaining 91 have substantive or commencement-conditional model mappings. The exact B1 source-unit join and provision-by-provision legal-effect audit remain open. s 18(3)–(5) and s 18A code increments passed exact-head CI runs 51402859086 and 51403008586.
+
+
+### Section 12 jurisdiction and national enforceability
+
+Replaced the descriptive section 12 sketch with a substantive area-specific predicate model. Jurisdiction now requires a listed complainant/respondent territorial connection in the court's area or the cause-of-action location in that area; each route is alternative. Connection duration is recorded but no minimum period is imposed. Nationwide enforceability is a separate consequence of an Act protection order. Added positive/negative tests and linked AR-068 to the new model. See `source/section-12-jurisdiction-formalisation-2026-12-23.md`. CI was initially blocked by stale section 12 catalogue regressions and a WholeAct comment syntax error; both have been corrected. Exact-head verification is pending.
+
+### Sections 2A(3) and 2B(3) report/protection identity
+
+Corrected the protection-record key types and linked the s 2A/s 2B protections to the same report and reporter identities. The report record must carry nonempty optional keys; the protection record carries concrete numeric keys. Added positive, mismatched-key and missing-key regressions. The B2 crosswalk now maps AR-004 and AR-006 to these linked predicates. Exact-head CI is pending.
