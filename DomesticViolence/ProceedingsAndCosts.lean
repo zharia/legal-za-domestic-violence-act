@@ -488,6 +488,27 @@ def Section12HasTerritorialJurisdiction
     connection.area = f.courtArea) ∨
   f.causeOfActionArea = f.courtArea
 
+
+/-- Section 1 "court" definition consumed by section 12: the court must be
+a Magistrates' Court contemplated by the Magistrates' Courts Act, for the
+same district whose territorial jurisdiction is being tested. -/
+structure Section12CourtDefinitionLink where
+  jurisdiction : Section12JurisdictionFacts
+  courtQualification : CourtQualification
+
+def Section12CourtDefinitionLinkedJurisdiction
+    (link : Section12CourtDefinitionLink) : Prop :=
+  IsDvaCourt link.courtQualification ∧
+    link.courtQualification.districtIdentity = link.jurisdiction.courtArea ∧
+    Section12HasTerritorialJurisdiction link.jurisdiction
+
+theorem section12_jurisdiction_requires_defined_court_for_same_district
+    (link : Section12CourtDefinitionLink)
+    (h : Section12CourtDefinitionLinkedJurisdiction link) :
+    IsDvaCourt link.courtQualification ∧
+      link.courtQualification.districtIdentity = link.jurisdiction.courtArea :=
+  ⟨h.1, h.2.1⟩
+
 theorem section12_connection_gateway_suffices
     (f : Section12JurisdictionFacts)
     (connection : Section12TerritorialConnection)
