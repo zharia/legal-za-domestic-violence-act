@@ -251,7 +251,7 @@ try {
     assert.match(enactedText, /electronically, by submitting the application/i);
     assert.match(enactedText, /best interests of that child/i);
     assert.match(enactedText, /reasonable belief exists/i);
-    assert.match(enactedText, /integrated electronic repository/i);
+    assert.match(enactedText, /integrated\\s+electronic\\s+repository/i);
     await scanAccessibility(page, "section 4 full substitution detail");
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
