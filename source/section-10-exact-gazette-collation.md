@@ -69,3 +69,8 @@ The former versions of DVA s 10(1) and (2) end, and the Act 14/2021 substituted 
 This closes the bounded source-text collation of the two operations in Act 14/2021 s 16. It does not certify the entire historical lineage of retained subsection (3), the whole Act redline, the procedural rules made under the Act, or the application of the section in a particular proceeding. Independent South African legal review remains outstanding. **A1 remains OPEN.**
 
 No Lean source, ontology or tests were changed.
+
+
+## Section 10 application/merits applicant-role link — 23 December 2026
+
+The application entitlement in s 10(1) permits either complainant or respondent to apply. The s 10(2) proviso applies the free-and-voluntary condition only where the applicant is the complainant. The model now connects these two stages through Section10ApplicationMeritsLink: the merits role must be equivalent to the applicant role in the prescribed application. Positive complainant and respondent cases and a mismatched-role rejection passed exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812). See source/section-10-application-merits-role-link-2026-12-23.md.
