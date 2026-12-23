@@ -7359,7 +7359,61 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     hProtectionIdentity.trans hReportIdentity
   cases hImpossible
 
-/-! ## Section 12 verification: each territorial gateway is alternative,
+/-! ## Section 12 verification:
+/-- Section 12 consumes the section 1 court definition and binds the
+qualified Magistrates' Court to the same district as the territorial test. -/
+example : Section12CourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        courtArea := 5
+        territorialConnections := [{
+          party := .complainant
+          basis := .residenceTemporary
+          area := 5
+          durationDays := 0 }]
+        causeOfActionArea := 6 }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 5 } } := by
+  simp [Section12CourtDefinitionLinkedJurisdiction,
+    IsDvaCourt, Section12HasTerritorialJurisdiction]
+
+/-- A court for a different district cannot exercise section 12 jurisdiction
+merely because the case has a connection to another district. -/
+example : ¬ Section12CourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        courtArea := 5
+        territorialConnections := [{
+          party := .complainant
+          basis := .residenceTemporary
+          area := 5
+          durationDays := 0 }]
+        causeOfActionArea := 6 }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 6 } } := by
+  simp [Section12CourtDefinitionLinkedJurisdiction,
+    IsDvaCourt, Section12HasTerritorialJurisdiction]
+
+/-- The cause-of-action gateway remains independent of party residence,
+study, business or employment connections. -/
+example : Section12CourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        courtArea := 8
+        territorialConnections := []
+        causeOfActionArea := 8 }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 8 } } := by
+  simp [Section12CourtDefinitionLinkedJurisdiction,
+    IsDvaCourt, Section12HasTerritorialJurisdiction]
+
+ each territorial gateway is alternative,
 zero-duration connections are not excluded, and national enforceability is
 separate from the granting court's territorial jurisdiction. -/
 
