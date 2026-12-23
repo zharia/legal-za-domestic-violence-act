@@ -31,7 +31,7 @@ The model retains Gazette publication and parliamentary-submission evidence sepa
 
 ## Verification
 
-Exact-head full CI for the new issuer identity link and regressions is pending. Record the successful code SHA and workflow run before treating this increment as verified.
+Exact-head full CI passed [run 51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499) against code head `59627cf699ee6885d967c214c744ab6b6c20dadf`, including exact five-department coverage, qualified same-identity issuers, common directive-set identity, missing-department rejection, substituted-issuer rejection, unqualified-DG rejection, full Lean build and executable model inventory.
 
 ## Limits
 
