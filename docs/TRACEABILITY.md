@@ -140,7 +140,7 @@ Section 17(1)(d) has been corrected to include both the section 8(4)(a) affidavi
 
 The ministerial responsibility transfer under Proclamation 199 of 2024 is represented by the effective-dated ministerial office/portfolio model in `DomesticViolence/Institutions.lean`; the earlier statement that this was not yet encoded is superseded.
 
-**Remaining traceability gaps:** stable immutable source IDs and hashes; Gazette/page/paragraph locators for every declaration; effective intervals on every rule; generated reverse coverage from every source paragraph; orphan/duplicate checks; complete 92-row semantic crosswalk; all form and instrument schemas; independent legal review. The new table is a navigation crosswalk, not a closure of F1.
+**Remaining traceability gaps:** stable immutable source IDs and hashes; Gazette/page/paragraph locators for every declaration; effective intervals on every rule; generated reverse coverage from every source paragraph; orphan/duplicate checks; complete 93-row semantic crosswalk; all form and instrument schemas; independent legal review. The new table is a navigation crosswalk, not a closure of F1.
 
 
 ### Form and National Instruction source mappings — 19 December 2026
