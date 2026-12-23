@@ -235,6 +235,62 @@ try {
     }
   });
 
+  await check("sections 12 and 13 distinguish substituted and retained subsections", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 12");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /12.*jurisdiction/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    let detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s12-1-2-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 section 18.*printed folio 54/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 12(3)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /12\(3\)/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s12-3-v1999-12-15/);
+    assert.match(detail, /Effective from: 1999-12-15.*known/i);
+    assert.match(detail, /enforceable throughout the Republic/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 13");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /13.*service of documents/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s13-1-v2023-04-14/);
+    assert.match(detail, /must be effected immediately/i);
+    assert.doesNotMatch(detail, /\[forthwith\]/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 13(2)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /13\(2\)/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s13-2-v1999-12-15/);
+    assert.match(detail, /Effective from: 1999-12-15.*known/i);
+    assert.match(detail, /financial assistance by the State/i);
+    await scanAccessibility(page, "sections 12 and 13 retained/substituted subsection details");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 10 distinguishes substituted subsections from retained subsection 3", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 10");
     await page.getByRole("button", { name: /^Search/ }).click();
