@@ -4981,3 +4981,8 @@ Added `Section13AlternativeServiceJudicialLink`: an alternative-service order no
 ### Section 15(2) respondent identity — 23 December 2026
 
 Added `Section15MandatoryCostsRespondentLink` so the mandatory costs order recipient must match the respondent named in the final protection order. Positive, wrong-respondent and missing-identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). The four statutory cost heads and their conditional incurred-cost rules remain intact.
+
+
+### Section 15(2) ↔ section 5B cross-reference anomaly — 23 December 2026
+
+Source reconciliation identified an apparent internal numbering mismatch in the enacted Act 14/2021 text: s 15(2)(c) references s 5B(6) for providing information, while s 15(2)(d) references s 5B(7) for removal/disabling; the inserted s 5B(6) is the removal order and s 5B(7) is respondent notification. The model preserves literal references. Added U-076 and DEC-032; independent legal interpretation remains open. No transcription or legal text was silently corrected.
