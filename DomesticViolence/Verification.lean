@@ -1265,6 +1265,45 @@ example :
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies,
     IsChild]
 
+/-- Section 4(4): a 17-year-old child may exercise the independent
+application-capacity route personally. -/
+example :
+    Section4ChildApplicationCapacityAvailable {
+      applicantIdentity := 7
+      childIdentity := 7
+      childAgeInYears := 17
+      applicantActsOnBehalfOfChild := False } := by
+  simp [Section4ChildApplicationCapacityAvailable, IsChild]
+
+/-- Section 4(4): another person may apply on behalf of an identified child. -/
+example :
+    Section4ChildApplicationCapacityAvailable {
+      applicantIdentity := 9
+      childIdentity := 7
+      childAgeInYears := 12
+      applicantActsOnBehalfOfChild := True } := by
+  simp [Section4ChildApplicationCapacityAvailable, IsChild]
+
+/-- The independent child-application route does not extend to an adult
+care-dependent or adult applicant merely by asserting representation. -/
+example :
+    ¬ Section4ChildApplicationCapacityAvailable {
+      applicantIdentity := 9
+      childIdentity := 7
+      childAgeInYears := 18
+      applicantActsOnBehalfOfChild := True } := by
+  simp [Section4ChildApplicationCapacityAvailable, IsChild]
+
+/-- An adult who is neither the child nor acting on the child's behalf
+does not qualify under section 4(4). -/
+example :
+    ¬ Section4ChildApplicationCapacityAvailable {
+      applicantIdentity := 9
+      childIdentity := 7
+      childAgeInYears := 12
+      applicantActsOnBehalfOfChild := False } := by
+  simp [Section4ChildApplicationCapacityAvailable, IsChild]
+
 /-- A child-in-care route still depends on the principal complainant's
 domestic-violence status; care alone is insufficient. -/
 example :
