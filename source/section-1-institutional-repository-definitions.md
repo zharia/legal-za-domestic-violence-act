@@ -162,4 +162,10 @@ This is an actor-definition link only. It does not model whether an officer late
 
 The section 1 “social worker” definition is now connected to the person selected for the s 5(1A)(b) designated investigation. The link requires registration under Social Service Professions Act s 17 and separately preserves the designation under Children's Act s 47. The qualification and designation must refer to the same selected person. The court's investigation power remains discretionary; the no-order route does not require fictional registration/designation evidence. Exact-head Lean CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act).
 
-The s 2A/s 2B social-worker recipient routes remain distinct A5 use cases and are not closed by this s 5 link.
+The s 2A/s 2B social-worker and SAPS-member recipient routes are now linked through `ReportRecipientDefinitionLink`; they remain separate from this s 5 designated-investigation actor link.
+
+## Sections 2A and 2B report-recipient qualifications — 23 December 2026
+
+The section 1 social-worker and SAPS-member qualifications are now linked to the alternative recipients permitted by ss 2A(2)(a)(ii), 2B(1) and 2B(2)(c). `ReportRecipientDefinitionLink` requires the recipient class and qualification constructor to match, requires `IsDvaSocialWorker` or `IsDvaSAPSMember`, and correlates the qualification identity with the optional identity recorded on the report facts. The section 2A and 2B linked wrappers preserve their distinct underlying duties. Exact-head CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act).
+
+The identity token is a formal correlation input, not authentication. Actual registration, SAPS membership and recipient identity evidence remain external.
