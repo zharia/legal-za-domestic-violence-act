@@ -229,6 +229,10 @@ try {
     assert.match(await page.locator("#detail-content h2").innerText(), /Consideration of application/i);
     await scanAccessibility(page, "respondent notice and return-date answer");
     await page.screenshot({ path: path.join(reportDir, "respondent-notice-return-date-answer.png"), fullPage: true });
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("I received a notice to show cause in an employment matter.");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator("#results .legal-answer").count(), 0, "an unrelated employment notice must not receive DVA respondent guidance");
   });
 
   await check("missed court-date question gives immediate triage and distinguishes both DVA parties", async () => {
