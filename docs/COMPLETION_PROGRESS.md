@@ -4487,3 +4487,18 @@ Section 3(3): an existing `Section3AssistanceDefinitionLink` in `WholeAct.lean` 
 CI history: run 51333537939 exposed declaration-order errors; the new link was moved after its predicates. Run 51333624187 exposed a duplicate s 3(3) assistance theorem; the duplicate model/tests were removed. Exact-head run [51333904162](https://github.com/zharia/legal-za-domestic-violence-act) passed pinned Lean, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory.
 
 The Criminal Procedure Act qualification remains an external evidence input. The s 3(3) assistance route remains limited to a non-SAPS peace officer. A5 remains partial.
+
+
+## A5 — Section 18(4)(a)–(b) SAPS-member misconduct-subject link — 23 December 2026
+
+**Source/version boundary:** s 18(4)(a) was substituted by Act 14 of 2021 s 23(b), effective 14 April 2023. Section 18(4)(b) was substituted by Act 1 of 2011 s 36(1), effective 1 April 2012. Existing exact section 18 Gazette collation was reused; no new transcription or image pass was undertaken.
+
+**Implementation:** `Section18SAPSMemberMisconductFacts` and `Section18SAPSMemberMisconductDefinitionLink` connect a member allegedly failing to comply with the Act or National Instructions to `SAPSMemberQualification` / `IsDvaSAPSMember` and the same identity. A failure reported to SAPS requires established failure plus immediate Secretariat notification; an alleged failure requires disciplinary proceedings unless the Secretariat directs otherwise in a specific case.
+
+**Regressions:** immediate Secretariat notice; disciplinary proceedings; specific direction otherwise; unqualified member; identity mismatch; missing identity; reported failure without allegation; no-allegation boundary.
+
+**CI history:** initial run [51334897691](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51334897691) passed the aggregate build but failed inventory compilation because the existing section 18B portfolio doc-comment was displaced by the inserted declaration. The comment was restored. A subsequent refinement activated the actor link on either allegation or report and required a reported failure to be an alleged failure. Exact-head run [51335217245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51335217245) passed pinned Lean, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory.
+
+**Class-level dispositions:** s 18(3) refers to National Instructions binding SAPS members as a class; s 18B(2)(d)–(e) requires directives to address member/peace-officer scene assistance and complaint/discipline processes. These are instruction/directive audience requirements, not individual actor events. Operational member qualification is linked where an individual performs a task under ss 3A, 4A, 8 and 9.
+
+**Boundary:** the model does not infer misconduct, guilt or a disciplinary outcome from an allegation. A5 remains partial.
