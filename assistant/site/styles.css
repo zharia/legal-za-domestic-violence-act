@@ -66,3 +66,31 @@
 .answer-evidence-item{padding:10px 12px;background:#f8f7f2}
 .answer-evidence-item .metadata{margin:5px 0 0}
 @media(max-width:650px){.legal-answer{padding:18px 0 8px}.answer-introduction{font-size:1.02rem}.answer-step{padding:16px 0}.answer-step p{font-size:.87rem}.answer-next{padding:15px}}
+
+
+/* Search-first product refinement: keep the primary task visually dominant. */
+.page-intro{padding-top:43px;padding-bottom:24px}
+.intro-deck{max-width:790px}
+.research-notice{margin-bottom:22px;padding:13px 17px;grid-template-columns:27px 1fr}
+.notice-copy p{max-width:1000px}
+.workspace{grid-template-columns:minmax(225px,270px) minmax(0,1fr);gap:20px}
+.search-panel{padding:25px 28px}
+.search-panel .section-heading{margin-bottom:17px}
+.search-panel form>label{display:block;margin-bottom:8px;color:var(--soft);font-size:.82rem;font-weight:650}
+.search-row input{min-height:56px;font-size:1rem}
+.search-row button{min-width:116px;font-weight:750}
+.search-examples{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px}
+.search-examples>span{margin-right:3px;color:var(--muted);font-size:.61rem;font-weight:800;letter-spacing:.1em}
+.search-examples button{padding:6px 10px;border:1px solid var(--line);border-radius:20px;background:#f8f7f2;color:var(--forest-dark);font-size:.72rem}
+.search-examples button:hover{border-color:#9bb4a3;background:var(--forest-pale)}
+.results-section{margin-top:17px;padding:25px 28px}
+.results-heading{margin-bottom:13px}
+.empty-state{max-width:590px;margin:28px auto 34px;text-align:center}
+.empty-state p{margin-left:auto;margin-right:auto}
+.slm-advanced{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.slm-advanced>summary{width:fit-content;cursor:pointer;color:var(--muted);font-size:.73rem}
+.slm-advanced[open]{background:#fbfaf6;padding:14px 17px}
+.slm-panel{margin:0;border:0;background:transparent;padding:8px 0 0}
+.masthead-meta{letter-spacing:.08em}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.contents{position:static;max-height:330px}.contents-list{max-height:210px}}
+@media(max-width:650px){main{width:min(100% - 30px,1320px)}.page-intro{padding:34px 0 20px}.research-notice{margin-bottom:16px;padding:12px}.search-panel,.results-section{padding:19px 16px}.search-row{display:grid;grid-template-columns:1fr}.search-row button{min-height:48px}.masthead{grid-template-columns:1fr auto;padding:0 15px;gap:8px}.masthead-title{display:none}.masthead-meta{font-size:.55rem}.search-examples{gap:6px}}
