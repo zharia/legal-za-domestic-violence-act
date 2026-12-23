@@ -79,7 +79,7 @@ The resolver now preserves the source order explicitly declared on each provisio
 
 Sections 18A and 18B are now represented as separate insertions under Act 14 of 2021 section 24, each commencing on 14 April 2023 under Proclamation R.117 of 2023. Their source record is deliberately classified `source_text_checked`, not `source_image_checked`; it links the Act 14 sections 19–28 amendment audit, but does not claim a provision-specific exact Gazette text collation. The provision reader retains the secondary consolidated transcription as the displayed text basis and explicitly exposes that limitation. Each section has its own commencement event. Corpus and browser tests check the insertion authority, commencement authority, text-review status and outstanding exact-collation limitation.
 
-The current count is twenty-four provision-version units with known effective-from dates out of 42; 18 remain unknown/not-applicable (one descriptive unit, s 6A, and 16 other substantive/structural units).
+The current count is twenty-nine provision-version units with known effective-from dates out of 46; 17 remain unknown/not-applicable (one descriptive unit, s 6A, and 15 other substantive/structural units).
 
 
 ## Implementation update — section 15 version and provenance
