@@ -3,7 +3,7 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current main documentation head before this handoff refresh:** `9631f6e2d6096e8bec762287e71098fab57b7677` (this handoff refresh is documentation-only). **Current verified code head:** `b5be079c43eab634a6ae69329b71a12f6f6bb96a`  
+**Current main documentation head before this handoff refresh:** `54a8cfa6a8823eea6adcbfb05e0b0697b24694d2` (this handoff refresh is documentation-only). **Current verified code head:** `b5be079c43eab634a6ae69329b71a12f6f6bb96a`  
 **Exact-head CI for code:** [run 51425699968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51425699968) — completed, **success**, exact match to the verified code head. Subsequent commits are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
@@ -87,7 +87,7 @@ Recent operative increments recorded in the repository:
 - The complainant and respondent counts remain independent; no combined cap is imposed.
 - Existing positive three-person and negative four-person regressions remain; new zero-count negative regressions reject both party routes.
 - Model commit `5419c887ecd99b206ea03ffc0544705b881b3b32`; regression commit `b5be079c43eab634a6ae69329b71a12f6f6bb96a`.
-- Source note `source/section-11-support-person-count-boundary-2026-12-23.md`; B2 AR-066 crosswalk updated.
+- Source note `source/section-11-support-person-count-boundary-2026-12-23.md`; B2 AR-066 crosswalk and `ontology/domestic-violence-act-ontology.md` updated.
 - Exact-head CI run 51425699968 passed against code head `b5be079c43eab634a6ae69329b71a12f6f6bb96a`.
 
 ### Section 10 and 11
