@@ -470,4 +470,4 @@ The s 6(2A) and s 6(2B) notice predicates distinguished their consequences but d
 
 **Correction:** `Section6ReturnDateTrack` now distinguishes those two routes. Each notice predicate requires its matching constructor. Two negative regressions reject otherwise-complete cross-track cases. Existing conditionality and clerk qualification/identity links are preserved.
 
-**Verification:** exact-head workflow 51282263150 was queued/running at the time of this entry. F-25 remains **verification-pending** until that run completes. The finding is bounded to this missing route association; the wider F2 audit remains open.
+**Verification:** exact-head workflow [51282263150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282263150) passed on code head `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`, including pinned toolchain, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. F-25 is closed for this identified route-association defect; the wider F2 audit remains open. The finding is bounded to this missing route association; the wider F2 audit remains open.
