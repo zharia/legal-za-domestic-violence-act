@@ -86,3 +86,8 @@ The UI no longer describes the preview as a three-provision tranche. Initial loa
 ## Successful full-Act deployment — 22 December 2026
 
 Pages workflow [51047112168](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51047112168) completed with both `validate-and-build` and `deploy` successful. The deployed artifact was built from source revision `7ffb5f93761cba897a3eb07e8a60a1298a0672fb`; corpus version `0.2.0`; 37 provisions; manifest SHA-256 `7b6887a3e6a895980b3edc480223aa479f29a554c4af9dda29e4257c18b3c030`. Public project URL: https://zharia.github.io/legal-za-domestic-violence-act/ . The workflow's artifact checks and deployment action passed. A separate live browser smoke test was not available in this execution environment; visual verification remains distinct from CI/deployment success.
+
+
+## Current deployment — 23 December 2026
+
+Exact-head Pages workflow [51349410962](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51349410962) completed successfully from `main`, source revision `715e988f5b7b22e9c8d80252b926cdf7343711f5`. Corpus validation passed; the browser suite passed all 26 Chromium acceptance checks; the Pages deployment job succeeded. The deployed corpus contains 38 provision-version units, 13 source records and 14 legal events. This deployment includes the section 15 and 16 whole-section substitution versions, the section 17 base/paragraph overlay split, and the corrected 18A/18B collation provenance. It does not certify the full Act, currentness, or independent legal review.
