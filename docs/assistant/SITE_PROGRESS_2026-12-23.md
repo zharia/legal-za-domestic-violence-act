@@ -727,3 +727,8 @@ Section 11 is now split between retained subsection (1), the original attendance
 ### Section 11 wording assertion correction
 
 The section 11 corpus test failed only because its assertion paraphrased the enacted publication prohibition as identifying “the complainant or respondent”. The actual subsection says “any party to the proceedings”. The corpus text was correct; the corpus and browser assertions now use the exact enacted phrase.
+
+
+### Section 11 reference-ranking correction
+
+The section 11 benchmark showed that an unqualified “section 11” query correctly ranks the retained subsection 11(1) first, rather than the amended 11(2) record. Updated the benchmark to reflect that observed exact-reference ranking and made the browser test use the explicit “section 11(2)” reference when testing the publication prohibition. Added a dedicated benchmark case for 11(2); no retrieval algorithm change was needed.
