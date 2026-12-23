@@ -1520,3 +1520,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “court” definition increment — s 12 (23 Dec 2026):** added district identity to the defined court qualification and linked it to s 12 territorial jurisdiction. A valid Magistrates' Court for the same district is required; wrong-district and non-Magistrates' Court cases are rejected. Exact-head CI passed [51420705037](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51420705037). This closes s 12 only; other judicial decision/power consumers remain open.
+
+
+**A5 “court” definition increment — s 11(2)(b) (23 Dec 2026):** linked the discretionary additional-publication restriction to a qualified Magistrates' Court and the interests-of-justice condition. The unconditional party-identification ban remains independent. Exact-head CI passed [51421322164](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51421322164). See `source/section-1-court-definition-section-11-publication-link-2026-12-23.md`.
