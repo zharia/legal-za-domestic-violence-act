@@ -410,18 +410,20 @@ structure Section19VersionedRegulationProcedureFacts where
   financeConsultationOccurredBeforeMaking : Prop
 
 def Section19VersionedRegulationProcedureCompliant
-    (f : Section19VersionedRegulationProcedureFacts) : Prop :=
-  (f.gazettePublicationOccurs →
-    (f.regulationMade ∧ f.submittedToParliamentBeforeGazettePublication)) ∧
-  (f.regulationMade →
-    (if LegalDateBefore f.regulationDate ⟨2023,4,14⟩
-      then f.ministerDesignation = .ministerOfJustice
-      else f.ministerDesignation = .ministerUnderAct)) ∧
-  (f.regulationMade ∧ f.mayResultInStateExpenditure →
-    (f.financeConsultationOccurredBeforeMaking ∧
+    (f : Section19VersionedRegulationProcedureFacts) : Prop := by
+  classical
+  exact
+    (f.gazettePublicationOccurs →
+      (f.regulationMade ∧ f.submittedToParliamentBeforeGazettePublication)) ∧
+    (f.regulationMade →
       (if LegalDateBefore f.regulationDate ⟨2023,4,14⟩
-        then f.financeConsultationOffice = .ministerOfFinance
-        else f.financeConsultationOffice = .cabinetMemberResponsibleForFinance)))
+        then f.ministerDesignation = .ministerOfJustice
+        else f.ministerDesignation = .ministerUnderAct)) ∧
+    (f.regulationMade ∧ f.mayResultInStateExpenditure →
+      (f.financeConsultationOccurredBeforeMaking ∧
+        (if LegalDateBefore f.regulationDate ⟨2023,4,14⟩
+          then f.financeConsultationOffice = .ministerOfFinance
+          else f.financeConsultationOffice = .cabinetMemberResponsibleForFinance)))
 
 /-- The amended section 19(2)(c) permits a regulation to create an offence
 only for contravention/non-compliance with that regulation. -/
