@@ -4897,6 +4897,6 @@ Created a second-generation B1 register with 35 current components, 52 section 1
 Corrected the provisional hierarchy extraction after review of repeated labels. Roman numerals are now distinguished from letters; contextual nesting is recorded for the section 1 domestic-violence/harassment lists, s 6(3)(b), and s 11(1)(a). The corrected register reconciles to 589 labelled candidates, 52 definition parents and 35 components, with four cross-reference continuations excluded and no duplicate candidate paths. Primary-source validation and legal disposition remain outstanding.
 
 
-### Original Preamble page-number OCR artefact — 23 December 2026
+### Original Preamble marginal-line-number OCR artefact — 23 December 2026
 
-Removed a stray “S” from the comparison transcription after the original Gazette image confirmed it was the printed page number 5 in the side column. The Preamble text itself is unchanged. B1 source-line locators were regenerated.
+Removed a stray “S” from the comparison transcription after the original Gazette image confirmed it was the marginal line number 5 in the side column. The Preamble text itself is unchanged. B1 source-line locators were regenerated.
