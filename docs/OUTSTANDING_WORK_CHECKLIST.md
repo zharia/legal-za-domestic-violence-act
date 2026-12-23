@@ -811,6 +811,17 @@ Regressions cover qualified same-identity member, unqualified person, identity m
 
 **Boundary:** identity is a model token, not actual membership evidence. Firearm/other-weapon custody, clerk referral and discretionary forfeiture remain separate post-seizure rules. Other SAPS-member consumers in s 3A, s 4A, s 8(4)–(5), s 18 and s 18B remain open for their own dispositions.
 
+
+### A5 — Section 3A(1) SAPS-member warrantless-entry actor definition-use link
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 3A(1), inserted by Act 14 of 2021 s 5, GG 45824 printed pp. 34–36; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section3AEntryFacts` now carries the identity of the SAPS member exercising the entry power. `Section3ASAPSMemberDefinitionLink` joins that actor to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the same identity. It retains the physical-violence report gateway, reasonable suspicion, private-residence location, interrogation/statement purpose and prescribed entry procedure.
+
+Regressions cover qualified same-identity actor, unqualified person, identity mismatch, missing identity and non-SAPS actor. Exact-head CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`.
+
+**Boundary:** the identity token is not actual membership evidence. Section 3A remains a limited evidence-gathering power, not a general search authority.
+
 ### A5 — Section 18(2) Minister consultation definition-use link
 
 **DVA anchors:** s 1(1) “Minister”; s 18(2), as substituted by Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.

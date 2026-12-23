@@ -460,3 +460,6 @@ A5 consumer-link increment: the section 1 “clerk of the court” qualification
 
 
 A further A5 increment connects the section 1 “Director-General” definition to the issuer named in s 18A(1) and R.3282. `R3282IssuerDefinitionLink` ties the represented issuer to the Justice and Constitutional Development Director-General qualification, with same-office-holder identity explicit as evidence. A negative regression rejects an unqualified issuer. Exact-head Lean CI passed in run 51040846452 for code commit 1438832d55e781bf833d71ce5b0b2382ff78f1bc; A5 remains partial.
+
+
+**Additional A5 SAPS-member actor links (23 December 2026):** section 9(1)'s mandatory weapon-seizure actor and section 3A(1)'s warrantless-entry actor are now linked to the section 1 SAPS-member qualification and same-actor identity. Section 3A retains its narrow evidence-gathering purpose and procedural/force limits. Exact-head Lean CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act). Other SAPS-member uses in ss 4A, 8(4)–(5), 18 and 18B remain open; A5 is not closed.

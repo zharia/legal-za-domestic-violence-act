@@ -39,3 +39,12 @@ The member must audibly demand admission and notify the purpose of entry. If the
 ## Known limits
 
 This is a formalisation of the cited statutory core, not the full operational law of arrest. It does not model Criminal Procedure Act arrest grounds generally, arrest execution, custody, rights on arrest, release/bail, use-of-force standards outside section 3A, evidentiary admissibility, statement voluntariness, SAPS standing orders or the full section 18B service protocols. National Instruction 7/1999 and relevant cross-statute interfaces remain separate outstanding work. No conclusion about the lawfulness of an actual arrest or entry follows without findings on the facts and applicable law.
+
+
+## Section 1 SAPS-member definition-use link — section 3A(1) — 23 December 2026
+
+The section 3A(1) entry actor is connected to the section 1 definition through `Section3ASAPSMemberDefinitionLink` in `DomesticViolence/ArrestAndEntry.lean`. `Section3AEntryFacts` carries the member identity; the linked predicate requires `SAPSMemberQualification` / `IsDvaSAPSMember`, the same identity, the physical-violence report gateway, reasonable suspicion that an information-holder is in a private residence, the interrogation/statement purpose and the mandatory audible demand/notice procedure.
+
+Regressions reject an unqualified actor, identity mismatch, missing identity and a non-SAPS actor. Exact-head CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`.
+
+The link does not make s 3A a general search power, nor does it establish actual SAPS membership or identity. Force remains governed by the existing refusal, resistance and necessity conditions.

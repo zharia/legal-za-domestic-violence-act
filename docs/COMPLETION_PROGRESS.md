@@ -4442,3 +4442,16 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Verification:** exact-head Lean workflow [51330103939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51330103939) passed for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory remained 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations, 43 prescribed forms and 25 external statutory dependencies.
 
 **Boundary:** the identity token is a model correlation, not proof of actual SAPS membership or identity. The external SAPS Act qualification remains an evidence input. Other section 1 SAPS-member consumers in ss 3A, 4A, 8(4)–(5), 18 and 18B remain separate A5 tasks.
+
+
+## A5 — Section 3A(1) SAPS-member warrantless-entry actor definition-use link — 23 December 2026
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 3A(1), inserted by Act 14 of 2021 s 5, GG 45824 printed pp. 34–36; effective 14 April 2023 under Proclamation R.117/2023. Existing source notes were reused; no new Gazette transcription or image pass was undertaken.
+
+**Implementation:** `Section3AEntryFacts` now carries `sapsMemberIdentity : Option Nat`. `Section3ASAPSMemberDefinitionLink` requires the member exercising the entry power to satisfy `SAPSMemberQualification` / `IsDvaSAPSMember`, match the same actor identity, satisfy the full entry gateway and comply with the audible-demand/purpose-notice procedure. Existing refusal, resistance and necessity gates for force remain unchanged.
+
+**Regressions:** qualified same-identity actor; unqualified actor; identity mismatch; missing identity; non-SAPS actor.
+
+**CI history:** the first s 3A model increment passed the aggregate Lean build but the executable-inventory step on head `c72489f576ca637d69a4beba907e3459f58f4ef0` exposed stale section 2B Verification fixtures after the parallel reporting model separated the initial recipient from the prescribed-submission recipient. The fixtures were updated to `initialRecipient` and `submissionRecipient`. The current aggregate head `46a7b0bd51a46b568d62afdca547587f3ff6dd00` passed exact-head CI in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act). Earlier inventory failure on head `9cc999b4797a72f8d38c14893deaf06e27ca0687` was caused by a duplicate s 9 test fixture introduced by concurrent work; the current head contains one fixture and passes.
+
+**Boundary:** identity tokens are model correlations, not proof of actual SAPS membership or identity. The model does not turn s 3A into a general search power. Other SAPS-member consumers in ss 4A, 8(4)–(5), 18 and 18B remain open A5 tasks.

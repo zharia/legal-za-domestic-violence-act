@@ -154,7 +154,7 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Residual uses:** s 9(1) now has a separate seizure-actor link; this s 8(6) link does not close the separate SAPS-member roles in s 8(4)–(5), s 3A, s 4A, s 18 or s 18B. Actual SAPS membership and handover identity remain evidence inputs.
+**Residual uses:** s 9(1) and s 3A(1) now have separate seizure/entry actor links. This s 8(6) link does not close the SAPS-member roles in s 8(4)–(5), s 4A, s 18 or s 18B. Actual SAPS membership and actor identity remain evidence inputs.
 
 
 ## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
@@ -177,3 +177,14 @@ Section 9(1), as substituted by Act 14 of 2021 s 15, requires the court to order
 Regressions cover a qualified same-identity member, unqualified actor, identity substitution, missing identity and the no-seizure-order boundary. Exact-head Lean CI passed in [run 51330103939](https://github.com/zharia/legal-za-domestic-violence-act) for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`, including the full 74-target build and executable model inventory.
 
 **Boundary:** the identity token is a model correlation, not proof of actual SAPS membership or identity. Section 9(1)'s seizure grounds and the distinct post-seizure custody/forfeiture rules remain separate.
+
+
+## SAPS member — section 3A(1) warrantless-entry actor — 23 December 2026
+
+Section 3A(1) authorises a SAPS member, subject to the statutory report, physical-violence offence and reasonable-suspicion gateways, to enter a private residence without a warrant to interrogate a person who may furnish information and obtain a statement. The entry procedure separately requires an audible demand and notice of purpose; any force remains constrained by the refusal/resistance and necessity model.
+
+`Section3AEntryFacts` now carries `sapsMemberIdentity`, and `Section3ASAPSMemberDefinitionLink` requires the exercising actor to satisfy `SAPSMemberQualification` / `IsDvaSAPSMember` and match the identity on the entry facts. The linked predicate retains both the substantive entry gateway and the mandatory entry-procedure conditions.
+
+Regressions cover a qualified same-identity member, unqualified actor, identity mismatch, missing identity and a non-SAPS actor. Exact-head Lean CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`, including the full 74-target build and executable model inventory.
+
+**Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The model does not convert s 3A into a general search power or extend its purpose beyond interrogation and obtaining a statement. Other SAPS-member consumers in ss 4A, 8(4)–(5), 18 and 18B remain open.
