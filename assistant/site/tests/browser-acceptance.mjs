@@ -256,7 +256,7 @@ try {
     assert.match(await answer.locator(".answer-title").innerText(), /which court can i apply to/i);
     const steps = await answer.locator(".answer-step h3").allInnerTexts();
     assert.equal(steps.length, 2);
-    assert.ok(steps.some(value => /territorial connections/i.test(value)));
+    assert.ok(steps.some(value => /jurisdiction through either party/i.test(value)));
     assert.ok(steps.some(value => /no minimum residence period/i.test(value)));
     const answerText = await answer.innerText();
     assert.match(answerText, /permanently or temporarily resides/i);
