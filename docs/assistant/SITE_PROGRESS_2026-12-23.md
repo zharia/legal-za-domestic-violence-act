@@ -53,13 +53,19 @@ All changes were committed directly to `main`; no branch or pull request was cre
 
 The exact-head Pages workflow for `ee571b84b0f8a8f6db3b3235c6938623b677ce56` is [51278730540](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51278730540).
 
-At the time this progress note was written:
+The exact-head validation/build job completed successfully. All steps passed, including:
 
-- legal-guidance route tests: passed;
-- corpus, search/resolver, static artifact tests, MiniSearch deterministic-asset generation, browser-native tests, browser-local SLM contract tests, cross-runtime parity, retrieval benchmark and production artifact/provenance checks: passed;
-- full Chromium site acceptance and deployment: still running.
+- legal-guidance route tests and static Pages artifact tests;
+- corpus integrity, search/resolver and browser-native tests;
+- browser-local SLM contract tests;
+- deterministic MiniSearch asset generation and byte-for-byte repeat comparison;
+- all 14 cross-runtime parity requests;
+- the 10-case retrieval benchmark: recall@1 1.0, MRR 1.0 and zero false positives;
+- production artifact asset/provenance checks;
+- Chromium site acceptance: 19 checks passed, 12 accessibility states exercised, desktop-ready 722.97 ms and exact-search 103.05 ms;
+- reviewer workbench browser acceptance: 400 cases, case contract, seven dimensions, weighted score and JSON export.
 
-Do not treat the commit as deployed until the exact-head workflow's browser acceptance and deployment jobs both complete successfully. Update this note with the final run outcome and measured acceptance metrics.
+The validation/build job is green. At the time of this update, the separate Pages deployment job is still queued; therefore the code is validated and the artifact is built, but deployment is not yet confirmed.
 
 ## Remaining site work
 
