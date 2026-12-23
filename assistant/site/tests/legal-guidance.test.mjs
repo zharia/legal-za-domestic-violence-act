@@ -86,6 +86,23 @@ test("protection-order breach question explains the police process and offence",
   assert.equal(answer.missingEvidence.length, 0);
 });
 
+test("court-jurisdiction question explains the alternative territorial connections", () => {
+  const jurisdictionCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s12", logical_id: "DVA-116-1998-s12", heading: "Jurisdiction", provision_path: ["12. Jurisdiction"] },
+  ] };
+  const answer = buildLegalGuidance("Which court can I apply to?", jurisdictionCorpus);
+  assert.ok(answer);
+  assert.equal(answer.id, "court-jurisdiction");
+  assert.equal(answer.sections.length, 2);
+  assert.deepEqual(answer.evidence.map(item => item.logical_id), ["DVA-116-1998-s12"]);
+  assert.match(answer.sections[0].body.join(" "), /permanently or temporarily resides/i);
+  assert.match(answer.sections[0].body.join(" "), /cause of action arose/i);
+  assert.match(answer.sections[1].body.join(" "), /no specific minimum period/i);
+  assert.match(answer.sections[1].body.join(" "), /throughout South Africa/i);
+  assert.equal(answer.missingEvidence.length, 0);
+});
+
 test("missing corpus provisions are reported rather than fabricated", () => {
   const partial = { provisions: corpus.provisions.filter(item => item.logical_id !== "DVA-116-1998-s5") };
   const answer = buildLegalGuidance("What can I do if someone is harassing me?", partial);
