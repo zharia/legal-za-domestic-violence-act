@@ -94,6 +94,21 @@
       "repository_evidence_path": "source/act14-2021-sections-9-to-18-amendment-audit.md; source/section-6a-commencement-audit-2026-12-19.md",
       "locator": "Act 14 of 2021 section 12 inserts DVA section 6A; Proclamation R.117 of 2023 expressly excludes section 6A from the 14 April 2023 commencement.",
       "notes": "This source record establishes the identified amending operation and the express commencement exception. The provision wording in the site seed remains a secondary consolidated transcription; this record does not claim a complete provision-specific Gazette text collation. No later commencement proclamation was located in the bounded official-source review."
+    },
+    {
+      "id": "DVA-AA-14-2021-S8",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 8 insertion of DVA section 4A",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 8",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-4a-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 8, printed pages 24 and 26; both Gazette page images visually inspected.",
+      "notes": "The repository's bounded section 4A collation records a complete comparison of the inserted section against the official Gazette text layer, printed page images and current transcription, with no discrepancy identified. This source record establishes the insertion authority; Proclamation R.117 of 2023 supplies the separate commencement authority."
     }
   ],
   "provisions": [
@@ -457,7 +472,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s4A-comparison-2024-04-03",
+      "id": "DVA-116-1998-s4A-v2023-04-14",
       "logical_id": "DVA-116-1998-s4A",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -465,31 +480,32 @@
       ],
       "heading": "4A. Domestic violence safety monitoring notice",
       "provision_kind": "section",
-      "text": "(1)   A complainant, who shares a joint residence with the respondent, may—  \n\n(a)   simultaneously with the application for a protection order in terms of section 4(1), or where  \nthe court has not issued an interim protection order, at any stage before the court issues  \na final protection order or discharges the matter in terms of section 6; or  \n\n(b)   where an interim protection order contemplated in section 5(2), or a final protection order  \ncontemplated in section 6, is in force, in the prescribed form and manner apply to the court  \nfor the issuing of a domestic violence safety monitoring notice.  \n\n(2)   The application referred to in subsection (1) must be lodged—  \n\n(a)   with the clerk of the court; or  \n\n(b)   electronically, by submitting the application to an electronic address, of the court having  \njurisdiction.  \n\n(3)   Supporting affidavits by persons who have knowledge of the matter concerned may accompany  \nthe application.  \n\n(4)   The clerk of the court must as soon as is reasonably possible submit an application referred to  \nin subsection (2) to the court.  \n\n(5)   The court must as soon as is reasonably possible consider an application submitted to it in terms  \nof subsection (4) and may, for that purpose, consider such additional evidence as it deems fit,  \nincluding oral evidence or evidence by affidavit, which must form part of the record of the  \nproceedings.  \n\n(6)   If the court is satisfied from information on oath or affirmation as set out in the application and  \nsuch additional evidence contemplated in subsection (5), that—  \n\n(a)   there are reasonable grounds for believing that the complainant and the respondent share  \na joint residence; and  \n\n(b)   there are reasonable grounds to suspect that the respondent poses a threat to the  \ncomplainant’s personal safety, the court may issue a domestic violence safety monitoring  \nnotice in the prescribed form.  \n\n(7)   A court may in terms of a domestic violence safety monitoring notice, order the station  \ncommander of a police station servicing the area where the complainant resides to direct a  \nmember of the South African Police Service under their command, for the period specified in the  \nnotice, and subject to any conditions specified in the notice, to do any or all of the following:  \n\n(a)   To contact the complainant at regular intervals by means of an electronic service at an  \nelectronic address as specified in an Annexure to the notice and to enquire about the  \ncomplainant’s wellbeing;  \n\n(b)   at regular intervals, to visit the joint residence and to see and to communicate in private  \nwith the complainant; and  \n\n(c)   where a member is prevented from seeing the complainant, to—  \n\n(i)    enter the joint residence to see and to communicate in private with the complainant;  \nand  \n\n(ii)       overcome resistance against such entry by using as much force as is reasonably  \nrequired by the circumstances, including breaking a door or window of the  \nresidence.  \n\n(8)    The notice must be served on the station commander and the respondent, in the prescribed  \nmanner: Provided that the Annexure referred to in subsection (7)(a), may not be disclosed to the  \nrespondent.  \n\n(9)    The clerk of the court must—  \n\n(a)   in the prescribed form and manner—  \n\n(i)        notify the complainant of the outcome of an application;  \n\n(ii)       where the court has issued a domestic violence safety monitoring notice, upon  \nservice or upon receipt of a return of service of the notice on the respondent,  \nnotify the complainant thereof; and  \n\n(iii)      forward a certified copy of the notice to the complainant; and  \n\n(b)   capture the application referred to in subsection (2), the domestic violence safety  \nmonitoring notice issued in terms of subsection (6), the return of service of the notice on  \nthe respondent and the station commander in terms of subsection (8), and such other  \ninformation as may be prescribed for purposes of this section, on the integrated electronic  \nrepository.  \n\n(10)   For purposes of subsection (7)(b) and (c), a member must execute the notice in the prescribed  \nmanner.  \n\n(11)   At the expiry of the period for which the notice was issued, a report containing the prescribed  \ninformation must be filed with the clerk of the court in the prescribed manner by the station  \ncommander referred to in subsection (7) or their delegate.  \n\n(12)   The National Commissioner of the South African Police Service in consultation with the Director-  \nGeneral must, in terms of section 18(3), issue national instructions as may be necessary for the  \npurpose of giving effect to the provisions of this section by the South African Police Service.  \n> [S 4A inserted by s 8 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "(1)   A complainant, who shares a joint residence with the respondent, may—  \n\n(a)   simultaneously with the application for a protection order in terms of section 4(1), or where  \nthe court has not issued an interim protection order, at any stage before the court issues  \na final protection order or discharges the matter in terms of section 6; or  \n\n(b)   where an interim protection order contemplated in section 5(2), or a final protection order  \ncontemplated in section 6, is in force, in the prescribed form and manner apply to the court  \nfor the issuing of a domestic violence safety monitoring notice.  \n\n(2)   The application referred to in subsection (1) must be lodged—  \n\n(a)   with the clerk of the court; or  \n\n(b)   electronically, by submitting the application to an electronic address, of the court having  \njurisdiction.  \n\n(3)   Supporting affidavits by persons who have knowledge of the matter concerned may accompany  \nthe application.  \n\n(4)   The clerk of the court must as soon as is reasonably possible submit an application referred to  \nin subsection (2) to the court.  \n\n(5)   The court must as soon as is reasonably possible consider an application submitted to it in terms  \nof subsection (4) and may, for that purpose, consider such additional evidence as it deems fit,  \nincluding oral evidence or evidence by affidavit, which must form part of the record of the  \nproceedings.  \n\n(6)   If the court is satisfied from information on oath or affirmation as set out in the application and  \nsuch additional evidence contemplated in subsection (5), that—  \n\n(a)   there are reasonable grounds for believing that the complainant and the respondent share  \na joint residence; and  \n\n(b)   there are reasonable grounds to suspect that the respondent poses a threat to the  \ncomplainant’s personal safety, the court may issue a domestic violence safety monitoring  \nnotice in the prescribed form.  \n\n(7)   A court may in terms of a domestic violence safety monitoring notice, order the station  \ncommander of a police station servicing the area where the complainant resides to direct a  \nmember of the South African Police Service under their command, for the period specified in the  \nnotice, and subject to any conditions specified in the notice, to do any or all of the following:  \n\n(a)   To contact the complainant at regular intervals by means of an electronic service at an  \nelectronic address as specified in an Annexure to the notice and to enquire about the  \ncomplainant’s wellbeing;  \n\n(b)   at regular intervals, to visit the joint residence and to see and to communicate in private  \nwith the complainant; and  \n\n(c)   where a member is prevented from seeing the complainant, to—  \n\n(i)    enter the joint residence to see and to communicate in private with the complainant;  \nand  \n\n(ii)       overcome resistance against such entry by using as much force as is reasonably  \nrequired by the circumstances, including breaking a door or window of the  \nresidence.  \n\n(8)    The notice must be served on the station commander and the respondent, in the prescribed  \nmanner: Provided that the Annexure referred to in subsection (7)(a), may not be disclosed to the  \nrespondent.  \n\n(9)    The clerk of the court must—  \n\n(a)   in the prescribed form and manner—  \n\n(i)        notify the complainant of the outcome of an application;  \n\n(ii)       where the court has issued a domestic violence safety monitoring notice, upon  \nservice or upon receipt of a return of service of the notice on the respondent,  \nnotify the complainant thereof; and  \n\n(iii)      forward a certified copy of the notice to the complainant; and  \n\n(b)   capture the application referred to in subsection (2), the domestic violence safety  \nmonitoring notice issued in terms of subsection (6), the return of service of the notice on  \nthe respondent and the station commander in terms of subsection (8), and such other  \ninformation as may be prescribed for purposes of this section, on the integrated electronic  \nrepository.  \n\n(10)   For purposes of subsection (7)(b) and (c), a member must execute the notice in the prescribed  \nmanner.  \n\n(11)   At the expiry of the period for which the notice was issued, a report containing the prescribed  \ninformation must be filed with the clerk of the court in the prescribed manner by the station  \ncommander referred to in subsection (7) or their delegate.  \n\n(12)   The National Commissioner of the South African Police Service in consultation with the Director-  \nGeneral must, in terms of section 18(3), issue national instructions as may be necessary for the  \npurpose of giving effect to the provisions of this section by the South African Police Service.  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S8",
+        "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 4A. Domestic violence safety monitoring notice",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Government Gazette 45824, printed pages 24 and 26; Act 14 of 2021 section 8 inserts DVA section 4A. Commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/section-4a-exact-gazette-collation.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021-S8",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "The insertion and commencement date are source-supported by Act 14 of 2021 section 8 and Proclamation R.117 of 2023. The bounded collation found no discrepancy in the inserted text, but this record does not establish a complete later amendment/supersession history or certify current force."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The bounded section 4A collation reports a complete text comparison against the official Gazette text layer, printed page images and current transcription, with no discrepancy identified.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
@@ -1468,6 +1484,15 @@
       "authority_source_id": "DVA-AA-14-2021-S26",
       "enacted_source_id": "DVA-AA-14-2021-S26",
       "description": "Act 14 of 2021 section 26 inserts DVA section 19A; section 28(2) brings it into operation on publication, 28 January 2022."
+    },
+    {
+      "id": "DVA-EVENT-S4A-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s4A-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S8",
+      "description": "Proclamation R.117 of 2023 brought the section 8 insertion of DVA section 4A into force on 14 April 2023."
     }
   ]
 }
