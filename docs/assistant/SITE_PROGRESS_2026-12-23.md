@@ -867,3 +867,6 @@ The browser acceptance assertion used a broad negative phrase search over the re
 ### Exact provision-reference resolution — 23 December 2026
 
 The Python and browser-native search clients now parse full subsection references (including nested paragraph references) rather than truncating them to the parent section. Exact subsection matches are resolved against provision-path labels; whole-section references resolve through the logical provision identifier. Regression coverage exercises section 8 and subsections 8(2), 8(4), 8(5), 10(3), 11, 11(2), and 17(1)(d) in both runtimes. The benchmark corpus includes exact-reference cases for the new section 8 version records. These changes preserve deterministic ranking and avoid treating a subsection citation as a broad lexical query.
+
+
+The exact-text browser assertion received one final escaping correction: its whitespace normalizer now uses the JavaScript whitespace expression itself, so Gazette line breaks are collapsed before comparing the full enacted subsection. The latest Pages workflow must pass before deployment is reported.
