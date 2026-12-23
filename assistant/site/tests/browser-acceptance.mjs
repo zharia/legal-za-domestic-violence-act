@@ -198,10 +198,51 @@ try {
       assert.ok(citations.some(value => value.includes(required)), "missing application-route citation: " + required);
     }
     assert.match(await answer.locator(".answer-next").innerText(), /clerk of a court/i);
-    await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).click();
+    await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Application/i);
     await scanAccessibility(page, "protection-order application answer");
+  });
+
+  await check("domestic-violence definition question explains the statutory scope", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What counts as domestic violence?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /what counts as domestic violence/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 3);
+    assert.ok(steps.some(value => /forms of abuse/i.test(value)));
+    assert.ok(steps.some(value => /harm requirement/i.test(value)));
+    assert.ok(steps.some(value => /domestic relationship/i.test(value)));
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("1. Definitions")));
+    assert.ok(citations.some(value => value.includes("4. Application")));
+    assert.match(await answer.locator(".answer-qualification").innerText(), /not certified as current/i);
+    await answer.locator(".answer-citations button").filter({ hasText: "1. Definitions" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Definitions/i);
+    await scanAccessibility(page, "domestic-violence definition answer");
+  });
+
+  await check("protection-order terms question explains court powers without implying automatic relief", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What can a protection order include?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /what can a protection order include/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 3);
+    assert.ok(steps.some(value => /prohibit domestic violence/i.test(value)));
+    assert.ok(steps.some(value => /safety and wellbeing/i.test(value)));
+    assert.match(await answer.locator(".answer-step").last().innerText(), /not automatic terms/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("7. Court")));
+    assert.ok(citations.some(value => value.includes("9. Seizure")));
+    await answer.locator(".answer-citations button").filter({ hasText: "7. Court" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Court’s powers/i);
+    await scanAccessibility(page, "protection-order terms answer");
   });
 
   await check("deterministic search continues offline after initial load", async () => {
