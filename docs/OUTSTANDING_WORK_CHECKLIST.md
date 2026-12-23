@@ -986,3 +986,10 @@ Refined `Section5AWitnessDutyFacts` and `Section5AWitnessOffence` in `DomesticVi
 The respondent-notification predicate previously enforced the 48-hour maximum but allowed a notification timestamp earlier than the provider's furnishing of information to the court. Updated `Section5BRespondentNotificationCompliant` to require the correct sequence (furnishing ≤ notification) as well as the 48-hour deadline and all required contents. Added a negative regression for premature notification.
 
 **Status:** implementation committed; exact-head CI pending. The time model is a relative-hour axis and does not perform calendar/time-zone conversion or verify real-world timestamps.
+
+
+## A5 — Section 5A(1) subpoena scope and prescribed manner (23 December 2026)
+
+Refined `Section5ASubpoenaFacts` and `Section5ASubpoenaPermitted` to require that the subpoena power be exercised in proceedings under the Domestic Violence Act and in the prescribed manner, in addition to the existing essential-to-a-just-decision condition. Added projection checks and negative regressions for a non-DVA proceeding and non-prescribed issuance.
+
+**Status:** model and Verification changes committed; exact-head CI pending. The model leaves the prescribed procedural detail as an external rule dependency rather than inventing it.
