@@ -3610,6 +3610,77 @@ example :
   decide
 
 
+/-- Original s 17(1)(a) had a single five-year maximum, without the
+later first/repeat conviction distinction. -/
+example :
+    Section17VersionedPenaltyAllowed {
+      convictionDate := ⟨2023,4,13⟩
+      paragraph := .paragraphA
+      convictionHistory := .secondOrSubsequentConviction
+      penalty := ⟨60,true,true,true⟩ } := by
+  decide [Section17VersionedPenaltyAllowed,
+    Section17OriginalPenaltyForParagraph, LegalDateBefore]
+
+/-- Original s 17(1)(b)-(d) had a single two-year maximum. -/
+example :
+    Section17VersionedPenaltyAllowed {
+      convictionDate := ⟨2023,4,13⟩
+      paragraph := .paragraphD
+      convictionHistory := .secondOrSubsequentConviction
+      penalty := ⟨24,true,true,true⟩ } := by
+  decide [Section17VersionedPenaltyAllowed,
+    Section17OriginalPenaltyForParagraph, LegalDateBefore]
+
+/-- Under amended s 17(1)(a), a second or subsequent conviction carries a
+ten-year maximum; the amended repeat band does not state a combined fine
+and imprisonment option. -/
+example :
+    Section17VersionedPenaltyAllowed {
+      convictionDate := ⟨2023,4,14⟩
+      paragraph := .paragraphA
+      convictionHistory := .secondOrSubsequentConviction
+      penalty := ⟨120,true,true,false⟩ } := by
+  decide [Section17VersionedPenaltyAllowed,
+    Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
+    Section17_1_b_to_dPenalty, LegalDateBefore]
+
+/-- Under amended s 17(1)(b)-(d), a second or subsequent conviction carries
+a four-year maximum, with fine, imprisonment or both. -/
+example :
+    Section17VersionedPenaltyAllowed {
+      convictionDate := ⟨2023,4,14⟩
+      paragraph := .paragraphC
+      convictionHistory := .secondOrSubsequentConviction
+      penalty := ⟨48,true,true,true⟩ } := by
+  decide [Section17VersionedPenaltyAllowed,
+    Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
+    Section17_1_b_to_dPenalty, LegalDateBefore]
+
+/-- Original s 17(1)(d) is limited to the s 8(4)(a) affidavit route and
+retains the materiality and wilfulness requirements. -/
+example (f : Section17OriginalFalseStatementFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hAffidavit : f.affidavitUnderSection8_4_a)
+    (hFalse : f.falseInMaterialRespect)
+    (hWilful : f.madeWilfully) :
+    Section17OriginalFalseStatementOffenceCommitted f :=
+  section17_original_false_statement_affidavit_route
+    f hDate hAffidavit hFalse hWilful
+
+/-- The Act 14/2021 inserted s 17(2)-(4) offence/penalty regimes are not
+backdated before 14 April 2023. -/
+example :
+    ¬ Section17Subsections2to4Applicable ⟨2023,4,13⟩ :=
+  section17_amended_subsections_2_to_4_not_backdated
+    ⟨2023,4,13⟩ rfl
+
+/-- The Act 14/2021 inserted s 17(2)-(4) regimes apply from 14 April 2023. -/
+example :
+    Section17Subsections2to4Applicable ⟨2023,4,14⟩ :=
+  section17_amended_subsections_2_to_4_applicable
+    ⟨2023,4,14⟩ rfl
+
+
 /-- Section 5B(1): a provider disclosure direction requires a section 4
 application and necessity to determine whether respondent disclosed the
 communication used in the domestic-violence act. -/
