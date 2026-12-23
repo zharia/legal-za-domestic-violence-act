@@ -9,7 +9,7 @@
 
 This crosswalk joins the current 35-component Act inventory to the existing primary-source manifest, paragraph/subsection version register and dedicated provision-level collation records. It reuses prior evidence rather than repeating a blanket character-by-character comparison. “Bounded collation recorded” means the cited records identify the source operation, current wording comparison and relevant retained/substituted boundary within the identified instrument corpus. It does not mean independent legal approval or a universal historical Gazette search.
 
-The source register and version register remain the source of truth for Gazette locators and effective intervals. Where a row has a special temporal exception, it is stated explicitly. A6A's commencement is not inferred from enactment or publication; s 6A remains excepted from Proclamation R.117/2023 pending verified later commencement evidence.
+The source register and version register remain the source of truth for Gazette locators and effective intervals. Where a row has a special temporal exception, it is stated explicitly. s 6A's commencement is not inferred from enactment or publication; s 6A remains excepted from Proclamation R.117/2023 pending verified later commencement evidence.
 
 ## Crosswalk
 
