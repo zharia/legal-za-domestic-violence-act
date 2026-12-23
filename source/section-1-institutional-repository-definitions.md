@@ -141,3 +141,8 @@ This duty is kept distinct from service of the original order on the respondent 
 ## Section 10(3) conditional clerk-use boundary — 23 December 2026
 
 The Whole-Act clerk-definition wrapper now follows the statutory trigger: the section 1 clerk qualification is required only when the court has varied or set aside the order and the section 10(3) notice duty is active. The no-outcome branch remains compliant without fictional clerk appointment or notification evidence. Verification rejects an unqualified clerk on the triggered branch even where both prescribed notices are asserted. This is a targeted actor-use correction; it does not close the Act-wide clerk-use inventory or the broader A5 definition-use reconciliation. Exact-head CI pending.
+
+
+## Section 6(6)(a) conditional clerk-use boundary — 23 December 2026
+
+The section 6(6)(a) forwarding link now activates clerk qualification and same-clerk attribution only after a final protection order has issued. The no-final-order case does not require fictional clerk appointment or forwarding evidence; the triggered branch retains the mandatory immediate-forwarding duty and statutory qualification. Exact-head CI pending. This is a bounded trigger correction, not completion of the Act-wide clerk-use inventory.
