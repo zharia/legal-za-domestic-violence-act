@@ -131,3 +131,11 @@ The s 7(2)(a)(ii) occurrence is an operative actor use: the court may impose an 
 `Section7PeaceOfficerAccompanimentFacts` and `Section7PeaceOfficerDefinitionLink` now connect the order condition to the section 1 `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and the same actor identity. The model preserves the court's discretion and the overarching reasonable-necessity condition; it does not require an accompaniment order in every case. Exact-head CI passed in [run 51324490475](https://github.com/zharia/legal-za-domestic-violence-act).
 
 **Residual boundary:** s 18B(2)(d)–(e) also use “peace officer” in the statutory subject matter for departmental directives. `Section18BSubject.policeAndPeaceOfficerSceneAssistance` represents the scene-assistance topic, but does not instantiate a particular officer or prove the content of the actual directive. That use remains a bounded directive/source-evidence disposition; no directive content is inferred. The other identified peace-officer uses in ss 3, 5, 6 and 13 have their separate links recorded above and in the institutional definitions audit.
+
+## Social worker — section 5(1A)(b) designated investigation use — 23 December 2026
+
+The s 5(1A)(b) occurrence is an operative actor use of the section 1 defined term “social worker”. The designated worker must be a person registered under s 17 of the Social Service Professions Act 1978, and must separately be designated as contemplated in s 47 of the Children's Act 2005. These are cumulative statutory gates.
+
+`Section5DesignatedSocialWorkerInvestigationFacts` records the Children's Act designation and identity of the selected person. `Section5DesignatedSocialWorkerDefinitionLink` joins that identity to `SocialWorkerQualification` / `IsDvaSocialWorker`. The model preserves the court's discretion and does not require the investigation where the court does not order it. Exact-head CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act).
+
+**Remaining uses:** the s 2A(2) and s 2B(1)–(2) social-worker recipient routes are not yet connected to the section 1 qualification. They are distinct from the designated-investigation actor in s 5(1A)(b) and remain open for a separate A5 pass.
