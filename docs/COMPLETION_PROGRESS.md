@@ -4637,3 +4637,20 @@ Boundary: this closes the s 4(4) child-definition capacity link only. It does no
 ## A5 s 4(1) and s 4(4) documentation synchronization verification — 23 December 2026
 
 The combined source, traceability, checklist, unresolved-issue and README records for the s 4(1)(a) complainant link and s 4(4) child-capacity link were present on documentation head 0128553f8b1bd4d847800c2be1a434ab2084e9a0. The full Lean workflow passed in [run 51355428580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51355428580), including pinned Lean 4.19.0, whitespace and proof-hole checks, full 74-target build and executable inventory. The two code increments retain their own exact-head results: s 4(1)(a), run 51354414540; s 4(4), run 51354970097.
+
+
+## A5 — Medical-practitioner registration consumed by functionary routes — 23 December 2026
+
+**Gap:** the DVA s 1(1) “medical practitioner” definition is registration-based under the Health Professions Act 1974. The typed `MedicalPractitionerQualification` / `IsDvaMedicalPractitioner` model existed, but `FunctionaryQualification.registeredMedicalPractitioner` was an independent proposition. The existing aggregate functionary links to s 2A(2) and s 4(3) did not require that specific direct route to satisfy the typed registration predicate.
+
+**Implementation:** added `FunctionaryMedicalPractitionerRouteCoherent` in `WholeAct.lean`. Added `Section2AFunctionaryMedicalPractitionerDefinitionLink` to carry the registration requirement into the s 2A reporter route, and `Section4RepresentativeMedicalPractitionerDefinitionLink` to carry it into the s 4(3) functionary representative route. Each preserves its existing consumer conditions; the s 4(3) material-interest alternative and the other functionary routes are not narrowed. Projection theorems expose the imported registration condition.
+
+**Regressions:** `Verification.lean` checks the positive route projection, rejects an unregistered person whose medical-practitioner functionary flag is asserted, and checks the registration projection through both s 2A and s 4(3) consumer wrappers.
+
+**Source:** `source/section-1-medical-practitioner-functionary-consumer-link.md`; Act 14 of 2021 s 2, GG 45824 printed p. 14; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Code commits:** `b1032e1886c881124837063d67d705fb6b08ad27` (s 2A typed route); `0d150e3cfa9fb81d399dba1ac9f150534f758c95` (s 4(3) consumer); `c735be88764742b738b4855c5f85fd62bde9d533` (regressions).
+
+**Verification:** exact-head CI pending for regression head `c735be88764742b738b4855c5f85fd62bde9d533`. Do not treat the intermediate commit runs as verification of the final regression head.
+
+**Boundary:** registration and identity remain evidence inputs. This does not formalise the Health Professions Act generally, prove an individual's real-world registration, or close A5. The 52-term consumer reconciliation, incorporated-enactment version intervals, historical definitions and A1/A2/A3 dependencies remain open.
