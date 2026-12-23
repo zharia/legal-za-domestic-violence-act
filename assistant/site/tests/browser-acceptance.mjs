@@ -106,13 +106,27 @@ try {
     await page.locator("#results .result").first().waitFor();
     report.timings_ms.exact_search = Number((performance.now() - started).toFixed(2));
     assert.match(await page.locator("#results .result h3").first().innerText(), /2A/i);
-    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    const openProvision = page.getByRole("button", { name: /Open full provision/ }).first();
+    await openProvision.click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /2A/i);
     assert.notEqual(await page.locator("#detail-content .provision-text").innerText(), "");
     assert.equal(await page.locator("#ask-slm").isEnabled(), true);
+    assert.equal(await page.locator("#detail-content h2").evaluate(node => node === document.activeElement), true,
+      "opening a provision must move keyboard focus to its heading");
     await scanAccessibility(page, "search results and provision detail");
     await page.screenshot({ path: path.join(reportDir, "desktop-provision-detail.png"), fullPage: true });
+
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+    assert.equal(await openProvision.evaluate(node => node === document.activeElement), true,
+      "Escape must return focus to the control that opened the provision");
+    await openProvision.click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    await page.getByRole("button", { name: /Close/ }).click();
+    await page.locator("#detail").waitFor({ state: "hidden" });
+    assert.equal(await openProvision.evaluate(node => node === document.activeElement), true,
+      "Close must return focus to the control that opened the provision");
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
