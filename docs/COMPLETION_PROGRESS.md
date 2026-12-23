@@ -3890,3 +3890,24 @@ The preceding evaluator workflow run 269 is confirmed successful: `validate-and-
 ### Reviewer scoring and report-contract refinement
 
 The reviewer interface now displays the seven rubric weights (20/20/20/15/10/10/5), calculates the weighted total only from all seven human-entered dimension scores, and withholds the additive score when a reviewer confirms a critical failure. A non-practitioner role cannot retain the approved legal-review state through the normal interface controls. Added report schema v1.1.0 at `assistant/benchmarks/schema/reviewer-workbench-report.schema.json`; CI parses and checks this schema, syntax-checks the reviewer module, and verifies the workbench assets are included in the production artifact. This is workflow friction, not authentication: the static page cannot verify professional credentials, and exported approval remains a reviewer assertion.
+
+
+## F2 semantic-vacuity audit — section 8 and section 4A (23 December 2026)
+
+This was a bounded, user-directed cross-cutting audit of the existing Act model; it did not expand the corpus or add a new legal subject area.
+
+### Section 8(4)–(6)
+- Replaced the independent arrest/insufficient-grounds propositions with `Section8HarmAssessmentOutcome`: one SAPS-member assessment outcome selects immediate arrest or the insufficient-grounds notice route. All four section 8(5) factors remain mandatory.
+- Preserved the section 8(6) conditional simultaneous-charge information work already closed under F-20.
+
+### Section 4A
+- Added explicit complainant-applicant status to `Section4AApplicationFacts`.
+- Applied prescribed form/manner only to subsection (1)(b), where an interim/final order is in force; neither subsection (1)(a) timing route acquires that extra condition.
+- Added `resistanceAgainstEntry` to the force condition under subsection (7)(c)(ii). Force remains optional and, if used, requires actual resistance and reasonable necessity.
+- Added `Section4ANoticeLifecycleFacts` and `Section4ANoticeLifecycleCompliant` to connect the discretionary court gateway to service, optional monitoring terms/execution, clerk administration, service-return consistency and expiry reporting. The no-issue route remains valid without fictitious notice or service records.
+
+Final code/regression head [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573); exact-head pinned Lean CI [run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544) passed whitespace, proof-hole scan, Lake resolution, full build and executable inventory.
+
+Intermediate exact-head failures were inspected and corrected: [51254068150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254068150), [51254216993](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254216993), [51254359780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254359780), [51254390221](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254390221), [51254458001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254458001), [51254631307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254631307), [51254697864](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254697864), [51254896184](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254896184), [51255067129](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255067129), [51255387345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255387345) and [51255608116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255608116). Each was traced to a concrete syntax, projection or fixture issue; none was waived.
+
+**Still open:** `Section4AClerkAdministrationFacts` remains proposition-valued and is not tied to the same identified person who satisfies the section 1 clerk qualification. `WholeAct.Section4ClerkDefinitionLink` still consumes section 4A processing, not the new notice lifecycle. The broader F2 audit, A1/A2 source reconstruction and independent South African legal review remain open.
