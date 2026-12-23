@@ -249,7 +249,7 @@ try {
     assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source text checked/i);
     assert.match(await page.locator("#detail-content").innerText(), /section 15 exact Gazette collation/i);
     assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
-    assert.match(await page.locator("#detail-content").innerText(), /no fresh page-image inspection/i);
+    assert.match(await page.locator("#detail-content").innerText(), /does not claim fresh page-image inspection/i);
     assert.doesNotMatch(await page.locator("#detail-content").innerText(), /\[S 15 substituted by/);
     await scanAccessibility(page, "section 15 provision detail");
     await page.keyboard.press("Escape");
