@@ -1004,3 +1004,7 @@ The DVA's defined “disclose by means of an electronic communications service�
 ### Section 6(6)(a) clerk-forwarding actor qualification
 
 The clerk's duty to forward the certified final protection order and original warrant immediately to the complainant's chosen police station is now connected to the section 1 clerk qualification by Section6ClerkForwardingDefinitionLink. The model requires the same qualified clerk to perform the forwarding after final-order issuance. This is separate from the respondent and complainant service events. The connection deliberately excludes s 6(6)(b) repository capture and does not imply that s 6A has commenced.
+
+### Section 4A notice administration actor attribution
+
+The s 4A(6)–(11) notice lifecycle now records a clerk correlation identifier and section 1 clerk qualification. The Whole-Act link requires the identifier and qualification evidence to match the lifecycle administration record, and regressions preserve both appointed-clerk and appointed-assistant-clerk routes while rejecting an unappointed actor. The identifier is a model-level correlation token only; it does not authenticate a real person. The earlier s 4A(4) processing-to-notice same-person link and wider clerk-use reconciliation remain open.
