@@ -259,7 +259,7 @@ DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 20
 
 ### Current temporal coverage snapshot
 
-Of the 37 searchable provision units, ten have provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 25 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+Of the 37 searchable provision units, eleven have provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 15, 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 24 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
 
 
 ### Sections 5A–5C source-linked versions
@@ -270,3 +270,8 @@ DVA ss 5A–5C are represented as separate insertions under Act 14 of 2021 s 10,
 ### Sections 18A and 18B source/commencement links
 
 DVA ss 18A and 18B are represented as Act 14 of 2021 s 24 insertions, effective 14 April 2023 under Proclamation R.117 of 2023. Their source record links the bounded text-layer collation in `source/sections-18a-18b-exact-gazette-collation.md`, which checks the inserted wording against the current transcription and records the s 18B(2)(e) correction. It relies on existing page-image coverage and does not claim fresh page-image inspection. The 2024 consolidated text remains linked as comparison evidence.
+
+
+### Section 15 source and commencement version
+
+DVA s 15 is represented as a whole-section substitution under Act 14 of 2021 s 20, effective 14 April 2023 under Proclamation R.117. Its source record links `source/section-15-exact-gazette-collation.md`, which checks the complete replacement wording against the official Gazette text and current transcription. The collation relies on existing page-image coverage and does not claim fresh page-image inspection. The 2024 consolidation remains comparison evidence, not the amendment authority.
