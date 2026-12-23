@@ -53,60 +53,6 @@ def IsDvaPublicHealthOfficial (p : PublicHealthOfficialQualification) : Prop :=
   p.employerQualifiesAsPublicHealthEstablishmentUnderNationalHealthActSection1 ∧
   p.categoryDesignatedByDGHealthUnder18B
 
-/-- The functionary definition has five directly enumerated routes and
-two routes that require a separate section 18B designation. The section
-2A(1) Ministerial designation is an additional, Gazette-based route. -/
-structure FunctionaryQualification where
-  registeredMedicalPractitioner : Prop
-  qualifiesAsSocialWorker : Prop
-  educator : Prop
-  careGiver : Prop
-  healthCarePersonnelUnderNationalHealthAct : Prop
-  healthCarePersonnelCategoryDesignatedByDGHealthUnder18B : Prop
-  employedByPublicHealthEstablishment : Prop
-  publicHealthOfficialCategoryDesignatedByDGHealthUnder18B : Prop
-  otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 : Prop
-  otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 : Prop
-
-/-- A functionary qualifies only through an enacted route. In particular,
-health-care personnel and public-health-establishment officials are not
-automatically included: each must satisfy its own section 18B designation
-condition. The separate section 2A(1) route requires a Gazette designation
-by the Minister. -/
-def IsFunctionary (f : FunctionaryQualification) : Prop :=
-  f.registeredMedicalPractitioner ∨
-  f.qualifiesAsSocialWorker ∨
-  f.educator ∨
-  f.careGiver ∨
-  (f.healthCarePersonnelUnderNationalHealthAct ∧
-    f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B) ∨
-  (f.employedByPublicHealthEstablishment ∧
-    f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∨
-  f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∨
-  f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1
-
-theorem functionary_health_care_personnel_requires_both_conditions
-    (f : FunctionaryQualification) (h : IsFunctionary f)
-    (route : f.healthCarePersonnelUnderNationalHealthAct)
-    (not_other_routes :
-      ¬ f.registeredMedicalPractitioner ∧ ¬ f.qualifiesAsSocialWorker ∧
-      ¬ f.educator ∧ ¬ f.careGiver ∧
-      ¬ (f.employedByPublicHealthEstablishment ∧
-        f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∧
-      ¬ f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
-      ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
-    f.healthCarePersonnelUnderNationalHealthAct ∧
-      f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := by
-  rcases h with hp | hs | he | hc | hh | ho | hm1 | hm2
-  · exact False.elim (not_other_routes.1 hp)
-  · exact False.elim (not_other_routes.2.1 hs)
-  · exact False.elim (not_other_routes.2.2.1 he)
-  · exact False.elim (not_other_routes.2.2.2.1 hc)
-  · exact ⟨route, hh.2⟩
-  · exact False.elim (not_other_routes.2.2.2.2.1 ⟨ho.1, ho.2⟩)
-  · exact False.elim (not_other_routes.2.2.2.2.2.1 hm1)
-  · exact False.elim (not_other_routes.2.2.2.2.2.2 hm2)
-
 inductive DomesticRelationshipRoute
   | marriedUnderLawCustomOrReligion
   | cohabitingInNatureOfMarriage
@@ -371,6 +317,87 @@ def IsDvaEducator (e : EducatorQualification) : Prop :=
 theorem educator_extracurricular_appointment_does_not_disqualify
     (e : EducatorQualification) (h : IsDvaEducator e) :
     IsDvaEducator e := h
+
+
+/-- The functionary definition has five directly enumerated routes and
+two routes that require a separate section 18B designation. The section
+2A(1) Ministerial designation is an additional, Gazette-based route.
+The four direct professional/care routes carry their own typed evidence:
+a route flag without its matching qualification is insufficient. -/
+structure FunctionaryQualification where
+  registeredMedicalPractitioner : Prop
+  qualifiesAsSocialWorker : Prop
+  educator : Prop
+  careGiver : Prop
+  healthCarePersonnelUnderNationalHealthAct : Prop
+  healthCarePersonnelCategoryDesignatedByDGHealthUnder18B : Prop
+  employedByPublicHealthEstablishment : Prop
+  publicHealthOfficialCategoryDesignatedByDGHealthUnder18B : Prop
+  otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 : Prop
+  otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 : Prop
+  medicalPractitionerEvidence : Option MedicalPractitionerQualification := none
+  socialWorkerEvidence : Option SocialWorkerQualification := none
+  educatorEvidence : Option EducatorQualification := none
+  careGiverEvidence : Option CareGiverQualification := none
+
+/-- A functionary qualifies only through an enacted route. Each of the
+four direct medical/social/educator/care-giver routes must be supported by
+its corresponding section 1 qualification. Health-care personnel and
+public-health-establishment officials retain their separate conjunctive
+section 18B designation gates. The section 2A(1) route requires a Gazette
+designation by the Minister. -/
+def IsFunctionary (f : FunctionaryQualification) : Prop :=
+  (f.registeredMedicalPractitioner ∧
+    ∃ m, f.medicalPractitionerEvidence = some m ∧ IsDvaMedicalPractitioner m) ∨
+  (f.qualifiesAsSocialWorker ∧
+    ∃ sw, f.socialWorkerEvidence = some sw ∧ IsDvaSocialWorker sw) ∨
+  (f.educator ∧
+    ∃ e, f.educatorEvidence = some e ∧ IsDvaEducator e) ∨
+  (f.careGiver ∧
+    ∃ c, f.careGiverEvidence = some c ∧ IsDvaCareGiver c) ∨
+  (f.healthCarePersonnelUnderNationalHealthAct ∧
+    f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B) ∨
+  (f.employedByPublicHealthEstablishment ∧
+    f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∨
+  f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∨
+  f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1
+
+theorem functionary_health_care_personnel_requires_both_conditions
+    (f : FunctionaryQualification) (h : IsFunctionary f)
+    (route : f.healthCarePersonnelUnderNationalHealthAct)
+    (not_other_routes :
+      ¬ (f.registeredMedicalPractitioner ∧
+        ∃ m, f.medicalPractitionerEvidence = some m ∧ IsDvaMedicalPractitioner m) ∧
+      ¬ (f.qualifiesAsSocialWorker ∧
+        ∃ sw, f.socialWorkerEvidence = some sw ∧ IsDvaSocialWorker sw) ∧
+      ¬ (f.educator ∧
+        ∃ e, f.educatorEvidence = some e ∧ IsDvaEducator e) ∧
+      ¬ (f.careGiver ∧
+        ∃ c, f.careGiverEvidence = some c ∧ IsDvaCareGiver c) ∧
+      ¬ (f.employedByPublicHealthEstablishment ∧
+        f.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∧
+      ¬ f.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
+      ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
+    f.healthCarePersonnelUnderNationalHealthAct ∧
+      f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := by
+  rcases h with ⟨hp, _⟩ | ⟨hs, _⟩ | ⟨he, _⟩ | ⟨hc, _⟩ | hh | ho | hm1 | hm2
+  · exact False.elim (not_other_routes.1 ⟨hp, by
+      obtain ⟨m, hEvidence, hQualified⟩ := ‹∃ m, f.medicalPractitionerEvidence = some m ∧ IsDvaMedicalPractitioner m›
+      exact ⟨m, hEvidence, hQualified⟩⟩)
+  · exact False.elim (not_other_routes.2.1 ⟨hs, by
+      obtain ⟨sw, hEvidence, hQualified⟩ := ‹∃ sw, f.socialWorkerEvidence = some sw ∧ IsDvaSocialWorker sw›
+      exact ⟨sw, hEvidence, hQualified⟩⟩)
+  · exact False.elim (not_other_routes.2.2.1 ⟨he, by
+      obtain ⟨e, hEvidence, hQualified⟩ := ‹∃ e, f.educatorEvidence = some e ∧ IsDvaEducator e›
+      exact ⟨e, hEvidence, hQualified⟩⟩)
+  · exact False.elim (not_other_routes.2.2.2.1 ⟨hc, by
+      obtain ⟨c, hEvidence, hQualified⟩ := ‹∃ c, f.careGiverEvidence = some c ∧ IsDvaCareGiver c›
+      exact ⟨c, hEvidence, hQualified⟩⟩)
+  · exact ⟨route, hh.2⟩
+  · exact False.elim (not_other_routes.2.2.2.2.1 ⟨ho.1, ho.2⟩)
+  · exact False.elim (not_other_routes.2.2.2.2.2.1 hm1)
+  · exact False.elim (not_other_routes.2.2.2.2.2.2 hm2)
+
 
 /-! ## Imported office, appointment and repository terms (s 1) -/
 
