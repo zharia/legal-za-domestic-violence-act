@@ -4999,3 +4999,8 @@ Added Section10ApplicationMeritsLink to ensure the applicant role recorded on th
 ### Section 1 “court” definition → section 12 jurisdiction — 23 December 2026
 
 Added `CourtQualification.districtIdentity` and `Section12CourtDefinitionLink`. The s 12 jurisdiction test now requires the court to satisfy the section 1 Magistrates' Court qualification and match the district identity. Positive and negative regressions passed exact-head CI [51420705037](https://github.com/zharia/legal-za-domestic-violence-act). This closes one of the court term's many operative consumers; the remaining judicial powers still require A5 reconciliation.
+
+
+### Section 11(2)(b) court qualification — 23 December 2026
+
+The discretionary power to prohibit publication of other information now consumes the section 1 court definition and requires the interests-of-justice condition. The unconditional s 11(2)(a) ban is not made dependent on a discretionary direction. Exact-head CI passed [51421322164](https://github.com/zharia/legal-za-domestic-violence-act).
