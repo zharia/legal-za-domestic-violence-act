@@ -1,4 +1,3 @@
-import DomesticViolence.Definitions
 import DomesticViolence.Model
 import DomesticViolence.Definitions
 
