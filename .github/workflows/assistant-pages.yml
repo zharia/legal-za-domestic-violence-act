@@ -32,6 +32,8 @@ jobs:
         run: python assistant/benchmarks/validate_benchmark.py
       - name: Verify reviewer workbench build contract
         run: python -c "from pathlib import Path; p=Path('assistant/site/build_site.py').read_text(); h=Path('assistant/site/reviewer.html').read_text(); j=Path('assistant/site/reviewer.mjs').read_text(); assert 'reviewer.html' in p and 'data/reviewer' in p and 'REVIEW WORKBENCH' in h and 'crypto.subtle.digest' in j"
+      - name: Syntax-check reviewer workbench module
+        run: node --check assistant/site/reviewer.mjs
       - name: Run deterministic answer evaluator tests
         run: python -m unittest discover -s assistant/benchmarks/tests -v
       - name: Smoke-test candidate answer report generation
@@ -97,6 +99,12 @@ jobs:
         run: |
           test -s /tmp/pages-site/.nojekyll
           test -s /tmp/pages-site/index.html
+          test -s /tmp/pages-site/reviewer.html
+          test -s /tmp/pages-site/reviewer.mjs
+          test -s /tmp/pages-site/reviewer.css
+          test -s /tmp/pages-site/data/reviewer/domestic-violence-questions-v1.json
+          test -s /tmp/pages-site/data/reviewer/domestic-violence-answer-rubric-v0.1.json
+          test -s /tmp/pages-site/data/reviewer/domestic-violence-case-specifications-v0.1.json
           test -s /tmp/pages-site/app.mjs
           test -s /tmp/pages-site/legal-extracts.mjs
           test -s /tmp/pages-site/legal-guidance.mjs
