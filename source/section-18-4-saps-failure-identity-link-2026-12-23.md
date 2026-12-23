@@ -41,7 +41,7 @@ The model does not require that every actual failure is reported, does not remov
 
 ## Verification
 
-Exact-head CI for the first identity-link implementation passed [run 51446969642](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446969642) against code head `84f021175ad86632cadaaa78800e096f47a093fa`. The subsequent refinement that narrows the disciplinary trigger to alleged Act/national-instruction breaches is undergoing exact-head CI; do not treat the earlier run as verification of that refinement.
+Exact-head full CI passed [run 51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248) against code head `572dde8e10a2dd2791962c0dce7ddaf31d751269`, including the scoped allegation trigger, same-member/same-failure identity links, full Lean build and executable model inventory. The earlier identity-only run 51446969642 is superseded by this broader verified code head.
 
 ## Limits
 
