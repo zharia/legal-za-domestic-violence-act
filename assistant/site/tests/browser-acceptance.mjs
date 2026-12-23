@@ -239,7 +239,7 @@ try {
     const cases = [
       ["section 7", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /disclosing any electronic communication/i],
       ["section 7(1)", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /entering the complainant’s workplace/i],
-      ["section 7(2)", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /criminal prosecution against the\\s+respondent/i],
+      ["section 7(2)", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /criminal prosecution against the\s+respondent/i],
       ["section 7(3)", /7\(3\).*rent or mortgage payments/i, /DVA-116-1998-s7-3-v1999-12-15/, /rent or mortgage payments/i],
       ["section 7(4)", /7\(4\).*emergency monetary relief/i, /DVA-116-1998-s7-4-v1999-12-15/, /civil judgment of a magistrate/i],
       ["section 7(4A)", /7\(4A\).*substance-abuse enquiry referral/i, /DVA-116-1998-s7-4a-v2023-04-14/, /probably a person contemplated/i],
