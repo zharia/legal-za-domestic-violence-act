@@ -345,5 +345,44 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_17_base_and_2024_paragraph_overlay_are_separate_versions(self):
+        base = next(
+            item for item in CORPUS["provisions"]
+            if item["logical_id"] == "DVA-116-1998-s17"
+        )
+        overlay = next(
+            item for item in CORPUS["provisions"]
+            if item["logical_id"] == "DVA-116-1998-s17-1d"
+        )
+        self.assertEqual(base["id"], "DVA-116-1998-s17-v2023-04-14")
+        self.assertEqual(base["temporal_status"]["effective_from"], "2023-04-14")
+        self.assertEqual(base["temporal_status"]["effective_to"], "2024-04-03")
+        self.assertIn("in an affidavit referred to in section 8(4)(a)", base["text"])
+        self.assertNotIn("declaration relating to any application", base["text"])
+        base_event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == base["id"]
+        )
+        self.assertEqual(base_event["event_type"], "commencement")
+        self.assertEqual(base_event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(overlay["id"], "DVA-116-1998-s17-1d-v2024-04-03")
+        self.assertEqual(overlay["provision_kind"], "paragraph")
+        self.assertEqual(overlay["temporal_status"]["effective_from"], "2024-04-03")
+        self.assertIn("or in a declaration relating to any application contemplated in this Act", overlay["text"])
+        overlay_event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == overlay["id"]
+        )
+        self.assertEqual(overlay_event["event_type"], "publication_commencement")
+        self.assertEqual(overlay_event["authority_source_id"], "DVA-JMA-15-2023-S19")
+        self.assertEqual(overlay_event["enacted_source_id"], "DVA-JMA-15-2023-S19")
+        source = next(
+            item for item in CORPUS["sources"]
+            if item["id"] == "DVA-JMA-15-2023-S19"
+        )
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
