@@ -48,6 +48,10 @@ The model now formally separates the literal enacted s 15(2)(c)–(d) references
 
 B1 unnumbered candidate `DVA:component:s-14` is validated against Act 116/1998, GG 19537, printed p. 18, effective from 15 Dec 1999. No s 14 amendment operation appears in the mapped A1 instrument corpus. The permissive representation entitlement and party/representative identity link are modelled; the qualification of “legal representative” remains an explicit external interface. Exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed. Source note: `source/section-14-representation-identity-link.md`. AR-071 remains partial pending qualification-source and legal review.
 
+## Latest verified increment — section 12 temporal jurisdiction (23 December 2026)
+
+The versioned model distinguishes original s 12(1) (no study gateway) from the Act 14/2021 s 18 replacement (study added for both parties), and original s 12(2) (no-minimum-period only for complainant connections) from the replacement (complainant and respondent). The cause-of-action gateway and s 12(3) nationwide enforceability remain separate. B1 hierarchy validated for six candidate units. Exact-head full CI passed in [run 51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612), code head `94f1069d160de1b1c88b0107d0effa644dac8caa`. Source note: `source/section-12-versioned-jurisdiction-formalisation-2026-12-23.md`. AR-068 remains partial pending full semantic review.
+
 ## Milestone plan audit and active gate — 19 December 2026
 
 **Audit result:** The A–F milestone structure is sound, but execution was not consistently dependency-ordered: substantial B/C/D/E work was added while A1–A3 remained open. That downstream work is retained as partial implementation; it does not satisfy or supersede the source-authority gate. The checklist remains controlling and the programme is not complete.
