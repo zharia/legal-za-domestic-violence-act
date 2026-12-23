@@ -752,3 +752,8 @@ Section 14 is now live as a separately versioned original-enactment provision. E
 ## Section 9 whole-section substitution version — 23 December 2026
 
 DVA s 9 is now represented as the complete substitution made by Act 14 of 2021 s 15, effective 14 April 2023 under Proclamation R.117. The section-specific source record is `source/section-9-exact-gazette-collation.md`; the targeted sections 7–9 transcription audit records visual inspection of the amended Gazette page images and correction of s 9(1)(a)–(b), preserving the distinct related-person category and the coordinated alternative application route. Added a source-image-checked authority record, commencement event, corpus test, browser acceptance and exact-reference benchmark case. The corpus remains at 42 provision-version units; 24 now have known effective-from dates and 18 remain unknown/not-applicable (one descriptive unit, s 6A, and 16 other substantive/structural units).
+
+
+### Section 9 related-person assertion correction
+
+The first section 9 corpus test failed because the Gazette transcription wraps “any person” across a line boundary. The underlying operative text was correct and the source collation records the visually inspected page image. Updated corpus and browser assertions to allow that printed line wrap while retaining the full phrase check.
