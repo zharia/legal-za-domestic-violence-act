@@ -319,6 +319,12 @@ theorem educator_extracurricular_appointment_does_not_disqualify
     IsDvaEducator e := h
 
 
+structure SocialWorkerQualification where
+  registeredUnderSocialServiceProfessionsActSection17 : Prop
+
+def IsDvaSocialWorker (s : SocialWorkerQualification) : Prop :=
+  s.registeredUnderSocialServiceProfessionsActSection17
+
 /-- The functionary definition has five directly enumerated routes and
 two routes that require a separate section 18B designation. The section
 2A(1) Ministerial designation is an additional, Gazette-based route.
@@ -420,11 +426,6 @@ def IsDvaSheriff (s : SheriffQualification) : Prop :=
   s.appointedUnderSheriffsActSection2 ∨
   s.actingSheriffAppointedUnderSection5
 
-structure SocialWorkerQualification where
-  registeredUnderSocialServiceProfessionsActSection17 : Prop
-
-def IsDvaSocialWorker (s : SocialWorkerQualification) : Prop :=
-  s.registeredUnderSocialServiceProfessionsActSection17
 
 structure PeaceOfficerQualification where
   qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 : Prop
