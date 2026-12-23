@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Source:** DVA s 15(2), substituted in full by Domestic Violence Amendment Act 14 of 2021 s 20, Government Gazette 45824, printed folio 54; effective 14 April 2023 under Proclamation R.117 of 2023, Government Gazette 48419. Exact collation: `source/section-15-exact-gazette-collation.md`.  
 **Lean:** `ProceedingsAndCosts.lean` — `Section15MandatoryCostsRespondentLink`, `Section15MandatoryCostsRespondentLinkedCompliant`, `section15_mandatory_costs_order_targets_final_order_respondent`; `Verification.lean` — positive, wrong-respondent and missing-identity regressions.  
-**Status:** implementation committed; exact-head CI pending.
+**Status:** exact-head CI passed in [run 51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081), code head `acf05e424b69f89ab5d8616a30cc77f6d6a5d0e6`.
 
 ## 1. Statutory rule
 
