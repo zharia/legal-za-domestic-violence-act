@@ -384,5 +384,42 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_10_partial_substitution_and_retained_subsection_are_separate(self):
+        substituted = next(
+            item for item in CORPUS["provisions"]
+            if item["id"] == "DVA-116-1998-s10-1-2-v2023-04-14"
+        )
+        retained = next(
+            item for item in CORPUS["provisions"]
+            if item["id"] == "DVA-116-1998-s10-3-v1999-12-15"
+        )
+        self.assertEqual(substituted["provision_kind"], "subsection")
+        self.assertEqual(substituted["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S16")
+        self.assertEqual(substituted["temporal_status"]["effective_from"], "2023-04-14")
+        self.assertIn("opposed.\n\n(2)", substituted["text"])
+        self.assertNotIn("(3)", substituted["text"])
+        sub_event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == substituted["id"]
+        )
+        self.assertEqual(sub_event["event_type"], "commencement")
+        self.assertEqual(sub_event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(retained["provision_kind"], "subsection")
+        self.assertEqual(retained["legal_operation"]["operation"], "original_enactment")
+        self.assertEqual(retained["temporal_status"]["effective_from"], "1999-12-15")
+        self.assertIn("The clerk of the court must forward a notice", retained["text"])
+        ret_event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == retained["id"]
+        )
+        self.assertEqual(ret_event["authority_source_id"], "DVA-PROC-97")
+        source = next(
+            item for item in CORPUS["sources"]
+            if item["id"] == "DVA-116-1998-S10-3"
+        )
+        self.assertEqual(source["source_review_status"], "source_text_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
