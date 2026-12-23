@@ -132,3 +132,14 @@ Act 14/2021 s 27, printed folios 64–66, has a dedicated bounded collation in `
 ## Act 15/2023 s 19 — DVA s 17(1)(d) image verification (23 December 2026)
 
 **Printed p. 22, GG 50430:** freshly inspected the Gazette facsimile image at PDF page index 21. The heading identifies the 2021-amended DVA s 17; s 19 substitutes only subsection (1)(d). The underlined insertion is the alternative declaration relating to any application under the Act. The affidavit route, wilfulness and material-falsity language remain. The current working paragraph and punctuation match. Exact comparison: `source/section-17-1d-act15-exact-gazette-collation.md`. This closes the image check for this specific clause, not all Act 15 content or A1.
+
+
+## Superseding discrepancy-status reconciliation — 23 December 2026
+
+Earlier entries above are retained as an audit trail. The following later findings control the present status:
+
+- **s 9(2):** the earlier unresolved text-layer duplication (“be be”) is superseded by the direct printed-image inspection in `section-9-exact-gazette-collation.md`. The image shows one “be”; the duplicate is a PDF text-layer artefact and the working transcription is correct.
+- **s 3(2), s 3(3)(b)(iii)–(c):** two working-transcription defects (“who” rather than “whom”; paragraph (c) joined to paragraph (b)(iii)) were corrected and are detailed in `sections-2-and-3-historical-text-lineage-audit.md`. The exact-collation note has been updated to match.
+- **s 18:** the DVA Schedule row in Act 1/2011 is on printed pp. 34 and 36; p. 38 begins the next statutory row. The corrected locator and fresh image inspection are recorded in `section-18-act1-2011-exact-gazette-collation.md`.
+
+The consolidated current discrepancy/variance status is `a1-consolidated-discrepancy-and-publication-variance-register-2026-12-23.md`. No older entry is silently deleted; superseded statements remain visible for audit history.
