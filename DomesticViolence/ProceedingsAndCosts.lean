@@ -190,6 +190,7 @@ theorem section10_original_version_does_not_add_material_change_or_proper_servic
     rw [hDate]
     decide
   unfold Section10VersionedOrderPermitted
+  intro _hGrant
   constructor
   · intro _
     exact ⟨hGoodCause, hComplainantVoluntary⟩
@@ -211,6 +212,7 @@ theorem section10_substituted_version_requires_material_change_and_proper_servic
     rw [hDate]
     decide
   unfold Section10VersionedOrderPermitted
+  intro _hGrant
   constructor
   · intro hBefore
     exact False.elim (hNotBefore hBefore)
