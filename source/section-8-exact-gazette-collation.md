@@ -104,3 +104,9 @@ No further discrepancy was identified in the amended subsections during this bou
 ## Section 1 clerk-use formalisation note — 22 December 2026
 
 The retained s 8(3) clerk duty is now linked to the section 1 “clerk of the court” qualification through Section8ReplacementWarrantClerkDefinitionLink in DomesticViolence/WholeAct.lean. The link is conditional on the prescribed affidavit, protective-need statement and one of the two existing-warrant events. The source text and version boundary above remain unchanged; this is a model-to-source traceability addition, not a new transcription claim. Exact-head CI passed in run 51039456107 for code commit 3dfefb00904531092db38c6a732a2645361632c5.
+
+## 6. Subsequent A5 actor-definition link — section 8(6) warrant recipient
+
+The exact Gazette wording and amendment/commencement boundary above remain unchanged. A separate A5 semantic increment was added on 23 December 2026: the SAPS member to whom the warrant is handed is now linked to `SAPSMemberQualification` / `IsDvaSAPSMember`, with the qualification identity correlated to the handover identity. The link is conditional on the handover event and does not alter the separate charge-information trigger. See `Section8SAPSMemberDefinitionLink` in `DomesticViolence/ProtectionOrders.lean`. Exact-head Lean CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
+
+The link does not prove actual SAPS membership or handover. The other s 8(4)–(5) and s 9 SAPS-member actors remain outside this bounded increment.
