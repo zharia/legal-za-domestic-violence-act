@@ -133,7 +133,7 @@ The current working transcription's corresponding amended units were compared wi
 - No transcription correction was required.
 - No Lean code, ontology or tests changed.
 
-This closes the bounded DVA s 7 amendment tranche only. A1 remains open for the remaining amendment operations and retained text, the unresolved historical s 1 identities, complete discrepancy disposition and independent South African legal review.
+This closes the bounded DVA s 7 amendment tranche only. A1 remains open for the remaining amendment operations and retained text, the unresolved historical s 1 identities, complete discrepancy disposition and independent South African legal review. The original A1 collation did not change Lean code or tests; a separate A5 consumer-link increment was added on 23 December 2026 for the s 7(2)(a)(ii) peace-officer condition. See the section 1 defined-term inventory and traceability record.
 
 ## Sources
 

@@ -123,3 +123,11 @@ Exact-head Lean CI passed in [run 51323642304](https://github.com/zharia/legal-z
 
 **Boundary:** the identity token is a model-level correlation identifier, not proof of real-world identity or actual consultation. The full Part 28 instrument, NDPP issue evidence, consultation evidence and official tabling record remain open under C7. Other candidate Minister uses still require separate dispositions.
 
+
+## Peace officer — section 7(2)(a)(ii) operative-use disposition — 23 December 2026
+
+The s 7(2)(a)(ii) occurrence is an operative actor use: the court may impose an order requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collecting personal property. Act 14 of 2021 s 13(a) substituted s 7(2), effective 14 April 2023. The existing exact Gazette collation already verifies the amendment and commencement boundary.
+
+`Section7PeaceOfficerAccompanimentFacts` and `Section7PeaceOfficerDefinitionLink` now connect the order condition to the section 1 `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and the same actor identity. The model preserves the court's discretion and the overarching reasonable-necessity condition; it does not require an accompaniment order in every case. Exact-head CI passed in [run 51324490475](https://github.com/zharia/legal-za-domestic-violence-act).
+
+**Residual boundary:** s 18B(2)(d)–(e) also use “peace officer” in the statutory subject matter for departmental directives. `Section18BSubject.policeAndPeaceOfficerSceneAssistance` represents the scene-assistance topic, but does not instantiate a particular officer or prove the content of the actual directive. That use remains a bounded directive/source-evidence disposition; no directive content is inferred. The other identified peace-officer uses in ss 3, 5, 6 and 13 have their separate links recorded above and in the institutional definitions audit.

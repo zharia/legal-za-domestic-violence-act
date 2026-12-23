@@ -149,3 +149,11 @@ The section 6(6)(a) forwarding link now activates clerk qualification and same-c
 
 
 **Verification update — 23 December 2026:** exact-head Lean CI [51264143412](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264143412) passed on code head `58d281f2f2c3b2fedbd4b8b16effc9597d7a8fa8`, including the full build and executable model inventory. This verifies the section 6(6)(a) and section 10(3) trigger-boundary changes and regressions. The wider definition-use inventory remains partial.
+
+## Section 7(2)(a)(ii) peace-officer accompaniment condition — 23 December 2026
+
+The section 1 peace-officer qualification is now connected to the actor named by a court's discretionary personal-property accompaniment condition under s 7(2)(a)(ii). `Section7PeaceOfficerAccompanimentFacts` preserves the reasonable-necessity threshold, specified place and personal-property-collection purpose. `Section7PeaceOfficerDefinitionLink` requires `IsDvaPeaceOfficer` and matching identity only when the court imposes the condition. The no-condition route remains valid without a fictional officer qualification.
+
+The statutory text and effective interval are already established by `source/section-7-exact-gazette-collation.md`: Act 14 of 2021 s 13(a), effective 14 April 2023. Positive, unqualified-actor, identity-mismatch, incomplete-condition and no-condition regressions pass exact-head Lean CI in [run 51324490475](https://github.com/zharia/legal-za-domestic-violence-act).
+
+This is an actor-definition link only. It does not model whether an officer later attended or performed the accompaniment. The s 18B(2)(d)–(e) directive-subject use remains bounded by the unavailable directive text and is not inferred from this link.

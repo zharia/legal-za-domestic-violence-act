@@ -4337,7 +4337,7 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 
 **CI history:** identity-token conversion and mismatch regressions passed in [run 51274494185](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51274494185). The initial scope-conditioned verification attempt [run 51275051558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275051558) failed because Verification still called the earlier unconditional theorem signatures. The corrected exact code head `4877ee6df0cc30efff58c0c1d310169d6b2b2d77` passed [run 51275146377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275146377), including pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full aggregate build and executable model inventory. Later aggregate Lean run [51321763182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51321763182) also passed on `2e76b8a09c65bf616eb10847f75788f950faef8a`; comparison to current main shows the intervening commits changed only assistant-site files, not Lean source.
 
-**Documentation:** updated the A5 checklist, source-to-Lean traceability, section 1 defined-term use inventory and section 19A source-status record. C6 remains open for primary parliamentary submission/report records and any Parliament-determined later intervals. Model-level identity tokens do not authenticate real-world identity or appointment. A5 remains partial; other candidate uses of “Minister” and the wider 52-term cross-section reconciliation remain outstanding.
+**Documentation:** updated the A5 checklist, source-to-Lean traceability, section 1 defined-term use inventory and section 19A source-status record. C6 remains open for primary parliamentary submission/report records and any Parliament-determined later intervals. Model-level identity tokens do not authenticate real-world identity or appointment. A5 remains partial; other candidate uses of “Minister” (including ss 5B(9), 9(3)(i) and 19(1)) and the wider 52-term cross-section reconciliation remain outstanding.
 
 ## A5 — Section 18(2) Minister consultation definition-use link — 23 December 2026
 
@@ -4354,3 +4354,17 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Documentation:** updated the A5 checklist, README priority summary, source-to-Lean traceability, section 1 textual-use inventory and section 18 source/evidence record. The earlier s 5B work is explicitly labelled as prior B8 work rather than the active A5 priority; no further B8 implementation is authorised by this continuation.
 
 **Boundary:** the correlation token is a model-level identifier, not proof of real-world identity or actual consultation. C7 remains open for the complete Part 28 directive, NDPP issue and consultation evidence, official parliamentary tabling record and historical first-submission evidence. A5 remains partial; the other candidate Minister uses and the wider 52-term reconciliation remain outstanding.
+
+## A5 — Section 7(2)(a)(ii) peace-officer definition-use link — 23 December 2026
+
+**DVA anchors:** s 1(1) “peace officer”; s 7(2)(a)(ii), as substituted by Act 14 of 2021 s 13(a), GG 45824, printed pp. 44–48; effective 14 April 2023 under Proclamation R.117/2023. The existing A1 exact collation was reused; no new Gazette transcription or image-inspection pass was undertaken.
+
+**Finding:** the section 1 peace-officer definition was already linked to the identified operative uses in ss 3, 5, 6 and 13, but s 7(2)(a)(ii) remained an unlinked actor use. The subsection permits a court to impose a condition requiring a peace officer to accompany the complainant to a specified place to assist with arrangements for collection of personal property.
+
+**Implementation:** added `Section7PeaceOfficerAccompanimentFacts`, `Section7PeaceOfficerAccompanimentConditionPermitted` and `Section7PeaceOfficerDefinitionLink` in `DomesticViolence/ProtectionOrders.lean`. The model preserves the discretionary condition, the overarching reasonable-necessity threshold, the specified place, the personal-property purpose, the incorporated CPA qualification and same-officer identity. It does not require an order to be made and does not model the subsequent factual performance of accompaniment.
+
+**Regressions:** positive qualified same-identity condition; negative unqualified officer; negative identity mismatch; positive no-condition boundary without a fictional officer; negative incomplete place/purpose condition.
+
+**Verification:** exact-head Lean workflow [51324490475](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51324490475) passed for code head `952caa87528bda1cfeda626f53e53de523b2ddc5`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory remains 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations and 43 prescribed forms.
+
+**Documentation:** updated the A5 checklist, README summary, traceability, section 1 defined-term inventory, institutional-definition audit and section 7 source collation. The s 18B(2)(d)–(e) references remain a directive-subject/evidence boundary; actual directive content is not inferred. A5 remains partial.

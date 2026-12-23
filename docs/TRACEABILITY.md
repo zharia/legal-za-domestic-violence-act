@@ -1582,3 +1582,11 @@ Final code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://
 | DVA provision | Source → model | Consumer / regression | Boundary |
 |---|---|---|---|
 | s 5B(4)(a)–(d) | Act 14/2021 s 10, GG 45824, printed p. 34; Section5BProviderApplicationDecision.providerInformedOfOutcomeInPrescribedManner in ElectronicCommunications.lean | Section5BProviderApplicationDecisionCompliant now requires both prescribed form and prescribed manner; positive projection and negative omission regression in Section5BServiceTiming.lean | Closes only the missing manner limb. Same-direction application/decision correlation remains open. Exact-head code CI passed in [run 51316065504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316065504); documentation-head CI passed in [run 51316208005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316208005). |
+
+## Section 1 peace officer → section 7(2)(a)(ii) personal-property accompaniment condition — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / evidence boundary |
+|---|---|---|
+| s 1(1) “peace officer”; s 7(2)(a)(ii) | Act 14 of 2021 s 13(a), GG 45824, printed pp. 44–48; `PeaceOfficerQualification` / `IsDvaPeaceOfficer` in `Definitions.lean`; `Section7PeaceOfficerAccompanimentFacts`, `Section7PeaceOfficerDefinitionLink` and `Section7PeaceOfficerDefinitionLinkedCompliant` in `ProtectionOrders.lean`. | The court's condition is discretionary and subject to reasonable necessity. If imposed, the place and personal-property-collection purpose must be represented; the officer must meet the section 1/CPA qualification and match the identity token on the condition. Regressions reject an unqualified officer, identity mismatch and incomplete condition; no-condition boundary passes. Exact-head CI passed in run 51324490475. |
+
+The link models the officer named by the order condition, not the later factual performance of accompaniment. The s 18B(2)(d)–(e) directive-subject references remain separately bounded by the missing directive corpus; see C5/C7 and the section 1 textual-use inventory.

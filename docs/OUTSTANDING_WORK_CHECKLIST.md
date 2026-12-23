@@ -757,6 +757,17 @@ The bounded public-source search is recorded in source/section-19a-parliamentary
 
 
 
+
+### A5 — Section 7(2)(a)(ii) peace-officer accompaniment definition-use link
+
+**DVA anchors:** s 1(1) “peace officer”; s 7(2)(a)(ii), as substituted by Act 14 of 2021 s 13(a), GG 45824, printed pp. 44–48; effective 14 April 2023 under Proclamation R.117/2023. The exact amendment operation is recorded in `source/section-7-exact-gazette-collation.md`.
+
+`Section7PeaceOfficerAccompanimentFacts` represents the court's discretionary order condition. It preserves the overarching reasonable-necessity threshold, specified-place requirement and personal-property-collection purpose. `Section7PeaceOfficerDefinitionLink` connects the officer named by the condition to `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and requires same-identity correspondence only where the condition is imposed.
+
+Regressions cover the qualified same-identity route, unqualified actor, identity mismatch, the no-condition discretionary boundary and an incomplete order condition. Exact-head Lean CI passed in [run 51324490475](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51324490475) for code head `952caa87528bda1cfeda626f53e53de523b2ddc5`, including the full build and executable model inventory.
+
+This closes the section 1 actor-definition link for s 7(2)(a)(ii) only. Actual performance of an accompaniment order is not modelled by this A5 link. The separate s 18B(2)(d)–(e) references remain a directive-subject/evidence boundary; do not infer the content of unavailable directives. A5 remains partial.
+
 ### A5 — Section 18(2) Minister consultation definition-use link
 
 **DVA anchors:** s 1(1) “Minister”; s 18(2), as substituted by Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.
