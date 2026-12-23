@@ -1450,6 +1450,67 @@ example :
     ReasonableSuspicionAssessment.CourtDetermined]
 
 
+
+/- Section 4A joint-residence definition links: application and notice
+must refer to a qualifying residence shared by the same parties. -/
+
+example (application : Section4AApplicationFacts)
+    (hApplication : Section4AApplicationPermitted application) :
+    Section4AResidenceDefinitionLinkedCompliant
+      { application := application
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := some {
+          id := 51, kind := .house, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 51,
+          shared := True, complainantUsesResidence := True,
+          complainantExclusivePart := False } } := by
+  refine ⟨hApplication, ?_⟩
+  exact ⟨
+    { id := 51, kind := .house, usedAsNaturalPersonResidence := True },
+    rfl, True,
+    { complainant := 11, respondent := 22, residenceId := 51,
+      shared := True, complainantUsesResidence := True,
+      complainantExclusivePart := False },
+    rfl, rfl, rfl, rfl, True⟩
+
+example (application : Section4AApplicationFacts) :
+    ¬ Section4AResidenceDefinitionLinkedCompliant
+      { application := application
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := some {
+          id := 51, kind := .house, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 52,
+          shared := True, complainantUsesResidence := True,
+          complainantExclusivePart := False } } := by
+  simp [Section4AResidenceDefinitionLinkedCompliant, IsDvaResidence]
+
+example (notice : Section4ANoticeIssuanceFacts)
+    (hNotice : Section4ANoticeIssuanceGateway notice) :
+    Section4ANoticeResidenceDefinitionLinkedCompliant
+      { notice := notice
+        complainantIdentity := 11
+        respondentIdentity := 22
+        jointResidenceEvidenceRecordId := notice.swornInformationRecordId
+        residenceEvidence := some {
+          id := 61, kind := .room, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 61,
+          shared := True, complainantUsesResidence := True,
+          complainantExclusivePart := False } } := by
+  refine ⟨hNotice, ?_, rfl, ?_⟩
+  · exact hNotice.2.1.symm
+  · exact ⟨
+      { id := 61, kind := .room, usedAsNaturalPersonResidence := True },
+      rfl, True,
+      { complainant := 11, respondent := 22, residenceId := 61,
+        shared := True, complainantUsesResidence := True,
+        complainantExclusivePart := False },
+      rfl, rfl, rfl, rfl, True⟩
+
 /-- Section 4A(6): both court findings must be traceable to the same
 information record given on oath or affirmation. -/
 example :
