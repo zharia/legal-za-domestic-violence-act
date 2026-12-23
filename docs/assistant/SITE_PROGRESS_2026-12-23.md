@@ -797,3 +797,8 @@ Section 7 is now split into seven version units: the joint 2023 substitution of 
 ### Section 7 Gazette line-wrap assertion correction
 
 The first section 7 corpus run passed the version, source and commencement checks but exposed a test assumption that “criminal prosecution against the respondent” appeared on one physical line. The Gazette transcription wraps “respondent” onto the next line. The corpus text is unchanged; corpus and browser assertions now allow the printed line boundary.
+
+
+## Section 7 version history deployed — 23 December 2026
+
+The section 7 version split is live. Exact-head Pages workflow [51369979734](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51369979734), on code head `8d403a5437de925e83514deaee2230103857d347`, passed corpus validation, all search/resolver and benchmark regressions, all 33 Chromium acceptance checks, 31 accessibility states, the 400-case reviewer-workbench browser acceptance, artifact provenance and Pages deployment. The published corpus contains 52 provision-version units, 31 source records and 36 legal events. Section 7 is represented by seven distinct version records, preserving the original and 2023 amendment lineages. The deployment also includes the previously completed section 8 version split and exact subsection-reference search. The corpus remains experimental, not independently reviewed and not currentness-certified.
