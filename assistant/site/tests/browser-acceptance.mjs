@@ -128,7 +128,7 @@ try {
       "the instrument-level source locator must remain visible with its complete page range");
     assert.equal(await sourceDetail.getByRole("link", { name: "Open recorded source" }).first().getAttribute("href"),
       "https://www.justice.gov.za/legislation/acts/2021-014.pdf");
-    assert.match(await sourceDetail.innerText(), /Repository evidence reference:/i);
+    assert.match(await sourceDetail.innerText(), /Open repository evidence:/i);
     assert.equal(await page.locator("#ask-slm").isEnabled(), true);
     assert.equal(await page.locator("#detail-content h2").evaluate(node => node === document.activeElement), true,
       "opening a provision must move keyboard focus to its heading");
