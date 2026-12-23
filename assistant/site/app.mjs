@@ -1,6 +1,6 @@
 import { loadSearchClient } from "./search-client.mjs";
 import { createLocalSlm } from "./slm/browser-slm.mjs";
-import { extractLegalPassages, appendHighlightedText } from "./legal-extracts.mjs";
+import { extractLegalPassages, fallbackPassage, appendHighlightedText } from "./legal-extracts.mjs";
 import { buildLegalGuidance } from "./legal-guidance.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -128,12 +128,18 @@ function renderResults(response) {
         matchPanel.append(passageNode);
       }
     } else {
+      const fallback = fallbackPassage(provision.text, queryInput.value);
+      matchPanel.append(element("span", "passage-label",
+        fallback.matched ? "Relevant text excerpt" : "Provision opening"));
       const excerpt = element("p", "passage-text");
-      appendHighlightedText(excerpt, provision.text.slice(0, 420) + (provision.text.length > 420 ? "…" : ""), queryInput.value);
+      appendHighlightedText(excerpt, fallback.text, queryInput.value);
       matchPanel.append(excerpt);
     }
     copy.append(matchPanel);
-    copy.append(element("p", "metadata", "Matched in " + hit.matched_fields.join(", ") + " · Retrieval score " + hit.score));
+    const fieldLabels = { heading: "provision heading", path: "section path", text: "provision text" };
+    const matchedLocations = hit.matched_fields.map(field => fieldLabels[field] || field);
+    copy.append(element("p", "metadata",
+      "Matched in " + matchedLocations.join(", ") + ". Results are ranked by text similarity, not legal relevance."));
     const open = element("button", "", "Open full provision →");
     open.type = "button";
     open.addEventListener("click", () => showProvision(hit.provision_id));
