@@ -254,3 +254,10 @@ Regulation 4(1), GN R.3289, assigns the reasonable-grounds assessment and Form 2
 Regulation4FunctionaryReport now carries an optional functionaryIdentity. Regulation4FunctionaryDefinitionLink connects the report to FunctionaryQualification / IsFunctionary and requires same-identity correspondence whenever the regulation 4 trigger is active. The qualification gate is conditional: a non-triggering adult-reporter assessment does not fabricate a functionary identity or qualification requirement. Regressions cover qualified actor, unqualified actor, identity mismatch and no-trigger boundary.
 
 Code: model commit 44289f47b490a0ae47c1fd0477b356fab0bbcb96; Verification commit 4b1cca412a0a01c772db4ef0d7fa5c764bea25da. Exact-head Lean workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) passed the full pinned toolchain, whitespace, proof-hole, Lake resolution, 74-target build and executable model inventory. Identity is a correlation token, not proof of real-world identity or registration.
+
+
+## Functionary — section 18B(3) disciplinary subject class — 23 December 2026
+
+Section 18B(3) uses “functionary” as the class of persons against whom adequate disciplinary steps must be provided for failures to comply with the Act or the departmental directives. This is a directive-content subject, not an individual disciplinary event at the instrument-coverage layer. Section18BSubject now names this subject explicitly as functionaryNonComplianceDisciplinarySteps; section18b_requires_functionary_noncompliance_subject proves its inclusion in the nine required subjects. Exact-head Lean CI passed in [run 51338783174](https://github.com/zharia/legal-za-domestic-violence-act).
+
+The model does not infer that a functionary has failed to comply, that disciplinary proceedings were initiated, or that any actual directive contains the required provision. The five departmental directive texts and their legal-effect/parliamentary evidence remain open under C4/C5.
