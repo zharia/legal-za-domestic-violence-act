@@ -20,9 +20,10 @@ The extraction reconciles to the earlier snapshot's 589 labelled candidates. Fou
 
 The parser treats numeric labels (including 1A/2A/2B/4A) as subsection-level; single-letter and letter-plus-capital labels as paragraph-level; Roman numerals as subparagraph-level; and double-letter labels as sub-subparagraph-level. Section 1 is special: each defined term is represented as a parent beneath s 1(1), and its internal lists are children of that term. The outer (i)/(j) paragraphs in the “domestic violence” definition and repeated Roman labels in “harassment” are treated contextually.
 
-Two published numbering structures require explicit nesting:
+Three published numbering structures require explicit nesting:
 - In s 6(3)(b), the two further (a)/(b) clauses are nested beneath paragraph (b), not siblings of s 6(3)(a)/(b). The source itself records the duplicated numbering of the second (b).
 - In s 11(1)(a), the list of persons permitted to attend is nested beneath the opening paragraph (a); its own list (a)–(h) is not the same level as the later s 11(1)(b).
+- In s 17(1), the penalty branches (i) and (ii) follow the offence list (a)–(d) and are children of subsection (1), not children of paragraph (d). Their (aa)/(bb) conviction bands are nested beneath each penalty branch. The source text's indentation and syntax make this a distinct hierarchy; the initial generic stack incorrectly attached (i)/(ii) to (d).
 
 These context-specific rules prevent repeated labels from being collapsed into one candidate locator. The parent path remains provisional pending review against the Gazette and the complete provision.
 
@@ -737,3 +738,8 @@ The original Act Gazette page image shows that the standalone “S” previously
 ## Preamble and Schedule structural supplement — 23 December 2026
 
 The previously unnumbered units are now separately registered: long title, six Preamble recognitions, two constitutional regards, four international regards, three purposes, enacting formula, Arrangement of Sections index, four Schedule parent enactment rows and five operative amendment limbs. See `b1-preamble-and-schedule-source-units-2026-12-23.md`. The supplement maps the Preamble inventories to `Preamble.lean` and the five Schedule amendment limbs to their typed facts/predicates and Verification examples. These are candidate source/semantic anchors; Gazette validation and legal-effect review remain open.
+
+
+## Section 17(1) penalty hierarchy correction — 23 December 2026
+
+The first B1-to-B2 join found that the two ActRule anchors for s 17(1)(b) and (c) also cite s 17(1)(ii), but the provisional source locator extraction had attached that penalty branch to s 17(1)(d). Review of the source text shows that the penalty branches (i)/(ii) follow the offence list (a)–(d) and are siblings under subsection (1); (aa)/(bb) are nested beneath each penalty branch. The six source rows at lines 1892, 1894, 1897, 1900, 1902 and 1905 have been corrected to `s 17(1)(i)`, `s 17(1)(i)(aa)/(bb)`, `s 17(1)(ii)` and `s 17(1)(ii)(aa)/(bb)`. This corrects the source-unit hierarchy without changing the 589 labelled-unit count.
