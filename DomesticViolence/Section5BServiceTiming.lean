@@ -31,7 +31,7 @@ prescribed manner by affidavit. -/
 structure Section5BServiceLinkedResponse where
   serviceCompletion : Section5BDirectionServiceCompletion
   responseTiming : Section5BResponseTiming
-  providerApplicationMadeInPrescribedMannerByAffidavit : Prop
+  providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm : Prop
 
 def Section5BServiceLinkedDefaultResponseCompliant
     (f : Section5BServiceLinkedResponse) : Prop :=
@@ -41,13 +41,13 @@ def Section5BServiceLinkedDefaultResponseCompliant
 def Section5BServiceLinkedExtensionPermitted
     (f : Section5BServiceLinkedResponse) : Prop :=
   Section5BDirectionServed f.serviceCompletion ∧
-    f.providerApplicationMadeInPrescribedMannerByAffidavit ∧
+    f.providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm ∧
     Section5BExtensionPermitted f.responseTiming
 
 def Section5BServiceLinkedCancellationPermitted
     (f : Section5BServiceLinkedResponse) : Prop :=
   Section5BDirectionServed f.serviceCompletion ∧
-    f.providerApplicationMadeInPrescribedMannerByAffidavit ∧
+    f.providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm ∧
     Section5BCancellationPermitted f.responseTiming
 
 /-- Direct prescribed service starts the response clock once actually effected. -/
@@ -103,7 +103,7 @@ example (f : Section5BDirectionServiceCompletion)
 cancellation applications, not merely to the court's later decision. -/
 example (f : Section5BServiceLinkedResponse)
     (hNoPrescribedApplication :
-      ¬ f.providerApplicationMadeInPrescribedMannerByAffidavit) :
+      ¬ f.providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm) :
     ¬ Section5BServiceLinkedExtensionPermitted f ∧
       ¬ Section5BServiceLinkedCancellationPermitted f := by
   constructor
