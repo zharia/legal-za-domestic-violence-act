@@ -979,3 +979,10 @@ Added `source/sections-18-to-22-combined-source-status.md` and reconciled the A1
 Refined `Section5AWitnessDutyFacts` and `Section5AWitnessOffence` in `DomesticViolence/InterimOrders.lean`. The former generic failure flag is replaced with (i) distinct subpoena-under-s 5A(1) and warning-under-s 5A(2) gateways and (ii) the four separate s 5A(3)(a)–(d) failure alternatives. Added projection theorems and negative regressions rejecting an unbound attendee and a bound person with no enumerated failure. The source text contains no “without sufficient cause” qualification; none has been invented in the predicate.
 
 **Status:** implementation committed; exact-head CI pending. This closes only the offence-trigger granularity defect. Prescribed subpoena manner, fuller hearing scenarios and the wider A5 semantic audit remain open.
+
+
+## A5 — Section 5B(7) notification temporal-order refinement (23 December 2026)
+
+The respondent-notification predicate previously enforced the 48-hour maximum but allowed a notification timestamp earlier than the provider's furnishing of information to the court. Updated `Section5BRespondentNotificationCompliant` to require the correct sequence (furnishing ≤ notification) as well as the 48-hour deadline and all required contents. Added a negative regression for premature notification.
+
+**Status:** implementation committed; exact-head CI pending. The time model is a relative-hour axis and does not perform calendar/time-zone conversion or verify real-world timestamps.
