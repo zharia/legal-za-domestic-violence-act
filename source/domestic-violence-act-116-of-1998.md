@@ -47,7 +47,6 @@ towards ending violence against women and children, including obligations under 
 Conventions on the Elimination of all Forms of Discrimination Against Women and the Rights of the  
 Child;  
 
-S  
 
 IT IS THE PURPOSE of this Act to afford the victims of domestic violence the maximum protection from  
 domestic abuse that the law can provide; and to introduce measures which seek to ensure that the  
