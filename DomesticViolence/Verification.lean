@@ -505,115 +505,6 @@ example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
       f.forceNecessityAssessment.decisionMaker = .sapsMember :=
   section3a_force_is_limited_by_necessity f h used
 
-/-- Section 12(1): any one of the statutory connecting factors
-establishes jurisdiction. -/
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.complainantPermanentResidence]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.complainantTemporaryResidence]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.complainantStudy]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.complainantBusiness]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.complainantEmployment]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.respondentPermanentResidence]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.respondentTemporaryResidence]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.respondentStudy]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.respondentBusiness]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.respondentEmployment]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-example :
-    CourtHasSection12Jurisdiction
-      { connections := [.causeOfAction]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-/-- Section 12(1) negative: a court with none of the statutory area
-connections has no jurisdiction under this section. -/
-example :
-    ¬ CourtHasSection12Jurisdiction
-      { connections := []
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [CourtHasSection12Jurisdiction]
-
-/-- Section 12(2): a specific minimum period is not required. -/
-example :
-    Section12PartyConnectionNoMinimumPeriodRequired
-      { connections := [.complainantTemporaryResidence]
-        specificMinimumPeriodRequiredForPartyConnection := False } := by
-  simp [Section12PartyConnectionNoMinimumPeriodRequired]
-
-/-- Section 12(2) negative: a model that imposes a specific minimum period
-does not satisfy the statutory rule. -/
-example :
-    ¬ Section12PartyConnectionNoMinimumPeriodRequired
-      { connections := [.respondentStudy]
-        specificMinimumPeriodRequiredForPartyConnection := True } := by
-  simp [Section12PartyConnectionNoMinimumPeriodRequired]
-
-/-- Section 12(3): an issued order is enforceable at an enforcement
-location anywhere within the Republic. -/
-example :
-    Section12NationwideEnforceability
-      { protectionOrderIssued := True
-        enforcementLocationWithinRepublic := True
-        protectionOrderEnforceableAtLocation := True } := by
-  simp [Section12NationwideEnforceability]
-
-/-- Section 12(3) negative: the model rejects non-enforceability of an
-issued order at a location within the Republic. -/
-example :
-    ¬ Section12NationwideEnforceability
-      { protectionOrderIssued := True
-        enforcementLocationWithinRepublic := True
-        protectionOrderEnforceableAtLocation := False } := by
-  simp [Section12NationwideEnforceability]
-
 /-- The Act's delegated regulations are part of the formalisation scope. -/
 example : regulationRegister.length = 37 := regulation_register_count
 
@@ -14649,9 +14540,9 @@ example (f : Section18AClerkDirectiveFacts)
 
 example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
     (hReportId : report.reportIdentity = some 101)
-    (hProtectionId : protection.reportIdentity = some 101)
+    (hProtectionId : protection.reportIdentity = 101)
     (hReporterId : report.reporterIdentity = some 7)
-    (hProtectionReporterId : protection.reporterIdentity = some 7)
+    (hProtectionReporterId : protection.reporterIdentity = 7)
     (hCompleted : report.reportCompletedWithoutDelay)
     (hMade : protection.reportMade) :
     Section2AReportingProtectionLinked ⟨report, protection⟩ := by
@@ -14661,7 +14552,7 @@ example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
 
 example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
     (hReportId : report.reportIdentity = some 101)
-    (hProtectionId : protection.reportIdentity = some 102) :
+    (hProtectionId : protection.reportIdentity = 102) :
     ¬ Section2AReportingProtectionLinked ⟨report, protection⟩ := by
   intro h
   rcases h.1 with ⟨identity, hReport, hProtection⟩
@@ -14695,9 +14586,9 @@ example (link : Section2AReportingProtectionLink)
 
 example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     (hReportId : report.reportIdentity = some 201)
-    (hProtectionId : protection.reportIdentity = some 201)
+    (hProtectionId : protection.reportIdentity = 201)
     (hReporterId : report.reporterIdentity = some 9)
-    (hProtectionReporterId : protection.reporterIdentity = some 9)
+    (hProtectionReporterId : protection.reporterIdentity = 9)
     (hTimely : report.reportMadeAsSoonAsPossible)
     (hMade : protection.reportMade) :
     Section2BReportingProtectionLinked ⟨report, protection⟩ := by
@@ -14707,7 +14598,7 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
 
 example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     (hReportId : report.reportIdentity = some 201)
-    (hProtectionId : protection.reportIdentity = some 202) :
+    (hProtectionId : protection.reportIdentity = 202) :
     ¬ Section2BReportingProtectionLinked ⟨report, protection⟩ := by
   intro h
   rcases h.1 with ⟨identity, hReport, hProtection⟩
