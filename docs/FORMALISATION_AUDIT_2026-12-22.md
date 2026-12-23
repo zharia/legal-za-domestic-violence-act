@@ -54,11 +54,13 @@ Some assessment types add evidence-basis structures and separate evidence-backed
 
 ## Finding F-04 — identity links are not yet identity-safe data structures
 
-**Severity: Medium — open.**
+**Severity: Medium — partially corrected for section 19A; broader assurance remains open.**
 
-Several office-holder links (including the section 19A reporting links) carry a proposition such as `sameDirectorGeneralAsResponsibleOffice : Prop`. This makes identity correspondence an explicit premise, which is better than inferring identity from an office label. It does not, however, encode the two persons as typed identifiers and prove their equality. The premise can be supplied without a machine-checkable identity join.
+The section 19A reporting links have now been strengthened: the s 19A(1)(b) section 18A and section 18B Director-General routes, and the s 19A(2) Minister route, no longer rely on free-standing same-office-holder propositions. Each operation record carries an opaque identity token and the relevant qualification link requires explicit equality with that token. Positive and deliberate-mismatch regressions cover the three routes; all five departmental section 18B qualification routes remain exercised.
 
-**Disposition:** for high-consequence actor attribution, prefer typed office-holder/person identifiers and explicit equality, while retaining evidence that the identifier was correctly assigned to the office-holder on the relevant date.
+This is a machine-checkable identity join within the model, not proof that the token was correctly assigned to a real person or that the person held the relevant office on the operative date. The tokens are not credentials, evidence of appointment, or an authenticated personnel register. Other identity/provenance assumptions elsewhere in the model and the evidence needed to ground identifiers in real-world office-holders remain open.
+
+**Disposition:** retain the scoped section 19A equality correction. Continue the wider actor-identity audit, and add dated appointment/source evidence where a reliable authoritative source exists. Keep identity correspondence, office qualification and evidential provenance as separate requirements.
 
 ## Finding F-05 — date constants are not calendar proofs
 
@@ -423,3 +425,17 @@ The court's section 4A(6) issuance gateway, the section 4A(8) service predicate 
 Final code/regression head [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed exact-head [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544). F-24 is closed for the issue-to-service/administration lifecycle connection.
 
 **Residual F2 boundary:** `Section4AClerkAdministrationFacts` still lacks typed identity evidence tying the acting clerk to the section 1 clerk qualification. `WholeAct.Section4ClerkDefinitionLink` currently consumes section 4A processing, not the new notice lifecycle. This remains open; the targeted lifecycle correction does not close the whole semantic-vacuity or actor-identity audit.
+
+
+## F-04 scoped implementation and exact-head verification — 23 December 2026
+
+The s 19A actor links now encode explicit equality rather than proposition-valued identity correspondence:
+
+- `Section19AFailureReportFacts.reportingDirectorGeneralIdentity` identifies the report actor for the s 18A and s 18B routes.
+- `Section19ARegulationScopeFacts.responsibleMinisterIdentity` identifies the Minister responsible for the s 19A(2) reporting route.
+- The qualification links carry their own identity token and require equality with the operation-record token, in addition to the appropriate statutory office qualification.
+- Positive same-token fixtures and three negative mismatched-token fixtures cover the Justice Director-General, a departmental Director-General, and the Minister. The existing five-office s 18B qualification matrix and route fixtures remain intact.
+
+Implementation commits: `3344f409de1d17c26d364f8eaa966f066eaf7f50` (typed operation-side identity fields), `d8eba9e4fed3603b10d87d90cb76e0eaf13e0166` (verification fixtures), `a050a2739dff7e2e64624095dc3fcc14c9695b4f` (positive and mismatch regressions), and `7711ca09a51992ee298f16102bf30eb479d050dd` (corrected theorem projections). Exact-head Lean workflow [51274494185](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51274494185) passed the pinned toolchain, whitespace check, proof-hole scan, Lake resolution, full aggregate build and executable model inventory. Earlier intermediate runs exposed incorrect conjunction projections; those were corrected before this exact-head pass.
+
+**Disposition:** F-04 is partially mitigated for the s 19A actor links. It is not globally closed: identity-token provenance, dated office appointment evidence, and any remaining actor-identity assumptions elsewhere still require review. F-02 semantic-vacuity, F-03 assumption/evidence separation, F-05 calendar arithmetic, A1/A5 source reconciliation, delegated-instrument completeness and independent legal review remain open.
