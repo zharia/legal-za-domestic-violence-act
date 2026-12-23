@@ -111,7 +111,7 @@ The section 1 term “Director-General” has a narrower office identity: Direct
 
 **Verification:** the office-holder identity conversion and mismatch regressions passed in [run 51274494185](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51274494185). The corrected scope-conditioned predicates, all-five departmental fixtures and full executable inventory passed exact-head CI in [run 51275146377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51275146377). Later aggregate Lean run [51321763182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51321763182) also passed on `2e76b8a09c65bf616eb10847f75788f950faef8a`; subsequent commits through current main changed only assistant-site files.
 
-**Boundary:** the correlation values are model-level identifiers, not real-world identity authentication or appointment evidence. No actual Ministerial or departmental submission, failure report or later Parliament-determined interval is inferred. C6 remains open for primary parliamentary records. A5 remains partial; other candidate Minister uses (including ss 5B(9), 9(3)(i) and 19(1)) still require their own source-to-consumer dispositions.
+**Boundary:** the correlation values are model-level identifiers, not real-world identity authentication or appointment evidence. No actual Ministerial or departmental submission, failure report or later Parliament-determined interval is inferred. C6 remains open for primary parliamentary records. The remaining Minister literal-use candidates in ss 5B(9), 9(3)(b)(i) and 19(1) are now connected to bounded model links below; A5 remains partial for the full 52-term semantic reconciliation, incorporated-definition version intervals and historical versions.
 
 ## Minister — section 18(2) consultation actor — 23 December 2026
 
@@ -155,3 +155,14 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
 **Residual uses:** this link does not close the separate SAPS-member roles in s 8(4)–(5), s 9 or other provisions. Actual SAPS membership and the handover identity remain evidence inputs.
+
+
+## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
+
+- **Section 5B(9):** `Section5BMinisterialTariffDefinitionLink` in `Instruments.lean` connects the R.3281 tariff notice to `MinisterQualification` / `IsDvaMinister`, the effective-dated portfolio on the notice date, same Minister/issuer identity, Gazette publication, an explicit reasonableness assessment and the three-event tariff schedule. Reasonableness is not inferred merely from the gazetted amount.
+- **Section 9(3)(b)(i):** `Section9MinisterWeaponValueDefinitionLink` connects the R.3283 R200 determination to the defined Minister, the same determination-issuer identity, the effective-dated portfolio and Gazette publication. The court's opinion that the weapon's value is below the threshold remains separate; the other forfeiture grounds remain independent.
+- **Section 19(1):** `Section19MinisterRegulationDefinitionLink` links the regulation-maker to the defined Minister and effective-dated portfolio only where the discretionary power is exercised. The predicate does not require regulations to be made. Section 19(2) prior parliamentary submission and finance consultation remain separate.
+
+Regressions cover qualified/unqualified actors, identity and portfolio mismatch, Gazette-publication failures, the R.3281 schedule, R.3283 amount/date, the s 19(1) no-exercise boundary and a post-transfer 2026 portfolio. Exact-head Lean CI passed in [run 51329010095](https://github.com/zharia/legal-za-domestic-violence-act) for code head `37e6dbba206b778e022883c98a75bb264b716258`: pinned toolchain, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory. The inventory reported 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations, 43 forms, 25 external dependencies, three R.3281 tariff events and the R200 R.3283 threshold.
+
+**Boundary:** identity values are model correlation tokens, not real-world authentication. R.3281/R.3283 currency searches are bounded. The s 19(1) link does not prove that any particular regulation was made. A5 remains partial.

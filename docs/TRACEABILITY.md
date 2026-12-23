@@ -1614,3 +1614,14 @@ The section 2A functionary reporting duty and section 2B residual adult-reportin
 | s 1(1) “member of the South African Police Service”; s 8(6) | Act 14 of 2021 s 14(c), GG 45824 printed pp. 48–50; effective 14 April 2023. `SAPSMemberQualification` / `IsDvaSAPSMember` in `Definitions.lean`; `Section8ComplainantInformationFacts`, `Section8SAPSMemberDefinitionLink` and `Section8SAPSMemberDefinitionLinkedCompliant` in `ProtectionOrders.lean`. | Where the warrant is handed to a SAPS member, the qualification must satisfy the section 1/SAPS Act route and match the handover identity. The gate does not depend on whether a simultaneous charge is applicable. Regressions reject unqualified member, identity mismatch and missing identity; the no-handover boundary passes. Exact-head CI passed in run 51328278670. |
 
 The link is confined to the s 8(6) recipient of the warrant. The s 8(4) arrest/notice and s 8(5) harm-assessment actors, s 9 seizure actor and other member-of-SAPS references remain separate A5 consumers.
+
+
+## Section 1 Minister — ss 5B(9), 9(3)(b)(i) and 19(1) traceability — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “Minister”; s 5B(9) | R.3281, GG 48419 (14 Apr 2023), dated 31 Mar 2023; `Section5BMinisterialTariffDefinitionLink` in `Instruments.lean`. | Qualification, same notice-issuer identity, effective-dated portfolio, Gazette publication, explicit reasonableness input and exact three-event schedule. |
+| s 1(1) “Minister”; s 9(3)(b)(i) | R.3283, GG 48419 (14 Apr 2023), dated 31 Mar 2023; `Section9MinisterWeaponValueDefinitionLink` in `Instruments.lean`. | Qualification, same determination-issuer identity, effective-dated portfolio, Gazette publication and R200 determination. Court's below-threshold opinion remains separate. |
+| s 1(1) “Minister”; s 19(1) | `Section19MinisterRegulationDefinitionLink` / `Section19MinisterialRegulationMakerFacts` in `Instruments.lean`. | Qualification, same maker identity and effective-dated portfolio apply only if the discretionary power is exercised. Section 19(2) remains separate. |
+
+Exact-head Lean CI passed in run 51329010095 for code head `37e6dbba206b778e022883c98a75bb264b716258`. Identity tokens correlate model records; they do not authenticate a real-world office-holder or prove that a notice/regulation was issued.

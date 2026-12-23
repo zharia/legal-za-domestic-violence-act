@@ -25,3 +25,12 @@ Sources:
 ## Closure status
 
 The source amount, date, statutory trigger and non-automatic forfeiture semantics are represented and tested. C10's instrument/model increment is complete. Recheck currency during future Gazette audits; independent legal review and exhaustive external Firearms Control Act interfaces remain global outstanding matters.
+
+
+## Section 1 Minister determination-issuer link — 23 December 2026
+
+The s 9(3)(b)(i) actor use is connected to the section 1 definition through `Section9MinisterWeaponValueDefinitionLink` in `DomesticViolence/Instruments.lean`. The link ties the R.3283 R200 determination to `MinisterQualification` / `IsDvaMinister`, the same Minister/determination-issuer identity, the portfolio effective on the determination date and Gazette publication.
+
+The determination is not conflated with the court's separate opinion that the weapon's value is below R200. The strict inequality and the two independent alternative forfeiture grounds remain in the existing disposition model.
+
+Positive and negative regressions cover a qualified Minister, unqualified office-holder, identity mismatch and absent Gazette publication. Exact-head Lean CI passed in [run 51329010095](https://github.com/zharia/legal-za-domestic-violence-act) for code head `37e6dbba206b778e022883c98a75bb264b716258`. Identity values are model correlation tokens, not real-world authentication.

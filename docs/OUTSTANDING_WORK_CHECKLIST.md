@@ -810,6 +810,19 @@ Positive, negative and boundary regressions cover a qualified same-identity Mini
 
 This closes only the section 1 Minister-to-s 18(2) consultation actor link. It does not establish that a particular consultation occurred or that the Part 28 directive text and official tabling record have been obtained. C7 remains open for those records; A5 remains partial.
 
+
+### A5 — Section 5B(9), 9(3)(b)(i) and 19(1) Minister definition-use links
+
+**DVA anchors:** s 1(1) “Minister”; s 5B(9); s 9(3)(b)(i); s 19(1). R.3281 and R.3283 are recorded in GG 48419, published 14 April 2023, and are dated 31 March 2023.
+
+- `Section5BMinisterialTariffDefinitionLink` connects R.3281 to the defined Minister, same notice-issuer identity, effective-dated portfolio, Gazette publication, explicit tariff-reasonableness assessment and three-event schedule.
+- `Section9MinisterWeaponValueDefinitionLink` connects R.3283's R200 determination to the defined Minister, same issuer identity, effective-dated portfolio and Gazette publication. The court's below-threshold opinion remains separate.
+- `Section19MinisterRegulationDefinitionLink` qualifies the regulation-maker only where the discretionary s 19(1) power is exercised. Section 19(2) prior submission and finance consultation remain separate.
+
+Regressions reject unqualified actors, identity/portfolio mismatch and missing Gazette publication; they preserve the s 19(1) no-exercise boundary. Exact-head Lean CI passed in [run 51329010095](https://github.com/zharia/legal-za-domestic-violence-act) for code head `37e6dbba206b778e022883c98a75bb264b716258`, including the full build and executable inventory.
+
+**Boundary:** identity tokens do not authenticate real-world identity. The link does not prove that a particular regulation was made or that s 19(2) was satisfied. A5 remains partial.
+
 ### A5 — Section 19A(2) Ministerial regulation-reporting link
 
 The s 19A(2) regulation model now represents the conditional initial failure-and-reasons report and subsequent reports at intervals Parliament determines. Section19ARegulationReportingDefinitionLink connects the responsible reporting Minister to the section 1 Minister qualification and explicit same-person correspondence. The compliance duty remains conditional on regulations being necessary or required for proper implementation and administration; it does not assume every regulation-making power must be exercised.

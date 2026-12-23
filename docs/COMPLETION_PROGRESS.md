@@ -4412,3 +4412,18 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **CI reconciliation:** intermediate runs 51327567655 and 51327846667/51327897662/51328024537 failed on transient competing/duplicate Reporting and Verification blocks. The final mainline cleanup removed the redundant malformed test block and duplicate import while retaining the single typed recipient-link implementation and its regressions. The current exact-head run 51328278670 is green.
 
 **Boundary:** this closes s 8(6) only. The s 8(4)–(5) SAPS-member actors, s 9 seizure actor and other defined-term consumers remain open. A5 remains partial.
+
+
+## A5 — Remaining Minister definition-use consumers: ss 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
+
+**Source anchors:** DVA s 1(1) “Minister”; s 5B(9); s 9(3)(b)(i); s 19(1). Existing source audits were reused: R.3281 and R.3283, both in GG 48419 (14 April 2023) and dated 31 March 2023. No new Gazette transcription or image-inspection pass was undertaken.
+
+**Implementation:** `Section5BMinisterialTariffDefinitionLink`, `Section9MinisterWeaponValueDefinitionLink` and `Section19MinisterRegulationDefinitionLink` were added to `DomesticViolence/Instruments.lean`. The first two require the section 1 Minister qualification, same issuer identity, Gazette publication and the effective-dated ministerial portfolio. The tariff model retains an explicit reasonableness assessment; the weapon threshold model keeps the court's below-threshold opinion separate. The section 19(1) maker link activates only when the discretionary power is exercised and preserves the s 19(1) no-exercise boundary. Section 19(2) prior parliamentary submission and finance consultation remain separate.
+
+**Regressions:** qualified/unqualified Minister; issuer/maker identity mismatch; effective-date portfolio mismatch; absent Gazette publication; R.3281 three-event schedule; R.3283 R200 amount/date; s 19(1) no-exercise boundary; post-transfer portfolio case.
+
+**CI history:** run [51328759645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51328759645) passed the full aggregate build but failed executable-inventory compilation because the new `Section19RegulationMakingFacts` name collided with an existing type in `Offences.lean`. Renamed the new type to `Section19MinisterialRegulationMakerFacts`; no legal condition was weakened. Exact-head run [51329010095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51329010095) passed all configured gates: pinned Lean, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory. Inventory: 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations, 43 forms, 25 external dependencies, three R.3281 tariff events and R200 R.3283 threshold.
+
+**Related audit correction:** the apparent s 2A/s 2B social-worker/SAPS-member recipient gap was already implemented by `ReportRecipientDefinitionLink` and had exact-head pass in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51327129600). A duplicate attempt was removed; the pre-existing model was restored, and cleanup head `7bc156a96a2e4e876d9d879b903f2c2e7435893c` passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51328278670). No duplicate recipient model remains.
+
+**Boundary:** identity tokens are model correlations, not proof of actual identity or appointment. The R.3281/R.3283 source-currency checks are bounded. The s 19(1) link does not establish that any particular regulation was made. A5 remains partial.

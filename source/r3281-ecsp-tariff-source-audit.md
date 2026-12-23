@@ -33,3 +33,10 @@ Source index: https://www.justice.gov.za/legislation/notices/notice2023.html
 ## Closure status
 
 The instrument's three events, amounts, VAT treatment, publication/effective date and statutory payer/refund framework are now formally represented and source-linked. C9's instrument/model increment is complete. Recheck tariff currency during future Gazette audits; independent legal review and exhaustive scenario coverage remain part of the global release gate.
+
+
+## Section 1 Minister issuer-definition link — 23 December 2026
+
+The s 5B(9) actor use is connected to the section 1 definition through `Section5BMinisterialTariffDefinitionLink` in `DomesticViolence/Instruments.lean`. The link requires `MinisterQualification` / `IsDvaMinister`, the same identity for the represented Minister and notice issuer, the ministerial portfolio effective on the notice date, Gazette publication, an explicit reasonable-tariff assessment and the R.3281 three-event schedule. Reasonableness is not inferred merely from the R150 amount or publication.
+
+Positive and negative regressions cover the qualified Minister, unqualified office-holder and identity mismatch. Exact-head Lean CI passed in [run 51329010095](https://github.com/zharia/legal-za-domestic-violence-act) for code head `37e6dbba206b778e022883c98a75bb264b716258`. Identity values are model correlation tokens, not real-world authentication.
