@@ -51,15 +51,31 @@ def Section5BServiceLinkedCancellationPermitted
     Section5BCancellationPermitted f.responseTiming
 
 /-- Direct prescribed service starts the response clock once actually effected. -/
-example (f : Section5BDirectionServiceCompletion)
-    (h : Section5BDirectionServed f) :
-    f.directionService.prescribedDirectionIssued ∧
-      f.directionService.servedInPrescribedManner := by
-  rcases h with ⟨_, issued, route⟩
-  exact ⟨issued, route.elim (fun h => h.2) (False.elim ∘
-    (fun h => h.1 (by
-      intro hc
-      exact h.1 hc)))⟩
+example :
+    Section5BDirectionServed
+      { directionService := {
+          prescribedDirectionIssued := True
+          providerCanBeServedInPrescribedManner := True
+          servedInPrescribedManner := True
+          courtOrdersAlternativeService := False
+          alternativeServiceFormSpecifiedByCourt := False }
+        courtSatisfiedPrescribedServiceCannotBeEffected := False
+        alternativeServiceEffected := False } := by
+  simp [Section5BDirectionServed, Section5BDirectionServiceCompliant]
+
+/-- A direction that is issued but not actually served does not start the
+response clock, even where prescribed service was available. -/
+example :
+    ¬ Section5BDirectionServed
+      { directionService := {
+          prescribedDirectionIssued := True
+          providerCanBeServedInPrescribedManner := True
+          servedInPrescribedManner := False
+          courtOrdersAlternativeService := False
+          alternativeServiceFormSpecifiedByCourt := False }
+        courtSatisfiedPrescribedServiceCannotBeEffected := False
+        alternativeServiceEffected := False } := by
+  simp [Section5BDirectionServed, Section5BDirectionServiceCompliant]
 
 /-- A merely issued but unserved direction cannot start the five-day clock. -/
 example (f : Section5BServiceLinkedResponse)
