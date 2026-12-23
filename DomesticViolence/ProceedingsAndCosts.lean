@@ -311,6 +311,10 @@ costs order against the respondent. The four statutory heads define its
 scope; an individual head is included when costs under that head were
 incurred. This avoids treating every listed kind of cost as necessarily
 incurred in every case. -/
+/-- The s 5B(6) and s 5B(7) field names below preserve the literal
+cross-references enacted in DVA s 15(2). The source audit records an apparent
+internal numbering mismatch with the subject matter of s 5B(6) and (7);
+the model deliberately does not silently transpose or reinterpret them. -/
 structure Section15MandatoryFinalOrderCosts where
   finalProtectionOrderIssued : Prop
   costsOrderAgainstRespondent : Prop
