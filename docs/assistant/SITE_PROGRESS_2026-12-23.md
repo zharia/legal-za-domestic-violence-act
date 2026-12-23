@@ -587,3 +587,8 @@ The 19A browser acceptance test now opens the provision and checks the version i
 The site corpus now models DVA s 6A as an insertion under Act 14 of 2021 s 12, with no effective-from date and no commencement event. Its source record separates the identified enactment operation from the 2024 secondary transcription. The provision reader explicitly shows that Proclamation R.117/2023 excluded s 6A, and that the bounded later official-source search did not locate a commencement proclamation; the negative search is not represented as proof none exists. The consolidated transcription remains the text basis and is explicitly identified as not yet subject to provision-specific exact Gazette collation. Repository development or administrator recruitment is not treated as commencement.
 
 Added corpus and Chromium acceptance tests requiring the s 6A record to remain enacted-but-not-commenced, with an unknown effective-from boundary and no commencement event. This is a status/provenance safeguard, not a legal opinion or certification of the absence of a later proclamation.
+
+
+### Section 6A benchmark alignment
+
+The first corpus validation after replacing the s 6A comparison record exposed a stale exact-reference benchmark expectation that still named the former comparison-record ID. Updated `assistant/search/benchmark.json` to expect the new enacted-but-not-commenced version ID. The corpus-integrity and section 6A-specific validation tests had passed in that run; the failure was isolated to the benchmark's expected identifier. The corrected benchmark is awaiting the next CI run.
