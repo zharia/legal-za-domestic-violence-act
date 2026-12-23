@@ -920,21 +920,23 @@ inductive Section13FeeBeneficiary
 structure Section13ServiceFeeAssistanceFacts where
   beneficiary : Section13FeeBeneficiary
   serviceUnderAct : Prop
+  serviceFeeCharged : Prop
   beneficiaryLacksMeans : Prop
   stateBearsServiceFee : Prop
 
 def Section13StateFeeBearingRequired
     (f : Section13ServiceFeeAssistanceFacts) : Prop :=
-  (f.serviceUnderAct ∧ f.beneficiaryLacksMeans) →
+  (f.serviceUnderAct ∧ f.serviceFeeCharged ∧ f.beneficiaryLacksMeans) →
     f.stateBearsServiceFee
 
 theorem section13_state_must_bear_fee_when_triggered
     (f : Section13ServiceFeeAssistanceFacts)
     (h : Section13StateFeeBearingRequired f)
     (hService : f.serviceUnderAct)
+    (hFeeCharged : f.serviceFeeCharged)
     (hNoMeans : f.beneficiaryLacksMeans) :
     f.stateBearsServiceFee :=
-  h ⟨hService, hNoMeans⟩
+  h ⟨hService, hFeeCharged, hNoMeans⟩
 
 /-- The prescribed regulatory scheme's party-class coverage must correspond
 to the class of the person receiving the service. -/
@@ -949,7 +951,8 @@ def Section13FeeAssistanceOperationallyCompliant
     (scheme : Section13FinancialAssistanceScheme)
     (facts : Section13ServiceFeeAssistanceFacts) : Prop :=
   Section13FinancialAssistanceProvisionRequired scheme ∧
-    (facts.serviceUnderAct ∧ facts.beneficiaryLacksMeans →
+    (facts.serviceUnderAct ∧ facts.serviceFeeCharged ∧
+      facts.beneficiaryLacksMeans →
       (Section13FeeAssistanceSchemeCovers scheme facts ∧
         Section13StateFeeBearingRequired facts))
 
