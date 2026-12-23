@@ -719,7 +719,7 @@ These context-specific rules prevent repeated labels from being collapsed into o
 ## 5. Remaining B1 work
 
 1. Validate every candidate parent/child path against the promulgated Act/amending instruments and the A1 version register; the hierarchy is still generated from a secondary comparison transcription.
-2. Add the Preamble's unnumbered recital/purpose clauses and the Schedule's table rows as explicit source units (see `b1-preamble-and-schedule-source-units-2026-12-23.md`).
+2. Validate the Preamble and Schedule source-unit supplement against the primary Gazette and reconcile any remaining row/locator variance; those units have now been explicitly identified in `b1-preamble-and-schedule-source-units-2026-12-23.md`.
 3. Reconcile each unit with legal-effect class, actors, triggers, thresholds, exceptions, discretions, deadlines and consequences.
 4. Link each confirmed unit to its Lean declaration(s), positive/negative/boundary tests, unresolved assumptions, reviewer and exact-head CI.
 5. Reconcile the 93 ActRule entries to one or more confirmed source units and identify any unit with no corresponding semantic model.
@@ -732,3 +732,8 @@ This register supplies provisional nested-parent candidates, 52 definition paren
 ## Source-line refresh after Preamble marginal line-number correction — 23 December 2026
 
 The original Act Gazette page image shows that the standalone “S” previously present between the Preamble regard clause and purpose clause was the marginal line number 5 in the side column, not statutory text. The working transcription now omits that artefact. All source-line IDs in this register were regenerated against the corrected 2,228-line transcription; Preamble and Schedule line references are updated in `b1-preamble-and-schedule-source-units-2026-12-23.md`.
+
+
+## Preamble and Schedule structural supplement — 23 December 2026
+
+The previously unnumbered units are now separately registered: long title, six Preamble recognitions, two constitutional regards, four international regards, three purposes, enacting formula, Arrangement of Sections index, four Schedule parent enactment rows and five operative amendment limbs. See `b1-preamble-and-schedule-source-units-2026-12-23.md`. The supplement maps the Preamble inventories to `Preamble.lean` and the five Schedule amendment limbs to their typed facts/predicates and Verification examples. These are candidate source/semantic anchors; Gazette validation and legal-effect review remain open.
