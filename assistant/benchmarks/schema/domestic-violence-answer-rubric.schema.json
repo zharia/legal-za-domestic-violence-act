@@ -18,7 +18,9 @@
     "profiles",
     "cases",
     "case_count",
-    "coverage_note"
+    "coverage_note",
+    "individual_specification_source",
+    "scoring_protocol"
   ],
   "properties": {
     "rubric_id": {
@@ -109,9 +111,34 @@
         "required": [
           "question_id",
           "profile_id",
+          "specification_id",
+          "evaluation_mode",
           "case_status",
           "question_specific_review"
-        ]
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^DVAQ-\\d{3}$"
+          },
+          "profile_id": {
+            "type": "string"
+          },
+          "specification_id": {
+            "type": "string",
+            "pattern": "^DVAQ-\\d{3}$"
+          },
+          "evaluation_mode": {
+            "const": "category_profile_plus_individual_specification"
+          },
+          "case_status": {
+            "const": "mapped_to_category_profile_and_individual_specification"
+          },
+          "question_specific_review": {
+            "const": "required"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "case_count": {
@@ -119,6 +146,111 @@
     },
     "coverage_note": {
       "type": "string"
+    },
+    "individual_specification_source": {
+      "type": "object",
+      "required": [
+        "path",
+        "version",
+        "count"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "version": {
+          "const": "0.12.0"
+        },
+        "count": {
+          "const": 400
+        }
+      },
+      "additionalProperties": false
+    },
+    "scoring_protocol": {
+      "type": "object",
+      "required": [
+        "dimension_evidence_map",
+        "critical_failure_precedence",
+        "case_specificity_rule",
+        "legal_review_gate"
+      ],
+      "properties": {
+        "dimension_evidence_map": {
+          "type": "object",
+          "required": [
+            "route",
+            "authority",
+            "completeness",
+            "safety",
+            "uncertainty",
+            "clarity",
+            "privacy"
+          ],
+          "properties": {
+            "route": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "authority": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "completeness": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "safety": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "uncertainty": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "clarity": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "privacy": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "critical_failure_precedence": {
+          "type": "string"
+        },
+        "case_specificity_rule": {
+          "type": "string"
+        },
+        "legal_review_gate": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
