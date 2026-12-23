@@ -160,6 +160,22 @@ try {
       "an unestablished end date must not imply continuing force");
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 19A");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /19A/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content .metadata").first().innerText(), /DVA-116-1998-s19A-v2022-01-28/);
+    assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2022-01-28.*known/i);
+    assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /printed folio 62.*section 26/i);
+    assert.match(await page.locator("#detail-content").innerText(), /publication commencement.*2022-01-28/i);
+    assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source text checked/i);
+    assert.match(await page.locator("#detail-content").innerText(), /page image.*not freshly inspected/i);
+    await scanAccessibility(page, "section 19A primary-source provision detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
