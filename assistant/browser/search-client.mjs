@@ -151,11 +151,11 @@ export async function createSearchClient(corpus, index) {
       if (typeof provisionId !== "string" || !provisionId) throw new TypeError("provision_id must be a non-empty string");
       const provision = provisions.get(provisionId);
       if (!provision) throw new RangeError(`unknown provision_id: ${provisionId}`);
-      const sourceIds = new Set(provision.source_ids);
+      const sourcesById = new Map(corpus.sources.map((source) => [source.id, source]));
       return {
         corpus_version: corpus.corpus_version,
         provision: structuredClone(provision),
-        sources: corpus.sources.filter((source) => sourceIds.has(source.id)).map((source) => structuredClone(source)),
+        sources: provision.source_ids.map((sourceId) => structuredClone(sourcesById.get(sourceId))),
         legal_events: corpus.legal_events.filter((event) => event.provision_id === provisionId).map((event) => structuredClone(event)),
       };
     },
