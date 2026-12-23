@@ -206,4 +206,82 @@ def Section19RegulationMakingCompliant
       (f.mayResultInStateExpenditure →
         f.financeCabinetMemberConsulted))
 
+
+
+/-! ## Section 17(1)(d) — version-sensitive document routes
+
+The 2021 replacement was effective from 14 April 2023 and confined the
+document route to an affidavit under s 8(4)(a). Act 15 of 2023 s 19 added
+the declaration relating to any application under the Act, effective on
+publication on 3 April 2024. This temporal interface deliberately starts
+at the 2021 replacement; it does not purport to restate the original
+pre-14-April-2023 paragraph. -/
+
+def LegalDateBefore (left right : LegalDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+def LegalDateOnOrAfter (date boundary : LegalDate) : Prop :=
+  ¬ LegalDateBefore date boundary
+
+structure Section17FalseStatementVersionedFacts where
+  conductDate : LegalDate
+  affidavitUnderSection8_4_a : Prop
+  declarationRelatingToAnyActApplication : Prop
+  falseInMaterialRespect : Prop
+  madeWilfully : Prop
+
+def Section17FalseStatementVersionedOffenceCommitted
+    (f : Section17FalseStatementVersionedFacts) : Prop :=
+  LegalDateOnOrAfter f.conductDate ⟨2023,4,14⟩ ∧
+    (f.affidavitUnderSection8_4_a ∨
+      (LegalDateOnOrAfter f.conductDate ⟨2024,4,3⟩ ∧
+        f.declarationRelatingToAnyActApplication)) ∧
+    f.falseInMaterialRespect ∧ f.madeWilfully
+
+theorem section17_1_d_act14_version_affidavit_route
+    (f : Section17FalseStatementVersionedFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hAffidavit : f.affidavitUnderSection8_4_a)
+    (hFalse : f.falseInMaterialRespect)
+    (hWilful : f.madeWilfully) :
+    Section17FalseStatementVersionedOffenceCommitted f := by
+  subst f.conductDate
+  exact ⟨by simp [LegalDateOnOrAfter, LegalDateBefore],
+    Or.inl hAffidavit, hFalse, hWilful⟩
+
+theorem section17_1_d_declaration_not_backdated_before_act15
+    (f : Section17FalseStatementVersionedFacts)
+    (hDate : f.conductDate = ⟨2024,4,2⟩)
+    (hNoAffidavit : ¬ f.affidavitUnderSection8_4_a)
+    (hDeclaration : f.declarationRelatingToAnyActApplication) :
+    ¬ Section17FalseStatementVersionedOffenceCommitted f := by
+  subst f.conductDate
+  intro h
+  rcases h.2.1 with hAffidavit | hDeclarationDate
+  · exact hNoAffidavit hAffidavit
+  · exact hDeclarationDate (by
+      simp [LegalDateOnOrAfter, LegalDateBefore])
+
+theorem section17_1_d_act15_declaration_route
+    (f : Section17FalseStatementVersionedFacts)
+    (hDate : f.conductDate = ⟨2024,4,3⟩)
+    (hDeclaration : f.declarationRelatingToAnyActApplication)
+    (hFalse : f.falseInMaterialRespect)
+    (hWilful : f.madeWilfully) :
+    Section17FalseStatementVersionedOffenceCommitted f := by
+  subst f.conductDate
+  exact ⟨by simp [LegalDateOnOrAfter, LegalDateBefore],
+    Or.inr ⟨by simp [LegalDateOnOrAfter, LegalDateBefore], hDeclaration⟩,
+    hFalse, hWilful⟩
+
+theorem section17_1_d_temporal_model_does_not_restate_pre_act14_version
+    (f : Section17FalseStatementVersionedFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩) :
+    ¬ Section17FalseStatementVersionedOffenceCommitted f := by
+  subst f.conductDate
+  intro h
+  exact h.1 (by simp [LegalDateOnOrAfter, LegalDateBefore])
+
 end DomesticViolenceAct
