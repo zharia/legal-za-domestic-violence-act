@@ -41,6 +41,30 @@ test("keyword-only harassment searches remain statutory search, not a falsely pe
   assert.equal(buildLegalGuidance("section 4 application", corpus), null);
 });
 
+
+test("domestic-violence definition question explains conduct, harm and relationship elements", () => {
+  const answer = buildLegalGuidance("What counts as domestic violence?", corpus);
+  assert.ok(answer);
+  assert.equal(answer.id, "domestic-violence-definition");
+  assert.equal(answer.sections.length, 3);
+  assert.deepEqual(answer.evidence.map(item => item.logical_id), ["DVA-116-1998-s1", "DVA-116-1998-s4"]);
+  assert.match(answer.sections[0].body.join(" "), /economic abuse/i);
+  assert.match(answer.sections[1].body.join(" "), /reasonable belief/i);
+  assert.match(answer.sections[2].body.join(" "), /domestic relationship/i);
+  assert.equal(answer.missingEvidence.length, 0);
+});
+
+test("protection-order terms question maps discretionary court powers to sections 7 and 9", () => {
+  const answer = buildLegalGuidance("What can a protection order include?", corpus);
+  assert.ok(answer);
+  assert.equal(answer.id, "protection-order-terms");
+  assert.equal(answer.sections.length, 3);
+  assert.ok(answer.evidence.some(item => item.logical_id === "DVA-116-1998-s7"));
+  assert.ok(answer.missingEvidence.includes("DVA-116-1998-s9"));
+  assert.match(answer.sections[0].body.join(" "), /committing or attempting domestic violence/i);
+  assert.match(answer.sections[2].body.join(" "), /not automatic terms/i);
+});
+
 test("missing corpus provisions are reported rather than fabricated", () => {
   const partial = { provisions: corpus.provisions.filter(item => item.logical_id !== "DVA-116-1998-s5") };
   const answer = buildLegalGuidance("What can I do if someone is harassing me?", partial);
