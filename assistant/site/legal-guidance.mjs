@@ -95,6 +95,35 @@ const ROUTES = [{
   ],
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
 }, {
+  id: "court-jurisdiction",
+  matches: /\b(?:(?:which|what) court (?:can i apply to|has jurisdiction)|where can i apply for (?:a )?protection order|do i have to apply where (?:the )?respondent lives)\b/i,
+  title: "Which court can I apply to?",
+  introduction: "Section 12 gives several possible territorial connections for a protection-order application. You are not confined to a court near the respondent, and the Act does not require a minimum period of residence for the residence-based connections it lists.",
+  sections: [
+    {
+      title: "1. A court may have jurisdiction through either party or the events",
+      body: [
+        "Section 12(1) gives jurisdiction to a court in an area where the complainant permanently or temporarily resides, studies, carries on business or is employed; where the respondent does any of those things; or where the cause of action arose.",
+        "The statutory options are alternatives. The appropriate court therefore depends on the connection between the area and the complainant, respondent or events."
+      ],
+      provisions: ["DVA-116-1998-s12"]
+    },
+    {
+      title: "2. No minimum residence period is required",
+      body: [
+        "Section 12(2) expressly says that no specific minimum period is required in relation to the residence or other personal connections in section 12(1)(a) and (b).",
+        "A protection order granted under the Act is enforceable throughout South Africa under section 12(3)."
+      ],
+      provisions: ["DVA-116-1998-s12"]
+    }
+  ],
+  nextSteps: [
+    "Identify the areas where you or the respondent live, work, study or carry on business, and where the relevant events occurred.",
+    "Ask the clerk of a court in one of those areas to confirm its jurisdiction and assist with the section 4 application process.",
+    "If you have moved recently, explain that fact; section 12(2) does not impose a minimum residence period for the listed connections."
+  ],
+  qualification: "This is a general explanation of the territorial-jurisdiction provisions, not a determination that a particular court has jurisdiction on your facts. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the appropriate court and current procedure with the clerk or a South African legal practitioner."
+}, {
   id: "domestic-violence-definition",
   matches: /\b(?:what (?:counts as|is) domestic violence|define domestic violence|meaning of domestic violence|examples of domestic violence)\b/i,
   title: "What counts as domestic violence?",
