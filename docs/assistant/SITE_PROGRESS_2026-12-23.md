@@ -862,3 +862,8 @@ Section 5 is now represented by the complete Act 14 of 2021 s 9 substitution, ef
 ### Section 8(6) browser assertion tightened
 
 The browser acceptance assertion used a broad negative phrase search over the rendered text, which proved brittle despite the corpus text being correct. It now checks the complete normalized subsection wording against the audited transcription, directly proving the phrase is “lay a charge” and not an expanded paraphrase. The corpus validation run passed; Pages browser acceptance is being rerun against this exact wording check.
+
+
+### Exact provision-reference resolution — 23 December 2026
+
+The Python and browser-native search clients now parse full subsection references (including nested paragraph references) rather than truncating them to the parent section. Exact subsection matches are resolved against provision-path labels; whole-section references resolve through the logical provision identifier. Regression coverage exercises section 8 and subsections 8(2), 8(4), 8(5), 10(3), 11, 11(2), and 17(1)(d) in both runtimes. The benchmark corpus includes exact-reference cases for the new section 8 version records. These changes preserve deterministic ranking and avoid treating a subsection citation as a broad lexical query.
