@@ -592,3 +592,10 @@ Added corpus and Chromium acceptance tests requiring the s 6A record to remain e
 ### Section 6A benchmark alignment
 
 The first corpus validation after replacing the s 6A comparison record exposed a stale exact-reference benchmark expectation that still named the former comparison-record ID. Updated `assistant/search/benchmark.json` to expect the new enacted-but-not-commenced version ID. The corpus-integrity and section 6A-specific validation tests had passed in that run; the failure was isolated to the benchmark's expected identifier. The corrected benchmark is awaiting the next CI run.
+
+
+## Section 4A primary-source version added — 23 December 2026
+
+DVA s 4A is now represented as `DVA-116-1998-s4A-v2023-04-14`, an insertion under Act 14 of 2021 s 8, with commencement on 14 April 2023 under Proclamation R.117 of 2023. The provision-specific source record points to the exact Gazette collation for printed pp. 24 and 26, whose review records visual inspection of both page images and no textual discrepancy. The site links the amending Act as insertion authority and the proclamation as commencement authority; the secondary consolidation remains comparison evidence. Added corpus and Chromium acceptance coverage for the version, source review, locator and commencement event.
+
+This is a bounded, fully source-collated inserted section. It does not certify later amendment history or independent legal review.
