@@ -107,3 +107,12 @@ The Domestic Violence Act may be described as fully formalised only when every o
 ### Consolidation follow-through (23 December 2026)
 
 The first collision fix exposed a second design issue: the older, broad section 21 savings abstraction in `Offences.lean` duplicated the newer typed transition model. The older structure and predicate were removed; the regression now exercises the typed transition model. The resulting code commits are `c033adae3511ee08959b0ab7e5e4d058ef2d1524` and `d0f8884816f36e0e05b8e25ab0433ed01108f03d`. This is a semantic consolidation, not merely a renamed duplicate. The exact-head Lean workflow `51392034655` was queued for `d0f8884816f36e0e05b8e25ab0433ed01108f03d`; its result remains pending. Earlier run `51391861428` was still executing the intermediate rename-only revision when this update was made and is not the acceptance run for the consolidated code.
+
+
+## Subsequent execution — B1/B2 worklists and Schedule inventory (23 December 2026)
+
+The exact-head CI for the section 21 semantic consolidation subsequently completed successfully: run [51392034655](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51392034655), including the executable model inventory. This supersedes the earlier “queued/pending” status recorded above for that code head.
+
+Two new worklists were created: `source/b1-source-unit-locator-ledger-2026-12-23.md` contains 624 extracted structural rows (35 provision headings plus 589 parenthesised-label candidates) from the 3 April 2024 comparison transcription; `source/b2-actrule-93-row-crosswalk-2026-12-23.md` contains stable IDs and anchors for all 93 descriptive `ActRule` rows. Every B1 row remains Unassessed and every B2 row remains catalogue-only pending semantic mapping. The B1 extraction is not a primary-source paragraph audit and does not yet reconstruct nested hierarchy.
+
+The Schedule inventory was clarified to five provision-level amendment targets across four amended enactments. Added a Lean distinctness theorem and Verification examples. Commits: `cd5e5e56d9acee800526e91675089c36ddd6b39d` and `14b31d939c45419f21c35f1c35ce2996857ad6f3`. A new exact-head CI run is required before this increment is considered verified.
