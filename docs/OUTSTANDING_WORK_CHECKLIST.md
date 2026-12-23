@@ -1452,3 +1452,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **Original Preamble OCR artefact corrected (23 Dec 2026):** removed a stray “S” that was the marginal line number 5, confirmed against the original Gazette page image. No Preamble words were removed. The B1 line locators were regenerated after the one-line correction.
+
+
+**B1 Preamble/Schedule supplement (23 Dec 2026):** explicit units are now registered for the long title, 6/2/4/3 Preamble inventories, enacting formula, Arrangement of Sections and all four Schedule parent rows/five amendment limbs. See `source/b1-preamble-and-schedule-source-units-2026-12-23.md`. Also removed a stray “S” that the original Gazette image shows to be marginal line number 5, not statutory text; B1 source locators were regenerated. Structural identification is advanced; Gazette/legal-effect validation remains open.
