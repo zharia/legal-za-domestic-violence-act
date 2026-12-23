@@ -368,6 +368,12 @@ try {
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Offences/i);
     await scanAccessibility(page, "protection-order breach answer");
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What happens when a respondent breaches a protection order?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /protection order is breached/i);
+    assert.match(await answer.innerText(), /must immediately arrest/i);
+    assert.match(await answer.innerText(), /criminal offence/i);
   });
 
   await check("deterministic search continues offline after initial load", async () => {
