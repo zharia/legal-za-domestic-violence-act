@@ -9,7 +9,7 @@
 - `source/regulations-and-commencement-supplement.md`: regulations, forms and commencement instruments.
 - `source/instruments/2023-2026-instruments.md`: provenance and status of identified delegated/operational instruments.
 - `ontology/domestic-violence-act-ontology.md`: conceptual domain vocabulary and cross-section relationships.
-- `DomesticViolence/WholeAct.lean`: 35 Act components and 92 `ActRule` catalogue records. Each record carries an anchor string, actor, force, effect and descriptive trigger/consequence.
+- `DomesticViolence/WholeAct.lean`: 35 Act components and 93 `ActRule` catalogue records. Each record carries an anchor string, actor, force, effect and descriptive trigger/consequence.
 - Other Lean modules provide selected predicates, procedures, institution duties, sanctions, regulations and delegated-instrument models.
 
 ## What is not yet traceable
