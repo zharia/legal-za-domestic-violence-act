@@ -32,4 +32,4 @@ This reuses the operative s 2B predicate rather than duplicating a weaker trigge
 
 ## Scope boundary and remaining review
 
-This closes a narrow cross-section semantic identity defect between s 2B(4) and s 17(4). It does not close s 2B's recipient/form instrument dependencies, independent legal review, or the B2 crosswalk as a whole. Exact-head CI for the integrated code revision must pass before this increment is marked verified.
+This closes a narrow cross-section semantic identity defect between s 2B(4) and s 17(4). It does not close s 2B's recipient/form instrument dependencies, independent legal review, or the B2 crosswalk as a whole. Exact-head CI passed in [run 51400283767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51400283767) for code head `d340bcafb434ad9edf373dc670d746c1d23685ae`, including the full Lean build and executable model inventory.
