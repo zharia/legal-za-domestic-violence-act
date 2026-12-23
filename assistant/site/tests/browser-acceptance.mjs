@@ -420,6 +420,11 @@ try {
     assert.match(await answer.locator(".answer-title").innerText(), /protection order is breached/i);
     assert.match(await answer.innerText(), /must immediately arrest/i);
     assert.match(await answer.innerText(), /criminal offence/i);
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("My ex keeps contacting me even though the order says no contact.");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /protection order is breached/i);
+    assert.match(await answer.innerText(), /must immediately arrest/i);
   });
 
   await check("common stop words are neither retrieval terms nor highlighted", async () => {
