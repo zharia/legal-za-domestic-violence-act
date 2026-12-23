@@ -172,7 +172,7 @@ try {
     assert.equal(await answer.locator("details.answer-evidence").evaluate(node => node.open), false);
     await answer.locator("details.answer-evidence summary").click();
     assert.equal(await answer.locator("details.answer-evidence").evaluate(node => node.open), true);
-    await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).click();
+    await answer.locator(".answer-citations button").filter({ hasText: "4. Application" }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Application for protection order/i);
     assert.doesNotMatch(await page.locator("#detail-content h2").innerText(), /—\s*4\. Application for protection order/i);
