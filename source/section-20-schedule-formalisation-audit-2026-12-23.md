@@ -1,0 +1,34 @@
+# Section 20 and Schedule — semantic coverage increment (23 December 2026)
+
+## Scope and source
+
+This increment is limited to Domestic Violence Act 116 of 1998, section 20 and its Schedule. The Schedule is part of the Act and is not to be treated as an incidental external-law appendix.
+
+The current comparison consolidation is the SAFLII text updated to 3 April 2024, cross-checked against the official amendment instruments and the repository's primary-source chronology. The Schedule states that the laws listed in its table are amended to the extent indicated. The amendment targets represented in the current Schedule model are:
+
+| Schedule target | Lean model |
+|---|---|
+| Criminal Procedure Act 51 of 1977, s 40(1)(q) | `ScheduleCPASection40Facts`, `ScheduleCPASection40Ground` |
+| Firearms Control Act 60 of 2000, Schedule 2 item 7(e) | `ScheduleFirearmsOrderBasis`, `ScheduleFirearmsDisqualificationFacts`, `ScheduleFirearmsDisqualificationGround` |
+| Protection from Harassment Act 17 of 2011, s 1(2) | `SchedulePHASection1Facts`, `SchedulePHAConcurrentApplicationPermitted` |
+| Protection from Harassment Act 17 of 2011, s 10(5)(a) | `SchedulePHASection10Facts`, `SchedulePHARefusalProhibited` |
+| Superior Courts Act 10 of 2013, s 47(1) | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActProceedingPermitted` |
+
+## Change made
+
+Added an explicit `ScheduleAmendmentTarget` inductive type and `allScheduleAmendmentTargets` inventory in `DomesticViolence/Schedule.lean`, with a decidable count theorem. This makes the five distinct amendment limbs machine-enumerable and prevents the Schedule from disappearing into a single generic “consequential amendment” label.
+
+The semantic predicates above remain separate. In particular, the PHA concurrent-application route is not collapsed into the PHA refusal restriction, and the CPA warrantless-arrest amendment is not conflated with the DVA's own s 3 arrest powers.
+
+## Limits and outstanding verification
+
+This increment does **not** formalise the whole of the Criminal Procedure Act, Firearms Control Act, Protection from Harassment Act or Superior Courts Act. It models only the interfaces created by the DVA Schedule. The model still needs a paragraph-level source-to-predicate audit for each of the five limbs, source-version/effective-date confirmation against the relevant amending instruments, and explicit positive, negative and boundary regressions for every Schedule rule. The inventory theorem proves only that five targets are enumerated; it does not prove their legal semantics or their source fidelity.
+
+Section 20's operative rule and the Schedule are therefore **partially formalised**, not complete. This bounded increment does not change B1/B2 or whole-Act completion status.
+
+## Primary and comparison sources
+
+- Official principal Act, Government Gazette 19537, 2 December 1998: https://www.gov.za/documents/domestic-violence-act
+- Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+- Consolidated comparison text updated 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/
+- Repository source chronology: `source/domestic-violence-act-116-of-1998.md` and `DomesticViolence/AmendmentChronology.lean`.
