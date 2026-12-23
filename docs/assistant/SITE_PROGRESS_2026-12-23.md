@@ -606,3 +606,10 @@ This is a bounded, fully source-collated inserted section. It does not certify l
 The 37-unit corpus now has five provision-specific commencement records: ss 2A, 2B, 3A and 4A (14 April 2023), and s 19A (28 January 2022). Thirty-two units retain unknown/not-applicable effective-from metadata: one descriptive enactment/long-title record, s 6A (enacted but not commenced in the evidence reviewed), and 30 remaining substantive/structural records. The 4A and 19A provision records have separate insertion authorities and commencement events; s 6A has an insertion authority but deliberately no commencement event. The detailed temporal audit has been reconciled to these counts.
 
 Next target: source-link other insertion-only provisions where a bounded Gazette collation already exists, then model amended sections at subsection/paragraph granularity where the section contains mixed historical lineage. No single date will be assigned to a mixed section snapshot.
+
+
+## Sections 5A–5C source-linked versions added — 23 December 2026
+
+DVA ss 5A, 5B and 5C are now represented as distinct Act 14 of 2021 s 10 insertions, each effective 14 April 2023 under Proclamation R.117 of 2023. Their shared provision-specific source record links the page-image collation for printed pages 32, 34, 36 and 38. That collation records that the inserted text was checked against the official Gazette page images and the working transcription, with no new discrepancy; it also confirms the s 5B(10)(b)(ii) transcription correction. Each section has its own commencement event and browser-visible source locator. The 2024 consolidated comparison remains linked only as comparison evidence.
+
+Added corpus tests and Chromium acceptance checks for the three version IDs, the separate insertion/commencement authorities, Gazette locators and source-review status. The corpus now has eight provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C and 19A); 29 of 37 units remain unknown/not-applicable (one descriptive record, s 6A, and 27 other substantive/structural units).
