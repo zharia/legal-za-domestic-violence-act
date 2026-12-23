@@ -25,4 +25,4 @@ This is one relational refinement to section 15(1), not complete formalisation o
 
 Code commit: `a31dcb71f39e5db921862fd12171e6868bb2e582`  
 Regression commit: `b4590a82c2cf92b97e9b0baa6dbfea32345ee23d`  
-Exact-head Lean CI: [run 51422825116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422825116), queued when this note was written. No passing result is claimed until that run completes.
+Exact-head Lean CI run [51422825116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422825116) exposed a pre-existing section 13(2) verification proof that had not introduced the implication premise before constructing its consequent. I corrected that proof in commit `20bec0b125b1d67a863a12509c61c81af956de65`; retry run [51423083872](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51423083872) was queued at the time of this update. No passing result is claimed until the retry completes.
