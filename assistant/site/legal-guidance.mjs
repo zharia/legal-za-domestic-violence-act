@@ -48,6 +48,52 @@ const ROUTES = [{
     "If the person is outside that relationship, ask specifically about the Protection from Harassment Act route preserved by DVA section 1(2)(a)."
   ],
   qualification: "This is a structured research explanation, not a determination that the conduct meets a statutory test or that a court will grant an order. The repository corpus is experimental, has not received independent legal review, and is not certified as current. Verify the operative law and prescribed process with an appropriate South African legal practitioner or court official. Do not rely on this research interface for an urgent safety decision."
+
+}, {
+  id: "protection-order-application",
+  matches: /\b(?:how\s+(?:do|can)\s+i\s+)?(?:apply\s+for|get|obtain|make\s+an?\s+application\s+for)\s+(?:a\s+)?(?:domestic\s+violence\s+)?protection\s+order\b|\bprocess\s+for\s+(?:a\s+)?protection\s+order\b/i,
+  title: "How do I apply for a protection order?",
+  introduction: "The Domestic Violence Act provides a court application process for a person who meets its requirements. The key questions are whether the relationship falls within the Act, which court has jurisdiction, and what protection is justified by the circumstances.",
+  sections: [
+    {
+      title: "1. Check whether the Act applies to the relationship",
+      body: [
+        "The DVA applies to domestic violence in a qualifying domestic relationship. Section 1 defines both concepts; the relationship is not limited to people who are or were married.",
+        "The application route and who may apply are governed by section 4. If the relationship does not fall within the DVA, a different legal route may be relevant."
+      ],
+      provisions: ["DVA-116-1998-s1", "DVA-116-1998-s4"]
+    },
+    {
+      title: "2. Make an application at a court",
+      body: [
+        "Section 4 provides for an application to a court with jurisdiction, in the prescribed form and manner. The application is made ex parte: the respondent is not first notified as a precondition to lodging it.",
+        "The Act provides for assistance through the clerk of the court, including information about available relief and the application process. It also contains an urgent application route for circumstances outside ordinary court hours or on non-court days."
+      ],
+      provisions: ["DVA-116-1998-s2", "DVA-116-1998-s4"]
+    },
+    {
+      title: "3. The court considers whether an interim order is justified",
+      body: [
+        "Under section 5, the court considers the application and must issue an interim protection order when the statutory requirements are met. These include prima facie evidence of domestic violence, actual or possible harm, and the immediate need for protection.",
+        "An interim order is not the same as a final order. The Act sets out how the respondent is notified and how the matter proceeds."
+      ],
+      provisions: ["DVA-116-1998-s5"]
+    },
+    {
+      title: "4. The matter proceeds to a decision on a final order",
+      body: [
+        "Section 6 governs the later hearing and the court's decision whether to issue a final protection order. Section 7 sets out the court's powers and the kinds of terms that may be included.",
+        "The particular order depends on the evidence, the statutory requirements and the court's decision."
+      ],
+      provisions: ["DVA-116-1998-s6", "DVA-116-1998-s7"]
+    }
+  ],
+  nextSteps: [
+    "Identify the relationship between you and the respondent and check it against the DVA definition of domestic relationship.",
+    "Approach the clerk of a court with jurisdiction and ask for the prescribed section 4 application and assistance with completing it.",
+    "Write down the incidents in date order and retain relevant messages, records and witness details that may assist the application."
+  ],
+  qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
 }];
 
 export function buildLegalGuidance(question, corpus) {
