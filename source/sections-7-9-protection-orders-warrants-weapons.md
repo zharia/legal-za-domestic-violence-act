@@ -12,7 +12,7 @@ The section 7(4A) substance-abuse enquiry route includes the initial evidentiary
 
 ## Section 8 — arrest warrants and breach response
 
-The court's warrant-authorisation and conditional-suspension duty is represented separately from warrant duration and replacement-warrant conditions. The SAPS breach-response model requires consideration of all four statutory risk factors and distinguishes the immediate-arrest path from the insufficient-grounds written-notice path, including respondent particulars, explanation/certificate and duplicate-original forwarding. The complainant's right to lay a simultaneous criminal charge and explanation of how to do so are represented.
+The court's warrant-authorisation and conditional-suspension duty is represented separately from warrant duration and replacement-warrant conditions. The SAPS breach-response model requires consideration of all four statutory risk factors. A single `Section8HarmAssessmentOutcome` selects either the reasonable-grounds-to-suspect-harm outcome, requiring immediate arrest, or the insufficient-grounds outcome, requiring the prescribed written notice and immediate handoff/duplicate-original forwarding. The two branches are not independent Boolean propositions. The complainant's right to lay a simultaneous criminal charge and explanation of how to do so remain conditional on applicability under s 8(6).
 
 ## Section 9 — weapon seizure and firearm review
 
