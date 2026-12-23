@@ -464,7 +464,7 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(substituted["legal_operation"]["operation"], "substitute")
         self.assertEqual(substituted["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S17")
         self.assertEqual(substituted["temporal_status"]["effective_from"], "2023-04-14")
-        self.assertIn("identity of the complainant or respondent", substituted["text"])
+        self.assertIn("identity of any party to the proceedings", substituted["text"])
         self.assertNotIn("No person may be present", substituted["text"])
         retained_event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == retained["id"])
         substituted_event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == substituted["id"])
