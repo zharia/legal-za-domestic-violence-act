@@ -472,3 +472,8 @@ A further A5 increment connects the section 1 “Director-General” definition 
 
 
 **A5 actor-link status correction (23 December 2026):** the previously listed remaining SAPS-member consumers have now been dispositioned. Section 4A(6)–(7) monitoring qualification and s 4A(10) execution continuity are linked; ss 8(4)–(5) and 18(4) have individual actor links; s 18B(2)(d)–(e) is a class-level directive-content requirement rather than an individual actor event. Exact-head CI passed for the s 4A(10) continuity link in [run 51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) and the s 18(4) misconduct-subject link in [run 51335217245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51335217245). A5 remains partial; the 52-term paragraph-level reconciliation, incorporated-definition version intervals, historical definitions and other unlinked consumers remain open.
+
+
+## A5 definition-use increment — section 18(1) related-person target (23 December 2026)
+
+The section 1 “related person” definition is now connected to the s 18(1) aggravated-prosecution targets for grievous bodily harm, dangerous wound and weapon threat. Each related-person target is checked against the statutory family/household/court-assessed relationship routes and tied to the same complainant identity; complainant-targeted alternatives remain independent. Positive, invalid-target and wrong-complainant regressions are recorded in `DomesticViolence/Verification.lean`. This closes only the identified s 18(1) definition-use gap. A5 remains partial pending the wider 52-term consumer reconciliation and incorporated/historical version work. Exact-head CI is pending.
