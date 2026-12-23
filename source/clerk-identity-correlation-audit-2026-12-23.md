@@ -29,14 +29,14 @@ This is not a claim that the links are logically unsound relative to their decla
 
 ## Implementation progress — 23 December 2026
 
-The six proposition-valued assertions have been replaced by pairs of explicit `Nat` correlation tokens in `WholeAct.lean`:
+The six proposition-valued assertions have been replaced by explicit qualification-to-operation identity equality. The action-side tokens now live in the underlying operation records; `WholeAct.lean` compares them against the qualified-clerk token:
 
-- s 6(6)(a): qualification-record token equals forwarding-actor token; gate remains conditional on final-order issuance.
-- s 6(2A)(a): qualification-record token equals notification-actor token; gate remains conditional on complainant non-appearance.
-- s 6(2B)(b): qualification-record token equals notification-actor token; gate remains conditional on the new-return-date disposition, not discharge.
-- s 8(3): qualification-record token equals replacement-warrant issuer token; existing statutory trigger is unchanged.
-- s 9(2): qualification-record token equals referral-actor token for firearm/arm cases only; the other-weapon route remains outside this clerk gate.
-- s 9(4)(a): qualification-record token equals notifier token only after a final protection order.
+- s 6(6)(a): `Section6FinalOrderAdministration.forwardingClerkIdentity`; compared with the qualification token only after final-order issuance.
+- s 6(2A)(a): `Section6MandatoryExtensionNoticeFacts.notificationClerkIdentity`; compared only after complainant non-appearance.
+- s 6(2B)(b): `Section6DiscretionaryNewDateNoticeFacts.notificationClerkIdentity`; compared only on the new-return-date disposition, not discharge.
+- s 8(3): `Section8ReplacementWarrantFacts.issuerClerkIdentity`; compared after the affidavit/protective-need/warrant-status trigger.
+- s 9(2): `Section9CustodyFacts.referralClerkIdentity`; compared for firearm/arm cases only; the other-weapon route remains outside this clerk gate.
+- s 9(4)(a): `Section9FinalOrderFirearmReview.notifierClerkIdentity`; compared only after a final protection order.
 
 `Verification.lean` fixtures were updated, retaining appointed-assistant-clerk coverage and inactive-branch cases. Six mismatch-rejection theorems demonstrate that unequal tokens cannot satisfy the active links. The identifiers are model-level correlation tokens only; they do not authenticate a natural person's identity, appointment, or authority.
 
@@ -45,8 +45,8 @@ Code commits: `7b598c743c64d416ea790bb2948378b9f38b7e52` (Whole-Act conversion),
 ## Remaining implementation sequence
 
 1. Re-run the proof-hole scan, whitespace check, full Lean build and executable model inventory on the corrected exact code head; verify all steps, not merely the Lake build step.
-2. Inspect whether token pairs should be moved into underlying administration/issuance/notification records rather than remaining at the Whole-Act actor-link boundary. This stronger data-provenance step is not complete merely because equality is now checkable.
-3. Continue the Whole-Act semantic-vacuity audit and delegated-instrument reconciliation.
+2. Continue the Whole-Act semantic-vacuity audit, checking whether trigger antecedents and linked records are genuinely connected to the represented legal event.
+3. Continue delegated-instrument reconciliation and source-to-model coverage review.
 
 ## Explicit limitations and exclusions
 
