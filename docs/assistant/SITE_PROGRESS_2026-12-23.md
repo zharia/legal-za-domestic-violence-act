@@ -283,3 +283,10 @@ The final two test-wording correction commits omitted from the earlier commit li
 **Current verification status:** the correction is committed directly to main. Its exact-head Pages workflow must pass Chromium acceptance, reviewer-workbench acceptance, artifact upload and deployment before this route or the newer named provision-reader landmark can be described as deployed. No production deployment is inferred from the failed run.
 
 Scope remains limited to the public GitHub Pages legal-assistant site. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
+
+
+### Repeated citation locator correction — 23 December 2026
+
+The documentation-head Pages workflow [51316307982](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316307982) reached the corrected missed-date browser test and failed at the provision-reader click. Playwright reported a strict-mode violation because the section 6 citation occurs three times in the answer, and the test clicked a locator matching all three. This confirms the answer renders repeated section-level citations; the failure was the test's failure to select one instance. The browser test now clicks the first matching section 6 citation explicitly. Correction commit: b792c51d2e42ffbac255b9d9028e7aabaec2f144.
+
+All unit, deterministic route, search/resolver, corpus, parity and static artifact tests in that run passed. Chromium reached the missed-date interaction and stopped at this locator; reviewer-workbench acceptance, artifact upload and deployment were consequently not reached. The latest correction requires a fresh exact-head Pages run. Deployment remains unverified.
