@@ -18,7 +18,7 @@ Where an order is varied or set aside, the clerk's prescribed notices must be fo
 
 ## Verification
 
-Code commit: `cd2baa27e043281ff80f16e034dffe37adf6cd67`. Exact-head full CI run is queued/in progress at the time of this note; do not mark the increment verified until its conclusion is success.
+Code commit: `cd2baa27e043281ff80f16e034dffe37adf6cd67`. Exact-head full CI [run 51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) completed successfully, including pinned Lean toolchain, whitespace validation, proof-hole scan, full build and executable model inventory.
 
 ## B2 disposition
 
