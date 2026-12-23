@@ -2963,6 +2963,63 @@ example :
         section5B_7ReferencedCostsIncluded := False } := by
   simp [Section15MandatoryCostsDuty]
 
+/-- Section 15(2): the mandatory costs order is attributed to the
+same respondent named in the final protection order. -/
+example : Section15MandatoryCostsRespondentLinkedCompliant
+    { facts := {
+        finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := True
+        processAndDocumentServiceCostsIncurred := False
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False }
+      finalOrderRespondentIdentity := 201
+      costsOrderRespondentIdentity := some 201 } := by
+  simp [Section15MandatoryCostsRespondentLinkedCompliant,
+    Section15MandatoryCostsDuty]
+
+/-- Section 15(2): a costs order against a different respondent does not
+satisfy the mandatory order attached to the final protection order. -/
+example : ¬ Section15MandatoryCostsRespondentLinkedCompliant
+    { facts := {
+        finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := True
+        processAndDocumentServiceCostsIncurred := False
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False }
+      finalOrderRespondentIdentity := 201
+      costsOrderRespondentIdentity := some 202 } := by
+  simp [Section15MandatoryCostsRespondentLinkedCompliant,
+    Section15MandatoryCostsDuty]
+
+/-- Missing respondent identity cannot satisfy the costs-recipient link
+when a final protection order has issued. -/
+example : ¬ Section15MandatoryCostsRespondentLinkedCompliant
+    { facts := {
+        finalProtectionOrderIssued := True
+        costsOrderAgainstRespondent := True
+        processAndDocumentServiceCostsIncurred := False
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False }
+      finalOrderRespondentIdentity := 201
+      costsOrderRespondentIdentity := none } := by
+  simp [Section15MandatoryCostsRespondentLinkedCompliant,
+    Section15MandatoryCostsDuty]
+
 /-- Section 16: both incorporated appeal/review regimes apply to any
 proceeding under the Act; an appeal need not already have been instituted. -/
 example (f : Section16AppealReviewFacts)
