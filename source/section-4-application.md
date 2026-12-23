@@ -42,3 +42,9 @@ The same implementation file also contains a separate section 4A model:
 ## Verification
 
 The module `DomesticViolence/Application.lean` is imported by the aggregate library and Main's verification entry point. Compile-time regressions cover section 4 processing and the section 4A eligibility, route/form boundary, force/resistance, court gateway, service, clerk administration and connected notice lifecycle. Exact-head CI passed on code commit `12198e8cf1ed83f07cddd81698c6c669473f4573` in [run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544).
+
+### Section 4A(6)–(11) clerk identity attribution (23 December 2026)
+
+The notice-lifecycle administration record now carries a stable clerk identifier and the section 1 `ClerkQualification`. Compliance requires the appointed-clerk or appointed-assistant-clerk route. The Whole-Act link binds the same identifier and qualification evidence to the lifecycle record; regressions reject an unappointed actor and preserve the assistant-clerk alternative. Exact code-head CI passed in [run 51258801858](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51258801858) for `f5fe671310a60bfa837ff6c9dd5c04880339ae9e`.
+
+The identifier is an opaque in-model correlation token, not proof of real-world identity, uniqueness or authentication. The same-person connection from the earlier s 4A(4) clerk submission to the later notice lifecycle remains open; see U-059.
