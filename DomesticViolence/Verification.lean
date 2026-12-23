@@ -2643,13 +2643,14 @@ example :
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
-/-- Section 10(1): an opposition notice must be within ten days and set
-out its grounds and facts. -/
+/-- Section 10(1): opposition must be notified to both the clerk and
+the other party within ten days, with grounds and facts. -/
 example (f : Section10OppositionFacts)
     (hOpposes : f.opposingPartyOpposes)
     (h : Section10OppositionCompliant f) :
     f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
-      f.writtenNoticeOfOpposition ∧ f.groundsAndFactsSetOut :=
+      f.writtenNoticeToClerk ∧ f.writtenNoticeToOtherParty ∧
+      f.groundsAndFactsSetOut :=
   h hOpposes
 
 /-- Section 10(2): a complainant's variation application must be free and
