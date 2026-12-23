@@ -9067,6 +9067,7 @@ def section19TestWitnessFinancialAssistance :
     Section19FinancialAssistanceScopeFacts :=
   { recipient := .witnessAttendingProceedings
     serviceUnderAct := False
+    serviceFeeCharged := False
     lacksMeansToPayServiceFees := False
     attendsProceedingsUnderAct := True }
 
@@ -9086,6 +9087,7 @@ def section19TestComplainantFinancialAssistance :
     Section19FinancialAssistanceScopeFacts :=
   { recipient := .complainantWithoutMeans
     serviceUnderAct := True
+    serviceFeeCharged := True
     lacksMeansToPayServiceFees := True
     attendsProceedingsUnderAct := False }
 
@@ -9097,6 +9099,12 @@ example : Section19FinancialAssistanceWithinPower
 example : ¬ Section19FinancialAssistanceWithinPower
     { section19TestComplainantFinancialAssistance with
       lacksMeansToPayServiceFees := False } := by
+  simp [Section19FinancialAssistanceWithinPower,
+    section19TestComplainantFinancialAssistance]
+
+example : ¬ Section19FinancialAssistanceWithinPower
+    { section19TestComplainantFinancialAssistance with
+      serviceFeeCharged := False } := by
   simp [Section19FinancialAssistanceWithinPower,
     section19TestComplainantFinancialAssistance]
 
