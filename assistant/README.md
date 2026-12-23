@@ -156,7 +156,6 @@ MiniSearch remains a CI-only experiment at this stage. Its serialised index is n
 The Pages build optionally publishes a pre-generated MiniSearch 7.2.0 index alongside the corpus and BM25F index. CI generates the asset twice and byte-compares it before packaging. Manifest 1.2.0 may declare it as `assets.experimental_minisearch`, including its immutable path, SHA-256, byte length, corpus version, engine/package version, configuration hash and explicit `experimental_non_production` status.
 
 The browser currently ignores this optional asset and continues to use the verified BM25F index. The asset exists for controlled evaluation and future candidate-fusion work; it is not a production search dependency. Its presence must not be interpreted as semantic retrieval or legal validation. Build it with `node assistant/search/build_minisearch_asset.mjs` after installing the pinned `minisearch@7.2.0` package and generating the corpus build.
-undefined
 
 ## Latest site-development progress — 23 December 2026
 
@@ -167,4 +166,4 @@ The current public-site development record is maintained in [the GitHub Pages le
 
 The existing deterministic answer routes now recognise broader ordinary-language queries about territorial jurisdiction (section 12), available protection-order terms (sections 7/9), and breach/police response (sections 8/17). Positive/negative unit tests and browser acceptance cover the new phrasings and verify visible statutory citations. A route-precedence defect that sent workplace-jurisdiction questions to the generic application answer was corrected.
 
-Exact-head Pages workflow [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593) passed and deployed: 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests and retrieval recall@1 of 1.0. See [site progress](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the regression record and remaining tasks.
+Exact-head Pages workflow [51282354746](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282354746) passed validation and deployed the fail-closed guidance change: 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests, retrieval Recall@1 1.0, MRR 1.0 and zero false positives. The exact respondent-breach query is covered in Chromium acceptance. See [site progress](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the regression record and remaining tasks.
