@@ -26,6 +26,15 @@ test("browser client resolves exact section references", async () => {
   }
 });
 
+test("provision reader preserves declared source priority", () => {
+  for (const provision of corpus.provisions.filter((item) =>
+    ["DVA-116-1998-s4A", "DVA-116-1998-s5A", "DVA-116-1998-s5B", "DVA-116-1998-s5C", "DVA-116-1998-s19A"].includes(item.logical_id)
+  )) {
+    const detail = client.resolveProvision(provision.id);
+    assert.deepEqual(detail.sources.map((source) => source.id), provision.source_ids);
+  }
+});
+
 test("common stop words do not affect retrieval or receive search highlights", async () => {
   const plain = await client.search({ contract_version: "1.0.0", request_id: "plain", query: "protection order" });
   const natural = await client.search({ contract_version: "1.0.0", request_id: "natural", query: "what is a protection order" });
