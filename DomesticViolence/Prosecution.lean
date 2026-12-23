@@ -465,6 +465,76 @@ theorem section18_3_members_must_comply_when_instruction_applies
     (hApplies : f.instructionAppliesToMember) :
     f.memberCompliesWithInstruction := h hApplies
 
+
+/-! ## Section 18(3) — same-instruction, same-issuer and SAPS-member continuity
+
+The instruction issued and published under s 18(3) must be the same
+instruction to which the member's compliance duty attaches. The issuing
+officer must be the National Commissioner, and the individual member
+audience is linked to the DVA/SAPS Act member definition. Qualification is
+conditional on an instruction actually applying to that member. -/
+
+structure Section18NationalInstructionIdentityLink where
+  issuanceFacts : Section18NationalInstructionsFacts
+  memberFacts : Section18MemberInstructionFacts
+  nationalCommissionerIdentity : Person
+  issuingCommissionerIdentity : Person
+  instructionIdentity : Nat
+  gazetteInstructionIdentity : Nat
+  appliedInstructionIdentity : Nat
+  memberIdentity : Person
+  complianceMemberIdentity : Person
+  memberQualification : SAPSMemberQualification
+  qualificationIdentity : Person
+
+def Section18NationalInstructionIdentityLinkedCompliant
+    (link : Section18NationalInstructionIdentityLink) : Prop :=
+  Section18NationalInstructionsCompliant link.issuanceFacts ∧
+    Section18MemberInstructionCompliant link.memberFacts ∧
+    link.nationalCommissionerIdentity = link.issuingCommissionerIdentity ∧
+    link.instructionIdentity = link.gazetteInstructionIdentity ∧
+    (link.memberFacts.instructionAppliesToMember →
+      (link.instructionIdentity = link.appliedInstructionIdentity ∧
+        link.memberIdentity = link.complianceMemberIdentity ∧
+        link.memberIdentity = link.qualificationIdentity ∧
+        IsDvaSAPSMember link.memberQualification))
+
+theorem section18_3_issued_instruction_is_the_published_instruction
+    (link : Section18NationalInstructionIdentityLink)
+    (h : Section18NationalInstructionIdentityLinkedCompliant link) :
+    link.instructionIdentity = link.gazetteInstructionIdentity :=
+  h.2.2.2.1
+
+theorem section18_3_member_complies_with_same_published_instruction
+    (link : Section18NationalInstructionIdentityLink)
+    (h : Section18NationalInstructionIdentityLinkedCompliant link)
+    (hApplies : link.memberFacts.instructionAppliesToMember) :
+    link.instructionIdentity = link.appliedInstructionIdentity ∧
+      link.memberIdentity = link.complianceMemberIdentity ∧
+      link.memberIdentity = link.qualificationIdentity ∧
+      IsDvaSAPSMember link.memberQualification :=
+  h.2.2.2.2 hApplies
+
+theorem section18_3_rejects_substituted_instruction
+    (link : Section18NationalInstructionIdentityLink)
+    (h : Section18NationalInstructionIdentityLinkedCompliant link)
+    (hMismatch : link.instructionIdentity ≠ link.appliedInstructionIdentity)
+    (hApplies : link.memberFacts.instructionAppliesToMember) :
+    False :=
+  hMismatch
+    (section18_3_member_complies_with_same_published_instruction
+      link h hApplies).1
+
+theorem section18_3_rejects_unqualified_member
+    (link : Section18NationalInstructionIdentityLink)
+    (h : Section18NationalInstructionIdentityLinkedCompliant link)
+    (hApplies : link.memberFacts.instructionAppliesToMember)
+    (hUnqualified : ¬ IsDvaSAPSMember link.memberQualification) :
+    False :=
+  hUnqualified
+    (section18_3_member_complies_with_same_published_instruction
+      link h hApplies).2.2.2
+
 /- Section 18(4): misconduct, immediate Secretariat notice and discipline. -/
 
 structure Section18SAPSNonComplianceFacts where
