@@ -246,7 +246,7 @@ try {
     assert.match(detail, /DVA-116-1998-s9-v2023-04-14/);
     assert.match(detail, /Act 14 of 2021 section 15.*printed pages 50–52/i);
     assert.match(detail, /source image checked/i);
-    assert.match(detail, /any person in the domestic relationship or a related person, or any other person/i);
+    assert.match(detail, /any\\s+person in the domestic relationship or a related person, or any other person/i);
     assert.match(detail, /commencement · 2023-04-14/i);
     await scanAccessibility(page, "section 9 whole-section substitution detail");
     await page.keyboard.press("Escape");
