@@ -3614,7 +3614,7 @@ example :
 later first/repeat conviction distinction. -/
 example :
     Section17VersionedPenaltyAllowed {
-      convictionDate := ⟨2023,4,13⟩
+      offenceDate := ⟨2023,4,13⟩
       paragraph := .paragraphA
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨60,true,true,true⟩ } := by
@@ -3624,7 +3624,7 @@ example :
 /-- Original s 17(1)(b)-(d) had a single two-year maximum. -/
 example :
     Section17VersionedPenaltyAllowed {
-      convictionDate := ⟨2023,4,13⟩
+      offenceDate := ⟨2023,4,13⟩
       paragraph := .paragraphD
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨24,true,true,true⟩ } := by
@@ -3636,7 +3636,7 @@ ten-year maximum; the amended repeat band does not state a combined fine
 and imprisonment option. -/
 example :
     Section17VersionedPenaltyAllowed {
-      convictionDate := ⟨2023,4,14⟩
+      offenceDate := ⟨2023,4,14⟩
       paragraph := .paragraphA
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨120,true,true,false⟩ } := by
@@ -3648,7 +3648,7 @@ example :
 a four-year maximum, with fine, imprisonment or both. -/
 example :
     Section17VersionedPenaltyAllowed {
-      convictionDate := ⟨2023,4,14⟩
+      offenceDate := ⟨2023,4,14⟩
       paragraph := .paragraphC
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨48,true,true,true⟩ } := by
