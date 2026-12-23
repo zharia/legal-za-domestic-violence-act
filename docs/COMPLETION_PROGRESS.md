@@ -111,7 +111,7 @@ At the latest scanned main tree (12 Lean modules), a text scan found no `sorry`,
 | SEM-003 | Implemented; review pending | Six statutory relationship routes are enumerated; formalise factual predicates for each route, including close-relationship evaluation and shared residence. |
 | SEM-004 | Implemented; review pending | Original-document categories and signature definition are modelled; review source wording and separate evidential authenticity, integrity and authority. |
 | SEM-005 | Open — critical | Complete repository-wide audit of all remaining True, trivial, axioms, vacuous implications, unused fields and assumptions. The four known placeholders were corrected, but the full audit is not closed. |
-| ACT-001 | Open — critical | Convert all 92 descriptive rule records into substantive semantics or classify each accurately. |
+| ACT-001 | Open — critical | Convert all 93 descriptive rule records into substantive semantics or classify each accurately. |
 | ACT-002 | Open — critical | Complete subsection/paragraph-level dispositions for sections 1–22, inserted sections, provisos and exceptions. |
 | ACT-003 | Open — high | Formalise the four Schedule amendment groups and verify the amended external enactments. |
 | EXT-001 | Partially complete | ECT Act dependency added. Review all 25 dependencies and newly discovered cross-references; build versioned interfaces. |
