@@ -761,3 +761,33 @@ The following candidate hierarchy has been checked against the Act 14/2021 secti
 The s 5B target units are themselves enacted by Act 14/2021 s 10, GG 45824, printed pp. 34–38: s 5B(6) is the removal/disabling order and s 5B(7) the respondent notification duty. The same Act therefore contains both sides of the apparent mismatch. No transposition has been made.
 
 Source collation: `source/section-15-exact-gazette-collation.md`. Typed Lean map: `Section15MandatoryCostHead` and related source-reference/operation declarations in `DomesticViolence/ProceedingsAndCosts.lean`. Exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392), code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`, passed.
+
+
+## Bounded primary-authority validation — sections 10, 11(2) and 13 (23 December 2026)
+
+This slice validates the candidate hierarchy against the principal Act and the exact Act 14/2021 amendment operations. The principal Act commenced on 15 December 1999 (Proc. R.97, GG 20469). Relevant Act 14/2021 substitutions commenced on 14 April 2023 under Proc. R.117, GG 48419.
+
+| B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / operation | Legal-effect class |
+|---|---|---|---|---|
+| `DVA:s-10:L1737:1` | s 10(1) | Act 14/2021 s 16, GG 45824, printed p. 52 | Substituted subsection; from 14 Apr 2023 | Application entitlement and opposition procedure parent. |
+| `DVA:s-10:L1738:a` | s 10(1)(a) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Complainant/respondent application entitlement by written notice to other party and court, in prescribed manner. |
+| `DVA:s-10:L1742:b` | s 10(1)(b) | Act 14/2021 s 16, GG 45824, printed p. 52 | Inserted by substitution; from 14 Apr 2023 | Opposing party's ten-day written-notice duty to other party and court, with grounds and facts. |
+| `DVA:s-10:L1747:2` | s 10(2) | Act 14/2021 s 16, GG 45824, printed p. 52 | Substituted subsection; from 14 Apr 2023 | Court power subject to material change, good cause and proper service; complainant-only free-and-voluntary proviso. |
+| `DVA:s-10:L1749:a` | s 10(2)(a) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Material-change condition. |
+| `DVA:s-10:L1751:b` | s 10(2)(b) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Good-cause condition. |
+| `DVA:s-10:L1753:c` | s 10(2)(c) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Proper-service condition. |
+| `DVA:s-10:L1759:3` | s 10(3) | Act 116/1998, GG 19537, printed p. 16 | Original subsection from 15 Dec 1999; retained by Act 14/2021 s 16 | Clerk's prescribed notice duty to complainant and respondent if order varied/set aside. |
+| `DVA:s-11:L1791:2` | s 11(2) | Act 14/2021 s 17, GG 45824, printed p. 52 | Substituted subsection; from 14 Apr 2023 | Publication prohibition and discretionary court direction parent. |
+| `DVA:s-11:L1792:a` | s 11(2)(a) | Act 14/2021 s 17, GG 45824, printed p. 52 | From 14 Apr 2023 | Absolute identity-publication prohibition; wording “shall” changed to “may” without relaxing the prohibition. |
+| `DVA:s-11:L1795:b` | s 11(2)(b) | Act 14/2021 s 17, GG 45824, printed p. 52 | From 14 Apr 2023 | Discretionary interests-of-justice direction; deletion of “further” expands scope; bona fide non-identifying law-report exception retained. |
+| `DVA:s-13:L1824:1` | s 13(1) | Act 14/2021 s 19, GG 45824, printed p. 54 | Substituted subsection; from 14 Apr 2023 | Service-of-documents duty parent; immediate service, shared-residence personal service and court-authorised alternative service. |
+| `DVA:s-13:L1825:a` | s 13(1)(a) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Immediate prescribed service on affected person at residence/business/employment/study by clerk, sheriff or peace officer. |
+| `DVA:s-13:L1829:b` | s 13(1)(b) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Shared-residence hand-service rule; parent of (i) and (ii). |
+| `DVA:s-13:L1832:i` | s 13(1)(b)(i) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Personal hand service on respondent for listed application/return-date documents. |
+| `DVA:s-13:L1835:ii` | s 13(1)(b)(ii) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Personal hand service on complainant for listed final-order documents. |
+| `DVA:s-13:L1838:c` | s 13(1)(c) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Court-authorised alternative form/manner only where prescribed service cannot be effected. |
+| `DVA:s-13:L1843:2` | s 13(2) | Act 116/1998, GG 19537, printed p. 18 | Original subsection from 15 Dec 1999; not substituted by Act 14/2021 s 19 (which replaces s 13(1) only) | Regulatory duty to provide State financial assistance to complainants/respondents without means to pay service fees. |
+
+The original s 10(1) and (2), and original s 11(2), appear in Act 116/1998, GG 19537, printed p. 16. Their original version is preserved in the section-specific versioned Lean models. Act 14/2021 s 16 substitutes only s 10(1) and (2), leaving s 10(3) intact; s 17 substitutes s 11(2); s 19 substitutes only s 13(1), leaving s 13(2) intact. The date boundaries above reflect the general commencement under Proclamation R.117, not the 2022 publication date of the amending Act.
+
+This is a bounded primary-authority validation for these 18 source units. It does not validate s 11(1), every other unit in sections 10–13, or the remaining B1 register. The legal-effect classifications are source-grounded but do not by themselves certify complete Lean coverage. Supporting source notes: section-10-versioned-formalisation-2026-12-23.md; section-11-versioned-publication-formalisation-2026-12-23.md; section-13-2-fee-charged-trigger-2026-12-23.md.
