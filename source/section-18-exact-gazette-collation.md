@@ -75,3 +75,14 @@ The official Gazette text locators are Act 14/2021 printed folios 56–58 and Ac
 ## Section 18(1) weapon-threat aggravator — section 1 definition link
 
 The section 18(1) weapon-threat branch now requires typed evidence under the section 1 definition. `WeaponDefinitionEvidence` / `IsDvaWeapon` distinguish the six Firearms Control Act section 1 categories (external qualification input) from the residual-object category (DVA likelihood condition). `Section18AggravatingFacts.WeaponThreatDefinitionLinked` requires the weapon-threat assertion to correspond to supplied evidence, and `WeaponThreatEvidenceQualified` requires that evidence to satisfy the correct definition route. The linked condition is activated only for the other-offence limb of s 18(1); the s 17(1)(a) branch remains independent. Exact-head CI passed in [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act) for the same source tree as code head `72c04995ab9bd6f21483a24272e5150078bdd0fb`.
+
+
+## Section 18(1) related-person target — section 1 definition-use reconciliation
+
+The amended s 18(1) aggravating alternatives refer to grievous bodily harm, a dangerous wound or a weapon threat against the complainant or a related person. The term “related person” is the defined s 1(1) term, not an unrestricted ordinary-language description. The model therefore records complainant-targeted facts separately from related-person target evidence.
+
+`Section18AggravatingFacts` carries typed `RelatedPersonDefinitionEvidence` for each related-person aggravator. `Section18ProtectedProsecution` records the complainant identity, and `RelatedPersonTargetsQualified` requires every supplied target record to refer to that same complainant and satisfy `IsRelatedPersonByStatutoryDefinition`. This preserves the definition's three alternatives: family membership, household membership, or a valid court-assessed close relationship. No shared-residence requirement is imported into the related-person definition. The complainant-only branches remain independent; the existing typed weapon evidence requirement remains applicable to either weapon-threat target route.
+
+Regression coverage accepts a family-member target, rejects a target satisfying none of the statutory alternatives, and rejects a target whose relationship evidence is relative to another complainant. The independent s 17(1)(a) offence class and the complainant-only weapon-threat route remain separately tested.
+
+**Source/version:** Act 14 of 2021 s 2 and s 23(a), GG 45824, 28 January 2022; relevant provisions commenced 14 April 2023 under Proclamation R.117, GG 48419. This is a consumer-link increment, not a new transcription or page-image pass.
