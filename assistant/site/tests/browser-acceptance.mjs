@@ -215,6 +215,7 @@ try {
 
   await check("optional SLM failure leaves deterministic search usable", async () => {
     modelInvocationStarted = true;
+    await page.locator(".slm-advanced > summary").click();
     await page.route("https://cdn.jsdelivr.net/**", (route) => route.fulfill({
       status: 200, contentType: "application/javascript",
       body: "throw new Error('simulated local runtime boot failure');",
