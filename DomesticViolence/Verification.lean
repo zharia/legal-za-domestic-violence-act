@@ -9829,15 +9829,17 @@ example :
     ¬ Section19A18AReportingDefinitionLinkedCompliant
       { qualification := {
           holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := False }
+        qualificationIdentity := 1
         facts := {
           office := .directorGeneralJustice18A
+          reportingDirectorGeneralIdentity := 1
           failedToSubmitWithinTwelveMonths := True
           reportOfFailureAndReasonsSubmittedBy28February2023 := True
           laterReportIntervalsDeterminedByParliament := True
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
-        sameDirectorGeneralAsResponsibleOffice := True } := by
+         } := by
   simp [Section19A18AReportingDefinitionLinkedCompliant,
     Section19AInitialFailureReportCompliant, IsDvaDirectorGeneral]
 
@@ -9847,15 +9849,17 @@ example :
     ¬ Section19A18AReportingDefinitionLinkedCompliant
       { qualification := {
           holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := True }
+        qualificationIdentity := 1
         facts := {
           office := .directorGeneralHealth18B
+          reportingDirectorGeneralIdentity := 1
           failedToSubmitWithinTwelveMonths := True
           reportOfFailureAndReasonsSubmittedBy28February2023 := True
           laterReportIntervalsDeterminedByParliament := True
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
-        sameDirectorGeneralAsResponsibleOffice := True } := by
+         } := by
   simp [Section19A18AReportingDefinitionLinkedCompliant]
 
 /-- Late submission and later issuance preserve the instrument's validity
@@ -9884,15 +9888,17 @@ example :
     ¬ Section19A18AReportingDefinitionLinkedCompliant
       { qualification := {
           holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := True }
+        qualificationIdentity := 1
         facts := {
           office := .directorGeneralJustice18A
+          reportingDirectorGeneralIdentity := 1
           failedToSubmitWithinTwelveMonths := True
           reportOfFailureAndReasonsSubmittedBy28February2023 := True
           laterReportIntervalsDeterminedByParliament := True
           reportsAtEachParliamentDeterminedIntervalSubmitted := False
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
-        sameDirectorGeneralAsResponsibleOffice := True } := by
+         } := by
   simp [Section19A18AReportingDefinitionLinkedCompliant,
     Section19AInitialFailureReportCompliant,
     Section19AContinuingReportsCompliant]
@@ -9921,15 +9927,17 @@ example :
           isDirectorGeneralBasicEducation := False
           isDirectorGeneralHigherEducationAndTraining := False
           isDirectorGeneralCommunicationsAndDigitalTechnologies := False }
+        qualificationIdentity := 1
         facts := {
           office := .directorGeneralHealth18B
+          reportingDirectorGeneralIdentity := 1
           failedToSubmitWithinTwelveMonths := True
           reportOfFailureAndReasonsSubmittedBy28February2023 := True
           laterReportIntervalsDeterminedByParliament := True
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
-        sameDirectorGeneralAsResponsibleOffice := True } := by
+         } := by
   simp [Section19A18BReportingDefinitionLinkedCompliant,
     Section19AInitialFailureReportCompliant,
     Section19AContinuingReportsCompliant,
@@ -9947,15 +9955,17 @@ def section19A18BAllQualifiedTestLink
       isDirectorGeneralBasicEducation := True
       isDirectorGeneralHigherEducationAndTraining := True
       isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
+    qualificationIdentity := 1
     facts := {
       office := office
+      reportingDirectorGeneralIdentity := 1
       failedToSubmitWithinTwelveMonths := True
       reportOfFailureAndReasonsSubmittedBy28February2023 := True
       laterReportIntervalsDeterminedByParliament := True
       reportsAtEachParliamentDeterminedIntervalSubmitted := True
       instrumentLaterSubmitted := True
       instrumentThereafterIssuedOrMade := True }
-    sameDirectorGeneralAsResponsibleOffice := True }
+     }
 
 /-- End-to-end linked compliance is independently exercised for each
 departmental Director-General route, not merely for the mapping function. -/
@@ -10069,15 +10079,17 @@ example :
           isDirectorGeneralBasicEducation := False
           isDirectorGeneralHigherEducationAndTraining := False
           isDirectorGeneralCommunicationsAndDigitalTechnologies := False }
+        qualificationIdentity := 1
         facts := {
           office := .directorGeneralHealth18B
+          reportingDirectorGeneralIdentity := 1
           failedToSubmitWithinTwelveMonths := True
           reportOfFailureAndReasonsSubmittedBy28February2023 := True
           laterReportIntervalsDeterminedByParliament := True
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
-        sameDirectorGeneralAsResponsibleOffice := True } := by
+         } := by
   simp [Section19A18BReportingDefinitionLinkedCompliant,
     Section19AInitialFailureReportCompliant,
     Section19AContinuingReportsCompliant,
@@ -10099,7 +10111,9 @@ example :
     ¬ Section19ARegulationReportingDefinitionLinkedCompliant
       { qualification := {
           cabinetMemberResponsibleForAdministrationOfJustice := False }
+        ministerIdentity := 1
         facts := {
+          responsibleMinisterIdentity := 1
           regulationNecessaryOrRequiredForImplementation := True
           submittedToParliamentWithinTwelveMonths := True
           failureAndReasonsReportedByDeadline := True
@@ -10107,7 +10121,7 @@ example :
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           laterSubmittedToParliament := True
           thereafterMade := True }
-        sameMinisterAsResponsibleMinister := True } := by
+         } := by
   simp [Section19ARegulationReportingDefinitionLinkedCompliant,
     Section19ARegulationDutySatisfied, IsDvaMinister]
 
@@ -10117,7 +10131,9 @@ example :
     ¬ Section19ARegulationReportingDefinitionLinkedCompliant
       { qualification := {
           cabinetMemberResponsibleForAdministrationOfJustice := True }
+        ministerIdentity := 1
         facts := {
+          responsibleMinisterIdentity := 1
           regulationNecessaryOrRequiredForImplementation := True
           submittedToParliamentWithinTwelveMonths := False
           failureAndReasonsReportedByDeadline := True
@@ -10125,10 +10141,76 @@ example :
           reportsAtEachParliamentDeterminedIntervalSubmitted := False
           laterSubmittedToParliament := True
           thereafterMade := True }
-        sameMinisterAsResponsibleMinister := True } := by
+         } := by
   simp [Section19ARegulationReportingDefinitionLinkedCompliant,
     Section19ARegulationDutySatisfied]
 
+
+
+/-- Section 19A(1)(b): the section 18A qualification token must identify
+the same office-holder recorded as performing the report. -/
+example :
+    ¬ Section19A18AReportingDefinitionLinkedCompliant
+      { qualification := {
+          holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := True }
+        qualificationIdentity := 1
+        facts := {
+          office := .directorGeneralJustice18A
+          reportingDirectorGeneralIdentity := 2
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True } } := by
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
+
+/-- Section 19A(1)(b): a qualified section 18B office-holder cannot satisfy
+the reporting link when the report actor token identifies somebody else. -/
+example :
+    ¬ Section19A18BReportingDefinitionLinkedCompliant
+      { qualification := {
+          isDirectorGeneralHealth := True
+          isDirectorGeneralSocialDevelopment := False
+          isDirectorGeneralBasicEducation := False
+          isDirectorGeneralHigherEducationAndTraining := False
+          isDirectorGeneralCommunicationsAndDigitalTechnologies := False }
+        qualificationIdentity := 1
+        facts := {
+          office := .directorGeneralHealth18B
+          reportingDirectorGeneralIdentity := 2
+          failedToSubmitWithinTwelveMonths := True
+          reportOfFailureAndReasonsSubmittedBy28February2023 := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          instrumentLaterSubmitted := True
+          instrumentThereafterIssuedOrMade := True } } := by
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
+
+/-- Section 19A(2): the Minister qualification and report actor must be
+joined by the same identity token, not a free-standing proposition. -/
+example :
+    ¬ Section19ARegulationReportingDefinitionLinkedCompliant
+      { qualification := {
+          cabinetMemberResponsibleForAdministrationOfJustice := True }
+        ministerIdentity := 1
+        facts := {
+          responsibleMinisterIdentity := 2
+          regulationNecessaryOrRequiredForImplementation := True
+          submittedToParliamentWithinTwelveMonths := True
+          failureAndReasonsReportedByDeadline := True
+          laterReportIntervalsDeterminedByParliament := True
+          reportsAtEachParliamentDeterminedIntervalSubmitted := True
+          laterSubmittedToParliament := True
+          thereafterMade := True } } := by
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied, IsDvaMinister]
 
 /-- Section 4A(9): an application with no safety-monitoring notice issued
 does not require fictitious notice or service-return repository records. -/
