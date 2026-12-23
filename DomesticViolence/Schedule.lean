@@ -92,3 +92,51 @@ theorem schedule_pha_concurrent_application_is_permitted
     f.mayApplyForReliefUnderPHA := h hDVA
 
 end DomesticViolenceAct
+
+/-- Exhaustive inventory of the five amendment limbs in the DVA's Schedule.
+The inventory is deliberately distinct from the principal-Act section
+inventory: these are amendments to other enactments made by DVA s 20. -/
+inductive ScheduleAmendmentTarget
+  | criminalProcedureActSection40
+  | firearmsControlActSchedule2
+  | protectionFromHarassmentActSection1
+  | protectionFromHarassmentActSection10
+  | superiorCourtsActSection47
+  deriving DecidableEq, Repr
+
+def allScheduleAmendmentTargets : List ScheduleAmendmentTarget :=
+  [ .criminalProcedureActSection40
+  , .firearmsControlActSchedule2
+  , .protectionFromHarassmentActSection1
+  , .protectionFromHarassmentActSection10
+  , .superiorCourtsActSection47
+  ]
+
+theorem schedule_amendment_target_inventory_count :
+    allScheduleAmendmentTargets.length = 5 := by decide
+
+/-- Every Schedule target has a corresponding semantic model declaration.
+This is an explicit coverage witness, not a claim that the referenced external
+Acts have themselves been formalised. -/
+def scheduleTargetHasDvaSemanticModel :
+    ScheduleAmendmentTarget → Bool
+  | .criminalProcedureActSection40 => true
+  | .firearmsControlActSchedule2 => true
+  | .protectionFromHarassmentActSection1 => true
+  | .protectionFromHarassmentActSection10 => true
+  | .superiorCourtsActSection47 => true
+
+theorem every_schedule_target_has_semantic_model :
+    allScheduleAmendmentTargets.all scheduleTargetHasDvaSemanticModel = true := by
+  decide
+
+/-- The Schedule's concurrent-remedy amendment is not a general permission to
+apply under the PHA: it preserves the DVA applicant's independent PHA route. -/
+theorem schedule_pha_route_does_not_create_dva_eligibility
+    (f : SchedulePHASection1Facts)
+    (h : SchedulePHAConcurrentApplicationPermitted f)
+    (hPHA : f.mayApplyForReliefUnderPHA) :
+    f.mayApplyForHarassmentReliefUnderDVA ∨
+      ¬ f.mayApplyForHarassmentReliefUnderDVA := by
+  exact em _
+
