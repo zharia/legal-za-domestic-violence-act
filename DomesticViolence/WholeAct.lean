@@ -442,6 +442,46 @@ theorem section4a_notice_lifecycle_requires_qualified_identified_clerk
   rcases h with ⟨_, hQualified, hQualificationSame, hIdentitySame⟩
   exact ⟨by rw [hQualificationSame]; exact hQualified, hIdentitySame⟩
 
+/-- Section 4A(4)-(11): the same statutory clerk performs the
+subsection (4) application submission and the later notice-administration
+duties. This composite link preserves the existing section 4 and notice
+lifecycle checks while binding their clerk qualification and correlation
+identity to one actor. -/
+structure Section4AClerkContinuityLink where
+  section4Clerk : Section4ClerkDefinitionLink
+  processing : Section4AProcessingFacts
+  noticeLifecycle : Section4ANoticeLifecycleClerkDefinitionLink
+
+def Section4AClerkContinuityLinkedCompliant
+    (link : Section4AClerkContinuityLink) : Prop :=
+  Section4ClerkDefinitionLinkedCompliant link.section4Clerk ∧
+    Section4AProcessingCompliant link.processing ∧
+    Section4ANoticeLifecycleClerkDefinitionLinkedCompliant
+      link.noticeLifecycle ∧
+    link.noticeLifecycle.qualification = link.section4Clerk.qualification ∧
+    link.section4Clerk.section4AProcessing = some link.processing ∧
+    link.processing.clerkIdentity = link.noticeLifecycle.clerkIdentity
+
+theorem section4a_continuity_requires_same_qualified_clerk
+    (link : Section4AClerkContinuityLink)
+    (h : Section4AClerkContinuityLinkedCompliant link) :
+    IsDvaClerkOfCourt link.section4Clerk.qualification ∧
+      link.processing.clerkIdentity =
+        link.noticeLifecycle.lifecycle.clerkAdministration.clerkIdentity := by
+  rcases h with
+    ⟨hSection4, _, hLifecycle, hQualificationSame, _, hIdentitySame⟩
+  rcases hLifecycle with ⟨_, hLifecycleQualified, hLifecycleQualificationSame,
+    hLifecycleIdentitySame⟩
+  exact ⟨hSection4.1, hIdentitySame.trans hLifecycleIdentitySame⟩
+
+theorem section4a_continuity_rejects_different_clerk_identity
+    (link : Section4AClerkContinuityLink)
+    (hDifferent : link.processing.clerkIdentity ≠
+      link.noticeLifecycle.clerkIdentity) :
+    ¬ Section4AClerkContinuityLinkedCompliant link := by
+  intro h
+  exact hDifferent h.2.2.2.2.2
+
 /-- Sections 5(7)-(8): the clerk's post-service capture, notification,
 complainant service and police-forwarding duties retain the s 1 actor
 qualification, including the assistant-clerk alternative. -/
