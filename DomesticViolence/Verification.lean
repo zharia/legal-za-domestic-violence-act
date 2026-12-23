@@ -1167,6 +1167,99 @@ example (f : Section4ApplicationFacts)
     f.exParte ∧ f.prescribedForm ∧ f.prescribedManner :=
   section4_application_requires_ex_parte_and_prescribed_process f h
 
+/-- Section 4(1): a principal complainant who satisfies the section 1
+definition may use the ordinary application route. -/
+example :
+    Section4ComplainantDefinitionLinkedCompliant {
+      application := {
+        applicantIsComplainant := True
+        exParte := True
+        prescribedForm := True
+        prescribedManner := True
+        courtHasJurisdiction := True }
+      applicantIdentity := 1
+      complainantAssessment := {
+        person := 1
+        principalComplainant := 1
+        principalRelationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        principalSubjectedOrAllegedlySubjected := True
+        personIsChildInCareOfPrincipal := False } } := by
+  simp [Section4ComplainantDefinitionLinkedCompliant,
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+
+/-- Section 1's child-in-care extension permits the child to be the
+identified complainant-applicant without requiring the child independently
+to have been subjected to domestic violence. -/
+example :
+    Section4ComplainantDefinitionLinkedCompliant {
+      application := {
+        applicantIsComplainant := True
+        exParte := True
+        prescribedForm := True
+        prescribedManner := True
+        courtHasJurisdiction := True }
+      applicantIdentity := 3
+      complainantAssessment := {
+        person := 3
+        principalComplainant := 1
+        principalRelationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        principalSubjectedOrAllegedlySubjected := True
+        personIsChildInCareOfPrincipal := True } } := by
+  simp [Section4ComplainantDefinitionLinkedCompliant,
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+
+/-- A different person's complainant assessment cannot qualify the
+identified section 4(1) applicant. -/
+example :
+    ¬ Section4ComplainantDefinitionLinkedCompliant {
+      application := {
+        applicantIsComplainant := True
+        exParte := True
+        prescribedForm := True
+        prescribedManner := True
+        courtHasJurisdiction := True }
+      applicantIdentity := 9
+      complainantAssessment := {
+        person := 1
+        principalComplainant := 1
+        principalRelationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        principalSubjectedOrAllegedlySubjected := True
+        personIsChildInCareOfPrincipal := False } } := by
+  simp [Section4ComplainantDefinitionLinkedCompliant,
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+
+/-- A child-in-care route still depends on the principal complainant's
+domestic-violence status; care alone is insufficient. -/
+example :
+    ¬ Section4ComplainantDefinitionLinkedCompliant {
+      application := {
+        applicantIsComplainant := True
+        exParte := True
+        prescribedForm := True
+        prescribedManner := True
+        courtHasJurisdiction := True }
+      applicantIdentity := 3
+      complainantAssessment := {
+        person := 3
+        principalComplainant := 1
+        principalRelationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        principalSubjectedOrAllegedlySubjected := False
+        personIsChildInCareOfPrincipal := True } } := by
+  simp [Section4ComplainantDefinitionLinkedCompliant,
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies]
+
 /-- Section 4(2): both available relief and the criminal-complaint right
 must be explained to the unrepresented applicant. -/
 example (f : Section4ClerkInformationFacts)
