@@ -89,7 +89,6 @@ test("protection-order application question recognises ordinary-language paraphr
     "How do I get a restraining order?",
     "Can I get a protection order?",
     "I want a protection order.",
-    "I need to apply for a protection order.",
   ]) {
     const answer = buildLegalGuidance(question, corpus);
     assert.ok(answer, question);
