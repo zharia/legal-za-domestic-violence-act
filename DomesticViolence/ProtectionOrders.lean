@@ -494,6 +494,58 @@ def Section9CustodyCompliant (f : Section9CustodyFacts) : Prop :=
       f.distinctiveIdentificationMarkApplied ∧
       f.custodyPeriodDeterminedByCourt ∧ f.returnOnlyByCourtOrder
 
+/-- DVA s 9(2) and (3) classify seized weapons by the two limbs of the
+section 1 definition: paragraph (a) weapons take the SAPS-retention and
+FCA s 102 referral route; paragraph (b) residual objects take the marked,
+court-period custody route. The legacy constructor name
+firearmOrArmUnderFirearmsControlAct denotes the paragraph (a) class as a
+whole; it is not a claim that every paragraph (a) item is itself a firearm.
+-/
+def Section9CustodyClassForWeapon (weaponClass : WeaponClass) :
+    Section9WeaponClass :=
+  match weaponClass with
+  | .airgun | .ammunition | .imitationFirearm | .muzzleLoadingFirearm |
+    .firearm | .handgun => .firearmOrArmUnderFirearmsControlAct
+  | .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound =>
+      .otherWeapon
+
+/-- Definition-to-consumer link for the s 9(2)/(3) custody split. The
+definition evidence and custody facts must concern the same weapon, the
+item must satisfy its applicable s 1 definition limb, and the custody
+class must follow that limb. -/
+structure Section9WeaponDefinitionLink where
+  definitionEvidence : WeaponDefinitionEvidence
+  custodyFacts : Section9CustodyFacts
+  definitionWeaponIdentity : Nat
+  custodyWeaponIdentity : Nat
+
+def Section9WeaponDefinitionLinkedCompliant
+    (link : Section9WeaponDefinitionLink) : Prop :=
+  Section9CustodyCompliant link.custodyFacts ∧
+    IsDvaWeapon link.definitionEvidence ∧
+    link.definitionWeaponIdentity = link.custodyWeaponIdentity ∧
+    link.custodyFacts.weaponClass =
+      Section9CustodyClassForWeapon link.definitionEvidence.weaponClass
+
+theorem section9_weapon_custody_link_requires_defined_weapon
+    (link : Section9WeaponDefinitionLink)
+    (h : Section9WeaponDefinitionLinkedCompliant link) :
+    IsDvaWeapon link.definitionEvidence :=
+  h.2.1
+
+theorem section9_weapon_custody_link_requires_same_item
+    (link : Section9WeaponDefinitionLink)
+    (h : Section9WeaponDefinitionLinkedCompliant link) :
+    link.definitionWeaponIdentity = link.custodyWeaponIdentity :=
+  h.2.2.1
+
+theorem section9_weapon_custody_class_follows_definition
+    (link : Section9WeaponDefinitionLink)
+    (h : Section9WeaponDefinitionLinkedCompliant link) :
+    link.custodyFacts.weaponClass =
+      Section9CustodyClassForWeapon link.definitionEvidence.weaponClass :=
+  h.2.2.2
+
 /-- Section 9(3): forfeiture of a non-firearm weapon is discretionary on
 any of the three independent statutory grounds. -/
 structure Section9ForfeitureFacts where
