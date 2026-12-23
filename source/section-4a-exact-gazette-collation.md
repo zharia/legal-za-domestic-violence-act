@@ -137,3 +137,8 @@ This closes the s 4A textual collation only. It does not close the Act-wide reta
 The existing section 1 SAPS-member link for the member assigned under section 4A(6)–(7) is now carried through to the section 4A(10) execution record. `Section4AExecutionFacts.memberIdentity` identifies the member who executes a directed visit/entry; `Section4AExecutionMemberContinuityLink` requires that identity to match the qualified member assigned in the notice whenever a visit/entry is directed. The execution predicate retains prescribed manner, actual-entry, prevention and force boundaries. Exact-head Lean CI passed in [run 51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) for code head `f879d46e15c5851888a9d9949ca2783f85dc4cd9`.
 
 This identity token is a model correlation only. The broader section 4A application, notice, service, monitoring, expiry and National Instruction audits remain open.
+
+
+## Section 4A(10) execution-to-notice/residence join — 23 December 2026
+
+The execution model now binds the member's execution record to both the issued notice and the qualifying joint residence in that notice. The new optional notice/residence correlation IDs are required when a visit/entry is directed. The wrapper composes the existing same-qualified-member link and the s 4A(5)–(6) residence-definition link. Positive and mismatched-notice/residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607), code head `d9d3f6b4a82aeb259bedf46ac45d31e067cd4312`. Detailed note: `source/section-4a-execution-notice-residence-continuity-2026-12-23.md`.
