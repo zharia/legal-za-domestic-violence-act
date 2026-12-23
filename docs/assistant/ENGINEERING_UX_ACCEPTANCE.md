@@ -229,3 +229,12 @@ The source-tree test adapter at `assistant/site/search-terms.mjs` re-exports the
 Exact-head Pages workflow [51270358148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270358148) passed and deployed commit `3cab6448e5321dfdcfd24fda64db12761f448609`. The run reported 19 Chromium acceptance checks, 12 accessibility states, desktop-ready time 703.49 ms and exact-search time 99.41 ms. Cross-runtime parity passed all 14 shared requests. The 10-case retrieval benchmark reported recall@1 1.0, MRR 1.0 and zero false positives. The deterministic public search path remains local and does not expose the raw ranking score.
 
 These are engineering and usability controls over the experimental corpus; they do not establish legal correctness, source currentness or legal relevance.
+
+
+## Ordinary-language application-query aliases — 23 December 2026
+
+The existing protection-order application route now recognises common formulations including “I need a protection order”, “Can I get a protection order?” and “How do I get a restraining order?”. The answer keeps the South African statutory term explicit: the DVA route is a protection order; “restraining order” is treated only as a colloquial search phrase, not as a separate remedy or a finding that the DVA applies.
+
+This is an intent-matching improvement to an existing route, not an additional FAQ or answer route. Unit tests cover the four application phrasings; Chromium repeats the restraining-order query and checks that it produces the existing DVA application answer with the terminology clarification. Unsupported queries still fall back to deterministic statutory search.
+
+Exact-head Pages workflow [51270984375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270984375) passed and deployed commit `1ddc4dca95eeb725a4025f30ed7d23c6d9e8f29f`. The run passed 19 Chromium checks and 12 accessibility states; desktop-ready time was 650.11 ms and exact search 78.08 ms. Fourteen cross-runtime parity requests passed; the 10-case benchmark reported recall@1 1.0, MRR 1.0 and zero false positives.
