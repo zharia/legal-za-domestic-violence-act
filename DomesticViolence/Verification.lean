@@ -9942,7 +9942,7 @@ example :
             factsAvailableAtDecision := True
             relevantFactorsConsidered := True
             reasonsRecorded := True }
-          decisionMaker := .sapsMember
+          decisionMaker := .applicant
           outcome := .insufficientGroundsForArrest }
         riskToSafetyHealthWellbeingOrPropertyConsidered := True
         seriousnessOfAllegedBreachConsidered := True
