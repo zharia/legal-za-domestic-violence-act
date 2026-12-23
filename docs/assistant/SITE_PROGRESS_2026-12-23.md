@@ -772,3 +772,8 @@ Section 8 is now represented by five provision-version records: amended subsecti
 ### Section 8 retained subsection line-wrap assertion correction
 
 The first section 8 corpus run failed only because the original Gazette transcription wraps “set aside” across a printed line. The retained subsection text is correct. The corpus and browser assertions now accept the source line break without altering the statutory text.
+
+
+### Section 8 arrest-wording line-wrap assertion correction
+
+The next section 8 corpus run reached the arrest provision and found another printed line wrap: “must immediately” and “arrest” are separated by a line boundary in the source transcription. The test now allows that line break; the operative wording is unchanged.
