@@ -1505,3 +1505,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **Section 13(1)(a) affected-recipient identity (23 Dec 2026):** `Section13ServiceRecipientIdentityLink` now binds the person affected by the document to the same identity recorded as served. Regressions reject mismatched and missing recipient identities. Exact-head CI passed [51416087730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416087730). See `source/section-13-affected-recipient-identity-link-2026-12-23.md`. The identity token is not proof of physical service.
+
+
+**Section 13(1)(c) judicial finding (23 Dec 2026):** alternative service now requires a supported evidence basis and a finding by the court itself when an alternative order is made. Regressions reject an applicant's purported finding and an unsupported evidence basis; no-order case remains conditional. Exact-head CI passed [51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028). See `source/section-13-alternative-service-judicial-assessment-2026-12-23.md`.
