@@ -578,6 +578,15 @@ try {
     const historicalTitles = await page.locator("#results .result h3").allInnerTexts();
     assert.ok(!historicalTitles.some((title) => /section 2A/i.test(title)), "section 2A must be excluded before its known commencement");
     assert.match(await page.locator("#warnings").innerText(), /Historical date is a retrieval constraint/);
+
+    // A historical date must also suppress current-tense curated routes.
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("How do I apply for a protection order?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    assert.equal(await page.locator("#results .legal-answer").count(), 0,
+      "a current structured application answer must not be shown for a historical-date query");
+    assert.ok(await page.locator("#results .result").count() > 0,
+      "historical query should retain the date-filtered deterministic provision results");
+    assert.match(await page.locator("#status").innerText(), /Present-day structured guidance is withheld/);
   });
 
   await check("mobile responsive layout and keyboard navigation", async () => {
