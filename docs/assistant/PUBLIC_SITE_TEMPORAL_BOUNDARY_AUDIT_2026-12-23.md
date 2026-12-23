@@ -4,7 +4,7 @@
 
 This audit concerns only the public browser assistant's 37 searchable units in `assistant/corpus/seed/dva-full-act-comparison.json`. It does not alter or reopen the separate legal-source formalisation work.
 
-Five units now have provision-specific commencement records: sections 2A, 2B, 3A and 4A (each effective 14 April 2023 under Proclamation R.117 of 2023), and section 19A (effective on publication, 28 January 2022 under Act 14 of 2021 section 28(2)). The remaining 32 units are not one homogeneous class of missing dates.
+Eight units now have provision-specific commencement records: sections 2A, 2B, 3A, 4A, 5A, 5B and 5C (each effective 14 April 2023 under Proclamation R.117 of 2023), and section 19A (effective on publication, 28 January 2022 under Act 14 of 2021 section 28(2)). The remaining 29 units are not one homogeneous class of missing dates.
 
 The documentary provision-version interval register records a bounded five-amending-Act chronology and section/subsection/paragraph version intervals. It identifies candidate temporal anchors: the principal Act's commencement (15 December 1999), amendments commencing in 2005, 2010 and 2012, Act 14 of 2021's split 2022/2023 commencement, and the 2024 s 17(1)(d) overlay. That register is useful evidence, but the site's current 37-record corpus does not yet encode those instrument links and version events at equivalent granularity.
 
@@ -14,9 +14,9 @@ The documentary provision-version interval register records a bounded five-amend
 |---|---:|---|---|
 | Enactment particulars and long title | 1 | Descriptive metadata containing assent, publication and commencement particulars, not one operative provision version. | Do not assign a provision commencement to the combined metadata record. |
 | Section 6A | 1 | Proclamation R.117 expressly excluded s 6A; no verified later commencement is recorded in the bounded source review. | Preserve unknown commencement. Never assign 14 April 2023. |
-| Remaining substantive and structural units | 30 | The interval register contains candidate commencement/version anchors, but the site records do not yet carry the full primary instrument/event graph. Several sections combine retained text and amendments from different dates. | Reconcile into explicit site provision-version records with primary-source and event links before assigning dates. |
+| Remaining substantive and structural units | 27 | The interval register contains candidate commencement/version anchors, but the site records do not yet carry the full primary instrument/event graph. Several sections combine retained text and amendments from different dates. | Reconcile into explicit site provision-version records with primary-source and event links before assigning dates. |
 
-The 30 candidate-bearing units include original unamended material (principal Act commencement, 15 December 1999), amended provisions with 2005, 2010, 2012 and 2023 version boundaries, and the s 17(1)(d) overlay effective 3 April 2024. Section 4A and section 19A have now been represented as separately source-linked inserted versions. Some displayed sections have mixed internal lineage: s 18 includes 2012 and 2023 operations; s 17 contains a 2023 section replacement and a paragraph-only 2024 substitution. A single date cannot stand in for those historical versions.
+The 27 candidate-bearing units include original unamended material (principal Act commencement, 15 December 1999), amended provisions with 2005, 2010, 2012 and 2023 version boundaries, and the s 17(1)(d) overlay effective 3 April 2024. Sections 4A, 5A, 5B and 5C, and section 19A have now been represented as separately source-linked inserted versions. Some displayed sections have mixed internal lineage: s 18 includes 2012 and 2023 operations; s 17 contains a 2023 section replacement and a paragraph-only 2024 substitution. A single date cannot stand in for those historical versions.
 
 ## Why the dates are not copied across yet
 
@@ -60,4 +60,11 @@ DVA s 4A is now represented as a versioned insertion effective 14 April 2023. Th
 
 ## Current count after the s 4A, s 19A and s 6A increments
 
-The 37-unit site corpus now has five provision-specific commencement records (ss 2A, 2B, 3A, 4A and 19A) and 32 units with unknown/not-applicable effective-from metadata. The 32 comprise one descriptive enactment/long-title unit, one enacted-but-not-commenced unit (s 6A), and 30 remaining substantive/structural units requiring primary-source event linkage and/or finer provision-version granularity. The 4A and 19A records have explicit provision-specific source records and commencement events; the 6A record has an insertion authority but deliberately no commencement event.
+The 37-unit site corpus now has eight provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C and 19A) and 29 units with unknown/not-applicable effective-from metadata. The 29 comprise one descriptive enactment/long-title unit, one enacted-but-not-commenced unit (s 6A), and 27 remaining substantive/structural units requiring primary-source event linkage and/or finer provision-version granularity. The 4A, 5A, 5B, 5C and 19A records have explicit provision-specific source records and commencement events; the 6A record has an insertion authority but deliberately no commencement event.
+
+
+## Implementation update — sections 5A–5C
+
+Sections 5A, 5B and 5C are now represented as separate insertions under Act 14 of 2021 section 10, each effective 14 April 2023 under Proclamation R.117 of 2023. Their shared provision-specific source record points to the page-image collation for printed pages 32, 34, 36 and 38. The collation records that the inserted text was compared with the official Gazette page images and the working transcription, with no new discrepancy; it also confirms the corrected phrase in s 5B(10)(b)(ii). Each provision has its own commencement event, and the reader preserves the secondary consolidation as comparison evidence only.
+
+Updated the current count: eight of 37 units now have provision-specific commencement records; 29 remain unknown/not-applicable (one descriptive unit, s 6A, and 27 other substantive/structural units). Added corpus validation and Chromium acceptance coverage for the three insertions, source locators and commencement events.
