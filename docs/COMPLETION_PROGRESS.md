@@ -4966,3 +4966,8 @@ The new `Section13SharedResidenceDefinitionLink` binds the two personal-hand-ser
 ### Section 1 defined-term consumer closure — “residence” — 23 December 2026
 
 Completed the identified consumer links for the “residence” term across s 3A, s 4A (including execution), s 7, s 13(1)(a) and (b), and the s 1 close-relationship route. Each tranche has exact-head CI. The source inventory now records this as a term-level closure for the current comparison snapshot, while retaining A1/B1 source-version and canonical locator work. A5 remains open for the other 51 defined terms and whole-register reconciliation.
+
+
+### Section 13(1)(a) affected-recipient identity — 23 December 2026
+
+Added `Section13ServiceRecipientIdentityLink` to require that the person served is the same identified person affected by the document. Positive, mismatched and missing-recipient regressions passed exact-head CI [51416087730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416087730). This closes a bounded identity-consistency gap, not proof of physical service or the complete service workflow.
