@@ -68,3 +68,8 @@ The 37-unit site corpus now has eight provision-specific commencement records (s
 Sections 5A, 5B and 5C are now represented as separate insertions under Act 14 of 2021 section 10, each effective 14 April 2023 under Proclamation R.117 of 2023. Their shared provision-specific source record points to the page-image collation for printed pages 32, 34, 36 and 38. The collation records that the inserted text was compared with the official Gazette page images and the working transcription, with no new discrepancy; it also confirms the corrected phrase in s 5B(10)(b)(ii). Each provision has its own commencement event, and the reader preserves the secondary consolidation as comparison evidence only.
 
 Updated the current count: eight of 37 units now have provision-specific commencement records; 29 remain unknown/not-applicable (one descriptive unit, s 6A, and 27 other substantive/structural units). Added corpus validation and Chromium acceptance coverage for the three insertions, source locators and commencement events.
+
+
+## Provision-reader source ordering
+
+The resolver now preserves the source order explicitly declared on each provision. This ensures the provision-specific amending Act appears before its commencement instrument and secondary comparison record, rather than allowing corpus insertion order to obscure the hierarchy. A resolver regression asserts that returned source order matches `source_ids` exactly.
