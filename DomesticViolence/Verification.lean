@@ -933,10 +933,10 @@ example (p : Section18ProtectedProsecution) :
 /-- The section 17(1)(a) limb is independently protected without importing
 the aggravating alternatives that qualify the other-offence limb. -/
 def section18TestAggravatingNone : Section18AggravatingFacts :=
-  ⟨False, False, False, none⟩
+  ⟨False, none, False, none, False, none, none⟩
 
 def section18TestS17Offence : Section18ProtectedProsecution :=
-  ⟨.contraventionOfSection17_1_a, False, section18TestAggravatingNone⟩
+  ⟨.contraventionOfSection17_1_a, 100, False, section18TestAggravatingNone⟩
 
 example : section18TestS17Offence.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies, section18TestS17Offence]
@@ -944,8 +944,8 @@ example : section18TestS17Offence.Qualifies := by
 /-- An unrelated offence without a domestic-relationship nexus is not
 brought within section 18(1) merely by an aggravating fact. -/
 def section18TestUnrelatedOffence : Section18ProtectedProsecution :=
-  ⟨.otherOffenceAgainstPersonInDomesticRelationship, False,
-    ⟨True, False, False, none⟩⟩
+  ⟨.otherOffenceAgainstPersonInDomesticRelationship, 100, False,
+    ⟨True, none, False, none, False, none, none⟩⟩
 
 example : ¬ section18TestUnrelatedOffence.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
@@ -954,23 +954,91 @@ example : ¬ section18TestUnrelatedOffence.Qualifies := by
 /-- An offence against a person in a domestic relationship qualifies where
 the complainant or related person is threatened with a weapon. -/
 def section18TestWeaponThreat : Section18ProtectedProsecution :=
-  ⟨.otherOffenceAgainstPersonInDomesticRelationship, True,
-    ⟨False, False, True, some {
+  ⟨.otherOffenceAgainstPersonInDomesticRelationship, 100, True,
+    ⟨False, none, False, none, True, none, some {
       weaponClass := .airgun
       qualifiesUnderFirearmsControlActSection1 := True
       residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False }⟩⟩
 
 example : section18TestWeaponThreat.Qualifies := by
-  unfold Section18ProtectedProsecution.Qualifies
-  right
-  refine ⟨rfl, True.intro, ?_, ?_, ?_⟩
-  · simp [Section18AggravatingFacts.WeaponThreatDefinitionLinked,
-      section18TestWeaponThreat]
-  · intro evidence hEvidence
-    simp [section18TestWeaponThreat] at hEvidence
-    subst evidence
-    simp [IsDvaWeapon]
-  · exact Or.inr (Or.inr True.intro)
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18ProtectedProsecution.RelatedPersonTargetsQualified,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    Section18AggravatingFacts.HasAggravatingFeature,
+    IsDvaWeapon, section18TestWeaponThreat]
+
+/-- Section 18(1)'s related-person injury branch requires the target to meet
+the section 1 definition relative to the same complainant. -/
+def section18TestRelatedPersonTarget : Section18ProtectedProsecution :=
+  { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+    complainantIdentity := 100
+    offenceAgainstPersonInDomesticRelationship := True
+    aggravating := {
+      grievousBodilyHarmInflictedOnComplainant := False
+      grievousBodilyHarmInflictedOnRelatedPerson := some {
+        complainant := 100
+        person := 200
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      dangerousWoundInflictedOnComplainant := False
+      dangerousWoundInflictedOnRelatedPerson := none
+      complainantThreatenedWithWeapon := False
+      relatedPersonThreatenedWithWeapon := none
+      weaponThreatEvidence := none } }
+
+/-- A family-member target qualifies as a related person relative to the
+same complainant, without imposing a shared-residence condition. -/
+example : section18TestRelatedPersonTarget.Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18ProtectedProsecution.RelatedPersonTargetsQualified,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    Section18AggravatingFacts.HasAggravatingFeature,
+    IsRelatedPersonByStatutoryDefinition,
+    section18TestRelatedPersonTarget]
+
+/-- A person who satisfies none of the section 1 related-person routes
+cannot activate the section 18(1) aggravator. -/
+example : ¬
+    ({ section18TestRelatedPersonTarget with
+        aggravating := {
+          section18TestRelatedPersonTarget.aggravating with
+          grievousBodilyHarmInflictedOnRelatedPerson := some {
+            complainant := 100
+            person := 200
+            familyMemberOfComplainant := False
+            memberOfComplainantHousehold := False
+            closeRelationshipAssessment := none } } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18ProtectedProsecution.RelatedPersonTargetsQualified,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    Section18AggravatingFacts.HasAggravatingFeature,
+    IsRelatedPersonByStatutoryDefinition,
+    section18TestRelatedPersonTarget]
+
+/-- The related-person definition must be relative to the prosecution's
+complainant; a valid family relationship to a different complainant is not
+substitutable. -/
+example : ¬
+    ({ section18TestRelatedPersonTarget with
+        aggravating := {
+          section18TestRelatedPersonTarget.aggravating with
+          grievousBodilyHarmInflictedOnRelatedPerson := some {
+            complainant := 101
+            person := 200
+            familyMemberOfComplainant := True
+            memberOfComplainantHousehold := False
+            closeRelationshipAssessment := none } } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18ProtectedProsecution.RelatedPersonTargetsQualified,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    Section18AggravatingFacts.HasAggravatingFeature,
+    IsRelatedPersonByStatutoryDefinition,
+    section18TestRelatedPersonTarget]
 
 
 /-- Section 18(2): the NDPP's directive duty requires both consultation
