@@ -693,3 +693,8 @@ All rows are initially **Unassessed**. No model, test or theorem is inferred mer
 5. Add source discrepancies, non-mechanisable reasons and reviewer evidence.
 
 **Acceptance warning:** the count above is a count of extracted locator candidates, not a count of statutory provisions. B1 remains open until the transformations above are complete.
+
+
+## Provisional join result — 23 December 2026
+
+The 93 ActRule statutory anchors were mechanically joined to the section/label candidates in the B1 ledger. All 93/93 have at least one coarse candidate match; the detailed mapping is recorded in [the B2 crosswalk](b2-actrule-93-row-crosswalk-2026-12-23.md). This join checks only section/label presence in the comparison transcription. It does not establish full nested locators, source authority, full paragraph extent, or semantic coverage. Every B1 row remains Unassessed.
