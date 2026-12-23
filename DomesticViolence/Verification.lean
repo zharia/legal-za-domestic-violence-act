@@ -8491,6 +8491,130 @@ example (e : Section18BInstrumentEvidence)
     ¬ Section18BInstrumentLifecycleEstablished e :=
   section18b_gazette_alone_does_not_establish_lifecycle e h
 
+
+/- Section 18B(1): consultation coverage is identity-bearing and covers
+the seven Cabinet portfolios plus the three separately named offices. -/
+
+def section18bTestCabinetConsultationRecord
+    (portfolio : Section18BCabinetPortfolio) (identity : Person) :
+    Section18BCabinetConsultationRecord :=
+  { portfolio := portfolio
+    responsibleCabinetMemberIdentity := identity
+    consultedPersonIdentity := identity
+    qualifiesAsResponsibleCabinetMemberForPortfolio := True
+    consultationOccurred := True }
+
+def section18bTestAdditionalOfficeConsultationRecord
+    (office : Section18BAdditionalConsultedOffice) (identity : Person) :
+    Section18BAdditionalOfficeConsultationRecord :=
+  { office := office
+    requiredOfficeholderIdentity := identity
+    consultedPersonIdentity := identity
+    qualifiesAsRequiredOfficeholder := True
+    consultationOccurred := True }
+
+def section18bTestConsultationIdentityLink :
+    Section18BConsultationIdentityLink :=
+  { instrumentEvidence := {
+      healthDirectorGeneralIssued := True
+      socialDevelopmentDirectorGeneralIssued := True
+      basicEducationDirectorGeneralIssued := True
+      higherEducationAndTrainingDirectorGeneralIssued := True
+      communicationsAndDigitalTechnologiesDirectorGeneralIssued := True
+      allRequiredCabinetConsultationsCompleted := True
+      justiceDirectorGeneralConsulted := True
+      nationalDirectorPublicProsecutionsConsulted := True
+      sapsNationalCommissionerConsulted := True
+      publishedInGovernmentGazette := True
+      submittedToParliamentBeforeTakingEffect := True
+      effectiveDateEstablished := True
+      laterAmendmentOrWithdrawalChecked := True }
+    cabinetConsultations := [
+      section18bTestCabinetConsultationRecord .health 181
+      section18bTestCabinetConsultationRecord .socialDevelopment 182
+      section18bTestCabinetConsultationRecord .basicEducation 183
+      section18bTestCabinetConsultationRecord .higherEducationAndTraining 184
+      section18bTestCabinetConsultationRecord .scienceAndInnovation 185
+      section18bTestCabinetConsultationRecord .police 186
+      section18bTestCabinetConsultationRecord .communicationsAndDigitalTechnologies 187]
+    additionalOfficeConsultations := [
+      section18bTestAdditionalOfficeConsultationRecord .justiceDirectorGeneral 188
+      section18bTestAdditionalOfficeConsultationRecord .nationalDirectorOfPublicProsecutions 189
+      section18bTestAdditionalOfficeConsultationRecord .nationalCommissionerOfSAPS 190] }
+
+example : Section18BConsultationIdentityLinkedCompliant
+    section18bTestConsultationIdentityLink := by
+  simp [Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestConsultationIdentityLink,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
+def section18bTestMissingCabinetPortfolio :
+    Section18BConsultationIdentityLink :=
+  { section18bTestConsultationIdentityLink with
+    cabinetConsultations :=
+      section18bTestConsultationIdentityLink.cabinetConsultations.dropLast }
+
+example : ¬ Section18BConsultationIdentityLinkedCompliant
+    section18bTestMissingCabinetPortfolio := by
+  simp [Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestMissingCabinetPortfolio,
+    section18bTestConsultationIdentityLink,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
+def section18bTestWrongCabinetConsultationIdentity :
+    Section18BConsultationIdentityLink :=
+  { section18bTestConsultationIdentityLink with
+    cabinetConsultations :=
+      section18bTestConsultationIdentityLink.cabinetConsultations.map
+        fun record =>
+          if record.portfolio = .health then
+            { record with consultedPersonIdentity := 199 }
+          else record }
+
+example : ¬ Section18BConsultationIdentityLinkedCompliant
+    section18bTestWrongCabinetConsultationIdentity := by
+  simp [Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestWrongCabinetConsultationIdentity,
+    section18bTestConsultationIdentityLink,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
+def section18bTestMissingAdditionalOffice :
+    Section18BConsultationIdentityLink :=
+  { section18bTestConsultationIdentityLink with
+    additionalOfficeConsultations :=
+      section18bTestConsultationIdentityLink.additionalOfficeConsultations.dropLast }
+
+example : ¬ Section18BConsultationIdentityLinkedCompliant
+    section18bTestMissingAdditionalOffice := by
+  simp [Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestMissingAdditionalOffice,
+    section18bTestConsultationIdentityLink,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
 example (f : Section18BVulnerablePersonServices)
     (h : Section18BVulnerableServicesComplete f) :
     f.servicesForChildComplainantSpecified ∧
