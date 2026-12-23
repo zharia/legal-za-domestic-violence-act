@@ -292,21 +292,46 @@ function showProvision(provisionId) {
   if (!resolved.sources.length) {
     detailContent.append(element("p", "metadata", "No linked source record is present for this provision in the current corpus."));
   } else {
+    const declaredSourceIds = Array.isArray(provision.source_ids) ? provision.source_ids : [];
+    const unresolvedSourceIds = declaredSourceIds.length - resolved.sources.length;
+    if (unresolvedSourceIds > 0) {
+      detailContent.append(element("p", "warning",
+        unresolvedSourceIds + " declared source reference(s) could not be resolved in this corpus. Source evidence is incomplete."));
+    }
     const sourceList = element("ul", "source-list");
     for (const source of resolved.sources) {
       const item = element("li");
       item.append(element("strong", "", source.instrument_title));
+      const authorityLabels = {
+        primary_official_source: "Primary official source",
+        secondary_comparison_source: "Secondary comparison source"
+      };
+      item.append(element("p", "metadata source-authority",
+        "Authority classification: " + (authorityLabels[source.source_authority] || "Not classified") +
+        " · classification only; not a finding of legal correctness."));
+      item.append(element("p", "metadata source-review",
+        "Source review status: " + (source.source_review_status
+          ? source.source_review_status.replaceAll("_", " ")
+          : "not recorded")));
+      item.append(element("p", "metadata source-locator",
+        "Source locator: " + (source.locator || "No precise locator is recorded.")));
       item.append(element("p", "metadata", [
-        source.gazette,
-        source.locator,
-        source.source_review_status.replaceAll("_", " ")
-      ].filter(Boolean).join(" · ")));
+        source.gazette ? "Gazette: " + source.gazette : null,
+        source.published_on ? "Published: " + source.published_on : null,
+        source.reviewed_on ? "Source reviewed: " + source.reviewed_on : null
+      ].filter(Boolean).join(" · ") || "Publication and review dates are not recorded."));
+      if (source.repository_evidence_path) {
+        item.append(element("p", "metadata source-evidence",
+          "Repository evidence reference: " + source.repository_evidence_path));
+      }
       if (source.official_url) {
         const link = element("a", "", "Open recorded source");
         link.href = source.official_url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         item.append(link);
+      } else {
+        item.append(element("p", "metadata", "No source URL is recorded."));
       }
       sourceList.append(item);
     }
