@@ -1162,6 +1162,7 @@ example (f : Section4AMonitoringTerms)
     (h : Section4AMonitoringTermsCompliant f) :
     f.entryActionIncludedInNotice ∧
       f.memberPreventedFromSeeingComplainant ∧
+      f.resistanceAgainstEntry ∧
       f.forceWithinReasonableNecessity :=
   section4a_force_must_be_reasonably_necessary f hForceUsed h
 
@@ -10033,7 +10034,7 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
     Section4ALodgementCompliant]
 
 /-- Section 4A(2): electronic submission to the court's electronic address
@@ -10053,7 +10054,7 @@ example :
           route := .electronicCourtAddress
           lodgedWithCourtClerk := False
           submittedToCourtElectronicAddress := True } } := by
-  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
     Section4ALodgementCompliant]
 
 /-- Section 4A(2): evidence of electronic submission cannot cure failure
@@ -10073,7 +10074,7 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := False
           submittedToCourtElectronicAddress := True } } := by
-  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
     Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 /-- Section 4A(1)(a): the no-interim-order window before final order or
@@ -10093,7 +10094,7 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
     Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 /-- Section 4A(1)(b): an application while an interim/final order is in
@@ -10113,7 +10114,7 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
     Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 /-- Section 4A(1): a person who is not the complainant cannot use the
@@ -10133,7 +10134,7 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  simp [Section4AApplicationPermitted, Section4AWindowPermitted,
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
     Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 
