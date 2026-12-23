@@ -218,7 +218,7 @@ try {
     const citations = await answer.locator(".answer-citations button").allInnerTexts();
     assert.ok(citations.some(value => value.includes("1. Definitions")));
     assert.ok(citations.some(value => value.includes("4. Application")));
-    assert.match(await answer.locator(".answer-qualification").innerText(), /not certified as current/i);
+    assert.match(await answer.locator(".answer-qualification").innerText(), /not independently legally reviewed or certified as current/i);
     await answer.locator(".answer-citations button").filter({ hasText: "1. Definitions" }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Definitions/i);
@@ -238,7 +238,7 @@ try {
     assert.match(await answer.locator(".answer-step").last().innerText(), /not automatic terms/i);
     const citations = await answer.locator(".answer-citations button").allInnerTexts();
     assert.ok(citations.some(value => value.includes("7. Court")));
-    assert.ok(citations.some(value => value.includes("9. Seizure")));
+    assert.ok(!citations.some(value => value.includes("9. Seizure")), "do not cite section 9 when its provision is absent from the published corpus");
     await answer.locator(".answer-citations button").filter({ hasText: "7. Court" }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Court’s powers/i);
