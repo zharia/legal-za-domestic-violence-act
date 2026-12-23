@@ -510,6 +510,42 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_7_amended_and_retained_subsections_have_distinct_versions(self):
+        cases = [
+            ("DVA-116-1998-s7-1-2-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S13"),
+            ("DVA-116-1998-s7-3-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S7-3"),
+            ("DVA-116-1998-s7-4-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S7-4"),
+            ("DVA-116-1998-s7-4a-v2023-04-14", "insert", "2023-04-14", "DVA-AA-14-2021-S13"),
+            ("DVA-116-1998-s7-5-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S13"),
+            ("DVA-116-1998-s7-6-v1999-12-15", "original_enactment", "1999-12-15", "DVA-116-1998-S7-6"),
+            ("DVA-116-1998-s7-7-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S13"),
+        ]
+        for provision_id, operation, effective_from, authority_id in cases:
+            with self.subTest(provision=provision_id):
+                provision = next(item for item in CORPUS["provisions"] if item["id"] == provision_id)
+                self.assertEqual(provision["legal_operation"]["operation"], operation)
+                self.assertEqual(provision["legal_operation"]["authority_source_id"], authority_id)
+                self.assertEqual(provision["temporal_status"]["effective_from"], effective_from)
+                event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision_id)
+                self.assertEqual(event["effective_on"], effective_from)
+        s71 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-1-2-v2023-04-14")
+        self.assertIn("disclosing any electronic communication", s71["text"])
+        self.assertIn("criminal prosecution against the respondent", s71["text"])
+        s73 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-3-v1999-12-15")
+        self.assertIn("rent or mortgage payments", s73["text"])
+        s74 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-4-v1999-12-15")
+        self.assertIn("civil judgment of a magistrate", s74["text"])
+        s74a = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-4a-v2023-04-14")
+        self.assertIn("probably a person contemplated", s74a["text"])
+        s75 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-5-v2023-04-14")
+        self.assertIn("related person", s75["text"])
+        self.assertIn("shall not be disclosed", s75["text"])
+        s76 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-6-v1999-12-15")
+        self.assertIn("best interests of any child", s76["text"])
+        s77 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-7-v2023-04-14")
+        self.assertIn("the court must order", s77["text"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
     def test_section_8_amended_and_retained_subsections_have_distinct_versions(self):
         cases = [
             ("DVA-116-1998-s8-1-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S14"),
