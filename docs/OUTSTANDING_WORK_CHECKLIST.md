@@ -1388,3 +1388,11 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 
 **Status:** semantic gap closed provisionally, pending exact-head CI and independent legal review. This does not close A1/A3, B1, B2 as a whole, or the Act. The predecessor Act's substantive law is intentionally outside the DVA savings interface.
 
+### B2 — Preamble and Schedule semantic refinements — 23 December 2026
+
+**Preamble:** Added `DomesticViolence/Preamble.lean` as a typed interpretive-context representation. It preserves six recognitions, two constitutional matters, four international matters and three statutory purposes. It does not convert recitals into independent offence elements or procedural powers. Regressions verify the separate inventories. Source: `source/preamble-interpretive-context-formalisation-2026-12-23.md`.
+
+**Schedule / s 20:** Refined PHA s 1(2) to model non-exclusion from applying under the PHA, rather than implying an actual second application. Refined PHA s 10(5)(a) to distinguish refusal to issue a protection order from refusal to impose a condition or other order. Regressions cover both protected outcomes across both statutory alternatives. Source: `source/section-20-schedule-formalisation-audit-2026-12-23.md`.
+
+**Verification:** CI runs for these refinements must be checked at the exact code head; earlier failures exposed duplicate imports caused by importing the new Preamble/transition modules both directly in the aggregate and transitively through WholeAct. The duplicate direct imports have been removed. Do not mark these increments verified until the latest exact-head run succeeds.
+
