@@ -274,6 +274,11 @@ try {
     await ask.fill("I don't want to miss my court date. What should I bring?");
     await page.getByRole("button", { name: /^Search/ }).click();
     assert.equal(await answer.count(), 0, "a future attendance concern must not receive post-absence missed-date guidance");
+
+    await ask.fill("What happens if I don't attend court?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.equal(await answer.locator(".answer-title").innerText(), "I missed a court date — what should I do?");
   });
 
   await check("protection-order application question produces a practical answer with statutory citations", async () => {
