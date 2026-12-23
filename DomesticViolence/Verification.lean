@@ -26,6 +26,21 @@ example (a : AppealState) (hAppeal : a.appealNoted)
     ¬ AppealAloneSuspendsExecution a :=
   no_automatic_appeal_stay a hAppeal hNoStayOrder
 
+/-- Preamble recognition clauses are separately represented. -/
+example : preambleRecognitions.length = 6 :=
+  preamble_recognition_inventory_count
+
+/-- Preamble constitutional and international context are not conflated. -/
+example : preambleConstitutionalRegards.length = 2 ∧
+    preambleInternationalRegards.length = 4 := by
+  exact ⟨preamble_constitutional_regard_inventory_count,
+    preamble_international_regard_inventory_count⟩
+
+/-- Preamble statutory purposes remain three distinct interpretive aims. -/
+example : preamblePurposes.length = 3 ∧
+    preamblePurposes.eraseDups.length = 3 := by
+  exact ⟨preamble_purpose_inventory_count, preamble_purposes_are_distinct⟩
+
 /-- Whole-Act inventory: every principal and inserted component plus Schedule. -/
 example : allActComponents.length = 35 := all_act_components_count
 
