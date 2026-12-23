@@ -896,3 +896,12 @@ These are scoped increments only. F2 semantic-vacuity remains open across the wi
 
 
 - **F-27 — jurisdiction, order-terms and breach query intent (23 Dec 2026):** extended existing section 12, sections 7/9 and sections 8/17 routes with ordinary-language formulations; added positive/negative unit coverage and a Chromium acceptance scenario checking the visible answer and citations. Corrected generic-application precedence for territorial questions. Exact-head Pages run [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593) passed validation/build and deployment, 20 Chromium checks, 12 accessibility states and 14 cross-runtime parity requests. This closes only the identified phrase-coverage increment, not legal review or source-currentness.
+
+
+## A5 — Section 6 return-date track separation (23 December 2026)
+
+**DVA anchors:** ss 5(3)–(4), 6(2A)(a), 6(2B)(a)–(b). The existing notice predicates captured complainant non-appearance and the resulting actions, but did not encode which s 5 return-date track supplied the trigger. This allowed a structurally complete s 6(2A) notice to be paired with the s 5(4) no-interim-order track, or a s 6(2B) disposition to be paired with the s 5(3) interim-order track.
+
+Added `Section6ReturnDateTrack` to `FinalOrders.lean`; the mandatory-extension facts/predicate now require the s 5(3) interim-order track, and the discretionary new-date/discharge facts/predicate require the s 5(4) no-interim-order track. Updated Whole-Act clerk-link projections without weakening their conditional actor/identity gates. Updated all existing fixtures and added two negative cross-track regressions. Existing appearance, extension, prior-evidence, notice, prescribed-form/manner and clerk-qualification conditions remain distinct.
+
+**Status:** implementation and regressions committed; exact-head Lean CI pending at entry. This closes only the identified track-association defect, not the wider s 6 semantic audit or A5. Source: Act 14 of 2021 s 11, GG 45824, printed pp. 40–42; commencement 14 April 2023. No inference is made about s 6A commencement.
