@@ -29,6 +29,19 @@ function element(tag, className, text) {
   return node;
 }
 
+
+function sourceBasisSummary(provision) {
+  const sourceIds = Array.isArray(provision.source_ids) ? provision.source_ids : [];
+  const sources = sourceIds.map(id => corpus.sources.find(source => source.id === id)).filter(Boolean);
+  if (!sources.length) return "Linked source classification unavailable; inspect the provision record.";
+  const classes = new Set(sources.map(source => source.source_authority).filter(Boolean));
+  const labels = [];
+  if (classes.has("primary_official_source")) labels.push("primary official");
+  if (classes.has("secondary_comparison_source")) labels.push("secondary comparison");
+  const classification = labels.length ? labels.join(" + ") : "classification unavailable";
+  return "Linked source records (classification only): " + sources.length + " · " + classification + ". This does not establish legal correctness.";
+}
+
 function provisionTitle(provision) {
   const path = provision.provision_path.join(" · ");
   return path === provision.heading ? provision.heading : path + " — " + provision.heading;
@@ -119,6 +132,7 @@ function renderResults(response) {
     copy.append(element("span", "tag", provision.legal_review_status.replaceAll("_", " ")));
     copy.append(element("h3", "", provisionTitle(provision)));
     copy.append(element("p", "metadata", provision.temporal_status.currentness_note));
+    copy.append(element("p", "metadata source-basis", sourceBasisSummary(provision)));
     const passages = extractLegalPassages(provision, queryInput.value);
     const matchPanel = element("div", "match-passages");
     if (passages.length) {
