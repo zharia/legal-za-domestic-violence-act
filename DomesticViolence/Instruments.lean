@@ -457,8 +457,6 @@ theorem section18_periodic_report_requires_parliamentary_submission
 
 
 
-/-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
-
 /-- Section 18(4)(a)-(b): a member of SAPS who allegedly failed to comply
 with the Act or National Instructions is the subject of the misconduct and
 disciplinary route. A reported established failure triggers immediate
@@ -514,6 +512,7 @@ theorem section18_saps_misconduct_requires_same_member_identity
     link.facts.memberIdentity = some link.qualificationIdentity :=
   (h.2 hSubject).1
 
+/-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
 inductive Section18BCabinetPortfolio
   | health
   | socialDevelopment
