@@ -238,3 +238,16 @@ The existing protection-order application route now recognises common formulatio
 This is an intent-matching improvement to an existing route, not an additional FAQ or answer route. Unit tests cover the four application phrasings; Chromium repeats the restraining-order query and checks that it produces the existing DVA application answer with the terminology clarification. Unsupported queries still fall back to deterministic statutory search.
 
 Exact-head Pages workflow [51270984375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270984375) passed and deployed commit `1ddc4dca95eeb725a4025f30ed7d23c6d9e8f29f`. The run passed 19 Chromium checks and 12 accessibility states; desktop-ready time was 650.11 ms and exact search 78.08 ms. Fourteen cross-runtime parity requests passed; the 10-case benchmark reported recall@1 1.0, MRR 1.0 and zero false positives.
+
+
+## Child-beneficiary query intent and false-positive boundaries — 23 December 2026
+
+The existing section 4 third-party/child answer route now recognises direct applicant wording such as “Can I apply for a protection order for my child?” and “Can I get a protection order for the child?”. The route order ensures these questions select the specific section 4(3)–(4) answer rather than the generic protection-order application route.
+
+Acceptance requirements added:
+- both child-beneficiary phrasings resolve to the existing third-party/child route;
+- the answer exposes the independent child application route and its parental-consent rule;
+- vague or unrelated queries do not receive a falsely specific answer (including keyword-only “Protection order”, “Can I get an order?”, and unrelated breach/date/police questions);
+- Chromium checks the visible answer title and its child-route explanation.
+
+The matcher and tests are committed on `main`. Exact-head workflow [51272849051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51272849051) has passed unit and static validation; the full Chromium acceptance and deployment stages are still pending. This increment is not considered complete until that run finishes successfully.

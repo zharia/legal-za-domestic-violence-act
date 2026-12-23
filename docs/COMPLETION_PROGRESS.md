@@ -4217,3 +4217,14 @@ Added four-formulation unit coverage and a Chromium scenario for the restraining
 Code commits: `e5ac2ffb96afa063d8316acbfb833db63c68b34b` (existing route matcher and terminology), `eab5d9890a1680c703604e116e5cc3db9c8a32d4` (unit tests), `1ddc4dca95eeb725a4025f30ed7d23c6d9e8f29f` (Chromium acceptance). Exact-head Pages workflow [51270984375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270984375) passed the full validate/build suite, 19 Chromium checks, 12 accessibility states, cross-runtime parity and the 10-case retrieval benchmark; Pages deployment succeeded. Desktop ready: 650.11 ms; exact search: 78.08 ms; recall@1 1.0, MRR 1.0, zero false positives.
 
 **Status:** deployed at https://zharia.github.io/legal-za-domestic-violence-act/. This improves recognition of ordinary phrasing without broadening the answer catalogue.
+
+
+## Child-beneficiary application intent routing — 23 December 2026
+
+A query-intent audit found that direct questions about applying for a protection order **for a child** were not recognised by the existing third-party/child route. Added matcher coverage for “Can I apply for a protection order for my child?” and “Can I get a protection order for the child?”. The route now presents the existing section 4(3)–(4) material, including the material-interest, consent exceptions and independent child application route, instead of the generic application explanation.
+
+Added positive unit cases for both phrasings and negative boundary cases for vague or unrelated questions (“What is the penalty for breach?”, “How do I change my court date?”, “What does the police do?”, “Can I get an order?” and the keyword-only “Protection order”). Added a Chromium scenario verifying the child-specific answer and its statutory framing.
+
+Commits: `63c736bcc845a795112e8b0c660f44c5e1e0e78e` (matcher), `875d4a51e20200d0338e52d692dbd2b1fc065983` (unit and negative-boundary tests), `fca6b995094d57612a6c100cfd7692dbd67df0e1` (browser acceptance). Exact-head Pages run [51272849051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51272849051) has passed the deterministic corpus, resolver, benchmark, static-artifact and legal-guidance unit-test steps. At the time of this entry, Chromium acceptance and Pages deployment remain in progress; no deployment claim is made yet.
+
+**Scope boundary:** no new answer route, FAQ corpus or statutory interpretation was introduced. This is a routing correction to an existing answer. The route describes the statutory framework; it does not decide whether an applicant qualifies, whether consent is required on particular facts, or whether relief will be granted. Independent legal review and source-currentness checks remain outstanding.
