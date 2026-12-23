@@ -301,3 +301,6 @@ The section 1 definition of “court” is now consumed by s 12 through `Section
 
 
 **Court definition — second operative consumer link (23 Dec 2026):** s 11(2)(b)'s discretionary publication-restriction power now requires a court satisfying `IsDvaCourt` when that direction is exercised, as well as the interests-of-justice condition. The s 11(2)(a) absolute identification prohibition remains independent. Positive, interests-of-justice failure, non-Magistrates' Court and no-direction boundary regressions passed exact-head CI [51421322164](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51421322164). See `source/section-1-court-definition-section-11-publication-link-2026-12-23.md`. Together with the s 12 link, this closes two court-definition consumers only; other judicial powers across the Act remain open under A5.
+
+
+**Court definition — section 13(1)(c) consumer link (23 Dec 2026):** alternative service now requires both a supported court-made finding and a DVA court satisfying `IsDvaCourt`, but only when an alternative order is actually made. The no-order boundary remains valid without a qualified court. Exact-head CI passed [51422529786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422529786). This is a third direct court-definition consumer link (ss 11, 12 and 13); other judicial powers remain open.
