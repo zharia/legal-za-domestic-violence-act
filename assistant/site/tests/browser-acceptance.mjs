@@ -425,6 +425,9 @@ try {
     await answer.waitFor();
     assert.match(await answer.locator(".answer-title").innerText(), /protection order is breached/i);
     assert.match(await answer.innerText(), /must immediately arrest/i);
+    const firstPersonBreachCitations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(firstPersonBreachCitations.some(value => value.includes("8. Warrant")));
+    assert.ok(firstPersonBreachCitations.some(value => value.includes("17. Offences")));
   });
 
   await check("common stop words are neither retrieval terms nor highlighted", async () => {
