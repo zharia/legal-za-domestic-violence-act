@@ -577,6 +577,7 @@ structure Residence where
   kind : ResidenceKind
   usedAsNaturalPersonResidence : Prop
 
+/-- Section 13 service consumer: the selected residence must satisfy the section 1 definition. -/
 /-- Section 1(1) "residence": a listed or residual part/place qualifies
 when it is used as a place of residence by a natural person. The type does
 not impose exclusive occupancy; the statutory definition expressly applies
