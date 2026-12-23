@@ -415,6 +415,8 @@ structure Section4AExecutionFacts where
   noticeDirectsVisitOrEntry : Prop
   noticeDirectsEntryUnderSection4A7c : Prop
   memberActuallyEntersJointResidence : Prop
+  /-- Identity of the member who executes the visit/entry direction. -/
+  memberIdentity : Option Nat := none
   memberPreventedFromSeeingComplainant : Prop
   memberExecutesInPrescribedManner : Prop
 
@@ -424,6 +426,39 @@ def Section4AExecutionCompliant (f : Section4AExecutionFacts) : Prop :=
     (f.noticeDirectsVisitOrEntry ∧
       f.noticeDirectsEntryUnderSection4A7c ∧
       f.memberPreventedFromSeeingComplainant))
+
+
+/-- Section 4A(10): the SAPS member executing a visit/entry direction must
+be the same qualified member assigned in the notice's monitoring terms.
+This is conditional on a visit/entry direction; other monitoring terms do
+not invent an execution event. -/
+structure Section4AExecutionMemberContinuityLink where
+  memberDefinition : Section4ASAPSMemberDefinitionLink
+  execution : Section4AExecutionFacts
+
+def Section4AExecutionMemberContinuityCompliant
+    (link : Section4AExecutionMemberContinuityLink) : Prop :=
+  Section4ASAPSMemberDefinitionLinkedCompliant link.memberDefinition ∧
+    Section4AExecutionCompliant link.execution ∧
+    (link.execution.noticeDirectsVisitOrEntry →
+      link.execution.memberIdentity =
+        link.memberDefinition.terms.memberIdentity)
+
+theorem section4a_execution_requires_same_qualified_member
+    (link : Section4AExecutionMemberContinuityLink)
+    (h : Section4AExecutionMemberContinuityCompliant link)
+    (hDirected : link.execution.noticeDirectsVisitOrEntry) :
+    link.execution.memberIdentity =
+      some link.memberDefinition.qualificationIdentity := by
+  rw [h.2.2 hDirected]
+  exact h.1.2.1
+
+theorem section4a_execution_requires_prescribed_manner
+    (link : Section4AExecutionMemberContinuityLink)
+    (h : Section4AExecutionMemberContinuityCompliant link)
+    (hDirected : link.execution.noticeDirectsVisitOrEntry) :
+    link.execution.memberExecutesInPrescribedManner :=
+  h.2.1.1 hDirected
 
 /-- Section 4A(11): at expiry, the station commander or a delegate
 must file the prescribed report with the clerk in the prescribed manner.

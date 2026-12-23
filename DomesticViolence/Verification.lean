@@ -12225,3 +12225,95 @@ example : ¬ Section18SAPSMemberMisconductDefinitionLinked
     section18TestSAPSMemberMisconductLink]
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 4A(10): same qualified SAPS member across notice and execution -/
+
+def section4ATestExecutionContinuity : Section4AExecutionMemberContinuityLink :=
+  { memberDefinition := {
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+      qualificationIdentity := 410
+      terms := {
+        stationCommanderServesComplainantArea := True
+        memberUnderStationCommand := True
+        memberIdentity := some 410
+        periodSpecified := True
+        conditionsSpecified := True
+        electronicWellbeingContactsOrdered := False
+        regularResidenceVisitsAndPrivateCommunicationOrdered := True
+        entryActionIncludedInNotice := True
+        memberPreventedFromSeeingComplainant := True
+        entryToSeeAndCommunicatePrivately := True
+        resistanceAgainstEntry := False
+        forceUsedToOvercomeResistance := False
+        forceWithinReasonableNecessity := False } }
+    execution := {
+      noticeDirectsVisitOrEntry := True
+      noticeDirectsEntryUnderSection4A7c := True
+      memberActuallyEntersJointResidence := True
+      memberIdentity := some 410
+      memberPreventedFromSeeingComplainant := True
+      memberExecutesInPrescribedManner := True } }
+
+/-- The executing member is the same qualified member assigned in the notice. -/
+example : Section4AExecutionMemberContinuityCompliant
+    section4ATestExecutionContinuity := by
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, section4ATestExecutionContinuity]
+
+/-- A different executing member cannot be substituted for the assigned member. -/
+example : ¬ Section4AExecutionMemberContinuityCompliant
+    { section4ATestExecutionContinuity with
+      execution := { section4ATestExecutionContinuity.execution with
+        memberIdentity := some 411 } } := by
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, section4ATestExecutionContinuity]
+
+/-- Execution without an identity cannot satisfy the same-member link. -/
+example : ¬ Section4AExecutionMemberContinuityCompliant
+    { section4ATestExecutionContinuity with
+      execution := { section4ATestExecutionContinuity.execution with
+        memberIdentity := none } } := by
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, section4ATestExecutionContinuity]
+
+/-- If the notice contains no visit/entry direction, this link does not
+invent a member-execution identity requirement. -/
+example : Section4AExecutionMemberContinuityCompliant
+    { memberDefinition := {
+        qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+        qualificationIdentity := 412
+        terms := {
+          stationCommanderServesComplainantArea := True
+          memberUnderStationCommand := True
+          memberIdentity := none
+          periodSpecified := True
+          conditionsSpecified := True
+          electronicWellbeingContactsOrdered := True
+          regularResidenceVisitsAndPrivateCommunicationOrdered := False
+          entryActionIncludedInNotice := False
+          memberPreventedFromSeeingComplainant := False
+          entryToSeeAndCommunicatePrivately := False
+          resistanceAgainstEntry := False
+          forceUsedToOvercomeResistance := False
+          forceWithinReasonableNecessity := False } }
+      execution := {
+        noticeDirectsVisitOrEntry := False
+        noticeDirectsEntryUnderSection4A7c := False
+        memberActuallyEntersJointResidence := False
+        memberIdentity := none
+        memberPreventedFromSeeingComplainant := False
+        memberExecutesInPrescribedManner := False } } := by
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant]
+
+end DomesticViolenceAct
