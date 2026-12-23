@@ -376,6 +376,20 @@ try {
     assert.match(await answer.innerText(), /criminal offence/i);
   });
 
+  await check("common stop words are neither retrieval terms nor highlighted", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("what is a protection order");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    const marks = await page.locator("#results .search-highlight").allInnerTexts();
+    assert.ok(marks.length > 0);
+    assert.ok(marks.every(value => !/^(?:a|an|the|is|what)$/i.test(value)));
+    const firstIds = await page.locator("#results .result h3").allInnerTexts();
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("protection order");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.deepEqual(await page.locator("#results .result h3").allInnerTexts(), firstIds);
+  });
+
   await check("deterministic search continues offline after initial load", async () => {
     await page.context().setOffline(true);
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("protection order");
