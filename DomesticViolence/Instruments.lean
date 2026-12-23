@@ -476,7 +476,9 @@ structure Section18SAPSMemberMisconductFacts where
 def Section18SAPSMemberMisconductCompliant
     (f : Section18SAPSMemberMisconductFacts) : Prop :=
   (f.memberFailureReportedToSAPS →
-    (f.memberFailureEstablished ∧ f.secretariatInformedImmediately)) ∧
+    (f.memberFailureEstablished ∧
+      f.memberAllegedlyFailedToComplyWithActOrNationalInstructions ∧
+      f.secretariatInformedImmediately)) ∧
   (f.memberAllegedlyFailedToComplyWithActOrNationalInstructions →
     (f.secretariatDirectedOtherwiseInSpecificCase ∨
       f.disciplinaryProceedingsInstituted))
@@ -489,25 +491,28 @@ structure Section18SAPSMemberMisconductDefinitionLink where
 def Section18SAPSMemberMisconductDefinitionLinked
     (link : Section18SAPSMemberMisconductDefinitionLink) : Prop :=
   Section18SAPSMemberMisconductCompliant link.facts ∧
-    (link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions →
+    ((link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions ∨
+        link.facts.memberFailureReportedToSAPS) →
       (link.facts.memberIdentity = some link.qualificationIdentity ∧
         IsDvaSAPSMember link.qualification))
 
 theorem section18_saps_misconduct_requires_qualified_member
     (link : Section18SAPSMemberMisconductDefinitionLink)
     (h : Section18SAPSMemberMisconductDefinitionLinked link)
-    (hAlleged :
-      link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions) :
+    (hSubject :
+      link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions ∨
+        link.facts.memberFailureReportedToSAPS) :
     IsDvaSAPSMember link.qualification :=
-  (h.2 hAlleged).2
+  (h.2 hSubject).2
 
 theorem section18_saps_misconduct_requires_same_member_identity
     (link : Section18SAPSMemberMisconductDefinitionLink)
     (h : Section18SAPSMemberMisconductDefinitionLinked link)
-    (hAlleged :
-      link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions) :
+    (hSubject :
+      link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions ∨
+        link.facts.memberFailureReportedToSAPS) :
     link.facts.memberIdentity = some link.qualificationIdentity :=
-  (h.2 hAlleged).1
+  (h.2 hSubject).1
 
 inductive Section18BCabinetPortfolio
   | health
