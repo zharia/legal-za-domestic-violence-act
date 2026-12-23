@@ -200,6 +200,7 @@ def Section18BAdditionalOfficeConsultationCoverageComplete
 
 structure Section18BConsultationIdentityLink where
   instrumentEvidence : Section18BInstrumentEvidence
+  jointDirectiveSetIdentity : Nat
   cabinetConsultations : List Section18BCabinetConsultationRecord
   additionalOfficeConsultations :
     List Section18BAdditionalOfficeConsultationRecord
@@ -355,6 +356,48 @@ def Section18BOperationalContentComplete (f : Section18BOperationalContent) : Pr
   Section18BShelterGovernanceComplete f.shelterGovernance ∧
   Section18BRiskAssessmentComplete f.riskAssessment ∧
   Section18BDisciplineComplete f.discipline
+
+
+/-! ## Section 18B — integrated directive compliance
+
+Issuer identity, consultation and prescribed directive content are not
+independent alternative routes. They must concern the same directive set
+and the same lifecycle evidence. -/
+
+structure Section18BFullDirectiveComplianceLink where
+  issuanceIdentity : Section18BJointIssuanceIdentityLink
+  consultationIdentity : Section18BConsultationIdentityLink
+  operationalContent : Section18BOperationalContent
+
+def Section18BFullDirectiveCompliant
+    (link : Section18BFullDirectiveComplianceLink) : Prop :=
+  Section18BJointIssuanceIdentityLinkedCompliant link.issuanceIdentity ∧
+    Section18BConsultationIdentityLinkedCompliant link.consultationIdentity ∧
+    link.consultationIdentity.jointDirectiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity ∧
+    link.consultationIdentity.instrumentEvidence =
+      link.issuanceIdentity.lifecycleEvidence ∧
+    Section18BOperationalContentComplete link.operationalContent
+
+theorem section18b_full_directive_requires_same_joint_set
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.consultationIdentity.jointDirectiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity :=
+  h.2.2.1
+
+theorem section18b_full_directive_requires_same_lifecycle_evidence
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.consultationIdentity.instrumentEvidence =
+      link.issuanceIdentity.lifecycleEvidence :=
+  h.2.2.2.1
+
+theorem section18b_full_directive_requires_operational_content
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    Section18BOperationalContentComplete link.operationalContent :=
+  h.2.2.2.2
 
 theorem complete_section18b_operational_content_covers_discipline
     (f : Section18BOperationalContent) (h : Section18BOperationalContentComplete f) :
