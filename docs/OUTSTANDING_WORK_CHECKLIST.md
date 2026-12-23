@@ -1467,3 +1467,8 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **B2 declaration mapping (23 Dec 2026):** all 93 ActRule entries now have candidate Lean declaration/proof mappings. AR-004 and AR-006 remain partial; the other 91 are mapped to substantive or commencement-conditional models. The exact B1 source-unit ID join and per-unit legal-effect audit remain open. s 18(3)–(5) and s 18A new models passed exact-head CI runs 51402859086 and 51403008586. See `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
+
+
+**Section 12 semantic implementation (23 Dec 2026):** replaced the former nonempty-label jurisdiction sketch with area-specific alternative gateways in `DomesticViolence/ProceedingsAndCosts.lean`. The model covers both parties' permanent/temporary residence, study, business and employment, the cause-of-action location, the absence of a minimum-period threshold, and nationwide enforceability as a separate consequence. Positive/negative regressions are in `Verification.lean`; source and design record: `source/section-12-jurisdiction-formalisation-2026-12-23.md`. The B2 AR-068 row now points to the operative model. Exact-head CI status is pending; do not count s 12 as CI-verified yet.
+
+**Sections 2A(3) and 2B(3) identity linkage (23 Dec 2026):** protection records now bind to the same nonempty report ID and reporter/functionary ID as their originating statutory report. Protection-side IDs are concrete `Nat` keys; report-side optional IDs must be present and match. Positive, mismatched-ID and missing-ID regressions are in `Verification.lean`; B2 rows AR-004 and AR-006 now reflect the linked model. Exact-head CI status is pending.
