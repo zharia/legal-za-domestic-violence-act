@@ -44,6 +44,14 @@ Primary source: Act 116/1998, GG 19537, printed p. 18. B1 candidate: `DVA:s-13:L
 
 **Verified code head:** `0a2f1202d5525ac32edeace4bbde762234ceafdd`. Exact-head full CI [51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558) passed, including full Lean build and executable model inventory.
 
+## Section 15(2)(c)-(d) — typed U-076 cross-reference formalisation (23 December 2026)
+
+The enacted s 15(2)(c)–(d) references remain literal. A separate typed map now distinguishes each s 15 cost-head description, its enacted s 5B subsection reference and the operation actually enacted in that s 5B subsection. It records the apparent s 15(2)(c) information-provision/s 5B(6) removal-operation mismatch and s 15(2)(d) removal/s 5B(7) respondent-notification mismatch. It also proves the s 15(2)(b) reference to s 5B(1)(b) matches the information-provision operation. No cross-reference is transposed and no intended correction is inferred.
+
+Declarations: `Section15MandatoryCostHead`, `Section5BSubsectionReference`, `Section5BSubsectionOperation`, `Section15CostHeadLiteralCrossReference`, `Section15CostHeadDescribedOperation`, `Section5BSubsectionEnactedOperation`, `Section15CostHeadReferenceMatchesDescribedOperation`. Positive/negative source-map proofs and Verification examples added. Source record: `source/section-15-exact-gazette-collation.md`; U-076 remains open pending independent legal interpretation.
+
+**Verified code head:** `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`. Exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed, including the executable model inventory.
+
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
 The current Act 15/2023 model previously represented affidavit and declaration routes but did not constrain the declaration route by its 3 April 2024 commencement date. Added `Section17EffectiveDate`, `LegalDateBefore`, `LegalDateOnOrAfter` and `Section17FalseStatementVersionedOffenceCommitted` in `DomesticViolence/Offences.lean`. The versioned rule covers the Act 14/2021 affidavit-only version from 14 April 2023, then admits the declaration route only from 3 April 2024. Material falsity and wilfulness remain cumulative. The interface expressly does not purport to restate the original pre-14-April-2023 paragraph.
