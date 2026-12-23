@@ -1537,3 +1537,14 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 **Commits:** `a31dcb71f39e5db921862fd12171e6868bb2e582`, `b4590a82c2cf92b97e9b0baa6dbfea32345ee23d`.  
 **CI:** [51422825116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422825116), queued when recorded.  
 **Boundary:** This closes only this identity relation. It does not close B2, section 15, A1/A3 or any whole-Act completion gate.
+
+
+## Active B2 execution record — section 14 representation identity
+
+**Status:** Implemented; exact-head CI pending.  
+**Provision:** DVA s 14.  
+**Acceptance target:** A representation event must attach to the party to the proceedings who is being represented, and the representative must satisfy the legal-representative qualification. The entitlement remains permissive, not compulsory.  
+**Implementation:** `DomesticViolence/ProceedingsAndCosts.lean`, `DomesticViolence/Verification.lean`; source note `source/section-14-representation-identity-link.md`.  
+**Commits:** `6bab9b4ae72dbbb623c0a74ae69505cad47ff578`, `91bff88c3e3198e2277f63fc18793b12922ffac3`.  
+**CI:** [51423202048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51423202048), queued when recorded.  
+**Boundary:** Qualification remains an explicit input pending a source-anchored definition; no general legal-profession regime is imported. This does not close B2 or s 14 as a whole.
