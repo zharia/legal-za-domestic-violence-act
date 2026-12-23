@@ -16,14 +16,14 @@
       <span class="brand-copy"><strong>LEGAL REFERENCE</strong><small>SOUTH AFRICA</small></span>
     </a>
     <div class="masthead-title">DOMESTIC VIOLENCE ACT <span>116 OF 1998</span></div>
-    <div class="masthead-meta"><a href="./reviewer.html" style="color:inherit">REVIEW WORKBENCH ↗</a> · <span class="local-indicator"></span> BROWSER-LOCAL RESEARCH</div>
+    <div class="masthead-meta"><span class="local-indicator"></span> PRIVATE · SEARCHES STAY ON THIS DEVICE</div>
   </header>
 
   <main>
     <section class="page-intro">
       <p class="kicker">STATUTE LIBRARY <span>/</span> ACT 116 OF 1998</p>
       <h1>Domestic Violence Act</h1>
-      <p class="intro-deck">A structured reference to the Act, its provisions and the source records currently available for each provision.</p>
+      <p class="intro-deck">Find clear answers in the Act, explore the relevant provisions and check the source text behind each result.</p>
       <div class="intro-meta">
         <span>Republic of South Africa</span>
         <span class="meta-divider"></span>
@@ -57,20 +57,20 @@
       <section class="reader" aria-label="Search and provision reader">
         <section class="search-panel" aria-labelledby="search-title">
           <div class="section-heading">
-            <div><p class="kicker">RESEARCH TOOLS</p><h2 id="search-title">Ask a legal question</h2></div>
+            <div><p class="kicker">SEARCH THE ACT</p><h2 id="search-title">What would you like to know?</h2></div>
             <span class="local-label"><span class="local-indicator"></span> Searches stay on this device</span>
           </div>
           <form id="search-form">
-            <label for="query">Ask in ordinary language, or enter a section or phrase</label>
+            <label for="query">Ask a question, or search by section, topic or phrase</label>
             <div class="search-row">
-              <input id="query" name="query" type="search" maxlength="2000" placeholder="What do I do if someone is harassing me?" autocomplete="off" required>
+              <input id="query" name="query" type="search" maxlength="2000" placeholder="e.g. How do I apply for a protection order?" autocomplete="off" required>
               <button type="submit">Search <span aria-hidden="true">→</span></button>
             </div>
             <div class="search-examples" aria-label="Example searches">
-              <span>TRY</span>
+              <span>POPULAR SEARCHES</span>
+              <button type="button" data-query="How do I apply for a protection order?">Apply for a protection order</button>
+              <button type="button" data-query="harassment">Harassment</button>
               <button type="button" data-query="section 2A">Section 2A</button>
-              <button type="button" data-query="protection order">Protection order</button>
-              <button type="button" data-query="functionary">Functionary</button>
             </div>
             <details class="date-filter">
               <summary>Search as at a historical date</summary>
@@ -84,13 +84,13 @@
         </section>
 
         <section class="results-section" aria-labelledby="results-title">
-          <div class="results-heading"><div><p class="kicker">YOUR RESEARCH</p><h2 id="results-title">Research answer</h2></div><span id="result-count" class="result-count"></span></div>
+          <div class="results-heading"><div><p class="kicker">YOUR RESEARCH</p><h2 id="results-title">Answer and relevant provisions</h2></div><span id="result-count" class="result-count"></span></div>
           <div id="results" class="results" aria-label="Search results">
-            <div class="empty-state"><span class="empty-mark">§</span><h3>Begin with the Act</h3><p>Select a provision from the contents, or search for a section number, phrase or subject. The exact text and its available source records will appear here.</p></div>
+            <div class="empty-state"><span class="empty-mark">§</span><h3>Begin with the Act</h3><p>Enter a question above to find an explanation and the provisions that support it. You can open any result to read the full statutory text and its recorded sources.</p></div>
           </div>
         </section>
 
-        <section class="slm-panel" aria-labelledby="slm-title">
+        <details class="slm-advanced"><summary>Optional experimental answer refinement</summary><section class="slm-panel" aria-labelledby="slm-title">
           <div class="section-heading">
             <div><p class="kicker">OPTIONAL LOCAL INFERENCE</p><h2 id="slm-title">Experimental model draft</h2></div>
             <span class="local-label"><span class="local-indicator"></span> On-device SLM</span>
@@ -99,7 +99,7 @@
           <button id="ask-slm" type="button" disabled>Refine and summarise locally</button>
           <p id="slm-status" class="status" role="status" aria-live="polite">Search for a topic first. Local model inference is optional.</p>
           <div id="slm-answer" class="slm-answer" aria-live="polite" hidden></div>
-        </section>
+        </section></details>
 
         <section id="detail" class="detail" aria-live="polite" hidden>
           <div class="detail-topline"><p class="kicker">CANONICAL PROVISION RECORD</p><button id="close-detail" class="quiet-button" type="button">Close <span aria-hidden="true">×</span></button></div>
