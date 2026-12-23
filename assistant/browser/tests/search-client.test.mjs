@@ -69,6 +69,24 @@ test("browser recognises explicit statutory reference forms", async () => {
   }
 });
 
+test("browser exact section and subsection references resolve to the correct version", async () => {
+  const cases = [
+    ["section 8", "DVA-116-1998-s8-1-v2023-04-14"],
+    ["section 8(2)", "DVA-116-1998-s8-2-v1999-12-15"],
+    ["section 8(4)", "DVA-116-1998-s8-4-5-v2023-04-14"],
+    ["section 8(5)", "DVA-116-1998-s8-4-5-v2023-04-14"],
+    ["section 10(3)", "DVA-116-1998-s10-3-v1999-12-15"],
+    ["section 11", "DVA-116-1998-s11-1-v1999-12-15"],
+    ["section 11(2)", "DVA-116-1998-s11-2-v2023-04-14"],
+    ["section 17(1)(d)", "DVA-116-1998-s17-1d-v2024-04-03"],
+  ];
+  for (const [query, expected] of cases) {
+    const response = await client.search({ contract_version: "1.0.0", request_id: "exact-version", query });
+    assert.equal(response.results[0].provision_id, expected, query);
+    assert.ok(response.results[0].explanation.includes("exact-section-reference (+100.00)"));
+  }
+});
+
 test("browser BM25 scoring is explained", async () => {
   const response = await client.search({
     contract_version: "1.0.0", request_id: "bm25", query: "private residence",
