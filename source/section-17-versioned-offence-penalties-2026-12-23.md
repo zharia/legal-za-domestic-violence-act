@@ -1,0 +1,46 @@
+# Section 17 — source-versioned offence elements and penalties
+
+**Date:** 23 December 2026  
+**Primary enactments:**
+- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, original s 17, printed p. 18 (official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
+- Domestic Violence Amendment Act 14 of 2021, s 22, GG 45824, 28 January 2022, printed p. 56 (official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf); effective 14 April 2023 under Proclamation R.117, GG 48419.
+- Judicial Matters Amendment Act 15 of 2023, s 19, GG 50430, 3 April 2024, printed p. 22 (official Gazette copy: https://www.lssa.org.za/wp-content/uploads/2024/04/Act015-2023.pdf); s 19 commenced on publication, 3 April 2024.
+
+## 1. Statutory versions
+
+### Original s 17, before 14 April 2023
+The original s 17 was not numbered as subsection (1). It created four offences: contravention of s 7; contravention of s 11(2)(a); failure to comply with a direction under s 11(2)(b); and a wilfully false statement in an affidavit under s 8(4)(a). Paragraph (a) carried a fine or imprisonment up to five years or both. Paragraphs (b), (c) and (d) carried a fine or imprisonment up to two years or both. There was no first/subsequent conviction distinction in the original penalty text.
+
+### Act 14/2021 s 22, from 14 April 2023
+Section 22 substituted s 17 in full. It retained the four s 17(1)(a)–(d) offence categories but divided penalties into first and second/subsequent conviction bands. For paragraph (a), the first-conviction maximum remains five years (fine, imprisonment or both); a second/subsequent conviction carries a ten-year maximum (fine or imprisonment). For paragraphs (b)–(d), the first-conviction maximum remains two years (fine, imprisonment or both); a second/subsequent conviction carries a four-year maximum (fine, imprisonment or both). The substitution also inserted subsections (2)–(4), linked to offences under ss 5A(3), 5B(11)(a)–(d) and 2B(4), respectively. These inserted regimes are not backdated before 14 April 2023.
+
+### Act 15/2023 s 19, from 3 April 2024
+Section 19 substituted only s 17(1)(d), adding a declaration relating to any application contemplated in the Act as an alternative to the s 8(4)(a) affidavit. The declaration route must not be applied before 3 April 2024. Between 14 April 2023 and 2 April 2024, the Act 14/2021 affidavit-only wording applies.
+
+## 2. Lean implementation
+
+DomesticViolence/Offences.lean now includes:
+- Section17OriginalFalseStatementFacts / Section17OriginalFalseStatementOffenceCommitted for the pre-14-April-2023 affidavit-only offence;
+- Section17VersionedFalseStatementFacts / Section17FalseStatementVersionedOffenceCommitted for the Act 14/2021 and Act 15/2023 document routes;
+- Section17OffenceParagraph, Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph, Section17VersionedPenaltyFacts and Section17VersionedPenaltyAllowed;
+- Section17Subsections2to4Applicable for the Act 14/2021 inserted offence/penalty regimes.
+
+The penalty version is keyed to the **date of the offence**, not the date of conviction. Conviction history selects the first/repeat band only within the amended version. Fine maxima are not invented where the Act leaves them unspecified. The existing actor-specific provider/employee penalty model remains in force.
+
+## 3. Regression coverage
+
+Verification.lean tests:
+- original affidavit-only s 17(1)(d) route and rejection of declaration-only conduct;
+- original paragraph (a) five-year and paragraphs (b)–(d) two-year ceilings without a repeat enhancement;
+- amended paragraph (a) repeat-conviction ten-year ceiling and its fine/imprisonment modality;
+- amended paragraphs (b)–(d) repeat-conviction four-year ceiling and fine/imprisonment/both modality;
+- non-retroactivity of inserted subsections (2)–(4) before 14 April 2023;
+- the existing 14 April 2023 affidavit-only and 3 April 2024 declaration boundary for s 17(1)(d).
+
+## 4. B1/B2 disposition
+
+B1 candidate source units for s 17(1)(a)–(d) and subsections (2)–(4) are in the B1/B2 join. The controlling amendment intervals are Act 14/2021 s 22 from 14 April 2023 and Act 15/2023 s 19 from 3 April 2024. AR-075–081 remain partial pending exact B1 hierarchy/locator reconciliation and full element-by-element semantic review.
+
+## 5. Verification
+
+Exact-head full CI is pending for the offence-date correction and complete regression set. Record the successful code SHA and workflow run before treating this increment as verified.
