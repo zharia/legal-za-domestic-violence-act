@@ -14,6 +14,42 @@ const corpus = { provisions: [
   { id: "s14", logical_id: "DVA-116-1998-s14", heading: "Legal representation", provision_path: ["14. Legal representation"], legal_review_status: "not_independently_reviewed", temporal_status: { currentness_note: "Uncertified" } },
 ] };
 
+test("missed court-date questions receive urgent triage and role-specific DVA return-date guidance", () => {
+  for (const question of [
+    "I missed my court date to appear in court, what can I do?",
+    "I forgot my court date for a protection order hearing.",
+    "I could not attend the return date for my domestic violence protection order.",
+    "What happens if I did not attend court on the return date?",
+    "I am the respondent and missed the protection order hearing.",
+    "I am the complainant and missed my court date.",
+    "Both of us missed the return date for the protection order.",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "missed-court-date");
+    assert.equal(answer.sections.length, 4);
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), [
+      "DVA-116-1998-s5", "DVA-116-1998-s6"
+    ]);
+    const answerText = answer.sections.flatMap(section => section.body).join(" ");
+    assert.match(answerText, /contact the clerk|contact the court/i);
+    assert.match(answerText, /complainant/i);
+    assert.match(answerText, /respondent/i);
+    assert.match(answerText, /interim protection order/i);
+    assert.match(answerText, /prima facie evidence/i);
+    assert.match(answerText, /balance of probabilities/i);
+    assert.match(answerText, /may discharge the matter/i);
+    assert.match(answer.qualification, /criminal, civil, family or other proceeding/i);
+    assert.equal(answer.missingEvidence.length, 0);
+  }
+});
+
+test("missed court-date route does not replace the distinct respondent-notice route", () => {
+  const answer = buildLegalGuidance("I have received an interim protection order. What must I do?", corpus);
+  assert.ok(answer);
+  assert.equal(answer.id, "respondent-received-protection-order-notice");
+});
+
 test("natural-language harassment question assembles the connected legal route", () => {
   const answer = buildLegalGuidance("What do I do if someone is harassing me?", corpus);
   assert.ok(answer);
