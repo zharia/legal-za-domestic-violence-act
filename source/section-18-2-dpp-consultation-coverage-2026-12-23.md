@@ -29,7 +29,7 @@ The existing model already required the Minister consultation and recorded a Boo
 
 ## Verification
 
-Exact-head full CI is pending for this consultation-coverage increment. Record the successful code SHA and run before treating it as verified.
+Exact-head full CI passed [run 51448206935](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448206935) against code head `0af33fa5fd243317a9c0ea7da7128e75e4150898`, including the positive complete-coverage case, omitted-DPP rejection, incomplete-scope rejection, full Lean build and executable model inventory.
 
 ## Limits
 
