@@ -487,3 +487,8 @@ The s 1 “complainant” definition is now consumed by the s 4(1)(a) applicant 
 ### A5 increment — s 4(4) independent child-application capacity (23 December 2026)
 
 The s 1 under-eighteen child definition is now consumed by the s 4(4) route: the child may apply personally, or another person may act on the child's behalf, without parental/guardian/other-person consent or assistance being a prerequisite. This is distinct from the s 4(1)(a) complainant route and s 4(3) representative route. Positive and negative regressions cover applicant capacity and the age boundary. Exact-head CI passed in [run 51354970097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354970097) for code head `04df62a5ab808621a7ee9e07f18f90ce2d430a25`; A5 remains partial.
+
+
+### A5 increment — medical-practitioner functionary route (23 December 2026)
+
+The s 1 “medical practitioner” definition is now connected to the direct medical-practitioner branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The route requires the typed Health Professions Act registration qualification; an unsupported registration assertion is rejected. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-medical-practitioner-functionary-consumer-link.md`. Exact-head CI is pending for code head `c735be88764742b738b4855c5f85fd62bde9d533`; A5 remains partial.
