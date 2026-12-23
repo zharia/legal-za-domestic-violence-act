@@ -4910,3 +4910,8 @@ The Preamble's 6/2/4/3 inventory, long title, enacting formula, Arrangement of S
 ### B2 declaration-level tranche 1 — AR-001 to AR-007
 
 Mapped the first seven catalogue rules to exact Lean declarations and Verification examples. Corrected a substantive gap in s 17(4): the offence model now reuses the full s 2B failure facts/predicate rather than two disconnected trigger/omission flags. Positive projection and negative trigger/completed-report regressions were added. AR-004 and AR-006 remain partial pending report-specific identity/actor links. Exact-head CI pending; AR-008–AR-093 remain unassessed.
+
+
+### B2 declaration-level map — AR-001 to AR-074
+
+Rebuilt the crosswalk from the exact 93-row Lean inventory and corrected the two omitted s 6A rows at AR-048/049. Declaration/proof mappings now cover AR-001–AR-074; AR-004 and AR-006 remain partial because the reporting-protection predicates are not yet linked to the same report/actor record; AR-075–AR-093 remain unassessed. The B1 source-unit ID join is still open. The s 17(4) offence-identity code change passed exact-head CI run 51400283767. This is not whole-Act completion.
