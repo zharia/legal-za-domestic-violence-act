@@ -4053,3 +4053,9 @@ Exact-head Pages workflow [run 51262261822](https://github.com/zharia/legal-za-d
 
 The new breach answer is now live at https://zharia.github.io/legal-za-domestic-violence-act/. Workflow evidence: [run 51262261822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51262261822). Browser acceptance artifact: https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51262261822/artifacts/17632427818.
 
+## Court-jurisdiction answer coverage — 23 December 2026
+
+Added a deterministic `court-jurisdiction` answer for ordinary questions such as “Which court can I apply to?”. It explains the alternative territorial connections in section 12(1): the complainant's residence, study, business or employment; the respondent's equivalent connections; or where the cause of action arose. It also explains section 12(2)'s no-minimum-period rule and section 12(3)'s Republic-wide enforceability. The answer cites section 12 only, gives practical clerk-of-court next steps, and does not determine jurisdiction on an individual's facts.
+
+Added unit coverage for each jurisdictional connection, the minimum-period rule and nationwide enforceability, plus Chromium acceptance for answer rendering, section 12 citation/full-provision navigation and accessibility. Commits: `f4357fe41cd93f8833030f3d8c8cc6a3152dbe30` (answer route), `94a58f37286f285bf21733c6759280f65a4685e6` (unit test), `b95d98d5d83696d2ad9dbeee6c15b52f9a24e431` (browser acceptance). Exact-head CI and deployment are pending.
+
