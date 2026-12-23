@@ -1240,7 +1240,7 @@
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "The complete inserted provision has a bounded text-layer collation against the official Gazette and current transcription in source/sections-18a-18b-exact-gazette-collation.md; no fresh page-image inspection is claimed.",
+        "The complete inserted provision has a bounded text-layer collation against the official Gazette and current transcription in source/sections-18a-18b-exact-gazette-collation.md; it relies on existing page-image coverage and does not claim fresh page-image inspection.",
         "The collation is bounded to the inserted provisions and does not certify every retained fragment of the principal Act or subsequent amendment history.",
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
@@ -1278,7 +1278,7 @@
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "The complete inserted provision has a bounded text-layer collation against the official Gazette and current transcription in source/sections-18a-18b-exact-gazette-collation.md; no fresh page-image inspection is claimed.",
+        "The complete inserted provision has a bounded text-layer collation against the official Gazette and current transcription in source/sections-18a-18b-exact-gazette-collation.md; it relies on existing page-image coverage and does not claim fresh page-image inspection.",
         "The collation is bounded to the inserted provisions and does not certify every retained fragment of the principal Act or subsequent amendment history.",
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
