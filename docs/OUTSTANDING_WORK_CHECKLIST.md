@@ -36,6 +36,10 @@ Added an identity-linked outcome-notice rule. If an order is varied or set aside
 
 The Act 14/2021 s 17 substitution removes “further” from s 11(2)(b), broadening the court's interests-of-justice publication-direction power to any information relating to proceedings from 14 April 2023. The absolute identity-publication prohibition and bona fide non-identifying law-report exception remain distinct. The new temporal model and regressions passed exact-head full CI [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005), code head `9dff84b12aa4c29073d9dd7439a949e35c9211cc`. Source note: `source/section-11-versioned-publication-formalisation-2026-12-23.md`. AR-067 remains partial pending full B1/B2 source-unit and semantic audit.
 
+## Latest verified increment — section 13(2) fee-charged trigger (23 December 2026)
+
+The individual State fee-bearing trigger now requires (1) a service under the Act, (2) a fee charged for that service, and (3) beneficiary lack of means. No State fee-bearing is inferred where no fee is charged. Scheme-level coverage of both complainants and respondents remains independently required. No monetary threshold or administrative means test was invented. Exact-head full CI passed in [run 51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558), code head `0a2f1202d5525ac32edeace4bbde762234ceafdd`. Source note: `source/section-13-2-fee-charged-trigger-2026-12-23.md`. B2 AR-070 remains partial pending complete B1/source and semantic review.
+
 ## Milestone plan audit and active gate — 19 December 2026
 
 **Audit result:** The A–F milestone structure is sound, but execution was not consistently dependency-ordered: substantial B/C/D/E work was added while A1–A3 remained open. That downstream work is retained as partial implementation; it does not satisfy or supersede the source-authority gate. The checklist remains controlling and the programme is not complete.
