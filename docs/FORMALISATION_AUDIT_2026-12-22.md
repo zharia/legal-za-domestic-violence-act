@@ -471,3 +471,38 @@ The s 6(2A) and s 6(2B) notice predicates distinguished their consequences but d
 **Correction:** `Section6ReturnDateTrack` now distinguishes those two routes. Each notice predicate requires its matching constructor. Two negative regressions reject otherwise-complete cross-track cases. Existing conditionality and clerk qualification/identity links are preserved.
 
 **Verification:** exact-head workflow [51282263150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282263150) passed on code head `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`, including pinned toolchain, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. F-25 is closed for this identified route-association defect; the wider F2 audit remains open. The finding is bounded to this missing route association; the wider F2 audit remains open.
+
+
+## Live-state audit refresh — 23 December 2026
+
+**Repository head reviewed:** `main` at `0d8df45c58399ec94bef4cbeaa7f0ba242ca9f3a`. This refresh supersedes the 22 December baseline commit recorded in the opening section of this document. The review was confined to the statutory source corpus, Lean formalisation, formalisation CI and audit records.
+
+### CI review
+
+The newest completed Lean formalisation workflow at the time of review is [run 51284718619](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51284718619), on exact repository commit `ba60e2c7a3b22fad239ec67e06359a38e199de77`. It completed successfully. The decoded job log confirms:
+
+- pinned Lean 4.19.0 installation succeeded;
+- `git diff --check` succeeded;
+- the proof-hole scan found no prohibited `sorry`, `admit`, `axiom`, `by trivial` or `by assumption` tokens in the checked Lean source;
+- `lake update` and the full `lake build` succeeded;
+- `lake exe dvaFormalisation` completed, including the executable model inventory.
+
+The executable inventory reports 35 Act components, 35 subsection registers and 93 Whole-Act statutory rules. These are inventory figures, not a measure of substantive semantic completeness. The run emitted two non-fatal unused-variable warnings: `DomesticViolence/ClerkDirectives.lean:312` (`hFailure`) and `DomesticViolence/Verification.lean:9792` (`h`). They did not affect the successful result. No current Lean-code defect was exposed by this run.
+
+The run's head includes a site-test commit, but the formalisation workflow itself validates the complete Lean source at that exact checkout. The run must not be misdescribed as a new statutory-semantic implementation. The earlier exact-code identity-correlation run [51269416339](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51269416339) and section 6 track-separation run [51282263150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282263150) remain the relevant targeted implementation evidence. Pages workflows are excluded from this audit.
+
+### Reconciliation of stale audit dispositions
+
+A stale F2/traceability sentence said that the section 4A clerk-administration propositions were not linked to the section 1 clerk qualification. Current `WholeAct.lean` contains `Section4AClerkContinuityLink` and `Section4AClerkContinuityLinkedCompliant`. The composite predicate requires the exact processing record to be consumed by the section 4 clerk link, preserves the qualified-clerk requirement, binds the notice-lifecycle qualification to the same qualification record, and equates the processing and notice-administration identity tokens. A mismatch-rejection theorem is present. The old residual sentence is therefore superseded for this model-level continuity question.
+
+This is a bounded correction, not a claim that the standalone `Section4ClerkDefinitionLink` alone proves identity continuity, nor that a `Nat` token authenticates a real person, proves appointment, or establishes evidence provenance. The real-world identity and appointment evidence boundary remains open. The broader F2 semantic-vacuity and F3 provenance audits remain open.
+
+### Controlling remaining work
+
+The source-first execution lock remains controlling. A1 is still open: the original Act and five identified amending Acts have a useful instrument manifest, amendment chronology, page-image coverage register and several exact provision/retained-text collation notes, but the integrated, exhaustive Gazette-to-working-text reconciliation is not complete. In particular, the Act-wide retained-text and amendment redline, complete discrepancy disposition and historical text verification remain closure requirements. A bounded section collation does not close A1.
+
+A2 remains complete only within the documented five-amending-Act corpus and its current provision-version register. A3 retains the section 6A commencement boundary: no effective date is to be assigned without an express commencement instrument. A5 definition-use reconciliation remains partial. After A1/A3/A5 dependencies, continue F2 theorem-by-theorem semantic-vacuity review, F3 source/evidence provenance and the remaining actor-identity inventory. Delegated-instrument gaps and independent South African legal review remain open; no legal sign-off is inferred from CI.
+
+### Execution decision
+
+No new statutory predicate was added in this refresh. The immediate useful work completed here is audit reconciliation: the CI record is current, the obsolete section 4A residual is identified for correction, and the remaining source-first gate is restated without inflating inventory counts into completion claims. Next implementation work remains A1, using the existing master collation ledger to select uncovered statutory units and recording exact Gazette locators and discrepancy dispositions before any dependent semantic expansion.
