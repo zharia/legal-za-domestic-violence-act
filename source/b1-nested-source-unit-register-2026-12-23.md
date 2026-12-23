@@ -743,3 +743,21 @@ The previously unnumbered units are now separately registered: long title, six P
 ## Section 17(1) penalty hierarchy correction — 23 December 2026
 
 The first B1-to-B2 join found that the two ActRule anchors for s 17(1)(b) and (c) also cite s 17(1)(ii), but the provisional source locator extraction had attached that penalty branch to s 17(1)(d). Review of the source text shows that the penalty branches (i)/(ii) follow the offence list (a)–(d) and are siblings under subsection (1); (aa)/(bb) are nested beneath each penalty branch. The six source rows at lines 1892, 1894, 1897, 1900, 1902 and 1905 have been corrected to `s 17(1)(i)`, `s 17(1)(i)(aa)/(bb)`, `s 17(1)(ii)` and `s 17(1)(ii)(aa)/(bb)`. This corrects the source-unit hierarchy without changing the 589 labelled-unit count.
+
+
+## Bounded primary-authority validation — section 15 (23 December 2026)
+
+The following candidate hierarchy has been checked against the Act 14/2021 section 20 substitution in Government Gazette 45824, printed folio 54 (official Justice PDF, PDF page 27). Section 20 substitutes DVA section 15 in full. The replacement commenced on 14 April 2023 under Proclamation R.117 of 2023, GG 48419. The parent/child nesting below matches the enacted subsection/paragraph hierarchy. This is a bounded source-unit validation for section 15 only; it does not close the complete B1 register.
+
+| B1 candidate ID | Confirmed statutory unit | Primary Gazette locator | Effective interval | Legal-effect class / source disposition |
+|---|---|---|---|---|
+| `DVA:s-15:L1853:1` | s 15(1) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Discretionary costs power; three disjunctive conduct grounds, with the court's satisfaction threshold. |
+| `DVA:s-15:L1857:2` | s 15(2) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory respondent-cost duty, triggered when a final s 6 protection order is issued; parent of (a)–(d). |
+| `DVA:s-15:L1860:a` | s 15(2)(a) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head: service of process or documents. |
+| `DVA:s-15:L1862:b` | s 15(2)(b) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head: obtaining information under s 5B(1)(b); this cross-reference aligns with the information-provision operation. |
+| `DVA:s-15:L1864:c` | s 15(2)(c) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head text says providing information but literally cites s 5B(6); preserve as enacted. Subject/reference mismatch formally represented; interpretation open under U-076. |
+| `DVA:s-15:L1866:d` | s 15(2)(d) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head text says removal/disabling but literally cites s 5B(7); preserve as enacted. Subject/reference mismatch formally represented; interpretation open under U-076. |
+
+The s 5B target units are themselves enacted by Act 14/2021 s 10, GG 45824, printed pp. 34–38: s 5B(6) is the removal/disabling order and s 5B(7) the respondent notification duty. The same Act therefore contains both sides of the apparent mismatch. No transposition has been made.
+
+Source collation: `source/section-15-exact-gazette-collation.md`. Typed Lean map: `Section15MandatoryCostHead` and related source-reference/operation declarations in `DomesticViolence/ProceedingsAndCosts.lean`. Exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392), code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`, passed.
