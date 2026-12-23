@@ -946,3 +946,8 @@ The p. 28 portion of substituted s 5 outside s 5(1A) has now received a bounded 
 ## A1 clarification — sections 7–9 source coverage (23 December 2026)
 
 The subsection-level source evidence for ss 7–9 has been consolidated in `source/sections-7-to-9-combined-source-status.md`. The current bounded status is that all current subsection units in ss 7 and 8 are accounted for as amended/inserted or specifically collated retained text, and s 9's complete 2021 whole-section replacement is collated. The targeted Gazette corrections and the s 9 PDF text-layer artefact disposition are included. Do not retain a generic outstanding task to collate these same subsection units. The wider Act-wide historical token redline, full source-currency/discrepancy disposition and independent legal review remain open; this does not close A1.
+
+
+## A1 clarification — sections 10–14 source coverage (23 December 2026)
+
+The combined source record `source/sections-10-to-14-combined-source-status.md` now reconciles the exact amendment collations for ss 10(1)–(2), 11(2), 12(1)–(2) and 13(1) with the retained-text collation for s 10(3), s 11(1), s 12(3), s 13(2) and s 14. This accounts for all current subsection units in ss 10–13 and all of s 14 within the identified instrument corpus. Do not carry forward a generic task to collate those same units. The wider Act-wide historical token redline, complete discrepancy/source-currency disposition and independent legal review remain open; A1 is not closed.
