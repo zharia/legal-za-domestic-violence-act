@@ -289,11 +289,15 @@ function showProvision(provisionId) {
   detailContent.append(element("pre", "provision-text", provision.text));
 
   detailContent.append(element("h3", "", "Source instruments"));
+  const declaredSourceIds = Array.isArray(provision.source_ids) ? provision.source_ids : [];
+  const unresolvedSourceIds = declaredSourceIds.length - resolved.sources.length;
   if (!resolved.sources.length) {
     detailContent.append(element("p", "metadata", "No linked source record is present for this provision in the current corpus."));
+    if (declaredSourceIds.length > 0) {
+      detailContent.append(element("p", "warning",
+        declaredSourceIds.length + " declared source reference(s) could not be resolved in this corpus. Source evidence is incomplete."));
+    }
   } else {
-    const declaredSourceIds = Array.isArray(provision.source_ids) ? provision.source_ids : [];
-    const unresolvedSourceIds = declaredSourceIds.length - resolved.sources.length;
     if (unresolvedSourceIds > 0) {
       detailContent.append(element("p", "warning",
         unresolvedSourceIds + " declared source reference(s) could not be resolved in this corpus. Source evidence is incomplete."));
