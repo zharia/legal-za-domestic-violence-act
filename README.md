@@ -602,6 +602,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Section 18(3) national-instruction identity linkage](source/section-18-3-national-instruction-identity-link-2026-12-23.md) — same issuer/instruction/Gazette/member continuity with SAPS-member qualification; exact-head CI [51448795951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448795951).
 
+- [Section 18B joint departmental issuer identity](source/section-18b-joint-issuer-identity-2026-12-23.md) — exact five-department coverage, qualified same-identity issuers and shared directive-set identity; 14 B1 units validated; exact-head CI [51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499). U-003 remains open for actual directive evidence.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
