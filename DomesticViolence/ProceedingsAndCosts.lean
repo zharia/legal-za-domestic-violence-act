@@ -317,7 +317,7 @@ theorem section13_alternative_service_requires_supported_court_finding
     (h : Section13AlternativeServiceJudiciallyLinkedPermitted link)
     (hOrdered : link.facts.courtOrdersAlternativeService) :
     Section13AlternativeServiceAssessment.CourtDetermined link.assessment :=
-  h.2 hOrdered
+  (h.2 hOrdered).1
 
 /-- Section 14: any party may be represented by a legal representative. -/
 structure Section14RepresentationFacts where
