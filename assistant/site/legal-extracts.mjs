@@ -1,4 +1,5 @@
-/** Extract statutory definitions, related defined terms and numbered clauses. */\nimport { queryTokens } from "../browser/search-terms.mjs";
+/** Extract statutory definitions, related defined terms and numbered clauses. */
+import { queryTokens } from "../browser/search-terms.mjs";
 const WORD = /[\p{L}\p{N}]+/gu;
 function normalise(value) { return String(value ?? "").normalize("NFKC").toLocaleLowerCase().trim(); }
 function escapeRegExp(value) { return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -28,7 +29,9 @@ function definitionPassages(text, query) {
     const end = subsectionEnd > 0 ? start + subsectionEnd : rawEnd;
     const body = text.slice(start, end);
     const name = match[1];
-    const nameTokens = queryTokens(name).join(" ");\n    const queryTerms = tokens.join(" ");\n    const nameMatches = queryTerms.length > 0 && nameTokens.includes(queryTerms);
+    const nameTokens = queryTokens(name).join(" ");
+    const queryTerms = tokens.join(" ");
+    const nameMatches = queryTerms.length > 0 && nameTokens.includes(queryTerms);
     const bodyMatches = queryPattern.test(body);
     if (!nameMatches && !bodyMatches) continue;
     const exactName = nameTokens === queryTerms;
