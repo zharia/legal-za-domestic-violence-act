@@ -11540,4 +11540,127 @@ example : Section19MinisterRegulationDefinitionLinked
     IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
     ministerialTransferEffectiveDate]
 
+
+/-! ## Sections 9(3)(b)(i) and 19(1) — statutory Minister definition-use regressions -/
+
+def section9TestMinisterWeaponValueLink :
+    Section9MinisterWeaponValueDefinitionLink :=
+  { qualification := {
+      cabinetMemberResponsibleForAdministrationOfJustice := True }
+    ministerIdentity := 901
+    determinationIssuerIdentity := 901
+    determinationDate := ⟨2023, 4, 14⟩
+    ministerialPortfolio := .justiceAndCorrectionalServices
+    determinationPublishedInGazette := True
+    determination := r3283WeaponValueDetermination }
+
+/-- The Gazette weapon-value determination must be attributable to the
+qualified statutory Minister holding the relevant portfolio on its date. -/
+example : Section9MinisterWeaponValueDefinitionLinked
+    section9TestMinisterWeaponValueLink := by
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
+
+/-- An unqualified cabinet member cannot satisfy the section 1 Minister
+definition for the section 9 determination. -/
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterWeaponValueLink with
+      qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
+
+/-- The determination issuer identity must match the qualified Minister. -/
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterWeaponValueLink with
+      determinationIssuerIdentity := 902 } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
+
+/-- The responsible portfolio is date-sensitive; the post-transfer portfolio
+cannot be attributed to the Minister on the 2023 determination date. -/
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterWeaponValueLink with
+      ministerialPortfolio := .justiceAndConstitutionalDevelopment } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
+
+/-- Gazette publication is a separate required condition for the
+section 9 weapon-value determination. -/
+example : ¬ Section9MinisterWeaponValueDefinitionLinked
+    { section9TestMinisterWeaponValueLink with
+      determinationPublishedInGazette := False } := by
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
+
+def section19TestMinisterRegulationLink :
+    Section19MinisterRegulationDefinitionLink :=
+  { qualification := {
+      cabinetMemberResponsibleForAdministrationOfJustice := True }
+    qualificationIdentity := 1901
+    facts := {
+      regulationMadeUnderSection19_1 := True
+      regulationMakerIdentity := some 1901
+      regulationDate := ⟨2026, 12, 23⟩
+      ministerialPortfolio := .justiceAndConstitutionalDevelopment
+      matter := .prescribedForm } }
+
+/-- A regulation made under section 19(1) must be attributable to the
+qualified Minister responsible on the date it is made. -/
+example : Section19MinisterRegulationDefinitionLinked
+    section19TestMinisterRegulationLink := by
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
+
+/-- An unqualified person cannot make regulations under section 19(1) as
+the statutory Minister. -/
+example : ¬ Section19MinisterRegulationDefinitionLinked
+    { section19TestMinisterRegulationLink with
+      qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
+
+/-- The regulation-maker identity must match the qualified Minister. -/
+example : ¬ Section19MinisterRegulationDefinitionLinked
+    { section19TestMinisterRegulationLink with
+      facts := { section19TestMinisterRegulationLink.facts with
+        regulationMakerIdentity := some 1902 } } := by
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
+
+/-- The ministerial portfolio must match the responsibility interval in
+force on the regulation date. -/
+example : ¬ Section19MinisterRegulationDefinitionLinked
+    { section19TestMinisterRegulationLink with
+      facts := { section19TestMinisterRegulationLink.facts with
+        ministerialPortfolio := .justiceAndCorrectionalServices } } := by
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
+
+/-- The regulation-making power is discretionary: where no regulation is
+made under section 19(1), this actor link imposes no qualification,
+identity or portfolio condition. -/
+example : Section19MinisterRegulationDefinitionLinked
+    { qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False }
+      qualificationIdentity := 1902
+      facts := {
+        regulationMadeUnderSection19_1 := False
+        regulationMakerIdentity := none
+        regulationDate := ⟨2026, 12, 23⟩
+        ministerialPortfolio := .justiceAndCorrectionalServices
+        matter := .legalAid } } := by
+  simp [Section19MinisterRegulationDefinitionLinked]
+
+
 end DomesticViolenceAct
