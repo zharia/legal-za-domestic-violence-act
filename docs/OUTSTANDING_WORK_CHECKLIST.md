@@ -1269,3 +1269,14 @@ The existing `IsCareGiver` predicate already represented the strict over-eightee
 Added typed `CareGiverQualification` / `IsDvaCareGiver` in `Definitions.lean`, reusing `IsCareGiver`. Added `FunctionaryCareGiverRouteCoherent`, `Section2AFunctionaryCareGiverDefinitionLink` and `Section4RepresentativeCareGiverDefinitionLink` in `WholeAct.lean`. Whenever the care-giver branch is asserted, the typed age and care/contact qualification must hold. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions cover a qualifying adult, the age-18 boundary and both consumers. Source: `source/section-1-care-giver-functionary-consumer-link.md`.
 
 **Status:** implementation and regressions verified. Exact-head CI passed in [run 51372834955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372834955) for `8b6c17f351b38eacceb480e3088dd51f77a3ca70`, including the full executable model inventory. This is a bounded A5 definition-use increment; wider cross-section reconciliation, historical/included enactment versions and A1/A2/A3 dependencies remain open.
+
+
+### A5 — Canonical functionary direct routes enforce typed definition evidence — 23 December 2026
+
+Adversarial review identified a bypass in the preceding route-specific wrappers: the legacy `IsFunctionary` predicate still accepted the medical-practitioner, social-worker, educator and care-giver flags as bare propositions, so callers of the original generic section 2A, section 4(3) or regulation 4 links could avoid the optional wrappers.
+
+Corrected the canonical model. `FunctionaryQualification` now carries optional typed evidence for `MedicalPractitionerQualification`, `SocialWorkerQualification`, `EducatorQualification` and `CareGiverQualification`. `IsFunctionary` requires both the relevant route flag and a matching embedded evidence value satisfying the corresponding section 1 predicate. The existing generic s 2A, s 4(3) and regulation 4 consumers therefore inherit the requirement. Route-specific wrappers also require their supplied evidence to equal the evidence embedded in the canonical qualification. Four negative regressions prove that a bare flag for each direct route is insufficient. The health-care personnel, public-health official and Ministerial designation routes remain separate.
+
+Source: `source/section-1-functionary-canonical-typed-route-evidence.md`.
+
+**Status:** canonical enforcement and no-bypass regressions verified. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`, including the full executable model inventory. This closes the canonical direct-route bypass only; A5 remains partial pending wider definition-use reconciliation, historical/included enactment versions and A1/A2/A3 dependencies.
