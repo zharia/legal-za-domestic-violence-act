@@ -235,6 +235,38 @@ try {
     }
   });
 
+  await check("section 10 distinguishes substituted subsections from retained subsection 3", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 10");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /10.*variation or setting aside/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    let detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s10-1-2-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 section 16.*printed folio 52/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    assert.doesNotMatch(detail, /The clerk of the court must forward a notice/i);
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 10(3)");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /10\(3\)/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s10-3-v1999-12-15/);
+    assert.match(detail, /Effective from: 1999-12-15.*known/i);
+    assert.match(detail, /Proclamation 97/i);
+    assert.match(detail, /The clerk of the court must forward a notice/i);
+    assert.match(detail, /commencement · 1999-12-15/i);
+    await scanAccessibility(page, "section 10(3) retained-text detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 17 paragraph overlay preserves separate 2023 and 2024 versions", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 17");
     await page.getByRole("button", { name: /^Search/ }).click();
