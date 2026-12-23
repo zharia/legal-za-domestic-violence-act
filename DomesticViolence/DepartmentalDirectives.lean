@@ -40,16 +40,17 @@ structure Section18BInstrumentEvidence where
   effectiveDateEstablished : Prop
   laterAmendmentOrWithdrawalChecked : Prop
 
+/-- Statutory issuance/lifecycle duties in s 18B(1) and (4).
+Consultation is checked by the separate identity-bearing consultation
+records below. Post-issuance amendment/withdrawal review is an audit
+control, not a statutory precondition to directive compliance. -/
 def Section18BInstrumentLifecycleEstablished (e : Section18BInstrumentEvidence) : Prop :=
   e.healthDirectorGeneralIssued ∧ e.socialDevelopmentDirectorGeneralIssued ∧
   e.basicEducationDirectorGeneralIssued ∧
   e.higherEducationAndTrainingDirectorGeneralIssued ∧
   e.communicationsAndDigitalTechnologiesDirectorGeneralIssued ∧
-  e.allRequiredCabinetConsultationsCompleted ∧ e.justiceDirectorGeneralConsulted ∧
-  e.nationalDirectorPublicProsecutionsConsulted ∧
-  e.sapsNationalCommissionerConsulted ∧ e.publishedInGovernmentGazette ∧
-  e.submittedToParliamentBeforeTakingEffect ∧ e.effectiveDateEstablished ∧
-  e.laterAmendmentOrWithdrawalChecked
+  e.publishedInGovernmentGazette ∧
+  e.submittedToParliamentBeforeTakingEffect ∧ e.effectiveDateEstablished
 
 theorem section18b_lifecycle_requires_all_five_dgs
     (e : Section18BInstrumentEvidence)
