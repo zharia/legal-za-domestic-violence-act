@@ -142,3 +142,8 @@ This validates only the s 15 source-unit slice. The overall 589-candidate B1 reg
 Eighteen B1 candidates across s 10(1)–(3), s 11(2)(a)–(b), and s 13(1)–(2) have now been checked against the principal Act and Act 14/2021. The principal Act commenced 15 December 1999 (Proc. R.97, GG 20469). Act 14/2021 s 16 substitutes s 10(1)–(2), s 17 substitutes s 11(2), and s 19 substitutes s 13(1) only; these operations commenced 14 April 2023 under Proc. R.117, GG 48419. Section 10(3) and s 13(2) remain the original Act text. Exact primary locators, hierarchy, effective intervals and legal-effect classes are recorded in the B1 register under “Bounded primary-authority validation — sections 10, 11(2) and 13”.
 
 This is a bounded validation slice only. It does not close s 11(1), every source unit in ss 10–13, the 589-unit B1 register, or B2 semantic acceptance. The candidate ID join remains a navigation layer; the primary source locator and legal-effect table are the source authority layer.
+
+
+## Bounded primary-source validation — section 14 (23 December 2026)
+
+The sole B1 candidate for AR-071, `DVA:component:s-14`, has been checked against Act 116/1998, GG 19537, printed p. 18. Section 14 is an unnumbered one-sentence permissive entitlement, and the A1 instrument manifest records no amendment operation to it in the currently mapped amending instruments. It has been assigned the original Act commencement interval from 15 December 1999. The phrase “legal representative” remains an explicit external qualification interface; the source-unit mapping does not invent a closed class. See source/section-14-representation-identity-link.md and the B1 register section 14 validation.
