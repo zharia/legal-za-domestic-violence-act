@@ -248,6 +248,32 @@ try {
     await scanAccessibility(page, "protection-order terms answer");
   });
 
+  await check("protection-order breach question explains police response and criminal consequences", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What happens if the respondent breaches a protection order?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /protection order is breached/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 3);
+    assert.ok(steps.some(value => /keep the protection order/i.test(value)));
+    assert.ok(steps.some(value => /police must assess the risk/i.test(value)));
+    assert.ok(steps.some(value => /criminal offence/i.test(value)));
+    const answerText = await answer.innerText();
+    assert.match(answerText, /reasonable grounds to suspect/i);
+    assert.match(answerText, /notice to appear/i);
+    assert.match(answerText, /up to five years/i);
+    assert.match(answerText, /up to 10 years/i);
+    assert.match(answerText, /right to lay a charge/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("8. Warrant")));
+    assert.ok(citations.some(value => value.includes("17. Offences")));
+    await answer.locator(".answer-citations button").filter({ hasText: "17. Offences" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Offences/i);
+    await scanAccessibility(page, "protection-order breach answer");
+  });
+
   await check("deterministic search continues offline after initial load", async () => {
     await page.context().setOffline(true);
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("protection order");
