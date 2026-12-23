@@ -342,18 +342,18 @@ export function buildLegalGuidance(question, corpus) {
   const logicalIds = [...new Set(route.sections.flatMap((section) => section.provisions))];
   const evidence = logicalIds.map((id) => byLogicalId.get(id)).filter(Boolean);
   const available = new Set(evidence.map((item) => item.logical_id));
-  const sections = route.sections.map((section) => ({
-    ...section,
-    provisions: section.provisions.filter((id) => available.has(id)),
-  })).filter((section) => section.provisions.length);
+  const missingEvidence = logicalIds.filter((id) => !available.has(id));
+  // Never present a curated legal route as complete when any declared
+  // supporting provision is absent. Let the caller fall back to corpus search.
+  if (missingEvidence.length) return null;
   return {
     id: route.id, title: route.title, introduction: route.introduction,
-    sections, nextSteps: route.nextSteps, qualification: route.qualification,
+    sections: route.sections, nextSteps: route.nextSteps, qualification: route.qualification,
     evidence: evidence.map((item) => ({
       id: item.id, logical_id: item.logical_id, heading: item.heading,
       provision_path: item.provision_path, legal_review_status: item.legal_review_status,
       temporal_status: item.temporal_status,
     })),
-    missingEvidence: logicalIds.filter((id) => !available.has(id)),
+    missingEvidence,
   };
 }
