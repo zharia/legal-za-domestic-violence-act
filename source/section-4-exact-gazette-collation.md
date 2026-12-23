@@ -178,3 +178,12 @@ Section 4(1)(a) permits an application by “any complainant”. This is an oper
 The section 1 child-in-care extension is age-qualified: ComplainantDefinitionAssessment.Qualifies now requires IsChild (under eighteen) when the applicant is not the principal complainant but relies on being a child in that person's care. The principal complainant's domestic relationship and subjected/allegedly-subjected condition remain necessary. Positive and negative regressions cover the principal complainant, a 17-year-old child in care, an identity mismatch, an 18-year-old care-dependent and the missing principal-complainant domestic-violence condition.
 
 Version/source: DVA s 4(1)(a), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective 14 April 2023 under Proclamation R.117/2023. The section 1 “child” definition uses the under-eighteen threshold. This is a definition-to-consumer increment; it does not alter s 4(3)'s representative-applicant alternatives or s 4(4)'s independent child application route.
+
+
+## Section 4(4) independent child-application capacity — section 1 “child” use — 23 December 2026
+
+Section 4(4), as substituted by Act 14 of 2021 s 7, provides that any child, or any person on behalf of a child, may apply for a protection order without the consent or assistance of a parent, guardian or any other person. Section4ChildApplicationCapacityAvailable now models this capacity gateway: the child must be under eighteen, and the applicant must either be that child or act on the child's behalf.
+
+This is deliberately separate from the s 4(1)(a) complainant-applicant route. The s 4(4) capacity predicate does not require the applicant to be the child personally, does not import the s 4(1) “complainant” test as a substitute for the enacted “any child” language, and does not add parental/guardian/other-person consent or assistance as preconditions. The predicate addresses statutory applicant capacity only; it does not itself establish the remaining procedural or substantive conditions for an order.
+
+Regressions accept a 17-year-old applying personally and an identified representative applying on behalf of a child; they reject an 18-year-old and a person who is neither the child nor acting on the child's behalf. The under-eighteen threshold is shared with the section 1 IsChild predicate.
