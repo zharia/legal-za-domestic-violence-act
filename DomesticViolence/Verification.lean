@@ -3363,6 +3363,36 @@ example :
   simp [Section16ExternalProcedureInterface]
 
 
+/-- Original s 16 incorporated the Magistrates' Courts Act and the
+Supreme Court Act 1959. -/
+example (f : Section16VersionedAppealReviewFacts)
+    (hDate : f.date = ⟨2023,4,13⟩)
+    (hMagistrates : f.magistratesCourtsActAppealReviewProvisionsApply)
+    (hSupreme : f.supremeCourtAct1959AppealReviewProvisionsApply) :
+    Section16VersionedExternalProcedureInterface f :=
+  section16_original_version_references_supreme_court_act
+    f hDate hMagistrates hSupreme
+
+/-- From 14 April 2023, substituted s 16 incorporates the Superior Courts
+Act 2013 while retaining the Magistrates' Courts Act reference. -/
+example (f : Section16VersionedAppealReviewFacts)
+    (hDate : f.date = ⟨2023,4,14⟩)
+    (hMagistrates : f.magistratesCourtsActAppealReviewProvisionsApply)
+    (hSuperior : f.superiorCourtsAct2013AppealReviewProvisionsApply) :
+    Section16VersionedExternalProcedureInterface f :=
+  section16_amended_version_references_superior_courts_act
+    f hDate hMagistrates hSuperior
+
+/-- A post-commencement DVA proceeding cannot omit the substituted
+Superior Courts Act reference. -/
+example (f : Section16VersionedAppealReviewFacts)
+    (hDate : f.date = ⟨2023,4,14⟩)
+    (hProceeding : f.proceedingUnderDomesticViolenceAct)
+    (hNoSuperior : ¬ f.superiorCourtsAct2013AppealReviewProvisionsApply) :
+    ¬ Section16VersionedExternalProcedureInterface f :=
+  section16_amended_version_requires_superior_courts_reference
+    f hDate hProceeding hNoSuperior
+
 /-- Section 17(1)(d): either the specified affidavit or a declaration
 relating to any Act application, plus material falsity and wilfulness. -/
 example (f : Section17FalseStatementFacts)
