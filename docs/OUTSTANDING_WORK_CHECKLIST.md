@@ -1613,3 +1613,8 @@ The section 14 and section 15(1) entries above were written while CI was pending
 - **U-077:** enacted s 17(3) cites s 5B(1)(a)–(d), while the offence-creating paragraphs are s 5B(11)(a)–(d). Both are preserved in Lean; independent legal interpretation remains open. See `docs/UNRESOLVED_ISSUES.md`.
 - **Section 18(4):** the actual-failure notification and alleged-failure discipline branches are distinguished; the allegation must concern an Act obligation or national instruction; same-member/same-failure identities are linked across referral and discipline. Exact-head full CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248) passed for code head `572dde8e10a2dd2791962c0dce7ddaf31d751269`. Source note `source/section-18-4-saps-failure-identity-link-2026-12-23.md`.
 
+
+
+## Latest verified increment — section 18(1) authorisation identity (23 December 2026)
+
+`Section18AuthorisationIdentityLink` now ties the prosecutor to the DPP or the senior member actually designated in writing, and ties that designation to the same DPP whose authority is invoked. Positive DPP/senior-member routes and negative substituted-senior/substituted-DPP regressions passed exact-head full CI [51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686), code head `99d7dcaf90b3903a93f9582ad9e8a6613ae1b7ed`. Source note: `source/section-18-1-authorisation-identity-link-2026-12-23.md`. The external NPA Act qualification/appointment interface remains open.
