@@ -211,3 +211,21 @@ A milestone is not complete merely because the page builds. The Chromium walkthr
 Added a second deterministic natural-language answer route for questions such as **“How do I apply for a protection order?”**. The answer is organised around relationship eligibility, making the application, the interim-order stage and the final-order stage. Each step links to the relevant DVA provisions (ss 1, 2, 4, 5, 6 and 7), and practical next steps point the visitor towards the clerk of a court with jurisdiction.
 
 The route is intentionally narrow and evidence-bounded. It does not decide whether a particular relationship qualifies, predict the court's decision or imply that every applicant will receive an interim order. A unit test verifies route selection, evidence mapping and key process statements; the Chromium acceptance suite now exercises the visible answer and citation-to-provision navigation. This is an engineering route specification, not independent legal approval.
+
+
+## Query-centred fallback and plain-language result explanation — 23 December 2026
+
+Search-result cards no longer expose the raw BM25 retrieval score. They explain, in ordinary language, whether the match was found in the provision heading, section path or provision text, and make clear that ranking is based on text similarity rather than legal relevance.
+
+When the structural extractor cannot isolate a statutory definition or numbered clause, the fallback excerpt now centres on the first matching query term in the provision body instead of always showing the opening 420 characters. The excerpt is cut at word boundaries and uses omission markers. If the hit exists only in the heading/path and not in the body, the card labels the displayed text as the “Provision opening” rather than claiming it is a relevant text match.
+
+Regression coverage:
+- three Node tests cover a late body match, heading-only/no-body match and invalid excerpt-window configuration;
+- Chromium acceptance asserts plain-language match-location metadata and rejects any reappearance of the raw “Retrieval score” label;
+- existing concept-search, exact-section, answer-route, mobile, keyboard and accessibility scenarios remain in the same browser gate.
+
+The source-tree test adapter at `assistant/site/search-terms.mjs` re-exports the canonical browser tokeniser for Node tests. The Pages builder continues to copy the canonical browser implementation into the published site root, so the development adapter is not shipped as a runtime dependency.
+
+Exact-head Pages workflow [51270358148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270358148) passed and deployed commit `3cab6448e5321dfdcfd24fda64db12761f448609`. The run reported 19 Chromium acceptance checks, 12 accessibility states, desktop-ready time 703.49 ms and exact-search time 99.41 ms. Cross-runtime parity passed all 14 shared requests. The 10-case retrieval benchmark reported recall@1 1.0, MRR 1.0 and zero false positives. The deterministic public search path remains local and does not expose the raw ranking score.
+
+These are engineering and usability controls over the experimental corpus; they do not establish legal correctness, source currentness or legal relevance.
