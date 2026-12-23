@@ -42,7 +42,7 @@ Section 22 substitutes section 17 of the principal Act in full. The replacement 
 >
 > (2) Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to a fine or imprisonment for a period not exceeding six months or to both such fine and such imprisonment.
 >
-> (3) Any electronic communications service provider or employee of an electronic communications service provider, who is convicted of an offence referred to in section 5B(11)(a), (b), (c) or (d), is liable on conviction, in the case of—
+> (3) Any electronic communications service provider or employee of an electronic communications service provider, who is convicted of an offence referred to in section 5B(1)(a), (b), (c) or (d), is liable on conviction, in the case of—
 >
 > (a) an electronic communications service provider, to a fine not exceeding R10 000; or
 >
@@ -63,10 +63,10 @@ The penalty bands distinguish the first route from the other three: section 17(1
 
 Subsections (2), (3) and (4) establish separate offence/penalty routes respectively for:
 - an offence under section 5A(3);
-- specified section 5B(11)(a)–(d) offences, with different consequences for an electronic communications service provider and its employee; and
+- a textual reference to section 5B(1)(a)–(d), with different consequences for an electronic communications service provider and its employee. The four offence-creating paragraphs are in section 5B(11)(a)–(d); this apparent mismatch is recorded as U-077 and is not silently corrected; and
 - an offence under section 2B(4).
 
-The defendant class and penalty in subsection (3) must not be collapsed: the service provider is liable to a fine not exceeding R10 000; an employee is liable to a fine or imprisonment up to six months, or both.
+The defendant class and penalty in subsection (3) must not be collapsed: the service provider is liable to a fine not exceeding R10 000; an employee is liable to a fine or imprisonment up to six months, or both. The enacted cross-reference in s 17(3) is to s 5B(1)(a)–(d), although the four offences appear in s 5B(11)(a)–(d). The model preserves both locator sets; see U-077.
 
 ## Subsequent overlay — Act 15 of 2023 section 19
 
@@ -98,3 +98,16 @@ This is a bounded whole-section collation and temporal overlay, not a complete t
 ## Act 15/2023 paragraph (1)(d) image-level verification — 23 December 2026
 
 The exact s 19 amendment clause and the printed p. 22 Gazette image were freshly inspected. The dedicated comparison is `source/section-17-1d-act15-exact-gazette-collation.md`. It confirms the paragraph-only substitution, underlined declaration insertion, retained affidavit route, cumulative wilfulness/material-respect language, terminal comma and 3 April 2024 effective boundary. The current transcription matches. This upgrades the evidence from reliance on the previous page-image coverage note to a fresh image-level check; no Lean code changed.
+
+
+## Section 17(3) cross-reference discrepancy — 23 December 2026
+
+A fresh check of the official Act 14/2021 Gazette text, s 22, printed p. 56, confirms that the enacted s 17(3) wording refers to “an offence referred to in section 5B(1)(a), (b), (c) or (d)”. The official consolidated DVA text updated to GG 48419 reproduces the same s 5B(1) reference. The four offence-creating paragraphs, however, are located at s 5B(11)(a)–(d), as is explicit in the inserted s 5B text in Act 14/2021.
+
+The prior paragraph in this collation incorrectly transcribed the s 17(3) cross-reference as s 5B(11). That was a source-note transcription error and has been corrected here. The enacted Act text itself has not been altered.
+
+Lean now records the literal s 17(3) references (s 5B(1)(a)–(d)) separately from the offence-creating s 5B(11)(a)–(d) locator set. This is an unresolved statutory cross-reference anomaly, U-077. No conclusion is encoded that the penalty provision necessarily reaches the s 5B(11) offences; independent legal interpretation is required.
+
+Authorities:
+- Act 14 of 2021, s 8 (insertion of s 5B) and s 22 (substitution of s 17), GG 45824, printed pp. 34–38 and 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Official consolidated DVA, s 17(3), updated to GG 48419: https://www.justice.gov.za/legislation/acts/1998-116.pdf
