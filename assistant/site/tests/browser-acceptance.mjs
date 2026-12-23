@@ -235,6 +235,27 @@ try {
     }
   });
 
+  await check("section 15 exposes its whole-section substitution and commencement authorities", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 15");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /15.*costs/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content .metadata").first().innerText(),
+      /DVA-116-1998-s15-v2023-04-14/);
+    assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2023-04-14.*known/i);
+    assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /Act 14 of 2021 section 20.*printed folio 54/i);
+    assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source text checked/i);
+    assert.match(await page.locator("#detail-content").innerText(), /section 15 exact Gazette collation/i);
+    assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
+    assert.match(await page.locator("#detail-content").innerText(), /does not claim fresh page-image inspection/i);
+    assert.doesNotMatch(await page.locator("#detail-content").innerText(), /\[S 15 substituted by/);
+    await scanAccessibility(page, "section 15 provision detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("sections 18A and 18B expose insertion authority and commencement with text-review limits", async () => {
     for (const section of ["18A", "18B"]) {
       await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section " + section);
