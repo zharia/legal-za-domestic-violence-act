@@ -1324,7 +1324,8 @@ example :
             warrantCaptured := False
             respondentServiceReturnCaptured := False
             complainantServiceReturnsCaptured := False }
-        sameQualifiedClerkPerformsForwarding := False } := by
+        qualificationClerkIdentity := 1
+         forwardingActorClerkIdentity := 2 } := by
   simp [Section6ClerkForwardingDefinitionLinkedCompliant,
     Section6FinalOrderAdministrationCompliant, IsDvaClerkOfCourt]
 
@@ -1333,7 +1334,7 @@ must perform the immediate forwarding duty. -/
 example (link : Section6ClerkForwardingDefinitionLink)
     (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
     (hIssued : link.administration.finalOrderIssued) :
-    link.sameQualifiedClerkPerformsForwarding ∧
+    link.qualificationClerkIdentity = link.forwardingActorClerkIdentity ∧
       link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
   section6_clerk_forwarding_is_linked_to_issued_final_order link h hIssued
 
@@ -1460,7 +1461,8 @@ example :
           complainantNotifiedOfNewDate := True
           respondentNotifiedOfNewDate := True
           noticeInPrescribedFormAndManner := True }
-        sameQualifiedClerkPerformsNotification := True } := by
+        qualificationClerkIdentity := 7
+         notificationActorClerkIdentity := 7 } := by
   simp [Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant,
     Section6DiscretionaryNewDateNoticeCompliant, IsDvaClerkOfCourt]
 
@@ -1544,7 +1546,8 @@ example :
           existingWarrantExecutedAndCancelled := True
           existingWarrantLostOrDestroyed := False
           clerkIssuesFurtherWarrant := True }
-        sameClerkAsSection8_3Issuer := True } := by
+        qualificationClerkIdentity := 7
+         replacementWarrantIssuerClerkIdentity := 7 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
 
@@ -1561,7 +1564,8 @@ example :
           existingWarrantExecutedAndCancelled := False
           existingWarrantLostOrDestroyed := True
           clerkIssuesFurtherWarrant := True }
-        sameClerkAsSection8_3Issuer := True } := by
+        qualificationClerkIdentity := 7
+         replacementWarrantIssuerClerkIdentity := 7 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
 
@@ -1578,7 +1582,8 @@ example :
           existingWarrantExecutedAndCancelled := True
           existingWarrantLostOrDestroyed := False
           clerkIssuesFurtherWarrant := False }
-        sameClerkAsSection8_3Issuer := False } := by
+        qualificationClerkIdentity := 1
+         replacementWarrantIssuerClerkIdentity := 2 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty]
 
@@ -1645,7 +1650,8 @@ example :
           distinctiveIdentificationMarkApplied := False
           custodyPeriodDeterminedByCourt := False
           returnOnlyByCourtOrder := False }
-        sameClerkAsSection9_2Referral := True } := by
+        qualificationClerkIdentity := 7
+         section9ReferralClerkIdentity := 7 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant, IsDvaClerkOfCourt]
 
@@ -1665,7 +1671,8 @@ example :
           distinctiveIdentificationMarkApplied := True
           custodyPeriodDeterminedByCourt := True
           returnOnlyByCourtOrder := True }
-        sameClerkAsSection9_2Referral := False } := by
+        qualificationClerkIdentity := 1
+         section9ReferralClerkIdentity := 2 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant]
 
@@ -1685,7 +1692,8 @@ example :
           distinctiveIdentificationMarkApplied := False
           custodyPeriodDeterminedByCourt := False
           returnOnlyByCourtOrder := False }
-        sameClerkAsSection9_2Referral := True } := by
+        qualificationClerkIdentity := 7
+         section9ReferralClerkIdentity := 7 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant, IsDvaClerkOfCourt]
 
@@ -1712,7 +1720,8 @@ example :
           stationCommanderDeterminesFirearmAuthorisation := True
           stationCommanderDeterminesFitnessUnderSection102 := True
           decisionSentToNationalCommissioner := True }
-        sameClerkAsSection9_4Notifier := True } := by
+        qualificationClerkIdentity := 7
+         section9NotifierClerkIdentity := 7 } := by
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
@@ -1730,7 +1739,8 @@ example :
           stationCommanderDeterminesFirearmAuthorisation := False
           stationCommanderDeterminesFitnessUnderSection102 := False
           decisionSentToNationalCommissioner := False }
-        sameClerkAsSection9_4Notifier := False } := by
+        qualificationClerkIdentity := 1
+         section9NotifierClerkIdentity := 2 } := by
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
