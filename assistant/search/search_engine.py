@@ -27,20 +27,20 @@ def tokenize(value: str) -> list[str]:
 def section_reference(query: str) -> str | None:
     """Recognise explicit statutory references, never incidental numbers."""
     match = re.search(
-        r"(?:\b(?:sections?|ss?)\s*|§\s*)([0-9]+[a-z]?(?:\([0-9]+[a-z]?\))*)",
+        r"(?:\b(?:sections?|ss?)\s*|§\s*)([0-9]+[a-z]?(?:\([0-9]+[a-z]?\)|\([a-z]\))*)",
         query,
         re.IGNORECASE,
     )
     if match:
         return match.group(1).lower()
-    bare = re.fullmatch(r"\s*([0-9]+[a-z]?(?:\([0-9]+[a-z]?\))*)\s*", query, re.IGNORECASE)
+    bare = re.fullmatch(r"\s*([0-9]+[a-z]?(?:\([0-9]+[a-z]?\)|\([a-z]\))*)\s*", query, re.IGNORECASE)
     return bare.group(1).lower() if bare else None
 
 
 def provision_reference_labels(provision: dict[str, Any]) -> set[str]:
     labels: set[str] = set()
     for segment in provision.get("provision_path", []):
-        match = re.match(r"\s*([0-9]+[a-z]?(?:\([0-9]+[a-z]?\))*)", segment, re.IGNORECASE)
+        match = re.match(r"\s*([0-9]+[a-z]?(?:\([0-9]+[a-z]?\)|\([a-z]\))*)", segment, re.IGNORECASE)
         if match:
             labels.add(match.group(1).lower())
     return labels
