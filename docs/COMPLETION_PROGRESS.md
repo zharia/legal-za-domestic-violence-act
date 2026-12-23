@@ -5028,3 +5028,10 @@ Added an identity-linked model for the discretionary costs power. The court's se
 ### Section 13(1)(c) — defined court qualification — 23 December 2026
 
 The alternative-service judicial assessment now also requires the decision-maker to satisfy the section 1 DVA court definition through `IsDvaCourt`, conditional on an alternative order being made. Positive, non-Magistrates' Court rejection and no-order boundary regressions passed exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act), code head `dc3b192a65081dfb1c0e34a2661c99535f5ec169`. This is a further bounded court-definition consumer link; the full Act remains incomplete.
+
+
+## Section 14 representation — party and legal-representative identity (23 December 2026)
+
+Refined the s 14 entitlement so an actual representation link identifies the party to the proceedings, the same party as the person represented, and the person acting as representative. The model requires the latter to satisfy an explicit legal-representative qualification predicate. Positive projection and negative regressions reject a substituted party and an unqualified representative. The qualification remains an input: the DVA does not supply a complete definition, and no wider external professional-regulation regime has been imported.
+
+**Code commits:** `6bab9b4ae72dbbb623c0a74ae69505cad47ff578` (model) and `91bff88c3e3198e2277f63fc18793b12922ffac3` (regressions). Source note: `source/section-14-representation-identity-link.md`. Exact-head CI [51423202048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51423202048) was queued at the time of this entry. Section 14 and the whole Act remain incomplete.
