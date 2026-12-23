@@ -354,3 +354,42 @@ Exact-head Pages workflow [51322823024](https://github.com/zharia/legal-za-domes
 - Browser timing: desktop ready 664.79 ms; exact search 91.19 ms.
 
 The deployed site remains https://zharia.github.io/legal-za-domestic-violence-act/. This is an intent-matching refinement, not a change to statutory interpretation or the underlying missed-date answer. It does not certify the corpus as independently reviewed or current. Work remained confined to the public site; no Lean/formalisation artefacts were modified.
+
+## Final-order variation versus pending applications and hearing changes — 23 December 2026
+
+### Defect and boundary
+
+The section 10 route concerns varying or setting aside a protection order issued under section 6. It must not be selected for a request to withdraw a pending application or to postpone, adjourn or reschedule a hearing/return date. Those are distinct procedural intents.
+
+### Change and regression coverage
+
+The variation matcher now yields when the query expressly concerns:
+- a pending or interim protection-order application;
+- withdrawal, cancellation or dismissal of an application; or
+- postponing, adjourning, rescheduling, moving or changing a hearing, court date or return date.
+
+Positive section 10 phrasings remain supported. Unit tests cover seven negative examples, and Chromium acceptance checks that a hearing-postponement query does not render the final-order variation answer.
+
+### Verification and deployment
+
+Exact-head workflow [51323738957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323738957) completed successfully on code/test commit `7b2ea62acc7bfe194434f3764578bc764c26b473). Both validation/build and deployment passed. The preceding run [51323697449](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323697449) also passed its validation/build and deployment jobs. The variation boundary is therefore deployed.
+
+## Criminal bail conditions excluded from DVA protection-order breach guidance — 23 December 2026
+
+### Defect found during route audit
+
+The first-person breach matcher recognised a former partner continuing contact despite a no-contact condition. Its wording did not distinguish a Domestic Violence Act protection-order condition from an explicit criminal bail or release condition. Those are distinct legal processes; a query expressly about bail must not receive the DVA section 8/17 curated answer.
+
+### Change and tests
+
+The breach matcher now has a whole-query negative guard for explicit bail, release-condition and criminal-proceeding context. The ordinary DVA breach query and the established first-person “the order says no contact” query remain positive. Regression tests cover bail conditions and a criminal-case no-contact condition:
+- unit tests require these queries to fall back rather than receive the DVA breach route;
+- Chromium acceptance checks that an explicit bail-condition query renders no curated DVA breach answer.
+
+The matcher was syntax-checked and exercised directly against positive and negative examples after the grouping correction. An intermediate CI run on commit `f66484f5eeb23f125f033be2217a3870aaf0e4c3` exposed an unmatched-group syntax error. The matcher grouping was corrected in commit `1cc3bf67b440f71b6cafa5a719fa075201e54e85`; the direct check then confirmed both established DVA positives still match and both explicit criminal-context examples are excluded.
+
+### CI status
+
+Exact-head workflow [51324896023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51324896023) was running against code commit `1cc3bf67b440f71b6cafa5a719fa075201e54e85` when this entry was prepared. Its final route, Chromium, build and deployment outcomes must be checked before this increment is described as verified or deployed. The subsequent documentation commit will also trigger a fresh exact-head Pages workflow.
+
+This remains a conservative query-routing boundary, not a determination of whether any conduct constitutes an offence or breach. The public corpus remains experimental, not independently legally reviewed and not certified as current. All work described here is confined to the public GitHub Pages site; no Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
