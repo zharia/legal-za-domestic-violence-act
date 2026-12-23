@@ -143,6 +143,46 @@ const ROUTES = [{
   ],
   qualification: "This is a general map of powers described in the repository's experimental comparison text. It does not predict which conditions a court will impose. The text is not independently legally reviewed or certified as current; verify the operative law and procedure before relying on it."
 }
+}, {
+  id: "protection-order-breach",
+  matches: /\\b(?:what happens if|what can i do if|what should i do if)\\s+(?:the\\s+)?(?:respondent|someone|they)\\s+(?:breach(?:es|ed)?|contraven(?:es|ed)|breaks?)\\s+(?:the\\s+)?(?:protection order|order)\\b/i,
+  title: "What happens if a protection order is breached?",
+  introduction: "A breach of a prohibition, condition, obligation or order in section 7 is an offence. Section 8 sets out a specific process for taking the warrant and a prescribed affidavit to the police; the Act distinguishes the circumstances for arrest from those for a notice to appear.",
+  sections: [
+    {
+      title: "1. Keep the protection order and report the alleged breach",
+      body: [
+        "Section 8 provides for a warrant of arrest to be authorised when a protection order is issued, with execution suspended while the respondent complies with the order. The warrant remains in force unless the protection order is set aside or the warrant is cancelled after execution.",
+        "For the section 8(4) process, the complainant may give a member of the South African Police Service the warrant together with an affidavit in the prescribed form stating that the respondent has contravened a prohibition, condition, obligation or order in the protection order."
+      ],
+      provisions: ["DVA-116-1998-s8"]
+    },
+    {
+      title: "2. The police must assess the risk and follow the statutory route",
+      body: [
+        "If the police member has reasonable grounds to suspect that the complainant is suffering or may suffer harm because of the alleged breach, the member must immediately arrest the respondent, subject to section 8(5).",
+        "The member must consider the risk to the safety, health or wellbeing of the complainant or a related person and damage to property; the seriousness of the alleged breach; how long ago it occurred; and the nature and extent of harm previously suffered in the domestic relationship.",
+        "If the member considers there are insufficient grounds for arrest under that test, the member must immediately give the respondent a prescribed written notice to appear in court on the stated date and time. A duplicate original is sent to the clerk of the court."
+      ],
+      provisions: ["DVA-116-1998-s8"]
+    },
+    {
+      title: "3. Breach is a criminal offence",
+      body: [
+        "Section 17(1)(a) makes it an offence to contravene a prohibition, condition, obligation or order imposed under section 7. On a first conviction, the penalty is a fine or imprisonment for up to five years, or both. On a second or subsequent conviction, the penalty is a fine or imprisonment for up to 10 years.",
+        "When the warrant and affidavit are handed to the police, section 8(6) also requires the member to inform the complainant of the right to lay a charge at the same time, if applicable, and explain how to do so."
+      ],
+      provisions: ["DVA-116-1998-s17", "DVA-116-1998-s8"]
+    }
+  ],
+  nextSteps: [
+    "Keep a copy of the protection order and record the alleged breach, including dates, times, messages, witnesses and any resulting harm.",
+    "Ask the clerk of the court about the warrant and the prescribed section 8(4) affidavit; the Act's police process requires those documents.",
+    "If there is immediate danger, contact the South African Police Service or emergency services without waiting to complete paperwork."
+  ],
+  qualification: "This explains the statutory breach and enforcement route; it does not determine whether a particular event is a breach or predict whether an arrest will occur. The repository corpus is experimental, has not received independent legal review and is not certified as current. Verify the operative law and prescribed forms with a South African legal practitioner or court official."
+}
+
 ];
 
 export function buildLegalGuidance(question, corpus) {
