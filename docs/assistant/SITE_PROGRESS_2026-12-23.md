@@ -312,3 +312,16 @@ The deployment log confirms Pages created and successfully published the artifac
 The two prior browser failures were test-selector/assertion defects, not failures in the legal answer. The final exact-head run now verifies the corrected selectors against the built site in Chromium and confirms the provision reader interaction. This closes the missed-court-date increment's implementation, regression, browser-acceptance and deployment gates.
 
 This verification establishes that the implemented behaviour passed the documented engineering tests; it does not certify the legal corpus as independently reviewed or current, nor substitute for case-specific legal advice. Work remained confined to the public GitHub Pages site. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
+
+
+### Deployment log inspection and closure — 23 December 2026
+
+A second inspection of the completed workflow logs confirmed the detailed browser and deployment outcomes:
+- The missed-court-date Chromium scenario passed with immediate triage and both DVA party roles distinguished.
+- The source-backed provision-reader scenario passed; the exact section 6 citation interaction is included in the missed-date browser scenario.
+- The complete site browser suite passed, including mobile responsiveness, keyboard navigation, offline deterministic search and optional-SLM failure recovery.
+- Reviewer workbench acceptance passed for all 400 cases, including case contract, seven scoring dimensions, weighted score and JSON export.
+- The UI acceptance report/screenshots and the production Pages artifact were uploaded successfully.
+- The deploy job reported Pages deployment success and resolved the environment URL to https://zharia.github.io/legal-za-domestic-violence-act/.
+
+The Pages deployment payload identifies `b792c51d2e42ffbac255b9d9028e7aabaec2f144` as the deployed build version. This closes the previously pending deployment gate. The artifact's successful engineering checks do not elevate the corpus to independently reviewed or certified-current legal content. Public-site scope only; no formalisation artefacts were changed.
