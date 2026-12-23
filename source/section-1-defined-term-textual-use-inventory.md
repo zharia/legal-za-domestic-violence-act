@@ -168,7 +168,7 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Residual uses:** s 3A(1), s 4A(6)–(7), s 4A(10), s 8(4)–(6), s 9(1) and s 18(4)(a)–(b) now have task-specific actor links and/or same-member continuity. Section 18(3) and s 18B(2)(d)–(e) contain class-level instruction/directive audience uses; they do not identify an individual event actor at the instrument-content layer. Actual SAPS membership and identity remain evidence inputs.
+**Residual uses:** s 3A(1), s 4A(6)–(7), s 4A(10), s 8(4)–(6), s 9(1) and s 18(4)(a)–(b) now have task-specific actor links and/or same-member continuity. s 18B(2)(d)–(e) contains class-level directive audience/content uses; it does not identify an individual event actor at the instrument-content layer. Section 18(3) now has a task-specific link from the issued/Gazette-published instruction to the same instruction applied to a qualified SAPS member. Actual membership and identity remain evidence inputs.
 
 
 ## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
@@ -201,7 +201,7 @@ Section 3A(1) authorises a SAPS member, subject to the statutory report, physica
 
 Regressions cover a qualified same-identity member, unqualified actor, identity mismatch, missing identity and a non-SAPS actor. Exact-head Lean CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`, including the full 74-target build and executable model inventory.
 
-**Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The section 3A power remains confined to its statutory information-gathering purpose and its separate entry/force conditions. The currently identified individual SAPS-member event uses are now dispositioned in this inventory: ss 3A, 4A(6)–(7) and 4A(10), 8(4)–(6), 9(1) and 18(4)(a)–(b). Sections 18(3) and 18B(2)(d)–(e) are class-level instruction/directive audience or content uses, not individual event actors. A5 remains partial for the wider 52-term definition-use reconciliation and external/historical version work.
+**Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The section 3A power remains confined to its statutory information-gathering purpose and its separate entry/force conditions. The currently identified individual SAPS-member event uses are now dispositioned in this inventory: ss 3A, 4A(6)–(7) and 4A(10), 8(4)–(6), 9(1) and 18(4)(a)–(b). Section 18(3) now has an individual instruction-application link: the applied instruction, published instrument, member identity and SAPS-member qualification are correlated. Section 18B(2)(d)–(e) remains a class-level directive audience/content use, not an individual event actor. A5 remains partial for the wider 52-term definition-use reconciliation and external/historical version work.
 
 
 ## SAPS member — sections 8(4)–(5) breach-response actor — 23 December 2026
@@ -247,7 +247,7 @@ Regressions cover qualified/unqualified arrest actor, identity mismatch and no-a
 
 Regressions cover notification, proceedings, the directed-otherwise exception, unqualified member, identity mismatch, missing identity, report-without-allegation rejection and the no-allegation boundary. Exact-head Lean CI passed in [run 51335217245](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5653adaac449d1b940540340f96a3ada92a3dcf3`, including the full 74-target build and executable inventory.
 
-**Class-level dispositions:** s 18(3) makes National Instructions binding on SAPS members as a class; s 18B(2)(d)–(e) requires departmental directives to address assistance/complaint/discipline content for member classes. These are instruction/directive audience descriptions, not individual actor events. Task-specific actor links in ss 3A, 4A, 8 and 9 qualify members when an individual performs the corresponding operational function.
+**Class-level dispositions:** s 18B(2)(d)–(e) requires departmental directives to address assistance/complaint/discipline content for member classes. This remains an instrument-content/audience description rather than an individual event actor. Section 18(3), by contrast, now links a particular Gazette-published instruction to its application to a qualified SAPS member. Task-specific actor links in ss 3A, 4A, 8, 9 and 18(3) qualify members when an individual performs the corresponding operational function.
 
 
 ## Section 1 “functionary” — section 4(3) representative-applicant use — 23 December 2026
