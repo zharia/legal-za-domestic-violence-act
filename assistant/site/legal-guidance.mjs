@@ -131,8 +131,6 @@ const ROUTES = [{
   ],
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
 }, {
-
-}, {
   id: "protection-order-variation",
   matches: /\b(?:can i|how can i|how do i)\s+(?:change|vary|set aside|cancel)(?: or (?:change|vary|set aside|cancel))?\s+(?:a|the)\s+protection order\b|\bcan (?:a|the) protection order be (?:changed|varied|set aside|cancelled)(?: or (?:changed|varied|set aside|cancelled))?\b|\b(?:variation|varying|setting aside|cancelling|cancellation) of (?:a|the) protection order\b/i,
   title: "Can a protection order be changed or set aside?",
