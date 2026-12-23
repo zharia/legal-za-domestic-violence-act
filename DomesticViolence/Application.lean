@@ -267,6 +267,8 @@ Each listed action is separately selectable. -/
 structure Section4AMonitoringTerms where
   stationCommanderServesComplainantArea : Prop
   memberUnderStationCommand : Prop
+  /-- Identity of the SAPS member assigned the monitoring terms. -/
+  memberIdentity : Option Nat := none
   periodSpecified : Prop
   conditionsSpecified : Prop
   electronicWellbeingContactsOrdered : Prop
@@ -292,6 +294,34 @@ def Section4AMonitoringTermsCompliant (f : Section4AMonitoringTerms) : Prop :=
         f.memberPreventedFromSeeingComplainant ∧
         f.resistanceAgainstEntry ∧
         f.forceWithinReasonableNecessity))
+
+
+/-- Section 4A(6)-(7): the SAPS member assigned to the monitoring terms
+must satisfy the section 1 definition. The link applies when the court's
+notice includes these member-monitoring terms and correlates the qualification
+to the identity recorded on the terms. -/
+structure Section4ASAPSMemberDefinitionLink where
+  qualification : SAPSMemberQualification
+  qualificationIdentity : Nat
+  terms : Section4AMonitoringTerms
+
+def Section4ASAPSMemberDefinitionLinkedCompliant
+    (link : Section4ASAPSMemberDefinitionLink) : Prop :=
+  Section4AMonitoringTermsCompliant link.terms ∧
+    link.terms.memberIdentity = some link.qualificationIdentity ∧
+    IsDvaSAPSMember link.qualification
+
+theorem section4a_monitoring_requires_qualified_saps_member
+    (link : Section4ASAPSMemberDefinitionLink)
+    (h : Section4ASAPSMemberDefinitionLinkedCompliant link) :
+    IsDvaSAPSMember link.qualification :=
+  h.2.2
+
+theorem section4a_monitoring_requires_same_member_identity
+    (link : Section4ASAPSMemberDefinitionLink)
+    (h : Section4ASAPSMemberDefinitionLinkedCompliant link) :
+    link.terms.memberIdentity = some link.qualificationIdentity :=
+  h.2.1
 
 theorem section4a_monitoring_member_must_be_under_station_command
     (f : Section4AMonitoringTerms)

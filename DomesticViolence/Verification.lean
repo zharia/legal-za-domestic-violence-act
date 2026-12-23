@@ -12018,3 +12018,63 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     Section8BreachResponseCompliant, IsDvaSAPSMember]
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 SAPS-member definition ↔ section 4A(6)-(7) monitoring actor -/
+
+def section4ATestSAPSMonitoringLink : Section4ASAPSMemberDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 406
+    terms := {
+      stationCommanderServesComplainantArea := True
+      memberUnderStationCommand := True
+      memberIdentity := some 406
+      periodSpecified := True
+      conditionsSpecified := True
+      electronicWellbeingContactsOrdered := True
+      regularResidenceVisitsAndPrivateCommunicationOrdered := False
+      entryActionIncludedInNotice := False
+      memberPreventedFromSeeingComplainant := False
+      entryToSeeAndCommunicatePrivately := False
+      resistanceAgainstEntry := False
+      forceUsedToOvercomeResistance := False
+      forceWithinReasonableNecessity := False } }
+
+/-- Monitoring terms are linked to a qualified SAPS member under the
+correct station command and the same member identity. -/
+example : Section4ASAPSMemberDefinitionLinkedCompliant
+    section4ATestSAPSMonitoringLink := by
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
+
+/-- An unqualified person cannot be assigned as the section 4A monitoring
+member. -/
+example : ¬ Section4ASAPSMemberDefinitionLinkedCompliant
+    { section4ATestSAPSMonitoringLink with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
+
+/-- The qualification must belong to the member identity on the notice
+monitoring terms. -/
+example : ¬ Section4ASAPSMemberDefinitionLinkedCompliant
+    { section4ATestSAPSMonitoringLink with qualificationIdentity := 407 } := by
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
+
+/-- Missing member identity cannot satisfy the section 4A monitoring
+actor-definition link. -/
+example : ¬ Section4ASAPSMemberDefinitionLinkedCompliant
+    { section4ATestSAPSMonitoringLink with
+      terms := { section4ATestSAPSMonitoringLink.terms with
+        memberIdentity := none } } := by
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
+
+end DomesticViolenceAct
