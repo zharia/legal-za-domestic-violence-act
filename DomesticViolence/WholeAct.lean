@@ -601,8 +601,9 @@ structure Section10ClerkDefinitionLink where
 
 def Section10ClerkDefinitionLinkedCompliant
     (link : Section10ClerkDefinitionLink) : Prop :=
-  IsDvaClerkOfCourt link.qualification ∧
-  Section10OutcomeAdministrationDuty link.outcome
+  Section10OutcomeAdministrationDuty link.outcome ∧
+    (link.outcome.orderVariedOrSetAside →
+      IsDvaClerkOfCourt link.qualification)
 
 /-- Section 13(1)(a): when the selected service actor is the clerk, that
 actor must satisfy the section 1 clerk definition. Sheriff and peace-officer
@@ -631,9 +632,10 @@ theorem section5_clerk_link_preserves_statutory_qualification
 
 theorem section10_clerk_link_preserves_statutory_qualification
     (link : Section10ClerkDefinitionLink)
-    (h : Section10ClerkDefinitionLinkedCompliant link) :
+    (h : Section10ClerkDefinitionLinkedCompliant link)
+    (hOutcome : link.outcome.orderVariedOrSetAside) :
     IsDvaClerkOfCourt link.qualification :=
-  h.1
+  h.2 hOutcome
 
 theorem section13_clerk_route_requires_statutory_qualification
     (link : Section13ClerkDefinitionLink)
