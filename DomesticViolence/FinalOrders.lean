@@ -223,7 +223,7 @@ def Section6MandatoryExtensionNoticeCompliant
       f.returnDateExtended ∧
       f.complainantNotifiedOfExtendedDate ∧
       (¬ f.respondentAppeared → f.respondentNotifiedOfExtendedDate) ∧
-      f.noticeInPrescribedFormAndManner)
+      f.noticeInPrescribedFormAndManner))
 
 /-- Section 6(2B)(a): after due consideration of previously received
 evidence, the court may set a new date for oral evidence or discharge the
