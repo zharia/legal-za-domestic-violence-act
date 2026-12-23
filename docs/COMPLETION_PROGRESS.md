@@ -6,17 +6,35 @@
 
 ## Current result
 
-## Section 10(1)(b) — opposition notice destinations (23 December 2026)
+## Section 10 — source-versioned application, opposition and merits formalisation (23 December 2026)
 
-The opposition model previously contained one undifferentiated `writtenNoticeOfOpposition` fact. It now requires separate written notice to the clerk and the other party, in addition to service of the application notice, opposition, the ten-day limit and grounds/facts. Positive projection and negative missing-recipient regressions reject omission of either statutory destination. Source note: `source/section-10-1b-opposition-notice-destinations-2026-12-23.md`. B1 candidates: `DVA:s-10:L1737:1`, `DVA:s-10:L1738:a`, `DVA:s-10:L1742:b`; canonical hierarchy/version validation remains open. B2 AR-063 remains partial.
+The primary-source review confirmed Act 14/2021 s 16 substitutes s 10(1) and (2), effective 14 April 2023, while s 10(3) is retained. The original Act 116/1998 text is at GG 19537, printed p. 16; the substitution is at GG 45824, printed p. 52; commencement is under Proclamation R.117, GG 48419.
 
-**Code head:** `07838bc019bd07899b20f65481532487da7b54ab`. Exact-head full CI [51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776) passed, including executable model inventory.
+The s 10(1)(b) recipient defect was corrected: the statutory recipients are **the other party and the court**, not the clerk. The opposition rule is now versioned so the express ten-day procedure is not backdated before 14 April 2023. The model requires service of the s 10(1)(a) notice, opposition, written notice to both destinations within ten days, and grounds/facts.
+
+The application is now linked to an issued final s 6 protection order, with applicant identity, other-party recipient and court recipient bound to the same order. Complainant and respondent application paths have positive regressions; wrong other-party recipient, wrong court recipient and interim-order targets are rejected.
+
+The s 10(2) merits rule is versioned. Original text requires court-determined good cause and the complainant-only free-and-voluntary proviso. From 14 April 2023, material change and proper service on the respondent are additional cumulative conditions. The original version is not burdened retrospectively with those new conditions. Positive and negative boundary regressions cover 13/14 April 2023.
+
+Source notes: `source/section-10-versioned-formalisation-2026-12-23.md`, `source/section-10-1b-opposition-notice-destinations-2026-12-23.md`, `source/section-10-exact-gazette-collation.md`. B2 AR-062–065 remain partial pending full source-unit and semantic audit.
+
+**Verified code head:** `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`. Exact-head full CI [51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227) passed, including executable model inventory.
 
 ## Section 10(3) — outcome notice recipient identity linkage (23 December 2026)
 
 Added `Section10OutcomeNoticeRecipientLink` and `Section10OutcomeNoticeRecipientsLinkedCompliant` to `DomesticViolence/ProceedingsAndCosts.lean`. When a protection order is varied or set aside, the clerk's notices must be addressed to the complainant and respondent who are parties to that order; substituted recipients are rejected independently for each party. The duty remains conditional on the variation/set-aside outcome. Positive projection and negative mismatch theorems are included in the module.
 
 Source note: `source/section-10-3-outcome-notice-recipient-link-2026-12-23.md`. B1 candidate source locator: `DVA:s-10:L1759:3`; exact hierarchy and primary-source version validation remain open. B2 AR-065 is marked partial. Code head: `cd2baa27e043281ff80f16e034dffe37adf6cd67`; exact-head full CI [51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) passed, including executable model inventory.
+
+## Section 11(2) — source-versioned publication scope (23 December 2026)
+
+Act 14/2021 s 17 substitutes s 11(2), effective 14 April 2023. The original s 11(2)(b) allowed the court to restrict “further information”; the substituted wording removes “further” and extends the direction power to any information relating to proceedings. The absolute identity-publication prohibition remains separate, as does the bona fide non-identifying law-report exception. The model retains the interests-of-justice condition and requires a court satisfying the DVA court definition.
+
+Added `Section11VersionedPublicationFacts`, `Section11VersionedPublicationProhibited`, and a versioned court-qualification link in `ProceedingsAndCosts.lean`. Regressions accept the original “further information” route, reject non-further information under the original version, accept it under the amended version, and preserve the non-identifying law-report exception.
+
+Source note: `source/section-11-versioned-publication-formalisation-2026-12-23.md`. B2 AR-067 remains partial pending full source-unit/subunit review.
+
+**Verified code head:** `9dff84b12aa4c29073d9dd7439a949e35c9211cc`. Exact-head full CI [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) passed, including full module build and executable model inventory.
 
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
