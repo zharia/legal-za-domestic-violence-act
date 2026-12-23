@@ -1537,3 +1537,6 @@ Final code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://
 
 
 **Section 6(6)(a) conditional clerk-qualification correction — 23 December 2026:** the same activation-boundary defect was found in `Section6ClerkForwardingDefinitionLinkedCompliant`: the final-order forwarding duty is conditional on a final order, but clerk qualification had been required unconditionally. The wrapper now requires the final-order administration predicate and activates same-qualified-clerk identity plus immediate forwarding only when `finalOrderIssued` is true. Verification includes a no-final-order/no-clerk case that remains compliant. Exact-head CI pending.
+
+
+**Verification follow-up — 23 December 2026:** exact-head Lean workflow [51264143412](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264143412) passed on code head `58d281f2f2c3b2fedbd4b8b16effc9597d7a8fa8`. Whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory all succeeded. This run verifies both the section 10(3) and section 6(6)(a) conditional clerk-qualification corrections and their boundary regressions. Earlier fixture/theorem failures remain documented in the progress history and were corrected before this exact-head pass.
