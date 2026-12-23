@@ -306,7 +306,7 @@ class CorpusValidationTests(unittest.TestCase):
         )
         self.assertTrue(any("bounded Gazette text collation" in note
                             for note in provision["limitations"]))
-        self.assertTrue(any("no fresh page-image inspection" in note
+        self.assertTrue(any("does not claim fresh page-image inspection" in note
                             for note in provision["limitations"]))
         self.assertNotIn("[S 15 substituted", provision["text"])
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
