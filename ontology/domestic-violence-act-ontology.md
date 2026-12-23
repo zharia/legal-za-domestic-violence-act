@@ -973,7 +973,7 @@ The closed-attendance rule in s 11(1)(a) does not limit other powers of the cour
 
 ### Section 11 attendance and court-power boundaries
 
-- `Section11AttendancePermitted`: only the listed statutory attendee classes, a person permitted by the court, or an identified support person may attend, subject to an interests-of-justice exclusion. `Section11SupportAttendancePermitted` applies the maximum of three separately to the party whom the attendee supports; the complainant's count does not constrain the respondent's support-person branch, or vice versa.
+- `Section11AttendancePermitted`: only the listed statutory attendee classes, a person permitted by the court, or an identified support person may attend, subject to an interests-of-justice exclusion. `Section11SupportAttendancePermitted` counts the attendee within the supported party's own set and therefore requires 1–3 persons for that party; the complainant's count does not constrain the respondent's support-person branch, or vice versa. Zero-count and fourth-person cases are rejected independently.
 - `Section11OtherCourtPowerPreserved`: s 11(1)(b) preserves other powers to hear in camera or exclude any person. It does not create those powers or specify their independent source/conditions.
 - `Section11PublicationProhibited`: direct/indirect party-identification publication remains prohibited; a bona fide non-identifying law report is protected only against a discretionary information-publication direction, not against the separate identity prohibition.
 
