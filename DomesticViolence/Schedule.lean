@@ -38,12 +38,14 @@ who may apply for harassment relief under the DVA is not barred from also
 applying for relief under the PHA. -/
 structure SchedulePHASection1Facts where
   mayApplyForHarassmentReliefUnderDVA : Prop
-  mayApplyForReliefUnderPHA : Prop
+  notBarredFromApplyingForReliefUnderPHA : Prop
 
+/-- The amended PHA s 1(2) preserves eligibility to apply under the PHA;
+it does not compel a second application or deem one actually made. -/
 def SchedulePHAConcurrentApplicationPermitted
     (f : SchedulePHASection1Facts) : Prop :=
   f.mayApplyForHarassmentReliefUnderDVA →
-    f.mayApplyForReliefUnderPHA
+    f.notBarredFromApplyingForReliefUnderPHA
 
 /-- Schedule amendment to PHA s 10(5)(a): where the complainant is not in
 possession of, or not in the process of applying for, a DVA harassment
@@ -53,13 +55,17 @@ structure SchedulePHASection10Facts where
   notInPossessionOfDVAHarassmentOrder : Prop
   notInProcessOfApplyingForDVAHarassmentOrder : Prop
   otherLegalRemedyAvailable : Prop
-  reliefRefusedSolelyBecauseOtherRemedy : Prop
+  protectionOrderRefusedSolelyBecauseOtherRemedy : Prop
+  conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy : Prop
 
+/-- The proviso separately protects both the issue of a PHA protection order
+and the imposition of a condition or other order. -/
 def SchedulePHARefusalProhibited (f : SchedulePHASection10Facts) : Prop :=
-  (f.notInPossessionOfDVAHarassmentOrder ∨
+  ((f.notInPossessionOfDVAHarassmentOrder ∨
     f.notInProcessOfApplyingForDVAHarassmentOrder) ∧
-    f.otherLegalRemedyAvailable →
-      ¬ f.reliefRefusedSolelyBecauseOtherRemedy
+    f.otherLegalRemedyAvailable) →
+      (¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
+       ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy)
 
 /-- Schedule amendment to Superior Courts Act s 47(1): a DVA application
 is excepted from the general summons/notice-of-motion restriction against
