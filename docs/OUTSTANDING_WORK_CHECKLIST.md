@@ -1378,3 +1378,13 @@ Source audit: `source/section-20-schedule-formalisation-audit-2026-12-23.md`.
 
 **Status remains partial.** This does not establish paragraph-level source fidelity, full regression coverage, or formalisation of the external Acts. Exact-head CI is pending and must be checked against the final code head. Whole-Act B1/B2 remain open.
 
+### B2 — Sections 21–22 semantic formalisation — 23 December 2026
+
+**Scope:** DVA ss 21(1)–(2) and 22. Primary text checked against the Department of Justice consolidated Act updated to GG 48419 (14 April 2023) and original GG 19537 (2 December 1998).
+
+Added `DomesticViolence/TransitionAndCommencement.lean` and integrated it into the aggregate and WholeAct imports. Section 21 now has a typed five-provision repeal inventory and a three-class savings rule (applications, instituted proceedings, granted interdicts), with predecessor-Act origin as the condition for deeming. Section 22 has a typed commencement gateway requiring presidential proclamation, Gazette publication and an identified date; the short title is separately represented.
+
+Added regressions for the repeal inventory, all three savings classes, predecessor-origin and non-origin boundaries, and the commencement gateway and missing-proclamation boundary. Source audit: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`.
+
+**Status:** semantic gap closed provisionally, pending exact-head CI and independent legal review. This does not close A1/A3, B1, B2 as a whole, or the Act. The predecessor Act's substantive law is intentionally outside the DVA savings interface.
+
