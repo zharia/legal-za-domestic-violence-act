@@ -9983,8 +9983,7 @@ example :
         section17_1_aChargeSpecified := False
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
-  simp [Section8BreachResponseCompliant,
-    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
+  decide
 
 /-- Section 8(4): the arrest and written-notice fallback paths cannot both
 be executed for the same assessment. -/
