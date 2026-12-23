@@ -237,6 +237,11 @@ try {
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Application/i);
     await scanAccessibility(page, "protection-order application answer");
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("How do I get a restraining order?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .legal-answer").waitFor();
+    assert.equal(await page.locator(".answer-title").innerText(), "How do I apply for a protection order?");
+    assert.match(await page.locator(".answer-introduction").innerText(), /South African DVA terminology/i);
   });
 
   await check("domestic-violence definition question explains the statutory scope", async () => {
