@@ -152,6 +152,14 @@ try {
     assert.match(await page.locator("#results .result h3").first().innerText(), /1\./i);
     assert.match(await page.locator("#results .result").first().locator(".source-basis").innerText(), /primary official \+ secondary comparison/i,
       "mixed provenance must be identified without presenting the secondary comparison as an official source");
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /not established \(status: unknown\)/i,
+      "the comparison-only section 1 unit must expose its unknown commencement boundary");
+    assert.match(await page.locator("#detail-content .temporal-effective-to").innerText(), /does not establish continuing force/i,
+      "an unestablished end date must not imply continuing force");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
