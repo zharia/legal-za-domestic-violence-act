@@ -217,6 +217,7 @@ test("protection-order breach question explains the police process and offence",
     "What do police do when the protection order is breached?",
     "What happens when a respondent breaches a protection order?",
     "What happens when the respondent breaches the order?",
+    "My ex keeps contacting me even though the order says no contact.",
   ]) {
     const answer = buildLegalGuidance(question, breachCorpus);
   assert.ok(answer);
