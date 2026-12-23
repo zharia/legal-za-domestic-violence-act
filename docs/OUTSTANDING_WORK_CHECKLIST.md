@@ -1426,3 +1426,6 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 
 
 **Section 21(2) semantic correction (23 December 2026):** added the previously missing requirement that a predecessor-Act application, instituted proceeding or granted interdict must have been pending at the commencement of the DVA. The transition predicate now requires both predecessor-Act origin and pending-at-commencement status. Regressions cover all three matter classes and reject non-pending matters. The descriptive `ActRule` row was aligned. Code commits: `e09b5929263bc42338a653258a9dfa244431d6f9`, `f53480a5608a9522725c62cbcde7ea82b8dfedcc`, `29e239e566119cee469a9b9b0f5e1cd4fc8c0a4d`. Exact-head CI pending; do not mark s 21 closed until it passes and source review confirms all savings effects.
+
+
+**Section 21 regression integration:** CI run 51394497858 and its descendant 51394550838 failed in the executable verification build because a second, older section 21 regression still passed predecessor-Act origin without pending-at-commencement. This was a stale test, not a Lean build failure. The remaining example was corrected in `453ef51d753d3fab57f4875a773ac75e8c5f2542`. Exact-head run 51394740990 is in progress; do not mark the correction verified until it passes.
