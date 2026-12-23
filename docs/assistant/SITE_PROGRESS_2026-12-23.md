@@ -647,3 +647,8 @@ DVA s 15 is now represented as a whole-section substitution under Act 14 of 2021
 ### Section 15 test assertion correction
 
 The first corpus validation run for the section 15 version failed only because the new test expected the phrase “no fresh page-image inspection”, while the actual limitation correctly states “does not claim fresh page-image inspection”. The corpus wording was retained; the corpus and browser assertions were aligned to the explicit wording. No source or legal-event data changed.
+
+
+### Section 15/18A/18B assertion wording reconciliation
+
+A subsequent validation run showed that the section 15 assertion had not been changed by the first wording correction, and the 18A/18B assertion used “does not claim” while the corpus states “no fresh page-image inspection is claimed”. The underlying corpus limitations are consistent and accurate; all three corpus assertions and the browser assertion now use the exact recorded phrase. No source or version data changed.
