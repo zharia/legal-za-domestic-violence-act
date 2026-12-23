@@ -102,7 +102,7 @@ def Section10DateBefore
 structure Section10VersionedMeritsFacts where
   conductDate : Section10EffectiveDate
   applicant : Section10Applicant
-  goodCauseShown : Prop
+  goodCauseAssessment : GoodCauseAssessment
   materialChangeSinceOriginalOrder : Prop
   properServiceOnRespondent : Prop
   complainantApplicationFreeAndVoluntary : Prop
@@ -112,7 +112,7 @@ def Section10VersionedOrderPermitted
     (f : Section10VersionedMeritsFacts) : Prop :=
   f.courtGrantsVariationOrSetAside →
     if Section10DateBefore f.conductDate ⟨2023,4,14⟩ then
-      (f.goodCauseShown ∧
+      (f.goodCauseAssessment.CourtDetermined ∧
         (f.applicant = .complainant →
           f.complainantApplicationFreeAndVoluntary))
     else
