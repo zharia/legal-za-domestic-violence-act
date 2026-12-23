@@ -298,7 +298,8 @@ try {
     const answer = page.locator("#results .legal-answer");
     await answer.waitFor();
     assert.match(await answer.locator(".answer-title").innerText(), /apply for a protection order/i);
-    assert.match(await answer.locator(".answer-introduction").innerText(), /court application process/i);
+    assert.match(await answer.locator(".answer-introduction").innerText(), /does not establish that the Act applies/i);
+    assert.match(await answer.locator(".answer-introduction").innerText(), /qualifying domestic relationship/i);
     const steps = await answer.locator(".answer-step h3").allInnerTexts();
     assert.equal(steps.length, 4);
     assert.ok(steps.some(value => /relationship/i.test(value)));
