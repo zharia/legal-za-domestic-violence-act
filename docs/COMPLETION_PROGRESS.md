@@ -4274,3 +4274,16 @@ Extended the existing section 12 jurisdiction route for ordinary questions about
 The regression work exposed and corrected two defects: the generic application route could capture a jurisdiction question, and the first court-prohibition formulation was not covered by the terms matcher. Exact-head Pages workflow [51279735593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51279735593) passed all validation/build and deployment jobs. It recorded 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests, recall@1 1.0, desktop-ready 675.61 ms and exact search 80.88 ms. Code commits: 5581849b4693bdbefde448e888e5dde207bae7a4, d1de643f7301c7e92cdc6556de844151e1906558, 1a7af9c16ee307ccc39f485ed39da07a5eacbcb3.
 
 No new answer route or FAQ was added. The work is limited to query recognition and route precedence; it does not certify the legal explanation, operative source wording or currentness.
+
+
+## Section 6(2A)–(2B) return-date track binding — 23 December 2026
+
+**Finding:** the prior s 6 notice facts recorded party appearance and outcomes but omitted the originating s 5 return-date type. As a result, s 6(2A) could be modelled against the s 5(4) no-interim-order route, and s 6(2B) against the s 5(3) interim-order route. The source lineage expressly separates these routes.
+
+**Correction:** introduced `Section6ReturnDateTrack` with distinct s 5(3) interim-order and s 5(4) no-interim-order constructors. `Section6MandatoryExtensionNoticeCompliant` now requires the former; `Section6DiscretionaryNewDateNoticeCompliant` requires the latter. All eight existing notice fixtures and the nested assistant-clerk fixture were migrated. Two adversarial regressions reject the cross-track combinations even when all downstream actions are asserted. The Whole-Act qualification/identity projections were retained.
+
+**Files:** `DomesticViolence/FinalOrders.lean`, `DomesticViolence/WholeAct.lean`, `DomesticViolence/Verification.lean`, `source/section-6-exact-gazette-collation.md`, `docs/TRACEABILITY.md`.
+
+**Commits:** `ced8bc55d23f1d42ae13f780c12a66bfe7762fce`, `844b7bc7a96bab902dcce9a4c7c2b496bb291620`, `68bc5973670870c45d480911d8bcd0e6d12ae2f3`, `2bfa26d4ce15a7a0e2896b47ccca8ba2bf7a67ac`, `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`.
+
+**Verification:** exact-head Lean workflow 51282263150 was queued/running at the time of this entry. Do not treat the code as verified until the final workflow result is recorded.
