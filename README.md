@@ -598,6 +598,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Section 18(1) authorisation identity linkage](source/section-18-1-authorisation-identity-link-2026-12-23.md) — same-prosecutor/DPP or designated-senior/DPP identity continuity; exact-head CI [51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686).
 
+- [Section 18(2) complete DPP consultation coverage](source/section-18-2-dpp-consultation-coverage-2026-12-23.md) — requires every DPP in a source-backed required set to be consulted; exact-head CI [51448206935](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448206935).
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
