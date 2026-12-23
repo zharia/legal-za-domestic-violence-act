@@ -65,6 +65,27 @@ test("protection-order terms question maps discretionary court powers to section
   assert.match(answer.sections[2].body.join(" "), /not automatic terms/i);
 });
 
+test("protection-order breach question explains the police process and offence", () => {
+  const breachCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s9", logical_id: "DVA-116-1998-s9", heading: "Seizure of weapons", provision_path: ["9. Seizure of weapons"] },
+    { id: "s17", logical_id: "DVA-116-1998-s17", heading: "Offences", provision_path: ["17. Offences"] },
+  ] };
+  const answer = buildLegalGuidance("What happens if the respondent breaches a protection order?", breachCorpus);
+  assert.ok(answer);
+  assert.equal(answer.id, "protection-order-breach");
+  assert.equal(answer.sections.length, 3);
+  assert.deepEqual(answer.evidence.map(item => item.logical_id), [
+    "DVA-116-1998-s8", "DVA-116-1998-s17"
+  ]);
+  assert.match(answer.sections[1].body.join(" "), /must immediately arrest/i);
+  assert.match(answer.sections[1].body.join(" "), /notice to appear/i);
+  assert.match(answer.sections[2].body.join(" "), /up to five years/i);
+  assert.match(answer.sections[2].body.join(" "), /up to 10 years/i);
+  assert.match(answer.sections[2].body.join(" "), /right to lay a charge/i);
+  assert.equal(answer.missingEvidence.length, 0);
+});
+
 test("missing corpus provisions are reported rather than fabricated", () => {
   const partial = { provisions: corpus.provisions.filter(item => item.logical_id !== "DVA-116-1998-s5") };
   const answer = buildLegalGuidance("What can I do if someone is harassing me?", partial);
