@@ -13339,3 +13339,74 @@ example (link : Section4RepresentativeCareGiverDefinitionLink)
     link h hFunctionary hRoute
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Canonical functionary predicate rejects unsupported direct-route flags -/
+
+/-- A bare medical-practitioner route flag cannot qualify without typed
+Health Professions Act registration evidence. -/
+example :
+    ¬ IsFunctionary
+      { registeredMedicalPractitioner := True
+        qualifiesAsSocialWorker := False
+        educator := False
+        careGiver := False
+        healthCarePersonnelUnderNationalHealthAct := False
+        healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+        employedByPublicHealthEstablishment := False
+        publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+        otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+        otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
+  simp [IsFunctionary]
+
+/-- A bare social-worker route flag cannot qualify without typed
+Social Service Professions Act registration evidence. -/
+example :
+    ¬ IsFunctionary
+      { registeredMedicalPractitioner := False
+        qualifiesAsSocialWorker := True
+        educator := False
+        careGiver := False
+        healthCarePersonnelUnderNationalHealthAct := False
+        healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+        employedByPublicHealthEstablishment := False
+        publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+        otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+        otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
+  simp [IsFunctionary]
+
+/-- A bare educator route flag cannot qualify without typed institution
+and educational-activity evidence. -/
+example :
+    ¬ IsFunctionary
+      { registeredMedicalPractitioner := False
+        qualifiesAsSocialWorker := False
+        educator := True
+        careGiver := False
+        healthCarePersonnelUnderNationalHealthAct := False
+        healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+        employedByPublicHealthEstablishment := False
+        publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+        otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+        otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
+  simp [IsFunctionary]
+
+/-- A bare care-giver route flag cannot qualify without typed age and
+care/contact evidence. -/
+example :
+    ¬ IsFunctionary
+      { registeredMedicalPractitioner := False
+        qualifiesAsSocialWorker := False
+        educator := False
+        careGiver := True
+        healthCarePersonnelUnderNationalHealthAct := False
+        healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+        employedByPublicHealthEstablishment := False
+        publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+        otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
+        otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
+  simp [IsFunctionary]
+
+end DomesticViolenceAct
