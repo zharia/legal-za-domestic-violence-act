@@ -22,7 +22,7 @@ Section 13(2) requires the regulations under s 19 to provide State financial ass
 
 ## Verification
 
-Exact-head full CI is pending for the code and regression changes. Record the successful exact code SHA and workflow run before treating this increment as verified.
+**Verified code head:** `0a2f1202d5525ac32edeace4bbde762234ceafdd`. Exact-head full CI [run 51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558) passed: pinned Lean toolchain, whitespace gate, proof-hole scan, Lake resolution, full formalisation build and executable model inventory. The preceding failed proof attempt was a regression projection error; it was corrected before this successful exact-head run.
 
 ## B1/B2 disposition
 
