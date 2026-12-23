@@ -877,6 +877,17 @@ Regressions reject unqualified actors, issuer/maker identity mismatch, wrong eff
 
 **Boundary:** identity tokens do not authenticate real-world identity. The link does not prove that a particular regulation was made or that s 19(2) was satisfied. A5 remains partial.
 
+
+### A5 — Section 18(4)(a)–(b) SAPS-member misconduct-subject definition-use link
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 18(4)(a), substituted by Act 14 of 2021 s 23(b), effective 14 April 2023; s 18(4)(b), substituted by Act 1 of 2011 s 36(1), effective 1 April 2012.
+
+`Section18SAPSMemberMisconductDefinitionLink` connects the member allegedly failing to comply with the Act or National Instructions to `SAPSMemberQualification` / `IsDvaSAPSMember` and the same identity. It distinguishes the immediate Secretariat notification triggered by a failure reported to SAPS from the disciplinary-proceedings duty triggered by an alleged failure, subject to the Secretariat's power to direct otherwise in a specific case.
+
+Regressions cover immediate notification, disciplinary proceedings, the directed-otherwise exception, unqualified member, identity mismatch, missing identity, reported-failure-without-allegation rejection and the no-allegation boundary. Exact-head Lean CI passed in [run 51335217245](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5653adaac449d1b940540340f96a3ada92a3dcf3`.
+
+**Boundary:** the model does not infer misconduct, guilt or a disciplinary outcome from an allegation. Sections 18(3) and 18B(2)(d)–(e) remain class-level instruction/directive audience uses, not individual event actors; task-specific member links remain at the operational provisions.
+
 ### A5 — Section 19A(2) Ministerial regulation-reporting link
 
 The s 19A(2) regulation model now represents the conditional initial failure-and-reasons report and subsequent reports at intervals Parliament determines. Section19ARegulationReportingDefinitionLink connects the responsible reporting Minister to the section 1 Minister qualification and explicit same-person correspondence. The compliance duty remains conditional on regulations being necessary or required for proper implementation and administration; it does not assume every regulation-making power must be exercised.
