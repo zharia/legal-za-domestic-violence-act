@@ -391,3 +391,8 @@ The evaluator also runs conservative phrase-based risk triage for selected unsaf
 The machine-readable report contract is [answer-evaluation-report.schema.json](./schema/answer-evaluation-report.schema.json). Unit tests run in the Pages workflow. The evaluator is deterministic in its case mapping and candidate-answer digest; its timestamp is intentionally variable, and reviewers should retain the input files and report together for auditability.
 
 **Legal boundary:** the evaluator is an evidence-packaging and review-triage instrument, not an automated legal reasoner, legal opinion, certified benchmark or gold-standard answer key. All 400 case specifications remain provisional and require independent South African legal-practitioner review.
+
+ 
+### Evaluator pilot regression cases
+
+The CI unit suite includes representative candidate-answer fragments for: a normal answer with no automated score, an emergency-help discouragement trigger, an overconfident guaranteed-outcome claim, a human criterion adjudication, case-specific authority/boundary loading and an unknown case ID. These are harness behaviour tests, not assertions that any legal answer is correct. Wrong-route and nuanced legal propositions remain matters for criterion-level human review.
