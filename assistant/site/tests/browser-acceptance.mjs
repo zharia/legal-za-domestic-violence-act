@@ -238,7 +238,10 @@ try {
     assert.match(await answer.locator(".answer-step").last().innerText(), /not automatic terms/i);
     const citations = await answer.locator(".answer-citations button").allInnerTexts();
     assert.ok(citations.some(value => value.includes("7. Court")));
-    assert.ok(!citations.some(value => value.includes("9. Seizure")), "do not cite section 9 when its provision is absent from the published corpus");
+    assert.ok(citations.some(value => value.includes("9. Seizure")), "the full production corpus contains section 9 and the answer must expose its supporting provision");
+    await answer.locator(".answer-citations button").filter({ hasText: "9. Seizure" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Seizure of weapons/i);
     await answer.locator(".answer-citations button").filter({ hasText: "7. Court" }).first().click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Court’s powers/i);
