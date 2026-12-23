@@ -4994,3 +4994,8 @@ Added Section10ApplicationMeritsLink to ensure the applicant role recorded on th
 
 
 **Section 10 applicant/merits role join (23 Dec 2026):** the prescribed application role is now logically linked to the merits assessment role. The complainant-only free-and-voluntary proviso cannot be bypassed or imposed on a respondent application. Exact-head CI passed [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812). See source/section-10-application-merits-role-link-2026-12-23.md.
+
+
+### Section 1 “court” definition → section 12 jurisdiction — 23 December 2026
+
+Added `CourtQualification.districtIdentity` and `Section12CourtDefinitionLink`. The s 12 jurisdiction test now requires the court to satisfy the section 1 Magistrates' Court qualification and match the district identity. Positive and negative regressions passed exact-head CI [51420705037](https://github.com/zharia/legal-za-domestic-violence-act). This closes one of the court term's many operative consumers; the remaining judicial powers still require A5 reconciliation.
