@@ -280,7 +280,7 @@ The failure was isolated to an over-specific test assertion: it expected exactly
 
 The final two test-wording correction commits omitted from the earlier commit list were: unit assertion 873195fa2d152cb987a597b50093f761276b69e2; browser assertion f580242a43bcf7dc11c00e9f74188d424a204f56.
 
-**Current verification status:** the correction is committed directly to main. Its exact-head Pages workflow must pass Chromium acceptance, reviewer-workbench acceptance, artifact upload and deployment before this route or the newer named provision-reader landmark can be described as deployed. No production deployment is inferred from the failed run.
+**Verification status at the time of this entry:** the correction was committed directly to main; the exact-head Pages workflow was still pending. Its eventual result is recorded in the subsequent verification entry below.
 
 Scope remains limited to the public GitHub Pages legal-assistant site. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
 
@@ -290,3 +290,25 @@ Scope remains limited to the public GitHub Pages legal-assistant site. No Lean c
 The documentation-head Pages workflow [51316307982](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316307982) reached the corrected missed-date browser test and failed at the provision-reader click. Playwright reported a strict-mode violation because the section 6 citation occurs three times in the answer, and the test clicked a locator matching all three. This confirms the answer renders repeated section-level citations; the failure was the test's failure to select one instance. The browser test now clicks the first matching section 6 citation explicitly. Correction commit: b792c51d2e42ffbac255b9d9028e7aabaec2f144.
 
 All unit, deterministic route, search/resolver, corpus, parity and static artifact tests in that run passed. Chromium reached the missed-date interaction and stopped at this locator; reviewer-workbench acceptance, artifact upload and deployment were consequently not reached. The latest correction requires a fresh exact-head Pages run. Deployment remains unverified.
+
+
+### Exact-head acceptance and Pages deployment — 23 December 2026
+
+The corrected source head `b792c51d2e42ffbac255b9d9028e7aabaec2f144` was built, browser-tested and deployed successfully by Pages workflow [51318218878](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51318218878).
+
+Both workflow jobs passed:
+- `validate-and-build`: success.
+- `deploy`: success.
+
+The job logs were inspected. Chromium acceptance explicitly reported:
+- `PASS missed court-date question gives immediate triage and distinguishes both DVA parties`;
+- `PASS exact section search and source-backed provision reader`;
+- `PASS respondent notice question explains what to do before the return date`.
+
+The complete site browser suite passed 21 checks, including the missed-date route, source-backed provision reader, mobile responsive layout, keyboard navigation, offline deterministic search and graceful optional-SLM failure. Reviewer-workbench browser acceptance passed all 400 cases, including the case contract, seven evaluation dimensions, weighted score and JSON export. The UI acceptance report and screenshots were uploaded as workflow artifacts.
+
+The deployment log confirms Pages created and successfully published the artifact for commit `b792c51d2e42ffbac255b9d9028e7aabaec2f144`. Published site: https://zharia.github.io/legal-za-domestic-violence-act/.
+
+The two prior browser failures were test-selector/assertion defects, not failures in the legal answer. The final exact-head run now verifies the corrected selectors against the built site in Chromium and confirms the provision reader interaction. This closes the missed-court-date increment's implementation, regression, browser-acceptance and deployment gates.
+
+This verification establishes that the implemented behaviour passed the documented engineering tests; it does not certify the legal corpus as independently reviewed or current, nor substitute for case-specific legal advice. Work remained confined to the public GitHub Pages site. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
