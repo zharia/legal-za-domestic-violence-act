@@ -51,6 +51,29 @@ def Section10OrderPermitted (f : Section10MeritsFacts) : Prop :=
       (f.applicantIsComplainant →
         f.complainantApplicationFreeAndVoluntary))
 
+
+/-- Section 10(1)-(2): the applicant role recorded on the prescribed
+application must be the same role used by the court's merits assessment.
+This prevents a respondent application from inheriting the complainant-only
+free-and-voluntary condition, or a complainant application from evading it. -/
+structure Section10ApplicationMeritsLink where
+  application : Section10ApplicationFacts
+  merits : Section10MeritsFacts
+
+def Section10ApplicationMeritsLinkedPermitted
+    (link : Section10ApplicationMeritsLink) : Prop :=
+  Section10ApplicationCompliant link.application ∧
+    Section10OrderPermitted link.merits ∧
+    (link.merits.applicantIsComplainant ↔
+      link.application.applicant = .complainant)
+
+theorem section10_merits_role_matches_prescribed_application
+    (link : Section10ApplicationMeritsLink)
+    (h : Section10ApplicationMeritsLinkedPermitted link) :
+    link.merits.applicantIsComplainant ↔
+      link.application.applicant = .complainant :=
+  h.2.2
+
 /-- Section 10(3): on variation or setting aside, clerk forwards prescribed
 notice to both complainant and respondent. -/
 structure Section10OutcomeAdministration where
