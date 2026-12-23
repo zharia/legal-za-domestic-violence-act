@@ -956,3 +956,10 @@ The combined source record `source/sections-10-to-14-combined-source-status.md` 
 ## A1 clarification — sections 15–17 source coverage (23 December 2026)
 
 The combined source record `source/sections-15-to-17-combined-source-status.md` consolidates the exact Gazette collations for the 2021 whole-section substitutions of ss 15, 16 and 17, plus the 2024 paragraph-only substitution of s 17(1)(d). The bounded amendment-text collation is complete for these units within the identified instrument corpus. The 2021 page-image evidence relies on the A1 coverage register; the 2024 overlay has its own fresh p. 22 image-level check. Do not retain a generic outstanding task to collate these same replacement units. The wider Act-wide retained-text/version redline, full discrepancy/source-currency disposition and independent legal review remain open.
+
+
+### A1 source-lineage consolidation — sections 18–22 (23 December 2026)
+
+Added `source/sections-18-to-22-combined-source-status.md` and reconciled the A1 master ledger against the existing exact amendment and retained-text records. The consolidated coverage now distinguishes: the multiple 2011/2021 version layers within s 18; inserted ss 18A–18B; the whole-section s 19 replacement; the separate publication commencement and assent-based clock in s 19A; the s 20/Schedule substitution; and retained ss 21–22. The 2011 s 18 Gazette locator correction (printed pp. 34 and 36) and the Schedule OCR correction (CPA paragraph (q), not (g)) are retained as source evidence.
+
+**Disposition:** bounded source collation for these units is reconciled within the identified instrument corpus. This does not close A1: the integrated Act-wide retained-text/amendment redline, complete discrepancy disposition and historical source-currency review remain open. Delegated-instrument compliance, external-statute histories and independent South African legal review remain separate. No Lean code changed.
