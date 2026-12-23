@@ -58,6 +58,14 @@ The unnumbered s 14 source unit is now mapped to Act 116/1998, GG 19537, printed
 
 Source note: `source/section-14-representation-identity-link.md`. The current verified code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6` and exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) include the s 14 identity/qualification regressions.
 
+## Section 12(1)–(2) — source-versioned jurisdiction (23 December 2026)
+
+Act 14/2021 s 18 substitutes s 12(1) and (2), effective 14 April 2023; s 12(3) remains the original nationwide-enforceability rule. The versioned model distinguishes the original gateways (residence, business, employment and cause of action; no study) from the substituted gateways (study added for both parties). It also preserves the original no-specific-minimum-period rule for complainant connections only, then extends it to respondent connections from 14 April 2023. No minimum duration has been invented. Regressions cover original study exclusion, amended study inclusion, and the historical/current no-minimum-period scope.
+
+B1 candidates for s 12(1)–(3) have been checked against Act 116/1998, GG 19537, p. 16 and Act 14/2021 s 18, GG 45824, p. 54. Exact hierarchy, locators, effective interval and legal-effect classes are recorded in the B1 register. Source note: `source/section-12-versioned-jurisdiction-formalisation-2026-12-23.md`. B2 AR-068 remains partial pending full semantic review.
+
+**Verified code head:** `94f1069d160de1b1c88b0107d0effa644dac8caa`. Exact-head full CI [51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612) passed, including executable model inventory.
+
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
 The current Act 15/2023 model previously represented affidavit and declaration routes but did not constrain the declaration route by its 3 April 2024 commencement date. Added `Section17EffectiveDate`, `LegalDateBefore`, `LegalDateOnOrAfter` and `Section17FalseStatementVersionedOffenceCommitted` in `DomesticViolence/Offences.lean`. The versioned rule covers the Act 14/2021 affidavit-only version from 14 April 2023, then admits the declaration route only from 3 April 2024. Material falsity and wilfulness remain cumulative. The interface expressly does not purport to restate the original pre-14-April-2023 paragraph.
