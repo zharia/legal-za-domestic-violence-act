@@ -4286,4 +4286,4 @@ No new answer route or FAQ was added. The work is limited to query recognition a
 
 **Commits:** `ced8bc55d23f1d42ae13f780c12a66bfe7762fce`, `844b7bc7a96bab902dcce9a4c7c2b496bb291620`, `68bc5973670870c45d480911d8bcd0e6d12ae2f3`, `2bfa26d4ce15a7a0e2896b47ccca8ba2bf7a67ac`, `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`.
 
-**Verification:** exact-head Lean workflow 51282263150 was queued/running at the time of this entry. Do not treat the code as verified until the final workflow result is recorded.
+**Verification:** exact-head Lean workflow [51282263150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282263150) passed on code head `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f`: pinned toolchain installation, whitespace validation, proof-hole scan, Lake resolution, full aggregate build and executable model inventory.
