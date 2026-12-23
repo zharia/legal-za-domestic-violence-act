@@ -32,3 +32,13 @@ Section 20's operative rule and the Schedule are therefore **partially formalise
 - Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
 - Consolidated comparison text updated 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/
 - Repository source chronology: `source/domestic-violence-act-116-of-1998.md` and `DomesticViolence/AmendmentChronology.lean`.
+
+## Subsequent semantic refinement — PHA Schedule limbs
+
+The Schedule review identified two under-specified PHA predicates and corrected them in code:
+
+- PHA s 1(2) now models the DVA-eligible person's freedom from a bar to applying under the PHA. It does not incorrectly imply that the person must actually make a second application.
+- PHA s 10(5)(a) now keeps the two protected outcomes distinct: refusal to issue a protection order, and refusal to impose a condition or make another order. Both are prohibited where the statutory proviso applies and the refusal is merely because other legal remedies are available.
+
+The regressions now extract both protected outcomes for both statutory gateway alternatives. This is a semantic refinement of the Schedule interfaces, not proof of the external PHA as a whole.
+
