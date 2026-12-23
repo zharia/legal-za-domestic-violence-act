@@ -119,6 +119,7 @@ test("respondent notice route recognises direct interim-order service wording", 
 test("respondent notice route requires an identifiable DVA protection-order context", () => {
   for (const question of [
     "I received a notice to show cause about a protection order.",
+    "Regarding the protection order, I received a notice to show cause.",
     "I am the respondent in a domestic violence protection order application and my return date is next week.",
     "I have been served with papers for a protection order. What must I do?",
   ]) {
