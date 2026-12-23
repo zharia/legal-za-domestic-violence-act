@@ -472,6 +472,141 @@ theorem section11_discretionary_publication_direction_requires_defined_court
     IsDvaCourt link.courtQualification :=
   h.2 hDirection
 
+
+/-! ## Section 11(2) — version-sensitive scope of discretionary publication directions
+
+Act 14 of 2021 s 17 substituted s 11(2). The original paragraph (b)
+allowed a direction against “further information”; the replacement removes
+“further”, permitting a qualifying direction against any information
+relating to the proceedings. The absolute identity-publication prohibition
+in paragraph (a) and the bona fide non-identifying law-report exception
+remain separate. -/
+
+structure Section11EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def Section11DateBefore
+    (left right : Section11EffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+structure Section11VersionedPublicationFacts where
+  publicationDate : Section11EffectiveDate
+  publicationMayIdentifyParty : Prop
+  publicationOccurs : Prop
+  courtDirectionProhibitsInformation : Prop
+  informationIsFurtherToIdentityProhibition : Prop
+  interestsOfJustice : Prop
+  bonaFideLawReport : Prop
+  lawReportIdentifiesPartyOrWitness : Prop
+
+def Section11VersionedPublicationProhibited
+    (f : Section11VersionedPublicationFacts) : Prop :=
+  (f.publicationMayIdentifyParty ∧ f.publicationOccurs) ∨
+    (f.courtDirectionProhibitsInformation ∧ f.interestsOfJustice ∧
+      f.publicationOccurs ∧
+      ¬ (f.bonaFideLawReport ∧ ¬ f.lawReportIdentifiesPartyOrWitness) ∧
+      (¬ Section11DateBefore f.publicationDate ⟨2023,4,14⟩ ∨
+        f.informationIsFurtherToIdentityProhibition))
+
+def Section11VersionedCourtRestrictionPermitted
+    (f : Section11VersionedPublicationFacts) : Prop :=
+  f.courtDirectionProhibitsInformation → f.interestsOfJustice
+
+structure Section11VersionedCourtRestrictionLink where
+  facts : Section11VersionedPublicationFacts
+  courtQualification : CourtQualification
+
+def Section11VersionedCourtRestrictionLinkedPermitted
+    (link : Section11VersionedCourtRestrictionLink) : Prop :=
+  Section11VersionedCourtRestrictionPermitted link.facts ∧
+    (link.facts.courtDirectionProhibitsInformation →
+      IsDvaCourt link.courtQualification)
+
+theorem section11_original_direction_requires_further_information
+    (f : Section11VersionedPublicationFacts)
+    (hDate : f.publicationDate = ⟨2023,4,13⟩)
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hFurther : f.informationIsFurtherToIdentityProhibition)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hNotExempt : ¬ (f.bonaFideLawReport ∧
+      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    Section11VersionedPublicationProhibited f := by
+  exact Or.inr ⟨hDirection, hInterests, hPublication, hNotExempt,
+    Or.inr hFurther⟩
+
+theorem section11_original_direction_does_not_reach_nonfurther_information
+    (f : Section11VersionedPublicationFacts)
+    (hDate : f.publicationDate = ⟨2023,4,13⟩)
+    (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
+    (hNotExempt : ¬ (f.bonaFideLawReport ∧
+      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    ¬ Section11VersionedPublicationProhibited f := by
+  have hBefore : Section11DateBefore f.publicationDate ⟨2023,4,14⟩ := by
+    unfold Section11DateBefore
+    rw [hDate]
+    decide
+  intro h
+  rcases h with hIdentity | hDirection
+  · exact hNoIdentity hIdentity
+  · rcases hDirection.2.2.2.2 with hNotBefore | hFurther
+    · exact False.elim (hNotBefore hBefore)
+    · exact hNotFurther hFurther
+
+theorem section11_amended_direction_covers_nonfurther_information
+    (f : Section11VersionedPublicationFacts)
+    (hDate : f.publicationDate = ⟨2023,4,14⟩)
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
+    (hNotExempt : ¬ (f.bonaFideLawReport ∧
+      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    Section11VersionedPublicationProhibited f := by
+  have hNotBefore : ¬ Section11DateBefore f.publicationDate ⟨2023,4,14⟩ := by
+    unfold Section11DateBefore
+    rw [hDate]
+    decide
+  exact Or.inr ⟨hDirection, hInterests, hPublication, hNotExempt,
+    Or.inl hNotBefore⟩
+
+theorem section11_bona_fide_nonidentifying_law_report_exception_preserved
+    (f : Section11VersionedPublicationFacts)
+    (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
+    (hDirection : f.courtDirectionProhibitsInformation)
+    (hInterests : f.interestsOfJustice)
+    (hPublication : f.publicationOccurs)
+    (hBonaFide : f.bonaFideLawReport)
+    (hNoIdentities : ¬ f.lawReportIdentifiesPartyOrWitness) :
+    ¬ Section11VersionedPublicationProhibited f := by
+  intro h
+  rcases h with hIdentity | hDirection
+  · exact hNoIdentity hIdentity
+  · exact hDirection.2.2.2.2.1 ⟨hBonaFide, hNoIdentities⟩
+
+theorem section11_versioned_direction_requires_interests_of_justice
+    (f : Section11VersionedPublicationFacts)
+    (h : Section11VersionedCourtRestrictionPermitted f)
+    (hDirection : f.courtDirectionProhibitsInformation) :
+    f.interestsOfJustice :=
+  h hDirection
+
+theorem section11_versioned_direction_requires_defined_dva_court
+    (link : Section11VersionedCourtRestrictionLink)
+    (h : Section11VersionedCourtRestrictionLinkedPermitted link)
+    (hDirection : link.facts.courtDirectionProhibitsInformation) :
+    IsDvaCourt link.courtQualification :=
+  h.2 hDirection
+
 /-- Section 13(1)(a): service is immediate, at a listed place, in prescribed
 manner, by an authorised service actor. -/
 inductive Section13ServiceActor
