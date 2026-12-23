@@ -1,0 +1,37 @@
+# Section 16 — source-versioned appeal and review references
+
+**Date:** 23 December 2026  
+**Provision:** DVA s 16.  
+**B1 candidate:** `DVA:component:s-16` (unnumbered section body).  
+**Primary enactments:**
+- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18 (official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
+- Domestic Violence Amendment Act 14 of 2021, s 21, GG 45824, 28 January 2022, printed p. 54 (official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf).
+- Proclamation R.117, GG 48419, 14 April 2023; s 21 substitution effective 14 April 2023.
+
+## 1. Amendment operation
+
+The original s 16 incorporated the appeal and review provisions contemplated in the Magistrates' Courts Act, 1944 and the Supreme Court Act, 1959. Act 14/2021 s 21 substitutes the Supreme Court Act reference with the Superior Courts Act, 2013 reference, while retaining the Magistrates' Courts Act reference. The substitution applies from 14 April 2023. The source change is a statutory cross-reference update; it does not itself restate or formalise the external appeal/review procedure.
+
+## 2. Lean model
+
+DomesticViolence/ProceedingsAndCosts.lean retains the current interface `Section16AppealReviewFacts` / `Section16ExternalProcedureInterface`, and adds:
+- `Section16EffectiveDate` / `Section16DateBefore`;
+- `Section16VersionedAppealReviewFacts`;
+- `Section16VersionedExternalProcedureInterface`.
+
+The versioned interface requires the Magistrates' Courts Act reference in both versions, the Supreme Court Act 1959 reference before 14 April 2023, and the Superior Courts Act 2013 reference from that date. The model does not import the external procedural rules or claim that an appeal has already been instituted. It does not prohibit other transitional or jurisdictional provisions from operating independently.
+
+## 3. Regressions
+
+DomesticViolence/Verification.lean tests:
+- original s 16 reference set on 13 April 2023;
+- substituted s 16 reference set on 14 April 2023;
+- rejection of a post-commencement DVA proceeding that omits the Superior Courts Act 2013 reference.
+
+## 4. B1/B2 disposition
+
+B1 candidate `DVA:component:s-16` is the unnumbered section body. The original source is Act 116/1998, printed p. 18; the substitution is Act 14/2021 s 21, printed p. 54. Effective interval changes on 14 April 2023. AR-074 remains partial pending full B1/A1 source reconciliation and legal review of the bounded external-law interface.
+
+## 5. Verification
+
+Exact-head full CI is pending for the versioned references and regressions. Record the successful code SHA and workflow run before treating this increment as verified.
