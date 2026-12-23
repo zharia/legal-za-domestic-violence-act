@@ -180,6 +180,34 @@ try {
     await page.screenshot({ path: path.join(reportDir, "harassment-question-answer.png"), fullPage: true });
   });
 
+  await check("respondent notice question explains what to do before the return date", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What do I do if I receive a notice to respond to a protection order?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /received notice/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 4);
+    assert.ok(steps.some(value => /identify exactly what the court has served/i.test(value)));
+    assert.ok(steps.some(value => /attend court on the return date/i.test(value)));
+    assert.ok(steps.some(value => /prepare the facts and evidence/i.test(value)));
+    assert.ok(steps.some(value => /do not disregard an interim order/i.test(value)));
+    const answerText = await answer.innerText();
+    assert.match(answerText, /no interim order/i);
+    assert.match(answerText, /not a universal 10-day filing deadline/i);
+    assert.match(answerText, /balance of probabilities/i);
+    assert.match(answerText, /takes effect when its existence and content have been served/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    for (const heading of ["5. Consideration of application", "6. Issuing of final protection order", "13. Service of documents", "14. Legal representation"]) {
+      assert.ok(citations.some(value => value.includes(heading)), `missing citation: ${heading}`);
+    }
+    await answer.locator(".answer-citations button").filter({ hasText: "5. Consideration of application" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Consideration of application/i);
+    await scanAccessibility(page, "respondent notice and return-date answer");
+    await page.screenshot({ path: path.join(reportDir, "respondent-notice-return-date-answer.png"), fullPage: true });
+  });
+
   await check("protection-order application question produces a practical answer with statutory citations", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("How do I apply for a protection order?");
     await page.getByRole("button", { name: /^Search/ }).click();
