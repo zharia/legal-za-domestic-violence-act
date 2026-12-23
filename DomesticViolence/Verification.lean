@@ -6208,7 +6208,12 @@ example : Section13AlternativeServiceJudiciallyLinkedPermitted
           relevantFactorsConsidered := True
           reasonsRecorded := False }
         decisionMaker := .court
-        prescribedServiceCannotBeEffectedDetermined := True } } := by
+        prescribedServiceCannotBeEffectedDetermined := True }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 13 } } := by
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
@@ -6228,7 +6233,12 @@ example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
           relevantFactorsConsidered := True
           reasonsRecorded := False }
         decisionMaker := .applicant
-        prescribedServiceCannotBeEffectedDetermined := True } } := by
+        prescribedServiceCannotBeEffectedDetermined := True }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 13 } } := by
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
@@ -6248,11 +6258,41 @@ example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
           relevantFactorsConsidered := False
           reasonsRecorded := False }
         decisionMaker := .court
-        prescribedServiceCannotBeEffectedDetermined := True } } := by
+        prescribedServiceCannotBeEffectedDetermined := True }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 13 } } := by
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
     OpenTexturedEvidenceBasis.Supported]
+
+/-- An otherwise supported alternative-service assessment cannot
+be attributed to a non-Magistrates' Court. -/
+example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
+    { facts := {
+        courtSatisfiedPrescribedServiceCannotBeEffected := True
+        courtOrdersAlternativeService := True
+        alternativeFormOrMannerSpecified := True }
+      assessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := False }
+        decisionMaker := .court
+        prescribedServiceCannotBeEffectedDetermined := True }
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 13 } } := by
+  simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
+    Section13AlternativeServicePermitted,
+    Section13AlternativeServiceAssessment.CourtDetermined,
+    OpenTexturedEvidenceBasis.Supported, IsDvaCourt]
 
 /-- If no alternative order is made, this link does not fabricate a court
 assessment or evidence precondition. -/
@@ -6268,7 +6308,12 @@ example : Section13AlternativeServiceJudiciallyLinkedPermitted
           relevantFactorsConsidered := False
           reasonsRecorded := False }
         decisionMaker := .applicant
-        prescribedServiceCannotBeEffectedDetermined := False } } := by
+        prescribedServiceCannotBeEffectedDetermined := False }
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := False
+        contemplatedByMagistratesCourtsAct := False
+        districtIdentity := 0 } } := by
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
