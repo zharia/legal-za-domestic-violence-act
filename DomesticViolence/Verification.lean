@@ -8774,7 +8774,16 @@ example :
     IsDvaCourt
       { isMagistratesCourt := True
         isForDistrict := True
-        contemplatedByMagistratesCourtsAct := True } := by
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 5 } := by
+  simp [IsDvaCourt]
+
+example :
+    ¬ IsDvaCourt
+      { isMagistratesCourt := False
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 5 } := by
   simp [IsDvaCourt]
 
 example (c : CourtQualification)
