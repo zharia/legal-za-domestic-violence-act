@@ -44,7 +44,7 @@ test("respondent notice question explains both section 5 service routes and the 
     assert.match(text, /no interim order/i);
     assert.match(text, /interim protection order/i);
     assert.match(text, /return date/i);
-    assert.match(text, /not less than 10 days after service/i);
+    assert.match(text, /not be less than 10 days after service/i);
     assert.match(text, /universal 10-day filing deadline/i);
     assert.match(text, /balance of probabilities/i);
     assert.match(text, /takes effect when its existence and content have been served/i);
