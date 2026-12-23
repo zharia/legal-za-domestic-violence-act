@@ -147,3 +147,8 @@ This is a bounded validation slice only. It does not close s 11(1), every source
 ## Bounded primary-source validation — section 14 (23 December 2026)
 
 The sole B1 candidate for AR-071, `DVA:component:s-14`, has been checked against Act 116/1998, GG 19537, printed p. 18. Section 14 is an unnumbered one-sentence permissive entitlement, and the A1 instrument manifest records no amendment operation to it in the currently mapped amending instruments. It has been assigned the original Act commencement interval from 15 December 1999. The phrase “legal representative” remains an explicit external qualification interface; the source-unit mapping does not invent a closed class. See source/section-14-representation-identity-link.md and the B1 register section 14 validation.
+
+
+## Bounded primary-source validation — section 11(1) (23 December 2026)
+
+The 11 B1 candidates for s 11(1) have been checked against Act 116/1998, GG 19537, printed p. 16. Act 14/2021 s 17 substitutes s 11(2) only, leaving s 11(1) in its original form from 15 December 1999. The B1 hierarchy preserves the opening paragraph (a), its nested attendee list items (a)–(h), and the later sibling paragraph (b) as distinct legal units. The exact source locators, hierarchy and legal-effect classifications are in the B1 register under “Bounded primary-authority validation — section 11(1)”. This is a bounded source slice; AR-066 remains partial pending full semantic review.
