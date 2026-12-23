@@ -4810,3 +4810,12 @@ A live-head audit was recorded at `source/whole-act-formalisation-gap-audit-2026
 The audit therefore preserves the controlling status: A1 open; A3/A5 partial; B1 open; B2 open; B3–B10 partial. No legal coverage or completion claim has been inflated. The current live branch at the start of this audit was `a802344e47663f9f5e4f8bc9f045796de1d3ec71`; its exact-head documentation CI run `51386712122` passed, but that run predates the audit documentation commit and does not establish whole-Act completeness.
 
 The next execution target is a paragraph-level B1 ledger covering the Preamble, all sections (including inserted sections) and the Schedule, followed by a source-unit-to-ActRule mapping and B2 semantic gap analysis. The audit defines the required evidence fields and completion rule. The documentation updates are recorded in commit `07bc756d12698eff4ebf5d740c5a4ff96ee34ab9` (audit record), followed by the checklist update; this progress entry is a further documentation-only update.
+
+## Section 20 and Schedule — bounded formalisation increment (23 December 2026)
+
+Added `ScheduleAmendmentTarget` and `allScheduleAmendmentTargets` to `DomesticViolence/Schedule.lean`, enumerating the five amendment limbs in the DVA Schedule. The semantic models remain separately typed for the Criminal Procedure Act s 40(1)(q), Firearms Control Act Schedule 2 item 7(e), Protection from Harassment Act ss 1(2) and 10(5)(a), and Superior Courts Act s 47(1). A decidable theorem verifies the five-target inventory.
+
+A source audit at `source/section-20-schedule-formalisation-audit-2026-12-23.md` records the source mapping and, importantly, the limits: this is not a formalisation of the external Acts; each Schedule limb still needs paragraph-level source reconciliation and complete positive/negative/boundary tests. The inventory theorem is not treated as proof of legal semantics. Section 20 and the Schedule remain partial; no whole-Act completion status changes.
+
+Code commits: `fffb048a80c2f0e5f256532812b646949e414d20` (initial inventory), `2e55ac6503546597ab11cefc62e1b64537d8a259` (removed tautological helper claims). Source audit commit: `c44cedd6c6d45a86d03548f36a7e12c3fd675fd6`. Checklist/progress updates follow.
+
