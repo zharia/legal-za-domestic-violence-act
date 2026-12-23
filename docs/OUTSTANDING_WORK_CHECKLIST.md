@@ -1514,3 +1514,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **U-076 — s 15(2) to s 5B(6)/(7) cross-reference anomaly (23 Dec 2026):** the enacted s 15(2)(c) refers to information in s 5B(6), and s 15(2)(d) refers to removal/disabling under s 5B(7), but the enacted s 5B(6) is the removal order and s 5B(7) is respondent notification. The exact cross-references are preserved in the source transcription and Lean field labels; no silent correction is made. Independent South African legal interpretation is required. See U-076, source/section-15-exact-gazette-collation.md, and source/sections-5b-5c-electronic-communications.md.
+
+
+**Section 10 applicant-role consistency (23 Dec 2026):** the role in the written s 10(1) application is now linked to the s 10(2) merits flag. This preserves the complainant-only free-and-voluntary proviso and prevents either evasion or over-imposition on a respondent applicant. Positive complainant/respondent cases and mismatch rejection passed exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812). See source/section-10-application-merits-role-link-2026-12-23.md.
