@@ -172,6 +172,30 @@ def Section13SharedResidenceServiceCompliant
     f.documentSetForComplainantUnderSections5_7c_6_5b →
       f.complainantServedPersonallyByHand)
 
+
+/-- Section 13(1)(b): the special personal-hand-service branches are linked
+to the section 1 residence definition and to the same complainant/respondent
+pair. The shared-residence premise is not accepted as an uncorrelated flag. -/
+structure Section13SharedResidenceDefinitionLink where
+  service : Section13SharedResidenceService
+  complainantIdentity : Person
+  respondentIdentity : Person
+  residenceEvidence : Option Residence
+  relationEvidence : Option ResidenceRelation
+
+def Section13SharedResidenceDefinitionLinkedCompliant
+    (link : Section13SharedResidenceDefinitionLink) : Prop :=
+  Section13SharedResidenceServiceCompliant link.service ∧
+    (link.service.partiesShareResidence →
+      ∃ residence, link.residenceEvidence = some residence ∧
+        IsDvaResidence residence ∧
+        ∃ relation, link.relationEvidence = some relation ∧
+          relation.residenceId = residence.id ∧
+          relation.complainant = link.complainantIdentity ∧
+          relation.respondent = link.respondentIdentity ∧
+          relation.shared)
+
+
 /-- Section 13(1)(c): if prescribed service cannot be effected, the court
 may authorise an alternative form or manner by order. -/
 structure Section13AlternativeServiceFacts where
