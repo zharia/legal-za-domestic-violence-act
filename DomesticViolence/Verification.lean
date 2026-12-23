@@ -1021,7 +1021,7 @@ example (f : Section4AApplicationFacts)
 statutory condition. -/
 example (f : Section4AApplicationFacts)
     (h : Section4AApplicationPermitted f) :
-    Section4AWindowPermitted f := h.2.1
+    Section4AWindowPermitted f := h.2.2.1
 
 /-- Section 4A(6): both sworn residence and personal-safety grounds are
 necessary before the court's discretionary notice-issuing power arises. -/
