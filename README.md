@@ -587,6 +587,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 - [Section 10 source-versioned formalisation](source/section-10-versioned-formalisation-2026-12-23.md): original 1998 text versus Act 14/2021 s 16, including the corrected court notice recipient, commencement-sensitive opposition procedure, final-order identity linkage and versioned merits conditions. Exact-head CI: [51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227).
 - [Section 11(2) source-versioned formalisation](source/section-11-versioned-publication-formalisation-2026-12-23.md): original “further information” limit versus the amended “any information” direction power, retaining the identity prohibition and law-report exception. Exact-head CI: [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005).
 
+- [Section 13(2) fee-charged trigger refinement](source/section-13-2-fee-charged-trigger-2026-12-23.md): State fee-bearing is triggered only where an Act service has a fee and the complainant/respondent lacks means. Exact-head CI: [51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558).
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
