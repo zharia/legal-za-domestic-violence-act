@@ -232,7 +232,8 @@ export async function createSearchClient(corpus, index) {
           if (phrase === tokenize(provision.heading).join(" ")) add(id, "heading", 20, "exact-heading (+20.00)");
         }
       }
-      const warnings = [];\n      if (!terms.length && !reference) warnings.push("Your search contains only common words; add a meaningful topic, legal term or section number.");
+      const warnings = [];
+      if (!terms.length && !reference) warnings.push("Your search contains only common words; add a meaningful topic, legal term or section number.");
       if (corpus.corpus_status !== "production") warnings.push("Experimental corpus: records are not cleared for production legal use.");
       if (corpus.legal_review_status !== "approved") warnings.push("Independent legal review is outstanding.");
       if (!corpus.currentness_certified) warnings.push("Corpus currentness is not certified.");
