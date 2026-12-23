@@ -267,7 +267,7 @@ try {
     const termCitations = await answer.locator(".answer-citations button").allInnerTexts();
     assert.ok(termCitations.some(value => value.includes("7. Court")));
     assert.ok(termCitations.some(value => value.includes("9. Seizure of weapons")));
-    await ask.fill("What should I do if my ex ignores the protection order?");
+    await ask.fill("What happens when a respondent breaches a protection order?");
     await search.click();
     await answer.waitFor();
     assert.equal(await answer.locator(".answer-title").innerText(), "What happens if a protection order is breached?");
