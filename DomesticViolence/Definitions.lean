@@ -2,9 +2,6 @@ import DomesticViolence.Model
 
 namespace DomesticViolenceAct
 
-/-- Statutory age test: child means a person under eighteen. -/
-def IsChild (ageInYears : Nat) : Prop := ageInYears < 18
-
 /-- The caregiver definition requires adulthood and either stated care connection. -/
 def IsCareGiver (ageInYears : Nat) (meetsDailyNeeds substantialContact : Prop) : Prop :=
   18 < ageInYears ∧ (meetsDailyNeeds ∨ substantialContact)
