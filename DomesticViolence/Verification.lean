@@ -1323,9 +1323,9 @@ example :
             finalOrderCaptured := False
             warrantCaptured := False
             respondentServiceReturnCaptured := False
-            complainantServiceReturnsCaptured := False }
-        qualificationClerkIdentity := 1
-        forwardingActorClerkIdentity := 2 } := by
+            complainantServiceReturnsCaptured := False
+             forwardingClerkIdentity := 2 }
+        qualificationClerkIdentity := 1 } := by
   simp [Section6ClerkForwardingDefinitionLinkedCompliant,
     Section6FinalOrderAdministrationCompliant, IsDvaClerkOfCourt]
 
@@ -1334,7 +1334,7 @@ must perform the immediate forwarding duty. -/
 example (link : Section6ClerkForwardingDefinitionLink)
     (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
     (hIssued : link.administration.finalOrderIssued) :
-    link.qualificationClerkIdentity = link.forwardingActorClerkIdentity ∧
+    link.qualificationClerkIdentity = link.administration.forwardingClerkIdentity ∧
       link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
   section6_clerk_forwarding_is_linked_to_issued_final_order link h hIssued
 
@@ -1460,9 +1460,9 @@ example :
           previouslyReceivedEvidenceConsidered := True
           complainantNotifiedOfNewDate := True
           respondentNotifiedOfNewDate := True
-          noticeInPrescribedFormAndManner := True }
-        qualificationClerkIdentity := 7
-        notificationActorClerkIdentity := 7 } := by
+          noticeInPrescribedFormAndManner := True
+           notificationClerkIdentity := 7 }
+        qualificationClerkIdentity := 7 } := by
   simp [Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant,
     Section6DiscretionaryNewDateNoticeCompliant, IsDvaClerkOfCourt]
 
@@ -1545,9 +1545,9 @@ example :
           statesWarrantRequiredForProtection := True
           existingWarrantExecutedAndCancelled := True
           existingWarrantLostOrDestroyed := False
-          clerkIssuesFurtherWarrant := True }
-        qualificationClerkIdentity := 7
-        replacementWarrantIssuerClerkIdentity := 7 } := by
+          clerkIssuesFurtherWarrant := True
+           issuerClerkIdentity := 7 }
+        qualificationClerkIdentity := 7 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
 
@@ -1563,9 +1563,9 @@ example :
           statesWarrantRequiredForProtection := True
           existingWarrantExecutedAndCancelled := False
           existingWarrantLostOrDestroyed := True
-          clerkIssuesFurtherWarrant := True }
-        qualificationClerkIdentity := 7
-        replacementWarrantIssuerClerkIdentity := 7 } := by
+          clerkIssuesFurtherWarrant := True
+           issuerClerkIdentity := 7 }
+        qualificationClerkIdentity := 7 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty, IsDvaClerkOfCourt]
 
@@ -1581,9 +1581,9 @@ example :
           statesWarrantRequiredForProtection := True
           existingWarrantExecutedAndCancelled := True
           existingWarrantLostOrDestroyed := False
-          clerkIssuesFurtherWarrant := False }
-        qualificationClerkIdentity := 1
-        replacementWarrantIssuerClerkIdentity := 2 } := by
+          clerkIssuesFurtherWarrant := False
+           issuerClerkIdentity := 2 }
+        qualificationClerkIdentity := 1 } := by
   simp [Section8ReplacementWarrantClerkDefinitionLinkedCompliant,
     Section8ReplacementWarrantDuty]
 
@@ -1649,9 +1649,9 @@ example :
           evidenceRecordSentToNationalCommissioner := True
           distinctiveIdentificationMarkApplied := False
           custodyPeriodDeterminedByCourt := False
-          returnOnlyByCourtOrder := False }
-        qualificationClerkIdentity := 7
-        section9ReferralClerkIdentity := 7 } := by
+          returnOnlyByCourtOrder := False
+           referralClerkIdentity := 7 }
+        qualificationClerkIdentity := 7 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant, IsDvaClerkOfCourt]
 
@@ -1670,9 +1670,9 @@ example :
           evidenceRecordSentToNationalCommissioner := False
           distinctiveIdentificationMarkApplied := True
           custodyPeriodDeterminedByCourt := True
-          returnOnlyByCourtOrder := True }
-        qualificationClerkIdentity := 1
-        section9ReferralClerkIdentity := 2 } := by
+          returnOnlyByCourtOrder := True
+           referralClerkIdentity := 2 }
+        qualificationClerkIdentity := 1 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant]
 
@@ -1691,9 +1691,9 @@ example :
           evidenceRecordSentToNationalCommissioner := True
           distinctiveIdentificationMarkApplied := False
           custodyPeriodDeterminedByCourt := False
-          returnOnlyByCourtOrder := False }
-        qualificationClerkIdentity := 7
-        section9ReferralClerkIdentity := 7 } := by
+          returnOnlyByCourtOrder := False
+           referralClerkIdentity := 7 }
+        qualificationClerkIdentity := 7 } := by
   simp [Section9CustodyClerkDefinitionLinkedCompliant,
     Section9CustodyCompliant, IsDvaClerkOfCourt]
 
@@ -1719,9 +1719,9 @@ example :
           clerkInformsStationCommanderAndNationalCommissionerInPrescribedManner := False
           stationCommanderDeterminesFirearmAuthorisation := True
           stationCommanderDeterminesFitnessUnderSection102 := True
-          decisionSentToNationalCommissioner := True }
-        qualificationClerkIdentity := 7
-        section9NotifierClerkIdentity := 7 } := by
+          decisionSentToNationalCommissioner := True
+           notifierClerkIdentity := 7 }
+        qualificationClerkIdentity := 7 } := by
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
@@ -1738,9 +1738,9 @@ example :
           clerkInformsStationCommanderAndNationalCommissionerInPrescribedManner := False
           stationCommanderDeterminesFirearmAuthorisation := False
           stationCommanderDeterminesFitnessUnderSection102 := False
-          decisionSentToNationalCommissioner := False }
-        qualificationClerkIdentity := 1
-        section9NotifierClerkIdentity := 2 } := by
+          decisionSentToNationalCommissioner := False
+           notifierClerkIdentity := 2 }
+        qualificationClerkIdentity := 1 } := by
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
@@ -5902,7 +5902,7 @@ example (link : Section6ClerkForwardingDefinitionLink)
     (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
     (hIssued : link.administration.finalOrderIssued)
     (hMismatch :
-      link.qualificationClerkIdentity ≠ link.forwardingActorClerkIdentity) :
+      link.qualificationClerkIdentity ≠ link.administration.forwardingClerkIdentity) :
     False :=
   hMismatch ((h.2 hIssued).1)
 
@@ -5912,7 +5912,7 @@ example (link : Section6MandatoryExtensionClerkDefinitionLink)
     (h : Section6MandatoryExtensionClerkDefinitionLinkedCompliant link)
     (hTriggered : ¬ link.facts.complainantAppeared)
     (hMismatch :
-      link.qualificationClerkIdentity ≠ link.notificationActorClerkIdentity) :
+      link.qualificationClerkIdentity ≠ link.facts.notificationClerkIdentity) :
     False :=
   hMismatch ((h.2 hTriggered).1)
 
@@ -5923,7 +5923,7 @@ example (link : Section6DiscretionaryNewDateClerkDefinitionLink)
     (hNewDate :
       link.facts.disposition = some .newReturnDateForOralEvidence)
     (hMismatch :
-      link.qualificationClerkIdentity ≠ link.notificationActorClerkIdentity) :
+      link.qualificationClerkIdentity ≠ link.facts.notificationClerkIdentity) :
     False :=
   hMismatch ((h.2 hNewDate).1)
 
@@ -5938,7 +5938,7 @@ example (link : Section8ReplacementWarrantClerkDefinitionLink)
         link.facts.existingWarrantLostOrDestroyed))
     (hMismatch :
       link.qualificationClerkIdentity ≠
-        link.replacementWarrantIssuerClerkIdentity) :
+        link.facts.issuerClerkIdentity) :
     False :=
   hMismatch ((h.2 hTrigger).1)
 
@@ -5949,12 +5949,12 @@ example (link : Section9CustodyClerkDefinitionLink)
     (hFirearm :
       link.custody.weaponClass = .firearmOrArmUnderFirearmsControlAct)
     (hMismatch :
-      link.qualificationClerkIdentity ≠ link.section9ReferralClerkIdentity) :
+      link.qualificationClerkIdentity ≠ link.custody.referralClerkIdentity) :
     False := by
   cases hClass : link.custody.weaponClass with
   | firearmOrArmUnderFirearmsControlAct =>
       have hLinked :
-          link.qualificationClerkIdentity = link.section9ReferralClerkIdentity ∧
+          link.qualificationClerkIdentity = link.custody.referralClerkIdentity ∧
             IsDvaClerkOfCourt link.qualification := by
         simpa [hClass] using h.2
       exact hMismatch hLinked.1
@@ -5967,7 +5967,7 @@ example (link : Section9FinalOrderClerkDefinitionLink)
     (h : Section9FinalOrderClerkDefinitionLinkedCompliant link)
     (hFinal : link.review.finalProtectionOrderIssued)
     (hMismatch :
-      link.qualificationClerkIdentity ≠ link.section9NotifierClerkIdentity) :
+      link.qualificationClerkIdentity ≠ link.review.notifierClerkIdentity) :
     False :=
   hMismatch ((h.2 hFinal).1)
 
