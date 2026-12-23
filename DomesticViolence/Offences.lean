@@ -279,6 +279,169 @@ def LegalDateOnOrAfter (date boundary : Section17EffectiveDate) : Prop :=
   ¬ LegalDateBefore date boundary
 
 
+/-! ## Section 19 — original and substituted regulation-making powers
+
+Act 14 of 2021 s 25 substituted s 19, effective 14 April 2023. The
+original power covered prescribed forms, matters required to be prescribed,
+and other matters considered necessary or expedient to achieve the Act's
+objects. The substituted power adds State financial assistance and
+State-funded legal aid as express subjects, and renumbers the remaining
+general powers. These are subjects of a regulation-making power, not
+automatic individual entitlements. -/
+
+inductive Section19MinisterDesignation
+  | ministerOfJustice
+  | ministerUnderAct
+  deriving DecidableEq, Repr
+
+inductive Section19OriginalRegulationSubject where
+  | prescribedForm (requiredByAct : Prop)
+  | prescribedMatter (requiredByAct : Prop)
+  | necessaryOrExpedient (ministerDeemsSo : Prop) (advancesActObjects : Prop)
+
+def Section19OriginalRegulationSubjectWithinPower :
+    Section19OriginalRegulationSubject → Prop
+  | .prescribedForm requiredByAct => requiredByAct
+  | .prescribedMatter requiredByAct => requiredByAct
+  | .necessaryOrExpedient ministerDeemsSo advancesActObjects =>
+      ministerDeemsSo ∧ advancesActObjects
+
+inductive Section19FinancialAssistanceRecipient
+  | complainantWithoutMeans
+  | respondentWithoutMeans
+  | witnessAttendingProceedings
+  deriving DecidableEq, Repr
+
+structure Section19FinancialAssistanceScopeFacts where
+  recipient : Section19FinancialAssistanceRecipient
+  serviceUnderAct : Prop
+  lacksMeansToPayServiceFees : Prop
+  attendsProceedingsUnderAct : Prop
+
+def Section19FinancialAssistanceWithinPower
+    (f : Section19FinancialAssistanceScopeFacts) : Prop :=
+  match f.recipient with
+  | .complainantWithoutMeans =>
+      f.serviceUnderAct ∧ f.lacksMeansToPayServiceFees
+  | .respondentWithoutMeans =>
+      f.serviceUnderAct ∧ f.lacksMeansToPayServiceFees
+  | .witnessAttendingProceedings =>
+      f.attendsProceedingsUnderAct
+
+inductive Section19LegalAidRecipient
+  | complainant
+  | respondent
+  | personWithDisability
+  | olderPerson
+  | child
+  deriving DecidableEq, Repr
+
+structure Section19LegalAidScopeFacts where
+  recipient : Section19LegalAidRecipient
+  appropriateCase : Prop
+  legalAidAtStateExpense : Prop
+  consultationWithLegalAidSouthAfrica : Prop
+  assistsWithProtectionOrderApplication : Prop
+
+def Section19LegalAidWithinPower
+    (f : Section19LegalAidScopeFacts) : Prop :=
+  f.appropriateCase ∧ f.legalAidAtStateExpense ∧
+    f.consultationWithLegalAidSouthAfrica ∧
+    f.assistsWithProtectionOrderApplication
+
+inductive Section19SubstitutedRegulationSubject where
+  | prescribedForm (requiredByAct : Prop)
+  | stateFinancialAssistance (facts : Section19FinancialAssistanceScopeFacts)
+  | stateLegalAid (facts : Section19LegalAidScopeFacts)
+  | prescribedMatter (requiredByAct : Prop)
+  | necessaryOrExpedient (ministerDeemsSo : Prop) (advancesActObjects : Prop)
+
+def Section19SubstitutedRegulationSubjectWithinPower :
+    Section19SubstitutedRegulationSubject → Prop
+  | .prescribedForm requiredByAct => requiredByAct
+  | .stateFinancialAssistance facts => Section19FinancialAssistanceWithinPower facts
+  | .stateLegalAid facts => Section19LegalAidWithinPower facts
+  | .prescribedMatter requiredByAct => requiredByAct
+  | .necessaryOrExpedient ministerDeemsSo advancesActObjects =>
+      ministerDeemsSo ∧ advancesActObjects
+
+inductive Section19VersionedRegulationSubject where
+  | original (subject : Section19OriginalRegulationSubject)
+  | substituted (subject : Section19SubstitutedRegulationSubject)
+
+structure Section19VersionedRegulationScopeFacts where
+  regulationDate : Section17EffectiveDate
+  ministerDesignation : Section19MinisterDesignation
+  subject : Section19VersionedRegulationSubject
+
+def Section19VersionedRegulationScopeWithinPower
+    (f : Section19VersionedRegulationScopeFacts) : Prop :=
+  match f.subject with
+  | .original subject =>
+      LegalDateBefore f.regulationDate ⟨2023,4,14⟩ ∧
+        f.ministerDesignation = .ministerOfJustice ∧
+        Section19OriginalRegulationSubjectWithinPower subject
+  | .substituted subject =>
+      ¬ LegalDateBefore f.regulationDate ⟨2023,4,14⟩ ∧
+        f.ministerDesignation = .ministerUnderAct ∧
+        Section19SubstitutedRegulationSubjectWithinPower subject
+
+/-! ## Section 19(2) — versioned parliamentary and Finance procedure
+
+The parliamentary-before-Gazette condition applies when a regulation is
+published. The expenditure condition applies when a regulation is made
+and may result in State expenditure. The statutory consultation office
+changes from the Minister of Finance to the Cabinet member responsible
+for finance on 14 April 2023. -/
+
+inductive Section19FinanceConsultationOffice
+  | ministerOfFinance
+  | cabinetMemberResponsibleForFinance
+  deriving DecidableEq, Repr
+
+structure Section19VersionedRegulationProcedureFacts where
+  regulationDate : Section17EffectiveDate
+  ministerDesignation : Section19MinisterDesignation
+  regulationMade : Prop
+  gazettePublicationOccurs : Prop
+  submittedToParliamentBeforeGazettePublication : Prop
+  mayResultInStateExpenditure : Prop
+  financeConsultationOffice : Section19FinanceConsultationOffice
+  financeConsultationOccurredBeforeMaking : Prop
+
+def Section19VersionedRegulationProcedureCompliant
+    (f : Section19VersionedRegulationProcedureFacts) : Prop :=
+  (f.gazettePublicationOccurs →
+    (f.regulationMade ∧ f.submittedToParliamentBeforeGazettePublication)) ∧
+  (f.regulationMade →
+    (if LegalDateBefore f.regulationDate ⟨2023,4,14⟩
+      then f.ministerDesignation = .ministerOfJustice
+      else f.ministerDesignation = .ministerUnderAct)) ∧
+  (f.regulationMade ∧ f.mayResultInStateExpenditure →
+    (f.financeConsultationOccurredBeforeMaking ∧
+      (if LegalDateBefore f.regulationDate ⟨2023,4,14⟩
+        then f.financeConsultationOffice = .ministerOfFinance
+        else f.financeConsultationOffice = .cabinetMemberResponsibleForFinance)))
+
+/-- The amended section 19(2)(c) permits a regulation to create an offence
+only for contravention/non-compliance with that regulation. -/
+structure Section19RegulationOffencePenaltyFacts where
+  offenceFacts : Section19RegulationOffenceFacts
+  imposedPenalty : Section17PenaltyMaximum
+
+def Section19RegulationOffencePenaltyWithinCeiling
+    (f : Section19RegulationOffencePenaltyFacts) : Prop :=
+  Section19RegulationOffenceCommitted f.offenceFacts ∧
+    f.imposedPenalty.imprisonmentMonths ≤ 12 ∧
+    f.imposedPenalty.fineMayBeImposed = true ∧
+    f.imposedPenalty.imprisonmentMayBeImposed = true ∧
+    f.imposedPenalty.bothFineAndImprisonmentMayBeImposed = false
+
+theorem section19_regulation_offence_maximum_is_one_year :
+    Section19RegulationOffencePenalty.imprisonmentMonths = 12 := rfl
+
+
+
 
 /-! ## Section 17 — original and amended offence/penalty versions
 
