@@ -394,3 +394,31 @@ Regressions added: both positive branches; compensation causation failure; maint
 Source records: source/section-1-electronic-disclosure-emergency-relief-audit.md; source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md.
 
 Disposition: resolved narrowly at model/consumer/verification level. Corrected exact-head CI passed in [run 51377000145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51377000145) for code head 35de430956d93198f1e84fd9e703c9bd6a352ca1, including the full pinned Lean workflow and executable model inventory. The initial run 51376893928 caught an incorrect compensation constructor in the new regression fixture; the fixture was corrected before the passing run. The Maintenance Act remains an external evidence/version dependency; no general Maintenance Act formalisation is implied. This does not close A5, the wider 52-term audit or A1/A2/A3.
+
+
+## A5 — Section 1 child definition consumed by section 7(5)(c) address protection — 23 December 2026
+
+The existing section 7(5) model correctly preserved the address omission/necessity rule, safety-direction condition and stronger child-address non-disclosure rule pending a children's court inquiry. However, the child-status proposition was not bound to the section 1 under-eighteen predicate or to the identity of the person whose address was protected.
+
+Added Section7AddressProtectionDefinitionLink and Section7AddressProtectionDefinitionLinkedCompliant. When the child route is asserted, a typed age must satisfy IsChild and its subject-correlation token must match the protected address subject. The existing section 7(5) conditions remain unchanged. The evidence is optional where no child route is asserted.
+
+Regressions cover age 17, rejection at age 18, identity mismatch, missing age evidence and the no-child boundary. Source record: source/section-1-child-definition-section-7-address-protection-link.md; primary amendment locator: Act 14 of 2021 s 13(c), GG 45824 printed p. 48; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+Code head: pending. Exact-head CI: pending. A5 remains partial; this is one bounded definition-use increment only.
+
+
+## U-071 — Section 7(5)(c) child-address safeguard did not consume section 1 child qualification — OPEN IMPLEMENTATION / VERIFICATION PENDING (23 December 2026)
+
+Severity: Medium  
+Category: A5 definition-to-use traceability  
+Anchors: DVA s 1(1), “child”; s 7(5)(a)–(c), substituted by Act 14 of 2021 s 13(c), GG 45824 printed p. 48; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+Prior gap: Section7AddressProtectionFacts used a child-status proposition and Section7AddressProtectionCompliant enforced the address restriction, but no link required the asserted child to satisfy the section 1 under-eighteen threshold or correlated the age evidence with the protected address subject.
+
+Implementation added: Section7AddressProtectionDefinitionLink requires typed IsChild age evidence and same-subject correlation whenever the child route is asserted. The existing s 7(5)(a)–(c) conditions remain intact; age evidence is not required where no child route is asserted.
+
+Regressions added: age 17 positive; age 18 negative; identity mismatch negative; missing age evidence negative; no-child boundary positive.
+
+Source: source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md.
+
+Disposition: implementation drafted; exact-head Lean CI pending. Do not treat as resolved until the full pinned Lean workflow and executable inventory pass on the exact code head. A5 and A1/A2/A3 remain open.

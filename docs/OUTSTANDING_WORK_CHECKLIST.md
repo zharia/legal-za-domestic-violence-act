@@ -1295,3 +1295,16 @@ Regressions accept both branches; reject compensation without domestic-violence 
 Source: source/section-1-electronic-disclosure-emergency-relief-audit.md, read with the exact Gazette collation source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md and source/section-7-exact-gazette-collation.md.
 
 Status: verified. Code head 35de430956d93198f1e84fd9e703c9bd6a352ca1; exact-head Lean CI passed in [run 51377000145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51377000145), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full 74-target build and executable inventory. The first run 51376893928 exposed an incorrect constructor in the new regression fixture; the fixture was corrected before the passing exact-head run. A5 remains partial pending the wider 52-term definition-use reconciliation, historical/included enactment versions, external dependency intervals and A1/A2/A3 source dependencies.
+
+
+### A5 — Section 1 child definition → section 7(5)(c) address-protection consumer
+
+DVA anchors: s 1(1), “child”; s 7(5)(a)–(c), as substituted by Act 14 of 2021 s 13(c), GG 45824 printed p. 48; effective 14 April 2023 under Proclamation R.117 of 2023.
+
+The existing Section7AddressProtectionFacts recorded a child-status proposition, and Section7AddressProtectionCompliant enforced the child-address non-disclosure condition pending a children's court inquiry. The section 7 consumer did not require the child-status proposition to consume the section 1 under-eighteen threshold or correlate the age evidence to the protected address subject.
+
+Added Section7AddressProtectionDefinitionLink / Section7AddressProtectionDefinitionLinkedCompliant in ProtectionOrders.lean. When the child route is asserted, the link requires typed age evidence satisfying IsChild and a matching subject correlation. The wrapper preserves the existing paragraph (a) necessity, paragraph (b) safety-direction and paragraph (c) inquiry/non-disclosure rules. No age evidence is required where the child route is not asserted.
+
+Regressions: age 17 positive; age 18 negative; wrong protected-subject identity negative; missing age evidence negative; and no-child/no-age-evidence boundary positive. Source: source/section-1-child-definition-section-7-address-protection-link.md and source/section-7-exact-gazette-collation.md.
+
+**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial.

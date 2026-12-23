@@ -264,6 +264,33 @@ def Section7AddressProtectionCompliant
     (f.childrensCourtInquiryHeld ∨
       ¬ f.childPhysicalHomeOrWorkAddressDisclosed))
 
+/-- Section 1 child-definition link for the stronger address protection
+in section 7(5)(c). The typed age and subject-correlation evidence is
+required only when the complainant or related person is asserted to be
+a child. The underlying section 7(5) safeguards remain unchanged. -/
+structure Section7AddressProtectionDefinitionLink where
+  facts : Section7AddressProtectionFacts
+  childAgeInYears : Option Nat
+  childSubjectIdentity : Nat
+  protectedAddressSubjectIdentity : Nat
+
+def Section7AddressProtectionDefinitionLinkedCompliant
+    (link : Section7AddressProtectionDefinitionLink) : Prop :=
+  Section7AddressProtectionCompliant link.facts ∧
+    (link.facts.complainantOrRelatedPersonIsChild →
+      ∃ age, link.childAgeInYears = some age ∧
+        link.childSubjectIdentity = link.protectedAddressSubjectIdentity ∧
+        IsChild age)
+
+theorem section7_child_address_requires_defined_child
+    (link : Section7AddressProtectionDefinitionLink)
+    (h : Section7AddressProtectionDefinitionLinkedCompliant link)
+    (hChild : link.facts.complainantOrRelatedPersonIsChild) :
+    ∃ age, link.childAgeInYears = some age ∧
+      link.childSubjectIdentity = link.protectedAddressSubjectIdentity ∧
+      IsChild age :=
+  h.2 hChild
+
 /-- Section 7(6): child-contact decisions are conditioned on the court's
 best-interests finding. -/
 structure Section7ChildContactFacts where
