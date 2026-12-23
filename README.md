@@ -553,4 +553,4 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 **B1 hierarchy correction:** the provisional register now reconciles to 589 labelled candidates, 52 section 1 definition parents and 35 components; four cross-reference continuations are excluded and no duplicate candidate paths remain. Primary-source/legal disposition is still outstanding. See [nested B1 register](source/b1-nested-source-unit-register-2026-12-23.md).
 
 
-**Source transcription correction:** removed the standalone “S” between the Preamble and purpose clause; original Gazette image confirms it was the printed page number 5, not statutory text. B1 line locators have been regenerated.
+**Source transcription correction:** removed the standalone “S” between the Preamble and purpose clause; original Gazette image confirms it was the marginal line number 5, not statutory text. B1 line locators have been regenerated.
