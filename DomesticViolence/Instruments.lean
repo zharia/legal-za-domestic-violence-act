@@ -458,6 +458,57 @@ theorem section18_periodic_report_requires_parliamentary_submission
 
 
 /-- Cabinet portfolios which must be consulted under section 18B(1)(a). -/
+
+/-- Section 18(4)(a)-(b): a member of SAPS who allegedly failed to comply
+with the Act or National Instructions is the subject of the misconduct and
+disciplinary route. A reported established failure triggers immediate
+Secretariat notification; disciplinary proceedings are required unless the
+Secretariat directs otherwise in the specific case. -/
+structure Section18SAPSMemberMisconductFacts where
+  memberIdentity : Option Nat
+  memberAllegedlyFailedToComplyWithActOrNationalInstructions : Prop
+  memberFailureReportedToSAPS : Prop
+  memberFailureEstablished : Prop
+  secretariatInformedImmediately : Prop
+  secretariatDirectedOtherwiseInSpecificCase : Prop
+  disciplinaryProceedingsInstituted : Prop
+
+def Section18SAPSMemberMisconductCompliant
+    (f : Section18SAPSMemberMisconductFacts) : Prop :=
+  (f.memberFailureReportedToSAPS →
+    (f.memberFailureEstablished ∧ f.secretariatInformedImmediately)) ∧
+  (f.memberAllegedlyFailedToComplyWithActOrNationalInstructions →
+    (f.secretariatDirectedOtherwiseInSpecificCase ∨
+      f.disciplinaryProceedingsInstituted))
+
+structure Section18SAPSMemberMisconductDefinitionLink where
+  qualification : SAPSMemberQualification
+  qualificationIdentity : Nat
+  facts : Section18SAPSMemberMisconductFacts
+
+def Section18SAPSMemberMisconductDefinitionLinked
+    (link : Section18SAPSMemberMisconductDefinitionLink) : Prop :=
+  Section18SAPSMemberMisconductCompliant link.facts ∧
+    (link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions →
+      (link.facts.memberIdentity = some link.qualificationIdentity ∧
+        IsDvaSAPSMember link.qualification))
+
+theorem section18_saps_misconduct_requires_qualified_member
+    (link : Section18SAPSMemberMisconductDefinitionLink)
+    (h : Section18SAPSMemberMisconductDefinitionLinked link)
+    (hAlleged :
+      link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions) :
+    IsDvaSAPSMember link.qualification :=
+  (h.2 hAlleged).2
+
+theorem section18_saps_misconduct_requires_same_member_identity
+    (link : Section18SAPSMemberMisconductDefinitionLink)
+    (h : Section18SAPSMemberMisconductDefinitionLinked link)
+    (hAlleged :
+      link.facts.memberAllegedlyFailedToComplyWithActOrNationalInstructions) :
+    link.facts.memberIdentity = some link.qualificationIdentity :=
+  (h.2 hAlleged).1
+
 inductive Section18BCabinetPortfolio
   | health
   | socialDevelopment

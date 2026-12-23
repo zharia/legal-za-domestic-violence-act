@@ -12113,3 +12113,92 @@ def section3TestPeaceOfficerArrestLink : Section3PeaceOfficerArrestDefinitionLin
       offenceContainsElementOfViolenceAgainstComplainant := True } }
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 SAPS-member definition ↔ section 18(4)(a)-(b) misconduct actor -/
+
+def section18TestSAPSMemberMisconductLink :
+    Section18SAPSMemberMisconductDefinitionLink :=
+  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
+    qualificationIdentity := 1804
+    facts := {
+      memberIdentity := some 1804
+      memberAllegedlyFailedToComplyWithActOrNationalInstructions := True
+      memberFailureReportedToSAPS := True
+      memberFailureEstablished := True
+      secretariatInformedImmediately := True
+      secretariatDirectedOtherwiseInSpecificCase := False
+      disciplinaryProceedingsInstituted := True } }
+
+/-- A reported failure is linked to a qualified SAPS member; the Secretariat
+is informed immediately and proceedings are instituted absent contrary
+direction. -/
+example : Section18SAPSMemberMisconductDefinitionLinked
+    section18TestSAPSMemberMisconductLink := by
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
+
+/-- A specific Secretariat direction otherwise displaces the duty to
+institute disciplinary proceedings, but not the qualification link. -/
+example : Section18SAPSMemberMisconductDefinitionLinked
+    { section18TestSAPSMemberMisconductLink with
+      facts := { section18TestSAPSMemberMisconductLink.facts with
+        secretariatDirectedOtherwiseInSpecificCase := True
+        disciplinaryProceedingsInstituted := False } } := by
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
+
+/-- An unqualified person cannot be the member subject to the s 18(4)
+member-misconduct route. -/
+example : ¬ Section18SAPSMemberMisconductDefinitionLinked
+    { section18TestSAPSMemberMisconductLink with
+      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
+
+/-- The qualification must match the member identity on the misconduct
+record. -/
+example : ¬ Section18SAPSMemberMisconductDefinitionLinked
+    { section18TestSAPSMemberMisconductLink with qualificationIdentity := 1805 } := by
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
+
+/-- A reported established failure requires immediate Secretariat notice. -/
+example : ¬ Section18SAPSMemberMisconductCompliant
+    { section18TestSAPSMemberMisconductLink.facts with
+      secretariatInformedImmediately := False } := by
+  simp [Section18SAPSMemberMisconductCompliant,
+    section18TestSAPSMemberMisconductLink]
+
+/-- An alleged failure requires disciplinary proceedings unless the
+Secretariat directs otherwise. -/
+example : ¬ Section18SAPSMemberMisconductCompliant
+    { section18TestSAPSMemberMisconductLink.facts with
+      secretariatDirectedOtherwiseInSpecificCase := False
+      disciplinaryProceedingsInstituted := False } := by
+  simp [Section18SAPSMemberMisconductCompliant,
+    section18TestSAPSMemberMisconductLink]
+
+/-- Without an alleged member failure, no identity or qualification gate
+is invented by section 18(4). -/
+example : Section18SAPSMemberMisconductDefinitionLinked
+    { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+      qualificationIdentity := 1806
+      facts := {
+        memberIdentity := none
+        memberAllegedlyFailedToComplyWithActOrNationalInstructions := False
+        memberFailureReportedToSAPS := False
+        memberFailureEstablished := False
+        secretariatInformedImmediately := False
+        secretariatDirectedOtherwiseInSpecificCase := False
+        disciplinaryProceedingsInstituted := False } } := by
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant]
+
+end DomesticViolenceAct
