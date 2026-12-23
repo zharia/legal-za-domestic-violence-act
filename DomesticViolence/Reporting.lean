@@ -1,4 +1,5 @@
 import DomesticViolence.Model
+import DomesticViolence.Definitions
 
 /-!
 # Sections 2A and 2B — reporting duties and protections
@@ -33,6 +34,8 @@ structure Section2AReportFacts where
   prescribedFormUsed : Prop
   reasonsRecorded : Prop
   recipient : ReportRecipient
+  /-- Identity of the selected social-worker or SAPS-member recipient. -/
+  recipientIdentity : Option Nat := none
   submittedInPrescribedManner : Prop
   riskAssessmentConducted : Prop
 
@@ -83,6 +86,8 @@ structure Section2BReportFacts where
   prescribedFormUsed : Prop
   reasonsRecorded : Prop
   recipient : ReportRecipient
+  /-- Identity of the selected social-worker or SAPS-member recipient. -/
+  recipientIdentity : Option Nat := none
   submittedInPrescribedManner : Prop
 
 def Section2BReportingEpistemicTrigger (f : Section2BReportFacts) : Prop :=
@@ -105,6 +110,72 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     (f : Section2BReportFacts) (h : Section2BCompliant f) :
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+/-- The recipient alternatives in ss 2A(2) and 2B(1)-(2) are defined DVA
+classes, not free labels. The qualification sum keeps the social-worker and
+SAPS-member statutory routes distinct. -/
+inductive ReportRecipientQualification
+  | socialWorker (qualification : SocialWorkerQualification)
+  | sapsMember (qualification : SAPSMemberQualification)
+
+def ReportRecipientQualificationMatches
+    (recipient : ReportRecipient)
+    (qualification : ReportRecipientQualification) : Prop :=
+  match recipient, qualification with
+  | .socialWorker, .socialWorker socialWorker =>
+      IsDvaSocialWorker socialWorker
+  | .sapsMember, .sapsMember sapsMember =>
+      IsDvaSAPSMember sapsMember
+  | _, _ => False
+
+structure ReportRecipientDefinitionLink where
+  qualificationIdentity : Nat
+  qualification : ReportRecipientQualification
+
+def ReportRecipientDefinitionLinked
+    (recipient : ReportRecipient)
+    (recipientIdentity : Option Nat)
+    (link : ReportRecipientDefinitionLink) : Prop :=
+  recipientIdentity = some link.qualificationIdentity ∧
+    ReportRecipientQualificationMatches recipient link.qualification
+
+/-- Section 2A(2): linked compliance adds the section 1 qualification and
+same-identity check for the selected report recipient. -/
+structure Section2ARecipientDefinitionLink where
+  facts : Section2AReportFacts
+  recipientLink : ReportRecipientDefinitionLink
+
+def Section2ARecipientDefinitionLinkedCompliant
+    (link : Section2ARecipientDefinitionLink) : Prop :=
+  Section2ACompliant link.facts ∧
+    ReportRecipientDefinitionLinked link.facts.recipient
+      link.facts.recipientIdentity link.recipientLink
+
+/-- Section 2B(1)-(2): the residual adult-reporting route uses the same
+defined recipient alternatives, independently of the section 2A route. -/
+structure Section2BRecipientDefinitionLink where
+  facts : Section2BReportFacts
+  recipientLink : ReportRecipientDefinitionLink
+
+def Section2BRecipientDefinitionLinkedCompliant
+    (link : Section2BRecipientDefinitionLink) : Prop :=
+  Section2BCompliant link.facts ∧
+    ReportRecipientDefinitionLinked link.facts.recipient
+      link.facts.recipientIdentity link.recipientLink
+
+theorem section2a_recipient_link_preserves_defined_recipient
+    (link : Section2ARecipientDefinitionLink)
+    (h : Section2ARecipientDefinitionLinkedCompliant link) :
+    ReportRecipientDefinitionLinked link.facts.recipient
+      link.facts.recipientIdentity link.recipientLink :=
+  h.2
+
+theorem section2b_recipient_link_preserves_defined_recipient
+    (link : Section2BRecipientDefinitionLink)
+    (h : Section2BRecipientDefinitionLinkedCompliant link) :
+    ReportRecipientDefinitionLinked link.facts.recipient
+      link.facts.recipientIdentity link.recipientLink :=
+  h.2
 
 /-- Good-faith reporting protection is distinct from the duty to report. -/
 structure ReportingProtectionFacts where

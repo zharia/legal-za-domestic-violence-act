@@ -11238,4 +11238,83 @@ example :
         methodOfLayingChargeExplained := False } := by
   simp [Section8ComplainantInformationDuty]
 
+
+/-! ## Sections 2A and 2B — defined report-recipient regressions -/
+
+def section2TestSocialWorkerRecipientLink : ReportRecipientDefinitionLink :=
+  { qualificationIdentity := 201
+    qualification := .socialWorker {
+      registeredUnderSocialServiceProfessionsActSection17 := True } }
+
+def section2TestSAPSRecipientLink : ReportRecipientDefinitionLink :=
+  { qualificationIdentity := 202
+    qualification := .sapsMember {
+      qualifiesAsMemberUnderSAPSActSection1 := True } }
+
+/-- A registered social worker can be the defined recipient. -/
+example : ReportRecipientDefinitionLinked .socialWorker (some 201)
+    section2TestSocialWorkerRecipientLink := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSocialWorker, section2TestSocialWorkerRecipientLink]
+
+/-- A qualified SAPS member can be the defined recipient. -/
+example : ReportRecipientDefinitionLinked .sapsMember (some 202)
+    section2TestSAPSRecipientLink := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSAPSMember, section2TestSAPSRecipientLink]
+
+/-- A social-worker recipient must satisfy the DVA s 1 registration
+definition. -/
+example : ¬ ReportRecipientDefinitionLinked .socialWorker (some 201)
+    { qualificationIdentity := 201
+      qualification := .socialWorker {
+        registeredUnderSocialServiceProfessionsActSection17 := False } } := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSocialWorker]
+
+/-- A SAPS-member recipient must satisfy the defined SAPS membership route. -/
+example : ¬ ReportRecipientDefinitionLinked .sapsMember (some 202)
+    { qualificationIdentity := 202
+      qualification := .sapsMember {
+        qualifiesAsMemberUnderSAPSActSection1 := False } } := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSAPSMember]
+
+/-- The social-worker and SAPS-member qualification constructors cannot be
+interchanged. -/
+example : ¬ ReportRecipientDefinitionLinked .socialWorker (some 201)
+    section2TestSAPSRecipientLink := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    section2TestSAPSRecipientLink]
+
+/-- The qualification identity must match the identity on the report facts. -/
+example : ¬ ReportRecipientDefinitionLinked .socialWorker (some 203)
+    section2TestSocialWorkerRecipientLink := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    section2TestSocialWorkerRecipientLink]
+
+/-- Missing recipient identity evidence cannot be silently treated as a
+qualified recipient. -/
+example : ¬ ReportRecipientDefinitionLinked .socialWorker none
+    section2TestSocialWorkerRecipientLink := by
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    section2TestSocialWorkerRecipientLink]
+
+/-- The section 2A wrapper retains the base reporting duty and the recipient
+qualification link together. -/
+example (link : Section2ARecipientDefinitionLink)
+    (h : Section2ARecipientDefinitionLinkedCompliant link) :
+    ReportRecipientDefinitionLinked link.facts.recipient
+      link.facts.recipientIdentity link.recipientLink :=
+  section2a_recipient_link_preserves_defined_recipient link h
+
+/-- The section 2B wrapper retains the separate adult reporting duty and
+the same recipient qualification link. -/
+example (link : Section2BRecipientDefinitionLink)
+    (h : Section2BRecipientDefinitionLinkedCompliant link) :
+    ReportRecipientDefinitionLinked link.facts.recipient
+      link.facts.recipientIdentity link.recipientLink :=
+  section2b_recipient_link_preserves_defined_recipient link h
+
+
 end DomesticViolenceAct
