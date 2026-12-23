@@ -100,3 +100,6 @@ The section 1 “residence” consumer audit has since advanced beyond the earli
 
 
 **Term-level A5 disposition — “residence” (23 Dec 2026):** all identified uses in the 3 April 2024 comparison snapshot (ss 3A, 4A, 7 and 13) now have typed definition/consumer links, including the section 4A execution-to-notice/residence join and the section 13 shared-residence hand-service join. The section 1 close-relationship route also consumes the defined residence predicate. Verification: s 3A run 51413162856; s 4A application/notice run 51412644023; s 4A execution run 51414443607; s 13(1)(b) run 51415179515. This closes the identified “residence” consumer tranche only. A5 remains open for the other 51 terms, full source-unit classification and version-aware reconciliation.
+
+
+**Section 13(1)(c) court qualification:** the matrix entry above is now supported by exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422529786). The court's evidence-backed satisfaction is not sufficient unless the decision-maker also satisfies `IsDvaCourt`; no alternative order means no qualification requirement is activated.
