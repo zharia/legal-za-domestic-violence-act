@@ -539,3 +539,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **A1 source crosswalk increment (23 December 2026):** 35/35 current Act components are now mapped to source-operation, version and collation records in [the current Act-to-source crosswalk](source/a1-current-act-to-source-register-crosswalk-2026-12-23.md). This is a navigation milestone only; A1/B1/B2 remain open.
+
+
+**A1 source-control increment:** 35/35 current Act components now have source-operation/version crosswalk entries. Known defects and publication variances are consolidated in the [A1 discrepancy register](source/a1-consolidated-discrepancy-and-publication-variance-register-2026-12-23.md). A1 remains open for the explicitly listed unresolved source/currency items.
