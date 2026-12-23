@@ -29,6 +29,23 @@ structure Section3ArrestFacts where
   offenceContainsElementOfViolenceAgainstComplainant : Prop
 
 
+/-- Section 3(1): discretionary arrest. The statutory scene and reasonable
+suspicion conditions apply; the offence need only be one under any law. -/
+def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
+  f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
+  f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+  f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
+  f.offenceUnderAnyLaw
+
+/-- Section 3(2): mandatory arrest has a distinct reasonable-belief threshold
+and requires an offence containing an element of violence against complainant. -/
+def Section3MustArrest (f : Section3ArrestFacts) : Prop :=
+  f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
+  f.respondentAtScene ∧
+  f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
+  f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
+  f.offenceContainsElementOfViolenceAgainstComplainant
+
 /-- Section 3(1)-(2): when either arrest route is exercised, the peace
 officer must satisfy the section 1 definition and the qualification must
 match the identity recorded on the arrest facts. -/
@@ -56,23 +73,6 @@ theorem section3_arrest_requires_same_peace_officer_identity
     (hArrest : Section3MayArrest link.facts ∨ Section3MustArrest link.facts) :
     link.facts.peaceOfficerIdentity = link.qualificationIdentity :=
   (h hArrest).1
-
-/-- Section 3(1): discretionary arrest. The statutory scene and reasonable
-suspicion conditions apply; the offence need only be one under any law. -/
-def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
-  f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
-  f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
-  f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
-  f.offenceUnderAnyLaw
-
-/-- Section 3(2): mandatory arrest has a distinct reasonable-belief threshold
-and requires an offence containing an element of violence against complainant. -/
-def Section3MustArrest (f : Section3ArrestFacts) : Prop :=
-  f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
-  f.respondentAtScene ∧
-  f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
-  f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
-  f.offenceContainsElementOfViolenceAgainstComplainant
 
 theorem section3_discretionary_arrest_requires_scene_and_suspicion
     (f : Section3ArrestFacts) (h : Section3MayArrest f) :
