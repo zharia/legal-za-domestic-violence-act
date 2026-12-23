@@ -69,6 +69,12 @@ def validate_data(schema: dict[str, Any], corpus: dict[str, Any]) -> list[str]:
 
         operation = provision["legal_operation"]
         authority_id = operation["authority_source_id"]
+        if operation["operation"] == "consolidated_comparison":
+            if operation["effective_from"] is not None or operation["effective_from_status"] != "unknown":
+                errors.append(
+                    f"{pid}: a secondary consolidated comparison cannot establish "
+                    "the provision's legal effective-from date"
+                )
         if authority_id not in source_id_set:
             errors.append(f"{pid}: legal-operation authority does not resolve: {authority_id}")
         else:
