@@ -382,6 +382,31 @@ theorem section2a_social_worker_functionary_requires_registration
   h.2 hRoute
 
 
+/-- The educator functionary route must satisfy the DVA's typed institution
+and educational-activity definition, including its express activity scope. -/
+def FunctionaryEducatorRouteCoherent
+    (functionary : FunctionaryQualification)
+    (educator : EducatorQualification) : Prop :=
+  functionary.educator → IsDvaEducator educator
+
+structure Section2AFunctionaryEducatorDefinitionLink where
+  functionaryLink : Section2AFunctionaryDefinitionLink
+  educator : EducatorQualification
+
+def Section2AFunctionaryEducatorDefinitionLinkedCompliant
+    (link : Section2AFunctionaryEducatorDefinitionLink) : Prop :=
+  Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  FunctionaryEducatorRouteCoherent
+    link.functionaryLink.qualification link.educator
+
+theorem section2a_educator_functionary_requires_statutory_qualification
+    (link : Section2AFunctionaryEducatorDefinitionLink)
+    (h : Section2AFunctionaryEducatorDefinitionLinkedCompliant link)
+    (hRoute : link.functionaryLink.qualification.educator) :
+    IsDvaEducator link.educator :=
+  h.2 hRoute
+
+
 /-- Section 4(3): where the representative applicant relies on being a
 functionary, that status must satisfy the section 1 qualification and match
 the applicant identity recorded on the application. The alternative
@@ -457,6 +482,26 @@ theorem section4_social_worker_functionary_requires_registration
       link.functionaryLink.qualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
   h.2 hFunctionary hSocialWorkerRoute
+
+
+structure Section4RepresentativeEducatorDefinitionLink where
+  functionaryLink : Section4RepresentativeFunctionaryDefinitionLink
+  educator : EducatorQualification
+
+def Section4RepresentativeEducatorDefinitionLinkedCompliant
+    (link : Section4RepresentativeEducatorDefinitionLink) : Prop :=
+  Section4RepresentativeFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  (link.functionaryLink.facts.applicantIsFunctionary →
+    FunctionaryEducatorRouteCoherent
+      link.functionaryLink.qualification link.educator)
+
+theorem section4_educator_functionary_requires_statutory_qualification
+    (link : Section4RepresentativeEducatorDefinitionLink)
+    (h : Section4RepresentativeEducatorDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hEducatorRoute : link.functionaryLink.qualification.educator) :
+    IsDvaEducator link.educator :=
+  h.2 hFunctionary hEducatorRoute
 
 /-- The s 2A(1) designation route is reserved for an "other person":
 it is not a substitute for one of the directly enumerated functionary
