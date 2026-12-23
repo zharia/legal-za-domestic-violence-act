@@ -126,3 +126,12 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 For each attached ID, assess (i) whether the locator is a complete legal unit or a nested child; (ii) authoritative instrument, Gazette locator and effective interval; (iii) legal-effect class (operative duty, power, prohibition, entitlement, immunity, offence/penalty, definition, exception, discretion, savings, transitional rule, or non-operative context); (iv) exact statutory actor, trigger, conditions, consequence, exception and deadline; and (v) whether the Lean declaration and regressions express those elements. Mark exact, partial, absent, non-mechanisable with reason, or awaiting legal review. A source-unit ID match alone is not formalisation.
 
 **Known limitations:** the AR catalogue itself is a coarse rule-family abstraction; some AR anchors deliberately span several paragraphs or more than one statutory provision. The parser handles the current explicit section/subsection/range forms but the generated mapping still requires human legal review, particularly where nested numbering or source layout is atypical. No source unit is marked legally complete by this document.
+
+
+## Bounded primary-source validation — section 15 (23 December 2026)
+
+The five B1 candidates for s 15(2) and the s 15(1) parent candidate have now been checked against Act 14/2021 s 20, GG 45824, printed p. 54. Section 20 substitutes s 15 in full and commenced on 14 April 2023. The exact hierarchy is s 15(2) parent with (a)–(d) children. The subsection and each child now have a primary Gazette locator, effective interval and legal-effect classification recorded in the B1 register, source/b1-nested-source-unit-register-2026-12-23.md, bounded section 15 validation.
+
+The s 15(2)(c)–(d) reference anomaly is not normalized: the source-unit validation confirms the enacted text and links to s 5B(6)–(7) as written. The separate typed Lean map confirms the apparent subject/reference mismatches. U-076 remains open for independent legal interpretation.
+
+This validates only the s 15 source-unit slice. The overall 589-candidate B1 register, all other source joins, and all B2 semantic dispositions remain incomplete.
