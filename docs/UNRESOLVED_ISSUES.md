@@ -239,3 +239,16 @@ The provider-decision predicate now requires both prescribed form and prescribed
 **Resolved narrowly:** omission of the prescribed-manner limb from the s 5B(4) provider outcome notice predicate.
 
 **Still open:** correlation of the provider application, additional affidavit evidence, court decision, extension/cancellation outcome and service/direction record; typed application-kind and outcome; factual proof of service/non-furnishing; ordinary-court-day arithmetic; and equivalent s 5B(11)(b)–(d) audits. Exact-head code CI passed in [run 51316065504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316065504); documentation-head CI passed in [run 51316208005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51316208005).
+
+
+## U-061 — Section 18(1) related-person target definition-use link — RESOLVED NARROWLY (23 December 2026)
+
+**DVA anchors:** s 1(1), “related person”; s 18(1), aggravating injury/weapon-threat targets. **Source:** Act 14 of 2021 ss 2 and 23(a), GG 45824; commencement 14 April 2023 under Proclamation R.117.
+
+The previous `Section18AggravatingFacts` used undifferentiated propositions for harm or threat against “the complainant or a related person”. Those propositions did not identify the target or establish that a related-person target met the statutory definition relative to the complainant.
+
+**Resolution:** the model now separates complainant-targeted facts from typed related-person evidence for grievous bodily harm, dangerous wound and weapon threat. The prosecution record carries the complainant identity. Every related-person target record must match that complainant and satisfy `IsRelatedPersonByStatutoryDefinition` (family member, household member or court-assessed close relationship). The existing weapon-class gate remains active for weapon threats; the complainant-only route and independent s 17(1)(a) offence class are preserved.
+
+**Regressions:** valid family-member target accepted; target with no qualifying statutory relationship rejected; target whose relationship evidence refers to another complainant rejected. Exact-head CI pending at the time of this record.
+
+**Remaining boundary:** this resolves only the s 18(1) consumer link. It does not establish the underlying relationship facts, authenticate identity tokens, complete all s 18(1) proof/authorisation semantics, or close the wider A5 52-term use audit. No Firearms Control Act formalisation or other adjacent-statute expansion is undertaken.
