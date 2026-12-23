@@ -2074,6 +2074,89 @@ example : ¬ Section7PeaceOfficerAccompanimentConditionPermitted
       peaceOfficerIdentity := 73 } := by
   simp [Section7PeaceOfficerAccompanimentConditionPermitted]
 
+/- Section 7(1)(c)-(e): each residence prohibition consumes the
+section 1 natural-person-use definition and the relevant complainant/
+respondent place relation. -/
+
+example :
+    Section7ResidenceDefinitionLinkedCompliant
+      { facts := {
+          prohibition := .enteringSharedResidence
+          bestInterestsOfComplainant := True }
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := some {
+          id := 31, kind := .boat, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 31,
+          shared := True, complainantUsesResidence := True,
+          complainantExclusivePart := False } } := by
+  simp [Section7ResidenceDefinitionLinkedCompliant,
+    Section7SharedResidenceDefinitionLinked, IsDvaResidence,
+    Section7ProhibitionPermitted]
+
+example :
+    ¬ Section7ResidenceDefinitionLinkedCompliant
+      { facts := {
+          prohibition := .enteringSharedResidence
+          bestInterestsOfComplainant := True }
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := none
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 31,
+          shared := True, complainantUsesResidence := True,
+          complainantExclusivePart := False } } := by
+  simp [Section7ResidenceDefinitionLinkedCompliant,
+    Section7SharedResidenceDefinitionLinked, IsDvaResidence,
+    Section7ProhibitionPermitted]
+
+example :
+    ¬ Section7ResidenceDefinitionLinkedCompliant
+      { facts := {
+          prohibition := .enteringSpecifiedPartOfSharedResidence
+          bestInterestsOfComplainant := True }
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := some {
+          id := 31, kind := .room, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 32,
+          shared := True, complainantUsesResidence := True,
+          complainantExclusivePart := True } } := by
+  simp [Section7ResidenceDefinitionLinkedCompliant,
+    Section7SharedResidenceDefinitionLinked, IsDvaResidence,
+    Section7ProhibitionPermitted]
+
+example :
+    Section7ResidenceDefinitionLinkedCompliant
+      { facts := {
+          prohibition := .enteringComplainantResidence
+          bestInterestsOfComplainant := False }
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := some {
+          id := 41, kind := .otherPlace, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 41,
+          shared := False, complainantUsesResidence := True,
+          complainantExclusivePart := False } } := by
+  simp [Section7ResidenceDefinitionLinkedCompliant,
+    Section7ComplainantResidenceDefinitionLinked, IsDvaResidence,
+    Section7ProhibitionPermitted]
+
+example :
+    Section7ResidenceDefinitionLinkedCompliant
+      { facts := {
+          prohibition := .committingOrAttemptingDomesticViolence
+          bestInterestsOfComplainant := False }
+        complainantIdentity := 11
+        respondentIdentity := 22
+        residenceEvidence := none
+        relationEvidence := none } := by
+  simp [Section7ResidenceDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted]
+
 /-- Section 7(1)(c): a shared-residence exclusion is available only if
 the court finds it to be in the complainant's best interests. -/
 example (f : Section7ProhibitionFacts)
