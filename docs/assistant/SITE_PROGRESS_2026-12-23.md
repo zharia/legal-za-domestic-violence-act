@@ -657,3 +657,8 @@ A subsequent validation run showed that the section 15 assertion had not been ch
 ### Final wording normalization for image-inspection boundary
 
 The section 15 and 18A/18B limitation records used two semantically equivalent but textually different formulations. Standardized the 18A/18B corpus wording to “relies on existing page-image coverage and does not claim fresh page-image inspection”, matching section 15. Corpus and browser assertions now use that single phrase. This removes avoidable assertion drift without changing the evidential status.
+
+
+### Section 15 assertion now aligned
+
+The last failed corpus run isolated one remaining stale assertion in the section 15 test: it still searched for “no fresh page-image inspection”, while the section 15 limitation deliberately says “does not claim fresh page-image inspection”. The assertion and matching browser check are now aligned with the actual record. The 18A/18B tests passed in that run; no source or corpus validation errors were reported.
