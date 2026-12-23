@@ -5,7 +5,7 @@
 **Working source locator:** `source/domestic-violence-act-116-of-1998.md`, heading “12. Jurisdiction”, source lines 1802–1821 in the current transcription snapshot.  
 **Lean implementation:** `DomesticViolence/ProceedingsAndCosts.lean`, namespace `DomesticViolenceAct`, declarations prefixed `Section12`.  
 **Verification:** `DomesticViolence/Verification.lean`, section 12 regression block.  
-**Status:** substantive predicate model implemented; exact-head CI verification pending at time of this record.
+**Status:** substantive predicate model implemented and exact-head CI-verified at code commit `070d2243d39b24f9ab3c1dfdc4369097337e6328` (run [51407180087](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407180087)).
 
 ## 1. Operative rules
 
@@ -69,4 +69,4 @@ The parameterised connection regression ranges over both parties and all constru
 
 ## 5. Acceptance record
 
-The source rule, module declarations and positive/negative regression cases are now linked. Mark section 12 as **substantively modelled; CI verification pending** until the workflow for the exact current code head succeeds. Do not count the earlier descriptive catalogue row as the semantic implementation.
+The source rule, module declarations and positive/negative regression cases are now linked. Section 12 was **substantively modelled and CI-verified** at code commit `070d2243d39b24f9ab3c1dfdc4369097337e6328` (run [51407180087](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407180087)). Later changes to unrelated reporting-identity regressions do not alter the section 12 implementation; the full repository head must still be checked after those changes. Do not count the earlier descriptive catalogue row as the semantic implementation.
