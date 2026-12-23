@@ -87,7 +87,7 @@ const ROUTES = [{
   qualification: "This explains the application routes in section 4; it does not determine whether a particular person qualifies to apply or whether a court will grant an order. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the prescribed process with the clerk of the court or a South African legal practitioner."
 }, {
   id: "respondent-received-protection-order-notice",
-  matches: /\b(?:what do i do|what should i do|what must i do|how do i respond)\b.{0,100}\b(?:receive(?:d)?|get|got|served with|given)\b.{0,80}\b(?:notice|papers|documents|application)\b.{0,80}\bprotection order\b|\b(?:receive(?:d)?|get|got|served with)\b.{0,80}\b(?:notice to (?:respond|show cause)|notice calling on (?:me|the respondent) to show cause)\b|\bhow (?:do|can) i oppose (?:a|the) protection order\b|\brespondent.{0,60}\breturn date\b/i,
+  matches: /\b(?:what do i do|what should i do|what must i do|how do i respond)\b.{0,100}\b(?:receive(?:d)?|get|got|served with|given)\b.{0,80}\b(?:notice|papers|documents|application)\b.{0,80}\bprotection order\b|\b(?:receive(?:d)?|get|got|served with)\b.{0,80}\b(?:notice to (?:respond|show cause)|notice calling on (?:me|the respondent) to show cause)\b|\bhow (?:do|can) i oppose (?:a|the) protection order\b|\brespondent.{0,60}\breturn date\b|\b(?:i have received|i've received|i got|i was served with) an? interim protection order\b|\b(?:i am|i'm) the respondent in (?:a|the) protection order application\b/i,
   title: "I have received notice about a protection order — what must I do?",
   introduction: "Treat the return date on the court papers as important. Under section 5, you may have been served with an interim protection order, or with the application and a notice to show cause because no interim order was issued. Read the documents carefully: the steps and legal effect are different.",
   sections: [
@@ -181,7 +181,7 @@ const ROUTES = [{
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
 }, {
   id: "protection-order-variation",
-  matches: /\b(?:can i|how can i|how do i)\s+(?:change|vary|set aside|cancel)(?: or (?:change|vary|set aside|cancel))?\s+(?:a|the)\s+protection order\b|\bcan (?:a|the) protection order be (?:changed|varied|set aside|cancelled)(?: or (?:changed|varied|set aside|cancelled))?\b|\b(?:variation|varying|setting aside|cancelling|cancellation) of (?:a|the) protection order\b/i,
+  matches: /\b(?:can i|how can i|how do i)\s+(?:change|vary|set aside|cancel|remove)(?: or (?:change|vary|set aside|cancel|remove))?\s+(?:a|the)\s+protection order\b|\bcan (?:a|the) protection order be (?:changed|varied|set aside|cancelled|removed)(?: or (?:changed|varied|set aside|cancelled|removed))?\b|\b(?:variation|varying|setting aside|cancelling|cancellation) of (?:a|the) protection order\b/i,
   title: "Can a protection order be changed or set aside?",
   introduction: "Section 10 provides a court process for a complainant or respondent to apply to vary or set aside a final protection order. The other party must receive written notice, and the court must be satisfied that the statutory grounds are met.",
   sections: [

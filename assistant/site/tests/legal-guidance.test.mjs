@@ -52,6 +52,33 @@ test("respondent notice question explains both section 5 service routes and the 
   }
 });
 
+test("respondent notice route recognises direct interim-order service wording", () => {
+  for (const question of [
+    "I have received an interim protection order.",
+    "I was served with an interim protection order.",
+    "I am the respondent in the protection order application. What happens next?",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "respondent-received-protection-order-notice");
+  }
+});
+
+test("variation route recognises ordinary-language removal wording", () => {
+  const variationCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s10", logical_id: "DVA-116-1998-s10", heading: "Variation or setting aside of protection order", provision_path: ["10. Variation or setting aside"] },
+  ] };
+  for (const question of [
+    "How do I get a protection order removed?",
+    "Can a protection order be removed?",
+  ]) {
+    const answer = buildLegalGuidance(question, variationCorpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "protection-order-variation");
+  }
+});
+
 test("protection-order application question recognises ordinary-language paraphrases", () => {
   for (const question of [
     "How do I apply for a protection order?",
