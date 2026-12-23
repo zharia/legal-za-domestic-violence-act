@@ -1316,11 +1316,14 @@ example :
             isAssistantClerkSoAppointed := False }
         administration :=
           { finalOrderIssued := False
-            respondentServed := False
-            complainantServed := False
+            originalOrderServedOnRespondentWithin48HoursOrAsSoonAsReasonablyPossible := False
+            servedByClerkSheriffOrIdentifiedPeaceOfficer := False
+            certifiedOrderAndOriginalWarrantServedOnComplainant := False
             orderAndWarrantForwardedImmediatelyToChosenPoliceStation := False
-            orderCapturedInRepository := False
-            servedByClerkSheriffOrIdentifiedPeaceOfficer := False } } := by
+            finalOrderCaptured := False
+            warrantCaptured := False
+            respondentServiceReturnCaptured := False
+            complainantServiceReturnsCaptured := False } } := by
   simp [Section6ClerkForwardingDefinitionLinkedCompliant,
     Section6FinalOrderAdministrationCompliant, IsDvaClerkOfCourt]
 
