@@ -6,7 +6,7 @@
 
 ## Method
 
-Each constructor row in `wholeActRules` is assigned an ordinal `AR-nnn`, its final textual statutory anchor is retained, and the descriptive row is copied in abbreviated form. These anchors are not yet normalized into the full nested paragraph IDs required by B1. A combined anchor such as `s 2B(4); s 17(4)` intentionally remains cross-cutting. The `ActRule` structure itself stores actor, force, effect, trigger, consequence and anchor as data; its trigger and consequence are text, not Lean predicates or proof obligations. Therefore every row is currently classified **catalogue descriptor only; semantic mapping pending**.
+Each constructor row in `wholeActRules` is assigned an ordinal `AR-nnn`, its final textual statutory anchor is retained, and the descriptive row is copied in abbreviated form. These anchors are not yet normalized into the full nested paragraph IDs required by B1. A combined anchor such as `s 2B(4); s 17(4)` intentionally remains cross-cutting. The `ActRule` structure itself stores actor, force, effect, trigger, consequence and anchor as data; its trigger and consequence are text, not Lean predicates or proof obligations. The first seven rows now have declaration-level semantic dispositions: AR-001, AR-002, AR-003 and AR-005 have substantive predicates/links; AR-004 and AR-006 have shared but not yet report-linked protection predicates; AR-007 has a direct s 2B-to-s 17(4) identity link added in this increment. AR-008–AR-093 remain unassessed at declaration level. The modelled/partial labels do not imply independent legal review.
 
 ## Reconciliation table
 
@@ -320,3 +320,8 @@ The following module map uses the statutory section number in each ActRule ancho
 ### Section 21(2) anchor refinement
 
 The `AR-092` section 21 catalogue descriptor must be read with the corrected statutory trigger: predecessor-Act origin **and** pending at DVA commencement. The implementation is in `DomesticViolence/TransitionAndCommencement.lean`; tests are in `DomesticViolence/Verification.lean`. This remains a catalogue-to-model candidate link pending complete semantic audit and source/legal review.
+
+
+## B2 declaration-level tranche 1 — AR-001 to AR-007 (23 December 2026)
+
+The first seven ActRule entries now have exact Lean declaration and regression references in the reconciliation table and candidate-module crosswalk. Four are presently modelled at predicate/link level (AR-001, AR-002, AR-003, AR-005); two have a shared protection predicate but lack a report-specific identity/actor link (AR-004, AR-006); AR-007 is now linked definitionally to the complete s 2B failure predicate. The previous s 17(4) interface accepted only two detached propositions (trigger and omission); it now carries the full `Section2BReportFacts` and delegates to `Section2BFailureOffence`. Source note: `section-2b-17-4-offence-link.md`. Exact-head CI for the final integrated code head is pending. AR-008–AR-093 remain unassessed at declaration level. This tranche is not B2 closure.
