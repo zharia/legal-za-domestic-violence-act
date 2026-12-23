@@ -267,7 +267,7 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
              f.courtAndAppearanceDateAndTimeSpecified ∧
              f.section17_1_aChargeSpecified ∧
              f.memberSignedCertificateOfHandingAndExplanation ∧
-             f.duplicateOriginalImmediatelyForwardedToClerk)
+             f.duplicateOriginalImmediatelyForwardedToClerk))
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
 the complainant must be told of the right to lay a simultaneous criminal
