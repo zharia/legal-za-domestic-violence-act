@@ -1,0 +1,53 @@
+# Section 10 — source-versioned formalisation (original 1998 text and Act 14/2021 substitution)
+
+**Date:** 23 December 2026  
+**Primary enactments:**
+- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed p. 16 (official government PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
+- Domestic Violence Amendment Act 14 of 2021, s 16, GG 45824, 28 January 2022, printed p. 52 (official Justice PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf).
+- Proclamation R.117, GG 48419, 14 April 2023 (commencement of the relevant Act 14/2021 provisions on 14 April 2023).
+
+## 1. Source operation and legal versions
+
+Act 14/2021 s 16 substitutes DVA s 10(1) and (2), not the whole section. Subsection (3) is retained.
+
+| Unit | Original Act 116/1998 | From 14 April 2023 |
+|---|---|---|
+| s 10(1)(a) | Complainant or respondent may apply in prescribed manner on written notice to other party and court concerned. | Re-enacted in the replacement subsection with the same essential application entitlement, and expressly refers to a protection order under s 6. |
+| s 10(1)(b) | No corresponding express paragraph imposing the statutory opposition notice deadline and grounds/facts duty. | New duty: if the other party opposes, within 10 days after service of the s 10(1)(a) notice, give written notice to both the other party and the court, setting out grounds and facts. |
+| s 10(2) | Court may grant variation/set-aside if good cause shown; complainant application may not be granted unless the court is satisfied it is free and voluntary. | Adds material change since original order and proper service on respondent as cumulative conditions alongside good cause; retains the complainant free-and-voluntary proviso. |
+| s 10(3) | Clerk forwards prescribed notice to complainant and respondent if order varied/set aside. | Retained by Act 14/2021 s 16. |
+
+The original text is located in the official Act 116/1998 PDF at the heading “Variation or setting aside of protection order”, printed p. 16 (PDF page 8). The substituted text is in Act 14/2021 s 16, printed p. 52. The Act 14/2021 general commencement is 14 April 2023 under Proclamation R.117; the amendment's publication date in 2022 is not its operative date.
+
+## 2. Lean implementation
+
+`DomesticViolence/ProceedingsAndCosts.lean` now distinguishes:
+- `Section10VersionedOppositionFacts` / `Section10VersionedOppositionCompliant`: the express ten-day opposition procedure applies only from 14 April 2023; it is not backdated to the original version. Positive and negative theorems cover both notice destinations (the **court** and the other party).
+- `Section10VersionedMeritsFacts` / `Section10VersionedOrderPermitted`: the original version requires court-determined good cause and, for a complainant applicant, the free-and-voluntary condition. The substituted version additionally requires material change and proper service on the respondent.
+- The existing current-version application/merits identity link remains in place. The versioned model uses the typed `GoodCauseAssessment.CourtDetermined` predicate rather than a bare applicant assertion.
+
+The s 10(1)(b) recipient correction is material: the Gazette says “the other party and the court”. An earlier increment mistakenly modelled “the clerk and the other party”. That model and its verification were corrected; the earlier passing run for the mistaken recipient is not counted as verification of the correction.
+
+## 3. Regression obligations
+
+- Pre-14-April-2023 opposition rule is not backdated.
+- From 14 April 2023, the opposition procedure requires both destinations; missing court notice is rejected.
+- On 13 April 2023, the original s 10(2) is not burdened with the later material-change or proper-service conditions.
+- On 14 April 2023, the substituted s 10(2) requires material change, court-determined good cause and proper service.
+- Negative tests reject missing good cause under the original version and missing material change or proper service under the substituted version.
+- The complainant-only free-and-voluntary proviso is retained in both versions.
+
+## 4. B1/B2 disposition and limits
+
+B1 candidates for s 10 are:
+- `DVA:s-10:L1737:1` — s 10(1);
+- `DVA:s-10:L1738:a` — s 10(1)(a);
+- `DVA:s-10:L1742:b` — s 10(1)(b);
+- `DVA:s-10:L1747:2` and children — s 10(2);
+- `DVA:s-10:L1759:3` — retained s 10(3).
+
+The Gazette substitution boundary is confirmed against Act 14/2021 s 16. B1 line IDs remain snapshot navigation IDs, not a replacement for the primary-source folio locator. AR-062–065 remain **partial** until all subunits are semantically audited and source/version joins are reconciled. This note does not claim a complete legal review of all section 10 procedural details or regulations.
+
+## 5. Verification status
+
+The section 10 correction and versioned additions require exact-head full CI. Record the eventual code SHA and run here; do not count any of the failed intermediate proof attempts as passes.
