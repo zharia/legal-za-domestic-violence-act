@@ -566,3 +566,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **New verified models:** s 18(3)–(5) national instructions, SAPS accountability and parliamentary reporting, plus s 18A clerk-directive lifecycle, are now modelled and exact-head CI-verified (runs [51402859086](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51402859086) and [51403008586](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51403008586)). See [s 18(3)–(5) formalisation](source/sections-18-3-to-5-formalisation-2026-12-23.md) and [s 18A formalisation](source/section-18a-act-level-formalisation-2026-12-23.md).
+
+
+**B2 declaration map:** all 93 ActRule entries now have candidate Lean declaration/proof mappings. AR-004 and AR-006 remain partial; exact B1 source-unit joins and element-by-element legal review remain open. The new s 18(3)–(5) and s 18A models passed exact-head CI (51402859086; 51403008586). See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
