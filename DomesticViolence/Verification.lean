@@ -10225,7 +10225,8 @@ example :
 consideration, and both steps are completed as soon as reasonably possible. -/
 example :
     Section4AProcessingCompliant
-      { applicationLodged := True
+      { clerkIdentity := 1
+        applicationLodged := True
         clerkSubmitsAsSoonAsReasonablyPossible := True
         courtConsidersAsSoonAsReasonablyPossible := True
         clerkSubmissionPrecedesCourtConsideration := True
@@ -10237,7 +10238,8 @@ example :
 if it precedes the clerk's statutory submission of the application. -/
 example :
     ¬ Section4AProcessingCompliant
-      { applicationLodged := True
+      { clerkIdentity := 1
+        applicationLodged := True
         clerkSubmitsAsSoonAsReasonablyPossible := True
         courtConsidersAsSoonAsReasonablyPossible := True
         clerkSubmissionPrecedesCourtConsideration := False
