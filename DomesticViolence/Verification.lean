@@ -9914,6 +9914,36 @@ example :
 
 
 
+/-- Section 4A(9): a clerk without either statutory appointment
+route cannot satisfy the notice-administration duty, even when every
+procedural record is otherwise complete. -/
+example :
+    ¬ Section4AClerkAdministrationCompliant
+      { clerkIdentity := 2
+        qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False }
+        applicationOutcomeNotified := True
+        noticeIssued := False
+        noticeServedOnRespondent := False
+        respondentReturnOfServiceReceived := False
+        stationCommanderReturnOfServiceReceived := False
+        complainantNotifiedOfService := False
+        certifiedNoticeCopyForwardedToComplainant := False
+        applicationCaptured := True
+        noticeCaptured := False
+        respondentReturnOfServiceCaptured := False
+        stationCommanderReturnOfServiceCaptured := False
+        otherPrescribedInformationCaptured := True } := by
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
+
+/-- The section 1 definition expressly includes an appointed assistant clerk. -/
+example :
+    IsDvaClerkOfCourt
+      { appointedUnderMagistratesCourtsActSection13 := False
+        isAssistantClerkSoAppointed := True } := by
+  simp [IsDvaClerkOfCourt]
+
 /-- Section 4A(6)-(9): if a notice is issued, it must pass the court's
 sworn-information gateway and the service duties must be satisfied. -/
 example (f : Section4ANoticeLifecycleFacts)
