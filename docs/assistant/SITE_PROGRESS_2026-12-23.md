@@ -842,3 +842,8 @@ The next section 3 corpus run reached the subsection (3) actor qualification and
 ## Section 4 whole-section version history — 23 December 2026
 
 Section 4 is now represented by the complete Act 14 of 2021 s 7 substitution, effective 14 April 2023 under Proclamation R.117. The section-specific collation records the original and replacement text and Gazette page-image inspection at printed pages 22–24. The corpus preserves the ex parte/electronic filing route, revised representative-application consent exceptions, independent child application, urgent-consideration threshold and clerk repository duties. Added one provision-specific source record, one commencement event, corpus and browser tests, and an exact-reference benchmark case. The corpus remains at 54 units; 41 have known effective-from dates and 13 remain unknown/not-applicable (one descriptive unit, s 6A, and 11 other substantive/structural units).
+
+
+### Section 4 repository phrase line-wrap assertion correction
+
+The first section 4 corpus run passed the source and commencement checks but found that the consolidated transcription wraps “integrated electronic repository” across a line boundary. The statutory text remains unchanged; the corpus and browser assertions now allow the transcription's line break.
