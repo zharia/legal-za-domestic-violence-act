@@ -3623,7 +3623,7 @@ example :
       paragraph := .paragraphA
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨60,true,true,true⟩ } := by
-  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+  simp [Section17VersionedPenaltyAllowed, Section17PenaltyMatches, Section17OriginalPenaltyForParagraph,
     Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
     Section17_1_b_to_dPenalty, LegalDateBefore]
 
@@ -3634,7 +3634,7 @@ example :
       paragraph := .paragraphD
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨24,true,true,true⟩ } := by
-  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+  simp [Section17VersionedPenaltyAllowed, Section17PenaltyMatches, Section17OriginalPenaltyForParagraph,
     Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
     Section17_1_b_to_dPenalty, LegalDateBefore]
 
@@ -3647,7 +3647,7 @@ example :
       paragraph := .paragraphA
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨120,true,true,false⟩ } := by
-  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+  simp [Section17VersionedPenaltyAllowed, Section17PenaltyMatches, Section17OriginalPenaltyForParagraph,
     Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
     Section17_1_b_to_dPenalty, LegalDateBefore]
 
@@ -3659,7 +3659,7 @@ example :
       paragraph := .paragraphC
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨48,true,true,true⟩ } := by
-  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+  simp [Section17VersionedPenaltyAllowed, Section17PenaltyMatches, Section17OriginalPenaltyForParagraph,
     Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
     Section17_1_b_to_dPenalty, LegalDateBefore]
 
