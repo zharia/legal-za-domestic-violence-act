@@ -43,7 +43,7 @@ B1 candidate source units for s 17(1)(a)–(d) and subsections (2)–(4) are in 
 
 ## 5. Verification
 
-Exact-head full CI is pending for the offence-date correction and complete regression set. Record the successful code SHA and workflow run before treating this increment as verified.
+Exact-head full CI passed [run 51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659) against code head `f56089f29b80a037783ecbf1b11e9d60228224a0`, including the offence-date correction, componentwise penalty-match regressions, full Lean build and executable model inventory. This verifies the section 17 offence/penalty code at that SHA; it does not resolve U-077 or close the full B1/B2/legal review gates.
 
 
 ## Section 17(3) cross-reference audit — 23 December 2026
