@@ -1653,3 +1653,13 @@ Identity tokens do not establish actual SAPS membership or identity. The South A
 | s 1(1) “member of the South African Police Service”; ss 4A(6)–(7) | Act 14 of 2021 s 8, GG 45824 printed pp. 38–42; `Section4ASAPSMemberDefinitionLink` in `Application.lean`. | Monitoring member qualification and identity linked while preserving station command, period/conditions, monitoring options and force restrictions. Positive, unqualified, mismatch and missing-identity regressions. Exact-head CI run 51332682491. |
 
 Identity tokens are model correlations, not proof of actual SAPS membership or identity. The South African Police Service Act qualification remains an external evidence input.
+
+
+## Section 1 peace-officer definition → section 3(1)–(3) actors — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “peace officer”; ss 3(1)–(2) | Act 14 of 2021 s 4, GG 45824 printed pp. 32–34; `Section3PeaceOfficerArrestDefinitionLink` in `ArrestAndEntry.lean`. | Either arrest route requires qualification and same-actor identity; positive, unqualified, mismatch and no-arrest regressions. Exact-head CI run 51333904162. |
+| s 1(1) “peace officer”; s 3(3) | Existing `Section3AssistanceDefinitionLink` in `WholeAct.lean`. | Non-SAPS responding peace officer qualification, same identity and mismatch rejection; assistance duties remain separate. |
+
+The Criminal Procedure Act s 1 qualification is an external evidence input. No duplicate s 3(3) link was added.

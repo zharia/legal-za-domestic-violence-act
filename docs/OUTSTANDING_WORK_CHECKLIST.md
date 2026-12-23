@@ -833,6 +833,17 @@ Regressions cover qualified same-identity member, unqualified person, identity m
 
 **Boundary:** this closes only the s 4A monitoring-member qualification link. It does not close the wider B5 application/notice/service/monitoring or National Instruction work.
 
+
+### A5 — Sections 3(1)–(2) peace-officer arrest actor definition-use link
+
+**DVA anchors:** s 1(1) “peace officer”; s 3(1) discretionary and s 3(2) mandatory warrantless arrest, as amended by Act 14 of 2021 s 4, GG 45824 printed pp. 32–34; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section3PeaceOfficerArrestDefinitionLink` connects an officer exercising either arrest route to `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and requires the same identity as the officer recorded on the arrest facts. It is conditional on at least one arrest route being exercised; the discretionary suspicion and mandatory reasonable-belief thresholds remain separate.
+
+Regressions cover qualified actor, unqualified actor, identity mismatch and no-arrest boundary. Exact-head CI passed in [run 51333904162](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5affaca961b210cb5938b74fcd13d00aae0cf507`.
+
+**Related existing s 3(3) link:** `Section3AssistanceDefinitionLink` in `WholeAct.lean` already connects the responding non-SAPS peace officer to the section 1 qualification and same identity. No duplicate model was retained.
+
 ### A5 — Section 3A(1) SAPS-member warrantless-entry actor definition-use link
 
 **DVA anchors:** s 1(1) “member of the South African Police Service”; s 3A(1), inserted by Act 14 of 2021 s 5, GG 45824 printed pp. 34–36; effective 14 April 2023 under Proclamation R.117/2023.

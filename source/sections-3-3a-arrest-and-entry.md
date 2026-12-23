@@ -48,3 +48,12 @@ The section 3A(1) entry actor is connected to the section 1 definition through `
 Regressions reject an unqualified actor, identity mismatch, missing identity and a non-SAPS actor. Exact-head CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`.
 
 The link does not make s 3A a general search power, nor does it establish actual SAPS membership or identity. Force remains governed by the existing refusal, resistance and necessity conditions.
+
+
+## Section 1 peace-officer definition-use link — sections 3(1)–(3) — 23 December 2026
+
+Sections 3(1)–(2) now use `Section3PeaceOfficerArrestDefinitionLink` in `DomesticViolence/ArrestAndEntry.lean` to connect the officer exercising either warrantless-arrest route to `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and the same identity recorded on the arrest facts. The link is conditional on an arrest route being exercised and preserves the discretionary/mandatory threshold distinction.
+
+Section 3(3) was already linked through `Section3AssistanceDefinitionLink` in `DomesticViolence/WholeAct.lean`, including same-identity and mismatch theorems for the responding non-SAPS peace officer. A duplicate implementation was removed after CI exposed the existing theorem; the generic link is retained.
+
+Exact-head Lean CI passed in [run 51333904162](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5affaca961b210cb5938b74fcd13d00aae0cf507`. The Criminal Procedure Act qualification remains an external evidence input.

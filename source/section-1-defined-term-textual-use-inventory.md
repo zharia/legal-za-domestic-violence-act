@@ -206,3 +206,12 @@ Regressions cover both arrest and notice branches, unqualified actor, identity m
 Regressions cover a qualified same-identity member, unqualified person, identity mismatch and missing identity. Exact-head Lean CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`, including the full build and executable model inventory.
 
 **Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The A5 actor link does not close B5's broader section 4A application, notice-lifecycle, service, monitoring or National Instruction audit.
+
+
+## Peace officer — sections 3(1)–(3) — 23 December 2026
+
+`Section3PeaceOfficerArrestDefinitionLink` in `ArrestAndEntry.lean` links an officer exercising either the discretionary or mandatory warrantless-arrest route to `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and the same identity on the arrest facts. The conditional link does not invent an arrest or qualification requirement when neither route is exercised. The existing `Section3AssistanceDefinitionLink` in `WholeAct.lean` already links the responding non-SAPS peace officer under s 3(3) to the section 1 qualification and same identity, preserving the medical, shelter, notice/explanation and further-assistance duties.
+
+Regressions cover qualified/unqualified arrest actor, identity mismatch and no-arrest boundary; the existing s 3(3) link has qualification/identity projections and mismatch rejection. Exact-head Lean CI passed in [run 51333904162](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5affaca961b210cb5938b74fcd13d00aae0cf507`, including the full 74-target build and executable inventory.
+
+**CI correction history:** run 51333537939 exposed declaration-order errors; the link was moved after `Section3MayArrest` / `Section3MustArrest`. Run 51333624187 exposed a duplicate s 3(3) assistance theorem because `WholeAct.lean` already contained the generic link. The duplicate assistance model/tests were removed; the existing link was retained. Run 51333904162 passed.

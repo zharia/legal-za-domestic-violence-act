@@ -4476,3 +4476,14 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Verification:** exact-head Lean CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`, including the full aggregate build and executable inventory.
 
 **Boundary:** these are actor-definition links, not evidence that a particular officer was actually appointed, assigned or qualified. B5 remains partial; the section 4A lifecycle and operational instruction audit remain separate.
+
+
+## A5 — Peace-officer definition-use links in section 3 — 23 December 2026
+
+Sections 3(1)–(2): `Section3PeaceOfficerArrestDefinitionLink` connects an officer exercising either warrantless-arrest route to `PeaceOfficerQualification` / `IsDvaPeaceOfficer` and the same identity on the arrest facts. The link is conditional on an arrest route being exercised, preserving the no-arrest boundary and the distinction between discretionary reasonable suspicion and mandatory reasonable-grounds belief.
+
+Section 3(3): an existing `Section3AssistanceDefinitionLink` in `WholeAct.lean` already connected the responding non-SAPS peace officer to the section 1 qualification and same identity. Inspection found this before implementation; no duplicate was retained.
+
+CI history: run 51333537939 exposed declaration-order errors; the new link was moved after its predicates. Run 51333624187 exposed a duplicate s 3(3) assistance theorem; the duplicate model/tests were removed. Exact-head run [51333904162](https://github.com/zharia/legal-za-domestic-violence-act) passed pinned Lean, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory.
+
+The Criminal Procedure Act qualification remains an external evidence input. The s 3(3) assistance route remains limited to a non-SAPS peace officer. A5 remains partial.

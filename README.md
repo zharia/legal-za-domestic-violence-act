@@ -466,3 +466,6 @@ A further A5 increment connects the section 1 “Director-General” definition 
 
 
 **Further A5 SAPS-member actor links (23 December 2026):** the s 8(4)–(5) breach-response member and the s 4A(6)–(7) monitoring member are now linked to the section 1 SAPS-member qualification and same-actor identity. The arrest/notice alternatives, four risk factors, station-command relationship and monitoring/force conditions remain intact. Exact-head Lean CI passed in runs 51332388061 and 51332682491. B5 and A5 remain partial.
+
+
+**Additional A5 peace-officer actor link (23 December 2026):** sections 3(1)–(2) now link either warrantless-arrest route to the section 1 peace-officer qualification and same-actor identity. Section 3(3)'s non-SAPS assistance actor was already linked in `WholeAct.lean`; no duplicate was retained. Exact-head Lean CI passed in [run 51333904162](https://github.com/zharia/legal-za-domestic-violence-act). A5 remains partial.
