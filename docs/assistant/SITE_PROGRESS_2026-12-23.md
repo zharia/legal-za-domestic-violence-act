@@ -439,3 +439,10 @@ The completed validation log confirms:
 - production artifact/provenance checks, Pages artifact upload and deployment passed.
 
 The public site is live at https://zharia.github.io/legal-za-domestic-violence-act/. This is a query-routing refinement only; it does not decide whether a particular notice is legally valid or what a court should do. The public corpus remains experimental, not independently legally reviewed and not certified as current. This increment was confined to the public GitHub Pages site; no Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
+
+
+### Application and harassment route scope — 23 December 2026
+
+The application, harassment and child/third-party routes have been reviewed for a recurring scope risk: a question about a protection order, harassment, or an application for a child does not by itself establish that the Domestic Violence Act applies. The application answer now says expressly that it describes the DVA process only and does not decide the section 1 relationship/conduct requirements. The harassment answer now cautions against deciding from relationship labels alone (including neighbour, colleague, landlord or stranger), explains that the full facts must be assessed against section 1, and preserves the possible Protection from Harassment Act route where the DVA relationship requirement is not met. The section 4 third-party/child answer now distinguishes who may apply from the separate question whether the underlying matter falls within the DVA.
+
+Regression coverage was extended for neighbour and colleague harassment queries, DVA-scope qualifications on ordinary application wording, and the child/third-party section 4 route. These are routing and explanatory-boundary improvements only; they do not decide statutory eligibility or certify legal content. The exact-head application-code and documentation workflows are recorded below once CI and deployment complete.
