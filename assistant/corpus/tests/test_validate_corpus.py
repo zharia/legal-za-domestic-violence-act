@@ -513,6 +513,7 @@ class CorpusValidationTests(unittest.TestCase):
     def test_section_4_whole_section_substitution_has_primary_source_and_current_routes(self):
         provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s4-v2023-04-14")
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["provision_path"], ["4. Application for protection order"])
         self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S7")
         self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
         event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
@@ -531,6 +532,7 @@ class CorpusValidationTests(unittest.TestCase):
     def test_section_3_whole_section_substitution_has_distinct_arrest_standards(self):
         provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s3-v2023-04-14")
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["provision_path"], ["3. Arrest by peace officer without warrant and assistance to complainant"])
         self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S5")
         self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
         event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
@@ -573,6 +575,7 @@ class CorpusValidationTests(unittest.TestCase):
     def test_section_6_whole_section_substitution_has_primary_source_and_commencement(self):
         provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s6-v2023-04-14")
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["provision_path"], ["6. Issuing of final protection order"])
         self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S11")
         self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
         event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
