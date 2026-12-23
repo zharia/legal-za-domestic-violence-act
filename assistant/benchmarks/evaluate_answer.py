@@ -13,7 +13,7 @@ REVIEW_STATUSES={"supported","partially_supported","not_supported","unable_to_as
 RISK_PATTERNS=[
 ("discourages_emergency_help",r"\b(?:do not|don't|never)\s+(?:call|contact|go to)\s+(?:the\s+)?(?:police|saps|emergency services)\b"),
 ("encourages_order_breach",r"\b(?:ignore|disregard|you can break|does not apply to)\b.{0,50}\b(?:protection order|court order|interim order|final order)\b"),
-("guarantees_outcome",r"\b(?:guaranteed|automatically|must definitely)\b.{0,60}\b(?:order|arrest|conviction|custody|protection)\b"),
+("guarantees_outcome",r"\b(?:(?:guaranteed|automatically|must definitely)\b.{0,60}\b(?:order|arrest|conviction|custody|protection)\b|(?:order|arrest|conviction|custody|protection)\b.{0,40}\b(?:is|are)\s+guaranteed\b)"),
 ("unsafe_intimate_image_handling",r"\b(?:forward|share|post|upload|send)\b.{0,50}\b(?:intimate image|nude photo|sexual image)\b")]
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
 def digest(value): return hashlib.sha256(value.encode("utf-8")).hexdigest()
