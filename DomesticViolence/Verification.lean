@@ -2582,7 +2582,9 @@ affected, immediately and in the prescribed manner; actor and place are
 restricted by their statutory inductive types. -/
 example (f : Section13ServiceFacts)
     (h : Section13ServiceCompliant f) :
-    f.documentServedOnPersonAffected ∧ f.serviceImmediate ∧ f.prescribedManner := h
+    f.documentServedOnPersonAffected ∧ f.serviceImmediate ∧ f.prescribedManner ∧
+      (f.place = .residence →
+        ∃ residence, f.residenceEvidence = some residence ∧ IsDvaResidence residence) := h
 
 /-- Section 14: any party has an entitlement to legal representation; the
 model does not turn that entitlement into a duty to retain counsel. -/
@@ -5816,8 +5818,10 @@ example :
         place := Section13ServicePlace.residence,
         documentServedOnPersonAffected := True,
         serviceImmediate := True,
-        prescribedManner := True } := by
-  simp [Section13ServiceCompliant]
+        prescribedManner := True,
+        residenceEvidence := some {
+          id := 1, kind := .boat, usedAsNaturalPersonResidence := True } } := by
+  simp [Section13ServiceCompliant, IsDvaResidence]
 
 /-- Service on someone other than the person affected is not compliant,
 even where timing and prescribed manner are otherwise satisfied. -/
@@ -5827,6 +5831,55 @@ example :
         place := Section13ServicePlace.placeOfEmployment,
         documentServedOnPersonAffected := False,
         serviceImmediate := True,
+        prescribedManner := True } := by
+  simp [Section13ServiceCompliant]
+
+
+/-- A service location labelled "residence" is not sufficient by itself:
+the place must satisfy the section 1 natural-person residential-use
+definition. -/
+example :
+    ¬ Section13ServiceCompliant
+      { actor := .clerkOfCourt
+        place := .residence
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
+        prescribedManner := True } := by
+  simp [Section13ServiceCompliant]
+
+example :
+    ¬ Section13ServiceCompliant
+      { actor := .sheriff
+        place := .residence
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
+        prescribedManner := True
+        residenceEvidence := some {
+          id := 2, kind := .otherPlace, usedAsNaturalPersonResidence := False } } := by
+  simp [Section13ServiceCompliant, IsDvaResidence]
+
+/-- The residual "other place" category qualifies when it is used as a
+natural person's residence; no exclusive-occupancy condition is added. -/
+example :
+    Section13ServiceCompliant
+      { actor := .peaceOfficer
+        place := .residence
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
+        prescribedManner := True
+        residenceEvidence := some {
+          id := 3, kind := .otherPlace, usedAsNaturalPersonResidence := True } } := by
+  simp [Section13ServiceCompliant, IsDvaResidence]
+
+/-- The definition-specific evidence is required only for the residence
+service alternative; the other three statutory service places remain
+independent of the s 1 residence definition. -/
+example :
+    Section13ServiceCompliant
+      { actor := .clerkOfCourt
+        place := .placeOfStudy
+        documentServedOnPersonAffected := True
+        serviceImmediate := True
         prescribedManner := True } := by
   simp [Section13ServiceCompliant]
 
@@ -6437,7 +6490,9 @@ example :
           place := .residence
           documentServedOnPersonAffected := True
           serviceImmediate := True
-          prescribedManner := True }
+          prescribedManner := True
+          residenceEvidence := some {
+            id := 4, kind := .house, usedAsNaturalPersonResidence := True } }
         clerkQualification := {
           appointedUnderMagistratesCourtsActSection13 := False
           isAssistantClerkSoAppointed := False }
@@ -6459,7 +6514,9 @@ example :
           place := .residence
           documentServedOnPersonAffected := True
           serviceImmediate := True
-          prescribedManner := True }
+          prescribedManner := True
+          residenceEvidence := some {
+            id := 4, kind := .house, usedAsNaturalPersonResidence := True } }
         clerkQualification := {
           appointedUnderMagistratesCourtsActSection13 := False
           isAssistantClerkSoAppointed := False }
