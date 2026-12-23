@@ -1,3 +1,5 @@
+import { queryTokens } from "./search-terms.mjs";
+
 const TOKEN_RE = /[\p{L}\p{N}]+/gu;
 const FIELD_WEIGHTS = Object.freeze({ heading: 3, path: 2.5, text: 1 });
 const BM25_K1 = 1.2;
