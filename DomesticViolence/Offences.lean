@@ -190,18 +190,4 @@ def Section19RegulationMakingCompliant
       (f.mayResultInStateExpenditure →
         f.financeCabinetMemberConsulted))
 
-/-- Section 21(2): legacy applications, proceedings and interdicts are
-deemed to continue under the Domestic Violence Act. -/
-structure Section21SavingsFacts where
-  applicationUnderPreventionOfFamilyViolenceAct : Prop
-  proceedingsUnderPreventionOfFamilyViolenceAct : Prop
-  interdictUnderPreventionOfFamilyViolenceAct : Prop
-  treatedAsUnderDomesticViolenceAct : Prop
-
-def Section21SavingsApplies (f : Section21SavingsFacts) : Prop :=
-  (f.applicationUnderPreventionOfFamilyViolenceAct ∨
-    f.proceedingsUnderPreventionOfFamilyViolenceAct ∨
-    f.interdictUnderPreventionOfFamilyViolenceAct) →
-      f.treatedAsUnderDomesticViolenceAct
-
 end DomesticViolenceAct
