@@ -1844,3 +1844,5 @@ Every `wholeActRules` entry now has a candidate Lean declaration/proof mapping. 
 
 
 **Section 15(2) cross-reference anomaly:** s 15(2)(c) refers to providing information under s 5B(6), while s 15(2)(d) refers to removal/disabling under s 5B(7). The enacted s 5B(6) is the removal/disabling order and s 5B(7) is respondent notification. The mismatch is preserved as U-076; the model's field names retain literal enacted references and do not silently transpose them. See source/section-15-exact-gazette-collation.md.
+
+| s 10(1)–(2) applicant role | DVA s 10(1)–(2), Act 14/2021 s 16 | `Section10ApplicationMeritsLink` binds the complainant/respondent applicant recorded on the written application to the role used by the merits assessment; the complainant-only free-and-voluntary proviso cannot be switched off or incorrectly imposed. | Positive complainant and respondent routes; mismatched role rejection. Exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812). | Bounded role-consistency join complete; prescribed Form 25 and proof-of-service remain separate. |
