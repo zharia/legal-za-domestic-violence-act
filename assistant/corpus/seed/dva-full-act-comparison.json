@@ -484,6 +484,51 @@
       "repository_evidence_path": "source/section-6-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 s 11; DVA s 6 replacement, printed pages 40 and 42.",
       "notes": "The section-specific collation records direct inspection of the official Gazette page images and comparison of the complete replacement text with the current working transcription. The duplicate internal paragraph labels in s 6(3)(b) are retained as enacted; the editorial numbering note is not part of the provision text."
+    },
+    {
+      "id": "DVA-AA-14-2021-S3",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 3 substitution of DVA section 2(c)",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 3",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-2-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 s 3; DVA s 2(c) substitution, printed page 18.",
+      "notes": "The section-specific collation records the exact paragraph-only substitution, including replacement of “his or her” with “their”, and inspection of the original and amending Gazette page images."
+    },
+    {
+      "id": "DVA-116-1998-S2-A",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — section 2(a)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 2(a)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md; source/section-2-exact-gazette-collation.md",
+      "locator": "Original Act 116 of 1998, GG 19537, printed page 6; DVA s 2(a).",
+      "notes": "The retained paragraph was compared with the original Act and checked against the Act 14/2021 amendment boundary; no discrepancy identified."
+    },
+    {
+      "id": "DVA-116-1998-S2-B",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — section 2(b)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 2(b)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md; source/section-2-exact-gazette-collation.md",
+      "locator": "Original Act 116 of 1998, GG 19537, printed page 6; DVA s 2(b).",
+      "notes": "The retained paragraph was compared with the original Act and checked against the Act 14/2021 amendment boundary; no discrepancy identified."
     }
   ],
   "provisions": [
@@ -717,42 +762,6 @@
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 1. Definitions",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s2-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s2",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "2. Duty to assist and inform complainant of rights"
-      ],
-      "heading": "2. Duty to assist and inform complainant of rights",
-      "provision_kind": "section",
-      "text": "Any member of the South African Police Service must, at the scene of an incident of domestic violence  \nor as soon thereafter as is reasonably possible, or when the incident of domestic violence is reported—  \n\n(a)   render such assistance to the complainant as may be required in the circumstances,  \nincluding assisting or making arrangements for the complainant to find a suitable shelter  \nand to obtain medical treatment;  \n\n(b)   if it is reasonably possible to do so, hand a notice containing information as prescribed to  \nthe complainant in the official language of the complainant’s choice; and  \n\n(c)   if it is reasonably possible to do so, explain to the complainant the content of such notice  \nin the prescribed manner, including the remedies at their disposal in terms of this Act and  \nthe right to lodge a criminal complaint, if applicable.  \n> [S 2(c) substituted by s 3 of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 2. Duty to assist and inform complainant of rights",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
         "operation": "consolidated_comparison",
@@ -2448,6 +2457,123 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s2-a-v1999-12-15",
+      "logical_id": "DVA-116-1998-s2",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "2. Duty to assist and inform complainant of rights",
+        "2(a)"
+      ],
+      "heading": "2(a). Assistance to complainant",
+      "provision_kind": "paragraph",
+      "text": "Any member of the South African Police Service must, at the scene of an incident of domestic violence  \nor as soon thereafter as is reasonably possible, or when the incident of domestic violence is reported—\n\n(a)   render such assistance to the complainant as may be required in the circumstances,  \nincluding assisting or making arrangements for the complainant to find a suitable shelter  \nand to obtain medical treatment;",
+      "source_ids": [
+        "DVA-116-1998-S2-A",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original Act 116 of 1998, GG 19537, printed page 6; DVA 2(a).",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S2-A",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This paragraph is retained from the original Act; the bounded collation found no amendment to it in Act 14 of 2021. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record covers the identified paragraph of section 2; the other paragraphs have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s2-b-v1999-12-15",
+      "logical_id": "DVA-116-1998-s2-b",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "2. Duty to assist and inform complainant of rights",
+        "2(b)"
+      ],
+      "heading": "2(b). Notice in the complainant’s chosen official language",
+      "provision_kind": "paragraph",
+      "text": "Any member of the South African Police Service must, at the scene of an incident of domestic violence  \nor as soon thereafter as is reasonably possible, or when the incident of domestic violence is reported—\n\n(b)   if it is reasonably possible to do so, hand a notice containing information as prescribed to  \nthe complainant in the official language of the complainant’s choice; and",
+      "source_ids": [
+        "DVA-116-1998-S2-B",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original Act 116 of 1998, GG 19537, printed page 6; DVA 2(b).",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S2-B",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This paragraph is retained from the original Act; the bounded collation found no amendment to it in Act 14 of 2021. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record covers the identified paragraph of section 2; the other paragraphs have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s2-c-v2023-04-14",
+      "logical_id": "DVA-116-1998-s2-c",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "2. Duty to assist and inform complainant of rights",
+        "2(c)"
+      ],
+      "heading": "2(c). Explanation of remedies and criminal complaint",
+      "provision_kind": "paragraph",
+      "text": "Any member of the South African Police Service must, at the scene of an incident of domestic violence  \nor as soon thereafter as is reasonably possible, or when the incident of domestic violence is reported—\n\n(c)   if it is reasonably possible to do so, explain to the complainant the content of such notice  \nin the prescribed manner, including the remedies at their disposal in terms of this Act and  \nthe right to lodge a criminal complaint, if applicable.",
+      "source_ids": [
+        "DVA-AA-14-2021-S3",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 3, GG 45824, printed page 18; DVA s 2(c).",
+      "repository_evidence_path": "source/section-2-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S3",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This paragraph version is the Act 14 of 2021 section 3 substitution, effective 14 April 2023 under Proclamation R.117. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record covers the identified paragraph of section 2; the other paragraphs have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2783,6 +2909,33 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S11",
       "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 11 for DVA section 6 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S2-A-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s2-a-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S2-A",
+      "description": "Proclamation 97 of 1999 brought original DVA section 2(a), SAPS assistance to the complainant, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S2-B-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s2-b-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S2-B",
+      "description": "Proclamation 97 of 1999 brought original DVA section 2(b), the prescribed notice handover in the complainant's chosen official language, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S2-C-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s2-c-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S3",
+      "description": "Proclamation R.117 of 2023 brought the Act 14 of 2021 section 3 substitution of DVA section 2(c) into force on 14 April 2023."
     }
   ]
 }
