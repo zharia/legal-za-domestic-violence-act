@@ -667,3 +667,8 @@ The last failed corpus run isolated one remaining stale assertion in the section
 ## Section 16 source-linked version added — 23 December 2026
 
 DVA s 16 is now represented as a whole-section substitution under Act 14 of 2021 s 21, effective 14 April 2023 under Proclamation R.117. The corpus links the existing `source/section-16-exact-gazette-collation.md`, which records two corrected statutory citation omissions and a discrepancy in the Department of Justice consolidated PDF: the enacted amendment includes “(Act 32 of 1944)” after the Magistrates’ Courts Act reference, whereas the consolidated PDF omits it. The versioned corpus follows the enacted amending text. The collation relies on existing page-image coverage and does not claim fresh image inspection. Added corpus and browser acceptance coverage. The corpus now has twelve provision-specific commencement records; 25 of 37 units remain unknown/not-applicable (one descriptive unit, s 6A, and 23 other substantive/structural units).
+
+
+### Section 15 browser assertion correction
+
+The first Chromium run reached the new section 15 detail successfully but failed on an overly specific test phrase: the UI accurately says “bounded Gazette text collation” and displays the evidence path, rather than repeating the audit filename as a heading. The browser test now asserts the actual rendered collation description and the linked `source/section-15-exact-gazette-collation.md` path. The failure was in the assertion, not in the rendered provenance or provision content.
