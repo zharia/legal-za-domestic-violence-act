@@ -37,3 +37,14 @@ Verification adds a negative regression rejecting notification before furnishing
 ## Exact-head verification — section 5B(7) notification sequence (23 December 2026)
 
 The temporal-order refinement and its negative premature-notification regression passed the full pinned workflow, including `DomesticViolence.Verification` and the executable inventory, in [run 51312453409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312453409) on combined code/Verification head `7f81c9a7df1e08ef10574940bee6f22f16a9c067`. The preceding model-only commit's workflow failed because Verification still projected the former predicate shape; the subsequent Verification commit resolved that mismatch and passed. This intermediate failure remains recorded.
+
+
+## A5 refinement — section 5B service completion and response-clock linkage (23 December 2026)
+
+The source sequence is explicit: the court issues a prescribed-form direction; the direction is served on the provider in the prescribed manner; only then does the five-ordinary-court-day response period run. If the court is satisfied that prescribed service cannot be effected, it may authorise service in the form and manner specified in its order. A direction merely issued, or an alternative-service order not yet carried out, does not establish the service event from which subsection (3)(a)'s period runs.
+
+Added DomesticViolence/Section5BServiceTiming.lean and imported it into the aggregate formalisation. Section5BDirectionServed now provides an explicit service-completion gate: either actual prescribed service after issue, or actual alternative service after the court's inability-to-effect-prescribed-service satisfaction and an order specifying the alternative form. The service-linked response predicates require that gate before applying the five-day default, extension or cancellation rules. The extension/cancellation wrapper also requires the provider's application to be made in the prescribed manner, by affidavit and in the prescribed form.
+
+Positive and negative regressions cover direct service, unserved issued directions, the alternative-service route, missing court satisfaction, incomplete alternative service, and missing prescribed-form affidavit application. This is a model-level event and compliance abstraction; it does not calculate ordinary court days or prove real-world service.
+
+**Residual work:** reconcile provider application/decision lifecycle end-to-end; distinguish extension from cancellation in the court-decision record; ensure the service-completion facts are consumed by every downstream s 5B response/offence rule; and complete the remaining s 5B–5C scenario audit. Exact-head CI must pass before this increment is treated as verified.
