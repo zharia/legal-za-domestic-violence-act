@@ -235,6 +235,30 @@ try {
     }
   });
 
+  await check("section 2 separates retained assistance and notice paragraphs from amended paragraph c", async () => {
+    const cases = [
+      ["section 2", /2\(a\).*assistance to complainant/i, /DVA-116-1998-s2-a-v1999-12-15/, /suitable shelter/i, /Effective from: 1999-12-15/i],
+      ["section 2(a)", /2\(a\).*assistance to complainant/i, /DVA-116-1998-s2-a-v1999-12-15/, /suitable shelter/i, /Effective from: 1999-12-15/i],
+      ["section 2(b)", /2\(b\).*notice in the complainant/i, /DVA-116-1998-s2-b-v1999-12-15/, /official language of the complainant’s choice/i, /Effective from: 1999-12-15/i],
+      ["section 2(c)", /2\(c\).*explanation of remedies/i, /DVA-116-1998-s2-c-v2023-04-14/, /remedies at their disposal/i, /Effective from: 2023-04-14/i],
+    ];
+    for (const [query, titlePattern, idPattern, textPattern, temporalPattern] of cases) {
+      await page.getByLabel("Ask a question, or search by section, topic or phrase").fill(query);
+      await page.getByRole("button", { name: /^Search/ }).click();
+      await page.locator("#results .result").first().waitFor();
+      assert.match(await page.locator("#results .result h3").first().innerText(), titlePattern, query);
+      await page.getByRole("button", { name: /Open full provision/ }).first().click();
+      await page.locator("#detail").waitFor({ state: "visible" });
+      const detail = await page.locator("#detail-content").innerText();
+      assert.match(detail, idPattern, query);
+      assert.match(detail, temporalPattern, query);
+      assert.match(await page.locator("#detail-content .provision-text").innerText(), textPattern, query);
+      await page.keyboard.press("Escape");
+      await page.locator("#detail").waitFor({ state: "hidden" });
+    }
+    await scanAccessibility(page, "section 2 paragraph detail histories");
+  });
+
   await check("section 6 exposes its complete 2023 whole-section substitution", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 6");
     await page.getByRole("button", { name: /^Search/ }).click();
