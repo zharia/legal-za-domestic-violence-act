@@ -235,6 +235,34 @@ try {
     }
   });
 
+  await check("section 7 exposes its amended and retained subsection histories", async () => {
+    const cases = [
+      ["section 7", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /disclosing any electronic communication/i],
+      ["section 7(1)", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /entering the complainant’s workplace/i],
+      ["section 7(2)", /7\(1\).*prohibitions and additional conditions/i, /DVA-116-1998-s7-1-2-v2023-04-14/, /criminal prosecution against the respondent/i],
+      ["section 7(3)", /7\(3\).*rent or mortgage payments/i, /DVA-116-1998-s7-3-v1999-12-15/, /rent or mortgage payments/i],
+      ["section 7(4)", /7\(4\).*emergency monetary relief/i, /DVA-116-1998-s7-4-v1999-12-15/, /civil judgment of a magistrate/i],
+      ["section 7(4A)", /7\(4A\).*substance-abuse enquiry referral/i, /DVA-116-1998-s7-4a-v2023-04-14/, /probably a person contemplated/i],
+      ["section 7(5)", /7\(5\).*protection of addresses/i, /DVA-116-1998-s7-5-v2023-04-14/, /related person/i],
+      ["section 7(6)", /7\(6\).*contact with a child/i, /DVA-116-1998-s7-6-v1999-12-15/, /best interests of any child/i],
+      ["section 7(7)", /7\(7\).*other legal remedies/i, /DVA-116-1998-s7-7-v2023-04-14/, /the court must order/i],
+    ];
+    for (const [query, titlePattern, idPattern, textPattern] of cases) {
+      await page.getByLabel("Ask a question, or search by section, topic or phrase").fill(query);
+      await page.getByRole("button", { name: /^Search/ }).click();
+      await page.locator("#results .result").first().waitFor();
+      assert.match(await page.locator("#results .result h3").first().innerText(), titlePattern, query);
+      await page.getByRole("button", { name: /Open full provision/ }).first().click();
+      await page.locator("#detail").waitFor({ state: "visible" });
+      const detail = await page.locator("#detail-content").innerText();
+      assert.match(detail, idPattern, query);
+      assert.match(await page.locator("#detail-content .provision-text").innerText(), textPattern, query);
+      await page.keyboard.press("Escape");
+      await page.locator("#detail").waitFor({ state: "hidden" });
+    }
+    await scanAccessibility(page, "section 7 subsection detail history");
+  });
+
   await check("section 8 exposes separate amended and retained subsection histories", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 8");
     await page.getByRole("button", { name: /^Search/ }).click();
