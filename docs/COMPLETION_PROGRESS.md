@@ -3862,3 +3862,27 @@ Final code/regression head: [12198e8cf1ed83f07cddd81698c6c669473f4573](https://g
 Intermediate exact-head failures were inspected and corrected rather than waived: runs [51254068150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254068150), [51254216993](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254216993), [51254359780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254359780), [51254390221](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254390221), [51254458001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254458001), [51254631307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254631307), [51254697864](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254697864), [51254896184](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254896184), [51255067129](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255067129), [51255387345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255387345) and [51255608116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255608116). Each reported failure was traced to a concrete syntax, projection or fixture issue and corrected. The final head above is the passing acceptance run.
 
 **Still open:** `Section4AClerkAdministrationFacts` remains proposition-valued and is not yet tied to the same identified person who satisfies the section 1 clerk qualification. `WholeAct.Section4ClerkDefinitionLink` currently consumes section 4A processing, not the new notice lifecycle. This remains a consumer/actor-identity audit item, not treated as closed by the lifecycle predicate. The wider F2 semantic-vacuity audit, A1/A2 source reconstruction and independent South African legal review remain open.
+
+## Reviewer workbench — 23 December 2026
+
+**Engineering status: initial local-first reviewer interface implemented and integrated into the Pages build.**
+
+### Deliverables
+
+- Added `assistant/site/reviewer.html`, `reviewer.mjs` and `reviewer.css` as a dedicated review workbench, linked from the main legal reference.
+- The interface loads the canonical 400-question corpus, rubric and 400 individual case specifications; provides case filtering/selection and displays the expected answer, category route rule, required elements, authorities, boundary tests, clarifying facts and failure modes.
+- Added candidate-answer capture, criterion-level status/evidence/rationale fields, seven-dimension score/rationale fields, human critical-failure confirmation, reviewer identity/role, legal-review status and notes.
+- Added JSON import/export and candidate-answer SHA-256 provenance. The initial interface operates locally in the browser and does not submit review data to a server.
+- Updated `assistant/site/build_site.py` to publish the reviewer interface and the three benchmark source files under `data/reviewer/`.
+- Linked the workbench from the main reference page and added a CI contract check. The production build's required-asset check includes the reviewer page, scripts, styles and benchmark data.
+- Added `assistant/benchmarks/LEGAL_REVIEW_PROTOCOL.md` to specify reviewer responsibilities, evidence requirements, review states, scope of approval, release policy, privacy boundaries and the limitations of the static tool.
+
+### Legal review sequencing
+
+Independent South African legal-practitioner review is a later review gate, to be conducted using the workbench. It is not an engineering blocker. Until a review report documents a case's scope, reviewer identity, date, findings and approval status, all expected answers, authorities, rubric mappings and specifications remain provisional. Engineering reviewers cannot confer legal approval. Approval of a sample or individual case does not imply approval of the full corpus.
+
+### Validation and limitations
+
+The preceding evaluator workflow run 269 is confirmed successful: `validate-and-build` and `deploy` both completed successfully. The reviewer-workbench integration is newer and requires its own CI run before deployment can be claimed. The static interface is a single-reviewer local tool: it does not yet provide authenticated identities, assignments, shared storage, collaboration, notifications, digital signatures or immutable audit logging. These require a separately scoped backend and security/privacy design.
+
+**Next engineering work:** validate the new workbench in CI and in the deployed browser; add reviewer usability/accessibility and import/export regression tests; ensure review status and weighted scoring semantics are consistent with the rubric; then proceed to a broader representative evaluator pilot. Legal sign-off remains deferred until the interface is ready for reviewers.
