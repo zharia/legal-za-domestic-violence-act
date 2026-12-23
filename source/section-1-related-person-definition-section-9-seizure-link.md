@@ -30,4 +30,4 @@ Positive cases cover family membership under paragraph (a), household membership
 
 This is the section 9(1) related-person definition-use link only. It does not alter the section 9 SAPS-member actor qualification, weapon classification/custody, clerk referral, Firearms Control Act interface, or court's evidentiary satisfaction. Other "related person" uses, including s 8(5), remain separately open. A5 and A1/A2/A3 remain partial.
 
-**Status:** implementation and regressions added; exact-head CI pending.
+**Status:** verified. Exact-head CI passed in [run 51382450022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51382450022) for code head `1a46510fc3649ffbe533904eeb97f596ba039a4f`, including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory.

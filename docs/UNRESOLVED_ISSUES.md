@@ -441,7 +441,7 @@ Source: source/section-1-related-person-definition-section-7-address-protection-
 Disposition: resolved narrowly. Exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`, including the full executable model inventory. This resolves only the s 7(5) consumer, not other "related person" uses in ss 8 and 9 or the wider A5/A1/A2/A3 work.
 
 
-## U-073 — Section 9(1) related-person target not linked to section 1 definition — OPEN PENDING CI (23 December 2026)
+## U-073 — Section 9(1) related-person target not linked to section 1 definition — RESOLVED NARROWLY (23 December 2026)
 
 Severity: Medium  
 Category: A5 definition-to-use traceability  
@@ -455,4 +455,4 @@ Regressions: positive family, household and court-assessed close relationship; n
 
 Source: source/section-1-related-person-definition-section-9-seizure-link.md; source/section-9-exact-gazette-collation.md.
 
-Disposition: implementation and regressions added; exact-head CI pending. This resolves only s 9(1), not s 8(5), the wider A5 audit or A1/A2/A3.
+Disposition: resolved narrowly. Exact-head CI passed in [run 51382450022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51382450022) for `1a46510fc3649ffbe533904eeb97f596ba039a4f`, including the full executable model inventory. This resolves only s 9(1), not s 8(5), the wider A5 audit or A1/A2/A3.

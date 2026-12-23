@@ -1794,6 +1794,6 @@ The close-relationship alternative deliberately has no shared-residence conditio
 
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
-| s 1(1), "related person"; s 9(1)(a)–(b) | Section9RelatedPersonSeizureDefinitionLink / Section9RelatedPersonSeizureDefinitionLinkedCompliant in ProtectionOrders.lean | source/section-1-related-person-definition-section-9-seizure-link.md; source/section-9-exact-gazette-collation.md | Separate typed target evidence for threat and best-interests branches; exact complainant linkage; other target categories remain independent. Exact-head CI pending. |
+| s 1(1), "related person"; s 9(1)(a)–(b) | Section9RelatedPersonSeizureDefinitionLink / Section9RelatedPersonSeizureDefinitionLinkedCompliant in ProtectionOrders.lean | source/section-1-related-person-definition-section-9-seizure-link.md; source/section-9-exact-gazette-collation.md | Separate typed target evidence for threat and best-interests branches; exact complainant linkage; other target categories remain independent. Exact-head CI passed in [run 51382450022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51382450022) for `1a46510fc3649ffbe533904eeb97f596ba039a4f`. |
 
 The close-relationship route deliberately does not require shared residence. The two s 9(1) related-person branches may identify different persons.
