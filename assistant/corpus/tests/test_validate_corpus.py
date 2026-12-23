@@ -182,5 +182,27 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_4a_has_primary_insertion_and_proclamation_commencement(self):
+        provision = next(
+            item for item in CORPUS["provisions"]
+            if item["logical_id"].endswith("s4A")
+        )
+        self.assertEqual(provision["id"], "DVA-116-1998-s4A-v2023-04-14")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S8")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == provision["id"]
+        )
+        self.assertEqual(event["event_type"], "commencement")
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        source = next(
+            item for item in CORPUS["sources"]
+            if item["id"] == "DVA-AA-14-2021-S8"
+        )
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
