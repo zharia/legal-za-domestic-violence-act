@@ -48,7 +48,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | protection order | `IsDvaProtectionOrder` |
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
-| residence | `Residence`; `IsDvaResidence`; `ResidenceRelation`; section 13 service and section 7 protection-order consumer links |
+| residence | `Residence`; `IsDvaResidence`; `ResidenceRelation`; section 3A private-residence entry, section 4A joint-residence application/notice, section 7 protection orders, section 13 service and section 1 domestic-relationship route |
 | respondent | `RespondentDefinitionAssessment.Qualifies` |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
@@ -86,3 +86,8 @@ The section 1 “residence” definition now has an operative `IsDvaResidence` p
 
 
 **Section 3A private-residence consumer increment (23 Dec 2026):** added a typed evidence link requiring the place to satisfy the section 1 “residence” definition, separately establish private-residence character, and locate the potential information-holder at that same place. This deliberately does not equate every defined residence with a private residence. Positive, absent-evidence and non-private-place regressions are included. See `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. CI pending; A5 remains partial.
+
+
+## Superseding residence-consumer status — 23 December 2026
+
+The section 1 “residence” consumer audit has since advanced beyond the earlier historical notes above. Implemented typed links now cover s 3A(1) (with private-residence status kept distinct from the defined term), s 4A(1) and (5)–(6), s 7(1)(c)–(e), s 13(1)(a), and the section 1 close-relationship/shared-or-formerly-shared-residence route. The s 4A application/notice identity links passed exact-head CI run [51412644023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51412644023). The s 3A increment is committed but awaits its exact-head CI result. This is not A5 completion: other terms and consumer contexts, source-unit joins and incorporated-definition versioning remain open.
