@@ -5023,3 +5023,8 @@ Added an identity-linked model for the discretionary costs power. The court's se
 Added an identity-linked model for the discretionary costs power. The court's section 15(1) conduct assessment is associated with a specific party identity; where the court makes the costs order, the order target must be that same party. A positive projection theorem and a negative mismatch regression were added. This does not add evidence sufficiency as a new statutory element: the existing distinction between the court's satisfaction and the separate evidence-audit record is preserved.
 
 **Code commits:** `a31dcb71f39e5db921862fd12171e6868bb2e582` (model) and `b4590a82c2cf92b97e9b0baa6dbfea32345ee23d` (regressions). Source note: `source/section-15-1-discretionary-costs-party-identity-link.md`. Exact-head CI run [51422825116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422825116) was queued at the time of this update; verification remains pending until completion. Section 15 and the Act remain incomplete.
+
+
+### Section 13(1)(c) — defined court qualification — 23 December 2026
+
+The alternative-service judicial assessment now also requires the decision-maker to satisfy the section 1 DVA court definition through `IsDvaCourt`, conditional on an alternative order being made. Positive, non-Magistrates' Court rejection and no-order boundary regressions passed exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act), code head `dc3b192a65081dfb1c0e34a2661c99535f5ec169`. This is a further bounded court-definition consumer link; the full Act remains incomplete.
