@@ -502,3 +502,8 @@ The s 1 “social worker” definition is now connected to the direct social-wor
 ### A5 increment — educator functionary route (23 December 2026)
 
 The s 1 “educator” definition is now connected to the direct educator branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The route must satisfy the typed institutional and educational-activity qualification, including the enacted professional-therapy and educational-psychological-services inclusions. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-educator-functionary-consumer-link.md`. Exact-head CI passed for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4` in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609); A5 remains partial.
+
+
+### A5 increment — care-giver functionary route (23 December 2026)
+
+The s 1 “care giver” definition is now connected to the direct care-giver branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The typed qualification preserves the strict over-eighteen threshold and alternative daily-needs/substantial-contact limbs. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-care-giver-functionary-consumer-link.md`. Exact-head CI is pending for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70`; A5 remains partial.
