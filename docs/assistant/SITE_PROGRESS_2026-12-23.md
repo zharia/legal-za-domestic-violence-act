@@ -742,3 +742,8 @@ The section 11 split is now live. Exact-head Pages workflow [51353399050](https:
 ## Section 14 original-enactment version — 23 December 2026
 
 DVA s 14, legal representation, is now represented as a separate original-enactment version with a known 15 December 1999 commencement under Proclamation 97. The retained-text collation in `source/sections-10-to-14-retained-text-collation.md` checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus. Added a section-specific source record, commencement event, corpus test, browser acceptance and exact-reference benchmark case. The corpus remains at 42 units; 23 have known effective-from dates and 19 remain unknown/not-applicable (one descriptive unit, s 6A, and 17 other substantive/structural units).
+
+
+## Section 14 original version deployed — 23 December 2026
+
+Section 14 is now live as a separately versioned original-enactment provision. Exact-head Pages workflow [51355203757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51355203757), source revision `c163ec94d24493a08e5cb6551c2929ea334eddaa`, passed corpus validation and all 30 Chromium acceptance checks, then deployed successfully. The final corpus has 42 provision-version units, 23 source records and 23 legal events. Section 14's complete legal-representation sentence is linked to the original Act, checked in the bounded five-Act retained-text collation, and dated from 15 December 1999 under Proclamation 97. The provision is not certified against later or unindexed amendments. No branch or PR was created; changes remain directly on `main`.
