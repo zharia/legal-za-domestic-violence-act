@@ -320,6 +320,7 @@ inductive Section19FinancialAssistanceRecipient
 structure Section19FinancialAssistanceScopeFacts where
   recipient : Section19FinancialAssistanceRecipient
   serviceUnderAct : Prop
+  serviceFeeCharged : Prop
   lacksMeansToPayServiceFees : Prop
   attendsProceedingsUnderAct : Prop
 
@@ -327,9 +328,9 @@ def Section19FinancialAssistanceWithinPower
     (f : Section19FinancialAssistanceScopeFacts) : Prop :=
   match f.recipient with
   | .complainantWithoutMeans =>
-      f.serviceUnderAct ∧ f.lacksMeansToPayServiceFees
+      f.serviceUnderAct ∧ f.serviceFeeCharged ∧ f.lacksMeansToPayServiceFees
   | .respondentWithoutMeans =>
-      f.serviceUnderAct ∧ f.lacksMeansToPayServiceFees
+      f.serviceUnderAct ∧ f.serviceFeeCharged ∧ f.lacksMeansToPayServiceFees
   | .witnessAttendingProceedings =>
       f.attendsProceedingsUnderAct
 
