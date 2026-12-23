@@ -2653,6 +2653,33 @@ example (f : Section10OppositionFacts)
       f.groundsAndFactsSetOut :=
   h hOpposes
 
+/-- The express ten-day opposition procedure inserted by Act 14/2021
+is not applied to conduct before its 14 April 2023 commencement. -/
+example (f : Section10VersionedOppositionFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩) :
+    Section10VersionedOppositionCompliant f :=
+  section10_pre_act14_opposition_rule_not_backdated f hDate
+
+/-- From 14 April 2023, opposition requires written notice to both the
+court and the other party. -/
+example (f : Section10VersionedOppositionFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hOpposes : f.opposingPartyOpposes)
+    (h : Section10VersionedOppositionCompliant f) :
+    f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty :=
+  section10_act14_opposition_requires_both_destinations
+    f hDate hOpposes h
+
+/-- The amended opposition route cannot be compliant if notice to the
+court is missing. -/
+example (f : Section10VersionedOppositionFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hOpposes : f.opposingPartyOpposes)
+    (hNoCourt : ¬ f.writtenNoticeToCourt) :
+    ¬ Section10VersionedOppositionCompliant f :=
+  section10_act14_opposition_rejects_missing_court_notice
+    f hDate hOpposes hNoCourt
+
 /-- Section 10(2): a complainant's variation application must be free and
 voluntary before the court may grant it. -/
 example (f : Section10MeritsFacts)
