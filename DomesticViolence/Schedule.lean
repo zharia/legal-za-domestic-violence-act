@@ -91,7 +91,6 @@ theorem schedule_pha_concurrent_application_is_permitted
     (h : SchedulePHAConcurrentApplicationPermitted f) :
     f.mayApplyForReliefUnderPHA := h hDVA
 
-end DomesticViolenceAct
 
 /-- Exhaustive inventory of the five amendment limbs in the DVA's Schedule.
 The inventory is deliberately distinct from the principal-Act section
@@ -114,3 +113,5 @@ def allScheduleAmendmentTargets : List ScheduleAmendmentTarget :=
 
 theorem schedule_amendment_target_inventory_count :
     allScheduleAmendmentTargets.length = 5 := by decide
+
+end DomesticViolenceAct
