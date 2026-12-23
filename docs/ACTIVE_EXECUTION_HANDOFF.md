@@ -1,10 +1,10 @@
 # Active execution handoff — complete formalisation of the Domestic Violence Act
 
-**Last reconciled:** 23 December 2026  
+**Last reconciled:** 24 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `59627cf699ee6885d967c214c744ab6b6c20dadf`  
-**Exact-head CI for code:** [run 51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `ef7df248eb0f92a411348cf7ba2df06e96bb16f1`  
+**Exact-head CI for code:** [run 51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -151,16 +151,20 @@ Recent operative increments recorded in the repository:
 
 Do not restart the audit or merely restate this handoff. First:
 
-1. Fetch current `main` and reconcile it with verified code head `419145be4233532564f57ada8ff14fe32dddeb9f`; subsequent commits in this turn are documentation/crosswalk only.
-2. Check documentation-triggered CI for the latest progress, checklist, crosswalk, README, B1 register and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
-3. **Next substantive tranche: section 18B consultation identity and coverage.** The existing `Section18BInstrumentEvidence` uses booleans for the seven Cabinet consultations and the three additional office consultations. Add explicit identity-bearing records: exactly the seven statutory Cabinet portfolios, each with the responsible Cabinet-member identity and consultation identity; plus the Director-General of Justice, National Director of Public Prosecutions and National Commissioner of SAPS. Require role qualification and identity continuity, without inventing officeholder names or importing entire external appointment regimes. Retain the actual consultation evidence as an external input.
-4. Link the s 18B(2)(d) SAPS/peace-officer scene-assistance content to the relevant actor qualification interfaces where the Act requires them, without inventing service content not stated in s 18B. Keep s 18B final directive texts and tabling evidence as separate unresolved inputs under U-003.
-5. Continue the s 18B operational content audit, then s 19 regulations, s 19A reports, s 20/Schedule, s 21 transition and s 22 commencement. The 93-row B2 declaration map is not closure.
-6. Validate remaining B1 source units and A1/A3/A5 controls. Section 17 has only a bounded 16-unit validation; the remaining source register and definition-use joins remain open.
+1. Fetch current \`main\` and reconcile it with verified code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`; the subsequent commits in this turn are documentation/crosswalk only.
+2. Check the documentation-triggered CI runs for the latest progress, checklist, B2 crosswalk, README and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
+3. **Next substantive tranche: complete section 19's versioned regulation-making power.** The current \`Section19RegulationMakingFacts\` only covers generic prior parliamentary submission and conditional Finance consultation; it does not yet represent the full s 19(1)(a)–(e) power or all amended beneficiary/purpose classes. Use Act 116/1998 s 19 original text and Act 14/2021 s 25, GG 45824, with s 25 commencement on 14 April 2023. Model the original and substituted versions separately:
+   - original: prescribed forms, matters required to be prescribed, and other matters necessary/expedient to achieve the Act's objects;
+   - substituted: forms; State financial assistance to complainants/respondents without means for Act service fees and to witnesses attending proceedings; State-funded legal aid in appropriate cases after consultation with Legal Aid South Africa, for complainants, respondents, persons with disabilities, older persons and children, to assist with protection-order applications; prescribed matters; and necessary/expedient matters.
+   - s 19(2)(a) prior submission to Parliament before Gazette publication; (b) Finance consultation where the regulation may result in State expenditure; (c) permissive regulation-created offence only where the regulation expressly creates it, with fine or imprisonment up to one year.
+   - Preserve the distinction between a power to make regulations and an obligation to provide particular benefits; do not infer that every eligible person automatically receives legal aid or assistance.
+4. Reconcile s 19 B1 source units and B2 AR-089 against Act 116/1998 and Act 14/2021 s 25. Add positive, negative, exception and 13/14 April 2023 version-boundary regressions. No invented financial thresholds, legal-aid entitlement tests or regulatory procedures.
+5. Continue the remaining B1/A1/A3/A5 source-version and definition-use audits. AR-088 has integrated Act-level semantics, but U-003 actual final directives and lifecycle evidence remains open.
+6. Continue s 19A, s 20/Schedule, s 21 transition and s 22 commencement audits. The 93-row B2 declaration map is not closure; every row still needs source-unit and semantic assessment.
 7. Preserve U-076 and U-077, s 6A commencement, and the s 14 “legal representative” dependency. Do not silently repair enacted cross-references or invent external legal definitions.
-8. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and handoff with the exact code SHA and successful run.
+8. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and this handoff with the exact code SHA and successful run.
 
-The section 17 offence/penalty model, s 17(3) source anomaly representation, s 18(4) identity/trigger refinement, and s 18(1)–(3) authority/consultation/instruction identity links are verified at their recorded exact-head SHAs/runs. The whole Act remains incomplete.
+The section 18B integrated issuer/consultation/content model is verified at the code SHA/run above. The whole Act remains incomplete.
 
 ## 7. Latest verified source-version and trigger work
 
@@ -204,6 +208,21 @@ The original and amended s 17(1) penalty bands are keyed to offence date; origin
 
 ### Section 15(2)(c)–(d)
 The typed source map preserves enacted references and proves the apparent s 5B(6)/(7) subject mismatches without choosing a correction. U-076 remains open. Code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`; exact-head CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed. Source note: `source/section-15-exact-gazette-collation.md`.
+
+## Latest verified increment — section 18B integrated directive compliance (24 December 2026)
+
+\`Section18BFullDirectiveComplianceLink\` / \`Section18BFullDirectiveCompliant\` now composes:
+- the five qualified same-identity departmental issuers and one joint directive-set identity;
+- all seven Cabinet portfolios and the three additional statutory offices, with identity-bearing consultation records;
+- equality of the consultation and issuing directive-set identities;
+- equality of lifecycle evidence across the linked records; and
+- all s 18B(2)(a)–(h) operational content and the s 18B(3) disciplinary safeguard.
+
+Negative regressions cover missing statutory content, wrong consultation identity, different directive-set identity, missing office/department, unqualified issuer and split issuer set. \`Section18BInstrumentLifecycleEstablished\` now contains only statutory issuance, Gazette publication, prior parliamentary submission and effective-date requirements. Aggregate consultation booleans and post-issuance review are not statutory validity conditions; \`Section18BPostIssuanceAuditReviewed\` records the latter separately.
+
+Code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`; exact-head full CI [51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670) passed. Source note: \`source/section-18b-integrated-directive-compliance-2026-12-24.md\`. Fourteen B1 s 18B source units checked against Act 14/2021 s 24, GG 45824, pp. 58–60.
+
+**Still open:** U-003 actual final directive texts, actual DG appointments/issuances, actual consultation records, Gazette publication, prior parliamentary submission and amendment/withdrawal history. Independent legal review remains outstanding. AR-088 is not fully closed.
 
 ## 8. Whole-Act completion gate
 
