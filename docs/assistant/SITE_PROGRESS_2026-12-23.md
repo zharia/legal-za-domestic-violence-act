@@ -270,3 +270,16 @@ The role-specific outcomes follow the substituted section 6 in the Domestic Viol
 The route and regression tests are committed to main. Exact-head Pages CI, including unit tests, Chromium acceptance, production artifact checks and deployment, is pending. Do not describe the change as deployed until that workflow passes.
 
 This is public GitHub Pages site work only. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed. The route is a triage and statutory-procedure explanation, not an individual legal assessment; the corpus remains experimental, independently unreviewed and not certified as current.
+
+
+### Exact-head browser verification and correction — 23 December 2026
+
+The first exact-head workflow for the missed-court-date increment, [51315582809](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315582809), completed with a Chromium acceptance failure. All preceding validation, corpus, deterministic guidance, search/resolver, production build and asset/provenance checks passed. The missed-court-date unit tests also passed, as did the browser scenarios preceding the new route.
+
+The failure was isolated to an over-specific test assertion: it expected exactly two citation buttons, although the rendered answer correctly presents section-level citations (six buttons across the answer) while including the required sections 5 and 6. The assertion now checks for at least the two required citation-bearing sections instead of constraining the number of repeated section-level citation controls. Correction commit: 50341ac19c49efe344fa57bfe48bfdde85478140.
+
+The final two test-wording correction commits omitted from the earlier commit list were: unit assertion 873195fa2d152cb987a597b50093f761276b69e2; browser assertion f580242a43bcf7dc11c00e9f74188d424a204f56.
+
+**Current verification status:** the correction is committed directly to main. Its exact-head Pages workflow must pass Chromium acceptance, reviewer-workbench acceptance, artifact upload and deployment before this route or the newer named provision-reader landmark can be described as deployed. No production deployment is inferred from the failed run.
+
+Scope remains limited to the public GitHub Pages legal-assistant site. No Lean code, formalisation ledgers, source-reconciliation records or formalisation milestone artefacts were changed.
