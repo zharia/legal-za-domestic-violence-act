@@ -301,6 +301,8 @@ Issuance remains discretionary ("may"). -/
 structure Section4ANoticeIssuanceFacts where
   complainantIdentity : Person := 0
   respondentIdentity : Person := 0
+  /-- Correlation token for this issued notice, used only to bind later execution records. -/
+  noticeIdentity : Option Nat := none
   informationOnOathOrAffirmation : Prop
   swornInformationRecordId : Nat
   jointResidenceAssessmentRecordId : Nat
@@ -510,6 +512,10 @@ structure Section4AExecutionFacts where
   memberActuallyEntersJointResidence : Prop
   /-- Identity of the member who executes the visit/entry direction. -/
   memberIdentity : Option Nat := none
+  /-- Identity of the notice being executed. -/
+  noticeIdentity : Option Nat := none
+  /-- Identity of the joint residence actually visited/entered. -/
+  residenceIdentity : Option Nat := none
   memberPreventedFromSeeingComplainant : Prop
   memberExecutesInPrescribedManner : Prop
 
@@ -553,6 +559,40 @@ theorem section4a_execution_requires_prescribed_manner
     (hDirected : link.execution.noticeDirectsVisitOrEntry) :
     link.execution.memberExecutesInPrescribedManner :=
   h.1.1 hDirected
+
+
+/-- Section 4A(10): a directed residence visit/entry must execute the same
+notice and concern the same qualifying joint residence established by the
+court's sworn-information notice assessment. This supplements, rather than
+replaces, the same-qualified-member continuity rule above. -/
+structure Section4AExecutionResidenceDefinitionLink where
+  execution : Section4AExecutionMemberContinuityLink
+  noticeResidence : Section4ANoticeResidenceDefinitionLink
+
+def Section4AExecutionResidenceDefinitionLinkedCompliant
+    (link : Section4AExecutionResidenceDefinitionLink) : Prop :=
+  Section4AExecutionMemberContinuityCompliant link.execution ∧
+    (link.execution.execution.noticeDirectsVisitOrEntry →
+      (Section4ANoticeResidenceDefinitionLinkedCompliant link.noticeResidence ∧
+        ∃ noticeId,
+          link.execution.execution.noticeIdentity = some noticeId ∧
+          link.noticeResidence.notice.noticeIdentity = some noticeId ∧
+        ∃ residence,
+          link.noticeResidence.residenceEvidence = some residence ∧
+          link.execution.execution.residenceIdentity = some residence.id))
+
+theorem section4a_execution_requires_same_notice_and_defined_residence
+    (link : Section4AExecutionResidenceDefinitionLink)
+    (h : Section4AExecutionResidenceDefinitionLinkedCompliant link)
+    (hDirected : link.execution.execution.noticeDirectsVisitOrEntry) :
+    Section4ANoticeResidenceDefinitionLinkedCompliant link.noticeResidence ∧
+      (∃ noticeId,
+        link.execution.execution.noticeIdentity = some noticeId ∧
+        link.noticeResidence.notice.noticeIdentity = some noticeId) ∧
+      (∃ residence,
+        link.noticeResidence.residenceEvidence = some residence ∧
+        link.execution.execution.residenceIdentity = some residence.id) :=
+  h.2 hDirected
 
 /-- Section 4A(11): at expiry, the station commander or a delegate
 must file the prescribed report with the clerk in the prescribed manner.
