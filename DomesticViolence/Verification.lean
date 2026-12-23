@@ -9823,6 +9823,25 @@ example (link : Section19A18AReportingDefinitionLink)
     IsDvaDirectorGeneral link.qualification :=
   section19a_18a_failure_report_requires_statutory_director_general link h
 
+/-- A qualified section 18A Director-General with the same operation-record
+identity satisfies the linked reporting route. -/
+example : Section19A18AReportingDefinitionLinkedCompliant
+    { qualification := {
+        holdsDirectorGeneralJusticeAndConstitutionalDevelopmentOffice := True }
+      qualificationIdentity := 7
+      facts := {
+        office := .directorGeneralJustice18A
+        reportingDirectorGeneralIdentity := 7
+        failedToSubmitWithinTwelveMonths := True
+        reportOfFailureAndReasonsSubmittedBy28February2023 := True
+        laterReportIntervalsDeterminedByParliament := True
+        reportsAtEachParliamentDeterminedIntervalSubmitted := True
+        instrumentLaterSubmitted := True
+        instrumentThereafterIssuedOrMade := True } } := by
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant, IsDvaDirectorGeneral]
+
 /-- An unqualified person cannot discharge the linked section 18A
 Director-General failure-report duty. -/
 example :
@@ -10104,6 +10123,24 @@ example (link : Section19ARegulationReportingDefinitionLink)
     (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
     IsDvaMinister link.qualification :=
   section19a_regulation_reporting_requires_statutory_minister link h
+
+/-- A qualified Minister and the same reporting-actor identity satisfy
+the section 19A(2) linked route where a regulation was submitted in time. -/
+example : Section19ARegulationReportingDefinitionLinkedCompliant
+    { qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := True }
+      ministerIdentity := 7
+      facts := {
+        responsibleMinisterIdentity := 7
+        regulationNecessaryOrRequiredForImplementation := True
+        submittedToParliamentWithinTwelveMonths := True
+        failureAndReasonsReportedByDeadline := False
+        laterReportIntervalsDeterminedByParliament := False
+        reportsAtEachParliamentDeterminedIntervalSubmitted := False
+        laterSubmittedToParliament := True
+        thereafterMade := True } } := by
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied, IsDvaMinister]
 
 /-- A necessary regulation cannot be reported through an unqualified
 Minister, even if the deadline/report facts are otherwise populated. -/
