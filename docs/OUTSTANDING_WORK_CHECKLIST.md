@@ -1461,3 +1461,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **B2 status (23 Dec 2026):** the 93-row catalogue was rebuilt from the exact Lean inventory. AR-001–AR-074 now have declaration/proof mappings; AR-004 and AR-006 remain partial; AR-075–AR-093 remain unassessed. The B1 exact source-unit ID join remains outstanding. The AR-048/049 ordinal correction restores s 6A(1) and s 6A(2)–(3) in the correct order. s 17(4) exact offence identity link passed CI run 51400283767. See `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
+
+
+**Sections 18(3)–(5) and 18A (23 Dec 2026):** added Act-level predicates and boundary regressions for national instructions, SAPS misconduct/notice/discipline, Parliamentary submissions and six-monthly reports, plus the clerk-directive lifecycle. Both increments passed exact-head CI: 51402859086 (s18(3)–(5)) and 51403008586 (s18A). See `source/sections-18-3-to-5-formalisation-2026-12-23.md` and `source/section-18a-act-level-formalisation-2026-12-23.md`. B1 source-unit joins and independent legal review remain open.
