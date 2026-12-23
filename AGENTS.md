@@ -157,3 +157,17 @@ The milestone register is the A–F workstream structure in [the checklist](docs
 ## 8. Release and legal-use boundary
 
 This repository is a developing formalisation, not legal advice, a certified consolidation, an official court tool or a substitute for a lawyer, court official or primary legal source. Do not describe it as legally complete or production-ready until the checklist's release criteria are satisfied and independent qualified review is documented. Always surface source dates, commencement uncertainty and known limitations when presenting results.
+
+
+## User-directed product scope — search and answers first (23 December 2026)
+
+The user's governing product instruction is to complete a beautiful, clear, easy-to-understand **search and answer interface** before building ancillary systems. This instruction supersedes any implication elsewhere in this file that reviewer workflows or legal-review operations are the next engineering priority.
+
+- Prioritise the public search-and-answer journey: ordinary-language questions, section/topic/phrase search, useful answers, relevant pinpoint statutory extracts, readable full provisions and source links.
+- Keep the interface uncluttered, responsive, accessible and understandable to a member of the public. Make search and answers the dominant visual hierarchy.
+- Do not build or extend reviewer accounts, case allocation, review scoring, multi-reviewer reconciliation, audit-log infrastructure, notifications or sign-off workflows unless the user explicitly asks.
+- Do not make legal review a prerequisite for implementing or improving search, retrieval, answer presentation or interface engineering. Keep unresolved legal questions accurately labelled in the data and concise user-facing qualifications.
+- The reviewer workbench is not the product's primary landing experience. Do not promote it in the main application navigation.
+- The optional local SLM is secondary. Deterministic search and grounded answer routes must remain immediately usable without model downloads or external inference.
+- For each increment, test actual user tasks in Chromium: ask a natural-language question, search an exact section, inspect pinpoint extracts, open full statutory text and source links, recover from no results, and use the interface on mobile and by keyboard.
+- The immediate objective is not a governance platform or a general legal chatbot. It is a polished, dependable way to find and understand the relevant provisions of the Domestic Violence Act.
