@@ -100,3 +100,8 @@ The former comparison-only section 17 unit is now represented by two records. Th
 ## Section 14 original-enactment version — 23 December 2026
 
 DVA s 14, legal representation, is now represented as a separate original-enactment version with a known 15 December 1999 commencement under Proclamation 97. The retained-text collation checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus. This is not a certification against later or unindexed amendments.
+
+
+## Current corpus state after section 7 version split — 23 December 2026
+
+The current 52-unit corpus has 35 units with known effective-from dates. The section 7 units now included in that count are: 7(1)–(2) (substituted 14 April 2023); 7(3), 7(4) and 7(6) (retained original text from 15 December 1999); 7(4A) (inserted 14 April 2023); 7(5) and 7(7) (substituted 14 April 2023). The other 17 unknown/not-applicable units remain one descriptive enactment/long-title unit, s 6A, and 15 substantive/structural units. These counts describe the experimental site's provision-version records, not a legal conclusion that every listed version remains in force.
