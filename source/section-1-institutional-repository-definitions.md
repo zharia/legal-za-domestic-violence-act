@@ -41,7 +41,7 @@ The section 1 definition of “clerk of the court” is an incorporated identity
 
 | DVA provision | Clerk use connected to the section 1 qualification | Lean link |
 |---|---|---|
-| s 4(2), s 4(7)(a)–(b), and s 4A(4) | Explain relief and criminal-complaint rights to qualifying unrepresented applicants; capture application material; immediately submit the ordinary-route application and supporting affidavits; submit the s 4A application as soon as reasonably possible. | `Section4ClerkDefinitionLink` |
+| s 4(2), s 4(7)(a)–(b), and s 4A(4) | Explain relief and criminal-complaint rights to qualifying unrepresented applicants; capture application material; immediately submit the ordinary-route application and supporting affidavits; submit the s 4A application as soon as reasonably possible. | `Section4ClerkDefinitionLink`; s 4A(4) same-person continuity to s 4A(6)–(11) through `Section4AClerkContinuityLink` |
 | s 5(7)–(8) | Capture service returns, notify/serve the complainant, and forward certified order/warrant copies to the complainant's chosen police station. | `Section5ClerkDefinitionLink` |
 | s 10(3) | Forward prescribed variation/set-aside notice to complainant and respondent. | `Section10ClerkDefinitionLink` |
 | s 13(1)(a) | Where the clerk is the selected service actor, the actor must meet the statutory clerk definition; sheriff and peace-officer alternatives remain distinct. | `Section13ClerkDefinitionLink` |
