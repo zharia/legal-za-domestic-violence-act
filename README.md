@@ -606,6 +606,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Section 18B integrated directive compliance](source/section-18b-integrated-directive-compliance-2026-12-24.md) — same issuer set, same consultation set and lifecycle evidence, all required s 18B(2) content and s 18B(3) discipline; lifecycle/audit boundary corrected. Exact-head CI [51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670). U-003 actual directive evidence remains open.
 
+- [Section 19 versioned regulation-making formalisation](source/section-19-versioned-regulation-power-2026-12-24.md) — original 1998 power versus Act 14/2021 s 25 substituted scope, assistance/legal-aid recipient classes, same-regulation procedural linkage, and offence ceiling. Exact-head CI [51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868). AR-089 remains partial pending delegated-instrument semantic audit.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
