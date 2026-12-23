@@ -48,7 +48,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | protection order | `IsDvaProtectionOrder` |
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
-| residence | `Residence`; `ResidenceRelation` |
+| residence | `Residence`; `IsDvaResidence`; `ResidenceRelation`; section 13 service consumer link |
 | respondent | `RespondentDefinitionAssessment.Qualifies` |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
@@ -72,3 +72,8 @@ A5 is therefore **PARTIAL**: term-level model coverage is now represented for al
 ## Cross-reference discovery
 
 The 52-term candidate textual-use index is recorded in `source/section-1-defined-term-textual-use-inventory.md`. Its literal hits are discovery leads, not yet validated operative uses. The index therefore does not alter the partial status recorded above.
+
+
+## “Residence” consumer increment — 23 December 2026
+
+The section 1 “residence” definition now has an operative `IsDvaResidence` predicate requiring use as a place of residence by a natural person. Section 13(1)(a)'s `residence` service-place route now requires typed `Residence` evidence satisfying that predicate; business, employment and study routes remain independent. Positive/negative/boundary tests and the bounded scope are recorded in `source/section-1-residence-definition-section-13-service-link-2026-12-23.md`. The s 3A, s 4A, s 7 and s 1 domestic-relationship consumers remain open; A5 stays partial.
