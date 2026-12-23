@@ -70,6 +70,79 @@ theorem section18b_gazette_alone_does_not_establish_lifecycle
   intro established
   exact h established.2.2.2.2.2.2.2.2.2.2.1
 
+
+/-! ## Section 18B — joint issuing-office identity and instrument continuity
+
+The five named Directors-General must jointly issue the directives. A set of
+five unrelated issuances is not enough: each departmental issuer must be
+qualified for that department and each issuance must belong to the same
+joint directive set. The model deliberately does not assume that the
+publication evidence must be a single combined Gazette notice. -/
+
+def Section18BDepartmentIssuedInEvidence
+    (e : Section18BInstrumentEvidence)
+    (department : Section18BDepartment) : Prop :=
+  match department with
+  | .health => e.healthDirectorGeneralIssued
+  | .socialDevelopment => e.socialDevelopmentDirectorGeneralIssued
+  | .basicEducation => e.basicEducationDirectorGeneralIssued
+  | .higherEducationAndTraining => e.higherEducationAndTrainingDirectorGeneralIssued
+  | .communicationsAndDigitalTechnologies =>
+      e.communicationsAndDigitalTechnologiesDirectorGeneralIssued
+
+structure Section18BDepartmentalIssuerRecord where
+  department : Section18BDepartment
+  directorGeneralIdentity : Person
+  issuingPersonIdentity : Person
+  qualifiesAsDirectorGeneralForDepartment : Prop
+  jointDirectiveSetIdentity : Nat
+  issuedAsPartOfJointDirectiveSet : Prop
+
+structure Section18BJointIssuanceIdentityLink where
+  lifecycleEvidence : Section18BInstrumentEvidence
+  jointDirectiveSetIdentity : Nat
+  departmentalIssuers : List Section18BDepartmentalIssuerRecord
+
+def Section18BJointIssuanceIdentityLinkedCompliant
+    (link : Section18BJointIssuanceIdentityLink) : Prop :=
+  Section18BInstrumentLifecycleEstablished link.lifecycleEvidence ∧
+    List.Perm (link.departmentalIssuers.map
+      Section18BDepartmentalIssuerRecord.department)
+      section18BJointIssuingDepartments ∧
+    (∀ issuer, issuer ∈ link.departmentalIssuers →
+      (Section18BDepartmentIssuedInEvidence link.lifecycleEvidence
+          issuer.department ∧
+        issuer.qualifiesAsDirectorGeneralForDepartment ∧
+        issuer.directorGeneralIdentity = issuer.issuingPersonIdentity ∧
+        issuer.jointDirectiveSetIdentity = link.jointDirectiveSetIdentity ∧
+        issuer.issuedAsPartOfJointDirectiveSet))
+
+theorem section18b_joint_issuance_requires_exact_five_departments
+    (link : Section18BJointIssuanceIdentityLink)
+    (h : Section18BJointIssuanceIdentityLinkedCompliant link) :
+    List.Perm (link.departmentalIssuers.map
+      Section18BDepartmentalIssuerRecord.department)
+      section18BJointIssuingDepartments :=
+  h.2.1
+
+theorem section18b_joint_issuance_requires_same_directive_set
+    (link : Section18BJointIssuanceIdentityLink)
+    (h : Section18BJointIssuanceIdentityLinkedCompliant link)
+    (issuer : Section18BDepartmentalIssuerRecord)
+    (hIssuer : issuer ∈ link.departmentalIssuers) :
+    issuer.jointDirectiveSetIdentity = link.jointDirectiveSetIdentity :=
+  (h.2.2 issuer hIssuer).2.2.2.1
+
+theorem section18b_joint_issuance_requires_qualified_same_issuer
+    (link : Section18BJointIssuanceIdentityLink)
+    (h : Section18BJointIssuanceIdentityLinkedCompliant link)
+    (issuer : Section18BDepartmentalIssuerRecord)
+    (hIssuer : issuer ∈ link.departmentalIssuers) :
+    issuer.qualifiesAsDirectorGeneralForDepartment ∧
+      issuer.directorGeneralIdentity = issuer.issuingPersonIdentity :=
+  ⟨(h.2.2 issuer hIssuer).2.1,
+    (h.2.2 issuer hIssuer).2.2.1⟩
+
 /-- Section 18B(2)(a)–(b): services for each named protected class and the
 manner in which functionaries must deal with those complainants to protect
 them against further domestic violence. -/
