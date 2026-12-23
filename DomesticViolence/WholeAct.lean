@@ -513,7 +513,6 @@ structure Section8ReplacementWarrantClerkDefinitionLink where
   qualification : ClerkQualification
   facts : Section8ReplacementWarrantFacts
   qualificationClerkIdentity : Nat
-  replacementWarrantIssuerClerkIdentity : Nat
 
 def Section8ReplacementWarrantClerkDefinitionLinkedCompliant
     (link : Section8ReplacementWarrantClerkDefinitionLink) : Prop :=
@@ -522,7 +521,7 @@ def Section8ReplacementWarrantClerkDefinitionLinkedCompliant
       link.facts.statesWarrantRequiredForProtection ∧
       (link.facts.existingWarrantExecutedAndCancelled ∨
         link.facts.existingWarrantLostOrDestroyed)) →
-      (link.qualificationClerkIdentity = link.replacementWarrantIssuerClerkIdentity ∧
+      (link.qualificationClerkIdentity = link.facts.issuerClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section8_replacement_warrant_requires_statutory_clerk
@@ -547,14 +546,13 @@ structure Section9CustodyClerkDefinitionLink where
   qualification : ClerkQualification
   custody : Section9CustodyFacts
   qualificationClerkIdentity : Nat
-  section9ReferralClerkIdentity : Nat
 
 def Section9CustodyClerkDefinitionLinkedCompliant
     (link : Section9CustodyClerkDefinitionLink) : Prop :=
   Section9CustodyCompliant link.custody ∧
     match link.custody.weaponClass with
     | .firearmOrArmUnderFirearmsControlAct =>
-        link.qualificationClerkIdentity = link.section9ReferralClerkIdentity ∧
+        link.qualificationClerkIdentity = link.custody.referralClerkIdentity ∧
           IsDvaClerkOfCourt link.qualification
     | .otherWeapon => True
 
@@ -566,13 +564,12 @@ structure Section9FinalOrderClerkDefinitionLink where
   qualification : ClerkQualification
   review : Section9FinalOrderFirearmReview
   qualificationClerkIdentity : Nat
-  section9NotifierClerkIdentity : Nat
 
 def Section9FinalOrderClerkDefinitionLinkedCompliant
     (link : Section9FinalOrderClerkDefinitionLink) : Prop :=
   Section9FinalOrderFirearmReviewDuty link.review ∧
     (link.review.finalProtectionOrderIssued →
-      (link.qualificationClerkIdentity = link.section9NotifierClerkIdentity ∧
+      (link.qualificationClerkIdentity = link.review.notifierClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section9_custody_clerk_route_requires_statutory_qualification
@@ -854,13 +851,12 @@ structure Section6ClerkForwardingDefinitionLink where
   qualification : ClerkQualification
   administration : Section6FinalOrderAdministration
   qualificationClerkIdentity : Nat
-  forwardingActorClerkIdentity : Nat
 
 def Section6ClerkForwardingDefinitionLinkedCompliant
     (link : Section6ClerkForwardingDefinitionLink) : Prop :=
   Section6FinalOrderAdministrationCompliant link.administration ∧
     (link.administration.finalOrderIssued →
-      (link.qualificationClerkIdentity = link.forwardingActorClerkIdentity ∧
+      (link.qualificationClerkIdentity = link.administration.forwardingClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification ∧
         link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation))
 
@@ -888,13 +884,12 @@ structure Section6MandatoryExtensionClerkDefinitionLink where
   qualification : ClerkQualification
   facts : Section6MandatoryExtensionNoticeFacts
   qualificationClerkIdentity : Nat
-  notificationActorClerkIdentity : Nat
 
 def Section6MandatoryExtensionClerkDefinitionLinkedCompliant
     (link : Section6MandatoryExtensionClerkDefinitionLink) : Prop :=
   Section6MandatoryExtensionNoticeCompliant link.facts ∧
     (¬ link.facts.complainantAppeared →
-      (link.qualificationClerkIdentity = link.notificationActorClerkIdentity ∧
+      (link.qualificationClerkIdentity = link.facts.notificationClerkIdentity ∧
         IsDvaClerkOfCourt link.qualification))
 
 theorem section6_mandatory_extension_notice_requires_qualified_clerk
