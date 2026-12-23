@@ -201,7 +201,7 @@ export async function createSearchClient(corpus, index) {
             (index.postings[token] ?? []).filter((posting) => posting.field === field).length);
         }
       }
-      for (const token of queryTokens) {
+      for (const token of terms) {
         for (const posting of index.postings[token] ?? []) {
           if (!provisions.has(posting.document_id)) throw new Error(`index references missing provision: ${posting.document_id}`);
           const field = posting.field;
