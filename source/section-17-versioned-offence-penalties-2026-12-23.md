@@ -12,7 +12,7 @@
 The original s 17 was not numbered as subsection (1). It created four offences: contravention of s 7; contravention of s 11(2)(a); failure to comply with a direction under s 11(2)(b); and a wilfully false statement in an affidavit under s 8(4)(a). Paragraph (a) carried a fine or imprisonment up to five years or both. Paragraphs (b), (c) and (d) carried a fine or imprisonment up to two years or both. There was no first/subsequent conviction distinction in the original penalty text.
 
 ### Act 14/2021 s 22, from 14 April 2023
-Section 22 substituted s 17 in full. It retained the four s 17(1)(a)–(d) offence categories but divided penalties into first and second/subsequent conviction bands. For paragraph (a), the first-conviction maximum remains five years (fine, imprisonment or both); a second/subsequent conviction carries a ten-year maximum (fine or imprisonment). For paragraphs (b)–(d), the first-conviction maximum remains two years (fine, imprisonment or both); a second/subsequent conviction carries a four-year maximum (fine, imprisonment or both). The substitution also inserted subsections (2)–(4), linked to offences under ss 5A(3), 5B(11)(a)–(d) and 2B(4), respectively. These inserted regimes are not backdated before 14 April 2023.
+Section 22 substituted s 17 in full. It retained the four s 17(1)(a)–(d) offence categories but divided penalties into first and second/subsequent conviction bands. For paragraph (a), the first-conviction maximum remains five years (fine, imprisonment or both); a second/subsequent conviction carries a ten-year maximum (fine or imprisonment). For paragraphs (b)–(d), the first-conviction maximum remains two years (fine, imprisonment or both); a second/subsequent conviction carries a four-year maximum (fine, imprisonment or both). The substitution also inserted subsections (2)–(4), linked respectively to offences under ss 5A(3), the textually cited s 5B(1)(a)–(d), and s 2B(4). The s 17(3) cross-reference is anomalous: the four offence-creating paragraphs are in s 5B(11)(a)–(d). U-077 records this discrepancy; the literal citation is preserved and the intended legal reach of the penalty clause remains unresolved. These inserted regimes are not backdated before 14 April 2023.
 
 ### Act 15/2023 s 19, from 3 April 2024
 Section 19 substituted only s 17(1)(d), adding a declaration relating to any application contemplated in the Act as an alternative to the s 8(4)(a) affidavit. The declaration route must not be applied before 3 April 2024. Between 14 April 2023 and 2 April 2024, the Act 14/2021 affidavit-only wording applies.
@@ -25,7 +25,7 @@ DomesticViolence/Offences.lean now includes:
 - Section17OffenceParagraph, Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph, Section17VersionedPenaltyFacts and Section17VersionedPenaltyAllowed;
 - Section17Subsections2to4Applicable for the Act 14/2021 inserted offence/penalty regimes.
 
-The penalty version is keyed to the **date of the offence**, not the date of conviction. Conviction history selects the first/repeat band only within the amended version. Fine maxima are not invented where the Act leaves them unspecified. The existing actor-specific provider/employee penalty model remains in force.
+The penalty version is keyed to the **date of the offence**, not the date of conviction. Conviction history selects the first/repeat band only within the amended version. Fine maxima are not invented where the Act leaves them unspecified. The existing actor-specific provider/employee penalty model remains in force, but its applicability through s 17(3) is subject to the unresolved U-077 cross-reference.
 
 ## 3. Regression coverage
 
@@ -39,8 +39,13 @@ Verification.lean tests:
 
 ## 4. B1/B2 disposition
 
-B1 candidate source units for s 17(1)(a)–(d) and subsections (2)–(4) are in the B1/B2 join. The controlling amendment intervals are Act 14/2021 s 22 from 14 April 2023 and Act 15/2023 s 19 from 3 April 2024. AR-075–081 remain partial pending exact B1 hierarchy/locator reconciliation and full element-by-element semantic review.
+B1 candidate source units for s 17(1)(a)–(d) and subsections (2)–(4) are in the B1/B2 join. The controlling amendment intervals are Act 14/2021 s 22 from 14 April 2023 and Act 15/2023 s 19 from 3 April 2024. AR-075–081 remain partial pending exact B1 hierarchy/locator reconciliation and full element-by-element semantic review. U-077 separately records the s 17(3) cross-reference mismatch (enacted s 5B(1)(a)–(d) versus offence-creating s 5B(11)(a)–(d)); the Lean model preserves both reference sets without asserting the intended penalty reach.
 
 ## 5. Verification
 
 Exact-head full CI is pending for the offence-date correction and complete regression set. Record the successful code SHA and workflow run before treating this increment as verified.
+
+
+## Section 17(3) cross-reference audit — 23 December 2026
+
+A fresh inspection of Act 14/2021 s 22 (printed p. 56) confirms the enacted reference is s 5B(1)(a)–(d), not s 5B(11)(a)–(d). The four offence-creating paragraphs are in s 5B(11)(a)–(d). The previous source collation's quote of s 5B(11) was a transcription error and has been corrected; the enacted Act text is not changed. `Offences.lean` now contains separate typed reference sets, and `Verification.lean` has regression examples preserving each. U-077 remains open pending independent South African legal interpretation.
