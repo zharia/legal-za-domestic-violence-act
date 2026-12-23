@@ -311,4 +311,4 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 
 **Source:** `source/section-1-communication-definition-section-7-consumer-link.md`, read with the exact s 1 definition collation and `source/section-7-exact-gazette-collation.md`.
 
-**Disposition:** resolved narrowly at model/traceability level. Exact-head CI is pending; do not mark technically verified until the regression head's workflow passes. This does not close A5, A1/A2/A3 or the ECA interface.
+**Disposition:** resolved narrowly at model/traceability level. Exact-head Lean CI passed in [run 51367606350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51367606350) for regression commit `05792992103152b655c55ac837314307dd71b885`. Pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. The technical-verification subtask is closed; the substantive gap is resolved narrowly. This does not close A5, A1/A2/A3 or the ECA interface. This does not close A5, A1/A2/A3 or the ECA interface.
