@@ -10,10 +10,19 @@ function tokenize(value) {
 }
 
 function sectionReference(query) {
-  const match = query.match(/(?:\b(?:sections?|ss?)\s*|§\s*)(\d+[a-z]?)(?:\(\d+[a-z]?\))*/i);
+  const match = query.match(/(?:\b(?:sections?|ss?)\s*|§\s*)(\d+[a-z]?(?:\(\d+[a-z]?\))*)/i);
   if (match) return match[1].toLowerCase();
-  const bare = query.trim().match(/^(\d+[a-z]?)$/i);
+  const bare = query.trim().match(/^(\d+[a-z]?(?:\(\d+[a-z]?\))*)$/i);
   return bare ? bare[1].toLowerCase() : null;
+}
+
+function provisionReferenceLabels(provision) {
+  const labels = new Set();
+  for (const segment of provision.provision_path) {
+    const match = segment.match(/^\s*(\d+[a-z]?(?:\(\d+[a-z]?\))*)/i);
+    if (match) labels.add(match[1].toLowerCase());
+  }
+  return labels;
 }
 
 function isoDate(value) {
@@ -221,9 +230,10 @@ export async function createSearchClient(corpus, index) {
       }
       if (reference) {
         for (const [id, provision] of provisions) {
-          const path = tokenize(provision.provision_path.join(" "));
-          const sectionLabel = path[0] === "section" ? (path[1] ?? "") : (path[0] ?? "");
-          if (sectionLabel === reference) add(id, "path", 100, "exact-section-reference (+100.00)");
+          const exactReference = reference.includes("(")
+            ? provisionReferenceLabels(provision).has(reference)
+            : provision.logical_id.endsWith(`-s${reference}`);
+          if (exactReference) add(id, "path", 100, "exact-section-reference (+100.00)");
         }
       }
       const phrase = terms.join(" ");
