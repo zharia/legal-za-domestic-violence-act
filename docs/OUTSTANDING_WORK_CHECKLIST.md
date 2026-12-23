@@ -916,3 +916,8 @@ The exact Gazette collation for DVA s 5(1A) is complete as a bounded A1 subtask.
 
 
 **A1 section 1 sequence increment (23 December 2026):** current DVA s 1(1) now has an integrated ordered-definition check. The working transcription contains 52 unique definition headings, no missing or duplicated heading, and the enacted Gazette sequence is preserved. The introductory lead-in and page-break continuations are included. This joins the prior 24/24 original-identity and 31/31 new-definition exact-text records; it is not a claim that every definition line has been freshly re-compared in one pass. See `source/section-1-current-definition-sequence-reconciliation.md`. A1 remains open for Act-wide retained-text reconciliation and independent legal review.
+
+
+### A1 bounded source-collation closure — ss 2–3 (23 December 2026)
+
+The older residual “full s 2–3 redline remains open” is superseded by `source/section-2-exact-gazette-collation.md` and `source/section-3-exact-gazette-collation.md`. Both provisions now have their original text, exact amendment operation, current text and transcription disposition reconciled; the relevant Gazette page images are recorded as inspected. Section 2's paragraph (c)-only operation and section 3's whole-section substitution are separately preserved. Bounded textual collation for ss 2–3 is closed. A1 remains open for other Act units and the Act-wide retained-text redline.
