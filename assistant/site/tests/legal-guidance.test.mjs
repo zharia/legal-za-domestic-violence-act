@@ -294,3 +294,17 @@ test("missing corpus provisions are reported rather than fabricated", () => {
   assert.ok(answer.missingEvidence.includes("DVA-116-1998-s5"));
   assert.ok(!answer.sections.some(section => section.provisions.includes("DVA-116-1998-s5")));
 });
+
+test("curated route fails closed when any required supporting provision is missing", () => {
+  const incompleteCorpus = {
+    provisions: [
+      ...corpus.provisions,
+      { id: "s8", logical_id: "DVA-116-1998-s8", heading: "Warrant", provision_path: ["8. Warrant"] },
+      // Deliberately omit section 17, which the breach route requires.
+    ],
+  };
+  assert.equal(
+    buildLegalGuidance("What happens when a respondent breaches a protection order?", incompleteCorpus),
+    null,
+  );
+});
