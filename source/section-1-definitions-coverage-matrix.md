@@ -48,7 +48,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | protection order | `IsDvaProtectionOrder` |
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
-| residence | `Residence`; `IsDvaResidence`; `ResidenceRelation`; section 13 service consumer link |
+| residence | `Residence`; `IsDvaResidence`; `ResidenceRelation`; section 13 service and section 7 protection-order consumer links |
 | respondent | `RespondentDefinitionAssessment.Qualifies` |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
@@ -77,3 +77,6 @@ The 52-term candidate textual-use index is recorded in `source/section-1-defined
 ## “Residence” consumer increment — 23 December 2026
 
 The section 1 “residence” definition now has an operative `IsDvaResidence` predicate requiring use as a place of residence by a natural person. Section 13(1)(a)'s `residence` service-place route now requires typed `Residence` evidence satisfying that predicate; business, employment and study routes remain independent. Positive/negative/boundary tests and the bounded scope are recorded in `source/section-1-residence-definition-section-13-service-link-2026-12-23.md`. The s 3A, s 4A, s 7 and s 1 domestic-relationship consumers remain open; A5 stays partial.
+
+
+**Section 7 residence consumer link (23 Dec 2026):** the three residence prohibitions in s 7(1)(c)–(e) now consume `IsDvaResidence` evidence. Shared-residence/part prohibitions require a matching place ID and same complainant/respondent relation; the complainant-residence route requires complainant use but does not import shared occupancy. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. The s 3A, s 4A and s 1 domestic-relationship residence consumers remain open; A5 remains partial. Exact-head CI pending.
