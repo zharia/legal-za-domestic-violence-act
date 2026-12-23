@@ -1487,3 +1487,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “residence” consumer increment — s 7 (23 Dec 2026):** added `Section7ResidenceDefinitionLink` for s 7(1)(c)–(e). Shared-residence/part exclusions require a defined residence and a matching complainant/respondent relationship; complainant-residence exclusions require the complainant-use link without adding a shared-residence condition. Tests reject missing residence evidence and residence-ID mismatch. s 3A, s 4A and the s 1 domestic-relationship consumer remain open. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. Exact-head CI pending.
+
+
+**A5 “residence” consumer increment — s 4A (23 Dec 2026):** added `Section4AResidenceDefinitionLink` for the application and `Section4ANoticeResidenceDefinitionLink` for the court's notice gateway. Both require typed qualifying residence evidence and the same complainant/respondent relation; the notice link is tied to the sworn-information record. s 3A and the s 1 domestic-relationship shared/formerly-shared-residence consumer remain open. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. Exact-head CI pending.
