@@ -46,3 +46,10 @@ The s 1 definition of “complainant” includes a child in the care of a princi
 The core IsChild predicate now resides in Model.lean, where the complainant-definition assessment can depend on it without an import cycle. ComplainantDefinitionAssessment.Qualifies now accepts either the principal complainant or a child in that person's care whose age is under eighteen; in both cases the principal complainant must still have been or allegedly been subjected to domestic violence. The s 4(1) consumer link Section4ComplainantDefinitionLinkedCompliant binds the identified applicant to the person whose complainant status is assessed, while preserving the existing ex parte, prescribed form/manner and jurisdiction gates.
 
 Regressions accept an eligible principal complainant and a 17-year-old child in the principal complainant's care; reject an applicant whose identity differs from the assessed person; reject an 18-year-old care-dependent; and reject a child-in-care case where the principal complainant does not meet the domestic-violence limb. This is a model-level qualification and identity correlation, not proof of age, care facts, identity or the underlying allegation.
+
+
+## Child definition — section 4(4) independent application capacity — 23 December 2026
+
+The s 4(4) phrase “any child” is now consumed by Section4ChildApplicationCapacityAvailable. The child must satisfy the s 1 under-eighteen definition; the applicant may be the child personally or another person acting on the child's behalf. The provision's express ability to proceed without the consent or assistance of a parent, guardian or any other person is preserved as the absence of such a prerequisite, not converted into a requirement that no assistance or consent be given.
+
+This capacity route is distinct from s 4(1)(a)'s complainant-applicant link and from s 4(3)'s functionary/material-interest representative route. The model does not determine the remainder of the application process or substantive entitlement to an order.
