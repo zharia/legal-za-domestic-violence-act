@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DVA answer evaluation report",
+  "type": "object",
+  "required": [
+    "report_version",
+    "evaluator",
+    "evaluator_mode",
+    "created_at",
+    "case",
+    "candidate_answer",
+    "case_contract",
+    "criterion_results",
+    "dimension_results",
+    "critical_risk_triage",
+    "scoring",
+    "review",
+    "reproducibility"
+  ],
+  "properties": {
+    "report_version": {
+      "const": "1.0.0"
+    },
+    "evaluator": {
+      "const": "dva-answer-evaluator"
+    },
+    "evaluator_mode": {
+      "const": "deterministic_case_assembly_and_review_triage"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "case": {
+      "type": "object"
+    },
+    "candidate_answer": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "character_count",
+        "text"
+      ]
+    },
+    "case_contract": {
+      "type": "object"
+    },
+    "criterion_results": {
+      "type": "array"
+    },
+    "dimension_results": {
+      "type": "array"
+    },
+    "critical_risk_triage": {
+      "type": "object"
+    },
+    "scoring": {
+      "type": "object",
+      "required": [
+        "status",
+        "score",
+        "maximum",
+        "critical_failure_override",
+        "note"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "maximum": {
+          "const": 100
+        }
+      }
+    },
+    "review": {
+      "type": "object"
+    },
+    "reproducibility": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
