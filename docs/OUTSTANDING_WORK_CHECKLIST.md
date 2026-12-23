@@ -44,6 +44,10 @@ The individual State fee-bearing trigger now requires (1) a service under the Ac
 
 The model now formally separates the literal enacted s 15(2)(c)–(d) references from the actual s 5B subsection operations. It proves the apparent information-provision/s 5B(6) and removal/s 5B(7) mismatches, while confirming s 15(2)(b)/s 5B(1)(b) alignment. No enacted reference was changed and no intended correction was selected. Exact-head full CI passed in [run 51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392), code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`. U-076 remains open pending independent legal interpretation. Source: `source/section-15-exact-gazette-collation.md`.
 
+## Latest verified source-unit increment — section 14 (23 December 2026)
+
+B1 unnumbered candidate `DVA:component:s-14` is validated against Act 116/1998, GG 19537, printed p. 18, effective from 15 Dec 1999. No s 14 amendment operation appears in the mapped A1 instrument corpus. The permissive representation entitlement and party/representative identity link are modelled; the qualification of “legal representative” remains an explicit external interface. Exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed. Source note: `source/section-14-representation-identity-link.md`. AR-071 remains partial pending qualification-source and legal review.
+
 ## Milestone plan audit and active gate — 19 December 2026
 
 **Audit result:** The A–F milestone structure is sound, but execution was not consistently dependency-ordered: substantial B/C/D/E work was added while A1–A3 remained open. That downstream work is retained as partial implementation; it does not satisfy or supersede the source-authority gate. The checklist remains controlling and the programme is not complete.
