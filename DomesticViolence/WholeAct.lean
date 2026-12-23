@@ -439,7 +439,8 @@ theorem section4a_notice_lifecycle_requires_qualified_identified_clerk
     (h : Section4ANoticeLifecycleClerkDefinitionLinkedCompliant link) :
     IsDvaClerkOfCourt link.lifecycle.clerkAdministration.qualification ∧
       link.lifecycle.clerkAdministration.clerkIdentity = link.clerkIdentity := by
-  exact ⟨by rw [h.2.2.1]; exact h.2.1, h.2.2.2⟩
+  rcases h with ⟨_, hQualified, hQualificationSame, hIdentitySame⟩
+  exact ⟨by rw [hQualificationSame]; exact hQualified, hIdentitySame⟩
 
 /-- Sections 5(7)-(8): the clerk's post-service capture, notification,
 complainant service and police-forwarding duties retain the s 1 actor
