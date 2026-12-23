@@ -3623,7 +3623,9 @@ example :
       paragraph := .paragraphA
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨60,true,true,true⟩ } := by
-  decide
+  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+    Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
+    Section17_1_b_to_dPenalty, LegalDateBefore]
 
 /-- Original s 17(1)(b)-(d) had a single two-year maximum. -/
 example :
@@ -3632,7 +3634,9 @@ example :
       paragraph := .paragraphD
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨24,true,true,true⟩ } := by
-  decide
+  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+    Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
+    Section17_1_b_to_dPenalty, LegalDateBefore]
 
 /-- Under amended s 17(1)(a), a second or subsequent conviction carries a
 ten-year maximum; the amended repeat band does not state a combined fine
@@ -3643,7 +3647,9 @@ example :
       paragraph := .paragraphA
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨120,true,true,false⟩ } := by
-  decide
+  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+    Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
+    Section17_1_b_to_dPenalty, LegalDateBefore]
 
 /-- Under amended s 17(1)(b)-(d), a second or subsequent conviction carries
 a four-year maximum, with fine, imprisonment or both. -/
@@ -3653,7 +3659,9 @@ example :
       paragraph := .paragraphC
       convictionHistory := .secondOrSubsequentConviction
       penalty := ⟨48,true,true,true⟩ } := by
-  decide
+  simp [Section17VersionedPenaltyAllowed, Section17OriginalPenaltyForParagraph,
+    Section17AmendedPenaltyForParagraph, Section17_1_aPenalty,
+    Section17_1_b_to_dPenalty, LegalDateBefore]
 
 /-- Original paragraph (d) of the unnumbered s 17 is limited to the s 8(4)(a) affidavit route and
 retains the materiality and wilfulness requirements. -/
