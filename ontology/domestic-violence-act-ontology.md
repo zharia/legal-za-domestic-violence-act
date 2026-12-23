@@ -1022,3 +1022,8 @@ The model distinguishes the mandatory s 6(2A)(a) extension route from the discre
 - **Section 13(1)(c) alternative service:** `Section13AlternativeServiceJudicialLink` requires a supported finding by the court itself that prescribed service cannot be effected whenever an alternative order is made. Exact-head CI [51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028).
 
 - **Section 15(2) mandatory costs:** the costs-order recipient must match the respondent named in the final protection order. Mismatched/missing identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). The four cost heads remain separately conditional on costs being incurred.
+
+
+### Section 10 — variation/set-aside applicant role
+
+The prescribed application role (complainant or respondent) is linked to the s 10(2) merits assessment. The complainant-only free-and-voluntary proviso is applied only to a complainant applicant and cannot be bypassed by a contradictory merits flag. Exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812).
