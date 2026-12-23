@@ -36,6 +36,14 @@ Source note: `source/section-11-versioned-publication-formalisation-2026-12-23.m
 
 **Verified code head:** `9dff84b12aa4c29073d9dd7439a949e35c9211cc`. Exact-head full CI [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) passed, including full module build and executable model inventory.
 
+## Section 13(2) — fee-charged trigger refinement (23 December 2026)
+
+The earlier individual fee-bearing predicate treated an Act service plus lack of means as sufficient, without separately recording whether a fee was charged for that service. The model now adds `serviceFeeCharged` to `Section13ServiceFeeAssistanceFacts` and requires all three conditions—service under the Act, fee charged, and beneficiary lacks means—before State fee-bearing is required. The scheme-level obligation to cover both complainant and respondent classes remains distinct. Regressions cover no service, no fee charged and beneficiary with means. No monetary threshold or administrative means-test procedure is invented.
+
+Primary source: Act 116/1998, GG 19537, printed p. 18. B1 candidate: `DVA:s-13:L1843:2`. Source note: `source/section-13-2-fee-charged-trigger-2026-12-23.md`. B2 AR-070 remains partial pending full source-unit/legal review.
+
+**Verified code head:** `0a2f1202d5525ac32edeace4bbde762234ceafdd`. Exact-head full CI [51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558) passed, including full Lean build and executable model inventory.
+
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
 The current Act 15/2023 model previously represented affidavit and declaration routes but did not constrain the declaration route by its 3 April 2024 commencement date. Added `Section17EffectiveDate`, `LegalDateBefore`, `LegalDateOnOrAfter` and `Section17FalseStatementVersionedOffenceCommitted` in `DomesticViolence/Offences.lean`. The versioned rule covers the Act 14/2021 affidavit-only version from 14 April 2023, then admits the declaration route only from 3 April 2024. Material falsity and wilfulness remain cumulative. The interface expressly does not purport to restate the original pre-14-April-2023 paragraph.
