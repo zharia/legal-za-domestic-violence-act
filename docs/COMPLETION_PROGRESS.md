@@ -4294,3 +4294,16 @@ No new answer route or FAQ was added. The work is limited to query recognition a
 Extended the existing section 8/17 breach route for a first-person account that expressly identifies a no-contact restriction: “My ex keeps contacting me even though the order says no contact.” Added a negative boundary so “My ex keeps contacting me.” alone does not trigger a breach answer. The existing grounded route and its statutory citations are reused; no new route or legal proposition was added.
 
 Commits: `5a8f612936f206627983ecb99199bb6e52023a2a`, `422dff3a2594ce9397a04ecb5219fb34d7c9b02d`, `04e29b0185d9d44ffcbbfba14bdd0cd50492cef4`, `3ee8868bcf808e9f841caaecb0aa5456b3ccf6b0`. Exact-head Pages run [51283684496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283684496) was queued when this note was written; deployment is not claimed until its final result is confirmed. Full details are in [the site progress record](assistant/SITE_PROGRESS_2026-12-23.md).
+
+
+## 23 December 2026 — A5 section 5B service completion and response-clock linkage
+
+The section 5B(2)–(3) model previously represented the five-ordinary-court-day period as running “from service”, but did not require a completed statutory service route before treating the clock as started. The separate service model also omitted an explicit link between the court's satisfaction that prescribed service cannot be effected, the alternative-service order's specified form, and actual completion of that alternative service.
+
+Added DomesticViolence/Section5BServiceTiming.lean and imported it through DomesticViolence.lean. The new Section5BDirectionServed predicate requires an issued direction and either actual prescribed service, or the full alternative route: inability to effect prescribed service as determined by the court, an order specifying the alternative form, and actual alternative service. The service-linked response predicates prevent the default response, extension and cancellation routes from being invoked before that service gate is met. The application wrapper additionally requires an affidavit in the prescribed form and manner.
+
+Regression examples cover direct prescribed service, issued-but-unserved directions, alternative service, absent judicial satisfaction, incomplete alternative service, and missing prescribed-form affidavit applications. This is a bounded A5 semantic refinement; it does not compute ordinary court days or authenticate actual service.
+
+**Commits:** 31a0d01a675c0c91d90de40b799bf243d370d696 (new module), cade344b26903560e7b4fa2f1811b9009d169e52 (aggregate import), 96db058b86610ef7f3250ffc118827ef33066a64 (service regressions), d56d334bbb37a1a8219ceb74698fee6d33c371e4 (prescribed-form affidavit gateway). Exact-head CI is to be checked after the documentation update; no passing result is claimed here.
+
+**Next:** connect this service-completion record to the provider application and decision lifecycle and test that s 5B(11)(a) failure-to-furnish consequences cannot be evaluated against an unstarted response clock.
