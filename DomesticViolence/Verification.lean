@@ -89,8 +89,15 @@ example (f : Section22CommencementFacts)
     ¬ Section22CommencementAuthorised f :=
   section22_no_proclamation_no_authorised_commencement f h
 
-/-- The four Schedule amendments are represented independently. -/
+/-- Four enactments are affected through five separately identified
+Schedule amendment provisions. -/
 example : scheduleAmendments.length = 4 := schedule_amendments_count
+
+example : allScheduleAmendmentTargets.length = 5 :=
+  schedule_amendment_target_inventory_count
+
+example : allScheduleAmendmentTargets.eraseDups.length = 5 :=
+  schedule_amendment_targets_are_distinct
 
 /-- The source's external-law dependencies are enumerated. -/
 example : externalStatuteDependencies.length > 20 := by decide
