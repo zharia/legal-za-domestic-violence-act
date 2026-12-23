@@ -379,7 +379,7 @@ The [Outstanding Work Checklist](docs/OUTSTANDING_WORK_CHECKLIST.md) is the cont
 **Topic 8(4)–(5) refinement:** Form 2 and Form 3 implementation models now distinguish all four permitted submission routes: hand or electronic delivery to a social worker or police official. The statutory s 2A/s 2B trigger models remain canonical. The five-year penalty statement in NI paragraph 8(5)(b) remains explicitly in conflict with Act s 17(4)'s three-month maximum; it is not treated as an amendment to the Act. Exact-head CI for the new code commits is pending.
 
 
-**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. Exact-head CI is pending.
+**Implementation correction:** the initial route refinement did not successfully attach the route field to the Form 2/Form 3 structures, and its first Verification edit contained escaped newline text. Both defects were corrected in code commits `4a7545a45814c89175ad1b20272dfea42e5232d2` and `234ac5dce86006efb2b818c821f0c57afb2368f5`. The current model records the typed route on both implementation records; the four-case inventory is checked in Verification. Exact-head CI passed in [run 51348678237](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51348678237) for code head `1b58ef011673e77f141e7aff381e39823e984d5e`.
 
 
 ## Topic 8(6)–(10) — reception, dispatch and complainant-at-CSC branches
