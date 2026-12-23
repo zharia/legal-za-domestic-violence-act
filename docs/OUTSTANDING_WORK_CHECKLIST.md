@@ -1023,3 +1023,17 @@ The A1 master ledger now expressly rejects a blanket character-by-character redl
 **Regression coverage:** direct prescribed service; issued-but-unserved direction; alternative service with all statutory gates; missing court satisfaction; incomplete alternative service; and absent prescribed-form affidavit application. The existing base predicates remain available as component abstractions; the new linked predicates are the service-aware compliance route.
 
 **Status:** implementation and regressions committed; exact-head CI passed in [run 51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for final documented head `475431e47e4b16b054d8600e7c1d5bb00305bc2a`. This closes only the identified service-to-clock linkage defect. It does not close A5 or U-028. Remaining work includes end-to-end provider application/decision linkage, downstream use of the service-completion gate, service/offence scenario tests, s 5B(4) prescribed-form-and-manner outcome communication, all remaining s 5B subparagraphs, s 5C scenarios, A1/A3 dependencies and independent legal review.
+
+
+## A5 — Section 5B(11)(a) failure-to-furnish consumer link (23 December 2026)
+
+**DVA anchors:** ss 5B(3)(a)–(b), 5B(4), 5B(11)(a), and s 17(3).  
+**Source:** Act 14 of 2021 s 10, GG 45824, printed pp. 34–38; operative 14 April 2023. The offence consequence and actor-specific penalties remain in the existing s 17(3) model.
+
+**Implementation:** the service-linked extension and cancellation predicates now require the relevant request/grant state rather than relying on implication-only predicates that are vacuously true when no application is made. Added Section5BFailureToFurnishAssessment and Section5BFailureToFurnishInTime. The s 5B(11)(a) condition consumes completed service, non-furnishing, a non-cancelled direction and the correct five-day / valid extended ten-day boundary. It projects to the existing Section17ECSPOffenceFacts branch for failure to provide required information in time; provider and employee actor alternatives remain distinct.
+
+**Regressions:** day five, day six without extension, day ten with valid extension, day eleven after valid extension, invalid nominal extension, court-cancelled direction and information actually furnished.
+
+**Status:** code committed in b6620db6d7dd026efb75788c45def36cf5605041; aggregate Lean build passed. The exact-head executable inventory in [workflow 51315251205](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315251205) remained in progress at the time of this update. The preceding attempt [51315028626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51315028626) failed in Verification compilation because of an incorrect cancellation tuple projection; corrected in b6620db. Do not mark this increment verified until the final exact-head workflow succeeds.
+
+**Residual:** service-to-offence link does not yet correlate the cancellation decision to the exact provider application/direction record; ordinary court days remain externally supplied; the other s 5B(11)(b)–(d) offence branches need equivalent source-to-consumer scenario audits.
