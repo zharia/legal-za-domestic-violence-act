@@ -1606,3 +1606,11 @@ The two external statutory requirements remain evidence inputs; this link does n
 | s 1(1) “social worker” / “member of the South African Police Service”; s 2A(2)(a)(ii), s 2B(1), s 2B(2)(c) | Act 14 of 2021 s 4, GG 45824 printed pp. 18 and 20; `SocialWorkerQualification` / `IsDvaSocialWorker`, `SAPSMemberQualification` / `IsDvaSAPSMember` in `Definitions.lean`; `ReportRecipientQualification`, `ReportRecipientDefinitionLink`, `Section2ARecipientDefinitionLinkedCompliant` and `Section2BRecipientDefinitionLinkedCompliant` in `Reporting.lean`. | The recipient tag and qualification constructor must match; the qualification identity must equal the optional identity recorded on the report facts. Missing identity cannot pass the linked predicate. Positive and negative tests cover both recipient classes, wrong class, unqualified status and identity mismatch. Exact-head CI passed in run 51327129600. |
 
 The section 2A functionary reporting duty and section 2B residual adult-reporting duty remain distinct. The linked wrappers add recipient qualification without changing either base predicate. Model identity tokens do not authenticate real-world identity or prove actual registration/membership.
+
+## Section 1 SAPS member → section 8(6) warrant recipient — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / evidence boundary |
+|---|---|---|
+| s 1(1) “member of the South African Police Service”; s 8(6) | Act 14 of 2021 s 14(c), GG 45824 printed pp. 48–50; effective 14 April 2023. `SAPSMemberQualification` / `IsDvaSAPSMember` in `Definitions.lean`; `Section8ComplainantInformationFacts`, `Section8SAPSMemberDefinitionLink` and `Section8SAPSMemberDefinitionLinkedCompliant` in `ProtectionOrders.lean`. | Where the warrant is handed to a SAPS member, the qualification must satisfy the section 1/SAPS Act route and match the handover identity. The gate does not depend on whether a simultaneous charge is applicable. Regressions reject unqualified member, identity mismatch and missing identity; the no-handover boundary passes. Exact-head CI passed in run 51328278670. |
+
+The link is confined to the s 8(6) recipient of the warrant. The s 8(4) arrest/notice and s 8(5) harm-assessment actors, s 9 seizure actor and other member-of-SAPS references remain separate A5 consumers.
