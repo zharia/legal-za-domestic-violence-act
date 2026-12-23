@@ -112,7 +112,7 @@ example (f : Section5BServiceLinkedResponse)
   · intro h
     exact hNoPrescribedApplication h.2.2.1
   · intro h
-    exact hNoPrescribedApplication h.2.2.2.1
+    exact hNoPrescribedApplication h.2.2.1
 
 /-- Test fixture: a direction has been issued and actually served in the
 prescribed manner. -/
