@@ -46,4 +46,4 @@ The primary source confirms the s 17 substitution and commencement. These B1 IDs
 
 ## 5. Verification
 
-Exact-head full CI is pending for the new code and regressions. Do not treat an earlier build of the unversioned model as verification of this temporal increment.
+**Verified code head:** `9dff84b12aa4c29073d9dd7439a949e35c9211cc`. Exact-head full CI [run 51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) passed, including pinned Lean toolchain, full module build, proof-hole scan and executable model inventory. The preceding failed run `51438006504` exposed only stale Verification theorem arguments after the proof interface was narrowed; those arguments were corrected before the successful exact-head run.
