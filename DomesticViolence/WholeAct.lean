@@ -434,7 +434,7 @@ theorem section2a_care_giver_functionary_requires_statutory_qualification
     (h : Section2AFunctionaryCareGiverDefinitionLinkedCompliant link)
     (hRoute : link.functionaryLink.qualification.careGiver) :
     IsDvaCareGiver link.careGiver :=
-  h.2 hRoute
+  (h.2 hRoute).2
 
 
 /-- Section 4(3): where the representative applicant relies on being a
