@@ -10,7 +10,7 @@
 
 Added `Section10OutcomeNoticeRecipientLink` and `Section10OutcomeNoticeRecipientsLinkedCompliant` to `DomesticViolence/ProceedingsAndCosts.lean`. When a protection order is varied or set aside, the clerk's notices must be addressed to the complainant and respondent who are parties to that order; substituted recipients are rejected independently for each party. The duty remains conditional on the variation/set-aside outcome. Positive projection and negative mismatch theorems are included in the module.
 
-Source note: `source/section-10-3-outcome-notice-recipient-link-2026-12-23.md`. B1 candidate source locator: `DVA:s-10:L1759:3`; exact hierarchy and primary-source version validation remain open. B2 AR-065 is marked partial. Code head: `cd2baa27e043281ff80f16e034dffe37adf6cd67`; exact-head CI [51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) was in progress when this entry was written. Do not treat the increment as verified until the run succeeds.
+Source note: `source/section-10-3-outcome-notice-recipient-link-2026-12-23.md`. B1 candidate source locator: `DVA:s-10:L1759:3`; exact hierarchy and primary-source version validation remain open. B2 AR-065 is marked partial. Code head: `cd2baa27e043281ff80f16e034dffe37adf6cd67`; exact-head full CI [51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) passed, including executable model inventory.
 
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
