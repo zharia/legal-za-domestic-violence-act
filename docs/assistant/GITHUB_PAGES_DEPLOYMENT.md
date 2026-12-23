@@ -76,7 +76,7 @@ The initial three-provision preview was an interim implementation and was not ad
 
 ## Full-Act comparison corpus integration — 22 December 2026
 
-The site build now defaults to `assistant/corpus/seed/dva-full-act-comparison.json`, containing 41 searchable provision-version units: enactment particulars/long title, preamble, arrangement of sections, all numbered sections in the 3 April 2024 SAFLII comparison (including inserted sections), and the Schedule. Sections 2A, 2B and 3A retain their separately source-collated enacted wording and commencement records; 20 units remain comparison-only records; 11 insertion records, 7 substitution records and 3 original-enactment subsections now carry separate source-linked version and commencement data where established.
+The site build now defaults to `assistant/corpus/seed/dva-full-act-comparison.json`, containing 42 searchable provision-version units: enactment particulars/long title, preamble, arrangement of sections, all numbered sections in the 3 April 2024 SAFLII comparison (including inserted sections), and the Schedule. Sections 2A, 2B and 3A retain their separately source-collated enacted wording and commencement records; 19 units remain comparison-only records; 11 insertion records, 8 substitution records and 4 original-enactment subsections now carry separate source-linked version and commencement data where established.
 
 The UI no longer describes the preview as a three-provision tranche. Initial load lists the Act units; a zero-hit message says that no lexical match was found in the indexed Act corpus. The production-clearance message remains visible but does not disable search.
 
