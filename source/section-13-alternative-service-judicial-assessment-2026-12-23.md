@@ -18,14 +18,15 @@ The existing `Section13AlternativeServicePermitted` predicate already required t
 - the decision-maker;
 - the determination that prescribed service cannot be effected.
 
-Its `CourtDetermined` predicate requires a court decision, the relevant determination and a supported evidence basis (source identified, facts available at decision and relevant factors considered). It does not invent a closed statutory checklist or make reasons-recorded a mandatory statutory limb.
+Its `CourtDetermined` predicate requires a court decision, the relevant determination and a supported evidence basis (source identified, facts available at decision and relevant factors considered). The linked order also requires the decision-maker to satisfy the section 1 definition of “court” through `IsDvaCourt`. It does not invent a closed statutory checklist or make reasons-recorded a mandatory statutory limb.
 
 `Section13AlternativeServiceJudiciallyLinkedPermitted` composes this assessment with the existing statutory order predicate. The assessment is required only if the court actually orders alternative service.
 
 ## 3. Regressions
 
-- Positive: a court-supported finding permits a specified alternative form/manner.
+- Positive: a qualified Magistrates' Court's supported finding permits a specified alternative form/manner.
 - Negative: an applicant's finding cannot substitute for the court's satisfaction.
+- Negative: a non-Magistrates' Court cannot exercise the DVA alternative-service power.
 - Negative: a bare conclusion with no supported evidence basis is rejected.
 - Boundary: where no alternative order is made, no assessment is fabricated.
 
