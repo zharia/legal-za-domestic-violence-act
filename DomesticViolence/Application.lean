@@ -33,6 +33,29 @@ def Section4ApplicationPermitted (f : Section4ApplicationFacts) : Prop :=
   f.applicantIsComplainant ∧ f.exParte ∧ f.prescribedForm ∧
     f.prescribedManner ∧ f.courtHasJurisdiction
 
+/-- Section 4(1) uses the defined section 1 class "complainant". This
+link keeps the ordinary filing conditions intact and requires the identified
+applicant to be the person whose statutory complainant status is assessed.
+The child-in-care extension is handled by ComplainantDefinitionAssessment,
+not by treating every child as a complainant. -/
+structure Section4ComplainantDefinitionLink where
+  application : Section4ApplicationFacts
+  applicantIdentity : Person
+  complainantAssessment : ComplainantDefinitionAssessment
+
+def Section4ComplainantDefinitionLinkedCompliant
+    (link : Section4ComplainantDefinitionLink) : Prop :=
+  Section4ApplicationPermitted link.application ∧
+    link.applicantIdentity = link.complainantAssessment.person ∧
+    link.complainantAssessment.Qualifies
+
+theorem section4_application_applicant_meets_complainant_definition
+    (link : Section4ComplainantDefinitionLink)
+    (h : Section4ComplainantDefinitionLinkedCompliant link) :
+    link.applicantIdentity = link.complainantAssessment.person ∧
+      link.complainantAssessment.Qualifies := h.2
+
+
 theorem section4_application_requires_ex_parte_and_prescribed_process
     (f : Section4ApplicationFacts) (h : Section4ApplicationPermitted f) :
     f.exParte ∧ f.prescribedForm ∧ f.prescribedManner := by
