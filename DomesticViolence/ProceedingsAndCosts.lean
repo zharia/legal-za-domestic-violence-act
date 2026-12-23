@@ -529,7 +529,6 @@ def Section11VersionedCourtRestrictionLinkedPermitted
 
 theorem section11_original_direction_requires_further_information
     (f : Section11VersionedPublicationFacts)
-    (hDate : f.publicationDate = ⟨2023,4,13⟩)
     (hDirection : f.courtDirectionProhibitsInformation)
     (hFurther : f.informationIsFurtherToIdentityProhibition)
     (hInterests : f.interestsOfJustice)
@@ -544,21 +543,16 @@ theorem section11_original_direction_does_not_reach_nonfurther_information
     (f : Section11VersionedPublicationFacts)
     (hDate : f.publicationDate = ⟨2023,4,13⟩)
     (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
-    (hDirection : f.courtDirectionProhibitsInformation)
-    (hInterests : f.interestsOfJustice)
-    (hPublication : f.publicationOccurs)
-    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
-    (hNotExempt : ¬ (f.bonaFideLawReport ∧
-      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition) :
     ¬ Section11VersionedPublicationProhibited f := by
   have hBefore : Section11DateBefore f.publicationDate ⟨2023,4,14⟩ := by
     unfold Section11DateBefore
     rw [hDate]
     decide
   intro h
-  rcases h with hIdentity | hDirection
+  rcases h with hIdentity | hRule
   · exact hNoIdentity hIdentity
-  · rcases hDirection.2.2.2.2 with hNotBefore | hFurther
+  · rcases hRule.2.2.2.2 with hNotBefore | hFurther
     · exact False.elim (hNotBefore hBefore)
     · exact hNotFurther hFurther
 
@@ -568,7 +562,6 @@ theorem section11_amended_direction_covers_nonfurther_information
     (hDirection : f.courtDirectionProhibitsInformation)
     (hInterests : f.interestsOfJustice)
     (hPublication : f.publicationOccurs)
-    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
     (hNotExempt : ¬ (f.bonaFideLawReport ∧
       ¬ f.lawReportIdentifiesPartyOrWitness)) :
     Section11VersionedPublicationProhibited f := by
@@ -591,7 +584,7 @@ theorem section11_bona_fide_nonidentifying_law_report_exception_preserved
   intro h
   rcases h with hIdentity | hDirection
   · exact hNoIdentity hIdentity
-  · exact hDirection.2.2.2.2.1 ⟨hBonaFide, hNoIdentities⟩
+  · exact hDirection.2.2.2.1 ⟨hBonaFide, hNoIdentities⟩
 
 theorem section11_versioned_direction_requires_interests_of_justice
     (f : Section11VersionedPublicationFacts)
