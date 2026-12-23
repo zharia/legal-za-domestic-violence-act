@@ -2670,7 +2670,7 @@ good cause and the complainant voluntariness proviso applied; the later
 material-change and proper-service conditions are not imported backwards. -/
 example (f : Section10VersionedMeritsFacts)
     (hDate : f.conductDate = ⟨2023,4,13⟩)
-    (hGoodCause : f.goodCauseShown)
+    (hGoodCause : f.goodCauseAssessment.CourtDetermined)
     (hVoluntary :
       f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
     (hGrant : f.courtGrantsVariationOrSetAside) :
@@ -2682,7 +2682,7 @@ example (f : Section10VersionedMeritsFacts)
 good cause and proper service cumulatively. -/
 example (f : Section10VersionedMeritsFacts)
     (hDate : f.conductDate = ⟨2023,4,14⟩)
-    (hGoodCause : f.goodCauseShown)
+    (hGoodCause : f.goodCauseAssessment.CourtDetermined)
     (hMaterialChange : f.materialChangeSinceOriginalOrder)
     (hProperService : f.properServiceOnRespondent)
     (hVoluntary :
