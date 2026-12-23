@@ -15869,7 +15869,7 @@ example (f : Section18SAPSNonComplianceFacts)
 example (f : Section18SAPSNonComplianceFacts)
     (h : Section18SAPSNonComplianceCompliant f)
     (hMember : f.memberIsSAPS)
-    (hAlleged : f.allegedFailure)
+    (hAlleged : f.allegedFailureOfActObligation ∨ f.allegedFailureOfNationalInstruction)
     (hNoDirection : ¬ f.secretariatDirectedOtherwise) :
     f.disciplinaryProceedingsInstituted :=
   (section18_4_alleged_failure_requires_discipline_unless_secretariat_directs_otherwise
@@ -15897,7 +15897,8 @@ def section18TestSAPSFailureIdentityLink : Section18SAPSFailureIdentityLink :=
       failureOfNationalInstruction := False
       failureReportedToSAPS := True
       secretariatInformedImmediately := True
-      allegedFailure := True
+      allegedFailureOfActObligation := True
+      allegedFailureOfNationalInstruction := False
       secretariatDirectedOtherwise := False
       disciplinaryProceedingsInstituted := True }
     memberIdentity := 180
@@ -15943,13 +15944,12 @@ example (link : Section18SAPSFailureIdentityLink)
 example (link : Section18SAPSFailureIdentityLink)
     (h : Section18SAPSFailureIdentityLinkedCompliant link)
     (hMember : link.facts.memberIsSAPS)
-    (hAlleged : link.facts.allegedFailure)
-    (hObligation : link.facts.failureOfActObligation ∨
-      link.facts.failureOfNationalInstruction)
+    (hAlleged : link.facts.allegedFailureOfActObligation ∨
+      link.facts.allegedFailureOfNationalInstruction)
     (hMismatch : link.failureIdentity ≠ link.disciplinaryFailureIdentity) :
     False :=
   section18_4_rejects_wrong_disciplinary_failure
-    link h hMember hAlleged hObligation hMismatch
+    link h hMember hAlleged hMismatch
 
 example : Section18SubmissionOfficeMatches
     .nationalInstructions .nationalCommissionerOfSAPS := by
