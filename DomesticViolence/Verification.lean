@@ -14594,4 +14594,100 @@ example (f : Section18AClerkDirectiveFacts)
   intro h
   exact hNoDiscipline (section18a_directives_require_disciplinary_steps f h)
 
+
+/- Sections 2A(3) and 2B(3): report-specific protection identity regressions. -/
+
+example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
+    (hReportId : report.reportIdentity = some 101)
+    (hProtectionId : protection.reportIdentity = some 101)
+    (hReporterId : report.reporterIdentity = some 7)
+    (hProtectionReporterId : protection.reporterIdentity = some 7)
+    (hCompleted : report.reportCompletedWithoutDelay)
+    (hMade : protection.reportMade) :
+    Section2AReportingProtectionLinked ⟨report, protection⟩ := by
+  refine ⟨⟨101, hReportId, hProtectionId⟩, ?_, ?_⟩
+  · exact ⟨7, hReporterId, hProtectionReporterId⟩
+  · exact fun _ => hMade
+
+example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
+    (hReportId : report.reportIdentity = some 101)
+    (hProtectionId : protection.reportIdentity = some 102) :
+    ¬ Section2AReportingProtectionLinked ⟨report, protection⟩ := by
+  intro h
+  rcases h.1 with ⟨identity, hReport, hProtection⟩
+  have hDifferent : (some 101 : Option Nat) = some 102 := by
+    calc
+      some 101 = report.reportIdentity := hReportId.symm
+      _ = some identity := hReport
+      _ = protection.reportIdentity := hProtection.symm
+      _ = some 102 := hProtectionId
+  cases hDifferent
+
+example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
+    (hNoReporterId : report.reporterIdentity = none) :
+    ¬ Section2AReportingProtectionLinked ⟨report, protection⟩ := by
+  intro h
+  rcases h.2.1 with ⟨identity, hReport, _⟩
+  rw [hNoReporterId] at hReport
+  cases hReport
+
+example (link : Section2AReportingProtectionLink)
+    (hLinked : Section2AReportingProtectionLinked link)
+    (hCompleted : link.reportFacts.reportCompletedWithoutDelay) :
+    link.protectionFacts.reportMade :=
+  section2a_completed_report_is_protected_report link hLinked hCompleted
+
+example (link : Section2AReportingProtectionLink)
+    (hLinked : Section2AReportingProtectionLinked link)
+    (hGoodFaith : GoodFaithReportingImmunity link.protectionFacts) :
+    Section2AReportingProtectionImmunity link :=
+  ⟨hLinked, hGoodFaith⟩
+
+example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
+    (hReportId : report.reportIdentity = some 201)
+    (hProtectionId : protection.reportIdentity = some 201)
+    (hReporterId : report.reporterIdentity = some 9)
+    (hProtectionReporterId : protection.reporterIdentity = some 9)
+    (hTimely : report.reportMadeAsSoonAsPossible)
+    (hMade : protection.reportMade) :
+    Section2BReportingProtectionLinked ⟨report, protection⟩ := by
+  refine ⟨⟨201, hReportId, hProtectionId⟩, ?_, ?_⟩
+  · exact ⟨9, hReporterId, hProtectionReporterId⟩
+  · exact fun _ => hMade
+
+example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
+    (hReportId : report.reportIdentity = some 201)
+    (hProtectionId : protection.reportIdentity = some 202) :
+    ¬ Section2BReportingProtectionLinked ⟨report, protection⟩ := by
+  intro h
+  rcases h.1 with ⟨identity, hReport, hProtection⟩
+  have hDifferent : (some 201 : Option Nat) = some 202 := by
+    calc
+      some 201 = report.reportIdentity := hReportId.symm
+      _ = some identity := hReport
+      _ = protection.reportIdentity := hProtection.symm
+      _ = some 202 := hProtectionId
+  cases hDifferent
+
+example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
+    (hNoReporterId : report.reporterIdentity = none) :
+    ¬ Section2BReportingProtectionLinked ⟨report, protection⟩ := by
+  intro h
+  rcases h.2.1 with ⟨identity, hReport, _⟩
+  rw [hNoReporterId] at hReport
+  cases hReport
+
+example (link : Section2BReportingProtectionLink)
+    (hLinked : Section2BReportingProtectionLinked link)
+    (hTimely : link.reportFacts.reportMadeAsSoonAsPossible) :
+    link.protectionFacts.reportMade :=
+  section2b_timely_report_is_protected_report link hLinked hTimely
+
+example (link : Section2BReportingProtectionLink)
+    (hLinked : Section2BReportingProtectionLinked link)
+    (hGoodFaith : GoodFaithReportingImmunity link.protectionFacts) :
+    Section2BReportingProtectionImmunity link :=
+  ⟨hLinked, hGoodFaith⟩
+
+
 end DomesticViolenceAct
