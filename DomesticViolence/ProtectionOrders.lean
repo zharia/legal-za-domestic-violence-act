@@ -68,25 +68,6 @@ def Section7ResidenceDefinitionLinkedCompliant
          Section7ComplainantResidenceDefinitionLinked link
      | _ => True)
 
-theorem section7_shared_residence_prohibition_requires_defined_shared_place
-    (link : Section7ResidenceDefinitionLink)
-    (h : Section7ResidenceDefinitionLinkedCompliant link)
-    (hShared : link.facts.prohibition = .enteringSharedResidence ∨
-      link.facts.prohibition = .enteringSpecifiedPartOfSharedResidence) :
-    Section7SharedResidenceDefinitionLinked link := by
-  cases hProhibition : link.facts.prohibition <;>
-    simp [Section7ResidenceDefinitionLinkedCompliant, hProhibition] at h ⊢
-  · exact h.2
-  · exact h.2
-
-theorem section7_complainant_residence_prohibition_requires_defined_place
-    (link : Section7ResidenceDefinitionLink)
-    (h : Section7ResidenceDefinitionLinkedCompliant link)
-    (hComplainant : link.facts.prohibition = .enteringComplainantResidence) :
-    Section7ComplainantResidenceDefinitionLinked link := by
-  simp [Section7ResidenceDefinitionLinkedCompliant, hComplainant] at h
-  exact h.2
-
 /-- The two distinct communication objects named by s 7(1)(gA):
 an electronic communication, or a non-electronic communication made
 available under the order. The second route consumes the DVA's general
