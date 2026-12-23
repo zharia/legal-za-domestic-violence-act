@@ -105,8 +105,10 @@ structure Section11AttendanceFacts where
 
 def Section11SupportAttendancePermitted (f : Section11AttendanceFacts) : Prop :=
   match f.attendeeSupportFor with
-  | some .complainant => f.complainantSupportPersons ≤ 3
-  | some .respondent => f.respondentSupportPersons ≤ 3
+  | some .complainant => 1 ≤ f.complainantSupportPersons ∧
+      f.complainantSupportPersons ≤ 3
+  | some .respondent => 1 ≤ f.respondentSupportPersons ∧
+      f.respondentSupportPersons ≤ 3
   | none => False
 
 def Section11AttendancePermitted (f : Section11AttendanceFacts) : Prop :=
