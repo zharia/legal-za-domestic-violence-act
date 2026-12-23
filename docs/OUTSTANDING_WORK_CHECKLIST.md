@@ -1623,3 +1623,8 @@ The section 14 and section 15(1) entries above were written while CI was pending
 ## Latest verified increment — section 18(2) DPP consultation coverage (23 December 2026)
 
 `Section18DPPConsultationCoverage` and `Section18PolicyDirectiveCompleteConsultationLink` now require consultation with every identity in a nonempty, source-backed complete DPP set, while preserving the Minister definition/identity link. Positive full coverage, omitted-DPP rejection and incomplete-set-evidence rejection passed exact-head full CI [51448206935](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448206935), code head `0af33fa5fd243317a9c0ea7da7128e75e4150898`. Source note: `source/section-18-2-dpp-consultation-coverage-2026-12-23.md`. The officeholder set remains an external evidence input; no fixed DPP count is encoded.
+
+
+## Latest verified increment — section 18(3) instruction identity and member qualification (23 December 2026)
+
+`Section18NationalInstructionIdentityLink` now binds the same National Commissioner, issued/Gazette-published/applied instruction, and qualified SAPS member. Regressions cover positive identity continuity, substituted instruction, substituted issuer, unqualified member and no-applicable-instruction boundary. Exact-head full CI [51448795951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448795951) passed for code head `419145be4233532564f57ada8ff14fe32dddeb9f`. Source note: `source/section-18-3-national-instruction-identity-link-2026-12-23.md`. National Instruction 7/1999 and revisions remain unformalised at instrument level.
