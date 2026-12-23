@@ -9185,6 +9185,63 @@ example : Section19VersionedRegulationProcedureCompliant
   simp [Section19VersionedRegulationProcedureCompliant,
     section19TestAmendedProcedure, LegalDateBefore]
 
+
+def section19TestFullAmendedRegulationLink :
+    Section19FullRegulationComplianceLink :=
+  { scope := section19TestAmendedWitnessPower
+    procedure := section19TestAmendedProcedure }
+
+example : Section19FullRegulationCompliant
+    section19TestFullAmendedRegulationLink := by
+  simp [Section19FullRegulationCompliant,
+    Section19VersionedRegulationScopeWithinPower,
+    Section19SubstitutedRegulationSubjectWithinPower,
+    Section19FinancialAssistanceWithinPower,
+    Section19VersionedRegulationProcedureCompliant,
+    section19TestFullAmendedRegulationLink,
+    section19TestAmendedWitnessPower,
+    section19TestAmendedProcedure,
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
+
+example : ¬ Section19FullRegulationCompliant
+    { section19TestFullAmendedRegulationLink with
+      procedure := {
+        section19TestAmendedProcedure with
+        regulationDate := ⟨2023,4,13⟩ } } := by
+  simp [Section19FullRegulationCompliant,
+    Section19VersionedRegulationScopeWithinPower,
+    Section19SubstitutedRegulationSubjectWithinPower,
+    Section19FinancialAssistanceWithinPower,
+    Section19VersionedRegulationProcedureCompliant,
+    section19TestFullAmendedRegulationLink,
+    section19TestAmendedWitnessPower,
+    section19TestAmendedProcedure,
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
+
+/-- Each statutory legal-aid recipient class is represented without
+restricting disability, older-person or child recipients to complainants. -/
+example : Section19LegalAidWithinPower
+    { section19TestChildLegalAid with recipient := .complainant } := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : Section19LegalAidWithinPower
+    { section19TestChildLegalAid with recipient := .respondent } := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : Section19LegalAidWithinPower
+    { section19TestChildLegalAid with recipient := .personWithDisability } := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : Section19LegalAidWithinPower
+    { section19TestChildLegalAid with recipient := .olderPerson } := by
+  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+
+example : Section19FinancialAssistanceWithinPower
+    { section19TestComplainantFinancialAssistance with
+      recipient := .respondentWithoutMeans } := by
+  simp [Section19FinancialAssistanceWithinPower,
+    section19TestComplainantFinancialAssistance]
+
 example : ¬ Section19VersionedRegulationProcedureCompliant
     { section19TestAmendedProcedure with
       submittedToParliamentBeforeGazettePublication := False } := by
