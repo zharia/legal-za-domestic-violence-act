@@ -79,6 +79,21 @@
       "repository_evidence_path": "source/sections-19-19a-exact-gazette-collation.md",
       "locator": "Printed folio 62, Act 14 of 2021 section 26; DVA section 19A insertion and section 28(2) publication commencement.",
       "notes": "Provision-specific source record. The bounded collation reports that the Gazette text layer was checked and the inserted wording matches the working transcription. It expressly records that printed-page image inspection was not freshly performed in that tranche; this record does not claim image-level verification."
+    },
+    {
+      "id": "DVA-AA-14-2021-S12",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 12 insertion of DVA section 6A",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 12",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_located",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/act14-2021-sections-9-to-18-amendment-audit.md; source/section-6a-commencement-audit-2026-12-19.md",
+      "locator": "Act 14 of 2021 section 12 inserts DVA section 6A; Proclamation R.117 of 2023 expressly excludes section 6A from the 14 April 2023 commencement.",
+      "notes": "This source record establishes the identified amending operation and the express commencement exception. The provision wording in the site seed remains a secondary consolidated transcription; this record does not claim a complete provision-specific Gazette text collation. No later commencement proclamation was located in the bounded official-source review."
     }
   ],
   "provisions": [
@@ -658,7 +673,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s6A-comparison-2024-04-03",
+      "id": "DVA-116-1998-s6A-v2022-01-28-enacted-not-commenced",
       "logical_id": "DVA-116-1998-s6A",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -666,16 +681,16 @@
       ],
       "heading": "6A. Integrated electronic repository for domestic violence protection orders",
       "provision_kind": "section",
-      "text": "(1)   The Director-General must develop, establish and maintain the integrated electronic repository  \nfor domestic violence protection orders.  \n\n(2)  \n(a)   The Director-General must appoint or designate a fit and proper person, with due regard  \nto their relevant expertise, experience, conscientiousness and integrity, as administrator  \nof the integrated electronic repository.  \n\n(b)   The administrator of the integrated electronic repository—  \n\n(i)     must carry out the administrative duties relating to the functioning of the integrated  \nelectronic repository;  \n\n(ii)    must manage, and exercise administrative control over the integrated electronic  \nrepository;  \n\n(iii)   must ensure compliance with any directive issued in terms of subsection (3); and  \n\n(iv)    is, for purposes of the exercise of the powers, performance of the functions and  \ncarrying out of the duties conferred upon, assigned to or imposed upon them under  \nthis Act, accountable to the Director-General.  \n\n(3)   In achieving the objectives contemplated in subsection (1), the Director-General must, in  \nconsultation with the administrator of the integrated electronic repository and the Information  \nRegulator established in terms of section 39 of the Protection of Personal Information Act, 2013  \n(Act No. 4 of 2013), issue directives to provide for—  \n\n(a)   the functional requirements of the integrated electronic repository;  \n\n(b)   the technical specifications for the integrated electronic repository;  \n\n(c)   the specifications for the interface between the integrated electronic repository and any  \nauthorised party interfacing with the integrated electronic repository;  \n\n(d)   the persons or categories or class of persons who will be authorised to access documents  \nor any other electronic records contained in the integrated electronic repository;  \n\n(e)   the standards governing the information security of the integrated electronic repository;  \n\n(f)   the operation of the integrated electronic repository;  \n\n(g)   the processing of information using the integrated electronic repository;  \n\n(h)   the secure retention and subsequent production of documents or any other electronic  \nrecords, which may be required for purposes of this Act, and which must be complied with  \nby persons interacting with the integrated electronic repository;  \n\n(i)   the capturing of documents in the integrated electronic repository; and  \n\n(j)   any other matter which may be necessary or expedient to prescribe in order to achieve or  \npromote the objects of the integrated electronic repository.  \n> [S 6A inserted by s 12 of Act 14 of 2021 with effect from 14 April 2023.]\n> [Date of commencement of s 6A: To be proclaimed.]",
+      "text": "(1)   The Director-General must develop, establish and maintain the integrated electronic repository  \nfor domestic violence protection orders.  \n\n(2)  \n(a)   The Director-General must appoint or designate a fit and proper person, with due regard  \nto their relevant expertise, experience, conscientiousness and integrity, as administrator  \nof the integrated electronic repository.  \n\n(b)   The administrator of the integrated electronic repository—  \n\n(i)     must carry out the administrative duties relating to the functioning of the integrated  \nelectronic repository;  \n\n(ii)    must manage, and exercise administrative control over the integrated electronic  \nrepository;  \n\n(iii)   must ensure compliance with any directive issued in terms of subsection (3); and  \n\n(iv)    is, for purposes of the exercise of the powers, performance of the functions and  \ncarrying out of the duties conferred upon, assigned to or imposed upon them under  \nthis Act, accountable to the Director-General.  \n\n(3)   In achieving the objectives contemplated in subsection (1), the Director-General must, in  \nconsultation with the administrator of the integrated electronic repository and the Information  \nRegulator established in terms of section 39 of the Protection of Personal Information Act, 2013  \n(Act No. 4 of 2013), issue directives to provide for—  \n\n(a)   the functional requirements of the integrated electronic repository;  \n\n(b)   the technical specifications for the integrated electronic repository;  \n\n(c)   the specifications for the interface between the integrated electronic repository and any  \nauthorised party interfacing with the integrated electronic repository;  \n\n(d)   the persons or categories or class of persons who will be authorised to access documents  \nor any other electronic records contained in the integrated electronic repository;  \n\n(e)   the standards governing the information security of the integrated electronic repository;  \n\n(f)   the operation of the integrated electronic repository;  \n\n(g)   the processing of information using the integrated electronic repository;  \n\n(h)   the secure retention and subsequent production of documents or any other electronic  \nrecords, which may be required for purposes of this Act, and which must be complied with  \nby persons interacting with the integrated electronic repository;  \n\n(i)   the capturing of documents in the integrated electronic repository; and  \n\n(j)   any other matter which may be necessary or expedient to prescribe in order to achieve or  \npromote the objects of the integrated electronic repository.  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S12",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 6A. Integrated electronic repository for domestic violence protection orders",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 12 inserts DVA section 6A. Proclamation R.117 of 2023 expressly excepts section 6A; no operative commencement date is established by the evidence recorded here.",
+      "repository_evidence_path": "source/act14-2021-sections-9-to-18-amendment-audit.md; source/section-6a-commencement-audit-2026-12-19.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021-S12",
         "effective_from": null,
         "effective_from_status": "unknown"
       },
@@ -684,13 +699,15 @@
         "effective_from_status": "unknown",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "Section 6A was inserted by Act 14 of 2021 section 12, but Proclamation R.117 of 2023 expressly excluded it from the 14 April 2023 commencement. No later commencement proclamation was located in the bounded official-source review. The provision is enacted but not treated as operative; this is not proof that no later proclamation exists."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The site text remains transcribed from the 3 April 2024 secondary consolidation; a provision-specific exact Gazette text collation is not yet recorded.",
+        "Act 14 of 2021 section 12 is the identified insertion authority; Proclamation R.117 of 2023 expressly excludes section 6A from its general commencement.",
+        "A bounded official-source review did not locate a later commencement proclamation; this negative search is not proof that none exists.",
+        "Do not infer commencement from repository development, administrator recruitment or other implementation milestones.",
+        "Independent South African legal review has not been performed."
       ]
     },
     {
