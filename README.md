@@ -563,3 +563,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **B2 crosswalk progress:** exact declaration/proof mappings now cover AR-001–AR-074 of the 93 ActRule catalogue entries. AR-004/006 remain partial; AR-075–AR-093 and the B1 exact source-unit join remain open. The s 17(4) offence identity link passed exact-head CI [51400283767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51400283767). See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
+
+
+**New verified models:** s 18(3)–(5) national instructions, SAPS accountability and parliamentary reporting, plus s 18A clerk-directive lifecycle, are now modelled and exact-head CI-verified (runs [51402859086](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51402859086) and [51403008586](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51403008586)). See [s 18(3)–(5) formalisation](source/sections-18-3-to-5-formalisation-2026-12-23.md) and [s 18A formalisation](source/section-18a-act-level-formalisation-2026-12-23.md).
