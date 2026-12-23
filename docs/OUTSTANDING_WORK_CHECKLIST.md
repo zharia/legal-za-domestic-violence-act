@@ -1334,3 +1334,16 @@ Regressions cover family, household and court-assessed close-relationship routes
 Source: source/section-1-related-person-definition-section-9-seizure-link.md and source/section-9-exact-gazette-collation.md.
 
 **Status:** verified. Code head `1a46510fc3649ffbe533904eeb97f596ba039a4f`; exact-head CI passed in [run 51382450022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51382450022), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; section 8(5) related-person use, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+
+
+### A5 — Section 1 related person definition → section 8(5)(a), (d) breach assessment — 23 December 2026
+
+DVA anchors: s 1(1), "related person"; s 8(5)(a), (d), substituted by Act 14 of 2021 s 14(c), GG 45824 printed pp. 48–50; effective 14 April 2023 under Proclamation R.117 of 2023.
+
+The section 8(5) assessment model used generic risk/prior-harm consideration fields and did not distinguish the complainant from a related-person target. Extended the canonical Section8BreachSAPSMemberDefinitionLink with separate related-person assertion/evidence pairs for s 8(5)(a) risk and s 8(5)(d) prior harm. Each supplied target must satisfy the section 1 definition relative to the same complainant and align with the corresponding consideration field. The complainant-only route remains available without related-person evidence.
+
+Regressions accept family-member risk and household-member prior-harm routes; reject missing evidence, wrong complainant and a target satisfying no statutory related-person route; and preserve the no-related-person boundary.
+
+Source: source/section-1-related-person-definition-section-8-breach-assessment-link.md and source/section-8-exact-gazette-collation.md.
+
+**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial; the full 52-term reconciliation and A1/A2/A3 dependencies remain open.

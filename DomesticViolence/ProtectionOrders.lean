@@ -476,17 +476,65 @@ def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :
 arrests the respondent or issues the prescribed written notice must satisfy
 the section 1 definition of a SAPS member. The identity gate applies only
 when the prescribed breach affidavit is presented. -/
+/-- Optional related-person evidence used by the section 8(5)(a) and
+(d) assessment factors must be relative to the complainant in this case. -/
+def Section8RelatedPersonEvidenceMatchesComplainant
+    (complainant : Person)
+    (evidence : Option RelatedPersonDefinitionEvidence) : Prop :=
+  ∀ personEvidence, evidence = some personEvidence →
+    personEvidence.complainant = complainant ∧
+      IsRelatedPersonByStatutoryDefinition personEvidence
+
+/-- Sections 8(5)(a) and (d): where the SAPS member takes a related
+person's risk or prior harm into account, that person must satisfy the
+section 1 definition relative to the complainant. The complainant-only
+route remains available without related-person evidence. -/
 structure Section8BreachSAPSMemberDefinitionLink where
   qualification : SAPSMemberQualification
   qualificationIdentity : Nat
   facts : Section8BreachAssessmentFacts
+  complainantIdentity : Person
+  relatedPersonRiskConsidered : Prop
+  relatedPersonRiskEvidence : Option RelatedPersonDefinitionEvidence
+  relatedPersonPriorHarmConsidered : Prop
+  relatedPersonPriorHarmEvidence : Option RelatedPersonDefinitionEvidence
 
 def Section8BreachSAPSMemberDefinitionLinkedCompliant
     (link : Section8BreachSAPSMemberDefinitionLink) : Prop :=
   Section8BreachResponseCompliant link.facts ∧
     (link.facts.warrantAndPrescribedBreachAffidavitPresented →
       (link.facts.sapsMemberIdentity = some link.qualificationIdentity ∧
-        IsDvaSAPSMember link.qualification))
+        IsDvaSAPSMember link.qualification)) ∧
+    (link.relatedPersonRiskConsidered ↔
+      link.relatedPersonRiskEvidence.isSome) ∧
+    (link.relatedPersonPriorHarmConsidered ↔
+      link.relatedPersonPriorHarmEvidence.isSome) ∧
+    (link.relatedPersonRiskConsidered →
+      link.facts.riskToSafetyHealthWellbeingOrPropertyConsidered) ∧
+    (link.relatedPersonPriorHarmConsidered →
+      link.facts.priorHarmInDomesticRelationshipConsidered) ∧
+    Section8RelatedPersonEvidenceMatchesComplainant
+      link.complainantIdentity link.relatedPersonRiskEvidence ∧
+    Section8RelatedPersonEvidenceMatchesComplainant
+      link.complainantIdentity link.relatedPersonPriorHarmEvidence
+
+theorem section8_related_person_risk_requires_definition
+    (link : Section8BreachSAPSMemberDefinitionLink)
+    (h : Section8BreachSAPSMemberDefinitionLinkedCompliant link)
+    (evidence : RelatedPersonDefinitionEvidence)
+    (hEvidence : link.relatedPersonRiskEvidence = some evidence) :
+    evidence.complainant = link.complainantIdentity ∧
+      IsRelatedPersonByStatutoryDefinition evidence :=
+  h.2.2.2.2.2.2.1 evidence hEvidence
+
+theorem section8_related_person_prior_harm_requires_definition
+    (link : Section8BreachSAPSMemberDefinitionLink)
+    (h : Section8BreachSAPSMemberDefinitionLinkedCompliant link)
+    (evidence : RelatedPersonDefinitionEvidence)
+    (hEvidence : link.relatedPersonPriorHarmEvidence = some evidence) :
+    evidence.complainant = link.complainantIdentity ∧
+      IsRelatedPersonByStatutoryDefinition evidence :=
+  h.2.2.2.2.2.2.2 evidence hEvidence
 
 theorem section8_breach_response_requires_qualified_saps_member
     (link : Section8BreachSAPSMemberDefinitionLink)

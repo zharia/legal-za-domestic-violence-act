@@ -4777,3 +4777,14 @@ Regressions cover family, household and judicially assessed close relationship; 
 Primary source: Act 14 of 2021 s 15, GG 45824 printed pp. 50–52, effective 14 April 2023 under Proclamation R.117 of 2023. Source record: `source/section-1-related-person-definition-section-9-seizure-link.md`.
 
 **Verification:** exact-head CI passed in [run 51382450022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51382450022) for code head `1a46510fc3649ffbe533904eeb97f596ba039a4f`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. This is one bounded A5 consumer link; section 8(5), the 52-term reconciliation and A1/A2/A3 remain open.
+
+
+## A5 — Related-person definition consumed by section 8(5)(a), (d) breach assessment — 23 December 2026
+
+The s 8(5)(a) risk and s 8(5)(d) prior-harm factors refer to the complainant or a related person, while the existing assessment facts were generic and did not distinguish those targets. Extended the canonical `Section8BreachSAPSMemberDefinitionLink` with separate related-person assertion/evidence pairs for the two factors. Each supplied related-person record must satisfy the section 1 definition relative to the same proceeding complainant and must correspond to the relevant consideration field. The existing s 8(4)–(5) SAPS-member qualification and same-member identity gates remain intact; complainant-only consideration requires no related-person evidence.
+
+Regressions accept a family-member risk target and household-member prior-harm target; reject missing evidence, mismatched complainant and a target outside the statutory definition; and preserve the no-related-person boundary.
+
+Primary source: Act 14 of 2021 s 14(c), GG 45824 printed pp. 48–50, effective 14 April 2023 under Proclamation R.117 of 2023. Source record: `source/section-1-related-person-definition-section-8-breach-assessment-link.md`.
+
+**Verification:** pending exact-head CI. This is one bounded A5 consumer link; the 52-term reconciliation and A1/A2/A3 remain open.

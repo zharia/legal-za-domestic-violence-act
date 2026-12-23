@@ -12313,6 +12313,11 @@ namespace DomesticViolenceAct
 def section8TestSAPSArrestResponse : Section8BreachSAPSMemberDefinitionLink :=
   { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
     qualificationIdentity := 804
+    complainantIdentity := 10
+    relatedPersonRiskConsidered := False
+    relatedPersonRiskEvidence := none
+    relatedPersonPriorHarmConsidered := False
+    relatedPersonPriorHarmEvidence := none
     facts := {
       warrantAndPrescribedBreachAffidavitPresented := True
       sapsMemberIdentity := some 804
@@ -12341,6 +12346,11 @@ def section8TestSAPSArrestResponse : Section8BreachSAPSMemberDefinitionLink :=
 def section8TestSAPSNoticeResponse : Section8BreachSAPSMemberDefinitionLink :=
   { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
     qualificationIdentity := 805
+    complainantIdentity := 10
+    relatedPersonRiskConsidered := False
+    relatedPersonRiskEvidence := none
+    relatedPersonPriorHarmConsidered := False
+    relatedPersonPriorHarmEvidence := none
     facts := {
       warrantAndPrescribedBreachAffidavitPresented := True
       sapsMemberIdentity := some 805
@@ -12413,6 +12423,11 @@ invent a member, qualification or identity requirement. -/
 example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
       qualificationIdentity := 807
+      complainantIdentity := 10
+      relatedPersonRiskConsidered := False
+      relatedPersonRiskEvidence := none
+      relatedPersonPriorHarmConsidered := False
+      relatedPersonPriorHarmEvidence := none
       facts := { section8TestSAPSArrestResponse.facts with
         warrantAndPrescribedBreachAffidavitPresented := False
         sapsMemberIdentity := none } } := by
@@ -13933,5 +13948,79 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
       relatedPersonBestInterestsEvidence := none } := by
   simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
     Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant]
+
+
+/-! ## Section 1 related-person definition consumed by section 8(5)(a), (d) -/
+
+example : Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSArrestResponse with
+      relatedPersonRiskConsidered := True
+      relatedPersonRiskEvidence := some
+        { complainant := 10
+          person := 820
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSArrestResponse]
+
+example : Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSNoticeResponse with
+      relatedPersonPriorHarmConsidered := True
+      relatedPersonPriorHarmEvidence := some
+        { complainant := 10
+          person := 821
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := True
+          closeRelationshipAssessment := none } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSNoticeResponse]
+
+example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSArrestResponse with
+      relatedPersonRiskConsidered := True
+      relatedPersonRiskEvidence := none } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSArrestResponse]
+
+example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSArrestResponse with
+      relatedPersonRiskConsidered := True
+      relatedPersonRiskEvidence := some
+        { complainant := 11
+          person := 822
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSArrestResponse]
+
+example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
+    { section8TestSAPSNoticeResponse with
+      relatedPersonPriorHarmConsidered := True
+      relatedPersonPriorHarmEvidence := some
+        { complainant := 10
+          person := 823
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none } } := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSNoticeResponse]
+
+example : Section8BreachSAPSMemberDefinitionLinkedCompliant
+    section8TestSAPSArrestResponse := by
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSArrestResponse]
 
 end DomesticViolenceAct
