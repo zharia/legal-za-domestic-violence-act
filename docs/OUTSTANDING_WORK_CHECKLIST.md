@@ -1320,4 +1320,4 @@ Regressions cover family, household and court-assessed close-relationship altern
 
 Source: source/section-1-related-person-definition-section-7-address-protection-link.md and source/section-7-exact-gazette-collation.md.
 
-**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial; ss 8, 9 and 18 related-person uses, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+**Status:** verified. Code head `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`; exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; ss 8 and 9 related-person uses, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.

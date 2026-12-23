@@ -424,7 +424,7 @@ Source: source/section-1-child-definition-section-7-address-protection-link.md; 
 Disposition: resolved narrowly at model/consumer/verification level. Exact-head CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701) for code head 55b1ba173dda7b2d43233b5328dcc182c8ce19aa, including the full pinned Lean workflow and executable model inventory. The model's identity values are correlation tokens, not proof of real-world identity; age and inquiry facts remain evidence inputs. This does not close A5, the wider 52-term audit or A1/A2/A3.
 
 
-## U-072 — Section 7(5) related-person address subject not linked to section 1 definition — OPEN PENDING CI (23 December 2026)
+## U-072 — Section 7(5) related-person address subject not linked to section 1 definition — RESOLVED NARROWLY (23 December 2026)
 
 Severity: Medium  
 Category: A5 definition-to-use traceability  
@@ -438,4 +438,4 @@ Regressions: positive family, household and court-assessed close relationship; p
 
 Source: source/section-1-related-person-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md; source/section-1-related-person-definition-audit.md.
 
-Disposition: implementation and regression declarations added; exact-head CI pending. This resolves only the s 7(5) consumer, not other "related person" uses in ss 8, 9 and 18 or the wider A5/A1/A2/A3 work.
+Disposition: resolved narrowly. Exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`, including the full executable model inventory. This resolves only the s 7(5) consumer, not other "related person" uses in ss 8 and 9 or the wider A5/A1/A2/A3 work.

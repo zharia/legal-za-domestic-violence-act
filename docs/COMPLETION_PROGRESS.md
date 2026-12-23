@@ -4765,4 +4765,4 @@ Regressions cover the family, household and court-assessed close-relationship al
 
 Primary source: Act 14 of 2021 s 13(c), GG 45824 printed p. 48, effective 14 April 2023 under Proclamation R.117 of 2023; see `source/section-7-exact-gazette-collation.md` §2.3 and `source/section-1-related-person-definition-audit.md`. Source record: `source/section-1-related-person-definition-section-7-address-protection-link.md`.
 
-**Verification:** pending exact-head CI. This is one bounded A5 consumer link; related-person uses in ss 8, 9 and 18, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+**Verification:** exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for code head `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. This is one bounded A5 consumer link; related-person uses in ss 8 and 9, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.

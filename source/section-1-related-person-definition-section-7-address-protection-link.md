@@ -29,4 +29,4 @@ The verification suite includes positive family-member, household-member and cou
 
 This is the s 7(5) definition-use connection only. It does not decide whether a person is in fact a family or household member, re-evaluate the court's close-relationship decision, decide whether address inclusion is necessary, determine whether a safety direction is needed, or prove that a children's court inquiry occurred. Other literal uses of "related person" (including ss 8, 9 and 18) remain separately subject to the 52-term cross-section reconciliation. A5 and A1/A2/A3 remain open.
 
-**Status:** implementation and regressions added; exact-head CI pending.
+**Status:** verified. Exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for code head `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`, including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory.
