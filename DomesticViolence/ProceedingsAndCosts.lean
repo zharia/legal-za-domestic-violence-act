@@ -19,6 +19,65 @@ structure Section10ApplicationFacts where
 def Section10ApplicationCompliant (f : Section10ApplicationFacts) : Prop :=
   f.prescribedManner ∧ f.writtenNoticeToOtherParty ∧ f.writtenNoticeToCourt
 
+
+/-- The notice application under s 10(1)(a) must target a protection order
+issued under s 6 (a final order), and its applicant/other-party/court
+identities must be those of that same order. -/
+def Section10OtherPartyForApplicant
+    (applicant : Section10Applicant) (order : ProtectionOrder) : Person :=
+  match applicant with
+  | .complainant => order.respondent
+  | .respondent => order.complainant
+
+def Section10ApplicantForOrder
+    (applicant : Section10Applicant) (order : ProtectionOrder) : Person :=
+  match applicant with
+  | .complainant => order.complainant
+  | .respondent => order.respondent
+
+structure Section10ApplicationOrderIdentityLink where
+  application : Section10ApplicationFacts
+  order : ProtectionOrder
+  applicantIdentity : Person
+  otherPartyNoticeRecipient : Option Person
+  courtNoticeRecipient : Option Court
+
+def Section10ApplicationOrderIdentityLinkedCompliant
+    (link : Section10ApplicationOrderIdentityLink) : Prop :=
+  Section10ApplicationCompliant link.application ∧
+    link.order.issued ∧ link.order.kind = .final ∧
+    link.applicantIdentity =
+      Section10ApplicantForOrder link.application.applicant link.order ∧
+    link.otherPartyNoticeRecipient =
+      some (Section10OtherPartyForApplicant link.application.applicant link.order) ∧
+    link.courtNoticeRecipient = some link.order.court
+
+theorem section10_application_targets_issued_final_order_and_correct_recipients
+    (link : Section10ApplicationOrderIdentityLink)
+    (h : Section10ApplicationOrderIdentityLinkedCompliant link) :
+    link.order.issued ∧ link.order.kind = .final ∧
+      link.applicantIdentity =
+        Section10ApplicantForOrder link.application.applicant link.order ∧
+      link.otherPartyNoticeRecipient =
+        some (Section10OtherPartyForApplicant link.application.applicant link.order) ∧
+      link.courtNoticeRecipient = some link.order.court :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+theorem section10_application_wrong_other_party_recipient_rejected
+    (link : Section10ApplicationOrderIdentityLink)
+    (hMismatch : link.otherPartyNoticeRecipient ≠
+      some (Section10OtherPartyForApplicant link.application.applicant link.order)) :
+    ¬ Section10ApplicationOrderIdentityLinkedCompliant link := by
+  intro h
+  exact hMismatch h.2.2.2.2.1
+
+theorem section10_application_wrong_court_recipient_rejected
+    (link : Section10ApplicationOrderIdentityLink)
+    (hMismatch : link.courtNoticeRecipient ≠ some link.order.court) :
+    ¬ Section10ApplicationOrderIdentityLinkedCompliant link := by
+  intro h
+  exact hMismatch h.2.2.2.2.2
+
 /-- Section 10(1)(b): opposition must be served within ten days and state
 the grounds and facts relied upon. -/
 structure Section10OppositionFacts where
