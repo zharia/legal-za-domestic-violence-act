@@ -13146,6 +13146,8 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-! ## Section 1 medical-practitioner definition → functionary consumers -/
 
 /-- The medical-practitioner functionary route is supported only by the
@@ -13186,3 +13188,6 @@ example (link : Section4RepresentativeMedicalPractitionerDefinitionLink)
     IsDvaMedicalPractitioner link.medicalPractitioner :=
   section4_medical_practitioner_functionary_requires_hpa_registration
     link h hFunctionary hRoute
+
+
+end DomesticViolenceAct
