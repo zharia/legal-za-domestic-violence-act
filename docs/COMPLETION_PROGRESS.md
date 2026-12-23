@@ -4890,3 +4890,8 @@ The official Government DVA page still lists the same five principal-Act amendin
 ### B1 nested source-unit extraction — 23 December 2026
 
 Created a second-generation B1 register with 35 current components, 52 section 1 definition parents and 590 labelled source-unit candidates, with provisional nested-parent paths. Three compound references are excluded from the label count; ten repeated locator paths and the one-row delta from the earlier 589-row snapshot are flagged for manual review. The Preamble's unnumbered clauses and Schedule rows still require explicit units. This does not close B1 or B2.
+
+
+### B1 hierarchy correction — 23 December 2026
+
+Corrected the provisional hierarchy extraction after review of repeated labels. Roman numerals are now distinguished from letters; contextual nesting is recorded for the section 1 domestic-violence/harassment lists, s 6(3)(b), and s 11(1)(a). The corrected register reconciles to 589 labelled candidates, 52 definition parents and 35 components, with four cross-reference continuations excluded and no duplicate candidate paths. Primary-source validation and legal disposition remain outstanding.
