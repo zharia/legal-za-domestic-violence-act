@@ -13,7 +13,7 @@ The original DVA s 18(5)(d) contained three subparagraphs:
 - (ii) disciplinary proceedings instituted and decisions emanating from them; and
 - (iii) steps taken as a result of recommendations made by the Independent Complaints Directorate.
 
-Act 1 of 2011 Schedule 1 item 1(b) expressly says that subsection (5) is amended **by substitution for paragraphs (c) and (d) of the following paragraphs respectively**. The replacement paragraph (d), printed in GG 34298 folio 36 and continued at folio 38, contains the National Commissioner's six-monthly reporting lead-in and only subparagraph (iii): steps taken as a result of recommendations made by the Secretariat.
+Act 1 of 2011 Schedule 1 item 1(b) expressly says that subsection (5) is amended **by substitution for paragraphs (c) and (d) of the following paragraphs respectively**. The replacement paragraph (d), printed in GG 34298 folio 36, contains the National Commissioner's six-monthly reporting lead-in and only subparagraph (iii): steps taken as a result of recommendations made by the Secretariat.
 
 The enacted amendment does not describe a local substitution of only subparagraph (iii). It substitutes paragraph (d) as a whole. The replacement paragraph contains no subparagraphs (i) or (ii). The working consolidated transcription had incorrectly retained the original (i) and (ii) alongside the replacement (iii); those two original subparagraphs have now been removed from the current consolidated text.
 
@@ -34,8 +34,8 @@ The Department of Justice consolidated text and any secondary rendering that ret
 ## Page-image verification
 
 The official Gazette PDF page images were inspected:
-- GG 34298, printed folio 36: beginning of the DVA Schedule entry and replacement s 18(4)(a);
-- GG 34298, printed folio 38: replacement s 18(4)(b) and subsection (5) paragraphs (c) and (d).
+- GG 34298, printed folio 34: beginning of the DVA Schedule entry and replacement s 18(4)(a);
+- GG 34298, printed folio 36: replacement s 18(4)(b) and subsection (5) paragraphs (c) and (d).
 
 The page image confirms the amendment's substitution wording and the complete paragraph (d) text. The PDF text layer was cross-checked against the image.
 
@@ -46,3 +46,8 @@ The page image confirms the amendment's substitution wording and the complete pa
 - Original DVA 116 of 1998, GG 19537, printed folios 18–20: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 
 **Boundary:** This corrects the statutory transcription and version lineage only. It does not formalise the IPID Act or Civilian Secretariat Act, infer a broader reporting duty from administrative practice, or decide retrospective consequences.
+
+
+## Gazette locator correction — 23 December 2026
+
+The prior page references in this note were misaligned by one English-page segment: the DVA row begins on printed p. 34, and paragraph 18(4)(b) plus s 18(5)(c)–(d) continue on printed p. 36. Printed p. 38 begins the next statute's amendment row. The official Government-hosted English PDF page images for pp. 34 and 36 were freshly inspected; the exact text is also transcribed in `source/section-18-act1-2011-exact-gazette-collation.md`. This locator correction does not change the substantive finding that s 18(5)(d) was substituted as a whole and contains only subparagraph (iii).
