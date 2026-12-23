@@ -529,6 +529,21 @@
       "repository_evidence_path": "source/sections-2-8-retained-text-collation.md; source/section-2-exact-gazette-collation.md",
       "locator": "Original Act 116 of 1998, GG 19537, printed page 6; DVA s 2(b).",
       "notes": "The retained paragraph was compared with the original Act and checked against the Act 14/2021 amendment boundary; no discrepancy identified."
+    },
+    {
+      "id": "DVA-AA-14-2021-S5",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 5 substitution of DVA section 3",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 5",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-3-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 s 5; complete DVA s 3 substitution, printed pages 20–22.",
+      "notes": "The section-specific collation records the original and replacement text, the Gazette amendment markup, the page-image evidence and the current operative wording after omission spans are applied. The unusual enacted wording in subsection (2) is preserved rather than editorially corrected."
     }
   ],
   "provisions": [
@@ -762,42 +777,6 @@
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 1. Definitions",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s3-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s3",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "3. Arrest by peace officer without warrant and assistance to complainant"
-      ],
-      "heading": "3. Arrest by peace officer without warrant and assistance to complainant",
-      "provision_kind": "section",
-      "text": "(1)   A peace officer who attends the scene of an incident of domestic violence, may without a warrant,  \narrest any respondent who such peace officer reasonably suspects of having committed an act  \nof domestic violence which constitutes an offence in terms of any law.  \n\n(2)   A peace officer must, without a warrant, arrest any respondent at the scene of an incident of  \ndomestic violence whom they on reasonable grounds believe of having committed an act of  \ndomestic violence which constitutes an offence containing an element of violence against a  \ncomplainant.  \n\n(3)   A peace officer contemplated in subsection (1) or (2), who is not a member of the South African  \nPolice Service, who responds to an incident of domestic violence, must—  \n\n(a)   where necessary, make arrangements for the complainant to obtain medical attention;  \n\n(b)   where a protection order has not been issued against the respondent, or where there is no  \npending application for a protection order against that respondent—  \n\n(i)        provide the complainant with a prescribed list containing the names and contact  \nparticulars of accessible shelters and public health establishments;  \n\n(ii)       if it is reasonably possible to do so, hand a notice containing information as  \nprescribed to the complainant in the official language of the complainant’s choice;  \n\n(iii)      if it is reasonably possible to do so, explain to the complainant the content of such  \nnotice, including the remedies at the complainant’s disposal in terms of this Act and  \nthe right to lodge a criminal complaint, if applicable; and  \n\n(c)   provide such further  \nassistance as contemplated in section 18B.  \n> [S 3 substituted by s 5 of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 3. Arrest by peace officer without warrant and assistance to complainant",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
         "operation": "consolidated_comparison",
@@ -2574,6 +2553,45 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s3-v2023-04-14",
+      "logical_id": "DVA-116-1998-s3",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "3. Arrest by peace officer without warrant and assistance to complainant",
+        "3"
+      ],
+      "heading": "3. Arrest by peace officer without warrant and assistance to complainant",
+      "provision_kind": "section",
+      "text": "(1)   A peace officer who attends the scene of an incident of domestic violence, may without a warrant,  \narrest any respondent who such peace officer reasonably suspects of having committed an act  \nof domestic violence which constitutes an offence in terms of any law.  \n\n(2)   A peace officer must, without a warrant, arrest any respondent at the scene of an incident of  \ndomestic violence whom they on reasonable grounds believe of having committed an act of  \ndomestic violence which constitutes an offence containing an element of violence against a  \ncomplainant.  \n\n(3)   A peace officer contemplated in subsection (1) or (2), who is not a member of the South African  \nPolice Service, who responds to an incident of domestic violence, must—  \n\n(a)   where necessary, make arrangements for the complainant to obtain medical attention;  \n\n(b)   where a protection order has not been issued against the respondent, or where there is no  \npending application for a protection order against that respondent—  \n\n(i)        provide the complainant with a prescribed list containing the names and contact  \nparticulars of accessible shelters and public health establishments;  \n\n(ii)       if it is reasonably possible to do so, hand a notice containing information as  \nprescribed to the complainant in the official language of the complainant’s choice;  \n\n(iii)      if it is reasonably possible to do so, explain to the complainant the content of such  \nnotice, including the remedies at the complainant’s disposal in terms of this Act and  \nthe right to lodge a criminal complaint, if applicable; and  \n\n(c)   provide such further  \nassistance as contemplated in section 18B.",
+      "source_ids": [
+        "DVA-AA-14-2021-S5",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 5 substitutes the whole of DVA s 3; GG 45824, printed pages 20–22; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-3-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S5",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is the whole-section replacement made by Act 14 of 2021 s 5, effective 14 April 2023 under Proclamation R.117. The bounded collation records the original and replacement Gazette page-image evidence and preserves the distinct discretionary and mandatory arrest routes. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record represents the whole-section substitution made by Act 14 of 2021 s 5; the original section 3 wording is historical and is not represented as current.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2936,6 +2954,15 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S3",
       "description": "Proclamation R.117 of 2023 brought the Act 14 of 2021 section 3 substitution of DVA section 2(c) into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S3-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s3-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S5",
+      "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 5 for DVA section 3 into force on 14 April 2023."
     }
   ]
 }
