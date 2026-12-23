@@ -8743,6 +8743,29 @@ example : ¬ Section18BConsultationIdentityLinkedCompliant
     section18bTestCabinetConsultationRecord,
     section18bTestAdditionalOfficeConsultationRecord]
 
+def section18bTestWrongAdditionalOfficeIdentity :
+    Section18BConsultationIdentityLink :=
+  { section18bTestConsultationIdentityLink with
+    additionalOfficeConsultations :=
+      section18bTestConsultationIdentityLink.additionalOfficeConsultations.map
+        fun record =>
+          if record.office = .justiceDirectorGeneral then
+            { record with consultedPersonIdentity := 199 }
+          else record }
+
+example : ¬ Section18BConsultationIdentityLinkedCompliant
+    section18bTestWrongAdditionalOfficeIdentity := by
+  simp [Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestWrongAdditionalOfficeIdentity,
+    section18bTestConsultationIdentityLink,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
 example (f : Section18BVulnerablePersonServices)
     (h : Section18BVulnerableServicesComplete f) :
     f.servicesForChildComplainantSpecified ∧
