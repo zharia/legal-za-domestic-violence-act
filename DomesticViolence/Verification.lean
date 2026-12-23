@@ -1302,9 +1302,27 @@ example (f : Section6FinalOrderStatus)
 /-- Section 6(6)(a): final-order forwarding is linked to the
 qualified section 1 clerk identity. -/
 example (link : Section6ClerkForwardingDefinitionLink)
-    (h : Section6ClerkForwardingDefinitionLinkedCompliant link) :
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hIssued : link.administration.finalOrderIssued) :
     IsDvaClerkOfCourt link.qualification :=
-  section6_clerk_forwarding_requires_qualified_clerk link h
+  section6_clerk_forwarding_requires_qualified_clerk link h hIssued
+
+/-- Section 6(6)(a): without a final order, the forwarding duty and its
+clerk-qualification gate are inactive. -/
+example :
+    Section6ClerkForwardingDefinitionLinkedCompliant
+      { qualification :=
+          { appointedUnderMagistratesCourtsActSection13 := False
+            isAssistantClerkSoAppointed := False }
+        administration :=
+          { finalOrderIssued := False
+            respondentServed := False
+            complainantServed := False
+            orderAndWarrantForwardedImmediatelyToChosenPoliceStation := False
+            orderCapturedInRepository := False
+            servedByClerkSheriffOrIdentifiedPeaceOfficer := False } } := by
+  simp [Section6ClerkForwardingDefinitionLinkedCompliant,
+    Section6FinalOrderAdministrationCompliant, IsDvaClerkOfCourt]
 
 /-- Section 6(6)(a): after a final order issues, the same qualified clerk
 must perform the immediate forwarding duty. -/
