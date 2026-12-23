@@ -231,6 +231,105 @@ def LegalDateBefore (left right : Section17EffectiveDate) : Prop :=
 def LegalDateOnOrAfter (date boundary : Section17EffectiveDate) : Prop :=
   ¬ LegalDateBefore date boundary
 
+
+
+/-! ## Section 17 — original and amended offence/penalty versions
+
+Act 14 of 2021 s 22 substituted s 17 in full, effective 14 April 2023.
+The original s 17(1)(a) penalty was up to five years' imprisonment or a
+fine or both; paragraphs (b)-(d) carried up to two years or a fine or both,
+without a first/repeat distinction. The replacement introduced graduated
+first and subsequent conviction bands and inserted subsections (2)-(4).
+Act 15 of 2023 s 19 later added the declaration route to paragraph (1)(d),
+effective 3 April 2024. -/
+
+structure Section17OriginalFalseStatementFacts where
+  conductDate : Section17EffectiveDate
+  affidavitUnderSection8_4_a : Prop
+  declarationRelatingToAnyActApplication : Prop
+  falseInMaterialRespect : Prop
+  madeWilfully : Prop
+
+def Section17OriginalFalseStatementOffenceCommitted
+    (f : Section17OriginalFalseStatementFacts) : Prop :=
+  LegalDateBefore f.conductDate ⟨2023,4,14⟩ ∧
+    f.affidavitUnderSection8_4_a ∧
+    f.falseInMaterialRespect ∧ f.madeWilfully
+
+inductive Section17OffenceParagraph
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  deriving DecidableEq, Repr
+
+def Section17OriginalPenaltyForParagraph
+    (paragraph : Section17OffenceParagraph) : Section17PenaltyMaximum :=
+  match paragraph with
+  | .paragraphA => ⟨60,true,true,true⟩
+  | .paragraphB | .paragraphC | .paragraphD => ⟨24,true,true,true⟩
+
+def Section17AmendedPenaltyForParagraph
+    (paragraph : Section17OffenceParagraph)
+    (history : Section17ConvictionHistory) : Section17PenaltyMaximum :=
+  match paragraph with
+  | .paragraphA => Section17_1_aPenalty history
+  | .paragraphB | .paragraphC | .paragraphD =>
+      Section17_1_b_to_dPenalty history
+
+structure Section17VersionedPenaltyFacts where
+  convictionDate : Section17EffectiveDate
+  paragraph : Section17OffenceParagraph
+  convictionHistory : Section17ConvictionHistory
+  penalty : Section17PenaltyMaximum
+
+def Section17VersionedPenaltyAllowed
+    (f : Section17VersionedPenaltyFacts) : Prop :=
+  (LegalDateBefore f.convictionDate ⟨2023,4,14⟩ ∧
+    f.penalty = Section17OriginalPenaltyForParagraph f.paragraph) ∨
+  (¬ LegalDateBefore f.convictionDate ⟨2023,4,14⟩ ∧
+    f.penalty =
+      Section17AmendedPenaltyForParagraph f.paragraph f.convictionHistory)
+
+def Section17Subsections2to4Applicable
+    (date : Section17EffectiveDate) : Prop :=
+  ¬ LegalDateBefore date ⟨2023,4,14⟩
+
+theorem section17_original_false_statement_affidavit_route
+    (f : Section17OriginalFalseStatementFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hAffidavit : f.affidavitUnderSection8_4_a)
+    (hFalse : f.falseInMaterialRespect)
+    (hWilful : f.madeWilfully) :
+    Section17OriginalFalseStatementOffenceCommitted f := by
+  have hBefore : LegalDateBefore f.conductDate ⟨2023,4,14⟩ := by
+    unfold LegalDateBefore
+    rw [hDate]
+    decide
+  exact ⟨hBefore, hAffidavit, hFalse, hWilful⟩
+
+theorem section17_original_false_statement_rejects_declaration_only
+    (f : Section17OriginalFalseStatementFacts)
+    (hNoAffidavit : ¬ f.affidavitUnderSection8_4_a) :
+    ¬ Section17OriginalFalseStatementOffenceCommitted f := by
+  intro h
+  exact hNoAffidavit h.2.1
+
+theorem section17_amended_subsections_2_to_4_not_backdated
+    (date : Section17EffectiveDate)
+    (hDate : date = ⟨2023,4,13⟩) :
+    ¬ Section17Subsections2to4Applicable date := by
+  unfold Section17Subsections2to4Applicable LegalDateBefore
+  rw [hDate]
+  decide
+
+theorem section17_amended_subsections_2_to_4_applicable
+    (date : Section17EffectiveDate)
+    (hDate : date = ⟨2023,4,14⟩) :
+    Section17Subsections2to4Applicable date := by
+  unfold Section17Subsections2to4Applicable LegalDateBefore
+  rw [hDate]
+  decide
 structure Section17FalseStatementVersionedFacts where
   conductDate : Section17EffectiveDate
   affidavitUnderSection8_4_a : Prop
