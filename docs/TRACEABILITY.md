@@ -1819,3 +1819,8 @@ The s 1 "related person" definition now has verified consumer links in s 1 haras
 ## Section 2B(4) / section 17(4) exact offence link — 23 December 2026
 
 The previous s 17(4) model accepted disconnected `section2BTriggerApplies` and `reportOmitted` propositions. It now stores the complete `Section2BReportFacts` and defines `Section17AdultReportingOffenceCommitted` as the existing `Section2BFailureOffence`. Proofs establish definitional identity and projection; regressions reject absence of the epistemic trigger and a report made as soon as possible. The three-month/fine/both penalty profile remains separate from the offence predicate. See `source/section-2b-17-4-offence-link.md`. Exact-head CI is pending.
+
+
+## B2 ActRule mapping status — 23 December 2026
+
+The 93-rule catalogue has been rebuilt from the exact Lean `wholeActRules` inventory. AR-001–AR-074 now have declaration/proof mappings; AR-004 and AR-006 remain partial, AR-075–AR-093 remain unassessed, and the exact B1 source-unit join remains open. The AR-048/049 ordinal correction restores s 6A to the right positions. See `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
