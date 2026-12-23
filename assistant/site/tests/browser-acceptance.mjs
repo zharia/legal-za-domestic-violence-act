@@ -504,6 +504,10 @@ try {
     const firstPersonBreachCitations = await answer.locator(".answer-citations button").allInnerTexts();
     assert.ok(firstPersonBreachCitations.some(value => value.includes("8. Warrant")));
     assert.ok(firstPersonBreachCitations.some(value => value.includes("17. Offences")));
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("My ex keeps contacting me even though my bail conditions say no contact.");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator("#results .legal-answer").count(), 0, "criminal bail conditions must not receive DVA protection-order breach guidance");
   });
 
   await check("common stop words are neither retrieval terms nor highlighted", async () => {
