@@ -42,7 +42,7 @@ The arrangement list is kept separate from the operative source-unit count. It i
 |---|---|---:|---|---|
 | DVA:schedule:group:CPA:L2159 | Schedule row 1 | 2159–2169 | Criminal Procedure Act 51 of 1977 | CPA s 40(1)(q) replacement |
 | DVA:schedule:group:FCA:L2170 | Schedule row 2 | 2170–2178 | Firearms Control Act 60 of 2000 | Schedule 2 item 7(e) replacement |
-| DVA:schedule:group:PHA:L2179 | Schedule row 3 | 2180–2209 | Protection from Harassment Act 17 of 2011 | PHA s 1(2) replacement; PHA s 10(5)(a) replacement |
+| DVA:schedule:group:PHA:L2179 | Schedule row 3 | 2179–2208 | Protection from Harassment Act 17 of 2011 | PHA s 1(2) replacement; PHA s 10(5)(a) replacement |
 | DVA:schedule:group:SCA:L2209 | Schedule row 4 | 2209–2228 | Superior Courts Act 10 of 2013 | SCA s 47(1) replacement |
 
 ## 4. Schedule operative amendment units
@@ -52,7 +52,7 @@ The arrangement list is kept separate from the operative source-unit count. It i
 | DVA:schedule:CPA:s40(1)(q):L2159 | Schedule / CPA s 40(1)(q) | 2159–2169 | Replaces CPA s 40(1)(q) with the domestic-violence reasonable-suspicion arrest ground. | External-statute amendment made by DVA s 20; DVA Schedule interface. | `ScheduleCPASection40Facts`, `ScheduleCPASection40Ground` |
 | DVA:schedule:FCA:Sch2:item7(e):L2170 | Schedule / FCA Schedule 2 item 7(e) | 2170–2178 | Replaces the firearms disqualification item to include an order under the DVA or Protection from Harassment Act. | External-statute amendment made by DVA s 20; order-source interface. | `ScheduleFirearmsDisqualificationFacts`, `ScheduleFirearmsDisqualificationGround` |
 | DVA:schedule:PHA:s1(2):L2179 | Schedule / PHA s 1(2) | 2179–2189 | Replaces the PHA provision so that a person who may apply for DVA relief is not prevented from applying under the PHA. | Non-exclusion / alternative-remedy interface. | `ScheduleProtectionFromHarassmentSection1Facts` |
-| DVA:schedule:PHA:s10(5)(a):L2190 | Schedule / PHA s 10(5)(a) | 2190–2208 | Replaces the PHA refusal safeguard, preserving the two distinct outcomes: refusal to issue a protection order and refusal to impose a condition or make an order merely because other legal remedies are available. | Non-refusal safeguard with two distinct protected outcomes. | `ScheduleProtectionFromHarassmentSection10Facts` |
+| DVA:schedule:PHA:s10(5)(a):L2191 | Schedule / PHA s 10(5)(a) | 2191–2208 | Replaces the PHA refusal safeguard, preserving the two distinct outcomes: refusal to issue a protection order and refusal to impose a condition or make an order merely because other legal remedies are available. | Non-refusal safeguard with two distinct protected outcomes. | `ScheduleProtectionFromHarassmentSection10Facts` |
 | DVA:schedule:SCA:s47(1):L2209 | Schedule / SCA s 47(1) | 2209–2228 | Replaces SCA s 47(1), excluding a DVA application from the general prohibition on civil process against a judge and preserving the specified consent requirement for civil subpoenas. | Procedural exception and consent interface. | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActProceedingPermitted` |
 
 **Schedule reconciliation:** four parent enactment rows contain five amendment units. The fifth unit is the second distinct Protection from Harassment Act amendment. The Schedule is an operative part of DVA s 20; the external Acts themselves remain outside this project's scope except for these exact DVA-created interfaces.
