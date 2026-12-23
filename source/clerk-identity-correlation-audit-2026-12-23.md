@@ -27,13 +27,26 @@ A proposition-valued field can be discharged by an arbitrary proof supplied by t
 
 This is not a claim that the links are logically unsound relative to their declared assumptions. It is a limitation in the evidential structure and auditability of those assumptions.
 
-## Implementation sequence
+## Implementation progress — 23 December 2026
 
-1. Section 6: convert the three remaining links (ss 6(6)(a), 6(2A)(a), 6(2B)(b)) to explicit correlation tokens. Keep trigger predicates and non-trigger negative-space regressions intact.
-2. Section 8(3): bind the replacement-warrant issuer token to the qualified clerk record.
-3. Section 9(2) and 9(4)(a): bind referral and notification actor tokens, preserving the distinct weapon-class and final-order triggers.
-4. For each conversion, add positive projection and deliberate token-mismatch rejection regressions; retain appointed-assistant-clerk qualification coverage.
-5. Run the full Lean build, proof-hole scan, whitespace check and executable model inventory on the exact resulting code head. Update traceability and completion records only after CI evidence is available.
+The six proposition-valued assertions have been replaced by pairs of explicit `Nat` correlation tokens in `WholeAct.lean`:
+
+- s 6(6)(a): qualification-record token equals forwarding-actor token; gate remains conditional on final-order issuance.
+- s 6(2A)(a): qualification-record token equals notification-actor token; gate remains conditional on complainant non-appearance.
+- s 6(2B)(b): qualification-record token equals notification-actor token; gate remains conditional on the new-return-date disposition, not discharge.
+- s 8(3): qualification-record token equals replacement-warrant issuer token; existing statutory trigger is unchanged.
+- s 9(2): qualification-record token equals referral-actor token for firearm/arm cases only; the other-weapon route remains outside this clerk gate.
+- s 9(4)(a): qualification-record token equals notifier token only after a final protection order.
+
+`Verification.lean` fixtures were updated, retaining appointed-assistant-clerk coverage and inactive-branch cases. Six mismatch-rejection theorems demonstrate that unequal tokens cannot satisfy the active links. The identifiers are model-level correlation tokens only; they do not authenticate a natural person's identity, appointment, or authority.
+
+Code commits: `7b598c743c64d416ea790bb2948378b9f38b7e52` (Whole-Act conversion), `f27e1eaba7c6c6b00108b373038d06c8f0a7d8a5` (fixture migration), and `0d9be86ad9773b05a9feed0022e8b0ed1e0eb970` (mismatch regressions). CI for the fixture-migration head is still running; exact-head validation of the final regression commit is outstanding.
+
+## Remaining implementation sequence
+
+1. Run the full Lean build, proof-hole scan, whitespace check and executable model inventory on the exact final code head; correct any failures.
+2. Inspect whether token pairs should be moved into underlying administration/issuance/notification records rather than remaining at the Whole-Act actor-link boundary. This stronger data-provenance step is not complete merely because equality is now checkable.
+3. Continue the Whole-Act semantic-vacuity audit and delegated-instrument reconciliation.
 
 ## Explicit limitations and exclusions
 
