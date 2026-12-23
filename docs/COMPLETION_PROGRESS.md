@@ -4142,3 +4142,6 @@ A search-quality defect was identified: common English function words (including
 Added a shared browser query-term normaliser and applied it consistently to BM25F query scoring, exact-heading matching, legal passage extraction and result highlighting. Corpus/index construction and integrity validation remain unchanged: the complete statutory text is retained, while stop words are excluded at query time. Explicit section references remain recognised independently, so filtering “section” does not break queries such as “section 2A”. Queries containing only stop words now return no matches and a useful prompt to add a substantive term.
 
 Added regression coverage confirming that “what is a protection order” produces the same ranked retrieval as “protection order”, that stop-word-only queries do not retrieve results, and that existing section-reference tests continue to exercise the special reference path. Exact-head CI and browser verification remain outstanding.
+
+
+The first validation run caught a syntax defect in the newly added stop-word-only warning statement before browser tests could execute. The malformed line was corrected in commit `708d396b65c141e3190c0cdc16b1899d10e48223`; the next exact-head workflow is the validation gate. This is recorded as a caught-and-corrected implementation defect, not as a passing test.
