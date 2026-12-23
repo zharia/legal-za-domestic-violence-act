@@ -52,6 +52,12 @@ Declarations: `Section15MandatoryCostHead`, `Section5BSubsectionReference`, `Sec
 
 **Verified code head:** `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`. Exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed, including the executable model inventory.
 
+## Section 14 — primary-source and unnumbered-unit validation (23 December 2026)
+
+The unnumbered s 14 source unit is now mapped to Act 116/1998, GG 19537, printed p. 18, with principal Act commencement on 15 December 1999. The A1 manifest records no s 14 amendment operation in the mapped amendment corpus. The model retains a permissive entitlement for any party to DVA proceedings, links the represented-party identity to the proceeding and requires an explicit legal-representative qualification predicate. The DVA itself does not define “legal representative”; no closed class is invented. B1 candidate: `DVA:component:s-14`. B2 AR-071 remains partial pending authoritative qualification boundary and legal review.
+
+Source note: `source/section-14-representation-identity-link.md`. The current verified code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6` and exact-head full CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) include the s 14 identity/qualification regressions.
+
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
 The current Act 15/2023 model previously represented affidavit and declaration routes but did not constrain the declaration route by its 3 April 2024 commencement date. Added `Section17EffectiveDate`, `LegalDateBefore`, `LegalDateOnOrAfter` and `Section17FalseStatementVersionedOffenceCommitted` in `DomesticViolence/Offences.lean`. The versioned rule covers the Act 14/2021 affidavit-only version from 14 April 2023, then admits the declaration route only from 3 April 2024. Material falsity and wilfulness remain cumulative. The interface expressly does not purport to restate the original pre-14-April-2023 paragraph.
