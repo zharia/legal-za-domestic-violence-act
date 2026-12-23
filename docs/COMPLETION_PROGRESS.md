@@ -4951,3 +4951,8 @@ The B2 crosswalk now maps all 93 ActRule rows. AR-004 and AR-006 report/protecti
 ### Section 3A private-residence consumer link — 23 December 2026
 
 Implemented a typed section 3A(1) evidence link. It requires the place to satisfy the s 1 “residence” predicate, separately establishes that the place is private, and correlates the information-holder to that same place. This preserves the statutory distinction between “residence” and “private residence”; it does not assume every defined residence is private. Positive, missing-evidence and non-private-place regressions were added. Source note: `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. Exact-head CI passed in run [51413162856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51413162856). A5 remains partial.
+
+
+### Section 4A(10) execution-to-notice/residence continuity — 23 December 2026
+
+Added `Section4AExecutionResidenceDefinitionLink` to compose the existing same-qualified-member continuity model with the notice's typed joint-residence evidence. A directed visit/entry must identify the same issued notice and same qualifying residence, correlated to the same complainant/respondent. Positive and mismatched-notice/residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607). This is a bounded s 4A increment; A5 and full Act formalisation remain open.
