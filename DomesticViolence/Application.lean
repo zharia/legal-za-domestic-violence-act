@@ -438,11 +438,11 @@ structure Section4AExecutionMemberContinuityLink where
 
 def Section4AExecutionMemberContinuityCompliant
     (link : Section4AExecutionMemberContinuityLink) : Prop :=
-  Section4ASAPSMemberDefinitionLinkedCompliant link.memberDefinition ∧
-    Section4AExecutionCompliant link.execution ∧
+  Section4AExecutionCompliant link.execution ∧
     (link.execution.noticeDirectsVisitOrEntry →
-      link.execution.memberIdentity =
-        link.memberDefinition.terms.memberIdentity)
+      (Section4ASAPSMemberDefinitionLinkedCompliant link.memberDefinition ∧
+        link.execution.memberIdentity =
+          link.memberDefinition.terms.memberIdentity))
 
 theorem section4a_execution_requires_same_qualified_member
     (link : Section4AExecutionMemberContinuityLink)
@@ -450,15 +450,16 @@ theorem section4a_execution_requires_same_qualified_member
     (hDirected : link.execution.noticeDirectsVisitOrEntry) :
     link.execution.memberIdentity =
       some link.memberDefinition.qualificationIdentity := by
-  rw [h.2.2 hDirected]
-  exact h.1.2.1
+  have hLink := h.2 hDirected
+  rw [hLink.2]
+  exact hLink.1.2.1
 
 theorem section4a_execution_requires_prescribed_manner
     (link : Section4AExecutionMemberContinuityLink)
     (h : Section4AExecutionMemberContinuityCompliant link)
     (hDirected : link.execution.noticeDirectsVisitOrEntry) :
     link.execution.memberExecutesInPrescribedManner :=
-  h.2.1.1 hDirected
+  h.1.1 hDirected
 
 /-- Section 4A(11): at expiry, the station commander or a delegate
 must file the prescribed report with the clerk in the prescribed manner.
