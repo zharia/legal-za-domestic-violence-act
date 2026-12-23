@@ -706,3 +706,8 @@ The 93 ActRule statutory anchors were mechanically joined to the section/label c
 ## Superseded by nested-parent extraction — 23 December 2026
 
 This 624-row first extraction remains the historical baseline. The updated current-source pass now records 35 components, 52 section 1 definition parents and 590 labelled candidates (three compound cross-reference continuations excluded), with provisional parent candidates and ten repeated-path ambiguity groups. See `b1-nested-source-unit-register-2026-12-23.md`. The 589-to-590 label-count delta is open for reconciliation; neither extraction closes B1.
+
+
+## Corrected reconciliation of current source labels — 23 December 2026
+
+The corrected second-generation register `b1-nested-source-unit-register-2026-12-23.md` reconciles to **589** labelled candidates, matching this first snapshot. It adds 52 section 1 defined-term parents and provisional nested parent paths. Four compound/reference continuations are excluded from the structural label count; context-specific handling of s 1's “domestic violence”/“harassment” definitions, s 6(3)(b) and s 11(1)(a) removes the prior false duplicate paths. The earlier 590/ten-duplicate report is superseded; no duplicate candidate path remains in the corrected extraction. Manual Gazette/source validation and legal disposition remain open.
