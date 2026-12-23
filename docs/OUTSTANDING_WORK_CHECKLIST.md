@@ -1523,3 +1523,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “court” definition increment — s 11(2)(b) (23 Dec 2026):** linked the discretionary additional-publication restriction to a qualified Magistrates' Court and the interests-of-justice condition. The unconditional party-identification ban remains independent. Exact-head CI passed [51421322164](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51421322164). See `source/section-1-court-definition-section-11-publication-link-2026-12-23.md`.
+
+
+**A5 “court” definition increment — s 13(1)(c) (23 Dec 2026):** an alternative-service order now requires a supported finding by a Magistrates' Court satisfying the section 1 court definition. This condition activates only if the alternative order is made. Non-Magistrates' Court and no-order boundary regressions passed exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act).
