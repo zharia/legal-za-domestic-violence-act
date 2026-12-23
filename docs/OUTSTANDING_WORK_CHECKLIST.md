@@ -1415,3 +1415,11 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 - Created `source/b2-actrule-93-row-crosswalk-2026-12-23.md`: all 93 `wholeActRules` entries now have stable `AR-nnn` IDs and their current statutory anchors. All are explicitly catalogue descriptors pending individual mapping to substantive Lean declarations and tests.
 - The next execution pass must reconstruct nested statutory locators, connect the two ledgers, and classify each rule's semantic maturity. B1 and B2 remain OPEN.
 - Schedule count corrected: four enactments, five provision-level amendments. New distinctness theorem and executable regressions committed. This is a bounded consistency improvement, not Schedule completion.
+
+
+## B1/B2 join and Schedule verification update — 23 December 2026
+
+- B1 locator baseline created: 624 rows (35 whole-provision headings and 589 parenthesised-label candidates) from the 3 April 2024 SAFLII comparison transcription. All remain Unassessed; nested locator hierarchy and primary-source mapping are outstanding.
+- B2 crosswalk created for all 93 `wholeActRules` rows. A coarse join finds at least one section/label candidate for all 93/93; this is not a semantic match and does not close B2. Detailed mapping: `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
+- Schedule refinement now tests five distinct amendment provisions across four enactments, plus negative CPA actor/subject and Superior Courts Act boundary cases. Exact-head CI passed in run 51393151162 for code head `ff2954cd57b791a18e808423f328cefe6d664e51`, including the executable model inventory.
+- B1/B2 remain OPEN. Next: reconstruct nested provision IDs, validate all joins against primary Gazette/amending text, and replace catalogue-only descriptors with tested substantive models or reasoned non-mechanisable dispositions.
