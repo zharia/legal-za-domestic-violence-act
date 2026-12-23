@@ -955,7 +955,10 @@ example : ¬ section18TestUnrelatedOffence.Qualifies := by
 the complainant or related person is threatened with a weapon. -/
 def section18TestWeaponThreat : Section18ProtectedProsecution :=
   ⟨.otherOffenceAgainstPersonInDomesticRelationship, True,
-    ⟨False, False, True, some .airgun⟩⟩
+    ⟨False, False, True, some {
+      weaponClass := .airgun
+      qualifiesUnderFirearmsControlActSection1 := True
+      residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False }⟩⟩
 
 example : section18TestWeaponThreat.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
@@ -12581,8 +12584,7 @@ namespace DomesticViolenceAct
 
 /-- Section 18(1)'s weapon-threat aggravator must be supported by one of
 the closed section 1 weapon classes. -/
-example : section18TestWeaponThreat.aggravating.weaponClassThreatenedWith =
-    some .airgun := rfl
+example : section18TestWeaponThreat.aggravating.weaponThreatEvidence.isSome := rfl
 
 /-- A weapon-threat assertion without a defined weapon class cannot satisfy
 the section 18(1) aggravating route. -/
@@ -12590,7 +12592,7 @@ example : ¬
     ({ section18TestWeaponThreat with
         aggravating := {
           section18TestWeaponThreat.aggravating with
-          weaponClassThreatenedWith := none } }).Qualifies := by
+          weaponThreatEvidence := none } }).Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
     Section18AggravatingFacts.WeaponThreatDefinitionLinked,
     section18TestWeaponThreat]
@@ -12614,3 +12616,46 @@ example : section18TestS17Offence.Qualifies := by
 
 
 end DomesticViolenceAct
+
+
+/-- A Firearms Control Act category must be supported by the external
+section 1 FCA classification input. -/
+example : ¬
+    ({ section18TestWeaponThreat with
+        aggravating := {
+          section18TestWeaponThreat.aggravating with
+          weaponThreatEvidence := some {
+            weaponClass := .airgun
+            qualifiesUnderFirearmsControlActSection1 := False
+            residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon, section18TestWeaponThreat]
+
+/-- The residual-object route requires the likelihood condition in the
+DVA definition, not an FCA classification. -/
+example : ¬
+    ({ section18TestWeaponThreat with
+        aggravating := {
+          section18TestWeaponThreat.aggravating with
+          weaponThreatEvidence := some {
+            weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
+            qualifiesUnderFirearmsControlActSection1 := False
+            residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon, section18TestWeaponThreat]
+
+/-- A residual object qualifies when the statutory likelihood condition
+is established, even though it is not within the FCA category limb. -/
+example : Section18AggravatingFacts.WeaponThreatEvidenceQualified
+    { section18TestWeaponThreat.aggravating with
+      weaponThreatEvidence := some {
+        weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
+        qualifiesUnderFirearmsControlActSection1 := False
+        residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := True } } := by
+  simp [Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon]
+

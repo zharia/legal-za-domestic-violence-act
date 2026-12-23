@@ -24,7 +24,7 @@ structure Section18AggravatingFacts where
   dangerousWoundInflictedOnComplainantOrRelatedPerson : Prop
   complainantOrRelatedPersonThreatenedWithWeapon : Prop
   /-- Statutory section 1 weapon class relied upon for a weapon-threat limb. -/
-  weaponClassThreatenedWith : Option WeaponClass
+  weaponThreatEvidence : Option WeaponDefinitionEvidence
 
 /-- A qualifying incident is one of the listed offence classes and has at
 least one of the statutory aggravating features. The second offence class is
@@ -32,7 +32,11 @@ expressly limited to an offence against a person in a domestic relationship. -/
 def Section18AggravatingFacts.WeaponThreatDefinitionLinked
     (f : Section18AggravatingFacts) : Prop :=
   f.complainantOrRelatedPersonThreatenedWithWeapon ↔
-    f.weaponClassThreatenedWith.isSome
+    f.weaponThreatEvidence.isSome
+
+def Section18AggravatingFacts.WeaponThreatEvidenceQualified
+    (f : Section18AggravatingFacts) : Prop :=
+  ∀ evidence, f.weaponThreatEvidence = some evidence → IsDvaWeapon evidence
 
 structure Section18ProtectedProsecution where
   offenceClass : Section18OffenceClass
@@ -45,6 +49,7 @@ def Section18ProtectedProsecution.Qualifies
     (p.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
       p.offenceAgainstPersonInDomesticRelationship ∧
       p.aggravating.WeaponThreatDefinitionLinked ∧
+      p.aggravating.WeaponThreatEvidenceQualified ∧
       (p.aggravating.grievousBodilyHarmInflictedOnComplainantOrRelatedPerson ∨
        p.aggravating.dangerousWoundInflictedOnComplainantOrRelatedPerson ∨
        p.aggravating.complainantOrRelatedPersonThreatenedWithWeapon)))

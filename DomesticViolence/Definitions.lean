@@ -576,6 +576,31 @@ inductive WeaponClass
   | otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
   deriving DecidableEq, Repr
 
+/-- Evidence for the section 1 weapon definition. The six enumerated
+Firearms Control Act categories require an external s 1 FCA classification
+input; the residual-object category requires the DVA's own likelihood
+condition if used to commit an assault. -/
+structure WeaponDefinitionEvidence where
+  weaponClass : WeaponClass
+  qualifiesUnderFirearmsControlActSection1 : Prop
+  residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault : Prop
+
+def IsDvaWeapon (e : WeaponDefinitionEvidence) : Prop :=
+  match e.weaponClass with
+  | .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound =>
+      e.residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault
+  | .airgun | .ammunition | .imitationFirearm | .muzzleLoadingFirearm |
+    .firearm | .handgun =>
+      e.qualifiesUnderFirearmsControlActSection1
+
+theorem residual_object_weapon_requires_likelihood
+    (e : WeaponDefinitionEvidence)
+    (hClass : e.weaponClass =
+      .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound)
+    (h : IsDvaWeapon e) :
+    e.residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := by
+  simpa [IsDvaWeapon, hClass] using h
+
 inductive AnimalWelfareConnection
   | welfareAffectsComplainantWellbeing
   | other
