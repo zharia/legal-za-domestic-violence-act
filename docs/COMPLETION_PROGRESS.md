@@ -5195,3 +5195,16 @@ A semantic boundary correction removed duplicated aggregate consultation flags a
 Source note: \`source/section-18b-integrated-directive-compliance-2026-12-24.md\`. B1's 14 s 18B source units remain checked against Act 14/2021 s 24, GG 45824, pp. 58–60. Exact-head full CI passed [run 51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670) against code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`.
 
 U-003 remains open: actual final directives, appointments/issuances, consultation records, Gazette publication, prior parliamentary submission and subsequent amendment/withdrawal history are not established. This closes additional semantic gaps in AR-088, not the external-instrument gate or the whole Act.
+
+
+## Section 19 — versioned regulation power, beneficiary scope and procedure (24 December 2026)
+
+Section 19 is now distinguished across its original 1998 text and the substitution by Act 14/2021 s 25, effective 14 April 2023. The original scope is limited to prescribed forms, matters required to be prescribed and other matters the Minister of Justice deems necessary/expedient to achieve the Act's objects. The substituted scope additionally includes State financial assistance for complainants/respondents without means to pay an Act service fee and for witnesses attending Act proceedings, plus State-funded legal aid in appropriate cases after consultation with Legal Aid South Africa for complainants, respondents, persons with disabilities, older persons and children to assist with protection-order applications.
+
+\`Section19FullRegulationCompliant\` links subject-matter scope and subsection (2) procedure to the same regulation date and Minister designation. The procedure models prior parliamentary submission before Gazette publication, Finance consultation where State expenditure may result, and the versioned office designation (Minister of Finance before substitution; Cabinet member responsible for finance after commencement). Regulation-created offences require express creation and contravention/non-compliance; the penalty model caps imprisonment at one year and retains fine-or-imprisonment wording without inventing a combined penalty.
+
+Regressions cover the 13/14 April 2023 boundary, complainant/respondent/witness assistance, the absence of an invented witness means test, no-fee and means boundaries, all five legal-aid recipient classes, Legal Aid SA consultation, the protection-order-application purpose, Finance/Parliament procedure, same-regulation identity, express offence creation and the one-year ceiling.
+
+Twelve s 19 statutory B1 units were checked against Act 116/1998, GG 19537 p. 20 and Act 14/2021 s 25, GG 45824 pp. 60–62. Source note: \`source/section-19-versioned-regulation-power-2026-12-24.md\`. Exact-head full CI passed [run 51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) against code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`.
+
+AR-089 remains partial: the separate 2022/2025 delegated-instrument register and its complete source-version/legal-effect assessment remain open, as do full B1/B2 completion and independent legal review. The s 19 regulation-making power is not an assertion that every delegated regulation has been independently formalised.
