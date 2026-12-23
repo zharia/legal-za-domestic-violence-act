@@ -2643,7 +2643,7 @@ example :
   simp [Section9FinalOrderClerkDefinitionLinkedCompliant,
     Section9FinalOrderFirearmReviewDuty]
 
-/-- Section 10(1): opposition must be notified to both the clerk and
+/-- Section 10(1)(b): opposition must be notified to both the court and
 the other party within ten days, with grounds and facts. -/
 example (f : Section10OppositionFacts)
     (hOpposes : f.opposingPartyOpposes)
@@ -2664,6 +2664,53 @@ example (f : Section10MeritsFacts)
         f.complainantApplicationFreeAndVoluntary) :=
   h hGrant
 
+
+/-- Historical s 10(2), immediately before the 2021 substitution:
+good cause and the complainant voluntariness proviso applied; the later
+material-change and proper-service conditions are not imported backwards. -/
+example (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hGoodCause : f.goodCauseShown)
+    (hVoluntary :
+      f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    Section10VersionedOrderPermitted f :=
+  section10_original_version_does_not_add_material_change_or_proper_service
+    f hDate hGoodCause hVoluntary hGrant
+
+/-- From 14 April 2023 the substituted s 10(2) requires material change,
+good cause and proper service cumulatively. -/
+example (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hGoodCause : f.goodCauseShown)
+    (hMaterialChange : f.materialChangeSinceOriginalOrder)
+    (hProperService : f.properServiceOnRespondent)
+    (hVoluntary :
+      f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    Section10VersionedOrderPermitted f :=
+  section10_substituted_version_requires_material_change_and_proper_service
+    f hDate hGoodCause hMaterialChange hProperService hVoluntary hGrant
+
+/-- A court cannot grant under the substituted version if proper service
+has not been effected on the respondent. -/
+example (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hNoService : ¬ f.properServiceOnRespondent)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    ¬ Section10VersionedOrderPermitted f :=
+  section10_substituted_version_rejects_missing_proper_service
+    f hDate hNoService hGrant
+
+/-- The substituted version's material-change requirement cannot be
+satisfied by good cause alone. -/
+example (f : Section10VersionedMeritsFacts)
+    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hNoChange : ¬ f.materialChangeSinceOriginalOrder)
+    (hGrant : f.courtGrantsVariationOrSetAside) :
+    ¬ Section10VersionedOrderPermitted f :=
+  section10_substituted_version_rejects_missing_material_change
+    f hDate hNoChange hGrant
 
 /-- Section 10(2): a party's assertion of good cause cannot replace the
 court's own good-cause determination. -/
