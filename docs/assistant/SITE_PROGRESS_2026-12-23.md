@@ -717,3 +717,8 @@ The first section 12/13 corpus run passed all new version, source and commenceme
 ## Sections 12 and 13 lineage deployed — 23 December 2026
 
 The section 12 and 13 subsection splits are now live. Exact-head Pages workflow [51352010118](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51352010118), source revision `5599c1b2ecaa0429dc473b43bae78ded9499ac1f`, passed corpus validation and all 28 Chromium acceptance checks, then deployed successfully. The final corpus has 41 provision-version units, 20 source records and 20 legal events. Section 12 now separates substituted subsections (1)–(2) from retained subsection (3); section 13 separates substituted subsection (1) from retained subsection (2). The retained text is linked to the original Act and Proclamation 97 commencement; substituted text links Act 14 of 2021 and Proclamation R.117. The bracketed “forthwith” deletion markup was removed from the operative section 13 version. No branch or PR was created; changes remain directly on `main`.
+
+
+## Section 11 subsection-level lineage — 23 December 2026
+
+Section 11 is now split between retained subsection (1), the original attendance rule effective 15 December 1999 under Proclamation 97, and substituted subsection (2), the publication prohibition introduced by Act 14 of 2021 section 17 and effective 14 April 2023 under Proclamation R.117. Added two source records, two commencement events, corpus tests, browser acceptance and exact-reference benchmark cases. The corpus now has 42 units; twenty-two have known effective-from dates and 20 remain unknown/not-applicable (one descriptive unit, s 6A, and 18 other substantive/structural units).
