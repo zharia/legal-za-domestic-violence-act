@@ -492,5 +492,23 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_9_whole_section_substitution_is_primary_source_linked(self):
+        provision = next(
+            item for item in CORPUS["provisions"]
+            if item["id"] == "DVA-116-1998-s9-v2023-04-14"
+        )
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S15")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        self.assertIn("any person in the domestic relationship or a related person", provision["text"])
+        self.assertIn("or any other person", provision["text"])
+        self.assertNotIn("[S 9 substituted", provision["text"])
+        event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision["id"])
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S15")
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
