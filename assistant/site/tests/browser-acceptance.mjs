@@ -110,6 +110,8 @@ try {
     await openProvision.click();
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /2A/i);
+    assert.equal(await page.getByRole("region", { name: /2A/i }).count(), 1,
+      "the provision reader must expose a named landmark using its current provision heading");
     assert.notEqual(await page.locator("#detail-content .provision-text").innerText(), "");
     assert.equal(await page.locator("#ask-slm").isEnabled(), true);
     assert.equal(await page.locator("#detail-content h2").evaluate(node => node === document.activeElement), true,
