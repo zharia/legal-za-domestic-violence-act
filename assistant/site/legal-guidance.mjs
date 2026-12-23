@@ -270,7 +270,7 @@ const ROUTES = [{
   qualification: "This is a structured explanation of the repository's experimental comparison text, not a finding that particular conduct is domestic violence or that a protection order will be granted. The corpus is not independently legally reviewed or certified as current. Verify the operative law with a South African legal practitioner or court official."
 }, {
   id: "protection-order-terms",
-  matches: /\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say|cover)|what can (?:the )?court (?:order|prohibit)|what conditions can (?:a|the) protection order include|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide)|can (?:a|the) protection order (?:stop|prevent|prohibit) (?:the respondent|someone|him|her|them) from)\b/i,
+  matches: /\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say|cover)|what can (?:the )?court (?:order|prohibit)|what conditions can (?:a|the) protection order include|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide)|can (?:a|the) protection order (?:stop|prevent|prohibit) (?:the respondent|someone|him|her|them) from|can (?:the )?court (?:order|prohibit) .{1,100} under (?:a|the) protection order)\b/i,
   title: "What can a protection order include?",
   introduction: "Section 7 describes prohibitions and additional conditions a court may include in a protection order. The terms depend on the statutory powers, the evidence and the circumstances of the case.",
   sections: [
