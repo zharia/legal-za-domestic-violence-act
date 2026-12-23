@@ -473,5 +473,24 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_14_retained_original_provision_has_commencement_link(self):
+        provision = next(
+            item for item in CORPUS["provisions"]
+            if item["id"] == "DVA-116-1998-s14-v1999-12-15"
+        )
+        self.assertEqual(provision["legal_operation"]["operation"], "original_enactment")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-116-1998-S14")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "1999-12-15")
+        self.assertEqual(
+            provision["text"],
+            "Any party to proceedings in terms of this Act may be represented by a legal representative.",
+        )
+        event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision["id"])
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-97")
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-116-1998-S14")
+        self.assertEqual(source["source_review_status"], "source_text_checked")
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
