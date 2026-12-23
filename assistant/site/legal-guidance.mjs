@@ -94,9 +94,9 @@ const ROUTES = [{
     "Write down the incidents in date order and retain relevant messages, records and witness details that may assist the application."
   ],
   qualification: "This is a general explanation of the Act's application route, not a decision that the Act applies to a particular relationship or that an order will be granted. The corpus is experimental, has not received independent legal review and is not certified as current. Confirm the current prescribed forms and process with the court or a South African legal practitioner."
-, {
+}, {
   id: "domestic-violence-definition",
-  matches: /\\b(?:what (?:counts as|is) domestic violence|define domestic violence|meaning of domestic violence|examples of domestic violence)\\b/i,
+  matches: /\b(?:what (?:counts as|is) domestic violence|define domestic violence|meaning of domestic violence|examples of domestic violence)\b/i,
   title: "What counts as domestic violence?",
   introduction: "The Act uses a broad definition. It covers specified forms of abuse and other conduct, but the DVA protection-order route also depends on the relationship between the complainant and respondent.",
   sections: [
@@ -120,7 +120,7 @@ const ROUTES = [{
   qualification: "This is a structured explanation of the repository's experimental comparison text, not a finding that particular conduct is domestic violence or that a protection order will be granted. The corpus is not independently legally reviewed or certified as current. Verify the operative law with a South African legal practitioner or court official."
 }, {
   id: "protection-order-terms",
-  matches: /\\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say)|what can (?:the )?court (?:order|prohibit)|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide))\\b/i,
+  matches: /\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say)|what can (?:the )?court (?:order|prohibit)|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide))\b/i,
   title: "What can a protection order include?",
   introduction: "Section 7 describes prohibitions and additional conditions a court may include in a protection order. The terms depend on the statutory powers, the evidence and the circumstances of the case.",
   sections: [
