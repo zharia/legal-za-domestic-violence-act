@@ -235,6 +235,28 @@ try {
     }
   });
 
+  await check("section 4 exposes its complete 2023 application substitution", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 4");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /^4\. Application for protection order/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    const detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s4-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 s 7.*printed pages 22–24/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    const enactedText = await page.locator("#detail-content .provision-text").innerText();
+    assert.match(enactedText, /on an ex parte basis/i);
+    assert.match(enactedText, /electronically, by submitting the application/i);
+    assert.match(enactedText, /best interests of that child/i);
+    assert.match(enactedText, /reasonable belief exists/i);
+    assert.match(enactedText, /integrated electronic repository/i);
+    await scanAccessibility(page, "section 4 full substitution detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 3 exposes its complete 2023 substitution and distinct arrest standards", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 3");
     await page.getByRole("button", { name: /^Search/ }).click();
