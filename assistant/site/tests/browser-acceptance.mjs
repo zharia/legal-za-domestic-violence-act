@@ -106,6 +106,8 @@ try {
     await page.locator("#results .result").first().waitFor();
     report.timings_ms.exact_search = Number((performance.now() - started).toFixed(2));
     assert.match(await page.locator("#results .result h3").first().innerText(), /2A/i);
+    assert.match(await page.locator("#results .result").first().locator(".source-basis").innerText(), /primary official/i);
+    assert.doesNotMatch(await page.locator("#results .result").first().locator(".source-basis").innerText(), /secondary comparison/i);
     const openProvision = page.getByRole("button", { name: /Open full provision/ }).first();
     await openProvision.click();
     await page.locator("#detail").waitFor({ state: "visible" });
@@ -129,6 +131,13 @@ try {
     await page.locator("#detail").waitFor({ state: "hidden" });
     assert.equal(await openProvision.evaluate(node => node === document.activeElement), true,
       "Close must return focus to the control that opened the provision");
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 1");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /1\./i);
+    assert.match(await page.locator("#results .result").first().locator(".source-basis").innerText(), /primary official \+ secondary comparison/i,
+      "mixed provenance must be identified without presenting the secondary comparison as an official source");
   });
 
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
