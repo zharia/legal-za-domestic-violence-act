@@ -52,3 +52,8 @@ This is not whole-Act completion. A1 source reconstruction, A3 commencement/vers
 
 - Department of Justice consolidated DVA 116 of 1998, sections 21–22 and amendment/commencement notes.
 - Government Gazette 19537, 2 December 1998, Act 116 of 1998, sections 21–22.
+
+
+## Section 21 savings condition correction — 23 December 2026
+
+A second semantic review of the transition model found that the earlier predicate required predecessor-Act origin but omitted the statutory requirement that the application, proceedings or interdict be **pending at commencement of the Domestic Violence Act**. This is a material condition in s 21(2), not an optional fact. `Section21TransitionSavingsFacts` now includes `pendingAtCommencementOfDomesticViolenceAct`; the deeming predicate requires both predecessor-Act origin and pending status. The model has explicit negative treatment for matters not originating under the predecessor Act and matters not pending at commencement. Regressions now cover all three saved matter classes (application, instituted proceedings, granted interdict), distinctness of the five repealed provisions and three saved classes, and the s 22 short title/commencement gates. The `WholeAct.lean` descriptive s 21 catalogue row has also been corrected to state the pending-at-commencement trigger. Exact-head CI for the final integrated code revision is pending at the time of this record; no pass is claimed yet.
