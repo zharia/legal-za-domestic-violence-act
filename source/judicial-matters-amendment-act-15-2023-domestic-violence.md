@@ -50,3 +50,8 @@ The amended paragraph has three logically distinct elements:
 The first element is disjunctive; the second and third are cumulative. A declaration unrelated to an application under the Act does not qualify. Neither material falsity without wilfulness nor wilfulness without material falsity completes this paragraph's offence definition.
 
 Act 15 of 2023 was assented to on 26 March 2024 and published in GG 50430 on 3 April 2024. The Department's commencement factsheet states that the Act commenced on publication except for s 9, which does not concern this amendment. The substituted paragraph therefore applies from 3 April 2024. The current predicate must not be used as the temporal rule for conduct before that date; historical offence-law selection remains part of A1/A2.
+
+
+## Exact Gazette image and current-text collation — 23 December 2026
+
+A dedicated record, `source/section-17-1d-act15-exact-gazette-collation.md`, now captures the exact section 19 clause and a fresh visual inspection of GG 50430 printed p. 22. The Gazette confirms that only DVA s 17(1)(d) is substituted; the declaration alternative is underlined as an insertion, while the affidavit route and the wilfulness/material-falsity language remain. The terminal comma and current working transcription were checked. No discrepancy was found. The source unit is closed for this bounded collation; Act 15's wider DVA/other-Act content and A1's complete redline remain open.
