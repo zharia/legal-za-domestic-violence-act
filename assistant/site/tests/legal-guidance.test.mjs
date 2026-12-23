@@ -103,6 +103,28 @@ test("court-jurisdiction question explains the alternative territorial connectio
   assert.equal(answer.missingEvidence.length, 0);
 });
 
+test("protection-order variation question explains notice, grounds and voluntariness", () => {
+  const variationCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s10", logical_id: "DVA-116-1998-s10", heading: "Variation or setting aside of protection order", provision_path: ["10. Variation or setting aside"] },
+  ] };
+  for (const question of [
+    "Can a protection order be changed or set aside?",
+    "How can I change or cancel a protection order?",
+  ]) {
+    const answer = buildLegalGuidance(question, variationCorpus);
+    assert.ok(answer);
+    assert.equal(answer.id, "protection-order-variation");
+    assert.equal(answer.sections.length, 3);
+    assert.deepEqual(answer.evidence.map(item => item.logical_id), ["DVA-116-1998-s10"]);
+    assert.match(answer.sections[0].body.join(" "), /within 10 days/i);
+    assert.match(answer.sections[1].body.join(" "), /changed materially/i);
+    assert.match(answer.sections[1].body.join(" "), /freely and voluntarily/i);
+    assert.match(answer.sections[2].body.join(" "), /both the complainant and the respondent/i);
+    assert.equal(answer.missingEvidence.length, 0);
+  }
+});
+
 test("missing corpus provisions are reported rather than fabricated", () => {
   const partial = { provisions: corpus.provisions.filter(item => item.logical_id !== "DVA-116-1998-s5") };
   const answer = buildLegalGuidance("What can I do if someone is harassing me?", partial);
