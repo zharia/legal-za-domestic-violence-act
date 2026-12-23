@@ -248,6 +248,28 @@ try {
     await scanAccessibility(page, "protection-order terms answer");
   });
 
+  await check("court-jurisdiction question explains where an application may be made", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Which court can I apply to?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /which court can i apply to/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 2);
+    assert.ok(steps.some(value => /territorial connections/i.test(value)));
+    assert.ok(steps.some(value => /no minimum residence period/i.test(value)));
+    const answerText = await answer.innerText();
+    assert.match(answerText, /permanently or temporarily resides/i);
+    assert.match(answerText, /cause of action arose/i);
+    assert.match(answerText, /enforceable throughout South Africa/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("12. Jurisdiction")));
+    await answer.locator(".answer-citations button").filter({ hasText: "12. Jurisdiction" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Jurisdiction/i);
+    await scanAccessibility(page, "court jurisdiction answer");
+  });
+
   await check("protection-order breach question explains police response and criminal consequences", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What happens if the respondent breaches a protection order?");
     await page.getByRole("button", { name: /^Search/ }).click();
