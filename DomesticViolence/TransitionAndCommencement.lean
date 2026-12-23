@@ -26,6 +26,9 @@ def section21RepealedProvisions : List PreventionFamilyViolenceProvision :=
 theorem section21_repeal_inventory_is_exactly_five :
     section21RepealedProvisions.length = 5 := by decide
 
+theorem section21_repealed_provisions_are_distinct :
+    section21RepealedProvisions.eraseDups.length = 5 := by decide
+
 /-- Section 21(2) preserves three classes of pre-existing legal matter.
 The type keeps an application, instituted proceedings and an interdict
 distinct; it does not collapse them into a generic pending case. -/
@@ -37,6 +40,9 @@ inductive Section21SavedMatter
 
 def section21SavedMatterClasses : List Section21SavedMatter :=
   [ .application, .institutedProceedings, .grantedInterdict ]
+
+theorem section21_saved_matter_classes_are_distinct :
+    section21SavedMatterClasses.eraseDups.length = 3 := by decide
 
 structure Section21TransitionSavingsFacts where
   matter : Section21SavedMatter
