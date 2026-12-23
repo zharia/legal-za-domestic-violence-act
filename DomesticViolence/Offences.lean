@@ -242,16 +242,21 @@ submission and, where state expenditure may result, consultation with the
 Cabinet member responsible for finance. -/
 structure Section19RegulationMakingFacts where
   regulationMade : Prop
+  gazettePublicationOccurs : Prop
   submittedToParliamentBeforeGazettePublication : Prop
   mayResultInStateExpenditure : Prop
-  financeCabinetMemberConsulted : Prop
+  financeConsultationOccurred : Prop
 
+/-- Unversioned s 19(2) procedure. Gazette submission is a pre-publication
+condition; Finance consultation is a pre-making condition where expenditure
+may result. The source-versioned predicate below supplies the applicable
+office designations. -/
 def Section19RegulationMakingCompliant
     (f : Section19RegulationMakingFacts) : Prop :=
-  f.regulationMade →
-    (f.submittedToParliamentBeforeGazettePublication ∧
-      (f.mayResultInStateExpenditure →
-        f.financeCabinetMemberConsulted))
+  (f.gazettePublicationOccurs →
+    (f.regulationMade ∧ f.submittedToParliamentBeforeGazettePublication)) ∧
+  (f.regulationMade ∧ f.mayResultInStateExpenditure →
+    f.financeConsultationOccurred)
 
 
 
@@ -424,6 +429,20 @@ def Section19VersionedRegulationProcedureCompliant
         (if LegalDateBefore f.regulationDate ⟨2023,4,14⟩
           then f.financeConsultationOffice = .ministerOfFinance
           else f.financeConsultationOffice = .cabinetMemberResponsibleForFinance)))
+
+
+/-- Full s 19 acceptance: the subject-matter power and the subsection (2)
+procedure must concern the same regulation date and Minister designation. -/
+structure Section19FullRegulationComplianceLink where
+  scope : Section19VersionedRegulationScopeFacts
+  procedure : Section19VersionedRegulationProcedureFacts
+
+def Section19FullRegulationCompliant
+    (link : Section19FullRegulationComplianceLink) : Prop :=
+  Section19VersionedRegulationScopeWithinPower link.scope ∧
+    Section19VersionedRegulationProcedureCompliant link.procedure ∧
+    link.scope.regulationDate = link.procedure.regulationDate ∧
+    link.scope.ministerDesignation = link.procedure.ministerDesignation
 
 /-- The amended section 19(2)(c) permits a regulation to create an offence
 only for contravention/non-compliance with that regulation. -/
