@@ -65,7 +65,7 @@ The exact-head validation/build job completed successfully. All steps passed, in
 - Chromium site acceptance: 19 checks passed, 12 accessibility states exercised, desktop-ready 722.97 ms and exact-search 103.05 ms;
 - reviewer workbench browser acceptance: 400 cases, case contract, seven dimensions, weighted score and JSON export.
 
-The validation/build job is green. At the time of this update, the separate Pages deployment job is still queued; therefore the code is validated and the artifact is built, but deployment is not yet confirmed.
+Both exact-head jobs are now green: validation/build and Pages deployment. Workflow [51278730540](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51278730540) completed successfully and deployed the updated site.
 
 ## Remaining site work
 
