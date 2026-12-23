@@ -490,3 +490,23 @@ Regressions: positive related-person following/loitering, complainant-only haras
 Source: source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md; source/domestic-violence-act-116-of-1998.md.
 
 Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020) for `f7d7e6af14a99ac5efe661036111ffb515c9550a`, including the full executable model inventory. This resolves only the s 1 harassment and related-person-abuse consumers, not the wider A5/A1/A2/A3 work.
+
+
+## U-076 — Section 15(2) cross-references to section 5B(6) and (7) appear inconsistent — OPEN
+
+**Severity:** High  
+**Category:** A1 source discrepancy / B2 cross-provision semantic traceability  
+**Anchors:** DVA s 15(2)(c)–(d), substituted by Act 14 of 2021 s 20, GG 45824 printed folio 54; DVA s 5B(6)–(7), inserted by Act 14 of 2021 s 10, GG 45824 printed pp. 34–38; effective 14 April 2023 under Proclamation R.117 of 2023.
+
+**Observed source facts:**
+- s 15(2)(c) requires costs in respect of “providing of the information referred to in section 5B(6)”.
+- s 15(2)(d) requires costs in respect of removal/disabling access “contemplated in section 5B(7)”.
+- In the enacted s 5B sequence, subsection (6) is the provider removal/disabling order and subsection (7) is the provider's 48-hour notification to the respondent.
+
+**Issue:** the s 15(2)(c) and (d) cross-references appear inconsistent with the subject matter of the referenced s 5B subsections, and may be transposed. Both provisions were enacted in the same amending Act. The exact source wording must be preserved; no silent correction or assumed judicial correction is permitted.
+
+**Formalisation disposition:** Section15MandatoryFinalOrderCosts retains literal section5B_6ReferencedCosts and section5B_7ReferencedCosts fields. The four cost heads remain separately represented, but their substantive operational mapping to s 5B(6) versus s 5B(7) is unresolved pending authoritative legal interpretation. The respondent-identity link is separate and does not resolve this cross-reference issue.
+
+**Next action:** obtain independent South African legal interpretation of the enacted cross-reference; then decide whether the model should preserve two literal reference labels, map the costs to the apparent intended operations, or represent both the enacted reference and interpretive mapping as separate data. Do not change the enacted source transcription before that disposition.
+
+**Sources:** source/section-15-exact-gazette-collation.md; source/sections-5b-5c-electronic-communications.md; official Act 14/2021 PDF pp. 34–38 and 54.
