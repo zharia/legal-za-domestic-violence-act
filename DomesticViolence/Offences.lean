@@ -263,7 +263,7 @@ theorem section17_1_d_declaration_not_backdated_before_act15
     (hNoAffidavit : ¬ f.affidavitUnderSection8_4_a)
     (hDeclaration : f.declarationRelatingToAnyActApplication) :
     ¬ Section17FalseStatementVersionedOffenceCommitted f := by
-  subst f.conductDate
+  rw [hDate]
   intro h
   rcases h.2.1 with hAffidavit | hDeclarationDate
   · exact hNoAffidavit hAffidavit
@@ -277,7 +277,7 @@ theorem section17_1_d_act15_declaration_route
     (hFalse : f.falseInMaterialRespect)
     (hWilful : f.madeWilfully) :
     Section17FalseStatementVersionedOffenceCommitted f := by
-  subst f.conductDate
+  rw [hDate]
   exact ⟨by simp [LegalDateOnOrAfter, LegalDateBefore],
     Or.inr ⟨by simp [LegalDateOnOrAfter, LegalDateBefore], hDeclaration⟩,
     hFalse, hWilful⟩
@@ -286,7 +286,7 @@ theorem section17_1_d_temporal_model_does_not_restate_pre_act14_version
     (f : Section17FalseStatementVersionedFacts)
     (hDate : f.conductDate = ⟨2023,4,13⟩) :
     ¬ Section17FalseStatementVersionedOffenceCommitted f := by
-  subst f.conductDate
+  rw [hDate]
   intro h
   exact h.1 (by simp [LegalDateOnOrAfter, LegalDateBefore])
 
