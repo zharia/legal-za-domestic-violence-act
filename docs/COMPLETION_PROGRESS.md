@@ -4097,3 +4097,10 @@ The variation answer is live at https://zharia.github.io/legal-za-domestic-viole
 
 
 **Verification closure for the section 10(3) and section 6(6)(a) actor-trigger corrections — 23 December 2026:** the first section 6 executable-inventory attempt exposed an incomplete negative-test fixture and stale projection expectations; these were corrected. Exact-head CI [run 51264143412](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264143412) passed for final code head `58d281f2f2c3b2fedbd4b8b16effc9597d7a8fa8`: whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all succeeded. The run reports 35 Act components, 93 Whole-Act statutory rules, 37 regulations and 43 prescribed forms. The two bounded activation-boundary defects are resolved; the Act-wide clerk-use inventory, remaining proposition-valued actor identity assertions, broader semantic-vacuity audit, source-authority gate and independent legal review remain open.
+
+## Third-party and child protection-order application answer — 23 December 2026
+
+Added `third-party-protection-application` for questions about applying for a protection order on another person's behalf or a child's behalf. It explains section 4(3)'s material-interest/functionary route and default written-consent requirement, the two court-determined consent exceptions, section 4(4)'s distinct child application route without parental/guardian consent or assistance, and the clerk's section 4(2) information duties for unrepresented applicants. The answer links section 4 only and avoids deciding whether a particular applicant qualifies.
+
+Added unit coverage for both ordinary question phrasings and the material-interest, written-consent, child and clerk-assistance rules. Added Chromium acceptance for the answer, section 4 navigation and accessibility. Commits: `bd6ff48577dd1757a3ac17a9ddabd25a62f33c04` (route), `f2d7caee189d273a30a8cb4028fc0e1d324ee4c9` (unit tests), `77fb74faf887a74e2ed2d9382887da3b49653443` (browser acceptance). Exact-head CI and deployment are pending.
+
