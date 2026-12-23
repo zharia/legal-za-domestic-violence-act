@@ -240,3 +240,8 @@ A provision's legal commencement date must come from an authoritative commenceme
 ### Publication commencement
 
 The corpus supports `publication_commencement` events separately from proclamation-based commencement. A publication event must cite an amending Act, identify that same Act as the enacted instrument, and match its recorded publication date. This is required for Act 14 of 2021 section 28(2), under which DVA section 19A commenced on publication (28 January 2022). The current secondary-consolidation seed record remains undated until its enacted text is independently source-linked; see the site progress record.
+
+
+### Section 19A provision version
+
+DVA section 19A is represented as a versioned insertion under Act 14 of 2021 section 26, with a separate publication-commencement event on 28 January 2022 under section 28(2). Its provision-specific source record is text-checked at printed folio 62; the source collation does not claim a fresh page-image inspection. The 2024 consolidation is retained only as comparison evidence. The version's later history and continuing force remain uncertified.
