@@ -604,3 +604,10 @@ The dedicated collations for DVA ss 15 and 16 (complete 2021 whole-section subst
 The existing generic failure flag was too coarse to show the four distinct offence routes enacted in s 5A(3)(a)–(d), and did not distinguish a s 5A(1) subpoena from a s 5A(2) warning. Replaced it with separate bound-person gateways and four explicit failure alternatives in `DomesticViolence/InterimOrders.lean`. Added projection theorems and negative regressions for an unbound attendee and for a bound person with no listed failure. The enacted text does not contain a “without sufficient cause” qualifier; the model does not add one. No finding of factual guilt is automated.
 
 **Commits:** model `9bd1ffee24d7f56f7a836fd4157d195d181f78b5`; Verification `d3fff109fd6c4f169514fae2316cbb51958a31cb`; source note and checklist documentation follow. Exact-head pinned CI is pending and must be reviewed before this increment is described as verified.
+
+
+## A5 semantic refinement — section 5B(7) notification chronology (23 December 2026)
+
+The section 5B(7) model enforced the 48-hour upper bound and required the notification method and contents, but allowed the notification time to precede the information-furnishing event. Added the missing temporal lower bound: information furnished to the court at or before respondent notification. Added a negative Verification regression for a premature notification. The 48-hour upper bound and all content requirements remain unchanged.
+
+**Commits:** model `e0d260155a3d4029226d0aa1182766228b407f4c`; Verification `7f81c9a7df1e08ef10574940bee6f22f16a9c067`. Documentation updates follow. Exact-head CI pending; relative-hour modelling does not prove factual timestamps or handle calendar/time-zone conversion.
