@@ -192,11 +192,20 @@ theorem section6_appeal_alone_is_not_a_stay
   intro h
   exact hNoStay (h hAppeal)
 
-/-- Section 6(2A)(a): when the complainant is absent on the
-section 5(3) return date, the court must extend the interim order and return
-date. The clerk notifies the complainant, and also notifies the respondent
-when both parties were absent, in the prescribed form and manner. -/
+/-- The two complainant non-appearance pathways in section 6 are tied
+to different return-date tracks: s 5(3) follows an issued interim order;
+s 5(4) is the no-interim-order notice route. -/
+inductive Section6ReturnDateTrack
+  | interimOrderUnderSection5Subsection3
+  | noInterimOrderUnderSection5Subsection4
+  deriving DecidableEq, Repr
+
+/-- Section 6(2A)(a) applies only to the s 5(3) interim-order return date.
+When the complainant is absent, the court must extend the interim order and
+return date. The clerk notifies the complainant, and also notifies the
+respondent when both parties were absent, in the prescribed form and manner. -/
 structure Section6MandatoryExtensionNoticeFacts where
+  returnDateTrack : Section6ReturnDateTrack
   complainantAppeared : Prop
   respondentAppeared : Prop
   interimOrderExtended : Prop
@@ -208,7 +217,8 @@ structure Section6MandatoryExtensionNoticeFacts where
 
 def Section6MandatoryExtensionNoticeCompliant
     (f : Section6MandatoryExtensionNoticeFacts) : Prop :=
-  ¬ f.complainantAppeared →
+  f.returnDateTrack = .interimOrderUnderSection5Subsection3 ∧
+  (¬ f.complainantAppeared →
     (f.interimOrderExtended ∧
       f.returnDateExtended ∧
       f.complainantNotifiedOfExtendedDate ∧
@@ -224,10 +234,12 @@ inductive Section6NonAppearanceDisposition
   | matterDischarged
   deriving DecidableEq, Repr
 
-/-- Section 6(2B)(b): the clerk's prescribed notice is required only when
-the court chooses the new-return-date branch, not when it discharges the
-matter or declines to exercise the subsection (2B) power. -/
+/-- Section 6(2B)(b) belongs only to the s 5(4) no-interim-order
+return-date track. The clerk's prescribed notice is required only when the
+court chooses the new-return-date branch, not when it discharges the matter
+or declines to exercise the subsection (2B) power. -/
 structure Section6DiscretionaryNewDateNoticeFacts where
+  returnDateTrack : Section6ReturnDateTrack
   complainantAppeared : Prop
   respondentAppeared : Prop
   disposition : Option Section6NonAppearanceDisposition
@@ -239,6 +251,7 @@ structure Section6DiscretionaryNewDateNoticeFacts where
 
 def Section6DiscretionaryNewDateNoticeCompliant
     (f : Section6DiscretionaryNewDateNoticeFacts) : Prop :=
+  f.returnDateTrack = .noInterimOrderUnderSection5Subsection4 ∧
   (f.disposition.isSome →
     (¬ f.complainantAppeared ∧
       f.previouslyReceivedEvidenceConsidered)) ∧
