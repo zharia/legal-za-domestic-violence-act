@@ -25,13 +25,40 @@ structure Section10OppositionFacts where
   applicationNoticeServed : Prop
   opposingPartyOpposes : Prop
   daysFromService : Nat
-  writtenNoticeOfOpposition : Prop
+  writtenNoticeToClerk : Prop
+  writtenNoticeToOtherParty : Prop
   groundsAndFactsSetOut : Prop
 
 def Section10OppositionCompliant (f : Section10OppositionFacts) : Prop :=
   f.opposingPartyOpposes →
     (f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
-      f.writtenNoticeOfOpposition ∧ f.groundsAndFactsSetOut)
+      f.writtenNoticeToClerk ∧ f.writtenNoticeToOtherParty ∧
+      f.groundsAndFactsSetOut)
+
+theorem section10_opposition_requires_both_notice_destinations
+    (f : Section10OppositionFacts)
+    (hOpposes : f.opposingPartyOpposes)
+    (h : Section10OppositionCompliant f) :
+    f.writtenNoticeToClerk ∧ f.writtenNoticeToOtherParty :=
+  ⟨(h hOpposes).2.2.1, (h hOpposes).2.2.2.1⟩
+
+theorem section10_opposition_missing_clerk_notice_rejected
+    (f : Section10OppositionFacts)
+    (hOpposes : f.opposingPartyOpposes)
+    (hNoClerk : ¬ f.writtenNoticeToClerk) :
+    ¬ Section10OppositionCompliant f := by
+  intro h
+  exact hNoClerk ((section10_opposition_requires_both_notice_destinations
+    f hOpposes h).1)
+
+theorem section10_opposition_missing_other_party_notice_rejected
+    (f : Section10OppositionFacts)
+    (hOpposes : f.opposingPartyOpposes)
+    (hNoOtherParty : ¬ f.writtenNoticeToOtherParty) :
+    ¬ Section10OppositionCompliant f := by
+  intro h
+  exact hNoOtherParty ((section10_opposition_requires_both_notice_destinations
+    f hOpposes h).2)
 
 /-- Section 10(2): the court may vary/set aside only with material change,
 good cause and proper service; a complainant's application must be free
