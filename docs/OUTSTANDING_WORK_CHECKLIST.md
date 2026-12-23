@@ -22,13 +22,19 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 **Section 17(1)(d) temporal document-route refinement:** `DomesticViolence/Offences.lean` now distinguishes the Act 14/2021 affidavit-only version effective 14 April 2023 from the Act 15/2023 declaration alternative effective 3 April 2024. Material falsity and wilfulness remain required. Positive and negative boundary regressions passed exact-head full CI [51431760701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51431760701), code head `229abc06062708004832e805651aef015d8a81b0`. Source note: `source/section-17-1d-versioned-document-route-2026-12-23.md`. B2 AR-078 remains partial until the exact B1 source-unit and original historical wording are reconciled. The overall A and B gates remain open.
 
-## Latest verified increment — section 10(1)(b) (23 December 2026)
+## Latest verified increment — section 10 source-versioned formalisation (23 December 2026)
 
-The opposition route now requires written notice to both the clerk and the other party, with grounds and facts, within ten days after service. Negative regressions reject omission of either recipient. Exact-head full CI passed in [run 51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776), code head `07838bc019bd07899b20f65481532487da7b54ab`. B1 candidate IDs remain provisional; B2 AR-063 remains partial pending source/version reconciliation and full s 10 audit. Source note: `source/section-10-1b-opposition-notice-destinations-2026-12-23.md`.
+The original 1998 text and Act 14/2021 s 16 substitution are now distinguished. The amendment substitutes s 10(1) and (2), effective 14 April 2023; s 10(3) is retained. The s 10(1)(b) notice recipient is **the court**, not the clerk. The express ten-day opposition process is not backdated. The s 10(2) model distinguishes original good-cause/complainant-voluntariness conditions from the post-14-April-2023 additional material-change and proper-service conditions. Application identity is linked to an issued final s 6 order, with applicant, other party and court recipients tied to that order.
+
+Exact-head full CI passed in [run 51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227), code head `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`. Source note: `source/section-10-versioned-formalisation-2026-12-23.md`. AR-062–065 remain partial pending complete B1/B2 subunit audit and legal review.
 
 ## Latest verified increment — section 10(3) (23 December 2026)
 
 Added an identity-linked outcome-notice rule. If an order is varied or set aside, both notice recipients must be the complainant and respondent named as parties to that order; substituted recipients are rejected. Exact-head full Lean CI passed in [run 51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420), code head `cd2baa27e043281ff80f16e034dffe37adf6cd67`. B1 candidate `DVA:s-10:L1759:3` remains provisional. B2 AR-065 remains partial pending primary-source hierarchy/version validation and the complete section 10 semantic audit. Source note: `source/section-10-3-outcome-notice-recipient-link-2026-12-23.md`.
+
+## Latest verified increment — section 11(2) versioned publication scope (23 December 2026)
+
+The Act 14/2021 s 17 substitution removes “further” from s 11(2)(b), broadening the court's interests-of-justice publication-direction power to any information relating to proceedings from 14 April 2023. The absolute identity-publication prohibition and bona fide non-identifying law-report exception remain distinct. The new temporal model and regressions passed exact-head full CI [51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005), code head `9dff84b12aa4c29073d9dd7439a949e35c9211cc`. Source note: `source/section-11-versioned-publication-formalisation-2026-12-23.md`. AR-067 remains partial pending full B1/B2 source-unit and semantic audit.
 
 ## Milestone plan audit and active gate — 19 December 2026
 
