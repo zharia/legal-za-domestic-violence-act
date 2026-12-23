@@ -334,6 +334,21 @@
       "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
       "locator": "DVA section 11(1)(a)–(b), original Act 116 of 1998, GG 19537, printed folio 16; retained by Act 14 of 2021 section 17.",
       "notes": "The bounded retained-text collation compares subsection 11(1)(a)–(b) with the original Gazette and finds no discrepancy. Act 14 of 2021 section 17 amends subsection 11(2), not subsection 11(1). The effective interval is anchored to the principal Act's commencement under Proclamation 97."
+    },
+    {
+      "id": "DVA-116-1998-S14",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — retained section 14, legal representation",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 14",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf#page=18",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "locator": "DVA section 14, original Act 116 of 1998, GG 19537, printed folio 18; exact sentence retained in the bounded five-Act amendment review.",
+      "notes": "The retained-text collation checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus. No substitution of section 14 appears in that amendment map. The effective interval is anchored to the principal Act's commencement under Proclamation 97; this does not certify later or unindexed amendment history."
     }
   ],
   "provisions": [
@@ -1063,7 +1078,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s14-comparison-2024-04-03",
+      "id": "DVA-116-1998-s14-v1999-12-15",
       "logical_id": "DVA-116-1998-s14",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1073,29 +1088,31 @@
       "provision_kind": "section",
       "text": "Any party to proceedings in terms of this Act may be represented by a legal representative.",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-116-1998-S14",
+        "DVA-PROC-97",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 14. Legal representation",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Original DVA section 14, GG 19537, printed folio 18; no substitution appears in the bounded five-Act amendment map; original Act commenced 15 December 1999 under Proclamation 97.",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S14",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "The complete sentence is text-checked against the original Act and recorded as retained in the bounded five-Act amendment map. The original Act commenced on 15 December 1999 under Proclamation 97. No later or unindexed amendment history or continuing force is certified."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The retained-text collation checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus.",
+        "No substitution of section 14 appears in the five-Act amendment map; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
@@ -2093,6 +2110,15 @@
       "authority_source_id": "DVA-PROC-97",
       "enacted_source_id": "DVA-116-1998-S11-1",
       "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 11(1), into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S14-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s14-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S14",
+      "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 14, into force on 15 December 1999."
     }
   ]
 }
