@@ -329,27 +329,31 @@ structure Section19ARegulationReportingDefinitionLink where
 def Section19ARegulationReportingDefinitionLinkedCompliant
     (link : Section19ARegulationReportingDefinitionLink) : Prop :=
   Section19ARegulationDutySatisfied link.facts ∧
-    link.ministerIdentity = link.facts.responsibleMinisterIdentity ∧
-    IsDvaMinister link.qualification
+    (link.facts.regulationNecessaryOrRequiredForImplementation →
+      (link.ministerIdentity = link.facts.responsibleMinisterIdentity ∧
+        IsDvaMinister link.qualification))
 
 theorem section19a_regulation_reporting_requires_statutory_minister
     (link : Section19ARegulationReportingDefinitionLink)
-    (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link)
+    (scope : link.facts.regulationNecessaryOrRequiredForImplementation) :
     IsDvaMinister link.qualification :=
-  h.2.2
+  (h.2 scope).2
 
 theorem section19a_regulation_reporting_requires_same_minister_identity
     (link : Section19ARegulationReportingDefinitionLink)
-    (h : Section19ARegulationReportingDefinitionLinkedCompliant link) :
+    (h : Section19ARegulationReportingDefinitionLinkedCompliant link)
+    (scope : link.facts.regulationNecessaryOrRequiredForImplementation) :
     link.ministerIdentity = link.facts.responsibleMinisterIdentity :=
-  h.2.1
+  (h.2 scope).1
 
 theorem section19a_regulation_reporting_rejects_identity_mismatch
     (link : Section19ARegulationReportingDefinitionLink)
     (h : Section19ARegulationReportingDefinitionLinkedCompliant link)
+    (scope : link.facts.regulationNecessaryOrRequiredForImplementation)
     (hMismatch :
       link.ministerIdentity ≠ link.facts.responsibleMinisterIdentity) : False :=
-  hMismatch (section19a_regulation_reporting_requires_same_minister_identity link h)
+  hMismatch (section19a_regulation_reporting_requires_same_minister_identity link h scope)
 
 theorem section19a_regulation_reporting_preserves_continuing_reports
     (link : Section19ARegulationReportingDefinitionLink)
@@ -374,28 +378,32 @@ def Section19A18AReportingDefinitionLinkedCompliant
     (link : Section19A18AReportingDefinitionLink) : Prop :=
   Section19AInitialFailureReportCompliant link.facts ∧
     Section19AContinuingReportsCompliant link.facts ∧
-    link.facts.office = .directorGeneralJustice18A ∧
-    link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity ∧
-    IsDvaDirectorGeneral link.qualification
+    (link.facts.failedToSubmitWithinTwelveMonths →
+      (link.facts.office = .directorGeneralJustice18A ∧
+        link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity ∧
+        IsDvaDirectorGeneral link.qualification))
 
 theorem section19a_18a_failure_report_requires_statutory_director_general
     (link : Section19A18AReportingDefinitionLink)
-    (h : Section19A18AReportingDefinitionLinkedCompliant link) :
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
     IsDvaDirectorGeneral link.qualification :=
-  h.2.2.2.2
+  (h.2.2 missed).2.2
 
 theorem section19a_18a_reporting_requires_same_director_general_identity
     (link : Section19A18AReportingDefinitionLink)
-    (h : Section19A18AReportingDefinitionLinkedCompliant link) :
+    (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
     link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity :=
-  h.2.2.2.1
+  (h.2.2 missed).2.1
 
 theorem section19a_18a_reporting_rejects_identity_mismatch
     (link : Section19A18AReportingDefinitionLink)
     (h : Section19A18AReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths)
     (hMismatch :
       link.qualificationIdentity ≠ link.facts.reportingDirectorGeneralIdentity) : False :=
-  hMismatch (section19a_18a_reporting_requires_same_director_general_identity link h)
+  hMismatch (section19a_18a_reporting_requires_same_director_general_identity link h missed)
 
 theorem section19a_18a_reporting_link_preserves_initial_report_duty
     (link : Section19A18AReportingDefinitionLink)
@@ -480,29 +488,33 @@ def Section19A18BReportingDefinitionLinkedCompliant
     (link : Section19A18BReportingDefinitionLink) : Prop :=
   Section19AInitialFailureReportCompliant link.facts ∧
     Section19AContinuingReportsCompliant link.facts ∧
-    link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity ∧
-    Section19A18BOfficeQualificationMatches
-      link.qualification link.facts.office
+    (link.facts.failedToSubmitWithinTwelveMonths →
+      (link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity ∧
+        Section19A18BOfficeQualificationMatches
+          link.qualification link.facts.office))
 
 theorem section19a_18b_reporting_requires_matching_departmental_director_general
     (link : Section19A18BReportingDefinitionLink)
-    (h : Section19A18BReportingDefinitionLinkedCompliant link) :
+    (h : Section19A18BReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
     Section19A18BOfficeQualificationMatches
       link.qualification link.facts.office :=
-  h.2.2.2
+  (h.2.2 missed).2
 
 theorem section19a_18b_reporting_requires_same_director_general_identity
     (link : Section19A18BReportingDefinitionLink)
-    (h : Section19A18BReportingDefinitionLinkedCompliant link) :
+    (h : Section19A18BReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths) :
     link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity :=
-  h.2.2.1
+  (h.2.2 missed).1
 
 theorem section19a_18b_reporting_rejects_identity_mismatch
     (link : Section19A18BReportingDefinitionLink)
     (h : Section19A18BReportingDefinitionLinkedCompliant link)
+    (missed : link.facts.failedToSubmitWithinTwelveMonths)
     (hMismatch :
       link.qualificationIdentity ≠ link.facts.reportingDirectorGeneralIdentity) : False :=
-  hMismatch (section19a_18b_reporting_requires_same_director_general_identity link h)
+  hMismatch (section19a_18b_reporting_requires_same_director_general_identity link h missed)
 
 theorem section19a_18b_reporting_link_preserves_initial_report_duty
     (link : Section19A18BReportingDefinitionLink)
