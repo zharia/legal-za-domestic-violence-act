@@ -43,6 +43,10 @@
 
 ## 2. PDF/text-layer artefacts — no statutory-text correction required
 
+| Preamble / original Act 116/1998, GG 19537 printed folio 2 | The secondary working transcription contained a standalone “S” between the Preamble and purpose clause. | The original Gazette page image shows this is the printed folio/page number “5” in the page's side column, not statutory text. The stray “S” has been removed from the working transcription; no Preamble words were deleted. | `primary-act-currency-review-2026-12-23.md` and the 23 Dec 2026 source correction record. |
+
+
+
 | Locator | Extracted-text anomaly | Printed-source disposition | Evidence |
 |---|---|---|---|
 | s 9(2), Act 14/2021 GG 45824 p. 50 | PDF text layer duplicated “be” (“must be be kept”). | Printed page image shows one “be”; current working transcription is correct. Classified as PDF text-layer artefact, not Gazette defect. | `section-9-exact-gazette-collation.md` |
@@ -94,3 +98,6 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 - `source/sections-2-and-3-historical-text-lineage-audit.md`
 - `source/sections-7-to-12-historical-text-lineage-audit.md`
 - `source/sections-13-to-22-historical-text-lineage-audit.md`
+
+
+**Preamble folio artefact correction (23 Dec 2026):** the stray “S” in the working comparison text was the original Gazette's printed page number 5, visually confirmed in the official page image. It has been removed; the Preamble wording is unchanged. B1 source-line locators after this point were regenerated.
