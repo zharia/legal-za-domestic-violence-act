@@ -1,0 +1,43 @@
+# Section 18(1) — prosecutorial authorisation identity continuity
+
+**Date:** 23 December 2026  
+**Provision:** DVA s 18(1).  
+**Primary sources:** DVA 116/1998 s 18(1); Act 14 of 2021 s 23(a), GG 45824, printed pp. 57–58, effective 14 April 2023 under Proclamation R.117.
+
+## Statutory rule
+
+A prosecutor may not refuse to institute a prosecution or withdraw a charge in a protected s 18(1) case unless authorised by:
+1. a Director of Public Prosecutions; or
+2. a senior member of the prosecuting authority designated thereto in writing by a DPP.
+
+The authority may be general or specific to the case. Act 14/2021 s 23(a) modernised the wording (including “shall” to “may” and removal of gendered pronouns) while retaining the two authorising routes and the written-designation requirement for the senior-member route. This increment formalises identity continuity; it does not import the external NPA Act's complete office/appointment regime.
+
+## Lean refinement
+
+`Section18Authorisation.Valid` retains:
+- general or specific-case authority;
+- DPP authorisation; or
+- senior-member authorisation plus written designation by a DPP.
+
+New `Section18AuthorisationIdentityLink` / `Section18AuthorisationIdentityLinkedValid` binds:
+- the prosecutor taking the protected action to the DPP where the DPP route is used;
+- the prosecutor to the designated senior member where the senior-member route is used; and
+- the designating DPP to the same DPP whose authority is relied upon.
+
+The link does not treat a designation of one senior member as authority for a different senior member, nor a designation by one DPP as a designation by another DPP.
+
+## Regression coverage
+
+`Verification.lean` includes:
+- positive DPP authorisation with same-prosecutor/DPP identity;
+- positive senior-member authorisation with same prosecutor, designated member and DPP identities;
+- rejection of a substituted designated senior member; and
+- rejection of a substituted designating DPP.
+
+## Verification
+
+Exact-head full CI for this identity increment is pending. Record the successful code SHA and run before treating it as verified.
+
+## Limits
+
+This is an identity-continuity refinement of s 18(1). It does not formalise the external NPA Act's complete definitions, appointment, designation or delegation framework, nor decide any criminal-law grounds for refusal/withdrawal outside this statutory gate.
