@@ -552,3 +552,7 @@ The provision reader now presents effective-from and effective-to boundaries as 
 Chromium acceptance now checks that section 1 exposes its unknown effective-from status and that an unestablished effective-to boundary is not presented as proof of continuing force. Existing section 2A checks continue to cover the known commencement date and Gazette locator.
 
 This is a transparency improvement, not a historical consolidation or legal-currentness certification.
+
+
+### Linked-evidence assertion correction — 23 December 2026
+The subsequent Chromium run exposed one further stale assertion: the test still searched for the former plain-text phrase “Repository evidence reference:”, while the source record now renders a navigable “Open repository evidence:” link. The acceptance test was updated to match the actual link label. This was a test-only correction; the evidence link itself was present and rendered. The temporal-boundary UI and its new browser assertions are in the later exact-head run, which remains the deployment gate.
