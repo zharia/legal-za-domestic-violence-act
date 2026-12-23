@@ -939,6 +939,61 @@ example (p : Section18ProtectedProsecution) :
   no_section18_gate_for_continuation p
 
 
+/-- Section 18(1): a DPP's own authorisation is linked to the
+identity of the prosecutor taking the protected action. -/
+def section18TestDPPAuthorisationIdentity : Section18AuthorisationIdentityLink :=
+  { authorisation := {
+      office := .directorOfPublicProsecutions
+      generalOrSpecificCaseAuthority := True
+      writtenDesignationByDPP := False }
+    prosecutorIdentity := 181
+    dppIdentity := 181
+    designatedSeniorIdentity := 182
+    designationDPPIdentity := 181
+    designationSeniorIdentity := 182 }
+
+example : Section18AuthorisationIdentityLinkedValid
+    section18TestDPPAuthorisationIdentity := by
+  simp [Section18AuthorisationIdentityLinkedValid,
+    Section18Authorisation.Valid, section18TestDPPAuthorisationIdentity]
+
+/-- Section 18(1): a designated senior member must be the same person
+who takes the prosecutorial action, and the designation must be by the
+same DPP whose authority is relied upon. -/
+def section18TestSeniorAuthorisationIdentity : Section18AuthorisationIdentityLink :=
+  { authorisation := {
+      office := .seniorMemberDesignatedInWritingByDPP
+      generalOrSpecificCaseAuthority := True
+      writtenDesignationByDPP := True }
+    prosecutorIdentity := 183
+    dppIdentity := 181
+    designatedSeniorIdentity := 183
+    designationDPPIdentity := 181
+    designationSeniorIdentity := 183 }
+
+example : Section18AuthorisationIdentityLinkedValid
+    section18TestSeniorAuthorisationIdentity := by
+  simp [Section18AuthorisationIdentityLinkedValid,
+    Section18Authorisation.Valid, section18TestSeniorAuthorisationIdentity]
+
+def section18TestWrongDesignatedSenior : Section18AuthorisationIdentityLink :=
+  { section18TestSeniorAuthorisationIdentity with designationSeniorIdentity := 184 }
+
+example : ¬ Section18AuthorisationIdentityLinkedValid
+    section18TestWrongDesignatedSenior := by
+  simp [Section18AuthorisationIdentityLinkedValid,
+    Section18Authorisation.Valid, section18TestWrongDesignatedSenior,
+    section18TestSeniorAuthorisationIdentity]
+
+def section18TestWrongDesignatingDPP : Section18AuthorisationIdentityLink :=
+  { section18TestSeniorAuthorisationIdentity with designationDPPIdentity := 185 }
+
+example : ¬ Section18AuthorisationIdentityLinkedValid
+    section18TestWrongDesignatingDPP := by
+  simp [Section18AuthorisationIdentityLinkedValid,
+    Section18Authorisation.Valid, section18TestWrongDesignatingDPP,
+    section18TestSeniorAuthorisationIdentity]
+
 /-- The section 17(1)(a) limb is independently protected without importing
 the aggravating alternatives that qualify the other-offence limb. -/
 def section18TestAggravatingNone : Section18AggravatingFacts :=
