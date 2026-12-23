@@ -15886,6 +15886,71 @@ example (f : Section18SAPSNonComplianceFacts)
     (section18_4_reported_failure_requires_immediate_secretariat_notice
       f hCompliant hFailure hReported)
 
+
+/- Section 18(4): the Secretariat referral and disciplinary process must
+retain the identity of the same member and the same alleged failure. -/
+
+def section18TestSAPSFailureIdentityLink : Section18SAPSFailureIdentityLink :=
+  { facts := {
+      memberIsSAPS := True
+      failureOfActObligation := True
+      failureOfNationalInstruction := False
+      failureReportedToSAPS := True
+      secretariatInformedImmediately := True
+      allegedFailure := True
+      secretariatDirectedOtherwise := False
+      disciplinaryProceedingsInstituted := True }
+    memberIdentity := 180
+    referralMemberIdentity := 180
+    disciplinaryMemberIdentity := 180
+    failureIdentity := 1804
+    reportedFailureIdentity := 1804
+    disciplinaryFailureIdentity := 1804 }
+
+example : Section18SAPSFailureIdentityLinkedCompliant
+    section18TestSAPSFailureIdentityLink := by
+  simp [Section18SAPSFailureIdentityLinkedCompliant,
+    Section18SAPSNonComplianceCompliant, Section18SAPSFailureIsMisconduct,
+    section18TestSAPSFailureIdentityLink]
+
+def section18TestWrongReferralMember : Section18SAPSFailureIdentityLink :=
+  { section18TestSAPSFailureIdentityLink with referralMemberIdentity := 181 }
+
+example : ¬ Section18SAPSFailureIdentityLinkedCompliant
+    section18TestWrongReferralMember := by
+  simp [Section18SAPSFailureIdentityLinkedCompliant,
+    Section18SAPSNonComplianceCompliant, Section18SAPSFailureIsMisconduct,
+    section18TestWrongReferralMember, section18TestSAPSFailureIdentityLink]
+
+def section18TestWrongDisciplinaryFailure : Section18SAPSFailureIdentityLink :=
+  { section18TestSAPSFailureIdentityLink with disciplinaryFailureIdentity := 1814 }
+
+example : ¬ Section18SAPSFailureIdentityLinkedCompliant
+    section18TestWrongDisciplinaryFailure := by
+  simp [Section18SAPSFailureIdentityLinkedCompliant,
+    Section18SAPSNonComplianceCompliant, Section18SAPSFailureIsMisconduct,
+    section18TestWrongDisciplinaryFailure, section18TestSAPSFailureIdentityLink]
+
+example (link : Section18SAPSFailureIdentityLink)
+    (h : Section18SAPSFailureIdentityLinkedCompliant link)
+    (hFailure : Section18SAPSFailureIsMisconduct link.facts)
+    (hReported : link.facts.failureReportedToSAPS) :
+    link.memberIdentity = link.referralMemberIdentity ∧
+      link.failureIdentity = link.reportedFailureIdentity :=
+  section18_4_secretariat_referral_preserves_member_and_failure
+    link h hFailure hReported
+
+example (link : Section18SAPSFailureIdentityLink)
+    (h : Section18SAPSFailureIdentityLinkedCompliant link)
+    (hMember : link.facts.memberIsSAPS)
+    (hAlleged : link.facts.allegedFailure)
+    (hObligation : link.facts.failureOfActObligation ∨
+      link.facts.failureOfNationalInstruction)
+    (hMismatch : link.failureIdentity ≠ link.disciplinaryFailureIdentity) :
+    False :=
+  section18_4_rejects_wrong_disciplinary_failure
+    link h hMember hAlleged hObligation hMismatch
+
 example : Section18SubmissionOfficeMatches
     .nationalInstructions .nationalCommissionerOfSAPS := by
   simp [Section18SubmissionOfficeMatches]
