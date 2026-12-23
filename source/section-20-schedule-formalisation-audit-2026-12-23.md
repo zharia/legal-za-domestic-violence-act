@@ -42,3 +42,8 @@ The Schedule review identified two under-specified PHA predicates and corrected 
 
 The regressions now extract both protected outcomes for both statutory gateway alternatives. This is a semantic refinement of the Schedule interfaces, not proof of the external PHA as a whole.
 
+
+
+## Schedule inventory correction and regression update — 23 December 2026
+
+Clarified the distinction between four amended enactments and five amended statutory provisions. Added `schedule_amendment_targets_are_distinct` in `DomesticViolence/Schedule.lean`, and added Verification regressions for both the four enactment-level groupings and five distinct provision-level targets. The existing PHA dual-outcome tests and CPA/FCA/Superior Courts tests remain. The Schedule remains partially formalised pending primary-source paragraph crosswalk and full negative/boundary coverage for all five limbs.
