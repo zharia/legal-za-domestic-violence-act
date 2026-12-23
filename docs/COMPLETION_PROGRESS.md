@@ -4702,6 +4702,6 @@ The combined source, traceability, checklist, unresolved-issue and README record
 
 **Code commits:** `98c189d7fa9b985b9b0aab14bbfe2c56caf29d95` (typed qualification); `2afad7a8250d89662de34c277a0eeaaf4f6aea57` (consumer predicates and projections); `8b6c17f351b38eacceb480e3088dd51f77a3ca70` (regressions).
 
-**Verification:** exact-head CI pending for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70`.
+**Verification:** exact-head CI passed in [run 51372834955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372834955) for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
 
 **Boundary:** age, care responsibility, substantial contact and identity remain evidence inputs. This does not close A5, the 52-term consumer reconciliation, historical definitions, incorporated-enactment versions or A1/A2/A3 dependencies.
