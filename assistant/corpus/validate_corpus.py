@@ -117,7 +117,10 @@ def validate_data(schema: dict[str, Any], corpus: dict[str, Any]) -> list[str]:
             errors.append(f"{pid}: effective_to must be later than effective_from")
 
         provision_events = [event for event in events if event["provision_id"] == pid]
-        commencement_events = [event for event in provision_events if event["event_type"] == "commencement"]
+        commencement_events = [
+            event for event in provision_events
+            if event["event_type"] in ("commencement", "publication_commencement")
+        ]
         if temporal_date is None and commencement_events:
             errors.append(f"{pid}: unknown commencement date must not have a commencement event")
         if temporal_date is not None:
@@ -141,6 +144,13 @@ def validate_data(schema: dict[str, Any], corpus: dict[str, Any]) -> list[str]:
             authority_type = source_by_id[authority_id]["instrument_type"]
             if event["event_type"] == "commencement" and authority_type != "commencement_proclamation":
                 errors.append(f"{eid}: commencement authority must be a commencement proclamation")
+            if event["event_type"] == "publication_commencement":
+                if authority_type != "amending_act":
+                    errors.append(f"{eid}: publication commencement authority must be an amending Act")
+                elif source_by_id[authority_id]["published_on"] != event["effective_on"]:
+                    errors.append(f"{eid}: publication commencement date must match the amending Act publication date")
+                if enacted_id != authority_id:
+                    errors.append(f"{eid}: publication commencement enacted_source_id must identify the same amending Act")
             if event["event_type"] in ("insertion", "substitution", "amendment", "repeal") and authority_type != "amending_act":
                 errors.append(f"{eid}: amendment event authority must be an amending Act")
 
