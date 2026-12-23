@@ -285,7 +285,7 @@ try {
     detail = await page.locator("#detail-content").innerText();
     assert.match(detail, /DVA-116-1998-s13-2-v1999-12-15/);
     assert.match(detail, /Effective from: 1999-12-15.*known/i);
-    assert.match(detail, /financial assistance by the State/i);
+    assert.match(detail, /financial assistance by the\\s+State/i);
     await scanAccessibility(page, "sections 12 and 13 retained/substituted subsection details");
     await page.keyboard.press("Escape");
     await page.locator("#detail").waitFor({ state: "hidden" });
