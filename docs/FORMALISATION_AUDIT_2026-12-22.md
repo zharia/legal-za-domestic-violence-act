@@ -618,3 +618,14 @@ The section 5B(7) model enforced the 48-hour upper bound and required the notifi
 The previous subpoena predicate enforced essentiality to a just decision but omitted two express constraints in s 5A(1): the power operates in proceedings under the Domestic Violence Act and the subpoena is issued in the prescribed manner. Added both to the facts and permitted-power predicate. Verification projects the two conditions and rejects a non-DVA proceeding and non-prescribed issuance. Prescribed procedural content remains an external rule dependency.
 
 **Commits:** model `a3bb358679d319519130d9fa3ec6442980710cf9`; Verification `8d3b84fdfa37f2b1e609300347de8fed7e129a15`. Exact-head CI pending.
+
+
+## Exact-head CI reconciliation — A1 and A5 increments (23 December 2026)
+
+**A1/documentation head:** [run 51312790181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312790181) passed on exact head `5efcbe791e1de65522dd87debbd6e53fc873c26c`. The decoded `build` job confirms Lean 4.19.0, whitespace and proof-hole checks, Lake resolution, full aggregate build, Verification compilation and executable inventory. Inventory: 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 Regulations and 43 prescribed forms. The runner emitted the known Node.js 20 deprecation warning for `actions/checkout@v4`; no Lean compiler warning or build failure occurred.
+
+**A5 code heads:** s 5A offence refinement passed [run 51312263080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312263080); s 5B notification chronology passed [run 51312453409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312453409); s 5A subpoena scope/manner passed [run 51312729094](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312729094). Each successful run checked the combined model and Verification state, not merely the model-only commit.
+
+**Intermediate failures retained:** runs 51312250377, 51312438921 and 51312715114 failed at Verification compilation because each workflow ran on an intermediate model-only commit before its corresponding Verification update had landed. The errors were stale field/projection references; the follow-on combined heads passed. These are recorded as genuine intermediate failures and recoveries, not omitted from the CI history.
+
+The A1 status corrections and s 5A/s 5B source-note updates made after head `5efcbe7` trigger a new workflow; verify the new documentation head before claiming it green.
