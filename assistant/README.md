@@ -157,3 +157,7 @@ The Pages build optionally publishes a pre-generated MiniSearch 7.2.0 index alon
 
 The browser currently ignores this optional asset and continues to use the verified BM25F index. The asset exists for controlled evaluation and future candidate-fusion work; it is not a production search dependency. Its presence must not be interpreted as semantic retrieval or legal validation. Build it with `node assistant/search/build_minisearch_asset.mjs` after installing the pinned `minisearch@7.2.0` package and generating the corpus build.
 undefined
+
+## Latest site-development progress — 23 December 2026
+
+The current public-site development record is maintained in [the GitHub Pages legal-agent site progress note](../docs/assistant/SITE_PROGRESS_2026-12-23.md). It records the latest Pages CI review, the respondent/application/variation intent boundary, exact commits and remaining website-only tasks. The Lean formalisation stream is outside this site-development scope.
