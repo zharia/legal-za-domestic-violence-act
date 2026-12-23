@@ -663,6 +663,12 @@ example (e : DomesticRelationshipEvidence)
 /-- Section 18B has nine mandatory subject clusters including disciplinary safeguards. -/
 example : section18BRequiredSubjects.length = 9 := section18b_subjects_count
 
+/-- Section 18B(3)'s required disciplinary subject explicitly concerns
+functionaries who fail to comply with the Act or the directives. -/
+example :
+    .functionaryNonComplianceDisciplinarySteps ∈ section18BRequiredSubjects :=
+  section18b_requires_functionary_noncompliance_subject
+
 /-- Section 18B directives cannot take effect without prior parliamentary submission. -/
 example (f : Section18BIssuanceFacts) (h : Section18BIssuanceValid f) :
     f.submittedToParliamentBeforeTakingEffect :=
