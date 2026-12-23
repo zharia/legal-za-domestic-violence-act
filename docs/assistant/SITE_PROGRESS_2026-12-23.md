@@ -767,3 +767,8 @@ Section 9 is now live as the complete substitution made by Act 14 of 2021 s 15, 
 ## Section 8 subsection-level version history — 23 December 2026
 
 Section 8 is now represented by five provision-version records: amended subsection (1); retained original subsections (2) and (3); the joint Act 14 of 2021 s 14(b) substitution of subsections (4) and (5); and amended subsection (6). The amended operations commenced 14 April 2023 under Proclamation R.117; the retained original subsections commenced 15 December 1999 under Proclamation 97. The retained-text collation for ss 8(2) and 8(3) checks the original Act and records no discrepancy. The amendment collation and targeted page-image audit cover s 8(1), (4)–(5) and (6), including the corrected prescribed-form wording in s 8(4)(c) and “lay a charge” in s 8(6). Added three source records, five commencement events, corpus tests, browser acceptance and exact-reference benchmark cases. The corpus now has 46 units; 29 have known effective-from dates and 17 remain unknown/not-applicable (one descriptive unit, s 6A, and 15 other substantive/structural units).
+
+
+### Section 8 retained subsection line-wrap assertion correction
+
+The first section 8 corpus run failed only because the original Gazette transcription wraps “set aside” across a printed line. The retained subsection text is correct. The corpus and browser assertions now accept the source line break without altering the statutory text.
