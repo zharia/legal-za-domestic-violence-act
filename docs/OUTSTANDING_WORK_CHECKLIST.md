@@ -1432,3 +1432,8 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 
 
 **Section 21/22 verification update:** corrected exact-head run 51394740990 passed for code head `453ef51d753d3fab57f4875a773ac75e8c5f2542`. It includes the newly required pending-at-commencement condition, all three saved matter classes, negative non-pending/non-originating cases, distinct repeal/savings inventories, and s 22 short-title/commencement boundary tests. The earlier intermediate failures were stale regression references and are retained in the audit record. Section 21/22 code verification is now green; B1/B2 and A1/A3 remain open.
+
+
+### A1 current-component source crosswalk — 23 December 2026
+
+Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It maps all 35 current Act components (Preamble, s 1, sections 2–22 including inserted provisions, and Schedule) to their amendment operation, effective version/interval, and existing source collation records. The crosswalk reconciles the provision-version register and the section-level source-status records without duplicating completed textual collation. It expressly preserves the s 6A commencement exception, s 19A publication commencement, s 17(1)(d) 2024 overlay, and the original/current s 20 distinction. **This closes only the component-to-source-record navigation gap.** B1's nested paragraph hierarchy and legal disposition, A1's remaining currency/discrepancy review, B2's semantics and independent legal review remain open.
