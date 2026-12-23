@@ -17283,4 +17283,65 @@ example : ¬ Regulation7VersionedApplicationCompliant
     Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
     regulation7TestBaseApplication, regulation7TestForm6AHandling]
 
+
+/-! ## Regulation 1 — R.7372 versioned signature definition regressions -/
+
+def regulation1TestCurrentOrdinarySignature :
+    Regulation1VersionedSignatureFacts :=
+  { signatureDate := ⟨2026,4,17⟩
+    signature := {
+      kind := .initialOrNameIntendedAsSignature
+      affixedOrAppended := True
+      intendedAsSignature := true
+      advancedSignatureMeetsECTADefinition := False } }
+
+example : Regulation1VersionedSignatureCompliant
+    regulation1TestCurrentOrdinarySignature := by
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
+
+example : ¬ Regulation1VersionedSignatureCompliant
+    { regulation1TestCurrentOrdinarySignature with
+      signature := {
+        regulation1TestCurrentOrdinarySignature.signature with
+        intendedAsSignature := false } } := by
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
+
+/-- The R.7372 definition is not backdated to 16 April 2026. -/
+example : Regulation1VersionedSignatureCompliant
+    { regulation1TestCurrentOrdinarySignature with
+      signatureDate := ⟨2026,4,16⟩
+      signature := {
+        regulation1TestCurrentOrdinarySignature.signature with
+        affixedOrAppended := False
+        intendedAsSignature := false } } := by
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
+
+example : Regulation1VersionedSignatureCompliant
+    { regulation1TestCurrentOrdinarySignature with
+      signature := {
+        kind := .advancedElectronicSignatureUnderECTA
+        affixedOrAppended := True
+        intendedAsSignature := false
+        advancedSignatureMeetsECTADefinition := True } } := by
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
+
+example : ¬ Regulation1VersionedSignatureCompliant
+    { regulation1TestCurrentOrdinarySignature with
+      signature := {
+        kind := .advancedElectronicSignatureUnderECTA
+        affixedOrAppended := True
+        intendedAsSignature := false
+        advancedSignatureMeetsECTADefinition := False } } := by
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
+
 end DomesticViolenceAct
