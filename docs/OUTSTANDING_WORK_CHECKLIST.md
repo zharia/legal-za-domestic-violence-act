@@ -926,3 +926,14 @@ The older residual “full s 2–3 redline remains open” is superseded by `sou
 ### A1 provision-level status refinement — sections 4–6 (23 December 2026)
 
 The A1 ledger now distinguishes completed bounded source units from the remaining section 5 work. Exact source collation is complete for s 4, s 4A, s 5(1A), and s 6. The complete s 5 replacement outside s 5(1A), and inserted ss 5A–5C, remain open. The Act-wide retained-text/version redline remains open. This is a status refinement based on existing exact-collation records; it does not claim a new source comparison or close A1.
+
+
+## A1 clarification — section 5 source evidence (23 December 2026)
+
+Do not carry forward the overbroad status that all of ss 5A–5C lack textual collation. The current bounded status is:
+
+- **Complete bounded comparison:** s 5(1A) across its 2003 insertion and 2021 replacement; the p. 30 continuation of substituted s 5; and the current ss 5A–5C text blocks against Act 14/2021 Gazette images, printed pp. 32–38.
+- **Still outstanding:** the p. 28 portion of the 2021 s 5 replacement outside s 5(1A); consolidation of the Act 14/2021 s 10 insertion markup, commencement and version-register evidence for ss 5A–5C; and the wider Act-wide amendment/retained-text redline.
+- **Acceptance caution:** the page-image comparison is a bounded source check, not A1 closure for the complete insertion/version evidence package.
+
+Evidence: `source/section-5-1a-exact-gazette-collation.md` and `source/section-5a-5c-gazette-page-image-collation.md`. The controlling master ledger has been corrected accordingly.
