@@ -209,6 +209,6 @@ Chromium acceptance now verifies that focus enters the provision heading, Escape
 **Commits:** app `7494bbaa2e962ed06a4786fa870d4c8f7bf02076`; browser acceptance `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5`.
 
 ### Verification status
-Exact-head Pages CI for `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5` has not yet been returned by the workflow lookup. Do not treat this increment as verified or deployed until the corresponding validation/build, Chromium acceptance and Pages deployment jobs are confirmed green.
+Workflow [51313082310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313082310), for browser-test commit `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5`, was cancelled before any job started. The current `main` head is documentation commit `94320cb5c5b56d44c713c09d56d3e86256fceb3e`; exact-head Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313159198) is pending in the Actions queue. Do not treat this increment as verified or deployed until validation/build, Chromium acceptance and Pages deployment are confirmed green.
 
 The change is confined to the public site and its browser acceptance. No Lean source, formalisation model, legal-source ledger or formalisation milestone was modified.
