@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `cd2baa27e043281ff80f16e034dffe37adf6cd67`  
-**Exact-head CI for code:** [run 51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `07838bc019bd07899b20f65481532487da7b54ab`  
+**Exact-head CI for code:** [run 51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -43,6 +43,10 @@ Code head `229abc06062708004832e805651aef015d8a81b0`; exact-head full CI [514317
 Source note: `source/section-17-1d-versioned-document-route-2026-12-23.md`. B2 AR-078 is marked partial pending authoritative B1 source-unit/version reconciliation and a separate disposition of the original historical wording. This increment does not close s 17 or the whole Act.
 
 ## Latest verified increments — 23 December 2026
+
+### Section 10(1)(b): opposition notice destinations
+Latest verified code head `07838bc019bd07899b20f65481532487da7b54ab`; exact-head full CI [51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776) passed. `Section10OppositionFacts` now distinguishes written notice to the clerk and written notice to the other party. The opposition route requires both, the ten-day limit and grounds/facts; negative theorems reject either missing recipient. Candidate B1 IDs: `DVA:s-10:L1737:1`, `DVA:s-10:L1738:a`, `DVA:s-10:L1742:b`. Source note: `source/section-10-1b-opposition-notice-destinations-2026-12-23.md`. B2 AR-063 remains partial.
+
 
 ### Section 10(3): outcome notice recipient identity
 Code head `cd2baa27e043281ff80f16e034dffe37adf6cd67`; exact-head full CI [51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) passed. `Section10OutcomeNoticeRecipientLink` binds both recipients of the clerk's post-variation/set-aside notices to the complainant and respondent who are parties to the order. Positive projection and negative substituted-recipient theorems cover both roles. B1 candidate `DVA:s-10:L1759:3` is not yet authoritative/canonical. Source note: `source/section-10-3-outcome-notice-recipient-link-2026-12-23.md`. B2 AR-065 remains partial.
@@ -146,7 +150,7 @@ Recent operative increments recorded in the repository:
 
 Do not spend the next turn merely restating this handoff. First:
 
-1. Fetch current `main` and reconcile it with verified code head `229abc06062708004832e805651aef015d8a81b0`; the subsequent commits in this turn are documentation-only.
+1. Fetch current `main` and reconcile it with verified code head `07838bc019bd07899b20f65481532487da7b54ab`; the subsequent commits in this turn are documentation-only.
 2. Reconcile the stale “CI pending” entries for s 14 and s 15(1) in `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` against successful exact-head run 51424260633. Ensure the source notes also reflect verified status.
 3. Inspect the complete s 14 and s 15 Lean models and the 93-row B2 crosswalk. Check whether their crosswalk entries actually identify the correct rule rows and source units; correct only grounded errors.
 4. Then select the next highest-value uncovered operative subsection from the existing B2/gap audit. Prefer a provision with a short existing model and clear statutory trigger/actor/consequence, likely in ss 13–16, but choose based on the actual audit rather than guessing.
