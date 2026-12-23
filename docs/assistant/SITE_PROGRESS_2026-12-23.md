@@ -165,3 +165,28 @@ The boundary is deliberate: “My ex keeps contacting me.” alone does not trig
 - Exact-head Pages workflow: [51283684496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283684496), head `3ee8868bcf808e9f841caaecb0aa5456b3ccf6b0`. Status at documentation time: queued; final outcome must be checked before calling this increment verified or deployed.
 
 This remains a query-recognition change, not a determination that a particular act breached an actual order. The visitor journey remains deterministic and evidence-bounded; the experimental corpus is not independently legally reviewed or certified as current.
+
+## Negative boundary for first-person breach intent — 23 December 2026
+
+### CI review
+
+The first Pages workflow for the no-contact matcher, [51283684496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283684496), was cancelled. The subsequent exact-head workflow, [51283909927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283909927), completed successfully: both validate-and-build and deploy passed. Its logs confirmed 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests, Recall@1 1.0, MRR 1.0 and zero false positives. The no-contact first-person query selected the existing breach answer and exposed both section 8 and section 17 citations.
+
+### Additional regression safeguard
+
+Reviewing the test source against the progress note revealed that the stated negative boundary had not yet been encoded as a unit assertion. Added an explicit negative case: “My ex keeps contacting me.” must not trigger the curated breach route when the question does not state that the protection order prohibits contact. The positive no-contact query remains covered, and the existing answer still requires complete section 8/17 evidence.
+
+The test block was also re-indented so each assertion is visibly inside its positive-case loop. No matcher or legal-answer content was changed in this increment.
+
+### Exact-head verification status
+
+The negative-boundary test is committed as `4104d84ed064b2b3a9e152e800c1737da0504ff9`. Exact-head Pages workflow [51284561981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51284561981) was in progress when this note was written. Its corpus, evaluator, search/resolver, static artifact, legal-guidance route and MiniSearch dependency stages had passed. Chromium installation was still running; browser acceptance and deployment had not yet completed. This increment is therefore not claimed as deployed until that workflow finishes successfully.
+
+### Remaining work
+
+1. Confirm the exact-head workflow completes, including Chromium acceptance and Pages deployment.
+2. Continue adding negative query-boundary tests alongside every material expansion of curated intent matching.
+3. Continue improving exact provision navigation and ordinary-language answer clarity only where observed queries expose a concrete defect.
+4. Keep deterministic search as the fallback whenever a curated route is ambiguous or lacks any declared evidence.
+
+This is public-site code/test work only; no legal formalisation artefacts were changed.
