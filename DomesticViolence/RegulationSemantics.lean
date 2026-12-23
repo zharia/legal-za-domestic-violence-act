@@ -217,6 +217,20 @@ def RegulationDateOnOrAfter
     (left right : RegulationEffectiveDate) : Prop :=
   ¬ RegulationDateBefore left right
 
+
+/-! R.7372 (GG 54519, 17 April 2026) inserted the defined term “sign”
+into regulation 1(1). The Regulation-specific definition is prospective
+from publication; it is not used to invalidate earlier signatures. -/
+
+structure Regulation1VersionedSignatureFacts where
+  signatureDate : RegulationEffectiveDate
+  signature : RegulatorySignature
+
+def Regulation1VersionedSignatureCompliant
+    (f : Regulation1VersionedSignatureFacts) : Prop :=
+  RegulationDateOnOrAfter f.signatureDate ⟨2026,4,17⟩ →
+    QualifiesAsSignUnderRegulation1 f.signature
+
 structure Regulation7VersionedApplicationFacts where
   applicationDate : RegulationEffectiveDate
   applicationIdentity : Nat
