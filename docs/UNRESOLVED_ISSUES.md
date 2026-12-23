@@ -279,6 +279,6 @@ Resolution: Section4ChildApplicationCapacityAvailable requires the child to be u
 
 Regressions: child aged 17 applying personally and another person acting on behalf are accepted; age 18 and an adult not acting on behalf are rejected.
 
-Verification: exact-head CI pending; update only after the final code-and-documentation head completes successfully.
+Exact-head Lean CI passed in [run 51354970097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354970097) for code head `04df62a5ab808621a7ee9e07f18f90ce2d430a25`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable inventory.
 
 Boundary: this resolves the s 4(4) capacity link only, not the full application procedure or the wider A5 consumer/version audit.
