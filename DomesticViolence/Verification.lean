@@ -7620,6 +7620,27 @@ example :
         enforceableThroughoutRepublic := False } := by
   simp [Section12NationalEnforceabilityDuty]
 
+
+/-! ## Section 15(1) — discretionary costs party identity
+
+The costs recipient is linked to the party whose conduct the court assessed.
+These regressions reject substitution of an unrelated party after the
+statutory conduct finding.
+-/
+
+example (link : Section15DiscretionaryCostsPartyLink)
+    (h : Section15DiscretionaryCostsPartyLinkedPermitted link)
+    (hOrdered : link.facts.costsOrderedAgainstParty) :
+    link.costsOrderTarget = some link.assessedParty :=
+  section15_discretionary_costs_target_assessed_party link h hOrdered
+
+example (link : Section15DiscretionaryCostsPartyLink)
+    (hOrdered : link.facts.costsOrderedAgainstParty)
+    (hMismatch : link.costsOrderTarget ≠ some link.assessedParty) :
+    ¬ Section15DiscretionaryCostsPartyLinkedPermitted link := by
+  intro hLinked
+  exact hMismatch (hLinked.2 hOrdered)
+
 end DomesticViolenceAct
 
 
