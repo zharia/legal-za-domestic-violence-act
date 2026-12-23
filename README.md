@@ -20,6 +20,8 @@ The active priority is **A5: section 1 definitions and interpretation**, with A1
 
 
 
+**A5 definition-use increment (23 December 2026):** section 1 "related person" is now connected to both s 7(5) address protection and s 9(1) weapon-seizure target alternatives. The s 9(1)(a) threat and s 9(1)(b) best-interests routes carry separate typed evidence for the same proceeding complainant; other target categories remain independent. Exact-head CI pending. A5 remains partial.
+
 **A5 definition-use increment (23 December 2026):** section 1 "related person" is now consumed by the s 7(5) address-protection route. A related-person address subject must satisfy one of the statutory family, household or court-assessed close-relationship alternatives for the same complainant/person pair; the complainant route remains separate. The link composes with the child-age safeguard and adds no shared-residence condition. Exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for code head `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`. A5 remains partial.
 
 **A5 definition-use increment (23 December 2026):** the section 1 child threshold is now connected to the section 7(5)(c) address-protection safeguard. Where the child route is asserted, the model requires under-eighteen age evidence for the same protected subject; the existing inquiry and non-disclosure rules remain intact. Exact-head Lean CI passed in [run 51378048701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51378048701) for code head 55b1ba173dda7b2d43233b5328dcc182c8ce19aa; A5 remains partial. See the child-definition/section 7 source record and checklist.

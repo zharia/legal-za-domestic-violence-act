@@ -1321,3 +1321,16 @@ Regressions cover family, household and court-assessed close-relationship altern
 Source: source/section-1-related-person-definition-section-7-address-protection-link.md and source/section-7-exact-gazette-collation.md.
 
 **Status:** verified. Code head `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`; exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487), including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory. A5 remains partial; ss 8 and 9 related-person uses, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+
+
+### A5 — Section 1 related person definition → section 9(1) weapon-seizure grounds — 23 December 2026
+
+DVA anchors: s 1(1), "related person"; s 9(1)(a)–(b), substituted by Act 14 of 2021 s 15, GG 45824 printed pp. 50–52; effective 14 April 2023 under Proclamation R.117 of 2023.
+
+The s 9(1) model distinguished its two aggregate seizure grounds but did not require the related-person target alternative in either paragraph to satisfy the section 1 definition. Added Section9RelatedPersonSeizureDefinitionLink / Section9RelatedPersonSeizureDefinitionLinkedCompliant. The paragraph (a) threat-target and paragraph (b) best-interests-target branches have separate typed related-person evidence, each tied to the same proceeding complainant and included in the corresponding aggregate ground. The other target alternatives remain independent.
+
+Regressions cover family, household and court-assessed close-relationship routes; missing evidence; mismatched complainant; a related-person assertion not reflected in the aggregate ground; and the non-related "other person" boundary. The close-relationship route adds no shared-residence requirement.
+
+Source: source/section-1-related-person-definition-section-9-seizure-link.md and source/section-9-exact-gazette-collation.md.
+
+**Status:** implementation and regressions added; exact-head CI pending. A5 remains partial; section 8(5) related-person use, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.

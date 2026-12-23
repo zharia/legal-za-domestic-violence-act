@@ -4766,3 +4766,14 @@ Regressions cover the family, household and court-assessed close-relationship al
 Primary source: Act 14 of 2021 s 13(c), GG 45824 printed p. 48, effective 14 April 2023 under Proclamation R.117 of 2023; see `source/section-7-exact-gazette-collation.md` §2.3 and `source/section-1-related-person-definition-audit.md`. Source record: `source/section-1-related-person-definition-section-7-address-protection-link.md`.
 
 **Verification:** exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for code head `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. This is one bounded A5 consumer link; related-person uses in ss 8 and 9, the full 52-term reconciliation and A1/A2/A3 dependencies remain open.
+
+
+## A5 — Related-person definition consumed by section 9(1) seizure grounds — 23 December 2026
+
+The two s 9(1) seizure grounds included a related person as a possible target, but the aggregate predicates did not require the related-person alternatives to consume the section 1 definition. Added `Section9RelatedPersonSeizureDefinitionLink` / `Section9RelatedPersonSeizureDefinitionLinkedCompliant` in `ProtectionOrders.lean`. The s 9(1)(a) threat target and s 9(1)(b) best-interests target are separate typed branches; each requires a qualifying related-person record relative to the proceeding complainant and must be represented in its aggregate statutory ground. Other target alternatives remain independent.
+
+Regressions cover family, household and judicially assessed close relationship; missing evidence; mismatched complainant; an asserted related-person ground absent from the aggregate facts; and the generic other-person boundary. The related-person close-relationship branch has no shared-residence requirement.
+
+Primary source: Act 14 of 2021 s 15, GG 45824 printed pp. 50–52, effective 14 April 2023 under Proclamation R.117 of 2023. Source record: `source/section-1-related-person-definition-section-9-seizure-link.md`.
+
+**Verification:** pending exact-head CI. This is one bounded A5 consumer link; section 8(5), the 52-term reconciliation and A1/A2/A3 remain open.

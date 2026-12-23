@@ -13776,4 +13776,162 @@ example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     Section7AddressProtectionDefinitionLinkedCompliant,
     Section7AddressProtectionCompliant]
 
+
+/-! ## Section 1 related-person definition consumed by section 9(1) seizure grounds -/
+
+example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := True
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := True
+      relatedPersonThreatEvidence := some
+        { complainant := 10
+          person := 20
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      relatedPersonBestInterestsGroundAsserted := False
+      relatedPersonBestInterestsEvidence := none } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := False
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := True
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := False
+      relatedPersonThreatEvidence := none
+      relatedPersonBestInterestsGroundAsserted := True
+      relatedPersonBestInterestsEvidence := some
+        { complainant := 10
+          person := 30
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := True
+          closeRelationshipAssessment := none } } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := True
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := True
+      relatedPersonThreatEvidence := some
+        { complainant := 10
+          person := 40
+          familyMemberOfComplainant := False
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := some
+            { evidence :=
+                { trustEvidence := False
+                  dependenceOrCommitmentEvidence := False
+                  durationEvidence := False
+                  contactFrequencyEvidence := False
+                  intimacyEvidence := False }
+              trustCriterionConsidered := True
+              dependenceAndCommitmentCriterionConsidered := True
+              durationCriterionConsidered := True
+              contactFrequencyCriterionConsidered := True
+              intimacyCriterionConsidered := True
+              courtDeterminesRelationshipClose := True } }
+      relatedPersonBestInterestsGroundAsserted := False
+      relatedPersonBestInterestsEvidence := none } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
+
+example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := True
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := True
+      relatedPersonThreatEvidence := none
+      relatedPersonBestInterestsGroundAsserted := False
+      relatedPersonBestInterestsEvidence := none } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty]
+
+example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := True
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := True
+      relatedPersonThreatEvidence := some
+        { complainant := 11
+          person := 50
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      relatedPersonBestInterestsGroundAsserted := False
+      relatedPersonBestInterestsEvidence := none } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := False
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := True
+      relatedPersonThreatEvidence := some
+        { complainant := 10
+          person := 60
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+      relatedPersonBestInterestsGroundAsserted := False
+      relatedPersonBestInterestsEvidence := none } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    { facts :=
+        { evidenceBeforeCourt := True
+          seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+          respondentThreatenedOrExpressedIntentToKillOrInjure := True
+          possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+          courtOrdersSAPSSeizure := True
+          sapsMemberIdentity := none }
+      complainantIdentity := 10
+      relatedPersonThreatGroundAsserted := False
+      relatedPersonThreatEvidence := none
+      relatedPersonBestInterestsGroundAsserted := False
+      relatedPersonBestInterestsEvidence := none } := by
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant]
+
 end DomesticViolenceAct

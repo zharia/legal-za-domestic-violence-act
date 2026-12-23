@@ -439,3 +439,20 @@ Regressions: positive family, household and court-assessed close relationship; p
 Source: source/section-1-related-person-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md; source/section-1-related-person-definition-audit.md.
 
 Disposition: resolved narrowly. Exact-head CI passed in [run 51381773487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51381773487) for `c44ec080f12dcfc21c2a6bcf2ee4ea6a97c3b1f9`, including the full executable model inventory. This resolves only the s 7(5) consumer, not other "related person" uses in ss 8 and 9 or the wider A5/A1/A2/A3 work.
+
+
+## U-073 — Section 9(1) related-person target not linked to section 1 definition — OPEN PENDING CI (23 December 2026)
+
+Severity: Medium  
+Category: A5 definition-to-use traceability  
+Anchors: DVA s 1(1), "related person"; s 9(1)(a)–(b), substituted by Act 14 of 2021 s 15, GG 45824 printed pp. 50–52; commencement 14 April 2023 under Proclamation R.117 of 2023.
+
+Prior gap: the aggregate s 9 seizure grounds did not distinguish a related-person target from the respondent, a person in the domestic relationship or another person, and did not require the related-person alternatives to satisfy the section 1 definition.
+
+Implementation: Section9RelatedPersonSeizureDefinitionLink separates the s 9(1)(a) threat target and s 9(1)(b) best-interests target. Each asserted branch requires typed related-person evidence tied to the proceeding complainant and inclusion in its corresponding aggregate ground. Other statutory target alternatives remain independent.
+
+Regressions: positive family, household and court-assessed close relationship; negative missing evidence, wrong complainant and asserted-but-absent aggregate ground; positive generic other-person boundary.
+
+Source: source/section-1-related-person-definition-section-9-seizure-link.md; source/section-9-exact-gazette-collation.md.
+
+Disposition: implementation and regressions added; exact-head CI pending. This resolves only s 9(1), not s 8(5), the wider A5 audit or A1/A2/A3.

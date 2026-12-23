@@ -577,6 +577,62 @@ def Section9SeizureDuty (f : Section9SeizureGrounds) : Prop :=
         f.seizureOrderedRegardlessOfEmploymentPossessionRequirements)
 
 
+/-- Section 1 related-person evidence is evaluated relative to the
+complainant named in the section 9 seizure proceeding. -/
+def Section9RelatedPersonEvidenceMatchesComplainant
+    (complainant : Person)
+    (evidence : Option RelatedPersonDefinitionEvidence) : Prop :=
+  ∀ personEvidence, evidence = some personEvidence →
+    personEvidence.complainant = complainant ∧
+      IsRelatedPersonByStatutoryDefinition personEvidence
+
+/-- Section 9(1)(a) and (b): where the court's seizure ground is attributed
+to a related person, the person must satisfy the section 1 definition
+relative to the proceeding's complainant. The generic grounds remain open
+for the distinct self, domestic-relationship and other-person alternatives
+in the enacted paragraphs. -/
+structure Section9RelatedPersonSeizureDefinitionLink where
+  facts : Section9SeizureGrounds
+  complainantIdentity : Person
+  relatedPersonThreatGroundAsserted : Prop
+  relatedPersonThreatEvidence : Option RelatedPersonDefinitionEvidence
+  relatedPersonBestInterestsGroundAsserted : Prop
+  relatedPersonBestInterestsEvidence : Option RelatedPersonDefinitionEvidence
+
+def Section9RelatedPersonSeizureDefinitionLinkedCompliant
+    (link : Section9RelatedPersonSeizureDefinitionLink) : Prop :=
+  Section9SeizureDuty link.facts ∧
+    (link.relatedPersonThreatGroundAsserted ↔
+      link.relatedPersonThreatEvidence.isSome) ∧
+    (link.relatedPersonBestInterestsGroundAsserted ↔
+      link.relatedPersonBestInterestsEvidence.isSome) ∧
+    (link.relatedPersonThreatGroundAsserted →
+      link.facts.respondentThreatenedOrExpressedIntentToKillOrInjure) ∧
+    (link.relatedPersonBestInterestsGroundAsserted →
+      link.facts.possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants) ∧
+    Section9RelatedPersonEvidenceMatchesComplainant
+      link.complainantIdentity link.relatedPersonThreatEvidence ∧
+    Section9RelatedPersonEvidenceMatchesComplainant
+      link.complainantIdentity link.relatedPersonBestInterestsEvidence
+
+theorem section9_related_person_threat_requires_definition
+    (link : Section9RelatedPersonSeizureDefinitionLink)
+    (h : Section9RelatedPersonSeizureDefinitionLinkedCompliant link)
+    (evidence : RelatedPersonDefinitionEvidence)
+    (hEvidence : link.relatedPersonThreatEvidence = some evidence) :
+    evidence.complainant = link.complainantIdentity ∧
+      IsRelatedPersonByStatutoryDefinition evidence :=
+  h.2.2.2.2.2.1 evidence hEvidence
+
+theorem section9_related_person_best_interests_requires_definition
+    (link : Section9RelatedPersonSeizureDefinitionLink)
+    (h : Section9RelatedPersonSeizureDefinitionLinkedCompliant link)
+    (evidence : RelatedPersonDefinitionEvidence)
+    (hEvidence : link.relatedPersonBestInterestsEvidence = some evidence) :
+    evidence.complainant = link.complainantIdentity ∧
+      IsRelatedPersonByStatutoryDefinition evidence :=
+  h.2.2.2.2.2.2 evidence hEvidence
+
 /-- Section 9(1): the member of the South African Police Service who is
 ordered to seize the weapon must satisfy the section 1 definition. The
 qualification is correlated to the member identified on the seizure-order
