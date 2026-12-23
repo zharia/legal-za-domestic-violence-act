@@ -230,3 +230,8 @@ The provision reader presents a provision-specific Gazette/instrument locator se
 ## Temporal-boundary visibility
 
 The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, only 3 of 37 provision units have a known effective-from date and none has an established effective-to date. This is not a currentness certification.
+
+
+## Public-site temporal metadata guard
+
+A provision's legal commencement date must come from an authoritative commencement instrument or publication-commencement clause, not from the date printed on a secondary consolidated comparison. The corpus validator rejects a dated `consolidated_comparison` operation. The remaining 34 undated searchable units are being reconciled to the bounded provision-version interval register; dates will be added only with primary-source/event links and explicit treatment of the 28 January 2022 publication commencement and the still-uncommenced s 6A. See [the temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
