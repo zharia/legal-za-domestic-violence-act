@@ -364,6 +364,51 @@
       "repository_evidence_path": "source/section-9-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 section 15 substitutes DVA section 9 in full; GG 45824, printed pages 50–52.",
       "notes": "The complete replacement heading and operative text were collated against the official Gazette. The targeted sections 7–9 transcription audit records fresh visual inspection of the amended Gazette page images and corrections to s 9(1)(a)–(b), restoring the enacted coordination and the distinct related-person category. The whole-section substitution commenced 14 April 2023 under Proclamation R.117."
+    },
+    {
+      "id": "DVA-AA-14-2021-S14",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 14 amendments to DVA section 8",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 14",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=24",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-8-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 14(a)–(c), amendments to DVA section 8(1), (4)–(5) and (6); GG 45824, printed pages 48–50.",
+      "notes": "The three amendment operations are collated against the official Gazette. The targeted sections 7–9 transcription audit records visual inspection of the amended Gazette page images and corrections to s 8(4)(c) and s 8(6). Subsections (2) and (3) are retained from the original Act and are represented separately. The amendments commenced 14 April 2023 under Proclamation R.117."
+    },
+    {
+      "id": "DVA-116-1998-S8-2",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — retained subsection 8(2)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 8(2)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf#page=14",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "locator": "DVA section 8(2), original Act 116 of 1998, GG 19537, printed folio 14; retained by Act 14 of 2021 section 14.",
+      "notes": "The retained-text collation compares the complete subsection against the original Act and records no discrepancy. Act 14 of 2021 section 14 amends subsections (1), (4)–(5) and (6), not subsection (2). The original Act commenced 15 December 1999 under Proclamation 97."
+    },
+    {
+      "id": "DVA-116-1998-S8-3",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — retained subsection 8(3)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 8(3)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf#page=14",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "locator": "DVA section 8(3)(a)–(b), original Act 116 of 1998, GG 19537, printed folio 14; retained by Act 14 of 2021 section 14.",
+      "notes": "The retained-text collation compares the complete subsection against the original Act and records no discrepancy, including the enacted “her or his” wording. Act 14 of 2021 section 14 amends subsections (1), (4)–(5) and (6), not subsection (3). The original Act commenced 15 December 1999 under Proclamation 97."
     }
   ],
   "provisions": [
@@ -999,42 +1044,6 @@
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 7. Court’s powers in respect of protection order",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s8-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s8",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "8. Warrant of arrest upon issuing of protection order"
-      ],
-      "heading": "8. Warrant of arrest upon issuing of protection order",
-      "provision_kind": "section",
-      "text": "(1)   Whenever a court issues a protection order in terms of section 5(2) or 6, the court must make an  \norder—  \n\n(a)    authorising the issue of a warrant for the arrest of the respondent, in the prescribed form;  \nand  \n\n(b)    suspending the execution of such warrant subject to compliance with any prohibition,  \ncondition, obligation or order imposed in terms of section 7.  \n> [S 8(1) substituted by s 14(a) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   The warrant referred to in subsection (1)(a) remains in force unless the protection order is set  \naside, or it is cancelled after execution.  \n\n(3)   The clerk of the court must issue the complainant with a second or further warrant of arrest, if the  \ncomplainant files an affidavit in the prescribed form in which it is stated that such warrant is  \nrequired for her or his protection and that the existing warrant of arrest has been—  \n\n(a)   executed and cancelled; or  \n\n(b)   lost or destroyed.  \n\n(4)  \n(a)   A complainant may hand the warrant of arrest together with an affidavit in the prescribed  \nform, wherein it is stated that the respondent has contravened any prohibition, condition,  \nobligation or order contained in a protection order, to any member of the South African  \nPolice Service.  \n\n(b)   If it appears to the member concerned that, subject to subsection (5), there are reasonable  \ngrounds to suspect that the complainant is suffering or may suffer harm as a result of the  \nalleged breach of the protection order by the respondent, the member must immediately  \narrest the respondent for allegedly committing the offence referred to in section 17(1)(a).  \n\n(c)   If the member concerned is of the opinion that there are insufficient grounds for arresting  \nthe respondent in terms of paragraph (b), the member must immediately hand a written notice, in the prescribed form, to the respondent which—  \n\n(i)     specifies the name, the residential and work address and the occupation or status  \nof the respondent;  \n\n(ii)    calls upon the respondent to appear before a court, and on the date and at the time,  \nspecified in the notice, on a charge of committing the offence referred to in section  \n17(1)(a); and  \n\n(iii)   contains a certificate signed by the member concerned to the effect that the member  \nhanded the original notice to the respondent and that the member explained the  \nimport thereof to the respondent.  \n\n(d)   The member must immediately forward a duplicate original of a notice referred to in  \nparagraph (c) to the clerk of the court concerned, and the mere production in the court of  \nsuch a duplicate original is prima facie proof that the original thereof was handed to the  \nrespondent specified therein.  \n> [S 8(4) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(5)   In considering whether or not the complainant is suffering or may suffer harm, as contemplated  \nin subsection (4)(b), the member of the South African Police Service must take into account—  \n\n(a)   the risk to the safety, health or wellbeing of the complainant or related person or damage  \nof their property;  \n\n(b)   the seriousness of the conduct comprising an alleged breach of the protection order;  \n\n(c)   the length of time since the alleged breach occurred; and  \n\n(d)   the nature and extent of the harm previously suffered in the domestic relationship by the  \ncomplainant or a related person.  \n> [S 8(5) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]\n\n(6)   Whenever a warrant of arrest is handed to a member of the South African Police Service in terms  \nof subsection (4)(a), the member must inform the complainant of their right to simultaneously lay  \na charge against the respondent, if applicable, and explain to the complainant how to lay  \nsuch a charge.  \n> [S 8(6) substituted by s 14(c) of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 8. Warrant of arrest upon issuing of protection order",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
         "operation": "consolidated_comparison",
@@ -1927,6 +1936,202 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "instrument_id": "DVA-116-1998",
+      "legal_review_status": "not_independently_reviewed",
+      "id": "DVA-116-1998-s8-1-v2023-04-14",
+      "logical_id": "DVA-116-1998-s8",
+      "provision_path": [
+        "8. Warrant of arrest upon issuing of protection order",
+        "8(1)"
+      ],
+      "heading": "8(1). Mandatory warrant and suspension order",
+      "provision_kind": "subsection",
+      "text": "(1)   Whenever a court issues a protection order in terms of section 5(2) or 6, the court must make an  \norder—  \n\n(a)    authorising the issue of a warrant for the arrest of the respondent, in the prescribed form;  \nand  \n\n(b)    suspending the execution of such warrant subject to compliance with any prohibition,  \ncondition, obligation or order imposed in terms of section 7.",
+      "source_ids": [
+        "DVA-AA-14-2021-S14",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 section 14(a) substitutes DVA section 8(1); GG 45824, printed page 48; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-8-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S14",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Subsection 8(1) was substituted by Act 14 of 2021 section 14(a), effective 14 April 2023. Retained subsections 8(2) and (3) are separate records. The amendment text is collated against the official Gazette; later amendment history and current force are not certified."
+      },
+      "limitations": [
+        "This record is limited to the subsection or grouped amendment operation identified in its heading; the other section 8 subsections have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "instrument_id": "DVA-116-1998",
+      "legal_review_status": "not_independently_reviewed",
+      "id": "DVA-116-1998-s8-2-v1999-12-15",
+      "logical_id": "DVA-116-1998-s8-2",
+      "provision_path": [
+        "8. Warrant of arrest upon issuing of protection order",
+        "8(2)"
+      ],
+      "heading": "8(2). Duration of warrant",
+      "provision_kind": "subsection",
+      "text": "(2)   The warrant referred to in subsection (1)(a) remains in force unless the protection order is set  \naside, or it is cancelled after execution.",
+      "source_ids": [
+        "DVA-116-1998-S8-2",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original DVA section 8(2), GG 19537, printed folio 14; retained by Act 14 of 2021 section 14; original Act commenced 15 December 1999 under Proclamation 97.",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S8-2",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Subsection 8(2) is text-checked against the original Act and was not amended by Act 14 of 2021 section 14. Its original commencement date is 15 December 1999 under Proclamation 97. Continuing force is not certified."
+      },
+      "limitations": [
+        "This record is limited to the subsection or grouped amendment operation identified in its heading; the other section 8 subsections have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "instrument_id": "DVA-116-1998",
+      "legal_review_status": "not_independently_reviewed",
+      "id": "DVA-116-1998-s8-3-v1999-12-15",
+      "logical_id": "DVA-116-1998-s8-3",
+      "provision_path": [
+        "8. Warrant of arrest upon issuing of protection order",
+        "8(3)"
+      ],
+      "heading": "8(3). Second or further warrant",
+      "provision_kind": "subsection",
+      "text": "(3)   The clerk of the court must issue the complainant with a second or further warrant of arrest, if the  \ncomplainant files an affidavit in the prescribed form in which it is stated that such warrant is  \nrequired for her or his protection and that the existing warrant of arrest has been—  \n\n(a)   executed and cancelled; or  \n\n(b)   lost or destroyed.",
+      "source_ids": [
+        "DVA-116-1998-S8-3",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original DVA section 8(3)(a)–(b), GG 19537, printed folio 14; retained by Act 14 of 2021 section 14; original Act commenced 15 December 1999 under Proclamation 97.",
+      "repository_evidence_path": "source/sections-2-8-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S8-3",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Subsection 8(3) is text-checked against the original Act and was not amended by Act 14 of 2021 section 14. Its original commencement date is 15 December 1999 under Proclamation 97. Continuing force is not certified."
+      },
+      "limitations": [
+        "This record is limited to the subsection or grouped amendment operation identified in its heading; the other section 8 subsections have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "instrument_id": "DVA-116-1998",
+      "legal_review_status": "not_independently_reviewed",
+      "id": "DVA-116-1998-s8-4-5-v2023-04-14",
+      "logical_id": "DVA-116-1998-s8-4-5",
+      "provision_path": [
+        "8. Warrant of arrest upon issuing of protection order",
+        "8(4)",
+        "8(5)"
+      ],
+      "heading": "8(4)–(5). Breach response and risk assessment",
+      "provision_kind": "subsection",
+      "text": "(4)  \n(a)   A complainant may hand the warrant of arrest together with an affidavit in the prescribed  \nform, wherein it is stated that the respondent has contravened any prohibition, condition,  \nobligation or order contained in a protection order, to any member of the South African  \nPolice Service.  \n\n(b)   If it appears to the member concerned that, subject to subsection (5), there are reasonable  \ngrounds to suspect that the complainant is suffering or may suffer harm as a result of the  \nalleged breach of the protection order by the respondent, the member must immediately  \narrest the respondent for allegedly committing the offence referred to in section 17(1)(a).  \n\n(c)   If the member concerned is of the opinion that there are insufficient grounds for arresting  \nthe respondent in terms of paragraph (b), the member must immediately hand a written notice, in the prescribed form, to the respondent which—  \n\n(i)     specifies the name, the residential and work address and the occupation or status  \nof the respondent;  \n\n(ii)    calls upon the respondent to appear before a court, and on the date and at the time,  \nspecified in the notice, on a charge of committing the offence referred to in section  \n17(1)(a); and  \n\n(iii)   contains a certificate signed by the member concerned to the effect that the member  \nhanded the original notice to the respondent and that the member explained the  \nimport thereof to the respondent.  \n\n(d)   The member must immediately forward a duplicate original of a notice referred to in  \nparagraph (c) to the clerk of the court concerned, and the mere production in the court of  \nsuch a duplicate original is prima facie proof that the original thereof was handed to the  \nrespondent specified therein.  \n\n\n\n(5)   In considering whether or not the complainant is suffering or may suffer harm, as contemplated  \nin subsection (4)(b), the member of the South African Police Service must take into account—  \n\n(a)   the risk to the safety, health or wellbeing of the complainant or related person or damage  \nof their property;  \n\n(b)   the seriousness of the conduct comprising an alleged breach of the protection order;  \n\n(c)   the length of time since the alleged breach occurred; and  \n\n(d)   the nature and extent of the harm previously suffered in the domestic relationship by the  \ncomplainant or a related person.",
+      "source_ids": [
+        "DVA-AA-14-2021-S14",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 section 14(b) substitutes DVA sections 8(4) and 8(5) together; GG 45824, printed pages 48–50; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-8-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S14",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Subsections 8(4) and (5) were substituted together by Act 14 of 2021 section 14(b), effective 14 April 2023. Their joint amendment operation is preserved in one grouped version record. The Gazette page images were visually inspected; later amendment history and current force are not certified."
+      },
+      "limitations": [
+        "This record is limited to the subsection or grouped amendment operation identified in its heading; the other section 8 subsections have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "instrument_id": "DVA-116-1998",
+      "legal_review_status": "not_independently_reviewed",
+      "id": "DVA-116-1998-s8-6-v2023-04-14",
+      "logical_id": "DVA-116-1998-s8-6",
+      "provision_path": [
+        "8. Warrant of arrest upon issuing of protection order",
+        "8(6)"
+      ],
+      "heading": "8(6). Information about right to lay a charge",
+      "provision_kind": "subsection",
+      "text": "(6)   Whenever a warrant of arrest is handed to a member of the South African Police Service in terms  \nof subsection (4)(a), the member must inform the complainant of their right to simultaneously lay  \na charge against the respondent, if applicable, and explain to the complainant how to lay  \nsuch a charge.",
+      "source_ids": [
+        "DVA-AA-14-2021-S14",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 section 14(c) substitutes DVA section 8(6); GG 45824, printed page 50; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-8-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S14",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Subsection 8(6) was substituted by Act 14 of 2021 section 14(c), effective 14 April 2023. The Gazette wording says “lay a charge”, not “lay a criminal charge”. The amended page images were visually inspected; later amendment history and current force are not certified."
+      },
+      "limitations": [
+        "This record is limited to the subsection or grouped amendment operation identified in its heading; the other section 8 subsections have separate version records.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2145,6 +2350,51 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S15",
       "description": "Proclamation R.117 of 2023 brought the section 15 whole-section substitution of DVA section 9 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S8-1-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s8-1-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S14",
+      "description": "Proclamation R.117 of 2023 brought the relevant Act 14 of 2021 section 14 amendment operation for 8(1). Mandatory warrant and suspension order into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S8-2-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s8-2-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S8-2",
+      "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including 8(2). Duration of warrant, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S8-3-V1999-12-15-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s8-3-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S8-3",
+      "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including 8(3). Second or further warrant, into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S8-4-5-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s8-4-5-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S14",
+      "description": "Proclamation R.117 of 2023 brought the relevant Act 14 of 2021 section 14 amendment operation for 8(4)–(5). Breach response and risk assessment into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S8-6-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s8-6-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S14",
+      "description": "Proclamation R.117 of 2023 brought the relevant Act 14 of 2021 section 14 amendment operation for 8(6). Information about right to lay a charge into force on 14 April 2023."
     }
   ]
 }
