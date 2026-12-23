@@ -19,3 +19,8 @@
 The external Magistrates' Courts Act and Superior Courts Act procedures are not independently formalised here. Service form schemas, substituted-service procedural details, detailed closed-hearing administration, costs quantification and the full section 10 hearing process remain open. The section 15 categories follow the literal cross-references in the current consolidated text and are deliberately named by reference rather than reinterpreted.
 
 Regression examples are in `DomesticViolence/Verification.lean`. Section 15 now has positive tests for each independent conduct category, a wrong-decision-maker negative case and a test ensuring evidence-record sufficiency is not added as a statutory element. Exact-code CI is pending.
+
+
+## Section 13(2) — financial assistance for service fees
+
+The regulatory scheme must cover both complainants and respondents who lack means in respect of fees for services under the Act. The Lean model now separates (i) scheme-level coverage of both beneficiary classes from (ii) the operative trigger for State bearing of an individual service fee. The trigger is the conjunction of an Act service and the beneficiary's lack of means. It deliberately does not prescribe a monetary threshold or a particular means-assessment procedure. Positive and negative regressions are in `DomesticViolence/Verification.lean`. Exact-head CI pending.
