@@ -143,7 +143,7 @@ structure Section17PenaltyMaximum where
   fineMayBeImposed : Bool
   imprisonmentMayBeImposed : Bool
   bothFineAndImprisonmentMayBeImposed : Bool
-deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 def Section17_1_aPenalty :
     Section17ConvictionHistory → Section17PenaltyMaximum
