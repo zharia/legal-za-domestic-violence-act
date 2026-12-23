@@ -85,6 +85,35 @@ def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
     (r.reportPrepared ∧ r.reportCorrespondsSubstantiallyWithForm2 ∧
      r.reportSignedByFunctionary ∧ r.channel ≠ .onlinePortal)
 
+/-- The functionary who makes the regulation 4(1) assessment/report must
+satisfy the section 1 definition. The identity token binds that qualification
+to the same person represented by the Form 2 reporting record. -/
+structure Regulation4FunctionaryDefinitionLink where
+  report : Regulation4FunctionaryReport
+  qualification : FunctionaryQualification
+  qualificationIdentity : Nat
+
+def Regulation4FunctionaryDefinitionLinkedCompliant
+    (link : Regulation4FunctionaryDefinitionLink) : Prop :=
+  Regulation4Compliant link.report ∧
+    (Regulation4ReportingTrigger link.report →
+      (link.report.functionaryIdentity = some link.qualificationIdentity ∧
+       IsFunctionary link.qualification))
+
+theorem regulation4_link_requires_qualified_functionary
+    (link : Regulation4FunctionaryDefinitionLink)
+    (h : Regulation4FunctionaryDefinitionLinkedCompliant link)
+    (hTrigger : Regulation4ReportingTrigger link.report) :
+    IsFunctionary link.qualification :=
+  (h.2 hTrigger).2
+
+theorem regulation4_link_requires_same_functionary_identity
+    (link : Regulation4FunctionaryDefinitionLink)
+    (h : Regulation4FunctionaryDefinitionLinkedCompliant link)
+    (hTrigger : Regulation4ReportingTrigger link.report) :
+    link.report.functionaryIdentity = some link.qualificationIdentity :=
+  (h.2 hTrigger).1
+
 /-- Regulation 5: the adult report is an affidavit substantially corresponding
 with Form 3 and is submitted as soon as possible. -/
 structure Regulation5AdultReport where
