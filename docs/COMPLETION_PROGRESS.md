@@ -4688,3 +4688,20 @@ The combined source, traceability, checklist, unresolved-issue and README record
 **Verification:** exact-head CI passed in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609) for regression head `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`: pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
 
 **Boundary:** institution and activity facts remain evidence inputs. This does not formalise the education statutes or close A5; incorporated-enactment versions, historical definitions, wider cross-section reconciliation and A1/A2/A3 dependencies remain open.
+
+
+## A5 — Care-giver qualification consumed by functionary routes — 23 December 2026
+
+**Gap:** `IsCareGiver` already represented the strict over-eighteen threshold and alternative responsibility-for-daily-needs/substantial-contact limbs, but `FunctionaryQualification.careGiver` remained a bare proposition. The s 2A and s 4(3) aggregate functionary links did not constrain that direct branch.
+
+**Implementation:** added typed `CareGiverQualification` / `IsDvaCareGiver` in `Definitions.lean`, reusing the existing predicate. Added `FunctionaryCareGiverRouteCoherent`, `Section2AFunctionaryCareGiverDefinitionLink` and `Section4RepresentativeCareGiverDefinitionLink` in `WholeAct.lean`. The s 2A and s 4(3) consumers now project the typed care-giver qualification whenever that direct functionary branch is asserted. The material-interest alternative and other functionary routes remain independent.
+
+**Regressions:** qualifying adult with substantial contact; rejection at age eighteen; positive projections through both section 2A and section 4(3).
+
+**Source:** `source/section-1-care-giver-functionary-consumer-link.md`; existing semantic audit `source/section-1-child-and-caregiver-definitions.md`.
+
+**Code commits:** `98c189d7fa9b985b9b0aab14bbfe2c56caf29d95` (typed qualification); `2afad7a8250d89662de34c277a0eeaaf4f6aea57` (consumer predicates and projections); `8b6c17f351b38eacceb480e3088dd51f77a3ca70` (regressions).
+
+**Verification:** exact-head CI pending for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70`.
+
+**Boundary:** age, care responsibility, substantial contact and identity remain evidence inputs. This does not close A5, the 52-term consumer reconciliation, historical definitions, incorporated-enactment versions or A1/A2/A3 dependencies.
