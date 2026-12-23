@@ -272,7 +272,7 @@ theorem section17_1_d_declaration_not_backdated_before_act15
   intro h
   rcases h.2.1 with hAffidavit | hDeclarationDate
   · exact hNoAffidavit hAffidavit
-  · exact hNotAct15 hDeclarationDate
+  · exact hNotAct15 hDeclarationDate.1
 
 theorem section17_1_d_act15_declaration_route
     (f : Section17FalseStatementVersionedFacts)
