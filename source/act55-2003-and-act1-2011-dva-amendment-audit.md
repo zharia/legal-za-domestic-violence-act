@@ -35,7 +35,7 @@ The operative conditions must not be collapsed:
 ## 2. Act 1 of 2011 — amendments to DVA s 18
 
 **Instrument:** Independent Police Investigative Directorate Act 1 of 2011, GG 34298, 16 May 2011.  
-**Amending locator:** Schedule 1, table entry for Act 116 of 1998, printed Gazette folios 36–38 (English text).  
+**Amending locator:** Schedule 1, table entry for Act 116 of 1998, printed pp. 34 and 36 (English text).  
 **DVA target:** s 18(4) in full, and s 18(5)(c) and (d).  
 **Commencement:** 1 April 2012 under Proclamation R.3 of 2012, GG 35018, 10 February 2012.
 
@@ -55,7 +55,7 @@ The Schedule substitutes paragraphs (c) and (d), respectively:
 - **s 18(5)(c):** the Secretariat must every six months report to Parliament the number and particulars of matters reported under s 18(4)(a), and the recommendations made in respect of those matters.
 - **s 18(5)(d):** the Schedule substitutes paragraph (d) with the text set out in the Gazette: the National Commissioner must every six months submit a report to Parliament regarding steps taken as a result of recommendations made by the Secretariat. The substituted paragraph contains subparagraph (iii) only. The original subparagraphs (i) and (ii), which concerned complaints received and disciplinary proceedings/decisions, are not reproduced in the replacement and are therefore not retained in the operative paragraph on the face of the enacted substitution.
 
-The Schedule's introductory words are decisive for the textual operation: paragraph (b) substitutes paragraphs (c) and (d) of subsection (5) with the following paragraphs respectively. It does not say that only subparagraph (iii) is substituted. The complete replacement text for paragraph (d) is the lead-in plus subparagraph (iii) shown on printed folio 36 of GG 34298 (continued on folio 38 for the text of paragraph (d)).
+The Schedule's introductory words are decisive for the textual operation: paragraph (b) substitutes paragraphs (c) and (d) of subsection (5) with the following paragraphs respectively. It does not say that only subparagraph (iii) is substituted. The complete replacement text for paragraph (d) is the lead-in plus subparagraph (iii) shown on printed p. 36 of GG 34298.
 
 ### 2.3 Later amendment and surviving text
 
