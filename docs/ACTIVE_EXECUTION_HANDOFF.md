@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `419145be4233532564f57ada8ff14fe32dddeb9f`  
-**Exact-head CI for code:** [run 51448795951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448795951) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `59627cf699ee6885d967c214c744ab6b6c20dadf`  
+**Exact-head CI for code:** [run 51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -153,7 +153,7 @@ Do not restart the audit or merely restate this handoff. First:
 
 1. Fetch current `main` and reconcile it with verified code head `419145be4233532564f57ada8ff14fe32dddeb9f`; subsequent commits in this turn are documentation/crosswalk only.
 2. Check documentation-triggered CI for the latest progress, checklist, crosswalk, README, B1 register and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
-3. **Next substantive tranche: section 18B joint departmental issuer continuity.** The current model requires all five Directors-General to have issued and separately records consultation/publication/submission lifecycle facts, but it does not prove that each issuer is the qualified Director-General for the named department or that all five issued the same joint directive instrument. Add a department-indexed issuer record with identity, qualification evidence, department and common instrument ID. Require the exact five statutory departments, no substitutions/omissions, and one shared directive identity. Do not assume a single joint Gazette notice if the Act/source evidence allows separate publication mechanics; distinguish the common directive instrument from the Gazette publication evidence.
+3. **Next substantive tranche: section 18B consultation identity and coverage.** The existing `Section18BInstrumentEvidence` uses booleans for the seven Cabinet consultations and the three additional office consultations. Add explicit identity-bearing records: exactly the seven statutory Cabinet portfolios, each with the responsible Cabinet-member identity and consultation identity; plus the Director-General of Justice, National Director of Public Prosecutions and National Commissioner of SAPS. Require role qualification and identity continuity, without inventing officeholder names or importing entire external appointment regimes. Retain the actual consultation evidence as an external input.
 4. Link the s 18B(2)(d) SAPS/peace-officer scene-assistance content to the relevant actor qualification interfaces where the Act requires them, without inventing service content not stated in s 18B. Keep s 18B final directive texts and tabling evidence as separate unresolved inputs under U-003.
 5. Continue the s 18B operational content audit, then s 19 regulations, s 19A reports, s 20/Schedule, s 21 transition and s 22 commencement. The 93-row B2 declaration map is not closure.
 6. Validate remaining B1 source units and A1/A3/A5 controls. Section 17 has only a bounded 16-unit validation; the remaining source register and definition-use joins remain open.
@@ -183,6 +183,9 @@ The unnumbered source unit is validated against Act 116/1998, p. 18. The permiss
 The original and amended s 17(1) penalty bands are keyed to offence date; the original affidavit-only, Act 14/2021 affidavit-only, and Act 15/2023 affidavit/declaration routes are distinguished. The provider/employee penalty profiles remain separate. Code head `f56089f29b80a037783ecbf1b11e9d60228224a0`; exact-head CI [51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659) passed. B1 hierarchy validation covers 16 nested source units; see `source/section-17-b1-hierarchy-validation-2026-12-23.md`.
 
 **U-077:** enacted s 17(3) cites s 5B(1)(a)–(d), whereas the offence-creating paragraphs are s 5B(11)(a)–(d). Both are preserved as separate typed reference sets. The legal reach of the s 17(3) penalty clause remains unresolved. See `docs/UNRESOLVED_ISSUES.md` and `source/section-17-exact-gazette-collation.md`.
+
+### Section 18B joint issuer identity
+The five statutory departments must each be represented by a qualified Director-General whose identity matches the issuer; all five issuance records must belong to one joint directive set. Code head `59627cf699ee6885d967c214c744ab6b6c20dadf`; exact-head CI [51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499) passed. Fourteen B1 units for s 18B(1)–(4) validated against Act 14/2021 s 24, printed pp. 58–60. U-003 remains open for final directive and lifecycle evidence.
 
 ### Section 18(4)
 The actual-failure notification and alleged-failure discipline triggers are distinct; alleged failures are limited to an Act obligation or national instruction. The same member/failure identity is bound across Secretariat referral and discipline. Code head `572dde8e10a2dd2791962c0dce7ddaf31d751269`; exact-head CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248) passed. Source note: `source/section-18-4-saps-failure-identity-link-2026-12-23.md`.
