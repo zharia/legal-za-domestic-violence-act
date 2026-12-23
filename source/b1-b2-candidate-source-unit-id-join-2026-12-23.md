@@ -152,3 +152,8 @@ The sole B1 candidate for AR-071, `DVA:component:s-14`, has been checked against
 ## Bounded primary-source validation — section 11(1) (23 December 2026)
 
 The 11 B1 candidates for s 11(1) have been checked against Act 116/1998, GG 19537, printed p. 16. Act 14/2021 s 17 substitutes s 11(2) only, leaving s 11(1) in its original form from 15 December 1999. The B1 hierarchy preserves the opening paragraph (a), its nested attendee list items (a)–(h), and the later sibling paragraph (b) as distinct legal units. The exact source locators, hierarchy and legal-effect classifications are in the B1 register under “Bounded primary-authority validation — section 11(1)”. This is a bounded source slice; AR-066 remains partial pending full semantic review.
+
+
+## Bounded primary-source validation — section 12 (23 December 2026)
+
+The six B1 candidates for s 12(1)–(3) are checked against the original Act and Act 14/2021 s 18. The amendment substitutes only s 12(1) and (2), effective 14 April 2023; s 12(3) is retained. The exact parent/paragraph hierarchy, Gazette locators, effective intervals and legal-effect classes are recorded in the B1 register under “Bounded primary-authority validation — section 12”. This is a bounded source slice; AR-068 remains partial pending complete B1/B2 semantic review.
