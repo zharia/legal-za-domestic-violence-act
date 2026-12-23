@@ -925,7 +925,7 @@ theorem section6_mandatory_extension_notice_requires_qualified_clerk
     (h : Section6MandatoryExtensionClerkDefinitionLinkedCompliant link)
     (hTriggered : ¬ link.facts.complainantAppeared) :
     IsDvaClerkOfCourt link.qualification :=
-  (h.2.2 hTriggered).2
+  (h.2 hTriggered).2
 
 /-- Section 6(2B)(b): the clerk who notifies both parties of a new
 return date for oral evidence must satisfy the section 1 clerk definition.
@@ -948,7 +948,7 @@ theorem section6_new_return_date_notice_requires_qualified_clerk
     (hNewDate :
       link.facts.disposition = some .newReturnDateForOralEvidence) :
     IsDvaClerkOfCourt link.qualification :=
-  (h.2.2 hNewDate).2
+  (h.2 hNewDate).2
 
 /-- Section 5B(1): the statutory “disclose by means of an electronic
 communications service” definition is linked to the electronic communication
