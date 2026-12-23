@@ -111,3 +111,106 @@ Each constructor row in `wholeActRules` is assigned an ordinal `AR-nnn`, its fin
 For each AR row, normalize its anchor to one or more B1 source-unit IDs; identify the substantive Lean declaration(s) that implement the actor, trigger, threshold, exception, discretion, deadline and consequence; identify positive, negative and boundary regressions; and record unresolved source/legal questions. If the statutory language is not appropriately reducible to a formal predicate, record a reasoned non-mechanisable disposition and the retained human/legal decision boundary. Rows with no implementation remain missing; rows with only a declaration name or prose comment remain descriptive-only.
 
 The 93-row extraction is a reconciliation worklist, not a claim that 93 is the total number of operative statutory propositions. A provision may contain several propositions, and a single rule may depend on multiple sections or external-law interfaces. B2 remains open.
+
+
+## Provisional B1-to-B2 source-unit join — 23 December 2026
+
+A mechanical join was run between each ActRule anchor and the section/label candidates extracted into the B1 ledger. **All 93 of 93 catalogue rows found at least one matching section/label candidate** in the comparison transcription. This is a coarse candidate join only: where an anchor names a subsection, the matching label is found; it does not yet establish nested paragraph hierarchy, full textual extent, source authority, or semantic adequacy. The join must be manually checked for ranges, repeated labels, compound references and provisions expressed in unlabelled prose.
+
+| Rule ID | Existing ActRule anchor | Provisional B1 source-unit candidates |
+|---|---|---|
+| AR-001 | s 2(a)-(c) | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L608:a`; `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L615:c`; `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L612:b` |
+| AR-002 | s 2A(1) | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L622:1` |
+| AR-003 | s 2A(2) | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L628:2` |
+| AR-004 | s 2A(3) | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L649:3` |
+| AR-005 | s 2B(1)-(2) | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L661:1`; `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L668:2` |
+| AR-006 | s 2B(3) | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L677:3` |
+| AR-007 | s 2B(4); s 17(4) | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L686:4`; `DVA:17-offences:L1922:4` |
+| AR-008 | s 3(1) | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L691:1` |
+| AR-009 | s 3(2) | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L695:2` |
+| AR-010 | s 3(3) | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L700:3` |
+| AR-011 | s 3A(1) | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L724:1` |
+| AR-012 | s 3A(2) | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L734:2` |
+| AR-013 | s 4(1) | `DVA:4-application-for-protection-order:L746:1` |
+| AR-014 | s 4(2) | `DVA:4-application-for-protection-order:L764:2` |
+| AR-015 | s 4(3) | `DVA:4-application-for-protection-order:L773:3` |
+| AR-016 | s 4(4) | `DVA:4-application-for-protection-order:L786:4` |
+| AR-017 | s 4(5) | `DVA:4-application-for-protection-order:L790:5` |
+| AR-018 | s 4(7) | `DVA:4-application-for-protection-order:L798:7` |
+| AR-019 | s 4A(1)-(4) | `DVA:4a-domestic-violence-safety-monitoring-notice:L809:1`; `DVA:4a-domestic-violence-safety-monitoring-notice:L829:4`; `DVA:4a-domestic-violence-safety-monitoring-notice:L819:2`; `DVA:4a-domestic-violence-safety-monitoring-notice:L826:3` |
+| AR-020 | s 4A(5)-(8) | `DVA:4a-domestic-violence-safety-monitoring-notice:L832:5`; `DVA:4a-domestic-violence-safety-monitoring-notice:L868:8`; `DVA:4a-domestic-violence-safety-monitoring-notice:L837:6`; `DVA:4a-domestic-violence-safety-monitoring-notice:L847:7` |
+| AR-021 | s 4A(7),(10) | `DVA:4a-domestic-violence-safety-monitoring-notice:L847:7`; `DVA:4a-domestic-violence-safety-monitoring-notice:L890:10` |
+| AR-022 | s 4A(9)-(11) | `DVA:4a-domestic-violence-safety-monitoring-notice:L872:9`; `DVA:4a-domestic-violence-safety-monitoring-notice:L893:11` |
+| AR-023 | s 4A(12) | `DVA:4a-domestic-violence-safety-monitoring-notice:L897:12` |
+| AR-024 | s 5(1),(1A) | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L904:1`; `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L909:1A` |
+| AR-025 | s 5(2) | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L922:2` |
+| AR-026 | s 5(3),(4),(7)-(8) | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L938:3`; `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L960:4`; `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L986:7`; `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1001:8` |
+| AR-027 | s 5(5) | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L974:5` |
+| AR-028 | s 5(6),(9) | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L983:6`; `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1010:9` |
+| AR-029 | s 5A(1) | `DVA:5a-attendance-of-witnesses:L1017:1` |
+| AR-030 | s 5A(2)-(3); s 17(2) | `DVA:5a-attendance-of-witnesses:L1022:2`; `DVA:5a-attendance-of-witnesses:L1034:3`; `DVA:17-offences:L1909:2` |
+| AR-031 | s 5B(1) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1050:1` |
+| AR-032 | s 5B(2)-(4) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1090:2`; `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1118:4`; `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1095:3` |
+| AR-033 | s 5B(6) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1140:6` |
+| AR-034 | s 5B(7) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1163:7` |
+| AR-035 | s 5B(8) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1173:8` |
+| AR-036 | s 5B(9) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1199:9` |
+| AR-037 | s 5B(10) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1209:10` |
+| AR-038 | s 5B(11); s 17(3) | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1232:11`; `DVA:17-offences:L1913:3` |
+| AR-039 | s 5C(1) | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1255:1` |
+| AR-040 | s 5C(2) | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1260:2` |
+| AR-041 | s 5C(3) | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1270:3` |
+| AR-042 | s 6(1) | `DVA:6-issuing-of-final-protection-order:L1287:1` |
+| AR-043 | s 6(1A) | `DVA:6-issuing-of-final-protection-order:L1297:1A` |
+| AR-044 | s 6(2)-(4) | `DVA:6-issuing-of-final-protection-order:L1309:2`; `DVA:6-issuing-of-final-protection-order:L1371:4`; `DVA:6-issuing-of-final-protection-order:L1354:3` |
+| AR-045 | s 6(2A)-(2B) | `DVA:6-issuing-of-final-protection-order:L1326:2A`; `DVA:6-issuing-of-final-protection-order:L1341:2B` |
+| AR-046 | s 6(5)-(6) | `DVA:6-issuing-of-final-protection-order:L1375:5`; `DVA:6-issuing-of-final-protection-order:L1385:6` |
+| AR-047 | s 6(7) | `DVA:6-issuing-of-final-protection-order:L1404:7` |
+| AR-048 | s 6A(1) | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1416:1` |
+| AR-049 | s 6A(2)-(3) | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1419:2`; `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1438:3` |
+| AR-050 | s 7(1)-(2) | `DVA:7-court-s-powers-in-respect-of-protection-order:L1472:1`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1499:2` |
+| AR-051 | s 7(1)(c),(3)-(4) | `DVA:7-court-s-powers-in-respect-of-protection-order:L1472:1`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1479:c`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1538:c`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1565:c`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1515:3`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1519:4` |
+| AR-052 | s 7(4A) | `DVA:7-court-s-powers-in-respect-of-protection-order:L1523:4A` |
+| AR-053 | s 7(5)-(6) | `DVA:7-court-s-powers-in-respect-of-protection-order:L1554:5`; `DVA:7-court-s-powers-in-respect-of-protection-order:L1570:6` |
+| AR-054 | s 7(7) | `DVA:7-court-s-powers-in-respect-of-protection-order:L1576:7` |
+| AR-055 | s 8(1)-(2) | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1595:1`; `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1605:2` |
+| AR-056 | s 8(3) | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1608:3` |
+| AR-057 | s 8(4) | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1616:4` |
+| AR-058 | s 8(5)-(6) | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1647:5`; `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1661:6` |
+| AR-059 | s 9(1) | `DVA:9-seizure-of-weapons:L1669:1` |
+| AR-060 | s 9(2)-(3) | `DVA:9-seizure-of-weapons:L1688:2`; `DVA:9-seizure-of-weapons:L1695:3` |
+| AR-061 | s 9(4) | `DVA:9-seizure-of-weapons:L1717:4` |
+| AR-062 | s 10(1) | `DVA:10-variation-or-setting-aside-of-protection-order:L1738:1` |
+| AR-063 | s 10(1) | `DVA:10-variation-or-setting-aside-of-protection-order:L1738:1` |
+| AR-064 | s 10(2) | `DVA:10-variation-or-setting-aside-of-protection-order:L1748:2` |
+| AR-065 | s 10(3) | `DVA:10-variation-or-setting-aside-of-protection-order:L1760:3` |
+| AR-066 | s 11(1) | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1765:1` |
+| AR-067 | s 11(2) | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1792:2` |
+| AR-068 | s 12 | `DVA:12-jurisdiction:whole` |
+| AR-069 | s 13(1) | `DVA:13-service-of-documents:L1825:1` |
+| AR-070 | s 13(2) | `DVA:13-service-of-documents:L1844:2` |
+| AR-071 | s 14 | `DVA:14-legal-representation:whole` |
+| AR-072 | s 15(1) | `DVA:15-orders-as-to-costs-of-service-and-directions:L1854:1` |
+| AR-073 | s 15(2) | `DVA:15-orders-as-to-costs-of-service-and-directions:L1858:2` |
+| AR-074 | s 16 | `DVA:16-appeal-and-review:whole` |
+| AR-075 | s 17(1)(a) | `DVA:17-offences:L1879:1`; `DVA:17-offences:L1881:a`; `DVA:17-offences:L1917:a` |
+| AR-076 | s 17(1)(b); s 17(1)(ii) | `DVA:17-offences:L1879:1`; `DVA:17-offences:L1883:b`; `DVA:17-offences:L1919:b`; `DVA:17-offences:L1901:ii` |
+| AR-077 | s 17(1)(c); s 17(1)(ii) | `DVA:17-offences:L1879:1`; `DVA:17-offences:L1885:c`; `DVA:17-offences:L1901:ii` |
+| AR-078 | s 17(1)(d), as substituted by s 19 of Act 15 of 2023 | `DVA:17-offences:L1879:1`; `DVA:17-offences:L1887:d` |
+| AR-079 | s 17(2) | `DVA:17-offences:L1909:2` |
+| AR-080 | s 17(3) | `DVA:17-offences:L1913:3` |
+| AR-081 | s 17(4) | `DVA:17-offences:L1922:4` |
+| AR-082 | s 18(1) | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1929:1` |
+| AR-083 | s 18(2) | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1948:2` |
+| AR-084 | s 18(3) | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1954:3` |
+| AR-085 | s 18(4)-(5) | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1959:4`; `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1973:5` |
+| AR-086 | s 18A(1),(3) | `DVA:18a-directives-for-clerks-of-court:L1997:1`; `DVA:18a-directives-for-clerks-of-court:L2004:3` |
+| AR-087 | s 18A(2),(4) | `DVA:18a-directives-for-clerks-of-court:L2001:2`; `DVA:18a-directives-for-clerks-of-court:L2006:4` |
+| AR-088 | s 18B | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:whole` |
+| AR-089 | s 19 | `DVA:19-regulations:whole` |
+| AR-090 | s 19A | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:whole` |
+| AR-091 | s 20; Schedule | `DVA:20-amendment-of-laws:whole` |
+| AR-092 | s 21 | `DVA:21-repeal-of-laws-and-savings:whole` |
+| AR-093 | s 22 | `DVA:22-short-title-and-commencement:whole` |
+
+**Result:** 93/93 rows have at least one candidate; zero unmatched anchors in this coarse join. This is not 93/93 semantic matches. B2 remains open and all rows retain their catalogue-only status until each candidate is validated against primary source text and substantive Lean predicates/tests.
