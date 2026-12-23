@@ -180,7 +180,7 @@ The test block was also re-indented so each assertion is visibly inside its posi
 
 ### Exact-head verification status
 
-The negative-boundary test is committed as `4104d84ed064b2b3a9e152e800c1737da0504ff9`. Exact-head Pages workflow [51284561981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51284561981) was in progress when this note was written. Its corpus, evaluator, search/resolver, static artifact, legal-guidance route and MiniSearch dependency stages had passed. Chromium installation was still running; browser acceptance and deployment had not yet completed. This increment is therefore not claimed as deployed until that workflow finishes successfully.
+The negative-boundary test is committed as `4104d84ed064b2b3a9e152e800c1737da0504ff9`. Exact-head Pages workflow [51284561981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51284561981) completed successfully: both validation/build and deployment passed. All 20 Chromium acceptance checks passed, with 12 accessibility states exercised; desktop-ready was 696.85 ms and exact search 102.57 ms. All 14 cross-runtime parity requests passed; the 10-case retrieval benchmark reported Recall@1 1.0, MRR 1.0 and zero false positives. Reviewer-workbench acceptance passed across 400 cases, including its case contract, seven dimensions, weighted score and JSON export. The Pages deployment step completed successfully.
 
 ### Remaining work
 
