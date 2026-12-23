@@ -672,3 +672,8 @@ DVA s 16 is now represented as a whole-section substitution under Act 14 of 2021
 ### Section 15 browser assertion correction
 
 The first Chromium run reached the new section 15 detail successfully but failed on an overly specific test phrase: the UI accurately says “bounded Gazette text collation” and displays the evidence path, rather than repeating the audit filename as a heading. The browser test now asserts the actual rendered collation description and the linked `source/section-15-exact-gazette-collation.md` path. The failure was in the assertion, not in the rendered provenance or provision content.
+
+
+## Section 17 historical version split added — 23 December 2026
+
+Section 17 is now represented as a base whole-section substitution under Act 14 of 2021 s 22, effective 14 April 2023 through 2 April 2024, plus a separate paragraph 17(1)(d) overlay under Act 15 of 2023 s 19, effective on publication on 3 April 2024. The base record restores the 2023 affidavit-only wording; the overlay separately carries the added declaration route. The Act 15 source record is `source/section-17-1d-act15-exact-gazette-collation.md`, with fresh printed-page-22 image inspection. The publication commencement event is linked to Act 15 itself, not Proclamation R.117. Added corpus tests, Chromium acceptance and exact-reference benchmark cases for both versions. The corpus now has 38 units; fourteen have known effective-from dates and 24 remain unknown/not-applicable (one descriptive unit, s 6A, and 22 other substantive/structural units).
