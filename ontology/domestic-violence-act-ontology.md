@@ -1020,3 +1020,5 @@ The model distinguishes the mandatory s 6(2A)(a) extension route from the discre
 - **Section 13(1)(a) recipient identity:** `Section13ServiceRecipientIdentityLink` binds the document's affected person to the same identity recorded as served. Mismatch and missing-identity regressions passed exact-head CI [51416087730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416087730). This is identity consistency, not proof of physical service.
 
 - **Section 13(1)(c) alternative service:** `Section13AlternativeServiceJudicialLink` requires a supported finding by the court itself that prescribed service cannot be effected whenever an alternative order is made. Exact-head CI [51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028).
+
+- **Section 15(2) mandatory costs:** the costs-order recipient must match the respondent named in the final protection order. Mismatched/missing identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). The four cost heads remain separately conditional on costs being incurred.
