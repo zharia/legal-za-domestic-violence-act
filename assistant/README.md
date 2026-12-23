@@ -250,3 +250,8 @@ DVA section 19A is represented as a versioned insertion under Act 14 of 2021 sec
 ### Section 6A — enacted but not commenced
 
 The site represents DVA s 6A as inserted by Act 14 of 2021 s 12, but with `effective_from` unknown and no commencement event. Proclamation R.117/2023 expressly excluded it. The bounded official-source review did not locate a later commencement proclamation; that is not proof none exists. The provision wording remains a secondary consolidated transcription pending provision-specific Gazette collation. Do not treat repository implementation progress as commencement.
+
+
+### Section 4A source-linked version
+
+DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 2023 under Proclamation R.117 of 2023. Its provision-specific source record links the exact Gazette collation for printed pages 24 and 26, including page-image inspection. The secondary consolidation remains comparison evidence. Later amendment history and independent legal review are not certified.
