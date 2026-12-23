@@ -905,3 +905,8 @@ These are scoped increments only. F2 semantic-vacuity remains open across the wi
 Added `Section6ReturnDateTrack` to `FinalOrders.lean`; the mandatory-extension facts/predicate now require the s 5(3) interim-order track, and the discretionary new-date/discharge facts/predicate require the s 5(4) no-interim-order track. Updated Whole-Act clerk-link projections without weakening their conditional actor/identity gates. Updated all existing fixtures and added two negative cross-track regressions. Existing appearance, extension, prior-evidence, notice, prescribed-form/manner and clerk-qualification conditions remain distinct.
 
 **Status:** implementation and regressions committed; exact-head Lean CI passed for code head `457e6eb4e41f3109c3c6146b5af68fe3f0428e4f` in [run 51282263150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282263150). This closes only the identified track-association defect, not the wider s 6 semantic audit or A5. Source: Act 14 of 2021 s 11, GG 45824, printed pp. 40–42; commencement 14 April 2023. No inference is made about s 6A commencement.
+
+
+## A1 bounded source-collation closure — section 5(1A) (23 December 2026)
+
+The exact Gazette collation for DVA s 5(1A) is complete as a bounded A1 subtask. `source/section-5-1a-exact-gazette-collation.md` compares Act 55 of 2003 s 19 (GG 26206, printed folio 16), Act 14 of 2021 s 9 (GG 45824, printed folio 28), commencement intervals and the current working transcription. The 2021 whole-section substitution's deletion/insertion boundary is recorded; no discrepancy was found in the current subsection text. This does not close A1, the wider s 5 redline, or the semantic formalisation of the two investigation routes. No Lean code changed.
