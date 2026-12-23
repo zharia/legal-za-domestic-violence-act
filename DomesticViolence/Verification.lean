@@ -1243,7 +1243,24 @@ example (f : Section5ContinuingForce)
 /-- Section 5A: the subpoena route requires essentiality to a just decision. -/
 example (f : Section5ASubpoenaFacts)
     (h : Section5ASubpoenaPermitted f) :
-    f.appearsEssentialToJustDecision := h.2.1
+    f.proceedingsUnderThisAct ∧ f.subpoenaIssuedInPrescribedManner ∧
+      f.personOrMaterialEvidence ∧ f.appearsEssentialToJustDecision ∧
+      f.courtIssuesSubpoena := h
+
+/-- Regression: section 5A(1) cannot authorise a subpoena outside
+proceedings under the Domestic Violence Act. -/
+example (f : Section5ASubpoenaFacts)
+    (notDvaProceedings : ¬ f.proceedingsUnderThisAct) :
+    ¬ Section5ASubpoenaPermitted f := by
+  intro h
+  exact notDvaProceedings h.1
+
+/-- Regression: a section 5A(1) subpoena must follow the prescribed manner. -/
+example (f : Section5ASubpoenaFacts)
+    (notPrescribed : ¬ f.subpoenaIssuedInPrescribedManner) :
+    ¬ Section5ASubpoenaPermitted f := by
+  intro h
+  exact notPrescribed h.2.1
 
 /-- Section 5A(3): a failure cannot be an offence without a
 subsection (1) subpoena or subsection (2) warning. -/
