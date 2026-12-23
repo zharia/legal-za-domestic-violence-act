@@ -134,6 +134,24 @@ test("variation route recognises ordinary-language removal wording", () => {
   }
 });
 
+test("variation route does not conflate pending applications or hearing changes with final-order variation", () => {
+  const variationCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s10", logical_id: "DVA-116-1998-s10", heading: "Variation or setting aside of protection order", provision_path: ["10. Variation or setting aside"] },
+  ] };
+  for (const question of [
+    "I want to withdraw my protection order application.",
+    "How do I cancel a pending protection order application?",
+    "Can I withdraw the application before the return date?",
+    "I need to postpone my protection order hearing.",
+    "How do I reschedule the return date?",
+    "Can the court move my hearing to another date?",
+    "How do I change the date of my court appearance?",
+  ]) {
+    assert.equal(buildLegalGuidance(question, variationCorpus), null, question);
+  }
+});
+
 test("protection-order application question recognises ordinary-language paraphrases", () => {
   for (const question of [
     "How do I apply for a protection order?",
