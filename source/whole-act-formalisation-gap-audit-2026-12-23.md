@@ -171,3 +171,12 @@ The earlier declaration-level gap audit identified no substantive models for s 1
 ## B2 declaration-level map reaches all 93 ActRules — 23 December 2026
 
 The B2 crosswalk has now been rebuilt from the exact 93 `wholeActRules` entries and maps every entry to candidate Lean declarations and proof/test locations. AR-004 and AR-006 remain partial because the generic good-faith/confidentiality predicates are not tied to the same report/actor record; the other 91 entries have substantive or commencement-conditional model mappings. This is **not** B2 closure: the 93 ActRules still need exact B1 source-unit IDs, and every provision needs element/exception/effective-version reconciliation. The new s 18(3)–(5) models passed CI 51402859086; the s 18A models passed CI 51403008586. Full register: `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
+
+
+## Section 12 and report-protection linkage increment — 23 December 2026
+
+Section 12's earlier catalogue sketch was removed and replaced by substantive predicates in `ProceedingsAndCosts.lean`. The model binds territorial connections to the court's area, preserves alternative complainant/respondent and cause-of-action gateways, imposes no minimum-period threshold, and separates nationwide enforceability. The AR-068 B2 mapping now points to the operative module and a dedicated source/design note.
+
+Sections 2A(3) and 2B(3) now require protection records to match the nonempty report and reporter keys in the originating report. AR-004 and AR-006 crosswalk descriptions now reflect these identity links and their negative regressions.
+
+**Verification status:** pending. Earlier CI attempts exposed stale section 12 regressions, a documentation-comment syntax error, and type/orientation errors in the report-identity negative proofs. Those defects have been corrected in subsequent commits; the latest exact-head workflow must pass before either increment is marked verified. The entire Act remains incomplete; B1 nested-source-unit reconciliation and per-unit legal-effect review remain open.
