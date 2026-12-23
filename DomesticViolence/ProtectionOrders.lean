@@ -197,25 +197,38 @@ def Section8ReplacementWarrantDuty
     (f.existingWarrantExecutedAndCancelled ∨ f.existingWarrantLostOrDestroyed) →
       f.clerkIssuesFurtherWarrant
 
-/-- Section 8(4)-(5): the SAPS response to an alleged breach has two
-exclusive paths. The arrest assessment specifically concerns whether the
-complainant is suffering or may suffer harm as a result of the alleged
-protection-order breach and must take all four statutory factors into
-account. If the SAPS member considers the grounds insufficient, the
-prescribed written-notice and duplicate-original forwarding path applies. -/
+/-- Section 8(4)(b)-(c): the arrest threshold and insufficient-grounds
+fallback are mutually exclusive outcomes of one SAPS-member assessment.
+This avoids modelling the statutory decision as two independent propositions. -/
+inductive Section8HarmAssessmentOutcome
+  | reasonableGroundsToSuspectHarm
+  | insufficientGroundsForArrest
+  deriving DecidableEq, Repr
+
 structure Section8HarmSuspicionAssessment where
   basis : OpenTexturedEvidenceBasis
   decisionMaker : OpenTexturedDecisionMaker
-  complainantHarmAsResultOfAllegedBreachReasonablySuspected : Prop
+  outcome : Section8HarmAssessmentOutcome
+
+def Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade
+    (a : Section8HarmSuspicionAssessment) : Prop :=
+  a.decisionMaker = .sapsMember
 
 def Section8HarmSuspicionAssessment.SAPSMemberDetermined
     (a : Section8HarmSuspicionAssessment) : Prop :=
-  a.decisionMaker = .sapsMember ∧
-    a.complainantHarmAsResultOfAllegedBreachReasonablySuspected
+  a.SAPSMemberAssessmentMade ∧
+    a.outcome = .reasonableGroundsToSuspectHarm
 
+def Section8HarmSuspicionAssessment.SAPSMemberDeterminedInsufficientGrounds
+    (a : Section8HarmSuspicionAssessment) : Prop :=
+  a.SAPSMemberAssessmentMade ∧
+    a.outcome = .insufficientGroundsForArrest
+
+/-- Evidence support is kept distinct from the member's statutory outcome.
+The outcome may be either of the two exclusive branches. -/
 def Section8HarmSuspicionAssessment.Valid
     (a : Section8HarmSuspicionAssessment) : Prop :=
-  a.SAPSMemberDetermined ∧ a.basis.Supported
+  a.SAPSMemberAssessmentMade ∧ a.basis.Supported
 
 structure Section8BreachAssessmentFacts where
   warrantAndPrescribedBreachAffidavitPresented : Prop
@@ -225,8 +238,6 @@ structure Section8BreachAssessmentFacts where
   timeSinceAllegedBreachConsidered : Prop
   priorHarmInDomesticRelationshipConsidered : Prop
   memberImmediatelyArrestsRespondent : Prop
-  insufficientGroundsForArrest : Prop
-  insufficientGroundsDecisionMaker : OpenTexturedDecisionMaker
   prescribedWrittenNoticeHandedToRespondent : Prop
   prescribedWrittenNoticeImmediatelyHandedToRespondent : Prop
   writtenNoticeInPrescribedForm : Prop
@@ -238,29 +249,25 @@ structure Section8BreachAssessmentFacts where
 
 def Section8BreachResponseCompliant (f : Section8BreachAssessmentFacts) : Prop :=
   f.warrantAndPrescribedBreachAffidavitPresented →
-    (f.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
+    (f.reasonableSuspicionAssessment.SAPSMemberAssessmentMade ∧
       f.riskToSafetyHealthWellbeingOrPropertyConsidered ∧
       f.seriousnessOfAllegedBreachConsidered ∧
       f.timeSinceAllegedBreachConsidered ∧
       f.priorHarmInDomesticRelationshipConsidered ∧
-      ((f.reasonableSuspicionAssessment.SAPSMemberDetermined →
-          (f.memberImmediatelyArrestsRespondent ∧
-            ¬ f.prescribedWrittenNoticeHandedToRespondent)) ∧
-        (f.insufficientGroundsForArrest →
-          (f.insufficientGroundsDecisionMaker = .sapsMember ∧
-            ¬ f.memberImmediatelyArrestsRespondent ∧
-            f.prescribedWrittenNoticeHandedToRespondent ∧
-            f.prescribedWrittenNoticeImmediatelyHandedToRespondent ∧
-            f.writtenNoticeInPrescribedForm ∧
-            f.respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified ∧
-            f.courtAndAppearanceDateAndTimeSpecified ∧
-            f.section17_1_aChargeSpecified ∧
-            f.memberSignedCertificateOfHandingAndExplanation ∧
-            f.duplicateOriginalImmediatelyForwardedToClerk)) ∧
-        (f.reasonableSuspicionAssessment.SAPSMemberDetermined ∨
-          f.insufficientGroundsForArrest) ∧
-        ¬ (f.reasonableSuspicionAssessment.SAPSMemberDetermined ∧
-          f.insufficientGroundsForArrest)))
+      (match f.reasonableSuspicionAssessment.outcome with
+       | .reasonableGroundsToSuspectHarm =>
+           f.memberImmediatelyArrestsRespondent ∧
+             ¬ f.prescribedWrittenNoticeHandedToRespondent
+       | .insufficientGroundsForArrest =>
+           ¬ f.memberImmediatelyArrestsRespondent ∧
+             f.prescribedWrittenNoticeHandedToRespondent ∧
+             f.prescribedWrittenNoticeImmediatelyHandedToRespondent ∧
+             f.writtenNoticeInPrescribedForm ∧
+             f.respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified ∧
+             f.courtAndAppearanceDateAndTimeSpecified ∧
+             f.section17_1_aChargeSpecified ∧
+             f.memberSignedCertificateOfHandingAndExplanation ∧
+             f.duplicateOriginalImmediatelyForwardedToClerk)
 
 /-- Section 8(6): when the warrant is handed to a member under s 8(4),
 the complainant must be told of the right to lay a simultaneous criminal
