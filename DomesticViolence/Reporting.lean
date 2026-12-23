@@ -39,8 +39,8 @@ structure Section2AReportFacts where
   submittedInPrescribedManner : Prop
   riskAssessmentConducted : Prop
   /-- Stable report and functionary identities for cross-section protection links. -/
-  reportIdentity : Nat := 0
-  reporterIdentity : Nat := 0
+  reportIdentity : Option Nat := none
+  reporterIdentity : Option Nat := none
 
 /-- The section 2A(2) mandatory core. Further services under paragraph (c)
 remain discretionary and are not made a condition of compliance. -/
@@ -120,6 +120,9 @@ structure Section2BReportFacts where
   submissionRecipient : ReportRecipient
   submissionRecipientIdentity : Option Nat := none
   submittedInPrescribedManner : Prop
+  /-- Stable report and adult-reporter identities for s 2B(3) protections. -/
+  reportIdentity : Option Nat := none
+  reporterIdentity : Option Nat := none
 
 def Section2BReportingEpistemicTrigger (f : Section2BReportFacts) : Prop :=
   f.knows ∨ f.reasonableGroundsAssessment.AdultReporterDetermined
@@ -247,8 +250,10 @@ structure Section2AReportingProtectionLink where
 
 def Section2AReportingProtectionLinked
     (link : Section2AReportingProtectionLink) : Prop :=
-  link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
-  link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+  (∃ identity, link.reportFacts.reportIdentity = some identity ∧
+    link.protectionFacts.reportIdentity = some identity) ∧
+  (∃ identity, link.reportFacts.reporterIdentity = some identity ∧
+    link.protectionFacts.reporterIdentity = some identity) ∧
   (link.reportFacts.reportCompletedWithoutDelay →
     link.protectionFacts.reportMade)
 
@@ -265,12 +270,14 @@ def Section2AReportingIdentityConfidentialityCompliant
 theorem section2a_reporting_protection_requires_same_report
     (link : Section2AReportingProtectionLink)
     (h : Section2AReportingProtectionLinked link) :
-    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity := h.1
+    ∃ identity, link.reportFacts.reportIdentity = some identity ∧
+      link.protectionFacts.reportIdentity = some identity := h.1
 
 theorem section2a_reporting_protection_requires_same_reporter
     (link : Section2AReportingProtectionLink)
     (h : Section2AReportingProtectionLinked link) :
-    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity := h.2.1
+    ∃ identity, link.reportFacts.reporterIdentity = some identity ∧
+      link.protectionFacts.reporterIdentity = some identity := h.2.1
 
 theorem section2a_completed_report_is_protected_report
     (link : Section2AReportingProtectionLink)
