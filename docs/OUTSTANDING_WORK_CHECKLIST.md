@@ -1407,3 +1407,11 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 
 
 **Section 21 consolidation (23 December 2026):** removed the older generic savings structure/predicate from `Offences.lean` and routed its regression through the typed section 21 transition model. This eliminates the duplicate semantic definition as well as the namespace collision. Code commits: `c033adae3511ee08959b0ab7e5e4d058ef2d1524`, `d0f8884816f36e0e05b8e25ab0433ed01108f03d`. Exact-head run 51392034655 is queued; no pass is claimed. B1/B2 remain open.
+
+
+## B1/B2 execution additions — 23 December 2026
+
+- Created `source/b1-source-unit-locator-ledger-2026-12-23.md`: 624 structural rows derived from the current 3 April 2024 comparison transcription, comprising 35 whole-provision heading rows and 589 parenthesised-label candidates. All rows are explicitly **Unassessed**. This is a locator baseline, not an exhaustive statutory paragraph hierarchy or primary-source reconciliation.
+- Created `source/b2-actrule-93-row-crosswalk-2026-12-23.md`: all 93 `wholeActRules` entries now have stable `AR-nnn` IDs and their current statutory anchors. All are explicitly catalogue descriptors pending individual mapping to substantive Lean declarations and tests.
+- The next execution pass must reconstruct nested statutory locators, connect the two ledgers, and classify each rule's semantic maturity. B1 and B2 remain OPEN.
+- Schedule count corrected: four enactments, five provision-level amendments. New distinctness theorem and executable regressions committed. This is a bounded consistency improvement, not Schedule completion.
