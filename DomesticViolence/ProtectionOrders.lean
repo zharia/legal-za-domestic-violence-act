@@ -26,6 +26,63 @@ def Section7ProhibitionPermitted (f : Section7ProhibitionFacts) : Prop :=
     f.prohibition = .enteringSpecifiedPartOfSharedResidence) →
     f.bestInterestsOfComplainant
 
+/-- The two distinct communication objects named by s 7(1)(gA):
+an electronic communication, or a non-electronic communication made
+available under the order. The second route consumes the DVA's general
+"communication" definition, which expressly excludes electronic
+communications. -/
+inductive Section7CommunicationEvidence
+  | electronic (identity : Nat) (qualification : ElectronicCommunicationQualification)
+  | nonElectronic (identity : Nat) (qualification : CommunicationQualification)
+
+def Section7CommunicationEvidence.identity :
+    Section7CommunicationEvidence → Nat
+  | .electronic identity _ => identity
+  | .nonElectronic identity _ => identity
+
+def Section7CommunicationEvidence.Qualifies :
+    Section7CommunicationEvidence → Prop
+  | .electronic _ qualification => IsDvaElectronicCommunication qualification
+  | .nonElectronic _ qualification => IsDvaCommunication qualification
+
+/-- Definition-to-consumer link for the s 7(1)(gA) prohibition. The
+communication must be identified in the protection order, the selected
+evidence must satisfy the correct s 1 definition, and both records must
+refer to the same communication. -/
+structure Section7CommunicationDefinitionLink where
+  prohibitionFacts : Section7ProhibitionFacts
+  communicationEvidence : Section7CommunicationEvidence
+  specifiedCommunicationIdentity : Nat
+  specifiedInProtectionOrder : Prop
+
+def Section7CommunicationDefinitionLinkedCompliant
+    (link : Section7CommunicationDefinitionLink) : Prop :=
+  Section7ProhibitionPermitted link.prohibitionFacts ∧
+    link.prohibitionFacts.prohibition = .disclosingSpecifiedCommunication ∧
+    link.specifiedInProtectionOrder ∧
+    link.specifiedCommunicationIdentity =
+      link.communicationEvidence.identity ∧
+    link.communicationEvidence.Qualifies
+
+theorem section7_communication_link_requires_definition_qualification
+    (link : Section7CommunicationDefinitionLink)
+    (h : Section7CommunicationDefinitionLinkedCompliant link) :
+    link.communicationEvidence.Qualifies :=
+  h.2.2.2.2
+
+theorem section7_communication_link_requires_order_specification
+    (link : Section7CommunicationDefinitionLink)
+    (h : Section7CommunicationDefinitionLinkedCompliant link) :
+    link.specifiedInProtectionOrder :=
+  h.2.2.1
+
+theorem section7_communication_link_requires_same_communication
+    (link : Section7CommunicationDefinitionLink)
+    (h : Section7CommunicationDefinitionLinkedCompliant link) :
+    link.specifiedCommunicationIdentity =
+      link.communicationEvidence.identity :=
+  h.2.2.2.1
+
 theorem section7_sharedResidenceExclusionRequiresBestInterests
     (f : Section7ProhibitionFacts)
     (hShared : f.prohibition = .enteringSharedResidence ∨
