@@ -3022,13 +3022,14 @@ example (f : Section19RegulationMakingFacts)
         f.financeCabinetMemberConsulted) :=
   h hMade
 
-/-- Section 21(2): legacy applications/proceedings/interdicts are preserved
-as proceedings under the Domestic Violence Act. -/
-example (f : Section21SavingsFacts)
-    (hLegacy : f.applicationUnderPreventionOfFamilyViolenceAct)
-    (h : Section21SavingsApplies f) :
-    f.treatedAsUnderDomesticViolenceAct :=
-  h (Or.inl hLegacy)
+/-- Section 21(2): a legacy application is deemed to be made under the
+Domestic Violence Act only when it originated under the predecessor Act. -/
+example (f : Section21TransitionSavingsFacts)
+    (hLegacy : f.matter = .application ∧
+      f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (h : Section21TransitionSavingsRule f) :
+    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  h hLegacy.2
 
 /-- Section 17 penalty ceilings remain maxima and preserve the first versus
 subsequent conviction distinction for section 17(1)(a). -/
