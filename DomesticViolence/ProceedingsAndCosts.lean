@@ -903,17 +903,26 @@ theorem section15_2d_literal_reference_is_5b7_but_description_is_removal :
 theorem section15_2c_reference_description_mismatch :
     ¬ Section15CostHeadReferenceMatchesDescribedOperation
       .providingInformationReferencedTo5B6 := by
-  decide
+  simp [Section15CostHeadReferenceMatchesDescribedOperation,
+    Section15CostHeadLiteralCrossReference,
+    Section15CostHeadDescribedOperation,
+    Section5BSubsectionEnactedOperation]
 
 theorem section15_2d_reference_description_mismatch :
     ¬ Section15CostHeadReferenceMatchesDescribedOperation
       .removalReferencedTo5B7 := by
-  decide
+  simp [Section15CostHeadReferenceMatchesDescribedOperation,
+    Section15CostHeadLiteralCrossReference,
+    Section15CostHeadDescribedOperation,
+    Section5BSubsectionEnactedOperation]
 
 theorem section15_2b_reference_matches_information_subject :
     Section15CostHeadReferenceMatchesDescribedOperation
       .obtainingInformationUnder5B1B := by
-  decide
+  simp [Section15CostHeadReferenceMatchesDescribedOperation,
+    Section15CostHeadLiteralCrossReference,
+    Section15CostHeadDescribedOperation,
+    Section5BSubsectionEnactedOperation]
 
 def Section15MandatoryCostsDuty
     (f : Section15MandatoryFinalOrderCosts) : Prop :=
