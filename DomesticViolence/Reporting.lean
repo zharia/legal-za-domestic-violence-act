@@ -293,8 +293,10 @@ structure Section2BReportingProtectionLink where
 
 def Section2BReportingProtectionLinked
     (link : Section2BReportingProtectionLink) : Prop :=
-  link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
-  link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+  (∃ identity, link.reportFacts.reportIdentity = some identity ∧
+    link.protectionFacts.reportIdentity = some identity) ∧
+  (∃ identity, link.reportFacts.reporterIdentity = some identity ∧
+    link.protectionFacts.reporterIdentity = some identity) ∧
   (link.reportFacts.reportMadeAsSoonAsPossible →
     link.protectionFacts.reportMade)
 
@@ -311,12 +313,14 @@ def Section2BReportingIdentityConfidentialityCompliant
 theorem section2b_reporting_protection_requires_same_report
     (link : Section2BReportingProtectionLink)
     (h : Section2BReportingProtectionLinked link) :
-    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity := h.1
+    ∃ identity, link.reportFacts.reportIdentity = some identity ∧
+      link.protectionFacts.reportIdentity = some identity := h.1
 
 theorem section2b_reporting_protection_requires_same_reporter
     (link : Section2BReportingProtectionLink)
     (h : Section2BReportingProtectionLinked link) :
-    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity := h.2.1
+    ∃ identity, link.reportFacts.reporterIdentity = some identity ∧
+      link.protectionFacts.reporterIdentity = some identity := h.2.1
 
 theorem section2b_timely_report_is_protected_report
     (link : Section2BReportingProtectionLink)
