@@ -8601,6 +8601,25 @@ example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
     section18bTestDifferentJointSet,
     section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
 
+def section18bTestUnqualifiedDepartmentalDG :
+    Section18BJointIssuanceIdentityLink :=
+  { section18bTestJointIssuanceIdentityLink with
+    departmentalIssuers :=
+      (section18bTestJointIssuanceIdentityLink.departmentalIssuers.map
+        fun issuer =>
+          if issuer.department = .health then
+            { issuer with qualifiesAsDirectorGeneralForDepartment := False }
+          else issuer) }
+
+example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
+    section18bTestUnqualifiedDepartmentalDG := by
+  simp [Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    section18BJointIssuingDepartments,
+    section18bTestUnqualifiedDepartmentalDG,
+    section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
+
 
 example (f : Section18BPublicEducation)
     (h : Section18BPublicEducationComplete f) :
