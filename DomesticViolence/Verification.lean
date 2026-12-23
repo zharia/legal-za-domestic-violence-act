@@ -13046,5 +13046,101 @@ example : Section18AggravatingFacts.WeaponThreatEvidenceQualified
     IsDvaWeapon]
 
 
+/-! ## Section 1 communication definitions ↔ section 7(1)(gA) -/
+
+/-- Section 7(1)(gA)'s electronic-communication limb consumes the
+defined electronic-communication concept and an order-identified item. -/
+example : Section7CommunicationDefinitionLinkedCompliant {
+    prohibitionFacts := {
+      prohibition := .disclosingSpecifiedCommunication
+      bestInterestsOfComplainant := False }
+    communicationEvidence := .electronic 7101 {
+      payload := .text
+      disclosedByMeansOfDvaElectronicCommunicationsService := True }
+    specifiedCommunicationIdentity := 7101
+    specifiedInProtectionOrder := True } := by
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication]
+
+/-- The alternative "making available any communication" limb consumes
+the separate non-electronic communication definition. -/
+example : Section7CommunicationDefinitionLinkedCompliant {
+    prohibitionFacts := {
+      prohibition := .disclosingSpecifiedCommunication
+      bestInterestsOfComplainant := False }
+    communicationEvidence := .nonElectronic 7102 {
+      content := .letter
+      usedToImpartInformationOrIdeas := True
+      isElectronicCommunication := False }
+    specifiedCommunicationIdentity := 7102
+    specifiedInProtectionOrder := True } := by
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaCommunication]
+
+/-- A communication not specified in the protection order cannot be
+attached to the section 7(1)(gA) prohibition. -/
+example : ¬ Section7CommunicationDefinitionLinkedCompliant {
+    prohibitionFacts := {
+      prohibition := .disclosingSpecifiedCommunication
+      bestInterestsOfComplainant := False }
+    communicationEvidence := .electronic 7103 {
+      payload := .video
+      disclosedByMeansOfDvaElectronicCommunicationsService := True }
+    specifiedCommunicationIdentity := 7103
+    specifiedInProtectionOrder := False } := by
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication]
+
+/-- The order's specified communication and the evidence must refer to
+the same item. -/
+example : ¬ Section7CommunicationDefinitionLinkedCompliant {
+    prohibitionFacts := {
+      prohibition := .disclosingSpecifiedCommunication
+      bestInterestsOfComplainant := False }
+    communicationEvidence := .nonElectronic 7104 {
+      content := .photo
+      usedToImpartInformationOrIdeas := True
+      isElectronicCommunication := False }
+    specifiedCommunicationIdentity := 7105
+    specifiedInProtectionOrder := True } := by
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaCommunication]
+
+/-- The general "communication" route cannot be used for an item that
+is itself an electronic communication. -/
+example : ¬ Section7CommunicationDefinitionLinkedCompliant {
+    prohibitionFacts := {
+      prohibition := .disclosingSpecifiedCommunication
+      bestInterestsOfComplainant := False }
+    communicationEvidence := .nonElectronic 7106 {
+      content := .text
+      usedToImpartInformationOrIdeas := True
+      isElectronicCommunication := True }
+    specifiedCommunicationIdentity := 7106
+    specifiedInProtectionOrder := True } := by
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaCommunication]
+
+/-- The definition link is active only for the communication prohibition,
+not for an unrelated section 7 prohibition. -/
+example : ¬ Section7CommunicationDefinitionLinkedCompliant {
+    prohibitionFacts := {
+      prohibition := .committingOrAttemptingDomesticViolence
+      bestInterestsOfComplainant := False }
+    communicationEvidence := .electronic 7107 {
+      payload := .sound
+      disclosedByMeansOfDvaElectronicCommunicationsService := True }
+    specifiedCommunicationIdentity := 7107
+    specifiedInProtectionOrder := True } := by
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication]
+
+
 
 end DomesticViolenceAct
