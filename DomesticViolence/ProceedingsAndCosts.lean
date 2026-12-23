@@ -1155,6 +1155,102 @@ theorem section12_no_minimum_period
     Section12HasTerritorialJurisdiction f := by
   exact section12_connection_gateway_suffices f connection hMember hArea
 
+
+/-! ## Section 12(1)-(2) — original and substituted jurisdiction gateways
+
+Act 14 of 2021 s 18 substituted s 12(1) and (2), effective 14 April 2023.
+The original version did not include study as a territorial connection and
+its no-minimum-period rule applied only to complainant connections in
+subsection (1)(a). The substituted version adds study for both parties and
+extends the express no-minimum-period rule to both subsection (1)(a) and
+(b). Subsection (3), Republic-wide enforceability, is not substituted. -/
+
+structure Section12EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def Section12DateBefore
+    (left right : Section12EffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+def Section12VersionedConnectionBasisAllowed
+    (date : Section12EffectiveDate)
+    (basis : Section12TerritorialBasis) : Prop :=
+  ¬ Section12DateBefore date ⟨2023,4,14⟩ ∨ basis ≠ .study
+
+structure Section12VersionedJurisdictionFacts where
+  date : Section12EffectiveDate
+  courtArea : Section12Area
+  territorialConnections : List Section12TerritorialConnection
+  causeOfActionArea : Section12Area
+
+def Section12VersionedHasTerritorialJurisdiction
+    (f : Section12VersionedJurisdictionFacts) : Prop :=
+  (∃ connection, connection ∈ f.territorialConnections ∧
+    connection.area = f.courtArea ∧
+    Section12VersionedConnectionBasisAllowed f.date connection.basis) ∨
+  f.causeOfActionArea = f.courtArea
+
+def Section12NoMinimumPeriodRuleApplies
+    (date : Section12EffectiveDate)
+    (party : Section12ConnectedParty) : Prop :=
+  (Section12DateBefore date ⟨2023,4,14⟩ ∧
+    party = .complainant) ∨
+  (¬ Section12DateBefore date ⟨2023,4,14⟩ ∧
+    (party = .complainant ∨ party = .respondent))
+
+theorem section12_original_version_excludes_study_as_connection
+    (f : Section12VersionedJurisdictionFacts)
+    (hDate : f.date = ⟨2023,4,13⟩)
+    (hStudy : ∀ connection, connection ∈ f.territorialConnections →
+      connection.basis = .study)
+    (hNoCause : f.causeOfActionArea ≠ f.courtArea) :
+    ¬ Section12VersionedHasTerritorialJurisdiction f := by
+  have hBefore : Section12DateBefore f.date ⟨2023,4,14⟩ := by
+    unfold Section12DateBefore
+    rw [hDate]
+    decide
+  intro h
+  rcases h with ⟨connection, hMember, hArea, hAllowed⟩ | hCause
+  · exact (hAllowed.resolve_left (by exact hBefore)) (hStudy connection hMember)
+  · exact hNoCause hCause
+
+theorem section12_amended_version_admits_study_connection
+    (f : Section12VersionedJurisdictionFacts)
+    (hDate : f.date = ⟨2023,4,14⟩)
+    (connection : Section12TerritorialConnection)
+    (hMember : connection ∈ f.territorialConnections)
+    (hStudy : connection.basis = .study)
+    (hArea : connection.area = f.courtArea) :
+    Section12VersionedHasTerritorialJurisdiction f := by
+  have hNotBefore : ¬ Section12DateBefore f.date ⟨2023,4,14⟩ := by
+    unfold Section12DateBefore
+    rw [hDate]
+    decide
+  exact Or.inl ⟨connection, hMember, hArea, Or.inl hNotBefore⟩
+
+theorem section12_original_no_minimum_period_only_covers_complainant
+    (hDate : Section12DateBefore date ⟨2023,4,14⟩) :
+    Section12NoMinimumPeriodRuleApplies date .complainant :=
+  Or.inl ⟨hDate, rfl⟩
+
+theorem section12_original_no_minimum_period_not_extended_to_respondent
+    (hDate : Section12DateBefore date ⟨2023,4,14⟩) :
+    ¬ Section12NoMinimumPeriodRuleApplies date .respondent := by
+  intro h
+  rcases h with ⟨_, hParty⟩ | ⟨hNotBefore, hParty⟩
+  · cases hParty
+  · exact hDate hNotBefore
+
+theorem section12_amended_no_minimum_period_covers_respondent
+    (hNotBefore : ¬ Section12DateBefore date ⟨2023,4,14⟩) :
+    Section12NoMinimumPeriodRuleApplies date .respondent :=
+  Or.inr ⟨hNotBefore, Or.inr rfl⟩
+
 /-- Section 12(3): a protection order granted under the Act is enforceable
 throughout the Republic. This nationwide enforcement rule is distinct from
 the territorial jurisdictional test for the court that grants the order. -/
