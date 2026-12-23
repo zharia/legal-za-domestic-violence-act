@@ -596,6 +596,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 - [Section 17 exact Gazette collation](source/section-17-exact-gazette-collation.md) — includes the s 17(3) cross-reference anomaly U-077 (enacted s 5B(1)(a)–(d) versus offence-creating s 5B(11)(a)–(d)).
 - [Section 18(4) same-member/same-failure linkage](source/section-18-4-saps-failure-identity-link-2026-12-23.md) — actual-failure reporting and alleged-failure discipline are distinct; exact-head CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248).
 
+- [Section 18(1) authorisation identity linkage](source/section-18-1-authorisation-identity-link-2026-12-23.md) — same-prosecutor/DPP or designated-senior/DPP identity continuity; exact-head CI [51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686).
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
