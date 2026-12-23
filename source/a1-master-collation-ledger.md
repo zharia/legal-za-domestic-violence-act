@@ -237,3 +237,8 @@ Created `source/section-1-new-definitions-social-worker-through-weapon-exact-col
 ### Act 1/2011 s 18 page-locator correction — 23 December 2026
 
 The DVA row in Schedule 1 is on English printed pp. 34 and 36, not pp. 36–38. The exact source collation and fresh image inspection are recorded in `section-18-act1-2011-exact-gazette-collation.md`. Printed p. 38 begins the next Schedule row. This closes the bounded 2011 amendment source unit; the wider s 18 retained-text and Act-wide redline remain open.
+
+
+### Current s 1(1) sequence integration — 23 December 2026
+
+`section-1-current-definition-sequence-reconciliation.md` now verifies the introductory lead-in and ordered sequence of all 52 current definition headings. No missing or duplicate heading or sequence discrepancy was identified. The 24 original-identity and 31 new-definition exact-text collations are integrated as supporting evidence. Full Act-wide retained-text redline remains open.
