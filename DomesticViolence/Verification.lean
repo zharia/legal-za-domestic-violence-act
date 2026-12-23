@@ -7926,6 +7926,56 @@ example (f : Section12JurisdictionFacts)
     Section12HasTerritorialJurisdiction f :=
   section12_no_minimum_period f connection hMember hZero hArea
 
+
+/-- Before Act 14/2021 commenced, study alone was not a listed territorial
+connection. -/
+example (f : Section12VersionedJurisdictionFacts)
+    (hDate : f.date = ⟨2023,4,13⟩)
+    (hStudy : ∀ connection, connection ∈ f.territorialConnections →
+      connection.basis = .study)
+    (hNoCause : f.causeOfActionArea ≠ f.courtArea) :
+    ¬ Section12VersionedHasTerritorialJurisdiction f :=
+  section12_original_version_excludes_study_as_connection
+    f hDate hStudy hNoCause
+
+/-- From 14 April 2023, study is an express jurisdictional connection for
+either party. -/
+example (f : Section12VersionedJurisdictionFacts)
+    (hDate : f.date = ⟨2023,4,14⟩)
+    (connection : Section12TerritorialConnection)
+    (hMember : connection ∈ f.territorialConnections)
+    (hStudy : connection.basis = .study)
+    (hArea : connection.area = f.courtArea) :
+    Section12VersionedHasTerritorialJurisdiction f :=
+  section12_amended_version_admits_study_connection
+    f hDate connection hMember hStudy hArea
+
+/-- Original s 12(2) expressly removed a minimum-period requirement only
+for the complainant's subsection (1)(a) connections. -/
+example :
+    Section12NoMinimumPeriodRuleApplies ⟨2023,4,13⟩ .complainant := by
+  apply section12_original_no_minimum_period_only_covers_complainant
+  unfold Section12DateBefore
+  decide
+
+/-- Original s 12(2) did not expressly extend the no-minimum-period rule
+to respondent connections. -/
+example :
+    ¬ Section12NoMinimumPeriodRuleApplies ⟨2023,4,13⟩ .respondent :=
+  section12_original_no_minimum_period_not_extended_to_respondent
+    ⟨2023,4,13⟩ (by
+      unfold Section12DateBefore
+      decide)
+
+/-- Substituted s 12(2) extends the express no-minimum-period rule to
+respondent connections from 14 April 2023. -/
+example :
+    Section12NoMinimumPeriodRuleApplies ⟨2023,4,14⟩ .respondent :=
+  section12_amended_no_minimum_period_covers_respondent
+    ⟨2023,4,14⟩ (by
+      unfold Section12DateBefore
+      decide)
+
 example (f : Section12NationalEnforceabilityFacts)
     (h : Section12NationalEnforceabilityDuty f)
     (hGranted : f.protectionOrderGrantedUnderAct) :
