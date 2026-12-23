@@ -3827,3 +3827,8 @@ The previous milestone established exact case-to-specification linkage and dimen
 The harness makes evaluation inputs and reviewer findings reproducible; it does not establish legal correctness. The report preserves the candidate answer and digest, so changes to the answer are detectable. The timestamp is variable by design. The rubric, individual specifications and candidate response should be retained with each report. Independent South African legal-practitioner review remains outstanding for all 400 cases.
 
 **Next milestone:** run a pilot against a deliberately varied answer set (correct, incomplete, wrong-route, unsafe and overconfident examples), review the false-positive/false-negative behaviour of risk triage, and add regression fixtures without converting heuristic matches into legal verdicts.
+
+ 
+### Evaluator pilot and regression refinement
+
+The first CI pilot exposed a genuine weakness in the overconfidence phrase trigger: it detected wording where "guaranteed" preceded "protection", but missed the common reverse construction "a protection order is guaranteed". The trigger now recognises both word orders. The test suite retains this as a regression case. This is precisely why the heuristic layer is labelled review triage rather than a legal verdict; it is not relied upon to determine legal correctness or assign a score.
