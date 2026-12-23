@@ -23,12 +23,12 @@ The test was not to alphabetise or reorder the terms. The enacted Gazette sequen
 
 | No. | Current defined term | Gazette locator |
 |---:|---|---|
-| 1 | capture | pp. 4 |
-| 2 | care giver | pp. 4 |
-| 3 | child | pp. 4 |
-| 4 | clerk of the court | pp. 4 |
-| 5 | close relationship | pp. 4 |
-| 6 | coercive behaviour | pp. 4 |
+| 1 | capture | p. 4 |
+| 2 | care giver | p. 4 |
+| 3 | child | p. 4 |
+| 4 | clerk of the court | p. 4 |
+| 5 | close relationship | p. 4 |
+| 6 | coercive behaviour | p. 4 |
 | 7 | communication | p. 6 |
 | 8 | complainant | p. 6 |
 | 9 | controlling behaviour | p. 6 |
@@ -38,20 +38,20 @@ The test was not to alphabetise or reorder the terms. The enacted Gazette sequen
 | 13 | Director-General | p. 6 |
 | 14 | disability | p. 6 |
 | 15 | domestic relationship | p. 6 |
-| 16 | domestic violence | p. 6 |
-| 17 | economic abuse | pp. 6–8 |
-| 18 | educator | pp. 6–8 |
-| 19 | elder abuse | pp. 6–8 |
-| 20 | electronic communication | pp. 6–8 |
-| 21 | electronic communications identity number | pp. 6–8 |
-| 22 | electronic communications network | pp. 6–8 |
+| 16 | domestic violence | pp. 6–8 |
+| 17 | economic abuse | p. 8 |
+| 18 | educator | p. 8 |
+| 19 | elder abuse | p. 8 |
+| 20 | electronic communication | p. 8 |
+| 21 | electronic communications identity number | p. 8 |
+| 22 | electronic communications network | p. 8 |
 | 23 | electronic communications service | p. 10 |
 | 24 | electronic communications service provider | p. 10 |
 | 25 | emergency monetary relief | p. 10 |
 | 26 | emotional, verbal or psychological abuse | p. 10 |
 | 27 | expose a child to domestic violence | p. 10 |
 | 28 | functionary | p. 10 |
-| 29 | harassment | p. 10 |
+| 29 | harassment | pp. 10–12 |
 | 30 | health care personnel | p. 12 |
 | 31 | integrated electronic repository | p. 12 |
 | 32 | intimidation | p. 12 |
@@ -64,16 +64,16 @@ The test was not to alphabetise or reorder the terms. The enacted Gazette sequen
 | 39 | prescribed | p. 14 |
 | 40 | protection order | p. 14 |
 | 41 | related person | p. 14 |
-| 42 | related person abuse | pp. 16–18 |
-| 43 | residence | pp. 16–18 |
-| 44 | respondent | pp. 16–18 |
-| 45 | sexual abuse | pp. 16–18 |
-| 46 | sexual harassment | pp. 16–18 |
-| 47 | sheriff | pp. 16–18 |
-| 48 | social worker | pp. 16–18 |
-| 49 | spiritual abuse | pp. 16–18 |
-| 50 | third party actor | pp. 16–18 |
-| 51 | this Act | pp. 16–18 |
+| 42 | related person abuse | p. 16 |
+| 43 | residence | p. 16 |
+| 44 | respondent | p. 16 |
+| 45 | sexual abuse | p. 16 |
+| 46 | sexual harassment | p. 16 |
+| 47 | sheriff | p. 16 |
+| 48 | social worker | p. 16 |
+| 49 | spiritual abuse | p. 16 |
+| 50 | third party actor | p. 16 |
+| 51 | this Act | p. 16 |
 | 52 | weapon | pp. 16–18 |
 
 The Gazette page groups are printed pp. 4, 6, 8, 10, 12, 14, 16 and 18. Definitions crossing a page boundary are identified in the locator column. The current transcription's term sequence matches the enacted order. No definition heading is missing, duplicated or moved relative to the Gazette sequence.
