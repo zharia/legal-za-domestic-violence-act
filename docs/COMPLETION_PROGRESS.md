@@ -4528,3 +4528,18 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **Verification:** exact-head Lean CI [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51337315433) passed pinned Lean 4.19.0, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Code head: `90e12c446b42f53dc9c4057398e054b08d118775`.
 
 **Boundary:** the identity token is a model correlation, not proof of actual registration, occupational status or identity. The section 2A reporter-status link remains distinct. The wider section 4 application and A5 52-term reconciliation remain partial.
+
+
+## A5 — Regulation 4(1) functionary definition-use link — 23 December 2026
+
+**DVA/instrument anchors:** DVA s 1(1), “functionary”; Domestic Violence Regulations, 2022, reg 4(1), GN R.3289, GG 48428 (14 April 2023), printed p. 270. Regulation 4 assigns the reasonable-grounds belief/suspicion assessment and Form 2 reporting process to the functionary. The existing model correctly attributed the assessment to the functionary but did not connect that individual to the section 1 statutory qualification or a same-person identity.
+
+**Implementation:** Regulation4FunctionaryReport now carries an optional functionaryIdentity. Regulation4FunctionaryDefinitionLink and Regulation4FunctionaryDefinitionLinkedCompliant connect the report to FunctionaryQualification / IsFunctionary and require the identity on the qualification record to match the functionary represented by the report whenever the regulation 4 trigger is active. Existing report-preparation, Form 2 substantial-correspondence, signature and hand/electronic-channel requirements remain unchanged. Regulation 5's adult-reporter route is untouched.
+
+**Regressions:** qualified same-identity functionary; unqualified reporter; identity mismatch; no-trigger boundary with no fabricated qualification/identity requirement.
+
+**Code commits:** model 44289f47b490a0ae47c1fd0477b356fab0bbcb96; Verification 4b1cca412a0a01c772db4ef0d7fa5c764bea25da.
+
+**Verification status:** workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) is running. Pinned Lean setup, whitespace check, proof-hole scan, Lake resolution and the full formalisation build have passed; the executable model inventory is still running. Do not mark this increment complete until that final gate succeeds.
+
+**Boundary:** the identity token is a model correlation, not proof of actual identity, registration or occupational status. This closes only the identified regulation 4(1) definition-use gap; A5's 52-term paragraph-level reconciliation and external/historical version work remain open.
