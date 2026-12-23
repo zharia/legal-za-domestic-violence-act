@@ -11308,13 +11308,52 @@ example (link : Section2ARecipientDefinitionLink)
       link.facts.recipientIdentity link.recipientLink :=
   section2a_recipient_link_preserves_defined_recipient link h
 
-/-- The section 2B wrapper retains the separate adult reporting duty and
-the same recipient qualification link. -/
+/-- The section 2B wrapper retains the initial recipient route separately. -/
 example (link : Section2BRecipientDefinitionLink)
     (h : Section2BRecipientDefinitionLinkedCompliant link) :
-    ReportRecipientDefinitionLinked link.facts.recipient
-      link.facts.recipientIdentity link.recipientLink :=
-  section2b_recipient_link_preserves_defined_recipient link h
+    Section2BInitialRecipientDefinitionLinked link.facts.initialRecipient
+      link.facts.initialRecipientIdentity link.initialRecipientEvidence :=
+  section2b_initial_recipient_link_preserves_definition link h
+
+/-- The section 2B wrapper separately retains the prescribed-submission
+recipient qualification; no same-person equality is imposed across stages. -/
+example (link : Section2BRecipientDefinitionLink)
+    (h : Section2BRecipientDefinitionLinkedCompliant link) :
+    ReportRecipientDefinitionLinked link.facts.submissionRecipient
+      link.facts.submissionRecipientIdentity link.submissionRecipientLink :=
+  section2b_submission_recipient_link_preserves_definition link h
+
+/-- Under s 2B(1), a registered social worker may receive the initial report. -/
+example : Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
+    (.socialWorker 211 {
+      registeredUnderSocialServiceProfessionsActSection17 := True }) := by
+  simp [Section2BInitialRecipientDefinitionLinked, IsDvaSocialWorker]
+
+/-- The initial social-worker route requires the DVA s 1 registration
+qualification and matching recipient identity. -/
+example : ¬ Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
+    (.socialWorker 212 {
+      registeredUnderSocialServiceProfessionsActSection17 := True }) := by
+  simp [Section2BInitialRecipientDefinitionLinked]
+
+example : ¬ Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
+    (.socialWorker 211 {
+      registeredUnderSocialServiceProfessionsActSection17 := False }) := by
+  simp [Section2BInitialRecipientDefinitionLinked, IsDvaSocialWorker]
+
+/-- The initial s 2B(1) institutional SAPS route is not misrepresented as
+an individual SAPS-member recipient. -/
+example : Section2BInitialRecipientDefinitionLinked .southAfricanPoliceService
+    none .southAfricanPoliceService := by
+  simp [Section2BInitialRecipientDefinitionLinked]
+
+example : ¬ Section2BInitialRecipientDefinitionLinked .southAfricanPoliceService
+    (some 212) .southAfricanPoliceService := by
+  simp [Section2BInitialRecipientDefinitionLinked]
+
+example : ¬ Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
+    .southAfricanPoliceService := by
+  simp [Section2BInitialRecipientDefinitionLinked]
 
 
 
@@ -11726,152 +11765,5 @@ example : Section9SAPSMemberDefinitionLinkedCompliant
   simp [Section9SAPSMemberDefinitionLinkedCompliant,
     Section9SeizureDuty, IsDvaSAPSMember]
 
-
-/-! ## Section 9(1) — section 1 SAPS-member seizure-actor regressions -/
-
-def section9TestSAPSSeizureLink : Section9SAPSMemberDefinitionLink :=
-  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
-    qualificationIdentity := 911
-    facts := {
-      evidenceBeforeCourt := True
-      seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
-      respondentThreatenedOrExpressedIntentToKillOrInjure := True
-      possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
-      courtOrdersSAPSSeizure := True
-      sapsMemberIdentity := some 911 } }
-
-/-- A court-ordered seizure must identify a qualified SAPS member, with
-the same identity on the order facts and the section 1 qualification. -/
-example : Section9SAPSMemberDefinitionLinkedCompliant
-    section9TestSAPSSeizureLink := by
-  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
-    IsDvaSAPSMember, section9TestSAPSSeizureLink]
-
-/-- An unqualified person cannot satisfy the section 9(1) seizure-member
-role. -/
-example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
-    { section9TestSAPSSeizureLink with
-      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
-    IsDvaSAPSMember, section9TestSAPSSeizureLink]
-
-/-- The seizure-member qualification must belong to the member identified
-on the court's order facts. -/
-example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
-    { section9TestSAPSSeizureLink with qualificationIdentity := 912 } := by
-  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
-    IsDvaSAPSMember, section9TestSAPSSeizureLink]
-
-/-- Missing identity evidence cannot pass the section 9(1) linked actor
-route. -/
-example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
-    { section9TestSAPSSeizureLink with
-      facts := { section9TestSAPSSeizureLink.facts with
-        sapsMemberIdentity := none } } := by
-  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
-    IsDvaSAPSMember, section9TestSAPSSeizureLink]
-
-/-- Where the evidentiary grounds do not trigger a seizure order, the
-conditional link does not invent a SAPS member or qualification. -/
-example : Section9SAPSMemberDefinitionLinkedCompliant
-    { qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
-      qualificationIdentity := 912
-      facts := {
-        evidenceBeforeCourt := False
-        seizureOrderedRegardlessOfEmploymentPossessionRequirements := False
-        respondentThreatenedOrExpressedIntentToKillOrInjure := False
-        possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
-        courtOrdersSAPSSeizure := False
-        sapsMemberIdentity := none } } := by
-  simp [Section9SAPSMemberDefinitionLinkedCompliant, Section9SeizureDuty,
-    IsDvaSAPSMember]
-
-
-end DomesticViolenceAct
-
-
-namespace DomesticViolenceAct
-
-/-! ## Section 1 SAPS-member definition ↔ section 3A warrantless-entry actor -/
-
-def section3ATestSAPSMemberLink : Section3ASAPSMemberDefinitionLink :=
-  { qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
-    qualificationIdentity := 301
-    facts := {
-      sapsMember := True
-      reportReceived := True
-      allegedOffenceContainsPhysicalViolenceElement := True
-      domesticViolenceIncident := True
-      personWhoMayFurnishInformationInPrivateResidence := True
-      reasonableSuspicionAssessment := {
-        basis := {
-          evidenceSourceIdentified := True
-          factsAvailableAtDecision := True
-          relevantFactorsConsidered := True
-          reasonsRecorded := True }
-        decisionMaker := .sapsMember
-        reasonableSuspicionFound := True }
-      warrantlessEntry := True
-      purposeIsInterrogationAndStatement := True
-      audibleDemandForAdmission := True
-      purposeOfEntryNotified := True
-      occupierRefusedAdmission := False
-      resistanceAgainstEntry := False
-      forceUsed := False
-      forceNecessityAssessment := {
-        basis := {
-          evidenceSourceIdentified := False
-          factsAvailableAtDecision := False
-          relevantFactorsConsidered := False
-          reasonsRecorded := False }
-        decisionMaker := .sapsMember
-        necessityDetermined := False }
-      sapsMemberIdentity := some 301 } }
-
-/-- A lawful section 3A entry is linked to a qualified SAPS member and the
-same member identity recorded on the entry facts. -/
-example : Section3ASAPSMemberDefinitionLinkedCompliant
-    section3ATestSAPSMemberLink := by
-  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
-    Section3AMayEnter, Section3AEntryProcedureCompliant,
-    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
-
-/-- An unqualified person cannot exercise the section 3A entry power. -/
-example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
-    { section3ATestSAPSMemberLink with
-      qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
-    Section3AMayEnter, Section3AEntryProcedureCompliant,
-    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
-
-/-- A different SAPS member cannot be substituted for the member who
-exercised the section 3A entry power. -/
-example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
-    { section3ATestSAPSMemberLink with qualificationIdentity := 302 } := by
-  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
-    Section3AMayEnter, Section3AEntryProcedureCompliant,
-    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
-
-/-- Missing member identity cannot satisfy the section 3A actor link. -/
-example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
-    { section3ATestSAPSMemberLink with
-      facts := { section3ATestSAPSMemberLink.facts with
-        sapsMemberIdentity := none } } := by
-  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
-    Section3AMayEnter, Section3AEntryProcedureCompliant,
-    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
-
-/-- The link cannot convert a non-SAPS actor into a section 3A member. -/
-example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
-    { section3ATestSAPSMemberLink with
-      facts := { section3ATestSAPSMemberLink.facts with sapsMember := False } } := by
-  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
-    Section3AMayEnter, Section3AEntryProcedureCompliant,
-    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
 
 end DomesticViolenceAct

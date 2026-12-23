@@ -85,9 +85,12 @@ structure Section2BReportFacts where
   reportMadeAsSoonAsPossible : Prop
   prescribedFormUsed : Prop
   reasonsRecorded : Prop
-  recipient : ReportRecipient
-  /-- Identity of the selected social-worker or SAPS-member recipient. -/
-  recipientIdentity : Option Nat := none
+  /-- Initial recipient under s 2B(1): social worker or the SAPS institution. -/
+  initialRecipient : Section2BInitialRecipient
+  initialRecipientIdentity : Option Nat := none
+  /-- Recipient of the prescribed submission under s 2B(2)(c). -/
+  submissionRecipient : ReportRecipient
+  submissionRecipientIdentity : Option Nat := none
   submittedInPrescribedManner : Prop
 
 def Section2BReportingEpistemicTrigger (f : Section2BReportFacts) : Prop :=
@@ -110,6 +113,32 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     (f : Section2BReportFacts) (h : Section2BCompliant f) :
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+
+/-- Section 2B(1) distinguishes an individual social worker from the South
+African Police Service as an institution. It does not say "a member" here. -/
+inductive Section2BInitialRecipient
+  | socialWorker
+  | southAfricanPoliceService
+  deriving DecidableEq, Repr
+
+/-- Evidence for the initial recipient. The social-worker branch carries
+the defined professional qualification and identity; the institutional SAPS
+branch deliberately carries no individual member qualification. -/
+inductive Section2BInitialRecipientEvidence
+  | socialWorker (identity : Nat) (qualification : SocialWorkerQualification)
+  | southAfricanPoliceService
+
+def Section2BInitialRecipientDefinitionLinked
+    (recipient : Section2BInitialRecipient)
+    (recipientIdentity : Option Nat)
+    (evidence : Section2BInitialRecipientEvidence) : Prop :=
+  match recipient, evidence with
+  | .socialWorker, .socialWorker identity qualification =>
+      recipientIdentity = some identity ∧ IsDvaSocialWorker qualification
+  | .southAfricanPoliceService, .southAfricanPoliceService =>
+      recipientIdentity = none
+  | _, _ => False
 
 inductive ReportRecipientQualification
   | socialWorker (qualification : SocialWorkerQualification)
@@ -148,17 +177,21 @@ def Section2ARecipientDefinitionLinkedCompliant
     ReportRecipientDefinitionLinked link.facts.recipient
       link.facts.recipientIdentity link.recipientLink
 
-/-- Section 2B(1)-(2): the residual adult-reporting route uses the same
-defined recipient alternatives, independently of the section 2A route. -/
+/-- Section 2B has two distinct recipient stages: the initial report under
+s 2B(1), and prescribed submission under s 2B(2)(c). No same-recipient
+identity requirement is invented between those stages. -/
 structure Section2BRecipientDefinitionLink where
   facts : Section2BReportFacts
-  recipientLink : ReportRecipientDefinitionLink
+  initialRecipientEvidence : Section2BInitialRecipientEvidence
+  submissionRecipientLink : ReportRecipientDefinitionLink
 
 def Section2BRecipientDefinitionLinkedCompliant
     (link : Section2BRecipientDefinitionLink) : Prop :=
   Section2BCompliant link.facts ∧
-    ReportRecipientDefinitionLinked link.facts.recipient
-      link.facts.recipientIdentity link.recipientLink
+    Section2BInitialRecipientDefinitionLinked link.facts.initialRecipient
+      link.facts.initialRecipientIdentity link.initialRecipientEvidence ∧
+    ReportRecipientDefinitionLinked link.facts.submissionRecipient
+      link.facts.submissionRecipientIdentity link.submissionRecipientLink
 
 theorem section2a_recipient_link_preserves_defined_recipient
     (link : Section2ARecipientDefinitionLink)
@@ -167,12 +200,19 @@ theorem section2a_recipient_link_preserves_defined_recipient
       link.facts.recipientIdentity link.recipientLink :=
   h.2
 
-theorem section2b_recipient_link_preserves_defined_recipient
+theorem section2b_initial_recipient_link_preserves_definition
     (link : Section2BRecipientDefinitionLink)
     (h : Section2BRecipientDefinitionLinkedCompliant link) :
-    ReportRecipientDefinitionLinked link.facts.recipient
-      link.facts.recipientIdentity link.recipientLink :=
-  h.2
+    Section2BInitialRecipientDefinitionLinked link.facts.initialRecipient
+      link.facts.initialRecipientIdentity link.initialRecipientEvidence :=
+  h.2.1
+
+theorem section2b_submission_recipient_link_preserves_definition
+    (link : Section2BRecipientDefinitionLink)
+    (h : Section2BRecipientDefinitionLinkedCompliant link) :
+    ReportRecipientDefinitionLinked link.facts.submissionRecipient
+      link.facts.submissionRecipientIdentity link.submissionRecipientLink :=
+  h.2.2
 
 /-- Good-faith reporting protection is distinct from the duty to report. -/
 structure ReportingProtectionFacts where
