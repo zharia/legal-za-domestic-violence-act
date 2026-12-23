@@ -235,6 +235,24 @@ try {
     }
   });
 
+  await check("section 9 exposes its complete 2023 whole-section substitution", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 9");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /9.*seizure of weapons/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    const detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s9-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 section 15.*printed pages 50–52/i);
+    assert.match(detail, /source image checked/i);
+    assert.match(detail, /any person in the domestic relationship or a related person, or any other person/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    await scanAccessibility(page, "section 9 whole-section substitution detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 14 exposes its original wording and commencement provenance", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 14");
     await page.getByRole("button", { name: /^Search/ }).click();
