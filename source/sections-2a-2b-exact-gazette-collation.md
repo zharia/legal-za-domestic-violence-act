@@ -110,3 +110,7 @@ The definition of “functionary” in DVA section 1 includes the persons listed
 **Sections 2A and 2B exact textual collation: complete for these provisions.** Their insertion operation, complete enacted wording, printed-page locators, commencement, statutory distinctions, dependencies and current transcription comparison are recorded here. The identified punctuation discrepancy has been corrected in the working transcription.
 
 This closes only the sections 2A and 2B textual-collation tranche. It does not close the full Act 14 sections 3–8 audit, the Act-wide retained-text reconciliation, A1, delegated-instrument verification, semantic modelling, or independent South African legal review.
+
+## 8. Subsequent A5 recipient-definition link — sections 2A and 2B
+
+The A1 exact textual collation above is unchanged. A separate A5 semantic increment was added on 23 December 2026: the social-worker and SAPS-member recipient alternatives in ss 2A(2)(a)(ii), 2B(1) and 2B(2)(c) are now linked to their respective section 1 qualification predicates, with same-recipient identity correlation. The base section 2A and 2B reporting duties remain separate. See `ReportRecipientDefinitionLink` and the linked-compliance wrappers in `DomesticViolence/Reporting.lean`. Exact-head Lean CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act). The prescribed-form and risk-assessment dependencies remain outside this A5 link.
