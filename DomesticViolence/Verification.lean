@@ -79,16 +79,18 @@ example (f : Section21TransitionSavingsFacts)
     (hClass : f.matter = .institutedProceedings)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
     (h : Section21TransitionSavingsRule f) :
-    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  h hOrigin
+    f.matter = .institutedProceedings ∧
+      f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  ⟨hClass, h hOrigin⟩
 
 /-- Section 21(2): a predecessor-Act interdict is separately preserved. -/
 example (f : Section21TransitionSavingsFacts)
     (hClass : f.matter = .grantedInterdict)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
     (h : Section21TransitionSavingsRule f) :
-    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  h hOrigin
+    f.matter = .grantedInterdict ∧
+      f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  ⟨hClass, h hOrigin⟩
 
 example : section21SavedMatterClasses.eraseDups.length = 3 :=
   section21_saved_matter_classes_are_distinct
