@@ -2649,7 +2649,7 @@ example (f : Section10OppositionFacts)
     (hOpposes : f.opposingPartyOpposes)
     (h : Section10OppositionCompliant f) :
     f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
-      f.writtenNoticeToClerk ∧ f.writtenNoticeToOtherParty ∧
+      f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty ∧
       f.groundsAndFactsSetOut :=
   h hOpposes
 
