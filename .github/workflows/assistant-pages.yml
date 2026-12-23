@@ -32,6 +32,10 @@ jobs:
         run: python assistant/benchmarks/validate_benchmark.py
       - name: Run deterministic answer evaluator tests
         run: python -m unittest discover -s assistant/benchmarks/tests -v
+      - name: Smoke-test candidate answer report generation
+        run: |
+          python assistant/benchmarks/evaluate_answer.py --question-id DVAQ-001 --answer "This is a smoke-test candidate answer." --output /tmp/dva-answer-evaluation.json
+          python -c "import json; r=json.load(open('/tmp/dva-answer-evaluation.json')); assert r['case']['question_id'] == 'DVAQ-001'; assert r['scoring']['score'] is None; assert len(r['dimension_results']) == 7"
       - name: Run corpus integrity and deterministic-build tests
         run: python -m unittest discover -s assistant/corpus/tests -v
       - name: Run search, resolver and benchmark regression tests
