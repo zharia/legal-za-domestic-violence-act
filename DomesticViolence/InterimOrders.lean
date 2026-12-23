@@ -1,3 +1,4 @@
+import DomesticViolence.Definitions
 import DomesticViolence.Procedure
 
 namespace DomesticViolenceAct
@@ -40,14 +41,59 @@ structure Section5DesignatedSocialWorkerInvestigationFacts where
   childInvolvedOrAffectedByProceedings : Prop
   childAppearsInNeedOfCareAndProtection : Prop
   courtOrdersSocialWorkerInvestigation : Prop
+  /-- The selected person is designated under Children's Act s 47. -/
+  designatedUnderChildrensActSection47 : Prop
+  /-- Identity token for the social worker selected to perform the investigation. -/
+  socialWorkerIdentity : Nat
   ChildrensActAppliedWithContextualChanges : Prop
+
 
 def Section5DesignatedSocialWorkerInvestigationPermitted
     (f : Section5DesignatedSocialWorkerInvestigationFacts) : Prop :=
   f.courtOrdersSocialWorkerInvestigation →
     (f.circumstancesPermit ∧ f.childInvolvedOrAffectedByProceedings ∧
       f.childAppearsInNeedOfCareAndProtection ∧
+      f.designatedUnderChildrensActSection47 ∧
       f.ChildrensActAppliedWithContextualChanges)
+
+/-- Section 5(1A)(b): the designated social worker must also satisfy the
+section 1 DVA definition (registration under the Social Service Professions
+Act), and the qualification must belong to the same person selected under
+Children's Act section 47. The two statutory gates remain distinct. -/
+structure Section5DesignatedSocialWorkerDefinitionLink where
+  qualification : SocialWorkerQualification
+  qualificationIdentity : Nat
+  facts : Section5DesignatedSocialWorkerInvestigationFacts
+
+def Section5DesignatedSocialWorkerDefinitionLinkedPermitted
+    (link : Section5DesignatedSocialWorkerDefinitionLink) : Prop :=
+  Section5DesignatedSocialWorkerInvestigationPermitted link.facts ∧
+    (link.facts.courtOrdersSocialWorkerInvestigation →
+      (link.qualificationIdentity = link.facts.socialWorkerIdentity ∧
+        IsDvaSocialWorker link.qualification))
+
+theorem section5_designated_social_worker_requires_dva_qualification
+    (link : Section5DesignatedSocialWorkerDefinitionLink)
+    (h : Section5DesignatedSocialWorkerDefinitionLinkedPermitted link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation) :
+    IsDvaSocialWorker link.qualification :=
+  (h.2 hOrder).2
+
+theorem section5_designated_social_worker_requires_same_identity
+    (link : Section5DesignatedSocialWorkerDefinitionLink)
+    (h : Section5DesignatedSocialWorkerDefinitionLinkedPermitted link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation) :
+    link.qualificationIdentity = link.facts.socialWorkerIdentity :=
+  (h.2 hOrder).1
+
+theorem section5_designated_social_worker_rejects_identity_mismatch
+    (link : Section5DesignatedSocialWorkerDefinitionLink)
+    (h : Section5DesignatedSocialWorkerDefinitionLinkedPermitted link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation)
+    (hMismatch :
+      link.qualificationIdentity ≠ link.facts.socialWorkerIdentity) : False :=
+  hMismatch (section5_designated_social_worker_requires_same_identity
+    link h hOrder)
 
 /-- Section 5(2): the court must issue an interim order if all three
 substantive findings are satisfied. Notice to the respondent is not a

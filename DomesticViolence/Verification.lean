@@ -1248,6 +1248,77 @@ example (f : Section5FamilyAdvocateInvestigationFacts)
       f.MediationInCertainDivorceMattersActAppliedWithContextualChanges :=
   h hOrder
 
+
+/-! ## Section 5(1A)(b) — section 1 social-worker definition-use regressions -/
+
+def section5TestDesignatedSocialWorkerLink :
+    Section5DesignatedSocialWorkerDefinitionLink :=
+  { qualification := {
+      registeredUnderSocialServiceProfessionsActSection17 := True }
+    qualificationIdentity := 51
+    facts := {
+      circumstancesPermit := True
+      childInvolvedOrAffectedByProceedings := True
+      childAppearsInNeedOfCareAndProtection := True
+      courtOrdersSocialWorkerInvestigation := True
+      designatedUnderChildrensActSection47 := True
+      socialWorkerIdentity := 51
+      ChildrensActAppliedWithContextualChanges := True } }
+
+/-- The investigation route requires a registered social worker designated
+under Children's Act s 47, with the same identity on the qualification. -/
+example : Section5DesignatedSocialWorkerDefinitionLinkedPermitted
+    section5TestDesignatedSocialWorkerLink := by
+  simp [Section5DesignatedSocialWorkerDefinitionLinkedPermitted,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    IsDvaSocialWorker, section5TestDesignatedSocialWorkerLink]
+
+/-- Children's Act designation does not replace the DVA section 1
+registration definition. -/
+example : ¬ Section5DesignatedSocialWorkerDefinitionLinkedPermitted
+    { section5TestDesignatedSocialWorkerLink with
+      qualification := {
+        registeredUnderSocialServiceProfessionsActSection17 := False } } := by
+  simp [Section5DesignatedSocialWorkerDefinitionLinkedPermitted,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    IsDvaSocialWorker, section5TestDesignatedSocialWorkerLink]
+
+/-- Registration under the Social Service Professions Act does not replace
+the separate Children's Act s 47 designation. -/
+example : ¬ Section5DesignatedSocialWorkerDefinitionLinkedPermitted
+    { section5TestDesignatedSocialWorkerLink with
+      facts := { section5TestDesignatedSocialWorkerLink.facts with
+        designatedUnderChildrensActSection47 := False } } := by
+  simp [Section5DesignatedSocialWorkerDefinitionLinkedPermitted,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    IsDvaSocialWorker, section5TestDesignatedSocialWorkerLink]
+
+/-- A different registered social worker cannot be substituted for the
+designated person selected for the investigation. -/
+example : ¬ Section5DesignatedSocialWorkerDefinitionLinkedPermitted
+    { section5TestDesignatedSocialWorkerLink with
+      qualificationIdentity := 52 } := by
+  simp [Section5DesignatedSocialWorkerDefinitionLinkedPermitted,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    IsDvaSocialWorker, section5TestDesignatedSocialWorkerLink]
+
+/-- No qualification or designation is required where the court does not
+order the discretionary investigation. -/
+example : Section5DesignatedSocialWorkerDefinitionLinkedPermitted
+    { qualification := {
+        registeredUnderSocialServiceProfessionsActSection17 := False }
+      qualificationIdentity := 52
+      facts := {
+        circumstancesPermit := False
+        childInvolvedOrAffectedByProceedings := False
+        childAppearsInNeedOfCareAndProtection := False
+        courtOrdersSocialWorkerInvestigation := False
+        designatedUnderChildrensActSection47 := False
+        socialWorkerIdentity := 51
+        ChildrensActAppliedWithContextualChanges := False } } := by
+  simp [Section5DesignatedSocialWorkerDefinitionLinkedPermitted,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    IsDvaSocialWorker]
 /-- Section 5(1A)(b): a designated social-worker investigation requires
 circumstances permitting it and a child appearing in need of care/protection. -/
 example (f : Section5DesignatedSocialWorkerInvestigationFacts)
@@ -1255,6 +1326,7 @@ example (f : Section5DesignatedSocialWorkerInvestigationFacts)
     (h : Section5DesignatedSocialWorkerInvestigationPermitted f) :
     f.circumstancesPermit ∧ f.childInvolvedOrAffectedByProceedings ∧
       f.childAppearsInNeedOfCareAndProtection ∧
+      f.designatedUnderChildrensActSection47 ∧
       f.ChildrensActAppliedWithContextualChanges :=
   h hOrder
 
