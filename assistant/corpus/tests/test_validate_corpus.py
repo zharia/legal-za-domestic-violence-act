@@ -510,6 +510,24 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_6_whole_section_substitution_has_primary_source_and_commencement(self):
+        provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s6-v2023-04-14")
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S11")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(event["enacted_source_id"], "DVA-AA-14-2021-S11")
+        self.assertIn("must extend the interim protection order", provision["text"])
+        self.assertIn("may, after due consideration", provision["text"])
+        self.assertIn("is not entitled to cross-examine directly", provision["text"])
+        self.assertIn("must put any question", provision["text"])
+        self.assertNotIn("Duplication of numbering", provision["text"])
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S11")
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertIn("printed pages 40 and 42", provision["source_locator"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
     def test_section_7_amended_and_retained_subsections_have_distinct_versions(self):
         cases = [
             ("DVA-116-1998-s7-1-2-v2023-04-14", "substitute", "2023-04-14", "DVA-AA-14-2021-S13"),
