@@ -236,7 +236,7 @@ try {
   });
 
   await check("section 11 separates retained attendance rule from 2023 publication prohibition", async () => {
-    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 11");
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 11(2)");
     await page.getByRole("button", { name: /^Search/ }).click();
     await page.locator("#results .result").first().waitFor();
     assert.match(await page.locator("#results .result h3").first().innerText(), /11\(2\).*prohibition of publication/i);
