@@ -126,3 +126,8 @@ The B2 crosswalk now joins all 93 ActRule anchors to at least one candidate sect
 ### Section 21(2) material condition found and corrected — 23 December 2026
 
 The first B1/B2 source-to-rule pass exposed a substantive omission in the transition model: it captured predecessor-Act origin but not the additional statutory condition that the matter be pending when the DVA commenced. The typed facts now represent `pendingAtCommencementOfDomesticViolenceAct`, and the rule requires both conditions. Negative regressions reject non-pending matters; positive regressions exercise each of the three statutory matter classes. The whole-Act descriptive rule row was aligned. This is a legal-semantics correction and demonstrates why the catalogue crosswalk must not be treated as completion. Final integrated exact-head CI is pending; A1/A3/B1/B2 remain open.
+
+
+### Section 21 regression integration status
+
+The new pending-at-commencement condition required updating every legacy regression. CI found one remaining stale example in the executable Verification module; it was corrected in `453ef51d753d3fab57f4875a773ac75e8c5f2542`. Intermediate runs 51394497858 and 51394550838 failed on that stale example after the Lean build had passed. Corrected exact-head run 51394740990 is in progress. No pass is claimed yet.
