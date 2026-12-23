@@ -357,6 +357,31 @@ theorem section2a_medical_practitioner_functionary_requires_hpa_registration
   h.2 hRoute
 
 
+/-- The direct social-worker functionary route must satisfy the DVA's
+incorporated Social Service Professions Act registration definition. -/
+def FunctionarySocialWorkerRouteCoherent
+    (functionary : FunctionaryQualification)
+    (socialWorker : SocialWorkerQualification) : Prop :=
+  functionary.qualifiesAsSocialWorker → IsDvaSocialWorker socialWorker
+
+structure Section2AFunctionarySocialWorkerDefinitionLink where
+  functionaryLink : Section2AFunctionaryDefinitionLink
+  socialWorker : SocialWorkerQualification
+
+def Section2AFunctionarySocialWorkerDefinitionLinkedCompliant
+    (link : Section2AFunctionarySocialWorkerDefinitionLink) : Prop :=
+  Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  FunctionarySocialWorkerRouteCoherent
+    link.functionaryLink.qualification link.socialWorker
+
+theorem section2a_social_worker_functionary_requires_registration
+    (link : Section2AFunctionarySocialWorkerDefinitionLink)
+    (h : Section2AFunctionarySocialWorkerDefinitionLinkedCompliant link)
+    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    IsDvaSocialWorker link.socialWorker :=
+  h.2 hRoute
+
+
 /-- Section 4(3): where the representative applicant relies on being a
 functionary, that status must satisfy the section 1 qualification and match
 the applicant identity recorded on the application. The alternative
@@ -411,6 +436,27 @@ theorem section4_medical_practitioner_functionary_requires_hpa_registration
       link.functionaryLink.qualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
   h.2 hFunctionary hMedicalRoute
+
+
+structure Section4RepresentativeSocialWorkerDefinitionLink where
+  functionaryLink : Section4RepresentativeFunctionaryDefinitionLink
+  socialWorker : SocialWorkerQualification
+
+def Section4RepresentativeSocialWorkerDefinitionLinkedCompliant
+    (link : Section4RepresentativeSocialWorkerDefinitionLink) : Prop :=
+  Section4RepresentativeFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  (link.functionaryLink.facts.applicantIsFunctionary →
+    FunctionarySocialWorkerRouteCoherent
+      link.functionaryLink.qualification link.socialWorker)
+
+theorem section4_social_worker_functionary_requires_registration
+    (link : Section4RepresentativeSocialWorkerDefinitionLink)
+    (h : Section4RepresentativeSocialWorkerDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hSocialWorkerRoute :
+      link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    IsDvaSocialWorker link.socialWorker :=
+  h.2 hFunctionary hSocialWorkerRoute
 
 /-- The s 2A(1) designation route is reserved for an "other person":
 it is not a substitute for one of the directly enumerated functionary
