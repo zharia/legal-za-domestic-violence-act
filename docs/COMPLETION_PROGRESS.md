@@ -4145,3 +4145,11 @@ Added regression coverage confirming that “what is a protection order” produ
 
 
 The first validation run caught a syntax defect in the newly added stop-word-only warning statement before browser tests could execute. The malformed line was corrected in commit `708d396b65c141e3190c0cdc16b1899d10e48223`; the next exact-head workflow is the validation gate. This is recorded as a caught-and-corrected implementation defect, not as a passing test.
+
+### Clerk identity-correlation audit — 23 December 2026
+
+A bounded source-code audit found six remaining proposition-valued same-clerk assertions in `DomesticViolence/WholeAct.lean`: s 6(6)(a) forwarding; s 6(2A)(a) mandatory extension notice; s 6(2B)(b) new-date notice; s 8(3) replacement-warrant issuance; s 9(2) firearm/arm custody referral; and s 9(4)(a) post-final-order notification. These fields currently assert correspondence as `Prop` rather than exposing two actor records and a typed correlation token whose equality can be checked.
+
+The audit compares these links with the stronger Section 4A pattern, which binds a `Nat` correlation token and qualification record across lifecycle/processing records. That remains a model-level correlation only, not real-world identity authentication.
+
+Created `source/clerk-identity-correlation-audit-2026-12-23.md` with the six-link inventory, why the current representation is weaker, implementation order, required mismatch regressions and explicit limits. **No code change or CI result is claimed for this audit increment.** The next implementation tranche is to convert the three Section 6 links, then Sections 8 and 9, while preserving each statutory activation boundary and assistant-clerk qualification route. A5 and the broader source/legal-review gates remain open.
