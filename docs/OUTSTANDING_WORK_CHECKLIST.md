@@ -1396,3 +1396,11 @@ Added regressions for the repeal inventory, all three savings classes, predecess
 
 **Verification:** CI runs for these refinements must be checked at the exact code head; earlier failures exposed duplicate imports caused by importing the new Preamble/transition modules both directly in the aggregate and transitively through WholeAct. The duplicate direct imports have been removed. Do not mark these increments verified until the latest exact-head run succeeds.
 
+
+
+## Whole-Act audit execution update — 23 December 2026
+
+- **B1/B2 remain OPEN — critical.** The 35-component / subsection inventory is a structural index only. It does not yet enumerate every paragraph and subparagraph with source version, legal disposition, model anchor, tests/proofs and reviewer. The 93 ActRule rows remain descriptive until individually reconciled.
+- **CI defect found and corrected:** run 51391117705 passed the Lean build but failed the executable inventory due to duplicate `Section21SavingsFacts` declarations in `Offences.lean` and `TransitionAndCommencement.lean`. The new transition model now uses `Section21TransitionSavingsFacts` / `Section21TransitionSavingsRule`; regression references were updated. Commits: `521eb62d4c62d89e65f4cc994d728509782f9376`, `c4ff076a6927f970efdd420ca8fbc0203b610041`. Exact-head run 51391861428 was queued at documentation time; no pass is claimed.
+- **Next work is provision reconciliation, not catalogue expansion:** build a source-backed B1 ledger, map all 93 ActRule rows to provision IDs, classify semantic maturity, and then implement uncovered rule elements with positive/negative/boundary tests.
+- **A1/A3 remain open.** Official source version limits and the section 6A commencement exception remain explicit. Independent South African legal review remains a separate acceptance gate.
