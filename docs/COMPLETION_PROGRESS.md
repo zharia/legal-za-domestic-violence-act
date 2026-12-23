@@ -4603,3 +4603,20 @@ Code commits: bd9b79572f4262612f98e9956a600a2b929d57d5 (s 4 consumer link); d75b
 CI history: run [51353909478](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51353909478) compiled the complete project but failed in two Verification simplification goals because the new `IsChild 17` proposition was not unfolded. The proof scripts were corrected by including the shared predicate in the simplification set. Exact-head CI passed in [run 51354414540](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354414540) for code head `b55dd85c8074430a0b5010a9c43a9c48e9d9cfb8`: pinned Lean 4.19.0, whitespace check, proof-hole scan, Lake resolution, full 74-target build and executable model inventory all succeeded. The later documentation-only commits are not part of this code-head verification.
 
 Boundary: this closes only the s 4(1)(a) applicant use and the age qualification of the child-in-care route. It does not formalise the s 4(3) representative applicant, the s 4(4) independent child application, or the full 52-term cross-section audit. Age, identity, care, domestic-relationship and allegation evidence remain external facts.
+
+
+## A5 — Section 1 child definition consumed by s 4(4) independent application capacity — 23 December 2026
+
+Gap found: the exact s 4 collation records the independent s 4(4) route (“any child, or any person on behalf of a child”) but the section 1 child definition had not been connected to a model of that route. The s 4(1)(a) complainant link did not cover this distinct statutory capacity.
+
+Implementation: Section4ChildApplicationCapacityFacts and Section4ChildApplicationCapacityAvailable now require the child to satisfy the shared under-eighteen IsChild predicate and the applicant either to be that child or to act on the child's behalf. No parental/guardian/other-person consent or assistance prerequisite is introduced. The route remains distinct from s 4(1)(a)'s complainant-applicant link and s 4(3)'s representative route.
+
+Regressions: 17-year-old applying personally accepted; another person acting on behalf of a child accepted; 18-year-old rejected; adult not acting on behalf rejected.
+
+Files: DomesticViolence/Application.lean; DomesticViolence/Verification.lean; source/section-4-exact-gazette-collation.md; source/section-1-child-and-caregiver-definitions.md; docs/TRACEABILITY.md.
+
+Code commits: 38f854a6884b2a51da2ae7fb818891a95da7e2bb (capacity model); 04df62a5ab808621a7ee9e07f18f90ce2d430a25 (regressions).
+
+Verification: exact-head CI pending.
+
+Boundary: this closes the s 4(4) child-definition capacity link only. It does not model the full s 4(4) application process, s 4(3) representative-applicant rules, or the wider A5 52-term reconciliation and incorporated/historical definition versions.
