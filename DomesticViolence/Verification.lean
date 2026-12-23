@@ -8482,7 +8482,7 @@ example (e : Section18BInstrumentEvidence)
     (h : Section18BInstrumentLifecycleEstablished e) :
     e.healthDirectorGeneralIssued ∧ e.socialDevelopmentDirectorGeneralIssued ∧
       e.basicEducationDirectorGeneralIssued ∧
-      e.higherEducationAndTrainingDirectorGeneralIssued ∧
+      e.higherEducationDirectorGeneralIssued ∧
       e.communicationsAndDigitalTechnologiesDirectorGeneralIssued :=
   section18b_lifecycle_requires_all_five_dgs e h
 
@@ -8533,7 +8533,7 @@ def section18bTestConsultationIdentityLink :
       section18bTestCabinetConsultationRecord .health 181
       section18bTestCabinetConsultationRecord .socialDevelopment 182
       section18bTestCabinetConsultationRecord .basicEducation 183
-      section18bTestCabinetConsultationRecord .higherEducationAndTraining 184
+      section18bTestCabinetConsultationRecord .higherEducation 184
       section18bTestCabinetConsultationRecord .scienceAndInnovation 185
       section18bTestCabinetConsultationRecord .police 186
       section18bTestCabinetConsultationRecord .communicationsAndDigitalTechnologies 187]
@@ -8658,7 +8658,7 @@ def section18bTestJointIssuanceIdentityLink :
       section18bTestIssuer .health 1810,
       section18bTestIssuer .socialDevelopment 1811,
       section18bTestIssuer .basicEducation 1812,
-      section18bTestIssuer .higherEducationAndTraining 1813,
+      section18bTestIssuer .higherEducation 1813,
       section18bTestIssuer .communicationsAndDigitalTechnologies 1814] }
 
 example : Section18BJointIssuanceIdentityLinkedCompliant
@@ -8676,7 +8676,7 @@ def section18bTestMissingDepartment :
       section18bTestIssuer .health 1810,
       section18bTestIssuer .socialDevelopment 1811,
       section18bTestIssuer .basicEducation 1812,
-      section18bTestIssuer .higherEducationAndTraining 1813] }
+      section18bTestIssuer .higherEducation 1813] }
 
 example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
     section18bTestMissingDepartment := by
