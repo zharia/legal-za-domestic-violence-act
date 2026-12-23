@@ -69,6 +69,7 @@ def build_site(output: Path, source_revision: str, minisearch_index: Path | None
     for name in ("index.html", "app.mjs", "styles.css", "legal-extracts.mjs", "legal-guidance.mjs", "reviewer.html", "reviewer.mjs", "reviewer.css"):
         shutil.copy2(SITE / name, output / name)
     shutil.copy2(ROOT / "assistant/browser/search-client.mjs", output / "search-client.mjs")
+    shutil.copy2(ROOT / "assistant/browser/search-terms.mjs", output / "search-terms.mjs")
     reviewer_data = output / "data" / "reviewer"
     reviewer_data.mkdir(parents=True, exist_ok=True)
     for name in ("domestic-violence-questions-v1.json", "domestic-violence-answer-rubric-v0.1.json", "domestic-violence-case-specifications-v0.1.json"):
