@@ -127,3 +127,8 @@ Act 14/2021 s 27, printed folios 64–66, has a dedicated bounded collation in `
 
 
 **Section 9(2) text-layer discrepancy resolved (20 Dec 2026):** the official Gazette image of Act 14/2021 printed p. 50 was inspected directly. It reads “must be kept by the South African Police Service” with one “be”; the duplicated “be be” exists only in the PDF text layer. The current transcription is correct. The image-level finding and disposition are recorded in section-9-exact-gazette-collation.md. This resolves the specific s 9(2) discrepancy, not the whole-Act discrepancy gate.
+
+
+## Act 15/2023 s 19 — DVA s 17(1)(d) image verification (23 December 2026)
+
+**Printed p. 22, GG 50430:** freshly inspected the Gazette facsimile image at PDF page index 21. The heading identifies the 2021-amended DVA s 17; s 19 substitutes only subsection (1)(d). The underlined insertion is the alternative declaration relating to any application under the Act. The affidavit route, wilfulness and material-falsity language remain. The current working paragraph and punctuation match. Exact comparison: `source/section-17-1d-act15-exact-gazette-collation.md`. This closes the image check for this specific clause, not all Act 15 content or A1.
