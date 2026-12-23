@@ -5135,3 +5135,17 @@ A semantic audit found that the prior cap predicate admitted an attendee through
 ## B1/B2 candidate source-unit ID join — 23 December 2026
 
 Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. The 93 ActRule anchors now have explicit candidate joins to 458 distinct B1 source-unit IDs; all 93 AR entries have at least one candidate ID, and 19 IDs are shared across multiple AR entries. The generator expands the current statutory subsection/range anchors and attaches the B1 nested locator IDs. This closes the first explicit AR-to-source-ID navigation join, not B1 legal-unit validation or B2 semantic acceptance: IDs remain snapshot locators, the hierarchy and Gazette folio/effective interval still require validation, and no source unit is marked formally complete. Section 1 definition parents and unnumbered Preamble/Schedule units remain separate A5/B1 work. The B2 crosswalk section 4 now records the candidate join and its limits.
+
+
+## Section 17 — B1 hierarchy, penalty-version regressions and s 17(3) anomaly (23 December 2026)
+
+The bounded B1 source-unit validation covers 16 nested candidates from s 17(1) through s 17(4), including the nested penalty bands. Their hierarchy and controlling Gazette folios are recorded in `source/section-17-b1-hierarchy-validation-2026-12-23.md`; the B1 register status fields were updated accordingly. This does not close the remaining 573 labelled B1 candidates.
+
+A source audit found and corrected a transcription error in the section 17 collation note. The enacted Act 14/2021 s 22 wording for s 17(3) cites **s 5B(1)(a)–(d)**, not s 5B(11)(a)–(d). The four offence-creating paragraphs are in s 5B(11)(a)–(d). The official consolidated Act reproduces the s 5B(1) reference. New typed Lean references preserve the enacted citation separately from the actual offence-creating paragraph locators; U-077 is open pending independent legal interpretation. No silent correction is made.
+
+The s 17 offence/penalty model now has explicit source-versioned s 17(1)(d) routes (original affidavit-only; Act 14 affidavit-only; Act 15 declaration addition), first/repeat penalty bands keyed to offence date, and actor-specific s 17(3) penalty profiles. AR-075–081 were refreshed with the current Lean names and the U-077 limitation. The section 17 B1 note, crosswalk and unresolved-issues register have been updated.
+
+**Verification:** exact-head CI for the latest code/regression changes is pending. Several preceding runs exposed genuine Lean proof/deriving issues in the penalty equality regressions; these are being corrected, and no earlier failed run is represented as verification. The latest code SHA and successful full CI run must be added before this tranche is marked verified.
+
+**Limits:** AR-075–081 remain partial pending full element-by-element semantic audit, complete B1 source reconciliation, U-077 resolution and independent South African legal review. The s 7 incorporated breach and s 11 direction/publication event continuity interfaces remain bounded inputs rather than complete criminal-liability models. Whole-Act formalisation remains incomplete.
+
