@@ -1698,3 +1698,12 @@ The functionary and material-interest eligibility routes remain alternatives; th
 | DVA anchor | Source-to-model link | Regression / boundary |
 |---|---|---|
 | s 1(1) “functionary”; s 18B(3) | Section18BSubject.functionaryNonComplianceDisciplinarySteps in Instruments.lean; section18b_requires_functionary_noncompliance_subject. | The nine-part directive subject register expressly includes disciplinary steps for functionaries who fail to comply with the Act/directives. This is a class-level subject-matter requirement, not an individual misconduct finding. Exact-head CI run 51338783174 passed the full build and executable inventory. Actual directive text and parliamentary-submission evidence remain open under C4/C5. |
+
+
+## Section 1 weapon definition → section 18(1) weapon-threat aggravator — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “weapon”; s 18(1) other-offence aggravator | Act 14 of 2021 ss 2 and 23(a), GG 45824 printed pp. 16, 18 and 56–58; `WeaponDefinitionEvidence` / `IsDvaWeapon` in `Definitions.lean`; `Section18AggravatingFacts.WeaponThreatDefinitionLinked` and `WeaponThreatEvidenceQualified` in `Prosecution.lean`. | Six FCA categories require external FCA s 1 classification; residual-object category requires the DVA likelihood condition. Weapon-threat assertion and optional evidence must correspond. Missing evidence, contradictory assertion, invalid FCA qualification and residual-object likelihood regressions; s 17(1)(a) branch remains independent. Exact-head CI run 51339565025. |
+
+The FCA itself is not modelled. The six-category classification, actual weapon identity and threat facts remain evidence inputs.

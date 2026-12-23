@@ -4556,3 +4556,16 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **Verification:** exact-head Lean workflow [51338783174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338783174) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory.
 
 **Boundary:** this is a class-level directive-content requirement, not an individual misconduct finding or proof that any of the five departments has issued compliant directives. Actual directive acquisition/content and parliamentary-submission evidence remain separate C4/C5 tasks; A5 remains partial.
+
+
+## A5 — Section 1 weapon definition → section 18(1) weapon-threat aggravator — 23 December 2026
+
+**Finding:** the s 18(1) other-offence branch used a boolean weapon-threat fact. It did not require the asserted weapon to fall within the section 1 DVA definition or preserve the distinction between the Firearms Control Act categories and the residual-object likelihood route.
+
+**Implementation:** added `WeaponDefinitionEvidence` / `IsDvaWeapon` in `Definitions.lean`. The six enumerated Firearms Control Act categories require an external FCA s 1 classification input; the residual-object category requires the DVA likelihood condition. `Section18AggravatingFacts` now carries optional typed weapon-threat evidence, with a coherence predicate linking it to the weapon-threat fact. `Section18ProtectedProsecution.Qualifies` requires coherence and qualifying weapon evidence for the s 18(1) other-offence branch only. The s 17(1)(a) branch remains independent of aggravating facts.
+
+**Regressions:** missing weapon evidence; contradictory weapon-threat boolean/evidence; unsupported FCA classification; residual object without likelihood; residual object with likelihood; independent s 17(1)(a) branch.
+
+**Verification:** exact-head CI [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51339565025) passed pinned Lean 4.19.0, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. The workflow head `9b9f1de0bfe040d871c671e6fc4ea7bcb0055d6c` has the same source tree as code head `72c04995ab9bd6f21483a24272e5150078bdd0fb` (no file differences in the GitHub comparison).
+
+**Boundary:** the FCA category classification, actual weapon identity and threat facts are evidence inputs. The FCA is not formalised. The separate related-person target issue and wider s 18(1) factual/legal assessment remain open.

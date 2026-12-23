@@ -1211,3 +1211,15 @@ The regulation 4(1) functionary who makes the reasonable-grounds assessment and 
 ### A5 — Section 18B(3) functionary disciplinary subject classification — 23 December 2026
 
 The generic Section18BSubject.adequateDisciplinarySteps constructor has been replaced with functionaryNonComplianceDisciplinarySteps, explicitly identifying the statutory class protected by the subsection (3) disciplinary safeguard. A theorem and Verification regression prove its inclusion in the nine required directive subjects. Exact-head Lean CI [51338783174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338783174) passed all gates, including the executable inventory. This is a class-level content requirement only; actual departmental directives and their parliamentary/legal-effect evidence remain open. A5 remains partial.
+
+
+
+### A5 — Section 1 weapon definition → section 18(1) weapon-threat aggravator
+
+**DVA anchors:** s 1(1) “weapon”, inserted by Act 14 of 2021 s 2, GG 45824 printed pp. 16 and 18; s 18(1), amended by Act 14 of 2021 s 23(a), GG 45824 printed pp. 56–58; effective 14 April 2023 under Proclamation R.117/2023.
+
+`WeaponDefinitionEvidence` / `IsDvaWeapon` distinguish the six categories defined in Firearms Control Act s 1 from the DVA residual-object route. The six categories require an external FCA classification input; the residual-object route requires the DVA likelihood condition. `Section18AggravatingFacts` now carries optional typed weapon-threat evidence and requires coherence between the weapon-threat fact and the evidence. The s 18(1) other-offence branch consumes this condition; the independent s 17(1)(a) offence branch is unchanged.
+
+Regressions reject missing evidence, contradictory threat/evidence, unsupported FCA classification and a residual object lacking the statutory likelihood condition; a qualifying residual object and the independent s 17(1)(a) branch are retained. Exact-head CI passed in [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act) for the same source tree as code head `72c04995ab9bd6f21483a24272e5150078bdd0fb`.
+
+**Boundary:** FCA classification, actual weapon identity and the underlying threat remain external evidence inputs. This does not formalise the FCA or close the separate s 18 related-person target issue.

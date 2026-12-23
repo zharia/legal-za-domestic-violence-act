@@ -82,3 +82,8 @@ Primary source: https://www.justice.gov.za/legislation/acts/2021-014.pdf, s 2, p
 All four definitions match the enacted Act 14 of 2021 s 2 wording in the current repository transcription. No transcription change was required.
 
 Dedicated new-definition exact-text collation records now cover **31 of the 31 new defined-term identities**. This completes the dedicated definition-record coverage for the new identities. The 24 original definition identities remain separately collated at 24/24. This does not close the full current s 1(1) token-level check, s 1(2) comparison, Act-wide retained-text redline, discrepancy disposition or independent South African legal review. No Lean source, ontology, executable code or tests were changed.
+
+
+## Section 18(1) operative use of the “weapon” definition
+
+The s 18(1) threat-with-a-weapon aggravator is now linked to the s 1 definition through `WeaponDefinitionEvidence` / `IsDvaWeapon` in `Definitions.lean` and `Section18AggravatingFacts` in `Prosecution.lean`. The model separates the six Firearms Control Act s 1 categories from the residual-object likelihood limb. It does not model the Firearms Control Act itself; the six-category classification is an external evidence input. The residual object must be likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The boolean threat fact and optional typed evidence must correspond. Exact-head CI passed in [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act).

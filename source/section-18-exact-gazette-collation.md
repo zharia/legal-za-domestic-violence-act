@@ -70,3 +70,8 @@ The official Gazette text locators are Act 14/2021 printed folios 56–58 and Ac
 - Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34 and 36: https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf#page=18 (printed p. 34) and #page=19 (printed p. 36)
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Proclamation R.3, GG 35018, 10 February 2012: https://www.gov.za/documents/independent-police-investigative-directorate-act-1-2011-16-may-2011
+
+
+## Section 18(1) weapon-threat aggravator — section 1 definition link
+
+The section 18(1) weapon-threat branch now requires typed evidence under the section 1 definition. `WeaponDefinitionEvidence` / `IsDvaWeapon` distinguish the six Firearms Control Act section 1 categories (external qualification input) from the residual-object category (DVA likelihood condition). `Section18AggravatingFacts.WeaponThreatDefinitionLinked` requires the weapon-threat assertion to correspond to supplied evidence, and `WeaponThreatEvidenceQualified` requires that evidence to satisfy the correct definition route. The linked condition is activated only for the other-offence limb of s 18(1); the s 17(1)(a) branch remains independent. Exact-head CI passed in [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act) for the same source tree as code head `72c04995ab9bd6f21483a24272e5150078bdd0fb`.
