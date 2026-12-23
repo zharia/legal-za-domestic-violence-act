@@ -30,7 +30,7 @@ The penalty version is keyed to the **date of the offence**, not the date of con
 ## 3. Regression coverage
 
 Verification.lean tests:
-- original affidavit-only s 17(1)(d) route and rejection of declaration-only conduct;
+- original affidavit-only paragraph (d) of unnumbered s 17 and rejection of declaration-only conduct;
 - original paragraph (a) five-year and paragraphs (b)–(d) two-year ceilings without a repeat enhancement;
 - amended paragraph (a) repeat-conviction ten-year ceiling and its fine/imprisonment modality;
 - amended paragraphs (b)–(d) repeat-conviction four-year ceiling and fine/imprisonment/both modality;
