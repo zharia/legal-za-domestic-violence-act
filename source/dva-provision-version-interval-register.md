@@ -191,3 +191,8 @@ Act 14/2021 s 27 substitutes DVA s 20 and inserts the Schedule, effective 14 Apr
 ## A1 source-evidence linkage — sections 5–5C (23 December 2026)
 
 The provision rows for s 5, former s 5(1A), and inserted ss 5A–5C now link directly to the consolidated source/version record `sections-5-to-5c-combined-source-status.md` and the underlying exact-collation notes. This is a documentary linkage update, not a change to effective intervals: the former s 5(1A) interval remains 31 March 2005 to 14 April 2023; current s 5 and inserted ss 5A–5C remain effective from 14 April 2023. The 2021 whole-section substitution and separate ss 5A–5C insertion are not conflated.
+
+
+## Currency refresh — 23 December 2026
+
+The official South African Government DVA Act page was refreshed; its current amendment list still identifies the same five principal-Act amending Acts in the manifest. The official Justice consolidated PDF remains updated to GG 48419 (14 April 2023), so the 3 April 2024 s 17(1)(d) Act 15 overlay continues to be sourced separately. The 3 December 2025 Justice Ministerial reply confirms that s 6A remained the unoperationalised section at that date; no later commencement proclamation was located in the 23 December 2026 targeted refresh. See `primary-act-currency-review-2026-12-23.md`. This refresh does not convert the bounded search into universal absence proof.
