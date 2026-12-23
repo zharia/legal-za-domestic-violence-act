@@ -37,3 +37,12 @@ Official Justice consolidated Act, s 1(1):
 Source: https://justice.gov.za/legislation/acts/1998-116.pdf
 
 This model formalises the statutory age and alternative relationship thresholds. It does not determine whether a person in a real case has substantial contact or responsibility for daily needs.
+
+
+## Complainant child-in-care consumer — DVA s 4(1) — 23 December 2026
+
+The s 1 definition of “complainant” includes a child in the care of a principal complainant. The word “child” retains the section 1 age threshold: under eighteen. The earlier ComplainantDefinitionAssessment represented child-in-care status as a proposition but did not consume the age predicate, so an adult dependent could satisfy that extension if the input proposition were asserted.
+
+The core IsChild predicate now resides in Model.lean, where the complainant-definition assessment can depend on it without an import cycle. ComplainantDefinitionAssessment.Qualifies now accepts either the principal complainant or a child in that person's care whose age is under eighteen; in both cases the principal complainant must still have been or allegedly been subjected to domestic violence. The s 4(1) consumer link Section4ComplainantDefinitionLinkedCompliant binds the identified applicant to the person whose complainant status is assessed, while preserving the existing ex parte, prescribed form/manner and jurisdiction gates.
+
+Regressions accept an eligible principal complainant and a 17-year-old child in the principal complainant's care; reject an applicant whose identity differs from the assessed person; reject an 18-year-old care-dependent; and reject a child-in-care case where the principal complainant does not meet the domestic-violence limb. This is a model-level qualification and identity correlation, not proof of age, care facts, identity or the underlying allegation.
