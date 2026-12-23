@@ -16,6 +16,12 @@
 
 The repository is not legally or semantically complete. Recent changes add dedicated Lean modules for sections 4–17, section 6A governance, sections 19 and 21, Schedule amendments, selected National Instruction duties and core prescribed-form inventories; a static proof-hole scan found no admitted proofs or axioms. The full statutory text, all prescribed forms, all directives and every operative rule have not yet been formally verified.
 
+## A5 definition-to-consumer increment — section 7 communication prohibition (23 December 2026)
+
+Linked the two s 1 communication definitions to the alternatives in s 7(1)(gA). The electronic-communication route consumes `IsDvaElectronicCommunication`; the general communication route consumes `IsDvaCommunication`, preserving its exclusion of electronic communications. The protection order must specify the communication and the identity token must match the evidence. Regressions accept both routes and reject an unspecified item, mismatched identity, electronic content misclassified as general communication and evidence attached to a different s 7 prohibition. Source mapping: `source/section-1-communication-definition-section-7-consumer-link.md`.
+
+**Code commits:** `7026d5d4e94778a4bed5e587af84b7f6f00c9e4c` (model) and `05792992103152b655c55ac837314307dd71b885` (regressions), committed directly to `main`. Exact-head CI is pending and will be recorded after the workflow completes. This is a narrow A5 link, not closure of the 52-term audit, A1/A2 or A3.
+
 ## A5 definition-to-consumer increment — weapon custody (23 December 2026)
 
 Linked the section 1(1) “weapon” definition to DVA ss 9(2)–(3). The model maps all six FCA-referenced paragraph (a) categories to the SAPS-retention/evidentiary-referral route and the paragraph (b) residual-object category to the distinct marking/court-period custody route. The new link requires a qualifying definition assessment, the same weapon identity on definition and custody records, and the correct statutory custody class. Positive regressions cover both routes; negative regressions reject a failed FCA qualification, mismatched item identity and incorrect paragraph-to-custody mapping. The exact source correspondence is documented in `source/section-1-weapon-definition-section-9-consumer-link.md`, with traceability, checklist and README updates.
