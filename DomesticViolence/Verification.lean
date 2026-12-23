@@ -953,6 +953,7 @@ def section18TestWeaponThreat : Section18ProtectedProsecution :=
 
 example : section18TestWeaponThreat.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
     section18TestWeaponThreat]
 
 
@@ -12570,6 +12571,8 @@ example :
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-- Section 18(1)'s weapon-threat aggravator must be supported by one of
 the closed section 1 weapon classes. -/
 example : section18TestWeaponThreat.aggravating.weaponClassThreatenedWith =
@@ -12602,3 +12605,6 @@ without importing the aggravating-feature/weapon-class requirements. -/
 example : section18TestS17Offence.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
     section18TestS17Offence]
+
+
+end DomesticViolenceAct
