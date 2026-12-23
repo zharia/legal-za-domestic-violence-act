@@ -244,6 +244,66 @@
       "repository_evidence_path": "source/primary-source-instrument-manifest.md",
       "locator": "Proclamation 97, Government Gazette 20469, 13 September 1999; Act 116 of 1998 commenced 15 December 1999.",
       "notes": "The primary-source manifest records the commencement proclamation and effective date. The linked government Act page is a discovery/corroboration entry; the Gazette locator is the controlling instrument reference."
+    },
+    {
+      "id": "DVA-AA-14-2021-S18",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 18 substitution of DVA section 12(1) and (2)",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 18",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-12-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 18 substitutes DVA section 12(1) and (2) only; GG 45824, printed folio 54.",
+      "notes": "The bounded collation checks the complete replacement wording of subsections (1) and (2) against the official Gazette text and current transcription. Subsection (3), Republic-wide enforceability, is retained and separately linked to the original Act. The collation relies on existing page-image coverage and does not claim fresh image inspection. Commencement is separately established by Proclamation R.117."
+    },
+    {
+      "id": "DVA-AA-14-2021-S19",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 19 substitution of DVA section 13(1)",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 19",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-13-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 19 substitutes DVA section 13(1) only; GG 45824, printed folio 54.",
+      "notes": "The bounded collation checks the complete replacement wording of subsection (1) against the official Gazette text and current transcription, including immediately-service wording, shared-residence rules and the conditional alternative-service order. Subsection (2) is retained and separately linked to the original Act. The collation relies on existing page-image coverage and does not claim fresh image inspection. Commencement is separately established by Proclamation R.117."
+    },
+    {
+      "id": "DVA-116-1998-S12-3",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — retained subsection 12(3)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 12(3)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "locator": "DVA section 12(3), original Act 116 of 1998, GG 19537, printed folio 16; retained by Act 14 of 2021 section 18.",
+      "notes": "The bounded retained-text collation compares the complete subsection with the original Gazette facsimile and finds no discrepancy. Act 14 of 2021 section 18 substitutes only subsections (1) and (2), leaving subsection (3) unchanged. The effective interval is anchored to the principal Act's commencement under Proclamation 97."
+    },
+    {
+      "id": "DVA-116-1998-S13-2",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — retained subsection 13(2)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 13(2)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "locator": "DVA section 13(2), original Act 116 of 1998, GG 19537, printed folio 18; retained by Act 14 of 2021 section 19.",
+      "notes": "The bounded retained-text collation compares the complete subsection with the original Gazette facsimile and finds no discrepancy. Act 14 of 2021 section 19 substitutes only subsection (1), leaving subsection (2) unchanged. The effective interval is anchored to the principal Act's commencement under Proclamation 97."
     }
   ],
   "provisions": [
@@ -1009,78 +1069,6 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s12-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s12",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "12. Jurisdiction"
-      ],
-      "heading": "12. Jurisdiction",
-      "provision_kind": "section",
-      "text": "(1)   Any court within the area in which—  \n\n(a)   the complainant permanently or temporarily resides, studies, carries on business or is  \nemployed;  \n\n(b)   the respondent permanently or temporarily resides, studies, carries on business or is  \nemployed; or  \n\n(c)   the cause of action arose,  \n\nhas jurisdiction to grant a protection order as contemplated in this Act.  \n> [S 12(1) substituted by s 18 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   No specific minimum period is required in relation to subsection (1)(a) or (b).  \n> [S 12(2) substituted by s 18 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(3)   A protection order is enforceable throughout the Republic.",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 12. Jurisdiction",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s13-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s13",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "13. Service of documents"
-      ],
-      "heading": "13. Service of documents",
-      "provision_kind": "section",
-      "text": "(1)  \n(a)   Service of any document in terms of this Act must [forthwith] be effected immediately on  \nthe person affected by it at their residence or place of business, employment or study in  \nthe prescribed manner by the clerk of the court, the sheriff or a peace officer.  \n\n(b)   Where the complainant and respondent share the same residence, the service of  \ndocuments—  \n\n(i)      referred to in sections 5(3)(a) or (4) and 6(5)(a), must be effected by hand on the  \nrespondent personally; and  \n\n(ii)     referred to in sections 5(7)(c) and 6(5)(b), must be effected by hand on the  \ncomplainant personally.  \n\n(c)    If the court is satisfied that service of any document cannot be effected in the prescribed  \nmanner, the court may make an order allowing service to be effected in the form or manner  \nspecified in that order.  \n> [S13(1) substituted by s 19 of Act 14 of 2021 with effect from 14 April 2023.]\n\n(2)   The regulations contemplated in section 19 must make provision for financial assistance by the  \nState to a complainant or a respondent who does not have the means to pay the fees of any  \nservice in terms of this Act.",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 13. Service of documents",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
       "id": "DVA-116-1998-s14-comparison-2024-04-03",
       "logical_id": "DVA-116-1998-s14",
       "instrument_id": "DVA-116-1998",
@@ -1676,6 +1664,163 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s12-1-2-v2023-04-14",
+      "logical_id": "DVA-116-1998-s12",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "12. Jurisdiction",
+        "12(1)",
+        "12(2)"
+      ],
+      "heading": "12. Jurisdiction — subsections (1)–(2)",
+      "provision_kind": "subsection",
+      "text": "(1)   Any court within the area in which—  \n\n(a)   the complainant permanently or temporarily resides, studies, carries on business or is  \nemployed;  \n\n(b)   the respondent permanently or temporarily resides, studies, carries on business or is  \nemployed; or  \n\n(c)   the cause of action arose,  \n\nhas jurisdiction to grant a protection order as contemplated in this Act.  \n\n\n\n(2)   No specific minimum period is required in relation to subsection (1)(a) or (b).",
+      "source_ids": [
+        "DVA-AA-14-2021-S18",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 section 18 substitutes DVA section 12(1) and (2) only; GG 45824, printed folio 54; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419. The retained subsection is separately represented.",
+      "repository_evidence_path": "source/section-12-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S18",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This record contains only the substituted subsections (1) and (2) under Act 14 of 2021 section 18, effective 14 April 2023. The retained subsection is a separate original-enactment record. The bounded Gazette collation relies on existing page-image coverage and does not claim fresh image inspection, later amendment history or current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record contains only the substituted subsections (1) and (2); the retained subsection is separately represented from the original Act.",
+        "The bounded Gazette text collation relies on existing page-image coverage and does not claim fresh page-image inspection.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s12-3-v1999-12-15",
+      "logical_id": "DVA-116-1998-s12-3",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "12. Jurisdiction",
+        "(3)"
+      ],
+      "heading": "12(3). Republic-wide enforceability",
+      "provision_kind": "subsection",
+      "text": "(3)   A protection order is enforceable throughout the Republic.",
+      "source_ids": [
+        "DVA-116-1998-S12-3",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original DVA section 12(3), GG 19537, printed folio 16; retained by Act 14 of 2021 section 18, which substituted only subsections (1) and (2); original Act commenced 15 December 1999 under Proclamation 97.",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S12-3",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection is text-checked against the original Gazette and was left outside the Act 14 of 2021 substitution. Its original commencement date is 15 December 1999 under Proclamation 97. The five-amending-Act review found no later amendment to this subsection; continuing force is not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The retained-text collation compares the complete subsection against the original Gazette and finds no discrepancy; Act 14 of 2021 did not substitute this subsection.",
+        "The amendment-history statement is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s13-1-v2023-04-14",
+      "logical_id": "DVA-116-1998-s13",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "13. Service of documents",
+        "13(1)"
+      ],
+      "heading": "13. Service of documents — subsection (1)",
+      "provision_kind": "subsection",
+      "text": "(1)  \n(a)   Service of any document in terms of this Act must [forthwith] be effected immediately on  \nthe person affected by it at their residence or place of business, employment or study in  \nthe prescribed manner by the clerk of the court, the sheriff or a peace officer.  \n\n(b)   Where the complainant and respondent share the same residence, the service of  \ndocuments—  \n\n(i)      referred to in sections 5(3)(a) or (4) and 6(5)(a), must be effected by hand on the  \nrespondent personally; and  \n\n(ii)     referred to in sections 5(7)(c) and 6(5)(b), must be effected by hand on the  \ncomplainant personally.  \n\n(c)    If the court is satisfied that service of any document cannot be effected in the prescribed  \nmanner, the court may make an order allowing service to be effected in the form or manner  \nspecified in that order.",
+      "source_ids": [
+        "DVA-AA-14-2021-S19",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 section 19 substitutes DVA section 13(1) only; GG 45824, printed folio 54; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419. The retained subsection is separately represented.",
+      "repository_evidence_path": "source/section-13-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S19",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This record contains only the substituted subsection (1) under Act 14 of 2021 section 19, effective 14 April 2023. The retained subsection is a separate original-enactment record. The bounded Gazette collation relies on existing page-image coverage and does not claim fresh image inspection, later amendment history or current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record contains only the substituted subsection (1); the retained subsection is separately represented from the original Act.",
+        "The bounded Gazette text collation relies on existing page-image coverage and does not claim fresh page-image inspection.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s13-2-v1999-12-15",
+      "logical_id": "DVA-116-1998-s13-2",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "13. Service of documents",
+        "(2)"
+      ],
+      "heading": "13(2). State financial assistance with service fees",
+      "provision_kind": "subsection",
+      "text": "(2)   The regulations contemplated in section 19 must make provision for financial assistance by the  \nState to a complainant or a respondent who does not have the means to pay the fees of any  \nservice in terms of this Act.",
+      "source_ids": [
+        "DVA-116-1998-S13-2",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original DVA section 13(2), GG 19537, printed folio 18; retained by Act 14 of 2021 section 19, which substituted only subsection (1); original Act commenced 15 December 1999 under Proclamation 97.",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S13-2",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This subsection is text-checked against the original Gazette and was left outside the Act 14 of 2021 substitution. Its original commencement date is 15 December 1999 under Proclamation 97. The five-amending-Act review found no later amendment to this subsection; continuing force is not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The retained-text collation compares the complete subsection against the original Gazette and finds no discrepancy; Act 14 of 2021 did not substitute this subsection.",
+        "The amendment-history statement is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -1822,6 +1967,42 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S16",
       "description": "Proclamation R.117 of 2023 brought the section 16 substitution of DVA section 10(1) and (2) into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S12-1-2-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s12-1-2-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S18",
+      "description": "Proclamation R.117 of 2023 brought the Act 14 of 2021 section 18 substitution of DVA section 12 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S12-3-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s12-3-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S12-3",
+      "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 12(3), into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S13-1-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s13-1-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S19",
+      "description": "Proclamation R.117 of 2023 brought the Act 14 of 2021 section 19 substitution of DVA section 13 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S13-2-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s13-2-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S13-2",
+      "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 13(2), into force on 15 December 1999."
     }
   ]
 }
