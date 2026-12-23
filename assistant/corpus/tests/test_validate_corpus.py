@@ -126,13 +126,17 @@ class CorpusValidationTests(unittest.TestCase):
             item for item in corpus["provisions"]
             if item["logical_id"].endswith("s19A")
         )
+        corpus["legal_events"] = [
+            event for event in corpus["legal_events"]
+            if event["provision_id"] != provision["id"]
+        ]
         provision["legal_operation"] = {
             "operation": "insert",
-            "authority_source_id": "DVA-AA-14-2021",
+            "authority_source_id": "DVA-AA-14-2021-S26",
             "effective_from": "2022-01-29",
             "effective_from_status": "known",
         }
-        provision["source_ids"].append("DVA-AA-14-2021")
+        provision["source_ids"] = ["DVA-AA-14-2021-S26"]
         provision["temporal_status"]["effective_from"] = "2022-01-29"
         provision["temporal_status"]["effective_from_status"] = "known"
         corpus["legal_events"].append({
