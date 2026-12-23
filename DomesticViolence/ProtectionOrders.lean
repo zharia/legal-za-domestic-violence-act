@@ -1,3 +1,4 @@
+import DomesticViolence.Definitions
 import DomesticViolence.FinalOrders
 
 namespace DomesticViolenceAct
@@ -42,6 +43,62 @@ def Section7AdditionalConditionPermitted
     (f : Section7AdditionalConditionFacts) : Prop :=
   f.courtImposesAdditionalCondition →
     f.reasonablyNecessaryForSafetyHealthOrWellbeing
+
+/-- Section 7(2)(a)(ii): the court may impose a condition requiring a peace
+officer to accompany the complainant to a specified place to assist with
+arrangements for collecting personal property. The condition remains
+discretionary and is subject to the overarching reasonable-necessity test. -/
+structure Section7PeaceOfficerAccompanimentFacts where
+  courtImposesPeaceOfficerAccompanimentCondition : Prop
+  reasonablyNecessaryForSafetyHealthOrWellbeing : Prop
+  specifiedPlaceIdentified : Prop
+  assistanceForPersonalPropertyCollectionArrangements : Prop
+  peaceOfficerIdentity : Nat
+
+def Section7PeaceOfficerAccompanimentConditionPermitted
+    (f : Section7PeaceOfficerAccompanimentFacts) : Prop :=
+  f.courtImposesPeaceOfficerAccompanimentCondition →
+    (f.reasonablyNecessaryForSafetyHealthOrWellbeing ∧
+      f.specifiedPlaceIdentified ∧
+      f.assistanceForPersonalPropertyCollectionArrangements)
+
+/-- The peace officer named in a section 7(2)(a)(ii) order must satisfy the
+section 1 definition, and the qualification must correspond to the actor
+identity on that order condition. -/
+structure Section7PeaceOfficerDefinitionLink where
+  qualification : PeaceOfficerQualification
+  qualificationIdentity : Nat
+  facts : Section7PeaceOfficerAccompanimentFacts
+
+def Section7PeaceOfficerDefinitionLinkedCompliant
+    (link : Section7PeaceOfficerDefinitionLink) : Prop :=
+  Section7PeaceOfficerAccompanimentConditionPermitted link.facts ∧
+    (link.facts.courtImposesPeaceOfficerAccompanimentCondition →
+      (link.qualificationIdentity = link.facts.peaceOfficerIdentity ∧
+        IsDvaPeaceOfficer link.qualification))
+
+theorem section7_accompaniment_requires_qualified_peace_officer
+    (link : Section7PeaceOfficerDefinitionLink)
+    (h : Section7PeaceOfficerDefinitionLinkedCompliant link)
+    (hCondition : link.facts.courtImposesPeaceOfficerAccompanimentCondition) :
+    IsDvaPeaceOfficer link.qualification :=
+  (h.2 hCondition).2
+
+theorem section7_accompaniment_requires_same_peace_officer_identity
+    (link : Section7PeaceOfficerDefinitionLink)
+    (h : Section7PeaceOfficerDefinitionLinkedCompliant link)
+    (hCondition : link.facts.courtImposesPeaceOfficerAccompanimentCondition) :
+    link.qualificationIdentity = link.facts.peaceOfficerIdentity :=
+  (h.2 hCondition).1
+
+theorem section7_accompaniment_rejects_identity_mismatch
+    (link : Section7PeaceOfficerDefinitionLink)
+    (h : Section7PeaceOfficerDefinitionLinkedCompliant link)
+    (hCondition : link.facts.courtImposesPeaceOfficerAccompanimentCondition)
+    (hMismatch :
+      link.qualificationIdentity ≠ link.facts.peaceOfficerIdentity) : False :=
+  hMismatch (section7_accompaniment_requires_same_peace_officer_identity
+    link h hCondition)
 
 /-- Section 7(3): rent/mortgage obligations are available only with the
 shared-residence prohibition and regard to both parties' financial needs

@@ -1630,6 +1630,73 @@ example :
         notificationClerkIdentity := 0 } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
+
+/-! ## Section 7(2)(a)(ii) — section 1 peace-officer definition-use regressions -/
+
+def section7TestPeaceOfficerAccompanimentLink :
+    Section7PeaceOfficerDefinitionLink :=
+  { qualification := {
+      qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+    qualificationIdentity := 73
+    facts := {
+      courtImposesPeaceOfficerAccompanimentCondition := True
+      reasonablyNecessaryForSafetyHealthOrWellbeing := True
+      specifiedPlaceIdentified := True
+      assistanceForPersonalPropertyCollectionArrangements := True
+      peaceOfficerIdentity := 73 } }
+
+/-- The court's optional accompaniment condition can be imposed with a
+qualified peace officer and a matching identity. -/
+example : Section7PeaceOfficerDefinitionLinkedCompliant
+    section7TestPeaceOfficerAccompanimentLink := by
+  simp [Section7PeaceOfficerDefinitionLinkedCompliant,
+    Section7PeaceOfficerAccompanimentConditionPermitted,
+    IsDvaPeaceOfficer, section7TestPeaceOfficerAccompanimentLink]
+
+/-- An unqualified actor cannot be used for the accompaniment condition. -/
+example : ¬ Section7PeaceOfficerDefinitionLinkedCompliant
+    { section7TestPeaceOfficerAccompanimentLink with
+      qualification := {
+        qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False } } := by
+  simp [Section7PeaceOfficerDefinitionLinkedCompliant,
+    Section7PeaceOfficerAccompanimentConditionPermitted,
+    IsDvaPeaceOfficer, section7TestPeaceOfficerAccompanimentLink]
+
+/-- A different identity cannot be substituted for the peace officer named
+by the order condition. -/
+example : ¬ Section7PeaceOfficerDefinitionLinkedCompliant
+    { section7TestPeaceOfficerAccompanimentLink with
+      qualificationIdentity := 74 } := by
+  simp [Section7PeaceOfficerDefinitionLinkedCompliant,
+    Section7PeaceOfficerAccompanimentConditionPermitted,
+    IsDvaPeaceOfficer, section7TestPeaceOfficerAccompanimentLink]
+
+/-- If the court does not impose the discretionary condition, no peace-officer
+qualification or collection details are forced by this subsection. -/
+example : Section7PeaceOfficerDefinitionLinkedCompliant
+    { qualification := {
+        qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
+      qualificationIdentity := 74
+      facts := {
+        courtImposesPeaceOfficerAccompanimentCondition := False
+        reasonablyNecessaryForSafetyHealthOrWellbeing := False
+        specifiedPlaceIdentified := False
+        assistanceForPersonalPropertyCollectionArrangements := False
+        peaceOfficerIdentity := 73 } } := by
+  simp [Section7PeaceOfficerDefinitionLinkedCompliant,
+    Section7PeaceOfficerAccompanimentConditionPermitted,
+    IsDvaPeaceOfficer]
+
+/-- An imposed accompaniment condition must identify the place and the
+personal-property collection purpose. -/
+example : ¬ Section7PeaceOfficerAccompanimentConditionPermitted
+    { courtImposesPeaceOfficerAccompanimentCondition := True
+      reasonablyNecessaryForSafetyHealthOrWellbeing := True
+      specifiedPlaceIdentified := False
+      assistanceForPersonalPropertyCollectionArrangements := True
+      peaceOfficerIdentity := 73 } := by
+  simp [Section7PeaceOfficerAccompanimentConditionPermitted]
+
 /-- Section 7(1)(c): a shared-residence exclusion is available only if
 the court finds it to be in the complainant's best interests. -/
 example (f : Section7ProhibitionFacts)
