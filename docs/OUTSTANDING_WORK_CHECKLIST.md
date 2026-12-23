@@ -1628,3 +1628,8 @@ The section 14 and section 15(1) entries above were written while CI was pending
 ## Latest verified increment — section 18(3) instruction identity and member qualification (23 December 2026)
 
 `Section18NationalInstructionIdentityLink` now binds the same National Commissioner, issued/Gazette-published/applied instruction, and qualified SAPS member. Regressions cover positive identity continuity, substituted instruction, substituted issuer, unqualified member and no-applicable-instruction boundary. Exact-head full CI [51448795951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448795951) passed for code head `419145be4233532564f57ada8ff14fe32dddeb9f`. Source note: `source/section-18-3-national-instruction-identity-link-2026-12-23.md`. National Instruction 7/1999 and revisions remain unformalised at instrument level.
+
+
+## Latest verified increment — section 18B joint issuer identity (23 December 2026)
+
+The five statutory departments must be represented exactly once; each issuer must qualify as Director-General for that department, match the issuing-person identity, and belong to the same joint directive set. Positive and negative coverage/identity regressions passed exact-head full CI [51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499), code head `59627cf699ee6885d967c214c744ab6b6c20dadf`. Fourteen B1 units for s 18B(1)–(4) were checked against Act 14/2021 s 24, printed pp. 58–60. Source note `source/section-18b-joint-issuer-identity-2026-12-23.md`. U-003 remains open for final directives and lifecycle evidence; no single combined Gazette notice is assumed.
