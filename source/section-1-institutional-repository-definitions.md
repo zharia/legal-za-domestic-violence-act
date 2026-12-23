@@ -157,3 +157,9 @@ The section 1 peace-officer qualification is now connected to the actor named by
 The statutory text and effective interval are already established by `source/section-7-exact-gazette-collation.md`: Act 14 of 2021 s 13(a), effective 14 April 2023. Positive, unqualified-actor, identity-mismatch, incomplete-condition and no-condition regressions pass exact-head Lean CI in [run 51324490475](https://github.com/zharia/legal-za-domestic-violence-act).
 
 This is an actor-definition link only. It does not model whether an officer later attended or performed the accompaniment. The s 18B(2)(d)–(e) directive-subject use remains bounded by the unavailable directive text and is not inferred from this link.
+
+## Section 5(1A)(b) designated social-worker consumer — 23 December 2026
+
+The section 1 “social worker” definition is now connected to the person selected for the s 5(1A)(b) designated investigation. The link requires registration under Social Service Professions Act s 17 and separately preserves the designation under Children's Act s 47. The qualification and designation must refer to the same selected person. The court's investigation power remains discretionary; the no-order route does not require fictional registration/designation evidence. Exact-head Lean CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act).
+
+The s 2A/s 2B social-worker recipient routes remain distinct A5 use cases and are not closed by this s 5 link.
