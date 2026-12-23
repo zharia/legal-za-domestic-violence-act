@@ -963,7 +963,8 @@ def section18TestWeaponThreat : Section18ProtectedProsecution :=
 example : section18TestWeaponThreat.Qualifies := by
   simp [Section18ProtectedProsecution.Qualifies,
     Section18AggravatingFacts.WeaponThreatDefinitionLinked,
-    section18TestWeaponThreat]
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon, section18TestWeaponThreat]
 
 
 /-- Section 18(2): the NDPP's directive duty requires both consultation
