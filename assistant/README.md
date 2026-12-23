@@ -200,3 +200,8 @@ The breach route now excludes explicit criminal bail/release-condition queries. 
 The respondent-notice route now requires identifiable DVA context across the full query. Bare employment/civil “notice to show cause” queries and unqualified respondent/return-date wording fall back to ordinary search; protection-order notice, served papers, interim-order and DVA return-date phrasings remain supported. Unit and Chromium regressions cover both sides of the boundary.
 
 Exact-head Pages workflow [51326249316](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51326249316) passed validation and deployment. It passed 25 legal-guidance tests, 21 Chromium checks, 13 accessibility states, 16 browser-native tests, 5 browser-local SLM contract tests, 14 cross-runtime parity requests, retrieval Recall@1 1.0 / MRR 1.0 and the 400-case reviewer-workbench acceptance. The deployed artifact identifies application source revision `99694441dc5f714182a1e86aec550f2e54e31536`. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the defect analysis, positive/negative examples, intermediate CI diagnosis and deployment evidence.
+
+
+### Application and harassment scope boundary
+
+The structured application, harassment and child/third-party answers explicitly distinguish DVA procedure from the threshold question whether the Act applies to the underlying conduct and relationship. Harassment guidance does not infer DVA eligibility from labels such as neighbour or colleague and preserves the possible Protection from Harassment Act route where applicable. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the implementation and exact-head verification.
