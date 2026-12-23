@@ -98,7 +98,12 @@ test("protection-order breach question explains the police process and offence",
     { id: "s9", logical_id: "DVA-116-1998-s9", heading: "Seizure of weapons", provision_path: ["9. Seizure of weapons"] },
     { id: "s17", logical_id: "DVA-116-1998-s17", heading: "Offences", provision_path: ["17. Offences"] },
   ] };
-  const answer = buildLegalGuidance("What happens if the respondent breaches a protection order?", breachCorpus);
+  for (const question of [
+    "What happens if the respondent breaches a protection order?",
+    "What happens when a respondent breaches a protection order?",
+    "What happens when the respondent breaches the order?",
+  ]) {
+    const answer = buildLegalGuidance(question, breachCorpus);
   assert.ok(answer);
   assert.equal(answer.id, "protection-order-breach");
   assert.equal(answer.sections.length, 3);
@@ -111,6 +116,7 @@ test("protection-order breach question explains the police process and offence",
   assert.match(answer.sections[2].body.join(" "), /up to 10 years/i);
   assert.match(answer.sections[2].body.join(" "), /right to lay a charge/i);
   assert.equal(answer.missingEvidence.length, 0);
+  }
 });
 
 test("court-jurisdiction question explains the alternative territorial connections", () => {
