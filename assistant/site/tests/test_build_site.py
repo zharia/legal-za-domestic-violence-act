@@ -26,7 +26,7 @@ class StaticSiteBuildTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), asset["path"])
                 self.assertEqual(path.stat().st_size, asset["size_bytes"])
             self.assertEqual(manifest["provision_count"], len(corpus["provisions"]))
-            self.assertEqual(manifest["provision_count"], 42)
+            self.assertEqual(manifest["provision_count"], 43)
             headings = {item["heading"] for item in corpus["provisions"]}
             self.assertIn("1. Definitions", headings)
             self.assertIn("22. Short title and commencement", headings)
@@ -50,9 +50,9 @@ class StaticSiteBuildTests(unittest.TestCase):
                 "engine_version": "7.2.0",
                 "status": "experimental_non_production",
                 "corpus_version": "0.2.0",
-                "provision_count": 42,
+                "provision_count": 43,
                 "configuration": {"fields": ["heading", "path", "text"], "prefix": True, "fuzzy": 0.2},
-                "index": {"documentCount": 42},
+                "index": {"documentCount": 43},
             }
             mini_bytes = json.dumps(asset, separators=(",", ":")).encode("utf-8")
             mini_path.write_bytes(mini_bytes)
@@ -79,7 +79,7 @@ class StaticSiteBuildTests(unittest.TestCase):
                 "engine_version": "7.2.0",
                 "status": "experimental_non_production",
                 "corpus_version": "wrong",
-                "provision_count": 42,
+                "provision_count": 43,
                 "configuration": {},
             }))
             with self.assertRaisesRegex(RuntimeError, "incompatible"):
