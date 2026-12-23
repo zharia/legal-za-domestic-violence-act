@@ -191,6 +191,8 @@ def Section4ALodgementCompliant (f : Section4ALodgementFacts) : Prop :=
   | .electronicCourtAddress => f.submittedToCourtElectronicAddress
 
 structure Section4AApplicationFacts where
+  complainantIdentity : Person := 0
+  respondentIdentity : Person := 0
   applicantIsComplainant : Prop
   complainantAndRespondentShareJointResidence : Prop
   submissionWindow : Section4ASubmissionWindow
@@ -230,8 +232,6 @@ def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
 qualifying section 1 residence and the same complainant/respondent pair. -/
 structure Section4AResidenceDefinitionLink where
   application : Section4AApplicationFacts
-  complainantIdentity : Person
-  respondentIdentity : Person
   residenceEvidence : Option Residence
   relationEvidence : Option ResidenceRelation
 
@@ -242,8 +242,8 @@ def Section4AResidenceDefinitionLinkedCompliant
       IsDvaResidence residence ∧
       ∃ relation, link.relationEvidence = some relation ∧
         relation.residenceId = residence.id ∧
-        relation.complainant = link.complainantIdentity ∧
-        relation.respondent = link.respondentIdentity ∧
+        relation.complainant = link.application.complainantIdentity ∧
+        relation.respondent = link.application.respondentIdentity ∧
         relation.shared
 
 
@@ -299,6 +299,8 @@ def Section4AProcessingCompliant (f : Section4AProcessingFacts) : Prop :=
 on oath or affirmation in the application and any additional evidence.
 Issuance remains discretionary ("may"). -/
 structure Section4ANoticeIssuanceFacts where
+  complainantIdentity : Person := 0
+  respondentIdentity : Person := 0
   informationOnOathOrAffirmation : Prop
   swornInformationRecordId : Nat
   jointResidenceAssessmentRecordId : Nat
@@ -319,8 +321,6 @@ assessment is correlated with a typed, qualifying residence shared by the
 same complainant/respondent pair. -/
 structure Section4ANoticeResidenceDefinitionLink where
   notice : Section4ANoticeIssuanceFacts
-  complainantIdentity : Person
-  respondentIdentity : Person
   jointResidenceEvidenceRecordId : Nat
   residenceEvidence : Option Residence
   relationEvidence : Option ResidenceRelation
@@ -335,8 +335,8 @@ def Section4ANoticeResidenceDefinitionLinkedCompliant
       IsDvaResidence residence ∧
       ∃ relation, link.relationEvidence = some relation ∧
         relation.residenceId = residence.id ∧
-        relation.complainant = link.complainantIdentity ∧
-        relation.respondent = link.respondentIdentity ∧
+        relation.complainant = link.application.complainantIdentity ∧
+        relation.respondent = link.application.respondentIdentity ∧
         relation.shared
 
 
