@@ -3,8 +3,8 @@
 **Last reconciled:** 24 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `ef7df248eb0f92a411348cf7ba2df06e96bb16f1`  
-**Exact-head CI for code:** [run 51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `aaeb3f1a700f7d5859b254e857ddbc79c8680e10`  
+**Exact-head CI for code:** [run 51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -151,20 +151,16 @@ Recent operative increments recorded in the repository:
 
 Do not restart the audit or merely restate this handoff. First:
 
-1. Fetch current \`main\` and reconcile it with verified code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`; the subsequent commits in this turn are documentation/crosswalk only.
-2. Check the documentation-triggered CI runs for the latest progress, checklist, B2 crosswalk, README and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
-3. **Next substantive tranche: complete section 19's versioned regulation-making power.** The current \`Section19RegulationMakingFacts\` only covers generic prior parliamentary submission and conditional Finance consultation; it does not yet represent the full s 19(1)(a)–(e) power or all amended beneficiary/purpose classes. Use Act 116/1998 s 19 original text and Act 14/2021 s 25, GG 45824, with s 25 commencement on 14 April 2023. Model the original and substituted versions separately:
-   - original: prescribed forms, matters required to be prescribed, and other matters necessary/expedient to achieve the Act's objects;
-   - substituted: forms; State financial assistance to complainants/respondents without means for Act service fees and to witnesses attending proceedings; State-funded legal aid in appropriate cases after consultation with Legal Aid South Africa, for complainants, respondents, persons with disabilities, older persons and children, to assist with protection-order applications; prescribed matters; and necessary/expedient matters.
-   - s 19(2)(a) prior submission to Parliament before Gazette publication; (b) Finance consultation where the regulation may result in State expenditure; (c) permissive regulation-created offence only where the regulation expressly creates it, with fine or imprisonment up to one year.
-   - Preserve the distinction between a power to make regulations and an obligation to provide particular benefits; do not infer that every eligible person automatically receives legal aid or assistance.
-4. Reconcile s 19 B1 source units and B2 AR-089 against Act 116/1998 and Act 14/2021 s 25. Add positive, negative, exception and 13/14 April 2023 version-boundary regressions. No invented financial thresholds, legal-aid entitlement tests or regulatory procedures.
-5. Continue the remaining B1/A1/A3/A5 source-version and definition-use audits. AR-088 has integrated Act-level semantics, but U-003 actual final directives and lifecycle evidence remains open.
-6. Continue s 19A, s 20/Schedule, s 21 transition and s 22 commencement audits. The 93-row B2 declaration map is not closure; every row still needs source-unit and semantic assessment.
-7. Preserve U-076 and U-077, s 6A commencement, and the s 14 “legal representative” dependency. Do not silently repair enacted cross-references or invent external legal definitions.
+1. Fetch current \`main\` and reconcile it with verified code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`; the subsequent commits in this turn are documentation/crosswalk only.
+2. Check documentation-triggered CI for the latest progress, checklist, B2 crosswalk, README and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
+3. **Next substantive tranche: delegated-instrument source and legal-effect audit for s 19.** The Act-level s 19 regulation-making power is now versioned and tested, but this does not mean all regulations are formalised. Audit the current 37-entry regulation register, prescribed forms, Form 6A field/privacy inventory, 2022 regulations and 2025 amendment notices against the authoritative instruments and their commencement/version history. For each regulation, assess source unit, operative version, actor, trigger, duty/discretion, exceptions, consequence and Lean coverage. Continue the existing bounded source-verification approach; do not expand to unrelated instruments.
+4. Update AR-089 from partial only when the delegated regulations' actual operative content is mapped and tested. Keep the Act-level s 19 power distinct from each regulation's semantic implementation.
+5. Continue s 19A, s 20/Schedule, s 21 transition and s 22 commencement. For each provision, reconcile the B1 source units and legal effects, then audit every B2 declaration/proof mapping for actual semantic coverage. The 93-row candidate declaration map is not closure.
+6. Continue A1/A3/A5 source-version, commencement and definition-use audits. Preserve U-003 actual s 18B directive evidence as open; AR-088's integrated model does not establish that the real instruments, consultations or parliamentary submissions occurred.
+7. Preserve U-076 and U-077, s 6A commencement, the s 14 “legal representative” dependency, and the consolidated Act/Schedule discrepancy. Do not silently repair enacted cross-references or invent external legal definitions.
 8. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and this handoff with the exact code SHA and successful run.
 
-The section 18B integrated issuer/consultation/content model is verified at the code SHA/run above. The whole Act remains incomplete.
+The section 18B and section 19 Act-level semantic increments are verified. The whole Act and the delegated-instrument audit remain incomplete.
 
 ## 7. Latest verified source-version and trigger work
 
@@ -223,6 +219,14 @@ Negative regressions cover missing statutory content, wrong consultation identit
 Code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`; exact-head full CI [51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670) passed. Source note: \`source/section-18b-integrated-directive-compliance-2026-12-24.md\`. Fourteen B1 s 18B source units checked against Act 14/2021 s 24, GG 45824, pp. 58–60.
 
 **Still open:** U-003 actual final directive texts, actual DG appointments/issuances, actual consultation records, Gazette publication, prior parliamentary submission and amendment/withdrawal history. Independent legal review remains outstanding. AR-088 is not fully closed.
+
+## Latest verified increment — section 19 versioned regulation-making power (24 December 2026)
+
+Act 14/2021 s 25 substituted s 19, effective 14 April 2023. \`Section19VersionedRegulationScopeWithinPower\` distinguishes the original 1998 power from the substituted scope. The substituted subject classes now include State financial assistance for complainants/respondents without means to pay an Act service fee and witnesses attending Act proceedings, and State-funded legal aid in appropriate cases after Legal Aid South Africa consultation for complainants, respondents, persons with disabilities, older persons and children to assist with protection-order applications.
+
+\`Section19FullRegulationCompliant\` links subject scope and s 19(2) procedure to the same date and Minister designation. The procedure requires parliamentary submission before Gazette publication, Finance consultation when State expenditure may result, and the correct versioned Finance office. Regulation-created offences require express creation and actual contravention/non-compliance; the imprisonment ceiling is one year and the model does not invent a combined fine/imprisonment option.
+
+Twelve statutory B1 s 19 source units have been checked against Act 116/1998, GG 19537 p. 20 and Act 14/2021 s 25, GG 45824 pp. 60–62. Exact-head full CI [51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) passed against code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`. Source note: \`source/section-19-versioned-regulation-power-2026-12-24.md\`. AR-089 remains partial pending full delegated-instrument assessment and independent legal review.
 
 ## 8. Whole-Act completion gate
 
