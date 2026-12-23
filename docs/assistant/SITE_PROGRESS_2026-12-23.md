@@ -782,3 +782,8 @@ The next section 8 corpus run reached the arrest provision and found another pri
 ### Section 8 charge-information line-wrap assertion correction
 
 The next section 8 corpus run confirmed that the final remaining assertion issue was another printed line wrap: “lay” and “a charge” are split across lines in the Gazette transcription. The test now permits that line boundary while preserving the exact enacted wording and rejecting the spurious word “criminal”.
+
+
+### Section 8(6) browser assertion scope correction
+
+The first Chromium run exposed a test-scope error, not a corpus wording defect: the full detail panel includes a metadata note explaining that the Gazette says “lay a charge”, not “lay a criminal charge”. The negative assertion had searched that explanatory note as well as the enacted provision. It now inspects the dedicated `.provision-text` element only, so it tests the enacted wording rather than rejecting its own accurate metadata explanation.
