@@ -712,3 +712,8 @@ Section 12 is now split between Act 14 of 2021 s 18's substitution of subsection
 ### Section 13 retained-text assertion correction
 
 The first section 12/13 corpus run passed all new version, source and commencement checks except a test that expected “financial assistance by the State” on one physical line. The Gazette transcription wraps “State” onto the next line; the corpus wording is correct. The corpus and browser assertions now allow that source line break rather than normalizing or altering the statutory text.
+
+
+## Sections 12 and 13 lineage deployed — 23 December 2026
+
+The section 12 and 13 subsection splits are now live. Exact-head Pages workflow [51352010118](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51352010118), source revision `5599c1b2ecaa0429dc473b43bae78ded9499ac1f`, passed corpus validation and all 28 Chromium acceptance checks, then deployed successfully. The final corpus has 41 provision-version units, 20 source records and 20 legal events. Section 12 now separates substituted subsections (1)–(2) from retained subsection (3); section 13 separates substituted subsection (1) from retained subsection (2). The retained text is linked to the original Act and Proclamation 97 commencement; substituted text links Act 14 of 2021 and Proclamation R.117. The bracketed “forthwith” deletion markup was removed from the operative section 13 version. No branch or PR was created; changes remain directly on `main`.
