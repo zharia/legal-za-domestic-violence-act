@@ -506,3 +506,8 @@ A2 remains complete only within the documented five-amending-Act corpus and its 
 ### Execution decision
 
 No new statutory predicate was added in this refresh. The immediate useful work completed here is audit reconciliation: the CI record is current, the obsolete section 4A residual is identified for correction, and the remaining source-first gate is restated without inflating inventory counts into completion claims. Next implementation work remains A1, using the existing master collation ledger to select uncovered statutory units and recording exact Gazette locators and discrepancy dispositions before any dependent semantic expansion.
+
+
+### A1 source-collation increment — DVA s 5(1A) (23 December 2026)
+
+Completed a bounded Gazette-to-working-text collation for s 5(1A), added as `source/section-5-1a-exact-gazette-collation.md` and linked from the A1 master ledger and pre-2021 amendment audit. The comparison covers the Act 55 of 2003 s 19 insertion (GG 26206, printed folio 16), the Act 14 of 2021 s 9 whole-section substitution (GG 45824, printed folio 28), their commencement intervals, amendment markup and the current working transcription. It records the removal of the 2003 separate Family Advocate availability/prescribed-circumstances conditions, the changed child-welfare wording and the new designated-social-worker route. No discrepancy was found in the current s 5(1A) transcription in this bounded comparison. No Lean predicate changed. A1 remains open for the Act-wide retained-text and amendment redline; substantive s 5(1A) semantics and external-law boundaries remain subject to later ordered review.
