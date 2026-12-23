@@ -151,3 +151,8 @@ The first hierarchy extraction exposed false repeated paths because Roman numera
 ### Original Preamble marginal line-number artefact — corrected 23 December 2026
 
 The B1 unnumbered-unit pass exposed a stray standalone “S” between the Preamble regard clause and purpose clause. Direct inspection of original Act 116/1998, GG 19537, printed folio 5 (PDF page index 1), confirms that this is the page number printed in the side column, not statutory text. It has been removed from the working transcription. Source-line IDs in the B1 nested ledger and Preamble/Schedule supplement have been regenerated. The Preamble wording itself is unchanged.
+
+
+### B1 unnumbered Preamble and Schedule units identified — 23 December 2026
+
+Added `source/b1-preamble-and-schedule-source-units-2026-12-23.md`: 17 long-title/Preamble/enacting units (6 recognitions, 2 constitutional regards, 4 international regards, 3 purposes, long title and enacting formula), the Arrangement of Sections index as non-operative structure, four Schedule parent enactment rows and five operative Schedule amendment units. Candidate Lean anchors map to `Preamble.lean` and the five Schedule interfaces. The stray standalone “S” between Preamble and purpose in the comparison text was identified from the original Gazette image as marginal line number 5 and removed; all B1 line locators were regenerated. This closes structural identification only; primary-source/legal-effect review remains open.
