@@ -17144,10 +17144,10 @@ example : regulationOfficialLanguages.length = 11 := by decide
 example : ElectronicServiceChannel.otherElectronicMedium ≠
     ElectronicServiceChannel.email := by decide
 
-example : IsOlderPersonUnderRegulations .male 65 := by decide
-example : ¬ IsOlderPersonUnderRegulations .male 64 := by decide
-example : IsOlderPersonUnderRegulations .female 60 := by decide
-example : ¬ IsOlderPersonUnderRegulations .female 59 := by decide
+example : IsOlderPersonUnderRegulations .male 65 := by simp [IsOlderPersonUnderRegulations]
+example : ¬ IsOlderPersonUnderRegulations .male 64 := by simp [IsOlderPersonUnderRegulations]
+example : IsOlderPersonUnderRegulations .female 60 := by simp [IsOlderPersonUnderRegulations]
+example : ¬ IsOlderPersonUnderRegulations .female 59 := by simp [IsOlderPersonUnderRegulations]
 
 example : IsMaterialInterestUnderRegulation1
     { dimension := .medical, interestInWellbeing := True } := by
