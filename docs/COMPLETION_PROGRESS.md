@@ -3939,3 +3939,11 @@ The workbench was further tightened to capture review scope, independence/confli
 **Status: deployed successfully.** GitHub Actions run 303 (run ID 51257822569) completed successfully. The full `validate-and-build` job passed, including the 400-case structural validator, reviewer report-schema JSON check, reviewer module and browser-test syntax checks, evaluator unit suite (including the 140-evaluation/20-category pilot), all existing corpus/search/browser/SLM/parity tests, production build and asset/provenance checks. The dedicated reviewer browser acceptance test passed its 400-case load, case-contract rendering, seven-dimension weighted score, risk-triage preservation, JSON export and JSON re-import assertions. The Pages `deploy` job also completed successfully.
 
 The immediately preceding run 300 exposed a literal escaped newline in the browser acceptance test; this was corrected before run 303. No deployment claim is based on that failed run. The reviewer workbench is now part of the deployed Pages artifact at `/reviewer.html`.
+
+## Section 4A notice lifecycle — clerk identity attribution (23 December 2026)
+
+The section 4A(6)–(11) administration record now carries a stable clerk identity and section 1 `ClerkQualification`. `Section4AClerkAdministrationCompliant` requires that qualification. The Whole-Act layer adds `Section4ANoticeLifecycleClerkDefinitionLink`, requiring the lifecycle's clerk identity and qualification evidence to match the actor-link values. This closes the narrow attribution defect for the notice lifecycle and preserves the appointed-clerk / assistant-clerk alternatives.
+
+The three existing section 4A clerk-administration regressions were updated with explicit qualified-clerk fixtures. The pinned Lean workflow is running against code head `eccda3b6b9d1065af3ae3070162211e2d846a5ba` in [run 51258430385](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51258430385); no pass is claimed until the aggregate build and executable inventory both succeed.
+
+**Residual:** this does not yet bind the same person to the earlier s 4A(4) processing duty. That remains U-059, together with the wider clerk-use audit.
