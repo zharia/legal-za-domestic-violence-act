@@ -545,3 +545,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **Official source refresh (23 December 2026):** the Government's DVA Act record still lists the same five principal-Act amending Acts; the 2026 R.7372 notice is a Regulations amendment, and s 6A still lacks verified commencement evidence. See [currency review](source/primary-act-currency-review-2026-12-23.md). A1/A3 remain open for the listed unresolved matters.
+
+
+**B1 structural extraction:** the updated nested source-unit register now contains 35 components, 52 section 1 definition parents and 590 labelled candidates, with repeated paths and count delta explicitly flagged. See [nested B1 register](source/b1-nested-source-unit-register-2026-12-23.md). B1 remains open.
