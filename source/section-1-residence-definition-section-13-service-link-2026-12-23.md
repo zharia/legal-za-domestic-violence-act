@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Source:** DVA s 1(1) definition of “residence”, substituted by Act 14 of 2021 s 2, GG 45824, printed p. 16; DVA s 13(1)(a), as substituted by Act 14 of 2021 s 19, effective 14 April 2023.  
 **Lean:** `Definitions.lean` — `ResidenceKind`, `Residence`, `IsDvaResidence`; `ProceedingsAndCosts.lean` — `Section13ServiceFacts`, `Section13ServiceCompliant`, `section13_residence_service_requires_defined_residence`; `Verification.lean` — s 13 residence qualification regressions.  
-**Status:** bounded definition/consumer link implemented; exact-head CI pending.
+**Status:** bounded definition/consumer link implemented and exact-head CI-verified at code commit `4846b448ffc91178acc4025d1e83d6381cd4fd84` (run [51409803123](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51409803123)).
 
 ## 1. Definition semantics
 
