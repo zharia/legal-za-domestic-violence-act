@@ -5035,3 +5035,14 @@ The alternative-service judicial assessment now also requires the decision-maker
 Refined the s 14 entitlement so an actual representation link identifies the party to the proceedings, the same party as the person represented, and the person acting as representative. The model requires the latter to satisfy an explicit legal-representative qualification predicate. Positive projection and negative regressions reject a substituted party and an unqualified representative. The qualification remains an input: the DVA does not supply a complete definition, and no wider external professional-regulation regime has been imported.
 
 **Code commits:** `6bab9b4ae72dbbb623c0a74ae69505cad47ff578` (model) and `91bff88c3e3198e2277f63fc18793b12922ffac3` (regressions). Source note: `source/section-14-representation-identity-link.md`. Exact-head CI [51423202048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51423202048) was queued at the time of this entry. Section 14 and the whole Act remain incomplete.
+
+
+## Exact continuation state and CI reconciliation — 23 December 2026
+
+**Current code/main head:** `dc0172f7a271eb1d2675cc1d71d848a068ab6273`. **Exact-head full Lean CI:** [51424260633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51424260633), completed successfully against that exact SHA. This run includes the latest section 13(2) beneficiary-coverage proof correction and the section 14/15 code and regression increments.
+
+This supersedes earlier entries above which describe the section 14 and section 15(1) CI status as queued/pending. The earlier runs failed while a section 13(2) proof was being repaired: the scheme's complainant/respondent coverage conjunction had to be eliminated by cases on the beneficiary constructor. The corrected proof now selects the matching conjunct, and the exact-head run passed. Do not carry forward the obsolete pending status.
+
+A durable, detailed handoff has been created at [`docs/ACTIVE_EXECUTION_HANDOFF.md`](ACTIVE_EXECUTION_HANDOFF.md). It states the exact mission, constraints, verified code head, provision-by-provision recent state, CI history, open A1/A3/A5/B1/B2/B3–B10 gates, known source anomalies, whole-Act acceptance criteria and the immediate next actions. **The next session must read that handoff first, reconcile main, then continue substantive work.**
+
+Passing CI verifies the current Lean build and configured checks; it does not mean the entire Act is formalised. A1, A3, A5, B1, B2 and remaining substantive model audits remain open. Whole-Act completion is not claimed.
