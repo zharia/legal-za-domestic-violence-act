@@ -121,7 +121,7 @@ Section 18(2), as substituted by Act 14 of 2021 s 23(a), requires the NDPP to de
 
 Exact-head Lean CI passed in [run 51323642304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51323642304) for code head `f7dacd90b6a3073b5f0eee60d239dd966f44a80d`, including the pinned toolchain, proof-hole scan, full aggregate build and executable model inventory.
 
-**Boundary:** the identity token is a model-level correlation identifier, not proof of real-world identity or actual consultation. The full Part 28 instrument, NDPP issue evidence, consultation evidence and official tabling record remain open under C7. Other candidate Minister uses still require separate dispositions.
+**Boundary:** the identity token is a model-level correlation identifier, not proof of real-world identity or actual consultation. The full Part 28 instrument, NDPP issue evidence, consultation evidence and official tabling record remain open under C7. The later bounded Minister-use audits now cover the identified s 5B(9), s 9(3)(b)(i) and s 19(1) consumers, alongside the previously linked s 2A(1), s 18(2), s 18A(2) and s 19A(2) routes. The wider 52-term cross-section reconciliation remains open.
 
 
 ## Peace officer — section 7(2)(a)(ii) operative-use disposition — 23 December 2026
@@ -187,7 +187,7 @@ Section 3A(1) authorises a SAPS member, subject to the statutory report, physica
 
 Regressions cover a qualified same-identity member, unqualified actor, identity mismatch, missing identity and a non-SAPS actor. Exact-head Lean CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`, including the full 74-target build and executable model inventory.
 
-**Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The model does not convert s 3A into a general search power or extend its purpose beyond interrogation and obtaining a statement. Other SAPS-member consumers in ss 4A, 8(4)–(5), 18 and 18B remain open.
+**Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The section 3A power remains confined to its statutory information-gathering purpose and its separate entry/force conditions. The currently identified individual SAPS-member event uses are now dispositioned in this inventory: ss 3A, 4A(6)–(7) and 4A(10), 8(4)–(6), 9(1) and 18(4)(a)–(b). Sections 18(3) and 18B(2)(d)–(e) are class-level instruction/directive audience or content uses, not individual event actors. A5 remains partial for the wider 52-term definition-use reconciliation and external/historical version work.
 
 
 ## SAPS member — sections 8(4)–(5) breach-response actor — 23 December 2026
