@@ -10197,6 +10197,15 @@ belief-of-harm/property-damage consequence. -/
 example : HarassmentQualifies
     { mechanism := .followingWatchingStalkingPursuingAccosting,
       target := .relatedPerson,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
+      complainantIdentity := 10,
+      relatedPersonEvidence := some
+        { complainant := 10
+          person := 89
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none },
       followingOrLoiteringIsUnreasonable := True,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True,
       propertyInterferenceIsUnreasonable := False,
@@ -10207,6 +10216,8 @@ example : HarassmentQualifies
 example : ¬ HarassmentQualifies
     { mechanism := .loiteringNearRelevantPlace,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := True,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
@@ -10218,6 +10229,8 @@ route and does not require a conversation or conveyed information. -/
 example : HarassmentQualifies
     { mechanism := .repeatedElectronicServiceContact,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
@@ -10229,6 +10242,8 @@ person where the enacted limb specifies the complainant. -/
 example : ¬ HarassmentQualifies
     { mechanism := .repeatedElectronicServiceContact,
       target := .relatedPerson,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
@@ -10240,6 +10255,8 @@ is a distinct harassment route. -/
 example : HarassmentQualifies
     { mechanism := .interferenceWithExclusiveProperty,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := True,
@@ -10250,6 +10267,8 @@ example : HarassmentQualifies
 example : ¬ HarassmentQualifies
     { mechanism := .interferenceWithExclusiveProperty,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
@@ -10260,6 +10279,8 @@ example : ¬ HarassmentQualifies
 example : HarassmentQualifies
     { mechanism := .abusiveCommunicationToComplainant,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
@@ -10271,6 +10292,8 @@ communication disclosed to the complainant. -/
 example : ¬ HarassmentQualifies
     { mechanism := .abusiveCommunicationToComplainant,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
@@ -10281,6 +10304,8 @@ example : ¬ HarassmentQualifies
 example : HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother,
       target := .complainant,
+      complainantIdentity := 10,
+      relatedPersonEvidence := none,
       followingOrLoiteringIsUnreasonable := False,
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
