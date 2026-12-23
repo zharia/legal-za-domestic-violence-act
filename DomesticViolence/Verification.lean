@@ -6069,12 +6069,10 @@ example (scheme : Section13FinancialAssistanceScheme)
   constructor
   · cases hBeneficiary : facts.beneficiary with
     | complainant =>
-        change scheme.complainantWithoutMeansCoveredForAnyActService
-        exact hScheme.1
+        simpa [Section13FeeAssistanceSchemeCovers, hBeneficiary] using hScheme.1
     | respondent =>
-        change scheme.respondentWithoutMeansCoveredForAnyActService
-        exact hScheme.2
-  · exact hState hTrigger
+        simpa [Section13FeeAssistanceSchemeCovers, hBeneficiary] using hScheme.2
+  · exact hState
 
 /-- The State-bearing rule is not triggered merely because a person lacks
 means when no service under the Act is being provided. -/
