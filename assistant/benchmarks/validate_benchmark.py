@@ -89,8 +89,39 @@ def main() -> int:
             "rubric profile IDs must match the question categories")
     require(all(case.get("profile_id") in set(profile_ids) for case in cases),
             "rubric case references an unknown profile")
+    question_by_id = {item["id"]: item for item in questions}
+    spec_by_id = {item["question_id"]: item for item in specs}
+    require(len(spec_by_id) == 400, "individual specification IDs must be unique")
+    for case in cases:
+        question_id = case.get("question_id")
+        question = question_by_id[question_id]
+        require(case.get("profile_id") == question.get("category"),
+                f"{question_id} rubric profile does not match its dataset category")
+        require(case.get("specification_id") == question_id and question_id in spec_by_id,
+                f"{question_id} rubric mapping must reference its exact individual specification")
+        require(case.get("evaluation_mode") == "category_profile_plus_individual_specification",
+                f"{question_id} must require both profile-level and case-level evaluation")
+        require(case.get("case_status") == "mapped_to_category_profile_and_individual_specification",
+                f"{question_id} has an obsolete or incomplete mapping status")
     require(all(case.get("question_specific_review") == "required" for case in cases),
-            "all cases must remain flagged for question-specific review")
+            "all cases must remain flagged for question-specific legal review")
+    individual_source = rubric.get("individual_specification_source", {})
+    require(individual_source.get("path") == "assistant/benchmarks/domestic-violence-case-specifications-v0.1.json"
+            and individual_source.get("version") == case_specs.get("version")
+            and individual_source.get("count") == 400,
+            "rubric individual-specification source declaration is missing or out of sync")
+    protocol = rubric.get("scoring_protocol", {})
+    evidence_map = protocol.get("dimension_evidence_map", {})
+    dimension_ids = {item.get("id") for item in rubric.get("scoring_dimensions", [])}
+    require(set(evidence_map) == dimension_ids,
+            "each scoring dimension must have an explicit case-specific evidence map")
+    require(all(isinstance(paths, list) and paths and all(isinstance(path, str) and path.startswith(("question.", "case_specification.")) for path in paths)
+                for paths in evidence_map.values()),
+            "scoring evidence maps must contain non-empty, explicit question/specification paths")
+    require(bool(protocol.get("critical_failure_precedence"))
+            and bool(protocol.get("case_specificity_rule"))
+            and bool(protocol.get("legal_review_gate")),
+            "scoring protocol must define critical-failure precedence, case specificity and legal-review gate")
     require(all(profile.get("legal_review_status") ==
                 "not_reviewed_by_south_african_legal_practitioner" for profile in profiles),
             "all profiles must retain explicit independent legal-review status")
@@ -129,11 +160,17 @@ def main() -> int:
                 f"{spec.get('question_id')} has a non-HTTPS authority URL")
 
     print("PASS: 400 canonical questions; 20 categories × 20; unique IDs and question text.")
-    print("PASS: 400 rubric mappings; 20 matching profiles; no missing or duplicate case mappings.")
-    print("PASS: scoring weights total 100; legal-review gates remain explicit.")
+    print("PASS: 400 rubric mappings align with question categories and exact individual specification IDs.")
+    print("PASS: all seven scoring dimensions map to explicit case-specific evidence; critical-failure precedence and legal-review gate are defined.")
+    print("PASS: scoring weights total 100; provisional legal-review gates remain explicit.")
     require(case_specs.get("version") == "0.12.0", "individual specification version must be 0.12.0")
+    require(rubric.get("version") == "0.2.0", "answer rubric version must be 0.2.0")
     require("PHA-17-2011-CONSOLIDATED" in authority_ids, "Protection from Harassment Act authority must be declared")
-    print("PASS: rubric and four-hundred-case specification schemas are valid JSON with aligned fixed-count constraints.")
+    require(rubric_schema.get("properties", {}).get("individual_specification_source", {}).get("properties", {}).get("count", {}).get("const") == 400,
+            "rubric schema must pin the individual specification count")
+    require(rubric_schema.get("properties", {}).get("scoring_protocol", {}).get("required") is not None,
+            "rubric schema must require the scoring protocol")
+    print("PASS: rubric and four-hundred-case specification schemas are valid JSON with aligned fixed-count and evidence-link constraints.")
     print("PASS: DVAQ-001–DVAQ-400 have individual propositions, primary-source locators, boundary tests and explicit legal-review gates.")
     print("NOTE: this structural validator does not validate legal correctness or fully implement JSON Schema.")
     return 0
