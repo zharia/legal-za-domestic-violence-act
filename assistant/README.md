@@ -210,3 +210,8 @@ The structured application, harassment and child/third-party answers explicitly 
 ### Historical-date query boundary
 
 When a visitor selects an “as at” date, the site suppresses present-day curated answer routes because those routes do not yet have independently validated temporal models. The date-filtered deterministic provision search remains available, with corpus warnings about unknown or incomplete effective dates. This prevents a current explanation from being presented as a historical legal answer. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md).
+
+
+### Search-result source classification
+
+Search result cards display the number and recorded authority classes of linked source records (primary official and/or secondary comparison). The label is explicitly a provenance classification, not proof of legal correctness; the full provision reader retains individual source review statuses and links. Chromium acceptance covers primary-only and mixed-source examples. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md).
