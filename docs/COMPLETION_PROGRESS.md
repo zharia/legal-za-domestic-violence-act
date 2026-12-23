@@ -4859,3 +4859,8 @@ The Schedule's previous wording conflated four amended enactments with five amen
 ### B1/B2 coarse join and Schedule negative regressions — 23 December 2026
 
 The B2 crosswalk now contains a provisional join from all 93 ActRule anchors to B1 section/label candidates. The automated join found candidate matches for 93/93 rules. It deliberately does not claim nested paragraph identity or semantic equivalence. The B1 ledger still contains 624 unassessed structural rows. Schedule verification was strengthened with negative cases for a non-peace-officer CPA suspicion assessment, a non-DVA act, and a non-DVA civil process against a judge; the FCA order-source type is explicitly checked. Exact-head CI passed in [run 51393151162](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51393151162), code head `ff2954cd57b791a18e808423f328cefe6d664e51`. All configured build and executable-inventory steps passed. B1/B2 remain open; no whole-Act completion claim is made.
+
+
+### Section 21(2) pending-at-commencement condition
+
+The earlier typed model omitted the express statutory condition that the predecessor-Act matter be pending when the DVA commenced. This is corrected in code: `Section21TransitionSavingsFacts` now includes `pendingAtCommencementOfDomesticViolenceAct`, and the deeming rule requires both predecessor-Act origin and pending status. The verification suite now exercises all three matter classes and the non-pending negative boundary. The `WholeAct.lean` rule description has been aligned. Code commits: `e09b5929263bc42338a653258a9dfa244431d6f9`, `f53480a5608a9522725c62cbcde7ea82b8dfedcc`, `29e239e566119cee469a9b9b0f5e1cd4fc8c0a4d`. Exact-head CI is pending.
