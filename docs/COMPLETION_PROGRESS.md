@@ -6,6 +6,12 @@
 
 ## Current result
 
+## Section 10(3) — outcome notice recipient identity linkage (23 December 2026)
+
+Added `Section10OutcomeNoticeRecipientLink` and `Section10OutcomeNoticeRecipientsLinkedCompliant` to `DomesticViolence/ProceedingsAndCosts.lean`. When a protection order is varied or set aside, the clerk's notices must be addressed to the complainant and respondent who are parties to that order; substituted recipients are rejected independently for each party. The duty remains conditional on the variation/set-aside outcome. Positive projection and negative mismatch theorems are included in the module.
+
+Source note: `source/section-10-3-outcome-notice-recipient-link-2026-12-23.md`. B1 candidate source locator: `DVA:s-10:L1759:3`; exact hierarchy and primary-source version validation remain open. B2 AR-065 is marked partial. Code head: `cd2baa27e043281ff80f16e034dffe37adf6cd67`; exact-head CI [51432161420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432161420) was in progress when this entry was written. Do not treat the increment as verified until the run succeeds.
+
 ## Section 17(1)(d) — temporal document-route refinement (23 December 2026)
 
 The current Act 15/2023 model previously represented affidavit and declaration routes but did not constrain the declaration route by its 3 April 2024 commencement date. Added `Section17EffectiveDate`, `LegalDateBefore`, `LegalDateOnOrAfter` and `Section17FalseStatementVersionedOffenceCommitted` in `DomesticViolence/Offences.lean`. The versioned rule covers the Act 14/2021 affidavit-only version from 14 April 2023, then admits the declaration route only from 3 April 2024. Material falsity and wilfulness remain cumulative. The interface expressly does not purport to restate the original pre-14-April-2023 paragraph.
