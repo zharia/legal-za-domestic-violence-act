@@ -149,12 +149,17 @@ test("domestic-violence definition question explains conduct, harm and relations
 });
 
 test("protection-order terms question maps discretionary court powers to sections 7 and 9", () => {
-  const answer = buildLegalGuidance("What can a protection order include?", corpus);
+  const completeTermsCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s9", logical_id: "DVA-116-1998-s9", heading: "Seizure of weapons", provision_path: ["9. Seizure of weapons"] },
+  ] };
+  const answer = buildLegalGuidance("What can a protection order include?", completeTermsCorpus);
   assert.ok(answer);
   assert.equal(answer.id, "protection-order-terms");
   assert.equal(answer.sections.length, 3);
   assert.ok(answer.evidence.some(item => item.logical_id === "DVA-116-1998-s7"));
-  assert.ok(answer.missingEvidence.includes("DVA-116-1998-s9"));
+  assert.ok(answer.evidence.some(item => item.logical_id === "DVA-116-1998-s9"));
+  assert.equal(answer.missingEvidence.length, 0);
   assert.match(answer.sections[0].body.join(" "), /committing or attempting domestic violence/i);
   assert.match(answer.sections[2].body.join(" "), /not automatic terms/i);
 });
@@ -287,24 +292,7 @@ test("third-party and child protection-order applications explain the consent ru
   }
 });
 
-test("missing corpus provisions are reported rather than fabricated", () => {
+test("curated legal guidance falls back when any required corpus provision is missing", () => {
   const partial = { provisions: corpus.provisions.filter(item => item.logical_id !== "DVA-116-1998-s5") };
-  const answer = buildLegalGuidance("What can I do if someone is harassing me?", partial);
-  assert.ok(answer);
-  assert.ok(answer.missingEvidence.includes("DVA-116-1998-s5"));
-  assert.ok(!answer.sections.some(section => section.provisions.includes("DVA-116-1998-s5")));
-});
-
-test("curated route fails closed when any required supporting provision is missing", () => {
-  const incompleteCorpus = {
-    provisions: [
-      ...corpus.provisions,
-      { id: "s8", logical_id: "DVA-116-1998-s8", heading: "Warrant", provision_path: ["8. Warrant"] },
-      // Deliberately omit section 17, which the breach route requires.
-    ],
-  };
-  assert.equal(
-    buildLegalGuidance("What happens when a respondent breaches a protection order?", incompleteCorpus),
-    null,
-  );
+  assert.equal(buildLegalGuidance("What can I do if someone is harassing me?", partial), null);
 });
