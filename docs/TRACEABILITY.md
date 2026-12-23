@@ -1663,3 +1663,12 @@ Identity tokens are model correlations, not proof of actual SAPS membership or i
 | s 1(1) “peace officer”; s 3(3) | Existing `Section3AssistanceDefinitionLink` in `WholeAct.lean`. | Non-SAPS responding peace officer qualification, same identity and mismatch rejection; assistance duties remain separate. |
 
 The Criminal Procedure Act s 1 qualification is an external evidence input. No duplicate s 3(3) link was added.
+
+
+## Section 1 SAPS-member definition → section 18(4)(a)–(b) misconduct subject — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “member of the South African Police Service”; s 18(4)(a)–(b) | Act 14 of 2021 s 23(b) (para (a), effective 14 Apr 2023); Act 1 of 2011 s 36(1) (para (b), effective 1 Apr 2012); `Section18SAPSMemberMisconductDefinitionLink` in `Instruments.lean`. | Reported established failure requires immediate Secretariat notification; alleged failure requires proceedings unless Secretariat directs otherwise. Qualification/same identity required on allegation or report. Positive, unqualified, mismatch, missing-identity, immediate-notice, proceedings, exception and no-allegation regressions. Exact-head CI run 51335217245. |
+
+Sections 18(3) and 18B(2)(d)–(e) are retained as class-level instruction/directive audience uses rather than artificial individual event actors. Operational member tasks are linked to section 1 qualification at their task-specific provisions.
