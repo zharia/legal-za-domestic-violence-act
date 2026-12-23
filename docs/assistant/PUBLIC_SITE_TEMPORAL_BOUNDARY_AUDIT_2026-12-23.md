@@ -6,7 +6,7 @@ This audit concerns only the public browser assistant's 38 searchable provision-
 
 Fourteen units now have provision-specific commencement records: sections 2A, 2B, 3A, 4A, 5A, 5B, 5C, 15, 16, 17, 18A and 18B (each effective 14 April 2023 under Proclamation R.117 of 2023), section 19A (effective on publication, 28 January 2022 under Act 14 of 2021 section 28(2)), and the paragraph 17(1)(d) overlay (effective on publication, 3 April 2024 under Act 15 of 2023 section 19). The remaining 24 units are not one homogeneous class of missing dates.
 
-The documentary provision-version interval register records a bounded five-amending-Act chronology and section/subsection/paragraph version intervals. It identifies candidate temporal anchors: the principal Act's commencement (15 December 1999), amendments commencing in 2005, 2010 and 2012, Act 14 of 2021's split 2022/2023 commencement, and the 2024 s 17(1)(d) overlay. That register is useful evidence, but the site's current 37-record corpus does not yet encode those instrument links and version events at equivalent granularity.
+The documentary provision-version interval register records a bounded five-amending-Act chronology and section/subsection/paragraph version intervals. It identifies candidate temporal anchors: the principal Act's commencement (15 December 1999), amendments commencing in 2005, 2010 and 2012, Act 14 of 2021's split 2022/2023 commencement, and the 2024 s 17(1)(d) overlay. The site's 38-record corpus now encodes primary insertion/substitution authorities and commencement events for fourteen provision-version units; the remaining 24 units still require source-linked temporal records or finer-grained version treatment.
 
 ## Disposition of the 34 undated site units
 
