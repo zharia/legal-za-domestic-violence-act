@@ -1458,12 +1458,10 @@ example (application : Section4AApplicationFacts)
     (hApplication : Section4AApplicationPermitted application) :
     Section4AResidenceDefinitionLinkedCompliant
       { application := application
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := some {
           id := 51, kind := .house, usedAsNaturalPersonResidence := True }
         relationEvidence := some {
-          complainant := 11, respondent := 22, residenceId := 51,
+          complainant := application.complainantIdentity, respondent := application.respondentIdentity, residenceId := 51,
           shared := True, complainantUsesResidence := True,
           complainantExclusivePart := False } } := by
   refine ⟨hApplication, ?_⟩
@@ -1478,12 +1476,10 @@ example (application : Section4AApplicationFacts)
 example (application : Section4AApplicationFacts) :
     ¬ Section4AResidenceDefinitionLinkedCompliant
       { application := application
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := some {
           id := 51, kind := .house, usedAsNaturalPersonResidence := True }
         relationEvidence := some {
-          complainant := 11, respondent := 22, residenceId := 52,
+          complainant := application.complainantIdentity, respondent := application.respondentIdentity, residenceId := 52,
           shared := True, complainantUsesResidence := True,
           complainantExclusivePart := False } } := by
   simp [Section4AResidenceDefinitionLinkedCompliant, IsDvaResidence]
@@ -1492,13 +1488,11 @@ example (notice : Section4ANoticeIssuanceFacts)
     (hNotice : Section4ANoticeIssuanceGateway notice) :
     Section4ANoticeResidenceDefinitionLinkedCompliant
       { notice := notice
-        complainantIdentity := 11
-        respondentIdentity := 22
         jointResidenceEvidenceRecordId := notice.swornInformationRecordId
         residenceEvidence := some {
           id := 61, kind := .room, usedAsNaturalPersonResidence := True }
         relationEvidence := some {
-          complainant := 11, respondent := 22, residenceId := 61,
+          complainant := notice.complainantIdentity, respondent := notice.respondentIdentity, residenceId := 61,
           shared := True, complainantUsesResidence := True,
           complainantExclusivePart := False } } := by
   refine ⟨hNotice, ?_, rfl, ?_⟩
@@ -2142,10 +2136,10 @@ respondent place relation. -/
 example :
     Section7ResidenceDefinitionLinkedCompliant
       { facts := {
+          complainantIdentity := 11
+          respondentIdentity := 22
           prohibition := .enteringSharedResidence
           bestInterestsOfComplainant := True }
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := some {
           id := 31, kind := .boat, usedAsNaturalPersonResidence := True }
         relationEvidence := some {
@@ -2159,10 +2153,10 @@ example :
 example :
     ¬ Section7ResidenceDefinitionLinkedCompliant
       { facts := {
+          complainantIdentity := 11
+          respondentIdentity := 22
           prohibition := .enteringSharedResidence
           bestInterestsOfComplainant := True }
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := none
         relationEvidence := some {
           complainant := 11, respondent := 22, residenceId := 31,
@@ -2175,10 +2169,10 @@ example :
 example :
     ¬ Section7ResidenceDefinitionLinkedCompliant
       { facts := {
+          complainantIdentity := 11
+          respondentIdentity := 22
           prohibition := .enteringSpecifiedPartOfSharedResidence
           bestInterestsOfComplainant := True }
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := some {
           id := 31, kind := .room, usedAsNaturalPersonResidence := True }
         relationEvidence := some {
@@ -2192,10 +2186,10 @@ example :
 example :
     Section7ResidenceDefinitionLinkedCompliant
       { facts := {
+          complainantIdentity := 11
+          respondentIdentity := 22
           prohibition := .enteringComplainantResidence
           bestInterestsOfComplainant := False }
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := some {
           id := 41, kind := .otherPlace, usedAsNaturalPersonResidence := True }
         relationEvidence := some {
@@ -2209,10 +2203,10 @@ example :
 example :
     Section7ResidenceDefinitionLinkedCompliant
       { facts := {
+          complainantIdentity := 11
+          respondentIdentity := 22
           prohibition := .committingOrAttemptingDomesticViolence
           bestInterestsOfComplainant := False }
-        complainantIdentity := 11
-        respondentIdentity := 22
         residenceEvidence := none
         relationEvidence := none } := by
   simp [Section7ResidenceDefinitionLinkedCompliant,
