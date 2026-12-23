@@ -264,7 +264,7 @@ class CorpusValidationTests(unittest.TestCase):
                 self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
                 self.assertTrue(any("bounded text-layer collation" in note
                                     for note in provision["limitations"]))
-                self.assertTrue(any("does not claim fresh page-image inspection" in note
+                self.assertTrue(any("no fresh page-image inspection" in note
                                     for note in provision["limitations"]))
                 self.assertEqual(
                     provision["repository_evidence_path"],
