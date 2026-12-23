@@ -536,3 +536,19 @@ This is a navigation improvement, not additional source verification. A reposito
 
 ### Acceptance-test correction — 23 December 2026
 The first exact-head browser run for this increment failed on an incorrect test expectation, not on rendering or navigation. The instrument-level record correctly says “printed pages 18 and 20” because it covers multiple inserted provisions; the assertion incorrectly expected the singular phrase “printed page 18”. The test now checks the complete recorded page range. No application behaviour was changed in this correction. The corrected exact-head workflow must still pass Chromium and Pages deployment before this increment is considered deployed.
+
+
+## Temporal-boundary visibility audit — 23 December 2026
+
+### Corpus findings
+The source-record audit found no unresolved source IDs across 37 provisions and four source records. All four source records have an authority classification, review status and recorded URL. All 37 provisions have a provision-specific locator and repository evidence path. This is a completeness check of recorded fields, not an assessment of the quality or correctness of their contents.
+
+The more consequential gap is temporal: only 3 of 37 provisions have a known effective-from date; 34 are marked unknown. All 37 have an effective-to status of not_established. The 3 dated units are sections 2A, 2B and 3A, with commencement recorded as 14 April 2023. The remaining 34 units derive from the 2024 secondary comparison and do not carry certified commencement intervals. The corpus itself remains experimental and not independently legally reviewed.
+
+### Interface change
+The provision reader now presents effective-from and effective-to boundaries as separate fields, including their recorded statuses. Where no effective-to date is established, the interface expressly says that this does not establish continuing force. Existing currentness notes remain visible.
+
+### Regression coverage
+Chromium acceptance now checks that section 1 exposes its unknown effective-from status and that an unestablished effective-to boundary is not presented as proof of continuing force. Existing section 2A checks continue to cover the known commencement date and Gazette locator.
+
+This is a transparency improvement, not a historical consolidation or legal-currentness certification.
