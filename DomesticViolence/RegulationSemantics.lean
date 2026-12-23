@@ -195,6 +195,60 @@ def Regulation7Compliant (a : Regulation7Application) : Prop :=
        (a.proofOfWrittenConsentIncluded ∧
         a.consentFormCorrespondsSubstantiallyWithForm7))))
 
+
+/-! Regulation 7(1A), inserted by R.5966 (GG 52228, 7 March 2025):
+the applicant/complainant's personal information is on Form 6A and the
+Form 6A is not served on the respondent. This is versioned; it is not
+backdated to the earlier Form 6 Part 1/Part 2 arrangement. -/
+
+structure RegulationEffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def RegulationDateBefore
+    (left right : RegulationEffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+def RegulationDateOnOrAfter
+    (left right : RegulationEffectiveDate) : Prop :=
+  ¬ RegulationDateBefore left right
+
+structure Regulation7VersionedApplicationFacts where
+  applicationDate : RegulationEffectiveDate
+  applicationIdentity : Nat
+  form6AApplicationIdentity : Nat
+  application : Regulation7Application
+  personalInformationBelongsToComplainantOrApplicant : Prop
+  form6ACorrespondsSubstantiallyWithPrescribedForm : Prop
+  form6AHandling : Form6InformationHandling
+
+def Regulation7VersionedApplicationCompliant
+    (f : Regulation7VersionedApplicationFacts) : Prop :=
+  Regulation7Compliant f.application ∧
+    (RegulationDateOnOrAfter f.applicationDate ⟨2025,3,7⟩ →
+      (f.form6AApplicationIdentity = f.applicationIdentity ∧
+       f.personalInformationBelongsToComplainantOrApplicant ∧
+       f.form6ACorrespondsSubstantiallyWithPrescribedForm ∧
+       Form6HandlingCompliant f.form6AHandling))
+
+theorem regulation7_post_r5966_form6a_is_not_served
+    (f : Regulation7VersionedApplicationFacts)
+    (h : Regulation7VersionedApplicationCompliant f)
+    (hCurrent : RegulationDateOnOrAfter f.applicationDate ⟨2025,3,7⟩) :
+    ¬ f.form6AHandling.form6AServedOnRespondent :=
+  (h.2 hCurrent).2.2.2.2
+
+theorem regulation7_post_r5966_form6a_matches_application
+    (f : Regulation7VersionedApplicationFacts)
+    (h : Regulation7VersionedApplicationCompliant f)
+    (hCurrent : RegulationDateOnOrAfter f.applicationDate ⟨2025,3,7⟩) :
+    f.form6AApplicationIdentity = f.applicationIdentity :=
+  (h.2 hCurrent).1
+
 /-- Regulation 8 adds an auditable information/confirmation workflow for
 unrepresented applicants and applies with necessary changes to s 4(3) persons. -/
 structure Regulation8ClerkInformation where
