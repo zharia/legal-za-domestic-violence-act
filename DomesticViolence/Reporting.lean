@@ -74,6 +74,31 @@ structure Section2AFurtherServicesFacts where
 def Section2AMayProvideFurtherServices (f : Section2AFurtherServicesFacts) : Prop :=
   f.compliantReport ∧ f.riskAssessmentEvaluated ∧ f.servicesProvidedOrReferralMade
 
+/-- Section 2B(1) distinguishes an individual social worker from the South
+African Police Service as an institution. It does not say "a member" here. -/
+inductive Section2BInitialRecipient
+  | socialWorker
+  | southAfricanPoliceService
+  deriving DecidableEq, Repr
+
+/-- Evidence for the initial recipient. The social-worker branch carries
+the defined professional qualification and identity; the institutional SAPS
+branch deliberately carries no individual member qualification. -/
+inductive Section2BInitialRecipientEvidence
+  | socialWorker (identity : Nat) (qualification : SocialWorkerQualification)
+  | southAfricanPoliceService
+
+def Section2BInitialRecipientDefinitionLinked
+    (recipient : Section2BInitialRecipient)
+    (recipientIdentity : Option Nat)
+    (evidence : Section2BInitialRecipientEvidence) : Prop :=
+  match recipient, evidence with
+  | .socialWorker, .socialWorker identity qualification =>
+      recipientIdentity = some identity ∧ IsDvaSocialWorker qualification
+  | .southAfricanPoliceService, .southAfricanPoliceService =>
+      recipientIdentity = none
+  | _, _ => False
+
 /-- Evidence and process facts for the residual adult route in section 2B(1)-(2).
 The exclusion of section 2A(2) cases is explicit. -/
 structure Section2BReportFacts where
@@ -114,31 +139,6 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
-
-/-- Section 2B(1) distinguishes an individual social worker from the South
-African Police Service as an institution. It does not say "a member" here. -/
-inductive Section2BInitialRecipient
-  | socialWorker
-  | southAfricanPoliceService
-  deriving DecidableEq, Repr
-
-/-- Evidence for the initial recipient. The social-worker branch carries
-the defined professional qualification and identity; the institutional SAPS
-branch deliberately carries no individual member qualification. -/
-inductive Section2BInitialRecipientEvidence
-  | socialWorker (identity : Nat) (qualification : SocialWorkerQualification)
-  | southAfricanPoliceService
-
-def Section2BInitialRecipientDefinitionLinked
-    (recipient : Section2BInitialRecipient)
-    (recipientIdentity : Option Nat)
-    (evidence : Section2BInitialRecipientEvidence) : Prop :=
-  match recipient, evidence with
-  | .socialWorker, .socialWorker identity qualification =>
-      recipientIdentity = some identity ∧ IsDvaSocialWorker qualification
-  | .southAfricanPoliceService, .southAfricanPoliceService =>
-      recipientIdentity = none
-  | _, _ => False
 
 inductive ReportRecipientQualification
   | socialWorker (qualification : SocialWorkerQualification)
