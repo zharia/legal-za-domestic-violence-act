@@ -96,3 +96,7 @@ The section cross-refers to Firearms Control Act 60 of 2000, particularly s 102,
 This closes the bounded source-text collation for the Act 14/2021 s 15 substitution of DVA s 9. It does not certify every retained provision in the principal Act, the full Act-wide amendment redline, the complete historical source corpus, the legal effect of a particular case, or the model/ontology mapping. Independent South African legal review remains outstanding. **A1 remains OPEN.**
 
 No Lean source, ontology or tests were changed.
+
+## 7. Subsequent A5 Minister-definition consumer link — section 9(3)(b)(i)
+
+The bounded A1 source collation above remains unchanged. A separate A5 actor link connects the Minister who determines the Gazette weapon-value threshold to `MinisterQualification` / `IsDvaMinister`, the same issuer identity and the portfolio responsible on the determination date. It requires Gazette publication and the exact dated R.3283 payload. See `Section9MinisterWeaponValueDefinitionLink` in `DomesticViolence/Instruments.lean`. Explicit positive and negative regressions passed in [run 51329373385](https://github.com/zharia/legal-za-domestic-violence-act). The link does not qualify the separate SAPS-member seizure actor or formalise the Firearms Control Act.
