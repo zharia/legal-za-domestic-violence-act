@@ -510,6 +510,24 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_4_whole_section_substitution_has_primary_source_and_current_routes(self):
+        provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s4-v2023-04-14")
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S7")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(event["enacted_source_id"], "DVA-AA-14-2021-S7")
+        self.assertIn("on an ex parte basis", provision["text"])
+        self.assertIn("electronically, by submitting the application", provision["text"])
+        self.assertIn("best interests of that child", provision["text"])
+        self.assertIn("reasonable belief exists", provision["text"])
+        self.assertIn("integrated electronic repository", provision["text"])
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S7")
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertIn("printed pages 22–24", provision["source_locator"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
     def test_section_3_whole_section_substitution_has_distinct_arrest_standards(self):
         provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s3-v2023-04-14")
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
