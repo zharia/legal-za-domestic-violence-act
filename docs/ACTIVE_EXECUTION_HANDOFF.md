@@ -141,6 +141,7 @@ Recent operative increments recorded in the repository:
 ## 5. Known unresolved legal/source issues
 
 1. **U-076, s 15(2)(c)–(d) cross-reference anomaly:** enacted s 15(2)(c) refers to s 5B(6), while s 15(2)(d) refers to removal/disabling under s 5B(7); enacted s 5B(6) is the removal-order provision and s 5B(7) the respondent notification duty. Preserve the enacted references and field labels. Do not silently transpose. Requires authoritative legal interpretation.
+2. **U-077, s 17(3) cross-reference anomaly:** enacted s 17(3) refers to offences under s 5B(1)(a)–(d), while the four offence-creating paragraphs are s 5B(11)(a)–(d). Preserve both reference sets; do not silently substitute. Independent South African legal interpretation remains required.
 2. **Section 14 “legal representative”:** qualification predicate is explicit but its external legal definition is not yet source-anchored. Determine only the minimum authoritative dependency needed; do not formalise the entire legal profession regime.
 3. **Section 13(2):** do not add a monetary means threshold or administrative test not stated in the subsection.
 4. **Section 6A:** commencement evidence remains unresolved; keep all operative consequences conditional on verified commencement.
