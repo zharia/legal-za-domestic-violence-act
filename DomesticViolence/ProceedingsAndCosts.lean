@@ -1216,7 +1216,9 @@ theorem section12_original_version_excludes_study_as_connection
     decide
   intro h
   rcases h with ⟨connection, hMember, hArea, hAllowed⟩ | hCause
-  · exact (hAllowed.resolve_left (by exact hBefore)) (hStudy connection hMember)
+  · rcases hAllowed with hNotBefore | hBasisAllowed
+    · exact hNotBefore hBefore
+    · exact hBasisAllowed (hStudy connection hMember)
   · exact hNoCause hCause
 
 theorem section12_amended_version_admits_study_connection
@@ -1234,11 +1236,13 @@ theorem section12_amended_version_admits_study_connection
   exact Or.inl ⟨connection, hMember, hArea, Or.inl hNotBefore⟩
 
 theorem section12_original_no_minimum_period_only_covers_complainant
+    (date : Section12EffectiveDate)
     (hDate : Section12DateBefore date ⟨2023,4,14⟩) :
     Section12NoMinimumPeriodRuleApplies date .complainant :=
   Or.inl ⟨hDate, rfl⟩
 
 theorem section12_original_no_minimum_period_not_extended_to_respondent
+    (date : Section12EffectiveDate)
     (hDate : Section12DateBefore date ⟨2023,4,14⟩) :
     ¬ Section12NoMinimumPeriodRuleApplies date .respondent := by
   intro h
@@ -1247,6 +1251,7 @@ theorem section12_original_no_minimum_period_not_extended_to_respondent
   · exact hDate hNotBefore
 
 theorem section12_amended_no_minimum_period_covers_respondent
+    (date : Section12EffectiveDate)
     (hNotBefore : ¬ Section12DateBefore date ⟨2023,4,14⟩) :
     Section12NoMinimumPeriodRuleApplies date .respondent :=
   Or.inr ⟨hNotBefore, Or.inr rfl⟩
