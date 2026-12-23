@@ -95,7 +95,7 @@ theorem schedule_pha_concurrent_application_is_permitted
     (f : SchedulePHASection1Facts)
     (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
     (h : SchedulePHAConcurrentApplicationPermitted f) :
-    f.mayApplyForReliefUnderPHA := h hDVA
+    f.notBarredFromApplyingForReliefUnderPHA := h hDVA
 
 
 /-- Exhaustive inventory of the five amendment limbs in the DVA's Schedule.
