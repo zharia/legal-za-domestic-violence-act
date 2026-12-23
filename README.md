@@ -492,3 +492,8 @@ The s 1 under-eighteen child definition is now consumed by the s 4(4) route: the
 ### A5 increment — medical-practitioner functionary route (23 December 2026)
 
 The s 1 “medical practitioner” definition is now connected to the direct medical-practitioner branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The route requires the typed Health Professions Act registration qualification; an unsupported registration assertion is rejected. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-medical-practitioner-functionary-consumer-link.md`. Exact-head CI passed for corrected code head `4149c0e8eea8491f93d6d745e4d88a77c5005f8d` in [run 51371084253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371084253); A5 remains partial.
+
+
+### A5 increment — social-worker functionary route (23 December 2026)
+
+The s 1 “social worker” definition is now connected to the direct social-worker branch of “functionary” wherever that route is used in ss 2A(2) and 4(3). The route requires registration under s 17 of the Social Service Professions Act; an unsupported registration assertion is rejected. The s 4(3) material-interest alternative and other functionary routes remain independent. Regressions and source mapping are recorded in `source/section-1-social-worker-functionary-consumer-link.md`. Exact-head CI is pending for regression head `ec2764228e05c3aea83db557c8242898647a89d1`; A5 remains partial.
