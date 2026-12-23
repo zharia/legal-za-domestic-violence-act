@@ -850,16 +850,18 @@ structure Section6ClerkForwardingDefinitionLink where
 
 def Section6ClerkForwardingDefinitionLinkedCompliant
     (link : Section6ClerkForwardingDefinitionLink) : Prop :=
-  IsDvaClerkOfCourt link.qualification ∧
-    Section6FinalOrderAdministrationCompliant link.administration ∧
+  Section6FinalOrderAdministrationCompliant link.administration ∧
     (link.administration.finalOrderIssued →
       (link.sameQualifiedClerkPerformsForwarding ∧
+        IsDvaClerkOfCourt link.qualification ∧
         link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation))
 
 theorem section6_clerk_forwarding_requires_qualified_clerk
     (link : Section6ClerkForwardingDefinitionLink)
-    (h : Section6ClerkForwardingDefinitionLinkedCompliant link) :
-    IsDvaClerkOfCourt link.qualification := h.1
+    (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hIssued : link.administration.finalOrderIssued) :
+    IsDvaClerkOfCourt link.qualification :=
+  (h.2 hIssued).2.1
 
 theorem section6_clerk_forwarding_is_linked_to_issued_final_order
     (link : Section6ClerkForwardingDefinitionLink)
@@ -867,7 +869,7 @@ theorem section6_clerk_forwarding_is_linked_to_issued_final_order
     (hIssued : link.administration.finalOrderIssued) :
     link.sameQualifiedClerkPerformsForwarding ∧
       link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
-  h.2.2 hIssued
+  ⟨(h.2 hIssued).1, (h.2 hIssued).2.2⟩
 
 
 /-- Section 6(2A)(a): the clerk who notifies the complainant
