@@ -522,7 +522,7 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertIn("electronically, by submitting the application", provision["text"])
         self.assertIn("best interests of that child", provision["text"])
         self.assertIn("reasonable belief exists", provision["text"])
-        self.assertRegex(provision["text"], r"integrated\\s+electronic\\s+repository")
+        self.assertRegex(provision["text"], r"integrated\s+electronic\s+repository")
         source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S7")
         self.assertEqual(source["source_review_status"], "source_image_checked")
         self.assertIn("printed pages 22–24", provision["source_locator"])
