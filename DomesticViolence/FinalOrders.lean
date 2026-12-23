@@ -145,6 +145,7 @@ structure Section6FinalOrderAdministration where
   warrantCaptured : Prop
   respondentServiceReturnCaptured : Prop
   complainantServiceReturnsCaptured : Prop
+  forwardingClerkIdentity : Nat
 
 def Section6FinalOrderAdministrationCompliant
     (f : Section6FinalOrderAdministration) : Prop :=
@@ -233,6 +234,7 @@ structure Section6DiscretionaryNewDateNoticeFacts where
   complainantNotifiedOfNewDate : Prop
   respondentNotifiedOfNewDate : Prop
   noticeInPrescribedFormAndManner : Prop
+  notificationClerkIdentity : Nat
 
 def Section6DiscretionaryNewDateNoticeCompliant
     (f : Section6DiscretionaryNewDateNoticeFacts) : Prop :=
