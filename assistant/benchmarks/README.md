@@ -414,3 +414,7 @@ The automated evaluator suite now exercises seven synthetic answer archetypes ag
 The workbench also records the review scope, independence/conflict or recusal notes, and a human disposition note for all triggered risk flags. The export carries dataset/rubric/specification version fields where present, the answer digest, and the reviewer’s recorded scope and findings. The local page does not authenticate identity or verify professional status.
 
 **Deployment verification:** the reviewer workbench, report schema and 20-category synthetic evaluator pilot passed GitHub Actions run 303, including the dedicated Chromium browser acceptance test for case loading, weighted scoring, risk-flag handling, export and re-import. The Pages deployment job also succeeded. This confirms engineering delivery only; it does not complete legal-practitioner review.
+
+### Accessibility and deployment
+
+The reviewer workbench has labelled dynamic controls and a Chromium axe-core scan against WCAG 2.1 A/AA in CI. GitHub Actions run 307 passed the full build, evaluator tests, browser acceptance (including export/import and weighted scoring), accessibility scan and Pages deployment. Automated accessibility checks do not replace manual keyboard/screen-reader review. The published interface is at https://zharia.github.io/legal-za-domestic-violence-act/reviewer.html.
