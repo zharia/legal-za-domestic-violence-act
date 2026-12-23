@@ -248,8 +248,12 @@ try {
       assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2023-04-14.*known/i);
       assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /Act 14 of 2021 section 24/i);
       assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source text checked/i);
-      assert.match(await page.locator("#detail-content").innerText(), /remains a secondary consolidated transcription/i);
-      assert.match(await page.locator("#detail-content").innerText(), /No provision-specific exact Gazette text collation/i);
+      assert.match(await page.locator("#detail-content").innerText(), /bounded text-layer collation/i);
+      assert.match(await page.locator("#detail-content").innerText(), /no fresh page-image inspection/i);
+      assert.match(await page.locator("#detail-content").innerText(), /sections-18a-18b-exact-gazette-collation\.md/i);
+      if (section === "18B") {
+        assert.match(await page.locator("#detail-content").innerText(), /South African Police Service(?!s)/i);
+      }
       assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
       await scanAccessibility(page, "section " + section + " provision detail with text-review limitation");
       await page.keyboard.press("Escape");
