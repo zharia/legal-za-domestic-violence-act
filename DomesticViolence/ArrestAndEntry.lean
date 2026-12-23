@@ -123,32 +123,6 @@ def Section3AssistanceCompliant (f : Section3AssistanceFacts) : Prop :=
   f.furtherSection18BAssistanceProvided
 
 
-/-- Section 3(3): the non-SAPS peace officer who responds to a domestic
-violence incident and owes the assistance duties must satisfy the section 1
-definition, with the same identity recorded on the response facts. -/
-structure Section3PeaceOfficerAssistanceDefinitionLink where
-  qualification : PeaceOfficerQualification
-  qualificationIdentity : Nat
-  facts : Section3AssistanceFacts
-
-def Section3PeaceOfficerAssistanceDefinitionLinked
-    (link : Section3PeaceOfficerAssistanceDefinitionLink) : Prop :=
-  Section3AssistanceCompliant link.facts ∧
-    link.facts.peaceOfficerIdentity = link.qualificationIdentity ∧
-    IsDvaPeaceOfficer link.qualification
-
-theorem section3_assistance_requires_qualified_peace_officer
-    (link : Section3PeaceOfficerAssistanceDefinitionLink)
-    (h : Section3PeaceOfficerAssistanceDefinitionLinked link) :
-    IsDvaPeaceOfficer link.qualification :=
-  h.2.2
-
-theorem section3_assistance_requires_same_peace_officer_identity
-    (link : Section3PeaceOfficerAssistanceDefinitionLink)
-    (h : Section3PeaceOfficerAssistanceDefinitionLinked link) :
-    link.facts.peaceOfficerIdentity = link.qualificationIdentity :=
-  h.2.1
-
 theorem section3_non_saps_medical_duty_is_conditional
     (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
     (necessary : f.medicalAttentionNecessary) :
