@@ -560,3 +560,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **B2 first semantic tranche:** AR-001–AR-007 now have exact declaration/test mappings; s 17(4) was strengthened to reuse the full s 2B failure predicate. AR-004/AR-006 remain partial, and AR-008–AR-093 remain unassessed. See [section 2B / 17(4) link](source/section-2b-17-4-offence-link.md).
+
+
+**B2 crosswalk progress:** exact declaration/proof mappings now cover AR-001–AR-074 of the 93 ActRule catalogue entries. AR-004/006 remain partial; AR-075–AR-093 and the B1 exact source-unit join remain open. The s 17(4) offence identity link passed exact-head CI [51400283767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51400283767). See [B2 crosswalk](source/b2-actrule-93-row-crosswalk-2026-12-23.md).
