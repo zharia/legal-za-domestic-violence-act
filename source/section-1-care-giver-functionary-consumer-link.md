@@ -26,4 +26,4 @@ Added `CareGiverQualification` and `IsDvaCareGiver` in `Definitions.lean`, reusi
 
 Age, care responsibility, substantial contact and identity remain evidence inputs. The model does not determine those facts for a real person. This closes one A5 definition-to-use gap only; the 52-term consumer reconciliation, historical definitions, incorporated-enactment version intervals and A1/A2/A3 dependencies remain open.
 
-Exact-head CI pending for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70`.
+Exact-head CI passed for regression head `8b6c17f351b38eacceb480e3088dd51f77a3ca70` in [run 51372834955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372834955): pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded.
