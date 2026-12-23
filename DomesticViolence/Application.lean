@@ -225,6 +225,28 @@ def Section4AApplicationPermitted (f : Section4AApplicationFacts) : Prop :=
     f.courtHasJurisdiction ∧
     Section4ALodgementCompliant f.lodgement
 
+
+/-- Section 4A(1): the joint-residence application gateway is linked to a
+qualifying section 1 residence and the same complainant/respondent pair. -/
+structure Section4AResidenceDefinitionLink where
+  application : Section4AApplicationFacts
+  complainantIdentity : Person
+  respondentIdentity : Person
+  residenceEvidence : Option Residence
+  relationEvidence : Option ResidenceRelation
+
+def Section4AResidenceDefinitionLinkedCompliant
+    (link : Section4AResidenceDefinitionLink) : Prop :=
+  Section4AApplicationPermitted link.application ∧
+    ∃ residence, link.residenceEvidence = some residence ∧
+      IsDvaResidence residence ∧
+      ∃ relation, link.relationEvidence = some relation ∧
+        relation.residenceId = residence.id ∧
+        relation.complainant = link.complainantIdentity ∧
+        relation.respondent = link.respondentIdentity ∧
+        relation.shared
+
+
 /-- Section 4A(2): a compliant application must actually use the selected
 statutory filing channel, not merely name one. -/
 theorem section4a_application_must_use_selected_lodgement_route
@@ -290,6 +312,33 @@ def Section4ANoticeIssuanceGateway (f : Section4ANoticeIssuanceFacts) : Prop :=
     f.personalSafetyAssessmentRecordId = f.swornInformationRecordId ∧
     f.reasonableGroundsJointResidence.CourtDetermined ∧
     f.reasonableGroundsToSuspectPersonalSafetyThreat.CourtDetermined
+
+
+/-- Section 4A(5)-(6): the court's sworn-information joint-residence
+assessment is correlated with a typed, qualifying residence shared by the
+same complainant/respondent pair. -/
+structure Section4ANoticeResidenceDefinitionLink where
+  notice : Section4ANoticeIssuanceFacts
+  complainantIdentity : Person
+  respondentIdentity : Person
+  jointResidenceEvidenceRecordId : Nat
+  residenceEvidence : Option Residence
+  relationEvidence : Option ResidenceRelation
+
+def Section4ANoticeResidenceDefinitionLinkedCompliant
+    (link : Section4ANoticeResidenceDefinitionLink) : Prop :=
+  Section4ANoticeIssuanceGateway link.notice ∧
+    link.jointResidenceEvidenceRecordId =
+      link.notice.jointResidenceAssessmentRecordId ∧
+    link.jointResidenceEvidenceRecordId = link.notice.swornInformationRecordId ∧
+    ∃ residence, link.residenceEvidence = some residence ∧
+      IsDvaResidence residence ∧
+      ∃ relation, link.relationEvidence = some relation ∧
+        relation.residenceId = residence.id ∧
+        relation.complainant = link.complainantIdentity ∧
+        relation.respondent = link.respondentIdentity ∧
+        relation.shared
+
 
 theorem section4a_notice_requires_both_safety_and_residence_grounds
     (f : Section4ANoticeIssuanceFacts)
