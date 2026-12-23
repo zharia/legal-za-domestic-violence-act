@@ -5004,3 +5004,8 @@ Added `CourtQualification.districtIdentity` and `Section12CourtDefinitionLink`. 
 ### Section 11(2)(b) court qualification — 23 December 2026
 
 The discretionary power to prohibit publication of other information now consumes the section 1 court definition and requires the interests-of-justice condition. The unconditional s 11(2)(a) ban is not made dependent on a discretionary direction. Exact-head CI passed [51421322164](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+### Section 13(2) — operational State fee-bearing trigger — 23 December 2026
+
+Expanded the earlier scheme-level coverage model. `Section13ServiceFeeAssistanceFacts` now identifies the beneficiary class (complainant or respondent), whether the service is a service under the Act, whether that beneficiary lacks means, and whether the State bears the service fee. The operative rule requires State bearing when (and only when) both statutory trigger facts are established. A scheme-to-beneficiary join ensures the complainant and respondent coverage limbs are not conflated. Positive and negative Lean regressions cover the trigger, each absent-trigger case, and the respondent branch. This does not invent a monetary threshold or a means-test procedure absent from the subsection. Code commits: 777d5dcc4337993a4f35e73bde1c86edd86ec22d and f05ddff00c4e96103507fb944b1d77cffba8d299. Exact-head CI verification is pending; do not treat the increment as verified until the workflow completes.
