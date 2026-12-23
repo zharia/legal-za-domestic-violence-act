@@ -297,3 +297,18 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Source:** `source/section-1-weapon-definition-section-9-consumer-link.md`, read with `source/section-9-exact-gazette-collation.md` and the section 1 omission/definition collation.
 
 **Disposition:** resolved narrowly at the model/traceability level; not a closure of A5, E2 or the general Firearms Control Act interface. Exact-head Lean CI passed in [run 51359391528](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51359391528) for regression commit `740fe15b37cf8b8bde154da9e3bf03579b4a4d96`, including pinned Lean 4.19.0 installation, whitespace and proof-hole checks, the full formalisation build and executable model inventory. The technical-verification subtask is therefore closed; the substantive gap is resolved narrowly. This does not close A5 or the wider external-law interface.
+
+
+## U-064 — Section 1 communication definitions / section 7(1)(gA) consumer correspondence (23 December 2026)
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), “electronic communication” and “communication”; s 7(1)(gA), substituted by Act 14 of 2021 ss 2 and 13(a), GG 45824; effective 14 April 2023.
+
+**Prior gap:** the s 1 definitions represented electronic and general communication as distinct concepts, and the s 7 prohibition catalogue represented a specified-communication prohibition, but no explicit link required the correct definition branch to be consumed by that prohibition.
+
+**Implemented:** `Section7CommunicationEvidence` is a disjoint evidence sum for electronic communication and non-electronic communication. `Section7CommunicationDefinitionLink` requires the s 7(1)(gA) prohibition, an order-specified communication, same-item identity and satisfaction of the selected s 1 definition. Regressions cover both positive branches and the order-specification, identity, object-classification and wrong-prohibition negatives.
+
+**Source:** `source/section-1-communication-definition-section-7-consumer-link.md`, read with the exact s 1 definition collation and `source/section-7-exact-gazette-collation.md`.
+
+**Disposition:** resolved narrowly at model/traceability level. Exact-head CI is pending; do not mark technically verified until the regression head's workflow passes. This does not close A5, A1/A2/A3 or the ECA interface.
