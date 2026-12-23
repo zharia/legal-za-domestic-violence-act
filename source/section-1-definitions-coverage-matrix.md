@@ -83,3 +83,6 @@ The section 1 “residence” definition now has an operative `IsDvaResidence` p
 
 
 **Section 4A residence consumer increment (23 Dec 2026):** the joint-residence application route now requires a qualifying `IsDvaResidence` and a matching relation for the same complainant/respondent; the court's s 4A(5)–(6) notice route binds typed residence evidence to the same sworn-information assessment record. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. The s 3A and s 1 domestic-relationship residence consumers remain open. Exact-head CI pending.
+
+
+**Section 3A private-residence consumer increment (23 Dec 2026):** added a typed evidence link requiring the place to satisfy the section 1 “residence” definition, separately establish private-residence character, and locate the potential information-holder at that same place. This deliberately does not equate every defined residence with a private residence. Positive, absent-evidence and non-private-place regressions are included. See `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. CI pending; A5 remains partial.
