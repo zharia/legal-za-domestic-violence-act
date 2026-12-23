@@ -8620,6 +8620,33 @@ example (e : Section18BInstrumentEvidence)
   section18b_gazette_alone_does_not_establish_lifecycle e h
 
 
+/-- Consultation records are assessed separately; aggregate consultation
+flags and post-issuance audit review are not silently promoted into
+additional statutory lifecycle conditions. -/
+def section18bTestLifecycleWithoutAuditReview : Section18BInstrumentEvidence :=
+  { healthDirectorGeneralIssued := True
+    socialDevelopmentDirectorGeneralIssued := True
+    basicEducationDirectorGeneralIssued := True
+    higherEducationAndTrainingDirectorGeneralIssued := True
+    communicationsAndDigitalTechnologiesDirectorGeneralIssued := True
+    allRequiredCabinetConsultationsCompleted := False
+    justiceDirectorGeneralConsulted := False
+    nationalDirectorPublicProsecutionsConsulted := False
+    sapsNationalCommissionerConsulted := False
+    publishedInGovernmentGazette := True
+    submittedToParliamentBeforeTakingEffect := True
+    effectiveDateEstablished := True
+    laterAmendmentOrWithdrawalChecked := False }
+
+example : Section18BInstrumentLifecycleEstablished
+    section18bTestLifecycleWithoutAuditReview := by
+  decide
+
+example : ¬ Section18BPostIssuanceAuditReviewed
+    section18bTestLifecycleWithoutAuditReview := by
+  decide
+
+
 /- Section 18B(1): consultation coverage is identity-bearing and covers
 the seven Cabinet portfolios plus the three separately named offices. -/
 
