@@ -1014,7 +1014,6 @@ def Section16VersionedExternalProcedureInterface
 theorem section16_original_version_references_supreme_court_act
     (f : Section16VersionedAppealReviewFacts)
     (hDate : f.date = ⟨2023,4,13⟩)
-    (hProceeding : f.proceedingUnderDomesticViolenceAct)
     (hMagistrates : f.magistratesCourtsActAppealReviewProvisionsApply)
     (hSupreme : f.supremeCourtAct1959AppealReviewProvisionsApply) :
     Section16VersionedExternalProcedureInterface f := by
@@ -1028,7 +1027,6 @@ theorem section16_original_version_references_supreme_court_act
 theorem section16_amended_version_references_superior_courts_act
     (f : Section16VersionedAppealReviewFacts)
     (hDate : f.date = ⟨2023,4,14⟩)
-    (hProceeding : f.proceedingUnderDomesticViolenceAct)
     (hMagistrates : f.magistratesCourtsActAppealReviewProvisionsApply)
     (hSuperior : f.superiorCourtsAct2013AppealReviewProvisionsApply) :
     Section16VersionedExternalProcedureInterface f := by
