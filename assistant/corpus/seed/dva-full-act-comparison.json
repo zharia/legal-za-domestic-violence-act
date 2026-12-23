@@ -304,6 +304,36 @@
       "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
       "locator": "DVA section 13(2), original Act 116 of 1998, GG 19537, printed folio 18; retained by Act 14 of 2021 section 19.",
       "notes": "The bounded retained-text collation compares the complete subsection with the original Gazette facsimile and finds no discrepancy. Act 14 of 2021 section 19 substitutes only subsection (1), leaving subsection (2) unchanged. The effective interval is anchored to the principal Act's commencement under Proclamation 97."
+    },
+    {
+      "id": "DVA-AA-14-2021-S17",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 17 substitution of DVA section 11(2)",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 17",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=26",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-11-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 17 substitutes DVA section 11(2) only; GG 45824, printed folio 52.",
+      "notes": "The bounded collation checks the complete replacement wording of subsection 11(2) against the official Gazette text and current transcription, including the identity-publication prohibition, the court's interests-of-justice direction and the bona fide law-report proviso. Subsection 11(1) is retained and separately linked to the original Act. The collation relies on existing page-image coverage and does not claim fresh image inspection. Commencement is separately established by Proclamation R.117."
+    },
+    {
+      "id": "DVA-116-1998-S11-1",
+      "instrument_title": "Domestic Violence Act 116 of 1998 — retained subsection 11(1)",
+      "instrument_type": "principal_act",
+      "instrument_number": "116 of 1998, section 11(1)",
+      "published_on": "1998-12-02",
+      "gazette": "Government Gazette 19537",
+      "official_url": "https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf#page=16",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "locator": "DVA section 11(1)(a)–(b), original Act 116 of 1998, GG 19537, printed folio 16; retained by Act 14 of 2021 section 17.",
+      "notes": "The bounded retained-text collation compares subsection 11(1)(a)–(b) with the original Gazette and finds no discrepancy. Act 14 of 2021 section 17 amends subsection 11(2), not subsection 11(1). The effective interval is anchored to the principal Act's commencement under Proclamation 97."
     }
   ],
   "provisions": [
@@ -1011,42 +1041,6 @@
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
       "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 9. Seizure of weapons",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s11-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s11",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "11. Attendance of proceedings and prohibition of publication of certain information"
-      ],
-      "heading": "11. Attendance of proceedings and prohibition of publication of certain information",
-      "provision_kind": "section",
-      "text": "(1)  \n(a)   No person may be present during any proceedings in terms of this Act except—  \n\n(a)    officers of the court;  \n\n(b)    the parties to the proceedings;  \n\n(c)    any person bringing an application on behalf of the complainant in terms of section  \n4(3);  \n\n(d)    any legal representative representing any party to the proceedings;  \n\n(e)    witnesses;  \n\n(f)    not more than three persons for the purpose of providing support to the complainant;  \n\n(g)    not more than three persons for the purpose of providing support to the respondent;  \nand  \n\n(h)    any other person whom the court permits to be present:  \n\nProvided that the court may, if it is satisfied that it is in the interests of justice, exclude any  \nperson from attending any part of the proceedings.  \n\n(b)   Nothing in this subsection limits any other power of the court to hear proceedings in camera  \nor to exclude any person from attending such proceedings.  \n\n(2)  \n(a)   No person may publish in any manner any information which might, directly or indirectly,  \nreveal the identity of any party to the proceedings.  \n\n(b)   The court, if it is satisfied that it is in the interests of justice, may direct that any information  \nrelating to proceedings held in terms of this Act may not be published: Provided that no  \ndirection in terms of this subsection applies in respect of the publication of a bona fide law  \nreport which does not mention the names or reveal the identities of the parties to the  \nproceedings or of any witness at such proceedings.  \n> [S 11(2) substituted by s 17 of Act 14 of 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 11. Attendance of proceedings and prohibition of publication of certain information",
       "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
       "legal_operation": {
         "operation": "consolidated_comparison",
@@ -1821,6 +1815,84 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s11-2-v2023-04-14",
+      "logical_id": "DVA-116-1998-s11",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "11. Attendance of proceedings and prohibition of publication of certain information",
+        "11(2)"
+      ],
+      "heading": "11(2). Prohibition of publication of certain information",
+      "provision_kind": "subsection",
+      "text": "(2)  \n(a)   No person may publish in any manner any information which might, directly or indirectly,  \nreveal the identity of any party to the proceedings.  \n\n(b)   The court, if it is satisfied that it is in the interests of justice, may direct that any information  \nrelating to proceedings held in terms of this Act may not be published: Provided that no  \ndirection in terms of this subsection applies in respect of the publication of a bona fide law  \nreport which does not mention the names or reveal the identities of the parties to the  \nproceedings or of any witness at such proceedings.",
+      "source_ids": [
+        "DVA-AA-14-2021-S17",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 section 17 substitutes DVA section 11(2) only; GG 45824, printed folio 52; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419. Subsection (1) is separately represented as retained text.",
+      "repository_evidence_path": "source/section-11-exact-gazette-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S17",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This record contains only subsection 11(2), substituted by Act 14 of 2021 section 17 with effect from 14 April 2023. Subsection 11(1) is separately represented as retained original text. The bounded Gazette collation relies on existing page-image coverage and does not claim fresh image inspection, later amendment history or current force."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record contains only subsection 11(2); subsection 11(1) is separately represented as retained text from the original Act.",
+        "The bounded Gazette text collation relies on existing page-image coverage and does not claim fresh page-image inspection.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
+    },
+    {
+      "id": "DVA-116-1998-s11-1-v1999-12-15",
+      "logical_id": "DVA-116-1998-s11-1",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "11. Attendance of proceedings and prohibition of publication of certain information",
+        "11(1)"
+      ],
+      "heading": "11(1). Attendance of proceedings",
+      "provision_kind": "subsection",
+      "text": "(1)  \n(a)   No person may be present during any proceedings in terms of this Act except—  \n\n(a)    officers of the court;  \n\n(b)    the parties to the proceedings;  \n\n(c)    any person bringing an application on behalf of the complainant in terms of section  \n4(3);  \n\n(d)    any legal representative representing any party to the proceedings;  \n\n(e)    witnesses;  \n\n(f)    not more than three persons for the purpose of providing support to the complainant;  \n\n(g)    not more than three persons for the purpose of providing support to the respondent;  \nand  \n\n(h)    any other person whom the court permits to be present:  \n\nProvided that the court may, if it is satisfied that it is in the interests of justice, exclude any  \nperson from attending any part of the proceedings.  \n\n(b)   Nothing in this subsection limits any other power of the court to hear proceedings in camera  \nor to exclude any person from attending such proceedings.",
+      "source_ids": [
+        "DVA-116-1998-S11-1",
+        "DVA-PROC-97",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Original DVA section 11(1)(a)–(b), GG 19537, printed folio 16; retained by Act 14 of 2021 section 17, which substitutes only subsection (2); original Act commenced 15 December 1999 under Proclamation 97.",
+      "repository_evidence_path": "source/sections-10-to-14-retained-text-collation.md",
+      "legal_operation": {
+        "operation": "original_enactment",
+        "authority_source_id": "DVA-116-1998-S11-1",
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "1999-12-15",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "Subsection 11(1) is text-checked against the original Gazette and was left outside the Act 14 of 2021 section 17 amendment. Its original commencement date is 15 December 1999 under Proclamation 97. The five-amending-Act review found no later amendment to this subsection; continuing force is not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "The retained-text collation compares the complete subsection against the original Gazette and finds no discrepancy; Act 14 of 2021 section 17 amended subsection (2), not subsection (1).",
+        "The amendment-history statement is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2003,6 +2075,24 @@
       "authority_source_id": "DVA-PROC-97",
       "enacted_source_id": "DVA-116-1998-S13-2",
       "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 13(2), into force on 15 December 1999."
+    },
+    {
+      "id": "DVA-EVENT-S11-2-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s11-2-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S17",
+      "description": "Proclamation R.117 of 2023 brought the section 17 substitution of DVA section 11(2) into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S11-1-COMMENCE-1999-12-15",
+      "provision_id": "DVA-116-1998-s11-1-v1999-12-15",
+      "event_type": "commencement",
+      "effective_on": "1999-12-15",
+      "authority_source_id": "DVA-PROC-97",
+      "enacted_source_id": "DVA-116-1998-S11-1",
+      "description": "Proclamation 97 of 1999 brought the original Domestic Violence Act 116 of 1998, including section 11(1), into force on 15 December 1999."
     }
   ]
 }
