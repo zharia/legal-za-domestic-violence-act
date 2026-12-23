@@ -1,4 +1,5 @@
 import DomesticViolence.Sanctions
+import DomesticViolence.Definitions
 
 namespace DomesticViolenceAct
 
@@ -615,6 +616,122 @@ theorem compliant_saps_response_preserves_each_required_step
     r.medicalTreatmentAssistanceOrArrangementsMade ∧
     r.availableEvidenceInvestigated := h
 
+
+
+/-- Section 5B(9): the reasonable compensation tariff notice must be
+attributable to the section 1 Minister. The R.3281 schedule is kept as the
+dated instrument payload; reasonableness remains an explicit assessment
+rather than being inferred merely from the gazetted amounts. -/
+structure Section5BMinisterialTariffDefinitionLink where
+  qualification : MinisterQualification
+  ministerIdentity : Nat
+  noticeIssuerIdentity : Nat
+  noticeDate : ResponsibilityDate
+  ministerialPortfolio : DomesticViolenceActMinister
+  noticePublishedInGazette : Prop
+  tariffsAreReasonable : Prop
+  schedule : List ECSPTariffEntry
+
+def Section5BMinisterialTariffDefinitionLinked
+    (link : Section5BMinisterialTariffDefinitionLink) : Prop :=
+  IsDvaMinister link.qualification ∧
+    link.ministerialPortfolio = ministerResponsibleOn link.noticeDate ∧
+    link.ministerIdentity = link.noticeIssuerIdentity ∧
+    link.noticePublishedInGazette ∧
+    link.tariffsAreReasonable ∧
+    link.schedule = ecspTariffSchedule
+
+theorem section5b_tariff_notice_requires_statutory_minister
+    (link : Section5BMinisterialTariffDefinitionLink)
+    (h : Section5BMinisterialTariffDefinitionLinked link) :
+    IsDvaMinister link.qualification :=
+  h.1
+
+theorem section5b_tariff_notice_requires_same_minister_identity
+    (link : Section5BMinisterialTariffDefinitionLink)
+    (h : Section5BMinisterialTariffDefinitionLinked link) :
+    link.ministerIdentity = link.noticeIssuerIdentity :=
+  h.2.2.1
+
+/-- Section 9(3)(b)(i): the amount used for the low-value forfeiture ground
+must be the amount determined by the section 1 Minister in the Gazette.
+The court's strict-below assessment and independent forfeiture grounds remain
+separate in Sanctions.lean. -/
+structure Section9MinisterWeaponValueDefinitionLink where
+  qualification : MinisterQualification
+  ministerIdentity : Nat
+  determinationIssuerIdentity : Nat
+  determinationDate : ResponsibilityDate
+  ministerialPortfolio : DomesticViolenceActMinister
+  determinationPublishedInGazette : Prop
+  determination : WeaponValueDetermination
+
+def Section9MinisterWeaponValueDefinitionLinked
+    (link : Section9MinisterWeaponValueDefinitionLink) : Prop :=
+  IsDvaMinister link.qualification ∧
+    link.ministerialPortfolio = ministerResponsibleOn link.determinationDate ∧
+    link.ministerIdentity = link.determinationIssuerIdentity ∧
+    link.determinationPublishedInGazette ∧
+    link.determination = r3283WeaponValueDetermination
+
+theorem section9_weapon_value_determination_requires_statutory_minister
+    (link : Section9MinisterWeaponValueDefinitionLink)
+    (h : Section9MinisterWeaponValueDefinitionLinked link) :
+    IsDvaMinister link.qualification :=
+  h.1
+
+theorem section9_weapon_value_determination_requires_same_minister_identity
+    (link : Section9MinisterWeaponValueDefinitionLink)
+    (h : Section9MinisterWeaponValueDefinitionLinked link) :
+    link.ministerIdentity = link.determinationIssuerIdentity :=
+  h.2.2.1
+
+/-- The section 19(1) regulation-making power is discretionary. This fact
+record identifies the statutory matter and maker only when regulations are
+actually made under that subsection; the linked predicate does not require
+the Minister to exercise the power. The separate s 19(2) submission and
+finance-consultation conditions are not collapsed into this actor link. -/
+inductive Section19RegulationMatter
+  | prescribedForm
+  | stateFinancialAssistance
+  | legalAid
+  | otherMatterRequiredToBePrescribed
+  | otherNecessaryOrExpedientMatter
+  deriving DecidableEq, Repr
+
+structure Section19RegulationMakingFacts where
+  regulationMadeUnderSection19_1 : Prop
+  regulationMakerIdentity : Option Nat
+  regulationDate : ResponsibilityDate
+  ministerialPortfolio : DomesticViolenceActMinister
+  matter : Section19RegulationMatter
+
+structure Section19MinisterRegulationDefinitionLink where
+  qualification : MinisterQualification
+  qualificationIdentity : Nat
+  facts : Section19RegulationMakingFacts
+
+def Section19MinisterRegulationDefinitionLinked
+    (link : Section19MinisterRegulationDefinitionLink) : Prop :=
+  link.facts.regulationMadeUnderSection19_1 →
+    (link.facts.regulationMakerIdentity = some link.qualificationIdentity ∧
+      IsDvaMinister link.qualification ∧
+      link.facts.ministerialPortfolio =
+        ministerResponsibleOn link.facts.regulationDate)
+
+theorem section19_regulation_making_requires_statutory_minister
+    (link : Section19MinisterRegulationDefinitionLink)
+    (h : Section19MinisterRegulationDefinitionLinked link)
+    (hMade : link.facts.regulationMadeUnderSection19_1) :
+    IsDvaMinister link.qualification :=
+  (h hMade).2.1
+
+theorem section19_regulation_making_requires_same_minister_identity
+    (link : Section19MinisterRegulationDefinitionLink)
+    (h : Section19MinisterRegulationDefinitionLinked link)
+    (hMade : link.facts.regulationMadeUnderSection19_1) :
+    link.facts.regulationMakerIdentity = some link.qualificationIdentity :=
+  (h hMade).1
 
 /-- Fully enumerated R.3281 tariff rows. The complainant is initially
 liable under s 5B(10)(a); this is distinct from the court's later power to
