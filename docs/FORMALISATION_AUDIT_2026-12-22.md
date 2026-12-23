@@ -526,3 +526,12 @@ Corrected a material Gazette locator error repeated across the source manifest, 
 ### A1 section 1 integration increment — current 52-definition sequence (23 December 2026)
 
 Completed the integrated sequence check for DVA s 1(1). The current working text contains 52 unique definition headings, with no missing or duplicate heading, and the order matches Act 14/2021 s 2, including the Gazette's non-strictly-alphabetical ordering and page-break continuations. The introductory subsection lead-in was checked. This integrates the existing 24/24 original-identity and 31/31 new-definition exact-text collation records; it does not overstate the work as a fresh line-by-line redline of every definition. New evidence: `source/section-1-current-definition-sequence-reconciliation.md`. No Lean code changed. A1 remains open for the full Act-wide retained-text redline, discrepancy closure and independent legal review.
+
+
+### A1 source-collation closure — sections 2 and 3 (23 December 2026)
+
+Reconciled the historical s 2–3 audit against the dedicated exact-collation records. Section 2's original wording and paragraph (c)-only substitution are compared with the current text; s 3's original provision, full Act 14/2021 replacement and current transcription are compared, including the distinct discretionary/mandatory arrest routes and non-SAPS assistance duties. Original printed folio 6 and Act 14 printed pp. 18, 20 and 22 image checks are recorded. The two s 3 transcription defects were corrected. The bounded textual collation for ss 2–3 is closed; this is not A1 closure or independent legal review. The historical audit's earlier “full s 2–3 redline remains open” statement is superseded.
+
+### CI hygiene increment — unused proof binders (23 December 2026)
+
+The latest exact-head workflow [51291084219](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51291084219) passed all configured checks and executable inventory, but emitted two unused-variable warnings. Removed the unused `hFailure` binder from the R.3282 clerk-qualification projection theorem and the unused provider-qualification binder from the section 5B negative regression. These are proof-interface/test hygiene changes only; no predicate or statutory condition was weakened. Exact-head CI is required before treating the warning cleanup as verified.
