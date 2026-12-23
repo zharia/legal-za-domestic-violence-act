@@ -74,6 +74,7 @@ def main() -> int:
     require(dataset_schema.get("properties", {}).get("questions", {}).get("maxItems") == 400,
             "question schema maxItems must be 400")
 
+    specs = case_specs.get("case_specifications", [])
     cases = rubric.get("cases", [])
     profiles = rubric.get("profiles", [])
     case_ids = [case.get("question_id") for case in cases]
