@@ -1280,3 +1280,18 @@ Corrected the canonical model. `FunctionaryQualification` now carries optional t
 Source: `source/section-1-functionary-canonical-typed-route-evidence.md`.
 
 **Status:** canonical enforcement and no-bypass regressions verified. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`, including the full executable model inventory. This closes the canonical direct-route bypass only; A5 remains partial pending wider definition-use reconciliation, historical/included enactment versions and A1/A2/A3 dependencies.
+
+
+### A5 — Section 1 emergency monetary relief definition → section 7(4) consumer
+
+DVA anchors: s 1(1), “emergency monetary relief”, substituted by Act 14 of 2021 s 2, GG 45824 printed folios 10–11; s 7(4), original Act 116 of 1998, GG 19537 printed folio 10. The definition substitution commenced 14 April 2023 under Proclamation R.117 of 2023. Section 7(4) was not amended by Act 14/2021 s 13.
+
+The existing QualifiesAsEmergencyMonetaryRelief predicate distinguished compensation and maintenance, and Section7EmergencyReliefPermitted preserved the court's discretion and s 7(4)'s financial-needs/resources and civil-judgment conditions. The consumer record did not, however, require an ordered relief item to satisfy either defined category.
+
+Added Section7EmergencyReliefDefinitionLink / Section7EmergencyReliefDefinitionLinkedCompliant in ProtectionOrders.lean. When relief is ordered, the link requires a typed compensation or maintenance category satisfying the corresponding s 1 predicate. When no relief is ordered, the evidence requirement is inactive; the model does not convert the discretionary power into a duty.
+
+Regressions accept both branches; reject compensation without domestic-violence causation; reject maintenance without respondent duty of care; reject an order without qualifying typed evidence; and accept the no-order boundary without relief evidence. The independent s 7(4) financial-consideration and civil-judgment conditions remain conjunctive when an order is made.
+
+Source: source/section-1-electronic-disclosure-emergency-relief-audit.md, read with the exact Gazette collation source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md and source/section-7-exact-gazette-collation.md.
+
+Status: implementation and regressions added; exact-head CI pending. A5 remains partial pending the wider 52-term definition-use reconciliation, historical/included enactment versions, external dependency intervals and A1/A2/A3 source dependencies.

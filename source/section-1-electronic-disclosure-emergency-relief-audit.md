@@ -46,3 +46,14 @@ This is a bounded s 1 → s 5B cross-reference, not an exhaustive audit of every
 
 
 **Verification:** exact verification-head CI passed in [run 50563883891](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50563883891) for commit `ff9be56aa3a68c422e22368ecca80f487f4e636a`. The run includes the linked WholeAct implementation from `5427cb0d6b0c49a3967721745bbd4b64bd66581d`; whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory passed.
+
+
+## Section 7(4) consumption of the defined emergency monetary relief — 23 December 2026
+
+The DVA s 1(1) definition of “emergency monetary relief” is now connected to the s 7(4) order through Section7EmergencyReliefDefinitionLink in DomesticViolence/ProtectionOrders.lean. When the court orders relief, the linked record must identify and satisfy one of the two statutory alternatives: (a) compensation for a listed monetary loss suffered before or at issue of the protection order and resulting from domestic violence; or (b) maintenance for a child, person with a disability or older person in the complainant's care, where the respondent owes a duty of care, pending finalisation of Maintenance Act proceedings.
+
+The link preserves the separate s 7(4) conditions that both parties' financial needs/resources are considered and that the order has the effect of a civil judgment of a magistrates' court. It does not compel the court to order relief: where no order is made, the typed relief evidence is not required. Regressions accept both defined branches, reject compensation without the domestic-violence causation condition, reject maintenance without the respondent's duty of care, reject an ordered relief record without a qualifying typed category, and preserve the no-order boundary.
+
+Sources: DVA s 1(1), “emergency monetary relief”, substituted by Act 14 of 2021 s 2, GG 45824 printed folios 10–11, effective 14 April 2023 under Proclamation R.117 of 2023; DVA s 7(4), original Act 116 of 1998, GG 19537, printed folio 10. The s 1 exact Gazette collation is recorded in source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; the bounded s 7 amendment collation records that subsection (4) was not amended by Act 14/2021 s 13.
+
+This is a definition-to-consumer link only. It does not determine quantum, evidential sufficiency, the merits of a court's discretion, actual maintenance liability, or the currency of the Maintenance Act. Those remain evidence/legal inputs and the separately tracked external-version dependency. A5 remains partial.

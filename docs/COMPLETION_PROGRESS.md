@@ -4722,3 +4722,16 @@ The combined source, traceability, checklist, unresolved-issue and README record
 **Source:** `source/section-1-functionary-canonical-typed-route-evidence.md`.
 
 **Boundary:** typed qualifications remain evidence inputs and do not prove real-world registration, employment, appointment, activity, care or contact. This closes the canonical direct-route bypass only; A5, the wider 52-term reconciliation, incorporated-enactment versions, historical definitions and A1/A2/A3 remain open.
+
+
+## A5 — Emergency monetary relief definition consumed by section 7(4) — 23 December 2026
+
+The section 1 definition was already formalised as the disjoint compensation and maintenance alternatives, with the expanded pre-/at-issue compensation timing, seven statutory loss heads, domestic-violence causation, specified maintenance beneficiaries, complainant-care relationship, respondent duty of care and pending Maintenance Act proceedings. Section 7(4) separately modelled the court's discretion, consideration of both parties' financial needs/resources and the civil-judgment effect. The missing connection was that an ordered relief item did not have to satisfy either defined s 1 category.
+
+Added Section7EmergencyReliefDefinitionLink and Section7EmergencyReliefDefinitionLinkedCompliant in ProtectionOrders.lean. When relief is ordered, the link requires optional typed evidence to contain a qualifying compensation or maintenance kind. No evidence is required when the court does not order relief, preserving the statutory discretion and no-order boundary.
+
+Regressions: positive compensation and maintenance cases; negative compensation causation case; negative maintenance duty-of-care case; rejection of an order without a typed category; and acceptance of the no-order case with no relief evidence. The existing s 7(4) financial-needs/resources and civil-judgment requirements remain intact.
+
+Primary sources: Act 14 of 2021 s 2, GG 45824 printed folios 10–11 (definition substitution); original Act 116 of 1998 s 7(4), GG 19537 printed folio 10; Proclamation R.117 of 2023, effective 14 April 2023. Section 7(4) was not amended by Act 14/2021 s 13.
+
+Code commit: pending. Exact-head CI: pending. A5 remains partial; this increment closes one defined-term consumer connection only.

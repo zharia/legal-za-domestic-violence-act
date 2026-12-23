@@ -13409,4 +13409,79 @@ example :
         otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
   simp [IsFunctionary]
 
+/-! ## Section 1 emergency monetary relief consumed by section 7(4) -/
+
+example : Section7EmergencyReliefDefinitionLinkedCompliant
+    { facts :=
+        { reliefOrdered := True
+          financialNeedsAndResourcesOfBothConsidered := True
+          hasEffectAsCivilJudgmentOfMagistratesCourt := True }
+      reliefKind := some (.compensation
+        { lossKind := .medicalOpticalDentalAndRelatedExpenses
+          lossSufferedBeforeOrAtProtectionOrderIssue := True
+          lossResultedFromDomesticViolence := True }) } := by
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyCompensation]
+
+example : Section7EmergencyReliefDefinitionLinkedCompliant
+    { facts :=
+        { reliefOrdered := True
+          financialNeedsAndResourcesOfBothConsidered := True
+          hasEffectAsCivilJudgmentOfMagistratesCourt := True }
+      reliefKind := some (.maintenance
+        { beneficiary := .child
+          beneficiaryInComplainantCare := True
+          respondentHasDutyOfCare := True
+          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True }) } := by
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance]
+
+example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
+    { facts :=
+        { reliefOrdered := True
+          financialNeedsAndResourcesOfBothConsidered := True
+          hasEffectAsCivilJudgmentOfMagistratesCourt := True }
+      reliefKind := some (.compensation
+        { lossKind := .lossOfEarnings
+          lossSufferedBeforeOrAtProtectionOrderIssue := True
+          lossResultedFromDomesticViolence := False }) } := by
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyCompensation]
+
+example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
+    { facts :=
+        { reliefOrdered := True
+          financialNeedsAndResourcesOfBothConsidered := True
+          hasEffectAsCivilJudgmentOfMagistratesCourt := True }
+      reliefKind := some (.maintenance
+        { beneficiary := .olderPerson
+          beneficiaryInComplainantCare := True
+          respondentHasDutyOfCare := False
+          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True }) } := by
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance]
+
+example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
+    { facts :=
+        { reliefOrdered := True
+          financialNeedsAndResourcesOfBothConsidered := True
+          hasEffectAsCivilJudgmentOfMagistratesCourt := True }
+      reliefKind := none } := by
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted]
+
+example : Section7EmergencyReliefDefinitionLinkedCompliant
+    { facts :=
+        { reliefOrdered := False
+          financialNeedsAndResourcesOfBothConsidered := False
+          hasEffectAsCivilJudgmentOfMagistratesCourt := False }
+      reliefKind := none } := by
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted]
+
+
 end DomesticViolenceAct

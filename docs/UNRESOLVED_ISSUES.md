@@ -377,3 +377,20 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Implemented:** `FunctionaryQualification` now carries optional typed evidence for all four direct routes. `IsFunctionary` requires the relevant route flag, a matching embedded evidence value and satisfaction of the corresponding section 1 predicate. Existing generic consumers inherit this condition. Route-specific wrappers require equality with the embedded evidence. Four negative regressions reject unsupported bare flags. Source: `source/section-1-functionary-canonical-typed-route-evidence.md`.
 
 **Disposition:** resolved narrowly at canonical model/consumer level. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`, including the full executable model inventory. This closes only the bypass for the four direct occupational/care routes. It does not close A5, external-enactment version work or A1/A2/A3.
+
+
+## U-070 — Emergency monetary relief definition not consumed by section 7(4) — OPEN IMPLEMENTATION / VERIFICATION PENDING (23 December 2026)
+
+Severity: Medium  
+Category: A5 definition-to-use traceability  
+Anchors: DVA s 1(1), “emergency monetary relief”, substituted by Act 14 of 2021 s 2, GG 45824 printed folios 10–11; s 7(4), original Act 116 of 1998, GG 19537 printed folio 10; commencement of the substituted definition 14 April 2023 under Proclamation R.117 of 2023.
+
+Prior gap: QualifiesAsEmergencyMonetaryRelief represented the two statutory branches, and Section7EmergencyReliefPermitted represented the s 7(4) discretion and order effects, but the section 7 consumer did not require an ordered relief item to satisfy the section 1 definition.
+
+Implementation added: Section7EmergencyReliefDefinitionLink requires a qualifying typed compensation or maintenance category whenever relief is ordered. The no-order route requires no relief-kind evidence, preserving discretion. The existing financial-needs/resources and civil-judgment conditions remain required for an order.
+
+Regressions added: both positive branches; compensation causation failure; maintenance duty-of-care failure; missing category evidence when relief is ordered; and no-order/no-evidence boundary.
+
+Source records: source/section-1-electronic-disclosure-emergency-relief-audit.md; source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md.
+
+Disposition: implementation drafted; exact-head Lean CI not yet run. Do not treat as resolved until the full pinned Lean workflow and executable inventory pass on the exact code head. The Maintenance Act remains an external evidence/version dependency; no general Maintenance Act formalisation is implied.

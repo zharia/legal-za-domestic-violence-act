@@ -183,6 +183,29 @@ def Section7EmergencyReliefPermitted (f : Section7EmergencyReliefFacts) : Prop :
     (f.financialNeedsAndResourcesOfBothConsidered ∧
       f.hasEffectAsCivilJudgmentOfMagistratesCourt)
 
+/-- Section 1 definition-to-consumer link for section 7(4). An order for
+emergency monetary relief must instantiate one of the two statutory
+definition branches; the court's power remains discretionary, and no
+qualification evidence is demanded when no relief is ordered. -/
+structure Section7EmergencyReliefDefinitionLink where
+  facts : Section7EmergencyReliefFacts
+  reliefKind : Option EmergencyMonetaryReliefKind
+
+def Section7EmergencyReliefDefinitionLinkedCompliant
+    (link : Section7EmergencyReliefDefinitionLink) : Prop :=
+  Section7EmergencyReliefPermitted link.facts ∧
+    (link.facts.reliefOrdered →
+      ∃ kind, link.reliefKind = some kind ∧
+        QualifiesAsEmergencyMonetaryRelief kind)
+
+theorem section7_emergency_relief_requires_defined_category
+    (link : Section7EmergencyReliefDefinitionLink)
+    (h : Section7EmergencyReliefDefinitionLinkedCompliant link)
+    (hOrdered : link.facts.reliefOrdered) :
+    ∃ kind, link.reliefKind = some kind ∧
+      QualifiesAsEmergencyMonetaryRelief kind :=
+  h.2 hOrdered
+
 /-- Section 7(4A): substance-abuse enquiry referral is available only on
 evidence at a section 6 hearing supporting the statutory probability
 assessment. -/

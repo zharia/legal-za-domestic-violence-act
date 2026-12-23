@@ -1763,3 +1763,12 @@ The care-giver definition is now carried by typed `CareGiverQualification` / `Is
 ## Canonical section 1 functionary routes — typed evidence enforced by IsFunctionary — 23 December 2026
 
 Adversarial review found that the first medical-practitioner, social-worker, educator and care-giver consumer wrappers were optional: the original `IsFunctionary` predicate still accepted those four route flags as bare propositions. The canonical model has now been corrected. `FunctionaryQualification` carries optional typed evidence for all four routes, and `IsFunctionary` requires the asserted route flag, a matching embedded evidence value and satisfaction of the corresponding s 1 predicate. The existing section 2A, section 4(3) and regulation 4 consumers therefore cannot bypass the typed qualification by using their original generic link. Route-specific wrappers additionally require equality with the embedded evidence. Four explicit negative regressions reject each bare route flag without typed evidence. The NHA / DG Health, public-health-employment / DG Health and Ministerial Gazette routes remain separate. Source: `source/section-1-functionary-canonical-typed-route-evidence.md`. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`, including pinned Lean 4.19.0, whitespace and proof-hole checks, Lake resolution, full build and executable model inventory. This closes the canonical direct-route bypass only; A5 remains partial.
+
+
+### Section 1 emergency monetary relief → section 7(4)
+
+| DVA source | Lean consumer | Source record | Verification |
+|---|---|---|---|
+| s 1(1), “emergency monetary relief”; s 7(4) | EmergencyMonetaryReliefKind, QualifiesAsEmergencyMonetaryRelief, Section7EmergencyReliefDefinitionLink and Section7EmergencyReliefDefinitionLinkedCompliant in Definitions.lean / ProtectionOrders.lean | source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md; source/section-7-exact-gazette-collation.md | Both compensation and maintenance branches are accepted only when ordered relief satisfies the defined qualification; missing/invalid category evidence is rejected; no-order discretion remains. Exact-head CI pending. |
+
+The link preserves s 7(4)'s independent financial-needs/resources consideration and civil-judgment effect conditions. It does not determine quantum or prove the underlying monetary loss, care relationship, duty of care or pending maintenance proceedings.
