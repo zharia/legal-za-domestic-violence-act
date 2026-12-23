@@ -787,3 +787,8 @@ The next section 8 corpus run confirmed that the final remaining assertion issue
 ### Section 8(6) browser assertion scope correction
 
 The first Chromium run exposed a test-scope error, not a corpus wording defect: the full detail panel includes a metadata note explaining that the Gazette says “lay a charge”, not “lay a criminal charge”. The negative assertion had searched that explanatory note as well as the enacted provision. It now inspects the dedicated `.provision-text` element only, so it tests the enacted wording rather than rejecting its own accurate metadata explanation.
+
+
+## Section 7 subsection-level version history — 23 December 2026
+
+Section 7 is now split into seven version units: the joint 2023 substitution of subsections (1)–(2); retained original subsections (3) and (4); the new 2023 subsection (4A); the 2023 substitution of subsection (5); retained original subsection (6); and the 2023 substitution of subsection (7). The amended operations commenced 14 April 2023 under Proclamation R.117; the retained units commenced 15 December 1999 under Proclamation 97. Source linkage uses the section-specific Act 14 s 13 Gazette collation and the bounded original-text collation for retained subsections. Added four provision-specific source records, seven commencement events, corpus tests, Chromium acceptance and exact-reference benchmark cases. The corpus now has 52 units; 35 have known effective-from dates and 17 remain unknown/not-applicable (one descriptive unit, s 6A, and 15 other substantive/structural units). The existing consolidated-comparison section 7 record has been replaced by these seven version records; no change was made to the legal source collation or formalisation workstreams.
