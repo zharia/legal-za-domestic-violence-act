@@ -66,10 +66,22 @@ test("missed court-date route does not replace the distinct respondent-notice ro
   assert.equal(answer.id, "respondent-received-protection-order-notice");
 });
 
-test("natural-language harassment question assembles the connected legal route", () => {
+test("natural-language harassment questions explain both routes without deciding the relationship", () => {
+  for (const question of [
+    "What do I do if someone is harassing me?",
+    "My neighbour is stalking me; what can I do?",
+    "A colleague keeps harassing me. What are my options?",
+  ]) {
+    const candidate = buildLegalGuidance(question, corpus);
+    assert.ok(candidate, question);
+    assert.equal(candidate.id, "harassment-protection");
+    assert.equal(candidate.sections.length, 4);
+    const fullText = [candidate.introduction, ...candidate.sections.flatMap(section => section.body), ...candidate.nextSteps].join(" ");
+    assert.match(fullText, /qualifying domestic relationship/i);
+    assert.match(fullText, /Protection from Harassment Act/i);
+    assert.match(fullText, /neighbour, colleague/i);
+  }
   const answer = buildLegalGuidance("What do I do if someone is harassing me?", corpus);
-  assert.ok(answer);
-  assert.equal(answer.sections.length, 4);
   assert.deepEqual(answer.evidence.map(item => item.logical_id), [
     "DVA-116-1998-s1", "DVA-116-1998-s2", "DVA-116-1998-s4",
     "DVA-116-1998-s5", "DVA-116-1998-s6", "DVA-116-1998-s7", "DVA-116-1998-s8"
@@ -193,6 +205,8 @@ test("protection-order application question recognises ordinary-language paraphr
     assert.match(answer.sections[1].body.join(" "), /ex parte/i);
     assert.match(answer.nextSteps.join(" "), /clerk of a court/i);
     assert.match(answer.introduction, /South African DVA terminology/i);
+    assert.match(answer.introduction, /does not establish that the Act applies/i);
+    assert.match(answer.introduction, /qualifying domestic relationship/i);
   }
 });
 
@@ -206,6 +220,8 @@ test("child-beneficiary application wording routes to the third-party and child 
     assert.equal(answer.id, "third-party-protection-application");
     assert.deepEqual(answer.evidence.map(item => item.logical_id), ["DVA-116-1998-s4"]);
     assert.match(answer.sections[1].body.join(" "), /without the consent or assistance of a parent/i);
+    assert.match(answer.introduction, /does not establish that the DVA applies/i);
+    assert.match(answer.introduction, /section 1 definitions/i);
   }
 });
 
