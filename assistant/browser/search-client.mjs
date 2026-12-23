@@ -168,7 +168,7 @@ export async function createSearchClient(corpus, index) {
       const limit = request.limit ?? 10;
       if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw new TypeError("limit must be an integer from 1 to 50");
       const asOf = request.as_of === undefined ? null : isoDate(request.as_of);
-      const queryTokens = [...new Set(tokenize(request.query))];
+      const terms = [...new Set(queryTokens(request.query))];
       const reference = sectionReference(request.query);
       const scores = new Map();
       const matched = new Map();
@@ -195,7 +195,7 @@ export async function createSearchClient(corpus, index) {
         field, [...lengths.values()].reduce((sum, item) => sum + item[field], 0) / Math.max(provisions.size, 1),
       ]));
       const documentFrequency = new Map();
-      for (const token of queryTokens) {
+      for (const token of terms) {
         for (const field of fields) {
           documentFrequency.set(token + "|" + field,
             (index.postings[token] ?? []).filter((posting) => posting.field === field).length);
@@ -224,13 +224,13 @@ export async function createSearchClient(corpus, index) {
           if (sectionLabel === reference) add(id, "path", 100, "exact-section-reference (+100.00)");
         }
       }
-      const phrase = queryTokens.join(" ");
+      const phrase = terms.join(" ");
       if (phrase) {
         for (const [id, provision] of provisions) {
           if (phrase === tokenize(provision.heading).join(" ")) add(id, "heading", 20, "exact-heading (+20.00)");
         }
       }
-      const warnings = [];
+      const warnings = [];\n      if (!terms.length && !reference) warnings.push("Your search contains only common words; add a meaningful topic, legal term or section number.");
       if (corpus.corpus_status !== "production") warnings.push("Experimental corpus: records are not cleared for production legal use.");
       if (corpus.legal_review_status !== "approved") warnings.push("Independent legal review is outstanding.");
       if (!corpus.currentness_certified) warnings.push("Corpus currentness is not certified.");
