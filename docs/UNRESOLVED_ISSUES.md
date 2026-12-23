@@ -202,13 +202,13 @@ The working consolidated text retained original s 18(5)(d)(i) and (ii) (complain
 
 Sources: Act 1 of 2011, GG 34298, Schedule 1 item 1(b), https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf ; `source/section-18-5d-gazette-substitution-correction.md`.
 
-## U-059 — Section 4A(4) to section 4A(6)–(11) same-clerk attribution (23 December 2026)
+## U-059 — Section 4A clerk continuity: model token versus real-world identity (23 December 2026)
 
 **Severity:** Medium  
-**Category:** Actor identity / cross-provision linkage
+**Category:** Actor identity / evidence provenance
 
-The section 4A(6)–(11) notice lifecycle now carries a stable clerk identity and `ClerkQualification`, and its Whole-Act link requires both values to match the lifecycle administration record. The s 1 appointed-clerk/assistant-clerk qualification is therefore no longer a detached proposition for this lifecycle.
+**Model-level status:** the identified gap between s 4A(4) processing and the s 4A(6)–(11) notice lifecycle has been addressed by `Section4AClerkContinuityLink` in `WholeAct.lean`. `Section4AProcessingFacts` now carries a clerk correlation token; the composite link requires the exact processing record to be the one consumed by `Section4ClerkDefinitionLink`, requires the same s 1 clerk qualification across the two links, and requires equality of the processing and notice-administration tokens. The mismatch theorem rejects unequal tokens.
 
-**Remaining boundary:** the current model does not yet establish that the same individual performed the earlier s 4A(4) submission/processing duty. `Section4ClerkDefinitionLink.section4AProcessing` remains a separate optional processing record without an actor identity. Extend that link only after preserving the distinct statutory timing obligations and checking all existing consumers. The stable `Nat` clerk identifier is an opaque in-model correlation token; it does not itself prove real-world identity, uniqueness, authentication or appointment. The broader clerk-use inventory across the Act and delegated instruments also remains open.
+**Remaining boundary:** `Nat` is an opaque in-model correlation token. Its equality does not prove real-world identity, uniqueness, authentication, actual appointment or the truth of the appointment evidence. Those are source/evidence and operational identity controls, not established by this formal predicate. The wider clerk-use inventory across the Act and delegated instruments remains open.
 
-**Evidence:** `Application.lean` (`Section4AClerkAdministrationFacts`, `Section4ANoticeLifecycleCompliant`); `WholeAct.lean` (`Section4ANoticeLifecycleClerkDefinitionLink`). Exact-head CI passed in [run 51258573620](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51258573620) for `e1a769e2716661951f5b38254ebcd837bb2cdec9`.
+**Evidence:** `Application.lean` (`Section4AProcessingFacts`, `Section4AClerkAdministrationFacts`); `WholeAct.lean` (`Section4AClerkContinuityLink`, `Section4AClerkContinuityLinkedCompliant`). The initial exact-head run 51259590363 caught an identity-equality orientation error in the projection theorem; that proof was corrected in commit `a72e43b9b1541e98eeb5601998d4e2abc4dee5b0`. Corrected exact-head CI is pending; do not mark the implementation verified until it passes.
