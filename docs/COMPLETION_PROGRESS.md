@@ -3832,3 +3832,6 @@ The harness makes evaluation inputs and reviewer findings reproducible; it does 
 ### Evaluator pilot and regression refinement
 
 The first CI pilot exposed a genuine weakness in the overconfidence phrase trigger: it detected wording where "guaranteed" preceded "protection", but missed the common reverse construction "a protection order is guaranteed". The trigger now recognises both word orders. The test suite retains this as a regression case. This is precisely why the heuristic layer is labelled review triage rather than a legal verdict; it is not relied upon to determine legal correctness or assign a score.
+
+ 
+The regression was caught by GitHub Actions run 266 (one failed evaluator assertion; the pre-existing corpus validator passed). The trigger was corrected to match both "guaranteed ... protection" and "protection ... is guaranteed" constructions. The follow-up Pages workflow run 269 was created for the corrected evaluator and expanded smoke tests; at the time of this ledger update GitHub reports it as pending with no jobs yet available. Deployment of this evaluator milestone is therefore not yet confirmed.
