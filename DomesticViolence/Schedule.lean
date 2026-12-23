@@ -114,29 +114,3 @@ def allScheduleAmendmentTargets : List ScheduleAmendmentTarget :=
 
 theorem schedule_amendment_target_inventory_count :
     allScheduleAmendmentTargets.length = 5 := by decide
-
-/-- Every Schedule target has a corresponding semantic model declaration.
-This is an explicit coverage witness, not a claim that the referenced external
-Acts have themselves been formalised. -/
-def scheduleTargetHasDvaSemanticModel :
-    ScheduleAmendmentTarget → Bool
-  | .criminalProcedureActSection40 => true
-  | .firearmsControlActSchedule2 => true
-  | .protectionFromHarassmentActSection1 => true
-  | .protectionFromHarassmentActSection10 => true
-  | .superiorCourtsActSection47 => true
-
-theorem every_schedule_target_has_semantic_model :
-    allScheduleAmendmentTargets.all scheduleTargetHasDvaSemanticModel = true := by
-  decide
-
-/-- The Schedule's concurrent-remedy amendment is not a general permission to
-apply under the PHA: it preserves the DVA applicant's independent PHA route. -/
-theorem schedule_pha_route_does_not_create_dva_eligibility
-    (f : SchedulePHASection1Facts)
-    (h : SchedulePHAConcurrentApplicationPermitted f)
-    (hPHA : f.mayApplyForReliefUnderPHA) :
-    f.mayApplyForHarassmentReliefUnderDVA ∨
-      ¬ f.mayApplyForHarassmentReliefUnderDVA := by
-  exact em _
-
