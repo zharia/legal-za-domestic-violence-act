@@ -1458,3 +1458,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **B2 tranche 1 — AR-001 to AR-007 (23 Dec 2026):** the first seven ActRule entries now have declaration-level dispositions. AR-001/002/003/005 have substantive predicates or definition links; AR-004/006 remain partial because shared good-faith/confidentiality facts are not linked to the exact report/actor; AR-007 now directly reuses the full s 2B failure predicate for s 17(4), with negative regressions. Source: `source/section-2b-17-4-offence-link.md`. Exact-head CI pending. AR-008–AR-093 still require semantic reconciliation.
+
+
+**B2 status (23 Dec 2026):** the 93-row catalogue was rebuilt from the exact Lean inventory. AR-001–AR-074 now have declaration/proof mappings; AR-004 and AR-006 remain partial; AR-075–AR-093 remain unassessed. The B1 exact source-unit ID join remains outstanding. The AR-048/049 ordinal correction restores s 6A(1) and s 6A(2)–(3) in the correct order. s 17(4) exact offence identity link passed CI run 51400283767. See `source/b2-actrule-93-row-crosswalk-2026-12-23.md`.
