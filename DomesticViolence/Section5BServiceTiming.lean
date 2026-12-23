@@ -41,12 +41,14 @@ def Section5BServiceLinkedDefaultResponseCompliant
 def Section5BServiceLinkedExtensionPermitted
     (f : Section5BServiceLinkedResponse) : Prop :=
   Section5BDirectionServed f.serviceCompletion ∧
+    f.responseTiming.extensionGranted ∧
     f.providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm ∧
     Section5BExtensionPermitted f.responseTiming
 
 def Section5BServiceLinkedCancellationPermitted
     (f : Section5BServiceLinkedResponse) : Prop :=
   Section5BDirectionServed f.serviceCompletion ∧
+    f.responseTiming.cancellationRequested ∧
     f.providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm ∧
     Section5BCancellationPermitted f.responseTiming
 
@@ -108,8 +110,166 @@ example (f : Section5BServiceLinkedResponse)
       ¬ Section5BServiceLinkedCancellationPermitted f := by
   constructor
   · intro h
-    exact hNoPrescribedApplication h.2.1
+    exact hNoPrescribedApplication h.2.2.1
   · intro h
-    exact hNoPrescribedApplication h.2.1
+    exact hNoPrescribedApplication h.2.2.2.1
+
+/-- Test fixture: a direction has been issued and actually served in the
+prescribed manner. -/
+def section5BDirectServiceFixture : Section5BDirectionServiceCompletion :=
+  { directionService := {
+      prescribedDirectionIssued := True
+      providerCanBeServedInPrescribedManner := True
+      servedInPrescribedManner := True
+      courtOrdersAlternativeService := False
+      alternativeServiceFormSpecifiedByCourt := False }
+    courtSatisfiedPrescribedServiceCannotBeEffected := False
+    alternativeServiceEffected := False }
+
+/-- Test fixture for the s 5B(3)(a)-(b) clock and any extension. The elapsed
+value is ordinary court days from the completed service event, not calendar
+days. -/
+def section5BResponseFixture
+    (elapsed : Nat) (extensionGranted affidavit cannotProvide application : Prop) :
+    Section5BServiceLinkedResponse :=
+  { serviceCompletion := section5BDirectServiceFixture
+    responseTiming := {
+      ordinaryCourtDaysFromService := elapsed
+      extensionGranted := extensionGranted
+      furtherOrdinaryCourtDays := 5
+      affidavitForExtensionOrCancellation := affidavit
+      cannotProvideTimeously := cannotProvide
+      cancellationRequested := False
+      noServiceToComplainantOrRespondent := False
+      informationNotInProviderRecords := False
+      providerNotHostOrDiscloser := False }
+    providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm := application }
+
+/-- The s 5B(11)(a) failure route is available only after completed service,
+non-furnishing, non-cancellation and expiry of the default period or a valid
+court-granted extension. -/
+structure Section5BFailureToFurnishAssessment where
+  response : Section5BServiceLinkedResponse
+  actor : Section17ECSPActor
+  requiredInformationFurnished : Prop
+  directionCancelledByCourt : Prop
+
+def Section5BFailureToFurnishInTime
+    (f : Section5BFailureToFurnishAssessment) : Prop :=
+  Section5BDirectionServed f.response.serviceCompletion ∧
+    ¬ f.requiredInformationFurnished ∧
+    ¬ f.directionCancelledByCourt ∧
+    ((f.response.responseTiming.ordinaryCourtDaysFromService > 5 ∧
+        ¬ Section5BServiceLinkedExtensionPermitted f.response) ∨
+      (f.response.responseTiming.ordinaryCourtDaysFromService > 10 ∧
+        Section5BServiceLinkedExtensionPermitted f.response))
+
+/-- The s 5B(11)(a) assessment projects into the existing s 17(3) actor- and
+failure-specific offence interface without collapsing the other three routes. -/
+def section5BSection17OffenceFacts
+    (f : Section5BFailureToFurnishAssessment) : Section17ECSPOffenceFacts :=
+  { actor := f.actor
+    failure := .failureToProvideRequiredInformationInTime
+    requiredInformationNotProvidedWithinFiveDaysOrExtension :=
+      Section5BFailureToFurnishInTime f
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_failure_to_furnish_projects_to_section17
+    (f : Section5BFailureToFurnishAssessment) :
+    Section17ECSPOffenceCommitted (section5BSection17OffenceFacts f) ↔
+      Section5BFailureToFurnishInTime f := by
+  rfl
+
+/-- Five ordinary court days from completed service is not yet a failure. -/
+example :
+    ¬ Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 5 False False False False
+        actor := .serviceProvider
+        requiredInformationFurnished := False
+        directionCancelledByCourt := False } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
+
+/-- Six ordinary court days without a valid extension and without furnishing
+the required information crosses the s 5B(11)(a) time boundary. -/
+example :
+    Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 6 False False False False
+        actor := .employee
+        requiredInformationFurnished := False
+        directionCancelledByCourt := False } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
+
+/-- A valid further five-day extension preserves the response window through
+ordinary court day ten. -/
+example :
+    ¬ Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 10 True True True True
+        actor := .serviceProvider
+        requiredInformationFurnished := False
+        directionCancelledByCourt := False } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
+
+/-- Failure to furnish after the valid extended period satisfies the
+s 5B(11)(a) timing branch. -/
+example :
+    Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 11 True True True True
+        actor := .employee
+        requiredInformationFurnished := False
+        directionCancelledByCourt := False } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
+
+/-- A nominal extension without the statutory affidavit/grounds and
+prescribed-form application does not postpone the five-day boundary. -/
+example :
+    Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 6 True False False False
+        actor := .serviceProvider
+        requiredInformationFurnished := False
+        directionCancelledByCourt := False } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
+
+/-- No s 5B(11)(a) failure is inferred where the direction was cancelled by
+the court, even after the former response period has elapsed. -/
+example :
+    ¬ Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 20 False False False False
+        actor := .serviceProvider
+        requiredInformationFurnished := False
+        directionCancelledByCourt := True } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
+
+/-- No s 5B(11)(a) failure is inferred where the required information was
+furnished, regardless of elapsed time. -/
+example :
+    ¬ Section5BFailureToFurnishInTime
+      { response := section5BResponseFixture 20 False False False False
+        actor := .employee
+        requiredInformationFurnished := True
+        directionCancelledByCourt := False } := by
+  simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted]
 
 end DomesticViolenceAct
