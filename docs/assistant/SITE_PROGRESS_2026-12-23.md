@@ -722,3 +722,8 @@ The section 12 and 13 subsection splits are now live. Exact-head Pages workflow 
 ## Section 11 subsection-level lineage — 23 December 2026
 
 Section 11 is now split between retained subsection (1), the original attendance rule effective 15 December 1999 under Proclamation 97, and substituted subsection (2), the publication prohibition introduced by Act 14 of 2021 section 17 and effective 14 April 2023 under Proclamation R.117. Added two source records, two commencement events, corpus tests, browser acceptance and exact-reference benchmark cases. The corpus now has 42 units; twenty-two have known effective-from dates and 20 remain unknown/not-applicable (one descriptive unit, s 6A, and 18 other substantive/structural units).
+
+
+### Section 11 wording assertion correction
+
+The section 11 corpus test failed only because its assertion paraphrased the enacted publication prohibition as identifying “the complainant or respondent”. The actual subsection says “any party to the proceedings”. The corpus text was correct; the corpus and browser assertions now use the exact enacted phrase.
