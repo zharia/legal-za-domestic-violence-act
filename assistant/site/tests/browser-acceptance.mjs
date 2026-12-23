@@ -235,6 +235,28 @@ try {
     }
   });
 
+  await check("sections 18A and 18B expose insertion authority and commencement with text-review limits", async () => {
+    for (const section of ["18A", "18B"]) {
+      await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section " + section);
+      await page.getByRole("button", { name: /^Search/ }).click();
+      await page.locator("#results .result").first().waitFor();
+      assert.match(await page.locator("#results .result h3").first().innerText(), new RegExp(section));
+      await page.getByRole("button", { name: /Open full provision/ }).first().click();
+      await page.locator("#detail").waitFor({ state: "visible" });
+      assert.match(await page.locator("#detail-content .metadata").first().innerText(),
+        new RegExp("DVA-116-1998-s" + section + "-v2023-04-14"));
+      assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2023-04-14.*known/i);
+      assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /Act 14 of 2021 section 24/i);
+      assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source text checked/i);
+      assert.match(await page.locator("#detail-content").innerText(), /remains a secondary consolidated transcription/i);
+      assert.match(await page.locator("#detail-content").innerText(), /No provision-specific exact Gazette text collation/i);
+      assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
+      await scanAccessibility(page, "section " + section + " provision detail with text-review limitation");
+      await page.keyboard.press("Escape");
+      await page.locator("#detail").waitFor({ state: "hidden" });
+    }
+  });
+
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Harassment");
     await page.getByRole("button", { name: /^Search/ }).click();
