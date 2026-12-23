@@ -156,3 +156,4 @@ MiniSearch remains a CI-only experiment at this stage. Its serialised index is n
 The Pages build optionally publishes a pre-generated MiniSearch 7.2.0 index alongside the corpus and BM25F index. CI generates the asset twice and byte-compares it before packaging. Manifest 1.2.0 may declare it as `assets.experimental_minisearch`, including its immutable path, SHA-256, byte length, corpus version, engine/package version, configuration hash and explicit `experimental_non_production` status.
 
 The browser currently ignores this optional asset and continues to use the verified BM25F index. The asset exists for controlled evaluation and future candidate-fusion work; it is not a production search dependency. Its presence must not be interpreted as semantic retrieval or legal validation. Build it with `node assistant/search/build_minisearch_asset.mjs` after installing the pinned `minisearch@7.2.0` package and generating the corpus build.
+undefined

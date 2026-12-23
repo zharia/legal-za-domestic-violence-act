@@ -251,3 +251,12 @@ Acceptance requirements added:
 - Chromium checks the visible answer title and its child-route explanation.
 
 The matcher and tests are committed on `main`. Exact-head workflow [51272849051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51272849051) passed unit and static validation, all 19 Chromium acceptance checks, 12 accessibility states, reviewer-workbench browser acceptance, production asset provenance and deployment. Desktop readiness was 648.36 ms; exact search was 72.79 ms. The 10-case benchmark reported recall@1 1.0, MRR 1.0 and zero false positives.
+
+
+## Respondent notice and variation intent boundary — 23 December 2026
+
+The existing respondent-notice route now accepts direct formulations such as “I have received an interim protection order”, “I was served with an interim protection order”, and “I am the respondent in the protection order application”. The existing section 10 variation route now recognises “remove/removed” formulations, including “How do I get a protection order removed?”.
+
+A route-precedence regression was found and corrected: generic application wording (“get a protection order”) must not swallow a query whose operative intent is to remove or vary an existing order. Conversely, the guard must not suppress ordinary prefixed application wording such as “I need a protection order”. Both sides are covered by unit regressions.
+
+Exact-head Pages workflow [51277329365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51277329365) passed legal-guidance route tests, corpus/resolver/benchmark checks, static artifact tests, Chromium acceptance, reviewer-workbench browser acceptance, and deployment. No new route, FAQ corpus, or legal interpretation was added.
