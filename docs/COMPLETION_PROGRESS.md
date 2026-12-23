@@ -4010,3 +4010,9 @@ Two additional deterministic answer routes have been added:
 Both routes resolve evidence by stable provision IDs and omit unavailable evidence rather than fabricate citations. Unit tests cover route selection, answer structure, evidence mapping and the missing-section-9 case. Chromium acceptance now exercises both answers, checks their statutory citations, navigates to the full provision text and scans the resulting UI with axe-core.
 
 **Verification:** these changes are committed to main. The next exact-head CI run must pass the full Chromium suite and Pages deployment before this increment is described as live.
+
+## Section 18A issuer/submitting-Minister catalogue correction (23 December 2026)
+
+The Whole-Act descriptive rule catalogue had combined the Director-General's s 18A(1) duty to issue and Gazette-publish clerk directives with the Minister's separate s 18A(2) duty to submit those directives to Parliament before effect. Corrected the catalogue into two actor-specific rows: Director-General (s 18A(1),(3)) for issuance/publication and disciplinary provisions; Minister (s 18A(2),(4)) for pre-effect parliamentary submission and the like-manner amendment/withdrawal route. The substantive instrument model already distinguished these offices through `R3282InstrumentIssuerDefinitionLink` and `R3282MinisterialSubmissionDefinitionLink`; existing verification projects both statutory qualifications and rejects an unqualified submitting Minister. This is a catalogue attribution correction, not proof that a particular parliamentary submission occurred. Source: `source/sections-18a-18b-exact-gazette-collation.md`.
+
+Code head: `1cc53b6084cea15a4c25a7d310a8ee62f4c344fc`. Exact-head CI [run 51260603847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51260603847) was queued at entry; no verification pass is claimed pending the full build and executable inventory.
