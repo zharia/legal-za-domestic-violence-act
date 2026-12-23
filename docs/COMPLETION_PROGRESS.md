@@ -4124,3 +4124,12 @@ Added unit coverage for the user's exact query and two alternative phrasings, ch
 
 Commits: `8bf8afa351981712029a9ffea1394b07da749ed4` (answer route), `c2a8ca876e3ee96e26e46d64985b9d74ea97651d` (unit tests), `459c793b5297ddf761f4a0856d16436b1a314dc0` (Chromium acceptance), `6362382c133777a6719f8314812280651a6a708f` (section 6(1A) precision). Exact-head CI and deployment are pending.
 
+
+
+## Protection-order breach query-routing correction — 23 December 2026
+
+A live user query, “what happens when a respondent breaches a protection order”, exposed a routing defect: the curated `protection-order-breach` answer accepted “what happens if …” but not the equally ordinary “what happens when …” construction. The query therefore fell through to generic search despite a dedicated answer already existing.
+
+Expanded the deterministic route matcher to accept both “if” and “when”, with optional “a” or “the” before respondent. Added unit coverage for the exact user query and closely related formulations, plus a Chromium acceptance check that submits the exact “when a respondent” wording and verifies that the breach-specific answer is rendered.
+
+The existing answer route covers the section 8 warrant/affidavit police process, risk-based arrest versus prescribed notice to appear, the section 17 criminal offence and stated conviction penalties, and practical reporting steps. This increment fixes the demonstrated query-routing gap; it does not by itself establish that every breach-related natural-language formulation is covered. Exact-head CI and deployment verification remain outstanding.
