@@ -135,3 +135,10 @@ The five B1 candidates for s 15(2) and the s 15(1) parent candidate have now bee
 The s 15(2)(c)–(d) reference anomaly is not normalized: the source-unit validation confirms the enacted text and links to s 5B(6)–(7) as written. The separate typed Lean map confirms the apparent subject/reference mismatches. U-076 remains open for independent legal interpretation.
 
 This validates only the s 15 source-unit slice. The overall 589-candidate B1 register, all other source joins, and all B2 semantic dispositions remain incomplete.
+
+
+## Bounded primary-source validation — sections 10, 11(2) and 13 (23 December 2026)
+
+Eighteen B1 candidates across s 10(1)–(3), s 11(2)(a)–(b), and s 13(1)–(2) have now been checked against the principal Act and Act 14/2021. The principal Act commenced 15 December 1999 (Proc. R.97, GG 20469). Act 14/2021 s 16 substitutes s 10(1)–(2), s 17 substitutes s 11(2), and s 19 substitutes s 13(1) only; these operations commenced 14 April 2023 under Proc. R.117, GG 48419. Section 10(3) and s 13(2) remain the original Act text. Exact primary locators, hierarchy, effective intervals and legal-effect classes are recorded in the B1 register under “Bounded primary-authority validation — sections 10, 11(2) and 13”.
+
+This is a bounded validation slice only. It does not close s 11(1), every source unit in ss 10–13, the 589-unit B1 register, or B2 semantic acceptance. The candidate ID join remains a navigation layer; the primary source locator and legal-effect table are the source authority layer.
