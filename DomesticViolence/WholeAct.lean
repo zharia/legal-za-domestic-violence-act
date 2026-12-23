@@ -334,7 +334,8 @@ def FunctionaryMedicalPractitionerRouteCoherent
     (functionary : FunctionaryQualification)
     (medicalPractitioner : MedicalPractitionerQualification) : Prop :=
   functionary.registeredMedicalPractitioner →
-    IsDvaMedicalPractitioner medicalPractitioner
+    (functionary.medicalPractitionerEvidence = some medicalPractitioner ∧
+      IsDvaMedicalPractitioner medicalPractitioner)
 
 /-- Section 2A reporter linkage with the imported medical-practitioner
 definition made explicit for the medical-practitioner functionary route. -/
@@ -354,7 +355,7 @@ theorem section2a_medical_practitioner_functionary_requires_hpa_registration
     (hRoute :
       link.functionaryLink.qualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
-  h.2 hRoute
+  (h.2 hRoute).2
 
 
 /-- The direct social-worker functionary route must satisfy the DVA's
@@ -362,7 +363,9 @@ incorporated Social Service Professions Act registration definition. -/
 def FunctionarySocialWorkerRouteCoherent
     (functionary : FunctionaryQualification)
     (socialWorker : SocialWorkerQualification) : Prop :=
-  functionary.qualifiesAsSocialWorker → IsDvaSocialWorker socialWorker
+  functionary.qualifiesAsSocialWorker →
+    (functionary.socialWorkerEvidence = some socialWorker ∧
+      IsDvaSocialWorker socialWorker)
 
 structure Section2AFunctionarySocialWorkerDefinitionLink where
   functionaryLink : Section2AFunctionaryDefinitionLink
@@ -379,7 +382,7 @@ theorem section2a_social_worker_functionary_requires_registration
     (h : Section2AFunctionarySocialWorkerDefinitionLinkedCompliant link)
     (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
-  h.2 hRoute
+  (h.2 hRoute).2
 
 
 /-- The educator functionary route must satisfy the DVA's typed institution
@@ -387,7 +390,8 @@ and educational-activity definition, including its express activity scope. -/
 def FunctionaryEducatorRouteCoherent
     (functionary : FunctionaryQualification)
     (educator : EducatorQualification) : Prop :=
-  functionary.educator → IsDvaEducator educator
+  functionary.educator →
+    (functionary.educatorEvidence = some educator ∧ IsDvaEducator educator)
 
 structure Section2AFunctionaryEducatorDefinitionLink where
   functionaryLink : Section2AFunctionaryDefinitionLink
@@ -404,7 +408,7 @@ theorem section2a_educator_functionary_requires_statutory_qualification
     (h : Section2AFunctionaryEducatorDefinitionLinkedCompliant link)
     (hRoute : link.functionaryLink.qualification.educator) :
     IsDvaEducator link.educator :=
-  h.2 hRoute
+  (h.2 hRoute).2
 
 
 /-- The direct care-giver functionary route must satisfy the DVA's
@@ -412,7 +416,8 @@ adult-age and alternative care-responsibility/substantial-contact limbs. -/
 def FunctionaryCareGiverRouteCoherent
     (functionary : FunctionaryQualification)
     (careGiver : CareGiverQualification) : Prop :=
-  functionary.careGiver → IsDvaCareGiver careGiver
+  functionary.careGiver →
+    (functionary.careGiverEvidence = some careGiver ∧ IsDvaCareGiver careGiver)
 
 structure Section2AFunctionaryCareGiverDefinitionLink where
   functionaryLink : Section2AFunctionaryDefinitionLink
@@ -485,7 +490,7 @@ theorem section4_medical_practitioner_functionary_requires_hpa_registration
     (hMedicalRoute :
       link.functionaryLink.qualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
-  h.2 hFunctionary hMedicalRoute
+  (h.2 hFunctionary hMedicalRoute).2
 
 
 structure Section4RepresentativeSocialWorkerDefinitionLink where
@@ -506,7 +511,7 @@ theorem section4_social_worker_functionary_requires_registration
     (hSocialWorkerRoute :
       link.functionaryLink.qualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
-  h.2 hFunctionary hSocialWorkerRoute
+  (h.2 hFunctionary hSocialWorkerRoute).2
 
 
 structure Section4RepresentativeEducatorDefinitionLink where
@@ -526,7 +531,7 @@ theorem section4_educator_functionary_requires_statutory_qualification
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
     (hEducatorRoute : link.functionaryLink.qualification.educator) :
     IsDvaEducator link.educator :=
-  h.2 hFunctionary hEducatorRoute
+  (h.2 hFunctionary hEducatorRoute).2
 
 
 structure Section4RepresentativeCareGiverDefinitionLink where
@@ -546,7 +551,7 @@ theorem section4_care_giver_functionary_requires_statutory_qualification
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
     (hCareGiverRoute : link.functionaryLink.qualification.careGiver) :
     IsDvaCareGiver link.careGiver :=
-  h.2 hFunctionary hCareGiverRoute
+  (h.2 hFunctionary hCareGiverRoute).2
 
 /-- The s 2A(1) designation route is reserved for an "other person":
 it is not a substitute for one of the directly enumerated functionary
