@@ -533,7 +533,7 @@ class CorpusValidationTests(unittest.TestCase):
         s8_3 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-3-v1999-12-15")
         self.assertIn("her or his protection", s8_3["text"])
         s8_45 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-4-5-v2023-04-14")
-        self.assertRegex(s8_45["text"], r"must immediately\\s+arrest the respondent")
+        self.assertRegex(s8_45["text"], r"must immediately\s+arrest the respondent")
         self.assertNotIn("imminent harm", s8_45["text"])
         self.assertIn("related person.", s8_45["text"])
         s8_6 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-6-v2023-04-14")
