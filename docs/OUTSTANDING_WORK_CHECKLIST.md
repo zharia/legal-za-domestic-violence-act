@@ -993,3 +993,12 @@ The respondent-notification predicate previously enforced the 48-hour maximum bu
 Refined `Section5ASubpoenaFacts` and `Section5ASubpoenaPermitted` to require that the subpoena power be exercised in proceedings under the Domestic Violence Act and in the prescribed manner, in addition to the existing essential-to-a-just-decision condition. Added projection checks and negative regressions for a non-DVA proceeding and non-prescribed issuance.
 
 **Status:** model and Verification changes committed; exact-head CI pending. The model leaves the prescribed procedural detail as an external rule dependency rather than inventing it.
+
+
+## A5 — Sections 5A–5B refinements verified (23 December 2026)
+
+- **s 5A(3) offence branches:** combined model/Verification head `d3fff109fd6c4f169514fae2316cbb51958a31cb` passed [run 51312263080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312263080). Explicit subpoena/warning alternatives and four failure branches are compiled; negative regressions reject unbound persons and absence of any enumerated failure.
+- **s 5A(1) subpoena scope:** combined head `8d3b84fdfa37f2b1e609300347de8fed7e129a15` passed [run 51312729094](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312729094). DVA-proceeding and prescribed-manner gates are now explicit, with negative regressions.
+- **s 5B(7) notification chronology:** combined head `7f81c9a7df1e08ef10574940bee6f22f16a9c067` passed [run 51312453409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51312453409). Notification must occur after furnishing and within 48 hours.
+
+The model-only commits preceding the matching Verification commits each triggered a CI failure because Verification still referenced the prior structure/predicate shape. The subsequent combined code/Verification heads passed; these intermediate failures are retained as part of the audit trail. The broader A5 semantic and scenario audit remains open.
