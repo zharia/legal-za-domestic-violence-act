@@ -1,4 +1,5 @@
 import DomesticViolence.ProceedingsAndCosts
+import DomesticViolence.AmendmentChronology
 import DomesticViolence.Reporting
 
 namespace DomesticViolenceAct
@@ -247,7 +248,7 @@ theorem section17_1_d_act14_version_affidavit_route
     (hFalse : f.falseInMaterialRespect)
     (hWilful : f.madeWilfully) :
     Section17FalseStatementVersionedOffenceCommitted f := by
-  subst f.conductDate
+  rw [hDate]
   exact ⟨by simp [LegalDateOnOrAfter, LegalDateBefore],
     Or.inl hAffidavit, hFalse, hWilful⟩
 
