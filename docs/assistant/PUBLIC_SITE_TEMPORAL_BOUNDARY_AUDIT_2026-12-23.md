@@ -4,7 +4,7 @@
 
 This audit concerns only the public browser assistant's 38 searchable provision-version units in `assistant/corpus/seed/dva-full-act-comparison.json`. It does not alter or reopen the separate legal-source formalisation work.
 
-Twenty-two units now have provision-specific known effective-from dates: sections 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 11(2), 12(1)–(2), 13(1), 15, 16, 17, 18A and 18B (effective 14 April 2023); retained subsections 10(3), 11(1), 12(3) and 13(2) (effective 15 December 1999); section 19A (effective on publication, 28 January 2022); and paragraph 17(1)(d) (effective on publication, 3 April 2024). The remaining 20 units are not one homogeneous class of missing dates.
+Twenty-three units now have provision-specific known effective-from dates: sections 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 11(2), 12(1)–(2), 13(1), 15, 16, 17, 18A and 18B (effective 14 April 2023); retained subsections 10(3), 11(1), 12(3), 13(2) and section 14 (effective 15 December 1999); section 19A (effective on publication, 28 January 2022); and paragraph 17(1)(d) (effective on publication, 3 April 2024). The remaining 20 units are not one homogeneous class of missing dates.
 
 The documentary provision-version interval register records a bounded five-amending-Act chronology and section/subsection/paragraph version intervals. It identifies candidate temporal anchors: the principal Act's commencement (15 December 1999), amendments commencing in 2005, 2010 and 2012, Act 14 of 2021's split 2022/2023 commencement, and the 2024 s 17(1)(d) overlay. The site's 38-record corpus now encodes primary insertion/substitution authorities and commencement events for fourteen provision-version units; the remaining 24 units still require source-linked temporal records or finer-grained version treatment.
 
@@ -79,7 +79,7 @@ The resolver now preserves the source order explicitly declared on each provisio
 
 Sections 18A and 18B are now represented as separate insertions under Act 14 of 2021 section 24, each commencing on 14 April 2023 under Proclamation R.117 of 2023. Their source record is deliberately classified `source_text_checked`, not `source_image_checked`; it links the Act 14 sections 19–28 amendment audit, but does not claim a provision-specific exact Gazette text collation. The provision reader retains the secondary consolidated transcription as the displayed text basis and explicitly exposes that limitation. Each section has its own commencement event. Corpus and browser tests check the insertion authority, commencement authority, text-review status and outstanding exact-collation limitation.
 
-The current count is twenty-two provision-version units with known effective-from dates out of 42; 20 remain unknown/not-applicable (one descriptive unit, s 6A, and 18 other substantive/structural units).
+The current count is twenty-three provision-version units with known effective-from dates out of 43; 20 remain unknown/not-applicable (one descriptive unit, s 6A, and 18 other substantive/structural units).
 
 
 ## Implementation update — section 15 version and provenance
@@ -95,3 +95,8 @@ DVA s 16 is now represented as a separate whole-section substitution under Act 1
 ## Section 17 temporal split — 23 December 2026
 
 The former comparison-only section 17 unit is now represented by two records. The base section record is the whole-section substitution made by Act 14 of 2021 s 22, effective 14 April 2023 and ending on 3 April 2024 when the later paragraph substitution took effect. Its text restores the 2023 affidavit-only wording for s 17(1)(d). A separate paragraph record represents Act 15 of 2023 s 19's substitution of s 17(1)(d), effective on publication on 3 April 2024. That paragraph record links the dedicated exact collation and fresh printed-page-22 image inspection. The event uses `publication_commencement`, linked to Act 15 itself, rather than Proclamation R.117. Added corpus, browser and exact-reference benchmark coverage for both versions. The corpus now contains 38 units, fourteen with known effective-from dates and 24 unknown/not-applicable (one descriptive unit, s 6A, and 22 other substantive/structural units).
+
+
+## Section 14 original-enactment version — 23 December 2026
+
+DVA s 14, legal representation, is now represented as a separate original-enactment version with a known 15 December 1999 commencement under Proclamation 97. The retained-text collation checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus. This is not a certification against later or unindexed amendments.
