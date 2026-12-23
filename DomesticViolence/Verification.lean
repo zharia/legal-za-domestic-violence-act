@@ -146,7 +146,8 @@ example :
         reportMadeAsSoonAsPossible := True
         prescribedFormUsed := True
         reasonsRecorded := True
-        recipient := .socialWorker
+        initialRecipient := .socialWorker
+        submissionRecipient := .socialWorker
         submittedInPrescribedManner := True } := by
   exact Or.inl True.intro
 
@@ -170,7 +171,8 @@ example :
         reportMadeAsSoonAsPossible := False
         prescribedFormUsed := False
         reasonsRecorded := False
-        recipient := .sapsMember
+        initialRecipient := .southAfricanPoliceService
+        submissionRecipient := .sapsMember
         submittedInPrescribedManner := False } := by
   simp [Section2BReportingEpistemicTrigger,
     ReasonableGroundsAssessment.AdultReporterDetermined]
@@ -210,7 +212,8 @@ example :
         reportMadeAsSoonAsPossible := False
         prescribedFormUsed := False
         reasonsRecorded := False
-        recipient := .socialWorker
+        initialRecipient := .socialWorker
+        submissionRecipient := .socialWorker
         submittedInPrescribedManner := False } := by
   simp [Section2BReportingEpistemicTrigger,
     ReasonableGroundsAssessment.AdultReporterDetermined]
@@ -4586,7 +4589,8 @@ example :
           reportMadeAsSoonAsPossible := True
           prescribedFormUsed := True
           reasonsRecorded := True
-          recipient := .sapsMember
+          initialRecipient := .southAfricanPoliceService
+          submissionRecipient := .sapsMember
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
         submissionRoute := NIReportingSubmissionRoute.handToPoliceOfficial
@@ -4617,7 +4621,8 @@ example :
           reportMadeAsSoonAsPossible := True
           prescribedFormUsed := True
           reasonsRecorded := True
-          recipient := .socialWorker
+          initialRecipient := .socialWorker
+          submissionRecipient := .socialWorker
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
         submissionRoute := NIReportingSubmissionRoute.electronicallyToSocialWorker
@@ -4650,7 +4655,8 @@ example :
           reportMadeAsSoonAsPossible := True
           prescribedFormUsed := True
           reasonsRecorded := True
-          recipient := .sapsMember
+          initialRecipient := .southAfricanPoliceService
+          submissionRecipient := .sapsMember
           submittedInPrescribedManner := True }
         Form3AffidavitCompleted := True
         submissionRoute := NIReportingSubmissionRoute.handToPoliceOfficial
