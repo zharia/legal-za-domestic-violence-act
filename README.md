@@ -589,6 +589,13 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Section 13(2) fee-charged trigger refinement](source/section-13-2-fee-charged-trigger-2026-12-23.md): State fee-bearing is triggered only where an Act service has a fee and the complainant/respondent lacks means. Exact-head CI: [51439291558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51439291558).
 
+## Latest verified formalisation increments — 23 December 2026
+
+- [Section 17 versioned offences and penalties](source/section-17-versioned-offence-penalties-2026-12-23.md) — original/amended penalty bands and offence-date versioning; exact-head CI [51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659).
+- [Section 17 B1 hierarchy validation](source/section-17-b1-hierarchy-validation-2026-12-23.md) — 16 nested source-unit locators checked against primary Gazette folios.
+- [Section 17 exact Gazette collation](source/section-17-exact-gazette-collation.md) — includes the s 17(3) cross-reference anomaly U-077 (enacted s 5B(1)(a)–(d) versus offence-creating s 5B(11)(a)–(d)).
+- [Section 18(4) same-member/same-failure linkage](source/section-18-4-saps-failure-identity-link-2026-12-23.md) — actual-failure reporting and alleged-failure discipline are distinct; exact-head CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248).
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
