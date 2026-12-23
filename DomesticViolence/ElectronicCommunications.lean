@@ -99,12 +99,14 @@ structure Section5BProviderApplicationDecision where
   additionalEvidenceFormsPartOfRecord : Prop
   courtDecidesApplication : Prop
   providerInformedOfOutcomeInPrescribedForm : Prop
+  providerInformedOfOutcomeInPrescribedManner : Prop
 
 def Section5BProviderApplicationDecisionCompliant
     (f : Section5BProviderApplicationDecision) : Prop :=
   f.providerApplicationReceived →
     (f.courtConsidersApplication ∧ f.courtDecidesApplication ∧
       f.providerInformedOfOutcomeInPrescribedForm ∧
+      f.providerInformedOfOutcomeInPrescribedManner ∧
       (f.additionalEvidenceReceived →
         f.additionalEvidenceFormsPartOfRecord))
 
