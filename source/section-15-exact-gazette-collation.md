@@ -67,3 +67,6 @@ The two s 15(2) references therefore appear inconsistent with the subject matter
 **Disposition:** source discrepancy recorded; legal interpretation/correction is unresolved. Do not alter the enacted transcription or assume that a court may correct the cross-reference without an authoritative legal basis. See U-076 in docs/UNRESOLVED_ISSUES.md.
 
 **Primary sources:** Act 14 of 2021, s 10 (insertion of s 5B) and s 20 (substitution of s 15), Government Gazette 45824, printed pp. 34–38 and 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=19 and https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27. The current Justice consolidation reproduces the same s 15 references and the s 5B subsection sequence: https://www.justice.gov.za/legislation/acts/1998-116.pdf.
+
+
+**Exact-head verification of section 15 source anomaly disposition:** the literal-reference preservation comment in `ProceedingsAndCosts.lean` passed the full exact-head workflow [51418489028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418489028). This verifies compilation and regressions; it does not resolve the legal interpretation in U-076.
