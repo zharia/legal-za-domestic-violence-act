@@ -87,6 +87,30 @@
       "query": "section 10(3)",
       "expected_top": "DVA-116-1998-s10-3-v1999-12-15",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-12",
+      "query": "section 12",
+      "expected_top": "DVA-116-1998-s12-1-2-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-12-3",
+      "query": "section 12(3)",
+      "expected_top": "DVA-116-1998-s12-3-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-13",
+      "query": "section 13",
+      "expected_top": "DVA-116-1998-s13-1-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-13-2",
+      "query": "section 13(2)",
+      "expected_top": "DVA-116-1998-s13-2-v1999-12-15",
+      "class": "exact_reference"
     }
   ]
 }
