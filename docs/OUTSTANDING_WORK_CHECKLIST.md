@@ -1633,3 +1633,12 @@ The section 14 and section 15(1) entries above were written while CI was pending
 ## Latest verified increment — section 18B joint issuer identity (23 December 2026)
 
 The five statutory departments must be represented exactly once; each issuer must qualify as Director-General for that department, match the issuing-person identity, and belong to the same joint directive set. Positive and negative coverage/identity regressions passed exact-head full CI [51450095499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51450095499), code head `59627cf699ee6885d967c214c744ab6b6c20dadf`. Fourteen B1 units for s 18B(1)–(4) were checked against Act 14/2021 s 24, printed pp. 58–60. Source note `source/section-18b-joint-issuer-identity-2026-12-23.md`. U-003 remains open for final directives and lifecycle evidence; no single combined Gazette notice is assumed.
+
+
+## Latest verified increment — section 18B integrated directive compliance (24 December 2026)
+
+\`Section18BFullDirectiveCompliant\` now requires the same five-department joint issuer set, all seven Cabinet and three additional office consultations, the same directive-set identity and lifecycle evidence, and all mandatory content under s 18B(2)(a)–(h) and s 18B(3). Positive and negative regressions cover issuer/consultation identity, incomplete consultation, missing required service/content clusters, omitted disciplinary content and a mismatched consultation set.
+
+\`Section18BInstrumentLifecycleEstablished\` no longer treats duplicated aggregate consultation flags or post-issuance audit review as statutory validity conditions. Explicit consultation records prove consultation; \`Section18BPostIssuanceAuditReviewed\` is separate audit evidence.
+
+Exact-head full CI passed [51465165670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51465165670), code head \`ef7df248eb0f92a411348cf7ba2df06e96bb16f1\`. Source note: \`source/section-18b-integrated-directive-compliance-2026-12-24.md\`. Fourteen B1 s 18B units checked against Act 14/2021 s 24, GG 45824, pp. 58–60. U-003 actual directive and lifecycle evidence remains open.
