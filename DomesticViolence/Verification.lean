@@ -13276,3 +13276,52 @@ example (link : Section4RepresentativeEducatorDefinitionLink)
     link h hFunctionary hRoute
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1 care-giver definition → functionary consumers -/
+
+/-- The typed care-giver qualification preserves the strict adult threshold
+and the alternative daily-needs/substantial-contact routes. -/
+example :
+    IsDvaCareGiver
+      { ageInYears := 19
+        responsibleForDailyNeeds := False
+        substantialContactWithProtectedPerson := True } := by
+  simp [IsDvaCareGiver, IsCareGiver]
+
+/-- A person aged exactly eighteen cannot qualify as a DVA care giver. -/
+example (c : CareGiverQualification)
+    (hAge : c.ageInYears = 18) :
+    ¬ IsDvaCareGiver c := by
+  simp [IsDvaCareGiver, IsCareGiver, hAge]
+
+/-- An asserted care-giver functionary route must carry the typed
+statutory care-giver qualification. -/
+example (q : FunctionaryQualification) (c : CareGiverQualification)
+    (hRoute : q.careGiver)
+    (h : FunctionaryCareGiverRouteCoherent q c) :
+    IsDvaCareGiver c :=
+  h hRoute
+
+/-- Section 2A's functionary reporter route preserves the care-giver
+age and alternative care/contact requirements. -/
+example (link : Section2AFunctionaryCareGiverDefinitionLink)
+    (h : Section2AFunctionaryCareGiverDefinitionLinkedCompliant link)
+    (hRoute : link.functionaryLink.qualification.careGiver) :
+    IsDvaCareGiver link.careGiver :=
+  section2a_care_giver_functionary_requires_statutory_qualification
+    link h hRoute
+
+/-- Section 4(3)'s functionary representative route preserves the care-giver
+qualification; the material-interest alternative remains independent. -/
+example (link : Section4RepresentativeCareGiverDefinitionLink)
+    (h : Section4RepresentativeCareGiverDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hRoute : link.functionaryLink.qualification.careGiver) :
+    IsDvaCareGiver link.careGiver :=
+  section4_care_giver_functionary_requires_statutory_qualification
+    link h hFunctionary hRoute
+
+end DomesticViolenceAct
