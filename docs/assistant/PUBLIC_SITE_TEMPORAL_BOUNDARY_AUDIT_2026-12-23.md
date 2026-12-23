@@ -46,3 +46,8 @@ The site corpus's former comparison-only s 19A record has been replaced by a ver
 ## Implementation update — section 6A
 
 The corpus now models section 6A as an insertion under Act 14 of 2021 section 12, with unknown effective-from status and no commencement event. Proclamation R.117 of 2023 expressly excluded it; the bounded subsequent official-source review did not locate a later commencement proclamation, but this negative search is not proof none exists. The provision's text remains a secondary consolidated transcription pending a provision-specific exact Gazette collation. The browser reader exposes these distinctions and does not infer commencement from repository implementation activity.
+
+
+## Section 6A benchmark correction
+
+Replacing the former comparison-only record with a versioned enacted-but-not-commenced record changed its stable provision ID. The first search regression run correctly caught that the exact-reference benchmark still expected the former ID. Updated the `ref-6a` benchmark expectation to the new version ID; this is a benchmark fixture correction, not a retrieval-ranking change.
