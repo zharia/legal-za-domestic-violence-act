@@ -123,7 +123,7 @@ A minimal static application now lives in `assistant/site/`. It uses the existin
 
 ## Current browser preview coverage
 
-The browser research preview now indexes the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: long-title/enactment particulars, preamble, arrangement, ss 1–22 (including inserted sections), and Schedule, as 37 searchable units. The corpus seed is `assistant/corpus/seed/dva-full-act-comparison.json`; the former three-provision seed remains as historical source-collation evidence, not the site default. 34 units originated as transcriptions from the SAFLII secondary comparison updated 3 April 2024; a growing subset now has provision-specific primary-source version and commencement records. This is complete searchable coverage of the source transcription, not an authoritative or certified consolidation. The A1 master collation remains open. The production-clearance warning is a governance warning and does not disable retrieval. The corpus remains unreviewed and currentness-uncertified; do not rely on it as operative law or legal advice.
+The browser research preview now indexes the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: long-title/enactment particulars, preamble, arrangement, ss 1–22 (including inserted sections), and Schedule, as 38 searchable units. The corpus seed is `assistant/corpus/seed/dva-full-act-comparison.json`; the former three-provision seed remains as historical source-collation evidence, not the site default. 34 units originated as transcriptions from the SAFLII secondary comparison updated 3 April 2024; a growing subset now has provision-specific primary-source version and commencement records. This is complete searchable coverage of the source transcription, not an authoritative or certified consolidation. The A1 master collation remains open. The production-clearance warning is a governance warning and does not disable retrieval. The corpus remains unreviewed and currentness-uncertified; do not rely on it as operative law or legal advice.
 
 
 **Current Pages deployment:** workflow [51272849051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51272849051) validated and deployed the public search-and-answer interface from code commit `fca6b995094d57612a6c100cfd7692dbd67df0e1`. The build passed 19 Chromium acceptance checks, 12 accessibility states, reviewer-workbench browser acceptance, 14 cross-runtime parity requests and the 10-case retrieval benchmark (recall@1 1.0, MRR 1.0, zero false positives). Desktop readiness was 648.36 ms and exact search 72.79 ms. Search results use query-centred fallback excerpts and plain-language match explanations without exposing raw retrieval scores. Existing routes recognise common protection-order, colloquial restraining-order and child-beneficiary application phrasings while preserving the statutory terminology and section 4 child-consent distinctions. The artifact includes the browser SLM runtime and experimental corpus v0.2.0 (37 units). The public site is https://zharia.github.io/legal-za-domestic-violence-act/ .
@@ -229,7 +229,7 @@ The provision reader presents a provision-specific Gazette/instrument locator se
 
 ## Temporal-boundary visibility
 
-The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 12 of 37 provision units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
+The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 14 of 38 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
 
 
 ## Public-site temporal metadata guard
@@ -259,7 +259,7 @@ DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 20
 
 ### Current temporal coverage snapshot
 
-Of the 37 searchable provision units, twelve have provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 15, 16, 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 23 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+Of the 38 searchable provision-version units, fourteen have provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 22 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
 
 
 ### Sections 5A–5C source-linked versions
@@ -280,3 +280,8 @@ DVA s 15 is represented as a whole-section substitution under Act 14 of 2021 s 2
 ### Section 16 source and commencement version
 
 DVA s 16 is represented as a whole-section substitution under Act 14 of 2021 s 21, effective 14 April 2023 under Proclamation R.117. Its source record links `source/section-16-exact-gazette-collation.md`, including the enacted statutory citation details. The collation records that the Department of Justice consolidated PDF omits “(Act 32 of 1944)” from the Magistrates’ Courts Act reference; the versioned site record follows the enacted amending Act. The collation relies on existing page-image coverage and does not claim fresh page-image inspection.
+
+
+### Section 17 historical version split
+
+Section 17 is now represented as two distinct temporal units: the Act 14 of 2021 section 22 whole-section replacement effective 14 April 2023 through 2 April 2024, and the Act 15 of 2023 section 19 paragraph-only replacement of section 17(1)(d), effective on publication on 3 April 2024. The later paragraph is separately indexed and linked to its freshly image-checked Gazette collation. This prevents the 2024 declaration route from being backdated into the 2023 version.
