@@ -4,7 +4,7 @@
 
 This audit concerns only the public browser assistant's 38 searchable provision-version units in `assistant/corpus/seed/dva-full-act-comparison.json`. It does not alter or reopen the separate legal-source formalisation work.
 
-Twenty-three units now have provision-specific known effective-from dates: sections 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 11(2), 12(1)–(2), 13(1), 15, 16, 17, 18A and 18B (effective 14 April 2023); retained subsections 10(3), 11(1), 12(3), 13(2) and section 14 (effective 15 December 1999); section 19A (effective on publication, 28 January 2022); and paragraph 17(1)(d) (effective on publication, 3 April 2024). The remaining 20 units are not one homogeneous class of missing dates.
+Twenty-three units now have provision-specific known effective-from dates: sections 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 11(2), 12(1)–(2), 13(1), 15, 16, 17, 18A and 18B (effective 14 April 2023); retained subsections 10(3), 11(1), 12(3), 13(2) and section 14 (effective 15 December 1999); section 19A (effective on publication, 28 January 2022); and paragraph 17(1)(d) (effective on publication, 3 April 2024). The remaining 19 units are not one homogeneous class of missing dates.
 
 The documentary provision-version interval register records a bounded five-amending-Act chronology and section/subsection/paragraph version intervals. It identifies candidate temporal anchors: the principal Act's commencement (15 December 1999), amendments commencing in 2005, 2010 and 2012, Act 14 of 2021's split 2022/2023 commencement, and the 2024 s 17(1)(d) overlay. The site's 38-record corpus now encodes primary insertion/substitution authorities and commencement events for fourteen provision-version units; the remaining 24 units still require source-linked temporal records or finer-grained version treatment.
 
@@ -60,7 +60,7 @@ DVA s 4A is now represented as a versioned insertion effective 14 April 2023. Th
 
 ## Current count after the s 4A, s 19A and s 6A increments
 
-The 42-unit site corpus now has twenty-two provision-version units with known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 10(3), 11(1), 11(2), 12(1)–(2), 12(3), 13(1), 13(2), 15, 16, 17, 17(1)(d), 18A, 18B and 19A) and 20 units with unknown/not-applicable effective-from metadata. The 20 comprise one descriptive enactment/long-title unit, one enacted-but-not-commenced unit (s 6A), and 18 remaining substantive/structural units requiring primary-source event linkage and/or finer provision-version granularity. Sections 4A, 5A–5C and 19A have provision-specific source records with bounded collation; ss 18A and 18B have primary insertion/commencement links and a bounded provision-specific Gazette text-layer collation; existing page-image coverage is relied upon, without a claim of fresh image inspection. The 6A record has an insertion authority but deliberately no commencement event.
+The 42-unit site corpus now has twenty-two provision-version units with known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 10(1)–(2), 10(3), 11(1), 11(2), 12(1)–(2), 12(3), 13(1), 13(2), 15, 16, 17, 17(1)(d), 18A, 18B and 19A) and 19 units with unknown/not-applicable effective-from metadata. The 19 comprise one descriptive enactment/long-title unit, one enacted-but-not-commenced unit (s 6A), and 17 remaining substantive/structural units requiring primary-source event linkage and/or finer provision-version granularity. Sections 4A, 5A–5C and 19A have provision-specific source records with bounded collation; ss 18A and 18B have primary insertion/commencement links and a bounded provision-specific Gazette text-layer collation; existing page-image coverage is relied upon, without a claim of fresh image inspection. The 6A record has an insertion authority but deliberately no commencement event.
 
 
 ## Implementation update — sections 5A–5C
@@ -79,7 +79,7 @@ The resolver now preserves the source order explicitly declared on each provisio
 
 Sections 18A and 18B are now represented as separate insertions under Act 14 of 2021 section 24, each commencing on 14 April 2023 under Proclamation R.117 of 2023. Their source record is deliberately classified `source_text_checked`, not `source_image_checked`; it links the Act 14 sections 19–28 amendment audit, but does not claim a provision-specific exact Gazette text collation. The provision reader retains the secondary consolidated transcription as the displayed text basis and explicitly exposes that limitation. Each section has its own commencement event. Corpus and browser tests check the insertion authority, commencement authority, text-review status and outstanding exact-collation limitation.
 
-The current count is twenty-three provision-version units with known effective-from dates out of 43; 20 remain unknown/not-applicable (one descriptive unit, s 6A, and 18 other substantive/structural units).
+The current count is twenty-three provision-version units with known effective-from dates out of 42; 19 remain unknown/not-applicable (one descriptive unit, s 6A, and 17 other substantive/structural units).
 
 
 ## Implementation update — section 15 version and provenance
