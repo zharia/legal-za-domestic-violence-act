@@ -549,6 +549,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 **B1 structural extraction:** the updated nested source-unit register now contains 35 components, 52 section 1 definition parents and 590 labelled candidates, with repeated paths and count delta explicitly flagged. See [nested B1 register](source/b1-nested-source-unit-register-2026-12-23.md). B1 remains open.
 
+**B1/B2 candidate source-unit join:** all 93 ActRule entries now have explicit candidate links to 458 distinct B1 snapshot IDs (19 shared across AR entries). This is a navigation join, not Gazette/legal-effect validation or semantic closure. See [candidate source-unit join](source/b1-b2-candidate-source-unit-id-join-2026-12-23.md).
+
 
 **B1 hierarchy correction:** the provisional register now reconciles to 589 labelled candidates, 52 section 1 definition parents and 35 components; four cross-reference continuations are excluded and no duplicate candidate paths remain. Primary-source/legal disposition is still outstanding. See [nested B1 register](source/b1-nested-source-unit-register-2026-12-23.md).
 
