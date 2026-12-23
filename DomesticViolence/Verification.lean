@@ -999,6 +999,53 @@ example : section18TestRelatedPersonTarget.Qualifies := by
     IsRelatedPersonByStatutoryDefinition,
     section18TestRelatedPersonTarget]
 
+/-- The dangerous-wound route applies the same section 1 related-person
+qualification as the grievous-bodily-harm route. -/
+example :
+    ({ section18TestRelatedPersonTarget with
+        aggravating := {
+          section18TestRelatedPersonTarget.aggravating with
+          grievousBodilyHarmInflictedOnRelatedPerson := none
+          dangerousWoundInflictedOnRelatedPerson := some {
+            complainant := 100
+            person := 200
+            familyMemberOfComplainant := True
+            memberOfComplainantHousehold := False
+            closeRelationshipAssessment := none } } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18ProtectedProsecution.RelatedPersonTargetsQualified,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    Section18AggravatingFacts.HasAggravatingFeature,
+    IsRelatedPersonByStatutoryDefinition,
+    section18TestRelatedPersonTarget]
+
+/-- The related-person weapon-threat route is subject to both the section 1
+related-person definition and the separate section 1 weapon definition. -/
+example :
+    ({ section18TestRelatedPersonTarget with
+        aggravating := {
+          section18TestRelatedPersonTarget.aggravating with
+          grievousBodilyHarmInflictedOnRelatedPerson := none
+          relatedPersonThreatenedWithWeapon := some {
+            complainant := 100
+            person := 200
+            familyMemberOfComplainant := True
+            memberOfComplainantHousehold := False
+            closeRelationshipAssessment := none }
+          weaponThreatEvidence := some {
+            weaponClass := .airgun
+            qualifiesUnderFirearmsControlActSection1 := True
+            residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } } }).Qualifies := by
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18ProtectedProsecution.RelatedPersonTargetsQualified,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    Section18AggravatingFacts.HasAggravatingFeature,
+    IsRelatedPersonByStatutoryDefinition,
+    IsDvaWeapon,
+    section18TestRelatedPersonTarget]
+
 /-- A person who satisfies none of the section 1 related-person routes
 cannot activate the section 18(1) aggravator. -/
 example : ¬
