@@ -599,3 +599,10 @@ The first corpus validation after replacing the s 6A comparison record exposed a
 DVA s 4A is now represented as `DVA-116-1998-s4A-v2023-04-14`, an insertion under Act 14 of 2021 s 8, with commencement on 14 April 2023 under Proclamation R.117 of 2023. The provision-specific source record points to the exact Gazette collation for printed pp. 24 and 26, whose review records visual inspection of both page images and no textual discrepancy. The site links the amending Act as insertion authority and the proclamation as commencement authority; the secondary consolidation remains comparison evidence. Added corpus and Chromium acceptance coverage for the version, source review, locator and commencement event.
 
 This is a bounded, fully source-collated inserted section. It does not certify later amendment history or independent legal review.
+
+
+## Updated temporal coverage — after sections 4A, 19A and 6A
+
+The 37-unit corpus now has five provision-specific commencement records: ss 2A, 2B, 3A and 4A (14 April 2023), and s 19A (28 January 2022). Thirty-two units retain unknown/not-applicable effective-from metadata: one descriptive enactment/long-title record, s 6A (enacted but not commenced in the evidence reviewed), and 30 remaining substantive/structural records. The 4A and 19A provision records have separate insertion authorities and commencement events; s 6A has an insertion authority but deliberately no commencement event. The detailed temporal audit has been reconciled to these counts.
+
+Next target: source-link other insertion-only provisions where a bounded Gazette collation already exists, then model amended sections at subsection/paragraph granularity where the section contains mixed historical lineage. No single date will be assigned to a mixed section snapshot.
