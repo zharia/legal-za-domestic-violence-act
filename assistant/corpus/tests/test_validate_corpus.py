@@ -75,6 +75,21 @@ class CorpusValidationTests(unittest.TestCase):
         ]
         self.assertEqual(validate_data(SCHEMA, corpus), [])
 
+    def test_secondary_consolidation_cannot_supply_legal_commencement(self):
+        corpus = copy.deepcopy(CORPUS)
+        provision = next(
+            item for item in corpus["provisions"]
+            if item["legal_operation"]["operation"] == "consolidated_comparison"
+        )
+        provision["legal_operation"]["effective_from"] = "2024-04-03"
+        provision["legal_operation"]["effective_from_status"] = "known"
+        provision["temporal_status"]["effective_from"] = "2024-04-03"
+        provision["temporal_status"]["effective_from_status"] = "known"
+        self.assertTrue(any(
+            "secondary consolidated comparison cannot establish" in error
+            for error in validate_data(SCHEMA, corpus)
+        ))
+
     def test_commencement_event_must_match_effective_date(self):
         corpus = copy.deepcopy(CORPUS)
         corpus["legal_events"][0]["effective_on"] = "2024-01-01"
