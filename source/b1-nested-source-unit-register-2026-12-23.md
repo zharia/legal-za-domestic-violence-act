@@ -838,3 +838,29 @@ The original version is checked against the principal Act: no study gateway, and
 ## Bounded primary-authority validation — section 16 (23 December 2026)
 
 B1 candidate `DVA:component:s-16` is confirmed as an unnumbered section body. Original DVA s 16 appears in Act 116/1998, GG 19537, printed p. 18, and refers to the Magistrates' Courts Act 1944 and Supreme Court Act 1959. Act 14/2021 s 21, GG 45824, printed p. 54, substitutes the Superior Courts Act 2013 reference while retaining the Magistrates' Courts Act reference. The substitution commenced on 14 April 2023 under Proclamation R.117, GG 48419. Legal-effect class: external appeal/review procedure incorporation by reference. The external procedures themselves remain bounded dependencies. Source note: source/section-16-versioned-appeal-review-formalisation-2026-12-23.md.
+
+
+## Bounded primary-authority validation — section 17 (23 December 2026)
+
+The current s 17 hierarchy is established by Act 14/2021 s 22, GG 45824, printed p. 56, which substitutes s 17 in full and commenced 14 April 2023 under Proclamation R.117. The original s 17 in Act 116/1998, GG 19537, printed p. 18, was not numbered as subsection (1) and had no subsections (2)–(4). Act 15/2023 s 19, GG 50430, printed p. 22, later substituted only current s 17(1)(d), effective on publication 3 April 2024.
+
+| B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / legal-effect class |
+|---|---|---|---|
+| `DVA:s-17:L1878:1` | s 17(1) | Act 14/2021 s 22, GG 45824, printed p. 56 | Parent for four offence paragraphs and graduated penalty bands; from 14 Apr 2023. |
+| `DVA:s-17:L1880:a` | s 17(1)(a) | Act 14/2021 s 22, GG 45824, printed p. 56 | Contravention of s 7 order/prohibition; first/repeat penalty bands. |
+| `DVA:s-17:L1882:b` | s 17(1)(b) | Act 14/2021 s 22, GG 45824, printed p. 56 | Contravention of s 11(2)(a); first/repeat penalty bands. |
+| `DVA:s-17:L1884:c` | s 17(1)(c) | Act 14/2021 s 22, GG 45824, printed p. 56 | Failure to comply with s 11(2)(b) direction; first/repeat penalty bands. |
+| `DVA:s-17:L1886:d` | s 17(1)(d) | Act 14/2021 s 22, GG 45824, p. 56; Act 15/2023 s 19, GG 50430, p. 22 | Affidavit-only route from 14 Apr 2023; declaration alternative added from 3 Apr 2024. |
+| `DVA:s-17:L1892:i` | s 17(1)(i) | Act 14/2021 s 22, GG 45824, printed p. 56 | Penalty branch for paragraph (a). |
+| `DVA:s-17:L1894:aa` | s 17(1)(i)(aa) | Act 14/2021 s 22, GG 45824, printed p. 56 | First-conviction fine/imprisonment maximum five years or both. |
+| `DVA:s-17:L1897:bb` | s 17(1)(i)(bb) | Act 14/2021 s 22, GG 45824, printed p. 56 | Second/subsequent conviction maximum ten years; fine or imprisonment. |
+| `DVA:s-17:L1900:ii` | s 17(1)(ii) | Act 14/2021 s 22, GG 45824, printed p. 56 | Penalty branch for paragraphs (b), (c) and (d). |
+| `DVA:s-17:L1902:aa` | s 17(1)(ii)(aa) | Act 14/2021 s 22, GG 45824, printed p. 56 | First-conviction fine/imprisonment maximum two years or both. |
+| `DVA:s-17:L1905:bb` | s 17(1)(ii)(bb) | Act 14/2021 s 22, GG 45824, printed p. 56 | Second/subsequent conviction fine/imprisonment maximum four years or both. |
+| `DVA:s-17:L1908:2` | s 17(2) | Act 14/2021 s 22, GG 45824, printed p. 56 | New offence/penalty linked to s 5A(3); from 14 Apr 2023. |
+| `DVA:s-17:L1912:3` | s 17(3) | Act 14/2021 s 22, GG 45824, printed p. 56 | New electronic communications service provider/employee offence and penalty; from 14 Apr 2023. |
+| `DVA:s-17:L1916:a` | s 17(3)(a) | Act 14/2021 s 22, GG 45824, printed p. 56 | Provider fine maximum R10,000. |
+| `DVA:s-17:L1918:b` | s 17(3)(b) | Act 14/2021 s 22, GG 45824, printed p. 56 | Employee fine or imprisonment maximum six months or both. |
+| `DVA:s-17:L1921:4` | s 17(4) | Act 14/2021 s 22, GG 45824, printed p. 56 | New offence/penalty linked to s 2B(4); from 14 Apr 2023. |
+
+The original s 17 penalty rule applies to offences committed before 14 April 2023: paragraph (a), maximum five years; paragraphs (b)–(d), maximum two years, with fine, imprisonment or both and no repeat-conviction band. The amendment's penalty version is keyed to offence date, not conviction date. The s 17(1)(d) source unit has a further interval split at 3 April 2024 due to Act 15/2023 s 19. Source note: source/section-17-versioned-offence-penalties-2026-12-23.md.
