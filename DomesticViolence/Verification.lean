@@ -2888,7 +2888,6 @@ example (f : Section11PublicationFacts)
 /-- Original s 11(2)(b): a court direction could reach further
 information, subject to interests of justice and the law-report exception. -/
 example (f : Section11VersionedPublicationFacts)
-    (hDate : f.publicationDate = ⟨2023,4,13⟩)
     (hDirection : f.courtDirectionProhibitsInformation)
     (hFurther : f.informationIsFurtherToIdentityProhibition)
     (hInterests : f.interestsOfJustice)
@@ -2904,12 +2903,7 @@ that is not “further information” is outside the old direction power. -/
 example (f : Section11VersionedPublicationFacts)
     (hDate : f.publicationDate = ⟨2023,4,13⟩)
     (hNoIdentity : ¬ (f.publicationMayIdentifyParty ∧ f.publicationOccurs))
-    (hDirection : f.courtDirectionProhibitsInformation)
-    (hInterests : f.interestsOfJustice)
-    (hPublication : f.publicationOccurs)
-    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
-    (hNotExempt : ¬ (f.bonaFideLawReport ∧
-      ¬ f.lawReportIdentifiesPartyOrWitness)) :
+    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition) :
     ¬ Section11VersionedPublicationProhibited f :=
   section11_original_direction_does_not_reach_nonfurther_information
     f hDate hNoIdentity hNotFurther
@@ -2921,7 +2915,6 @@ example (f : Section11VersionedPublicationFacts)
     (hDirection : f.courtDirectionProhibitsInformation)
     (hInterests : f.interestsOfJustice)
     (hPublication : f.publicationOccurs)
-    (hNotFurther : ¬ f.informationIsFurtherToIdentityProhibition)
     (hNotExempt : ¬ (f.bonaFideLawReport ∧
       ¬ f.lawReportIdentifiesPartyOrWitness)) :
     Section11VersionedPublicationProhibited f :=
