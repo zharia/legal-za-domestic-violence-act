@@ -13144,3 +13144,45 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
 
 
 end DomesticViolenceAct
+
+
+/-! ## Section 1 medical-practitioner definition → functionary consumers -/
+
+/-- The medical-practitioner functionary route is supported only by the
+imported Health Professions Act registration qualification. -/
+example (q : FunctionaryQualification) (m : MedicalPractitionerQualification)
+    (hRoute : q.registeredMedicalPractitioner)
+    (h : FunctionaryMedicalPractitionerRouteCoherent q m) :
+    IsDvaMedicalPractitioner m :=
+  h hRoute
+
+/-- An unregistered person cannot support the medical-practitioner
+functionary route merely because the route flag is asserted. -/
+example (q : FunctionaryQualification) (m : MedicalPractitionerQualification)
+    (hRoute : q.registeredMedicalPractitioner)
+    (hNotRegistered : ¬ m.registeredUnderHealthProfessionsAct) :
+    ¬ FunctionaryMedicalPractitionerRouteCoherent q m := by
+  intro hCoherent
+  exact hNotRegistered (hCoherent hRoute)
+
+/-- Section 2A's functionary reporter link projects the HPA registration
+requirement when the medical-practitioner route is asserted. -/
+example (link : Section2AFunctionaryMedicalPractitionerDefinitionLink)
+    (h : Section2AFunctionaryMedicalPractitionerDefinitionLinkedCompliant link)
+    (hRoute :
+      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+    IsDvaMedicalPractitioner link.medicalPractitioner :=
+  section2a_medical_practitioner_functionary_requires_hpa_registration
+    link h hRoute
+
+/-- Section 4(3)'s representative-applicant route applies the same HPA
+registration condition without disturbing the separate material-interest
+alternative. -/
+example (link : Section4RepresentativeMedicalPractitionerDefinitionLink)
+    (h : Section4RepresentativeMedicalPractitionerDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hRoute :
+      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+    IsDvaMedicalPractitioner link.medicalPractitioner :=
+  section4_medical_practitioner_functionary_requires_hpa_registration
+    link h hFunctionary hRoute
