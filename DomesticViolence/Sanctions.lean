@@ -388,7 +388,7 @@ theorem section19a_18a_reporting_requires_same_director_general_identity
     (link : Section19A18AReportingDefinitionLink)
     (h : Section19A18AReportingDefinitionLinkedCompliant link) :
     link.qualificationIdentity = link.facts.reportingDirectorGeneralIdentity :=
-  h.2.2.2.1
+  h.2.2.1
 
 theorem section19a_18a_reporting_rejects_identity_mismatch
     (link : Section19A18AReportingDefinitionLink)
