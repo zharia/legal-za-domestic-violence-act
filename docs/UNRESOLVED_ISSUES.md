@@ -364,3 +364,16 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Implemented:** added `CareGiverQualification` / `IsDvaCareGiver`, reusing `IsCareGiver`; added `FunctionaryCareGiverRouteCoherent`, `Section2AFunctionaryCareGiverDefinitionLink` and `Section4RepresentativeCareGiverDefinitionLink`. Regressions cover a qualifying adult, age-18 rejection and both consumers. Source: `source/section-1-care-giver-functionary-consumer-link.md`.
 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head CI passed in [run 51372834955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372834955) for regression commit `8b6c17f351b38eacceb480e3088dd51f77a3ca70`, including the full executable model inventory. The technical-verification subtask is closed. Factual age, care and contact evidence remain external inputs. This issue does not close A5 or E2.
+
+
+## U-069 — Generic functionary consumers could bypass typed direct-route evidence — 23 December 2026
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use model integrity  
+**Anchors:** DVA s 1(1), definitions of “functionary”, “medical practitioner”, “social worker”, “educator” and “care giver”; ss 2A(2), 4(3); GN R.3289 regulation 4(1).
+
+**Prior gap:** the initial route-specific wrappers for the medical-practitioner, social-worker, educator and care-giver branches were optional. The canonical `IsFunctionary` predicate still accepted the four corresponding bare propositions, allowing the original generic s 2A, s 4(3) and regulation 4 links to bypass the typed wrappers.
+
+**Implemented:** `FunctionaryQualification` now carries optional typed evidence for all four direct routes. `IsFunctionary` requires the relevant route flag, a matching embedded evidence value and satisfaction of the corresponding section 1 predicate. Existing generic consumers inherit this condition. Route-specific wrappers require equality with the embedded evidence. Four negative regressions reject unsupported bare flags. Source: `source/section-1-functionary-canonical-typed-route-evidence.md`.
+
+**Disposition:** resolved narrowly at canonical model/consumer level. Exact-head CI passed in [run 51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`, including the full executable model inventory. This closes only the bypass for the four direct occupational/care routes. It does not close A5, external-enactment version work or A1/A2/A3.
