@@ -75,6 +75,18 @@
       "query": "section 17(1)(d) declaration",
       "expected_top": "DVA-116-1998-s17-1d-v2024-04-03",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-10",
+      "query": "section 10",
+      "expected_top": "DVA-116-1998-s10-1-2-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-10-3",
+      "query": "section 10(3)",
+      "expected_top": "DVA-116-1998-s10-3-v1999-12-15",
+      "class": "exact_reference"
     }
   ]
 }
