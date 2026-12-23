@@ -5457,9 +5457,38 @@ example (link : Section5ClerkDefinitionLink)
   section5_clerk_link_preserves_statutory_qualification link h
 
 example (link : Section10ClerkDefinitionLink)
-    (h : Section10ClerkDefinitionLinkedCompliant link) :
+    (h : Section10ClerkDefinitionLinkedCompliant link)
+    (hOutcome : link.outcome.orderVariedOrSetAside) :
     IsDvaClerkOfCourt link.qualification :=
-  section10_clerk_link_preserves_statutory_qualification link h
+  section10_clerk_link_preserves_statutory_qualification link h hOutcome
+
+/-- Section 10(3): where no variation or setting aside occurs, no clerk
+notification duty is activated and no clerk qualification is demanded. -/
+example :
+    Section10ClerkDefinitionLinkedCompliant
+      { qualification :=
+          { appointedUnderMagistratesCourtsActSection13 := False
+            isAssistantClerkSoAppointed := False }
+        outcome :=
+          { orderVariedOrSetAside := False
+            prescribedNoticeForwardedToComplainant := False
+            prescribedNoticeForwardedToRespondent := False } } := by
+  simp [Section10ClerkDefinitionLinkedCompliant,
+    Section10OutcomeAdministrationDuty, IsDvaClerkOfCourt]
+
+/-- Section 10(3): once the order is varied or set aside, an unqualified
+clerk cannot satisfy the linked notification duty. -/
+example :
+    ¬ Section10ClerkDefinitionLinkedCompliant
+      { qualification :=
+          { appointedUnderMagistratesCourtsActSection13 := False
+            isAssistantClerkSoAppointed := False }
+        outcome :=
+          { orderVariedOrSetAside := True
+            prescribedNoticeForwardedToComplainant := True
+            prescribedNoticeForwardedToRespondent := True } } := by
+  simp [Section10ClerkDefinitionLinkedCompliant,
+    Section10OutcomeAdministrationDuty, IsDvaClerkOfCourt]
 
 example (link : Section13ClerkDefinitionLink)
     (h : Section13ClerkDefinitionLinkedCompliant link)
