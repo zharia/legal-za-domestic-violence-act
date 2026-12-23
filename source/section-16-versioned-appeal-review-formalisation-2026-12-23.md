@@ -34,4 +34,4 @@ B1 candidate `DVA:component:s-16` is the unnumbered section body. The original s
 
 ## 5. Verification
 
-Exact-head full CI is pending for the versioned references and regressions. Record the successful code SHA and workflow run before treating this increment as verified.
+**Verified code head:** `1661711995bbfad18b9e13a5e68b38e6a8be27cf`. Exact-head full CI [run 51443625486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51443625486) passed, including pinned Lean toolchain, full formalisation build, proof-hole scan and executable model inventory.
