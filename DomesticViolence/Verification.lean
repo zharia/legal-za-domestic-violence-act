@@ -1245,12 +1245,40 @@ example (f : Section5ASubpoenaFacts)
     (h : Section5ASubpoenaPermitted f) :
     f.appearsEssentialToJustDecision := h.2.1
 
-/-- Section 5A: the offence predicate requires a subpoena/warning and a
-failure to comply with the specified attendance/production duty. -/
+/-- Section 5A(3): a failure cannot be an offence without a
+subsection (1) subpoena or subsection (2) warning. -/
 example (f : Section5AWitnessDutyFacts)
     (h : Section5AWitnessOffence f) :
-    f.subpoenaedOrWarnedToRemain ∧
-      f.failsToAttendOrRemainOrProduceAsRequired := h
+    f.personSubpoenaedUnderSubsection1 ∨ f.personWarnedUnderSubsection2 :=
+  section5a_witness_offence_requires_subpoena_or_warning f h
+
+/-- Section 5A(3): the offence is limited to the four enumerated failures. -/
+example (f : Section5AWitnessDutyFacts)
+    (h : Section5AWitnessOffence f) :
+    f.failsToAttendOrRemainAtProceedings ∨
+      f.failsToAppearAtAdjournedProceedings ∨
+      f.failsToRemainAtAdjournedProceedings ∨
+      f.failsToProduceSpecifiedSubpoenaedMaterial :=
+  section5a_witness_offence_requires_enumerated_failure f h
+
+/-- Regression: a failure by an unbound attendee is not the s 5A(3) offence. -/
+example (f : Section5AWitnessDutyFacts)
+    (notBound : ¬ (f.personSubpoenaedUnderSubsection1 ∨
+      f.personWarnedUnderSubsection2)) :
+    ¬ Section5AWitnessOffence f := by
+  intro h
+  exact notBound h.1
+
+/-- Regression: a subpoenaed or warned person who performs every listed
+duty does not satisfy the s 5A(3) failure offence. -/
+example (f : Section5AWitnessDutyFacts)
+    (noFailure : ¬ (f.failsToAttendOrRemainAtProceedings ∨
+      f.failsToAppearAtAdjournedProceedings ∨
+      f.failsToRemainAtAdjournedProceedings ∨
+      f.failsToProduceSpecifiedSubpoenaedMaterial)) :
+    ¬ Section5AWitnessOffence f := by
+  intro h
+  exact noFailure h.2
 
 
 /-- Section 6(1): proper service and prima facie evidence are both
