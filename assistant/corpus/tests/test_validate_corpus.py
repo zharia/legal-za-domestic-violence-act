@@ -500,7 +500,7 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
         self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S15")
         self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
-        self.assertRegex(provision["text"], r"any\\s+person in the domestic relationship or a related person")
+        self.assertRegex(provision["text"], r"any\s+person in the domestic relationship or a related person")
         self.assertIn("or any other person", provision["text"])
         self.assertNotIn("[S 9 substituted", provision["text"])
         event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision["id"])
