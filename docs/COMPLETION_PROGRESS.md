@@ -4971,3 +4971,8 @@ Completed the identified consumer links for the “residence” term across s 3A
 ### Section 13(1)(a) affected-recipient identity — 23 December 2026
 
 Added `Section13ServiceRecipientIdentityLink` to require that the person served is the same identified person affected by the document. Positive, mismatched and missing-recipient regressions passed exact-head CI [51416087730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416087730). This closes a bounded identity-consistency gap, not proof of physical service or the complete service workflow.
+
+
+### Section 13(1)(c) alternative-service judicial assessment — 23 December 2026
+
+Added `Section13AlternativeServiceJudicialLink`: an alternative-service order now consumes a court-made, evidence-supported finding that prescribed service cannot be effected. The assessment is conditional on an order being made; it does not fabricate a judicial decision where the alternative route is unused. Positive, wrong-decision-maker, unsupported-basis and no-order regressions passed exact-head CI [51416606028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416606028).
