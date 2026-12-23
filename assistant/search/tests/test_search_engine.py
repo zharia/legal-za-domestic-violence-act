@@ -63,6 +63,25 @@ class SearchEngineTests(unittest.TestCase):
                 })
                 self.assertEqual(response["results"][0]["provision_id"], "DVA-116-1998-s2A-v2023-04-14")
 
+    def test_section_and_subsection_references_resolve_to_the_exact_version(self):
+        cases = [
+            ("section 8", "DVA-116-1998-s8-1-v2023-04-14"),
+            ("section 8(2)", "DVA-116-1998-s8-2-v1999-12-15"),
+            ("section 8(4)", "DVA-116-1998-s8-4-5-v2023-04-14"),
+            ("section 8(5)", "DVA-116-1998-s8-4-5-v2023-04-14"),
+            ("section 10(3)", "DVA-116-1998-s10-3-v1999-12-15"),
+            ("section 11", "DVA-116-1998-s11-1-v1999-12-15"),
+            ("section 11(2)", "DVA-116-1998-s11-2-v2023-04-14"),
+            ("section 17(1)(d)", "DVA-116-1998-s17-1d-v2024-04-03"),
+        ]
+        for query, expected in cases:
+            with self.subTest(query=query):
+                response = search(BUILT_CORPUS, INDEX, {
+                    "contract_version": "1.0.0", "request_id": "exact-version", "query": query,
+                })
+                self.assertEqual(response["results"][0]["provision_id"], expected)
+                self.assertIn("exact-section-reference (+100.00)", response["results"][0]["explanation"])
+
     def test_bm25_explanations_are_field_weighted_and_deterministic(self):
         response = search(BUILT_CORPUS, INDEX, {
             "contract_version": "1.0.0", "request_id": "bm25", "query": "private residence",
