@@ -219,3 +219,20 @@ Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violenc
 Recorded results: 20 Chromium checks passed; 12 accessibility states exercised; desktop readiness 704.47 ms; exact section search 104.28 ms; all 14 cross-runtime parity requests passed; retrieval Recall@1 1.0 and MRR 1.0; reviewer-workbench acceptance passed across 400 cases. Browser-native, SLM-contract, production asset/provenance, artifact-upload and deployment steps all succeeded.
 
 The keyboard-navigation increment is now verified and deployed. The browser test and app commits remain `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5` and `7494bbaa2e962ed06a4786fa870d4c8f7bf02076`. No legal answer text, corpus data, retrieval ranking or Lean/formalisation artefacts were changed.
+## Named statutory provision reader landmark — 23 December 2026
+
+### Defect identified
+The provision reader was a visually distinct section but did not expose an explicit accessible name. This made it less discoverable to users navigating by landmarks.
+
+### Change
+- The provision reader now exposes the `region` landmark role and references its dynamic heading through `aria-labelledby`.
+- Each opened provision heading receives the stable `detail-heading` ID, so the landmark name follows the provision currently displayed.
+- No modal semantics or focus trap were introduced: the reader remains an inline page section, not a modal dialog.
+- Added Chromium acceptance asserting that the open provision reader is exposed as a region named by its current heading.
+
+**Commits:** markup `c479d7ffb2c3342e7de764ec46c0c959a91ea441`; application `96ce366334fb30539825bebf16f991fd768840c9`; browser assertion `3a28386c7d1618740c1f6c44e6646067dd5041b7`.
+
+### Verification status
+The previous keyboard-navigation increment was verified and deployed by Pages workflow [51313159198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51313159198), which passed both jobs. This named-landmark increment is newer; its exact-head workflow must pass Chromium acceptance and Pages deployment before it is called verified or live.
+
+This remains public-site accessibility work only. It changes neither statutory text, legal guidance, corpus content nor retrieval ranking, and does not touch formalisation artefacts.
