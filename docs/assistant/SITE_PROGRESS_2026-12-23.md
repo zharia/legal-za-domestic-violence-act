@@ -737,3 +737,8 @@ The section 11 benchmark showed that an unqualified “section 11” query corre
 ## Section 11 lineage deployed — 23 December 2026
 
 The section 11 split is now live. Exact-head Pages workflow [51353399050](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51353399050), source revision `f9512103cfe134f02faebe4d8e3cd5bca022ef8`, passed corpus validation and all 29 Chromium acceptance checks, then deployed successfully. The final corpus has 42 provision-version units, 22 source records and 22 legal events. Section 11(1), the retained attendance rule, is linked to the original Act and Proclamation 97; section 11(2), the amended publication prohibition, is linked to Act 14 of 2021 s 17 and Proclamation R.117. The unqualified section 11 reference intentionally ranks the retained subsection 11(1) first; explicit 11(2) queries resolve to the amended version. No branch or PR was created; changes remain directly on `main`.
+
+
+## Section 14 original-enactment version — 23 December 2026
+
+DVA s 14, legal representation, is now represented as a separate original-enactment version with a known 15 December 1999 commencement under Proclamation 97. The retained-text collation in `source/sections-10-to-14-retained-text-collation.md` checks the complete sentence against the original Act and records no discrepancy in the bounded five-Act amendment corpus. Added a section-specific source record, commencement event, corpus test, browser acceptance and exact-reference benchmark case. The corpus now has 43 units; 23 have known effective-from dates and 20 remain unknown/not-applicable (one descriptive unit, s 6A, and 18 other substantive/structural units).
