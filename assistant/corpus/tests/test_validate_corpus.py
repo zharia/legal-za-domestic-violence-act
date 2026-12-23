@@ -262,7 +262,7 @@ class CorpusValidationTests(unittest.TestCase):
                 )
                 self.assertEqual(event["event_type"], "commencement")
                 self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
-                self.assertTrue(any("secondary consolidated transcription" in note
+                self.assertTrue(any("secondary consolidation" in note
                                     for note in provision["limitations"]))
         source = next(
             item for item in CORPUS["sources"]
