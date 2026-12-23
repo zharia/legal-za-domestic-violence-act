@@ -1684,3 +1684,10 @@ Section 18B(2)(d)–(e) is a class-level directive-content use, not an individua
 | s 1(1) “functionary”; s 4(3)–(4) | Act 14 of 2021 s 6, GG 45824 printed pp. 34–36; `Section4RepresentativeFunctionaryDefinitionLink` in `WholeAct.lean`, using `FunctionaryQualification` / `IsFunctionary`. | Functionary route requires statutory qualification and same applicant identity; independent material-interest route remains available. Positive, unqualified, mismatch and material-interest-alternative regressions. Exact-head CI run 51337315433. |
 
 The functionary and material-interest eligibility routes remain alternatives; the section 4 consent/exception rules are unchanged. Identity and occupational qualification remain evidence inputs.
+
+
+## Section 1 functionary definition → Regulations 4(1) Form 2 reporting actor — 23 December 2026
+
+| DVA / instrument anchor | Source-to-model link | Regression / boundary |
+|---|---|---|
+| DVA s 1(1) “functionary”; GN R.3289 reg 4(1), GG 48428, printed p. 270 | Regulation4FunctionaryReport.functionaryIdentity; Regulation4FunctionaryDefinitionLink and Regulation4FunctionaryDefinitionLinkedCompliant in RegulationSemantics.lean; FunctionaryQualification / IsFunctionary in Definitions.lean. | When the functionary-attributed reasonable-grounds trigger is active, the reporter must satisfy a section 1 qualification and the identity must match the Form 2 reporting record. Qualified, unqualified, mismatch and no-trigger regressions. Exact-head workflow 51338117126: build passed; executable inventory pending at entry. |
