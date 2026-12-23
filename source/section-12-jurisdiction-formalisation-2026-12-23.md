@@ -70,3 +70,8 @@ The parameterised connection regression ranges over both parties and all constru
 ## 5. Acceptance record
 
 The source rule, module declarations and positive/negative regression cases are now linked. Section 12 was **substantively modelled and CI-verified** at code commit `070d2243d39b24f9ab3c1dfdc4369097337e6328` (run [51407180087](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51407180087)). Later changes to unrelated reporting-identity regressions do not alter the section 12 implementation; the full repository head must still be checked after those changes. Do not count the earlier descriptive catalogue row as the semantic implementation.
+
+
+## Section 1 “court” definition consumer link — 23 December 2026
+
+Added district identity to `CourtQualification` and introduced `Section12CourtDefinitionLink`. The s 12 territorial gateway now requires a qualifying Magistrates' Court contemplated by the Magistrates' Courts Act, for the same district whose area is tested. Positive, wrong-district, non-Magistrates' Court and cause-of-action boundary regressions passed exact-head CI [51420705037](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51420705037). Detailed note: `source/section-1-court-definition-section-12-jurisdiction-link-2026-12-23.md`. This is the first operative court-definition consumer link only; the other judicial powers in the Act remain to be reconciled.
