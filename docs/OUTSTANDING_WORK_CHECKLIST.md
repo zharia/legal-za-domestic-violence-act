@@ -1526,3 +1526,14 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “court” definition increment — s 13(1)(c) (23 Dec 2026):** an alternative-service order now requires a supported finding by a Magistrates' Court satisfying the section 1 court definition. This condition activates only if the alternative order is made. Non-Magistrates' Court and no-order boundary regressions passed exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+## Active B2 execution record — section 15(1) discretionary costs identity
+
+**Status:** Implemented; exact-head CI pending.  
+**Provision:** DVA s 15(1).  
+**Acceptance target:** The identity of the party whose conduct grounds the court's discretionary costs power must be the identity of the party against whom that costs order is made. Preserve the statutory alternative grounds (frivolous, vexatious or unreasonable conduct) and do not silently add evidential-record sufficiency as a statutory element.  
+**Implementation:** `DomesticViolence/ProceedingsAndCosts.lean`, `DomesticViolence/Verification.lean`; source note `source/section-15-1-discretionary-costs-party-identity-link.md`.  
+**Commits:** `a31dcb71f39e5db921862fd12171e6868bb2e582`, `b4590a82c2cf92b97e9b0baa6dbfea32345ee23d`.  
+**CI:** [51422825116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422825116), queued when recorded.  
+**Boundary:** This closes only this identity relation. It does not close B2, section 15, A1/A3 or any whole-Act completion gate.
