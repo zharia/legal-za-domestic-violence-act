@@ -6358,7 +6358,7 @@ example (facts : Section13ServiceFeeAssistanceFacts)
     (hHasMeans : ¬ facts.beneficiaryLacksMeans) :
     Section13StateFeeBearingRequired facts := by
   intro h
-  exact False.elim (hHasMeans h.2.2.2)
+  exact False.elim (hHasMeans h.2.2)
 
 /-- The respondent branch is independently represented, not inferred from
 the complainant branch. -/
