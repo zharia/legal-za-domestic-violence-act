@@ -3,7 +3,7 @@
 **Review date:** 22 December 2026  
 **Checklist anchors:** A1, A2, A5  
 **Statutory anchors:** DVA s 1(1)–(2); Act 31 of 2008, Schedule 1 item 1; Act 14 of 2021, s 2  
-**Status (22 December 2026):** all 24 original definition identities and all 31 new 2021 definitions have dedicated exact-text collation records. The separate exact-text collation of s 1(2)(a)–(c) is also complete in `source/section-1-this-act-and-subsection-2-exact-collation.md`; its Gazette wording matches the working transcription. The introductory text and ordered 52-definition sequence of current s 1(1) have now been reconciled against Act 14/2021 s 2; see `section-1-current-definition-sequence-reconciliation.md`. The individual definition-level exact-text records remain the substantive wording evidence. The full Act-wide retained-text redline, discrepancy disposition and independent legal review remain open. The Act-wide retained-text redline, discrepancy disposition and independent legal review remain open.
+**Status (22 December 2026):** all 24 original definition identities and all 31 new 2021 definitions have dedicated exact-text collation records. The separate exact-text collation of s 1(2)(a)–(c) is also complete in `source/section-1-this-act-and-subsection-2-exact-collation.md`; its Gazette wording matches the working transcription. The introductory text and ordered 52-definition sequence of current s 1(1) have now been reconciled against Act 14/2021 s 2; see `section-1-current-definition-sequence-reconciliation.md`. The individual definition-level exact-text records remain the substantive wording evidence. The full Act-wide retained-text redline, global discrepancy disposition and independent legal review remain open.
 
 ## Controlling sources and method
 
