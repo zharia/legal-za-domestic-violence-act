@@ -169,3 +169,12 @@ This closes s 4's exact source collation only. It does not close the adjacent in
 - Proclamation R.117 of 2023, GG 48419: https://www.justice.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 **Disposition:** no current-transcription discrepancy identified in s 4. No Lean code or tests changed.
+
+
+## Section 1 complainant definition → section 4(1)(a) applicant — 23 December 2026
+
+Section 4(1)(a) permits an application by “any complainant”. This is an operative use of the defined section 1 term, not an unrestricted applicant class. Section4ComplainantDefinitionLink / Section4ComplainantDefinitionLinkedCompliant now requires the identified applicant to match the person whose ComplainantDefinitionAssessment satisfies the section 1 definition, while retaining all s 4(1) ex parte, prescribed-form, prescribed-manner and jurisdiction conditions.
+
+The section 1 child-in-care extension is age-qualified: ComplainantDefinitionAssessment.Qualifies now requires IsChild (under eighteen) when the applicant is not the principal complainant but relies on being a child in that person's care. The principal complainant's domestic relationship and subjected/allegedly-subjected condition remain necessary. Positive and negative regressions cover the principal complainant, a 17-year-old child in care, an identity mismatch, an 18-year-old care-dependent and the missing principal-complainant domestic-violence condition.
+
+Version/source: DVA s 4(1)(a), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective 14 April 2023 under Proclamation R.117/2023. The section 1 “child” definition uses the under-eighteen threshold. This is a definition-to-consumer increment; it does not alter s 4(3)'s representative-applicant alternatives or s 4(4)'s independent child application route.
