@@ -249,6 +249,35 @@ try {
     assert.match(await page.locator(".answer-introduction").innerText(), /Children have an express route of their own/i);
   });
 
+  await check("jurisdiction, order-terms and breach questions select their specific answers", async () => {
+    const ask = page.getByLabel("Ask a question, or search by section, topic or phrase");
+    const search = page.getByRole("button", { name: /^Search/ });
+    const answer = page.locator("#results .legal-answer");
+    await ask.fill("Can I apply for a protection order where I work?");
+    await search.click();
+    await answer.waitFor();
+    assert.equal(await answer.locator(".answer-title").innerText(), "Which court can I apply to?");
+    assert.match(await answer.innerText(), /permanently or temporarily resides/i);
+    assert.match(await answer.innerText(), /cause of action arose/i);
+    await ask.fill("What conditions can a protection order include?");
+    await search.click();
+    await answer.waitFor();
+    assert.equal(await answer.locator(".answer-title").innerText(), "What can a protection order include?");
+    assert.match(await answer.innerText(), /not automatic terms/i);
+    const termCitations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(termCitations.some(value => value.includes("7. Court")));
+    assert.ok(termCitations.some(value => value.includes("9. Seizure of weapons")));
+    await ask.fill("What should I do if my ex ignores the protection order?");
+    await search.click();
+    await answer.waitFor();
+    assert.equal(await answer.locator(".answer-title").innerText(), "What happens if a protection order is breached?");
+    assert.match(await answer.innerText(), /must immediately arrest/i);
+    assert.match(await answer.innerText(), /notice to appear/i);
+    const breachCitations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(breachCitations.some(value => value.includes("8. Warrant of arrest")));
+    assert.ok(breachCitations.some(value => value.includes("17. Offences")));
+  });
+
   await check("domestic-violence definition question explains the statutory scope", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("What counts as domestic violence?");
     await page.getByRole("button", { name: /^Search/ }).click();

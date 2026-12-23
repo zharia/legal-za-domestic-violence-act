@@ -159,6 +159,46 @@ test("protection-order terms question maps discretionary court powers to section
   assert.match(answer.sections[2].body.join(" "), /not automatic terms/i);
 });
 
+test("protection-order terms route recognises practical wording without overmatching", () => {
+  const termsCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s9", logical_id: "DVA-116-1998-s9", heading: "Seizure of weapons", provision_path: ["9. Seizure of weapons"] },
+  ] };
+  for (const question of [
+    "What conditions can a protection order include?",
+    "Can a protection order stop the respondent from contacting me?",
+    "Can the court prohibit him from coming to my workplace under a protection order?",
+  ]) {
+    const answer = buildLegalGuidance(question, termsCorpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "protection-order-terms");
+    assert.equal(answer.missingEvidence.length, 0);
+    assert.ok(answer.evidence.some(item => item.logical_id === "DVA-116-1998-s9"));
+  }
+  for (const question of ["What can a contract include?", "What are the terms of employment?"]) {
+    assert.equal(buildLegalGuidance(question, corpus), null, question);
+  }
+});
+
+test("jurisdiction route recognises residence, work and incident-location paraphrases", () => {
+  const jurisdictionCorpus = { provisions: [
+    ...corpus.provisions,
+    { id: "s12", logical_id: "DVA-116-1998-s12", heading: "Jurisdiction", provision_path: ["12. Jurisdiction"] },
+  ] };
+  for (const question of [
+    "Can I apply for a protection order where I work?",
+    "Do I have to apply in the area where the respondent lives?",
+    "Can I apply where the incident happened?",
+    "Can I apply in a different province from where the respondent lives?",
+  ]) {
+    const answer = buildLegalGuidance(question, jurisdictionCorpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "court-jurisdiction");
+    assert.equal(answer.missingEvidence.length, 0);
+  }
+  assert.equal(buildLegalGuidance("Where can I apply for a job?", jurisdictionCorpus), null);
+});
+
 test("protection-order breach question explains the police process and offence", () => {
   const breachCorpus = { provisions: [
     ...corpus.provisions,
@@ -167,6 +207,9 @@ test("protection-order breach question explains the police process and offence",
   ] };
   for (const question of [
     "What happens if the respondent breaches a protection order?",
+    "What should I do if my ex ignores the protection order?",
+    "What happens when the order is not obeyed?",
+    "What do police do when the protection order is breached?",
     "What happens when a respondent breaches a protection order?",
     "What happens when the respondent breaches the order?",
   ]) {

@@ -217,7 +217,7 @@ const ROUTES = [{
   qualification: "This is a general explanation of the section 10 procedure, not a prediction that the court will vary or set aside a particular order. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the prescribed process and current law with the court or a South African legal practitioner."
 }, {
   id: "court-jurisdiction",
-  matches: /\b(?:(?:which|what) court (?:can i apply to|has jurisdiction)|where can i apply for (?:a )?protection order|do i have to apply where (?:the )?respondent lives)\b/i,
+  matches: /\b(?:(?:which|what) court (?:can i apply to|has jurisdiction)|where can i apply for (?:a )?protection order|do i have to apply (?:where|in the area where) (?:the )?respondent lives|must i apply (?:where|in the area where) (?:the )?respondent lives|can i apply (?:for (?:a )?protection order )?(?:where i (?:live|work|study)|where (?:the )?incident happened|in a different (?:town|area|province)))\b/i,
   title: "Which court can I apply to?",
   introduction: "Section 12 gives several possible territorial connections for a protection-order application. You are not confined to a court near the respondent, and the Act does not require a minimum period of residence for the residence-based connections it lists.",
   sections: [
@@ -270,7 +270,7 @@ const ROUTES = [{
   qualification: "This is a structured explanation of the repository's experimental comparison text, not a finding that particular conduct is domestic violence or that a protection order will be granted. The corpus is not independently legally reviewed or certified as current. Verify the operative law with a South African legal practitioner or court official."
 }, {
   id: "protection-order-terms",
-  matches: /\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say)|what can (?:the )?court (?:order|prohibit)|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide))\b/i,
+  matches: /\b(?:what (?:can|does) (?:a|the) protection order (?:include|do|say|cover)|what can (?:the )?court (?:order|prohibit)|what conditions can (?:a|the) protection order include|terms of (?:a|the) protection order|what protection can (?:i|get|the court provide)|can (?:a|the) protection order (?:stop|prevent|prohibit) (?:the respondent|someone|him|her|them) from)\b/i,
   title: "What can a protection order include?",
   introduction: "Section 7 describes prohibitions and additional conditions a court may include in a protection order. The terms depend on the statutory powers, the evidence and the circumstances of the case.",
   sections: [
@@ -294,7 +294,7 @@ const ROUTES = [{
   qualification: "This is a general map of powers described in the repository's experimental comparison text. It does not predict which conditions a court will impose. The text is not independently legally reviewed or certified as current; verify the operative law and procedure before relying on it."
 }, {
   id: "protection-order-breach",
-  matches: /\b(?:what happens (?:if|when)|what can i do if|what should i do if)\s+(?:(?:the|a)\s+)?(?:respondent|someone|they)\s+(?:breach(?:es|ed)?|contraven(?:es|ed)|breaks?)\s+(?:(?:the|a)\s+)?(?:protection order|order)\b/i,
+  matches: /\b(?:what happens (?:if|when)|what can i do if|what should i do if)\s+(?:(?:the|a)\s+)?(?:respondent|someone|they|he|she|my (?:partner|ex))\s+(?:breach(?:es|ed)?|contraven(?:es|ed)|breaks?|violat(?:es|ed)|ignore(?:s|d)?|disobey(?:s|ed)?|does not (?:follow|obey|comply with))\s+(?:(?:the|a)\s+)?(?:protection order|order)\b|what happens (?:if|when) (?:the )?(?:protection order|order) (?:is )?(?:breached|violated|broken|ignored|not obeyed|not followed)\b|what (?:do|must) (?:the )?police do (?:if|when) (?:the )?(?:protection order|order) (?:is )?(?:breached|violated|broken)\b/i,
   title: "What happens if a protection order is breached?",
   introduction: "A breach of a prohibition, condition, obligation or order in section 7 is an offence. Section 8 sets out a specific process for taking the warrant and a prescribed affidavit to the police; the Act distinguishes the circumstances for arrest from those for a notice to appear.",
   sections: [
