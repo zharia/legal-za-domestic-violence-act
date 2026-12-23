@@ -190,3 +190,25 @@ The negative-boundary test is committed as `4104d84ed064b2b3a9e152e800c1737da050
 4. Keep deterministic search as the fallback whenever a curated route is ambiguous or lacks any declared evidence.
 
 This is public-site code/test work only; no legal formalisation artefacts were changed.
+
+## Keyboard-accessible exact-provision navigation — 23 December 2026
+
+### Defect identified
+The public site already exposed exact statutory provisions through result and answer citations, but opening a provision did not move keyboard focus into the reader. Closing the reader also left focus on a control in the now-hidden reader, making keyboard navigation awkward and potentially disorienting. The reader had no Escape-key close path.
+
+### Change
+- Opening a provision now moves focus to its heading, which is programmatically focusable.
+- Pressing Escape closes the provision reader.
+- The existing Close control uses the same close routine.
+- Both close paths restore focus to the control that opened the provision, provided that control remains available.
+- The change applies to provision links from search results, the Act contents, structured-answer citations and the optional SLM evidence list; it does not alter legal content or retrieval behaviour.
+
+### Regression coverage
+Chromium acceptance now verifies that focus enters the provision heading, Escape hides the reader and returns focus to the invoking result, and the explicit Close control does the same. Existing provision text, source-link and accessibility checks remain in place.
+
+**Commits:** app `7494bbaa2e962ed06a4786fa870d4c8f7bf02076`; browser acceptance `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5`.
+
+### Verification status
+Exact-head Pages CI for `6cd33f011728bd944bd1fb97d33d9b0f2554dbf5` has not yet been returned by the workflow lookup. Do not treat this increment as verified or deployed until the corresponding validation/build, Chromium acceptance and Pages deployment jobs are confirmed green.
+
+The change is confined to the public site and its browser acceptance. No Lean source, formalisation model, legal-source ledger or formalisation milestone was modified.
