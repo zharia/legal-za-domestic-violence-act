@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Source:** DVA s 1(1) definition of “residence”; s 3A inserted by Domestic Violence Amendment Act 14 of 2021 s 6, Government Gazette 45824, 28 January 2022, printed p. 22; commencement 14 April 2023 under Proclamation R.117 of 2023, Government Gazette 48419. Exact enacted wording and provision-level analysis: `source/section-3a-exact-gazette-collation.md`.  
 **Lean:** `ArrestAndEntry.lean` — `Section3APrivateResidenceEvidence`, `Section3APrivateResidenceEvidenceCompliant`, `Section3APrivateResidenceDefinitionLink`, `Section3APrivateResidenceDefinitionLinkedCompliant`; `Verification.lean` — positive, missing-evidence and non-private-place regressions.  
-**Status:** implementation committed; exact-head CI result not yet available.
+**Status:** exact-head CI passed in run [51413162856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51413162856), tested commit `acf50d8bdafb639f3da43ac16dd9e19bc4af018a` (which includes code head `1feef6ca12de90a846d67357f8512138b882d2d4`).
 
 ## 1. Preserve the statutory distinction
 
