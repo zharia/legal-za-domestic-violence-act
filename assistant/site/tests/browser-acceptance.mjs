@@ -210,6 +210,31 @@ try {
     await page.locator("#detail").waitFor({ state: "hidden" });
   });
 
+  await check("sections 5A to 5C expose their primary insertion and commencement records", async () => {
+    const expected = [
+      { section: "5A", locator: /printed page 32/i },
+      { section: "5B", locator: /printed pages 32, 34, 36 and 38/i },
+      { section: "5C", locator: /printed page 38/i },
+    ];
+    for (const item of expected) {
+      await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section " + item.section);
+      await page.getByRole("button", { name: /^Search/ }).click();
+      await page.locator("#results .result").first().waitFor();
+      assert.match(await page.locator("#results .result h3").first().innerText(), new RegExp(item.section));
+      await page.getByRole("button", { name: /Open full provision/ }).first().click();
+      await page.locator("#detail").waitFor({ state: "visible" });
+      assert.match(await page.locator("#detail-content .metadata").first().innerText(),
+        new RegExp("DVA-116-1998-s" + item.section + "-v2023-04-14"));
+      assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2023-04-14.*known/i);
+      assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), item.locator);
+      assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source image checked/i);
+      assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
+      await scanAccessibility(page, "section " + item.section + " primary-source provision detail");
+      await page.keyboard.press("Escape");
+      await page.locator("#detail").waitFor({ state: "hidden" });
+    }
+  });
+
   await check("concept search returns exact definitions, related terms, clause extracts and highlights", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Harassment");
     await page.getByRole("button", { name: /^Search/ }).click();
