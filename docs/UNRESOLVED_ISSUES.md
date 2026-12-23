@@ -212,3 +212,12 @@ Sources: Act 1 of 2011, GG 34298, Schedule 1 item 1(b), https://www.gov.za/sites
 **Remaining boundary:** `Nat` is an opaque in-model correlation token. Its equality does not prove real-world identity, uniqueness, authentication, actual appointment or the truth of the appointment evidence. Those are source/evidence and operational identity controls, not established by this formal predicate. The wider clerk-use inventory across the Act and delegated instruments remains open.
 
 **Evidence:** `Application.lean` (`Section4AProcessingFacts`, `Section4AClerkAdministrationFacts`); `WholeAct.lean` (`Section4AClerkContinuityLink`, `Section4AClerkContinuityLinkedCompliant`). The initial exact-head run 51259590363 caught an identity-equality orientation error in the projection theorem; that proof was corrected in commit `a72e43b9b1541e98eeb5601998d4e2abc4dee5b0`. Corrected exact-head CI passed in [run 51259730831](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51259730831), including the aggregate Lean build and executable inventory. The remaining U-059 boundary is evidence provenance and real-world identity/authentication, not model-level token continuity.
+
+
+## U-028 follow-up — section 5B service/response sequence refinement (23 December 2026)
+
+The former gap between a response-period value and the service event has been addressed at the model boundary by Section5BDirectionServiceCompletion and Section5BDirectionServed in DomesticViolence/Section5BServiceTiming.lean. The new service-linked default, extension and cancellation predicates cannot be satisfied before actual prescribed service or completed court-authorised alternative service. Provider extension/cancellation applications are also gated by the prescribed manner, affidavit and prescribed form.
+
+**Resolved narrowly:** service completion as a precondition to the modelled response clock.
+
+**Still open under U-028:** the provider application and court-decision lifecycle is not yet fully correlated to the same direction/service record; the base component predicates remain independently expressible; ordinary-court-day arithmetic is not implemented; the downstream offence route must consume the service-linked clock; prescribed form/manner for the subsection (4) outcome notice needs explicit treatment; and the complete subsection/form/provider-list/service/costs scenario audit remains open. Exact-head CI is pending.
