@@ -44,10 +44,10 @@ def resolve_provision(corpus: dict[str, Any], provision_id: str) -> dict[str, An
     if provision_id not in provisions:
         raise KeyError(f"unknown provision_id: {provision_id}")
     provision = provisions[provision_id]
-    source_ids = set(provision["source_ids"])
+    sources_by_id = {source["id"]: source for source in corpus["sources"]}
     return {
         "corpus_version": corpus["corpus_version"],
         "provision": provision,
-        "sources": [source for source in corpus["sources"] if source["id"] in source_ids],
+        "sources": [sources_by_id[source_id] for source_id in provision["source_ids"]],
         "legal_events": [event for event in corpus["legal_events"] if event["provision_id"] == provision_id],
     }
