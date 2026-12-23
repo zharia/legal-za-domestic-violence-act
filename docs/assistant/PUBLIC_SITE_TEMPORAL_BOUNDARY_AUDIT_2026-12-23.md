@@ -51,3 +51,8 @@ The corpus now models section 6A as an insertion under Act 14 of 2021 section 12
 ## Section 6A benchmark correction
 
 Replacing the former comparison-only record with a versioned enacted-but-not-commenced record changed its stable provision ID. The first search regression run correctly caught that the exact-reference benchmark still expected the former ID. Updated the `ref-6a` benchmark expectation to the new version ID; this is a benchmark fixture correction, not a retrieval-ranking change.
+
+
+## Implementation update — section 4A
+
+DVA s 4A is now represented as a versioned insertion effective 14 April 2023. The provision record links Act 14 of 2021 section 8 as the insertion authority and Proclamation R.117 of 2023 as the commencement authority. Its dedicated source record points to the section 4A collation, which records visual inspection of Gazette printed pages 24 and 26 and no textual discrepancy. The corpus and browser tests assert this source/event separation. The record does not certify later amendment history or independent legal review.
