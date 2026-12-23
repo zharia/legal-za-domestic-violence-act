@@ -328,6 +328,55 @@ theorem section18_2_consultation_rejects_identity_mismatch
   hMismatch (section18_2_consultation_requires_same_minister_identity link h)
 
 
+/-! ## Section 18(2) — complete consultation coverage of the DPP set
+
+The phrase “the Directors of Public Prosecutions” is modelled as a
+source-backed external set of DPP identities. The Act does not itself list
+those officeholders. The interface therefore requires evidence that the
+required set is complete, and then checks that every identity in that set
+appears in the consultation record. No fixed DPP count or names are invented. -/
+
+structure Section18DPPConsultationCoverage where
+  requiredDPPIdentities : List Person
+  consultedDPPIdentities : List Person
+  requiredDPPSetComplete : Prop
+
+def Section18DPPConsultationCoverageComplete
+    (coverage : Section18DPPConsultationCoverage) : Prop :=
+  coverage.requiredDPPSetComplete ∧
+    coverage.requiredDPPIdentities ≠ [] ∧
+    ∀ dppIdentity, dppIdentity ∈ coverage.requiredDPPIdentities →
+      dppIdentity ∈ coverage.consultedDPPIdentities
+
+structure Section18PolicyDirectiveCompleteConsultationLink where
+  ministerLink : Section18MinisterConsultationDefinitionLink
+  dppCoverage : Section18DPPConsultationCoverage
+
+def Section18PolicyDirectiveCompleteConsultationLinkedCompliant
+    (link : Section18PolicyDirectiveCompleteConsultationLink) : Prop :=
+  Section18MinisterConsultationDefinitionLinkedCompliant link.ministerLink ∧
+    (link.ministerLink.facts.directorsOfPublicProsecutionsConsulted →
+      Section18DPPConsultationCoverageComplete link.dppCoverage)
+
+theorem section18_2_requires_complete_dpp_consultation_coverage
+    (link : Section18PolicyDirectiveCompleteConsultationLink)
+    (h : Section18PolicyDirectiveCompleteConsultationLinkedCompliant link) :
+    Section18DPPConsultationCoverageComplete link.dppCoverage := by
+  have hConsulted :=
+    (section18_2_requires_both_consultation_stages
+      link.ministerLink.facts h.1.1).2
+  exact h.2 hConsulted
+
+theorem section18_2_requires_every_dpp_in_scope_to_be_consulted
+    (link : Section18PolicyDirectiveCompleteConsultationLink)
+    (h : Section18PolicyDirectiveCompleteConsultationLinkedCompliant link)
+    (dppIdentity : Person)
+    (hRequired : dppIdentity ∈ link.dppCoverage.requiredDPPIdentities) :
+    dppIdentity ∈ link.dppCoverage.consultedDPPIdentities :=
+  (section18_2_requires_complete_dpp_consultation_coverage link h).2.2
+    dppIdentity hRequired
+
+
 /-!
 ## Section 18(2) — Part 28 instrument evidence boundary
 
