@@ -4956,3 +4956,8 @@ Implemented a typed section 3A(1) evidence link. It requires the place to satisf
 ### Section 4A(10) execution-to-notice/residence continuity — 23 December 2026
 
 Added `Section4AExecutionResidenceDefinitionLink` to compose the existing same-qualified-member continuity model with the notice's typed joint-residence evidence. A directed visit/entry must identify the same issued notice and same qualifying residence, correlated to the same complainant/respondent. Positive and mismatched-notice/residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607). This is a bounded s 4A increment; A5 and full Act formalisation remain open.
+
+
+### Section 13(1)(b) shared-residence hand service — 23 December 2026
+
+The new `Section13SharedResidenceDefinitionLink` binds the two personal-hand-service branches to a qualifying s 1 residence and the same complainant/respondent pair. Regressions cover the positive same-party case, wrong-respondent rejection and the boundary where no shared residence exists. Exact-head Lean CI passed [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). This closes the bounded s 13(1)(b) residence join, not the full service/document workflow or A5.
