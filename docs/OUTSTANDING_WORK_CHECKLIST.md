@@ -1484,3 +1484,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **A5 “residence” consumer increment (23 Dec 2026):** added `IsDvaResidence` for the s 1 definition and linked s 13(1)(a)'s residence service route to typed evidence of natural-person residential use. Tests cover missing evidence, non-residential use, the residual “other place” category and the non-residence service-place boundary. s 3A, s 4A, s 7 and the domestic-relationship shared-residence consumer links remain open. See `source/section-1-residence-definition-section-13-service-link-2026-12-23.md`. Exact-head CI pending.
+
+
+**A5 “residence” consumer increment — s 7 (23 Dec 2026):** added `Section7ResidenceDefinitionLink` for s 7(1)(c)–(e). Shared-residence/part exclusions require a defined residence and a matching complainant/respondent relationship; complainant-residence exclusions require the complainant-use link without adding a shared-residence condition. Tests reject missing residence evidence and residence-ID mismatch. s 3A, s 4A and the s 1 domestic-relationship consumer remain open. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. Exact-head CI pending.
