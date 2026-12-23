@@ -1,4 +1,5 @@
 import DomesticViolence.ProceedingsAndCosts
+import DomesticViolence.Reporting
 
 namespace DomesticViolenceAct
 
@@ -94,15 +95,30 @@ def Section17ECSPOffenceCommitted
   | .failureToNotifyRespondentWithin48Hours =>
       f.respondentNotNotifiedWithin48Hours
 
-/-- Section 17(4): the s 2B(4) offence is failure to comply with the
-adult-reporting duty, not mere failure to report outside its trigger. -/
+/-- Section 17(4) applies the penalty to the actual s 2B failure
+predicate. Reusing the complete s 2B facts prevents the penalty interface
+from weakening the statutory adult, residual-route, epistemic-trigger and
+failure-to-report conditions into two disconnected Boolean inputs. -/
 structure Section17AdultReportingOffenceFacts where
-  section2BTriggerApplies : Prop
-  reportOmitted : Prop
+  reportingFacts : Section2BReportFacts
 
 def Section17AdultReportingOffenceCommitted
     (f : Section17AdultReportingOffenceFacts) : Prop :=
-  f.section2BTriggerApplies ∧ f.reportOmitted
+  Section2BFailureOffence f.reportingFacts
+
+def Section17AdultReportingOffenceFacts.fromSection2B
+    (f : Section2BReportFacts) : Section17AdultReportingOffenceFacts :=
+  ⟨f⟩
+
+theorem section17_4_offence_projects_to_section2b_failure
+    (f : Section17AdultReportingOffenceFacts)
+    (h : Section17AdultReportingOffenceCommitted f) :
+    Section2BFailureOffence f.reportingFacts := h
+
+theorem section17_4_offence_is_exact_section2b_failure
+    (f : Section17AdultReportingOffenceFacts) :
+    Section17AdultReportingOffenceCommitted f =
+      Section2BFailureOffence f.reportingFacts := rfl
 
 /-- Section 19(2)(c): a regulation offence exists only if the regulation
 itself provides that contravention/non-compliance is an offence. -/
