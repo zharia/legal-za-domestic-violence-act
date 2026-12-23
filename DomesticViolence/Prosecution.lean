@@ -392,6 +392,79 @@ theorem section18_4_alleged_failure_requires_discipline_unless_secretariat_direc
     f.secretariatDirectedOtherwise ∨ f.disciplinaryProceedingsInstituted :=
   h.2 ⟨hMember, hAlleged⟩
 
+
+/-! ## Section 18(4)(a)-(b) — same-member and same-failure continuity
+
+The referral to the Secretariat and the disciplinary process concern the
+same alleged failure by the same SAPS member. The wrapper below binds the
+reporting/referral and disciplinary consequences to a stable member identity
+and failure identity; it does not assume that every failure is in fact
+reported or that the Secretariat cannot direct otherwise. -/
+
+structure Section18SAPSFailureIdentityLink where
+  facts : Section18SAPSNonComplianceFacts
+  memberIdentity : Person
+  referralMemberIdentity : Person
+  disciplinaryMemberIdentity : Person
+  failureIdentity : Nat
+  reportedFailureIdentity : Nat
+  disciplinaryFailureIdentity : Nat
+
+def Section18SAPSFailureIdentityLinkedCompliant
+    (link : Section18SAPSFailureIdentityLink) : Prop :=
+  Section18SAPSNonComplianceCompliant link.facts ∧
+    ((Section18SAPSFailureIsMisconduct link.facts ∧
+      link.facts.failureReportedToSAPS) →
+      (link.memberIdentity = link.referralMemberIdentity ∧
+        link.failureIdentity = link.reportedFailureIdentity)) ∧
+    ((link.facts.memberIsSAPS ∧ link.facts.allegedFailure ∧
+      (link.facts.failureOfActObligation ∨
+        link.facts.failureOfNationalInstruction)) →
+      (link.memberIdentity = link.disciplinaryMemberIdentity ∧
+        link.failureIdentity = link.disciplinaryFailureIdentity))
+
+theorem section18_4_secretariat_referral_preserves_member_and_failure
+    (link : Section18SAPSFailureIdentityLink)
+    (h : Section18SAPSFailureIdentityLinkedCompliant link)
+    (hFailure : Section18SAPSFailureIsMisconduct link.facts)
+    (hReported : link.facts.failureReportedToSAPS) :
+    link.memberIdentity = link.referralMemberIdentity ∧
+      link.failureIdentity = link.reportedFailureIdentity :=
+  h.2.1 ⟨hFailure, hReported⟩
+
+theorem section18_4_disciplinary_process_preserves_member_and_failure
+    (link : Section18SAPSFailureIdentityLink)
+    (h : Section18SAPSFailureIdentityLinkedCompliant link)
+    (hMember : link.facts.memberIsSAPS)
+    (hAlleged : link.facts.allegedFailure)
+    (hObligation : link.facts.failureOfActObligation ∨
+      link.facts.failureOfNationalInstruction) :
+    link.memberIdentity = link.disciplinaryMemberIdentity ∧
+      link.failureIdentity = link.disciplinaryFailureIdentity :=
+  h.2.2 ⟨hMember, hAlleged, hObligation⟩
+
+theorem section18_4_rejects_wrong_secretariat_member
+    (link : Section18SAPSFailureIdentityLink)
+    (h : Section18SAPSFailureIdentityLinkedCompliant link)
+    (hFailure : Section18SAPSFailureIsMisconduct link.facts)
+    (hReported : link.facts.failureReportedToSAPS)
+    (hMismatch : link.memberIdentity ≠ link.referralMemberIdentity) :
+    False :=
+  hMismatch (section18_4_secretariat_referral_preserves_member_and_failure
+    link h hFailure hReported).1
+
+theorem section18_4_rejects_wrong_disciplinary_failure
+    (link : Section18SAPSFailureIdentityLink)
+    (h : Section18SAPSFailureIdentityLinkedCompliant link)
+    (hMember : link.facts.memberIsSAPS)
+    (hAlleged : link.facts.allegedFailure)
+    (hObligation : link.facts.failureOfActObligation ∨
+      link.facts.failureOfNationalInstruction)
+    (hMismatch : link.failureIdentity ≠ link.disciplinaryFailureIdentity) :
+    False :=
+  hMismatch (section18_4_disciplinary_process_preserves_member_and_failure
+    link h hMember hAlleged hObligation).2
+
 /- Section 18(5)(a)–(b): parliamentary submission of policies and instructions. -/
 
 inductive Section18ParliamentaryInstrument
