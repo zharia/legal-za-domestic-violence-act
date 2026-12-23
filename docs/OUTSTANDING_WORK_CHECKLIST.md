@@ -1618,3 +1618,8 @@ The section 14 and section 15(1) entries above were written while CI was pending
 ## Latest verified increment — section 18(1) authorisation identity (23 December 2026)
 
 `Section18AuthorisationIdentityLink` now ties the prosecutor to the DPP or the senior member actually designated in writing, and ties that designation to the same DPP whose authority is invoked. Positive DPP/senior-member routes and negative substituted-senior/substituted-DPP regressions passed exact-head full CI [51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686), code head `99d7dcaf90b3903a93f9582ad9e8a6613ae1b7ed`. Source note: `source/section-18-1-authorisation-identity-link-2026-12-23.md`. The external NPA Act qualification/appointment interface remains open.
+
+
+## Latest verified increment — section 18(2) DPP consultation coverage (23 December 2026)
+
+`Section18DPPConsultationCoverage` and `Section18PolicyDirectiveCompleteConsultationLink` now require consultation with every identity in a nonempty, source-backed complete DPP set, while preserving the Minister definition/identity link. Positive full coverage, omitted-DPP rejection and incomplete-set-evidence rejection passed exact-head full CI [51448206935](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51448206935), code head `0af33fa5fd243317a9c0ea7da7128e75e4150898`. Source note: `source/section-18-2-dpp-consultation-coverage-2026-12-23.md`. The officeholder set remains an external evidence input; no fixed DPP count is encoded.
