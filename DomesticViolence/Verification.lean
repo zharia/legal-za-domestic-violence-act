@@ -10198,8 +10198,6 @@ example : HarassmentQualifies
     { mechanism := .followingWatchingStalkingPursuingAccosting,
       target := .relatedPerson,
       complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      complainantIdentity := 10,
       relatedPersonEvidence := some
         { complainant := 10
           person := 89
@@ -10210,7 +10208,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Following/loitering without the belief consequence does not qualify. -/
 example : ¬ HarassmentQualifies
@@ -10222,7 +10221,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Repeated electronic-service contact is a separate complainant-directed
 route and does not require a conversation or conveyed information. -/
@@ -10235,7 +10235,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- The repeated-contact limb is not broadened to contact with a related
 person where the enacted limb specifies the complainant. -/
@@ -10248,7 +10249,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Unreasonable interference with the complainant's exclusive property
 is a distinct harassment route. -/
@@ -10261,7 +10263,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := True,
       disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Reasonable property interference does not satisfy the harassment limb. -/
 example : ¬ HarassmentQualifies
@@ -10273,7 +10276,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Abusive disclosure to the complainant is one of the permitted effects. -/
 example : HarassmentQualifies
@@ -10285,7 +10289,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Private information alone is not one of the s 1(h) effects for a
 communication disclosed to the complainant. -/
@@ -10298,7 +10303,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Disclosure to another person has a separate private-information route. -/
 example : HarassmentQualifies
@@ -10310,7 +10316,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies]
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Advocacy of hatred requires both the religious/spiritual nexus and
 incitement to cause harm. -/
