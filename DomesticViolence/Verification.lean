@@ -8657,6 +8657,7 @@ def section18bTestConsultationIdentityLink :
       submittedToParliamentBeforeTakingEffect := True
       effectiveDateEstablished := True
       laterAmendmentOrWithdrawalChecked := True }
+    jointDirectiveSetIdentity := 1800
     cabinetConsultations := [
       section18bTestCabinetConsultationRecord .health 181,
       section18bTestCabinetConsultationRecord .socialDevelopment 182,
