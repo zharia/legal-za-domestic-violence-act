@@ -3063,11 +3063,29 @@ example :
         statementMadeWilfully := False } := by
   simp [Section17Subsection1OffenceCommitted]
 
-/-- Section 17(4): the reporting offence requires an operative section 2B
-trigger as well as omission of the report. -/
+/-- Section 17(4): the penalty interface reuses the complete section
+2B failure predicate, including the adult reporter and residual-route gates. -/
 example (f : Section17AdultReportingOffenceFacts)
     (h : Section17AdultReportingOffenceCommitted f) :
-    f.section2BTriggerApplies ∧ f.reportOmitted := h
+    Section2BFailureOffence f.reportingFacts :=
+  section17_4_offence_projects_to_section2b_failure f h
+
+/-- Section 17(4): a report outside the section 2B epistemic trigger cannot
+become an offence merely by passing an abstract omission flag. -/
+example (f : Section17AdultReportingOffenceFacts)
+    (hNoTrigger :
+      ¬ Section2BReportingEpistemicTrigger f.reportingFacts) :
+    ¬ Section17AdultReportingOffenceCommitted f := by
+  intro h
+  exact hNoTrigger (h.2.2.1)
+
+/-- Section 17(4): a completed report cannot satisfy the offence's
+failure-to-report element. -/
+example (f : Section17AdultReportingOffenceFacts)
+    (hReported : f.reportingFacts.reportMadeAsSoonAsPossible) :
+    ¬ Section17AdultReportingOffenceCommitted f := by
+  intro h
+  exact hReported h.2.2.2.2
 
 /-- Section 19(2)(c): regulations cannot create this offence unless they
 expressly provide for it. -/
