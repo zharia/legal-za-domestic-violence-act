@@ -510,6 +510,28 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_5_whole_section_substitution_replaces_2003_intermediate_text(self):
+        provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s5-v2023-04-14")
+        self.assertEqual(provision["provision_path"], ["5. Consideration of application and issuing of interim protection order"])
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(provision["legal_operation"]["authority_source_id"], "DVA-AA-14-2021-S9")
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(item for item in CORPUS["legal_events"] if item["provision_id"] == provision["id"])
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(event["enacted_source_id"], "DVA-AA-14-2021-S9")
+        self.assertIn("designated social worker", provision["text"])
+        self.assertIn("prima facie evidence", provision["text"])
+        self.assertIn("immediately necessary", provision["text"])
+        self.assertIn("may not be less than 10 days", provision["text"])
+        self.assertIn("24 hours' written notice", provision["text"])
+        self.assertRegex(provision["text"], r"integrated\s+electronic repository")
+        self.assertIn("remains in force until it is set aside", provision["text"])
+        self.assertNotIn("[S 5 amended", provision["text"])
+        source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S9")
+        self.assertEqual(source["source_review_status"], "source_image_checked")
+        self.assertIn("printed pages 28 and 30", provision["source_locator"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
     def test_section_4_whole_section_substitution_has_primary_source_and_current_routes(self):
         provision = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s4-v2023-04-14")
         self.assertEqual(provision["legal_operation"]["operation"], "substitute")
