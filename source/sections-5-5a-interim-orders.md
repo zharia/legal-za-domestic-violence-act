@@ -38,3 +38,15 @@ The court's subpoena power is discretionary and is conditioned on the person's e
 ## Verification
 
 `DomesticViolence/InterimOrders.lean` is imported into the aggregate. Compile-time regressions cover the three-part interim threshold, ordinary and anticipated return-date boundaries, service-based effectiveness, continuing force, subpoena essentiality and the witness offence trigger. Exact-commit CI is pending.
+
+
+## A5 refinement — section 5A(3) witness-offence boundaries (23 December 2026)
+
+The first model represented the offence trigger as one generic “fails to attend/remain/produce” fact. That abstraction did not expose the four separately enacted failure routes in s 5A(3)(a)–(d), and it did not distinguish a subsection (1) subpoena from a subsection (2) judicial warning. The model has been refined in `DomesticViolence/InterimOrders.lean`:
+
+- the bound-person gateway is now the disjunction of a person subpoenaed under s 5A(1) or warned under s 5A(2);
+- the failure limb is an explicit disjunction of failure to attend/remain at the proceedings, appear at the adjourned proceedings at the required place/date/time, remain at the adjourned proceedings, or produce the material specified in the subpoena;
+- projection theorems expose both limbs; and
+- Verification now contains negative regressions rejecting an unbound attendee and a bound person for whom none of the four failures occurred.
+
+This narrows the offence predicate and makes the enacted alternatives auditable. It does not determine whether a person has a lawful excuse or decide factual guilt; s 5A(3) itself contains no “without sufficient cause” qualifier. Exact-head CI is required before this model change is treated as verified. The broader subpoena power's prescribed manner and all s 5A hearing scenarios remain for further review.
