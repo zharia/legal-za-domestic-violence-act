@@ -26,6 +26,15 @@ test("browser client resolves exact section references", async () => {
   }
 });
 
+test("common stop words do not affect retrieval or receive search highlights", async () => {
+  const plain = await client.search({ contract_version: "1.0.0", request_id: "plain", query: "protection order" });
+  const natural = await client.search({ contract_version: "1.0.0", request_id: "natural", query: "what is a protection order" });
+  assert.deepEqual(natural.results, plain.results);
+  const onlyStops = await client.search({ contract_version: "1.0.0", request_id: "stops", query: "a the an and of" });
+  assert.equal(onlyStops.results.length, 0);
+  assert.ok(onlyStops.warnings.some(item => /only common words/i.test(item)));
+});
+
 test("browser lexical search and explanations are deterministic", async () => {
   const request = { contract_version: "1.0.0", request_id: "lexical", query: "private residence" };
   const first = await client.search(request);
