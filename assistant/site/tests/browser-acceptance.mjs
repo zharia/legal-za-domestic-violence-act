@@ -279,6 +279,11 @@ try {
     await page.getByRole("button", { name: /^Search/ }).click();
     await answer.waitFor();
     assert.equal(await answer.locator(".answer-title").innerText(), "I missed a court date — what should I do?");
+
+    await ask.fill("What happens if I did not attend court?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await answer.waitFor();
+    assert.equal(await answer.locator(".answer-title").innerText(), "I missed a court date — what should I do?");
   });
 
   await check("protection-order application question produces a practical answer with statutory citations", async () => {
