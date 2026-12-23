@@ -11383,6 +11383,8 @@ end DomesticViolenceAct
 
 
 
+namespace DomesticViolenceAct
+
 /-! ## Section 1 social-worker and SAPS-member definitions ↔ ss 2A/2B recipients -/
 
 def section2ATestSocialWorkerRecipient : Section2ARecipientDefinitionLink :=
@@ -11544,3 +11546,5 @@ example : ¬ Section2BRecipientDefinitionLinkedCompliant
     Section2BReportingEpistemicTrigger, ReportRecipientDefinitionLinked,
     ReportRecipientQualificationMatches, IsDvaSAPSMember,
     section2BTestSapsRecipient]
+
+end DomesticViolenceAct
