@@ -707,3 +707,8 @@ The section 10 split is now deployed. Exact-head Pages workflow [51350657314](ht
 ## Sections 12 and 13 subsection-level version splits — 23 December 2026
 
 Section 12 is now split between Act 14 of 2021 s 18's substitution of subsections (1)–(2), effective 14 April 2023 under Proclamation R.117, and retained subsection (3), text-checked against the original Gazette and effective from 15 December 1999 under Proclamation 97. Section 13 is split between Act 14 of 2021 s 19's substitution of subsection (1), effective 14 April 2023, and retained subsection (2), the State financial-assistance regulation requirement, effective from 15 December 1999. Added four source records, four commencement events, corpus tests, browser acceptance and exact-reference benchmark cases. The section 13 operative version removes the bracketed “forthwith” deletion markup, retaining the enacted “must be effected immediately” wording. The corpus now has 41 units; twenty have known effective-from dates and 21 remain unknown/not-applicable (one descriptive unit, s 6A, and 19 other substantive/structural units).
+
+
+### Section 13 retained-text assertion correction
+
+The first section 12/13 corpus run passed all new version, source and commencement checks except a test that expected “financial assistance by the State” on one physical line. The Gazette transcription wraps “State” onto the next line; the corpus wording is correct. The corpus and browser assertions now allow that source line break rather than normalizing or altering the statutory text.
