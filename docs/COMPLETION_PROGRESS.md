@@ -16,6 +16,12 @@
 
 The repository is not legally or semantically complete. Recent changes add dedicated Lean modules for sections 4–17, section 6A governance, sections 19 and 21, Schedule amendments, selected National Instruction duties and core prescribed-form inventories; a static proof-hole scan found no admitted proofs or axioms. The full statutory text, all prescribed forms, all directives and every operative rule have not yet been formally verified.
 
+## A5 definition-to-consumer increment — weapon custody (23 December 2026)
+
+Linked the section 1(1) “weapon” definition to DVA ss 9(2)–(3). The model maps all six FCA-referenced paragraph (a) categories to the SAPS-retention/evidentiary-referral route and the paragraph (b) residual-object category to the distinct marking/court-period custody route. The new link requires a qualifying definition assessment, the same weapon identity on definition and custody records, and the correct statutory custody class. Positive regressions cover both routes; negative regressions reject a failed FCA qualification, mismatched item identity and incorrect paragraph-to-custody mapping. The exact source correspondence is documented in `source/section-1-weapon-definition-section-9-consumer-link.md`, with traceability, checklist and README updates.
+
+**Code commits:** `0e9c3131f396149f5a337451698183c006122311` (model) and `740fe15b37cf8b8bde154da9e3bf03579b4a4d96` (regressions). Both were committed directly to `main`; no branch or PR was created. The exact-head GitHub Actions lookup returned no run for the regression commit, so this increment is **implemented but not CI-verified**. A5 remains partial; A1/A2 and the s 6A commencement qualification remain open.
+
 ## A1 source-collation increment — section 3A (20 December 2026)
 
 Created `source/section-3a-exact-gazette-collation.md` and linked it from the Act 14 sections 3–8 audit and A1 master ledger. Act 14 of 2021 s 6 inserts DVA s 3A after s 3; the original Act has no predecessor s 3A. The complete inserted wording was checked against the official Gazette text and printed page 22 image, then compared with the current working transcription. No discrepancy was identified. The 14 April 2023 commencement and narrow Criminal Procedure Act s 26 cross-reference are recorded. This is a source/documentation-only increment: no Lean code or tests changed. A1 and independent South African legal review remain open. The latest commit requires its own exact-head CI run; no CI result is claimed here.
