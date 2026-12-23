@@ -4875,3 +4875,8 @@ The earlier typed model omitted the express statutory condition that the predece
 ### A1 current-component source crosswalk — 23 December 2026
 
 Added `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`, mapping 35/35 current Act components to source-operation and version evidence. The crosswalk reuses existing exact-collation records and avoids a blanket character-by-character comparison. It is not A1 closure: remaining source-currency/discrepancy questions, nested B1 provision hierarchy, B2 semantic reconciliation and independent legal review remain open.
+
+
+### A1 source crosswalk and discrepancy consolidation — 23 December 2026
+
+Created a 35/35 current-component source crosswalk and a consolidated register of known transcription defects, PDF/OCR artefacts, publication variances, typographic normalisations and the open s 1 issue U-053. A stale section 3 collation quotation was corrected to “whom they”; the earlier paragraph-boundary correction is now recorded consistently. The section 9 duplicate “be” is resolved as a PDF text-layer artefact by printed-image evidence. A1 remains open; no blanket character-by-character redline is required.
