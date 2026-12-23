@@ -278,16 +278,16 @@ def Section17AmendedPenaltyForParagraph
       Section17_1_b_to_dPenalty history
 
 structure Section17VersionedPenaltyFacts where
-  convictionDate : Section17EffectiveDate
+  offenceDate : Section17EffectiveDate
   paragraph : Section17OffenceParagraph
   convictionHistory : Section17ConvictionHistory
   penalty : Section17PenaltyMaximum
 
 def Section17VersionedPenaltyAllowed
     (f : Section17VersionedPenaltyFacts) : Prop :=
-  (LegalDateBefore f.convictionDate ⟨2023,4,14⟩ ∧
+  (LegalDateBefore f.offenceDate ⟨2023,4,14⟩ ∧
     f.penalty = Section17OriginalPenaltyForParagraph f.paragraph) ∨
-  (¬ LegalDateBefore f.convictionDate ⟨2023,4,14⟩ ∧
+  (¬ LegalDateBefore f.offenceDate ⟨2023,4,14⟩ ∧
     f.penalty =
       Section17AmendedPenaltyForParagraph f.paragraph f.convictionHistory)
 
