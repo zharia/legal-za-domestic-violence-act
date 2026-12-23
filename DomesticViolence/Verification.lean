@@ -5972,8 +5972,14 @@ example (q : FunctionaryQualification)
     (h : IsFunctionary q)
     (hnha : q.healthCarePersonnelUnderNationalHealthAct)
     (hnotOther :
-      ¬ q.registeredMedicalPractitioner ∧ ¬ q.qualifiesAsSocialWorker ∧
-      ¬ q.educator ∧ ¬ q.careGiver ∧
+      ¬ (q.registeredMedicalPractitioner ∧
+        ∃ m, q.medicalPractitionerEvidence = some m ∧ IsDvaMedicalPractitioner m) ∧
+      ¬ (q.qualifiesAsSocialWorker ∧
+        ∃ sw, q.socialWorkerEvidence = some sw ∧ IsDvaSocialWorker sw) ∧
+      ¬ (q.educator ∧
+        ∃ e, q.educatorEvidence = some e ∧ IsDvaEducator e) ∧
+      ¬ (q.careGiver ∧
+        ∃ c, q.careGiverEvidence = some c ∧ IsDvaCareGiver c) ∧
       ¬ (q.employedByPublicHealthEstablishment ∧
         q.publicHealthOfficialCategoryDesignatedByDGHealthUnder18B) ∧
       ¬ q.otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 ∧
@@ -6129,6 +6135,8 @@ example :
         ministerialPortfolio := .justiceAndCorrectionalServices
         functionary := {
           registeredMedicalPractitioner := True
+          medicalPractitionerEvidence := some {
+            registeredUnderHealthProfessionsAct := True }
           qualifiesAsSocialWorker := False
           educator := False
           careGiver := False
@@ -12723,6 +12731,8 @@ def section4TestFunctionaryRepresentative :
   { qualification := {
       registeredMedicalPractitioner := False
       qualifiesAsSocialWorker := True
+      socialWorkerEvidence := some {
+        registeredUnderSocialServiceProfessionsActSection17 := True }
       educator := False
       careGiver := False
       healthCarePersonnelUnderNationalHealthAct := False
@@ -12836,6 +12846,8 @@ example :
           channel := .byHand }
         qualification := {
           registeredMedicalPractitioner := True
+          medicalPractitionerEvidence := some {
+            registeredUnderHealthProfessionsAct := True }
           qualifiesAsSocialWorker := False
           educator := False
           careGiver := False
@@ -12910,6 +12922,8 @@ example :
           channel := .byHand }
         qualification := {
           registeredMedicalPractitioner := True
+          medicalPractitionerEvidence := some {
+            registeredUnderHealthProfessionsAct := True }
           qualifiesAsSocialWorker := False
           educator := False
           careGiver := False
