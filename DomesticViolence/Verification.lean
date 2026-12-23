@@ -17134,4 +17134,71 @@ example (link : Section2BReportingProtectionLink)
   ⟨hLinked, hGoodFaith⟩
 
 
+
+/-! ## Regulation 1 — remaining defined-term and boundary regressions -/
+
+example : RegulationICMS = .integratedCaseManagementSystem := rfl
+example : RegulationTheAct = .domesticViolenceAct116Of1998 := rfl
+example : regulationOfficialLanguages.length = 11 := by decide
+
+example : ElectronicServiceChannel.otherElectronicMedium ≠
+    ElectronicServiceChannel.email := by decide
+
+example : IsOlderPersonUnderRegulations .male 65 := by decide
+example : ¬ IsOlderPersonUnderRegulations .male 64 := by decide
+example : IsOlderPersonUnderRegulations .female 60 := by decide
+example : ¬ IsOlderPersonUnderRegulations .female 59 := by decide
+
+example : IsMaterialInterestUnderRegulation1
+    { dimension := .medical, interestInWellbeing := True } := by
+  simp [IsMaterialInterestUnderRegulation1]
+
+example : IsMaterialInterestUnderRegulation1
+    { dimension := .other, interestInWellbeing := True } := by
+  simp [IsMaterialInterestUnderRegulation1]
+
+example : ¬ IsMaterialInterestUnderRegulation1
+    { dimension := .financial, interestInWellbeing := False } := by
+  simp [IsMaterialInterestUnderRegulation1]
+
+def regulation1TestOnlinePortal : RegulationOnlinePortalFacts :=
+  { webBasedPlatform := True
+    speciallyDesignedForDVAAccess := True
+    complainantOrAnyPersonCanEnter := True
+    applicationForProtectionOrderAccessible := True
+    relatedInformationAccessible := True
+    relatedDocumentsAccessible := True }
+
+example : RegulationOnlinePortalCompliant regulation1TestOnlinePortal := by
+  simp [RegulationOnlinePortalCompliant, regulation1TestOnlinePortal]
+
+example : ¬ RegulationOnlinePortalCompliant
+    { regulation1TestOnlinePortal with
+      speciallyDesignedForDVAAccess := False } := by
+  simp [RegulationOnlinePortalCompliant, regulation1TestOnlinePortal]
+
+example : ¬ RegulationOnlinePortalCompliant
+    { regulation1TestOnlinePortal with
+      relatedDocumentsAccessible := False } := by
+  simp [RegulationOnlinePortalCompliant, regulation1TestOnlinePortal]
+
+def regulation1TestSocialMedia : RegulationSocialMediaFacts :=
+  { internetBased := True
+    onlineTechnologyToolOrForm := True
+    usersCreateOnlineCommunities := True
+    supportsSharingInformationIdeasMessagesOrOtherContent := True }
+
+example : RegulationSocialMediaCompliant regulation1TestSocialMedia := by
+  simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
+
+example : ¬ RegulationSocialMediaCompliant
+    { regulation1TestSocialMedia with
+      internetBased := False } := by
+  simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
+
+example : ¬ RegulationSocialMediaCompliant
+    { regulation1TestSocialMedia with
+      usersCreateOnlineCommunities := False } := by
+  simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
+
 end DomesticViolenceAct
