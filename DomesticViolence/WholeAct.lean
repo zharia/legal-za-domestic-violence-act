@@ -326,6 +326,37 @@ theorem section2a_linked_compliance_preserves_coherence
   h.1
 
 
+/-- When the medical-practitioner limb is the asserted section 1
+functionary route, its imported Health Professions Act registration
+qualification must support that route. Other functionary routes remain
+independent. -/
+def FunctionaryMedicalPractitionerRouteCoherent
+    (functionary : FunctionaryQualification)
+    (medicalPractitioner : MedicalPractitionerQualification) : Prop :=
+  functionary.registeredMedicalPractitioner →
+    IsDvaMedicalPractitioner medicalPractitioner
+
+/-- Section 2A reporter linkage with the imported medical-practitioner
+definition made explicit for the medical-practitioner functionary route. -/
+structure Section2AFunctionaryMedicalPractitionerDefinitionLink where
+  functionaryLink : Section2AFunctionaryDefinitionLink
+  medicalPractitioner : MedicalPractitionerQualification
+
+def Section2AFunctionaryMedicalPractitionerDefinitionLinkedCompliant
+    (link : Section2AFunctionaryMedicalPractitionerDefinitionLink) : Prop :=
+  Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  FunctionaryMedicalPractitionerRouteCoherent
+    link.functionaryLink.qualification link.medicalPractitioner
+
+theorem section2a_medical_practitioner_functionary_requires_hpa_registration
+    (link : Section2AFunctionaryMedicalPractitionerDefinitionLink)
+    (h : Section2AFunctionaryMedicalPractitionerDefinitionLinkedCompliant link)
+    (hRoute :
+      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+    IsDvaMedicalPractitioner link.medicalPractitioner :=
+  h.2 hRoute
+
+
 /-- Section 4(3): where the representative applicant relies on being a
 functionary, that status must satisfy the section 1 qualification and match
 the applicant identity recorded on the application. The alternative
