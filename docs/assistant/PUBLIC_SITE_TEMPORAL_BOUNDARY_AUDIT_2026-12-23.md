@@ -41,3 +41,8 @@ The candidate anchors are drawn from `source/dva-provision-version-interval-regi
 ## Implementation update — section 19A
 
 The site corpus's former comparison-only s 19A record has been replaced by a versioned insertion effective 28 January 2022. It points to a provision-specific Act 14/2021 s 26 source record, keeps the 2024 consolidation only as comparison evidence, and links a `publication_commencement` event to Act s 28(2). The source review status is intentionally `source_text_checked`; the underlying bounded collation expressly says the printed page image was not freshly inspected in that tranche. This change closes the corpus's s 19A commencement representation, not its later amendment/currentness history or independent legal review.
+
+
+## Implementation update — section 6A
+
+The corpus now models section 6A as an insertion under Act 14 of 2021 section 12, with unknown effective-from status and no commencement event. Proclamation R.117 of 2023 expressly excluded it; the bounded subsequent official-source review did not locate a later commencement proclamation, but this negative search is not proof none exists. The provision's text remains a secondary consolidated transcription pending a provision-specific exact Gazette collation. The browser reader exposes these distinctions and does not infer commencement from repository implementation activity.
