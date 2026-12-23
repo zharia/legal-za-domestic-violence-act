@@ -4819,3 +4819,11 @@ A source audit at `source/section-20-schedule-formalisation-audit-2026-12-23.md`
 
 Code commits: `fffb048a80c2f0e5f256532812b646949e414d20` (initial inventory), `2e55ac6503546597ab11cefc62e1b64537d8a259` (removed tautological helper claims). Source audit commit: `c44cedd6c6d45a86d03548f36a7e12c3fd675fd6`. Checklist/progress updates follow.
 
+## Sections 21–22 — repeal, savings and commencement formalisation (23 December 2026)
+
+A previously catalogue-only area has received a substantive Lean model. New module `DomesticViolence/TransitionAndCommencement.lean` formalises DVA s 21(1)'s five repealed predecessor-Act provisions; s 21(2)'s three saved matter classes and predecessor-origin condition; and s 22's short title and presidential-proclamation/Gazette commencement gateway. The module is imported by the root aggregate and WholeAct.
+
+Focused regressions in `DomesticViolence/Verification.lean` cover the enumerated repeal set, savings classes, origin and non-origin boundaries, the positive commencement gateway and the no-proclamation negative case.
+
+Source record: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`. Primary text: Department of Justice consolidated Act updated to GG 48419 and original GG 19537. This increment does not model the predecessor Act's substantive law and does not close whole-Act formalisation. Exact-head CI is pending.
+
