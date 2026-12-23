@@ -38,6 +38,9 @@ structure Section2AReportFacts where
   recipientIdentity : Option Nat := none
   submittedInPrescribedManner : Prop
   riskAssessmentConducted : Prop
+  /-- Stable report and functionary identities for cross-section protection links. -/
+  reportIdentity : Nat := 0
+  reporterIdentity : Nat := 0
 
 /-- The section 2A(2) mandatory core. Further services under paragraph (c)
 remain discretionary and are not made a condition of compliance. -/
@@ -220,6 +223,9 @@ structure ReportingProtectionFacts where
   reportMadeInGoodFaith : Prop
   identityDisclosureRequiredByInterestsOfJustice : Prop
   identityKeptConfidential : Prop
+  /-- Identity keys bind protection to the report and reporter to which it applies. -/
+  reportIdentity : Nat := 0
+  reporterIdentity : Nat := 0
 
 def GoodFaithReportingImmunity (f : ReportingProtectionFacts) : Prop :=
   f.reportMade ∧ f.reportMadeInGoodFaith
@@ -231,6 +237,85 @@ def ReportingIdentityConfidentialityCompliant (f : ReportingProtectionFacts) : P
 theorem reporting_immunity_requires_good_faith
     (f : ReportingProtectionFacts) (h : GoodFaithReportingImmunity f) :
     f.reportMade ∧ f.reportMadeInGoodFaith := h
+
+
+/-- Section 2A(3): protection must refer to the same report and functionary
+as the s 2A(2) reporting record. -/
+structure Section2AReportingProtectionLink where
+  reportFacts : Section2AReportFacts
+  protectionFacts : ReportingProtectionFacts
+
+def Section2AReportingProtectionLinked
+    (link : Section2AReportingProtectionLink) : Prop :=
+  link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+  link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+  (link.reportFacts.reportCompletedWithoutDelay →
+    link.protectionFacts.reportMade)
+
+def Section2AReportingProtectionImmunity
+    (link : Section2AReportingProtectionLink) : Prop :=
+  Section2AReportingProtectionLinked link ∧
+    GoodFaithReportingImmunity link.protectionFacts
+
+def Section2AReportingIdentityConfidentialityCompliant
+    (link : Section2AReportingProtectionLink) : Prop :=
+  Section2AReportingProtectionLinked link ∧
+    ReportingIdentityConfidentialityCompliant link.protectionFacts
+
+theorem section2a_reporting_protection_requires_same_report
+    (link : Section2AReportingProtectionLink)
+    (h : Section2AReportingProtectionLinked link) :
+    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity := h.1
+
+theorem section2a_reporting_protection_requires_same_reporter
+    (link : Section2AReportingProtectionLink)
+    (h : Section2AReportingProtectionLinked link) :
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity := h.2.1
+
+theorem section2a_completed_report_is_protected_report
+    (link : Section2AReportingProtectionLink)
+    (h : Section2AReportingProtectionLinked link)
+    (hCompleted : link.reportFacts.reportCompletedWithoutDelay) :
+    link.protectionFacts.reportMade := h.2.2 hCompleted
+
+/-- Section 2B(3): protection must refer to the same adult report and
+reporter as the residual-route s 2B(1)–(2) record. -/
+structure Section2BReportingProtectionLink where
+  reportFacts : Section2BReportFacts
+  protectionFacts : ReportingProtectionFacts
+
+def Section2BReportingProtectionLinked
+    (link : Section2BReportingProtectionLink) : Prop :=
+  link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+  link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+  (link.reportFacts.reportMadeAsSoonAsPossible →
+    link.protectionFacts.reportMade)
+
+def Section2BReportingProtectionImmunity
+    (link : Section2BReportingProtectionLink) : Prop :=
+  Section2BReportingProtectionLinked link ∧
+    GoodFaithReportingImmunity link.protectionFacts
+
+def Section2BReportingIdentityConfidentialityCompliant
+    (link : Section2BReportingProtectionLink) : Prop :=
+  Section2BReportingProtectionLinked link ∧
+    ReportingIdentityConfidentialityCompliant link.protectionFacts
+
+theorem section2b_reporting_protection_requires_same_report
+    (link : Section2BReportingProtectionLink)
+    (h : Section2BReportingProtectionLinked link) :
+    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity := h.1
+
+theorem section2b_reporting_protection_requires_same_reporter
+    (link : Section2BReportingProtectionLink)
+    (h : Section2BReportingProtectionLinked link) :
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity := h.2.1
+
+theorem section2b_timely_report_is_protected_report
+    (link : Section2BReportingProtectionLink)
+    (h : Section2BReportingProtectionLinked link)
+    (hTimely : link.reportFacts.reportMadeAsSoonAsPossible) :
+    link.protectionFacts.reportMade := h.2.2 hTimely
 
 theorem reporting_confidentiality_has_interests_of_justice_exception
     (f : ReportingProtectionFacts)
