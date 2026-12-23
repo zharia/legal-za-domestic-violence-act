@@ -1,5 +1,5 @@
 /** Extract statutory definitions, related defined terms and numbered clauses. */
-import { queryTokens } from "../browser/search-terms.mjs";
+import { queryTokens } from "./search-terms.mjs";
 const WORD = /[\p{L}\p{N}]+/gu;
 function normalise(value) { return String(value ?? "").normalize("NFKC").toLocaleLowerCase().trim(); }
 function escapeRegExp(value) { return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
