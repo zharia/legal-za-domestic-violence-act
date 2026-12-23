@@ -3964,3 +3964,12 @@ The product scope has been explicitly narrowed by the user. The governing engine
 **Next engineering target:** improve the breadth and quality of useful search answers and the pinpoint result experience, then validate the actual public journey in Chromium. Legal review remains a separate subsequent activity; it does not gate these engineering tasks.
 
 **Verification:** this commit is an implementation/documentation increment. Exact-head Pages build, browser acceptance, accessibility and deployment must be checked before claiming the interface update is live.
+
+
+## Search-and-answer increment — protection-order application route — 23 December 2026
+
+Added a second curated, deterministic answer route for the common question **“How do I apply for a protection order?”**. The response explains the broad application journey in four readable stages: qualifying relationship, application at court, interim-order consideration and final-order hearing. It links each stage to the relevant statutory provisions and gives concise practical next steps. The route is evidence-bounded: it does not decide an individual's eligibility or predict the court's decision.
+
+Added unit coverage for route selection, evidence mapping, missing evidence and key process statements. Added a Chromium browser acceptance scenario that checks the answer content, all six statutory citations, navigation to the full section 4 text and accessibility. The search-first UI refinement also updates the browser test's accessible search-field label.
+
+**Verification status:** exact-head Pages workflow for the interface and answer-route changes is pending. The public deployment is not claimed until the workflow's browser, accessibility and deployment jobs pass.
