@@ -530,7 +530,7 @@ class CorpusValidationTests(unittest.TestCase):
                 self.assertEqual(event["effective_on"], effective_from)
         s71 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-1-2-v2023-04-14")
         self.assertIn("disclosing any electronic communication", s71["text"])
-        self.assertIn("criminal prosecution against the respondent", s71["text"])
+        self.assertRegex(s71["text"], r"criminal prosecution against the\\s+respondent")
         s73 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-3-v1999-12-15")
         self.assertIn("rent or mortgage payments", s73["text"])
         s74 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s7-4-v1999-12-15")
