@@ -833,6 +833,16 @@ Regressions cover qualified same-identity member, unqualified person, identity m
 
 **Boundary:** this closes only the s 4A monitoring-member qualification link. It does not close the wider B5 application/notice/service/monitoring or National Instruction work.
 
+### A5 — Section 4A(10) same-member execution continuity
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 4A(10), inserted by Act 14 of 2021 s 8, GG 45824 printed pp. 38–42; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section4AExecutionFacts` now records the identity of the member who executes a directed visit/entry. `Section4AExecutionMemberContinuityLink` joins that execution record to the existing qualified member assigned in the notice under s 4A(6)–(7). Where a visit/entry is directed, the executing member identity must equal the assigned member identity. The prescribed-manner, actual-entry, prevention and conditional-force rules are preserved.
+
+Regressions accept same qualified member, reject a different or missing execution identity, and preserve the no-visit/no-entry boundary without inventing an execution event. Exact-head Lean CI passed in [run 51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) for code head `f879d46e15c5851888a9d9949ca2783f85dc4cd9`, including the full build and executable model inventory.
+
+**Boundary:** the identity token is a model correlation, not authentication. This closes only the assigned-member/execution continuity gap; B5 remains partial.
+
 
 ### A5 — Sections 3(1)–(2) peace-officer arrest actor definition-use link
 

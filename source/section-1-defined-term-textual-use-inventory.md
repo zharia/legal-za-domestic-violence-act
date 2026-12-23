@@ -154,7 +154,7 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Residual uses:** s 9(1), s 3A(1), s 8(4)–(5), s 4A(6)–(7) and s 18(4)(a)–(b) now have separate actor links. Section 18(3) and s 18B contain class-level instruction/directive audience uses; they do not identify an individual event actor at the instrument-content layer. Actual SAPS membership and identity remain evidence inputs.
+**Residual uses:** s 3A(1), s 4A(6)–(7), s 4A(10), s 8(4)–(6), s 9(1) and s 18(4)(a)–(b) now have task-specific actor links and/or same-member continuity. Section 18(3) and s 18B(2)(d)–(e) contain class-level instruction/directive audience uses; they do not identify an individual event actor at the instrument-content layer. Actual SAPS membership and identity remain evidence inputs.
 
 
 ## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
@@ -207,6 +207,16 @@ Regressions cover a qualified same-identity member, unqualified person, identity
 
 **Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The A5 actor link does not close B5's broader section 4A application, notice-lifecycle, service, monitoring or National Instruction audit.
 
+
+## SAPS member — section 4A(10) execution continuity with assigned monitoring member — 23 December 2026
+
+The existing s 4A(6)–(7) actor link qualified the member assigned to the notice's monitoring terms, but the separate s 4A(10) execution record did not identify the member who carried out a directed residence visit or entry. This left the model able to qualify the assigned member without proving that the same member performed the execution event.
+
+`Section4AExecutionFacts` now carries `memberIdentity`. `Section4AExecutionMemberContinuityLink` joins the execution record to the existing qualified `Section4ASAPSMemberDefinitionLink` and requires the execution identity to equal the identity assigned in the notice whenever a visit/entry is directed. The existing prescribed-manner requirement, actual-entry trigger and prevention condition remain intact.
+
+Regressions accept the same qualified member and reject a substituted identity or missing execution identity. A no-visit/no-entry case confirms that the continuity link does not invent an execution event or execution identity, while still retaining the qualified member assigned to the notice. Exact-head Lean CI passed in [run 51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) for code head `f879d46e15c5851888a9d9949ca2783f85dc4cd9`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable model inventory.
+
+**Boundary:** identity equality is a model correlation, not authentication or proof of actual identity. The broader B5 notice, service, monitoring, expiry and National Instruction work remains partial.
 
 ## Peace officer — sections 3(1)–(3) — 23 December 2026
 

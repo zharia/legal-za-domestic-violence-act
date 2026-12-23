@@ -130,3 +130,10 @@ This closes the s 4A textual collation only. It does not close the Act-wide reta
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 **Disposition:** s 4A inserted text collated; current transcription matches; no discrepancy identified. No Lean code or tests changed.
+
+
+## Section 4A(10) — same-member continuity from notice terms to execution
+
+The existing section 1 SAPS-member link for the member assigned under section 4A(6)–(7) is now carried through to the section 4A(10) execution record. `Section4AExecutionFacts.memberIdentity` identifies the member who executes a directed visit/entry; `Section4AExecutionMemberContinuityLink` requires that identity to match the qualified member assigned in the notice whenever a visit/entry is directed. The execution predicate retains prescribed manner, actual-entry, prevention and force boundaries. Exact-head Lean CI passed in [run 51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) for code head `f879d46e15c5851888a9d9949ca2783f85dc4cd9`.
+
+This identity token is a model correlation only. The broader section 4A application, notice, service, monitoring, expiry and National Instruction audits remain open.

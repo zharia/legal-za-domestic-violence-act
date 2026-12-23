@@ -4502,3 +4502,16 @@ The Criminal Procedure Act qualification remains an external evidence input. The
 **Class-level dispositions:** s 18(3) refers to National Instructions binding SAPS members as a class; s 18B(2)(d)–(e) requires directives to address member/peace-officer scene assistance and complaint/discipline processes. These are instruction/directive audience requirements, not individual actor events. Operational member qualification is linked where an individual performs a task under ss 3A, 4A, 8 and 9.
 
 **Boundary:** the model does not infer misconduct, guilt or a disciplinary outcome from an allegation. A5 remains partial.
+
+ 
+## A5 — Section 4A(10) same-member execution continuity — 23 December 2026
+
+**Finding:** s 4A(6)–(7) already qualified the member assigned to the notice's monitoring terms, but the separate s 4A(10) execution facts did not identify the member who performed a directed residence visit/entry. The assigned-member qualification therefore did not itself establish continuity to the execution actor.
+
+**Implementation:** added `memberIdentity` to `Section4AExecutionFacts` and introduced `Section4AExecutionMemberContinuityLink`. It consumes the existing qualified `Section4ASAPSMemberDefinitionLink`, preserves `Section4AExecutionCompliant`, and requires the execution identity to equal the notice-assigned member identity whenever a visit/entry is directed. It does not create an execution requirement for monitoring terms without a visit/entry direction.
+
+**Regressions:** same qualified member accepted; substituted execution identity rejected; missing execution identity rejected; no-visit/no-entry boundary accepted while retaining the assigned member's qualification.
+
+**Verification:** initial exact-head run 51335626359 failed in the boundary fixture because the test incorrectly removed the qualification of the member still assigned to the notice. The first correction retained that assigned member but the simplifier left the qualification predicate opaque; the second correction unfolded `IsDvaSAPSMember`. Exact-head run [51336319599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51336319599) passed pinned Lean 4.19.0, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Code head: `f879d46e15c5851888a9d9949ca2783f85dc4cd9`.
+
+**Boundary:** identity equality is a model correlation, not proof of actual identity or authentication. B5's wider application, notice, service, monitoring, expiry and National Instruction work remains partial.
