@@ -812,6 +812,27 @@ Regressions cover qualified same-identity member, unqualified person, identity m
 **Boundary:** identity is a model token, not actual membership evidence. Firearm/other-weapon custody, clerk referral and discretionary forfeiture remain separate post-seizure rules. Other SAPS-member consumers in s 3A, s 4A, s 8(4)–(5), s 18 and s 18B remain open for their own dispositions.
 
 
+
+### A5 — Sections 8(4)–(5) SAPS-member breach-response actor definition-use link
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 8(4)–(5), as substituted by Act 14 of 2021 s 14(b), GG 45824 printed pp. 48–50; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section8BreachAssessmentFacts` now carries the identity of the member who performs the breach assessment and response. `Section8BreachSAPSMemberDefinitionLink` connects that actor to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the same identity when the prescribed breach affidavit is presented. It retains the mutually exclusive arrest and written-notice branches and all four risk/seriousness/time/prior-harm factors.
+
+Regressions cover the arrest branch, insufficient-grounds notice branch, unqualified actor, identity mismatch, missing identity and no-affidavit boundary. Exact-head Lean CI passed in [run 51332388061](https://github.com/zharia/legal-za-domestic-violence-act) for code head `dca0bb98630cec1df5560e2450b1f63f8914d97d`.
+
+**Boundary:** the link does not prove actual membership or identity. The s 8(6) warrant-handover duty remains a separate actor/event link.
+
+### A5 — Sections 4A(6)–(7) SAPS-member monitoring actor definition-use link
+
+**DVA anchors:** s 1(1) “member of the South African Police Service”; s 4A(6)–(7), inserted by Act 14 of 2021 s 8, GG 45824 printed pp. 38–42; effective 14 April 2023 under Proclamation R.117/2023.
+
+`Section4AMonitoringTerms` now carries the member identity. `Section4ASAPSMemberDefinitionLink` requires a qualified SAPS member and matching identity, retaining the station-commander relationship, monitoring period/conditions, selected contact/visit/entry options and the conditional entry/force rules.
+
+Regressions cover qualified same-identity member, unqualified person, identity mismatch and missing identity. Exact-head CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`.
+
+**Boundary:** this closes only the s 4A monitoring-member qualification link. It does not close the wider B5 application/notice/service/monitoring or National Instruction work.
+
 ### A5 — Section 3A(1) SAPS-member warrantless-entry actor definition-use link
 
 **DVA anchors:** s 1(1) “member of the South African Police Service”; s 3A(1), inserted by Act 14 of 2021 s 5, GG 45824 printed pp. 34–36; effective 14 April 2023 under Proclamation R.117/2023.

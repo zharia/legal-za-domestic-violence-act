@@ -190,3 +190,13 @@ The s 5B(9) tariff-notice actor link is present in the separate B8 model and is 
 Verification rejects an unqualified person, mismatched identity and missing identity, and preserves the no-order boundary. Exact-head Lean CI passed in [run 51330103939](https://github.com/zharia/legal-za-domestic-violence-act) for code head `49f5f2fe73b40e25e5ed991f8a5ae2be87cbc134`.
 
 The South African Police Service Act s 1 qualification and actual identity remain evidenced inputs. This closes only the s 9(1) seizure-actor link; other SAPS-member uses remain separate.
+
+
+## Sections 8(4)–(5) and 4A(6)–(7) — SAPS-member actor qualification — 23 December 2026
+
+- `Section8BreachSAPSMemberDefinitionLink` in `ProtectionOrders.lean` connects the member performing the breach assessment and arrest/notice response to `SAPSMemberQualification` / `IsDvaSAPSMember` and the same identity. It activates when the prescribed breach affidavit is presented and preserves the mutually exclusive statutory outcomes.
+- `Section4ASAPSMemberDefinitionLink` in `Application.lean` connects the member assigned to monitoring terms to the same qualification and identity, while preserving station-command and monitoring/force conditions.
+
+Exact-head Lean CI passed in [run 51332388061](https://github.com/zharia/legal-za-domestic-violence-act) and [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act).
+
+Identity tokens are model correlations, not proof of actual membership or assignment. The SAPS Act qualification remains an external evidence input.

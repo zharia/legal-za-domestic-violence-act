@@ -1643,3 +1643,13 @@ The model identity token does not establish real-world membership or identity. T
 | s 1(1) “member of the South African Police Service”; s 3A(1) | Act 14 of 2021 s 5, GG 45824 printed pp. 34–36; `Section3ASAPSMemberDefinitionLink` in `ArrestAndEntry.lean`. | Warrantless entry requires qualified same-identity member, complete entry gateway and compliant entry procedure. Positive, unqualified, mismatch, missing-identity and non-SAPS regressions. Exact-head CI passed in run 51331689330. |
 
 Identity tokens do not establish actual SAPS membership or identity. The South African Police Service Act qualification remains an external evidence input.
+
+
+## Section 1 SAPS-member definition → sections 8(4)–(5) and 4A(6)–(7) actors — 23 December 2026
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 1(1) “member of the South African Police Service”; ss 8(4)–(5) | Act 14 of 2021 s 14(b), GG 45824 printed pp. 48–50; `Section8BreachSAPSMemberDefinitionLink` in `ProtectionOrders.lean`. | Qualified same-identity actor when breach affidavit is presented; preserves arrest/notice exclusivity and all four factors. Positive arrest/notice, unqualified, mismatch, missing-identity and no-affidavit regressions. Exact-head CI run 51332388061. |
+| s 1(1) “member of the South African Police Service”; ss 4A(6)–(7) | Act 14 of 2021 s 8, GG 45824 printed pp. 38–42; `Section4ASAPSMemberDefinitionLink` in `Application.lean`. | Monitoring member qualification and identity linked while preserving station command, period/conditions, monitoring options and force restrictions. Positive, unqualified, mismatch and missing-identity regressions. Exact-head CI run 51332682491. |
+
+Identity tokens are model correlations, not proof of actual SAPS membership or identity. The South African Police Service Act qualification remains an external evidence input.

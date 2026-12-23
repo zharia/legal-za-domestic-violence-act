@@ -463,3 +463,6 @@ A further A5 increment connects the section 1 “Director-General” definition 
 
 
 **Additional A5 SAPS-member actor links (23 December 2026):** section 9(1)'s mandatory weapon-seizure actor and section 3A(1)'s warrantless-entry actor are now linked to the section 1 SAPS-member qualification and same-actor identity. Section 3A retains its narrow evidence-gathering purpose and procedural/force limits. Exact-head Lean CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act). Other SAPS-member uses in ss 4A, 8(4)–(5), 18 and 18B remain open; A5 is not closed.
+
+
+**Further A5 SAPS-member actor links (23 December 2026):** the s 8(4)–(5) breach-response member and the s 4A(6)–(7) monitoring member are now linked to the section 1 SAPS-member qualification and same-actor identity. The arrest/notice alternatives, four risk factors, station-command relationship and monitoring/force conditions remain intact. Exact-head Lean CI passed in runs 51332388061 and 51332682491. B5 and A5 remain partial.

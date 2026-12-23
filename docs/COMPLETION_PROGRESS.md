@@ -4457,3 +4457,22 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 **Boundary:** identity tokens are model correlations, not proof of actual SAPS membership or identity. The model does not turn s 3A into a general search power. Other SAPS-member consumers in ss 4A, 8(4)–(5), 18 and 18B remain open A5 tasks.
 
 **Source-driven correction:** the original single-recipient Section 2B representation was superseded after re-reading the exact enacted wording. Section 2B(1)'s “South African Police Service” is an institutional recipient, whereas s 2B(2)(c)'s “member of the South African Police Service” is an individual recipient. The model now represents those stages separately. A duplicate Section 9 regression fixture was removed after an intermediate CI run exposed the name collision; the existing Section 9 tests were retained. An intermediate Section 2B compile identified six legacy fixtures still using the former single recipient field; those fixtures were migrated. Exact-head run 51331990804 passes with the corrected model and the combined distinct-recipient regression.
+
+
+## A5 — Section 8(4)–(5) SAPS-member breach-response actor link — 23 December 2026
+
+**Implementation:** `Section8BreachAssessmentFacts` now records `sapsMemberIdentity : Option Nat`; `Section8BreachSAPSMemberDefinitionLink` connects the member to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the same identity whenever the prescribed breach affidavit is presented. It preserves the existing mutually exclusive response outcomes: immediate arrest on the reasonable-grounds-to-suspect-harm branch, or prescribed written notice on the insufficient-grounds branch. The four risk/seriousness/time/prior-harm factors remain mandatory.
+
+**Regressions:** both response branches; unqualified actor; identity mismatch; missing identity; no-affidavit boundary.
+
+**Verification:** exact-head Lean CI passed in [run 51332388061](https://github.com/zharia/legal-za-domestic-violence-act) for code head `dca0bb98630cec1df5560e2450b1f63f8914d97d`, including pinned Lean, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable inventory.
+
+## A5 — Section 4A(6)–(7) SAPS-member monitoring actor link — 23 December 2026
+
+**Implementation:** `Section4AMonitoringTerms` now records `memberIdentity : Option Nat`. `Section4ASAPSMemberDefinitionLink` connects the member assigned to the monitoring terms to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires same-identity correlation. It retains the station-commander command relationship, specified period/conditions, monitoring options and conditional entry/force restrictions.
+
+**Regressions:** qualified same-identity member; unqualified person; identity mismatch; missing identity.
+
+**Verification:** exact-head Lean CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`, including the full aggregate build and executable inventory.
+
+**Boundary:** these are actor-definition links, not evidence that a particular officer was actually appointed, assigned or qualified. B5 remains partial; the section 4A lifecycle and operational instruction audit remain separate.

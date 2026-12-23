@@ -154,7 +154,7 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Residual uses:** s 9(1) and s 3A(1) now have separate seizure/entry actor links. This s 8(6) link does not close the SAPS-member roles in s 8(4)–(5), s 4A, s 18 or s 18B. Actual SAPS membership and actor identity remain evidence inputs.
+**Residual uses:** s 9(1), s 3A(1), s 8(4)–(5) and s 4A(6)–(7) now have separate actor links. This s 8(6) link does not close the remaining SAPS-member uses in s 18 and s 18B. Actual SAPS membership and actor identity remain evidence inputs.
 
 
 ## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
@@ -188,3 +188,21 @@ Section 3A(1) authorises a SAPS member, subject to the statutory report, physica
 Regressions cover a qualified same-identity member, unqualified actor, identity mismatch, missing identity and a non-SAPS actor. Exact-head Lean CI passed in [run 51331689330](https://github.com/zharia/legal-za-domestic-violence-act) for code head `46a7b0bd51a46b568d62afdca547587f3ff6dd00`, including the full 74-target build and executable model inventory.
 
 **Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The model does not convert s 3A into a general search power or extend its purpose beyond interrogation and obtaining a statement. Other SAPS-member consumers in ss 4A, 8(4)–(5), 18 and 18B remain open.
+
+
+## SAPS member — sections 8(4)–(5) breach-response actor — 23 December 2026
+
+The section 8(4)–(5) response model represents the member's assessment of the alleged breach and the mutually exclusive outcomes: immediate arrest where reasonable grounds to suspect harm exist, or the prescribed written-notice route where they do not. `Section8BreachAssessmentFacts` now carries `sapsMemberIdentity`; `Section8BreachSAPSMemberDefinitionLink` connects the member to `SAPSMemberQualification` / `IsDvaSAPSMember` and the same identity. The qualification gate applies only when the prescribed breach affidavit is presented.
+
+Regressions cover both arrest and notice branches, unqualified actor, identity mismatch, missing identity and the no-affidavit boundary. Exact-head Lean CI passed in [run 51332388061](https://github.com/zharia/legal-za-domestic-violence-act) for code head `dca0bb98630cec1df5560e2450b1f63f8914d97d`, including the full build and executable model inventory.
+
+**Boundary:** this is the s 8(4)–(5) breach-response actor only. It does not prove actual SAPS membership or identity and does not merge the separate s 8(6) warrant-handover information duty.
+
+
+## SAPS member — sections 4A(6)–(7) monitoring actor — 23 December 2026
+
+`Section4AMonitoringTerms` now carries the identity of the member assigned to the notice's monitoring terms. `Section4ASAPSMemberDefinitionLink` connects that member to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the same identity, while preserving the station-commander command relationship, specified monitoring period/conditions, contact/visit/entry options and conditional force restrictions.
+
+Regressions cover a qualified same-identity member, unqualified person, identity mismatch and missing identity. Exact-head Lean CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`, including the full build and executable model inventory.
+
+**Boundary:** the identity token is a model correlation, not proof of actual membership or identity. The A5 actor link does not close B5's broader section 4A application, notice-lifecycle, service, monitoring or National Instruction audit.

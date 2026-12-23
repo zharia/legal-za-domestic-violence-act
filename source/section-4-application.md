@@ -54,3 +54,12 @@ The identifier is an opaque in-model correlation token, not proof of real-world 
 The subsection (4) processing facts now carry a clerk correlation identifier. `Section4AClerkContinuityLink` in `WholeAct.lean` binds that exact processing record to the section 4 clerk actor link and the later notice-lifecycle actor link. It requires the same section 1 clerk qualification and equal clerk identifiers across processing and notice administration. The projection and mismatch-rejection theorems are recorded in `WholeAct.lean`. Exact-head CI [run 51259590363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51259590363) was queued at documentation time.
 
 The identifier is an opaque model correlation token, not real-world identity or authentication proof. The wider clerk-use audit remains open.
+
+
+## Section 1 SAPS-member definition-use link — sections 4A(6)–(7) — 23 December 2026
+
+`Section4ASAPSMemberDefinitionLink` in `DomesticViolence/Application.lean` connects the member assigned to the notice's monitoring terms to `SAPSMemberQualification` / `IsDvaSAPSMember` and requires the qualification identity to match `Section4AMonitoringTerms.memberIdentity`. The link preserves the station-commander relationship, specified period and conditions, selected monitoring actions, and the existing conditions for private entry and force.
+
+Positive and negative regressions cover a qualified same-identity member, an unqualified person, identity mismatch and missing identity. Exact-head CI passed in [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act) for code head `784df3e0765a18219155e76bdbb58f2e0955edcd`.
+
+This is an A5 actor-definition link only. It does not close B5's broader s 4A application, notice, service, monitoring or National Instruction work and does not prove actual SAPS membership or assignment.
