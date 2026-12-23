@@ -1206,3 +1206,8 @@ Regressions accept a qualified same-identity functionary, reject an unsupported 
 ### A5 — Regulation 4(1) functionary definition-use link — 23 December 2026
 
 The regulation 4(1) functionary who makes the reasonable-grounds assessment and Form 2 report is now linked to FunctionaryQualification / IsFunctionary through Regulation4FunctionaryDefinitionLink, with same-identity correspondence. Regressions cover qualified/unqualified reporter, identity mismatch and the no-trigger boundary. Code head 4b1cca412a0a01c772db4ef0d7fa5c764bea25da. Exact-head workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) passed pinned setup, whitespace, proof-hole scan, Lake resolution, full build and executable model inventory. This bounded definition-use link is verified; A5 remains partial. This is one bounded definition-use link, not A5 closure.
+
+
+### A5 — Section 18B(3) functionary disciplinary subject classification — 23 December 2026
+
+The generic Section18BSubject.adequateDisciplinarySteps constructor has been replaced with functionaryNonComplianceDisciplinarySteps, explicitly identifying the statutory class protected by the subsection (3) disciplinary safeguard. A theorem and Verification regression prove its inclusion in the nine required directive subjects. Exact-head Lean CI [51338783174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338783174) passed all gates, including the executable inventory. This is a class-level content requirement only; actual departmental directives and their parliamentary/legal-effect evidence remain open. A5 remains partial.
