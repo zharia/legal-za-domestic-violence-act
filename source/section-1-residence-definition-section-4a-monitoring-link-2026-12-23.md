@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Source:** DVA s 1(1) definition of “residence”; s 4A(1) and s 4A(5)–(6).  
 **Lean:** `Definitions.lean` — `Residence`, `ResidenceRelation`, `IsDvaResidence`; `Application.lean` — `Section4AResidenceDefinitionLink`, `Section4AResidenceDefinitionLinkedCompliant`, `Section4ANoticeResidenceDefinitionLink`, `Section4ANoticeResidenceDefinitionLinkedCompliant`.  
-**Status:** bounded application/notice consumer links implemented; exact-head CI pending.
+**Status:** bounded application/notice consumer links implemented; exact-head CI passed in run [51412644023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51412644023), code head `d78dc96b7e0af91f19955c562af97d5e5dabf89b`.
 
 ## 1. Section 4A(1) application
 
