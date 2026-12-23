@@ -578,3 +578,8 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **Source discrepancy under review:** DVA s 15(2)(c)–(d) appears to transpose the subject-matter references to s 5B(6) and (7). The enacted text and model labels are preserved verbatim pending authoritative legal interpretation. See U-076 and the section 15 source collation.
+
+
+## Active execution handoff
+
+The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
