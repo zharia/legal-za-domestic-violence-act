@@ -407,6 +407,31 @@ theorem section2a_educator_functionary_requires_statutory_qualification
   h.2 hRoute
 
 
+/-- The direct care-giver functionary route must satisfy the DVA's
+adult-age and alternative care-responsibility/substantial-contact limbs. -/
+def FunctionaryCareGiverRouteCoherent
+    (functionary : FunctionaryQualification)
+    (careGiver : CareGiverQualification) : Prop :=
+  functionary.careGiver → IsDvaCareGiver careGiver
+
+structure Section2AFunctionaryCareGiverDefinitionLink where
+  functionaryLink : Section2AFunctionaryDefinitionLink
+  careGiver : CareGiverQualification
+
+def Section2AFunctionaryCareGiverDefinitionLinkedCompliant
+    (link : Section2AFunctionaryCareGiverDefinitionLink) : Prop :=
+  Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  FunctionaryCareGiverRouteCoherent
+    link.functionaryLink.qualification link.careGiver
+
+theorem section2a_care_giver_functionary_requires_statutory_qualification
+    (link : Section2AFunctionaryCareGiverDefinitionLink)
+    (h : Section2AFunctionaryCareGiverDefinitionLinkedCompliant link)
+    (hRoute : link.functionaryLink.qualification.careGiver) :
+    IsDvaCareGiver link.careGiver :=
+  h.2 hRoute
+
+
 /-- Section 4(3): where the representative applicant relies on being a
 functionary, that status must satisfy the section 1 qualification and match
 the applicant identity recorded on the application. The alternative
@@ -502,6 +527,26 @@ theorem section4_educator_functionary_requires_statutory_qualification
     (hEducatorRoute : link.functionaryLink.qualification.educator) :
     IsDvaEducator link.educator :=
   h.2 hFunctionary hEducatorRoute
+
+
+structure Section4RepresentativeCareGiverDefinitionLink where
+  functionaryLink : Section4RepresentativeFunctionaryDefinitionLink
+  careGiver : CareGiverQualification
+
+def Section4RepresentativeCareGiverDefinitionLinkedCompliant
+    (link : Section4RepresentativeCareGiverDefinitionLink) : Prop :=
+  Section4RepresentativeFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+  (link.functionaryLink.facts.applicantIsFunctionary →
+    FunctionaryCareGiverRouteCoherent
+      link.functionaryLink.qualification link.careGiver)
+
+theorem section4_care_giver_functionary_requires_statutory_qualification
+    (link : Section4RepresentativeCareGiverDefinitionLink)
+    (h : Section4RepresentativeCareGiverDefinitionLinkedCompliant link)
+    (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
+    (hCareGiverRoute : link.functionaryLink.qualification.careGiver) :
+    IsDvaCareGiver link.careGiver :=
+  h.2 hFunctionary hCareGiverRoute
 
 /-- The s 2A(1) designation route is reserved for an "other person":
 it is not a substitute for one of the directly enumerated functionary
