@@ -312,5 +312,38 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_section_16_has_primary_substitution_and_commencement(self):
+        provision = next(
+            item for item in CORPUS["provisions"]
+            if item["logical_id"] == "DVA-116-1998-s16"
+        )
+        self.assertEqual(provision["id"], "DVA-116-1998-s16-v2023-04-14")
+        self.assertEqual(provision["legal_operation"]["operation"], "substitute")
+        self.assertEqual(
+            provision["legal_operation"]["authority_source_id"],
+            "DVA-AA-14-2021-S21",
+        )
+        self.assertEqual(provision["temporal_status"]["effective_from"], "2023-04-14")
+        event = next(
+            event for event in CORPUS["legal_events"]
+            if event["provision_id"] == provision["id"]
+        )
+        self.assertEqual(event["event_type"], "commencement")
+        self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
+        self.assertEqual(event["enacted_source_id"], "DVA-AA-14-2021-S21")
+        self.assertIn("Act 32 of 1944", provision["text"])
+        self.assertIn("Act No. 10 of 2013", provision["text"])
+        self.assertEqual(
+            provision["repository_evidence_path"],
+            "source/section-16-exact-gazette-collation.md",
+        )
+        self.assertTrue(any("Department of Justice consolidated PDF" in note
+                            for note in provision["limitations"]))
+        self.assertTrue(any("does not claim fresh page-image inspection" in note
+                            for note in provision["limitations"]))
+        self.assertNotIn("[S 16 substituted", provision["text"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
