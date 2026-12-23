@@ -87,7 +87,7 @@ This is a bounded amendment audit, not a full redline of either amending Act, a 
 
 ## 5. Section 18(5)(d) consolidation discrepancy — resolved against the Gazette (20 December 2026)
 
-The working consolidated text had retained original s 18(5)(d)(i) and (ii) (complaints received; disciplinary proceedings and decisions) alongside the 2011 replacement's subparagraph (iii). That was inconsistent with the operative words of Act 1 of 2011 Schedule 1 item 1(b), which expressly substitutes paragraphs (c) and (d) of subsection (5) with the following paragraphs respectively. The replacement paragraph (d), shown in GG 34298 printed folio 36 and continued at folio 38, contains the six-monthly reporting lead-in and only subparagraph (iii), referring to steps taken as a result of Secretariat recommendations.
+The working consolidated text had retained original s 18(5)(d)(i) and (ii) (complaints received; disciplinary proceedings and decisions) alongside the 2011 replacement's subparagraph (iii). That was inconsistent with the operative words of Act 1 of 2011 Schedule 1 item 1(b), which expressly substitutes paragraphs (c) and (d) of subsection (5) with the following paragraphs respectively. The replacement paragraph (d), shown in GG 34298 printed folio 36, contains the six-monthly reporting lead-in and only subparagraph (iii), referring to steps taken as a result of Secretariat recommendations.
 
 The official Gazette page image was inspected. The working consolidated text has been corrected to remove the un-replaced original subparagraphs (i) and (ii). This is a primary-source correction, not an inference from the 2021 amendment. The later Act 14 of 2021 s 23(b) changes only s 18(4)(a), and does not restore or amend s 18(5)(d).
 
