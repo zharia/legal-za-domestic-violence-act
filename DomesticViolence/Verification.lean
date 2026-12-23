@@ -9902,6 +9902,40 @@ example :
 
 
 
+/-- Section 4A(6)-(9): if a notice is issued, it must pass the court's
+sworn-information gateway and the service duties must be satisfied. -/
+example (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f)
+    (hIssued : f.noticeIssued) :
+    Section4ANoticeIssuanceGateway f.issuance :=
+  section4a_lifecycle_issued_notice_requires_gateway f h hIssued
+
+/-- Section 4A(6): a notice cannot be treated as compliant when issued
+without the two court-attributed statutory findings. -/
+example (f : Section4ANoticeLifecycleFacts)
+    (hIssued : f.noticeIssued)
+    (hInvalid : ¬ Section4ANoticeIssuanceGateway f.issuance) :
+    ¬ Section4ANoticeLifecycleCompliant f := by
+  intro h
+  exact hInvalid (section4a_lifecycle_issued_notice_requires_gateway f h hIssued)
+
+/-- Section 4A(9): where no notice is issued, the clerk model cannot
+invent a notice-issuance record. -/
+example (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f)
+    (hNotIssued : ¬ f.noticeIssued) :
+    ¬ f.clerkAdministration.noticeIssued :=
+  section4a_lifecycle_no_notice_no_clerk_issue f h hNotIssued
+
+/-- Section 4A(8): an issued notice must be served on both statutory
+recipients in the prescribed manner, with the annexure withheld. -/
+example (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f)
+    (hIssued : f.noticeIssued) :
+    Section4ANoticeServiceCompliant f.service :=
+  section4a_lifecycle_issued_notice_requires_service f h hIssued
+
+
 /-- Section 8(4)(b): the arrest branch is driven by a SAPS-member suspicion
 specifically concerning harm to the complainant caused by the alleged breach. -/
 example :

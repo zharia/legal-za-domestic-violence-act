@@ -406,6 +406,69 @@ def Section4AExpiryReportDuty (f : Section4AExpiryReportFacts) : Prop :=
   f.noticePeriodExpired →
     (f.reportFiled ∧ f.prescribedInformationIncluded ∧
       f.filedWithClerkInPrescribedManner)
+/-- Section 4A(6)-(11): one lifecycle binds the court's discretionary
+issuance gateway to the notice, any monitoring directions and execution,
+prescribed service, clerk administration and expiry report. The court may
+decline to issue a notice even where the gateway is satisfied. -/
+structure Section4ANoticeLifecycleFacts where
+  issuance : Section4ANoticeIssuanceFacts
+  noticeIssued : Prop
+  monitoringTerms : Option Section4AMonitoringTerms
+  service : Section4ANoticeServiceFacts
+  execution : Option Section4AExecutionFacts
+  clerkAdministration : Section4AClerkAdministrationFacts
+  expiryReport : Section4AExpiryReportFacts
+
+def Section4ANoticeLifecycleCompliant
+    (f : Section4ANoticeLifecycleFacts) : Prop :=
+  (f.noticeIssued → Section4ANoticeIssuanceGateway f.issuance) ∧
+    (f.noticeIssued → Section4ANoticeServiceCompliant f.service) ∧
+    (f.noticeIssued →
+      f.monitoringTerms.elim True Section4AMonitoringTermsCompliant) ∧
+    (f.noticeIssued →
+      f.execution.elim True Section4AExecutionCompliant) ∧
+    (f.clerkAdministration.noticeIssued ↔ f.noticeIssued) ∧
+    (f.clerkAdministration.noticeServedOnRespondent ↔
+      f.service.servedOnRespondent) ∧
+    (f.service.servedOnRespondent → f.noticeIssued) ∧
+    (f.service.servedOnStationCommander → f.noticeIssued) ∧
+    (f.clerkAdministration.respondentReturnOfServiceReceived →
+      f.service.servedOnRespondent) ∧
+    (f.clerkAdministration.stationCommanderReturnOfServiceReceived →
+      f.service.servedOnStationCommander) ∧
+    (f.expiryReport.noticePeriodExpired → f.noticeIssued) ∧
+    Section4AClerkAdministrationCompliant f.clerkAdministration ∧
+    Section4AExpiryReportDuty f.expiryReport
+
+theorem section4a_lifecycle_issued_notice_requires_gateway
+    (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f)
+    (hIssued : f.noticeIssued) :
+    Section4ANoticeIssuanceGateway f.issuance :=
+  h.1 hIssued
+
+theorem section4a_lifecycle_issued_notice_requires_service
+    (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f)
+    (hIssued : f.noticeIssued) :
+    Section4ANoticeServiceCompliant f.service :=
+  h.2.1 hIssued
+
+theorem section4a_lifecycle_clerk_issue_matches_notice
+    (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f) :
+    f.clerkAdministration.noticeIssued ↔ f.noticeIssued := by
+  rcases h with ⟨_, _, _, _, hSameIssue, _, _, _, _, _, _, _, _⟩
+  exact hSameIssue
+
+theorem section4a_lifecycle_no_notice_no_clerk_issue
+    (f : Section4ANoticeLifecycleFacts)
+    (h : Section4ANoticeLifecycleCompliant f)
+    (hNotIssued : ¬ f.noticeIssued) :
+    ¬ f.clerkAdministration.noticeIssued := by
+  have hSameIssue := section4a_lifecycle_clerk_issue_matches_notice f h
+  exact fun hClerkIssued => hNotIssued (hSameIssue.mp hClerkIssued)
+
 
 /-- Section 4A(12): the National Commissioner must consult the
 Director-General and issue national instructions only to the extent that
