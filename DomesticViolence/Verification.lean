@@ -73,6 +73,31 @@ example (f : Section21TransitionSavingsFacts)
     Section21TransitionSavingsRule f :=
   section21_savings_does_not_deem_unrelated_matter f h
 
+/-- Section 21(2): instituted predecessor-Act proceedings retain their
+distinct statutory matter class and are deemed under the DVA. -/
+example (f : Section21TransitionSavingsFacts)
+    (hClass : f.matter = .institutedProceedings)
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (h : Section21TransitionSavingsRule f) :
+    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  h hOrigin
+
+/-- Section 21(2): a predecessor-Act interdict is separately preserved. -/
+example (f : Section21TransitionSavingsFacts)
+    (hClass : f.matter = .grantedInterdict)
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (h : Section21TransitionSavingsRule f) :
+    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  h hOrigin
+
+example : section21SavedMatterClasses.eraseDups.length = 3 :=
+  section21_saved_matter_classes_are_distinct
+
+example : section21RepealedProvisions.eraseDups.length = 5 :=
+  section21_repealed_provisions_are_distinct
+
+example : section22ShortTitle = "Domestic Violence Act, 1998" := rfl
+
 /-- Section 22: commencement requires presidential proclamation,
 publication in the Gazette and an identified commencement date. -/
 example (f : Section22CommencementFacts)
