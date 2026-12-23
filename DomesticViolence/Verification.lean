@@ -6094,6 +6094,62 @@ example :
         complainantServedPersonallyByHand := False } := by
   simp [Section13SharedResidenceServiceCompliant]
 
+/-- Section 13(1)(b): both personal-hand-service branches are tied
+to the same qualifying residence and same complainant/respondent pair. -/
+example : Section13SharedResidenceDefinitionLinkedCompliant
+    { service := {
+        partiesShareResidence := True
+        documentSetForRespondentUnderSections5_3a_5_4_6_5a := True
+        documentSetForComplainantUnderSections5_7c_6_5b := True
+        respondentServedPersonallyByHand := True
+        complainantServedPersonallyByHand := True }
+      complainantIdentity := 11
+      respondentIdentity := 22
+      residenceEvidence := some {
+        id := 81, kind := .house, usedAsNaturalPersonResidence := True }
+      relationEvidence := some {
+        complainant := 11, respondent := 22, residenceId := 81,
+        shared := True, complainantUsesResidence := True,
+        complainantExclusivePart := False } } := by
+  simp [Section13SharedResidenceDefinitionLinkedCompliant,
+    Section13SharedResidenceServiceCompliant, IsDvaResidence]
+
+/-- The shared-residence hand-service rule cannot be linked to a different
+respondent from the one recorded in the service proceeding. -/
+example : ¬ Section13SharedResidenceDefinitionLinkedCompliant
+    { service := {
+        partiesShareResidence := True
+        documentSetForRespondentUnderSections5_3a_5_4_6_5a := True
+        documentSetForComplainantUnderSections5_7c_6_5b := False
+        respondentServedPersonallyByHand := True
+        complainantServedPersonallyByHand := False }
+      complainantIdentity := 11
+      respondentIdentity := 22
+      residenceEvidence := some {
+        id := 81, kind := .house, usedAsNaturalPersonResidence := True }
+      relationEvidence := some {
+        complainant := 11, respondent := 23, residenceId := 81,
+        shared := True, complainantUsesResidence := True,
+        complainantExclusivePart := False } } := by
+  simp [Section13SharedResidenceDefinitionLinkedCompliant,
+    Section13SharedResidenceServiceCompliant, IsDvaResidence]
+
+/-- Where the parties do not share a residence, the special s 13(1)(b)
+branches do not manufacture a residence-evidence precondition. -/
+example : Section13SharedResidenceDefinitionLinkedCompliant
+    { service := {
+        partiesShareResidence := False
+        documentSetForRespondentUnderSections5_3a_5_4_6_5a := True
+        documentSetForComplainantUnderSections5_7c_6_5b := True
+        respondentServedPersonallyByHand := False
+        complainantServedPersonallyByHand := False }
+      complainantIdentity := 11
+      respondentIdentity := 22
+      residenceEvidence := none
+      relationEvidence := none } := by
+  simp [Section13SharedResidenceDefinitionLinkedCompliant,
+    Section13SharedResidenceServiceCompliant]
+
 /-- Where prescribed service cannot be effected, the court may specify an
 alternative form or manner. -/
 example :
