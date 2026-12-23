@@ -4381,4 +4381,18 @@ Completed the bounded section 1 actor-definition links for the section 19A repor
 
 **Verification:** exact-head Lean workflow [51325640047](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51325640047) passed for code head `c444f05014d438bffb0cf5fb6b166ba4fb8b67f1`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory. Inventory remains 35 Act components, 35 subsection registers, 93 Whole-Act rules, 37 regulations and 43 prescribed forms.
 
-**Remaining A5 use gap:** the s 2A(2) and s 2B(1)–(2) social-worker recipient routes remain separate and unlinked to the section 1 qualification. This s 5 increment does not close them. A5 remains partial.
+**Remaining A5 use gap:** the s 2A(2) and s 2B(1)–(2) social-worker recipient routes were subsequently linked through the separate section 2A/2B recipient-definition increment below. This s 5 increment remains confined to the designated-investigation actor. A5 remains partial.
+
+## A5 — Sections 2A and 2B report-recipient definition-use links — 23 December 2026
+
+**DVA anchors:** s 1(1) “social worker” and “member of the South African Police Service”; ss 2A(2)(a)(ii), 2B(1) and 2B(2)(c). The exact inserted sections 2A/2B source and commencement are recorded in `source/sections-2a-2b-exact-gazette-collation.md`: Act 14 of 2021 s 4, GG 45824 printed pp. 18 and 20; effective 14 April 2023. The section 1 definitions are recorded in the section 1 definition collation.
+
+**Finding:** the section 2A/2B models represented the recipient as a two-constructor enum but did not link the selected social worker or SAPS member to the section 1 qualification or to a recipient identity.
+
+**Implementation:** added `recipientIdentity : Option Nat := none` to both reporting fact structures. The default preserves existing unlinked model fixtures but cannot satisfy the new linked predicate. `ReportRecipientQualification` is a typed sum of `SocialWorkerQualification` and `SAPSMemberQualification`; `ReportRecipientDefinitionLink` requires matching recipient constructor, a valid section 1 qualification and identity equality. Separate `Section2ARecipientDefinitionLinkedCompliant` and `Section2BRecipientDefinitionLinkedCompliant` wrappers retain their distinct base duties.
+
+**Regressions:** qualified social-worker and SAPS-member recipients; unqualified social worker; unqualified SAPS member; mismatched qualification constructor; identity mismatch; missing identity; and wrapper projections preserving the respective section 2A/2B compliance predicates.
+
+**Verification:** exact-head Lean workflow [51327129600](https://github.com/zharia/legal-za-domestic-violence-act) passed for code head `464930238b60ad0cc2482a993ea4a507a8bdc71f`: pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full 74-target build and executable model inventory.
+
+**Boundary:** the qualification and identity tokens are formal inputs, not proof of actual registration, SAPS membership or recipient identity. The prescribed-form schemas, risk-assessment methodology, operational reporting process and external registration/membership evidence remain separate work. A5 remains partial.
