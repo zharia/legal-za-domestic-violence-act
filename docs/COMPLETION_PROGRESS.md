@@ -3976,3 +3976,11 @@ Added unit coverage for route selection, evidence mapping, missing evidence and 
 
 
 **Presentation refinement:** the long landing-page corpus caveat has been reduced to a short, plain-language qualification. The reviewer workbench link is absent from the main navigation; the optional local model is behind a collapsed disclosure. Its browser acceptance test now opens that disclosure before testing model failure handling. The public task remains search first, answer second, source detail on demand.
+
+## Section 4A(4)–(11) same-clerk continuity (23 December 2026)
+
+`Section4AProcessingFacts` now carries an opaque clerk correlation identifier for the subsection (4) submission. The new Whole-Act `Section4AClerkContinuityLink` combines the section 4 clerk qualification link, the typed processing record and the notice-lifecycle clerk link. Its compliance predicate requires: the section 4A processing record to be the exact record consumed by the section 4 actor link; the notice lifecycle to be compliant; the lifecycle qualification to equal the section 4 qualification; and the processing and notice-administration clerk identifiers to match. A projection theorem exposes the same qualified actor across both stages, and a negative theorem rejects differing clerk identifiers. The two existing processing fixtures now include explicit clerk identities.
+
+Code commits: `a4e60a526a7cc78f7382be3cd6653d48a82ba9c0` (processing identity), `0b589dc00b335df3a81684c64033a9f3d230d5b1` (fixtures), `267e4630d55a109401f45f80167423727c1c1546` (Whole-Act continuity link). Exact-head CI: [run 51259590363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51259590363); status was queued when this entry was written. Do not treat this increment as verified until the complete build and executable inventory pass.
+
+**Evidence boundary:** the `Nat` identifier is an opaque model-level correlation token. The link proves equality of the declared token and qualification records, not real-world identity, authentication, uniqueness, or that the evidence supplied for appointment is true. The wider clerk-use audit remains open.
