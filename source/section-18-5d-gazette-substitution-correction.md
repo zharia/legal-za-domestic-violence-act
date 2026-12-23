@@ -3,7 +3,7 @@
 **Date:** 20 December 2026  
 **Checklist:** A1, A2  
 **DVA provision:** s 18(5)(d)  
-**Primary amendment:** Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, Act 116 of 1998 entry, item 1(b), GG 34298, printed folios 36 and 38.  
+**Primary amendment:** Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, Act 116 of 1998 entry, item 1(b), GG 34298, printed pp. 34 and 36.  
 **Commencement:** 1 April 2012 under Proclamation R.3 of 2012, GG 35018.
 
 ## Finding
@@ -41,7 +41,7 @@ The page image confirms the amendment's substitution wording and the complete pa
 
 ## Sources
 
-- Act 1 of 2011, GG 34298, Schedule 1, DVA entry, item 1(b), printed folios 36 and 38: https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf
+- Act 1 of 2011, GG 34298, Schedule 1, DVA entry, item 1(b), printed pp. 34 and 36: https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf
 - Proclamation R.3 of 2012, GG 35018, commencement 1 April 2012: https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
 - Original DVA 116 of 1998, GG 19537, printed folios 18–20: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 
