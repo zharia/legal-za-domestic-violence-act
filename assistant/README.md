@@ -205,3 +205,8 @@ Exact-head Pages workflow [51326249316](https://github.com/zharia/legal-za-domes
 ### Application and harassment scope boundary
 
 The structured application, harassment and child/third-party answers explicitly distinguish DVA procedure from the threshold question whether the Act applies to the underlying conduct and relationship. Harassment guidance does not infer DVA eligibility from labels such as neighbour or colleague and preserves the possible Protection from Harassment Act route where applicable. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the implementation and exact-head verification.
+
+
+### Historical-date query boundary
+
+When a visitor selects an “as at” date, the site suppresses present-day curated answer routes because those routes do not yet have independently validated temporal models. The date-filtered deterministic provision search remains available, with corpus warnings about unknown or incomplete effective dates. This prevents a current explanation from being presented as a historical legal answer. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md).
