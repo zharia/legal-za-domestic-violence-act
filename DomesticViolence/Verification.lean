@@ -2209,6 +2209,106 @@ example (f : Section9ForfeitureFacts)
         f.forfeitureInInterestOfSafety) :=
   h hOrder
 
+/-! ## Section 1 weapon definition ↔ section 9 paragraph (a)/(b) custody -/
+
+/-- A paragraph (a) weapon is routed to the s 9(2) SAPS/FCA-record path. -/
+def section9TestParagraphAWeaponLink : Section9WeaponDefinitionLink :=
+  { definitionEvidence := {
+      weaponClass := .airgun
+      qualifiesUnderFirearmsControlActSection1 := True
+      residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False }
+    custodyFacts := {
+      weaponClass := .firearmOrArmUnderFirearmsControlAct
+      retainedBySAPS := True
+      courtDirectsClerkToReferEvidenceRecordForSection102 := True
+      clerkRefersEvidenceRecordToStationCommanderForSection102 := True
+      evidenceRecordSentToNationalCommissioner := True
+      distinctiveIdentificationMarkApplied := False
+      custodyPeriodDeterminedByCourt := False
+      returnOnlyByCourtOrder := False
+      referralClerkIdentity := 17 }
+    definitionWeaponIdentity := 7001
+    custodyWeaponIdentity := 7001 }
+
+/-- A paragraph (b) residual object is routed to the distinct s 9(3)
+marked-custody and court-period path. -/
+def section9TestParagraphBWeaponLink : Section9WeaponDefinitionLink :=
+  { definitionEvidence := {
+      weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
+      qualifiesUnderFirearmsControlActSection1 := False
+      residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := True }
+    custodyFacts := {
+      weaponClass := .otherWeapon
+      retainedBySAPS := False
+      courtDirectsClerkToReferEvidenceRecordForSection102 := False
+      clerkRefersEvidenceRecordToStationCommanderForSection102 := False
+      evidenceRecordSentToNationalCommissioner := False
+      distinctiveIdentificationMarkApplied := True
+      custodyPeriodDeterminedByCourt := True
+      returnOnlyByCourtOrder := True
+      referralClerkIdentity := 0 }
+    definitionWeaponIdentity := 7002
+    custodyWeaponIdentity := 7002 }
+
+example : Section9WeaponDefinitionLinkedCompliant
+    section9TestParagraphAWeaponLink := by
+  simp [Section9WeaponDefinitionLinkedCompliant, Section9CustodyCompliant,
+    IsDvaWeapon, Section9CustodyClassForWeapon,
+    section9TestParagraphAWeaponLink]
+
+example : Section9WeaponDefinitionLinkedCompliant
+    section9TestParagraphBWeaponLink := by
+  simp [Section9WeaponDefinitionLinkedCompliant, Section9CustodyCompliant,
+    IsDvaWeapon, Section9CustodyClassForWeapon,
+    section9TestParagraphBWeaponLink]
+
+/-- All six incorporated FCA definition classes use the s 9(2) route. -/
+example : Section9CustodyClassForWeapon .airgun =
+    .firearmOrArmUnderFirearmsControlAct := rfl
+example : Section9CustodyClassForWeapon .ammunition =
+    .firearmOrArmUnderFirearmsControlAct := rfl
+example : Section9CustodyClassForWeapon .imitationFirearm =
+    .firearmOrArmUnderFirearmsControlAct := rfl
+example : Section9CustodyClassForWeapon .muzzleLoadingFirearm =
+    .firearmOrArmUnderFirearmsControlAct := rfl
+example : Section9CustodyClassForWeapon .firearm =
+    .firearmOrArmUnderFirearmsControlAct := rfl
+example : Section9CustodyClassForWeapon .handgun =
+    .firearmOrArmUnderFirearmsControlAct := rfl
+example : Section9CustodyClassForWeapon
+    .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound =
+    .otherWeapon := rfl
+
+/-- An item outside the applicable FCA definition cannot use the paragraph
+(a) custody route merely because the custody record says so. -/
+example :
+    ¬ Section9WeaponDefinitionLinkedCompliant
+      { section9TestParagraphAWeaponLink with
+        definitionEvidence := {
+          weaponClass := .airgun
+          qualifiesUnderFirearmsControlActSection1 := False
+          residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } } := by
+  simp [Section9WeaponDefinitionLinkedCompliant, IsDvaWeapon,
+    section9TestParagraphAWeaponLink]
+
+/-- The same weapon identity must underlie the definition and custody
+records; a valid definition cannot be paired with another seized item. -/
+example :
+    ¬ Section9WeaponDefinitionLinkedCompliant
+      { section9TestParagraphBWeaponLink with
+        custodyWeaponIdentity := 7003 } := by
+  simp [Section9WeaponDefinitionLinkedCompliant,
+    section9TestParagraphBWeaponLink]
+
+/-- A paragraph (b) residual object cannot be assigned the paragraph (a)
+custody route. -/
+example :
+    ¬ Section9WeaponDefinitionLinkedCompliant
+      { section9TestParagraphBWeaponLink with
+        custodyFacts := { section9TestParagraphBWeaponLink.custodyFacts with
+          weaponClass := .firearmOrArmUnderFirearmsControlAct } } := by
+  simp [Section9WeaponDefinitionLinkedCompliant,
+    Section9CustodyClassForWeapon, section9TestParagraphBWeaponLink]
 
 /-! ## Section 1 clerk definition ↔ section 9 firearm administration -/
 
