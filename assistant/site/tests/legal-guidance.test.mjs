@@ -21,6 +21,8 @@ test("missed court-date questions receive urgent triage and role-specific DVA re
     "I could not attend the return date for my domestic violence protection order.",
     "What happens if I did not attend court on the return date?",
     "What happens if I don't attend court?",
+    "What happens if I couldn't attend court?",
+    "What happens if I was unable to attend the hearing?",
     "I don't know if I missed my court date.",
     "I am the respondent and missed the protection order hearing.",
     "I am the complainant and missed my court date.",
