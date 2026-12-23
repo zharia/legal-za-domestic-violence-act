@@ -4156,3 +4156,12 @@ Created `source/clerk-identity-correlation-audit-2026-12-23.md` with the six-lin
 
 
 The next validation attempt passed the corpus and browser-search regression checks reached so far, but stopped in older legal-guidance assertions: the harassment test expected every fixture provision although the curated route intentionally references seven, and the respondent-notice test expected wording not present in the answer (“not a universal” rather than “universal”). Updated those assertions to match the actual curated route and answer wording so the workflow can proceed to the browser search tests. This is test maintenance, not a change to legal guidance.
+
+
+## Clerk identity-correlation conversion — 23 December 2026
+
+The bounded audit of six proposition-valued same-clerk assertions has been implemented. Sections 6(6)(a), 6(2A)(a), 6(2B)(b), 8(3), 9(2) and 9(4)(a) now compare an explicit qualification-record token with the relevant forwarding, notification, issuer or referral actor token. Existing activation conditions are retained: final-order issuance, complainant non-appearance, new-date disposition, replacement-warrant prerequisites, firearm/arm classification, and final-order issuance respectively. The s 9 other-weapon route remains outside the s 9(2) clerk gate.
+
+Verification fixtures were migrated, appointed-assistant-clerk coverage retained, and six deliberate mismatch-rejection theorems added. Code commits: 7b598c743c64d416ea790bb2948378b9f38b7e52, f27e1eaba7c6c6b00108b373038d06c8f0a7d8a5, and 0d9be86ad9773b05a9feed0022e8b0ed1e0eb970. CI runs [51267750472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51267750472) and [51267756971](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51267756971) have reached the full Lean build successfully; run 51267756971 was still executing the model inventory when this entry was written. Exact-head validation for the mismatch-regression commit remains outstanding.
+
+**Limitation:** Nat values are opaque correlation tokens. They establish equality within the model but do not prove the real-world identity, appointment or authority of a natural person. The next data-provenance step is to move these tokens into the underlying administration/issuance/notification records where appropriate, rather than leaving them solely on the Whole-Act actor-link structures. The broader semantic-vacuity audit, A1/A5 reconciliation, delegated-instrument review, A3 commencement evidence and independent legal review remain open.
