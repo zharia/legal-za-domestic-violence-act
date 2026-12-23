@@ -229,7 +229,7 @@ The provision reader presents a provision-specific Gazette/instrument locator se
 
 ## Temporal-boundary visibility
 
-The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 35 of 52 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
+The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 36 of 52 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
 
 
 ## Public-site temporal metadata guard
@@ -259,7 +259,7 @@ DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 20
 
 ### Current temporal coverage snapshot
 
-Of the 52 searchable provision-version units, thirty-five have provision-specific known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 7(1)–(2), 7(3), 7(4), 7(4A), 7(5), 7(6), 7(7), 8(1), 8(2), 8(3), 8(4)–(5), 8(6), 9, 10(1)–(2), 10(3), 11(1), 11(2), 12(1)–(2), 12(3), 13(1), 13(2), 14, 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 15 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+Of the 52 searchable provision-version units, thirty-six have provision-specific known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 6, 7(1)–(2), 7(3), 7(4), 7(4A), 7(5), 7(6), 7(7), 8(1), 8(2), 8(3), 8(4)–(5), 8(6), 9, 10(1)–(2), 10(3), 11(1), 11(2), 12(1)–(2), 12(3), 13(1), 13(2), 14, 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 14 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
 
 
 ### Sections 5A–5C source-linked versions
