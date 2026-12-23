@@ -19,7 +19,7 @@ Where the opposing party opposes a variation/set-aside application, the written 
 
 ## Verification
 
-Code commits: `194583d2835626883e2b3a31a7c72b17e446b547` and `07838bc019bd07899b20f65481532487da7b54ab`. Exact-head workflow is [run 51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776), queued at note creation. Do not mark verified until it completes successfully.
+Code commits: `194583d2835626883e2b3a31a7c72b17e446b547` and `07838bc019bd07899b20f65481532487da7b54ab`. Exact-head full CI [run 51432571776](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51432571776) completed successfully, including pinned Lean toolchain, whitespace validation, proof-hole scan, full build and executable model inventory.
 
 ## B2 disposition
 
