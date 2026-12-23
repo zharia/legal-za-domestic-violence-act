@@ -36,6 +36,19 @@ def Section10OppositionCompliant (f : Section10OppositionFacts) : Prop :=
       f.groundsAndFactsSetOut)
 
 
+structure Section10EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def Section10DateBefore
+    (left right : Section10EffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+
 /-- The express ten-day opposition procedure in s 10(1)(b) was inserted
 by Act 14 of 2021 s 16 and commenced on 14 April 2023. Before that date,
 the substituted paragraph (b) did not yet govern. -/
@@ -141,18 +154,6 @@ Act 14 of 2021 s 16 substituted only subsections (1) and (2), effective
 complainant free-and-voluntary proviso; the substituted subsection added
 material change and proper service as cumulative conditions. This model
 keeps the two legal versions distinct. -/
-
-structure Section10EffectiveDate where
-  year : Nat
-  month : Nat
-  day : Nat
-  deriving DecidableEq, Repr
-
-def Section10DateBefore
-    (left right : Section10EffectiveDate) : Prop :=
-  left.year < right.year ∨
-    (left.year = right.year ∧ left.month < right.month) ∨
-    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
 
 structure Section10VersionedMeritsFacts where
   conductDate : Section10EffectiveDate
