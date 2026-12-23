@@ -204,12 +204,15 @@ def Section5OrderRemainsInForce (f : Section5ContinuingForce) : Prop :=
 /-- Section 5A(1): subpoena power is discretionary and depends on the court
 considering the person or material essential to a just decision. -/
 structure Section5ASubpoenaFacts where
+  proceedingsUnderThisAct : Prop
+  subpoenaIssuedInPrescribedManner : Prop
   personOrMaterialEvidence : Prop
   appearsEssentialToJustDecision : Prop
   courtIssuesSubpoena : Prop
 
 def Section5ASubpoenaPermitted (f : Section5ASubpoenaFacts) : Prop :=
-  f.personOrMaterialEvidence ∧ f.appearsEssentialToJustDecision ∧
+  f.proceedingsUnderThisAct ∧ f.subpoenaIssuedInPrescribedManner ∧
+    f.personOrMaterialEvidence ∧ f.appearsEssentialToJustDecision ∧
     f.courtIssuesSubpoena
 
 /-- Sections 5A(2)-(3): the offence requires a person subpoenaed under
