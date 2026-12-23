@@ -1552,3 +1552,10 @@ Final code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://
 
 
 **Formalisation CI refresh — 23 December 2026:** exact-checkout Lean workflow [51284718619](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51284718619) passed on `ba60e2c7a3b22fad239ec67e06359a38e199de77`. Pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake workspace resolution, full aggregate build and executable model inventory all succeeded. Two non-fatal unused-variable warnings remain at `ClerkDirectives.lean:312` and `Verification.lean:9792`. This confirms build/inventory integrity at that checkout; it is not legal validation or a new statutory-semantic increment. The current audit refresh is `docs/FORMALISATION_AUDIT_2026-12-22.md` (live-state addendum dated 23 December).
+
+
+## Section 5B service completion → response clock — 23 December 2026
+
+| DVA provision | Source → model | Consumer / regression | Boundary |
+|---|---|---|---|
+| s 5B(2); s 5B(3)(a)–(b) | Act 14/2021 s 10, GG 45824, printed pp. 34–36; Section5BDirectionServiceCompletion and Section5BDirectionServed in DomesticViolence/Section5BServiceTiming.lean | Section5BServiceLinkedDefaultResponseCompliant, Section5BServiceLinkedExtensionPermitted and Section5BServiceLinkedCancellationPermitted; regressions for direct service, unserved directions, authorised alternative service, missing court satisfaction, incomplete alternative service and prescribed-form affidavit gateway | The response clock is linked to a modelled service-completion event. Ordinary-court-day calculation and factual proof/authentication of service remain external inputs. Base timing predicates remain component abstractions; the new service-linked predicates are the complete linked route. Exact-head CI pending at documentation time. |
