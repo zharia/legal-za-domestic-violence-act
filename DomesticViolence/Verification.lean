@@ -12289,12 +12289,12 @@ example : ¬ Section4AExecutionMemberContinuityCompliant
 invent a member-execution identity requirement. -/
 example : Section4AExecutionMemberContinuityCompliant
     { memberDefinition := {
-        qualification := { qualifiesAsMemberUnderSAPSActSection1 := False }
+        qualification := { qualifiesAsMemberUnderSAPSActSection1 := True }
         qualificationIdentity := 412
         terms := {
           stationCommanderServesComplainantArea := True
           memberUnderStationCommand := True
-          memberIdentity := none
+          memberIdentity := some 412
           periodSpecified := True
           conditionsSpecified := True
           electronicWellbeingContactsOrdered := True
