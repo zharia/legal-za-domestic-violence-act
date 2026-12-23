@@ -1691,3 +1691,10 @@ The functionary and material-interest eligibility routes remain alternatives; th
 | DVA / instrument anchor | Source-to-model link | Regression / boundary |
 |---|---|---|
 | DVA s 1(1) “functionary”; GN R.3289 reg 4(1), GG 48428, printed p. 270 | Regulation4FunctionaryReport.functionaryIdentity; Regulation4FunctionaryDefinitionLink and Regulation4FunctionaryDefinitionLinkedCompliant in RegulationSemantics.lean; FunctionaryQualification / IsFunctionary in Definitions.lean. | When the functionary-attributed reasonable-grounds trigger is active, the reporter must satisfy a section 1 qualification and the identity must match the Form 2 reporting record. Qualified, unqualified, mismatch and no-trigger regressions. Exact-head workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126) passed the pinned toolchain, whitespace, proof-hole, Lake resolution, full build and executable model inventory. |
+
+
+## Section 1 functionary definition → section 18B(3) disciplinary subject class — 23 December 2026
+
+| DVA anchor | Source-to-model link | Regression / boundary |
+|---|---|---|
+| s 1(1) “functionary”; s 18B(3) | Section18BSubject.functionaryNonComplianceDisciplinarySteps in Instruments.lean; section18b_requires_functionary_noncompliance_subject. | The nine-part directive subject register expressly includes disciplinary steps for functionaries who fail to comply with the Act/directives. This is a class-level subject-matter requirement, not an individual misconduct finding. Exact-head CI run 51338783174 passed the full build and executable inventory. Actual directive text and parliamentary-submission evidence remain open under C4/C5. |
