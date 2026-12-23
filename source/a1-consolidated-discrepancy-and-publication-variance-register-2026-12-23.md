@@ -100,4 +100,4 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 - `source/sections-13-to-22-historical-text-lineage-audit.md`
 
 
-**Preamble folio artefact correction (23 Dec 2026):** the stray “S” in the working comparison text was the original Gazette's printed page number 5, visually confirmed in the official page image. It has been removed; the Preamble wording is unchanged. B1 source-line locators after this point were regenerated.
+**Preamble marginal line-number artefact correction (23 Dec 2026):** the stray “S” in the working comparison text was the original Gazette's marginal line number 5, visually confirmed in the official page image. It has been removed; the Preamble wording is unchanged. B1 source-line locators after this point were regenerated.
