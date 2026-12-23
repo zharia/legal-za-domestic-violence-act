@@ -25,30 +25,30 @@ structure Section10OppositionFacts where
   applicationNoticeServed : Prop
   opposingPartyOpposes : Prop
   daysFromService : Nat
-  writtenNoticeToClerk : Prop
+  writtenNoticeToCourt : Prop
   writtenNoticeToOtherParty : Prop
   groundsAndFactsSetOut : Prop
 
 def Section10OppositionCompliant (f : Section10OppositionFacts) : Prop :=
   f.opposingPartyOpposes →
     (f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
-      f.writtenNoticeToClerk ∧ f.writtenNoticeToOtherParty ∧
+      f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty ∧
       f.groundsAndFactsSetOut)
 
-theorem section10_opposition_requires_both_notice_destinations
+theorem section10_opposition_requires_notice_to_court_and_other_party
     (f : Section10OppositionFacts)
     (hOpposes : f.opposingPartyOpposes)
     (h : Section10OppositionCompliant f) :
-    f.writtenNoticeToClerk ∧ f.writtenNoticeToOtherParty :=
+    f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty :=
   ⟨(h hOpposes).2.2.1, (h hOpposes).2.2.2.1⟩
 
-theorem section10_opposition_missing_clerk_notice_rejected
+theorem section10_opposition_missing_court_notice_rejected
     (f : Section10OppositionFacts)
     (hOpposes : f.opposingPartyOpposes)
-    (hNoClerk : ¬ f.writtenNoticeToClerk) :
+    (hNoCourt : ¬ f.writtenNoticeToCourt) :
     ¬ Section10OppositionCompliant f := by
   intro h
-  exact hNoClerk ((section10_opposition_requires_both_notice_destinations
+  exact hNoCourt ((section10_opposition_requires_notice_to_court_and_other_party
     f hOpposes h).1)
 
 theorem section10_opposition_missing_other_party_notice_rejected
@@ -57,7 +57,7 @@ theorem section10_opposition_missing_other_party_notice_rejected
     (hNoOtherParty : ¬ f.writtenNoticeToOtherParty) :
     ¬ Section10OppositionCompliant f := by
   intro h
-  exact hNoOtherParty ((section10_opposition_requires_both_notice_destinations
+  exact hNoOtherParty ((section10_opposition_requires_notice_to_court_and_other_party
     f hOpposes h).2)
 
 /-- Section 10(2): the court may vary/set aside only with material change,
