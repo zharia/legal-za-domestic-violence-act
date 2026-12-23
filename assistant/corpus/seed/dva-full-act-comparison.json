@@ -124,6 +124,21 @@
       "repository_evidence_path": "source/section-5a-5c-gazette-page-image-collation.md",
       "locator": "Act 14 of 2021 section 10, printed pages 32–38; page images 32, 34, 36 and 38 visually inspected.",
       "notes": "The bounded Gazette collation compares the complete s 5A–5C insertion text with the official text layer, page images and working transcription. It reports no new discrepancy and confirms the correction in s 5B(10)(b)(ii)."
+    },
+    {
+      "id": "DVA-AA-14-2021-S24",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 24 insertions of DVA sections 18A and 18B",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 24",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/act14-2021-sections-19-to-28-amendment-audit.md",
+      "locator": "Act 14 of 2021 section 24, insertion of DVA sections 18A and 18B; Government Gazette 45824.",
+      "notes": "The repository's targeted Act 14 sections 19–28 audit identifies section 24 as the insertion authority and records the directive regimes. This source record establishes the statutory insertion and commencement link, but it is not a provision-specific exact-text Gazette collation; the site wording remains a secondary consolidated transcription pending that work."
     }
   ],
   "provisions": [
@@ -1177,7 +1192,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s18A-comparison-2024-04-03",
+      "id": "DVA-116-1998-s18A-v2023-04-14",
       "logical_id": "DVA-116-1998-s18A",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1185,35 +1200,37 @@
       ],
       "heading": "18A. Directives for clerks of court",
       "provision_kind": "section",
-      "text": "(1)   The Director-General must issue directives with which clerks of the court must comply in the  \nexecution of their functions in terms of this Act, and any directives so issued must be published  \nin the Gazette.  \n\n(2)   The Minister must submit any directives issued in terms of subsection (1) to Parliament before  \nthose directives take effect.  \n\n(3)   The directives referred to in this section must ensure that adequate disciplinary steps will be  \ntaken against a clerk of the court who fails to comply with any directive.  \n(4)   Any directive issued under this section may be amended or withdrawn in like manner.  \n> [S 18A inserted by s 24 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "(1)   The Director-General must issue directives with which clerks of the court must comply in the  \nexecution of their functions in terms of this Act, and any directives so issued must be published  \nin the Gazette.  \n\n(2)   The Minister must submit any directives issued in terms of subsection (1) to Parliament before  \nthose directives take effect.  \n\n(3)   The directives referred to in this section must ensure that adequate disciplinary steps will be  \ntaken against a clerk of the court who fails to comply with any directive.  \n(4)   Any directive issued under this section may be amended or withdrawn in like manner.  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S24",
+        "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18A. Directives for clerks of court",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 24 inserts DVA section 18A; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/act14-2021-sections-19-to-28-amendment-audit.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021-S24",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "The insertion and commencement date are source-supported by Act 14 of 2021 section 24 and Proclamation R.117 of 2023. The site text remains a secondary consolidated transcription; this record does not certify exact Gazette text collation, later amendment history or current force."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The Act 14 section 24 insertion authority and commencement are linked to primary instrument records; the displayed wording remains transcribed from the 3 April 2024 secondary consolidation.",
+        "No provision-specific exact Gazette text collation is recorded for this section in the current site corpus.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
-      "id": "DVA-116-1998-s18B-comparison-2024-04-03",
+      "id": "DVA-116-1998-s18B-v2023-04-14",
       "logical_id": "DVA-116-1998-s18B",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1221,31 +1238,33 @@
       ],
       "heading": "18B. Directives by Departments of Health, Social Development, Basic Education, Higher Education and Training and Communications and Digital Technologies",
       "provision_kind": "section",
-      "text": "(1)   The Directors-General: Health, Social Development, Basic Education, Higher Education and  \nTraining and Communications and Digital Technologies must—  \n\n(a)   in consultation with the Cabinet members responsible for health, social development, basic  \neducation, higher education, science and innovation, police and communications and  \ndigital technologies; and  \n\n(b)   after consultation with the Director-General, National Director of Public Prosecutions and  \nNational Commissioner of the South African Police Service, publish in the Gazette  \ndirectives regarding matters which are reasonably necessary or expedient to be provided  \nfor and which are to be followed by functionaries and other relevant persons when dealing  \nwith incidents of domestic violence, in order to achieve the objects of this Act.  \n\n(2)   Without limiting the scope of the directives contemplated in subsection (1), the directives must  \nprovide for—  \n\n(a)   services to be provided to a complainant who is a child, a person with a disability or an  \nolder person;  \n\n(b)   the manner in which a functionary must deal with a complainant who is a child, a person  \nwith a disability or an older person, in order to protect them against further acts of domestic  \nviolence;  \n\n(c)   services to be provided to a complainant who is an adult person;  \n\n(d)   the assistance that a member of the South African Police Service or a peace officer who  \nattends a scene of an incident of domestic violence must provide to a complainant and  \naffected children;  \n\n(e)   a public education and communication initiative to educate the public on the provisions of  \nthis Act, the obligations of the relevant functionaries, including the South African Police Service, in respect of domestic violence incidents and institutions where complaints may  \nbe lodged against a functionary or a member of the South African Police Service or a  \npeace officer;  \n\n(f)   the designation of accredited shelters;  \n\n(g)   standards and minimum conditions for the provision of services in accredited shelters; and  \n\n(h)   the manner in which a risk assessment must be conducted in respect of a complainant to  \nprovide or refer the complainant for further services.  \n\n(3)   The directives referred to in this section must ensure that adequate disciplinary steps are taken  \nagainst a functionary or person who fails to comply with any directive.  \n\n(4)   Any directives issued in   terms of subsection (1) must be submitted to Parliament before those  \ndirectives take effect.  \n> [S 18B inserted by s 24 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "(1)   The Directors-General: Health, Social Development, Basic Education, Higher Education and  \nTraining and Communications and Digital Technologies must—  \n\n(a)   in consultation with the Cabinet members responsible for health, social development, basic  \neducation, higher education, science and innovation, police and communications and  \ndigital technologies; and  \n\n(b)   after consultation with the Director-General, National Director of Public Prosecutions and  \nNational Commissioner of the South African Police Service, publish in the Gazette  \ndirectives regarding matters which are reasonably necessary or expedient to be provided  \nfor and which are to be followed by functionaries and other relevant persons when dealing  \nwith incidents of domestic violence, in order to achieve the objects of this Act.  \n\n(2)   Without limiting the scope of the directives contemplated in subsection (1), the directives must  \nprovide for—  \n\n(a)   services to be provided to a complainant who is a child, a person with a disability or an  \nolder person;  \n\n(b)   the manner in which a functionary must deal with a complainant who is a child, a person  \nwith a disability or an older person, in order to protect them against further acts of domestic  \nviolence;  \n\n(c)   services to be provided to a complainant who is an adult person;  \n\n(d)   the assistance that a member of the South African Police Service or a peace officer who  \nattends a scene of an incident of domestic violence must provide to a complainant and  \naffected children;  \n\n(e)   a public education and communication initiative to educate the public on the provisions of  \nthis Act, the obligations of the relevant functionaries, including the South African Police Service, in respect of domestic violence incidents and institutions where complaints may  \nbe lodged against a functionary or a member of the South African Police Service or a  \npeace officer;  \n\n(f)   the designation of accredited shelters;  \n\n(g)   standards and minimum conditions for the provision of services in accredited shelters; and  \n\n(h)   the manner in which a risk assessment must be conducted in respect of a complainant to  \nprovide or refer the complainant for further services.  \n\n(3)   The directives referred to in this section must ensure that adequate disciplinary steps are taken  \nagainst a functionary or person who fails to comply with any directive.  \n\n(4)   Any directives issued in   terms of subsection (1) must be submitted to Parliament before those  \ndirectives take effect.  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S24",
+        "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 18B. Directives by Departments of Health, Social Development, Basic Education, Higher",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 24 inserts DVA section 18B; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/act14-2021-sections-19-to-28-amendment-audit.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "insert",
+        "authority_source_id": "DVA-AA-14-2021-S24",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "The insertion and commencement date are source-supported by Act 14 of 2021 section 24 and Proclamation R.117 of 2023. The site text remains a secondary consolidated transcription; this record does not certify exact Gazette text collation, later amendment history or current force."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The Act 14 section 24 insertion authority and commencement are linked to primary instrument records; the displayed wording remains transcribed from the 3 April 2024 secondary consolidation.",
+        "No provision-specific exact Gazette text collation is recorded for this section in the current site corpus.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
@@ -1538,6 +1557,24 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S10",
       "description": "Proclamation R.117 of 2023 brought the section 10 insertion of DVA section 5C into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S18A-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s18A-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S24",
+      "description": "Proclamation R.117 of 2023 brought the section 24 insertion of DVA section 18A into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S18B-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s18B-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S24",
+      "description": "Proclamation R.117 of 2023 brought the section 24 insertion of DVA section 18B into force on 14 April 2023."
     }
   ]
 }
