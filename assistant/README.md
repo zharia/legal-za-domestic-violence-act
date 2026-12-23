@@ -259,9 +259,14 @@ DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 20
 
 ### Current temporal coverage snapshot
 
-Of the 37 searchable provision units, eight have provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 27 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+Of the 37 searchable provision units, ten have provision-specific commencement records (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 25 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
 
 
 ### Sections 5A–5C source-linked versions
 
 DVA ss 5A–5C are represented as separate insertions under Act 14 of 2021 s 10, each effective 14 April 2023 under Proclamation R.117 of 2023. Their provision-specific source record links the Gazette page-image collation for printed pages 32, 34, 36 and 38. The secondary consolidation remains comparison evidence, not the insertion authority.
+
+
+### Sections 18A and 18B source/commencement links
+
+DVA ss 18A and 18B are represented as Act 14 of 2021 s 24 insertions, effective 14 April 2023 under Proclamation R.117 of 2023. Their source record is text-checked but does not claim provision-specific page-image collation; the displayed text remains the secondary consolidated transcription pending that work. The provision reader exposes this limitation.
