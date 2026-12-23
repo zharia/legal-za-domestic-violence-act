@@ -167,3 +167,8 @@ The current public-site development record is maintained in [the GitHub Pages le
 The existing deterministic answer routes now recognise broader ordinary-language queries about territorial jurisdiction (section 12), available protection-order terms (sections 7/9), and breach/police response (sections 8/17). Positive/negative unit tests and browser acceptance cover the new phrasings and verify visible statutory citations. A route-precedence defect that sent workplace-jurisdiction questions to the generic application answer was corrected.
 
 Exact-head Pages workflow [51282354746](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51282354746) passed validation and deployed the fail-closed guidance change: 20 Chromium checks, 12 accessibility states, 14 cross-runtime parity requests, retrieval Recall@1 1.0, MRR 1.0 and zero false positives. The exact respondent-breach query is covered in Chromium acceptance. See [site progress](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for the regression record and remaining tasks.
+
+
+### First-person no-contact breach query — 23 December 2026
+
+The existing section 8/17 answer route now recognises first-person descriptions of prohibited contact where the question expressly identifies a no-contact condition or contact ban. A negative test ensures that unwanted contact without a stated order restriction does not trigger a breach answer. This is intent matching only; it does not decide whether an actual order was breached. Exact-head Pages run [51283684496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51283684496) was queued at the time of this note. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md) for verification status.
