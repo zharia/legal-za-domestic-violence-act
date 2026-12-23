@@ -154,6 +154,21 @@
       "repository_evidence_path": "source/section-15-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 section 20, substitution of DVA section 15 in full; Government Gazette 45824, printed folio 54.",
       "notes": "The provision-specific collation checks the complete substituted section 15 text against the official Gazette text and current transcription. It relies on the existing Gazette page-image coverage register and does not claim fresh page-image inspection. The substitution commenced 14 April 2023 under Proclamation R.117 of 2023."
+    },
+    {
+      "id": "DVA-AA-14-2021-S21",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 21 substitution of DVA section 16",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 21",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-16-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 21, substitution of DVA section 16 in full; Government Gazette 45824, printed folio 54.",
+      "notes": "The provision-specific collation checks the complete replacement wording against the official Gazette text and current transcription. It records the correction of the Magistrates' Courts Act citation to include '(Act 32 of 1944)' and the Superior Courts Act citation to read '(Act No. 10 of 2013)', and notes the variance in the Department of Justice consolidated PDF. It relies on existing page-image coverage and does not claim fresh page-image inspection. Commencement is separately established by Proclamation R.117."
     }
   ],
   "provisions": [
@@ -1101,7 +1116,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s16-comparison-2024-04-03",
+      "id": "DVA-116-1998-s16-v2023-04-14",
       "logical_id": "DVA-116-1998-s16",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1109,31 +1124,34 @@
       ],
       "heading": "16. Appeal and review",
       "provision_kind": "section",
-      "text": "The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and  \nthe Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act.  \n> [S 16 substituted by s 21 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and  \nthe Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act.  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S21",
+        "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 16. Appeal and review",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 21 substitutes DVA section 16 in full; GG 45824, printed folio 54; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/section-16-exact-gazette-collation.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S21",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "Section 16 was substituted in full by Act 14 of 2021 section 21, effective 14 April 2023 under Proclamation R.117. The bounded Gazette collation checks the complete replacement wording and records the enacted statutory citation details, including a variance in the Department of Justice consolidated PDF. It relies on existing page-image coverage and does not claim fresh page-image inspection, later amendment history or current force."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The complete section 16 substitution has a bounded Gazette text collation in source/section-16-exact-gazette-collation.md; it relies on existing page-image coverage and does not claim fresh page-image inspection.",
+        "The collation records a variance between the enacted amendment and the Department of Justice consolidated PDF; the versioned corpus follows the enacted amendment text.",
+        "The collation does not certify the full historical lineage of every retained provision in the principal Act or any later amendment history.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
@@ -1601,6 +1619,15 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S20",
       "description": "Proclamation R.117 of 2023 brought the section 20 substitution of DVA section 15 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S16-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s16-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S21",
+      "description": "Proclamation R.117 of 2023 brought the section 21 substitution of DVA section 16 into force on 14 April 2023."
     }
   ]
 }
