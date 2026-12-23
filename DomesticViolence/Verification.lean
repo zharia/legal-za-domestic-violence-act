@@ -14558,8 +14558,8 @@ example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
   have hReportIdentity : identity = 101 := by
     have hSome : (some 101 : Option Nat) = some identity :=
       hReportId.symm.trans hReport
-    injection hSome with hIdentity
-    exact hIdentity
+    have hIdentity : 101 = identity := Option.some.inj hSome
+    exact hIdentity.symm
   have hProtectionIdentity : 102 = identity :=
     hProtectionId.symm.trans hProtection
   have hImpossible : 102 = 101 :=
@@ -14606,7 +14606,7 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
   have hReportIdentity : identity = 201 := by
     have hSome : (some 201 : Option Nat) = some identity :=
       hReportId.symm.trans hReport
-    injection hSome with hIdentity
+    have hIdentity : 201 = identity := Option.some.inj hSome
     exact hIdentity.symm
   have hProtectionIdentity : 202 = identity :=
     hProtectionId.symm.trans hProtection
