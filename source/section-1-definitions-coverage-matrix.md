@@ -94,3 +94,6 @@ The section 1 “residence” consumer audit has since advanced beyond the earli
 
 
 **Section 4A(10) execution join (23 Dec 2026):** the executing member's event is now linked to the same issued notice and the same qualifying joint residence established by the court's sworn-information assessment. Visit/entry execution requires matching notice and residence IDs, in addition to existing same-qualified-member and prescribed-manner conditions. Mismatched notice/residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607). See `source/section-4a-execution-notice-residence-continuity-2026-12-23.md`. This is a bounded s 4A join, not full A5 closure.
+
+
+**Section 13(1)(b) shared-residence service consumer (23 Dec 2026):** added `Section13SharedResidenceDefinitionLink`. The personal-hand-service branches now require a qualifying s 1 residence and a same-party shared-residence relation; the no-shared-residence branch remains outside the extra evidence requirement. Positive, wrong-respondent and boundary regressions passed exact-head CI [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). Detailed note: `source/section-13-shared-residence-service-definition-link-2026-12-23.md`.
