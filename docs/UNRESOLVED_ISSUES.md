@@ -507,6 +507,8 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Formalisation disposition:** Section15MandatoryFinalOrderCosts retains literal section5B_6ReferencedCosts and section5B_7ReferencedCosts fields. The four cost heads remain separately represented, but their substantive operational mapping to s 5B(6) versus s 5B(7) is unresolved pending authoritative legal interpretation. The respondent-identity link is separate and does not resolve this cross-reference issue.
 
+**Verification:** literal-reference preservation in the Lean source passed exact-head CI [51418489028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418489028). This is a build result only, not a legal resolution.
+
 **Next action:** obtain independent South African legal interpretation of the enacted cross-reference; then decide whether the model should preserve two literal reference labels, map the costs to the apparent intended operations, or represent both the enacted reference and interpretive mapping as separate data. Do not change the enacted source transcription before that disposition.
 
 **Sources:** source/section-15-exact-gazette-collation.md; source/sections-5b-5c-electronic-communications.md; official Act 14/2021 PDF pp. 34–38 and 54.
