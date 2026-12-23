@@ -248,6 +248,29 @@ try {
     await scanAccessibility(page, "protection-order terms answer");
   });
 
+  await check("protection-order variation question explains the court process", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Can a protection order be changed or set aside?");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    const answer = page.locator("#results .legal-answer");
+    await answer.waitFor();
+    assert.match(await answer.locator(".answer-title").innerText(), /changed or set aside/i);
+    const steps = await answer.locator(".answer-step h3").allInnerTexts();
+    assert.equal(steps.length, 3);
+    assert.ok(steps.some(value => /either party may apply/i.test(value)));
+    assert.ok(steps.some(value => /statutory grounds/i.test(value)));
+    assert.ok(steps.some(value => /notified of the result/i.test(value)));
+    const answerText = await answer.innerText();
+    assert.match(answerText, /within 10 days/i);
+    assert.match(answerText, /changed materially/i);
+    assert.match(answerText, /freely and voluntarily/i);
+    const citations = await answer.locator(".answer-citations button").allInnerTexts();
+    assert.ok(citations.some(value => value.includes("10. Variation or setting aside")));
+    await answer.locator(".answer-citations button").filter({ hasText: "10. Variation or setting aside" }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    assert.match(await page.locator("#detail-content h2").innerText(), /Variation or setting aside/i);
+    await scanAccessibility(page, "protection-order variation answer");
+  });
+
   await check("court-jurisdiction question explains where an application may be made", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("Which court can I apply to?");
     await page.getByRole("button", { name: /^Search/ }).click();
