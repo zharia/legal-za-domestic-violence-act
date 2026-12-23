@@ -1829,3 +1829,8 @@ The 93-rule catalogue has been rebuilt from the exact Lean `wholeActRules` inven
 ## Sections 18(3)–(5) and 18A — exact Lean links
 
 New models now cover s 18(3) national instructions/member compliance; s 18(4) misconduct, immediate Secretariat notice and disciplinary action; s 18(5) Parliament submissions and six-monthly reports; and s 18A(1)–(4) clerk-directive issuance, Gazette publication, prior Parliamentary submission, disciplinary content and like-manner amendment/withdrawal. Exact-head CI passed in runs 51402859086 and 51403008586. The concrete R.3282 directive remains separately evidenced. See the two source formalisation notes.
+
+
+## B2 declaration-level map — all 93 ActRules
+
+Every `wholeActRules` entry now has a candidate Lean declaration/proof mapping. AR-004 and AR-006 remain partial due to the missing same-report/actor link in the generic reporting-protection model. The exact B1 source-unit join and unit-by-unit legal-effect reconciliation remain open. The new s 18(3)–(5) and s 18A code models passed exact-head CI in runs 51402859086 and 51403008586. See the B2 crosswalk.
