@@ -7643,6 +7643,27 @@ example (link : Section15DiscretionaryCostsPartyLink)
   intro hLinked
   exact hMismatch (hLinked.2 hOrdered)
 
+
+/-! ## Section 14 — representation party and representative identity -/
+
+example (link : Section14RepresentationIdentityLink)
+    (h : Section14RepresentationIdentityLinkedPermitted link) :
+    link.proceedingPartyIdentity = some link.partyIdentity ∧
+      link.representativeIsLegalRepresentative :=
+  section14_representation_attaches_to_party_and_legal_representative link h
+
+example (link : Section14RepresentationIdentityLink)
+    (hWrongParty : link.proceedingPartyIdentity ≠ some link.partyIdentity) :
+    ¬ Section14RepresentationIdentityLinkedPermitted link := by
+  intro h
+  exact hWrongParty h.2.1
+
+example (link : Section14RepresentationIdentityLink)
+    (hNotLegalRepresentative : ¬ link.representativeIsLegalRepresentative) :
+    ¬ Section14RepresentationIdentityLinkedPermitted link := by
+  intro h
+  exact hNotLegalRepresentative h.2.2
+
 end DomesticViolenceAct
 
 
