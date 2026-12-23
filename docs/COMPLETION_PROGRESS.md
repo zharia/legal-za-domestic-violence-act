@@ -5046,3 +5046,10 @@ This supersedes earlier entries above which describe the section 14 and section 
 A durable, detailed handoff has been created at [`docs/ACTIVE_EXECUTION_HANDOFF.md`](ACTIVE_EXECUTION_HANDOFF.md). It states the exact mission, constraints, verified code head, provision-by-provision recent state, CI history, open A1/A3/A5/B1/B2/B3–B10 gates, known source anomalies, whole-Act acceptance criteria and the immediate next actions. **The next session must read that handoff first, reconcile main, then continue substantive work.**
 
 Passing CI verifies the current Lean build and configured checks; it does not mean the entire Act is formalised. A1, A3, A5, B1, B2 and remaining substantive model audits remain open. Whole-Act completion is not claimed.
+
+
+## Section 11(1)(a) — support-person count boundary (23 December 2026)
+
+A semantic audit found that the prior cap predicate admitted an attendee through the support-person route when the corresponding party's recorded support-person count was zero. The route identifies the attendee as one of the persons supporting that party; the count must therefore include at least that attendee. Section11SupportAttendancePermitted now requires a party-specific count of 1–3. The complainant and respondent counts remain independent; no combined cap is added. Existing positive three-person and negative four-person cases remain, and new zero-count rejection regressions were added for both parties.
+
+**Code commits:** model `5419c887ecd99b206ea03ffc0544705b881b3b32`; regressions `b5be079c43eab634a6ae69329b71a12f6f6bb96a`. **Exact-head full Lean CI:** [51425699968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51425699968) — completed successfully against `b5be079c43eab634a6ae69329b71a12f6f6bb96a`, including pinned-toolchain build and executable model inventory. Source note: `source/section-11-support-person-count-boundary-2026-12-23.md`; B2 row AR-066 updated. This is a bounded correction, not closure of section 11, B8, or the Act.
