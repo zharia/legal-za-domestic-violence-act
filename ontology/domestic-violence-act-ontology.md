@@ -301,7 +301,7 @@ This is a conceptual lifecycle, not a claim that every matter follows every bran
 6. If urgent harm may occur without immediate consideration, court may consider outside ordinary court hours or on a non-court day.
 
 ### Stage D — Safety monitoring branch
-A complainant sharing a joint residence with respondent may apply for a safety monitoring notice simultaneously with the protection-order application, in the specified pre-final-order interval, or while an IPO/FPO is in force. The court may issue it if there are reasonable grounds both to believe the parties share a joint residence and to suspect respondent poses a threat to complainant's personal safety. It may direct periodic electronic contact, visits and private communication, and specified entry if access to complainant is prevented. The Annexure containing the electronic address is not disclosed to respondent. A report is filed at expiry.
+A complainant sharing a joint residence with respondent may apply for a safety-monitoring notice simultaneously with the protection-order application, in the pre-final-order interval where no interim order has issued, or while an IPO/FPO is in force. The prescribed-form condition applies only to the last route. The court may issue a notice only on sworn/affirmed information and the two court-attributed grounds; satisfying the gateway does not compel issue. An issued notice is linked to prescribed service on both the station commander and respondent, clerk notification/capture, any specified monitoring terms and execution, and the expiry report. If entry resistance is overcome by force, actual resistance and reasonable necessity are both required. The electronic-contact annexure is not disclosed to respondent.
 
 ### Stage E — Consideration and interim stage
 1. Court considers application as soon as reasonably possible and may receive additional evidence.
@@ -385,9 +385,8 @@ The complainant's and related person's physical, home, study and work addresses/
 ### 11.2 Warrant and alleged breach
 - Court authorises warrant upon issuing IPO/FPO.
 - Warrant execution is suspended subject to compliance with section 7 terms.
-- On complainant's warrant and affidavit alleging breach, SAPS member assesses reasonable grounds to suspect complainant is suffering or may suffer harm, taking into account risk, seriousness, elapsed time and prior harm.
-- If threshold met, member must immediately arrest.
-- If insufficient grounds, member must immediately hand respondent a notice to appear with specified particulars, court/date/time and certificate of explanation.
+- On complainant's warrant and affidavit alleging breach, the SAPS member assesses whether there are reasonable grounds to suspect that the complainant is suffering or may suffer harm, taking into account all four statutory factors: risk to safety/health/wellbeing/property, seriousness, time elapsed and prior harm in the domestic relationship.
+- The member's assessment has one of two exclusive outcomes: reasonable grounds to suspect harm, which requires immediate arrest; or insufficient grounds for arrest, which requires the prescribed written notice and immediate handoff/forwarding steps. These are not independent Boolean decisions.
 - Member must inform complainant of right to lay a criminal charge, if applicable, and explain how.
 
 ### 11.3 Weapon seizure
