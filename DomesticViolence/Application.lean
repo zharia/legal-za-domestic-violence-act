@@ -341,6 +341,10 @@ after notice service/return, further notification and a certified copy are
 required. The application, notice, returns and service on the station
 commander are repository records. -/
 structure Section4AClerkAdministrationFacts where
+  /-- Stable identity for the individual clerk responsible for this
+  administration record; shared with the Whole-Act actor link. -/
+  clerkIdentity : Nat
+  qualification : ClerkQualification
   applicationOutcomeNotified : Prop
   noticeIssued : Prop
   noticeServedOnRespondent : Prop
@@ -356,7 +360,8 @@ structure Section4AClerkAdministrationFacts where
 
 def Section4AClerkAdministrationCompliant
     (f : Section4AClerkAdministrationFacts) : Prop :=
-  f.applicationOutcomeNotified ∧
+  IsDvaClerkOfCourt f.qualification ∧
+    f.applicationOutcomeNotified ∧
     f.applicationCaptured ∧
     (f.noticeIssued →
       (f.certifiedNoticeCopyForwardedToComplainant ∧
