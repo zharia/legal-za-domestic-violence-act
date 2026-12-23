@@ -86,6 +86,55 @@ const ROUTES = [{
   ],
   qualification: "This explains the application routes in section 4; it does not determine whether a particular person qualifies to apply or whether a court will grant an order. The repository corpus is experimental, has not received independent legal review and is not certified as current. Confirm the prescribed process with the clerk of the court or a South African legal practitioner."
 }, {
+  id: "respondent-received-protection-order-notice",
+  matches: /\b(?:what do i do|what should i do|what must i do|how do i respond)\b.{0,100}\b(?:receive(?:d)?|get|got|served with|given)\b.{0,80}\b(?:notice|papers|documents|application)\b.{0,80}\bprotection order\b|\b(?:receive(?:d)?|get|got|served with)\b.{0,80}\b(?:notice to (?:respond|show cause)|notice calling on (?:me|the respondent) to show cause)\b|\bhow (?:do|can) i oppose (?:a|the) protection order\b|\brespondent.{0,60}\breturn date\b/i,
+  title: "I have received notice about a protection order — what must I do?",
+  introduction: "Treat the return date on the court papers as important. Under section 5, you may have been served with an interim protection order, or with the application and a notice to show cause because no interim order was issued. Read the documents carefully: the steps and legal effect are different.",
+  sections: [
+    {
+      title: "1. Identify exactly what the court has served",
+      body: [
+        "If the papers include an interim protection order, section 5(3) says the respondent must be served with the application and supporting material, the recorded evidence, and the original interim order. The order calls on the respondent to show cause on the return date why it should not be made final.",
+        "If there is no interim order, section 5(4) requires service of certified copies of the application and supporting affidavits together with a prescribed notice calling on the respondent to show cause on the stated return date why a protection order should not be issued.",
+        "Do not assume that a notice to show cause is itself a final protection order. Check whether a separate interim order is included and read every prohibition, condition and date on it."
+      ],
+      provisions: ["DVA-116-1998-s5"]
+    },
+    {
+      title: "2. Attend court on the return date if you wish to oppose the order",
+      body: [
+        "Section 6(2) deals with a respondent who appears on the return date to oppose the issuing of a protection order. The court must hear the matter, consider the evidence already received and may consider further affidavits or oral evidence as it directs.",
+        "The Act does not say that every respondent must file a written opposing affidavit within 10 days. Section 5(5) instead says the return date may not be less than 10 days after service. It also permits the respondent to anticipate the return date on not less than 24 hours' written notice to the complainant and the court. Do not mistake that minimum interval for a universal 10-day filing deadline.",
+        "If you cannot attend, contact the court clerk and a legal practitioner immediately. Do not simply ignore the date or assume that sending a letter will replace appearing in court."
+      ],
+      provisions: ["DVA-116-1998-s5", "DVA-116-1998-s6"]
+    },
+    {
+      title: "3. Prepare the facts and evidence you want the court to consider",
+      body: [
+        "Read the application and each supporting affidavit. Make a point-by-point note of what you admit, dispute or cannot verify. Gather relevant messages, documents, photographs, records and witness details, preserving original material and dates.",
+        "Prepare to explain your version clearly and why you oppose the order or any particular terms. The court may direct further affidavits or oral evidence. If there is a dispute of fact, section 6(2)(c) allows the court, on application by either party, to adjourn the matter to allow further evidence; where an interim order is in place, the court must extend it in that situation.",
+        "Section 14 allows either party to be represented by a legal practitioner. If you cannot afford service costs, section 13(2) says the regulations must provide for State financial assistance in qualifying circumstances; ask the clerk about the current process."
+      ],
+      provisions: ["DVA-116-1998-s6", "DVA-116-1998-s13", "DVA-116-1998-s14"]
+    },
+    {
+      title: "4. Do not disregard an interim order or the consequences of missing court",
+      body: [
+        "If an interim protection order has been served, section 5(6) says it takes effect when its existence and content have been served on you. Comply with its terms while it remains in force unless a court changes or sets it aside. A notice without an interim order is a different situation, but you must still take the return date seriously.",
+        "If you do not appear, the court may proceed. Under section 6(1), where an interim-order return date applies, the court must issue a final order if proper service is proved and the application contains prima facie evidence of domestic violence. Under section 6(1A), where no interim order was issued, the court hears the matter and may issue a final order if the evidence meets the balance-of-probabilities test."
+      ],
+      provisions: ["DVA-116-1998-s5", "DVA-116-1998-s6"]
+    }
+  ],
+  nextSteps: [
+    "Check the return date, court name and case number immediately. Keep the notice, application, affidavits, proof of service and every page of any interim order together.",
+    "Determine whether an interim protection order is included. If it is, read and obey its terms from service; do not treat it as merely an invitation to attend.",
+    "If you oppose the application, prepare your response and evidence and attend the stated return date. Ask the clerk promptly how the court wants further affidavits or documents delivered.",
+    "Obtain legal advice as soon as possible, particularly if the return date is close, the papers are incomplete, or you dispute important facts. Section 14 permits legal representation."
+  ],
+  qualification: "This is general procedural information based on sections 5, 6, 13 and 14 of the Domestic Violence Act; it cannot assess the papers you received or replace advice on your case. The repository corpus is experimental, has not received independent legal review and is not certified as current. The actual notice and any interim order control the dates and terms you must address. If you share the wording of the notice with personal details removed, the document type and next procedural step can be identified more precisely."
+}, {
   id: "protection-order-application",
   matches: /\b(?:how\s+(?:do|can)\s+i\s+)?(?:apply\s+for|get|obtain|make\s+an?\s+application\s+for)\s+(?:a\s+)?(?:domestic\s+violence\s+)?protection\s+order\b|\bprocess\s+for\s+(?:a\s+)?protection\s+order\b/i,
   title: "How do I apply for a protection order?",
