@@ -477,3 +477,8 @@ A further A5 increment connects the section 1 “Director-General” definition 
 ## A5 definition-use increment — section 18(1) related-person target (23 December 2026)
 
 The section 1 “related person” definition is now connected to the s 18(1) aggravated-prosecution targets for grievous bodily harm, dangerous wound and weapon threat. Each related-person target is checked against the statutory family/household/court-assessed relationship routes and tied to the same complainant identity; complainant-targeted alternatives remain independent. Positive, invalid-target and wrong-complainant regressions are recorded in `DomesticViolence/Verification.lean`. This closes only the identified s 18(1) definition-use gap. A5 remains partial pending the wider 52-term consumer reconciliation and incorporated/historical version work. Dedicated positive regressions exercise all three related-person aggravator routes. Exact-head CI passed in [run 51349118350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51349118350) for code head `3a6fd479f63ed3a0e0b5566ed4023c9e831bbf14`.
+
+
+### A5 increment — complainant and child definition in s 4(1)(a) (23 December 2026)
+
+The s 1 “complainant” definition is now consumed by the s 4(1)(a) applicant route. The child-in-care alternative explicitly applies the under-eighteen threshold, and the identified applicant must match the person whose complainant status is assessed. Positive and negative regressions cover the principal complainant, a child in care, identity mismatch, age 18 and the principal complainant's qualifying status. A5 remains partial; the s 4(3)/s 4(4) routes and wider definition-use/version reconciliation remain open. Exact-head CI pending.
