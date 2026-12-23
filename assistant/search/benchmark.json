@@ -177,6 +177,60 @@
       "query": "section 8(6)",
       "expected_top": "DVA-116-1998-s8-6-v2023-04-14",
       "class": "exact_reference"
+    },
+    {
+      "id": "ref-7",
+      "query": "section 7",
+      "expected_top": "DVA-116-1998-s7-1-2-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-1",
+      "query": "section 7(1)",
+      "expected_top": "DVA-116-1998-s7-1-2-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-2",
+      "query": "section 7(2)",
+      "expected_top": "DVA-116-1998-s7-1-2-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-3",
+      "query": "section 7(3)",
+      "expected_top": "DVA-116-1998-s7-3-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-4",
+      "query": "section 7(4)",
+      "expected_top": "DVA-116-1998-s7-4-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-4a",
+      "query": "section 7(4A)",
+      "expected_top": "DVA-116-1998-s7-4a-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-5",
+      "query": "section 7(5)",
+      "expected_top": "DVA-116-1998-s7-5-v2023-04-14",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-6",
+      "query": "section 7(6)",
+      "expected_top": "DVA-116-1998-s7-6-v1999-12-15",
+      "class": "exact_reference"
+    },
+    {
+      "id": "ref-7-7",
+      "query": "section 7(7)",
+      "expected_top": "DVA-116-1998-s7-7-v2023-04-14",
+      "class": "exact_reference"
     }
   ]
 }
