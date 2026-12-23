@@ -819,7 +819,7 @@ This closes only the section 1 Minister-to-s 18(2) consultation actor link. It d
 - `Section9MinisterWeaponValueDefinitionLink` connects R.3283's R200 determination to the defined Minister, same issuer identity, effective-dated portfolio and Gazette publication. The court's below-threshold opinion remains separate.
 - `Section19MinisterRegulationDefinitionLink` qualifies the regulation-maker only where the discretionary s 19(1) power is exercised. Section 19(2) prior submission and finance consultation remain separate.
 
-Regressions reject unqualified actors, identity/portfolio mismatch and missing Gazette publication; they preserve the s 19(1) no-exercise boundary. Exact-head Lean CI passed in [run 51329010095](https://github.com/zharia/legal-za-domestic-violence-act) for code head `37e6dbba206b778e022883c98a75bb264b716258`, including the full build and executable inventory.
+Regressions reject unqualified actors, issuer/maker identity mismatch, wrong effective-dated portfolio and missing Gazette publication; they preserve the s 19(1) no-exercise boundary. Follow-up Verification cases explicitly cover both s 9 and s 19. Exact-head Lean CI passed in [run 51329373385](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51329373385) for code head `491ac0224a8f344344ab5e854b145ae12ed5656b`, including the full build and executable inventory.
 
 **Boundary:** identity tokens do not authenticate real-world identity. The link does not prove that a particular regulation was made or that s 19(2) was satisfied. A5 remains partial.
 
