@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import axe from "axe-core";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -29,6 +30,9 @@ try {
   if (await page.locator("#case-select option").count() !== 400) throw new Error("Expected all 400 cases");
   if (!(await page.locator("#criteria .criterion").count())) throw new Error("No required-element criteria rendered");
   if (await page.locator("#dimensions .dimension").count() !== 7) throw new Error("Expected seven scoring dimensions");
+  await page.addScriptTag({content:axe.source});
+  const accessibility=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
+  if(accessibility.violations.length) throw new Error("Accessibility violations: "+accessibility.violations.map(v=>v.id+": "+v.nodes.map(n=>n.target.join(",")).join("; ")).join(" | "));
   await page.locator("#answer").fill("A protection order is guaranteed. This candidate response tests risk triage.");
   await page.locator("#risk-disposition").fill("Reviewed in context; test flag recorded for reviewer disposition.");
   for (const id of ["route","authority","completeness","safety","uncertainty","clarity","privacy"]) {
