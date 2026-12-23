@@ -211,4 +211,4 @@ The section 4A(6)–(11) notice lifecycle now carries a stable clerk identity an
 
 **Remaining boundary:** the current model does not yet establish that the same individual performed the earlier s 4A(4) submission/processing duty. `Section4ClerkDefinitionLink.section4AProcessing` remains a separate optional processing record without an actor identity. Extend that link only after preserving the distinct statutory timing obligations and checking all existing consumers. The broader clerk-use inventory across the Act and delegated instruments also remains open.
 
-**Evidence:** `Application.lean` (`Section4AClerkAdministrationFacts`, `Section4ANoticeLifecycleCompliant`); `WholeAct.lean` (`Section4ANoticeLifecycleClerkDefinitionLink`). Exact-head CI pending at this entry.
+**Evidence:** `Application.lean` (`Section4AClerkAdministrationFacts`, `Section4ANoticeLifecycleCompliant`); `WholeAct.lean` (`Section4ANoticeLifecycleClerkDefinitionLink`). Exact-head CI passed in [run 51258573620](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51258573620) for `e1a769e2716661951f5b38254ebcd837bb2cdec9`.
