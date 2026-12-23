@@ -287,7 +287,7 @@ inductive RegulationOfficialLanguage
   deriving DecidableEq, Repr
 
 def regulationOfficialLanguages : List RegulationOfficialLanguage :=
-  [ .sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .itsonga,
+  [ .sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .xitonga,
     .afrikaans, .english, .isiNdebele, .isiXhosa, .isiZulu ]
 
 theorem regulation_official_language_count :
