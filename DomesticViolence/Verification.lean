@@ -3085,7 +3085,7 @@ example (f : Section17AdultReportingOffenceFacts)
     (hReported : f.reportingFacts.reportMadeAsSoonAsPossible) :
     ¬ Section17AdultReportingOffenceCommitted f := by
   intro h
-  exact hReported h.2.2.2
+  exact h.2.2.2 hReported
 
 /-- Section 19(2)(c): regulations cannot create this offence unless they
 expressly provide for it. -/
