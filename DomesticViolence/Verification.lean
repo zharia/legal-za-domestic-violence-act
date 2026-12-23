@@ -13170,7 +13170,7 @@ example (q : FunctionaryQualification) (m : MedicalPractitionerQualification)
     (hRoute : q.registeredMedicalPractitioner)
     (h : FunctionaryMedicalPractitionerRouteCoherent q m) :
     IsDvaMedicalPractitioner m :=
-  h hRoute
+  (h hRoute).2
 
 /-- An unregistered person cannot support the medical-practitioner
 functionary route merely because the route flag is asserted. -/
@@ -13179,7 +13179,7 @@ example (q : FunctionaryQualification) (m : MedicalPractitionerQualification)
     (hNotRegistered : ¬ m.registeredUnderHealthProfessionsAct) :
     ¬ FunctionaryMedicalPractitionerRouteCoherent q m := by
   intro hCoherent
-  exact hNotRegistered (hCoherent hRoute)
+  exact hNotRegistered ((hCoherent hRoute).2)
 
 /-- Section 2A's functionary reporter link projects the HPA registration
 requirement when the medical-practitioner route is asserted. -/
@@ -13217,7 +13217,7 @@ example (q : FunctionaryQualification) (s : SocialWorkerQualification)
     (hRoute : q.qualifiesAsSocialWorker)
     (h : FunctionarySocialWorkerRouteCoherent q s) :
     IsDvaSocialWorker s :=
-  h hRoute
+  (h hRoute).2
 
 /-- An unregistered person cannot satisfy the direct social-worker
 functionary route merely because its route flag is asserted. -/
@@ -13226,7 +13226,7 @@ example (q : FunctionaryQualification) (s : SocialWorkerQualification)
     (hNotRegistered : ¬ s.registeredUnderSocialServiceProfessionsActSection17) :
     ¬ FunctionarySocialWorkerRouteCoherent q s := by
   intro hCoherent
-  exact hNotRegistered (hCoherent hRoute)
+  exact hNotRegistered ((hCoherent hRoute).2)
 
 /-- Section 2A's functionary reporter route preserves the social-worker
 registration requirement. -/
@@ -13259,7 +13259,7 @@ example (q : FunctionaryQualification) (e : EducatorQualification)
     (hRoute : q.educator)
     (h : FunctionaryEducatorRouteCoherent q e) :
     IsDvaEducator e :=
-  h hRoute
+  (h hRoute).2
 
 /-- An educator route with no qualifying statutory educational activity
 cannot be supported by the functionary route flag. -/
@@ -13268,7 +13268,7 @@ example (q : FunctionaryQualification) (e : EducatorQualification)
     (hNoActivity : ¬ IsDvaEducator e) :
     ¬ FunctionaryEducatorRouteCoherent q e := by
   intro hCoherent
-  exact hNoActivity (hCoherent hRoute)
+  exact hNoActivity ((hCoherent hRoute).2)
 
 /-- Section 2A's functionary reporter route preserves the educator
 definition. -/
@@ -13317,7 +13317,7 @@ example (q : FunctionaryQualification) (c : CareGiverQualification)
     (hRoute : q.careGiver)
     (h : FunctionaryCareGiverRouteCoherent q c) :
     IsDvaCareGiver c :=
-  h hRoute
+  (h hRoute).2
 
 /-- Section 2A's functionary reporter route preserves the care-giver
 age and alternative care/contact requirements. -/
