@@ -3,8 +3,8 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `94f1069d160de1b1c88b0107d0effa644dac8caa`  
-**Exact-head CI for code:** [run 51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `99d7dcaf90b3903a93f9582ad9e8a6613ae1b7ed`  
+**Exact-head CI for code:** [run 51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -150,15 +150,16 @@ Recent operative increments recorded in the repository:
 
 Do not restart the audit or merely restate this handoff. First:
 
-1. Fetch current `main` and reconcile it with verified code head `94f1069d160de1b1c88b0107d0effa644dac8caa`; subsequent commits are documentation/crosswalk only.
+1. Fetch current `main` and reconcile it with verified code head `99d7dcaf90b3903a93f9582ad9e8a6613ae1b7ed`; subsequent commits in this turn are documentation/crosswalk only.
 2. Check documentation-triggered CI for the latest progress, checklist, crosswalk, README, B1 register and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
-3. **Next substantive tranche: section 16 appeal/review source-version audit.** Compare original DVA s 16 with Act 14/2021 s 21, including replacement of the Supreme Court Act 1959 reference by the Superior Courts Act 2013 reference and the retained Magistrates' Courts Act reference. Establish the commencement boundary (14 April 2023), then ensure the Lean model does not retroactively apply the current external-law reference to historical proceedings.
-4. Validate the B1 candidate hierarchy and exact Gazette locator for s 16, update AR-075, and add a versioned cross-reference interface if the current model does not distinguish the original and substituted statutory references.
-5. Continue A1/A3 and definition-use audits, then remaining B1/B2 source units. Bounded primary-source validations for ss 10–15 now cover selected source slices only; they do not close the 589-unit B1 register or the 93-row B2 crosswalk.
-6. Preserve unresolved legal issues (U-076, s 6A commencement, s 14 “legal representative” qualification) without silently correcting enacted text or inventing external-law definitions.
-7. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and handoff with the exact code SHA and successful run.
+3. **Next substantive tranche: section 18(2) DPP consultation coverage.** The current boolean `directorsOfPublicProsecutionsConsulted` does not identify which Directors were consulted. Introduce an explicit consultation-coverage interface that takes the required DPP identity set as an external input and proves that the consultation record covers that set. Do not invent a hard-coded DPP count or import the whole NPA Act; keep the set of legally relevant offices as a source-backed external boundary. Add positive and omitted-DPP regressions.
+4. Audit the temporal/source lineage of s 18(1)–(2): original DVA wording versus Act 14/2021 s 23(a), effective 14 April 2023. The modal wording changes (“shall”/“may”) should be recorded and their legal effect assessed rather than assumed to change the authorisation gateway.
+5. Continue s 18(3)–(5) identity/time and actual-instrument evidence audits; then proceed through s 19, s 19A, s 20, Schedule, s 21 and s 22. The 93-row B2 map is not closure.
+6. Validate remaining B1 source units and A1/A3/A5 controls. Section 17 has only a bounded 16-unit validation; the remaining source register and definition-use joins remain open.
+7. Preserve U-076 and U-077, s 6A commencement, and the s 14 “legal representative” dependency. Do not silently repair enacted cross-references or invent external legal definitions.
+8. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and handoff with the exact code SHA and successful run.
 
-The s 10, s 11(2), s 12, s 13(2), and s 15(2)(c)–(d) increments are verified. Section 14's identity/qualification interface is verified, but its external qualification boundary remains open. The whole Act remains incomplete.
+The section 17 offence/penalty model, s 17(3) source anomaly representation, section 18(4) identity/trigger refinement, and section 18(1) authorisation identity link are verified at their recorded exact-head SHAs/runs. The whole Act remains incomplete.
 
 ## 7. Latest verified source-version and trigger work
 
@@ -176,6 +177,17 @@ The individual State fee-bearing trigger requires an Act service, a fee charged 
 
 ### Section 14
 The unnumbered source unit is validated against Act 116/1998, p. 18. The permissive entitlement and identity link are modelled; “legal representative” qualification remains an explicit external interface. Code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`; exact-head CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed. Source note: `source/section-14-representation-identity-link.md`.
+
+### Section 17
+The original and amended s 17(1) penalty bands are keyed to offence date; the original affidavit-only, Act 14/2021 affidavit-only, and Act 15/2023 affidavit/declaration routes are distinguished. The provider/employee penalty profiles remain separate. Code head `f56089f29b80a037783ecbf1b11e9d60228224a0`; exact-head CI [51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659) passed. B1 hierarchy validation covers 16 nested source units; see `source/section-17-b1-hierarchy-validation-2026-12-23.md`.
+
+**U-077:** enacted s 17(3) cites s 5B(1)(a)–(d), whereas the offence-creating paragraphs are s 5B(11)(a)–(d). Both are preserved as separate typed reference sets. The legal reach of the s 17(3) penalty clause remains unresolved. See `docs/UNRESOLVED_ISSUES.md` and `source/section-17-exact-gazette-collation.md`.
+
+### Section 18(4)
+The actual-failure notification and alleged-failure discipline triggers are distinct; alleged failures are limited to an Act obligation or national instruction. The same member/failure identity is bound across Secretariat referral and discipline. Code head `572dde8e10a2dd2791962c0dce7ddaf31d751269`; exact-head CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248) passed. Source note: `source/section-18-4-saps-failure-identity-link-2026-12-23.md`.
+
+### Section 18(1)
+DPP and senior-member authorisation routes now bind the prosecutor to the actual authorising DPP or designated senior member, and the written designation to the same DPP. Code head `99d7dcaf90b3903a93f9582ad9e8a6613ae1b7ed`; exact-head CI [51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686) passed. Source note: `source/section-18-1-authorisation-identity-link-2026-12-23.md`.
 
 ### Section 15(2)(c)–(d)
 The typed source map preserves enacted references and proves the apparent s 5B(6)/(7) subject mismatches without choosing a correction. U-076 remains open. Code head `61acc0186521cf6ff40fbd6fa0b7c892c19b89e6`; exact-head CI [51440747392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51440747392) passed. Source note: `source/section-15-exact-gazette-collation.md`.
