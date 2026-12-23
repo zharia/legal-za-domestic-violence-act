@@ -8578,7 +8578,7 @@ example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
   simp [Section18BJointIssuanceIdentityLinkedCompliant,
     Section18BInstrumentLifecycleEstablished,
     Section18BDepartmentIssuedInEvidence,
-    section18bJointIssuingDepartments,
+    section18BJointIssuingDepartments,
     section18bTestWrongDepartmentalIssuer,
     section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
 
@@ -8597,7 +8597,7 @@ example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
   simp [Section18BJointIssuanceIdentityLinkedCompliant,
     Section18BInstrumentLifecycleEstablished,
     Section18BDepartmentIssuedInEvidence,
-    section18bJointIssuingDepartments,
+    section18BJointIssuingDepartments,
     section18bTestDifferentJointSet,
     section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
 
