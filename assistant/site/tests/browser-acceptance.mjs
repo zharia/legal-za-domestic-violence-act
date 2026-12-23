@@ -124,8 +124,8 @@ try {
     assert.equal(await page.locator("#detail-content > .source-evidence-links a").first().getAttribute("href"),
       "https://github.com/zharia/legal-za-domestic-violence-act/blob/main/source/sections-2a-2b-exact-gazette-collation.md",
       "the provision-level evidence path must open the corresponding repository record");
-    assert.match(await sourceDetail.locator(".source-locator").first().innerText(), /printed page 18/i,
-      "the instrument-level source locator must remain visible");
+    assert.match(await sourceDetail.locator(".source-locator").first().innerText(), /printed pages 18 and 20/i,
+      "the instrument-level source locator must remain visible with its complete page range");
     assert.equal(await sourceDetail.getByRole("link", { name: "Open recorded source" }).first().getAttribute("href"),
       "https://www.justice.gov.za/legislation/acts/2021-014.pdf");
     assert.match(await sourceDetail.innerText(), /Repository evidence reference:/i);
