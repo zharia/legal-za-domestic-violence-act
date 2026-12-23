@@ -13417,7 +13417,7 @@ example : Section7EmergencyReliefDefinitionLinkedCompliant
           financialNeedsAndResourcesOfBothConsidered := True
           hasEffectAsCivilJudgmentOfMagistratesCourt := True }
       reliefKind := some (.compensation
-        { lossKind := .medicalOpticalDentalAndRelatedExpenses
+        { lossKind := .medicalOpticalDentalOrRelatedExpenses
           lossSufferedBeforeOrAtProtectionOrderIssue := True
           lossResultedFromDomesticViolence := True }) } := by
   simp [Section7EmergencyReliefDefinitionLinkedCompliant,
