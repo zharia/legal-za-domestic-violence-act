@@ -437,6 +437,11 @@ try {
     await page.locator("#detail").waitFor({ state: "visible" });
     assert.match(await page.locator("#detail-content h2").innerText(), /Variation or setting aside/i);
     await scanAccessibility(page, "protection-order variation answer");
+
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("I need to postpone my protection order hearing.");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator("#results .legal-answer").count(), 0, "hearing rescheduling must not receive final-order variation guidance");
   });
 
   await check("court-jurisdiction question explains where an application may be made", async () => {
