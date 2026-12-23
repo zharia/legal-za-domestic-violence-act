@@ -73,6 +73,17 @@ The Lean model now represents the cost-head text, the literal enacted cross-refe
 
 Lean declarations: `Section15MandatoryCostHead`, `Section5BSubsectionReference`, `Section5BSubsectionOperation`, `Section15CostHeadLiteralCrossReference`, `Section15CostHeadDescribedOperation`, `Section5BSubsectionEnactedOperation`, and `Section15CostHeadReferenceMatchesDescribedOperation`. Positive/negative proofs establish the s 15(2)(b) match and the two s 15(2)(c)–(d) mismatches. The model records the anomaly without selecting a corrected cross-reference, inferring the intended legal effect, or altering the existing literal cost-head fields.
 
+## Lean cross-reference map — 23 December 2026
+
+The formalisation now separates:
+- the four s 15(2) cost heads;
+- the literal subsection reference enacted for each head; and
+- the operation actually described by the referenced s 5B subsection.
+
+The map records s 15(2)(b) → s 5B(1)(b) as information provision, s 15(2)(c) → s 5B(6) as a textual information-provision head pointing to the enacted removal/disabling operation, and s 15(2)(d) → s 5B(7) as a textual removal/disabling head pointing to the enacted respondent-notification operation. It does not decide whether the legislature intended the references to be transposed or whether any judicial interpretive correction is available.
+
+Lean declarations: `Section15MandatoryCostHead`, `Section5BSubsectionReference`, `Section5BSubsectionOperation`, `Section15CostHeadLiteralCrossReference`, `Section15CostHeadDescribedOperation`, `Section5BSubsectionEnactedOperation`, `Section15CostHeadReferenceMatchesDescribedOperation`. Positive/negative theorem and Verification examples establish the literal references, the enacted s 5B operation mapping, the two mismatches and the s 15(2)(b) match. Exact-head CI is pending.
+
 **Disposition:** source discrepancy recorded; legal interpretation/correction is unresolved. Do not alter the enacted transcription or assume that a court may correct the cross-reference without an authoritative legal basis. See U-076 in docs/UNRESOLVED_ISSUES.md.
 
 **Primary sources:** Act 14 of 2021, s 10 (insertion of s 5B) and s 20 (substitution of s 15), Government Gazette 45824, printed pp. 34–38 and 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=19 and https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27. The current Justice consolidation reproduces the same s 15 references and the s 5B subsection sequence: https://www.justice.gov.za/legislation/acts/1998-116.pdf.
